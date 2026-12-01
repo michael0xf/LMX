@@ -1875,6 +1875,12 @@ fn: lmx_copy_ensure_graph (c.Lmx@: src; c.LmxCopyMap@: map; c.LmxCopyMap@: whole
     c.Lmx@: source_profile
     c.LmxPool@: source_pool
     c.LmxPool@: pointer_pool
+    c.LmxPool@: typed_element_pool 0
+    int: element_fit 0
+    int: typed_status 0
+    c.Lmx@: typed_element 0
+    c.Lmx@: typed_dst 0
+    c.Lmx@: typed_type_ref 0
     @: src_cell
     @: dst_cell
     size_t: i 0U
@@ -1924,20 +1930,27 @@ fn: lmx_copy_ensure_graph (c.Lmx@: src; c.LmxCopyMap@: map; c.LmxCopyMap@: whole
         if: lmx_qualify_backing(src_arena, (cast: (c.VoidArray@) (@ src\array)), vtype, (cast: (size_t) (part_src_array\size)), 1, c.lmx_range_profile(src_arena, (cast: (@) src))) = 0
             \status := c.LMX_GRAPH_COPY_INVALID
             return: 1
-        # A typed Array keeps the TypeRef of its source (lmx_copy_typed_array_new). The constructor types the
-        # descriptors of Arrays of int and char only; a typed Array of a ref or of a pointer is refused, not copied
-        # without its TypeRef.
-        if: source_pool\type_ref != 0
-            # TRANSITION: a typed Array whose element is a pointer, a reference or a record kind (LMX, DESC) is refused
-            # here until the ARRAY-ELEMENT-ROW step (design/pointer-forms/ARRAY-ELEMENT-ROW.md). There the element
-            # description comes from the Array's TypeRef, and an element of payload kind 2 is copied like a pointer leaf:
-            # each element's target is relocated through the copy map, and no address bytes are copied. This refusal
-            # closes a route for those Arrays; its end belongs to that step.
-            if: base_type = c.LMX_TYPE_ARRAY_OF_LMX || base_type = c.LMX_TYPE_ARRAY_OF_DESC || base_type >= c.LMX_TYPE_ARRAY_OF_POINTER_BASE
-                \status := c.LMX_GRAPH_COPY_UNSUPPORTED
+        # ARRAY-ELEMENT-ROW (design/pointer-forms/ARRAY-ELEMENT-ROW.md): a typed Array's storage comes from its element description,
+        # never from the code of the source pool. The source element pool is checked against the description first (INVALID for a
+        # mismatch: an integrity check). lmx_array_new_described then makes the destination, composing the Array TypeRef itself.
+        typed_type_ref := c.lmx_types_record_reference(src_arena, (cast: (@) src))
+        if: typed_type_ref != 0
+            typed_element_pool := 0
+            if: part_src_array\size != 0U
+                typed_element_pool := c.lmx_range_cell_pool(src_arena, (part_src_array\data))
+            element_fit := lmx_copy_element_fit(typed_type_ref, typed_element_pool, (part_src_array\size))
+            if: element_fit != 0
+                \status := c.LMX_GRAPH_COPY_INVALID
                 return: 1
-            ---
-            dst := (cast: (c.Lmx@) lmx_copy_typed_array_new(target_type, (part_src_array\size), dst_arena, cell_profile, (cast: (c.Lmx@) source_pool\type_ref)))
+            typed_element := c.lmx_types_array_element(typed_type_ref)
+            typed_status := c.lmx_array_new_described(dst_arena, typed_element, (part_src_array\size), cell_profile, (@ typed_dst))
+            if: typed_status = c.LMX_ARRAY_NOMEM
+                \status := c.LMX_GRAPH_COPY_NOMEM
+                return: 1
+            if: typed_status != 0
+                \status := c.LMX_GRAPH_COPY_INVALID
+                return: 1
+            dst := (cast: (c.Lmx@) typed_dst)
         else:
             if: base_type = c.LMX_TYPE_ARRAY_OF_CHAR || base_type = c.LMX_TYPE_ARRAY_OF_INT || base_type = c.LMX_TYPE_ARRAY_OF_SIZE_T || base_type = c.LMX_TYPE_ARRAY_OF_UNSIGNED_CHAR || base_type = c.LMX_TYPE_ARRAY_OF_ULONG
                 if: src != 0
@@ -1972,6 +1985,10 @@ fn: lmx_copy_ensure_graph (c.Lmx@: src; c.LmxCopyMap@: map; c.LmxCopyMap@: whole
                             dst := c.lmx_array_new_profiled(target_type, 0U, dst_arena, cell_profile)
                         ---
                     else:
+                        # Unreachable by guard (ARRAY-ELEMENT-ROW, untyped Arrays): the header defines eight ARRAY_OF codes --
+                        # CHAR 5, INT 6, LMX 10, DESC 11, SIZE_T 16, UNSIGNED_CHAR 18, ULONG 20 and POINTER_BASE 1048576 and up.
+                        # Each has a route above (physical, reference, pointer), so no untyped Array reaches this refusal; a new
+                        # code would need its route here first.
                         \status := c.LMX_GRAPH_COPY_UNSUPPORTED
                         return: 1
                     ---
@@ -2376,59 +2393,46 @@ fn: lmx_copy_pointer_leaf (c.Lmx@: description; @: v; c.LmxArena@: src_arena; c.
     return: cell
 end: lmx_copy_pointer_leaf
 
-# An Array of a primitive base, with the TypeRef of its source in its descriptor (lmx_pool_take_array_record), in the
-# copy's profile, its backing made as lmx_array_new_physical_profiled makes it (the char table first, as there). The
-# constructor types the descriptors of Arrays of int and of char; the copy types those of the other primitive bases as
-# the source does. 0 without memory, or for a base that is not one of these.
-fn: lmx_copy_typed_array_new (int: type; size_t: count; c.LmxArena@: arena; c.Lmx@: array_profile; c.Lmx@: type_ref) c.LmxArray@
-    size_t: stride 0U
-    int: base_type c.lmx_type_base(type)
-    int: element_type c.lmx_type_element(type)
-    c.LmxArray@: desc 0
-    c.VoidArray@: va 0
-    @: backing void 0
-    ulong: ulong_probe 0U
-    if: arena = 0 || type_ref = 0 || element_type = c.LMX_TYPE_NONE
+# Whether the element storage of a typed Array fits its element description (ARRAY-ELEMENT-ROW): 0 it fits; 1 it does not, so
+# the source is inconsistent (INVALID). The description gives the element (lmx_types_array_element), its payload kind
+# (lmx_types_payload_kind: 1 bytes, 2 an address, 3 a flat Lmx record) and its size (lmx_types_size). A pool of bytes fits
+# kind 1 (a foreign row included); a reference pool or a pointer pool fits kind 2; a pool of flat records fits kind 3. An
+# empty Array is checked against the description only.
+fn: lmx_copy_element_fit (c.Lmx@: array_description; c.LmxPool@: element_pool; size_t: count) int
+    c.Lmx@: element 0
+    int: payload -1
+    int: size_value -1
+    element := c.lmx_types_array_element(array_description)
+    if: element = 0
+        return: 1
+    payload := c.lmx_types_payload_kind(element)
+    size_value := c.lmx_types_size(element)
+    if: size_value <= 0
+        return: 1
+    if: payload != 1 && payload != 2 && payload != 3
+        return: 1
+    if: count = 0U
         return: 0
-    ---
-    if: base_type = c.LMX_TYPE_ARRAY_OF_CHAR || base_type = c.LMX_TYPE_ARRAY_OF_UNSIGNED_CHAR
-        stride := c.sizeof(c.char)
-    ---
-    if: base_type = c.LMX_TYPE_ARRAY_OF_INT
-        stride := c.sizeof(c.int)
-    ---
-    if: base_type = c.LMX_TYPE_ARRAY_OF_SIZE_T
-        stride := c.sizeof(c.size_t)
-    ---
-    if: base_type = c.LMX_TYPE_ARRAY_OF_ULONG
-        stride := c.sizeof(ulong_probe)
-    ---
-    if: stride = 0U
-        return: 0
-    ---
-    if: count != 0U && count > ((cast: (size_t) -1) / stride)
-        return: 0
-    ---
-    if: base_type = c.LMX_TYPE_ARRAY_OF_CHAR && array_profile = 0 && type = base_type
-        c.lmx_chars_init(arena)
-    ---
-    desc := c.lmx_pool_take_array_record(arena, type, array_profile, type_ref)
-    if: desc = 0
-        return: 0
-    ---
-    desc\parent := 0
-    va := @ desc\array
-    va\size := count
-    va\data := 0
-    if: count != 0U
-        backing := (cast: (@) c.lmx_arena_take_n_profiled(arena, stride, c.LMX_KIND_PRIMITIVE, element_type, array_profile, count))
-        if: backing = 0
+    if: element_pool = 0
+        return: 1
+    # A leaf pool (LMX_TYPE_LEAF) keeps a description in front of each leaf; dense storage never does (ARRAY-ELEMENT-ROW).
+    if: element_pool\type = c.LMX_TYPE_LEAF
+        return: 1
+    if: (cast: (size_t) element_pool\stride) != (cast: (size_t) size_value)
+        return: 1
+    if: payload = 1
+        if: element_pool\kind = c.LMX_KIND_PRIMITIVE && c.lmx_type_reference_cell(element_pool\type) = 0
             return: 0
-        ---
-        va\data := backing
-    ---
-    return: desc
-end: lmx_copy_typed_array_new
+        return: 1
+    if: payload = 2
+        if: element_pool\kind = c.LMX_KIND_REF
+            return: 0
+        if: element_pool\kind = c.LMX_KIND_PRIMITIVE && c.lmx_type_reference_cell(element_pool\type) != 0 && element_pool\pointer_read != 0
+            return: 0
+        return: 1
+    if: element_pool\kind = c.LMX_KIND_STRUCT || element_pool\kind = c.LMX_KIND_ARRAY
+        return: 0
+    return: 1
 
 # One child value or array element: returns the destination reference for it,
 # copying language-owned mutable data exactly once per source address.
@@ -2993,6 +2997,9 @@ fn: lmx_copy_process (c.Lmx@: src; c.LmxArena@: src_arena; c.LmxArena@: dst_aren
     @: src_cell
     @: dst_cell
     c.LmxPool@: element_pool
+    c.Lmx@: typed_type_ref 0
+    c.Lmx@: typed_element 0
+    int: element_size -1
     int: vtype
     int: source_kind
     c.LmxWalkValue@: saved_context 0
@@ -3066,6 +3073,22 @@ fn: lmx_copy_process (c.Lmx@: src; c.LmxArena@: src_arena; c.LmxArena@: dst_aren
             \status := c.LMX_GRAPH_COPY_INVALID
             return: 1
         vtype := c.lmx_range_type_of(src_arena, (cast: (@) src))
+        # ARRAY-ELEMENT-ROW: an Array with a TypeRef copies by its element description (lmx_types_array_element of the TypeRef of
+        # the Array record). Kind 1 is a row copy of count elements of the described size; kinds 2 and 3 take the element loop
+        # below. The element pool was checked against the description when the destination was made (lmx_copy_element_fit).
+        typed_type_ref := c.lmx_types_record_reference(src_arena, (cast: (@) src))
+        if: typed_type_ref != 0
+            typed_element := c.lmx_types_array_element(typed_type_ref)
+            if: typed_element != 0 && c.lmx_types_payload_kind(typed_element) = 1
+                if: dst != 0
+                    part_dst_array := (cast: (c.VoidArray@) (@ dst\array))
+                if: src != 0
+                    part_src_array := (cast: (c.VoidArray@) (@ src\array))
+                element_size := c.lmx_types_size(typed_element)
+                c.memcpy((part_dst_array\data), (part_src_array\data), (part_src_array\size) * (cast: (size_t) element_size))
+                return: 0
+            ---
+        ---
         if: element_pool\kind = c.LMX_KIND_PRIMITIVE && c.lmx_type_base(vtype) < c.LMX_TYPE_ARRAY_OF_POINTER_BASE && c.lmx_type_reference_cell((cast: (int) element_pool\type)) = 0
             if: dst != 0
                 part_dst_array := (cast: (c.VoidArray@) (@ dst\array))

@@ -1915,6 +1915,89 @@ fn: lmx_graph_leaf_store_atom (c.LmxGraph@: g; @: place; @: cell) int
     return: lmx_graph_leaf_store_atom_in((cast: (c.LmxArena@) g\arena), place, cell, 0)
 end: lmx_graph_leaf_store_atom
 
+# The frame place of a declaration without a value (SPEC-L1-3 section 4; Fable 21): a record whose TypeRef is the
+# description of absence and whose memory is that of the row it stands over (its field 6) -- a record of the row's pool,
+# its TypeRef rewritten. Its value keeps one address from its creation, so a reference taken before the first write sees
+# the value after it. While the TypeRef names the absence description it is a record of absence for every reader: its
+# size is that description's, zero, and every read refuses. Only a frame place has this form; a record of the graph never
+# has. The record's type is told by its TypeRef alone, never by its pool. 0 without arena or memory, or when absence is
+# no description of absence.
+fn: lmx_graph_leaf_take_absent_frame (c.LmxArena@: arena; c.Lmx@: absence) @
+    c.Lmx@@: prefix 0
+    @: record void 0
+    if: arena = 0 || absence = 0 || lmx_graph_leaf_absent(absence) = 0
+        return: 0
+    c.VoidArray@: fields @ absence\array
+    @@: slots void (cast: (@@) fields\data)
+    record := c.lmx_arena_take_leaf(arena, (cast: (c.Lmx@) slots[6]))
+    if: record = 0
+        return: 0
+    prefix := (cast: (c.Lmx@@) ((cast: (char@) record) - sizeof(@)))
+    prefix[0] := absence
+    return: record
+end: lmx_graph_leaf_take_absent_frame
+
+# Open the record place for its first value: a frame place with a TypeRef of absence takes the description of its row
+# (field 6) in place, and former receives the absence description for a refused store; a record that holds a row already
+# stays, former 0. 4 for no record, and for a record of absence whose memory is not its row's -- a record of the graph,
+# a copy made by the absence description --: it has no place for a value.
+fn: lmx_graph_leaf_open_value (c.LmxArena@: arena; @: place; c.Lmx@@: former) int
+    c.Lmx@@: prefix 0
+    c.Lmx@: held 0
+    c.Lmx@: row 0
+    c.LmxPool@: pool 0
+    size_t: size 0U
+    former[0] := 0
+    if: arena = 0 || lmx_graph_leaf_record(place, @ held, @ size) != 0
+        return: 4
+    if: lmx_graph_leaf_absent(held) = 0
+        return: 0
+    c.VoidArray@: fields @ held\array
+    @@: slots void (cast: (@@) fields\data)
+    row := (cast: (c.Lmx@) slots[6])
+    pool := c.lmx_range_cell_pool(arena, place)
+    if: pool = 0 || pool\kind != c.LMX_KIND_PRIMITIVE || pool\type != c.LMX_TYPE_LEAF || pool\type_ref != (cast: (@) row)
+        return: 4
+    prefix := (cast: (c.Lmx@@) ((cast: (char@) place) - sizeof(@)))
+    prefix[0] := row
+    former[0] := held
+    return: 0
+end: lmx_graph_leaf_open_value
+
+# A write of a value into a frame variable (SPEC-L1-3 section 4): the first write of a frame place of absence
+# establishes it in place -- its TypeRef becomes the row's, then the value goes by the common rule
+# (lmx_graph_leaf_store_in: a value of the row's field set is copied, any other is the throw convert); a refused store
+# leaves the record absent. A record that holds a row is written by that rule alone. The answers of the store, and 4 for
+# a record without a place for the value (lmx_graph_leaf_open_value).
+fn: lmx_graph_leaf_establish_in (c.LmxArena@: arena; @: place; c.LmxWalkValue@: value) int
+    c.Lmx@@: prefix 0
+    c.Lmx@: former 0
+    int: status lmx_graph_leaf_open_value(arena, place, @ former)
+    if: status != 0
+        return: status
+    status := lmx_graph_leaf_store_in(arena, place, value)
+    if: status != 0 && former != 0
+        prefix := (cast: (c.Lmx@@) ((cast: (char@) place) - sizeof(@)))
+        prefix[0] := former
+    ---
+    return: status
+end: lmx_graph_leaf_establish_in
+
+# The same write of a number atom (lmx_graph_leaf_store_atom_in): the first write of a frame place by the literal entry.
+fn: lmx_graph_leaf_establish_atom_in (c.LmxArena@: arena; @: place; @: cell; int: negative) int
+    c.Lmx@@: prefix 0
+    c.Lmx@: former 0
+    int: status lmx_graph_leaf_open_value(arena, place, @ former)
+    if: status != 0
+        return: status
+    status := lmx_graph_leaf_store_atom_in(arena, place, cell, negative)
+    if: status != 0 && former != 0
+        prefix := (cast: (c.Lmx@@) ((cast: (char@) place) - sizeof(@)))
+        prefix[0] := former
+    ---
+    return: status
+end: lmx_graph_leaf_establish_atom_in
+
 # A write of a computed int into an existing leaf (part 3; Fable 19.2): a value, not a literal -- the evaluator's int
 # NUMBER, written by lmx_graph_leaf_store: a place of the row that value names copies it, any other row converts. 0, 4,
 # or LMX_WALK_THROWN + LMX_WALK_NAME_CONVERT.

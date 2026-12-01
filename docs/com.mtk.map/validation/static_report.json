@@ -1,10 +1,10 @@
 {
-  "generated_utc": "2026-12-01T17:24:03.214231+00:00",
+  "generated_utc": "2026-12-01T17:59:03.673548+00:00",
   "status": "STATIC_CHECKS_PASS",
   "scope": "text, references, first path steps, limited delimiters/indentation, links and original-byte preservation",
   "lmx_files": 26,
   "project_definitions": 516,
-  "local_links_checked": 105,
+  "local_links_checked": 107,
   "original_files_verified": 67,
   "input_sha256": {
     "examples/message_case.lmx": "1a777361bc9ea752d841f38bbd6115fee77a95adaaa09780645f0087a5157c99",
@@ -12,7 +12,7 @@
     "examples/tag_cases.lmx": "902caaf59451f1a83472af7c9dc85f93ad7395333d1e2a425c7e93c3ceaa824f",
     "p0/adapter.lmx": "1f388acdeca6d9a740b1d48054e719b240afd491ae0cace89115d0b19d602d26",
     "p0/cases.lmx": "0470eea134855268d0f203aa48d33230753af7ac2adb71996ed662e56d80e310",
-    "p0/example.lmx": "63b4481d519069e56c79d9d5b3206bb7f0fd97d7843e52800b564c39efa32b91",
+    "p0/example.lmx": "0f1748c102794e895d1d6923646799e5a94861e4c4e5d723b13ea13bdbb15214",
     "p0/incremental.lmx": "5ccf4a36cfb7627bbc930cda8b09dfd2e431d4e4af0343547c275cee19948141",
     "p0/models.lmx": "147d8861d229b27ff042a3a63276e1fdf808656fe0c027fc5260f3fdfa31e0ff",
     "p0/subscriber.lmx": "4f406a21094c30cccfc6be6034ea16af10e8c4b178269573855912efa876fcc6",

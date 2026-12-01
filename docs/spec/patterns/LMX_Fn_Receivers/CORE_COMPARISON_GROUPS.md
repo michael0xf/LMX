@@ -49,6 +49,13 @@ arena and serial turns. Copying a Structure is not itself a Thread launch.
 | `delay` | Addressed `duration:int -> acknowledgement:int` | The supplied delay Message calls the existing host `wait(duration):void` port and returns1. This port declares no additional recoverable throws. A different acknowledgement is a delay failure; refusal and expiry have separate outcomes. Host/implicit stop retains the ordinary failure channel. |
 | `complete` | Addressed `RetryPostResult -> void`, no additional declared throws | At most one notification send is attempted after storing the final result. No synthetic ACK or exactly-once delivery promise is added. Refusal sets `notificationUndelivered`; the stored result remains readable. |
 
+The two service handlers in `dispatch` share one payload-free `catch`. The six
+policy handlers in `Replies\accept` share a second `catch` with `@: failure` in
+its common DATA. Only `FxCallFailure` reads that field. The other five handlers
+accept their empty payloads by the ordinary omission rule for a field without
+`required`, and never read the omitted field. Each group keeps its original
+delivery scope and continuation.
+
 The host delay port is the existing one described in
 [MESSAGE_HTTP_PROFILE.md](../MESSAGE_HTTP_PROFILE.md), not an omitted retry
 algorithm. It may wait in its dedicated worker. `post` already supplies

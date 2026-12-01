@@ -53,8 +53,9 @@ def outline(data: bytes):
                 continue
             handler_level = None
         if stripped == 'catch:':
-            # Handler subtrees are not public entry mappings. Repeated catch
-            # fields are legal; this narrow outline scanner does not identify them.
+            # This eight-source manifest maps no handler entries. Repeated catch
+            # fields are legal; this narrow scanner skips unselected subtrees.
+            # Named handler CODE remains ordinarily callable through its path.
             handler_level = level
             continue
         if "\t" in line[:len(line) - len(line.lstrip())]:

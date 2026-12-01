@@ -1,0 +1,338 @@
+{
+  "schema": "lmx-catch-groups-pending-v1",
+  "revision": "2026-12-01",
+  "status": "CURRENT_PENDING",
+  "scope": "Shared catch DATA; several named CODE handlers; ordinary direct/reference calls distinct from failure delivery.",
+  "execution": {
+    "production_parser": "NOT_RUN",
+    "type_effect_admission": "NOT_RUN",
+    "production_build": "NOT_RUN",
+    "production_runtime": "NOT_RUN"
+  },
+  "authority": [
+    {
+      "source": "docs/spec/LMX_semantics.en.md",
+      "fragment": "catch-common-model"
+    },
+    {
+      "source": "docs/spec/LMX_semantics.ru.md",
+      "fragment": "catch-common-model"
+    },
+    {
+      "source": "docs/short/SEMANTICS.md",
+      "section": "7"
+    }
+  ],
+  "execution_rule": "These are DATA fragments. An already running ordinary R0/test handler loads the chosen graph and makes the listed LMX call; metadata is not a host-selected entrypoint or a second executor. Each independent positive scenario uses a fresh caller context unless the case explicitly tests nested retained DATA. The delivery examples reset their graph observation and are serial.",
+  "sources": [
+    {
+      "id": "shared_handlers",
+      "source": "tests/catch_groups/src/catch_shared_handlers.lmx",
+      "canonical_source": "docs/spec/examples/catch_shared_handlers.lmx",
+      "sha256": "3835629e45ae3ce03dd49c6b11c668add982750f3c6ae61a393baec9730e8a42",
+      "bytes": 2124,
+      "source_role": "DATA_FRAGMENT",
+      "execution": {
+        "production_parser": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_build": "NOT_RUN",
+        "production_runtime": "NOT_RUN"
+      }
+    },
+    {
+      "id": "no_code_local_capture",
+      "source": "tests/catch_groups/src/no_code_local_capture.lmx",
+      "sha256": "81e8e9b5c681c29ea6610afb58b0e3f96b62e094dc5b3043af122a3798e459c6",
+      "bytes": 367,
+      "source_role": "DATA_FRAGMENT_NEGATIVE",
+      "execution": {
+        "production_parser": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_build": "NOT_RUN",
+        "production_runtime": "NOT_RUN"
+      }
+    }
+  ],
+  "catch_groups": [
+    {
+      "source_id": "shared_handlers",
+      "container": "SharedHandlers\\run\\catch",
+      "container_anchor": {
+        "line": 7,
+        "text": "        catch:"
+      },
+      "shared_data": [
+        {
+          "name": "value",
+          "type": "int",
+          "initializer": "0"
+        }
+      ],
+      "declared_return": "int",
+      "data_anchors": [
+        {
+          "line": 8,
+          "text": "            int: value 0"
+        },
+        {
+          "line": 9,
+          "text": "            return: int"
+        }
+      ],
+      "handlers": [
+        {
+          "entry": "SharedHandlers\\run\\catch\\Read",
+          "actual_data_parent": "SharedHandlers\\run\\catch",
+          "code_anchor": {
+            "line": 10,
+            "text": "            Read:"
+          }
+        },
+        {
+          "entry": "SharedHandlers\\run\\catch\\Double",
+          "actual_data_parent": "SharedHandlers\\run\\catch",
+          "code_anchor": {
+            "line": 12,
+            "text": "            Double:"
+          }
+        },
+        {
+          "entry": "SharedHandlers\\run\\catch\\Chain",
+          "actual_data_parent": "SharedHandlers\\run\\catch",
+          "code_anchor": {
+            "line": 16,
+            "text": "            Chain:"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "shared_handlers",
+      "container": "CatchDelivery\\run\\catch",
+      "container_anchor": {
+        "line": 45,
+        "text": "        catch:"
+      },
+      "shared_data": [
+        {
+          "name": "value",
+          "type": "int",
+          "initializer": "9"
+        }
+      ],
+      "declared_return": null,
+      "data_anchors": [
+        {
+          "line": 46,
+          "text": "            int: value 9"
+        }
+      ],
+      "handlers": [
+        {
+          "entry": "CatchDelivery\\run\\catch\\First",
+          "actual_data_parent": "CatchDelivery\\run\\catch",
+          "code_anchor": {
+            "line": 47,
+            "text": "            First:"
+          }
+        },
+        {
+          "entry": "CatchDelivery\\run\\catch\\Second",
+          "actual_data_parent": "CatchDelivery\\run\\catch",
+          "code_anchor": {
+            "line": 49,
+            "text": "            Second:"
+          }
+        },
+        {
+          "entry": "CatchDelivery\\run\\catch\\Third",
+          "actual_data_parent": "CatchDelivery\\run\\catch",
+          "code_anchor": {
+            "line": 51,
+            "text": "            Third:"
+          }
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "ordinary",
+      "source_id": "shared_handlers",
+      "status": "CURRENT_PENDING",
+      "entry": "CatchExamples\\ordinary",
+      "entry_anchor": {
+        "line": 59,
+        "text": "    ordinary:"
+      },
+      "ordinary_call": "CatchExamples\\ordinary()",
+      "expected_return": 23,
+      "intent": "Explicit path calls create ordinary CODE activations. Chain(3) retains its own saved=3; Double(4) has saved=4 and changes the active shared value to8; Read() sees8. Result12+8+3=23.",
+      "execution": {
+        "production_parser": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_build": "NOT_RUN",
+        "production_runtime": "NOT_RUN"
+      }
+    },
+    {
+      "id": "omitted_fresh",
+      "source_id": "shared_handlers",
+      "status": "CURRENT_PENDING",
+      "entry": "CatchExamples\\omitted",
+      "entry_anchor": {
+        "line": 61,
+        "text": "    omitted:"
+      },
+      "ordinary_call": "CatchExamples\\omitted()",
+      "expected_return": 0,
+      "intent": "Run in a fresh ordinary test context without active SharedHandlers\\run\\catch DATA. Read() uses default0; the unmarked caller CODE-local value=100 is not an argument or dynamic binding. This is not a reset rule for retained DATA.",
+      "execution": {
+        "production_parser": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_build": "NOT_RUN",
+        "production_runtime": "NOT_RUN"
+      }
+    },
+    {
+      "id": "reference",
+      "source_id": "shared_handlers",
+      "status": "CURRENT_PENDING",
+      "entry": "CatchExamples\\reference",
+      "entry_anchor": {
+        "line": 64,
+        "text": "    reference:"
+      },
+      "ordinary_call": "CatchExamples\\reference()",
+      "expected_return": 12,
+      "intent": "An ordinary reference denotes Double itself, with the same real catch parent and return requirement. It receives4, computes saved4/value8 and returns12 without executing the containing run.",
+      "execution": {
+        "production_parser": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_build": "NOT_RUN",
+        "production_runtime": "NOT_RUN"
+      }
+    },
+    {
+      "id": "initial_pass",
+      "source_id": "shared_handlers",
+      "status": "CURRENT_PENDING",
+      "entry": "CatchExamples\\initialPass",
+      "entry_anchor": {
+        "line": 67,
+        "text": "    initialPass:"
+      },
+      "ordinary_call": "CatchExamples\\initialPass()",
+      "expected_return": 41,
+      "intent": "The ordinary call of SharedHandlers\\run skips every handler CODE on its initial pass and reaches its own return41; accidentally entering Read would return0 instead.",
+      "execution": {
+        "production_parser": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_build": "NOT_RUN",
+        "production_runtime": "NOT_RUN"
+      }
+    },
+    {
+      "id": "delivery_none",
+      "source_id": "shared_handlers",
+      "status": "CURRENT_PENDING",
+      "entry": "CatchExamples\\noFailure",
+      "entry_anchor": {
+        "line": 69,
+        "text": "    noFailure:"
+      },
+      "ordinary_call": "CatchExamples\\noFailure()",
+      "expected_return": 100,
+      "intent": "No failure: all handlers are skipped; their default value9 makes any accidental execution visible. The statement after the whole catch adds100 to the explicitly reset trace.",
+      "execution": {
+        "production_parser": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_build": "NOT_RUN",
+        "production_runtime": "NOT_RUN"
+      }
+    },
+    {
+      "id": "delivery_first",
+      "source_id": "shared_handlers",
+      "status": "CURRENT_PENDING",
+      "entry": "CatchExamples\\firstFailure",
+      "entry_anchor": {
+        "line": 71,
+        "text": "    firstFailure:"
+      },
+      "ordinary_call": "CatchExamples\\firstFailure()",
+      "expected_return": 101,
+      "intent": "First(1) supplies the shared DATA value1 instead of default9; only First appends1 and execution continues after the whole catch.",
+      "execution": {
+        "production_parser": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_build": "NOT_RUN",
+        "production_runtime": "NOT_RUN"
+      }
+    },
+    {
+      "id": "delivery_second",
+      "source_id": "shared_handlers",
+      "status": "CURRENT_PENDING",
+      "entry": "CatchExamples\\secondFailure",
+      "entry_anchor": {
+        "line": 73,
+        "text": "    secondFailure:"
+      },
+      "ordinary_call": "CatchExamples\\secondFailure()",
+      "expected_return": 102,
+      "intent": "Second(1) supplies the shared DATA value1 instead of default9; only Second appends2 and execution continues after the whole catch.",
+      "execution": {
+        "production_parser": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_build": "NOT_RUN",
+        "production_runtime": "NOT_RUN"
+      }
+    },
+    {
+      "id": "delivery_third",
+      "source_id": "shared_handlers",
+      "status": "CURRENT_PENDING",
+      "entry": "CatchExamples\\thirdFailure",
+      "entry_anchor": {
+        "line": 75,
+        "text": "    thirdFailure:"
+      },
+      "ordinary_call": "CatchExamples\\thirdFailure()",
+      "expected_return": 103,
+      "intent": "Third(1) supplies the shared DATA value1 instead of default9; only Third appends3 and execution continues after the whole catch.",
+      "execution": {
+        "production_parser": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_build": "NOT_RUN",
+        "production_runtime": "NOT_RUN"
+      }
+    },
+    {
+      "id": "no_code_local_capture",
+      "source_id": "no_code_local_capture",
+      "status": "CURRENT_PENDING",
+      "entry": "NoCapture\\run",
+      "entry_anchor": {
+        "line": 5,
+        "text": "    run:"
+      },
+      "ordinary_call": "NoCapture\\run()",
+      "expected_property": "The ordinary invocation of NoCapture\\run\\catch\\Probe cannot resolve secret from the caller CODE-local place. Reject that unresolved ordinary-name use; never successfully return7 by hidden lexical capture.",
+      "diagnostic_text": null,
+      "diagnostic_stage": "Unspecified until accepted production admission/execution; graph syntax is not asserted to fail.",
+      "execution": {
+        "production_parser": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_build": "NOT_RUN",
+        "production_runtime": "NOT_RUN"
+      }
+    }
+  ],
+  "limits": [
+    "No production P0, admission, compiler or runtime is available or executed by this source bundle.",
+    "Expected values are normative scenarios, not recorded stdout or successful production runs.",
+    "Source anchors and hashes check synchronization only; they do not prove semantics.",
+    "The negative source is separate from the positive canonical graph and is not loaded by its positive cases."
+  ]
+}

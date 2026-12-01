@@ -5,7 +5,7 @@
   "inputs": [
     {
       "source": "tests/l2/current/os_migration.pending.json",
-      "sha256": "81fd0bd28c7770addd847e173d9f9cda1b01e736e8b3e1a7ee5b33fd1e961ca3"
+      "sha256": "f588a337d8e4f603573e240fe653feec25094b69180ee2d11e4121b2cd3356e9"
     },
     {
       "source": "tests/l2/current/os_twins_migration.pending.json",
@@ -1004,7 +1004,7 @@
       "migration_status": "CURRENT_SOURCE_PENDING",
       "preserved_intent": "os_throws",
       "limitations": [
-        "The catch body is the existing landing-pad control region in the caller activation; it is not a function declared inside CODE."
+        "This case exercises failure delivery: the selected named handler runs in the landing-pad control context and then continues after its whole catch. An explicit ordinary call of that named CODE instead has its own ordinary call/return activation; its actual DATA parent is the same catch. Neither mode creates implicit lexical capture of caller CODE locals."
       ],
       "expected_return": {
         "all": 7

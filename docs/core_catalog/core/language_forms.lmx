@@ -81,7 +81,7 @@ LanguageFormRoles:
         []char: status "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0014:
         []char: forms "`throw`, `catch`"
-        []char: contract "NAME ошибки, payload, DATA параметров, BODY handler и landing-pad."
+        []char: contract "NAME отказа, payload, общий DATA и один или несколько именованных CODE. Доставка выбирает один handler и продолжение после всего catch; каждый CODE допускает обычный вызов с общими аргументами и результатом."
         []char: source "docs/spec/OPERATION_FORMS.md"
         int: sourceLine 178
         []char: status "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"

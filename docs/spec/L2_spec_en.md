@@ -855,7 +855,7 @@ caller: resumption uses the state of the saved activation and the ordinary lifet
 <a id="catch-common-model"></a>
 ### `catch` in the common model
 
-`catch` contains its payload DATA declarations and a named CODE child. The child's actual parent is the catch container. Compilation binds throw payloads to these fields using the common argument mechanism. Handler selection keeps the original failure name and enclosing scope; its body is skipped on normal entry. Continuation, repeat calls, `throws` and cleanup remain unchanged. This structural handler is not a lexical function declaration in CODE. [Norm](LMX_semantics.en.md#catch-common-model).
+`catch` contains shared DATA declarations and one or more named CODE children. Each CODE has that container as its actual parent; inputs and the result description through `return` belong to the shared DATA. A named handler admits an ordinary explicit call, a call through a reference, and `call`, with the common rules for arguments, admission, frames, and results. Compilation uses the common execution mechanism. On `throw` delivery, the name selects one CODE in the original enclosing scope; a straight-line pass skips all bodies, continuation after handling is after the entire `catch`, and control-flow targets retain the delivery contract. An explicit ordinary call has an ordinary activation and returns to its call site. Grouping does not lexically capture outer CODE locals; `throws` and cleanup follow the common rules. [Norm](LMX_semantics.en.md#catch-common-model).
 
 <a id="native-structures"></a>
 <a id="direct-access-cache"></a>

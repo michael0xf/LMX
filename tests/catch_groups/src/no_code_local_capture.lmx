@@ -1,0 +1,12 @@
+# Negative DATA fragment: ordinary handler invocation cannot capture CODE locals.
+# Production parser, admission and runtime: NOT_RUN. No exact diagnostic claimed.
+NoCapture:
+    return: int
+    run:
+        int: secret 7
+        catch:
+            return: int
+            Probe:
+                return: secret
+        ---
+        return: NoCapture\run\catch\Probe()

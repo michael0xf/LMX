@@ -1,0 +1,27 @@
+{
+  "schema": "lmx-catch-groups-source-check-v1",
+  "scope": "Bytes, SHA-256 and literal anchors only; no LMX parser or executor",
+  "status": "PASS",
+  "execution": {
+    "production_parser": "NOT_RUN",
+    "type_effect_admission": "NOT_RUN",
+    "production_build": "NOT_RUN",
+    "production_runtime": "NOT_RUN"
+  },
+  "sources": 2,
+  "groups": 2,
+  "named_handlers": 6,
+  "pending_cases": 9,
+  "errors": [],
+  "fingerprints": {
+    "docs/short/SEMANTICS.md": "0450aa170958639c5faab443fb79d2a964cf473dcbbd13260a3ab4fc10a0e0ad",
+    "docs/spec/LMX_semantics.en.md": "552ec36c7ab194aafa6e384d9eccb60350e766a4ce2408acb37be9a8a8602aa9",
+    "docs/spec/LMX_semantics.ru.md": "7256310b335890ea28f888701be431764b6b80ffc03c415eedd4f95b5bf9685a",
+    "docs/spec/examples/catch_shared_handlers.lmx": "3835629e45ae3ce03dd49c6b11c668add982750f3c6ae61a393baec9730e8a42",
+    "tests/catch_groups/README.md": "12ccf386adc01cfb97cf55c07a4f9f6b91cf825ac4c415b7d1d383ca2cf2dc24",
+    "tests/catch_groups/check_sources.py": "13f81326bd89474ab0cc7344d519e9e88ae689ab58c923aa38de72499ceb25fd",
+    "tests/catch_groups/pending.json": "4635454a6b1746bbfc9db00324fa5cb02224bdfc8cf0dfea37d50bddefb9e1b6",
+    "tests/catch_groups/src/catch_shared_handlers.lmx": "3835629e45ae3ce03dd49c6b11c668add982750f3c6ae61a393baec9730e8a42",
+    "tests/catch_groups/src/no_code_local_capture.lmx": "81e8e9b5c681c29ea6610afb58b0e3f96b62e094dc5b3043af122a3798e459c6"
+  }
+}

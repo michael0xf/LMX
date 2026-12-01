@@ -11,19 +11,19 @@
     },
     {
       "path_relative_to_spec": "L2_spec_en.md",
-      "sha256": "b7f8afd8ac426487febe0cc14df3711ff17486d20fb0afc351b3f4537a2c986e"
+      "sha256": "87b620c95cbb1f1abd16799fc4d3aebe08c1d91cd56809e1f4c0d4efed08b867"
     },
     {
       "path_relative_to_spec": "LMX_grammar.en.md",
-      "sha256": "054075e029bce90483508f0f10c9381b54db101630fa22613a48ed222b1e7b89"
+      "sha256": "ebd902f9811dc069abd81d44baba110013d3dc401dc9593fb119d97d5ec75a98"
     },
     {
       "path_relative_to_spec": "LMX_semantics.en.md",
-      "sha256": "c24e644e64cdd44bcd28d130e1f740e3501d618b0f7fc36bf2bbf74164bc30d5"
+      "sha256": "552ec36c7ab194aafa6e384d9eccb60350e766a4ce2408acb37be9a8a8602aa9"
     },
     {
       "path_relative_to_spec": "LMX_semantics_guide.en.md",
-      "sha256": "54f3175cd4b3773519076320b4b1573b09d4286d61d587131ff4df78bd81076b"
+      "sha256": "2e023d9856d3ec17e98db7249f957626577618e978a5db2b211011244c597b23"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/CORE_STANDARD_LISP.md",
@@ -55,7 +55,7 @@
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx",
-      "sha256": "ca0d46dda968e1a788678fdc1100df2101988ec16f739e75dfcda61ccefea84e"
+      "sha256": "086e7704862a3ba30e260d93686b0b91042ee54104f78fe290f81483a122b4f7"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx",

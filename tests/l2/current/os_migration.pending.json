@@ -327,7 +327,7 @@
       "migration_status": "CURRENT_SOURCE_PENDING",
       "preserved_intent": "os_throws",
       "limitations": [
-        "The catch body is the existing landing-pad control region in the caller activation; it is not a function declared inside CODE."
+        "This case exercises failure delivery: the selected named handler runs in the landing-pad control context and then continues after its whole catch. An explicit ordinary call of that named CODE instead has its own ordinary call/return activation; its actual DATA parent is the same catch. Neither mode creates implicit lexical capture of caller CODE locals."
       ],
       "expected_return": {
         "all": 7

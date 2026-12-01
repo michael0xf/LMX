@@ -41,3 +41,10 @@ check_dedent.py + l2_check.sh against a scratch stage: copy stage-lw13n (or pf03
 - required asks what the comparison with nil asks.
 - composing a computed `nil: T`.
 - Graph side done by sonnet: state\w_nil (language receiver word), lmx_graph_is_nil(g, value), publish_typed takes a nil value as none.
+
+## Progress 2 (post-b3baa1b87)
+- normalize_array_type -> pieces_compose over a class-COMPUTED record (computed counts answer 1: execution composes — item 11); use_type_entry removed.
+- admit_field: leaf arm excludes pointer leaves (pointer_class test); pointer-leaf formal (own_kind 5/6) -> the model query; the graph-kind-4 gate replaced by the own-kind test. data_contract: kind 8 OR pointer-leaf formal -> contract 3 (the receiver contract).
+- formal_model is SONNET's (lmx_graph.lm2 :3674) — her pointer-leaf support; my two call sites gated.
+- REMAINING: 8 block_declaration records; 9 dense literals (cut to Sonnet per opus); 10 admits sites; 11 program-name composition at execution (incl. computed counts + run-time extents); pointer-formal model read depth; nil (after switch).
+- Translation check chain (scratch stage-pf03 + sonnet s5 overlay + my files) running in background; per-module rc lines print on completion.

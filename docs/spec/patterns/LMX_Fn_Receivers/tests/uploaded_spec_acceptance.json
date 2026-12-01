@@ -40,8 +40,8 @@
         },
         {
           "id": "P04",
-          "case": "`[]Struct: [copy(S)]` и `[](Struct): [copy(S)]`",
-          "expected": "Каждый тип построен из своего полного левого требования; одноэлементная группа не снимается и не объявляется равной модели без проверки.",
+          "case": "`[]Struct: [copy(S)]` и `[](1)Struct: [copy(S)]`",
+          "expected": "Обе записи дают один тип: `[](1)Struct` — это `[]Struct`. Группа после `[]` — ранг, описанием основы она не бывает.",
           "modes": {
             "interpreter_interpreter": "NOT_RUN",
             "interpreter_native": "NOT_RUN",
@@ -51,8 +51,8 @@
         },
         {
           "id": "P05",
-          "case": "`@Struct: p` и `@(Struct): p`",
-          "expected": "Оба объявления typed uninit; группированная модель сохраняется, равенство требований не предполагается.",
+          "case": "`@Struct: p` и `@(1)Struct: p`",
+          "expected": "Оба объявления typed uninit одного типа: `@(1)Struct` — это `@Struct`. Группа после `@` — глубина.",
           "modes": {
             "interpreter_interpreter": "NOT_RUN",
             "interpreter_native": "NOT_RUN",
@@ -524,8 +524,8 @@
         },
         {
           "id": "R04",
-          "case": "`@@Struct: p` и `@@(Struct): p`",
-          "expected": "Глубина 2 применена к полному левому требованию каждой формы; группа не снимается. Повторить с n > 3.",
+          "case": "`@@Struct: p` и `@(2)Struct: p`",
+          "expected": "Обе формы дают один тип глубины 2: `@(2)Struct` — это `@@Struct`. Повторить с n > 3.",
           "modes": {
             "interpreter_interpreter": "NOT_RUN",
             "interpreter_native": "NOT_RUN",
@@ -1530,8 +1530,8 @@
         },
         {
           "id": "D12",
-          "case": "`[]: Name`, `[]: [data]`, `[]: Name [data]` и `[]: [Name]`; отдельно bare `[](Name)` / `@(Name)` и группированные типовые операнды `[](Struct)` / `@(Struct)`.",
-          "expected": "Имя, группа и initializer различаются до lookup; содержимое Name не переключает ветвь. Bare compact-формы равны `[]: Name` / `@: Name`, не конструкторам типов. Группы сохраняют обычный смысл: singleton не исчезает и равенство типу негруппированного Struct не предполагается. Глобального whitespace-переключателя нет.",
+          "case": "`[]: Name`, `[]: [data]`, `[]: Name [data]` и `[]: [Name]`; отдельно bare `[](Name)` / `@(Name)`.",
+          "expected": "Имя, группа и initializer различаются до lookup; содержимое Name не переключает ветвь. Bare compact-формы равны `[]: Name` / `@: Name`, не конструкторам типов. Группа после префикса с последующим типом — счётчик: `[](R)Struct`, `@(P)Struct`; описанием основы она не бывает. Глобального whitespace-переключателя нет.",
           "modes": {
             "interpreter_interpreter": "NOT_RUN",
             "interpreter_native": "NOT_RUN",
@@ -1909,8 +1909,8 @@
         },
         {
           "id": "33",
-          "case": "`[]Pattern: [copy(S)]` и именованный `[]Pattern: parts [copy(S)]` получают S из двух готовых шаблонов; отдельно проверить heads `[](Struct): tail` и `@(Struct): ptr` из §3",
-          "expected": "Используются обычные массивы и одна карта каждой явно вызванной copy; ни тела Pattern, ни будущий вход не исполняются при переносе. Компоновка не вводит wrapper, особый layout или новый смысл `::`. В составном head обычная группа `(Struct)` сохраняется; её автоматическое удаление и равенство типу без группы не предполагаются. Общие fixtures и результат нормализации проверяются по [core-приёмке](LMX_Array_Reference_Types_Core.ru.md#acceptance)",
+          "case": "`[]Pattern: [copy(S)]` и именованный `[]Pattern: parts [copy(S)]` получают S из двух готовых шаблонов; отдельно проверить heads `[]Struct: tail` и `@Struct: ptr` из §3",
+          "expected": "Используются обычные массивы и одна карта каждой явно вызванной copy; ни тела Pattern, ни будущий вход не исполняются при переносе. Компоновка не вводит wrapper, особый layout или новый смысл `::`. В head группа после префикса — счётчик, описанием основы она не бывает. Общие fixtures и результат нормализации проверяются по [core-приёмке](LMX_Array_Reference_Types_Core.ru.md#acceptance)",
           "modes": {
             "interpreter_interpreter": "NOT_RUN",
             "interpreter_native": "NOT_RUN",

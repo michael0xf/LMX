@@ -40,6 +40,7 @@
     {"id":"program.root_data", "source":"docs/spec/LMX_semantics.en.md#root-entry", "aliases":["R0 data","корень без data"]},
     {"id":"types.prefix","source": "docs/spec/TYPE_DECLARATION_FORMS.md#prefix-types-declarations-and-square-initializers","aliases": ["prefix-types","префиксные типы","@int:","[]int","@Model: p","[5]type","type[5]","struct\\[5]type","type[5]: args","@type"]},
     {"id":"types.postfix", "source":"docs/spec/TYPE_DECLARATION_FORMS.md#1-eight-author-approved-forms", "aliases":["int@:","int[]","Model@: p","typed reference","типизированная ссылка"], "related":["types.prefix"]},
+    {"id":"types.prefix_counts", "source":"docs/spec/LMX_grammar.en.md#dynamic-type-postfix", "aliases":["[](N)","@(N)","[](N)T","@(N)T","[](sizes)","[]([2 3])","ранг","число осей","глубина указателя","массив размеров осей","счётчик префикса","[](оси)Model","оси числом или массивом","dynamic prefix count"], "related":["types.prefix"]},
     {"id":"syntax.names", "source":"docs/spec/LMX_grammar.en.md#identifiers", "aliases":["backticks","обратные кавычки","`@name`","точные имена","identifier bytes","байты идентификатора"], "related":["syntax.name_keys","plan.names"]},
     {"id":"syntax.name_keys", "source":"docs/spec/LMX_semantics.en.md#field-name-keys", "aliases":["string name keys","строковые ключи имён"], "related":["syntax.names","plan.names"]},
     {"id":"syntax.signature", "source":"docs/spec/LMX_semantics.en.md#fn-signature", "aliases":["::","Name :: DATA","сигнатура"]},

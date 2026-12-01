@@ -52,6 +52,10 @@ neither erase a type nor introduce rank zero. Common P0 retains the N region
 without evaluation; repeated prefixes and the complete left model retain their
 ordinary requirement meaning.
 
+A group after a prefix is always such a count: `@(2)T` is `@@T`, `[](2)T` is `[][]T`,
+and `[]([2 3])Model` is `[2][3]Model`. A group is never a description of the base
+(the author's clarification of 2026-12-01).
+
 This shorthand changes no storage contract: written rank/axis constraints
 belong to the canonical type description, capacity has its independent optional
 entry, and pointers gain no new Lmx fields. Composition order

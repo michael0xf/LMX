@@ -9,6 +9,7 @@ predef: "l2src/l2_frontend_context.h.lm1"
 include: "<stddef.h>" "<stdio.h>" "<stdlib.h>" "<string.h>" "<limits.h>"
 
 fn: lm_compiler_error (const: (char@: path); const: (c.LmP0Node@: source_node); const: (char@: msg)) int
+    c.LmP0Text@: hd3
     int@: alloc_err_cell (cast: (int@) (@ c.l2_alloc_err))
     int@: diag_n_cell (cast: (int@) (@ c.l2_diag_n))
     int@: rw_quiet_cell (cast: (int@) (@ c.l2_rw_quiet))
@@ -49,8 +50,9 @@ fn: lm_compiler_error (const: (char@: path); const: (c.LmP0Node@: source_node); 
     diag_n_cell[0] := diag_n_cell[0] + 1
     if: source_node != 0 && source_node\kind = c.LM_P0_NODE_ATOM && source_node\as != 0 && source_node\as\atom != 0
         c.fprintf(c.l1_stderr(), "l2trans detail: atom=%.*s\n", (cast: (int) source_node\as\atom\length), source_node\as\atom\data)
-    if: source_node != 0 && source_node\kind = c.LM_P0_NODE_FRAME && source_node\as != 0 && source_node\as\frame != 0 && source_node\as\frame\head != 0
-        c.fprintf(c.l1_stderr(), "l2trans detail: frame=%.*s\n", (cast: (int) source_node\as\frame\head\length), source_node\as\frame\head\data)
+    if: source_node != 0 && source_node\kind = c.LM_P0_NODE_FRAME && source_node\as != 0 && source_node\as\frame != 0 && c.lm_compiler_decl_head_name(source_node) != 0
+        hd3 := (cast: (c.LmP0Text@) (c.lm_compiler_decl_head_name(source_node)))
+        c.fprintf(c.l1_stderr(), "l2trans detail: frame=%.*s\n", (cast: (int) hd3\length), hd3\data)
     return: (cast: (int) (1))
 end: lm_compiler_error
 
@@ -86,14 +88,16 @@ fn: lm_compiler_colon_write (const: (c.LmP0Node@: stmt); int: mi; int: kind; int
     int@@: own_mi_cell (cast: (int@@) (@ c.l2_own_mi))
     const: (char@: out c.getenv("L2_COLON_WRITES"))
     const: (c.LmP0Text@: h)
+    const: (c.LmP0Text@: tw)
     c.FILE@: f
     int: i 0
-    if: stmt = 0 || stmt\kind != c.LM_P0_NODE_FRAME || stmt\as = 0 || stmt\as\frame = 0 || stmt\as\frame\head = 0 || stmt\span = 0
+    if: stmt = 0 || stmt\kind != c.LM_P0_NODE_FRAME || stmt\as = 0 || stmt\as\frame = 0 || c.lm_compiler_decl_head_name(stmt) = 0 || stmt\span = 0
         return: (cast: (int) (0))
     if: (stmt\as\frame\flags & c.LM_P0_FRAME_ASSIGN) != 0U || lm_compiler_receiver_form_node(stmt) != 0
         return: (cast: (int) (0))
-    h := stmt\as\frame\head
-    if: h\data = 0 || h\length = 0U || h\data[0] = 64 || lm_compiler_head_word(h) != 0
+    h := (cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(stmt)))
+    tw := (cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(stmt)))
+    if: h\data = 0 || h\length = 0U || tw\data[0] = 64 || lm_compiler_head_word(h) != 0
         return: (cast: (int) (0))
     if: lm_compiler_written_definition_node(stmt) != 0 || lm_compiler_written_put_node(stmt) != 0
         kind := 10
@@ -732,7 +736,7 @@ end: lm_compiler_receiver_form_node
 # The text a node's Structure bears: the head the program wrote, which the split keeps beside the name its definition goes by, or the node's own.
 fn: lm_compiler_source_text_of (const: (c.LmP0Node@: at); const: (c.LmP0Text@: text)) c.LmP0Text@
     if: lm_compiler_written_definition_node(at) != 0
-        return: (cast: (c.LmP0Text@) (at\as\frame\head + 1))
+        return: (cast: (c.LmP0Text@) (c.lm_compiler_decl_head_name(at) + 1))
     return: (cast: (c.LmP0Text@) text)
 end: lm_compiler_source_text_of
 
@@ -836,7 +840,7 @@ fn: lm_compiler_fnptr_local (const: (c.LmP0Node@: stmt); c.LmP0Text@@: out_name)
     if: out_name = 0
         return: (cast: (int) (1))
     \out_name := 0
-    if: stmt = 0 || stmt\kind != c.LM_P0_NODE_FRAME || stmt\as = 0 || stmt\as\frame = 0 || stmt\as\frame\head = 0 || stmt\as\frame\body = 0
+    if: stmt = 0 || stmt\kind != c.LM_P0_NODE_FRAME || stmt\as = 0 || stmt\as\frame = 0 || c.lm_compiler_decl_head_name(stmt) = 0 || stmt\as\frame\body = 0
         return: (cast: (int) (1))
     # A bare declaration, or a declaration with an initialiser. The
     # initialiser form is the only one this language can express, because a
@@ -846,7 +850,7 @@ fn: lm_compiler_fnptr_local (const: (c.LmP0Node@: stmt); c.LmP0Text@@: out_name)
     f := c.lm_compiler_next_active(stmt\as\frame\body\first_field)
     if: f = 0 || f\value = 0 || f\value\kind != c.LM_P0_NODE_ATOM || c.lm_compiler_bind_spelling(f\value\as\atom) = 0
         return: (cast: (int) (1))
-    if: lm_compiler_predef_has_fnptr((cast: (const: c.LmP0Text@) (stmt\as\frame\head))) = 0
+    if: lm_compiler_predef_has_fnptr((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(stmt)))) = 0
         return: (cast: (int) (1))
     \out_name := f\value\as\atom
     return: (cast: (int) (0))
@@ -859,10 +863,10 @@ fn: lm_compiler_struct_local (const: (c.LmP0Node@: stmt); c.LmP0Text@@: out_name
     if: out_name = 0
         return: (cast: (int) (1))
     \out_name := 0
-    if: stmt = 0 || stmt\kind != c.LM_P0_NODE_FRAME || stmt\as = 0 || stmt\as\frame = 0 || stmt\as\frame\head = 0 || stmt\as\frame\body = 0
+    if: stmt = 0 || stmt\kind != c.LM_P0_NODE_FRAME || stmt\as = 0 || stmt\as\frame = 0 || c.lm_compiler_decl_head_name(stmt) = 0 || stmt\as\frame\body = 0
         return: (cast: (int) (1))
-    if: here[0] >= 0 && c.lm_compiler_m_machine(here[0]) != 0 && c.lm_compiler_primitive_scalar_row((cast: (const: c.LmP0Text@) stmt\as\frame\head)) >= 0
-        if: lm_compiler_ret_type_word((cast: (const: c.LmP0Text@) stmt\as\frame\head), 0, 0, @ scalar) != 0
+    if: here[0] >= 0 && c.lm_compiler_m_machine(here[0]) != 0 && c.lm_compiler_primitive_scalar_row((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(stmt)))) >= 0
+        if: lm_compiler_ret_type_word((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(stmt))), 0, 0, @ scalar) != 0
             scalar := -1
         ---
     if: (scalar < 100 && c.lm_compiler_count_active(stmt\as\frame\body) != 1) || c.lm_compiler_count_active(stmt\as\frame\body) < 1
@@ -870,7 +874,7 @@ fn: lm_compiler_struct_local (const: (c.LmP0Node@: stmt); c.LmP0Text@@: out_name
     f := c.lm_compiler_next_active(stmt\as\frame\body\first_field)
     if: f = 0 || f\value = 0 || f\value\kind != c.LM_P0_NODE_ATOM || c.lm_compiler_bind_spelling(f\value\as\atom) = 0
         return: (cast: (int) (1))
-    if: (scalar < 100 && lm_compiler_predef_has_type((cast: (const: c.LmP0Text@) (stmt\as\frame\head))) = 0) || lm_compiler_predef_has_fnptr((cast: (const: c.LmP0Text@) (stmt\as\frame\head))) != 0
+    if: (scalar < 100 && lm_compiler_predef_has_type((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(stmt)))) = 0) || lm_compiler_predef_has_fnptr((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(stmt)))) != 0
         return: (cast: (int) (1))
     \out_name := f\value\as\atom
     return: (cast: (int) (0))
@@ -1167,7 +1171,7 @@ fn: lm_compiler_node_of_text (const: (c.LmP0Structure@: s); const: (c.LmP0Text@:
         if: n != 0 && n\as != 0 && n\kind = c.LM_P0_NODE_ATOM && c.lm_compiler_source_text(n\as\atom, t) != 0
             r := n
         if: r = 0 && n != 0 && n\as != 0 && n\kind = c.LM_P0_NODE_FRAME && n\as\frame != 0
-            if: c.lm_compiler_source_text(n\as\frame\head, t) != 0
+            if: c.lm_compiler_source_text(c.lm_compiler_decl_head_name(n), t) != 0
                 r := n
             if: r = 0
                 r := lm_compiler_node_of_text((cast: (const: c.LmP0Structure@) (n\as\frame\body)), t)

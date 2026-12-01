@@ -1655,8 +1655,8 @@ fn: lm_graph_context_value (c.LmxGraph@: g; c.Lmx@: code; @: expression; @: at) 
 end: lm_graph_context_value
 
 # The receiving context of the named path write statement `B\step := value` in native L2, prepared at translation:
-# - 1 for an int field, 5 or 6 for a reference field of that kind;
-# - 0 for a field whose declared contract has no native L2 lowering yet (a double, a nested Structure: step 21.25);
+# - 1 for an int field, 5 or 6 for a reference field of that kind, 10 for a leaf field of another row;
+# - 0 for a field whose declared contract has no native L2 lowering yet (an Array, a nested Structure: step 21.25);
 # - -1 when the root or a step is not known at translation.
 fn: lm_graph_path_context (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
@@ -1676,9 +1676,11 @@ fn: lm_graph_path_context (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement) int
     kind := c.lmx_graph_own_kind(g, field)
     if: kind = 1 || kind = 5 || kind = 6
         return: kind
-    # An int field is a leaf of the int row: the int route.
-    if: kind = 10 && c.lmx_graph_target_kind(g, c.lmx_graph_binding_leaf(g, field)) = 1
-        return: 1
+    # A leaf field: an int leaf takes the int route, a leaf of another row the value path into the leaf.
+    if: kind = 10 && c.lmx_graph_kind(g, c.lmx_graph_binding_leaf(g, field)) = 10
+        if: c.lmx_graph_target_kind(g, c.lmx_graph_binding_leaf(g, field)) = 1
+            return: 1
+        return: 10
     return: 0
 end: lm_graph_path_context
 
@@ -1718,7 +1720,7 @@ fn: lm_graph_context_walk (c.LmxGraph@: g; c.Lmx@: code; @: context_part) int
         left := c.lmx_graph_get_in(g, lmx, 1U)
         if: c.lmx_graph_kind(g, left) = 4 && c.lmx_graph_name_of(g, left) = 0 && c.lmx_graph_count((cast: (c.Lmx@) left)) = 3U && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) left), 1U)) = state\w_deref && lm_graph_level2(g, context_part) != 0
             answer := lm_graph_path_context(g, code, lmx)
-            if: answer = 5 || answer = 6
+            if: answer = 5 || answer = 6 || answer = 10
                 answer := 1
             ---
         ---
@@ -1755,9 +1757,30 @@ fn: lm_graph_native_methods (c.LmxGraph@: g; c.Lmx@@: methods; size_t@: count) i
     return: 0
 end: lm_graph_native_methods
 
+# The right side of the assignment statement with the builder's nameless group of one element taken off (SPEC-L1-2 part
+# 3: the builder keeps a typed literal right side so).
+fn: lm_graph_assigned_right (c.LmxGraph@: g; c.Lmx@: statement) @
+    @: right void c.lmx_graph_get_in(g, statement, 2U)
+    if: c.lmx_graph_kind(g, right) = 4 && c.lmx_graph_name_of(g, right) = 0 && c.lmx_graph_count((cast: (c.Lmx@) right)) = 1U
+        right := c.lmx_graph_get_in(g, (cast: (c.Lmx@) right), 0U)
+    return: right
+
+# 1 when the right side of the assignment statement is a number atom -- an int cell or the cell of a typed number --,
+# which the executor of the assignment receives by the atom entry (Fable 19.1); else 0.
+fn: lm_graph_atom_right (c.LmxGraph@: g; c.Lmx@: statement) int
+    @: right void lm_graph_assigned_right(g, statement)
+    int: kind c.lmx_graph_kind(g, right)
+    c.LmxGraphEmitScratch: number_storage
+    if: kind = 1
+        return: 1
+    if: kind = 0 && c.lmx_graph_scalar_text(g, right, (cast: (char@) number_storage\returned), 64U) = 0
+        return: 1
+    return: 0
+
 # Native L2 (raw 1) stores a named path write by the unchecked entry of the receiving context prepared at translation
-# (kind 1, 5 or 6: lm_graph_path_context); every other code by the checked one. Both report only what the store itself
-# cannot do (no leaf, no memory).
+# (lm_graph_path_context); every other code by the checked one. Both report only what the store itself cannot do (no
+# leaf, no memory). kind is the route: 1 an int computed here, 10 the value of the right side received by a leaf, else a
+# reference.
 fn: lm_graph_emit_assignment_value (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: code; c.Lmx@: statement; int: mode; int@: temps; char@@: decl_names; size_t@: decl_slots; size_t: decl_n; int: kind; int: receiving_kind; int: owner; int: raw) int
     c.LmxGraphEmitScratch: leave_storage
     char@: leave_failure (cast: (char@) leave_storage\failure)
@@ -1766,6 +1789,22 @@ fn: lm_graph_emit_assignment_value (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: code; c.
     int: contract 0
     int: status 0
     lm_graph_emit_leave_text(leave_failure, temps[1], 1)
+    if: kind = 10
+        # The value path of the interpreter into a leaf (Fable 19.1): the right side read as a value, then the leaf
+        # writer, which copies a value of the leaf's field set and converts no other.
+        status := lm_graph_emit_received_operand(g, f, code, statement, 2U, 0, -1, temps, decl_names, decl_slots, decl_n, @ value)
+        if: status != 0
+            return: status
+        if: name = 0
+            c.fprintf(f, "        if: lmx_graph_store_path_scalar(l2_g, (cast: (@: Lmx) l2_v%d), l2_s%d, l2_v%d) != 0\n            %s\n", owner, owner, value, leave_failure)
+            return: 0
+        if: mode = 0
+            c.fprintf(f, "        if: lmx_graph_place_store_scalar(l2_g, lmx_call_code, l2_s%d, l2_v%d) != 0\n            %s\n", owner, value, leave_failure)
+            return: 0
+        c.fputs("        if: lmx_graph_scalar_store_cell(l2_g, lmx_graph_get_in(l2_g, lmx_call_code, lmx_graph_visible_slot(l2_g, lmx_call_code, ", f)
+        status := lm_graph_emit_word(g, f, code, statement, 1U)
+        c.fprintf(f, ")), l2_v%d) != 0\n            %s\n", value, leave_failure)
+        return: status
     if: kind != 1
         # The right side of `:=` in the CODE role is an Expression, read by its content (#assign-known; the second
         # physical-write design, 2.3).
@@ -1819,8 +1858,10 @@ fn: lm_graph_emit_assignment (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: code; c.Lmx@: 
     int: status 0
     int: place_kind 0
     int: reference_label 0
+    int: leaf_label 0
     int: end_label 0
     int: fixed_kind 0
+    int: computed 0
     int: raw lm_graph_level2(g, (cast: (@) statement))
     if: state = 0 || c.lmx_graph_count(statement) != 3U
         return: 2
@@ -1850,6 +1891,13 @@ fn: lm_graph_emit_assignment (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: code; c.Lmx@: 
             return: 0
         c.fprintf(f, "        if: lmx_graph_index_write_parts(l2_g, l2_v%d, l2_index_mag%d, l2_index_neg%d, l2_v%d) != 0\n            %s\n", owner, value, value, source, leave_failure)
         return: 0
+    # A number atom on the right side (Fable 19.1): the emitted code takes the interpreter's one assignment, which
+    # selects the place and writes a leaf by lmx_graph_leaf_store_atom -- a frame variable included.
+    if: lm_graph_atom_right(g, statement) != 0
+        c.fputs("        if: lmx_graph_eval_assignment(l2_g, lmx_call_code, ", f)
+        status := lm_graph_emit_address(g, f, code, statement)
+        c.fprintf(f, ", %d) != 0\n            %s\n", mode, leave_failure)
+        return: status
     place_kind := temps[0]
     temps[0] := temps[0] + 1
     if: name != 0
@@ -1868,7 +1916,7 @@ fn: lm_graph_emit_assignment (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: code; c.Lmx@: 
         # emit answers 2, and nothing is written at run time (Codex -42).
         if: raw != 0
             fixed_kind := lm_graph_path_context(g, code, statement)
-            if: fixed_kind != 1 && fixed_kind != 5 && fixed_kind != 6
+            if: fixed_kind != 1 && fixed_kind != 5 && fixed_kind != 6 && fixed_kind != 10
                 return: 2
             status := lm_graph_emit_field_place(g, f, code, left, temps, decl_names, decl_slots, decl_n, @ owner)
             if: status != 0
@@ -1878,28 +1926,50 @@ fn: lm_graph_emit_assignment (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: code; c.Lmx@: 
         status := lm_graph_emit_field_place(g, f, code, left, temps, decl_names, decl_slots, decl_n, @ owner)
         # The checked code reads the declared kind of the field at run time and refuses a field of another kind.
         c.fprintf(f, "        l2_k%d: lmx_graph_own_kind(l2_g, lmx_graph_get_in(l2_g, (cast: (@: Lmx) l2_v%d), l2_s%d))\n", place_kind, owner, owner)
-        c.fprintf(f, "        if: l2_k%d = 10 && lmx_graph_target_kind(l2_g, lmx_graph_binding_leaf(l2_g, lmx_graph_get_in(l2_g, (cast: (@: Lmx) l2_v%d), l2_s%d))) = 1\n            l2_k%d: 1\n", place_kind, owner, owner, place_kind)
-        c.fprintf(f, "        if: l2_k%d != 1 && l2_k%d != 5 && l2_k%d != 6\n            %s\n", place_kind, place_kind, place_kind, leave_failure)
+        c.fprintf(f, "        if: l2_k%d != 1 && l2_k%d != 5 && l2_k%d != 6 && l2_k%d != 10\n            %s\n", place_kind, place_kind, place_kind, place_kind, leave_failure)
     ---
     if: status != 0
         return: status
     fixed_kind := lm_graph_emit_model_kind(g, code, name, mode)
-    if: fixed_kind != 0
-        if: fixed_kind = 1
-            c.fprintf(f, "        if: l2_k%d != 1 && l2_k%d != 10\n            %s\n", place_kind, place_kind, leave_failure)
-        else:
-            c.fprintf(f, "        if: l2_k%d != %d\n            %s\n", place_kind, fixed_kind, leave_failure)
-        ---
+    if: fixed_kind != 0 && fixed_kind != 1
+        c.fprintf(f, "        if: l2_k%d != %d\n            %s\n", place_kind, fixed_kind, leave_failure)
         return: lm_graph_emit_assignment_value(g, f, code, statement, mode, temps, decl_names, decl_slots, decl_n, fixed_kind, -1, owner, raw)
-    reference_label := temps[0]
-    end_label := reference_label + 1
-    temps[0] := temps[0] + 2
-    c.fprintf(f, "        if: l2_k%d != 1 && l2_k%d != 10\n            goto: l2_label%d\n", place_kind, place_kind, reference_label)
+    if: fixed_kind = 1
+        c.fprintf(f, "        if: l2_k%d != 1 && l2_k%d != 10\n            %s\n", place_kind, place_kind, leave_failure)
+    ---
+    # A computed number into a named place goes by the int route, a leaf included; any other right side into a leaf,
+    # and every right side of a path write into a leaf field, goes by the interpreter's value path.
+    if: name != 0
+        computed := c.lmx_expr_is_chain(g, lm_graph_assigned_right(g, statement))
+    leaf_label := temps[0]
+    reference_label := leaf_label + 1
+    end_label := leaf_label + 2
+    temps[0] := temps[0] + 3
+    if: computed = 0
+        c.fprintf(f, "        if: l2_k%d = 10\n            goto: l2_label%d\n", place_kind, leaf_label)
+        if: fixed_kind = 0
+            c.fprintf(f, "        if: l2_k%d != 1\n            goto: l2_label%d\n", place_kind, reference_label)
+        ---
+    else:
+        if: fixed_kind = 0
+            c.fprintf(f, "        if: l2_k%d != 1 && l2_k%d != 10\n            goto: l2_label%d\n", place_kind, place_kind, reference_label)
+        ---
+    ---
     status := lm_graph_emit_assignment_value(g, f, code, statement, mode, temps, decl_names, decl_slots, decl_n, 1, -1, owner, raw)
     if: status != 0
         return: status
-    c.fprintf(f, "        goto: l2_label%d\n        l2_label%d:\n", end_label, reference_label)
-    status := lm_graph_emit_assignment_value(g, f, code, statement, mode, temps, decl_names, decl_slots, decl_n, 0, place_kind, owner, raw)
+    c.fprintf(f, "        goto: l2_label%d\n", end_label)
+    if: computed = 0
+        c.fprintf(f, "        l2_label%d:\n", leaf_label)
+        status := lm_graph_emit_assignment_value(g, f, code, statement, mode, temps, decl_names, decl_slots, decl_n, 10, -1, owner, raw)
+        if: status != 0
+            return: status
+        c.fprintf(f, "        goto: l2_label%d\n", end_label)
+    ---
+    if: fixed_kind = 0
+        c.fprintf(f, "        l2_label%d:\n", reference_label)
+        status := lm_graph_emit_assignment_value(g, f, code, statement, mode, temps, decl_names, decl_slots, decl_n, 0, place_kind, owner, raw)
+    ---
     c.fprintf(f, "        l2_label%d:\n", end_label)
     return: status
 end: lm_graph_emit_assignment

@@ -2374,7 +2374,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     char@@: checks_names c.calloc(6U, sizeof(char@))
     char@@: language_names c.calloc(3U, sizeof(char@))
     char@@: graph_names c.calloc(128U, sizeof(char@))
-    char@@: graph_run_names c.calloc(99U, sizeof(char@))
+    char@@: graph_run_names c.calloc(102U, sizeof(char@))
     char@: src txt_path(stage, "src")
     if: list_names = 0 || range_names = 0 || pool_names = 0 || block_names = 0 || arena_names = 0 || src = 0
         return: 1
@@ -2631,6 +2631,9 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     graph_run_names[96] := "lmx_graph_reach_array_place"
     graph_run_names[97] := "lmx_graph_array_literal"
     graph_run_names[98] := "lmx_graph_block_declaration"
+    graph_run_names[99] := "lmx_graph_eval_assignment"
+    graph_run_names[100] := "lmx_graph_place_store_scalar"
+    graph_run_names[101] := "lmx_graph_scalar_store_cell"
     clock_names[0] := "lmx_clock_now"
     clock_names[1] := "lmx_clock_ticks"
     clock_names[2] := "lmx_clock_since"
@@ -3497,7 +3500,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 128, 1) != 0
         return: 1
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 99, 1) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 102, 1) != 0
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_ids", ids_names, 6, 0) != 0
         return: 1

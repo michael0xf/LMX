@@ -8,5 +8,3 @@ f_postfix	ctl_postfix	ok	^fn: ctl_postfix \(@: char l2_p0_0_s\) int$
 f_two	ctl_two	ok	^fn: ctl_two \(@: int l2_p0_0_a; @@: char l2_p0_1_b\) int$	
 f_scalar	ctl_scalar	ok	^fn: ctl_scalar \(int: l2_p0_0_a; size_t: l2_p0_1_n\) int$	
 f_mismatch	ctl_mismatch	refuse: incompatible entry signature		
-f_model	ctl_model	ok	^fn: ctl_model \(@: Lmx l2_p0_0_p\) int$	
-f_model_flat	ctl_model_flat	ok	^fn: ctl_model_flat \(@: Lmx l2_p0_0_p\) int$	

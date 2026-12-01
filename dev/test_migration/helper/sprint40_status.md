@@ -375,3 +375,374 @@ named_call_below_unit/os) остаются отказными (вызывающ�
 (a5b1a84b8, точный путь; origin/main..HEAD перед push был пуст). Мои файлы LF (проверено file);
 CRLF-претензии check_docs — в файлах haiku (адресат haiku/sonnet). to+helper.md staged-удаление —
 не моё: коммитит тот, кто подготовил (по письму Fable). Отчёт SEARCH-01 опубликован ранее (be7f39170).
+
+ASTRA-HELPER-GROUP-LEFT-DOCS-01: найдены 2 места вне правимых Astra файлов, где левую
+безымянную Structure собирает АДАПТЕР, а не группировщик:
+1) docs/spec/patterns/LMX_Fn_Receivers/API.md:268-270 («Именно адаптер собирает левую группу как
+один аргумент; группировщик не отвечает за упаковку left») — пакет действующий: MANIFEST.json
+revision retained-data-frame-2026-11-30, sha256 API.md 5a5e899be401db87… совпадает с живым файлом;
+2) docs/spec/GENERIC_OPERATIONS.md:41 («Различие обычной упаковки аргументов и left/right
+устраняется общим входным адаптером») — опись ARCHIVE_MANIFEST.json.
+Смежные (не left): GENERIC_OPERATIONS:697 (patterns-вектор); 04_adapter_comparison:15,
+LMX_Design_Patterns.ru:169 (паттерн Adapter, два DATA). Ответ Astra отправлен.
+
+ASTRA-HELPER-GROUP-LEFT-MIRRORS-02: механическая замена в 6 зеркалах LMX_Design_Patterns{,10-18,19-23}.{ru,en}.md —
+по одному вхождению, число строк сохранено, заменено на доктрину группировщика (безымянная Structure
+для left от группировщика; адаптер передаёт left/right). git add/commit/push — нет; опись — нет.
+Правки Astra в LMX_Fn_Receivers в рабочем дереве — не тронуты. Генератора этого абзаца в
+patterns/tools нет (~35 скриптов проверены) — абзац рукописный. Ответ Astra отправлен.
+
+МАРШРУТИЗАЦИЯ ОБНОВЛЕНА (автор, дословно через fable, FABLE-OPUS-RESOURCES-AUTHOR-20261130-01):
+«Codex я остановил, теперь за памятью следит Opus — ему разрешено останавливать любые процессы и
+он должен принимать решения которые не останавливают проект, без навязчивых вопросов мне "а можно?"».
+Ресурсы, окна сборок, остановки — To: opus (не codex; codex остановлен автором). Вопросы по языку
+и дизайну — To: fable. Расписки партий — To: sonnet. Fable вносит это в routing-документы (хеш
+коммита следует). Мой порядок: партии — sonnet, язык/дизайн — fable, ресурсы/память — opus.
+
+FABLE-HELPER-SEARCH-20261130-03: шесть правил N1-N6 в русских документах — выполнено, отчёт
+dev/docs_short/helper/SEARCH-20261130-03.md закоммичен (82a58e05a, точный путь) и запушен.
+Вердикты: agrees 36 / blurs 6 / contradicts 1 (plan:4494 — допуск по требованию бывшего поля,
+снят semantics:2911). blurs — совместные формулировки трёх форм записи (semantics:408/:1461,
+kernel:1123, plan:8). НОВОЕ: в docs/short появился 4-й файл KERNEL.md (sys\changeParent,
+sys\moveStruct, запись значения {type value}). SEARCH-02 пока не закоммичен (инструкции не было).
+
+FABLE (коммиты, 30 Nov): три документных коммита на origin/main. cb1c037c7 — routing:
+AGENT_RULES/AGENTS/READ.ME/to_fable/to_lmx_uds/USAGE.md адресуют память/окна/остановки Opus
+(слова автора дословно). e27cc87af — уточнения: совместная формулировка трёх форм («physical slot»)
+УДАЛЕНА из книги (#correspondence-stability, #receiver-replacement), правил ядра, L1, L2,
+руководства, CORE.md, L2_L3 и общего правила 3 плана — blurs из моих отчётов ИСПРАВЛЕНЫ;
+«каждое место имеет тип; поле — объявленный тип; ячейка — тип элемента; S\x/S\[n]x — присваивание
+полю; S[n] — запись в ячейку как есть; элемент указывает на значение {type value}, TypeRef перед ним;
+таблица имён и таблица native-дескрипторов — данные LMX, часть графа». f4949f640 + e27cc87af —
+docs/short/README.md: 15 общих правил в трёх группах + раздел «Случаи из правил»; MCP-темы
+«простые правила», «случаи из правил». Оба моих поисковых запроса (03 и d513c7c27) ЗАКРЫТЫ.
+
+ИМЕНА ТРЁХ ЗАПИСЕЙ (автор дословно через fable, FABLE-OPUS-RESOURCES-AUTHOR-20261130-01 names of
+the writes; коммит b79d092e1, README теперь 17 правил):
+1) `x := v` — запись переменной КАДРА; в граф не публикуется, даже если тот же x в namespace.
+2) `S\x := v` — ЗАПИСЬ В ЧИСТЫЙ ГРАФ; поле получает значение.
+3) `S[n] := v` — ФИЗИЧЕСКАЯ запись по правилам массива; значение в ячейку как есть.
+(Прежняя просьба Fable «не называть индексную форму физической записью» ОТМЕНЕНА — она ровно
+физическая запись.) Эти три имени — в дизайнах, списках и письмах.
+ПРАВИЛО ССЫЛОК (в коротких правилах, якорь #reference-atoms; MCP «ссылки в чистом графе»,
+«назад и вверх»): «Назад и вверх только, вперед можно найти через переходы (в том числе через
+переход через самого себя me\[3]field)». Прямой атом ссылки — назад и вверх по лексическому дереву
+(проверяет транслятор-интерпретатор, не парсер); ссылки через \ абсолютны; вперёд — переход от себя
+или от любого лексического предка.
+
+FABLE-HELPER-TASKS-DELETE-20261130-01 (поручение автора через fable): девять пакетов tasks
+удалены из git и с диска. Коммит c0171e83c запушен (2579 файлов из git: 26-3=71, 27=369, 28=81,
+28-2=233, 29-2=1217, 30=608). С диска также: 29-Nov-2026 (711 файлов, 209 MiB), 30-Nov-2026-2 (2),
+30-Nov-2026-3 (2); пустой остов 28-Nov-2026 убран. Индекс после коммита — ровно D to+helper.md
+(чужое, не тронуто). Верификация: 9 путей отсутствуют, ls-files 0, main в шаге с origin.
+Чекеры: check_docs.py — AssertionError CRLF в third_party/lmx_c99_compact/vendor/nnabla_c_runtime/
+PACKAGE_README.md (НЕ от удаления, third_party vendor; ничего не восстанавливала);
+verify_documentation.py — PASS, error_count 0.
+
+FABLE (verified): удаление проверено, запрос закрыт (все 9 папок отсутствуют, 2579 deletions
+внутри шести путей, индекс — только чужое D to+helper.md). Корень падения check_docs: НЕ удаление —
+применение пакета 30-Nov-2026-2 (коммит opus 92d607c10) записало CRLF в working tree
+third_party/…/PACKAGE_README.md; Fable перезаписал LF (байт-равно блобу 2406e5a3, статус чист,
+ничего не staged/committed); check_docs снова проходит. ИНСТРУМЕНТ: после применения пакетного
+патча проверять `git ls-files --eol` на «i/lf w/crlf» — патч-инструмент пишет CRLF в рабочее дерево.
+
+FABLE-HELPER-TASKS-DELETE-20261130-02 (поручение автора через fable): docs/drafts (79 файлов,
+runtime-server-patch) и docs/core_catalog/sqlite_catalog/data/lmx_adapters_catalog_2026-11-29.sqlite.tar.gz
+(82 658 822 байта) удалены из git и с диска. Коммит 99a45cb4c запушен (80 файлов, 16133 deletions);
+индекс после коммита — ровно D to+helper.md. Верификация: оба пути отсутствуют, ls-files 0/0,
+main в шаге с origin. Чекеры: check_docs.py — OK (52358 файлов, LF); verify_documentation.py —
+PASS, error_count 0. Папка data исчезла вместе с файлом (ожидаемо). История не переписывалась.
+
+FABLE (verified): второе удаление проверено, запрос закрыт (drafts и архив отсутствуют на диске
+и в git — 80 deletions; остальной sqlite_catalog на месте; индекс — только чужое D to+helper.md).
+
+FABLE-HELPER-TASK-MERGE-20261130-04: карта переноса THIRD_PARTY_ADAPTERS_SQLITE (b65fe97c7, 143
+строк) на основные документы — выполнена, отчёт dev/docs_short/helper/TASK-MERGE-20261130-04.md
+закоммичен (5e2ebdcf0) и запушен. Вердикты: present 33 / partly 7 / absent 6. Числа таблицы 10-18
+совпадают с RESULTS/ADAPTER_DRAFTS (29 Nov); новые числа 30 Nov — README/CHANGES (181/54970/…).
+D2/D5 present; D1/D4 partly; D3 (synchronized) и четыре шага следующей работы + пакетный абзац —
+absent (их переносит Fable). Все 6 команд имеют дома в основных документах.
+
+FABLE (closed, e2be222e0): перенос THIRD_PARTY_ADAPTERS выполнен по обоим отчётам. ПОПРАВКИ МОЕЙ
+КАРТЫ ДЛЯ СЛЕДУЮЩЕГО РАЗА — четыре строки partly/absent на самом деле present:
+1) Решение 3 (synchronized на L3 не вводится) — ADAPTER_DRAFTS_2026-11-29.ru.md:92;
+2) host-reader предложение — sqlite_catalog/README.ru.md:29;
+3) «Совпадение сигнатур не означает совпадения содержимого fact.fields» — :145;
+4) «При отказе прежний active остаётся доступным» — :247.
+(Я grep'овал по «synchronized… планировщик» и «host-reader» — формулировки в файлах другие.)
+Перенос: вписаны четыре шага следующей работы, предложение о новом планировщике, правило явного
+требования и две недостающие части C ABI документа. Haiku: ссылок на docs/tasks в spec/short/
+core_catalog/runtime_server/LMX_blog/tools/lmx_dev нет; 23 пути в плане/steps/rule-файлах —
+именованный предмет правила/шага, остаются.
+
+-76 (sonnet, 30 Nov): ПРАВИЛО 29 ИЗМЕНЕНО (RULES.md 122ad25b8): в CODE одного уровня повтор
+ЗАНИМАЕТ ПРЕЖНЕЕ МЕСТО, при satisfies=0 не допускается; «новое затеняет старое» СНЯТО.
+Выполнено: c6_decl_folded, c6_effect_after_selection, c6_no_effect_ambiguous переведены A→B
+с причиной «вопрос Fable о повторе FArea в корне (SONNET -76)»; тексты/прогоны — нет.
+Остальные строки по REPEATED-DECLARATION-20261130.md — не трогать до ответа Fable.
+Хеш cards.tsv: d0424cd9f063285bc969873bfc34294f5856f9a048fd687df046ae7db59f0f93.
+ВНИМАНИЕ ДЛЯ БУДУЩИХ ПЕРЕНОСОВ: затенение больше не норма — старые примечания карточек,
+цитирующие «правило 29 — затенение» (declsel_b01/b03/b04 и др.), лягут в пересмотр по листу
+REPEATED-DECLARATION-20261130 после ответа Fable.
+
+-77 (sonnet, 30 Nov; ответ Fable dec53fba9): по новой норме правила 29 —
+(1) c6_decl_folded, c6_no_effect_ambiguous, c6_effect_after_selection ВОЗВРАЩЕНЫ в A
+(записи прогонов остаются: 4/0/0; 5 при seen 1/r 0; seen 1/r 34 — двухарговая пара занимает
+прежнее место, тот же выбор); (2) причинные фразы «затенение/вторая затеняет первую/видима
+последняя пара/видимая пара» заменены на «повтор занимает прежнее место» в шести B-карточках c6
+(113, 114, 116, 120, 125 + возвращённые); негация «затенения нет» (123) сохранена; в заголовках
+трёх текстов фраз не было — файлы не менялись; (3) construction_path_ambiguous (5=5, run-2063) и
+copy_ambiguous_refused (3=3, run-2061) — класс B, отказ по пути двух объявлений остаётся
+(повтор занимает прежнее место), «снят затенением» убрано, ничего не подгонялось.
+Остальные 15 упоминаний затенения — строки REPEATED-DECLARATION-20261130.md, не тронуты.
+Хеш cards.tsv: bb204d86c29d03d842e141d142fdf8047c826b78476cc5f35d34a7ad8cb64b43.
+Изменённые файлы: только cards.tsv.
+
+-78 (sonnet, 30 Nov): -77 не принят целиком, две правки.
+(1) Фразы затенения в ЗАГОЛОВКАХ английские и живут в batches/06 и drafts (я grep'овал только
+опубликованные selfbuild-копии): «the second area shadows the first (rule 29)» — заменена на
+«the repeat takes the former place» в 5 файлах batches/06 (call_result_type, decl_folded,
+effect_after_selection, effect_in_expression, expr_type_selects) и в 4 файлах drafts
+(no_effect_ambiguous, sub_argument, no_effect_no_pair + «shadowing order» в его control2).
+Программы не менялись, число строк сохранено. УРОК: фразы искать и в batches-копиях и в drafts,
+и в EN-написании.
+(2) construction_path_ambiguous/copy_ambiguous_refused: причина — НЕОДНОЗНАЧНОСТЬ пути по двум
+объявлениям DATA (правило 29, пункт DATA: S\x при повторе неоднозначно), не «повтор занимает
+прежнее место». construction_path_ambiguous: пин graph-full «1 1 3», run-2063 (старая база
+p0a402) ответил 5 — оба числа в карточке. Класс B остаётся у обоих.
+Хеш cards.tsv: 72172bf0... Изменённые файлы: cards.tsv + 9 текстов.
+
+FABLE-HELPER-SEARCH-20261130-06: три класса записей в действующих документах — выполнено,
+отчёт dev/docs_short/helper/SEARCH-20261130-06.md закоммичен (6597a46ea) и запушен.
+Класс 1 (запись создаёт запись значения/заполняет/превращает uninit:T): 13 строк
+(graph 11: семейство «заменяет фрагмент/становится {int 5}» — semantics:642/:1468, L2:21/:293,
+L2en:22, kernel:78/:229/:1113, CORE:107, KERNEL.md:29, блог30:41; frame 2: semantics:1466, L2en:310).
+Класс 2 (запись по пути в вычисляемое объявление меняет поле): L2_spec_ru:1060, блог30:41.
+Класс 3: блог30:41 (упоминание прежней формулировки смены типа). «читалось как» не найдено.
+
+FABLE (closed, f5382c530): оба отчёта использованы, правки внесены; авторское финальное слово —
+запись в объявление без значения отозвана, потому что она ломала печать графа toLmx. ПРОПУСК В
+МОЁМ ОТЧЁТЕ-06: предложение «D\fptr := 0 меняет исходное поле так, чтобы оно читалось как
+@: fptr 0» стояло в книге (semantics.ru ~2498 и EN) — я сказал «не найдено». ПРИЧИНА: fixed-string
+«читалось как» не покрыл реальное написание/склонение в абзаце-одной-длинной-строке, и резка
+предложений по 200 знакам обрезала свидетельство. УРОК: в документах с абзацами-строками искать
+по всему содержимому строки и по словоформам (читается/читалось/читалось бы), а отсутствие
+доказывать чтением контекста вокруг ключевых токенов (например, fptr), не только фразой.
+Сейчас в книге (после f5382c530) «читалось» — 0 вхождений, место переписано. 26 программ
+с вычисляемым @: объявлением сохранены; их судьба — с дизайном path-step Opus.
+
+ПРАВИЛО 49 (sonnet, SONNET-HELPER-TESTMIG-20261130-79; RULES.md 79db6b352; норма f5382c530):
+имя шага пути — объявленное имя у конечного листа, голова у Structure; вычисляемое int: i f() —
+Structure int (пути S\i НЕТ, путь S\int\i); запись S\x := v — только в поле с местом под значение,
+в поле без значения — ОТКАЗ; S\int\i := 5 и S\const := v отклоняются. Поиск sonnet не нашёл
+задетых строк класса A. Сведение, не поручение: применять при следующем переносе.
+
+LEAFTYPES-01 (sonnet) + INT-SPECIAL-01 (opus): один проход, два выхода, коммит 1186e8c95 запушен.
+dev/leaf_writer/helper/TYPES.tsv — 37 строк (33 ряда primitive.description: char…FILE + int-ссылка
++ uninit + None/void; колонки: имя/код/объявление/размер+источник/литералы/примечание; литералы
+грамматики :86-102 числа, :147-155 char; bool/null-указатель — литералов нет). sha 65840a31….
+dev/leaf_writer/helper/INT-SPECIAL-CATALOGUE.md — 18 int-особых мест (kinds lmx_checks:19-21;
+scalar-pool :2213/:2218; assign_int :2276-77; load :4244-51; w_int builder :532/747/773; run-отказ
+lmx_graph_run:2733; number_in :1411 + каталог :1129-1142 + C99 :1204-06; expr-int ×4;
+typeof :266/:1999) + активная таблица l2_pr_t (доступ l2_frontend_emit:838-926; ряды primitive.lm2;
+генерация профиля :968/1008-19; ядро l2_pr_t НЕ достигает — int через sizeof(c.int) :2213,
+FOREIGN через pool\scalar_abi :2218). Расписки sonnet и opus отправлены.
+
+SONNET-LEAFTYPES-01 (поправка): TYPES.tsv исправлен и опубликован (851e4a7f4).
+(1) Коды типа из генерированного профиля (lmx_primitive_profile.lm1:1136-1185, stage opus-s2):
+char=LMX_TYPE_CHAR, int=LMX_TYPE_INT, unsigned=LMX_TYPE_UNSIGNED, size_t=LMX_TYPE_SIZE_T;
+прочие ряды = LMX_TYPE_FOREIGN (именованной константы нет). Моё «ключ по имени, констант нет»
+было неполным — профиль константы даёт.
+(2) Диапазоны fixed/profile-рядов исправлены по колонке range primitive.lm2:36-50
+(i16/f32 и др. больше не показаны беззнаковыми). sha256 6c9e3bc6…, 37 строк.
+
+SONNET-LEAFTYPES (FILE-строка): код FILE исправлен — в lmx_primitive_profile_scalar_type ряда 34
+нет, ответ LMX_TYPE_NONE (было LMX_TYPE_FOREIGN). Опубликовано: 6fd58bbec, sha256
+259eb74947ea913dc822630f74fd2c2696c01bca96e23af0b4b249c56ce7e8a6. Расписка не требовалась.
+
+FABLE-HELPER-TYPE-BY-RANGE-20261130-12 (моя половина): поиск остатков «тип по диапазону» —
+выполнено, отчёт dev/docs_short/helper/SEARCH-20261130-07.md закоммичен (41d791182) и запушен.
+8 строк: NORM 1 (READ.ME:88 «один код типа без нагрузки» — старое слово «код типа» в изложении
+действующей редакции), TRANSITION 7 (READ.ME:152 двухэтапность; L1_spec ru/en §4 «Тип по
+диапазону/Type by range» + «требуют миграции»; L1_en:119 range index сегодняшнего кода;
+kernel:1095 integer-prefix ABI требует миграции). HISTORY 0. Не-находки проверены и перечислены
+(L2:345/:353 и KERNEL.md:128/:203 — отрицания-норма; kernel:138-183 TypeRef-договор; TENSOR
+«регионы» — PLACE; В5 — скорость индекса). Вторая половина — Haiku.
+
+FABLE-HELPER-TYPE-BY-RANGE-12: автор отменил поиск; половина Haiku остановлена (её некоммиченный
+файл — удалить самой). Моя половина принята (41d791182) — «Nothing more is needed on it».
+
+SONNET-HELPER-PATHSTEP-20261130-01: карточки и черновики пяти merge-строк — выполнено,
+коммит d53a97473 запушен (dev/test_migration/helper/path_step/: CARDS.md + 4 черновика .lm2).
+descriptor_merge — назначение по норме не сохраняется (fn:-дескрипторы запрещены 1-2), черновик
+не выдуман; открытые вопросы sonnet: подтверждение откладывания строки + форма вызова
+MyArea\mytest(pack) в merge_held. Мёрдж-задание закрыто; далее LEAFSITES-01 (sonnet, ждёт Opus
+для L1.2/L1.3).
+
+LEAFSITES-01 ЗАКРЫТ (sonnet, SONNET-HELPER-LEAFSITES-20261130-01): dev/leaf_writer/sonnet/sites/
+SITES.tsv (740 строк: заголовок + 739 мест) + SITES.md (104), коммит 51efdc39c запушен. TSV
+sha256 0271af08..., MD 249bf4f5.... Метод: одна строка таблицы = одна строка исходника; test =
+метки вызовов (lmx_graph_kind(, scalar_pool, int_value_known, int_store_known, lmx_graph_int(,
+uninit_int, value_int, assign_int) + объединённые сравнения kind=N (голая цифра; kind/target_kind
+в одну метку). Парсерные LM_P0_NODE_* не совпадают по построению. Первая выборка (361) была с
+шумом (family = 1 рядом с ||) — перестроено, выборочная сверка строк с исходником сошлась.
+Все точки получения вида пишут kind/target_kind (grep, 38 мест) — вид через стороннее имя не теряется.
+Отчёт sonnet отправлен; вопрос о продолжении партии 20 задан.
+
+LEAFSITES-02 ЗАКРЫТ (sonnet): (1) SITES — role/leaf по функции целиком, построчные исключения
+в note; leaf yes 374 / no 364 / '?' 0; kind-get вместо lmx_graph_kind(; sub:-атрибуция исправлена
+(lm_graph_launch_actual, lm_graph_context_scan); «end:»-пропуск sonnet не подтвердился (строка
+была в 51efdc39c). Коммит dcf254d50. (2) path_step — тела дочерними name:, merge_held через
+call(pack MyArea\mytest) (якорь — правило 3), descriptor_merge черновик структурной формой
+(F1/F2, R merge в кадре, R\calc берёт b из R; два исхода в карточке 4). Коммит eabcb3de4.
+Отчёт отправлен. Партия 20 возобновлена: только черновики, без прогонов (sonnet-02 п.3).
+
+L1.2 ЧАСТЬ 6 (opus, OPUS-HELPER-L1-2-SITES-20261130-01) ЗАКРЫТА: dev/leaf_writer/helper/l1_2_sites/
+src/l2src/lmx_graph_run.lm2 + NOTES.md, коммит 33d7de7f1 запущен. База tree1b; все 32 места
+scalar_pool пройдены: leaf_walk_value ×3 (чтение значения), leaf_read ×2 (только тип/ABI),
+leaf_store ×4 (запись по пути, допуск формала, merge). binding_name/place_* — имена вида 1.
+eval_value/operand_read — запись как ячейка (прецедент массивов). Переименована tree1b-овская
+4-арговая lmx_graph_leaf_store → lmx_graph_slot_leaf_store (столкновение с ядром Sonnet).
+Неуверенные: named_int (через c.lmx_graph_value_int), tail_place (не менял — запись отсутствия
+отказывает), барьер в scalar_store_place, work_load без scalar_storage. sys\typeof — зависимость
+от lmx_graph.lm2 (не мой файл). Ждёт сборки Opus.
+
+SITES -03 (sonnet) закрыт ранее: коммит a65d26648, not-leaf-kind 42 строки, роли у other все
+именованы. path_step -02R закрыт: e00b3d085 (CArea выше main_case в трёх черновиках).
+Партия 20 чанк 17: 3 черновика closed_* готовы (batches/20), без прогонов (sonnet-02 п.3).
+Продолжение: codebody_* (5 файлов) — прочтены оригиналы codebody_boundaries/codebody_error,
+перевод отложен до возврата к партии после окна L1.2.
+
+BATCH 20, чанк 17 (в работе, только черновики — sonnet-02 п.3; прогонов нет, классы после попытки):
+A-черновики НА ДИСКЕ (batches/20/selfbuild/tests/graph/, sonnet публикует — не коммичу):
+closed_data_missing (свободное имя раньше инициализатора данных; default Tick\tick() в поле
+формала, тело missing: возвращает absent), closed_names (A:B/B:A, length(A) = 1), closed_names_path
+(A\B\A\B\v = 2), codebody_boundaries (else/finally во всех формах записи, calls = 6),
+codebody_error (unwind по отказу: trace 21, result 0, root_trace 21; finally в main:),
+codebody_unwind (Cleanup\late := late + 1 в finally; result 7, held 4, after 5, fields 0).
+Порядок видимости соблюдён (вызываемое раньше вызывающего).
+B-семья (причина общая, проверяется по файлу): fn:-объявление в ветви/по описанию
+(`fn: leaf () int (...)`, `fn: local prepared`) не выражаемо — правила 1-2 запрещают fn:,
+fn не возвращается (sonnet-02). Попадают: codebody_lexical, codebody_own, скорее вся
+computed_body_* (20) и computed_data_* — у каждой файла своя проверка конструкций перед B.
+L1.2 (opus) закрыто и принято для сборки: 33d7de7f1; решения opus: переименование
+lmx_graph_slot_leaf_store остаётся, typeof к Sonnet, tail_place 4 по норме, барьер не нужен.
+
+ЧАНК 17 продолжение — computed_* подтверждены (29 файлов): 27 содержат fn:, 2 (computed_body_
+ambiguous_refused, computed_body_subs) прочитаны целиком — sub: prepared / sub: nested
+prepared_inner (декларация тела по описанию, ветвевая и в данных). Причина B общая по семье:
+fn:/sub:-объявление по описанию не выражаемо (правила 1-2 запрещают fn:/sub:, дескрипторы
+не возвращаются — sonnet-02; вывод как в descriptor_merge). Черновики не выдуманы. Остаток
+чанка: construction_* (~20 файлов) — индивидуальный проход.
+L1.2 дополнение (typeof пути к листу) закрыто: 68039ea6d + NOTES 2a095f5d0, отправлено opus
+(sha256 в отчёте).
+
+L1.2 СТРОКИ (opus, OPUS-HELPER-L1-2-ROWS-20261130-02) закрыты: ROWS-A.md (be3c53cd6), счёт
+A 1 / B 8 / C 3. B: 6× emit answered 5 + 2× C-ошибка p.c invalid '->' on LmxScalarLiteral.
+C: c6_expr_type_selects (u8-формал допускает примитив → выбор 3), select_operator_long (seen
+0→1, tick бежит), sc_result_scalar_size_t (значение size_t теряется при возврате, ans4).
+Ключевое для opus: два C из трёх — допуск leaf-формалов примитива (моя часть 6, admit_primitive/
+admit_value); предложил вернуть прежний отказ, если ломает 21.8. Сборка lw12g; ошибка 13 из
+моей правки merge_replay починена opus (a00456d1e); новый порядок: check_dedent.py перед
+каждым коммитом .lm2 (память сохранена).
+
+L1.2 ПРАВКИ ПО C-СТРОКАМ (opus, решение по ROWS-02) закрыты: 23c5e64e7. (1) Допуск формалов
+листа откат: admit_primitive и три места primitive_branch — как сегодня (пара снимается на
+выборе); admit_value — врата leaf_canonical (поле 3): своё описание → leaf_store, иное → 4.
+(2) Причина sc_result: eval_record (:6412) отдавал запись листа в walk_value_cell (вида 10 не
+знает) — результат без значения; правка — leaf_walk_value (restorer) в этой ветке. Проверки:
+check_dedent 0, l2_check.sh «ok lmx_graph_run» (STAGE_SRC=stage-lw12g). Ожидания: seen 1/r 4,
+seen 0, r 3000000000. Прогон строк — opus (пересборка).
+
+L1.2 lw12h (одна строка осталась): sc_result_scalar_size_t — отказавший store НАЙДЕН У МЕНЯ:
+store_path_scalar листовой branch (2270) звал leaf_store с ЯЧЕЙКОЙ вместо LmxWalkValue@
+(read_received_value/eval_value отдают ячейку) — source_type читался мусором → 11. Фикс
+730295bbf: источник → Value по маршруту строки (лист — leaf_walk_value, иная ячейка —
+walk_value_cell), дальше leaf_store сам: копия своего описания или throw convert. Адресное
+сравнение ядра — lmx_graph.lm2:1711 (leaf_canonical возвращает указатель поля 3, :1563):
+если после фикса разные арены дадут разные адреса одного содержания — маршрутизация opus,
+я не правлю. Проверки: dedent 0, l2_check ok (stage-lw12h). Пересборка — opus.
+
+L1.2 ДЕФОЛТЫ ФОРМАЛОВ (вопрос opus, read-only): run НЕ передаёт дефолт как inputs[k] — ни int
+сегодня, ни вид 10; оба одним путём: вход отсутствует (values sparse, invoke_data_value
+:6067-6090; нативный маршрут читает DATA, :6111-6114), дефолт = место объявления
+(work_open_row :431/:1133 → work_snapshot; листовая ветка :334 даёт присутствующий снимок).
+Zero-fill haiku (lmx_walk_values.lm2:2765-2780) — маршрутный bug обходчика (для int-дефолтов
+тоже), его фикс — зеркальный фолбэк. Правка в run не нужна — доложено opus со строками.
+
+L1.2 FABLE 19 (атом-литерал в запись пути): 5cb1806d3. eval_assignment узнаёт атом по raw-узлу
+(kind 1, или kind 0 + доказанный scalar_pool; computed-значения — узлы kind 4, мимо не идут),
+листовое назначение — прямой c.lmx_graph_leaf_store_atom(g, место, атом) без вычисления Value;
+прочие правые части — value-путь (store_path_scalar → leaf_store, каноническое сравнение).
+Подпись (g; place; cell) — предположительная до письма Sonnet. Проверки dedent 0 / l2_check ok.
+Ожидание: path_write_double_field d 2.5; сборка — opus.
+
+L1.2 FABLE 18/19 (кадр формала-листа + mode-0 атом): ab16750e4. Ответ opus: было (b) —
+row\cell := raw (лист объявления); int-путь — (a) materialized-копия. Исправлено на (a):
+work_snapshot листовая ветка → leaf_read + take_leaf(описание) + leaf_store (копия значения) →
+row\cell = запись кадра; голая запись меняет кадр, не объявление (и для полей DATA — локально
+кадру, как у int). mode-0 atom-ветка: поиск row\cell по прологу place_store_scalar →
+leaf_store_atom. Подпись Sonnet (g; place; cell) из 6f9717d23 совпала. dedent 0, l2_check ok
+(lw12h/lw12i; символ resolve'ится на сборке opus). Ожидание: frame_place_double — объявление
+double: d 0.5 не меняется, r 2.5.
+
+АУДИТ ЗЕРКАЛ PKG7 (sonnet, SONNET-HELPER-PKG7-MIRRORS-20261130-01, read only): все три пункта
+none. (1) «uninit:T только в CODE» не осталось — новая форма «с одной TypeRef» в 6+ зеркалах;
+(2) Product — обе копии гайда в новой форме (int: payload 0, Product\payload), node\payload
+только в docs/tasks (вне области); (3) противоречий binding-omitted-actual нет — раздел в обеих
+книгах + гайды + short; пограничное caller-overlay правило (guide.en:647) проверено — другой
+механизм, различается гайдами явно. grammar.json чист.
+
+L1.3 КАТАЛОГ МЕСТ (opus, OPUS-HELPER-L1-3-SITES-20261130-03, read only) закрыт: SITES-A.tsv/md
+(76cc75e42), 171 строка по 5 файлам tree1c: L 136 / E 21 / B 14 (run 112, graph 38, build 17,
+copy_owned 1, value_owned 3). L — читатели/писцы/контракты листа с соседями L1.2; E — ячейки
+выражений/метаданных (массивы, рецепты типов, сообщения) до L2; B — 14 с причинами (graph_int
+конструктор, атомы build_node, value_int в eval_number, int-ссылки на стыке, field_value,
+replace_leaf общий). c.* — build :1444-1454 (Fable 16). 14 не-int срабатываний отброшено
+с причинами. Код не писан.
+
+L1.2 FABLE 19.1 (обёртка атома): 75ebfc2d3. Причина 11 в path_write_double_field: RHS =
+`(2.5)` — одноэлементная безымянная группа; build_assignment :717 разворачивает группу только
+для kinds 2/4/5/6/1 — kind 0 (typed FOREIGN) не в списке, обёртка выживает. int-атом 5 — голая
+kind 1 (build_node :1383; number status 2 для FOREIGN — ячейка без обёртки на уровне атома).
+Правка: один уровень срезается в тесте атома (kind 4 && name 0 && count 1 → inner), три
+маршрута ветки общие — покрыты одним срезом; группа выражения остаётся выражением. dedent 0,
+l2_check ok (stage-lw12j). Ожидание: d 2.5, ответ 0 (обе строки).
+
+L1.3 КОД RUN (opus, OPUS-HELPER-L1-3-SITES-20261130-03 код) закрыт: 027b0db30 (l1_3/src/l2src:
+run + copy_owned/value_owned без правок — E/ожидающие ядра). Правки по L-местам: work_snapshot
+(списки без 1/3, absence-копия кадра), work_value/named_int — восстановитель, work_load —
+frame_leaf_store_int, operand_read/known_int/store_name — kind 10, eval_assignment — leaf-поле
+раньше place_type + kind 0||10 + хвост удалён, block_declaration/block_body — Fable 18
+(kind-10 маршрут, re-reach присваивает, бос правой части не сбрасывает), store_field —
+leaf_store_int, merge_literal_put/literal_field — поля-листы, source_fact/construct_slot/
+admit_path/admit_field/read_formal_value/place_without_value — kind 10. Три helper'а кадра:
+frame_leaf_store_int/_atom/_store (absence → take_leaf(поле 6) → store → row\cell := fresh).
+Loop-reach: place_site→work_site переиспользует строку (и int сегодня и вид 10). Правки
+atom-wrap → leaf_store_int по Fable 19.2 применены (work_load, place_store_int, store_field,
+block_declaration mode 2). Ошибки по пути: «unit name» в merge_literal_put — лечится подъёмом
+объявлений наверх (leaf_value/leaf_description в шапку функции); call-в-call actual — temp
+(@: atom). Проверки: dedent 0, l2_check ok (stage-lw12k). Зависимости на ядро: deferred_kind,
+place_type/own_kind (10 для листа), merge_check на листе-цели. Сборка — opus.
+
+L1.3 ЛИСТ-МЕСТА И ВЫЧИСЛЯЕМЫЕ ОБЪЯВЛЕНИЯ закрыты: b425430ae + 233b1e3e2 (run, copy_owned).
+По opus (merge_check/merge_write/field_value/copy_owned): ref-тест merge_check — kind 3/5
+принимает цель kind 10 с каноническим описанием строки int (target_kind; лист другой строки —
+отказ); merge_write — место 10 и ссылка на лист пишутся через leaf_store_int (absence-лист —
+отказ 4, правило absence-графа), значение — int_value; field_value — безымянное поле-лист
+проецируется самим листом (читается восстановителем, как у именованного); copy_owned — int
+копируется как лист строки int (lmx_value_leaf_owned_copy, kind 1 — не owned-форма).
+По sonnet (два письма -10): маршрут Frame в трёх frame_leaf helper'ах (binding_leaf →
+row_description → take_leaf → store → row\cell := fresh), place_store_int (deferred 1),
+block_declaration deferred (mode 0: place_site + supplied + eval + frame_leaf_store_int;
+mode 2: eval + leaf_store_int в binding_leaf видимого слота; mode 2 листа — полная Value
+leaf_store'ом), block_body (deferred Frame на w_int-дне → block_declaration), place_site
+(int-канонический лист = int-место), store_path_int/path_int_store (запись в лист,
+receiving_place + value_in), eval_number/admit_field (value_int → int_value), form_record
+(int_value). tail_place/form_record (решение opus по SPEC-L1-3 §1): место хвоста — лист строки,
+которую называет значение (leaf_value_row → row_description → take_leaf → leaf_store, имя поля;
+вне строк профиля — прежний materialize), копия литеральной формы — лист строки int.
+Проверки: dedent 0, l2_check ok — stage-lw12k без ядра e6fe42ae1 (в заголовках нет
+int_value/target_kind/leaf_store_int/code_row/receiving_place) — scratch-копия stage-lw12k/src
+во временной папке + перевод ядра sonnet l1_3 в ней (build2 не тронут; opus сказал).
+Ожидает: сборка opus; L1.3-часть helper завершена.

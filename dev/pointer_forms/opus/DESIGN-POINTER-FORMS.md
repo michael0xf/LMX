@@ -44,11 +44,18 @@ pwc02 answers the same on every program, so these are the state of the published
   result, sizeof, const group and type group, not only the cast group (`lm_p0_lower_cast_pointer`, :8021).
 - A2, the clean graph (Sonnet and helper). A head `@Type` (any depth, any base, `@[`… included) is a typed reference
   declaration with an optional value, in the builder (receiver) and the interpreter. Today only `@` is.
-- A3, the module translator's arrays: the sized heads `[N]T` and array locals in a machine body. The question for the
-  norm (Fable): does the machine subset hold array locals? If yes, it is part of A; if not, the refusal message names
-  the subset rule.
+- A3, the module translator's arrays (Fable 2, review 95f59495f). There is no separate machine subset: a machine
+  function is the same L2, parsed by the common parsing (L2_spec_ru.md:1148-1152).
+  - `[N]T: name`, `[N][M]T: name` and `@[N]T: name v` are accepted by the parser; reading `[4]int: a` as a name glued
+    to an index is a finding.
+  - An array place without a value allocates nothing (TYPE_DECLARATION_FORMS section 1).
+  - An initializer creates a language Array, a graph object on the common Lmx basis; a raw C array never becomes one
+    (L2 section 19). The function gets that memory by its explicit contract. Where it has none, the refusal names this
+    rule, not "unsupported body".
+- `@: p 0` at the root answering 4 is a form of L2 section 18, so it is a finding inside the criterion.
 - A4, controls (Sonnet). Every documented form gets a control with its expectation written from the document before a
-  run; the set has none for most of them. That includes `@Model:` with a requirement written the way the norm says.
+  run; the set has none for most of them. That includes `@Model:` with a requirement written the way the norm says. If
+  a program written by the document does not build, that is a finding; the program is not changed until it passes.
 - Criterion: the table of section 1 has no refusal left, except those the norm itself defines.
 
 ## 3. Phase B: the mass replacement (helper and haiku, a script)
@@ -64,6 +71,7 @@ Rules, applied to the L2/LMX text only: .lm2 and .lm3 sources, tests, tools, and
 | `@: name T v` where T is a concrete type | `@T: name v` |
 | `@: name T` (T a concrete type, no value) | `@T: name` |
 | formal `(@: p int)` | `(@int: p)` |
+| result `@: T` | `@T` |
 | `@: name void v` | `@: name v` |
 
 - Kept: `@: name Role` and `@: name value`. In these the second word supplies the target, the universal reference of
@@ -72,16 +80,36 @@ Rules, applied to the L2/LMX text only: .lm2 and .lm3 sources, tests, tools, and
   names. A word not on the list is flagged for a person, never guessed.
 - The script is written out with its rules. It first runs on a dry copy, which is built in the window. Its outputs must
   equal today's, byte for byte, for the kernel's generated C and for the set's prints.
-- Not converted:
-  - L1 text (`*.lm1`, l1src, generated `.lm1`): L1 has its own grammar (L2 section 17). Fable checks whether L1's
-    specification defines its form; if not, that is a separate finding for the author.
-  - HISTORY lines.
+- Documents are converted through their sources (Fable 4): the book through provenance/ and its render, the
+  specification examples through their registrars, the listings of docs/spec/patterns through their sources.
+  - Derived files are not fitted.
+  - The files on which a statistic, a PDF or an XLS depends are listed apart, and the author decides on them.
+- The `c.array` blocks of the kernel sources are an inventory line of their own (Fable 3; L2 section 19: L2 introduces no
+  entity `c.array`). Their fate is decided after the inventory.
+- Not converted: HISTORY lines. dev/docs_pointer_wording/haiku/CATALOG.md, a former catalogue that holds 5,515 of the
+  9,733 rows of inventory A, is HISTORY.
 
 ## 4. Phase C: removal and check
 
 - The withdrawn forms leave the parser: `lm_p0_lower_types` no longer lowers `T@:` or `@: name T v`, and they are
   refused with a message naming the norm's form. They also leave the grammar and the documents.
-- The inventory script runs again and finds no withdrawn form outside HISTORY and L1.
+- The inventory script runs again and finds no withdrawn form outside HISTORY.
+
+## 4a. Phase D: L1 (Fable 1)
+
+L1 section 19 (docs/spec/L1_spec_ru.md:391-403) gives the same unified spelling: its lowering table reads `@int: p` and
+`@@char: pp`. Today the L1 translator accepts only `@: T name` and refuses `@T:`, a finding of the same kind. After
+phases B and C:
+- the L1 translator accepts the unified spelling;
+- the L2 translator emits it in the generated .lm1;
+- the hand-written l1src is converted by the same script;
+- the old order leaves the L1 parser.
+
+The seed of the self-build is kept by the usual two steps:
+- first a translator that accepts both orders is built from today's seed;
+- then the sources are converted and the next build uses that translator;
+- only then the old order is removed, and a further build proves that the seed rebuilds itself from the converted
+  sources.
 
 ## 5. Order
 

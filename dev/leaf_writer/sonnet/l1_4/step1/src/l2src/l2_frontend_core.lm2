@@ -10087,11 +10087,11 @@ fn: lm_compiler_params_types_same (const: (c.LmP0Node@: a); const: (c.LmP0Node@:
 end: lm_compiler_params_types_same
 
 # Original: l2src/l2trans.lm1:16657
-fn: lm_compiler_bind_same_unit_forward (const: (c.LmP0Node@: fn_node); const: (c.LmP0Text@: name); int: is_sub; const: (c.LmP0Node@: params); const: (c.LmP0Node@: ret_node); const: (char@: path); int@: out_bound) int
+fn: lm_compiler_bind_same_unit_forward (const: (c.LmP0Node@: fn_node); const: (c.LmP0Text@: name); int: is_sub; const: (c.LmP0Node@: params); const: (@c.LmP0Field: result); const: (char@: path); int@: out_bound) int
     c.LmP0Node@: other
     c.LmP0Field@: field
     c.LmP0Node@: oparams 0
-    c.LmP0Node@: oret 0
+    @c.LmP0Field: oresult 0
     int: osub 0
     int: same 0
     if: out_bound = 0
@@ -10117,13 +10117,13 @@ fn: lm_compiler_bind_same_unit_forward (const: (c.LmP0Node@: fn_node); const: (c
         field := c.lm_compiler_next_active((cast: (c.LmP0Field@) (field\next)))
         if: field = 0
             return: (cast: (int) (c.lm_compiler_error(path, fn_node, "incompatible entry signature")))
-        oret := field\value
+        oresult := field
         ---
     if: lm_compiler_params_types_same(params, oparams, path, @ same) != 0
         return: (cast: (int) (1))
     if: same = 0
         return: (cast: (int) (c.lm_compiler_error(path, fn_node, "incompatible entry signature")))
-    if: is_sub = 0 && c.lm_compiler_type_nodes_same(ret_node, oret) = 0
+    if: is_sub = 0 && c.lm_compiler_result_same(result, oresult) = 0
         return: (cast: (int) (c.lm_compiler_error(path, fn_node, "incompatible entry signature")))
     \out_bound := 1
     return: (cast: (int) (0))
@@ -13063,7 +13063,11 @@ fn: lm_compiler_rw_declared_source (int: entry; int: mi; int: input) int
             contract := declaration\contract
         callable := c.lm_compiler_cf_get(mi, input)
     else:
-        contract := c.lm_compiler_contract_type(source)
+        # the result's TYPE may take several fields (pf04 stage 2): its contract is read from the header's result field
+        @c.LmP0Field: result_after 0
+        if: c.lm_compiler_result_read(c.lm_compiler_header_result_field(mi), @ contract, @ result_after) != 1
+            contract := 0
+        ---
         callable := c.lm_compiler_method_by_source(source)
     ---
     leaf := contract

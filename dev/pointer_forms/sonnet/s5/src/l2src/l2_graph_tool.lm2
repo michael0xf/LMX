@@ -668,7 +668,8 @@ fn: lm_graph_emit_operand (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: ho
     int: number 0
     int: status 0
     int: type_form c.lmx_graph_type_form(g, raw)
-    if: type_form = 2 || type_form = 4
+    # a computed TYPE and a typeof by the interpreter's value; so a `nil: T` the build could not write
+    if: type_form = 2 || type_form = 4 || (kind = 4 && c.lmx_graph_name_of(g, raw) = state\w_nil)
         value := temps[0]
         temps[0] := value + 1
         c.fprintf(f, "        @: void l2_v%d 0\n        if: lmx_graph_eval_value(l2_g, lmx_call_code, lmx_graph_get_in(l2_g, ", value)
@@ -952,6 +953,51 @@ fn: lm_graph_emit_number (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: hol
     return: 0
 end: lm_graph_emit_number
 
+# 1 when the node of the expression tree is the field written as the word nil.
+fn: lm_graph_nil_leaf (c.LmxGraph@: g; c.LmxGraphState@: state; size_t@: tree) int
+    if: tree[0] != 0U
+        return: 0
+    return: (cast: (int) (c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) tree[3]), tree[1])) = state\w_nil))
+end: lm_graph_nil_leaf
+
+# The place of the operand compared with nil, its value not read: a named place, the field a path selects, any other
+# value as it is. The temporary of the place in temp.
+fn: lm_graph_emit_nil_place (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: holder; size_t: index; int@: temps; char@@: decl_names; size_t@: decl_slots; size_t: decl_n; int@: temp) int
+    c.LmxGraphEmitScratch: leave_storage
+    char@: leave_failure (cast: (char@) leave_storage\failure)
+    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+    @: raw void c.lmx_graph_get_in(g, holder, index)
+    int: owner 0
+    int: value 0
+    int: status 0
+    lm_graph_emit_leave_text(leave_failure, temps[1], 1)
+    if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_count((cast: (c.Lmx@) raw)) = 3U && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 1U)) = state\w_deref
+        status := lm_graph_emit_field_place(g, f, scope, raw, temps, decl_names, decl_slots, decl_n, @ owner)
+        if: status != 0
+            return: status
+        value := temps[0]
+        temps[0] := value + 1
+        c.fprintf(f, "        @: void l2_v%d lmx_graph_get_in(l2_g, (cast: (@: Lmx) l2_v%d), l2_s%d)\n        if: l2_v%d = 0\n            %s\n", value, owner, owner, value, leave_failure)
+        temp[0] := value
+        return: 0
+    if: c.lmx_graph_kind(g, raw) = 10
+        value := temps[0]
+        temps[0] := value + 1
+        c.fprintf(f, "        @: void l2_v%d lmx_graph_get_in(l2_g, ", value)
+        status := lm_graph_emit_address(g, f, scope, holder)
+        c.fprintf(f, ", %zuU)\n", index)
+        temp[0] := value
+        return: status
+    return: lm_graph_emit_operand(g, f, scope, holder, index, temps, decl_names, decl_slots, decl_n, temp)
+end: lm_graph_emit_nil_place
+
+# 1 when the written right side is `nil` or `nil: T`: no assignment of an absence is defined.
+fn: lm_graph_nil_right (c.LmxGraph@: g; c.LmxGraphState@: state; @: right) int
+    if: c.lmx_graph_word_text(g, right) = state\w_nil || c.lmx_graph_is_nil(g, right) != 0
+        return: 1
+    return: (cast: (int) (c.lmx_graph_kind(g, right) = 4 && c.lmx_graph_name_of(g, right) = state\w_nil))
+end: lm_graph_nil_right
+
 # The test of a lazy operation (&& or ||) before its next argument: the value so far becomes 0 or 1, and a decided result jumps to the end label (the text the interpreter's
 # lmx_graph_eval_tree decides at run time).
 sub: lm_graph_emit_lazy_step (c.FILE@: f; char@: word; int: left; int: finish)
@@ -982,6 +1028,36 @@ fn: lm_graph_emit_tree (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; size_t@: tn; 
     if: tn[0] = 0U
         return: lm_graph_emit_number(g, f, scope, (cast: (c.Lmx@) tn[3]), tn[1], temps, decl_names, decl_slots, decl_n, temp)
     word := (cast: (char@) tn[1])
+    # `x = nil`, `x != nil` read no value of x (the book, nil-comparison)
+    if: (word = state\w_eq || word = state\w_ne) && tn[2] = 2U
+        size_t@: first_node (cast: (size_t@) tn[4U])
+        size_t@: second_node (cast: (size_t@) tn[5U])
+        int: first_nil lm_graph_nil_leaf(g, state, first_node)
+        int: second_nil lm_graph_nil_leaf(g, state, second_node)
+        if: first_nil != 0 || second_nil != 0
+            if: first_nil != 0 && second_nil != 0
+                left := temps[0]
+                temps[0] := left + 1
+                c.fprintf(f, "        int: l2_t%d %d\n", left, (cast: (int) (word = state\w_eq)))
+                temp[0] := left
+                return: 0
+            size_t@: other first_node
+            if: first_nil != 0
+                other := second_node
+            if: other[0] != 0U
+                return: 5
+            status := lm_graph_emit_nil_place(g, f, scope, (cast: (c.Lmx@) other[3]), other[1], temps, decl_names, decl_slots, decl_n, @ right)
+            if: status != 0
+                return: status
+            left := temps[0]
+            temps[0] := left + 1
+            c.fprintf(f, "        int: l2_t%d lmx_graph_is_nil(l2_g, l2_v%d)\n", left, right)
+            if: word = state\w_ne
+                c.fprintf(f, "        l2_t%d: (l2_t%d = 0)\n", left, left)
+            temp[0] := left
+            return: 0
+        ---
+    ---
     status := lm_graph_emit_tree(g, f, scope, (cast: (size_t@) tn[4U]), temps, decl_names, decl_slots, decl_n, @ left)
     if: status != 0
         return: status
@@ -1972,6 +2048,11 @@ fn: lm_graph_emit_assignment (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: code; c.Lmx@: 
     int: raw lm_graph_level2(g, (cast: (@) statement))
     if: state = 0 || c.lmx_graph_count(statement) != 3U
         return: 2
+    # An assignment of `nil` is refused, an ambiguous admission (design/pointer-forms/NIL-ITEM.md): the place keeps
+    # its value.
+    if: lm_graph_nil_right(g, state, c.lmx_graph_get_in(g, statement, 2U)) != 0
+        c.fprintf(f, "        if: 1\n            %s\n", leave_failure)
+        return: 0
     # A write through the index of a Structure, `base[index] := value` (the book, structure-index), as the interpreter
     # runs it (lmx_graph_eval_index_write): the base and the index, then the value's address, then the kernel's
     # physical slot write.

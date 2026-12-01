@@ -127,6 +127,16 @@ transport type by `lmx_graph_pointer_transport`).
     sources (tree1c, then `*/l1_3`, then `pointer_forms/sonnet`). The files here already held every effective change
     but one: `tools/build.lm2` gained `lm_compiler_type_sizes` in the helpers' name table.
 
+11. `nil` (design/pointer-forms/NIL-ITEM.md, graph side done). The word is `state\w_nil`, and a language receiver word (so
+    `nil: T` is a call frame, no user name is `nil`). The builder writes `T: x nil` as the declaration without a value
+    and `nil: T` of a written T as the record of absence itself; a computed T stays the application `nil: T` (compose
+    it when it runs: a leaf or composed record of absence). A program-name base composes a `nil` value as none.
+    `lmx_graph_is_nil(g, value)`: 1 for a leaf of an absence description, a composed record without a value, an
+    uninit int cell; 0 for a value, a null pointer, a ready empty Array. The interpreter's `=` / `!=` with the word
+    `nil` selects the other side's place without a read and asks it; `nil = nil` is equal; `:=` of `nil` or `nil: T`
+    is refused. Walker (haiku): `LMX_WALK_OP_NIL` 66, `LMX_WALK_OP_COUNT` 67 in the walk header; `!=` arrives there as
+    `SUB(1, EQ(a, b))`. The module translator does not lower the word `nil` yet (an unassigned part).
+
 ## 4. Open for helper
 
 - Which walker value (kind, type, ref, source_type) a pointer leaf read should give so that your evaluator changes

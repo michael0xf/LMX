@@ -3930,7 +3930,8 @@ fn: lmx_graph_bind_formals (c.LmxGraph@: g; c.Lmx@: formals; c.Lmx@: expression;
             ---
         ---
         # A declaration among the DATA arguments of a receiver (`int: b 2`, `@: p M`) assigns the formal of its name.
-        if: mode = 0 && code_actuals = 0 && c.lmx_graph_slot_name(g, expression, i) != 0 && (c.lmx_graph_kind(g, raw) = 1 || c.lmx_graph_kind(g, raw) = 3 || c.lmx_graph_kind(g, raw) = 5 || c.lmx_graph_kind(g, raw) = 6 || c.lmx_graph_kind(g, raw) = 8 || c.lmx_graph_kind(g, raw) = 9 || (c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_declaration_place_name(g, raw) != 0))
+        # L1.3: a declared field is a leaf (kind 10) and names the formal as the kinds below do.
+        if: mode = 0 && code_actuals = 0 && c.lmx_graph_slot_name(g, expression, i) != 0 && (c.lmx_graph_kind(g, raw) = 1 || c.lmx_graph_kind(g, raw) = 3 || c.lmx_graph_kind(g, raw) = 5 || c.lmx_graph_kind(g, raw) = 6 || c.lmx_graph_kind(g, raw) = 8 || c.lmx_graph_kind(g, raw) = 9 || c.lmx_graph_kind(g, raw) = 10 || (c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_declaration_place_name(g, raw) != 0))
             mode := 2
             name := c.lmx_graph_slot_name(g, expression, i)
         ---
@@ -4036,7 +4037,8 @@ fn: lmx_graph_bind_inputs (c.LmxGraph@: g; c.Lmx@: data; c.Lmx@: fields; size_t@
             ---
         ---
         # A declaration among the fields of a value (`int: b 2`, `@: p M`) gives the input of its name.
-        if: status = 0 && name = 0 && code_actuals = 0 && c.lmx_graph_slot_name(g, fields, i) != 0 && (c.lmx_graph_kind(g, raw) = 1 || c.lmx_graph_kind(g, raw) = 3 || c.lmx_graph_kind(g, raw) = 5 || c.lmx_graph_kind(g, raw) = 6 || c.lmx_graph_kind(g, raw) = 8 || c.lmx_graph_kind(g, raw) = 9 || (c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_declaration_place_name(g, raw) != 0))
+        # L1.3: a declared field is a leaf (kind 10) and names the input as the kinds below do.
+        if: status = 0 && name = 0 && code_actuals = 0 && c.lmx_graph_slot_name(g, fields, i) != 0 && (c.lmx_graph_kind(g, raw) = 1 || c.lmx_graph_kind(g, raw) = 3 || c.lmx_graph_kind(g, raw) = 5 || c.lmx_graph_kind(g, raw) = 6 || c.lmx_graph_kind(g, raw) = 8 || c.lmx_graph_kind(g, raw) = 9 || c.lmx_graph_kind(g, raw) = 10 || (c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_declaration_place_name(g, raw) != 0))
             name := c.lmx_graph_slot_name(g, fields, i)
         ---
         if: status = 0

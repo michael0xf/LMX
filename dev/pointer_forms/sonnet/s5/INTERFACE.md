@@ -34,7 +34,9 @@ fn: lmx_types_uninit_description (...)                           # also over a p
 ```
 
 `lmx_types_level` answers `LMX_TYPE_CTOR_COMPUTED` / `_DECLARATION` (element: the head); `lmx_types_is_description`
-answers 0 for them. Arena: `lmx_arena_take_record(arena, description)`. Graph (committed `fda8fe2c1`):
+answers 0 for them. Arena: `lmx_arena_take_record(arena, description)`, and under a pool profile
+`lmx_arena_take_record_profiled(arena, description, profile)` (profile 0: none) -- the copy of a profiled typed
+record takes the sibling. Graph (committed `fda8fe2c1`):
 
 ```
 fn: lmx_graph_record (g; description; parent; count) @(c.Lmx)       # typed Structure, as lmx_graph_lmx

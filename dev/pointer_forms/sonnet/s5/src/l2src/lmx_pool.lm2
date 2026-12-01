@@ -573,9 +573,10 @@ fn: lmx_pool_take_array_record (c.LmxArena@: arena; int: type; c.Lmx@: pool_prof
 end: lmx_pool_take_array_record
 
 # A Structure record whose TypeRef type_ref stands right before its Lmx: a computed TYPE or a declaration of the clean
-# graph (DESIGN-TYPE-CONSUMER section 5). A pool of such records of the TypeRef, one record taken. 0 without arena, for
-# a TypeRef that is no immutable Structure, or without memory.
-fn: lmx_pool_take_struct_record (c.LmxArena@: arena; c.Lmx@: type_ref) c.Lmx@
+# graph (DESIGN-TYPE-CONSUMER section 5). A pool of such records of the TypeRef and of pool_profile (0: no profile),
+# one record taken. 0 without arena, for a TypeRef that is no immutable Structure, a profile that is no Structure of
+# the arena, a sealed pool of the profile, or without memory.
+fn: lmx_pool_take_struct_record (c.LmxArena@: arena; c.Lmx@: pool_profile; c.Lmx@: type_ref) c.Lmx@
     c.LmxPool@: pool 0
     c.LmxChunk@: head 0
     size_t: stride c.sizeof(c.Lmx) + sizeof(@)
@@ -587,12 +588,12 @@ fn: lmx_pool_take_struct_record (c.LmxArena@: arena; c.Lmx@: type_ref) c.Lmx@
     ---
     pool := (cast: (LmxPool@) arena\arrays)
     while: pool != 0
-        if: pool\kind = c.LMX_KIND_STRUCT && pool\type = c.LMX_TYPE_STRUCT && pool\type_ref = type_ref
+        if: pool\kind = c.LMX_KIND_STRUCT && pool\type = c.LMX_TYPE_STRUCT && pool\profile = pool_profile && pool\type_ref = type_ref
             return: (cast: (c.Lmx@) lmx_pool_take(arena, pool))
         ---
         pool := pool\next
     ---
-    pool := lmx_pool_make_storage(arena, stride, stride, c.LMX_KIND_STRUCT, c.LMX_TYPE_STRUCT, 0, type_ref)
+    pool := lmx_pool_make_storage(arena, stride, stride, c.LMX_KIND_STRUCT, c.LMX_TYPE_STRUCT, pool_profile, type_ref)
     if: pool = 0
         return: 0
     ---

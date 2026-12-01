@@ -967,7 +967,7 @@ fn: lmx_types_row_of (c.Lmx@: description) size_t
 # The canonical description of an element: a row, c.X or absence description of the family stands for the canonical
 # description of its field set (its field 3), so that @u8 and @uint8 are one requirement; any other is canonical itself.
 # Under the gate.
-fn: lmx_types_element_of (@c.LmxTypes: ctx; @c.Lmx: description) @c.Lmx
+fn: lmx_types_element_of (@c.LmxTypes: ctx; @c.Lmx: description) c.Lmx@
     if: description = 0 || ctx\type_arena = 0
         return: description
     ---
@@ -981,7 +981,7 @@ fn: lmx_types_element_of (@c.LmxTypes: ctx; @c.Lmx: description) @c.Lmx
 end: lmx_types_element_of
 
 # The row of a composed or model description, or 0. Under the gate.
-fn: lmx_types_ref_of (@c.LmxTypes: ctx; @c.Lmx: description) @c.LmxTypeRefRow
+fn: lmx_types_ref_of (@c.LmxTypes: ctx; @c.Lmx: description) c.LmxTypeRefRow@
     @c.LmxTypeRefRow: row ctx\type_refs
     while: row != 0 && row\description != description
         row := row\next
@@ -1035,7 +1035,7 @@ end: lmx_types_ref_visible
 
 # The description of one row: ["@", depth, element?], ["Array", element, rank, extent...] (an unspecified extent is an
 # empty slot) or ["model", model]. 0 without memory.
-fn: lmx_types_ref_description (@c.LmxArena: arena; int: ctor; size_t: depth; const: (@size_t: axes); size_t: rank; @c.Lmx: element) @c.Lmx
+fn: lmx_types_ref_description (@c.LmxArena: arena; int: ctor; size_t: depth; const: (@size_t: axes); size_t: rank; @c.Lmx: element) c.Lmx@
     @char: label "@"
     size_t: count 2U
     size_t: i 0U
@@ -1100,7 +1100,7 @@ end: lmx_types_ref_description
 # One immutable requirement, keyed by its constructor, its count -- a pointer's depth, an Array's rank,
 #  an Array's ordered extents (SIZE_MAX: unspecified), its canonical element (a model row: the model;
 # 0: any); its description in a sealed arena of its own. Under the gate. 0 without memory.
-fn: lmx_types_ref_intern (@c.LmxTypes: ctx; int: ctor; size_t: depth; const: (@size_t: axes); size_t: rank; @c.Lmx: element) @c.LmxTypeRefRow
+fn: lmx_types_ref_intern (@c.LmxTypes: ctx; int: ctor; size_t: depth; const: (@size_t: axes); size_t: rank; @c.Lmx: element) c.LmxTypeRefRow@
     @c.LmxTypeRefRow: row ctx\type_refs
     size_t: axes_width 0U
     @c.LmxArena: owned 0
@@ -1159,7 +1159,7 @@ end: lmx_types_ref_intern
 # Pointer(depth, element) over the canonical element, any (0) included. Consecutive pointers are one level: a pointer
 # over a pointer adds the depths. Depth 0 is the element itself. Made visible to arena. Under the gate. 0 without memory,
 # for a depth past the range, or for depth 0 over any.
-fn: lmx_types_pointer_in (@c.LmxTypes: ctx; @c.LmxArena: arena; @c.Lmx: element; size_t: depth) @c.Lmx
+fn: lmx_types_pointer_in (@c.LmxTypes: ctx; @c.LmxArena: arena; @c.Lmx: element; size_t: depth) c.Lmx@
     @c.Lmx: under lmx_types_element_of(ctx, element)
     @c.LmxTypeRefRow: row lmx_types_ref_of(ctx, under)
     size_t: total depth
@@ -1189,7 +1189,7 @@ end: lmx_types_pointer_in
 # Array(axes, element), the outer axes first: consecutive Array levels are one level with all the axes, and an Array of
 # one unspecified axis over the canonical int or char is the fixed []int or []char. Made visible to arena. Under the
 # gate. element 0 is the void Array. 0 without memory or an axis, or for a rank past the range.
-fn: lmx_types_array_in (@c.LmxTypes: ctx; @c.LmxArena: arena; @c.Lmx: element; const: (@size_t: axes); size_t: rank) @c.Lmx
+fn: lmx_types_array_in (@c.LmxTypes: ctx; @c.LmxArena: arena; @c.Lmx: element; const: (@size_t: axes); size_t: rank) c.Lmx@
     @c.Lmx: under lmx_types_element_of(ctx, element)
     @c.LmxTypeRefRow: row 0
     @size_t: inner_axes 0
@@ -1258,7 +1258,7 @@ fn: lmx_types_array_in (@c.LmxTypes: ctx; @c.LmxArena: arena; @c.Lmx: element; c
     return: result
 end: lmx_types_array_in
 
-fn: lmx_types_pointer_of (@c.LmxArena: arena; @c.Lmx: element; size_t: depth) @c.Lmx
+fn: lmx_types_pointer_of (@c.LmxArena: arena; @c.Lmx: element; size_t: depth) c.Lmx@
     @c.Lmx: result 0
     @c.LmxTypes: ctx 0
     if: arena = 0
@@ -1273,7 +1273,7 @@ fn: lmx_types_pointer_of (@c.LmxArena: arena; @c.Lmx: element; size_t: depth) @c
     return: result
 end: lmx_types_pointer_of
 
-fn: lmx_types_array_of (@c.LmxArena: arena; @c.Lmx: element; const: (@size_t: axes); size_t: rank) @c.Lmx
+fn: lmx_types_array_of (@c.LmxArena: arena; @c.Lmx: element; const: (@size_t: axes); size_t: rank) c.Lmx@
     @c.Lmx: result 0
     @c.LmxTypes: ctx 0
     if: arena = 0
@@ -1291,7 +1291,7 @@ end: lmx_types_array_of
 # The description of the requirement of the Structure model of arena, chosen by the model's address (section 3). Its row
 # is counted by the arena that holds the model and numbered from the code counter, so that a rollback finds it. 0 when
 # model is no Structure of arena, when the numbers are exhausted, or without memory.
-fn: lmx_types_model_description (@c.LmxArena: arena; @c.Lmx: model) @c.Lmx
+fn: lmx_types_model_description (@c.LmxArena: arena; @c.Lmx: model) c.Lmx@
     @c.LmxArena: holder 0
     @c.LmxTypes: ctx 0
     @c.LmxTypeRefRow: row 0
@@ -1410,7 +1410,7 @@ end: lmx_types_is_description
 
 # The type of one dereference (section 3): a pointer of a depth above 1 loses one level, a pointer of depth 1 gives its
 # element. 0 for a description that is no pointer, for a universal pointer of depth 1, or without memory.
-fn: lmx_types_deref (@c.LmxArena: arena; @c.Lmx: description) @c.Lmx
+fn: lmx_types_deref (@c.LmxArena: arena; @c.Lmx: description) c.Lmx@
     @c.LmxTypes: ctx 0
     @c.LmxTypeRefRow: row 0
     @c.Lmx: result 0

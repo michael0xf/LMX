@@ -12,7 +12,7 @@ FE=C:/Nyasha_Planet/LMX/build2/coder-grammar-20261127/stage-p0a4-02/coder-p0a402
 mkdir -p "$SC"
 stem=$(basename "$FILE" .lm2)
 cp "$FILE" "$SC/$stem.lm2"
-first=$(grep -m1 -o "^fn: [a-z_0-9]*" "$SC/$stem.lm2" | cut -c5-)
+first=$(grep -m1 -o "^fn: [A-Za-z_0-9]*" "$SC/$stem.lm2" | cut -c5-)
 cd "$SRC" || exit 2
 timeout 1200 "$FE" 0 entry 0 -- --library --machine "$first" "$SC/$stem.lm2" l2src/convert.lm2 l2src/primitive.lm2 \
   "$SC/$stem.lm1" > "$SC/$stem.log" 2>&1

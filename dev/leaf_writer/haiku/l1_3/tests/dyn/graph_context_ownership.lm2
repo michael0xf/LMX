@@ -8,6 +8,28 @@ predef: "l2src/lmx_message.h.lm1"
 predef: "l2src/lmx_ids.h.lm1"
 include: "<string.h>"
 
+# L1.3 (SPEC-L1-3 section 4): a named hand-built int place with value is a leaf of the int row (kind 10). The caller names
+# the leaf as the cell was named.
+fn: gx_int_leaf (@: g c.LmxGraph; int: value) @: void
+    @: arena c.LmxArena (cast: (@: c.LmxArena) g\arena)
+    @: row c.Lmx c.lmx_graph_row_description(g, c.lmx_graph_intern("int", 3U))
+    @: leaf void 0
+    if: g = 0 || row = 0
+        return: 0
+    leaf := c.lmx_arena_take_leaf(arena, row)
+    if: leaf = 0 || c.lmx_graph_leaf_store_int(g, leaf, value) != 0
+        return: 0
+    return: leaf
+end: gx_int_leaf
+
+# L1.3 (read of a place: lmx_graph_int_value): the number of the place, or -1000 when the read is refused.
+fn: gx_read (@: g c.LmxGraph; @: address) int
+    int: number -1000
+    if: c.lmx_graph_int_value(g, address, @ number) != 0
+        return: -1000
+    return: number
+end: gx_read
+
 # Both mailbox take forms and ended-child handoff discard the donor arena handle.
 fn: wcm_transport_check (int: mode) int
     c.LmxArena: owner
@@ -23,7 +45,7 @@ fn: wcm_transport_check (int: mode) int
     @: go c.LmxGraph c.lmx_graph_open(@ owner)
     @: gs c.LmxGraph c.lmx_graph_open(@ source)
     @: graph c.Lmx c.lmx_graph_lmx(gs, 0, 1U)
-    @: value void c.lmx_graph_int(gs, 77)
+    @: value void gx_int_leaf(gs, 77)
     @: name char c.lmx_graph_intern("delivered", 9U)
     @: letter c.LmxMsg (cast: (@: c.LmxMsg) c.lmx_arena_take(@ source, c.sizeof(c.LmxMsg), c.LMX_DOMAIN_KIND_MSG_RECORD, c.LMX_DOMAIN_MSG_RECORD))
     @: taken void 0
@@ -54,7 +76,7 @@ fn: wcm_transport_check (int: mode) int
             return: 117
         ---
     ---
-    if: taken != (cast: (@: void) letter) || source\graph_metadata != 0 || c.lmx_graph_name_of(go, value) != name || c.lmx_graph_get_in(go, graph, 0U) != value || c.lmx_int_value_known(value) != 77
+    if: taken != (cast: (@: void) letter) || source\graph_metadata != 0 || c.lmx_graph_name_of(go, value) != name || c.lmx_graph_get_in(go, graph, 0U) != value || gx_read(go, value) != 77
         return: 118
     if: c.lmx_arena_release(@ source) != 0 || c.lmx_arena_release(@ owner) != 0
         return: 119
@@ -82,9 +104,9 @@ fn: wc_graph_context_check () int
         return: 82
     @: ra c.Lmx c.lmx_graph_lmx(ga, 0, 1U)
     @: rb c.Lmx c.lmx_graph_lmx(gb, 0, 1U)
-    @: va void c.lmx_graph_int(ga, 11)
-    @: vb void c.lmx_graph_int(gb, 22)
-    @: nested void c.lmx_graph_int(ga, 33)
+    @: va void gx_int_leaf(ga, 11)
+    @: vb void gx_int_leaf(gb, 22)
+    @: nested void gx_int_leaf(ga, 33)
     @: local char c.lmx_graph_intern("Local", 5U)
     @: second char c.lmx_graph_intern("second", 6U)
     if: ra = 0 || rb = 0 || va = 0 || vb = 0 || nested = 0 || local = 0 || second = 0
@@ -103,7 +125,7 @@ fn: wc_graph_context_check () int
     if: c.lmx_graph_space_find(ga, ra, local) != va || c.lmx_graph_space_find(gb, rb, local) != vb
         return: 89
     # GC of one arena reads its own live traversal, not the other arena's top.
-    if: c.lmx_gc_sweep(@ a, c.lmx_arena_generation_next(@ a)) != c.LMX_GC_OK || c.lmx_int_value_known(va) != 11
+    if: c.lmx_gc_sweep(@ a, c.lmx_arena_generation_next(@ a)) != c.LMX_GC_OK || gx_read(ga, va) != 11
         return: 90
     c.lmx_graph_space_pop(gb, 1)
     if: gb\space != 0 || c.lmx_graph_space_find(ga, ra, local) != va
@@ -114,18 +136,18 @@ fn: wc_graph_context_check () int
     # Empty-recipient attach takes the buffers, preserving the recipient and donor record identities.
     if: c.lmx_arena_attach(@ a, @ b) != 0 || a\graph_metadata != ga || b\graph_metadata != gb || gb\names_len != 0U
         return: 93
-    if: c.lmx_arena_release(@ b) != 0 || b\graph_metadata != 0 || c.lmx_graph_name_of(ga, vb) != second || c.lmx_graph_get_in(ga, rb, 0U) != vb || c.lmx_int_value_known(vb) != 22
+    if: c.lmx_arena_release(@ b) != 0 || b\graph_metadata != 0 || c.lmx_graph_name_of(ga, vb) != second || c.lmx_graph_get_in(ga, rb, 0U) != vb || gx_read(ga, vb) != 22
         return: 94
     @: rc c.Lmx c.lmx_graph_lmx(gc, 0, 1U)
-    @: vc void c.lmx_graph_int(gc, 44)
+    @: vc void gx_int_leaf(gc, 44)
     @: third char c.lmx_graph_intern("third", 5U)
     if: rc = 0 || vc = 0 || third = 0 || c.lmx_graph_put_in(gc, rc, 0U, vc) != 0 || c.lmx_graph_name_address(gc, vc, third) != 0
         return: 95
     # Nonempty-recipient merge keeps both tables' names after donor release.
-    if: c.lmx_arena_attach(@ a, @ c_arena) != 0 || c.lmx_arena_release(@ c_arena) != 0 || c_arena\graph_metadata != 0 || ga\names_len != 2U || c.lmx_graph_name_of(ga, vb) != second || c.lmx_graph_name_of(ga, vc) != third || c.lmx_graph_get_in(ga, rc, 0U) != vc || c.lmx_int_value_known(vc) != 44
+    if: c.lmx_arena_attach(@ a, @ c_arena) != 0 || c.lmx_arena_release(@ c_arena) != 0 || c_arena\graph_metadata != 0 || ga\names_len != 2U || c.lmx_graph_name_of(ga, vb) != second || c.lmx_graph_name_of(ga, vc) != third || c.lmx_graph_get_in(ga, rc, 0U) != vc || gx_read(ga, vc) != 44
         return: 96
     @: rd c.Lmx c.lmx_graph_lmx(gd, 0, 1U)
-    @: vd void c.lmx_graph_int(gd, 55)
+    @: vd void gx_int_leaf(gd, 55)
     if: rd = 0 || vd = 0 || c.lmx_graph_put_in(gd, rd, 0U, vd) != 0 || c.lmx_graph_name(gd, vd, "fourth", 6U) != 0 || c.lmx_graph_name(gd, vb, "conflict", 8U) != 0
         return: 97
     @: external_name char c.lmx_graph_intern("external", 8U)
@@ -133,9 +155,9 @@ fn: wc_graph_context_check () int
         return: 97
     # A duplicate external address with a different name refuses before publication.
     # Its already inserted range views are rolled back; the donor keeps its own rows and values.
-    if: c.lmx_arena_attach(@ a, @ d) = 0 || ga\names_len != 3U || gd\names_len != 2U || c.lmx_range_cell_pool(@ a, vd) != 0 || c.lmx_range_cell_pool(@ d, vd) = 0 || c.lmx_graph_name_of(ga, vb) != second || c.lmx_graph_name_of(ga, vd) != external_name || c.lmx_int_value_known(vd) != 55
+    if: c.lmx_arena_attach(@ a, @ d) = 0 || ga\names_len != 3U || gd\names_len != 2U || c.lmx_range_cell_pool(@ a, vd) != 0 || c.lmx_range_cell_pool(@ d, vd) = 0 || c.lmx_graph_name_of(ga, vb) != second || c.lmx_graph_name_of(ga, vd) != external_name || gx_read(gd, vd) != 55
         return: 98
-    @: ve void c.lmx_graph_int(ge, 66)
+    @: ve void gx_int_leaf(ge, 66)
     if: ve = 0 || c.lmx_graph_name(ge, ve, "temporary", 9U) != 0 || ge\names_len != 1U
         return: 99
     # Revert retires names without destroying the reusable arena-owned service record.

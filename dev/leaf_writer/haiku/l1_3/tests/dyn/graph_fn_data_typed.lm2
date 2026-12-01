@@ -22,6 +22,29 @@ fn: fd_binding (@: name char; @@: source void) const: @: c.LmxScalarABI
 fn: fd_named (@: g c.LmxGraph; @: root c.Lmx; @: name char) @: void
     return: c.lmx_graph_get_in(g, root, c.lmx_graph_named(g, root, c.lmx_graph_intern(name, c.strlen(name))))
 
+# L1.3 (SPEC-L1-3 section 4): a declared int place is a leaf of the int row (kind 10). A hand-built place with value takes a
+# new leaf of the int row and stores the number in it; the caller names the leaf as the cell was named.
+fn: fd_int_leaf (@: g c.LmxGraph; int: value) @: void
+    @: arena c.LmxArena (cast: (@: c.LmxArena) g\arena)
+    @: row c.Lmx c.lmx_graph_row_description(g, c.lmx_graph_intern("int", 3U))
+    @: leaf void 0
+    if: g = 0 || row = 0
+        return: 0
+    leaf := c.lmx_arena_take_leaf(arena, row)
+    if: leaf = 0 || c.lmx_graph_leaf_store_int(g, leaf, value) != 0
+        return: 0
+    return: leaf
+end: fd_int_leaf
+
+# L1.3: a hand-built place without value is an absent leaf of the int row (the removed uninit int place).
+fn: fd_uninit_leaf (@: g c.LmxGraph) @: void
+    @: row c.Lmx c.lmx_graph_row_description(g, c.lmx_graph_intern("int", 3U))
+    @: leaf void 0
+    if: g = 0 || row = 0 || c.lmx_graph_leaf_write(g, row, 0, @ leaf) != 0
+        return: 0
+    return: leaf
+end: fd_uninit_leaf
+
 fn: fd_cell (@: g c.LmxGraph; @: name char; const: (@: abi c.LmxScalarABI); @: source void; @: model c.Lmx; @: physical c.Lmx; @: bytes void) @: void
     c.LmxWalkValue: context
     c.LmxWalkValue: value
@@ -58,7 +81,7 @@ fn: fd_count (@: g c.LmxGraph; @: parts c.Lmx; int: expected) int
     @: data c.Lmx c.lmx_graph_method_data(g, parts)
     size_t: slot c.lmx_graph_named(g, data, c.lmx_graph_intern("count", 5U))
     int: actual 0
-    if: data = 0 || slot >= c.lmx_graph_count(data) || c.lmx_graph_value_int(g, c.lmx_graph_get_in(g, data, slot), @ actual) != 0 || actual != expected
+    if: data = 0 || slot >= c.lmx_graph_count(data) || c.lmx_graph_int_value(g, c.lmx_graph_get_in(g, data, slot), @ actual) != 0 || actual != expected
         return: 1
     return: 0
 
@@ -120,7 +143,7 @@ fn: fd_callback (@: owner void; @@: refs void; size_t: nargs; @: dest void; @@: 
     int: after (cast: (int) (c.lmx_graph_name_of(g, (cast: (@: void) code)) = c.lmx_graph_intern("Verify", 6U)))
     int: checked 0
     int: status 0
-    if: g = 0 || original = 0 || data = 0 || nargs != 1U || c.lmx_graph_value_int(g, c.lmx_graph_get_in(g, root, checked_slot), @ checked) != 0 || checked != after
+    if: g = 0 || original = 0 || data = 0 || nargs != 1U || c.lmx_graph_int_value(g, c.lmx_graph_get_in(g, root, checked_slot), @ checked) != 0 || checked != after
         return: 109
     status := fd_verify_data(g, original, data, after)
     if: status != 0
@@ -135,7 +158,7 @@ fn: fd_callback (@: owner void; @@: refs void; size_t: nargs; @: dest void; @@: 
             return: 110
         ---
     ---
-    if: c.lmx_graph_assign_int(g, root, checked_slot, after + 1) != 0
+    if: c.lmx_graph_leaf_store_int(g, c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, root, checked_slot)), after + 1) != 0
         return: 111
     if: out != 0
         out[0] := 0
@@ -204,7 +227,7 @@ fn: fd_merge_callback (@: owner void; @@: refs void; size_t: nargs; @: dest void
     double: zero (cast: (double) 0)
     double: precise (cast: (double) 1) + c.DBL_EPSILON
     double: expected precise
-    if: c.lmx_graph_value_int(g, c.lmx_graph_get_in(g, root, checked_slot), @ checked) != 0 || checked < 0 || checked > 1
+    if: c.lmx_graph_int_value(g, c.lmx_graph_get_in(g, root, checked_slot), @ checked) != 0 || checked < 0 || checked > 1
         return: 120
     if: checked = 1
         expected := zero
@@ -214,7 +237,7 @@ fn: fd_merge_callback (@: owner void; @@: refs void; size_t: nargs; @: dest void
         return: 122
     if: fd_expect(arena, c.lmx_graph_get_in(g, m, 0U), abi, source, m, 0, @ zero) != 0 || fd_expect(arena, c.lmx_graph_get_in(g, n, 2U), alias_abi, alias_source, n, 0, @ precise) != 0 || c.lmx_pointer_value_in(arena, c.lmx_graph_get_in(g, n, 0U)) != c.lmx_graph_get_in(g, n, 2U) || c.lmx_pointer_value_in(arena, c.lmx_graph_get_in(g, n, 1U)) != c.lmx_graph_ref_cell_in(arena, n, 2U)
         return: 123
-    if: c.lmx_graph_assign_int(g, root, checked_slot, checked + 1) != 0
+    if: c.lmx_graph_leaf_store_int(g, c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, root, checked_slot)), checked + 1) != 0
         return: 124
     if: out != 0
         out[0] := 0
@@ -245,9 +268,9 @@ fn: fd_merge_siblings (@: g c.LmxGraph) int
     const: (@: abi c.LmxScalarABI fd_binding("f64", @ source))
     double: precise (cast: (double) 1) + c.DBL_EPSILON
     double: replacement c.strtod("3.5", 0)
-    @: p_value void c.lmx_graph_int(g, 1)
+    @: p_value void fd_int_leaf(g, 1)
     @: q_value void fd_cell(g, "q", abi, source, q, 0, @ precise)
-    @: r_value void c.lmx_graph_int(g, 3)
+    @: r_value void fd_int_leaf(g, 3)
     @: r_q void fd_cell(g, "q", abi, source, r, 0, @ replacement)
     @@: operands void (cast: (@@: void) c.calloc(2U, sizeof(@: void)))
     int: status 0
@@ -267,7 +290,7 @@ fn: fd_merge_siblings (@: g c.LmxGraph) int
     common := (cast: (@: c.Lmx) c.lmx_pointer_value_in(arena, fd_named(g, (cast: (@: c.Lmx) copied), "a")))
     if: common = 0 || common = p || common = q || common = r || c.lmx_graph_count(common) != 3U || c.lmx_pointer_value_in(arena, fd_named(g, (cast: (@: c.Lmx) copied), "b")) != common || c.lmx_pointer_value_in(arena, fd_named(g, (cast: (@: c.Lmx) copied), "c")) != common
         return: 129
-    if: fd_expect(arena, fd_named(g, common, "q"), abi, source, common, 0, @ precise) != 0 || c.lmx_graph_value_int(g, fd_named(g, common, "p"), @ number) != 0 || number != 1 || c.lmx_graph_value_int(g, fd_named(g, common, "r"), @ number) != 0 || number != 3 || fd_expect(arena, q_value, abi, source, q, 0, @ precise) != 0 || fd_expect(arena, r_q, abi, source, r, 0, @ replacement) != 0
+    if: fd_expect(arena, fd_named(g, common, "q"), abi, source, common, 0, @ precise) != 0 || c.lmx_graph_int_value(g, fd_named(g, common, "p"), @ number) != 0 || number != 1 || c.lmx_graph_int_value(g, fd_named(g, common, "r"), @ number) != 0 || number != 3 || fd_expect(arena, q_value, abi, source, q, 0, @ precise) != 0 || fd_expect(arena, r_q, abi, source, r, 0, @ replacement) != 0
         return: 130
     return: 0
 end: fd_merge_siblings
@@ -335,7 +358,7 @@ fn: fd_index_storage (@: g c.LmxGraph) int
     double: precise (cast: (double) 1) + c.DBL_EPSILON
     @: scalar void fd_cell(g, "indexScalar", abi, source, holder, 0, @ precise)
     @: pointer void fd_merge_pointer(g, scalar, "indexPointer")
-    @: giving_uninit void c.lmx_graph_uninit_int(g)
+    @: giving_uninit void fd_uninit_leaf(g)
     @: immutable_service void c.lmx_arena_pointer_cells_profiled(arena, c.lmx_type_immutable(c.LMX_TYPE_UNINIT_INT), 0, sizeof(@: void), c.lmx_arena_pointer_void_read, c.lmx_arena_pointer_void_write, 1U)
     @: explicit_reference void fd_merge_pointer(g, giving_uninit, "explicitUninitAddress")
     @: opaque void c.malloc(1U)
@@ -424,9 +447,9 @@ fn: fd_merge_singleton_alias (@: g c.LmxGraph) int
     @: m c.Lmx c.lmx_graph_lmx(g, 0, 2U)
     @: n c.Lmx c.lmx_graph_lmx(g, 0, 1U)
     @: o c.Lmx c.lmx_graph_lmx(g, 0, 1U)
-    @: first void c.lmx_graph_int(g, 1)
-    @: middle void c.lmx_graph_int(g, 2)
-    @: last void c.lmx_graph_int(g, 3)
+    @: first void fd_int_leaf(g, 1)
+    @: middle void fd_int_leaf(g, 2)
+    @: last void fd_int_leaf(g, 3)
     @: copied void 0
     @: common c.Lmx 0
     @@: operands void (cast: (@@: void) c.calloc(3U, sizeof(@: void)))
@@ -444,7 +467,7 @@ fn: fd_merge_singleton_alias (@: g c.LmxGraph) int
     if: status != 0 || copied = 0
         return: 146
     common := (cast: (@: c.Lmx) c.lmx_pointer_value_in(arena, fd_named(g, (cast: (@: c.Lmx) copied), "a")))
-    if: common = 0 || c.lmx_pointer_value_in(arena, fd_named(g, (cast: (@: c.Lmx) copied), "b")) != common || c.lmx_graph_value_int(g, fd_named(g, common, "x"), @ number) != 0 || number != 3 || c.lmx_graph_value_int(g, middle, @ number) != 0 || number != 2
+    if: common = 0 || c.lmx_pointer_value_in(arena, fd_named(g, (cast: (@: c.Lmx) copied), "b")) != common || c.lmx_graph_int_value(g, fd_named(g, common, "x"), @ number) != 0 || number != 3 || c.lmx_graph_int_value(g, middle, @ number) != 0 || number != 2
         return: 147
     return: 0
 end: fd_merge_singleton_alias
@@ -461,7 +484,7 @@ fn: fd_merge_parent_alias (@: g c.LmxGraph) int
     double: precise (cast: (double) 1) + c.DBL_EPSILON
     @: a void fd_cell(g, "x", abi, source, 0, 0, @ zero)
     @: b void fd_cell(g, "x", abi, source, 0, 0, @ precise)
-    @: q_value void c.lmx_graph_int(g, 3)
+    @: q_value void fd_int_leaf(g, 3)
     @: copied void 0
     @: child c.Lmx 0
     @: cell void 0
@@ -478,7 +501,7 @@ fn: fd_merge_parent_alias (@: g c.LmxGraph) int
         return: 151
     cell := fd_named(g, (cast: (@: c.Lmx) copied), "x")
     child := (cast: (@: c.Lmx) c.lmx_pointer_value_in(arena, fd_named(g, (cast: (@: c.Lmx) copied), "child")))
-    if: child = 0 || fd_named(g, child, "x") != cell || cell = a || cell = b || fd_expect(arena, cell, abi, source, 0, 0, @ precise) != 0 || c.lmx_graph_value_int(g, fd_named(g, child, "q"), @ number) != 0 || number != 3 || fd_expect(arena, a, abi, source, 0, 0, @ zero) != 0 || fd_expect(arena, b, abi, source, 0, 0, @ precise) != 0
+    if: child = 0 || fd_named(g, child, "x") != cell || cell = a || cell = b || fd_expect(arena, cell, abi, source, 0, 0, @ precise) != 0 || c.lmx_graph_int_value(g, fd_named(g, child, "q"), @ number) != 0 || number != 3 || fd_expect(arena, a, abi, source, 0, 0, @ zero) != 0 || fd_expect(arena, b, abi, source, 0, 0, @ precise) != 0
         return: 152
     return: 0
 end: fd_merge_parent_alias
@@ -487,7 +510,7 @@ fn: fd_merge_shared_slots (@: g c.LmxGraph) int
     @: arena c.LmxArena (cast: (@: c.LmxArena) g\arena)
     @: holder c.Lmx c.lmx_graph_lmx(g, 0, 1U)
     @: m c.Lmx c.lmx_graph_lmx(g, 0, 2U)
-    @: first void c.lmx_graph_int(g, 5)
+    @: first void fd_int_leaf(g, 5)
     @: replacement void c.lmx_graph_int(g, 9)
     @: copied void 0
     @@: cells void (cast: (@@: void) c.calloc(2U, sizeof(@: void)))
@@ -506,7 +529,7 @@ fn: fd_merge_shared_slots (@: g c.LmxGraph) int
     c.free((cast: (@: void) cells))
     if: status != 0 || copied = 0
         return: 155
-    if: c.lmx_graph_count((cast: (@: c.Lmx) copied)) != 2U || c.lmx_graph_ref_cell_in(arena, (cast: (@: c.Lmx) copied), 0U) != c.lmx_graph_ref_cell_in(arena, (cast: (@: c.Lmx) copied), 1U) || c.lmx_graph_ref_cell_in(arena, (cast: (@: c.Lmx) copied), 0U) = c.lmx_graph_ref_cell_in(arena, holder, 0U) || c.lmx_graph_get_in(g, (cast: (@: c.Lmx) copied), 0U) = first || c.lmx_graph_get_in(g, (cast: (@: c.Lmx) copied), 0U) != c.lmx_graph_get_in(g, (cast: (@: c.Lmx) copied), 1U) || c.lmx_graph_value_int(g, c.lmx_graph_get_in(g, (cast: (@: c.Lmx) copied), 0U), @ value) != 0 || value != 5
+    if: c.lmx_graph_count((cast: (@: c.Lmx) copied)) != 2U || c.lmx_graph_ref_cell_in(arena, (cast: (@: c.Lmx) copied), 0U) != c.lmx_graph_ref_cell_in(arena, (cast: (@: c.Lmx) copied), 1U) || c.lmx_graph_ref_cell_in(arena, (cast: (@: c.Lmx) copied), 0U) = c.lmx_graph_ref_cell_in(arena, holder, 0U) || c.lmx_graph_get_in(g, (cast: (@: c.Lmx) copied), 0U) = first || c.lmx_graph_get_in(g, (cast: (@: c.Lmx) copied), 0U) != c.lmx_graph_get_in(g, (cast: (@: c.Lmx) copied), 1U) || c.lmx_graph_int_value(g, c.lmx_graph_get_in(g, (cast: (@: c.Lmx) copied), 0U), @ value) != 0 || value != 5
         return: 156
     if: c.lmx_graph_put_in(g, (cast: (@: c.Lmx) copied), 0U, replacement) != 0 || c.lmx_graph_get_in(g, (cast: (@: c.Lmx) copied), 1U) != replacement || c.lmx_graph_get_in(g, holder, 0U) != first
         return: 156
@@ -519,8 +542,8 @@ fn: fd_merge_reference_cell (@: g c.LmxGraph) int
     @: q c.Lmx c.lmx_graph_lmx(g, 0, 1U)
     @: m c.Lmx c.lmx_graph_lmx(g, 0, 1U)
     @: n c.Lmx c.lmx_graph_lmx(g, 0, 2U)
-    @: p_value void c.lmx_graph_int(g, 1)
-    @: q_value void c.lmx_graph_int(g, 2)
+    @: p_value void fd_int_leaf(g, 1)
+    @: q_value void fd_int_leaf(g, 2)
     @: late_ref void fd_merge_ref(g, q, "a")
     @: copied void 0
     @: reference void 0
@@ -579,7 +602,7 @@ fn: fd_merge_check () int
     @: x void fd_cell(g, "x", abi, source, m, 0, @ zero)
     @: late void fd_cell(g, "x", alias_abi, alias_source, n, 0, @ precise)
     @: mismatch void fd_cell(g, "x", bad_abi, bad_source, bad, 0, @ bad_value)
-    @: only_m void c.lmx_graph_int(g, 8)
+    @: only_m void fd_int_leaf(g, 8)
     @: cell_pointer void 0
     @: slot_pointer void c.lmx_pointer_new_profiled(c.LMX_TYPE_CELL_POINTER, @ arena, 0)
     c.LmxWalkPlace: place
@@ -623,7 +646,7 @@ fn: fd_merge_check () int
     if: status != 0 || invoked\present != 0
         c.fprintf(c.stderr, "merge work status %d\n", status)
         return: 137
-    if: c.lmx_graph_value_int(g, fd_named(g, root, "merge_checks"), @ checked) != 0 || checked != 2
+    if: c.lmx_graph_int_value(g, fd_named(g, root, "merge_checks"), @ checked) != 0 || checked != 2
         return: 138
     status := fd_merge_siblings(g)
     if: status = 0
@@ -635,7 +658,7 @@ fn: fd_merge_check () int
     if: status != 0
         return: status
     status := c.lmx_graph_invoke_value(g, bad_work, 0, 0U, @ invoked)
-    if: status != 4 || c.lmx_graph_named(g, bad_data, c.lmx_graph_intern("merged", 6U)) != c.lmx_graph_count(bad_data) || arena\activation != 0 || arena\execution_roots != 0 || c.lmx_graph_value_int(g, fd_named(g, root, "merge_checks"), @ checked) != 0 || checked != 2 || fd_expect(@ arena, x, abi, source, m, 0, @ zero) != 0
+    if: status != 4 || c.lmx_graph_named(g, bad_data, c.lmx_graph_intern("merged", 6U)) != c.lmx_graph_count(bad_data) || arena\activation != 0 || arena\execution_roots != 0 || c.lmx_graph_int_value(g, fd_named(g, root, "merge_checks"), @ checked) != 0 || checked != 2 || fd_expect(@ arena, x, abi, source, m, 0, @ zero) != 0
         return: 139
     c.lmx_graph_space_close(g, opened)
     c.lmx_graph_close(g)
@@ -720,7 +743,7 @@ fn: fd_mapped_check () int
     if: status != 0
         @: built_f c.Lmx (cast: (@: c.Lmx) c.lmx_graph_space_find(g, make, c.lmx_graph_intern("F", 1U)))
         @: built_again c.Lmx (cast: (@: c.Lmx) c.lmx_graph_space_find(g, make, c.lmx_graph_intern("Again", 5U)))
-        c.lmx_graph_value_int(g, fd_named(g, root, "checked"), @ checked)
+        c.lmx_graph_int_value(g, fd_named(g, root, "checked"), @ checked)
         c.fprintf(c.stderr, "fn_data Make status=%d checked=%d F=%p Again=%p\n", status, checked, (cast: (@: void) built_f), (cast: (@: void) built_again))
         if: built_f != 0
             c.fprintf(c.stderr, "fn_data F method=%d data=%p count=%zu\n", (cast: (int) c.lmx_graph_method(g, built_f)), (cast: (@: void) c.lmx_graph_method_data(g, built_f)), c.lmx_graph_count(c.lmx_graph_method_data(g, built_f)))
@@ -729,7 +752,7 @@ fn: fd_mapped_check () int
             c.fprintf(c.stderr, "fn_data Again method=%d data=%p count=%zu\n", (cast: (int) c.lmx_graph_method(g, built_again)), (cast: (@: void) c.lmx_graph_method_data(g, built_again)), c.lmx_graph_count(c.lmx_graph_method_data(g, built_again)))
         ---
         return: 87
-    if: c.lmx_graph_value_int(g, fd_named(g, root, "checked"), @ checked) != 0 || checked != 2 || fd_word_cross() != 0
+    if: c.lmx_graph_int_value(g, fd_named(g, root, "checked"), @ checked) != 0 || checked != 2 || fd_word_cross() != 0
         return: 88
     c.lmx_graph_space_close(g, opened)
     c.lmx_graph_close(g)

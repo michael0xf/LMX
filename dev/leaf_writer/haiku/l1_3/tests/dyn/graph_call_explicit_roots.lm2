@@ -29,7 +29,7 @@ fn: cer_field (@: g c.LmxGraph; @: record c.Lmx; @: name char) @: void
 
 fn: cer_number (@: g c.LmxGraph; @: cell void) int
     int: number -1000
-    if: cell = 0 || c.lmx_graph_value_int(g, cell, @ number) != 0
+    if: cell = 0 || c.lmx_graph_int_value(g, cell, @ number) != 0
         return: -1000
     return: number
 
@@ -43,6 +43,8 @@ fn: cer_probe (@: owner void; @@: refs void; size_t: nargs; @: dest void; @@: ou
     @: counter c.Lmx 0
     @: entered void 0
     @: loops void 0
+    @: loops_leaf void 0
+    @: entered_leaf void 0
     @: roots c.LmxExecutionRoots 0
     c.LmxWalkValue: one
     size_t: steps 0U
@@ -69,13 +71,16 @@ fn: cer_probe (@: owner void; @@: refs void; size_t: nargs; @: dest void; @@: ou
         steps := steps + 1U
     ---
     if: roots != 0
-        if: c.lmx_int_store_known(loops, cer_number(g, loops) + 1) != 0
+        loops_leaf := c.lmx_graph_binding_leaf(g, loops)
+        if: c.lmx_graph_leaf_store_int(g, loops_leaf, cer_number(g, loops) + 1) != 0
             return: 177
         ---
         return: 178
-    if: c.lmx_int_store_known(loops, 0) != 0 || c.lmx_gc_sweep(arena, c.lmx_arena_generation_next(arena)) != c.LMX_GC_OK
+    loops_leaf := c.lmx_graph_binding_leaf(g, loops)
+    if: c.lmx_graph_leaf_store_int(g, loops_leaf, 0) != 0 || c.lmx_gc_sweep(arena, c.lmx_arena_generation_next(arena)) != c.LMX_GC_OK
         return: 179
-    if: c.lmx_int_store_known(entered, cer_number(g, entered) + 1) != 0 || c.lmx_walk_value_num(@ one, c.LMX_TYPE_INT, 1U) != c.LMX_WALK_OK
+    entered_leaf := c.lmx_graph_binding_leaf(g, entered)
+    if: c.lmx_graph_leaf_store_int(g, entered_leaf, cer_number(g, entered) + 1) != 0 || c.lmx_walk_value_num(@ one, c.LMX_TYPE_INT, 1U) != c.LMX_WALK_OK
         return: 180
     return: c.lmx_call_result_value(arena, code, @ one, dest, out, result)
 
@@ -84,10 +89,12 @@ fn: cer_probe (@: owner void; @@: refs void; size_t: nargs; @: dest void; @@: ou
 fn: cer_solo (@: owner void; @@: refs void; size_t: nargs; @: dest void; @@: out void; @: arena c.LmxArena; @: code c.Lmx; @: inputs c.LmxWalkValue; @: result c.LmxWalkValue) int
     @: g c.LmxGraph arena\graph_metadata
     @: cell void 0
+    @: cell_leaf void 0
     if: owner != 0 || nargs != 0U || code = 0 || c.lmx_graph_kind(g, (cast: (@: void) code)) != 4
         return: 181
     cell := c.lmx_graph_get_in(g, code, 0U)
-    if: c.lmx_int_store_known(cell, cer_number(g, cell) + 1) != 0
+    cell_leaf := c.lmx_graph_binding_leaf(g, cell)
+    if: c.lmx_graph_leaf_store_int(g, cell_leaf, cer_number(g, cell) + 1) != 0
         return: 182
     if: out != 0
         out[0] := 0

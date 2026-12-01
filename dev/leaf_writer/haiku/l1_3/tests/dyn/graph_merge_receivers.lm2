@@ -20,7 +20,7 @@ fn: gmr_value (@: g c.LmxGraph; @: owner c.Lmx) int
     int: number -1000
     if: c.lmx_graph_receiving_view(g, c.lmx_graph_get_in(g, owner, 0U), @ leaf, @ flag) != 0
         return: -1000
-    if: c.lmx_graph_value_int(g, leaf, @ number) != 0
+    if: c.lmx_graph_int_value(g, leaf, @ number) != 0
         return: -1000
     return: number
 

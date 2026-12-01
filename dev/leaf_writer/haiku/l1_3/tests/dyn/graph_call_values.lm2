@@ -14,6 +14,28 @@ include: "<stdio.h>" "<stdlib.h>" "<string.h>" "<float.h>"
 fn: gv_binding (@: name char; @@: source void) const: @: c.LmxScalarABI
     return: c.lmx_graph_scalar_binding(c.lmx_graph_intern(name, c.strlen(name)), source)
 
+# L1.3 (SPEC-L1-3 section 4): a named hand-built int place with value is a leaf of the int row (kind 10). The caller names
+# the leaf as the cell was named.
+fn: gv_int_leaf (@: g c.LmxGraph; int: value) @: void
+    @: arena c.LmxArena (cast: (@: c.LmxArena) g\arena)
+    @: row c.Lmx c.lmx_graph_row_description(g, c.lmx_graph_intern("int", 3U))
+    @: leaf void 0
+    if: g = 0 || row = 0
+        return: 0
+    leaf := c.lmx_arena_take_leaf(arena, row)
+    if: leaf = 0 || c.lmx_graph_leaf_store_int(g, leaf, value) != 0
+        return: 0
+    return: leaf
+end: gv_int_leaf
+
+# L1.3 (read of a place: lmx_graph_int_value): the number of the place, or -1000 when the read is refused.
+fn: gv_read (@: g c.LmxGraph; @: address) int
+    int: number -1000
+    if: c.lmx_graph_int_value(g, address, @ number) != 0
+        return: -1000
+    return: number
+end: gv_read
+
 # Each metadata node has its own allocation profile. An unrelated live node
 # cannot preserve it merely by sharing the ordinary Structure chunk.
 fn: gv_node (@: arena c.LmxArena; int: tag) @: c.Lmx
@@ -216,12 +238,14 @@ fn: gv_witness (@: g c.LmxGraph; const: (@: abi c.LmxScalarABI); @: source void;
 # No source field or retained C owner stores any of those graph addresses.
 fn: gv_produce (@: owner void; @@: refs void; size_t: nargs; @: dest void; @@: out void; @: arena c.LmxArena; @: code c.Lmx; @: inputs c.LmxWalkValue; @: result c.LmxWalkValue) int
     @: counter void c.lmx_graph_get((cast: (@: c.Lmx) owner), 0U)
+    @: g c.LmxGraph arena\graph_metadata
+    int: counter_value 0
     @: source void 0
     const: (@: abi c.LmxScalarABI gv_binding("double", @ source))
     c.LmxWalkValue: value
     @: value_p c.LmxWalkValue @ value
     double: precise (cast: (double) 1) + c.DBL_EPSILON
-    if: nargs != 0U || counter = 0 || abi = 0 || c.lmx_int_store_known(counter, c.lmx_int_value_known(counter) + 1) != 0
+    if: nargs != 0U || counter = 0 || abi = 0 || c.lmx_graph_int_value(g, counter, @ counter_value) != 0 || c.lmx_graph_leaf_store_int(g, c.lmx_graph_binding_leaf(g, counter), counter_value + 1) != 0
         return: 171
     c.lmx_walk_value_clear(value_p)
     if: gv_metadata(arena, value_p, 9U, 0, abi) != 0 || c.lmx_walk_value_foreign_capture(arena, @ precise, c.LMX_TYPE_FOREIGN, abi, (cast: (@: c.Lmx) value_p\physical_profile), value_p, value_p) != c.LMX_WALK_OK
@@ -230,8 +254,10 @@ fn: gv_produce (@: owner void; @@: refs void; size_t: nargs; @: dest void; @@: o
 
 fn: gv_collect (@: owner void; @@: refs void; size_t: nargs; @: dest void; @@: out void; @: arena c.LmxArena; @: code c.Lmx; @: inputs c.LmxWalkValue; @: result c.LmxWalkValue) int
     @: counter void c.lmx_graph_get((cast: (@: c.Lmx) owner), 0U)
+    @: g c.LmxGraph arena\graph_metadata
+    int: counter_value 0
     c.LmxWalkValue: value
-    if: nargs != 0U || counter = 0 || c.lmx_int_store_known(counter, c.lmx_int_value_known(counter) + 1) != 0
+    if: nargs != 0U || counter = 0 || c.lmx_graph_int_value(g, counter, @ counter_value) != 0 || c.lmx_graph_leaf_store_int(g, c.lmx_graph_binding_leaf(g, counter), counter_value + 1) != 0
         return: 172
     # In FreeEcho this is the first body operation. The free name immutable is read after it, so its first read
     # takes the Value from the native parent's input once the companions have lost their edges and the sweep ran.
@@ -251,10 +277,10 @@ fn: gv_pending_value (@: g c.LmxGraph; @: root c.Lmx) int
     @: produce_data c.Lmx c.lmx_graph_lmx(g, 0, 1U)
     @: collect_data c.Lmx c.lmx_graph_lmx(g, 0, 1U)
     @: use_data c.Lmx c.lmx_graph_lmx(g, 0, 3U)
-    @: made void c.lmx_graph_int(g, 0)
-    @: collected void c.lmx_graph_int(g, 0)
-    @: used void c.lmx_graph_int(g, 0)
-    @: second void c.lmx_graph_int(g, 0)
+    @: made void gv_int_leaf(g, 0)
+    @: collected void gv_int_leaf(g, 0)
+    @: used void gv_int_leaf(g, 0)
+    @: second void gv_int_leaf(g, 0)
     @@: codes void c.calloc(4U, sizeof(@: void))
     @: source void 0
     const: (@: abi c.LmxScalarABI gv_binding("double", @ source))
@@ -283,8 +309,8 @@ fn: gv_pending_value (@: g c.LmxGraph; @: root c.Lmx) int
     # Use runs `data\used := data\used + 1`. An explicit path write replaces the graph fragment of the field (the book,
     # #frame-and-graph-assignment): a new int cell stands in slot 2 of use_data, and the C variable used keeps the old
     # cell. The count is read from the current slot; the old cell stays 0, so the write was not made in place.
-    if: status != 0 || value\present = 0 || value\kind != c.LMX_WALK_VALUE_FOREIGN || value\type != c.LMX_TYPE_FOREIGN || value\scalar_abi != abi || gv_check_metadata(arena, value, 9U) != 0 || c.lmx_walk_value_scalar_storage(g\arena, value, c.LMX_TYPE_FOREIGN, abi) != c.LMX_WALK_OK || c.memcmp((cast: (const: @: void) value\ref), @ precise, abi\size) != 0 || c.lmx_int_value_known(made) != 1 || c.lmx_int_value_known(collected) != 1 || c.lmx_int_value_known(c.lmx_graph_get(use_data, 2U)) != 1 || c.lmx_graph_get(use_data, 2U) = used || c.lmx_int_value_known(used) != 0 || arena\activation != 0 || arena\execution_roots != @ code_roots
-        c.fprintf(c.stderr, "graph call pending Value status=%d made=%d collected=%d used=%d old=%d\n", status, (cast: (int) c.lmx_int_value_known(made)), (cast: (int) c.lmx_int_value_known(collected)), (cast: (int) c.lmx_int_value_known(c.lmx_graph_get(use_data, 2U))), (cast: (int) c.lmx_int_value_known(used)))
+    if: status != 0 || value\present = 0 || value\kind != c.LMX_WALK_VALUE_FOREIGN || value\type != c.LMX_TYPE_FOREIGN || value\scalar_abi != abi || gv_check_metadata(arena, value, 9U) != 0 || c.lmx_walk_value_scalar_storage(g\arena, value, c.LMX_TYPE_FOREIGN, abi) != c.LMX_WALK_OK || c.memcmp((cast: (const: @: void) value\ref), @ precise, abi\size) != 0 || gv_read(g, made) != 1 || gv_read(g, collected) != 1 || gv_read(g, c.lmx_graph_get(use_data, 2U)) != 1 || c.lmx_graph_get(use_data, 2U) = used || gv_read(g, used) != 0 || arena\activation != 0 || arena\execution_roots != @ code_roots
+        c.fprintf(c.stderr, "graph call pending Value status=%d made=%d collected=%d used=%d old=%d\n", status, (cast: (int) gv_read(g, made)), (cast: (int) gv_read(g, collected)), (cast: (int) gv_read(g, c.lmx_graph_get(use_data, 2U))), (cast: (int) gv_read(g, used)))
         return: 174
     c.lmx_execution_roots_restore(g\arena, roots_before)
     c.free(codes)

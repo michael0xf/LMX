@@ -19,7 +19,7 @@ fn: gi_field (@: g c.LmxGraph; @: root c.Lmx; @: name char) @: void
 
 fn: gi_number (@: g c.LmxGraph; @: root c.Lmx; @: name char) int
     int: number -1000
-    if: c.lmx_graph_value_int(g, gi_field(g, root, name), @ number) != 0
+    if: c.lmx_graph_int_value(g, gi_field(g, root, name), @ number) != 0
         return: -1000
     return: number
 
@@ -54,7 +54,7 @@ fn: gi_input (@: g c.LmxGraph; c.LmxGraphInput@: input; @: data c.Lmx; size_t: o
         return: 4
     if: c.strcmp(text, name) != 0
         return: 5
-    if: c.lmx_graph_value_int(g, c.lmx_graph_get_in(g, input\holder, input\at), @ number) != 0 || number != value
+    if: c.lmx_graph_int_value(g, c.lmx_graph_get_in(g, input\holder, input\at), @ number) != 0 || number != value
         return: 6
     if: input\declared != c.lmx_graph_get_in(g, input\holder, input\at)
         return: 7

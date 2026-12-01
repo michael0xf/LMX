@@ -17,7 +17,7 @@ fn: cf_field (@: g c.LmxGraph; @: root c.Lmx; @: name char) @: void
 
 fn: cf_number (@: g c.LmxGraph; @: root c.Lmx; @: name char) int
     int: number -1000
-    if: c.lmx_graph_value_int(g, cf_field(g, root, name), @ number) != 0
+    if: c.lmx_graph_int_value(g, cf_field(g, root, name), @ number) != 0
         return: -1000
     return: number
 
@@ -45,7 +45,7 @@ fn: cf_descriptor_entry (@: owner void; @@: refs void; size_t: nargs; @: dest vo
     root := (cast: (@: c.Lmx) decl\parent)
     counter := cf_named(g, root, "Counter")
     cell := cf_field(g, counter, "calls")
-    if: counter = 0 || cell = 0 || c.lmx_graph_value_int(g, cell, @ calls) != 0 || c.lmx_int_store_known(cell, calls + 1) != 0
+    if: counter = 0 || cell = 0 || c.lmx_graph_int_value(g, cell, @ calls) != 0 || c.lmx_graph_leaf_store_int(g, c.lmx_graph_binding_leaf(g, cell), calls + 1) != 0
         return: 127
     if: out != 0
         out[0] := 0
@@ -76,6 +76,7 @@ fn: cf_frames_check () int
     @: description c.Lmx 0
     @: description_data c.Lmx 0
     @: declaration c.Lmx 0
+    @: calls_leaf void 0
     @: descriptor c.Lmx 0
     @: file c.FILE 0
     @@: actuals void c.calloc(1U, sizeof(@: void))
@@ -191,21 +192,22 @@ fn: cf_frames_check () int
     status := c.lmx_graph_invoke_value(g, description, 0, 0U, @ result)
     if: cf_expect(g, status, @ result, 5, 122) != 0 || cf_number(g, counter, "calls") != 6 || c.lmx_graph_get_in(g, description_data, 0U) != (cast: (@: void) declaration) || c.lmx_graph_kind(g, (cast: (@: void) declaration)) != 4
         return: 122
-    if: c.lmx_graph_value_int(g, c.lmx_graph_get_in(g, declaration, 1U), @ rhs) != 0 || rhs != 5
+    if: c.lmx_graph_int_value(g, c.lmx_graph_get_in(g, declaration, 1U), @ rhs) != 0 || rhs != 5
         return: 122
     status := c.lmx_graph_invoke_value(g, description, 0, 0U, @ result)
-    if: cf_expect(g, status, @ result, 5, 123) != 0 || cf_number(g, counter, "calls") != 6 || c.lmx_graph_get_in(g, description_data, 0U) != (cast: (@: void) declaration) || c.lmx_graph_kind(g, (cast: (@: void) declaration)) != 4 || c.lmx_graph_value_int(g, c.lmx_graph_get_in(g, declaration, 1U), @ rhs) != 0 || rhs != 5 || arena\activation != 0 || arena\execution_roots != 0
+    if: cf_expect(g, status, @ result, 5, 123) != 0 || cf_number(g, counter, "calls") != 6 || c.lmx_graph_get_in(g, description_data, 0U) != (cast: (@: void) declaration) || c.lmx_graph_kind(g, (cast: (@: void) declaration)) != 4 || c.lmx_graph_int_value(g, c.lmx_graph_get_in(g, declaration, 1U), @ rhs) != 0 || rhs != 5 || arena\activation != 0 || arena\execution_roots != 0
         return: 123
     descriptor := cf_named(g, root, "cf_descriptor")
     if: descriptor = 0 || (cast: (c.LmxEntry) c.lmx_native_entry(@arena, descriptor)) != 0
         return: 124
-    if: c.lmx_graph_value_int(g, cf_field(g, counter, "calls"), @ rhs) != 0
+    if: c.lmx_graph_int_value(g, cf_field(g, counter, "calls"), @ rhs) != 0
         return: 124
     status := c.lmx_graph_call_data(g, 0, descriptor, 1)
     if: status != 0 || cf_number(g, counter, "calls") != rhs + 1
         c.fprintf(c.stderr, "descriptor baseline: status=%d counter=%d\n", status, cf_number(g, counter, "calls"))
         return: 124
-    if: c.lmx_int_store_known(cf_field(g, counter, "calls"), 7) != 0
+    calls_leaf := c.lmx_graph_binding_leaf(g, cf_field(g, counter, "calls"))
+    if: c.lmx_graph_leaf_store_int(g, calls_leaf, 7) != 0
         return: 124
     if: c.lmx_native_install(@arena, descriptor, (cast: (c.LmxPrimitiveEntry) c.cf_descriptor_entry), 0, 0, 0, 0, 0) != 0
         return: 1

@@ -194,6 +194,14 @@ fn: gs_touch (@: owner void; @@: refs void; size_t: nargs; @: dest void; @@: out
         c.lmx_walk_value_clear(result)
     return: 0
 
+# L1.3 (read of a place: lmx_graph_int_value): the number of the place, or -1000 when the read is refused.
+fn: gs_read (@: g c.LmxGraph; @: address) int
+    int: number -1000
+    if: c.lmx_graph_int_value(g, address, @ number) != 0
+        return: -1000
+    return: number
+end: gs_read
+
 # The assertion owner keeps the current int-reference chunk through one real
 # reference cell. It fills that chunk before the call, isolating pending actuals in a new chunk.
 # The full-Value route no longer consumes that temporary reference wrapper.
@@ -203,6 +211,8 @@ fn: gs_pending_collect (@: owner void; @@: refs void; size_t: nargs; @: dest voi
     @: pool c.LmxPool arena\arrays
     @: pending void 0
     @: counter void c.lmx_graph_get((cast: (@: c.Lmx) owner), 0U)
+    @: g c.LmxGraph arena\graph_metadata
+    int: counter_value 0
     @: source void 0
     const: (@: abi c.LmxScalarABI gs_binding("int", @ source))
     c.LmxWalkValue: value
@@ -218,7 +228,7 @@ fn: gs_pending_collect (@: owner void; @@: refs void; size_t: nargs; @: dest voi
         return: 121
     if: c.lmx_gc_sweep(arena, c.lmx_arena_generation_next(arena)) != c.LMX_GC_OK || c.lmx_range_cell_pool(arena, pending) != 0
         return: 122
-    if: c.lmx_int_store_known(counter, c.lmx_int_value_known(counter) + 1) != 0 || c.lmx_walk_value_foreign_capture(arena, @ number, c.LMX_TYPE_FOREIGN, abi, 0, 0, @ value) != c.LMX_WALK_OK
+    if: c.lmx_graph_int_value(g, counter, @ counter_value) != 0 || c.lmx_graph_leaf_store_int(g, c.lmx_graph_binding_leaf(g, counter), counter_value + 1) != 0 || c.lmx_walk_value_foreign_capture(arena, @ number, c.LMX_TYPE_FOREIGN, abi, 0, 0, @ value) != c.LMX_WALK_OK
         return: 123
     return: c.lmx_call_result_value(arena, code, @ value, dest, out, result)
 
@@ -267,7 +277,7 @@ fn: gs_pending_actuals () int
     target := c.lmx_graph_get(root, c.lmx_graph_named(g, root, c.lmx_graph_intern("number", 6U)))
     anchor := c.lmx_graph_ref_int(g, target)
     pool := c.lmx_range_cell_pool(@ arena, anchor)
-    if: pending = 0 || pool = 0 || pool\type != c.LMX_TYPE_GRAPH_INT_REF || pool\tail = 0 || c.lmx_graph_kind(g, target) != 1
+    if: pending = 0 || pool = 0 || pool\type != c.LMX_TYPE_GRAPH_INT_REF || pool\tail = 0 || c.lmx_graph_kind(g, target) != 10
         c.fprintf(c.stderr, "pending setup Pending=%p target=%p kind=%d anchor=%p pool=%p\n", (cast: (@: void) pending), target, c.lmx_graph_kind(g, target), anchor, (cast: (@: void) pool))
         if: pool != 0
             c.fprintf(c.stderr, "pending setup pool type=%d expected=%d head=%p tail=%p\n", (cast: (int) pool\type), c.LMX_TYPE_GRAPH_INT_REF, (cast: (@: void) pool\head), (cast: (@: void) pool\tail))
@@ -290,8 +300,8 @@ fn: gs_pending_actuals () int
     span_ok := (cast: (int) (arena\execution_roots = @ anchor_roots))
     c.lmx_execution_roots_restore(@ arena, roots_before)
     answer := c.lmx_graph_get(root, c.lmx_graph_named(g, root, c.lmx_graph_intern("answer", 6U)))
-    if: status != 0 || c.lmx_graph_value_int(g, answer, @ number) != 0 || number != 80 || c.lmx_int_value_known(counter) != 2 || arena\activation != 0 || span_ok = 0 || arena\execution_roots != 0
-        c.fprintf(c.stderr, "pending actuals status=%d answer=%d counter=%d\n", status, number, c.lmx_int_value_known(counter))
+    if: status != 0 || c.lmx_graph_int_value(g, answer, @ number) != 0 || number != 80 || gs_read(g, counter) != 2 || arena\activation != 0 || span_ok = 0 || arena\execution_roots != 0
+        c.fprintf(c.stderr, "pending actuals status=%d answer=%d counter=%d\n", status, number, gs_read(g, counter))
         return: 126
     # The retained declaration namespace legitimately owns older reference
     # chunks. Close it before proving that only the explicit anchor survives.

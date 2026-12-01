@@ -15,7 +15,7 @@ end: gp_named
 fn: gp_number (@: g c.LmxGraph; @: owner c.Lmx; @: name char) int
     int: number -1000
     @: raw void c.lmx_graph_place_cell(g, owner, c.lmx_graph_named(g, owner, c.lmx_graph_intern(name, c.strlen(name))))
-    if: c.lmx_graph_value_int(g, raw, @ number) != 0
+    if: c.lmx_graph_int_value(g, raw, @ number) != 0
         return: -1000
     return: number
 end: gp_number

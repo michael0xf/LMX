@@ -1369,7 +1369,7 @@ fn: decl_types (c.FILE@: f) int
         return: 1
     if: c.fputs("    fn: lmx_types_level (@: LmxArena arena; @: Lmx description; @: int ctor; @: size_t count; @@: size_t axes; @@: Lmx element) int\n    fn: lmx_types_is_description (@: LmxArena arena; @: void value) int\n    fn: lmx_types_deref (@: LmxArena arena; @: Lmx description) @: Lmx\n", f) < 0
         return: 1
-    if: c.fputs("    fn: lmx_types_payload_kind (@: LmxArena arena; @: Lmx description) int\n    fn: lmx_types_absent_of (@: LmxArena arena; @: Lmx description) @: Lmx\n    fn: lmx_types_computed_type (@: LmxArena arena) @: Lmx\n    fn: lmx_types_declaration (@: LmxArena arena; @: Lmx head) @: Lmx\n", f) < 0
+    if: c.fputs("    fn: lmx_types_payload_kind (@: Lmx description) int\n    fn: lmx_types_absent_of (@: Lmx description) @: Lmx\n    fn: lmx_types_computed_type (@: LmxArena arena) @: Lmx\n    fn: lmx_types_declaration (@: LmxArena arena; @: Lmx head) @: Lmx\n", f) < 0
         return: 1
     if: c.fputs("end: prototype\n", f) < 0
         return: 1

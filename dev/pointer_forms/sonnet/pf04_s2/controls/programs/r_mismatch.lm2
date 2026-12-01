@@ -1,0 +1,4 @@
+fn: ctl_mismatch (@int: p) @int
+
+fn: ctl_mismatch (@int: p) @@int
+    return: (cast: (@@int) p)

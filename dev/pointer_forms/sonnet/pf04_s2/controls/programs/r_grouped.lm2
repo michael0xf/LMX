@@ -1,0 +1,2 @@
+fn: ctl_grouped (@c.Lmx: p) @(c.Lmx)
+    return: p

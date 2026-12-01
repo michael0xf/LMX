@@ -595,17 +595,91 @@ fn: lm_compiler_ret_type_word (const: (c.LmP0Text@: word); int: depth; int: is_c
     return: (cast: (int) (0))
 end: lm_compiler_ret_type_word
 
-fn: lm_compiler_ret_type_node (const: (c.LmP0Node@: rt); int@: out_ty) int
-    int: ft
+# The TYPE of a function result from its first field (pf04 stage 2): a prefix TYPE by the one consumer, out_after the
+# field past it; else the node as before -- a lowered or colon form --, out_after the next field. 1 and the contract (0
+# for a node of no TYPE); else the consumer's refusal (lm_compiler_type_refusal).
+fn: lm_compiler_result_read (const: (@c.LmP0Field: field); @@c.L2TypeContract: out_contract; @@c.LmP0Field: out_after) int
+    int: status c.lm_compiler_type_read(field, out_contract, out_after)
+    if: status = 0
+        out_contract[0] := c.lm_compiler_contract_type((cast: (@c.LmP0Node) field\value))
+        out_after[0] := c.lm_compiler_next_active((cast: (@c.LmP0Field) field\next))
+        return: 1
+    ---
+    if: status = 1
+        out_after[0] := c.lm_compiler_next_active(out_after[0])
+    ---
+    return: status
+end: lm_compiler_result_read
+
+# The return code of the result written from field; 8 (no result) for 0. 0, or 1 for a TYPE no result takes.
+fn: lm_compiler_ret_type_field (const: (@c.LmP0Field: field); @int: out_ty) int
+    @c.L2TypeContract: contract 0
+    @c.LmP0Field: after 0
+    int: ft 0
     if: out_ty = 0
-        return: (cast: (int) (1))
-    \out_ty := 8
-    if: rt = 0
-        return: (cast: (int) (0))
-    if: lm_compiler_contract_formal((cast: (c.L2TypeContract@) (c.lm_compiler_contract_type(rt))), @ ft) != 0
-        return: (cast: (int) (1))
-    return: (cast: (int) (c.lm_compiler_ret_code_of_formal(ft, out_ty)))
-end: lm_compiler_ret_type_node
+        return: 1
+    ---
+    out_ty[0] := 8
+    if: field = 0
+        return: 0
+    ---
+    if: lm_compiler_result_read(field, @ contract, @ after) != 1 || lm_compiler_contract_formal(contract, @ ft) != 0
+        return: 1
+    ---
+    return: c.lm_compiler_ret_code_of_formal(ft, out_ty)
+end: lm_compiler_ret_type_field
+
+# 1 when two contracts are one: kind, depth, extent, word and the levels under them.
+fn: lm_compiler_contract_equal (@c.L2TypeContract: a; @c.L2TypeContract: b) int
+    if: a = 0 && b = 0
+        return: 1
+    if: a = 0 || b = 0
+        return: 0
+    if: a\kind != b\kind || a\depth != b\depth || a\extent != b\extent
+        return: 0
+    ---
+    if: a\word = 0 || b\word = 0
+        if: a\word != b\word
+            return: 0
+        ---
+    else:
+        if: c.lm_compiler_text_same((cast: (@c.LmP0Text) a\word), (cast: (@c.LmP0Text) b\word)) = 0
+            return: 0
+        ---
+    ---
+    @c.L2TypeContract: below_a (cast: (@c.L2TypeContract) a\operand)
+    @c.L2TypeContract: below_b (cast: (@c.L2TypeContract) b\operand)
+    return: lm_compiler_contract_equal(below_a, below_b)
+end: lm_compiler_contract_equal
+
+# 1 when two function results write one TYPE: two nodes of the earlier forms compare as nodes; a prefix result compares
+# by its contract.
+fn: lm_compiler_result_same (const: (@c.LmP0Field: a); const: (@c.LmP0Field: b)) int
+    @c.L2TypeContract: first 0
+    @c.L2TypeContract: second 0
+    @c.LmP0Field: after 0
+    int: seen_a 0
+    int: seen_b 0
+    if: a = 0 && b = 0
+        return: 1
+    if: a = 0 || b = 0
+        return: 0
+    seen_a := c.lm_compiler_type_read(a, @ first, @ after)
+    seen_b := c.lm_compiler_type_read(b, @ second, @ after)
+    if: seen_a = 0 && seen_b = 0
+        return: c.lm_compiler_type_nodes_same((cast: (@c.LmP0Node) a\value), (cast: (@c.LmP0Node) b\value))
+    ---
+    if: (seen_a != 0 && seen_a != 1) || (seen_b != 0 && seen_b != 1)
+        return: 0
+    ---
+    if: seen_a = 0
+        first := c.lm_compiler_contract_type((cast: (@c.LmP0Node) a\value))
+    ---
+    if: seen_b = 0
+        second := c.lm_compiler_contract_type((cast: (@c.LmP0Node) b\value))
+    ---
+    return: (cast: (int) (first != 0 && lm_compiler_contract_equal(first, second) != 0))
+end: lm_compiler_result_same
 
 fn: lm_compiler_predef_file_result_ty (const: (c.LmP0Text@: name); const: (c.LmP0Text@: quoted); int@: out_ty) int
     size_t: n
@@ -617,7 +691,6 @@ fn: lm_compiler_predef_file_result_ty (const: (c.LmP0Text@: name); const: (c.LmP
     c.LmP0Field@: nf
     c.LmP0Field@: pp
     c.LmP0Field@: rtf
-    c.LmP0Node@: rtnode
     c.LmP0Field@: first
     c.LmP0Node@: item
     c.LmP0Node@: decl
@@ -656,9 +729,6 @@ fn: lm_compiler_predef_file_result_ty (const: (c.LmP0Text@: name); const: (c.LmP
                                 rtf := 0
                                 if: pp != 0
                                     rtf := c.lm_compiler_next_active(pp\next)
-                                rtnode := 0
-                                if: rtf != 0
-                                    rtnode := rtf\value
                                 # A `sub` has no result: the void code, so the one
                                 # "no result" refusal applies.  A `fn` whose result type
                                 # cannot be read is refused by the caller (D-88), never
@@ -667,7 +737,7 @@ fn: lm_compiler_predef_file_result_ty (const: (c.LmP0Text@: name); const: (c.LmP
                                 if: c.lm_compiler_frame_head(decl, "sub")
                                     \out_ty := 8
                                 else:
-                                    if: lm_compiler_ret_type_node(rtnode, out_ty) != 0
+                                    if: lm_compiler_ret_type_field(rtf, out_ty) != 0
                                         found := 2
                                     ---
                                 ---
@@ -2419,7 +2489,6 @@ fn: lm_compiler_pfx_result_ty (const: (c.LmP0Text@: name); c.LmP0Document@: docu
     c.LmP0Field@: nf
     c.LmP0Field@: pp
     c.LmP0Field@: rtf
-    c.LmP0Node@: rtnode
     c.LmP0Field@: first
     int: found 0
     int: d lm_compiler_pfx_first(document, name)
@@ -2433,14 +2502,11 @@ fn: lm_compiler_pfx_result_ty (const: (c.LmP0Text@: name); c.LmP0Document@: docu
                 rtf := 0
                 if: pp != 0
                     rtf := c.lm_compiler_next_active(pp\next)
-                rtnode := 0
-                if: rtf != 0
-                    rtnode := rtf\value
                 found := 1
                 if: c.lm_compiler_frame_head(decl, "sub")
                     \out_ty := 8
                 else:
-                    if: lm_compiler_ret_type_node(rtnode, out_ty) != 0
+                    if: lm_compiler_ret_type_field(rtf, out_ty) != 0
                         found := 2
                     ---
                 ---

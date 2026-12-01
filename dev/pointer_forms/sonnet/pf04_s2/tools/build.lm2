@@ -4607,14 +4607,14 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
     char@@: type_names c.calloc(2U, sizeof(char@))
     char@@: receiving_names c.calloc(1U, sizeof(char@))
     char@@: consumer_names c.calloc(6U, sizeof(char@))
-    char@@: frontend_names c.calloc(280U, sizeof(char@))
+    char@@: frontend_names c.calloc(283U, sizeof(char@))
     char@@: frontend_alloc_names c.calloc(23U, sizeof(char@))
-    char@@: frontend_value_names c.calloc(187U, sizeof(char@))
+    char@@: frontend_value_names c.calloc(188U, sizeof(char@))
     char@@: frontend_view_names c.calloc(83U, sizeof(char@))
     char@@: frontend_context_names c.calloc(113U, sizeof(char@))
-    char@@: frontend_type_names c.calloc(52U, sizeof(char@))
+    char@@: frontend_type_names c.calloc(55U, sizeof(char@))
     char@@: frontend_coord_names c.calloc(113U, sizeof(char@))
-    char@@: frontend_resolve_names c.calloc(124U, sizeof(char@))
+    char@@: frontend_resolve_names c.calloc(125U, sizeof(char@))
     char@@: frontend_intern_names c.calloc(19U, sizeof(char@))
     char@@: frontend_useplan_names c.calloc(149U, sizeof(char@))
     char@@: frontend_lower_names c.calloc(428U, sizeof(char@))
@@ -4999,6 +4999,9 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
     frontend_names[277] := "lm_compiler_frame_head_name"
     frontend_names[278] := "lm_compiler_app_type_word"
     frontend_names[279] := "lm_compiler_frame_type_word"
+    frontend_names[280] := "lm_compiler_type_constant_body"
+    frontend_names[281] := "lm_compiler_fn_result_at"
+    frontend_names[282] := "lm_compiler_fn_result_extra"
     frontend_alloc_names[0] := "lm_compiler_xmalloc"
     frontend_alloc_names[1] := "lm_compiler_xfree"
     frontend_alloc_names[2] := "lm_compiler_prep_drop"
@@ -5209,6 +5212,7 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
     frontend_value_names[184] := "lm_compiler_type_read"
     frontend_value_names[185] := "lm_compiler_type_head_read"
     frontend_value_names[186] := "lm_compiler_type_refusal"
+    frontend_value_names[187] := "lm_compiler_type_call_form"
     frontend_view_names[0] := "lm_compiler_head_source_node"
     frontend_view_names[1] := "lm_compiler_dn"
     frontend_view_names[2] := "lm_compiler_dt"
@@ -5422,7 +5426,7 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
     frontend_type_names[14] := "lm_compiler_predef_file_has_function"
     frontend_type_names[15] := "lm_compiler_predef_has_function"
     frontend_type_names[16] := "lm_compiler_ret_type_word"
-    frontend_type_names[17] := "lm_compiler_ret_type_node"
+    frontend_type_names[17] := "lm_compiler_ret_type_field"
     frontend_type_names[18] := "lm_compiler_predef_file_result_ty"
     frontend_type_names[19] := "lm_compiler_predef_result_ty"
     frontend_type_names[20] := "lm_compiler_resolve_type_atom"
@@ -5457,6 +5461,9 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
     frontend_type_names[49] := "lm_compiler_snap_bytes"
     frontend_type_names[50] := "lm_compiler_parse_text"
     frontend_type_names[51] := "lm_compiler_snap_document"
+    frontend_type_names[52] := "lm_compiler_result_read"
+    frontend_type_names[53] := "lm_compiler_contract_equal"
+    frontend_type_names[54] := "lm_compiler_result_same"
     frontend_coord_names[0] := "lm_compiler_ns_rank"
     frontend_coord_names[1] := "lm_compiler_ns_top_count"
     frontend_coord_names[2] := "lm_compiler_ns_field_in_parent"
@@ -5694,6 +5701,7 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
     frontend_resolve_names[121] := "lm_compiler_schema_two_heads"
     frontend_resolve_names[122] := "lm_compiler_index_l3_path"
     frontend_resolve_names[123] := "lm_compiler_header_source"
+    frontend_resolve_names[124] := "lm_compiler_header_result_field"
     frontend_intern_names[0] := "lm_compiler_intern_reserve"
     frontend_intern_names[1] := "lm_compiler_intern_match"
     frontend_intern_names[2] := "lm_compiler_intern_store"
@@ -7235,7 +7243,7 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
         ---
     ---
     if: bld_p0_part_selected(only, "l2_frontend_helpers") != 0
-        if: bld_machine_module(rec, previous_fe, src, base, out, res, "l2_frontend_helpers", frontend_names, 280, 1) != 0
+        if: bld_machine_module(rec, previous_fe, src, base, out, res, "l2_frontend_helpers", frontend_names, 283, 1) != 0
             return: 1
         ---
     ---
@@ -7245,7 +7253,7 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
         ---
     ---
     if: bld_p0_part_selected(only, "l2_frontend_values") != 0
-        if: bld_machine_module(rec, previous_fe, src, base, out, res, "l2_frontend_values", frontend_value_names, 187, 1) != 0
+        if: bld_machine_module(rec, previous_fe, src, base, out, res, "l2_frontend_values", frontend_value_names, 188, 1) != 0
             return: 1
         ---
     ---
@@ -7260,7 +7268,7 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
         ---
     ---
     if: bld_p0_part_selected(only, "l2_frontend_types") != 0
-        if: bld_machine_module(rec, previous_fe, src, base, out, res, "l2_frontend_types", frontend_type_names, 52, 1) != 0
+        if: bld_machine_module(rec, previous_fe, src, base, out, res, "l2_frontend_types", frontend_type_names, 55, 1) != 0
             return: 1
         ---
     ---
@@ -7270,7 +7278,7 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
         ---
     ---
     if: bld_p0_part_selected(only, "l2_frontend_resolve") != 0
-        if: bld_machine_module(rec, previous_fe, src, base, out, res, "l2_frontend_resolve", frontend_resolve_names, 124, 1) != 0
+        if: bld_machine_module(rec, previous_fe, src, base, out, res, "l2_frontend_resolve", frontend_resolve_names, 125, 1) != 0
             return: 1
         ---
     ---

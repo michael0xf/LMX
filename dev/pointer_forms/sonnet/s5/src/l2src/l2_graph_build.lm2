@@ -714,7 +714,7 @@ fn: lm_graph_build_assignment (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.
     if: state != 0 && c.lmx_graph_count((cast: (c.Lmx@) rhs)) = 1U
         single := c.lmx_graph_get_in(g, (cast: (c.Lmx@) rhs), 0U)
         kind := c.lmx_graph_kind(g, single)
-        if: kind = 2 || kind = 4 || kind = 5 || kind = 6 || (kind = 1 && c.lmx_graph_name_of(g, single) = 0)
+        if: kind = 2 || kind = 4 || (kind = 1 && c.lmx_graph_name_of(g, single) = 0)
             operand := single
         ---
         if: kind = 4 && c.lmx_graph_name_of(g, single) = 0 && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) single), 0U)) = state\w_assign
@@ -728,53 +728,73 @@ fn: lm_graph_build_assignment (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.
     return: 0
 end: lm_graph_build_assignment
 
-# The places of a reference declaration -- `@: name`, `@: name 0` and `@: name int` -- named at their reference cell;
-# every other declaration of a row is a leaf (lm_graph_build_leaf).  The cell, or 0 for another form or without memory.
-fn: lm_graph_build_place (c.LmxGraph@: g; c.LmP0Frame@: fr) @
+# A pointer declaration of the TYPE description named name with the written value item (0: none): without a value a leaf
+# of absence, with an address literal a leaf the writer receives -- `@int: p 0` the null address --, named at its value
+# address (DESIGN-LEAF-WRITER 11.2). 0 and the leaf in out, 0 in out for another value -- a ready name, a leaf where it
+# is resolved (lmx_graph_publish), or a computation, which stays the written declaration --; 2 an address the place's
+# requirement does not take; 1 without memory.
+fn: lm_graph_build_pointer (c.LmxGraph@: g; c.Lmx@: description; c.LmP0Text@: name; c.LmP0Node@: item; @@: out) int
+    c.LmP0Text@: written 0
+    c.LmxScalarLiteral: literal
+    c.LmxScalarLiteral@: given 0
+    int: v 0
+    int: status 0
+    out[0] := 0
+    if: g = 0 || name = 0 || lm_graph_int_literal(name, @ v) != 0
+        return: 0
+    if: description = 0
+        return: 1
+    c.memset((cast: (@) (@ literal)), 0, c.sizeof(c.LmxScalarLiteral))
+    if: item != 0
+        if: item\kind != c.LM_P0_NODE_ATOM
+            return: 0
+        written := lm_graph_p0_atom(item)
+        status := c.lmx_graph_literal_read(lm_graph_p0_data(written), lm_graph_p0_length(written), @ literal)
+        if: status = 1
+            return: 2
+        if: status = 2
+            return: 0
+        if: status != 0
+            return: 1
+        if: literal\kind != 1
+            c.free((cast: (@) literal\text))
+            return: 0
+        given := @ literal
+    status := c.lmx_graph_leaf_write(g, description, given, out)
+    c.free((cast: (@) literal\text))
+    if: status = 1 || status = 2
+        return: 2
+    if: status != 0 || out[0] = 0
+        return: 1
+    if: c.lmx_graph_name_address(g, out[0], lm_graph_p0_name_word(name)) != 0
+        return: 1
+    return: 0
+end: lm_graph_build_pointer
+
+# The declaration of the universal reference, `@: name` and `@: name literal` (lm_graph_build_pointer); every other
+# declaration of a row is a leaf (lm_graph_build_leaf), a prefix TYPE head goes by lm_graph_build_typed_composition.
+# 0 and the leaf in out, 0 in out for another form; 1 without memory; 2 a refused address.
+fn: lm_graph_build_place (c.LmxGraph@: g; c.LmP0Frame@: fr; @@: out) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     c.LmP0Field@: f1 0
     c.LmP0Field@: f2 0
-    c.LmP0Text@: name 0
-    char@: head 0
-    @: cell void 0
-    @: value void 0
+    c.LmP0Node@: item 0
     size_t: n 0U
-    int: v 0
-    if: state = 0 || fr = 0 || fr\body = 0
+    out[0] := 0
+    if: state = 0 || fr = 0 || fr\body = 0 || (fr\flags & c.LM_P0_FRAME_COLON) = 0U
         return: 0
-    head := lm_graph_p0_name_word(lm_graph_p0_head(fr))
-    if: head != state\w_at
+    if: lm_graph_p0_name_word(lm_graph_p0_head(fr)) != state\w_at
         return: 0
     n := lm_graph_count_active(lm_graph_p0_body(fr))
     f1 := lm_graph_next_active(lm_graph_p0_first(lm_graph_p0_body(fr)))
     if: n < 1U || n > 2U || f1 = 0 || f1\value\kind != c.LM_P0_NODE_ATOM
         return: 0
-    name := lm_graph_p0_atom(lm_graph_p0_value(f1))
-    if: lm_graph_int_literal(name, @ v) != 0
-        return: 0
-    if: (fr\flags & c.LM_P0_FRAME_COLON) != 0U && n = 1U
-        # `@: name`: the place of a reference to a Structure, without a value.
-        cell := c.lmx_graph_uninit_reference(g, 6, 0)
-        value := c.lmx_graph_reference_cell(g, cell)
-        if: value = 0 || c.lmx_graph_name_address(g, value, lm_graph_p0_name_word(name)) != 0
+    if: n = 2U
+        f2 := lm_graph_next_active(lm_graph_p0_next(f1))
+        if: f2 = 0
             return: 0
-        return: cell
-    if: (fr\flags & c.LM_P0_FRAME_COLON) = 0U || n != 2U
-        return: 0
-    f2 := lm_graph_next_active(lm_graph_p0_next(f1))
-    if: f2 != 0 && f2\value\kind = c.LM_P0_NODE_ATOM && lm_graph_int_literal(lm_graph_p0_atom(lm_graph_p0_value(f2)), @ v) != 0 && v = 0
-        # `@: name 0`: the explicit null candidate -- the reference cell itself, holding no target.
-        value := c.lmx_graph_reference_cell(g, c.lmx_graph_uninit_reference(g, 6, 0))
-        if: value = 0 || c.lmx_graph_name_address(g, value, lm_graph_p0_name_word(name)) != 0
-            return: 0
-        return: value
-    if: f2 = 0 || f2\value\kind != c.LM_P0_NODE_ATOM || lm_graph_p0_name_word(lm_graph_p0_atom(lm_graph_p0_value(f2))) != state\w_int
-        return: 0
-    cell := c.lmx_graph_uninit_reference(g, 5, 0)
-    value := c.lmx_graph_reference_cell(g, cell)
-    if: value = 0 || c.lmx_graph_name_address(g, value, lm_graph_p0_name_word(name)) != 0
-        return: 0
-    return: cell
+        item := lm_graph_p0_value(f2)
+    return: lm_graph_build_pointer(g, c.lmx_types_pointer_of(g\arena, 0, 1U), lm_graph_p0_atom(lm_graph_p0_value(f1)), item, out)
 end: lm_graph_build_place
 
 # ---- What construction refuses (answer 2) ---------------------------------------------------------------------------
@@ -1393,6 +1413,13 @@ fn: lm_graph_build_typed_composition (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: sc
             return: 2
         ---
     ---
+    # A pointer TYPE: a leaf, or the declaration stays written (a ready name, a computation).
+    if: name != 0 && c.lmx_graph_type_form(g, reference) != 2 && c.lmx_types_payload_kind(reference) = 2
+        if: field != 0 && lm_graph_next_active(lm_graph_p0_next(field)) != 0
+            return: 0
+        ---
+        return: lm_graph_build_pointer(g, reference, name, item, out)
+    ---
     if: bytes[0] = '@' && item != 0
         return: 0
     ---
@@ -1539,7 +1566,10 @@ fn: lm_graph_build_node (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.LmP0No
                     return: status
                 ---
             else:
-                value := lm_graph_build_place(g, frame)
+                status := lm_graph_build_place(g, frame, @ value)
+                if: status != 0
+                    return: status
+                ---
             ---
             if: value != 0
                 out[0] := value
@@ -1651,7 +1681,7 @@ fn: lm_graph_own_field (c.LmxGraph@: g; c.Lmx@: result; size_t: index; c.LmP0Nod
     if: c.lmx_graph_receiving_view(g, c.lmx_graph_get_in(g, result, index), @ leaf, @ binding_private) != 0
         return: 0
     kind := c.lmx_graph_kind(g, leaf)
-    if: kind = 10 || kind = 5 || kind = 6 || kind = 8 || kind = 9
+    if: kind = 10
         return: (cast: (int) (c.lmx_graph_slot_name(g, result, index) != 0))
     if: kind = 0
         return: (cast: (int) (c.lmx_graph_name_of(g, leaf) != 0))

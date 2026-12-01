@@ -146,7 +146,15 @@ Rules, applied to the L2/LMX text only: .lm2 and .lm3 sources, tests, tools, and
 
 - The withdrawn forms leave the parser: `lm_p0_lower_types` no longer lowers `T@:` or `@: name T v`, and they are
   refused with a message naming the norm's form. They also leave the grammar and the documents.
+- Only the three-argument form `@: name T value` and the postfix forms are refused (Sonnet's note after 3938a5165).
+  - The two-argument `@: name value` is the universal reference with a value (TYPE_DECLARATION_FORMS section 3;
+    `@: item Model` in the author's syntax cleanup), and it stays valid.
+  - Phase B converts the OLD typed intent of `@: name T` in existing sources. Newly written text with that shape is
+    the universal form, and the parser does not refuse it.
 - The inventory script runs again and finds no withdrawn form outside HISTORY.
+- Translator gap noted at the same time: the module translator still reads the old `catch: name ()`, not the
+  structural `catch` of the syntax cleanup (DATA directly, then a named Structure with the handler's CODE). It goes
+  in the plan as an item of its own: one language, no route closed.
 
 ## 4a. Phase D: L1 (Fable 1)
 

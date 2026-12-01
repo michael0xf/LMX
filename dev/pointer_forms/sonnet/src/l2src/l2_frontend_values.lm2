@@ -1241,7 +1241,26 @@ fn: lm_compiler_contract_type (const: (c.LmP0Node@: source_node)) c.L2TypeContra
             return: (cast: (c.L2TypeContract@) (0))
         field := c.lm_compiler_next_active(source_node\as\structure\first_field)
         return: (cast: (c.L2TypeContract@) (lm_compiler_contract_type((cast: (const: c.LmP0Node@) (field\value)))))
-    if: source_node\kind != c.LM_P0_NODE_FRAME || source_node\as\frame = 0 || source_node\as\frame\body = 0 || c.lm_compiler_count_active(source_node\as\frame\body) != 1
+    if: source_node\kind != c.LM_P0_NODE_FRAME || source_node\as\frame = 0 || source_node\as\frame\body = 0
+        return: (cast: (c.L2TypeContract@) (0))
+    # A qualifier's operand written as a prefix TYPE of several pieces (`const: @char`) is read by the one consumer.
+    if: c.lm_compiler_count_active(source_node\as\frame\body) > 1
+        int: qualifier 0
+        if: c.lm_compiler_frame_head(source_node, "const") != 0
+            qualifier := 3
+        if: c.lm_compiler_frame_head(source_node, "immutable") != 0
+            qualifier := 4
+        if: c.lm_compiler_frame_head(source_node, "independent") != 0
+            qualifier := 5
+        if: qualifier = 0
+            return: (cast: (c.L2TypeContract@) (0))
+        @c.L2TypeContract: composed 0
+        @c.LmP0Field: after 0
+        if: lm_compiler_type_read(c.lm_compiler_next_active(source_node\as\frame\body\first_field), @ composed, @ after) != 1 || c.lm_compiler_next_active(after) != 0
+            return: (cast: (c.L2TypeContract@) (0))
+        return: (cast: (c.L2TypeContract@) (lm_compiler_contract_new(qualifier, 0, 0, composed)))
+    ---
+    if: c.lm_compiler_count_active(source_node\as\frame\body) != 1
         return: (cast: (c.L2TypeContract@) (0))
     kind := 0
     depth := c.lm_compiler_address_depth(source_node\as\frame\head)

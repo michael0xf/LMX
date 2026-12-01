@@ -1610,9 +1610,9 @@ sub: lm_graph_context_scan (c.LmxGraph@: g; @: context_part; char@: name; @: dec
     c.Lmx@: lmx (cast: (c.Lmx@) context_part)
     char@: head 0
     char@: first 0
-    @: leaf void 0
-    @: model void 0
-    @: candidate void 0
+    c.Lmx@: leaf 0
+    c.Lmx@: model 0
+    c.Lmx@: candidate 0
     @: left void 0
     int: presence 0
     int: known 0

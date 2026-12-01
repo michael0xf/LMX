@@ -4584,9 +4584,9 @@ fn: lmx_graph_construct_pending (c.LmxGraph@: g; c.Lmx@: scope; char@: name; int
     @: raw void 0
     char@: head 0
     char@: declared 0
-    @: leaf void 0
-    @: model void 0
-    @: candidate void 0
+    c.Lmx@: leaf 0
+    c.Lmx@: model 0
+    c.Lmx@: candidate 0
     int: presence 0 - 1
     int: known 0
     size_t: i 0U
@@ -4780,9 +4780,9 @@ fn: lmx_graph_construct_value (c.LmxGraph@: g; c.Lmx@: holder; @: raw; c.Lmx@@: 
 fn: lmx_graph_source_name (@: context; c.Lmx@: owner; size_t: field; size_t@: out; int@: out_answer) int
     c.LmxGraph@: g (cast: (c.LmxGraph@) context)
     @: raw void c.lmx_graph_get_in(g, owner, field)
-    @: leaf void 0
-    @: model void 0
-    @: candidate void 0
+    c.Lmx@: leaf 0
+    c.Lmx@: model 0
+    c.Lmx@: candidate 0
     char@: name 0
     int: presence 0 - 1
     int: known 0
@@ -4807,9 +4807,9 @@ fn: lmx_graph_source_fact (@: context; c.LmxArena@: arena; c.Lmx@: owner; size_t
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     @: raw void 0
     @: current void 0
-    @: leaf void 0
-    @: model void 0
-    @: candidate void 0
+    c.Lmx@: leaf 0
+    c.Lmx@: model 0
+    c.Lmx@: candidate 0
     char@: name 0
     char@: head 0
     @: room void 0
@@ -5003,9 +5003,9 @@ fn: lmx_graph_construct (c.LmxGraph@: g; c.Lmx@: root) int
     c.Lmx@: made 0
     @: raw void 0
     char@: head 0
-    @: leaf void 0
-    @: model void 0
-    @: candidate void 0
+    c.Lmx@: leaf 0
+    c.Lmx@: model 0
+    c.Lmx@: candidate 0
     char@: declared 0
     int: presence 0 - 1
     int: known 0
@@ -5099,7 +5099,7 @@ fn: lmx_graph_construct (c.LmxGraph@: g; c.Lmx@: root) int
                 if: declared = 0 || leaf != raw || family != 1
                     candidate := 0
                 if: declared != 0 && leaf = raw && head = state\w_at && c.lmx_graph_count((cast: (c.Lmx@) raw)) = 2U
-                    candidate := c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 1U)
+                    candidate := (cast: (c.Lmx@) c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 1U))
                 part := 0
                 if: head = state\w_at
                     part := lmx_graph_written_group(g, candidate)

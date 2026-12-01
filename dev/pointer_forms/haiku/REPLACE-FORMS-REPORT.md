@@ -1,48 +1,54 @@
-# REPLACE-FORMS-REPORT: phase B dry run (haiku, 1 Dec 2026)
+# REPLACE-FORMS-REPORT: phase B dry run, rerun with heads, casts, groups (haiku, 1 Dec 2026)
 
-Request: FABLE-OPUS-POINTER-FORMS-20261201-01, phase B preparation (Opus). Rules and decisions: REPLACE-FORMS-README.md.
+Request: FABLE-OPUS-POINTER-FORMS-20261201-01, phase B (Opus decisions 0-4). Rules and decisions: REPLACE-FORMS-README.md.
 Run on a dry copy only (build2/haiku-pf-dry/, ignored by git). The tracked tree is not changed.
-Source: main (commit fda8fe2c17b2bba1f7b21031b4cf21f4648140d2). Script: replace_forms.py.
+Source: main (commit ba5ef49ef7740f68865fcfc2645f779e45223e79). Script: replace_forms.py.
 
 ## 1. Scope
 
-In scope: 8683 tracked .lm2 and .lm3 files. Excluded (count):
+In scope: 3653 tracked .lm2 and .lm3 files. Excluded (count):
 
+- dev/ (out: Opus decision 4): 5030
 - tests/*examples (derived from docs/, through their registrars): 934
 - docs/ (documents; spec examples go through their registrars): 821
 - history-named paths: 67
 - steps/handoff (frozen hand-over snapshots): 18
 
-## 2. Rules: changed lines and applications (run 1)
+## 2. Rules: changed lines and applications
 
 | rule | meaning | lines changed | applications |
 |---|---|---:|---:|
-| R1 | postfix declaration: T@: name v -> @T: name v (T@@ -> @@T) | 77816 | 77816 |
-| R2 | postfix cast: (T@) -> (@T), also (const: T@) inside a cast | 72684 | 78337 |
-| R3 | sizeof(T@) -> sizeof(@T) | 2389 | 2391 |
-| R4 | postfix result T@ -> @T | 0 | 0 |
-| R5 | @: name T v -> @T: name v (T concrete, a value follows) | 7006 | 7006 |
-| R6 | @: name T -> @T: name (T concrete, statement end) | 982 | 982 |
-| R7 | formal (@: p T) -> (@T: p) (T concrete, the group closes) | 97 | 97 |
-| R8 | result @: T -> @T | 0 | 0 |
-| R9 | @: name void v -> @: name v | 14713 | 14713 |
+| R1 | postfix declaration: T@: name v -> @T: name v (T@@ -> @@T) | 20193 | 27480 |
+| R2 | postfix cast: (T@) -> (@T), also (const: T@) inside a cast | 16055 | 17793 |
+| R2b | 2-argument cast: (cast: (@: T) x) -> (cast: (@T) x); (@: void) -> (@); (@@: T) -> (@@T) | 932 | 1173 |
+| R3 | sizeof(T@) -> sizeof(@T) | 262 | 263 |
+| R4 | postfix result T@ -> @T, at paren depth 0 of a fn:/sub: head | 656 | 656 |
+| R5 | @: name T v -> @T: name v (T concrete, a value follows) | 1634 | 1634 |
+| R6 | @: name T -> @T: name (T concrete, statement end) | 45 | 45 |
+| R7 | formal (@: p T) -> (@T: p) (T concrete, the group closes) | 501 | 1020 |
+| R8 | result @: T -> @T, at paren depth 0 of a fn:/sub: head (@: void -> @) | 399 | 399 |
+| R9 | @: name void v -> @: name v | 1614 | 1684 |
+| R10 | no grouped base: (T)@@: n -> @@T: n; (T)[]: n -> []T: n; @(T) -> @T; [](T) -> []T; @(void) -> @ | 23 | 23 |
+| R11 | a group after a prefix holding a type and a name: @(T n) -> @T: n; [](T n) -> []T: n | 70 | 77 |
 
-Lines changed (any rule): 146758 in 908 files. Lines flagged: 16461.
+Lines changed (any rule): 33837 in 558 files. Lines flagged: 3405. Head lines (fn:/sub:) changed: 6291 of 6642 with a form.
 
 ## 3. Flags: not changed, for a person (grouped by reason)
 
 | reason | occurrences | distinct words | most frequent words (count) |
 |---|---:|---:|---|
-| 2-argument cast @: T (not in the table) | 10925 | 240 | void (4780), c.Lmx (1785), int (1041), char (522), c.LmxArena (484), c.LmP0Text (263) |
-| postfix with three @ (not in the table) | 5590 | 16 | c.LmP0Node@@@ (3090), c.LmP0Text@@@ (1514), char@@@ (458), c.LmP0Document@@@ (122), c.L2GraphPlace@@@ (90), c.L2UsePlanEdge@@@ (74) |
-| double prefix @@: with a type (not in the table) | 2489 | 74 | void (1696), int (369), char (152), c.Lmx (45), c.FILE (19), c.LmP0Text (15) |
-| type before the name (@: T name) | 799 | 360 | char kind (58), char receiver (56), char impl (56), int p (41), char c0 (13), char c1 (13) |
-| capitalised word after the name, not on the list: type or role? | 686 | 84 | ZeroX (78), Point (76), A (44), E (39), Box (36), D (36) |
-| postfix type not on the concrete list | 636 | 26 | c.DevJson (281), c.DevMember (133), c.WCHAR (86), c.void (54), c.DevSection (19), c.LmxScalarLiteral (16) |
-| capitalised name first (@: Name word): type or role? | 617 | 208 | Hw (65), MainLetter (24), MixaCell (21), Inner (18), A (17), R (15) |
-| triple prefix @@@: (not in the table) | 548 | 80 | c.LmP0Node (132), c.LmP0Text (72), m_node_cell (29), own_decl_cell (21), own_name_cell (19), char (17) |
-| c.X word not on the concrete list | 67 | 25 | c.void (13), c.LmxScalarType9 (12), c.WCHAR (6), c.LmxProcessDeadline (4), c.L2ForeignPair (3), c.PNode (3) |
-| postfix in another context (not in the table) | 17 | 1 | c.LmxScalarABI@ (17) |
+| postfix with three @ (not in the table) | 2141 | 17 | c.LmP0Node@@@ (1094), c.LmP0Text@@@ (601), char@@@ (165), int@@@ (48), c.LmP0Document@@@ (44), c.L2GraphPlace@@@ (36), c.LmP0Structure@@@ (24), c.L2Declaration@@@ (22) |
+| postfix type not on the concrete list | 775 | 26 | c.DevJson (395), c.DevMember (134), c.DevHeap (99), c.void (48), c.DevSection (27), c.WCHAR (20), c.DevEffective (12), c.DevRun (8) |
+| capitalised word after the name, not on the list: type or role? | 682 | 94 | Point (58), Holder (50), R (43), E (41), D (40), Box (40), ZeroX (39), Inner (28) |
+| double prefix @@: with a type (not in the table) | 538 | 29 | void (295), char (158), Point (20), int (15), c.PNode (6), lm_stg_convert_int_size_t (6), Inner (5), c.Lmx (5) |
+| type before the name (@: T name) | 311 | 111 | char kind (29), char receiver (28), char impl (28), int p (26), size_t p (15), c.LmP0Document document (7), size_t out_column (7), size_t out_offset (6) |
+| capitalised name first (@: Name word): type or role? | 162 | 38 | Hw (65), Hc (12), R (10), Hv (9), Hb (7), Hp (5), Hf (4), Inner (4) |
+| c.X word not on the concrete list | 90 | 28 | c.void (17), c.LmxScalarType9 (12), c.Root136Record (9), c.LmxProcessDeadline (7), c.WCHAR (6), c.PNode (5), c.Member139Steps (4), c.L2Tm (2) |
+| group after or before a prefix: word not on the list and not a size word | 71 | 20 | c.L2TestAllocVTable (14), c.L2TestAllocVTable av (14), Inner (8), withZero (5), p (5), p int (5), value (4), grid (2) |
+| triple prefix @@@: (not in the table) | 40 | 13 | p (8), m_fn_cell (7), m_dn_cell (6), refs_out (6), ppp (3), bnd_mem_cell (2), double (2), out (1) |
+| 2-argument cast @: W, W not on the list (not changed) | 21 | 7 | c.LmxScalarType9 (11), c.LmxProcessDeadline (3), c.LmxScalarType31 (2), c.WCHAR (2), c.LmxScalarType26 (1), c.LmxScalarType10 (1), c.LmxScalarType8 (1) |
+| result @: W in a head, W not on the list (not changed) | 14 | 7 | FullRead (6), GArgs (2), c.void (2), c.L2ForeignPair (1), Holder (1), Thin (1), OnlyQ (1) |
+| postfix in another context (not in the table) | 1 | 1 | c.LmxScalarABI@ (1) |
 
 Full grouped list: REPLACE-FORMS-FLAGGED.tsv. Every flagged line: the --lines file (build2, not versioned).
 
@@ -50,116 +56,151 @@ Full grouped list: REPLACE-FORMS-FLAGGED.tsv. Every flagged line: the --lines fi
 
 | kept as | occurrences | most frequent words (count) |
 |---|---:|---|
-| untyped reference @: name or @@: name | 17773 | @: value (1219), @: cell (1203), @: raw (982), @: Observed (598), @: main_case (465), @: source (406), @: target (392), @: leaf (385) |
-| value expression after the name (call, path or index) | 3742 | c.lmx_graph_get_in (735), node (584), fd_cell (182), c.lmx_graph_int (144), lmx_graph_get_in (119), runtimeView (99), lmx_graph_formal_raw (88), c.lmx_graph_value_in (75) |
-| lowercase word after the name: value (inventory-B rule) | 657 | raw (176), place (44), b (33), p (31), first (30), field (26), element (17), ref (16) |
-| role word after the name (value, Model, Resource) | 215 | Model (204), value (11) |
+| untyped reference @: name or @@: name | 3225 | @: cell (249), @: value (213), @: p (186), @: char (139), @: raw (117), @@: out (89), @: source (60), @: owner (57) |
+| value expression after the name (call, path or index) | 972 | node (494), runtimeView (99), c.lmx_graph_get_in (40), data (33), c.lmx_graph_int (24), main (18), c.lmx_graph_value_in (17), fd_cell (13) |
+| lowercase word after the name: value (inventory-B rule) | 180 | first (22), p (17), held (11), raw (9), r (6), rn_shadow (6), second (6), bad (4) |
+| role word after the name (value, Model, Resource) | 108 | Model (107), value (1) |
+| rank or depth digits in a group: [](2)T, @(3)T | 6 | 2 (3), 3 (3) |
+| size word in a group: [](N)T, [](sizes)T | 4 | sizes (4) |
 
 ## 5. Held by scope (not changed)
 
-- fn:/sub: head lines: 53457 lines, 111875 withdrawn-looking forms in them. Phase C refuses these forms, so the heads need a decision before phase C.
-- c.array lines: 31 lines (decided after the inventory, per Fable 3).
+- c.array lines: 21 lines (decided after the inventory, per Fable 3).
 
 ## 6. Per folder (run 1)
 
 | folder | files | files changed | changed lines | flagged lines | held lines |
 |---|---:|---:|---:|---:|---:|
-| dev/l2src_sandbox | 2904 | 121 | 3160 | 5584 | 7833 |
-| l2src/tests | 1213 | 0 | 0 | 138 | 1867 |
-| steps/witnesses | 1123 | 163 | 468 | 554 | 3032 |
-| selfbuild/tests | 1084 | 118 | 1378 | 1126 | 2935 |
-| dev/test_migration | 861 | 27 | 46 | 90 | 67 |
-| dev/leaf_writer | 523 | 213 | 80611 | 4918 | 19083 |
-| dev/structural_call | 209 | 12 | 6474 | 88 | 1785 |
-| dev/pointer_forms | 165 | 18 | 5534 | 179 | 2304 |
-| dev/physical_write | 110 | 63 | 20389 | 999 | 5614 |
-| dev/double_kernel | 97 | 2 | 4 | 0 | 30 |
-| selfbuild/src | 75 | 68 | 23035 | 1199 | 5514 |
+| l2src/tests | 1213 | 55 | 81 | 207 | 0 |
+| steps/witnesses | 1123 | 227 | 1050 | 683 | 0 |
+| selfbuild/tests | 1084 | 130 | 2227 | 489 | 0 |
+| selfbuild/src | 75 | 71 | 27738 | 1220 | 20 |
 | tests/l2 | 59 | 0 | 0 | 0 | 0 |
-| dev/mixa_sandbox | 55 | 0 | 0 | 861 | 648 |
-| dev/script_ports | 45 | 44 | 1601 | 53 | 1152 |
-| dev/names_p1_2 | 42 | 0 | 0 | 0 | 88 |
-| selfbuild/tools | 37 | 35 | 1090 | 65 | 462 |
-| l2src | 22 | 0 | 0 | 12 | 103 |
-| dev/l2_frontend_diag | 16 | 2 | 4 | 0 | 32 |
-| tests/parser | 16 | 0 | 0 | 15 | 18 |
-| tools/lmx_dev | 16 | 11 | 372 | 387 | 141 |
-| tools/l2 | 8 | 8 | 451 | 173 | 224 |
-| dev/path_step | 3 | 3 | 2141 | 20 | 556 |
+| selfbuild/tools | 37 | 37 | 1525 | 80 | 0 |
+| l2src | 22 | 17 | 58 | 25 | 0 |
+| tests/parser | 16 | 1 | 1 | 15 | 1 |
+| tools/lmx_dev | 16 | 12 | 480 | 506 | 0 |
+| tools/l2 | 8 | 8 | 677 | 180 | 0 |
 
 ## 7. Sample diff per rule (first three changed lines per rule)
 
-- R1 `dev/double_kernel/sonnet/cdouble/c_double_back_recursion.lm2:4`
-  - before: `char@: endp 0`
-  - after:  `@char: endp 0`
-- R1 `dev/double_kernel/sonnet/cdouble/c_double_back_recursion.lm2:16`
-  - before: `char@: tmp c.malloc(64U)`
-  - after:  `@char: tmp c.malloc(64U)`
-- R1 `dev/double_kernel/sonnet/cdouble/d_helper_original_recursion.lm2:4`
-  - before: `char@: endp 0`
-  - after:  `@char: endp 0`
-- R2 `dev/leaf_writer/haiku/l1_2_sites/src/l2src/l2_graph_tool.lm2:62`
-  - before: `char@: name (cast: (char@) c.lmx_graph_name_of(g, address))`
-  - after:  `@char: name (cast: (@char) c.lmx_graph_name_of(g, address))`
-- R2 `dev/leaf_writer/haiku/l1_2_sites/src/l2src/l2_graph_tool.lm2:81`
-  - before: `char@: local (cast: (char@) name_storage\failure)`
-  - after:  `@char: local (cast: (@char) name_storage\failure)`
-- R2 `dev/leaf_writer/haiku/l1_2_sites/src/l2src/l2_graph_tool.lm2:82`
-  - before: `char@: spelled (cast: (char@) name_storage\returned)`
-  - after:  `@char: spelled (cast: (@char) name_storage\returned)`
-- R3 `dev/leaf_writer/haiku/l1_2_sites/src/l2src/l2_graph_tool.lm2:309`
-  - before: `c.Lmx@@: ordered (cast: (c.Lmx@@) c.calloc(limit, sizeof(c.Lmx@)))`
-  - after:  `@@c.Lmx: ordered (cast: (@@c.Lmx) c.calloc(limit, sizeof(@c.Lmx)))`
-- R3 `dev/leaf_writer/haiku/l1_2_sites/src/l2src/l2_graph_tool.lm2:1121`
-  - before: `formals := (cast: (char@@) c.calloc(count + 1U, sizeof(char@)))`
-  - after:  `formals := (cast: (@@char) c.calloc(count + 1U, sizeof(@char)))`
-- R3 `dev/leaf_writer/haiku/l1_2_sites/src/l2src/l2_graph_tool.lm2:2776`
-  - before: `names := (cast: (char@@) c.calloc(n, sizeof(char@)))`
-  - after:  `names := (cast: (@@char) c.calloc(n, sizeof(@char)))`
-- R5 `dev/l2src_sandbox/l1_backend_state_helpers.lm2:96`
-  - before: `@: th_n_cell int (cast: (@: int) (@ c.l1_th_n))`
-  - after:  `@int: th_n_cell (cast: (@: int) (@ c.l1_th_n))`
-- R5 `dev/l2src_sandbox/l1_backend_state_helpers.lm2:97`
-  - before: `@: in_finally_cell int (cast: (@: int) (@ c.l1_in_finally))`
-  - after:  `@int: in_finally_cell (cast: (@: int) (@ c.l1_in_finally))`
-- R5 `dev/l2src_sandbox/l1_backend_state_helpers.lm2:98`
-  - before: `@: fnn_cell int (cast: (@: int) (@ c.l1_fnn))`
-  - after:  `@int: fnn_cell (cast: (@: int) (@ c.l1_fnn))`
-- R6 `dev/l2src_sandbox/l1_backend_state_helpers.lm2:191`
-  - before: `@: names char`
-  - after:  `@char: names`
-- R6 `dev/l2src_sandbox/l1_backend_state_helpers.lm2:192`
-  - before: `@: th int`
-  - after:  `@int: th`
-- R6 `dev/l2src_sandbox/l1_backend_state_helpers.lm2:193`
-  - before: `@: thn int`
-  - after:  `@int: thn`
-- R7 `dev/l2src_sandbox/l1_backend_state_helpers.lm2:286`
-  - before: `const: (@: name_node c.LmP0Node)`
-  - after:  `const: (@c.LmP0Node: name_node)`
-- R7 `dev/l2src_sandbox/l1_backend_state_helpers.lm2:287`
-  - before: `const: (@: params_node c.LmP0Node)`
-  - after:  `const: (@c.LmP0Node: params_node)`
-- R7 `dev/l2src_sandbox/l1_backend_state_helpers.lm2:288`
-  - before: `const: (@: third c.LmP0Node)`
-  - after:  `const: (@c.LmP0Node: third)`
-- R9 `dev/l2src_sandbox/l2_driver.lm2:227`
+- R1 `selfbuild/src/l2src/l1_backend_emit.lm2:10`
+  - before: `fn: l1_emit_call_frame (c.FILE@: out; const: (c.LmP0Frame@: frame); const: (char@: path); const: (c.LmP0Node@: source_node)) int`
+  - after:  `fn: l1_emit_call_frame (@c.FILE: out; const: (@c.LmP0Frame: frame); const: (@char: path); const: (@c.LmP0Node: source_node)) int`
+- R1 `selfbuild/src/l2src/l1_backend_emit.lm2:11`
+  - before: `int@: throw_ok_cell (cast: (int@) (@ c.l1_throw_ok))`
+  - after:  `@int: throw_ok_cell (cast: (@int) (@ c.l1_throw_ok))`
+- R1 `selfbuild/src/l2src/l1_backend_emit.lm2:15`
+  - before: `const: (c.LmP0Text@: head)`
+  - after:  `const: (@c.LmP0Text: head)`
+- R2 `selfbuild/src/l2src/l1_backend_emit.lm2:11`
+  - before: `int@: throw_ok_cell (cast: (int@) (@ c.l1_throw_ok))`
+  - after:  `@int: throw_ok_cell (cast: (@int) (@ c.l1_throw_ok))`
+- R2 `selfbuild/src/l2src/l1_backend_emit.lm2:49`
+  - before: `if: l1_emit_arg_list(out, (cast: (const: c.LmP0Structure@) (frame\body)), path) != 0`
+  - after:  `if: l1_emit_arg_list(out, (cast: (const: @c.LmP0Structure) (frame\body)), path) != 0`
+- R2 `selfbuild/src/l2src/l1_backend_emit.lm2:65`
+  - before: `status := c.lm_p0_parse_bytes((cast: (const: char@) (data)), (cast: (size_t) (n)), (cast: (c.LmP0Document@@) (@ document)))`
+  - after:  `status := c.lm_p0_parse_bytes((cast: (const: @char) (data)), (cast: (size_t) (n)), (cast: (@@c.LmP0Document) (@ document)))`
+- R2b `l2src/parser_alloc_port.lm2:40`
+  - before: `structure: (cast: (@: c.LmP0Structure) lm_own_arena_new_zero(document\tree_arena, c.sizeof(structure[0])))`
+  - after:  `structure: (cast: (@c.LmP0Structure) lm_own_arena_new_zero(document\tree_arena, c.sizeof(structure[0])))`
+- R2b `l2src/parser_alloc_port.lm2:49`
+  - before: `frame: (cast: (@: c.LmP0Frame) lm_own_arena_new_zero(document\tree_arena, c.sizeof(frame[0])))`
+  - after:  `frame: (cast: (@c.LmP0Frame) lm_own_arena_new_zero(document\tree_arena, c.sizeof(frame[0])))`
+- R2b `l2src/parser_alloc_port.lm2:64`
+  - before: `nd: (cast: (@: c.LmP0Node) lm_own_arena_new_zero(document\tree_arena, c.sizeof(nd[0])))`
+  - after:  `nd: (cast: (@c.LmP0Node) lm_own_arena_new_zero(document\tree_arena, c.sizeof(nd[0])))`
+- R3 `selfbuild/src/l2src/l2_copy_uses.lm2:64`
+  - before: `if: (cast: (size_t) grown) > c.SIZE_MAX / sizeof(char@) || (cast: (size_t) grown) > c.SIZE_MAX / c.sizeof(c.size_t)`
+  - after:  `if: (cast: (size_t) grown) > c.SIZE_MAX / sizeof(@char) || (cast: (size_t) grown) > c.SIZE_MAX / c.sizeof(c.size_t)`
+- R3 `selfbuild/src/l2src/l2_copy_uses.lm2:68`
+  - before: `char@@: resized_texts (cast: (char@@) c.realloc((cast: (@) texts[0]), (cast: (size_t) grown) * sizeof(char@)))`
+  - after:  `@@char: resized_texts (cast: (@@char) c.realloc((cast: (@) texts[0]), (cast: (size_t) grown) * sizeof(@char)))`
+- R3 `selfbuild/src/l2src/l2_driver.lm2:651`
+  - before: `if: gargc_cell[0] <= 0 || capacity > c.SIZE_MAX / sizeof(c.Lmx@) || capacity > c.SIZE_MAX / c.sizeof(c.size_t) || capacity > c.SIZE_MAX / sizeof(@)`
+  - after:  `if: gargc_cell[0] <= 0 || capacity > c.SIZE_MAX / sizeof(@c.Lmx) || capacity > c.SIZE_MAX / c.sizeof(c.size_t) || capacity > c.SIZE_MAX / sizeof(@)`
+- R4 `selfbuild/src/l2src/l1_backend_emit.lm2:2814`
+  - before: `fn: l1_getcwd_owned () char@`
+  - after:  `fn: l1_getcwd_owned () @char`
+- R4 `selfbuild/src/l2src/l1_backend_platform_posix.lm2:10`
+  - before: `fn: l1_getcwd (char@: buffer; size_t: size) char@`
+  - after:  `fn: l1_getcwd (@char: buffer; size_t: size) @char`
+- R4 `selfbuild/src/l2src/l1_backend_platform_win.lm2:10`
+  - before: `fn: l1_getcwd (char@: buffer; size_t: size) char@`
+  - after:  `fn: l1_getcwd (@char: buffer; size_t: size) @char`
+- R5 `selfbuild/src/l2src/l2_graph_build.lm2:698`
+  - before: `const: @: bytes char lm_graph_p0_data(text)`
+  - after:  `const: @char: bytes lm_graph_p0_data(text)`
+- R5 `selfbuild/tests/cdoor/c_call_one_actual.lm2:10`
+  - before: `@: p char 0`
+  - after:  `@char: p 0`
+- R5 `selfbuild/tests/cdoor/c_call_one_actual.lm2:11`
+  - before: `@: q char 0`
+  - after:  `@char: q 0`
+- R6 `selfbuild/tests/cdoor/c_call_one_actual.lm2:9`
+  - before: `@: s char "abc"`
+  - after:  `@char: s "abc"`
+- R6 `selfbuild/tests/cdoor/c_call_one_actual_root.lm2:6`
+  - before: `@: s char "abc"`
+  - after:  `@char: s "abc"`
+- R6 `selfbuild/tests/dyn/address_of_local.lm2:19`
+  - before: `@: text char "abc"`
+  - after:  `@char: text "abc"`
+- R7 `selfbuild/src/l2src/lmx_schedule.lm2:4`
+  - before: `fn: lmx_schedule_init (@: slot c.LmxSchedule; @: arena c.LmxArena; @: owner void; ulong: limit) int`
+  - after:  `fn: lmx_schedule_init (@c.LmxSchedule: slot; @c.LmxArena: arena; @: owner; ulong: limit) int`
+- R7 `selfbuild/src/l2src/lmx_schedule.lm2:16`
+  - before: `fn: lmx_schedule_wait (@: slot c.LmxSchedule; ulong: now) int`
+  - after:  `fn: lmx_schedule_wait (@c.LmxSchedule: slot; ulong: now) int`
+- R7 `selfbuild/src/l2src/lmx_schedule.lm2:23`
+  - before: `fn: lmx_schedule_tick (@: slot c.LmxSchedule; ulong: now) int`
+  - after:  `fn: lmx_schedule_tick (@c.LmxSchedule: slot; ulong: now) int`
+- R8 `l2src/parser_alloc_port.lm2:17`
+  - before: `fn: p0_node_kind_class_name (c.LmP0NodeKind: kind) const: @: char`
+  - after:  `fn: p0_node_kind_class_name (c.LmP0NodeKind: kind) const: @char`
+- R8 `l2src/parser_alloc_port.lm2:38`
+  - before: `fn: p0_new_structure (@: c.LmP0Document document; size_t: line; size_t: column) @: c.LmP0Structure`
+  - after:  `fn: p0_new_structure (@: c.LmP0Document document; size_t: line; size_t: column) @c.LmP0Structure`
+- R8 `l2src/parser_alloc_port.lm2:47`
+  - before: `fn: p0_new_frame (@: c.LmP0Document document; size_t: line; size_t: column) @: c.LmP0Frame`
+  - after:  `fn: p0_new_frame (@: c.LmP0Document document; size_t: line; size_t: column) @c.LmP0Frame`
+- R9 `selfbuild/src/l2src/l2_driver.lm2:232`
   - before: `@: head void item`
   - after:  `@: head item`
-- R9 `dev/l2src_sandbox/l2_driver.lm2:243`
+- R9 `selfbuild/src/l2src/l2_driver.lm2:248`
   - before: `@: head void c.lmx_arena_ref_value(item, 0U)`
   - after:  `@: head c.lmx_arena_ref_value(item, 0U)`
-- R9 `dev/l2src_sandbox/l2_driver.lm2:275`
+- R9 `selfbuild/src/l2src/l2_driver.lm2:281`
   - before: `@: value void 0`
   - after:  `@: value 0`
+- R10 `l2src/tests/unit_const_char_return.lm2:4`
+  - before: `fn: text () const: @(char)`
+  - after:  `fn: text () const: @char`
+- R10 `l2src/tests/unit_const_foreign_return.lm2:7`
+  - before: `fn: same_text (const: @(c.LmP0Text t)) const: @(c.LmP0Text)`
+  - after:  `fn: same_text (const: @c.LmP0Text: t) const: @c.LmP0Text`
+- R10 `selfbuild/src/l2src/l2_driver.lm2:678`
+  - before: `const: @@(phase_cell char (cast: (const: @@(char)) (@ c.phase)))`
+  - after:  `const: @@(phase_cell char (cast: (const: @@char) (@ c.phase)))`
+- R11 `l2src/parser_c_quoted.lm2:4`
+  - before: `fn: lm_p0_line_break_width_at (const: @(char source); size_t: length; size_t: index) size_t`
+  - after:  `fn: lm_p0_line_break_width_at (const: @char: source; size_t: length; size_t: index) size_t`
+- R11 `l2src/parser_c_quoted.lm2:15`
+  - before: `fn: lm_p0_scan_c_quoted_token (const: @(char text); size_t: end_index; size_t: quote_index) size_t`
+  - after:  `fn: lm_p0_scan_c_quoted_token (const: @char: text; size_t: end_index; size_t: quote_index) size_t`
+- R11 `l2src/parser_c_quoted.lm2:44`
+  - before: `fn: lm_p0_starts_c_prefixed_quote (const: @(char text); size_t: end_index; size_t: start) int`
+  - after:  `fn: lm_p0_starts_c_prefixed_quote (const: @char: text; size_t: end_index; size_t: start) int`
 
 ## 8. Idempotence
 
-- Run 1 (apply to the snapshot of main): 146758 lines changed in 908 files.
+- Run 1 (apply to the snapshot of main): 33837 lines changed in 558 files.
 - Run 2 (apply again to the run-1 output): 0 lines changed in 0 files. PASS: a second run changes nothing.
 
 ## 9. Lists
 
 - Concrete type words: 245 (REPLACE-FORMS-TYPES.tsv, with the source of each word).
 - Role words kept: Model, Resource, value.
+- Size words kept in groups: N, sizes.
 

@@ -34,3 +34,10 @@ Norm: sonnet's `dev/pointer_forms/sonnet/s5/INTERFACE.md` (read fully; items 1-9
 
 ## Checks per step
 check_dedent.py + l2_check.sh against a scratch stage: copy stage-lw13n (or pf03) src to temp, overlay SONNET's s5 l2src files, translate sonnet's modules to .lm1 first, then mine (the memory note l2-check-scratch-stage-refresh).
+
+## nil (d88c4b0b1; design/pointer-forms/NIL-ITEM.md section 2; AFTER the switch)
+- = / != with `nil` on a side: select the other side's PLACE WITHOUT reading a value (a read of an absence refuses today), answer lmx_graph_is_nil; != negates; nil = nil -> equal.
+- := of `nil` or `nil: T` (local, call-local, path write) -> refused as an ambiguous admission; the place keeps its value.
+- required asks what the comparison with nil asks.
+- composing a computed `nil: T`.
+- Graph side done by sonnet: state\w_nil (language receiver word), lmx_graph_is_nil(g, value), publish_typed takes a nil value as none.

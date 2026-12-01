@@ -446,16 +446,16 @@ fn: lmx_walk_leaf_description (@: storage) c.Lmx@
     return: found
 end: lmx_walk_leaf_description
 
-# The size of a leaf's value: field 1 of its description, read as the core restorer reads it (lmx_graph_leaf_read).
+# The size of a leaf's value: field 1 of its description, read through lmx_types_size (the accessor; -1 for a value that is no
+# description, which has size 0 here). Direct reads of description fields outside lmx_types are not allowed (ARRAY-ELEMENT-ROW).
 fn: lmx_walk_leaf_size (c.Lmx@: description) size_t
-    if: description = 0 || c.lmx_graph_count(description) < 6U
+    int: bytes -1
+    if: description = 0
         return: 0U
-    c.VoidArray@: fields @ description\array
-    @@: slots void (cast: (@@) fields\data)
-    int@: bytes (cast: (int@) slots[1])
-    if: bytes = 0 || \bytes < 0
+    bytes := c.lmx_types_size(description)
+    if: bytes <= 0
         return: 0U
-    return: (cast: (size_t) \bytes)
+    return: (cast: (size_t) bytes)
 end: lmx_walk_leaf_size
 
 # 1 when the address lies in a leaf pool (the pool test of L1.2 rule 1); 0 otherwise.
@@ -3806,11 +3806,26 @@ fn: lmx_walk_index_address (@: base; ullong: magnitude; int: negative; size_t: s
     return: (cast: (@) ((cast: (char@) base) + offset))
 end: lmx_walk_index_address
 
-# Physical Array element selection. The backing describes the element representation; no access is admitted here.
+# Array element selection (ARRAY-ELEMENT-ROW). A typed Array's step is the size of its element description: the element of the
+# TypeRef of the Array record (lmx_types_array_element) and its size (lmx_types_size). An Array without a TypeRef is physical,
+# and its step is still the pool's (the "no type by pool" follow-up). The backing describes the element representation; no
+# access is admitted here.
 fn: lmx_value_array_at (c.LmxArena@: arena; c.LmxArray@: array; ullong: magnitude; int: negative; c.LmxWalkPlace@: out) int
     c.VoidArray@: fields @ array\array
+    c.LmxPool@: owner 0
+    c.Lmx@: element 0
+    int: size_value -1
     size_t: stride 0U
-    stride := c.lmx_range_stride(arena, fields\data)
+    owner := c.lmx_range_cell_pool(arena, (cast: (@) array))
+    if: owner != 0 && owner\type_ref != 0
+        element := c.lmx_types_array_element((cast: (c.Lmx@) owner\type_ref))
+    if: element != 0
+        size_value := c.lmx_types_size(element)
+        if: size_value <= 0
+            return: c.LMX_WALK_INVALID
+        stride := (cast: (size_t) size_value)
+    else:
+        stride := c.lmx_range_stride(arena, fields\data)
     if: stride = 0U
         return: c.LMX_WALK_UNSUPPORTED
     out\address := lmx_walk_index_address((cast: (@) fields\data), magnitude, negative, stride)

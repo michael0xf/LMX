@@ -1209,7 +1209,7 @@ end: lm_compiler_counted_pointer_status
 
 # A lowered counted declaration keeps its base as the second field. The base's original
 # span in the head comes before the name in the body. Check that provenance before
-# reading the count so grouped bases and compact applications keep their own contracts.
+# reading the count so other forms and compact applications keep their own contracts.
 fn: lm_compiler_counted_reason (const: (c.LmP0Node@: source_node)) char@
     int: st 0
     int: depth 0

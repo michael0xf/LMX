@@ -52,12 +52,6 @@ A requirement is a **base** or **one constructor over an element**; the element 
   - "any", the base of a chain ending in `@`;
   - a Structure model: a **system description of kind "model"** chosen by the model's address. The model Structure is
     source data and its own address is not a type. The description leaves with the model's arena;
-  - a grouped base `(…)`: the requirement the group writes (CORE_SEQUENCES_REGEX.ru.md:266: a group after a type
-    prefix keeps its meaning; `[](Struct)` and `@(Struct)` take the requirement the common normalizer obtains from the
-    group and are not `[]Struct` and `@Struct`). The group is a written description of a Structure whose elements are
-    its members; the common normalizer (the book `#signature-grouping`, `normalizeType`) builds it, interned by its
-    normalized content. `(Model)` has one member of the requirement `Model` and is not `Model`:
-    `sys\descriptor(@(Model)) = sys\descriptor(@Model)` is 0 and `@(Model): p Model` is refused by admission.
 - Today's flat answers of `lmx_types_reference_details` stay for the shapes it names:
 
 | Description | flat answer (base, depth, rank, axes) |
@@ -80,8 +74,8 @@ The step is plan §29.9 and builds on the coder's prefix work. A second reader b
 
 | Function (commit) | Does | Lacks |
 |---|---|---|
-| `lm_p0_append_compact_atom_pieces` with `lm_p0_append_prefix_group` (9989b84b7, 93c219aba), `lm_p0_counter_after` | splits a chain into pieces: `@` atoms, Square structures, counted and base groups, the base; the terminal count of `[](2)@(3)` | a count and a grouped base are the same plain Structure node (the consumer must infer the role by adjacency); a Frame keeps its head as one text, so each consumer parses the text again |
-| `lm_p0_type_base_follows` | one-byte test that a base or a further prefix follows | it says nothing of the base's kind (word, path, group, exact name, implicit address) or of where the chain ends |
+| `lm_p0_append_compact_atom_pieces` with `lm_p0_append_prefix_group` (9989b84b7, 93c219aba), `lm_p0_counter_after` | splits a chain into pieces: `@` atoms, Square structures, counted groups, the base; the terminal count of `[](2)@(3)` | a count and a grouped base are the same plain Structure node (the consumer must infer the role by adjacency); a Frame keeps its head as one text, so each consumer parses the text again |
+| `lm_p0_type_base_follows` | one-byte test that a base or a further prefix follows | it says nothing of the base's kind (word, path, exact name, implicit address) or of where the chain ends |
 | `lm_p0_counter_after` (4cb5afe83, 9989b84b7) | keeps a counter inside a head when a TYPE part follows it | returns only the offset after the counter, not the counter's role or content |
 | `lmx_types_composed_row` (c4908699e) | one interned canonical description per requirement | base is a code NONE/INT/CHAR, the element is not in the key, no nesting |
 | operand evaluation (a37c99a03, 28a57c6bf) | prefix operands are ordinary expressions, obtained once | the carrier is the invented `$type` / `$array-place` records (and a read-only `$array-type`) with integer base codes, and squares must precede `@` |
@@ -95,22 +89,21 @@ In `p0_parser.lm2`, no kernel dependency and no evaluation:
 
 - `lm_p0_type_level(field, array_chain, ...)` reads one prefix level from the compact pieces: its kind (`@` with a
   literal depth, `[]`, `[](E)`, `[E]`), the operand region of a count or size, and the next field (0: the chain ends).
-  A group right after `@` or `[]` is a count when a TYPE part follows, and when it ends a chain begun by an Array
-  prefix after `@` (the implicit address base, `[](2)@(3)`); otherwise it is the grouped base
-  (TYPE_DECLARATION_FORMS :359-367, LMX_grammar.ru.md:1565-1568);
-- `lm_p0_type_head(bytes)` makes the same pieces of a head in a TYPE role, so `@(Model): p` reads as `@` over the group.
+  A group right after `@` is its count and a group right after `[]` the rank or the axis sizes: there is no grouped
+  base (the author, 1 December 2026, `LMX_blog/2026-12-01-type-prefix-forms.md`);
+- `lm_p0_type_head(bytes)` makes the same pieces of a head in a TYPE role.
 
 The builder calls both; the module translator will. No consumer re-parses a head or reads a chain of its own.
 
 ### 4.3 The composition
 
-`lmx_types`: `pointer_of`, `array_of`, `model_description`, `group_description`, one-level reading, dereference,
+`lmx_types`: `pointer_of`, `array_of`, `model_description`, one-level reading, dereference,
 interning by the key of section 3; `composed_base` stays as a wrapper with its former answers.
 
 The builder resolves no names (kernel rules §3.5: words in heads, paths and expressions stay words in the source graph;
 Fable 8.1). It composes a TypeRef at build when every level is literal and the base is a word of the language -- a
-profile row, `c.X`, or no base after `@`; a group only when all its members are such (`lm_graph_literal_type`). A base
-that is a program name (`Model`, `Lib\Model`), or a group holding one, leaves the head as its written words; the
+profile row, `c.X`, or no base after `@` (`lm_graph_literal_type`). A base
+that is a program name (`Model`, `Lib\Model`) leaves the head as its written words; the
 consumer composes the TypeRef -- for a declaration with a ready value where a ready pointer value is resolved today
 (`lmx_graph_publish`), otherwise when execution reaches the declaration -- and refuses a name that does not resolve
 under the visibility rule; the program is built all the same. The interpreter composes a computed TYPE when execution
@@ -178,7 +171,7 @@ R1: `seen` 3. R2 (the uninitialized declaration has the one argument `a`): `seen
 `S\int` selects the record of `int: t f()`. A composed head is no path word; such a record is selected by its element
 index `S\[N]`.
 
-**Printing** (`sys\toLmx`; the rows `@(Model): p` and `[]@Lib\Model: refs` show the record once the consumer has
+**Printing** (`sys\toLmx`; the row `[]@Lib\Model: refs` shows the record once the consumer has
 resolved the name): a TypeRef prints its canonical spelling, one prefix per level (`@@int`, `[2][5]int`,
 `[]@@@`); an alias base prints the canonical name; a computed TYPE prints its pieces, with no space between a prefix and
 what follows it. A model base is printed by the path the print builds, since a `{type}` record keeps no path: the bare
@@ -193,7 +186,6 @@ model's name comes from the second table, Structure address to slot address.
 | `@(2)int: q f()` | declaration record (TypeRef `@@int`), `q`, `f()` | `@@int: q f()` |
 | `@int: p @i` | declaration record (TypeRef `@int`), `p`, `@i` | `@int: p @i` |
 | `@uint8: p` | literal record, `@` over the canonical `u8` | `@u8: p` |
-| `@(Model): p` | head words until resolved, then a record, `@` over the group [`Model`] | `@(Model): p` |
 | `[]@Lib\Model: refs` | head words until resolved, then a record, Array of `@` over `Lib\Model` | `[]@Model: refs` where `Model` is visible, else `[]@Lib\Model: refs` |
 | `@(getDepth())int: p` | computed head [`@`, (`getDepth()`), `int`] (R1 or R2), `p` | `@(getDepth())int: p` |
 | `[](sizes)int: a` | computed head [`[]`, (`sizes`), `int`] (R1 or R2), `a` | `[](sizes)int: a` |
@@ -224,7 +216,7 @@ computed TYPE in the graph is never replaced by the obtained TypeRef: execution 
 
 ## 7. Order of the code
 
-1. `lmx_types`: the recursive key, the model and group descriptions, one-level reading, import of chains.
+1. `lmx_types`: the recursive key, the model description, one-level reading, import of chains.
 2. P0: the reading over the existing pieces; `lm_p0_lower_types` removed with the old forms it served (phase B must
    have converted the sources first, or the removal waits for phase C).
 3. Builder, interpreter, printer: rules 1-4 of section 5 and the readers of section 6.

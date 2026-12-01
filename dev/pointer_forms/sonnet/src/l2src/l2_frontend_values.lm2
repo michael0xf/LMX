@@ -867,7 +867,6 @@ end: lm_compiler_contract_new
 #   `[N]`                              kind 1, extent N
 #   `[](R)`                            R levels of kind 1, extent unspecified
 #   a base: a run of adjacent atoms    kind 0, its word (`Lib\T` one word)
-#   a grouped base of one member       the contract of the member
 #   no base (a chain ending in `@`)    kind 0, the word void: the universal reference
 # A constant count or size is obtained here at translation. The answers: 1 a contract; 0 no prefix TYPE here (the
 # caller reads what stands there as before); 2 a TYPE refused by its own rules; 3 without memory; 4 a count or size that
@@ -941,10 +940,7 @@ end: lm_compiler_type_base
 fn: lm_compiler_type_chain (const: (@c.LmP0Field: field); @int: array_chain; @@c.L2TypeContract: out_contract; @@c.LmP0Field: out_next) int
     @c.LmP0Field: next 0
     @c.LmP0Field: after 0
-    @c.LmP0Field: member 0
     @c.LmP0Node: operand 0
-    @c.LmP0Node: item 0
-    @c.LmP0Structure: body 0
     @c.L2TypeContract: inner 0
     @c.L2TypeContract: level 0
     @c.LmP0Text: none 0
@@ -958,22 +954,6 @@ fn: lm_compiler_type_chain (const: (@c.LmP0Field: field); @int: array_chain; @@c
         return: 2
     ---
     if: c.lm_p0_type_level((cast: (@c.LmP0Field) field), array_chain, @ kind, @ depth, @ operand, @ next) = 0
-        item := (cast: (@c.LmP0Node) field\value)
-        if: item != 0 && item\kind = c.LM_P0_NODE_STRUCTURE && (item\flags & c.LM_P0_NODE_SQUARE) = 0U
-            # a grouped base of one member
-            body := (cast: (@c.LmP0Structure) item\as\structure)
-            member := c.lm_compiler_next_active((cast: (@c.LmP0Field) body\first_field))
-            int: inner_chain 0
-            status := lm_compiler_type_chain(member, @ inner_chain, out_contract, @ after)
-            if: status != 1
-                return: status
-            ---
-            if: c.lm_compiler_next_active(after) != 0
-                return: 2
-            ---
-            out_next[0] := (cast: (@c.LmP0Field) field\next)
-            return: 1
-        ---
         return: lm_compiler_type_base(field, out_contract, out_next)
     ---
     if: operand != 0

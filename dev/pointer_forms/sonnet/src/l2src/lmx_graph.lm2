@@ -3563,7 +3563,7 @@ fn: lmx_graph_dump_selector (c.LmxGraph@: g; @: raw; c.FILE@: f; @@: path) int
 end: lmx_graph_dump_selector
 
 # The canonical spelling of a description, one prefix per level (TYPE_DECLARATION_FORMS section 6): `@@int`,
-# `[][5]char`, `[]@@@`, a model by its name, a group as its members in round brackets, a row, c.X or absence description
+# `[][5]char`, `[]@@@`, a model by its name, a row, c.X or absence description
 # by its name. 0, or 1 for no type description of the graph's arena.
 fn: lmx_graph_dump_type_head (c.LmxGraph@: g; c.Lmx@: type_ref; c.FILE@: f) int
     int: kind 0
@@ -3608,21 +3608,6 @@ fn: lmx_graph_dump_type_head (c.LmxGraph@: g; c.Lmx@: type_ref; c.FILE@: f) int
     @c.VoidArray: fields @ type_ref\array
     @@: slots 0
     slots := (cast: (@@) fields\data)
-    if: kind = c.LMX_TYPE_CTOR_GROUP
-        c.fputc('(', f)
-        i := 1U
-        while: i < fields\size
-            if: i > 1U
-                c.fputc(' ', f)
-            ---
-            if: lmx_graph_dump_type_head(g, (cast: (@c.Lmx) slots[i]), f) != 0
-                return: 1
-            ---
-            i := i + 1U
-        ---
-        c.fputc(')', f)
-        return: 0
-    ---
     @c.Lmx: held (cast: (@c.Lmx) slots[0])
     @c.VoidArray: text @ held\array
     c.fwrite((cast: (const: @) text\data), 1U, text\size, f)

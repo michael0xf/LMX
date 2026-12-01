@@ -2920,7 +2920,7 @@ fn: lm_p0_index_content (c.LmP0Document@: document; c.LmP0Structure@: structure;
     return: lm_p0_append_field(document, structure, index_node)
 end: lm_p0_index_content
 
-# A bounded region of a prefix type uses the ordinary group parser. It keeps the written count, size or grouped base.
+# A bounded region of a prefix type uses the ordinary group parser. It keeps the written count or size.
 fn: lm_p0_append_prefix_group (c.LmP0Document@: document; c.LmP0Structure@: structure; const: (char@: text); size_t: byte_count; size_t: line; size_t: column; size_t: offset; size_t: open_index; size_t: close_index) int
     c.LmP0Structure@: group_structure
     c.LmP0Node@: group_node
@@ -2968,7 +2968,7 @@ fn: lm_p0_append_compact_atom_pieces (c.LmP0Document@: document; c.LmP0Structure
             i := i + 1U
             continue
         # A counted group glued to the end of a prefix chain: `@(N)T`, `@@(N)T`, `[](N)T` (LMX_grammar 32). A group right after
-        # a counted group is its base (`@(N)(Model)`). Without a following base `@(name)` keeps its reading.
+        # a counted group is read as a piece of its own. Without a following base `@(name)` keeps its reading.
         if: (text[i] = '(') && (prefix_chain != 0) && (i = prefix_end) && (i > start)
             size_t: counted_after
             size_t: group_close
@@ -3110,15 +3110,13 @@ end: lm_p0_type_square_empty
 # One prefix level of a written TYPE chain from field (TYPE_DECLARATION_FORMS :359-367, LMX_grammar.ru.md:1565-1568):
 # its kind (LM_P0_TYPE_*), the count of its written `@`, the operand region of a counted or sized level (0 without one),
 # and the field that follows with no byte between (0: the chain ends here). array_chain is 0 before the first level and
-# becomes 1 after an Array level. A group right after `@` or `[]` is a count when a TYPE part follows it, and also when
-# it ends a chain begun by an Array prefix after `@` (the implicit address base, `[](2)@(3)`); otherwise it is the
-# grouped base and no level takes it. An `@` level with an operand has the depth of its other `@`, to which the count
-# adds. 1 for a level, 0 when field starts none: the base begins at field.
+# becomes 1 after an Array level. A group right after `@` is its count and a group right after `[]` the rank or the axis
+# sizes: there is no grouped base (the author, 1 December 2026). An `@` level with an operand has the depth of its other
+# `@`, to which the count adds. 1 for a level, 0 when field starts none: the base begins at field.
 fn: lm_p0_type_level (@c.LmP0Field: field; @int: array_chain; @int: kind; @size_t: depth; @@c.LmP0Node: operand; @@c.LmP0Field: next) int
     @c.LmP0Node: part 0
     @c.LmP0Node: group 0
     @c.LmP0Field: after 0
-    @c.LmP0Field: beyond 0
     @c.LmP0Text: word 0
     size_t: i 0U
     kind[0] := 0
@@ -3142,12 +3140,9 @@ fn: lm_p0_type_level (@c.LmP0Field: field; @int: array_chain; @int: kind; @size_
             if: after != 0
                 group := (cast: (@c.LmP0Node) after\value)
                 if: lm_p0_type_group(group) != 0
-                    beyond := lm_p0_type_adjacent(after)
-                    if: beyond != 0
-                        kind[0] := c.LM_P0_TYPE_RANK
-                        operand[0] := group
-                        after := beyond
-                    ---
+                    kind[0] := c.LM_P0_TYPE_RANK
+                    operand[0] := group
+                    after := lm_p0_type_adjacent(after)
                 ---
             ---
         ---
@@ -3174,12 +3169,9 @@ fn: lm_p0_type_level (@c.LmP0Field: field; @int: array_chain; @int: kind; @size_
     if: after != 0
         group := (cast: (@c.LmP0Node) after\value)
         if: lm_p0_type_group(group) != 0
-            beyond := lm_p0_type_adjacent(after)
-            if: beyond != 0 || array_chain[0] != 0
-                depth[0] := word\length - 1U
-                operand[0] := group
-                after := beyond
-            ---
+            depth[0] := word\length - 1U
+            operand[0] := group
+            after := lm_p0_type_adjacent(after)
         ---
     ---
     next[0] := after
@@ -7961,16 +7953,14 @@ fn: lm_p0_lower_types_first_live (c.LmP0Field@: field) c.LmP0Field@
     return: field
 
 # The class of a Frame head: 1 a base followed by a run of `@` -- the typed place --; 2 the same with a written empty square in the run -- an array type --; 0 anything else. The base is a word, an
-# exact name, a path of them or a group `( ... )`; `base_end` is the size of the base and `base_kind` its kind (1 a word, 2 a path, 3 an exact name, 5 a group). A base with an index is left as written.
+# exact name or a path of them; `base_end` is the size of the base and `base_kind` its kind (1 a word, 2 a path, 3 an exact name, 5 a group). A base with an index is left as written.
 fn: lm_p0_lower_types_head (const: (char@: text); size_t: head_size; size_t@: base_end; int@: base_kind) int
     size_t: run_count 0U
     size_t: i 0U
     int: kind 0
     if: lm_p0_head_split(text, head_size, base_end, @ run_count, @ kind) = 0 || run_count = 0U
         return: 0
-    if: kind != 1 && kind != 2 && kind != 3 && kind != 5
-        return: 0
-    if: kind = 5 && text[0] != '('
+    if: kind != 1 && kind != 2 && kind != 3
         return: 0
     while: kind = 2 && i < base_end[0]
         if: text[i] = '['
@@ -8283,7 +8273,7 @@ fn: lm_p0_lower_types_frame (c.LmP0Document@: document; c.LmP0Node@: p0_node) in
         if: base_start = head_size || head_text[base_start] = '['
             return: 1
         ---
-        if: (lm_p0_is_word_start_byte(head_text[base_start]) = 0) && head_text[base_start] != '(' && head_text[base_start] != 96
+        if: (lm_p0_is_word_start_byte(head_text[base_start]) = 0) && head_text[base_start] != 96
             return: 1
         ---
         if: lm_p0_split_base(head_text + base_start, head_size - base_start, @ base_end, @ base_kind) = 0 || base_start + base_end != head_size
@@ -8313,7 +8303,7 @@ fn: lm_p0_lower_types_frame (c.LmP0Document@: document; c.LmP0Node@: p0_node) in
     run := lm_p0_new_text(document, head_text + run_start, run_size, line, column)
     if: run = 0
         return: 0
-    if: base_kind = 2 || base_kind = 5
+    if: base_kind = 2
         if: lm_p0_lower_types_base(document, body, first, head_text + base_start, base_end, p0_node, base_start) = 0
             return: 0
         ---

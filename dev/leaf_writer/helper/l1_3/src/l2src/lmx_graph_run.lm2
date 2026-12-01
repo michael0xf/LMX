@@ -2645,6 +2645,10 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
             rhs := c.lmx_graph_get_in(g, rhs, 0U)
             rhs_kind := c.lmx_graph_kind(g, rhs)
         ---
+        # A leaf receives no Structure: a merge is refused before its operands have effects,
+        # as the numeric route refuses it.
+        if: (kind = 10 || (name = 0 && c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) = 10)) && rhs_kind = 4 && c.lmx_graph_name_of(g, rhs) = state\w_merge
+            return: 2
         if: rhs_kind = 1 || (rhs_kind = 0 && lmx_graph_scalar_pool(g, rhs) != 0)
             if: name != 0 && mode != 0
                 if: c.lmx_graph_kind(g, cell) = 10

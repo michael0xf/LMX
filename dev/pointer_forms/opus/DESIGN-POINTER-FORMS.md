@@ -40,17 +40,30 @@ pwc02 answers the same on every program, so these are the state of the published
 
 ## 2. Phase A: acceptance (before any source is converted)
 
-- A1, the parser (Sonnet). In `lm_p0_lower_types_slot` (p0_parser.lm2:7951), join an attached `@T` in every type slot:
-  result, sizeof, const group and type group, not only the cast group (`lm_p0_lower_cast_pointer`, :8021).
-- A2, the clean graph (Sonnet and helper). A head `@Type` (any depth, any base, `@[`… included) is a typed reference
-  declaration with an optional value, in the builder (receiver) and the interpreter. Today only `@` is.
-- A3, the module translator's arrays (Fable 2, review 95f59495f). There is no separate machine subset: a machine
-  function is the same L2, parsed by the common parsing (L2_spec_ru.md:1148-1152).
-  - `[N]T: name`, `[N][M]T: name` and `@[N]T: name v` are accepted by the parser; reading `[4]int: a` as a name glued
-    to an index is a finding.
-  - An array place without a value allocates nothing (TYPE_DECLARATION_FORMS section 1).
-  - An initializer creates a language Array, a graph object on the common Lmx basis; a raw C array never becomes one
-    (L2 section 19). The function gets that memory by its explicit contract. Where it has none, the refusal names this
+The author, 1 Dec 2026, on an earlier wording of this section (per-slot and "machine body" items): «у нас нет разницы
+между объявлением массива и указателя и описанием соотв типа, от места это тоже не зависит». So phase A is one rule,
+not a list of places.
+- A1, one TYPE consumer (Sonnet). A prefix chain (`@`, `@(N)`, `[]`, `[N]`, `[](N)`, `[](sizes)`, in any order and
+  depth) followed by a base, or ending in `@`, is one TYPE.
+  - The common parsing reads it, and one function consumes it.
+  - A declaration is that TYPE followed by `: name [value]`. It is the same TYPE with a name and an optional value,
+    nothing else.
+  - The rule is the same wherever the TYPE is written: data, code, a formal, a result, a cast, sizeof, a const group,
+    a field. Nothing depends on the place.
+  - No place is recognised by a `fn:` head, and the graph carries no hidden mark for it.
+- A1 fixes defects, it does not extend them. Today's position-dependent paths are the defects themselves:
+  - the per-slot lowering in p0 (`lm_p0_lower_types_slot` :7951 and `lm_p0_lower_cast_pointer` :8021);
+  - the graph receiver's test of a head equal to `@` alone (lmx_graph.lm2:2608-2617);
+  - the interpreter's `head = state\w_at` tests;
+  - the glued-index reading of `[4]int: a`.
+
+  Each is replaced by the one consumer, not patched slot by slot.
+- A2, the tools after the consumer (Sonnet with helper and haiku for their files). The module translator emits C from
+  the consumed TYPE, and the clean graph builds its leaf from it. Neither re-reads the written head on its own.
+- A3, storage. An Array place without a value allocates nothing (TYPE_DECLARATION_FORMS section 1).
+  - An initializer creates a language Array, a graph object on the common Lmx basis, wherever the declaration
+    stands. A raw C array never becomes one (L2 section 19).
+  - The memory comes from the explicit contract of the running context. Where there is none, the refusal names that
     rule, not "unsupported body".
 - `@: p 0` at the root answering 4 is a form of L2 section 18, so it is a finding inside the criterion.
 - A4, controls (Sonnet). Every documented form gets a control with its expectation written from the document before a

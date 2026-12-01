@@ -2,7 +2,7 @@
 
 Request: FABLE-OPUS-POINTER-FORMS-20261201-01, phase B (Opus decisions 0-4). Rules and decisions: REPLACE-FORMS-README.md.
 Run on a dry copy only (build2/haiku-pf-dry/, ignored by git). The tracked tree is not changed.
-Source: main (commit fa95c868b6a2b66dcf81b8de6eef38ed0b7f872f). Script: replace_forms.py.
+Source: main (commit 4f559670b52318b747ee4b2305f0cc231aa5e8b3). Script: replace_forms.py.
 
 ## 1. Scope
 
@@ -26,10 +26,10 @@ In scope: 2530 tracked .lm2 and .lm3 files. Excluded (count):
 | R5 | a type after the name, followed by a value, moves in front of the name: `@T: name v` (T on the list) | 1541 | 1541 |
 | R6 | a type after the name at statement end moves in front of the name: `@T: name` (T on the list) | 98 | 98 |
 | R7 | a formal with a type after the name, inside a group: `(@T: p)` (T on the list) | 473 | 967 |
-| R8 | a result type at paren depth 0 of a head moves to the norm form: `@T`; void gives `@` | 139 | 139 |
+| R8 | a result type at paren depth 0 of a head moves to the norm form: `@T`; void gives `@` | 140 | 140 |
 | R9 | void after the name is dropped, the value stays: `@: name v` | 1163 | 1201 |
-| R10 | no grouped base: a type in parentheses before a mark, or in a group after a prefix, moves to the norm form: `@@T: n`, `[]T: n`, `@T`, `[]T`, `@` | 3 | 3 |
-| R11 | a group after a prefix holding a type and a name moves to the norm form: `@T: n`, `[]T: n` | 85 | 94 |
+| R10 | no grouped base: a type in parentheses before a mark, or in a group after a prefix, moves to the norm form: `@@T: n`, `[]T: n`, `@T`, `[]T`, `@` | 10 | 10 |
+| R11 | a group after a prefix holding a type and a name moves to the norm form: `@T: n`, `[]T: n` | 86 | 95 |
 | R12 | type before the name, single prefix: `@T: name v` (T on the list) | 202 | 309 |
 | R12v | void before the name, single prefix: `@: name v`; the value after the name is held from the type rules | 18 | 18 |
 | R5d | R5 for the double prefix: `@@T: name v` (T on the list); the same mechanism as R5 | 153 | 153 |
@@ -38,21 +38,18 @@ In scope: 2530 tracked .lm2 and .lm3 files. Excluded (count):
 | R9d | R9 for the double prefix: void after the name dropped: `@@: name v` | 214 | 234 |
 | R12d | type before the name, double prefix: `@@T: name v` (T on the list) | 15 | 15 |
 | R12dv | void before the name, double prefix: `@@: name v` | 2 | 2 |
-| R13 | depth count after a single mark: `@(N)T` with N a digit becomes N marks: `@@T` for N = 2 (Opus, 1 Dec) | 0 | 0 |
+| R13 | a digit count after a single mark (a depth count in a group after the mark) becomes N marks: `@@T` for N = 2 | 0 | 0 |
 
-Lines changed (any rule): 35172 in 519 files. Lines flagged: 83. Head lines (fn:/sub:) changed: 5963 of 5968 with a form.
+Lines changed (any rule): 35181 in 520 files. Lines flagged: 61. Head lines (fn:/sub:) changed: 5964 of 5966 with a form.
 
 ## 3. Flags: not changed, for a person (grouped by reason)
 
 | reason | occurrences | distinct words | most frequent words (count) |
 |---|---:|---:|---|
 | capitalised word first (a name or a type?): type or role? | 51 | 26 | Hw (15), Hv (6), Hb (3), Banana (2), Hq (2), Hf (2), Hi (2), Hd (1) |
-| group after or before a prefix: word not on the list and not a size word | 31 | 15 | phase_cell (5), withZero (5), value (4), Foo (2), room_tag_cell (2), grid (2), [](value) (2), rn_shadow (2) |
-| line left unchanged: a group after a prefix that is not a count would remain | 7 | 1 | line (7) |
-| type before the name, no name follows it (not changed) | 7 | 3 | R merge (5), S merge (1), Alias S (1) |
+| group after or before a prefix: word not on the list and not a size word | 6 | 5 | Foo (2), getSizes() (1), (initSizes) (1), (getSizes()) (1), getDepth() (1) |
 | capitalised word after the name, not on the list: type or role? | 4 | 1 | Missing (4) |
 | postfix mark in another context (not in the table) | 1 | 1 | c.LmxScalarABI (postfix, 1 marks) (1) |
-| result type in a head, word not on the list (not changed) | 1 | 1 | GArgs (1) |
 
 Full grouped list: REPLACE-FORMS-FLAGGED.tsv. Every flagged line: the --lines file (build2, not versioned).
 
@@ -64,7 +61,9 @@ Full grouped list: REPLACE-FORMS-FLAGGED.tsv. Every flagged line: the --lines fi
 | value expression after the name (call, path or index) | 862 | node (494), c.lmx_graph_get_in (40), c.calloc (38), c.lmx_graph_int (24), c.lmx_graph_value_in (17), main (16), fd_cell (13), data (10) |
 | lowercase word after the name: value (inventory-B rule) | 127 | raw (9), r (6), rn_shadow (6), bad (4), replacement (4), a (4), handle (3), p (3) |
 | role word after the name (value, Model, Resource) | 34 | Model (33), value (1) |
-| rank or depth digits in a group: [](2)T, @(3)T | 6 | 2 (3), 3 (3) |
+| lowercase name in a group after a mark: a compact Frame or a count name (Opus (c), 1 Dec) | 7 | withZero (3), value (2), grid (1), rn_shadow (1) |
+| a reference named by a type-like word, a value or nothing after it: the universal form (Opus (d), 1 Dec) | 7 | R (5), S (1), Alias (1) |
+| rank or depth digits in a count group (an array count, or a depth count left unchanged) | 6 | 2 (3), 3 (3) |
 | size word in a group: [](N)T, [](sizes)T | 4 | sizes (4) |
 
 ## 5. Held by scope (not changed)
@@ -75,9 +74,9 @@ Full grouped list: REPLACE-FORMS-FLAGGED.tsv. Every flagged line: the --lines fi
 
 | folder | files | files changed | changed lines | flagged lines | held lines |
 |---|---:|---:|---:|---:|---:|
-| l2src/tests | 1213 | 145 | 267 | 4 | 0 |
-| selfbuild/tests | 1084 | 224 | 2599 | 71 | 0 |
-| selfbuild/src | 75 | 71 | 28929 | 8 | 20 |
+| l2src/tests | 1213 | 145 | 268 | 3 | 0 |
+| selfbuild/tests | 1084 | 225 | 2600 | 57 | 0 |
+| selfbuild/src | 75 | 71 | 28936 | 1 | 20 |
 | tests/l2 | 59 | 0 | 0 | 0 | 0 |
 | selfbuild/tools | 37 | 37 | 1590 | 0 | 0 |
 | l2src | 22 | 18 | 67 | 0 | 0 |
@@ -151,8 +150,8 @@ Full grouped list: REPLACE-FORMS-FLAGGED.tsv. Every flagged line: the --lines fi
   - after:  `fn: text () const: @char`
 - R10 `l2src/tests/unit_const_foreign_return.lm2:7`
   - after:  `fn: same_text (const: @c.LmP0Text: t) const: @c.LmP0Text`
-- R10 `selfbuild/tests/dyn/place_write_form.lm2:200`
-  - after:  `[]: @Inner refs 2`
+- R10 `selfbuild/src/l2src/l2_driver.lm2:678`
+  - after:  `const: @@(phase_cell char (cast: (const: @@char) (@ c.phase)))`
 - R11 `l2src/parser_c_quoted.lm2:4`
   - after:  `fn: lm_p0_line_break_width_at (const: @char: source; size_t: length; size_t: index) size_t`
 - R11 `l2src/parser_c_quoted.lm2:15`
@@ -202,12 +201,12 @@ Full grouped list: REPLACE-FORMS-FLAGGED.tsv. Every flagged line: the --lines fi
 
 ## 8. Idempotence
 
-- Run 1 (apply to the snapshot of main): 35172 lines changed in 519 files.
+- Run 1 (apply to the snapshot of main): 35181 lines changed in 520 files.
 - Run 2 (apply again to the run-1 output): 0 lines changed in 0 files. PASS: a second run changes nothing.
 
 ## 9. Lists
 
-- Concrete type words: 548 (REPLACE-FORMS-TYPES.tsv, with the source of each word).
+- Concrete type words: 549 (REPLACE-FORMS-TYPES.tsv, with the source of each word).
 - Role words kept: Model, Resource, value.
 - Size words kept in groups: N, sizes.
 
@@ -219,7 +218,6 @@ Each word is flagged, not changed. A type is added to the list only from the ker
 |---|---:|---|
 | Hw | 15 | capitalised word first (a name or a type?): type or role? |
 | Hv | 6 | capitalised word first (a name or a type?): type or role? |
-| R | 5 | type before the name, no name follows it (not changed) |
 | Missing | 4 | capitalised word after the name, not on the list: type or role? |
 | Hb | 3 | capitalised word first (a name or a type?): type or role? |
 | Banana | 2 | capitalised word first (a name or a type?): type or role? |
@@ -246,7 +244,4 @@ Each word is flagged, not changed. A type is added to the list only from the ker
 | Ref | 1 | capitalised word first (a name or a type?): type or role? |
 | Src | 1 | capitalised word first (a name or a type?): type or role? |
 | Mixed | 1 | capitalised word first (a name or a type?): type or role? |
-| GArgs | 1 | result type in a head, word not on the list (not changed) |
-| S | 1 | type before the name, no name follows it (not changed) |
-| Alias | 1 | type before the name, no name follows it (not changed) |
 

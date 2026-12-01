@@ -26,24 +26,9 @@ capitalised word first (a name or a type?): type or role?	Literal	1	selfbuild/te
 capitalised word first (a name or a type?): type or role?	Ref	1	selfbuild/tests/graph/sc_reference_keeps_parent.lm3:11
 capitalised word first (a name or a type?): type or role?	Src	1	selfbuild/tests/graph/slot_atom_copy.lm3:26
 capitalised word first (a name or a type?): type or role?	Mixed	1	selfbuild/tests/graph/uninit_reference_merge.lm3:10
-group after or before a prefix: word not on the list and not a size word	phase_cell	5	selfbuild/src/l2src/l2_driver.lm2:678
-group after or before a prefix: word not on the list and not a size word	withZero	5	selfbuild/tests/graph/array_axis_sizes.lm3:7
-group after or before a prefix: word not on the list and not a size word	value	4	selfbuild/tests/graph/receiving_group_roles.lm2:35
 group after or before a prefix: word not on the list and not a size word	Foo	2	l2src/tests/unit_unknown_type.lm2:1
-group after or before a prefix: word not on the list and not a size word	room_tag_cell	2	selfbuild/src/l2src/l2_frontend_alloc.lm2:248
-group after or before a prefix: word not on the list and not a size word	grid	2	selfbuild/tests/graph/formal_declarations.lm2:25
-group after or before a prefix: word not on the list and not a size word	[](value)	2	selfbuild/tests/graph/receiving_group_roles.lm2:35
-group after or before a prefix: word not on the list and not a size word	rn_shadow	2	selfbuild/tests/graph/receiving_names.lm2:23
-group after or before a prefix: word not on the list and not a size word	char	1	l2src/tests/unit_own_pointer_fields.lm2:3
 group after or before a prefix: word not on the list and not a size word	getSizes()	1	selfbuild/tests/graph/array_axis_expression.lm3:6
 group after or before a prefix: word not on the list and not a size word	(initSizes)	1	selfbuild/tests/graph/array_axis_expression.lm3:10
 group after or before a prefix: word not on the list and not a size word	(getSizes())	1	selfbuild/tests/graph/array_axis_grouped_call.lm3:5
-group after or before a prefix: word not on the list and not a size word	[](grid)	1	selfbuild/tests/graph/formal_declarations.lm2:25
 group after or before a prefix: word not on the list and not a size word	getDepth()	1	selfbuild/tests/graph/pointer_type_expression.lm3:5
-group after or before a prefix: word not on the list and not a size word	[](rn_shadow)	1	selfbuild/tests/graph/receiving_names.lm2:23
-line left unchanged: a group after a prefix that is not a count would remain	line	7	selfbuild/src/l2src/l2_driver.lm2:678
 postfix mark in another context (not in the table)	c.LmxScalarABI (postfix, 1 marks)	1	selfbuild/src/l2src/lmx_graph.lm2:1517
-result type in a head, word not on the list (not changed)	GArgs	1	selfbuild/tests/dyn/whole_arguments.lm2:81
-type before the name, no name follows it (not changed)	R merge	5	selfbuild/tests/graph/declare_merge.lm3:19
-type before the name, no name follows it (not changed)	S merge	1	selfbuild/tests/graph/merge_reference.lm3:9
-type before the name, no name follows it (not changed)	Alias S	1	selfbuild/tests/graph/selector_collision.lm3:16

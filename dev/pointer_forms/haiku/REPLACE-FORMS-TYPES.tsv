@@ -497,6 +497,7 @@ RefHolder	per-file decision (Opus (c)) in selfbuild/tests/dyn/structure_slot_wri
 TwoRead	per-file decision (Opus (c)) in selfbuild/tests/dyn/structure_slot_write.lm2
 FreeOnly	per-file decision (Opus (c)) in selfbuild/tests/dyn/unary_data_selection.lm2
 NoData	per-file decision (Opus (c)) in selfbuild/tests/dyn/unary_data_selection.lm2
+GArgs	per-file decision (Opus (c)) in selfbuild/tests/dyn/whole_arguments.lm2
 Formed	per-file decision (Opus (c)) in selfbuild/tests/dyn/written_form.lm2
 Has	per-file decision (Opus (c)) in selfbuild/tests/dyn/written_form.lm2
 OccModel	per-file decision (Opus (c)) in selfbuild/tests/dyn/written_form.lm2

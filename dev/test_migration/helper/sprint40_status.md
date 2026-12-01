@@ -777,3 +777,17 @@ L1.3 ПУТЬ В FRAME ПРИНИМАЕТ закрыто: e0f6fc10a. Opus + sonn
 сняты; замена — новый лист строки головы (helper lmx_graph_frame_path_leaf: binding_leaf +
 row_description головы Frame, take_leaf, leaf_store_int/_atom, replace_leaf), не kind-1 ячейка
 (SPEC-L1-3 §1). Отказ слота в store_field стоит. Проверки: dedent 0, l2_check ok (scratch).
+
+L1.3 STALE VALUE СТРОКИ-ЛИСТА закрыт: 6acc92bc8 (верхний приоритет, opus; lw13b: 60 строк
+отвечают 4 в interp). Причина: work_snapshot (ветвь листа) заполнял value строки реставратором
+ИСХОДНОГО листа объявления — value\ref указывал на исходную запись при row\cell = копии строки;
+проверка тождества в work_load (current\ref != row\cell) отвечала 4 на каждом последующем
+load. Чтение корневого int-листа внутри sub — лишь частный случай (маршрут named_int →
+work_load; запись d проходила, т.к. node\ пишет в поле узла, не в строку). Правка: value\ref
+→ копия в снапшоте; lmx_graph_frame_leaf_value (реставратор) вызывается всеми тремя frame_leaf
+store на всех маршрутах (present/absence-fresh/Frame); хвост deferred в work_load обновляет
+value для листа; place_store_scalar ведёт полный Value листовой строки через frame_leaf_store
+(absence-переменная берёт свежий лист; прежний хвост читал контекст, которого у листа нет).
+Оба самотеста lw13b (graph_place_owner 204, graph_structure_result 208) — класс K, та же
+причина: второе чтение вычисленного x; запуск D1 (чтение листовых мест через строки кадров).
+Проверки: dedent 0, l2_check ok (scratch stage).

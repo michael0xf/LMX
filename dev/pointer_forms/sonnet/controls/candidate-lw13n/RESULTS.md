@@ -3,7 +3,7 @@
 Graph tool `C:/Nyasha_Planet/LMX/build2/opus-lw/stage-lw13n/opus-lw13n-graph02/graph_trans-prod.exe`, sha256 `f68411ce167e91199138bb77e694131c564e048bd09b9b7493ff28de41d6fc7c`. Interp, sandbox slot.
 Command: `python -I -B dev/pointer_forms/sonnet/controls/run_controls.py TOOL lw13n`.
 
-**Result: 27 of 83 as expected, 56 differ.**
+**Result: 28 of 97 as expected, 69 differ.**
 
 | program | form | expected | actual | |
 | --- | --- | --- | --- | --- |
@@ -90,3 +90,17 @@ Command: `python -I -B dev/pointer_forms/sonnet/controls/run_controls.py TOOL lw
 | L06_accept | `@@: storage` | exit 0, int: seen 42 | run 3, int: seen 0 | **differs** |
 | L06_absent | `@@: storage` | exit 0, int: seen 42 | run 3, int: seen 0 | **differs** |
 | L07_null | `@@int: q 0` | exit 0, int: seen 42 | run 3, int: seen 0 | **differs** |
+| Q01_accept | `[]@Lib\T: refs` | exit 0, int: seen 42 | build answered 2 | **differs** |
+| Q01_absent | `[]@Lib\T: refs` | exit 0, int: seen 42 | build answered 2 | **differs** |
+| Q01_same_type | `[]@Lib\T: refs` | exit 0, int: seen 42 | build answered 2 | **differs** |
+| Q02_accept | `@[]Lib\T: arrayPtr` | exit 0, int: seen 42 | build answered 2 | **differs** |
+| Q02_absent | `@[]Lib\T: arrayPtr` | exit 0, int: seen 42 | build answered 2 | **differs** |
+| Q02_same_type | `@[]Lib\T: arrayPtr` | exit 0, int: seen 42 | build answered 2 | **differs** |
+| Q_order | `@[]Lib\T: b` | exit 0, int: seen 42 | build answered 2 | **differs** |
+| Z01_accept | `[0]int: z` | exit 0, int: seen 42 | exit 0, int: seen 42 | ok |
+| Z01_absent | `[0]int: z` | exit 0, int: seen 42 | run 4, int: seen 0 | **differs** |
+| Z01_same_type | `[0]int: z` | exit 0, int: seen 42 | run 5, int: seen 0 | **differs** |
+| Z01_open | `[0]int: z` | exit 0, int: seen 42 | run 5, int: seen 0 | **differs** |
+| Z02_empty | `[2][0]int: m []` | exit 0, int: seen 42 | run 4, int: seen 0 | **differs** |
+| Z03_empty | `[0][]int: m []` | exit 0, int: seen 42 | run 4, int: seen 0 | **differs** |
+| Z04_empty | `[][0]int: m []` | exit 0, int: seen 42 | run 4, int: seen 0 | **differs** |

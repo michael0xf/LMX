@@ -116,6 +116,13 @@ transport type by `lmx_graph_pointer_transport`).
      classifies words by a known ABI (the places that list it with `length`); `typeof(@x)` answers the TypeRef of
      `@x`'s description. The rows that read the number: `dev/pointer_forms/sonnet/TYPEOF-ROWS.md`.
 
+9. A TYPE may have no base (docs `cc5782ef5`): an Array chain without one is the void Array (element 0, not `[]@`),
+   an `@` chain the universal reference. A pieces record then ends in its last prefix; `lmx_graph_pieces_compose`
+   composes it (the base is the last piece only when that is a word that is no `@`). `lmx_types_admits`: a void
+   requirement admits any element; a requirement with an element does not admit a void one. The typed square literal
+   is built as written (no int Array first); the dense construction of rows other than int and char
+   (`[2][2]double`) is the executor's.
+
 ## 4. Open for helper
 
 - Which walker value (kind, type, ref, source_type) a pointer leaf read should give so that your evaluator changes

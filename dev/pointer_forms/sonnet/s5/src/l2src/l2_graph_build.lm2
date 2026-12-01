@@ -1132,10 +1132,7 @@ fn: lm_graph_literal_type (@c.LmxGraph: g; @c.LmP0Structure: source; @int: rejec
     if: n = 0U
         fits := 0
     ---
-    # the base: the last field, or any under a chain ending in `@`
-    if: fits != 0 && field = 0 && kinds[n - 1U] != c.LM_P0_TYPE_ADDRESS
-        fits := 0
-    ---
+    # the base: the last field, or none -- a chain ending in `@` is universal, an Array without a base a void Array
     if: fits != 0 && field != 0
         item := lm_graph_p0_value(field)
         if: lm_graph_next_active(lm_graph_p0_next(field)) != 0
@@ -1227,7 +1224,7 @@ fn: lm_graph_pieces_chain (@c.LmP0Structure: source) int
         return: 0
     ---
     if: field = 0
-        return: (cast: (int) (kind = c.LM_P0_TYPE_ADDRESS))
+        return: 1
     ---
     item := lm_graph_p0_value(field)
     return: (cast: (int) (lm_graph_next_active(lm_graph_p0_next(field)) = 0 && item\kind = c.LM_P0_NODE_ATOM))
@@ -1413,6 +1410,10 @@ fn: lm_graph_build_typed_composition (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: sc
     if: width < 2U || (bytes[0] != '[' && bytes[0] != '@') || (frame\flags & c.LM_P0_FRAME_COLON) = 0U || frame\trailer != 0
         return: 0
     ---
+    # the old three-argument local `[]: T name N` keeps its reading
+    if: width = 2U && bytes[0] = '[' && bytes[1] = ']' && lm_graph_count_active(lm_graph_p0_body(frame)) > 2U
+        return: 0
+    ---
     c.LmP0Document@: parsed 0
     if: c.lm_p0_type_head(bytes, width, @ parsed) != 0 || parsed = 0
         if: parsed != 0
@@ -1487,7 +1488,14 @@ fn: lm_graph_build_typed_composition (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: sc
     @: initializer void 0
     if: item != 0
         if: (item\flags & c.LM_P0_NODE_SQUARE) = 0U
-            return: 2
+            if: name = 0 || lm_graph_declaring(g, frame) = 0
+                return: 2
+            ---
+            char@: spelled lm_graph_p0_name_word(head)
+            if: spelled = 0
+                return: 1
+            ---
+            return: lm_graph_build_sequence(g, parent, scope, lm_graph_p0_body(frame), spelled, 0, (cast: (c.LmP0Trailer@) frame\trailer), 0, reference, out)
         ---
         rejected := lm_graph_build_node(g, 0, scope, item, 0, @ initializer)
         if: rejected != 0

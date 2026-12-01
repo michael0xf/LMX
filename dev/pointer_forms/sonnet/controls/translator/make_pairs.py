@@ -16,6 +16,8 @@ PAIRS = {
     "E2_declare": ("[](2)int: a", "[][]int: a"),
     "E3_declare": ("[]([2 3])int: a", "[2][3]int: a"),
     "E4_sum": ("[]([(1 + 1) 3])int: a", "[2][3]int: a"),
+    "V2_void": ("[](3): a", "[][][]: a"),
+    "V3_void_sizes": ("[]([2 3]): a", "[2][3]: a"),
 }
 
 # Generality at assignment on the translator (TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE
@@ -30,6 +32,9 @@ ADMIT = {
     "A6_refused": ("@[]int", "@[3]int", "refused"),
     "A7_admits": ("@[2][3]int", "@[]int", "translates"),
     "A8_refused": ("@[3][2]int", "@[2][3]int", "refused"),
+    "V4_admits": ("@[2][3]int", "@[]", "translates"),
+    "V7_refused": ("@[]", "@[]int", "refused"),
+    "V10_refused": ("@[2][3]int", "@[](3)", "refused"),
 }
 
 

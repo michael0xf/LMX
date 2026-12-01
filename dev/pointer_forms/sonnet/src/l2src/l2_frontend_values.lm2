@@ -981,23 +981,23 @@ fn: lm_compiler_type_chain (const: (@c.LmP0Field: field); @int: array_chain; @@c
         count := (cast: (size_t) value)
     ---
     if: next = 0
-        # the chain ends here: only an address level has an implicit base, the universal reference
-        if: kind != c.LM_P0_TYPE_ADDRESS
-            return: 2
-        ---
+        # the chain ends here: an address level has the universal reference as its base, an Array level none (the void
+        # Array: no element requirement)
         after := (cast: (@c.LmP0Field) field\next)
         if: operand != 0 && after != 0 && (cast: (@c.LmP0Node) after\value) = operand
             after := (cast: (@c.LmP0Field) after\next)
         ---
-        none := (cast: (@c.LmP0Text) c.lm_compiler_xmalloc(c.sizeof(c.LmP0Text)))
-        if: none = 0
-            return: 3
-        ---
-        none\data := "void"
-        none\length := 4U
-        inner := lm_compiler_contract_new(0, 0, none, 0)
-        if: inner = 0
-            return: 3
+        if: kind = c.LM_P0_TYPE_ADDRESS
+            none := (cast: (@c.LmP0Text) c.lm_compiler_xmalloc(c.sizeof(c.LmP0Text)))
+            if: none = 0
+                return: 3
+            ---
+            none\data := "void"
+            none\length := 4U
+            inner := lm_compiler_contract_new(0, 0, none, 0)
+            if: inner = 0
+                return: 3
+            ---
         ---
         out_next[0] := after
     else:
@@ -1026,9 +1026,12 @@ fn: lm_compiler_type_chain (const: (@c.LmP0Field: field); @int: array_chain; @@c
             return: 2
         ---
         level := inner
-        while: i < count && level != 0
+        while: i < count
             level := lm_compiler_contract_new(1, 0, 0, level)
-            if: level != 0 && listed != 0
+            if: level = 0
+                return: 3
+            ---
+            if: listed != 0
                 level\extent := sizes[count - 1U - i]
             ---
             i := i + 1U

@@ -7,3 +7,6 @@ A5_admits	@[3]int	@[]int	translates
 A6_refused	@[]int	@[3]int	refused
 A7_admits	@[2][3]int	@[]int	translates
 A8_refused	@[3][2]int	@[2][3]int	refused
+V4_admits	@[2][3]int	@[]	translates
+V7_refused	@[]	@[]int	refused
+V10_refused	@[2][3]int	@[](3)	refused

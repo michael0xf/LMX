@@ -248,6 +248,30 @@ case("P2_published_absent", "@Model: p", "publish", MODEL + ["S:", "    @Model: 
      ["if: S\\[0] = nil", "    data\\seen := 42"], "exit 0", "int: seen 42", PUB,
      "without a value the record is the absence of the composed TypeRef")
 
+# The void Array (docs cc5782ef5, 1 December): an Array prefix without an element base requires no element type and
+# is not `[]@`; admission by type; typed literals take the receiver's element type.
+VOID = "TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5)"
+accept("V1", "[]: anyArray", [], [], VOID)
+same_type("V2", "[](3): anyVolume", "anyVolume", "[][][]", [], [], VOID)
+same_type("V3", "[]([2 3]): shaped", "shaped", "[2][3]", [], [], VOID)
+case("V4_admits", "a := m", "admits", [], [MATRIX, "[]: a", "a := m", "data\\seen := length(a) + 36"], "exit 0",
+     "int: seen 42", VOID, "a void Array of one open axis admits any Array")
+case("V5_refused", "r := u", "refusal", [], ["[]int: u [1 2]", "[]@: r", "r := u", "data\\seen := 1"], "refusal", "",
+     VOID, "`[]@` requires a reference Array; a dense int Array is refused")
+case("V6_differs", "[]: a", "order", [],
+     ["[]: a", "[]@: b", "if: typeof(a) = typeof(b)", "    data\\seen := 1", "else:", "    data\\seen := 42"],
+     "exit 0", "int: seen 42", VOID, "the void Array is not the reference Array")
+case("V7_refused", "b := a", "refusal", [],
+     ["[]int: u [1 2]", "[]: a", "a := u", "[]int: b", "b := a", "data\\seen := 1"], "refusal", "", VOID,
+     "the type `[]` establishes no int element")
+case("V8_double", "[2][2]double: a [2 0; 0 4]", "accept", [],
+     ["[2][2]double: a [2 0; 0 4]", "data\\seen := length(a) + 38"], "exit 0", "int: seen 42", VOID,
+     "the literals take the double element of the place, no int Array first")
+case("V9_admits", "a := m", "admits", [], [MATRIX, "[](2): a", "a := m", "data\\seen := length(a) + 36"], "exit 0",
+     "int: seen 42", VOID, "a void Array of two axes admits [2][3]int")
+case("V10_refused", "a := m", "refusal", [], [MATRIX, "[](3): a", "a := m", "data\\seen := 1"], "refusal", "", VOID,
+     "three axes do not admit two")
+
 names = [r[0] for r in ROWS]
 assert len(names) == len(set(names)), "two controls share a name"
 head = "program\tform\tcheck\texpected\texpected printed line after the run\trule"

@@ -1,0 +1,8 @@
+# D01_accept: the declaration is accepted
+# Form: [](1)int: [1 2 3 4]
+# Norm: TYPE_DECLARATION_FORMS section 6
+Case:
+    int: seen 0
+    run:
+        [](1)int: [1 2 3 4]
+        data\seen := 42

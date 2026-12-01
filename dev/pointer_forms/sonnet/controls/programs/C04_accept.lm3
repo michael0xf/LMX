@@ -1,0 +1,8 @@
+# C04_accept: the declaration is accepted
+# Form: @[]int: arrayPtr
+# Norm: TYPE_DECLARATION_FORMS section 2
+Case:
+    int: seen 0
+    run:
+        @[]int: arrayPtr
+        data\seen := 42

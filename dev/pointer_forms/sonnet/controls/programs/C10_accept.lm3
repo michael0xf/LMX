@@ -1,0 +1,8 @@
+# C10_accept: the declaration is accepted
+# Form: []@[]int: links
+# Norm: TYPE_DECLARATION_FORMS section 2
+Case:
+    int: seen 0
+    run:
+        []@[]int: links
+        data\seen := 42

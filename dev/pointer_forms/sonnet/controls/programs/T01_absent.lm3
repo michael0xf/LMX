@@ -1,0 +1,11 @@
+# T01_absent: no value, so it is nil
+# Form: @Model: p
+# Norm: TYPE_DECLARATION_FORMS section 1; semantics :724 (nil by the absence state)
+Case:
+    int: seen 0
+    Model:
+        int: x 1
+    run:
+        @Model: p
+        if: p = nil
+            data\seen := 42

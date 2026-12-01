@@ -1,0 +1,9 @@
+# L06_absent: no value, so it is nil
+# Form: @@: storage
+# Norm: L2 section 2.2 (L2_spec_ru.md:118-123); semantics :724 (nil by the absence state)
+Case:
+    int: seen 0
+    run:
+        @@: storage
+        if: storage = nil
+            data\seen := 42

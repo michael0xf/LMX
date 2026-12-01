@@ -1,0 +1,8 @@
+# C03_accept: the declaration is accepted
+# Form: []@int: pointers
+# Norm: TYPE_DECLARATION_FORMS section 2
+Case:
+    int: seen 0
+    run:
+        []@int: pointers
+        data\seen := 42

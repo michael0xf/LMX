@@ -1,0 +1,11 @@
+# C15_read: three dereferences read the value
+# Form: @@@int: p3 @p2
+# Norm: TYPE_DECLARATION_FORMS section 2; L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791 (loads at any depth)
+Case:
+    int: seen 0
+    run:
+        int: value 7
+        @int: p1 @value
+        @@int: p2 @p1
+        @@@int: p3 @p2
+        data\seen := \\\p3 + 35

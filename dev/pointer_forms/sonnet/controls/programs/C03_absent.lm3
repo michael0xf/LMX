@@ -1,0 +1,9 @@
+# C03_absent: no value, so it is nil
+# Form: []@int: pointers
+# Norm: TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+Case:
+    int: seen 0
+    run:
+        []@int: pointers
+        if: pointers = nil
+            data\seen := 42

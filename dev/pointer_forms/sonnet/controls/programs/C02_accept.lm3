@@ -1,0 +1,8 @@
+# C02_accept: the declaration is accepted
+# Form: @@@int: ppp
+# Norm: TYPE_DECLARATION_FORMS section 2
+Case:
+    int: seen 0
+    run:
+        @@@int: ppp
+        data\seen := 42

@@ -1,0 +1,9 @@
+# L08_absent: no value, so it is nil
+# Form: @: p
+# Norm: L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791 (the first `@: p` declares an absent reference); semantics :724 (nil by the absence state)
+Case:
+    int: seen 0
+    run:
+        @: p
+        if: p = nil
+            data\seen := 42

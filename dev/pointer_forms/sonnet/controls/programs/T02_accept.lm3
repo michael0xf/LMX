@@ -1,0 +1,8 @@
+# T02_accept: the declaration is accepted
+# Form: @int: left
+# Norm: TYPE_DECLARATION_FORMS section 1
+Case:
+    int: seen 0
+    run:
+        @int: left
+        data\seen := 42

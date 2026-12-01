@@ -1,0 +1,13 @@
+# L02_target: the reference writes the existing Structure
+# Form: @: p myModel
+# Norm: L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791
+Case:
+    int: seen 0
+    Model:
+        int: x 1
+    myModel:
+        int: x 40
+    run:
+        @: p myModel
+        p\x := 30
+        data\seen := myModel\x + 12

@@ -1,0 +1,10 @@
+# D09_same_type: its type is the type of [][]@@@
+# Form: [](2)@(3): arr
+# Norm: TYPE_DECLARATION_FORMS section 6
+Case:
+    int: seen 0
+    run:
+        [](2)@(3): arr
+        [][]@@@: other
+        if: typeof(arr) = typeof(other)
+            data\seen := 42

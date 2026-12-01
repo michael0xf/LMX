@@ -6,15 +6,16 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 
 | shape | occurrences |
 |---|---|
-| prefix @: name Type [value] | 8092 |
-| prefix-type-only @: Type | 968 |
-| postfix-decl T@: | 508 |
-| postfix-cast (T@) | 165 |
+| prefix @: name Type [value] | 24394 |
+| postfix-decl T@: | 1537 |
+| prefix-type-only @: Type | 1194 |
+| postfix-cast (T@) | 501 |
 
 ## Per file
 
 | file | occurrences |
 |---|---|
+| dev/pointer_forms/helper/INVENTORY-A.tsv | 17873 |
 | dev/docs_pointer_wording/haiku/CATALOG.md | 5515 |
 | docs/spec/patterns/validation/common_operation_dependencies.json | 103 |
 | docs/spec/patterns/examples/julia_comparison/library_comparisons/JI01_comparision.md | 77 |
@@ -89,6 +90,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | docs/spec/patterns/examples/haskell_comparision/comparison_index.json | 15 |
 | dev/structural_call/fable/helper2/d1_raw.txt | 14 |
 | docs/spec/patterns/examples/julia_comparison/library_comparisons/JI03_comparision.md | 14 |
+| dev/pointer_forms/opus/DESIGN-POINTER-FORMS.md | 13 |
 | dev/test_migration/helper/path_step/CARDS.md | 13 |
 | docs/spec/examples/assignment_forms/README.md | 13 |
 | docs/spec/implementation-notes.en.md | 13 |
@@ -257,6 +259,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | dev/mixa_sandbox/mixa_manager/mixa_share_win32_l2_port.txt | 3 |
 | dev/physical_write/opus/DESIGN-PHYSICAL-WRITE.md | 3 |
 | dev/physical_write/opus/TASK-SONNET-CONTROLS.md | 3 |
+| dev/pointer_forms/helper/INVENTORY-A.md | 3 |
 | dev/structural_call/sonnet/s1-builder/NOTE.md | 3 |
 | dev/test_migration/haiku/part2/cards-part2.tsv | 3 |
 | dev/test_migration/haiku/part3/questions-part3.md | 3 |
@@ -327,6 +330,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | dev/path_step/fable/REVIEW-DESIGN-PATH-STEP.md | 2 |
 | dev/path_step/opus/counter5/classify_at.py | 2 |
 | dev/physical_write/opus/counter/lists/OUTCOMES-pwn01.md | 2 |
+| dev/pointer_forms/fable/REVIEW-DESIGN-POINTER-FORMS.md | 2 |
 | dev/script_ports/haiku/p02/app/assemble_static.py | 2 |
 | dev/script_ports/helper/p05/patch_p05_r3.py | 2 |
 | dev/script_ports/helper/p05/walk_new.txt | 2 |
@@ -540,6 +544,8 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | dev/path_step/opus/DESIGN-PATH-STEP.md | 1 |
 | dev/physical_write/opus/TASK-HAIKU-COUNTER-ROWS.md | 1 |
 | dev/physical_write/opus/TASK-SONNET-PIECES-7-8.md | 1 |
+| dev/pointer_forms/opus/ACCEPTANCE-TABLE.md | 1 |
+| dev/pointer_forms/opus/gen_forms.py | 1 |
 | dev/script_ports/haiku/p02/app/os_filetime_win.txt | 1 |
 | dev/script_ports/haiku/p02/sonnet_matrix_p02.py | 1 |
 | dev/script_ports/haiku/p10/app/make_variant.py | 1 |
@@ -710,14 +716,15 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 
 | shape | occurrences |
 |---|---|
-| array []type (norm?) | 1696 |
-| array [N]type (norm?) | 1160 |
-| array-other | 1007 |
+| array []type (norm?) | 5133 |
+| array [N]type (norm?) | 3506 |
+| array-other | 3144 |
 
 ### Array per file
 
 | file | occurrences |
 |---|---|
+| dev/pointer_forms/helper/INVENTORY-A.tsv | 7874 |
 | dev/names_p1_2/fable/norm_findings_verified.json | 124 |
 | docs/spec/ARRAY_STORAGE.ru.md | 88 |
 | docs/spec/ARRAY_STORAGE.en.md | 87 |
@@ -759,12 +766,14 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | docs/tasks/30-Nov-2026-5/docs/spec/L2_spec_ru.md | 28 |
 | docs/spec/L2_spec_en.md | 27 |
 | docs/tasks/30-Nov-2026-5/docs/spec/L2_spec_en.md | 27 |
+| dev/pointer_forms/opus/gen_forms.py | 23 |
 | docs/spec/patterns/examples/signatures/expected_signatures.json | 22 |
 | dev/docs_pointer_wording/haiku/CATALOG.md | 21 |
 | dev/names_p1_2/opus/DESIGN-P1-2-rev2.md | 21 |
 | docs/spec/examples/array_expressions/README.md | 21 |
 | docs/core_catalog/tools/build_c_catalog.py | 20 |
 | docs/spec/patterns/validation/common_operation_dependencies.json | 20 |
+| dev/pointer_forms/opus/ACCEPTANCE-TABLE.md | 19 |
 | docs/spec/patterns/LMX_Fn_Receivers/SEQUENCES_IMPLEMENTATION.md | 19 |
 | docs/spec/patterns/LMX_regression_examples.to_fable.en.md | 17 |
 | steps/current.md | 16 |
@@ -983,6 +992,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | dev/physical_write/opus/counter4/count_pw4.py | 2 |
 | dev/physical_write/opus/counter/count_pw.py | 2 |
 | dev/physical_write/sonnet/controls2/run_candidate2.py | 2 |
+| dev/pointer_forms/fable/REVIEW-DESIGN-POINTER-FORMS.md | 2 |
 | dev/script_ports/sonnet/matrix_p05.py | 2 |
 | dev/script_ports/sonnet/matrix_p09.py | 2 |
 | dev/structural_call/fable/helper2/d1_rows.txt | 2 |
@@ -1112,6 +1122,8 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | dev/path_step/opus/DESIGN-PATH-STEP.md | 1 |
 | dev/physical_write/sonnet/controls-pwk01/run_pwk01.py | 1 |
 | dev/physical_write/sonnet/controls-pwk02/run_pwk02.py | 1 |
+| dev/pointer_forms/helper/INVENTORY-A.md | 1 |
+| dev/pointer_forms/opus/DESIGN-POINTER-FORMS.md | 1 |
 | dev/script_ports/haiku/p02/sonnet_matrix_p02.py | 1 |
 | dev/script_ports/haiku/p03/p0_matrix.py | 1 |
 | dev/script_ports/haiku/p04/model_root.py | 1 |
@@ -1299,10 +1311,11 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 
 ## Norm @Type: occurrences (accepted today)
 
-total 636
+total 1962
 
 | file | occurrences |
 |---|---|
+| dev/pointer_forms/helper/INVENTORY-A.tsv | 1300 |
 | docs/core_catalog/core/inventory.json | 43 |
 | docs/spec/patterns/LMX_Fn_Receivers/catalog.json | 43 |
 | docs/spec/patterns/LMX_Fn_Receivers/tests/generic_operations_acceptance.json | 43 |
@@ -1315,6 +1328,8 @@ total 636
 | docs/spec/GENERIC_OPERATIONS.md | 12 |
 | docs/spec/patterns/LMX_regression_examples.to_fable.en.md | 12 |
 | docs/spec/patterns/examples/perl_comparison/library_comparisons/PI07_comparision.md | 12 |
+| dev/pointer_forms/opus/ACCEPTANCE-TABLE.md | 10 |
+| dev/pointer_forms/opus/gen_forms.py | 9 |
 | dev/test_migration/haiku/part2/cards-part2.tsv | 9 |
 | docs/spec/LMX_semantics.en.md | 9 |
 | docs/spec/LMX_semantics.ru.md | 9 |
@@ -1340,6 +1355,7 @@ total 636
 | docs/spec/L2_spec_ru.md | 5 |
 | docs/tasks/30-Nov-2026-5/docs/spec/L2_spec_en.md | 5 |
 | docs/tasks/30-Nov-2026-5/docs/spec/L2_spec_ru.md | 5 |
+| dev/pointer_forms/opus/DESIGN-POINTER-FORMS.md | 4 |
 | dev/test_migration/haiku/questions.md | 4 |
 | docs/spec/TENSOR_EXPRESSIONS.md | 4 |
 | docs/spec/kernel-implementation.en.md | 4 |
@@ -1361,6 +1377,7 @@ total 636
 | dev/docs_pointer_wording/fable/TASK-HAIKU-1.md | 2 |
 | dev/leaf_writer/fable/REVIEW-DESIGN-LEAF-WRITER.md | 2 |
 | dev/names_p1_2/opus/DESIGN-P1-2-rev2.md | 2 |
+| dev/pointer_forms/fable/REVIEW-DESIGN-POINTER-FORMS.md | 2 |
 | dev/structural_call/fable/REVIEW-CALLABLE-FORM.md | 2 |
 | dev/structural_call/fable/REVIEW-DESIGN-STRUCTURAL-CALL.md | 2 |
 | dev/test_migration/haiku/make_batch01.py | 2 |
@@ -1401,6 +1418,7 @@ total 636
 | dev/docs_short/fable/SEMANTICS.md | 1 |
 | dev/docs_short/helper/SEARCH-20261130-03.md | 1 |
 | dev/names_p1_2/fable/REVIEW-P1-2.md | 1 |
+| dev/pointer_forms/helper/INVENTORY-A.md | 1 |
 | dev/structural_call/fable/TASK-HELPER.md | 1 |
 | dev/structural_call/fable/helper/RESULT.md | 1 |
 | dev/structural_call/haiku/call-history-report.md | 1 |
@@ -1463,34 +1481,23 @@ total 636
 
 ## History flag heuristic
 
-flag=1: docs/tasks/ paths, steps/ paths, files whose names match history/archive/_old, lines mentioning done/completed; a line-level flag is a heuristic for manual review, not a conversion decision.
+flag=1: docs/tasks/ paths, steps/ paths, files whose names match history/archive/_old, docs_pointer_wording/haiku/CATALOG.md (HISTORY per the design, section 3), lines mentioning done/completed; a line-level flag is a heuristic for manual review, not a conversion decision.
 
-## Ground search: the postfix `T@:` form in L2 sources (spec, grammar, book)
+## Files a statistic, a PDF or an XLS depends on (the author decides)
 
-No documented ground found. The documented norm is against it:
+docs/spec/patterns and its examples carry derived artifacts whose regeneration consumes the source listings; conversion goes through the sources, never the derived files. The dependent files:
 
-- docs/spec/TYPE_DECLARATION_FORMS.md:11 -- "All Array and pointer type constructors are
-  prefixes, including in a standalone TYPE expression"; the complete type requirement is
-  written before the colon (`@T: name`, `[]T: name`, `[N]T: name`). No postfix type form is
-  listed anywhere in the document.
-- docs/spec/NAMING_2026-11-22.md:143 -- "The 22 November edition used `T[]: array` and
-  `Struct@: ptr`. Current source uses prefix type forms." The postfix pointer spelling is
-  explicitly a withdrawn edition's form.
-- docs/spec/TYPE_DECLARATION_FORMS.md:27 -- `@: name` retains its universal-reference
-  contract; :170-179 -- `@: model Model`, `@: resource Resource` are void-pointer
-  declarations whose second word names the target role; :195 -- genuine
-  `@: model Model` / `@: resource Resource` remain valid universal-reference initializers.
+- docs/spec/patterns/examples/LMX_Examples_Statistics_2026-11-23.pdf and .xlsx
+- docs/spec/patterns/STATISTICS_2026-11-22.md/.csv/.pdf/.xlsx
+- docs/spec/patterns/examples/*/**/LMX_Comparison_*.pdf and .xlsx (one pair per comparison directory)
+- docs/spec/patterns/*/validation.json, validation_2026-11-22.json, python_validation.json, validate_python.py (validation inputs and outputs of the comparison sources)
+- docs/spec/patterns/IMPLEMENTATIONS.csv, GUIDE_SUPPLEMENTARY.md, OPTIMIZATION_REVIEW.md, VALIDATION.md, README* (summaries over the same sources)
 
-Conclusion: the postfix `T@:` spelling (declarations, formals, results, casts) has no
-documented ground; the norm is prefix-only, and the postfix is recorded as a withdrawn
-edition's spelling.
+The sources these depend on: the comparison source listings in the same directories (LMX_Fn_Receivers/src/*.lmx and peers) and the per-language comparison sources (SBCL/python/julia/perl_comparison sources and tools).
 
-## Classification note for the prefix `@: name Word` rows
+## Source map for book and spec examples (documents convert through sources)
 
-TYPE_DECLARATION_FORMS.md keeps the universal-reference contract: `@: name` where the
-second word names a target ROLE (`Model`, `Resource`, a Structure name after `ptr`) is a
-void-pointer/universal-reference declaration, not a typed pointer in the withdrawn shape.
-The withdrawn shapes are the concrete-typed ones (`@: p int`, `@: storage void 0`,
-`@: p int @i`) and the bare `@: Type` formals/results. The catalog's
-"prefix @: name Type [value]" rows mix both; the row-level separation (role word vs
-concrete type) is a manual pass over the TSV.
+- The book (docs/spec/LMX_semantics.ru.md and peers) renders from provenance/: provenance/semantics-book.md, provenance/semantics-sources/ (l1.txt, older.txt), provenance/semantics-inventory.json, provenance/grammar.json. Book lines convert through provenance/semantics-sources, never by the rendered text.
+- The specification examples (docs/spec/patterns/**) come from their registrars: the .lmx source listings in the same comparison directories (LMX_Fn_Receivers/src/generic_functions.lmx, shared_dependencies.lmx, the SBCL/python/julia/perl_comparison sources and tools). Example lines convert through those registrars.
+- The grammar data: provenance/grammar-level-audit-20261006.md, provenance/parser-tests.json, provenance/parser-verification.json, provenance/s2_entry_sites_checklist.md.
+- Inventory rows under docs/spec/patterns and docs/spec/ (the book) carry this provenance implicitly; conversion applies to the source files listed above.

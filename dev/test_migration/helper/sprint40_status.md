@@ -912,3 +912,11 @@ value_int(cell, @ row\number) — L1.3 потерял при листовом п
 snapshot_value. Gdb-how-to haiku (stripped exe: objdump ret-таблица, base по main, probes по
 адресам, смещения из заголовков) — сохранён в scratспаде rows13. Проверки: dedent 0,
 l2_check ok.
+
+L1.3 КОНТЕКСТ МЕСТА ЧЕРЕЗ STORE ЗАКРЫТ: 35439fecb (graph_call_values 182, lw13l). По правилу
+«назначение хранит тип, меняя только значение» контекст принадлежит МЕСТУ: frame_leaf_value
+копирует прежние поля контекста Value строки (model, references, referent, physical_profile и
+source/scalar_abi, когда названы) на обновлённый walk; value/kind/type/number/ref — от листа.
+Цепь: метаданные поставки → row\value (memcpy snapshot_value) → атом-store через
+frame_leaf_value → чтения → результат. Ожидаемый движущий: 182; 121 — f2802608b в lw13m.
+Проверки: dedent 0, l2_check ok.

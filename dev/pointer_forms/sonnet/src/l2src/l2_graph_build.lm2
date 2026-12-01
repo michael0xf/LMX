@@ -1166,17 +1166,18 @@ fn: lm_graph_literal_type (@c.LmxGraph: g; @c.LmP0Structure: source; @int: rejec
             reference := c.lmx_types_array_of(g\arena, reference, listed[i], values[i])
         ---
         if: kinds[i] = c.LM_P0_TYPE_RANK && listed[i] = 0
+            @c.Lmx: ranked 0
             axes := (cast: (@size_t) c.calloc(values[i], c.sizeof(c.size_t)))
-            reference := 0
             if: axes != 0
                 j := 0U
                 while: j < values[i]
                     axes[j] := (cast: (size_t) -1)
                     j := j + 1U
                 ---
-                reference := c.lmx_types_array_of(g\arena, reference, axes, values[i])
+                ranked := c.lmx_types_array_of(g\arena, reference, axes, values[i])
             ---
             c.free((cast: (@) axes))
+            reference := ranked
         ---
         if: reference = 0
             rejected[0] := 1
@@ -1562,7 +1563,11 @@ fn: lm_graph_build_node (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.LmP0No
         ---
         # Preserve every selector used as the head of a formed Frame. The
         # same selector builder handles paths and attached indices.
-        if: lm_graph_path_text(lm_graph_p0_data(text), lm_graph_p0_length(text)) != 0 || lm_graph_index_text(lm_graph_p0_data(text), lm_graph_p0_length(text)) != 0 || c.memchr((cast: (const: @) lm_graph_p0_data(text)), 96, lm_graph_p0_length(text)) != 0
+        # A head that begins a prefix TYPE (`@Model`, `[]@Lib\T`) is no selector: with a program name as its base it
+        # stays the written word for its consumer.
+        const: (char@: written lm_graph_p0_data(text))
+        int: prefixed (cast: (int) (written[0] = '@' || written[0] = '['))
+        if: prefixed = 0 && (lm_graph_path_text(lm_graph_p0_data(text), lm_graph_p0_length(text)) != 0 || lm_graph_index_text(lm_graph_p0_data(text), lm_graph_p0_length(text)) != 0 || c.memchr((cast: (const: @) lm_graph_p0_data(text)), 96, lm_graph_p0_length(text)) != 0)
             status := lm_graph_build_selector(g, lm_graph_p0_data(text), lm_graph_p0_length(text), @ value)
             if: status != 0
                 return: status

@@ -418,10 +418,8 @@ fn: lmx_graph_target_kind (c.LmxGraph@: g; @: address) int
     int: kind lmx_graph_kind(g, address)
     if: kind != 10 || lmx_graph_leaf_read(g, address, @ description, @ size) != 0
         return: kind
-    if: lmx_graph_leaf_absent(description) != 0
-        c.VoidArray@: fields @ description\array
-        @@: slots void (cast: (@@) fields\data)
-        description := (cast: (c.Lmx@) slots[6])
+    if: c.lmx_types_absent_of(description) != 0
+        description := c.lmx_types_absent_of(description)
     ---
     declared := c.lmx_types_row_description((cast: (c.LmxArena@) g\arena), lmx_graph_code_row(c.LMX_TYPE_INT))
     if: declared != 0 && lmx_graph_leaf_canonical(description) = lmx_graph_leaf_canonical(declared)
@@ -468,6 +466,40 @@ fn: lmx_graph_lmx (c.LmxGraph@: g; c.Lmx@: parent; size_t: count) c.Lmx@
         return: 0
     return: value
 end: lmx_graph_lmx
+
+# A Structure record of count empty slots under parent (0: a root of the arena) whose TypeRef description stands before
+# its Lmx: a computed TYPE or a declaration record (DESIGN-TYPE-CONSUMER section 5), as lmx_graph_lmx makes a
+# Structure. 0 without memory.
+fn: lmx_graph_record (c.LmxGraph@: g; c.Lmx@: description; c.Lmx@: parent; size_t: count) c.Lmx@
+    c.Lmx@: value 0
+    c.VoidArray@: va 0
+    if: g = 0 || description = 0
+        return: 0
+    value := c.lmx_arena_take_record(g\arena, description)
+    if: value = 0
+        return: 0
+    value\parent := parent
+    va := @ value\array
+    va\size := 0U
+    va\data := 0
+    if: count != 0U && c.lmx_arena_refs_open_owned(g\arena, value, count) != 0
+        return: 0
+    return: value
+end: lmx_graph_record
+
+# The constructor of the TypeRef of a Structure record -- LMX_TYPE_CTOR_COMPUTED or _DECLARATION --, 0 for a value that
+# is no such record.
+fn: lmx_graph_record_class (c.LmxGraph@: g; @: value) int
+    int: ctor 0
+    if: g = 0 || lmx_graph_kind(g, value) != 4
+        return: 0
+    c.Lmx@: description c.lmx_types_record_reference((cast: (c.LmxArena@) g\arena), value)
+    if: description = 0 || c.lmx_types_level((cast: (c.LmxArena@) g\arena), description, @ ctor, 0, 0, 0) = 0
+        return: 0
+    if: ctor != c.LMX_TYPE_CTOR_COMPUTED && ctor != c.LMX_TYPE_CTOR_DECLARATION
+        return: 0
+    return: ctor
+end: lmx_graph_record_class
 
 # The number of slots of an Lmx.
 fn: lmx_graph_count (c.Lmx@: lmx) size_t
@@ -1569,9 +1601,24 @@ fn: lmx_graph_literal_read (const: (char@: bytes); size_t: n; c.LmxScalarLiteral
     return: 0
 end: lmx_graph_literal_read
 
-# 1 when description is a description of absence of the type family: seven fields against a row description's six.
+# The payload kind of the description in a leaf's TypeRef -- field 4 of the common head (DESIGN-LEAF-WRITER 11.1): 0
+# nothing, 1 the value's bytes, 2 an address; -1 for a Structure without the head.
+fn: lmx_graph_leaf_kind (c.Lmx@: description) int
+    if: lmx_graph_count(description) < 5U
+        return: 0 - 1
+    c.VoidArray@: fields @ description\array
+    @@: slots void (cast: (@@) fields\data)
+    int@: cell (cast: (int@) slots[4])
+    if: cell = 0
+        return: 0 - 1
+    return: \cell
+end: lmx_graph_leaf_kind
+
+# 1 when description types a leaf without a value: its payload kind is nothing -- a description of absence, or a row
+# without access operations.
 fn: lmx_graph_leaf_absent (c.Lmx@: description) int
-    return: (cast: (int) (lmx_graph_count(description) = 7U))
+    return: (cast: (int) (lmx_graph_leaf_kind(description) = 0))
+end: lmx_graph_leaf_absent
 
 # The canonical description of the field set of a description of the type family (its field 3); 0 without one.
 fn: lmx_graph_leaf_canonical (c.Lmx@: description) c.Lmx@
@@ -1619,8 +1666,7 @@ fn: lmx_graph_leaf_write (c.LmxGraph@: g; c.Lmx@: description; c.LmxScalarLitera
     if: g = 0 || out = 0
         return: 3
     out[0] := 0
-    row := c.lmx_types_row_of(description)
-    if: row >= c.lmx_primitive_profile_count || lmx_graph_leaf_absent(description) != 0
+    if: c.lmx_types_absent_of(description) != 0
         return: 3
     if: literal = 0
         absence := c.lmx_types_uninit_description((cast: (c.LmxArena@) g\arena), description)
@@ -1631,6 +1677,21 @@ fn: lmx_graph_leaf_write (c.LmxGraph@: g; c.Lmx@: description; c.LmxScalarLitera
             return: 3
         out[0] := record
         return: 0
+    if: lmx_graph_leaf_kind(description) = 2
+        # an address literal: the address the number writes, admitted by the place's requirement
+        @: target void 0
+        status := lmx_graph_literal_address(literal, @ target)
+        if: status != 0
+            return: status
+        status := lmx_graph_pointer_new(g, description, target, out)
+        if: status = 3
+            return: 3
+        if: status != 0
+            return: 1
+        return: 0
+    row := c.lmx_types_row_of(description)
+    if: row >= c.lmx_primitive_profile_count
+        return: 3
     status := lmx_graph_leaf_receive(row, literal, @ made)
     if: status != 0
         return: status
@@ -1646,6 +1707,157 @@ fn: lmx_graph_leaf_write (c.LmxGraph@: g; c.Lmx@: description; c.LmxScalarLitera
     out[0] := record
     return: 0
 end: lmx_graph_leaf_write
+
+# The address a number literal writes: an integral literal that is not negative. 0 and the address in target; 1 outside
+# the addresses; 2 another literal.
+fn: lmx_graph_literal_address (c.LmxScalarLiteral@: literal; @@: target) int
+    if: literal\kind != 1
+        return: 2
+    if: literal\negative != 0 && literal\magnitude != 0U
+        return: 1
+    if: (cast: (c.LmxScalarMagnitude) (cast: (size_t) literal\magnitude)) != literal\magnitude
+        return: 1
+    target[0] := (cast: (@) (cast: (size_t) literal\magnitude))
+    return: 0
+end: lmx_graph_literal_address
+
+# Admission of an address into a place of the pointer description place (DESIGN-LEAF-WRITER 11.3): the common contract
+# of pointer requirements (CORE_SEQUENCES_REGEX.ru.md:311), the full requirements at every depth, not the conversion
+# table. source is the pointer description the address comes with, or 0. The null address and a universal place admit.
+# 0 admitted; 4 refused; 2 the requirement is a model or a group: the caller admits the Structure at target against it
+# and then writes by lmx_graph_pointer_set.
+fn: lmx_graph_pointer_admit_in (c.LmxArena@: arena; c.Lmx@: place; c.Lmx@: source; @: target) int
+    int: ctor 0
+    size_t: depth 0U
+    c.Lmx@: element 0
+    c.Lmx@: want 0
+    c.Lmx@: held 0
+    c.Lmx@: under 0
+    size_t: size 0U
+    if: arena = 0 || place = 0
+        return: 4
+    if: target = 0 || source = place
+        return: 0
+    if: c.lmx_types_level(arena, place, @ ctor, @ depth, 0, @ element) = 0 || ctor != c.LMX_TYPE_CTOR_POINTER
+        return: 4
+    if: depth = 1U && element = 0
+        return: 0
+    if: depth > 1U
+        want := c.lmx_types_deref(arena, place)
+    else:
+        want := element
+        if: c.lmx_types_level(arena, element, @ ctor, 0, 0, 0) = 0
+            return: 4
+        if: ctor = c.LMX_TYPE_CTOR_MODEL || ctor = c.LMX_TYPE_CTOR_GROUP
+            return: 2
+        if: ctor = c.LMX_TYPE_CTOR_ARRAY
+            if: c.lmx_types_record_reference(arena, target) != element
+                return: 4
+            return: 0
+        ---
+    ---
+    # a primitive requirement or a pointer of one depth less: the target is a leaf of that field set
+    if: want = 0 || c.lmx_l3_type(arena, target) != 10 || lmx_graph_leaf_record(target, @ held, @ size) != 0
+        return: 4
+    under := c.lmx_types_absent_of(held)
+    if: under != 0
+        held := under
+    if: lmx_graph_leaf_canonical(held) != lmx_graph_leaf_canonical(want)
+        return: 4
+    return: 0
+end: lmx_graph_pointer_admit_in
+
+fn: lmx_graph_pointer_admit (c.LmxGraph@: g; c.Lmx@: place; c.Lmx@: source; @: target) int
+    if: g = 0
+        return: 4
+    return: lmx_graph_pointer_admit_in((cast: (c.LmxArena@) g\arena), place, source, target)
+end: lmx_graph_pointer_admit
+
+# Read the pointer leaf at leaf: 0, its description and the address it holds; 1 a pointer without a value, its
+# description of absence and no address; 4 for another value.
+fn: lmx_graph_pointer_read (c.LmxGraph@: g; @: leaf; c.Lmx@@: description; @@: target) int
+    c.Lmx@: held 0
+    c.Lmx@: under 0
+    size_t: size 0U
+    if: g = 0 || description = 0 || target = 0 || lmx_graph_kind(g, leaf) != 10 || lmx_graph_leaf_record(leaf, @ held, @ size) != 0
+        return: 4
+    target[0] := 0
+    if: lmx_graph_leaf_kind(held) = 2
+        @@: cell void (cast: (@@) leaf)
+        description[0] := held
+        target[0] := cell[0]
+        return: 0
+    under := c.lmx_types_absent_of(held)
+    if: under != 0 && lmx_graph_leaf_kind(under) = 2
+        description[0] := held
+        return: 1
+    return: 4
+end: lmx_graph_pointer_read
+
+# Write an admitted address into a pointer leaf that holds one: the record and its TypeRef stay. 0, or 4.
+fn: lmx_graph_pointer_set (c.LmxGraph@: g; @: place; @: target) int
+    c.Lmx@: held 0
+    @: former void 0
+    if: lmx_graph_pointer_read(g, place, @ held, @ former) != 0
+        return: 4
+    @@: cell void (cast: (@@) place)
+    cell[0] := target
+    return: 0
+end: lmx_graph_pointer_set
+
+# A write of an address into the existing pointer leaf place (section 11.3): admission by the place's requirement of the
+# address that comes with the pointer description source (0: none), then the address. 0; 4 for a place without a value
+# or a refused address; 2 a model requirement (lmx_graph_pointer_admit_in).
+fn: lmx_graph_pointer_store (c.LmxGraph@: g; @: place; c.Lmx@: source; @: target) int
+    c.Lmx@: held 0
+    @: former void 0
+    if: lmx_graph_pointer_read(g, place, @ held, @ former) != 0
+        return: 4
+    int: status lmx_graph_pointer_admit(g, held, source, target)
+    if: status != 0
+        return: status
+    return: lmx_graph_pointer_set(g, place, target)
+end: lmx_graph_pointer_store
+
+# A new pointer leaf of the pointer description description holding target, admitted. 0 and the leaf in out; 4 refused;
+# 2 a model requirement (make it with the null address, admit the target and set it); 3 without memory or for another
+# description.
+fn: lmx_graph_pointer_new (c.LmxGraph@: g; c.Lmx@: description; @: target; @@: out) int
+    if: g = 0 || out = 0 || lmx_graph_leaf_kind(description) != 2
+        return: 3
+    out[0] := 0
+    int: status lmx_graph_pointer_admit(g, description, 0, target)
+    if: status != 0
+        return: status
+    @: record void c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), description)
+    if: record = 0
+        return: 3
+    @@: cell void (cast: (@@) record)
+    cell[0] := target
+    out[0] := record
+    return: 0
+end: lmx_graph_pointer_new
+
+# The walker's transport type of a pointer value: an int reference for the int row's pointer, a Structure reference for
+# a model's or a group's; otherwise by what stands at target -- a Structure or, for any other value, an int reference;
+# the null address a Structure reference.
+fn: lmx_graph_pointer_transport (c.LmxGraph@: g; c.Lmx@: description; @: target) int
+    int: ctor 0
+    size_t: depth 0U
+    c.Lmx@: element 0
+    c.Lmx@: declared 0
+    if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), description, @ ctor, @ depth, 0, @ element) != 0 && depth = 1U && element != 0
+        declared := c.lmx_types_row_description((cast: (c.LmxArena@) g\arena), lmx_graph_code_row(c.LMX_TYPE_INT))
+        if: declared != 0 && lmx_graph_leaf_canonical(element) = lmx_graph_leaf_canonical(declared)
+            return: c.LMX_TYPE_GRAPH_INT_REF
+        if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), element, @ ctor, 0, 0, 0) != 0 && (ctor = c.LMX_TYPE_CTOR_MODEL || ctor = c.LMX_TYPE_CTOR_GROUP)
+            return: c.LMX_TYPE_GRAPH_LMX_REF
+        ---
+    ---
+    if: target != 0 && lmx_graph_kind(g, target) != 4
+        return: c.LMX_TYPE_GRAPH_INT_REF
+    return: c.LMX_TYPE_GRAPH_LMX_REF
+end: lmx_graph_pointer_transport
 
 # The restorer (part 4; Fable 10 and 17.1): the description the TypeRef right before value names -- for a record of
 # absence, its description of absence -- and the size of the value from that description's field 1; the value stays at
@@ -1692,6 +1904,15 @@ fn: lmx_graph_leaf_walk_value (c.LmxGraph@: g; @: value; c.LmxWalkValue@: out) i
         return: 4
     c.lmx_walk_value_clear(out)
     if: lmx_graph_leaf_absent(description) != 0
+        out\source_type := (cast: (@) description)
+        return: 0
+    if: lmx_graph_leaf_kind(description) = 2
+        # a pointer value: the address it holds, carried with its description
+        @@: cell void (cast: (@@) value)
+        out\present := 1
+        out\kind := c.LMX_WALK_VALUE_REFERENCE
+        out\type := lmx_graph_pointer_transport(g, description, cell[0])
+        out\ref := cell[0]
         out\source_type := (cast: (@) description)
         return: 0
     row := c.lmx_types_row_of(description)
@@ -1775,6 +1996,36 @@ fn: lmx_graph_value_description_in (c.LmxArena@: arena; c.LmxWalkValue@: value) 
     return: c.lmx_types_c_description(arena, word)
 end: lmx_graph_value_description_in
 
+# A write of a value into the pointer leaf place of description held: a reference value gives its address with its
+# pointer description, an int number the address it writes. 0; 4 refused or another value; 2 a model requirement
+# (lmx_graph_pointer_admit_in).
+fn: lmx_graph_pointer_store_value (c.LmxArena@: arena; @: place; c.Lmx@: held; c.LmxWalkValue@: value) int
+    c.Lmx@: source 0
+    @: target void 0
+    ullong: magnitude (cast: (ullong) 0)
+    int: negative 0
+    if: value\kind = c.LMX_WALK_VALUE_REFERENCE
+        target := value\ref
+        source := (cast: (c.Lmx@) value\source_type)
+        if: source != 0 && c.lmx_types_payload_kind(source) != 2
+            source := 0
+        ---
+    else:
+        if: value\kind != c.LMX_WALK_VALUE_NUMBER
+            return: 4
+        c.lmx_walk_value_integer_parts(value, @ magnitude, @ negative)
+        if: negative != 0 && magnitude != (cast: (ullong) 0)
+            return: 4
+        target := (cast: (@) (cast: (size_t) magnitude))
+    ---
+    int: status lmx_graph_pointer_admit_in(arena, held, source, target)
+    if: status != 0
+        return: status
+    @@: cell void (cast: (@@) place)
+    cell[0] := target
+    return: 0
+end: lmx_graph_pointer_store_value
+
 # A write of a value into an existing leaf (part 3; design 5.6): the record and its TypeRef stay. A record of absence
 # has no value place: 4. An absent value into a record with a value is 4 as well: an assignment never changes the type
 # of a record (the book #frame-and-graph-assignment; Fable 17.2). The value is a value of a description (part 3;
@@ -1794,6 +2045,8 @@ fn: lmx_graph_leaf_store_in (c.LmxArena@: arena; @: place; c.LmxWalkValue@: valu
         return: 4
     if: lmx_graph_leaf_absent(held) != 0 || value\present = 0
         return: 4
+    if: lmx_graph_leaf_kind(held) = 2
+        return: lmx_graph_pointer_store_value(arena, place, held, value)
     source := lmx_graph_value_description_in(arena, value)
     if: source = 0
         # No row: the throw; a row whose description could not be made: 4.
@@ -1817,8 +2070,9 @@ fn: lmx_graph_leaf_store (c.LmxGraph@: g; @: place; c.LmxWalkValue@: value) int
     return: lmx_graph_leaf_store_in((cast: (c.LmxArena@) g\arena), place, value)
 end: lmx_graph_leaf_store
 
-# The receive of a literal by the row of the record place, without a graph (lmx_graph_leaf_store_literal). 0, 1, 2, 3, 4.
-fn: lmx_graph_leaf_record_literal (@: place; c.LmxScalarLiteral@: literal) int
+# The receive of a literal by the row of the record place -- an address by a pointer's requirement --, without a graph
+# (lmx_graph_leaf_store_literal). 0, 1, 2, 3, 4.
+fn: lmx_graph_leaf_record_literal (c.LmxArena@: arena; @: place; c.LmxScalarLiteral@: literal) int
     c.Lmx@: held 0
     size_t: size 0U
     size_t: row 0U
@@ -1829,6 +2083,16 @@ fn: lmx_graph_leaf_record_literal (@: place; c.LmxScalarLiteral@: literal) int
         return: 4
     if: lmx_graph_leaf_absent(held) != 0
         return: 4
+    if: lmx_graph_leaf_kind(held) = 2
+        @: target void 0
+        status := lmx_graph_literal_address(literal, @ target)
+        if: status != 0
+            return: status
+        if: target != 0 && lmx_graph_pointer_admit_in(arena, held, 0, target) != 0
+            return: 1
+        @@: cell void (cast: (@@) place)
+        cell[0] := target
+        return: 0
     row := c.lmx_types_row_of(held)
     status := lmx_graph_leaf_receive(row, literal, @ made)
     if: status != 0
@@ -1846,7 +2110,7 @@ end: lmx_graph_leaf_record_literal
 fn: lmx_graph_leaf_store_literal (c.LmxGraph@: g; @: place; c.LmxScalarLiteral@: literal) int
     if: g = 0
         return: 4
-    return: lmx_graph_leaf_record_literal(place, literal)
+    return: lmx_graph_leaf_record_literal((cast: (c.LmxArena@) g\arena), place, literal)
 end: lmx_graph_leaf_store_literal
 
 # A write of a number atom of the graph -- the literal cell lmx_graph_number made -- into an existing leaf (part 3;
@@ -1899,7 +2163,7 @@ fn: lmx_graph_leaf_store_atom_in (c.LmxArena@: arena; @: place; @: cell; int: ne
     status := lmx_graph_literal_read(text, c.strlen(text), @ literal)
     c.free((cast: (@) text))
     if: status = 0
-        status := lmx_graph_leaf_record_literal(place, @ literal)
+        status := lmx_graph_leaf_record_literal(arena, place, @ literal)
     ---
     c.free((cast: (@) literal\text))
     if: status = 1 || status = 2
@@ -1916,7 +2180,7 @@ fn: lmx_graph_leaf_store_atom (c.LmxGraph@: g; @: place; @: cell) int
 end: lmx_graph_leaf_store_atom
 
 # The frame place of a declaration without a value (SPEC-L1-3 section 4; Fable 21): a record whose TypeRef is the
-# description of absence and whose memory is that of the row it stands over (its field 6) -- a record of the row's pool,
+# description of absence and whose memory is that of the row or pointer it stands over (lmx_types_absent_of) -- a record of the row's pool,
 # its TypeRef rewritten. Its value keeps one address from its creation, so a reference taken before the first write sees
 # the value after it. While the TypeRef names the absence description it is a record of absence for every reader: its
 # size is that description's, zero, and every read refuses. Only a frame place has this form; a record of the graph never
@@ -1925,11 +2189,9 @@ end: lmx_graph_leaf_store_atom
 fn: lmx_graph_leaf_take_absent_frame (c.LmxArena@: arena; c.Lmx@: absence) @
     c.Lmx@@: prefix 0
     @: record void 0
-    if: arena = 0 || absence = 0 || lmx_graph_leaf_absent(absence) = 0
+    if: arena = 0 || absence = 0 || c.lmx_types_absent_of(absence) = 0
         return: 0
-    c.VoidArray@: fields @ absence\array
-    @@: slots void (cast: (@@) fields\data)
-    record := c.lmx_arena_take_leaf(arena, (cast: (c.Lmx@) slots[6]))
+    record := c.lmx_arena_take_leaf(arena, c.lmx_types_absent_of(absence))
     if: record = 0
         return: 0
     prefix := (cast: (c.Lmx@@) ((cast: (char@) record) - sizeof(@)))
@@ -1937,8 +2199,8 @@ fn: lmx_graph_leaf_take_absent_frame (c.LmxArena@: arena; c.Lmx@: absence) @
     return: record
 end: lmx_graph_leaf_take_absent_frame
 
-# Open the record place for its first value: a frame place with a TypeRef of absence takes the description of its row
-# (field 6) in place, and former receives the absence description for a refused store; a record that holds a row already
+# Open the record place for its first value: a frame place with a TypeRef of absence takes the description it stands
+# over (a row's or a pointer's) in place, and former receives the absence description for a refused store; a record that holds a row already
 # stays, former 0. 4 for no record, and for a record of absence whose memory is not its row's -- a record of the graph,
 # a copy made by the absence description --: it has no place for a value.
 fn: lmx_graph_leaf_open_value (c.LmxArena@: arena; @: place; c.Lmx@@: former) int
@@ -1952,9 +2214,9 @@ fn: lmx_graph_leaf_open_value (c.LmxArena@: arena; @: place; c.Lmx@@: former) in
         return: 4
     if: lmx_graph_leaf_absent(held) = 0
         return: 0
-    c.VoidArray@: fields @ held\array
-    @@: slots void (cast: (@@) fields\data)
-    row := (cast: (c.Lmx@) slots[6])
+    row := c.lmx_types_absent_of(held)
+    if: row = 0
+        return: 4
     pool := c.lmx_range_cell_pool(arena, place)
     if: pool = 0 || pool\kind != c.LMX_KIND_PRIMITIVE || pool\type != c.LMX_TYPE_LEAF || pool\type_ref != (cast: (@) row)
         return: 4
@@ -2065,16 +2327,15 @@ fn: lmx_graph_scalar_source_word (@: description) char@
 end: lmx_graph_scalar_source_word
 
 # The head word a leaf description of the type family names -- its row's name, or c.X for a description of a C door name
-# (SPEC-L1-3 part 3) --, a description of absence naming that of the description it stands over (field 6): the head the
-# declaration was written with. The interned spelling of the name (field 0), or 0.
+# (SPEC-L1-3 part 3), `@` for a pointer --, a description of absence naming that of the description it stands over: the
+# head the declaration was written with, a pointer's levels apart (lmx_graph_dump_type_head prints them). The interned
+# spelling of the name (field 0), or 0.
 fn: lmx_graph_description_head (c.Lmx@: description) char@
     c.Lmx@: named description
-    if: lmx_graph_count(named) = 7U
-        c.VoidArray@: absent_fields @ named\array
-        @@: absent_slots void (cast: (@@) absent_fields\data)
-        named := (cast: (c.Lmx@) absent_slots[6])
+    if: c.lmx_types_absent_of(description) != 0
+        named := c.lmx_types_absent_of(description)
     ---
-    if: lmx_graph_count(named) < 6U
+    if: lmx_graph_count(named) < 5U
         return: 0
     c.VoidArray@: fields @ named\array
     @@: slots void (cast: (@@) fields\data)

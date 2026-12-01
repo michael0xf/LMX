@@ -109,9 +109,10 @@ fn: gm_var_chain (c.LmxGraph@: g) int
     return: gm_report("var-copy-keeps-the-lexical-chain-of-a-reached-structure", (cast: (int) (status = 0 && c.lmx_graph_kind(g, held) = 6 && copied != inner && copied\parent != 0 && copied\parent != outer && kept != k && c.lmx_graph_int_value(g, kept, @ value) = 0 && value = 7 && inner\parent = outer && c.lmx_graph_target(g, c.lmx_graph_get_in(g, written, 0U)) = (cast: (@) inner))))
 end: gm_var_chain
 
-# First/later writes keep the identity of a pointer leaf; one construction map copies the leaf and its referent without
-# aliasing the source (s5: a pointer is one leaf of its description -- no service wrapper, no shared typed cell; the
-# property the old rows tested, through lmx_graph_pointer_read, lmx_graph_assign_reference and lmx_graph_reference_kind).
+# A pointer leaf keeps its identity across writes; the construction map copies the leaf and its referent without aliasing the
+# source (s5, DESIGN-LEAF-WRITER 11: a pointer is one leaf of its description -- no service wrapper, no shared typed cell --
+# and a write into a record of absence is refused, 11.3; through lmx_graph_pointer_read, lmx_graph_assign_reference and
+# lmx_graph_reference_kind). The old first write into the unwritten wrapper is the row whose outcome changed (11.7, item 3).
 fn: gm_reference (c.LmxGraph@: g; int: kind) int
     c.Lmx@: written c.lmx_graph_lmx(g, 0, 2U)
     c.Lmx@: args c.lmx_graph_lmx(g, 0, 0U)
@@ -121,11 +122,13 @@ fn: gm_reference (c.LmxGraph@: g; int: kind) int
     c.Lmx@: copied 0
     c.Lmx@: description 0
     c.Lmx@: seen 0
+    @: unset void 0
     @: leaf void 0
     @: first void 0
     @: second void 0
     @: first_value void 0
     @: second_value void 0
+    @: copied_unset void 0
     @: copied_leaf void 0
     @: copied_target void 0
     @: target void 0
@@ -145,21 +148,26 @@ fn: gm_reference (c.LmxGraph@: g; int: kind) int
         first_value := first
         second_value := second
         description := c.lmx_types_pointer_of((cast: (c.LmxArena@) g\arena), 0, 1U)
-    if: description = 0 || c.lmx_graph_leaf_write(g, description, 0, @ leaf) != 0
+    # `@int: p` without a value is a record of absence over the pointer description; `@int: p 0` a leaf holding the null address.
+    if: description = 0 || c.lmx_graph_leaf_write(g, description, 0, @ unset) != 0 || c.lmx_graph_pointer_new(g, description, 0, @ leaf) != 0
         return: 1
-    if: written = 0 || args = 0 || body = 0 || decl = 0 || leaf = 0 || first = 0 || second = 0 || first_value = 0 || second_value = 0 || word = 0 || name = 0
+    if: written = 0 || args = 0 || body = 0 || decl = 0 || unset = 0 || leaf = 0 || first = 0 || second = 0 || first_value = 0 || second_value = 0 || word = 0 || name = 0
         return: 1
-    if: c.lmx_graph_name(g, leaf, "r", 1U) != 0 || c.lmx_graph_put_in(g, written, 0U, leaf) != 0 || c.lmx_graph_put_in(g, written, 1U, first) != 0
+    if: c.lmx_graph_name(g, leaf, "r", 1U) != 0 || c.lmx_graph_put_in(g, written, 0U, unset) != 0 || c.lmx_graph_put_in(g, written, 1U, first) != 0
         return: 1
     c.printf("MUTATION-REFERENCE kind%d\n", kind)
     status := c.lmx_graph_fn_make(g, decl, name, args, word, written, body, 1, @ made)
     if: status = 0
         copied := c.lmx_graph_method_data(g, made)
     if: copied != 0
-        copied_leaf := c.lmx_graph_get_in(g, copied, 0U)
-    fails := fails + gm_report("unwritten-reference-copy-keeps-the-pointer-leaf-without-a-value", (cast: (int) (status = 0 && copied_leaf != leaf && c.lmx_graph_kind(g, copied_leaf) = 10 && c.lmx_graph_reference_kind(g, copied_leaf) = kind + 3 && c.lmx_graph_pointer_read(g, copied_leaf, @ seen, @ target) = 1)))
+        copied_unset := c.lmx_graph_get_in(g, copied, 0U)
+    fails := fails + gm_report("unwritten-reference-copy-keeps-the-pointer-leaf-without-a-value", (cast: (int) (status = 0 && copied_unset != unset && c.lmx_graph_kind(g, copied_unset) = 10 && c.lmx_graph_reference_kind(g, copied_unset) = kind + 3 && c.lmx_graph_pointer_read(g, copied_unset, @ seen, @ target) = 1)))
+    status := c.lmx_graph_assign_reference(g, unset, first_value)
+    fails := fails + gm_report("write-into-a-record-of-absence-is-refused", (cast: (int) (status = 4 && c.lmx_graph_get_in(g, written, 0U) = unset && c.lmx_graph_reference_kind(g, unset) = kind + 3 && c.lmx_graph_pointer_read(g, unset, @ seen, @ target) = 1)))
     if: fails != 0
         return: fails
+    if: c.lmx_graph_put_in(g, written, 0U, leaf) != 0
+        return: 1
     status := c.lmx_graph_assign_reference(g, leaf, first_value)
     fails := fails + gm_report("reference-first-write-keeps-the-slot-leaf", (cast: (int) (status = 0 && c.lmx_graph_get_in(g, written, 0U) = leaf && c.lmx_graph_reference_kind(g, leaf) = kind && c.lmx_graph_pointer_read(g, leaf, @ seen, @ target) = 0 && target = first)))
     status := c.lmx_graph_assign_reference(g, leaf, leaf)

@@ -414,7 +414,8 @@ fn: fd_index_storage (@: g c.LmxGraph) int
     # typeof answers a TypeRef (the book #get-type): an int leaf of absence has the description of absence over int, which
     # is no number; the address of a cell with no typed record is not asked.
     c.Lmx@: int_row c.lmx_graph_row_description(g, c.lmx_graph_intern("int", 3U))
-    if: int_row = 0 || c.lmx_graph_typeof(g, giving_uninit) != c.lmx_types_absent_of(int_row) || number != 23
+    c.Lmx@: int_absence c.lmx_types_uninit_description((cast: (c.LmxArena@) g\arena), int_row)
+    if: int_row = 0 || int_absence = 0 || c.lmx_graph_typeof(g, giving_uninit) != c.lmx_graph_leaf_canonical(int_absence) || number != 23
         return: 172
     if: c.lmx_native_install(arena, holder, (cast: (c.LmxPrimitiveEntry) c.fd_callback), 0, 0, 0, 0, 0) != 0
         return: 1

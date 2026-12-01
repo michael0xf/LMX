@@ -2702,7 +2702,7 @@ fn: lmx_graph_type_form (c.LmxGraph@: g; @: raw) int
     if: fields = 1U && head = lmx_graph_intern("typeof", 6U)
         return: 4
     ---
-    if: c.lmx_types_reference_parts(g\arena, raw, 0, 0, 0) != 0
+    if: c.lmx_types_is_description(g\arena, raw) != 0
         return: 1
     ---
     return: 0
@@ -3562,43 +3562,77 @@ fn: lmx_graph_dump_selector (c.LmxGraph@: g; @: raw; c.FILE@: f; @@: path) int
     return: lmx_graph_dump_token(g, raw, f, path)
 end: lmx_graph_dump_selector
 
+# The canonical spelling of a description, one prefix per level (TYPE_DECLARATION_FORMS section 6): `@@int`,
+# `[][5]char`, `[]@@@`, a model by its name, a group as its members in round brackets, a row, c.X or absence description
+# by its name. 0, or 1 for no type description of the graph's arena.
+fn: lmx_graph_dump_type_head (c.LmxGraph@: g; c.Lmx@: type_ref; c.FILE@: f) int
+    int: kind 0
+    size_t: count 0U
+    size_t: i 0U
+    @size_t: axes 0
+    @c.Lmx: element 0
+    @char: named 0
+    if: c.lmx_types_level((cast: (@c.LmxArena) g\arena), type_ref, @ kind, @ count, @ axes, @ element) = 0
+        return: 1
+    ---
+    if: kind = c.LMX_TYPE_CTOR_POINTER
+        while: i < count
+            c.fputc('@', f)
+            i := i + 1U
+        ---
+    ---
+    if: kind = c.LMX_TYPE_CTOR_ARRAY
+        while: i < count
+            if: axes = 0 || axes[i] = (cast: (size_t) -1)
+                c.fputs("[]", f)
+            else:
+                c.fprintf(f, "[%zu]", axes[i])
+            ---
+            i := i + 1U
+        ---
+    ---
+    if: kind = c.LMX_TYPE_CTOR_POINTER || kind = c.LMX_TYPE_CTOR_ARRAY
+        if: element = 0
+            return: 0
+        ---
+        return: lmx_graph_dump_type_head(g, element, f)
+    ---
+    if: kind = c.LMX_TYPE_CTOR_MODEL
+        named := lmx_graph_name_of(g, (cast: (@) element))
+        if: named = 0
+            return: 1
+        ---
+        c.fputs(named, f)
+        return: 0
+    ---
+    @c.VoidArray: fields @ type_ref\array
+    @@: slots 0
+    slots := (cast: (@@) fields\data)
+    if: kind = c.LMX_TYPE_CTOR_GROUP
+        c.fputc('(', f)
+        i := 1U
+        while: i < fields\size
+            if: i > 1U
+                c.fputc(' ', f)
+            ---
+            if: lmx_graph_dump_type_head(g, (cast: (@c.Lmx) slots[i]), f) != 0
+                return: 1
+            ---
+            i := i + 1U
+        ---
+        c.fputc(')', f)
+        return: 0
+    ---
+    @c.Lmx: held (cast: (@c.Lmx) slots[0])
+    @c.VoidArray: text @ held\array
+    c.fwrite((cast: (const: @) text\data), 1U, text\size, f)
+    return: 0
+end: lmx_graph_dump_type_head
+
 # One field in the line form: a word by its spelling, an int by its value; a place as `(int name value)` or
 # `(int name)` and a reference place as `(@ name target)`; an Lmx in parentheses -- a Frame (an Lmx named by its head,
 # §3.3) as `(head arguments)`, an anonymous Structure or an expression as `(fields)` -- or by its name when it is on the
 # path of the print already (lmx_graph_dump_on_path). 0, or 1 when a cell is none of the graph's or without memory.
-fn: lmx_graph_dump_type_head (c.LmxArena@: arena; c.Lmx@: type_ref; c.FILE@: f) int
-    size_t@: axes 0
-    size_t: rank 0U
-    size_t: depth 0U
-    int: base c.LMX_TYPE_NONE
-    if: c.lmx_types_reference_details(arena, (cast: (@) type_ref), @ axes, @ rank, @ depth, @ base) = 0
-        return: 1
-    ---
-    size_t: i 0U
-    while: i < rank
-        if: axes = 0 || axes[i] = (cast: (size_t) -1)
-            c.fputs("[]", f)
-        else:
-            c.fprintf(f, "[%zu]", axes[i])
-        ---
-        i := i + 1U
-    ---
-    if: depth = 1U
-        c.fputc('@', f)
-    ---
-    if: depth > 1U
-        c.fprintf(f, "@(%zu)", depth)
-    ---
-    if: base = c.LMX_TYPE_INT
-        c.fputs("int", f)
-    ---
-    # The base char of an Array of char is printed by its own name (the prerequisite П1 of the names, 2026-11-28).
-    if: base = c.LMX_TYPE_CHAR
-        c.fputs("char", f)
-    ---
-    return: 0
-end: lmx_graph_dump_type_head
-
 fn: lmx_graph_dump_token (c.LmxGraph@: g; @: value; c.FILE@: f; @@: path) int
     c.LmxGraphState@: state lmx_graph_state()
     int: kind lmx_graph_kind(g, value)
@@ -3610,9 +3644,9 @@ fn: lmx_graph_dump_token (c.LmxGraph@: g; @: value; c.FILE@: f; @@: path) int
     size_t: n 0U
     int: printed 0
     int: status 0
-    if: kind = 4 && c.lmx_types_reference_parts(g\arena, value, 0, 0, 0) != 0
+    if: kind = 4 && c.lmx_types_is_description(g\arena, value) != 0
         c.fputs("sys\\descriptor(", f)
-        lmx_graph_dump_type_head((cast: (c.LmxArena@) g\arena), (cast: (c.Lmx@) value), f)
+        lmx_graph_dump_type_head(g, (cast: (c.Lmx@) value), f)
         c.fputc(')', f)
         return: 0
     ---
@@ -3620,7 +3654,7 @@ fn: lmx_graph_dump_token (c.LmxGraph@: g; @: value; c.FILE@: f; @@: path) int
         c.Lmx@: type_ref c.lmx_types_record_reference(g\arena, value)
         if: type_ref != 0
             c.fputc('(', f)
-            lmx_graph_dump_type_head((cast: (c.LmxArena@) g\arena), type_ref, f)
+            lmx_graph_dump_type_head(g, type_ref, f)
             c.fputc(':', f)
             name := lmx_graph_name_of(g, value)
             if: name != 0
@@ -4071,7 +4105,7 @@ fn: lmx_graph_dump_at (c.LmxGraph@: g; c.Lmx@: lmx; c.FILE@: f; int: depth; @@: 
             continue
         kind := lmx_graph_kind(g, value)
         lmx_graph_dump_indent(f, depth)
-        if: (kind = 0 && c.lmx_types_record_reference(g\arena, value) != 0) || (kind = 4 && c.lmx_types_reference_parts(g\arena, value, 0, 0, 0) != 0)
+        if: (kind = 0 && c.lmx_types_record_reference(g\arena, value) != 0) || (kind = 4 && c.lmx_types_is_description(g\arena, value) != 0)
             if: lmx_graph_dump_token(g, value, f, path) != 0
                 return: 1
             ---

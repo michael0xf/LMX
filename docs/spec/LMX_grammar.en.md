@@ -885,7 +885,9 @@ For example, `prefix (op a (sub b c))` passes two right occurrences to `op`, `a`
 
 ## 22. Address, index, and path forms
 
-Heads `@:`, `@@:`, `@@@:` and further depths use one parameterized ordinary receiver mechanism. Prefix type heads include `[]Model:`, `@Model:`, `[](R)Model:`, and `@(P)Model:`; the group after `[]` is the rank or the array of axis sizes and after `@` the depth, never a description of the base. Their complete written type descriptions are preserved. A type constructor returns a canonical TypeRef even without a following colon; the colon begins an ordinary declaration Frame with that resolved head. In `@: ptr myModel`, the `@` head declares a void pointer. In `@Model: ptr myModel`, the `@Model` head requires the target to satisfy `Model`. In both declarations `ptr` names the place and `myModel` in VALUE position supplies the target. The old three-argument requirement/candidate shorthand is withdrawn. `@int: p @value` has a TYPE head, a raw declaration NAME, and an address VALUE initializer. `F(@T; @x)` has two actuals separated by ordinary syntax. Neither future signatures nor trial execution determine those boundaries. In a completed declaration Frame, `@(name)` and `[](name)` have the NAME contracts of `@: name` and `[]: name`. In TYPE, a group can supply the base of a prefix. In `@(N)Lib\T` the complete qualified base follows the group, so the group supplies the count.
+Heads `@:`, `@@:`, `@@@:` and further depths use one parameterized ordinary receiver mechanism. Prefix type heads include `[]Model:`, `@Model:`, `[](R)Model:`, and `@(P)Model:`; in TYPE the group after `[]` is the rank or the array of axis sizes and after `@` the depth, never a description of the base. A following base is optional and does not determine this reading: `[](3)` is a complete void-array TYPE with three unspecified axes, whereas `[](3)int` also requires int elements ([§32](#dynamic-type-postfix)). Their complete written type descriptions are preserved. A type constructor returns a canonical TypeRef even without a following colon; the colon begins an ordinary declaration Frame with that resolved head.
+
+In `@: ptr myModel`, the `@` head declares a void pointer. In `@Model: ptr myModel`, the `@Model` head requires the target to satisfy `Model`. In both declarations `ptr` names the place and `myModel` in VALUE position supplies the target. The old three-argument requirement/candidate shorthand is withdrawn. `@int: p @value` has a TYPE head, a raw declaration NAME, and an address VALUE initializer. `F(@T; @x)` has two actuals separated by ordinary syntax. Neither future signatures nor trial execution determine those boundaries. In a completed declaration Frame, `@(name)` and `[](name)` have the NAME contracts of `@: name` and `[]: name`; the TYPE reading does not replace this compact declaration contract. In `@(N)Lib\T`, N supplies the depth and the following qualified name supplies the base.
 
 A bounded group used as a head may occupy several physical lines; P0 retains the complete group, its source positions and internal boundaries. A group before `:` with no prefix, as in `(Model): p`, is structurally a Frame with a group head; a group after a type prefix is the count of the prefix, not the base of a head. This is a parsing statement, not a promise that every arbitrary group normalizes to an admissible receiver or type. Parentheses are not silently discarded.
 
@@ -1075,6 +1077,7 @@ Square productions enter through `square_form`; the common P0 validates position
     // current open short form.
 
     head                ::= { type_prefix } head_base
+                          | type_prefix { type_prefix }
                           | common_composed_head
 
     head_base           ::= bare_identifier | exact_identifier | foreign_head
@@ -1090,9 +1093,14 @@ Square productions enter through `square_form`; the common P0 validates position
     dynamic_array_rank_prefix ::= square_form(EMPTY_TYPE_AXIS) "(" expression ")"
     pointer_prefix      ::= "@"
     dynamic_pointer_count_prefix ::= "@" "(" expression ")"
-    // Prefixes precede the complete base TYPE; no postfix T[] or T@ alias.
-    // Expressions and bounded bases use the common parser and receiving role.
-    // Dynamic-count versus grouped-base context is retained for the consumer.
+    // An explicit base TYPE follows the prefixes; it may also be omitted.
+    // In TYPE an attached (...) after []/@ belongs to the count prefix,
+    // never to head_base. A following base is not the trigger for this role.
+    // An Array TYPE without an element base has a void element requirement;
+    // an explicit terminal @ retains its reference element requirement.
+    // Expressions and bounded heads use the common parser and receiving role.
+    // Compact declaration NAME consumption is retained outside TYPE.
+    // No postfix T[] or T@ alias is introduced.
 
     // common_composed_head is retained source under the same automaton.
     // Its validity is resolved by the normal receiver-head consumer, not
@@ -1576,7 +1584,21 @@ prefixes. Repeated forms remain available: `[](3)int` equals `[][][]int`,
 and `@(3)int` equals `@@@int`.
 In short: `@(2)T` is `@@T`, `[](2)T` is `[][]T`, and `[]([2 3])T` is `[2][3]T`.
 
-In `[](sizes)T`, the same region may yield a nonempty one-dimensional Array of integer extents. Each element gives one exact axis size, from outermost to innermost. After `[]int: sizes [2 2 3 3]`, `[](sizes)T: customTypeArray` is equivalent to `[2][2][3][3]T: customTypeArray`. The consumer obtains the Array once and normalizes its extents to the shared TypeRef. The array of sizes may be written in place: `[]([2 3])Model` is `[2][3]Model`. The number of axes or their sizes are stored in the canonical type description. The general spelling is `[](axes)Model`: the axes are given by a number (axes without sizes) or by an array (axes with sizes). A more general type admits a less general one at assignment, and the types do not change; the reverse is not admitted. [Axis-size Array contract](TYPE_DECLARATION_FORMS.md#extent-vector-prefix).
+The element base may be omitted. In TYPE position, `[](3)` is a complete
+void-array requirement: three axes with unspecified sizes and no specified
+element type. `[](3)int` has the same axes and explicitly requires int elements.
+Here void does not mean the specific reference-array type `[]@`; an explicit
+`@` is a separate element requirement. For example:
+
+```lmx
+[](3): volume
+[](3)int: intVolume
+```
+
+Both declarations have no initializer and remain uninitialized. The count 3
+allocates no elements and supplies neither their values nor the axis sizes.
+
+In `[](sizes)T`, the same region may yield a nonempty one-dimensional Array of integer extents. Each element gives one exact axis size, from outermost to innermost. After `[]int: sizes [2 2 3 3]`, `[](sizes)T: customTypeArray` is equivalent to `[2][2][3][3]T: customTypeArray`. The consumer obtains the Array once and normalizes its extents to the shared TypeRef. The array of sizes may be written in place: `[]([2 3])Model` is `[2][3]Model`. Without an element base, `[]([2 3])` is the corresponding void-array TYPE with those two fixed sizes. The number of axes or their sizes are stored in the canonical type description. The general spelling is `[](axes)` with an optional element base such as `Model`: the axes are given by a number (axes without sizes) or by an array (axes with sizes). A more general type admits a less general one at assignment, and the types do not change; the reverse is not admitted. [Axis-size Array contract](TYPE_DECLARATION_FORMS.md#extent-vector-prefix).
 
 ```lmx
 [](1)int: [1 2 3 4]
@@ -1600,7 +1622,7 @@ forms and the ordinary TYPE/prefix consumer handle it without a second parser
 or expansion of the graph into N textual prefixes. Forms `@(name)` and
 `[](name)` without a following type retain their compact declaration reading when a NAME is expected.
 In TYPE a group attached to a prefix is always a count: the rank or the array of axis sizes after `[]`, the depth after `@`. It is never a description of the base: an Array of `Model` is written `[]Model`, and `[](R)Model` is `R` axes with the `Model` requirement (the author's clarification of 2026-12-01).
-A complete base type follows the count, as in `@(N)T`. An Array prefix chain can also end in a counted address prefix with an implicit base. Thus `[](2)@(3)` and `[][]@@@` describe one TYPE. `[]@`, `[5]@` and `[](2)@(3)` stand alone in TYPE position; adding `: NAME` declares a place of the same type.
+When an element base is written, it follows the prefix chain, as in `[](3)int`. Without it, the Array requirement remains void, as in `[](3)`; the presence of a following T is not needed to identify the count. An Array prefix chain can also end in a counted address prefix with an implicit address base. Thus `[](2)@(3)` and `[][]@@@` describe one TYPE, with an explicit depth-three address element requirement. `[](3)`, `[]@`, `[5]@` and `[](2)@(3)` stand alone in TYPE position; adding `: NAME` declares a place of the same type.
 The receiving role and the written type boundary decide this before evaluation.
 
 Composition reads from the outermost constructor to the base: `[](R)@(P)int` has R Array axes with a

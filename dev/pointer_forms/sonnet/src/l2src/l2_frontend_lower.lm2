@@ -9536,7 +9536,15 @@ fn: lm_compiler_cproto_decl_read (c.LmP0Node@: decl; const: (c.LmP0Text@: name);
         rtf := 0
         if: pp != 0
             rtf := c.lm_compiler_next_active(pp\next)
-        if: rtf = 0 || lm_compiler_cproto_type_ft((cast: (c.LmP0Node@) (rtf\value)), @ ty) != 0
+        if: rtf = 0
+            return: 2
+        # A prefix result -- a bare `@` -- is read by the TYPE consumer; any other form as before (pf04 stage 2).
+        @c.L2TypeContract: contract 0
+        @c.LmP0Field: after 0
+        int: seen c.lm_compiler_type_read(rtf, @ contract, @ after)
+        if: seen = 0 && lm_compiler_cproto_type_ft((cast: (@c.LmP0Node) (rtf\value)), @ ty) != 0
+            return: 2
+        if: seen != 0 && (seen != 1 || c.lm_compiler_contract_formal(contract, @ ty) != 0)
             return: 2
         \out_ft := ty
         return: 1

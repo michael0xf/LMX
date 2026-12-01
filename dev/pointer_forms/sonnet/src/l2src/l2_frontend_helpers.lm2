@@ -872,7 +872,7 @@ end: lm_compiler_bind_at
 # out of range); 4 it reads the execution state (a name, a call, any other form): the translator composes no TYPE for it.
 
 # The text of the atom at field, or 0 for another form.
-fn: lm_compiler_type_atom (const: (@c.LmP0Field: field)) @(c.LmP0Text)
+fn: lm_compiler_type_atom (const: (@c.LmP0Field: field)) c.LmP0Text@
     @c.LmP0Node: item 0
     if: field = 0
         return: 0
@@ -1069,20 +1069,27 @@ fn: lm_compiler_type_binary (@@c.LmP0Field: cursor; int: level; @llong: out) int
 end: lm_compiler_type_binary
 
 # The value of a count or size region, one constant expression and nothing after it.
-fn: lm_compiler_type_constant (const: (@c.LmP0Node: region); @llong: out) int
-    @c.LmP0Structure: body 0
+# The constant of the one expression a body writes (a group's, or a call-form Frame's); the answers of
+# lm_compiler_type_constant.
+fn: lm_compiler_type_constant_body (const: (@c.LmP0Structure: body); @llong: out) int
     @c.LmP0Field: cursor 0
     int: status 0
-    if: region = 0 || region\kind != c.LM_P0_NODE_STRUCTURE || region\as = 0 || region\as\structure = 0
+    if: body = 0
         return: 4
     ---
-    body := (cast: (@c.LmP0Structure) region\as\structure)
     cursor := lm_compiler_next_active((cast: (@c.LmP0Field) body\first_field))
     status := lm_compiler_type_binary(@ cursor, 1, out)
     if: status = 1 && cursor != 0
         return: 4
     ---
     return: status
+end: lm_compiler_type_constant_body
+
+fn: lm_compiler_type_constant (const: (@c.LmP0Node: region); @llong: out) int
+    if: region = 0 || region\kind != c.LM_P0_NODE_STRUCTURE || region\as = 0 || region\as\structure = 0
+        return: 4
+    ---
+    return: lm_compiler_type_constant_body((cast: (@c.LmP0Structure) region\as\structure), out)
 end: lm_compiler_type_constant
 
 # The axis sizes a region after `[]` writes as one Array literal, `[]([2 3])T`: the region holds one Square Structure
@@ -3031,14 +3038,56 @@ fn: lm_compiler_type_nodes_same (const: (c.LmP0Node@: a); const: (c.LmP0Node@: b
     return: (cast: (int) (0))
 end: lm_compiler_type_nodes_same
 
+# The index of a function's result among its parts: after the name, when the header has one, and the formals.
+fn: lm_compiler_fn_result_at (const: (@c.LmP0Node: fn_node)) int
+    @c.LmP0Field: first lm_compiler_next_active((cast: (@c.LmP0Field) fn_node\as\frame\body\first_field))
+    if: first != 0 && first\value != 0 && first\value\kind = c.LM_P0_NODE_ATOM
+        return: 2
+    return: 1
+end: lm_compiler_fn_result_at
+
+# The fields a function's result takes past its first one -- a prefix TYPE written in several fields (`@`, `c.Lmx`),
+# which counts as one part; 0 for a result of one field, for a Frame that is no `fn`, and for a refused TYPE (its
+# reader reports it).
+fn: lm_compiler_fn_result_extra (const: (@c.LmP0Node: fn_node)) int
+    @c.LmP0Field: field 0
+    @c.LmP0Field: after 0
+    @c.L2TypeContract: contract 0
+    int: i 0
+    int: extra 0
+    if: fn_node = 0 || lm_compiler_frame_head(fn_node, "fn") = 0 || fn_node\as = 0 || fn_node\as\frame = 0 || fn_node\as\frame\body = 0
+        return: 0
+    field := lm_compiler_next_active((cast: (@c.LmP0Field) fn_node\as\frame\body\first_field))
+    while: i < lm_compiler_fn_result_at(fn_node) && field != 0
+        field := lm_compiler_next_active((cast: (@c.LmP0Field) field\next))
+        i := i + 1
+    ---
+    if: field = 0 || c.lm_compiler_type_read(field, @ contract, @ after) != 1
+        return: 0
+    after := lm_compiler_next_active(after)
+    field := lm_compiler_next_active((cast: (@c.LmP0Field) field\next))
+    while: field != 0 && field != after
+        extra := extra + 1
+        field := lm_compiler_next_active((cast: (@c.LmP0Field) field\next))
+    ---
+    return: extra
+end: lm_compiler_fn_result_extra
+
 fn: lm_compiler_fn_part_source (const: (c.LmP0Node@: fn_node); int: index) const: c.LmP0Node@
     c.LmP0Field@: field
     int: i 0
     if: fn_node = 0 || lm_compiler_frame_head(fn_node, "fn") = 0 || fn_node\as = 0 || fn_node\as\frame = 0 || fn_node\as\frame\body = 0 || index < 0
         return: (cast: (const: c.LmP0Node@) (0))
+    int: result_at lm_compiler_fn_result_at(fn_node)
+    int: extra lm_compiler_fn_result_extra(fn_node)
     field := lm_compiler_next_active((cast: (c.LmP0Field@) fn_node\as\frame\body\first_field))
     while: i < index && field != 0
         field := lm_compiler_next_active((cast: (c.LmP0Field@) field\next))
+        # the result's further fields belong to its one part
+        while: i = result_at && extra > 0 && field != 0
+            field := lm_compiler_next_active((cast: (c.LmP0Field@) field\next))
+            extra := extra - 1
+        ---
         i := i + 1
     ---
     if: field = 0
@@ -3048,7 +3097,7 @@ end: lm_compiler_fn_part_source
 
 fn: lm_compiler_fn_var_source (const: (c.LmP0Node@: fn_node)) const: c.LmP0Node@
     const: (c.LmP0Node@: vars)
-    if: fn_node = 0 || lm_compiler_frame_head(fn_node, "fn") = 0 || fn_node\as = 0 || fn_node\as\frame = 0 || fn_node\as\frame\body = 0 || lm_compiler_count_active((cast: (const: c.LmP0Structure@) fn_node\as\frame\body)) != 5
+    if: fn_node = 0 || lm_compiler_frame_head(fn_node, "fn") = 0 || fn_node\as = 0 || fn_node\as\frame = 0 || fn_node\as\frame\body = 0 || lm_compiler_count_active((cast: (const: c.LmP0Structure@) fn_node\as\frame\body)) - lm_compiler_fn_result_extra(fn_node) != 5
         return: (cast: (const: c.LmP0Node@) (0))
     vars := lm_compiler_fn_part_source(fn_node, 3)
     if: vars = 0 || vars\kind != c.LM_P0_NODE_STRUCTURE || vars\as = 0 || vars\as\structure\trailer != 0
@@ -3060,7 +3109,7 @@ fn: lm_compiler_fn_body_source (const: (c.LmP0Node@: fn_node)) const: c.LmP0Node
     int: count
     if: fn_node = 0 || lm_compiler_frame_head(fn_node, "fn") = 0 || fn_node\as = 0 || fn_node\as\frame = 0 || fn_node\as\frame\body = 0
         return: (cast: (const: c.LmP0Node@) (0))
-    count := lm_compiler_count_active((cast: (const: c.LmP0Structure@) fn_node\as\frame\body))
+    count := lm_compiler_count_active((cast: (const: c.LmP0Structure@) fn_node\as\frame\body)) - lm_compiler_fn_result_extra(fn_node)
     if: count != 4 && count != 5
         return: (cast: (const: c.LmP0Node@) (0))
     return: (cast: (const: c.LmP0Node@) (lm_compiler_fn_part_source(fn_node, count - 1)))

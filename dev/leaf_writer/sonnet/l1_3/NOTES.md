@@ -45,9 +45,10 @@
 
 ## Ядро: `src/l2src/lmx_graph.lm2` (раздел 4, каталог `SITES-A`)
 
-- Два новых экспорта. `lmx_graph_target_kind(g, address)`: 1 для ячейки `int` и для листа (со значением или без) строки
-  с кодом ядра `INT`, иначе вид графа. `lmx_graph_int_value(g, address, out)`: число ячейки `int` или листа со
-  значением, иначе 1.
+- Два новых экспорта. `lmx_graph_target_kind(g, address)`: 1 для ячейки `int` и для листа (со значением или без), чьё
+  каноническое описание (поле 3; у отсутствия — описания под ним, поле 6) то же, что у описания строки `int` ядра —
+  объявленной цели ссылки на `int` (то же сравнение, что у записи листа); иначе вид графа.
+  `lmx_graph_int_value(g, address, out)`: число такой ячейки или листа со значением, иначе 1.
 - Ссылки на `int` идут по ним: `lmx_graph_ref_int`, `lmx_graph_int_ref_of`, `lmx_graph_reference_payload`,
   `lmx_graph_reference_target`, `lmx_graph_deref_int`; места `int` — `lmx_graph_place_cell`, `lmx_graph_place_ready`,
   `lmx_graph_read_int` (лист без значения — 2); ноль по умолчанию в `lmx_graph_declaration_view`.

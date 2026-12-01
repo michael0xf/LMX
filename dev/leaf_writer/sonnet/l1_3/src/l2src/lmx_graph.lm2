@@ -407,16 +407,24 @@ fn: lmx_graph_int (c.LmxGraph@: g; int: value) @
     return: cell
 end: lmx_graph_int
 
-# The kind a reference sees at address: 1 for an int cell -- a code atom or an expression value, or a leaf, with a value
-# or without, of a row whose kernel code the profile gives as INT (its value address holds the C int) --; any other
-# address its own graph kind.
+# The kind a reference sees at address: 1 for an int cell -- a code atom or an expression value -- and for a leaf, with
+# a value or without, whose field set is the one an int reference declares as its target: the canonical description of
+# its description (of a record of absence, the description under it, field 6) is that of the description of the kernel
+# int's row (lmx_graph_code_row), as the leaf store compares a value with a place; any other address its own graph kind.
 fn: lmx_graph_target_kind (c.LmxGraph@: g; @: address) int
     c.Lmx@: description 0
+    c.Lmx@: declared 0
     size_t: size 0U
     int: kind lmx_graph_kind(g, address)
     if: kind != 10 || lmx_graph_leaf_read(g, address, @ description, @ size) != 0
         return: kind
-    if: c.lmx_primitive_profile_scalar_type(c.lmx_types_row_of(description)) = c.LMX_TYPE_INT
+    if: lmx_graph_leaf_absent(description) != 0
+        c.VoidArray@: fields @ description\array
+        @@: slots void (cast: (@@) fields\data)
+        description := (cast: (c.Lmx@) slots[6])
+    ---
+    declared := c.lmx_types_row_description((cast: (c.LmxArena@) g\arena), lmx_graph_code_row(c.LMX_TYPE_INT))
+    if: declared != 0 && lmx_graph_leaf_canonical(description) = lmx_graph_leaf_canonical(declared)
         return: 1
     return: kind
 end: lmx_graph_target_kind

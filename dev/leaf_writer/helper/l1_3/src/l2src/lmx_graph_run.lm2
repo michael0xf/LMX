@@ -420,9 +420,6 @@ fn: lmx_graph_work_snapshot_value (c.LmxGraph@: g; c.LmxGraphWork@: row; c.LmxWa
         # place keeps the leaf form (kind 1 is for a code atom or an expression value); the
         # copy of an expression value stays a kind 1 cell, with its number.
         if: value\kind = c.LMX_WALK_VALUE_NUMBER && c.lmx_graph_kind(g, value\ref) = 10
-            c.Lmx@: description 0
-            size_t: leaf_size 0U
-            @: leaf_copy void 0
             if: c.lmx_graph_leaf_read(g, value\ref, @ description, @ leaf_size) != 0
                 return: 4
             if: c.lmx_graph_leaf_absent(description) != 0

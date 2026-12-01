@@ -3065,6 +3065,127 @@ fn: lm_p0_append_compact_atom_pieces (c.LmP0Document@: document; c.LmP0Structure
     return: 1
 end: lm_p0_append_compact_atom_pieces
 
+# ---- The one reading of a written TYPE chain (FABLE-OPUS-POINTER-FORMS-20261201-01, design section 4.2) ---------------
+# The builder and the module translator read a prefix chain only through these two functions: no consumer splits a head
+# or reads a chain of its own. Nothing is looked up or evaluated.
+
+# The field after field when its node is active and follows field's node with no byte between, or 0.
+fn: lm_p0_type_adjacent (@c.LmP0Field: field) @(c.LmP0Field)
+    @c.LmP0Field: next (cast: (@c.LmP0Field) field\next)
+    @c.LmP0Node: left (cast: (@c.LmP0Node) field\value)
+    @c.LmP0Node: right 0
+    if: next = 0
+        return: 0
+    ---
+    right := (cast: (@c.LmP0Node) next\value)
+    if: right = 0 || right\kind = c.LM_P0_NODE_DISABLED || (right\flags & (c.LM_P0_NODE_INACTIVE | c.LM_P0_NODE_MIX)) != 0U
+        return: 0
+    ---
+    if: right\span\offset != left\span\offset + left\span\length
+        return: 0
+    ---
+    return: next
+end: lm_p0_type_adjacent
+
+# 1 when node is a group of round brackets: a Structure that is no Square Structure.
+fn: lm_p0_type_group (const: (@c.LmP0Node: part)) int
+    return: (cast: (int) (part != 0 && part\kind = c.LM_P0_NODE_STRUCTURE && (part\flags & c.LM_P0_NODE_SQUARE) = 0U))
+end: lm_p0_type_group
+
+# 1 when the Square Structure node holds no active field.
+fn: lm_p0_type_square_empty (const: (@c.LmP0Node: part)) int
+    @c.LmP0Structure: body (cast: (@c.LmP0Structure) part\as\structure)
+    @c.LmP0Field: field (cast: (@c.LmP0Field) body\first_field)
+    @c.LmP0Node: item 0
+    while: field != 0
+        item := (cast: (@c.LmP0Node) field\value)
+        if: item != 0 && item\kind != c.LM_P0_NODE_DISABLED && (item\flags & (c.LM_P0_NODE_INACTIVE | c.LM_P0_NODE_MIX)) = 0U
+            return: 0
+        ---
+        field := (cast: (@c.LmP0Field) field\next)
+    ---
+    return: 1
+end: lm_p0_type_square_empty
+
+# One prefix level of a written TYPE chain from field (TYPE_DECLARATION_FORMS :359-367, LMX_grammar.ru.md:1565-1568):
+# its kind (LM_P0_TYPE_*), the count of its written `@`, the operand region of a counted or sized level (0 without one),
+# and the field that follows with no byte between (0: the chain ends here). array_chain is 0 before the first level and
+# becomes 1 after an Array level. A group right after `@` or `[]` is a count when a TYPE part follows it, and also when
+# it ends a chain begun by an Array prefix after `@` (the implicit address base, `[](2)@(3)`); otherwise it is the
+# grouped base and no level takes it. An `@` level with an operand has the depth of its other `@`, to which the count
+# adds. 1 for a level, 0 when field starts none: the base begins at field.
+fn: lm_p0_type_level (@c.LmP0Field: field; @int: array_chain; @int: kind; @size_t: depth; @@c.LmP0Node: operand; @@c.LmP0Field: next) int
+    @c.LmP0Node: part 0
+    @c.LmP0Node: group 0
+    @c.LmP0Field: after 0
+    @c.LmP0Field: beyond 0
+    @c.LmP0Text: word 0
+    size_t: i 0U
+    kind[0] := 0
+    depth[0] := 0U
+    operand[0] := 0
+    next[0] := 0
+    if: field = 0
+        return: 0
+    ---
+    part := (cast: (@c.LmP0Node) field\value)
+    if: part = 0
+        return: 0
+    ---
+    if: part\kind = c.LM_P0_NODE_STRUCTURE && (part\flags & c.LM_P0_NODE_SQUARE) != 0U
+        after := lm_p0_type_adjacent(field)
+        kind[0] := c.LM_P0_TYPE_SIZE
+        operand[0] := part
+        if: lm_p0_type_square_empty(part) != 0
+            kind[0] := c.LM_P0_TYPE_OPEN
+            operand[0] := 0
+            if: after != 0
+                group := (cast: (@c.LmP0Node) after\value)
+                if: lm_p0_type_group(group) != 0
+                    beyond := lm_p0_type_adjacent(after)
+                    if: beyond != 0
+                        kind[0] := c.LM_P0_TYPE_RANK
+                        operand[0] := group
+                        after := beyond
+                    ---
+                ---
+            ---
+        ---
+        next[0] := after
+        array_chain[0] := 1
+        return: 1
+    ---
+    if: part\kind != c.LM_P0_NODE_ATOM
+        return: 0
+    ---
+    word := (cast: (@c.LmP0Text) part\as\atom)
+    if: word = 0 || word\length = 0U
+        return: 0
+    ---
+    while: i < word\length
+        if: word\data[i] != '@'
+            return: 0
+        ---
+        i := i + 1U
+    ---
+    after := lm_p0_type_adjacent(field)
+    kind[0] := c.LM_P0_TYPE_ADDRESS
+    depth[0] := word\length
+    if: after != 0
+        group := (cast: (@c.LmP0Node) after\value)
+        if: lm_p0_type_group(group) != 0
+            beyond := lm_p0_type_adjacent(after)
+            if: beyond != 0 || array_chain[0] != 0
+                depth[0] := word\length - 1U
+                operand[0] := group
+                after := beyond
+            ---
+        ---
+    ---
+    next[0] := after
+    return: 1
+end: lm_p0_type_level
+
 # Original: parser.lm1:1749 lm_p0_free_node
 sub: lm_p0_free_node (c.LmP0Node@: p0_node)
     c.LM_UNUSED(p0_node)
@@ -7517,6 +7638,51 @@ fn: lm_p0_parse_bytes_observed (const: (char@: source); size_t: source_length; c
     out_document[0] := document
     return: status
 end: lm_p0_parse_bytes_observed
+
+# The pieces of a TYPE written as a head -- `@(N)T`, `[](E)@T`, `@(Model)` -- as the root fields of a document of their
+# own: the compact pieces of a TYPE role, where the base may be implicit. 0, or the code of the diagnostic; the caller
+# destroys the document it receives.
+fn: lm_p0_type_head (const: (@char: source); size_t: source_length; @@c.LmP0Document: out_document) int
+    @c.LmP0Document: document 0
+    @c.LmP0Node: root 0
+    @char: text 0
+    if: out_document = 0 || source = 0 || source_length = 0U
+        return: 1
+    ---
+    out_document[0] := 0
+    document := lm_p0_document_new(0)
+    if: document = 0
+        return: 1
+    ---
+    document\source_length := source_length
+    document\source_capacity := source_length
+    document\source := c.lm_own_arena_copy_bytes(document\source_owner, source, document\source_length)
+    if: document\source = 0
+        lm_p0_document_destroy_owners(document)
+        c.lm_own_delete(document, 0)
+        return: 1
+    ---
+    out_document[0] := document
+    root := lm_p0_new_node(document, c.LM_P0_NODE_STRUCTURE)
+    if: root = 0
+        return: (cast: (int) document\diagnostic\code)
+    ---
+    document\root := root
+    root\span\offset := 0U
+    root\span\length := source_length
+    text := document\source
+    if: lm_p0_append_compact_atom_pieces(document, (cast: (@c.LmP0Structure) root\as\structure), text, source_length, 1U, 1U, 0U, 0U, source_length, 1) = 0
+        if: document\diagnostic\code = 0
+            return: 1
+        ---
+        return: (cast: (int) document\diagnostic\code)
+    ---
+    if: c.lm_own_tree_cut(document\tree_arena) != 0
+        return: 1
+    ---
+    lm_p0_document_freeze_tree(document)
+    return: (cast: (int) document\diagnostic\code)
+end: lm_p0_type_head
 
 # The sequential input (the slice P0/MIX A2): one automaton for a file, a buffer and a source that arrives in
 # parts. A reader opens a document whose source is empty and not complete (lm_p0_parse_begin), appends bytes at its

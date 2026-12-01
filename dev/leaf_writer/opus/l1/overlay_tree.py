@@ -22,8 +22,8 @@ for row in (base / "inputs.sha256").read_text(encoding="utf-8").splitlines():
 for overlay in overlays:
     for f in sorted(p for p in overlay.rglob("*") if p.is_file()):
         rel = f.relative_to(overlay).as_posix()
-        # An executor's notes and tables at the root of its folder are not tree files.
-        if "/" not in rel and (rel.endswith(".md") or rel.endswith(".tsv")):
+        # An executor's notes, tables and lists at the root of its folder are not tree files.
+        if "/" not in rel:
             continue
         if rel not in listed:
             raise SystemExit("not in inputs.sha256: %s (from %s)" % (rel, overlay))

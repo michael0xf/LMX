@@ -1466,7 +1466,9 @@ fn: lmx_graph_work_open_row (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.Lmx@: da
     # entry selects the original value/description without evaluating it.
     if: supply != 0 && active\values != 0 && ordinal < active\width
         supplied := (cast: (c.LmxWalkValue@) active\values) + ordinal
-        if: supplied\kind = 0
+        # A pure-empty slot drops; an absence actual (Fable 22: no value, the absence
+        # description in source_type) stays and fills the formal with absence.
+        if: supplied\kind = 0 && supplied\source_type = 0
             supplied := 0
         ---
     if: supplied != 0
@@ -1483,6 +1485,20 @@ fn: lmx_graph_work_open_row (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.Lmx@: da
     # and the actual's cell is not aliased (Fable 18; #binding-omitted-actual). The Frame of a
     # computed default takes the same shape: the frame leaf stores answer it by a new leaf of
     # the head's row.
+    # L1.3 (Fable 22; OPUS-HELPER-L1-3-SITES-20261130-03): the actual is absence -- the
+    # binding fills the formal with absence, its default is suppressed, and the payload is
+    # not read. The row keeps its absent frame leaf and stays unloaded, so a read of the
+    # formal answers absence (5) until a write establishes it (Fable 21). A required formal
+    # is not given a value: the refusal is the required marker's, before any effect.
+    if: (row\loaded & 32) != 0 && supplied != 0 && supplied\present = 0
+        if: lmx_graph_formal_required(g, data, index) != 0
+            return: 5
+        status := lmx_graph_work_snapshot(g, row, raw)
+        if: status = 0
+            row\expected_kind := expected
+        frame\count := frame\count + 1U
+        return: status
+    ---
     if: (row\loaded & 32) != 0 && (c.lmx_graph_kind(g, raw) = 10 || lmx_graph_deferred_kind(g, raw) = 1)
         status := lmx_graph_work_snapshot(g, row, raw)
         if: status = 0 && supplied != 0
@@ -5408,8 +5424,41 @@ fn: lmx_graph_admit_value (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; size_t: i
     @: abi void 0
     int: status 0
     int: branch 0
-    if: actual = 0 || out = 0 || actual\present = 0
+    if: actual = 0 || out = 0
         return: 5
+    if: actual\present = 0
+        # L1.3 (Fable 22; OPUS-HELPER-L1-3-SITES-20261130-03): an actual whose value is
+        # absence is admitted by a formal of the same description. The place becomes absent,
+        # its default is suppressed, and the payload is not read at the binding; the refusal
+        # belongs to the operation that needs the value (5) and to `required:`. The absence
+        # actual is a leaf read with no value: its absence description rides in source_type
+        # (lmx_walk_leaf_take), and both sides compare the value description under it
+        # (field 6), not the absence record. nil is a separate item after L1.3.
+        c.Lmx@: actual_description (cast: (c.Lmx@) actual\source_type)
+        c.Lmx@: formal_description 0
+        size_t: formal_size 0U
+        if: actual_description = 0
+            return: 5
+        if: c.lmx_graph_leaf_absent(actual_description) != 0
+            c.VoidArray@: actual_fields @ actual_description\array
+            @@: actual_slots void (cast: (@@) actual_fields\data)
+            actual_description := (cast: (c.Lmx@) actual_slots[6])
+        ---
+        if: c.lmx_graph_leaf_read(g, formal, @ formal_description, @ formal_size) != 0
+            return: 5
+        if: c.lmx_graph_leaf_absent(formal_description) != 0
+            c.VoidArray@: formal_fields @ formal_description\array
+            @@: formal_slots void (cast: (@@) formal_fields\data)
+            formal_description := (cast: (c.Lmx@) formal_slots[6])
+        ---
+        if: actual_description = 0 || formal_description = 0
+            return: 5
+        if: c.lmx_graph_leaf_canonical(actual_description) != c.lmx_graph_leaf_canonical(formal_description)
+            return: 5
+        if: out != actual
+            c.memcpy((cast: (@) out), (cast: (const: @) actual), c.sizeof(c.LmxWalkValue))
+        return: 0
+    ---
     if: out != actual
         c.memcpy((cast: (@) out), (cast: (const: @) actual), c.sizeof(c.LmxWalkValue))
     branch := lmx_graph_primitive_branch(g, formal, pool)
@@ -5521,15 +5570,17 @@ end: lmx_graph_admit_value
 # lmx_graph_admit_value dispatches by it and the selection asks it (lmx_graph_admit_primitive); step 21.8 (a)
 # changes it here. pool is the formal's scalar pool, already read by the caller.
 fn: lmx_graph_primitive_branch (c.LmxGraph@: g; @: formal; c.LmxPool@: pool) int
+    # L1.3 (Fable 19.2): an evaluator primitive, class (b), is a value of the row its type
+    # code names -- today the int row. An int-canonical leaf formal takes its own int place
+    # BEFORE the pool branch: the pool of its physical storage is not a FOREIGN profile, and
+    # the FOREIGN receive of the row's number refused it (indirect_int, OPUS-HELPER-L1-3-SITES-
+    # 20261130-03). A u8 or long leaf formal does not take the int place -- no pair before
+    # L1.4 -- and keeps the pool branch.
+    if: c.lmx_graph_kind(g, formal) = 10 && c.lmx_graph_target_kind(g, formal) = 1
+        return: 2
     if: pool != 0
         return: 1
     if: lmx_graph_own_kind(g, formal) = 1
-        return: 2
-    # L1.3 (Fable 19.2): an evaluator primitive, class (b), is a value of the row its type
-    # code names -- today the int row. A leaf formal whose canonical description is that row's
-    # takes it (the target kind answers 1 for an int-canonical leaf); a u8 or long leaf formal
-    # does not -- no pair before L1.4.
-    if: c.lmx_graph_kind(g, formal) = 10 && c.lmx_graph_target_kind(g, formal) = 1
         return: 2
     return: 0
 
@@ -5565,13 +5616,20 @@ fn: lmx_graph_read_formal_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.
             return: status
         kind := 4
     if: kind = 10 && c.lmx_graph_declaration_place_name(g, raw) != 0
-        # L1.3 (step 21.9 (a); the book #declaration-arguments): a named leaf in a POSITIONAL
-        # argument is the declaration form, not a value -- as the named int cell was before
-        # L1.3; the form is told by its name in the argument list, not by the row. A value
-        # (primitive) formal admits no declaration (R158); a reference formal takes the whole
-        # form as its referent, the leaf itself (a pointer to a primitive points at its value,
-        # Fable 20.4). An element of an opened group bound by its name is no form: its leaf's
-        # value goes to the formal of that name.
+        # L1.3 (Fable 22; the book #declaration-arguments; OPUS-HELPER-L1-3-SITES-20261130-03):
+        # the element of the call's argument group is itself the written declaration -- the
+        # graph holds the form's leaf in the group. The form is judged by the one admission of
+        # the formal as one Structure (R157): a value formal refuses it (R158), the written
+        # leaf with a value and the bare leaf alike -- declarg_a01, declarg_a03n. A reference
+        # formal takes the written form with a value as the form record (the kind-1 route
+        # builds the same: length gives the form's fields, not a wrap of the leaf -- the
+        # ref_int wrap typed the value by the leaf's description and the row contract
+        # refused the read); the bare written form is taken as the leaf itself (a pointer to
+        # a primitive points at its value, Fable 20.4). A name or path element is resolved
+        # before this branch and is a value: its absence is admitted by the same description
+        # at the admission's guard, a present leaf reads and admits as the row's value. An
+        # element of an opened group bound by its name is no form: its leaf's value goes to
+        # the formal of that name.
         if: positional = 0
             status := c.lmx_graph_leaf_walk_value(g, raw, out)
             if: status != 0
@@ -5580,19 +5638,19 @@ fn: lmx_graph_read_formal_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.
         ---
         formal := lmx_graph_formal_raw(g, data, index)
         if: lmx_graph_primitive_branch(g, formal, lmx_graph_scalar_pool(g, formal)) != 0
-            # L1.3 (Fable 21, OPUS-HELPER-L1-3-SITES-20261130-03): after the first write the
-            # absent frame place is established in place, and the frame variable is an ordinary
-            # value of its row for every reader -- as an argument too. The refusal stays for
-            # the leaf that is still absent: a value formal admits no declaration (R158).
-            if: c.lmx_graph_leaf_read(g, raw, @ held, @ held_size) != 0 || c.lmx_graph_leaf_absent(held) != 0
-                return: 4
-            status := c.lmx_graph_leaf_walk_value(g, raw, out)
-            if: status != 0
-                return: status
-            return: lmx_graph_admit_value(g, code, data, index, out, out)
-        ---
+            return: 4
         formal_kind := lmx_graph_own_kind(g, formal)
         if: formal_kind = 5 || formal_kind = 6 || formal_kind = 8 || formal_kind = 9 || lmx_graph_deferred_kind(g, formal) = 5 || lmx_graph_deferred_kind(g, formal) = 6
+            status := c.lmx_graph_leaf_read(g, raw, @ held, @ held_size)
+            if: status = 0 && c.lmx_graph_leaf_absent(held) = 0
+                status := lmx_graph_form_record(g, raw, @ form)
+                if: status != 0
+                    return: status
+                status := c.lmx_walk_value_cell(g\arena, form, out)
+                if: status != 0
+                    return: status
+                return: lmx_graph_admit_value(g, code, data, index, out, out)
+            ---
             cell := c.lmx_graph_ref_int(g, raw)
             if: cell = 0
                 return: 4

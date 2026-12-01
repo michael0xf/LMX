@@ -1746,10 +1746,29 @@ fn: lmx_graph_leaf_value_row (c.LmxWalkValue@: value) size_t
     return: count
 end: lmx_graph_leaf_value_row
 
+# The description a value is a value of (part 3; Fable 19), seen by arena: its SOURCE when that is a registered
+# description; the description of the row whose profile text its SOURCE is, or -- a NUMBER without a SOURCE -- of the
+# row of its type code (lmx_graph_leaf_value_row); 0 for any other value, or without memory.  The one resolution, for
+# the leaf store and for an admission that compares canonical descriptions before it stores.
+fn: lmx_graph_value_description_in (c.LmxArena@: arena; c.LmxWalkValue@: value) c.Lmx@
+    c.Lmx@: source 0
+    size_t: row 0U
+    if: arena = 0 || value = 0
+        return: 0
+    source := (cast: (c.Lmx@) value\source_type)
+    # The registration test comes before any read of the source's fields: a SOURCE that is a text has none.
+    if: c.lmx_types_row_of(source) < c.lmx_primitive_profile_count
+        return: source
+    row := lmx_graph_leaf_value_row(value)
+    if: row >= c.lmx_primitive_profile_count
+        return: 0
+    return: c.lmx_types_row_description(arena, row)
+end: lmx_graph_value_description_in
+
 # A write of a value into an existing leaf (part 3; design 5.6): the record and its TypeRef stay. A record of absence
 # has no value place: 4. An absent value into a record with a value is 4 as well: an assignment never changes the type
 # of a record (the book #frame-and-graph-assignment; Fable 17.2). The value is a value of a description (part 3;
-# Fable 19): a registered description it carries as SOURCE, else that of the row lmx_graph_leaf_value_row tells. The
+# Fable 19): the one lmx_graph_value_description_in tells. The
 # store never takes a value for a literal; the executor of an assignment whose right side is a number atom calls
 # lmx_graph_leaf_store_atom. A value of the place's field set -- the canonical description, field 3 of both -- is copied
 # by the row's ABI; any other value is the implicit throw convert until the conversion table (step L1.4). 0, 4, or
@@ -1759,23 +1778,18 @@ fn: lmx_graph_leaf_store_in (c.LmxArena@: arena; @: place; c.LmxWalkValue@: valu
     c.Lmx@: held 0
     c.Lmx@: source 0
     size_t: size 0U
-    size_t: row 0U
     const: (c.LmxScalarABI@: abi 0)
     @: storage void 0
     if: arena = 0 || value = 0 || lmx_graph_leaf_record(place, @ held, @ size) != 0
         return: 4
     if: lmx_graph_leaf_absent(held) != 0 || value\present = 0
         return: 4
-    source := (cast: (c.Lmx@) value\source_type)
-    # The registration test comes before any read of the source's fields: a SOURCE that is a text has none.
-    if: c.lmx_types_row_of(source) >= c.lmx_primitive_profile_count
-        row := lmx_graph_leaf_value_row(value)
-        if: row >= c.lmx_primitive_profile_count
+    source := lmx_graph_value_description_in(arena, value)
+    if: source = 0
+        # No row: the throw; a row whose description could not be made: 4.
+        if: lmx_graph_leaf_value_row(value) >= c.lmx_primitive_profile_count
             return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
-        source := c.lmx_types_row_description(arena, row)
-        if: source = 0
-            return: 4
-    ---
+        return: 4
     if: lmx_graph_leaf_canonical(source) != lmx_graph_leaf_canonical(held)
         return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
     abi := c.lmx_primitive_profile_scalar(c.lmx_types_row_of(held))

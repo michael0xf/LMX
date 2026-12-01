@@ -84,6 +84,13 @@
   (Fable 18). Корпус допускает счётчик без значения (`dev/l2src_sandbox/tests/graph_shape_for_no_init.lm2`),
   значение не синтезируется.
 
+## Описание значения (поручение Opus, lw13b)
+
+- `lmx_graph_value_description_in(c.LmxArena@: arena; c.LmxWalkValue@: value) c.Lmx@` (экспорт, `graph_names` 129):
+  зарегистрированный `SOURCE` — он сам; текст строки профиля — описание строки; `NUMBER` без `SOURCE` — строка его кода
+  типа; иначе 0 (и без памяти). `lmx_graph_leaf_store_in` берёт описание отсюда; его ответы прежние. Допуск формала
+  сравнивает поле 3 этого описания с каноническим описанием формала (у отсутствия — описания под ним, поле 6).
+
 ## Самопроверки (раздел 6)
 
 - `tests/dyn/graph_leaf_rows.lm2`, `glr_places` (случаи 63–74): лист `int` и `lmx_graph_leaf_store_int` (копия, отказ

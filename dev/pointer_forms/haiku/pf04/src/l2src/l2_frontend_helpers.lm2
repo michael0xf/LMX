@@ -1169,11 +1169,12 @@ fn: lm_compiler_counted_pointer_read (c.LmP0Document@: document; size_t: run; in
         return: (cast: (int) (0))
     ---
     frame_node := (cast: (c.LmP0Frame@) (field_node\as\frame))
-    if: frame_node = 0 || frame_node\head = 0 || frame_node\body = 0
+    if: frame_node = 0 || lm_compiler_frame_head_name(frame_node) = 0 || frame_node\body = 0
         return: (cast: (int) (0))
     ---
     # The one root Frame is the COMPACT call of the head: its head is the `@` run and its body is the count group.
-    if: (frame_node\flags & c.LM_P0_FRAME_COMPACT) = 0U || frame_node\head\length != run
+    text := (cast: (c.LmP0Text@) (lm_compiler_frame_type_word(frame_node)))
+    if: (frame_node\flags & c.LM_P0_FRAME_COMPACT) = 0U || text\length != run
         return: (cast: (int) (0))
     ---
     body := frame_node\body
@@ -1273,13 +1274,13 @@ fn: lm_compiler_counted_reason (const: (c.LmP0Node@: source_node)) char@
         return: 0
     ---
     frame_node := (cast: (c.LmP0Frame@) (source_node\as\frame))
-    if: frame_node = 0 || frame_node\head = 0 || frame_node\body = 0
+    if: frame_node = 0 || lm_compiler_frame_head_name(frame_node) = 0 || frame_node\body = 0
         return: 0
     ---
     if: (frame_node\flags & c.LM_P0_FRAME_COLON) = 0U || (frame_node\flags & (c.LM_P0_FRAME_COMPACT | c.LM_P0_FRAME_ASSIGN)) != 0U
         return: 0
     ---
-    head_text := (cast: (c.LmP0Text@) (frame_node\head))
+    head_text := (cast: (c.LmP0Text@) (lm_compiler_frame_type_word(frame_node)))
     if: head_text\length < 3U || head_text\data = 0 || head_text\data[0] != 64 || head_text\data[head_text\length - 1U] != 41
         return: 0
     ---
@@ -1340,6 +1341,24 @@ end: lm_compiler_address_depth
 
 # pf04 step 1 (design/pointer-forms/PF04-ACCESSORS.md): the declaration and TYPE reads of a frame go through these.
 # Each answers as the read it replaces; a node that is not a Frame answers 0.
+fn: lm_compiler_decl_head_name (const: (c.LmP0Node@: source_node)) const: c.LmP0Text@
+    if: source_node = 0 || source_node\kind != c.LM_P0_NODE_FRAME || source_node\as = 0 || source_node\as\frame = 0
+        return: (cast: (const: c.LmP0Text@) (0))
+    return: (cast: (const: c.LmP0Text@) (source_node\as\frame\head))
+
+fn: lm_compiler_frame_head_name (const: (c.LmP0Frame@: frame)) const: c.LmP0Text@
+    if: frame = 0
+        return: (cast: (const: c.LmP0Text@) (0))
+    return: (cast: (const: c.LmP0Text@) (frame\head))
+
+fn: lm_compiler_app_type_word (const: (c.LmP0Node@: source_node)) const: c.LmP0Text@
+    return: (cast: (const: c.LmP0Text@) (lm_compiler_app_head(source_node)))
+
+fn: lm_compiler_frame_type_word (const: (c.LmP0Frame@: frame)) const: c.LmP0Text@
+    if: frame = 0
+        return: (cast: (const: c.LmP0Text@) (0))
+    return: (cast: (const: c.LmP0Text@) (frame\head))
+
 fn: lm_compiler_decl_type_is (const: (c.LmP0Node@: source_node); const: (char@: word)) int
     return: (cast: (int) (lm_compiler_frame_head(source_node, word)))
 
@@ -1922,7 +1941,7 @@ end: lm_compiler_prefix_sign
 fn: lm_compiler_prefix_frame (const: (c.LmP0Node@: source_node)) int
     if: source_node = 0 || source_node\kind != c.LM_P0_NODE_FRAME || source_node\as = 0 || source_node\as\frame = 0 || source_node\as\frame\body = 0 || source_node\as\frame\trailer != 0
         return: (cast: (int) (0))
-    return: (cast: (int) (lm_compiler_prefix_sign((cast: (const: c.LmP0Text@) source_node\as\frame\head))))
+    return: (cast: (int) (lm_compiler_prefix_sign((cast: (const: c.LmP0Text@) lm_compiler_decl_type_word(source_node)))))
 end: lm_compiler_prefix_frame
 
 fn: lm_compiler_prefix_rest (c.L2ValueSpan@: span; c.L2ValueSpan@: rest) int
@@ -2978,7 +2997,7 @@ fn: lm_compiler_type_nodes_same (const: (c.LmP0Node@: a); const: (c.LmP0Node@: b
     if: a\kind = c.LM_P0_NODE_FRAME
         if: a\as = 0 || b\as = 0 || a\as\frame = 0 || b\as\frame = 0
             return: (cast: (int) (0))
-        if: lm_compiler_text_same((cast: (const: c.LmP0Text@) a\as\frame\head), (cast: (const: c.LmP0Text@) b\as\frame\head)) = 0
+        if: lm_compiler_text_same((cast: (const: c.LmP0Text@) lm_compiler_decl_type_word(a)), (cast: (const: c.LmP0Text@) lm_compiler_decl_type_word(b))) = 0
             return: (cast: (int) (0))
         if: a\as\frame\body = 0 && b\as\frame\body = 0
             return: (cast: (int) (1))
@@ -3690,14 +3709,14 @@ fn: lm_compiler_pap_bind (const: (c.LmP0Node@: source_node); c.LmP0Text@@: name;
     if: source_node = 0 || source_node\kind != c.LM_P0_NODE_FRAME || source_node\as = 0 || source_node\as\frame = 0
         return: (cast: (int) (1))
     fr := source_node\as\frame
-    if: fr\head = 0 || lm_compiler_ident((cast: (const: c.LmP0Text@) fr\head)) = 0 || fr\body = 0 || fr\trailer != 0 || fr\body\trailer != 0 || lm_compiler_count_active((cast: (const: c.LmP0Structure@) fr\body)) != 1
+    if: lm_compiler_frame_head_name(fr) = 0 || lm_compiler_ident((cast: (const: c.LmP0Text@) lm_compiler_frame_head_name(fr))) = 0 || fr\body = 0 || fr\trailer != 0 || fr\body\trailer != 0 || lm_compiler_count_active((cast: (const: c.LmP0Structure@) fr\body)) != 1
         return: (cast: (int) (1))
     only := lm_compiler_next_active((cast: (c.LmP0Field@) fr\body\first_field))
     if: only = 0 || only\value = 0 || only\value\kind != c.LM_P0_NODE_ATOM || only\value\as = 0 || only\value\as\atom = 0
         return: (cast: (int) (1))
     if: lm_compiler_int_literal_bits((cast: (const: c.LmP0Text@) only\value\as\atom), @ bits) != 1
         return: (cast: (int) (1))
-    \name := fr\head
+    \name := (cast: (c.LmP0Text@) (lm_compiler_frame_head_name(fr)))
     \lit := only\value\as\atom
     return: (cast: (int) (0))
 end: lm_compiler_pap_bind
@@ -3785,7 +3804,7 @@ fn: lm_compiler_merge_host (const: (c.LmP0Node@: stmt)) c.LmP0Node@
     c.LmP0Field@: f
     while: cur != 0 && cur\kind = c.LM_P0_NODE_FRAME && cur\as != 0 && cur\as\frame != 0 && cur\as\frame\body != 0
         f := lm_compiler_next_active((cast: (c.LmP0Field@) cur\as\frame\body\first_field))
-        if: f = 0 || f\value = 0 || lm_compiler_qual_word(lm_compiler_app_head((cast: (const: c.LmP0Node@) f\value))) = 0 || lm_compiler_count_active((cast: (const: c.LmP0Structure@) cur\as\frame\body)) != 1
+        if: f = 0 || f\value = 0 || lm_compiler_qual_word(lm_compiler_app_type_word((cast: (const: c.LmP0Node@) f\value))) = 0 || lm_compiler_count_active((cast: (const: c.LmP0Structure@) cur\as\frame\body)) != 1
             return: (cast: (c.LmP0Node@) (cur))
         cur := f\value
     ---

@@ -145,8 +145,22 @@ fn: lm_graph_emit_node (c.LmxGraph@: g; c.FILE@: f; @: value; c.LmxCopyMap@: map
     # (lmx_graph_scalar_typed_text, read back by lmx_graph_literal_read): a leaf of the same row and value.
     if: kind = 10
         c.Lmx@: leaf_ref c.lmx_types_record_reference(g\arena, value)
+        if: leaf_ref = 0
+            return: 1
+        c.Lmx@: pointer 0
+        if: c.lmx_graph_leaf_kind(leaf_ref) = 2
+            pointer := leaf_ref
+        else:
+            c.Lmx@: under c.lmx_types_absent_of(leaf_ref)
+            if: under != 0 && c.lmx_graph_leaf_kind(under) = 2
+                pointer := under
+            ---
+        ---
+        if: pointer != 0
+            return: lm_graph_emit_pointer(g, f, value, pointer, (cast: (int) (pointer = leaf_ref)), id, map, next)
+        ---
         source_word := c.lmx_graph_leaf_word(g, value)
-        if: leaf_ref = 0 || source_word = 0
+        if: source_word = 0
             return: 1
         if: c.lmx_graph_leaf_absent(leaf_ref) != 0
             c.fputs("        if: lmx_graph_leaf_write(l2_g, lmx_graph_row_description(l2_g, lmx_graph_intern(", f)
@@ -198,7 +212,15 @@ fn: lm_graph_emit_node (c.LmxGraph@: g; c.FILE@: f; @: value; c.LmxCopyMap@: map
             # merge(F), which deliberately produces an ordinary descriptor.
             c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_node_new_role_profiled(arena, 0, LMX_POOL_ROLE_FN))\n        if: l2_gv%zu = 0 || lmx_arena_refs_open_owned(arena, (cast: (@: Lmx) l2_gv%zu), %zuU) != 0\n            return: 1\n", id, id, id, n)
         else:
-            c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_graph_lmx(l2_g, 0, %zuU))\n", id, n)
+            if: c.lmx_graph_record_class(g, value) != 0
+                status := lm_graph_emit_node(g, f, (cast: (@) c.lmx_types_record_reference(g\arena, value)), map, next, @ target)
+                if: status != 0 || target = 0U
+                    return: 1
+                ---
+                c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_graph_record(l2_g, (cast: (@: Lmx) l2_gv%zu), 0, %zuU))\n", id, target, n)
+            else:
+                c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_graph_lmx(l2_g, 0, %zuU))\n", id, n)
+            ---
         ---
     if: kind = 5
         pointer_type := "LMX_TYPE_GRAPH_INT_REF"
@@ -251,6 +273,35 @@ fn: lm_graph_emit_node (c.LmxGraph@: g; c.FILE@: f; @: value; c.LmxCopyMap@: map
     ---
     return: status
 end: lm_graph_emit_node
+
+# A pointer leaf of the pointer description pointer, present or without a value: the writer makes the absence, the
+# pointer constructor the null address, and the address a leaf holds is set once its target is made (the target may lead
+# back to this leaf). 0 or 1.
+fn: lm_graph_emit_pointer (c.LmxGraph@: g; c.FILE@: f; @: value; c.Lmx@: pointer; int: present; size_t: id; c.LmxCopyMap@: map; size_t@: next) int
+    size_t: described 0U
+    size_t: target 0U
+    c.LmxGraphEmitScratch: name_storage
+    char@: local (cast: (char@) name_storage\failure)
+    if: lm_graph_emit_node(g, f, (cast: (@) pointer), map, next, @ described) != 0 || described = 0U
+        return: 1
+    if: present = 0
+        c.fprintf(f, "        if: lmx_graph_leaf_write(l2_g, (cast: (@: Lmx) l2_gv%zu), 0, @ l2_gv%zu) != 0\n            return: 1\n", described, id)
+    else:
+        c.fprintf(f, "        if: lmx_graph_pointer_new(l2_g, (cast: (@: Lmx) l2_gv%zu), 0, @ l2_gv%zu) != 0\n            return: 1\n", described, id)
+    ---
+    c.snprintf(local, 64U, "l2_gv%zu", id)
+    if: lm_graph_emit_name_row(g, f, value, local) != 0
+        return: 1
+    if: present = 0
+        return: 0
+    @@: cell void (cast: (@@) value)
+    if: cell[0] = 0
+        return: 0
+    if: lm_graph_emit_node(g, f, cell[0], map, next, @ target) != 0 || target = 0U
+        return: 1
+    c.fprintf(f, "        if: lmx_graph_pointer_set(l2_g, l2_gv%zu, l2_gv%zu) != 0\n            return: 1\n", id, target)
+    return: 0
+end: lm_graph_emit_pointer
 
 # A type description is made again from its levels by the type context, what it is built over before it: an element or
 # a member description, the model Structure of a model description, the row of a row, c.X or absence description. 0 when
@@ -308,6 +359,21 @@ fn: lm_graph_emit_type_reference (c.LmxGraph@: g; c.FILE@: f; @: value; size_t: 
         ---
         c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_model_description(arena, (cast: (@: Lmx) l2_gv%zu)))\n", id, target)
     ---
+    if: kind = c.LMX_TYPE_CTOR_UNINIT
+        if: element = 0
+            return: 2
+        ---
+        c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_uninit_description(arena, (cast: (@: Lmx) l2_gv%zu)))\n", id, target)
+    ---
+    if: kind = c.LMX_TYPE_CTOR_COMPUTED
+        c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_computed_type(arena))\n", id)
+    ---
+    if: kind = c.LMX_TYPE_CTOR_DECLARATION
+        if: element = 0
+            return: 2
+        ---
+        c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_declaration(arena, (cast: (@: Lmx) l2_gv%zu)))\n", id, target)
+    ---
     if: kind = c.LMX_TYPE_CTOR_NONE
         row := c.lmx_types_row_of(description)
         held := (cast: (@c.Lmx) slots[0])
@@ -326,11 +392,9 @@ fn: lm_graph_emit_type_reference (c.LmxGraph@: g; c.FILE@: f; @: value; size_t: 
                 lm_graph_emit_quoted(f, name)
                 c.fputs("))\n", f)
             else:
-                # a description of absence holds its row description in its last field
-                if: fields\size != 7U
-                    return: 2
-                ---
-                if: lm_graph_emit_node(g, f, slots[6], map, next, @ target) != 0 || target = 0U
+                # a description of absence stands over its row description
+                held := c.lmx_types_absent_of(description)
+                if: held = 0 || lm_graph_emit_node(g, f, (cast: (@) held), map, next, @ target) != 0 || target = 0U
                     return: 2
                 ---
                 c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_uninit_description(arena, (cast: (@: Lmx) l2_gv%zu)))\n", id, target)

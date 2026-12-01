@@ -1,7 +1,8 @@
 # One TYPE: a recursive description and one consumer
 
-Sonnet, 1 December 2026 (FABLE-OPUS-POINTER-FORMS-20261201-01, phase A1/A2). Second text: Fable's review section 6
-(`7712636f3`) and the anchor on plan §29.9 (`4b8c92736`) are taken in. No code is written.
+Sonnet, 1 December 2026 (FABLE-OPUS-POINTER-FORMS-20261201-01, phase A1/A2). Third text: Fable's review sections 6
+(`7712636f3`) and 7 (`52ec2de2a`) and the anchor on plan §29.9 (`4b8c92736`) are taken in. Code of sections 3 and 4 is
+in `dev/pointer_forms/sonnet/src` and `tools` (graph side `e78ceae72`); the module translator part is open.
 
 ## 1. The rule
 
@@ -51,11 +52,12 @@ A requirement is a **base** or **one constructor over an element**; the element 
   - "any", the base of a chain ending in `@`;
   - a Structure model: a **system description of kind "model"** chosen by the model's address. The model Structure is
     source data and its own address is not a type. The description leaves with the model's arena;
-  - a grouped base `(…)`: the requirement the group writes. The group is a written description of a Structure whose
-    elements are its members; the common normalizer (`#types-details` :271 and :304-313; the book
-    `#signature-grouping`, `normalizeType`) builds it and interns it by its normalized content. `(Model)` has one
-    member of the requirement `Model` and is not `Model`: `sys\descriptor(@(Model)) = sys\descriptor(@Model)` is 0 and
-    `@(Model): p Model` is refused by admission.
+  - a grouped base `(…)`: the requirement the group writes (CORE_SEQUENCES_REGEX.ru.md:266: a group after a type
+    prefix keeps its meaning; `[](Struct)` and `@(Struct)` take the requirement the common normalizer obtains from the
+    group and are not `[]Struct` and `@Struct`). The group is a written description of a Structure whose elements are
+    its members; the common normalizer (the book `#signature-grouping`, `normalizeType`) builds it, interned by its
+    normalized content. `(Model)` has one member of the requirement `Model` and is not `Model`:
+    `sys\descriptor(@(Model)) = sys\descriptor(@Model)` is 0 and `@(Model): p Model` is refused by admission.
 - Today's flat answers of `lmx_types_reference_details` stay for the shapes it names:
 
 | Description | flat answer (base, depth, rank, axes) |
@@ -89,18 +91,30 @@ notation) is removed by this step.
 
 ### 4.2 The reading
 
-One P0 function over the pieces above returns, for a head or a TYPE field, the ordered levels -- `@`, `@(E)`, `[]`,
-`[E]`, `[](E)`, each with its operand node -- and the base piece with its kind. The roles (count, size, grouped base)
-are recorded there, once. No kernel dependency, no evaluation. The builder and the module translator call it; no
-consumer re-parses a head or reads a chain of its own.
+In `p0_parser.lm2`, no kernel dependency and no evaluation:
+
+- `lm_p0_type_level(field, array_chain, ...)` reads one prefix level from the compact pieces: its kind (`@` with a
+  literal depth, `[]`, `[](E)`, `[E]`), the operand region of a count or size, and the next field (0: the chain ends).
+  A group right after `@` or `[]` is a count when a TYPE part follows, and when it ends a chain begun by an Array
+  prefix after `@` (the implicit address base, `[](2)@(3)`); otherwise it is the grouped base
+  (TYPE_DECLARATION_FORMS :359-367, LMX_grammar.ru.md:1565-1568);
+- `lm_p0_type_head(bytes)` makes the same pieces of a head in a TYPE role, so `@(Model): p` reads as `@` over the group.
+
+The builder calls both; the module translator will. No consumer re-parses a head or reads a chain of its own.
 
 ### 4.3 The composition
 
-`lmx_types`: `compose(canonical element, level with its obtained count)`, interning by the key of section 3. The
-builder composes a literal chain at build. The interpreter composes a chain with an expression when execution reaches
-its declaration. The module translator maps the same levels to its recursive `L2TypeContract` (Pointer and Array
-levels; extents added) and emits C from it. A formal, a result, a cast, `sizeof`, a local and a `const:` group take
-the same reading and composition.
+`lmx_types`: `pointer_of`, `array_of`, `model_description`, `group_description`, one-level reading, dereference,
+interning by the key of section 3; `composed_base` stays as a wrapper with its former answers. The builder composes a
+literal chain over a row, `c.X`, any or a one-member group at build (`lm_graph_literal_type`). The interpreter composes
+a chain with an expression when execution reaches its declaration. The module translator maps the same levels to its
+recursive `L2TypeContract` (Pointer and Array levels; extents added) and emits C from it. A formal, a result, a cast,
+`sizeof`, a local and a `const:` group take the same reading and composition.
+
+One question before section 5's code. The builder resolves no names (`l2_graph_build.lm2:9`, §3.5). A literal record
+over a model base (section 5 rule 1) needs the model at build, so the builder would have to resolve the base by the
+visibility rule, which it does for nothing else; the other way is to keep the written path and compose it when execution
+reaches the declaration, as a computed TYPE. I take rule 1 (resolve at build) unless you say otherwise.
 
 The integer-code type table (`lmx_types_intern`, `lmx_types_intern_model`) is not called by the consumer: codes are not
 types (section 8). It goes with the TypeRef migration of plan §29.8, `projects/kernel-runtime.md#type-layout`, which
@@ -111,41 +125,73 @@ lists the int-code consumers.
 1. A chain of literal levels with no value, or a value that is neither a call nor an expression: the record `{type}`
    or `{type value}` with the composed TypeRef; the name is in the address-to-name table. `@int: p`, `@@int: q 0`,
    `@Model: p myModel`, `[]int: values`, `@: p 0`. No wrapper record.
-2. Otherwise (a count or size that is not a number literal, or a value that is a call or an expression, `@int: p @i`):
-   the Structure written in the source, with all its content. Its fields are the written parts in written order: the
-   head TYPE, the name, and the value Structure when written. The interpreter consumes the head with the same
-   consumer, once, when it reaches the declaration.
-3. The record of case 2 is told by its type, a system description made for it, not by an invented name; nothing is
-   inserted into a Structure of the source. `$type`, `$array-place` and `$array-type` are removed.
-4. A base in a written TYPE is the address of a description (a Structure model: the path as written), never a code.
+2. A declaration with a computation (a value that is a call or an expression, `int: t f()`, `@int: p @i`) has one shape
+   whatever its head: a Structure whose elements from zero are the written arguments, the name and the value. Its name
+   in the name table is its head and serves printing; its type, the system description made for that kind of record,
+   tells the kind at execution, and for a literal chain carries its TypeRef. A one-word head is a chain with no prefix:
+   `int: t f()` and `@int: p @i` both have length 2, element 0 the name. The interpreter consumes the head once, when
+   it reaches the declaration.
+3. `$type`, `$array-place` and `$array-type` are removed; nothing is inserted into a Structure of the source.
+4. A base in a written TYPE is the address of a description (a Structure model), never a code.
 
-How a TYPE lies, wherever it is written (a head here, or a standalone TYPE in an expression):
+How a TYPE lies, wherever it is written: with every count and size a number literal, its TypeRef composed at build;
+with a computed one, its written pieces as the Structures the source wrote (below).
 
-- every count and size a number literal: its TypeRef, composed at build;
-- a computed count or size: one Structure whose type is the system description of a computed TYPE and whose fields are
-  the written pieces in written order -- each `@`, each Square or count group as the Structure the source wrote, and
-  the base.
+**The head with an expression** (`[](sizes)int: a`, `@(getDepth())int: p`) is the general question of a Frame whose head
+holds an expression, not one of declarations. The documents say that a composed head is not forced into a canonical word
+cell and is resolved by the common expression/head path (book :4821); they do not fix where its pieces lie. Two
+representations:
 
-A head that is one word (`int: t f()`) keeps today's record, the Structure named by the head word; this step does not
-change it.
+- R1, today's form of every Frame with an expression head (`lm_graph_build_application`, calls included): a Structure
+  of three elements -- 0 the head (the written pieces as one Structure), 1 the application word `()`, 2 the Structure
+  of the written arguments.
+- R2, the shape of rule 2: the elements are the written arguments (name, value); the record's type, the description made
+  for it, holds a reference to the Structure of the written head pieces. Found from the record through its type, never
+  by a name. Applied to calls too if it is the general rule.
 
-Printing (`sys\toLmx`): a TypeRef prints its canonical spelling, one prefix per level (`@@int`, `[2][5]int`,
-`[]@@@`), so `@(2)int` prints `@@int`; an alias base prints the canonical name; a model base prints the model's path.
-A computed TYPE prints its pieces, with no space between a prefix and what follows it. A record of case 2 prints the
-head, `: `, the name and the value:
+The program that tells them apart (print identical, length different):
+
+```lmx
+Case:
+    int: seen 0
+    S:
+        []int: sizes [2 3]
+        [](sizes)int: a
+    run:
+        data\seen := length(S\[1])
+```
+
+R1: `seen` 3. R2 (the uninitialized declaration has the one argument `a`): `seen` 1.
+
+**The path step.** A Structure answers its head (path-step review 2.1): `S\int` selects the record of `int: t f()`. A
+composed head is no path word; I propose that such a record is selected by its element index `S\[N]` only, so that no
+printing spelling steers execution.
+
+**Printing** (`sys\toLmx`): a TypeRef prints its canonical spelling, one prefix per level (`@@int`, `[2][5]int`,
+`[]@@@`); an alias base prints the canonical name; a computed TYPE prints its pieces, with no space between a prefix and
+what follows it. A model base is printed by the path the print builds, since a `{type}` record keeps no path: the bare
+name when the model is visible from the declaration by the visibility rule, otherwise the path from the nearest visible
+base; the path resolves from the declaration to the same model. A longer written path prints shorter (formatting). The
+model's name comes from the second table, Structure address to slot address.
 
 | Source | Record | Printed |
 |---|---|---|
 | `@int: p` | literal record, TypeRef of `@int` | `@int: p` |
 | `@(2)int: q` | literal record, TypeRef of `@@int` | `@@int: q` |
-| `@int: p @i` | declaration record: TypeRef of `@int`, `p`, `@i` | `@int: p @i` |
-| `@(getDepth())int: p` | declaration record: computed TYPE [`@`, (`getDepth()`), `int`], `p` | `@(getDepth())int: p` |
-| `[](sizes)int: a` | declaration record: computed TYPE [`[]`, (`sizes`), `int`], `a` | `[](sizes)int: a` |
+| `@(2)int: q f()` | declaration record (TypeRef `@@int`), `q`, `f()` | `@@int: q f()` |
+| `@int: p @i` | declaration record (TypeRef `@int`), `p`, `@i` | `@int: p @i` |
+| `@uint8: p` | literal record, `@` over the canonical `u8` | `@u8: p` |
+| `@(Model): p` | literal record, `@` over the group [`Model`] | `@(Model): p` |
+| `[]@Lib\Model: refs` | literal record, Array of `@` over the model `Lib\Model` | `[]@Model: refs` where `Model` is visible, else `[]@Lib\Model: refs` |
+| `@(getDepth())int: p` | computed head [`@`, (`getDepth()`), `int`] (R1 or R2), `p` | `@(getDepth())int: p` |
+| `[](sizes)int: a` | computed head [`[]`, (`sizes`), `int`] (R1 or R2), `a` | `[](sizes)int: a` |
 
-"Obtained once" holds under rule 2: an explicit path reads a declaration record and executes nothing (the book,
-`#receiver-args-only` :722), so a TYPE with an expression is consumed only when execution reaches the declaration;
-the obtained TypeRef belongs to that activation's place, and no reader consumes the same reach again. A repeated
-declaration reached later is a new consumption of its own written TYPE.
+"Obtained once": an explicit path reads a declaration record and executes nothing (the book, `#receiver-args-only`
+:722), so a TYPE with an expression is consumed only when execution reaches the declaration. A declaration reached again
+on the same level uses the former place (book `#declaration-visibility`), one written declaration in a loop included:
+its TYPE is consumed again, once per reach, and the composed TypeRef is checked against the type of the place; a
+repeated declaration that does not satisfy the former one is refused (the author, 30 November). The Structure of a
+computed TYPE in the graph is never replaced by the obtained TypeRef: execution does not change the source record.
 
 ## 6. Readers to review
 

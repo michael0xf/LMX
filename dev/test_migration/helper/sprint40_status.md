@@ -864,3 +864,19 @@ SOURCE/ABI строки (leaf_walk → описание строки), тест 
 даёт профильную строку как SOURCE, c.int ABI) — после leaf walk out берёт source_type и
 scalar_abi actual, когда actual их назвал (обе ветви: atom и value); без них — строчные.
 Проверки: dedent 0, l2_check ok (scratch).
+
+L1.3 ПРАВИЛО ЧТЕНИЯ И ПАРТИЯ haiku (lw13h) ЗАКРЫТЫ: ae1ab14d0. (A/C/D) правило чтения:
+named_int (оба листовых маршрута) и operand_read (лист-проход) отвечают 5 на absence-листе —
+чтение отказывает само, absent-значение не проходит к store/receive (bind_place_autofill_*,
+bind_inline_new_local, expr_n01, fn_new_name, codebody_own). (H) mode-0 atom-ветвь
+eval_assignment падает в обычный маршрут при drow = 0 (post_loop, code_data — 5 как в pwc02).
+(E) гейт формы объявления (d3a5a15af) — позиционный: read_formal_value + флаг (emit не зовёт —
+сигнатура безопасна); раскрытая группа вяжет элемент по имени (0) — оба прочтения допускаются,
+пара отвечает 3. (I) traced, не в run: билдер L1.3 пишет литералы как ячейки строки (kind 1)
+против атомов (kind 0) — отказ «голого атома» (scalar_pool = 0 → 2) не срабатывает, merge
+идёт дальше (эффекты!) → merge_check 4; пробы i1-i6 (lw12k 2 / lw13j 4, дампы графов
+идентичны, merge-функции идентичны). Различие «литерал vs вычисленное» непредставимо в ячейке
+— tell у билдера (immutable/literal mark); доложено opus. (F) — хвост ожидания work_open_row,
+закрыт 6c446160f. (B) — строка не найдена; w_at — базовый текст; гипотеза: place_type после
+d16534fe9 даёт спущенный вид 10 для `@: x int` там, где оператор требует 5 — перепроверю на
+lw13k. Проверки: dedent 0, l2_check ok.

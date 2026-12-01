@@ -192,8 +192,9 @@ end: lmx_array_new_positive_owned
 # Lmx) fix what a cell holds, and the Array's TypeRef, composed from it, stands before the Array record: a consumer
 # reads the element from that TypeRef and never from a code. The elements int and char keep their physical store (the
 # TypeRef is then the fixed []int or []char, and the char table is laid out as before); every other element is
-# stored in a pool of LMX_TYPE_DENSE cells -- a layout code, never an element type -- whose cells are `size` rounded up to
-# `align` bytes. The bytes are zero: memory hygiene, never a value; a store exists only from a construction that
+# stored by its payload kind: the value's bytes (1) in a pool of LMX_TYPE_DENSE cells -- a layout code, never an element
+# type -- of `size` rounded up to `align` bytes; an address (2) in a pointer pool; a flat Lmx (3) in a pool of Structure
+# records keyed by the element. The bytes are zero: memory hygiene, never a value; a store exists only from a construction that
 # writes every element. The Array is put in out and the answer is 0; LMX_ARRAY_INVALID for no arena or out, a source
 # view, an element that is no description, an alignment above 16, a payload kind outside 1..3, a profile that is no
 # Structure of the arena or a count that does not fit; LMX_ARRAY_NOMEM when memory or the TypeRef is not there.
@@ -222,6 +223,11 @@ fn: lmx_array_new_described (c.LmxArena@: arena; c.Lmx@: element; size_t: count;
     kind := c.lmx_types_payload_kind(element)
     if: size_value < 0 || align_value < 1 || align_value > 16 || kind < 1 || kind > 3
         return: c.LMX_ARRAY_INVALID
+    # An address is one pointer cell, a flat Lmx one Structure record: the description must say so.
+    if: kind = 2 && (cast: (size_t) size_value) != sizeof(@)
+        return: c.LMX_ARRAY_INVALID
+    if: kind = 3 && (cast: (size_t) size_value) != c.sizeof(c.Lmx)
+        return: c.LMX_ARRAY_INVALID
     unit := (cast: (size_t) align_value)
     stride := ((cast: (size_t) size_value) + unit - 1U) / unit * unit
     if: stride = 0U
@@ -246,7 +252,14 @@ fn: lmx_array_new_described (c.LmxArena@: arena; c.Lmx@: element; size_t: count;
     # The cells first, then the record: a refusal of the record leaves unreferenced cells of the pool, which the
     # collection frees, and never an Array that is half made.
     if: count != 0U
-        backing := (cast: (@) c.lmx_arena_take_dense(arena, element, stride, pool_profile, count))
+        # The pool is chosen by the payload kind of the element, never by a code: the value's bytes in dense cells, an
+        # address in a pointer pool, a flat Lmx in a pool of Structure records keyed by the element.
+        if: kind = 1
+            backing := (cast: (@) c.lmx_arena_take_dense(arena, element, stride, pool_profile, count))
+        if: kind = 2
+            backing := (cast: (@) c.lmx_arena_pointer_cells_profiled(arena, c.LMX_TYPE_GRAPH_REF, pool_profile, sizeof(@), c.lmx_arena_pointer_void_read, c.lmx_arena_pointer_void_write, count))
+        if: kind = 3
+            backing := (cast: (@) c.lmx_arena_take_flat(arena, element, pool_profile, count))
         if: backing = 0
             return: c.LMX_ARRAY_NOMEM
         ---

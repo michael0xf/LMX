@@ -820,3 +820,27 @@ block_body: Frame вычисляемого объявления идёт в bloc
 полный, force-push переписанного коммита поверх общей main не делался; amend случайно
 втащил чужую staged-удаление to+helper.md — откатано (git reset --soft d723b59a3; restore
 --staged; удаление осталось незастёгнутым в worktree). Проверки: dedent 0, l2_check ok.
+
+L1.3 ФОРМАЛЫ И ASSIGNMENT-CELL ЗАКРЫТЫ: 0ce116a16 + 562eb5938 + 9376f9031 + c986d82ee.
+(f-класс, 26 строк) work_open_row materializовал NUMBER actual в kind-1 ячейку при expected 10
+— leaf-формал: снапшот-копия листа формала + frame_leaf_store (absence берёт свежий лист поля
+6); declaration leaf не пишется, ячейка actual не алиасится (Fable 18).
+(бит 1, sonnet, gdb 65 строк) frame_leaf_value ставит row loaded после успешной реставрации —
+все frame leaf store помечают строку загруженной (place_store_int возвращался прямым
+возвратом из helper'а).
+(e2/graph_call_frames) eval_value кладёт ЯЧЕЙКУ в out[0]; мой NUMBER-branch читал байты
+ячейки как walk — не срабатывал; полный store misread ячейку как walk (11). Теперь — честный
+walk ячейки (lmx_walk_value_cell) + frame_leaf_store. C-тип: walked — значение, не указатель
+(lw13g rt01 compile stop).
+(admission) admit_value — замена sonnet: fresh лист описания формала (поле 6 для absence),
+атом — leaf_store_atom в него, прочие — canonical compare + leaf_store; out = leaf_walk_value
+fresh (NUMBER строки, SOURCE = описание строки, SPEC-L1-2 §4). admit_field — та же форма для
+ячеек._declaration leaf и данные запуска никогда не пишутся.
+(Fable 19.3) work_open_row: number-atom actual — frame_leaf_store_atom в копию кадра
+(f(5) в u8: a допускает 5); прочие — value store. primitive_branch: branch 2 для leaf-формала
+с target kind 1 (строка примитива-оценщика — сегодня int); u8/long — 0 (пары нет до L1.4).
+graph_private_binding 108 — маршрут 0ce116a16. graph_structure_result — в работе (4 в
+result_receive_structure → source_interface; описанный блок берётся из frame\result_description,
+захвачен на запуске — сравнение selected vs selected через читатели; точку ищу).
+Проверки: dedent 0, l2_check ok (scratch, ядро 68ae42f05). Инцидент-правила opus занесены в
+память (pathspec, --cached --stat, без бэктиков в -m, без -a, не amend запушенное).

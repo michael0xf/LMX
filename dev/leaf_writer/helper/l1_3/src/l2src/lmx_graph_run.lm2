@@ -343,7 +343,14 @@ fn: lmx_graph_work_snapshot (c.LmxGraph@: g; c.LmxGraphWork@: row; @: raw) int
         @: leaf_copy void 0
         if: c.lmx_graph_leaf_read(g, raw, @ leaf_description, @ leaf_size) != 0
             return: 4
-        leaf_copy := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), leaf_description)
+        # L1.3 (Fable 21): the copy of a declaration without a value is a frame place -- a
+        # record of the row's pool with the absence TypeRef (take_leaf of an absence would
+        # give one byte without value storage).
+        if: c.lmx_graph_leaf_absent(leaf_description) != 0
+            leaf_copy := c.lmx_graph_leaf_take_absent_frame((cast: (c.LmxArena@) g\arena), leaf_description)
+        else:
+            leaf_copy := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), leaf_description)
+        ---
         if: leaf_copy = 0
             return: 4
         if: value\present != 0
@@ -9659,14 +9666,14 @@ fn: lmx_graph_frame_leaf_store_int (c.LmxGraph@: g; c.LmxGraphWork@: row; int: n
         if: status = 0
             status := lmx_graph_frame_leaf_value(g, row)
         return: status
-    held_fields := @ held\array
-    held_slots := (cast: (@@) held_fields\data)
-    fresh := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), (cast: (c.Lmx@) held_slots[6]))
-    if: fresh = 0
+    # L1.3 (Fable 21): the absent frame place establishes in place -- the TypeRef becomes
+    # the row's, the value is written, and the record's address never moves.
+    c.LmxWalkValue: store_value
+    int: held_number number
+    if: c.lmx_walk_value_load(0, (cast: (@) (@ held_number)), c.LMX_TYPE_INT, @ store_value) != c.LMX_WALK_OK
         return: 4
-    status := c.lmx_graph_leaf_store_int(g, fresh, number)
+    status := c.lmx_graph_leaf_establish_in((cast: (c.LmxArena@) g\arena), row\cell, @ store_value)
     if: status = 0
-        row\cell := fresh
         status := lmx_graph_frame_leaf_value(g, row)
     return: status
 
@@ -9717,14 +9724,9 @@ fn: lmx_graph_frame_leaf_store_atom (c.LmxGraph@: g; c.LmxGraphWork@: row; @: ce
         if: status = 0
             status := lmx_graph_frame_leaf_value(g, row)
         return: status
-    held_fields := @ held\array
-    held_slots := (cast: (@@) held_fields\data)
-    fresh := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), (cast: (c.Lmx@) held_slots[6]))
-    if: fresh = 0
-        return: 4
-    status := c.lmx_graph_leaf_store_atom(g, fresh, cell_atom)
+    # L1.3 (Fable 21): the absent frame place establishes in place; the address never moves.
+    status := c.lmx_graph_leaf_establish_atom_in((cast: (c.LmxArena@) g\arena), row\cell, cell_atom, 0)
     if: status = 0
-        row\cell := fresh
         status := lmx_graph_frame_leaf_value(g, row)
     return: status
 
@@ -9765,14 +9767,9 @@ fn: lmx_graph_frame_leaf_store (c.LmxGraph@: g; c.LmxGraphWork@: row; c.LmxWalkV
         if: status = 0
             status := lmx_graph_frame_leaf_value(g, row)
         return: status
-    held_fields := @ held\array
-    held_slots := (cast: (@@) held_fields\data)
-    fresh := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), (cast: (c.Lmx@) held_slots[6]))
-    if: fresh = 0
-        return: 4
-    status := c.lmx_graph_leaf_store(g, fresh, value)
+    # L1.3 (Fable 21): the absent frame place establishes in place; the address never moves.
+    status := c.lmx_graph_leaf_establish_in((cast: (c.LmxArena@) g\arena), row\cell, value)
     if: status = 0
-        row\cell := fresh
         status := lmx_graph_frame_leaf_value(g, row)
     return: status
 

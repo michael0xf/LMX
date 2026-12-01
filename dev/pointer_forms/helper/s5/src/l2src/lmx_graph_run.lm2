@@ -3813,9 +3813,11 @@ fn: lmx_graph_data_contract (c.LmxGraph@: g; c.Lmx@: data; size_t: index) int
     if: lmx_graph_own_kind(g, formal) = 1
         return: 1
     # s5: a pointer-leaf formal (own_kind 5/6, absent folded) admits by its requirement
-    # (the model query), the contract the old kind-8 receiver answered.
+    # (the model query): contract 2, the model/written-group read -- the same admission
+    # admit_field takes. The old kind-8 contract read refused a Structure-valued place
+    # (the pf07b set, `@: Alias Candidate`).
     if: kind = 8 || lmx_graph_own_kind(g, formal) = 5 || lmx_graph_own_kind(g, formal) = 6
-        return: 3
+        return: 2
     if: kind = 4 && c.lmx_graph_formal_model(g, (cast: (c.Lmx@) formal)) != 0
         return: 2
     return: 0

@@ -9869,8 +9869,12 @@ fn: lmx_graph_frame_leaf_value (c.LmxGraph@: g; c.LmxGraphWork@: row) int
     current\physical_profile := prior\physical_profile
     # SOURCE carried must name a value's description (lmx_graph_value_description_in: a
     # registered description, a row text or a c.X word); an absence record's description is
-    # none and is not carried (bind_private_source_explicit).
-    if: prior\source_type != 0 && c.lmx_graph_value_description_in(g\arena, @ prior) != 0
+    # none and is not carried (bind_private_source_explicit). The resolvability test alone
+    # does not answer it: an absence description resolves too, and the carried stamp then
+    # compares at the absence level -- the leaf-formal admission refused the established
+    # row's number against the row's own description (indirect_int). The absence itself is
+    # tested: a record that is absent carries no value's type.
+    if: prior\source_type != 0 && c.lmx_graph_value_description_in(g\arena, @ prior) != 0 && c.lmx_graph_leaf_absent((cast: (c.Lmx@) prior\source_type)) = 0
         current\source_type := prior\source_type
     ---
     if: prior\scalar_abi != 0

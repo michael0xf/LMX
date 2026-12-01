@@ -5130,6 +5130,7 @@ fn: lmx_graph_admit_field (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: args; size_t: i
     c.Lmx@: declaration 0
     char@: requirement 0
     @: target void 0
+    c.LmxPool@: atom_pool 0
     int: kind (cast: (int) c.lmx_graph_kind(g, formal))
     int: status 0
     int: number 0
@@ -5146,7 +5147,21 @@ fn: lmx_graph_admit_field (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: args; size_t: i
         c.Lmx@: source_description 0
         if: c.lmx_graph_leaf_read(g, formal, @ held_description, @ held_size) != 0
             return: 4
-        source_description := (cast: (c.Lmx@) leaf_actual\source_type)
+        # An absence formal compares the description under it (field 6), not the absence record.
+        if: c.lmx_graph_leaf_absent(held_description) != 0
+            c.VoidArray@: held_fields @ held_description\array
+            @@: held_slots void (cast: (@@) held_fields\data)
+            held_description := (cast: (c.Lmx@) held_slots[6])
+        ---
+        # Fable 19.3: a number atom of the code goes to the literal entry -- the formal's row
+        # admits and receives the literal itself.
+        atom_pool := c.lmx_range_cell_pool(g\arena, actual)
+        if: atom_pool != 0 && atom_pool\kind = c.LMX_KIND_PRIMITIVE && atom_pool\type = 0 - c.LMX_TYPE_INT
+            return: c.lmx_graph_leaf_store_atom(g, formal, actual)
+        ---
+        # Fable 19.2: the evaluator NUMBER is a value of its row -- the actual's description
+        # comes by the core resolution (registered source, row text, NUMBER by type code).
+        source_description := c.lmx_graph_value_description_in(g\arena, @ leaf_actual)
         if: source_description = 0 || c.lmx_graph_leaf_canonical(source_description) != c.lmx_graph_leaf_canonical(held_description)
             return: 4
         return: c.lmx_graph_leaf_store(g, formal, @ leaf_actual)
@@ -5217,11 +5232,28 @@ fn: lmx_graph_admit_value (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; size_t: i
     # any other value has no pair before L1.4 and is refused as today.
     if: c.lmx_graph_kind(g, formal) = 10
         c.Lmx@: held_description 0
-        size_t: held_size 0U
         c.Lmx@: source_description 0
+        c.LmxPool@: atom_pool 0
+        size_t: held_size 0U
         if: c.lmx_graph_leaf_read(g, formal, @ held_description, @ held_size) != 0
             return: 4
-        source_description := (cast: (c.Lmx@) out\source_type)
+        # An absence formal compares the description under it (field 6), not the absence record.
+        if: c.lmx_graph_leaf_absent(held_description) != 0
+            c.VoidArray@: held_fields @ held_description\array
+            @@: held_slots void (cast: (@@) held_fields\data)
+            held_description := (cast: (c.Lmx@) held_slots[6])
+        ---
+        # Fable 19.3: a number atom of the code goes to the literal entry -- the formal's row
+        # admits and receives the literal itself.
+        if: out\kind = c.LMX_WALK_VALUE_NUMBER && out\source_type = 0
+            atom_pool := c.lmx_range_cell_pool(g\arena, out\ref)
+            if: atom_pool != 0 && atom_pool\kind = c.LMX_KIND_PRIMITIVE && atom_pool\type = 0 - c.LMX_TYPE_INT
+                return: c.lmx_graph_leaf_store_atom(g, formal, out\ref)
+            ---
+        ---
+        # Fable 19.2: the evaluator NUMBER is a value of its row -- the actual's description
+        # comes by the core resolution (registered source, row text, NUMBER by type code).
+        source_description := c.lmx_graph_value_description_in(g\arena, out)
         if: source_description = 0 || c.lmx_graph_leaf_canonical(source_description) != c.lmx_graph_leaf_canonical(held_description)
             return: 4
         return: c.lmx_graph_leaf_store(g, formal, out)
@@ -7477,7 +7509,8 @@ fn: lmx_graph_eval_number (c.LmxGraph@: g; c.Lmx@: scope; @: raw; int@: out) int
         status := lmx_graph_eval_value(g, scope, raw, @ value)
         if: status != 0
             return: status
-        return: c.lmx_graph_value_int(g, value, out)
+        # L1.3: the int of a path place reads by its target kind -- an int leaf included.
+        return: c.lmx_graph_int_value(g, value, out)
     # An expression the fields of the node read as: the common analysis (lmx_expr_tree) and its walk.
     if: c.lmx_expr_is_chain(g, raw) != 0
         return: lmx_graph_eval_chain(g, scope, expression, out)
@@ -7487,12 +7520,13 @@ fn: lmx_graph_eval_number (c.LmxGraph@: g; c.Lmx@: scope; @: raw; int@: out) int
         if: status != 0
             return: status
         # A read through a pointer to data: the value read through and its referent are checked by the module of checks.
+        # L1.3: the target is an int place by its canonical description -- an int leaf included.
         if: c.lmx_graph_kind(g, value) = 5
-            referent := c.lmx_graph_kind(g, c.lmx_arena_pointer_void_read(value))
+            referent := c.lmx_graph_target_kind(g, c.lmx_arena_pointer_void_read(value))
         status := c.lmx_check_data_read(c.lmx_graph_kind(g, value), referent)
         if: status != 0
             return: status
-        return: c.lmx_graph_value_int(g, c.lmx_arena_pointer_void_read(value), out)
+        return: c.lmx_graph_int_value(g, c.lmx_arena_pointer_void_read(value), out)
     if: count = 1U
         return: lmx_graph_eval_number(g, scope, c.lmx_graph_get_in(g, expression, 0U), out)
     return: 2

@@ -1,0 +1,6 @@
+struct: Model
+    int: v
+end: Model
+
+fn: ctl_model_flat (@: p Model) int
+    return: 0

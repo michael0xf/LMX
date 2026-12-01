@@ -9751,23 +9751,23 @@ fn: lmx_graph_frame_leaf_store_int (c.LmxGraph@: g; c.LmxGraphWork@: row; int: n
 
 # The row's Value names the row's own record (L1.2 part 6, rule 1): after a frame leaf store
 # wrote or moved it, the walk value comes by the restorer, and the row is loaded -- every
-# caller is a successful write, so the next read needs no deferred pass. The place keeps its
-# context (an assignment keeps the type; it changes the value only): model, references,
-# referent, physical profile, and the spelling's source and ABI when the prior Value named
-# them; value, kind, type, number and ref come from the leaf.
+# caller is a successful write, so the next read needs no deferred pass. Model, references
+# and referent are fields of the value (they describe a reference value), not of the place:
+# after a write they are the new value's, as the restorer read them from the leaf. The place
+# keeps its door context: the physical profile, and the spelling's source and ABI when the
+# prior Value's source names a value's description; value, kind, type, number and ref come
+# from the leaf.
 fn: lmx_graph_frame_leaf_value (c.LmxGraph@: g; c.LmxGraphWork@: row) int
     c.LmxWalkValue: prior
     c.LmxWalkValue@: current (cast: (c.LmxWalkValue@) (@ row\value))
     c.memcpy((cast: (@) (@ prior)), (cast: (const: @) current), c.sizeof(c.LmxWalkValue))
     if: c.lmx_graph_leaf_walk_value(g, row\cell, current) != 0
         return: 4
-    current\model := prior\model
-    current\references := prior\references
-    current\referent := prior\referent
     current\physical_profile := prior\physical_profile
-    # SOURCE carried must name a value's description: a registered description or a row
-    # text; an absence record's description is not one and is not carried.
-    if: prior\source_type != 0 && c.lmx_types_row_of(prior\source_type) < c.lmx_primitive_profile_count
+    # SOURCE carried must name a value's description (lmx_graph_value_description_in: a
+    # registered description, a row text or a c.X word); an absence record's description is
+    # none and is not carried (bind_private_source_explicit).
+    if: prior\source_type != 0 && c.lmx_graph_value_description_in(g\arena, @ prior) != 0
         current\source_type := prior\source_type
     ---
     if: prior\scalar_abi != 0

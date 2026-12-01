@@ -279,7 +279,7 @@ fn: lmx_reparent_graph_preflight (c.LmxArena@: arena; c.Lmx@: graph; c.LmxThread
             # An opaque external address is not an imported eternal branch.
             continue
         ---
-        if: kind = c.LMX_KIND_STRUCT && c.lmx_types_reference_parts(arena, value, 0, 0, 0) != 0
+        if: kind = c.LMX_KIND_STRUCT && c.lmx_types_is_description(arena, value) != 0
             # Canonical type descriptions belong to the process. Their sealed
             # ranges outlive both the old and proposed Message ancestry.
             continue

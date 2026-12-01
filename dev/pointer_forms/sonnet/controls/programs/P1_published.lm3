@@ -1,0 +1,11 @@
+# P1_published: the leaf stands where it was declared and its referent is Model, of one field
+# Form: @Model: p Model
+# Norm: DESIGN-TYPE-CONSUMER 4.3; Fable 23.2; Opus 1 December (publish replaces the carrier)
+Case:
+    int: seen 0
+    Model:
+        int: x 1
+    S:
+        @Model: p Model
+    run:
+        data\seen := length(S\[0]) + 41

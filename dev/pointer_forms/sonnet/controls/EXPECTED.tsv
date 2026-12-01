@@ -113,3 +113,5 @@ G6_admits	[]int: a	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vec
 G7_refused	b := m	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
 G8_admits	p := @s	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
 G9_refused	q := @t	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
+P1_published	@Model: p Model	publish	exit 0	int: seen 42	DESIGN-TYPE-CONSUMER 4.3; Fable 23.2; Opus 1 December (publish replaces the carrier)
+P2_published_absent	@Model: p	publish	exit 0	int: seen 42	DESIGN-TYPE-CONSUMER 4.3; Fable 23.2; Opus 1 December (publish replaces the carrier)

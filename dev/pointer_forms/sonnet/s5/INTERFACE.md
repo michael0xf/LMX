@@ -92,6 +92,17 @@ transport type by `lmx_graph_pointer_transport`).
    not by the slot's (the author, 30 November: «address это адрес самого слота в storage»); re-keying it across
    builder, interpreter and copy is a step of its own in the plan after phase A (Opus, 1 December).
 
+7. A program-name base head (`@Model: p`, `[]@Lib\T: a`) is built as a computed one: the carrier [TYPE record of the
+   pieces, `()`, [name, value]] (Opus, 1 December). At construction, where ready values are resolved today
+   (`lmx_graph_construct_field`), for a field of type_form 3:
+   - `word := lmx_graph_pieces_base(g, record)`; 0: computed, leave the carrier for execution;
+   - resolve `word` by visibility to the model; unresolved: leave it;
+   - one actual (no value): `lmx_graph_publish_typed(g, holder, index, model, 0)`;
+   - a ready value (a name, or the literal 0): resolve it to its address; for a model requirement admit it
+     structurally (`lmx_graph_source_interface`, refuse 4), then `lmx_graph_publish_typed(..., model, address)`;
+   - any other value (a call, an expression): leave it; execution composes it.
+   Answers: 0 published, 1 stays a carrier, 3 memory, 4 refused. An Array with a value stays a carrier.
+
 ## 4. Open for helper
 
 - Which walker value (kind, type, ref, source_type) a pointer leaf read should give so that your evaluator changes

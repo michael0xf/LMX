@@ -238,6 +238,16 @@ admits("G8", [], ["[3]int: s [1 2 3]", "@[]int: p 0", "p := @s", "data\\seen := 
 refused("G9", [], ["[]int: t [1 2]", "@[3]int: q 0", "q := @t"], "q := @t",
         "a reference to [3] refuses an Array of two")
 
+# A program-name base head is carried as the record of its pieces until publish, which replaces it by the leaf
+# {TypeRef value} or the absence record (Opus, 1 December; Fable 23.2): no program sees the carrier.
+PUB = "DESIGN-TYPE-CONSUMER 4.3; Fable 23.2; Opus 1 December (publish replaces the carrier)"
+case("P1_published", "@Model: p Model", "publish", MODEL + ["S:", "    @Model: p Model"],
+     ["data\\seen := length(S\\[0]) + 41"], "exit 0", "int: seen 42", PUB,
+     "the leaf stands where it was declared and its referent is Model, of one field")
+case("P2_published_absent", "@Model: p", "publish", MODEL + ["S:", "    @Model: p"],
+     ["if: S\\[0] = nil", "    data\\seen := 42"], "exit 0", "int: seen 42", PUB,
+     "without a value the record is the absence of the composed TypeRef")
+
 names = [r[0] for r in ROWS]
 assert len(names) == len(set(names)), "two controls share a name"
 head = "program\tform\tcheck\texpected\texpected printed line after the run\trule"

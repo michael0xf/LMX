@@ -3927,6 +3927,188 @@ fn: lmx_graph_record_mark (c.LmxGraph@: g; @: raw; char@: name; char@: mark) int
         return: 0
     return: lmx_graph_record_mark_at(g, raw, name, mark, 0, 0)
 
+# ---- A TYPE record of written pieces over a program-name base: composed at publish (design 4.3) ----------------
+
+# A literal count: an int literal that is not negative. 0 and the number in out, 1 for another value.
+fn: lmx_graph_piece_literal (c.LmxGraph@: g; @: item; size_t@: out) int
+    if: lmx_graph_kind(g, item) != 1
+        return: 1
+    int: number c.lmx_int_value_known(item)
+    if: number < 0
+        return: 1
+    out[0] := (cast: (size_t) number)
+    return: 0
+end: lmx_graph_piece_literal
+
+# Compose the TypeRef of the pieces of record from piece i over base, the last piece: `@` words with their group counts,
+# square records -- `[N]`, `[]` with a rank or sizes group, or open. 0 and the TypeRef in out; 1 for a computed count
+# or another piece; 3 without memory.
+fn: lmx_graph_pieces_compose (c.LmxGraph@: g; c.Lmx@: record; size_t: i; c.Lmx@: base; c.Lmx@@: out) int
+    c.LmxArena@: arena (cast: (c.LmxArena@) g\arena)
+    size_t: n lmx_graph_count(record)
+    size_t: step 1U
+    size_t: count 0U
+    size_t: depth 0U
+    size_t: rank 1U
+    size_t: axis (cast: (size_t) -1)
+    size_t@: axes 0
+    size_t: j 0U
+    c.Lmx@: inner 0
+    c.Lmx@: made 0
+    c.Lmx@: sizes 0
+    int: grouped 0
+    if: i + 1U = n
+        out[0] := base
+        return: 0
+    @: piece void lmx_graph_get_in(g, record, i)
+    @: following void 0
+    if: i + 2U < n
+        following := lmx_graph_get_in(g, record, i + 1U)
+        grouped := (cast: (int) (lmx_graph_kind(g, following) = 4 && lmx_graph_record_class(g, following) = 0))
+    ---
+    char@: word lmx_graph_word_text(g, piece)
+    int: pointer 0
+    if: word != 0 && word[0] = 64
+        pointer := 1
+        depth := (cast: (size_t) c.strlen(word))
+        if: grouped != 0
+            c.Lmx@: held (cast: (c.Lmx@) following)
+            if: lmx_graph_count(held) != 1U || lmx_graph_piece_literal(g, lmx_graph_get_in(g, held, 0U), @ count) != 0
+                return: 1
+            depth := depth - 1U + count
+            step := 2U
+        ---
+        if: depth = 0U
+            return: 1
+        ---
+    else:
+        if: lmx_graph_record_class(g, piece) != c.LMX_TYPE_CTOR_SQUARE
+            return: 1
+        c.Lmx@: square (cast: (c.Lmx@) piece)
+        if: lmx_graph_count(square) > 1U
+            return: 1
+        if: lmx_graph_count(square) = 1U
+            if: lmx_graph_piece_literal(g, lmx_graph_get_in(g, square, 0U), @ axis) != 0
+                return: 1
+            ---
+        else:
+            if: grouped != 0
+                c.Lmx@: group (cast: (c.Lmx@) following)
+                if: lmx_graph_count(group) != 1U
+                    return: 1
+                @: only void lmx_graph_get_in(g, group, 0U)
+                step := 2U
+                if: lmx_graph_record_class(g, only) = c.LMX_TYPE_CTOR_SQUARE
+                    sizes := (cast: (c.Lmx@) only)
+                    rank := lmx_graph_count(sizes)
+                else:
+                    if: lmx_graph_piece_literal(g, only, @ rank) != 0
+                        return: 1
+                    ---
+                ---
+                if: rank = 0U
+                    return: 1
+                ---
+            ---
+        ---
+    ---
+    int: status lmx_graph_pieces_compose(g, record, i + step, base, @ inner)
+    if: status != 0
+        return: status
+    if: pointer != 0
+        made := c.lmx_types_pointer_of(arena, inner, depth)
+    else:
+        axes := (cast: (size_t@) c.calloc(rank, c.sizeof(c.size_t)))
+        if: axes = 0
+            return: 3
+        while: j < rank && status = 0
+            axes[j] := axis
+            if: sizes != 0
+                status := lmx_graph_piece_literal(g, lmx_graph_get_in(g, sizes, j), @ count)
+                axes[j] := count
+            ---
+            j := j + 1U
+        ---
+        if: status = 0
+            made := c.lmx_types_array_of(arena, inner, axes, rank)
+        c.free((cast: (@) axes))
+        if: status != 0
+            return: status
+        ---
+    ---
+    if: made = 0
+        return: 3
+    out[0] := made
+    return: 0
+end: lmx_graph_pieces_compose
+
+# The program-name base of a TYPE record publish composes: its last piece a word that is neither a prefix nor a row of
+# the language, every count before it a literal. 0 when record is no such TYPE.
+fn: lmx_graph_pieces_base (c.LmxGraph@: g; c.Lmx@: record) char@
+    if: g = 0 || lmx_graph_record_class(g, (cast: (@) record)) != c.LMX_TYPE_CTOR_COMPUTED || lmx_graph_count(record) < 2U
+        return: 0
+    char@: word lmx_graph_word_text(g, lmx_graph_get_in(g, record, lmx_graph_count(record) - 1U))
+    if: word = 0 || word[0] = 64 || lmx_graph_row_description(g, word) != 0
+        return: 0
+    c.Lmx@: composed 0
+    if: lmx_graph_pieces_compose(g, record, 0U, c.lmx_types_model_description((cast: (c.LmxArena@) g\arena), record), @ composed) != 0
+        return: 0
+    return: word
+end: lmx_graph_pieces_base
+
+# Publish the carrier at slot index of holder -- a declaration whose head is a TYPE record over a program name the
+# caller resolved to model --: the TypeRef composed from the pieces, and the carrier replaced by the record {TypeRef
+# value} for the ready value target (0: null; a model requirement admitted by the caller), or by the absence record
+# without a value (Fable 23.2). 0 published; 1 the carrier stays for the execution that reaches it (a computed count, a
+# call or expression value, an Array with a value); 3 without memory; 4 a refused value.
+fn: lmx_graph_publish_typed (c.LmxGraph@: g; c.Lmx@: holder; size_t: index; c.Lmx@: model; @: target) int
+    if: g = 0 || holder = 0 || model = 0
+        return: 1
+    c.LmxArena@: arena (cast: (c.LmxArena@) g\arena)
+    @: carrier void lmx_graph_binding_leaf(g, lmx_graph_get_in(g, holder, index))
+    if: lmx_graph_type_form(g, carrier) != 3
+        return: 1
+    c.Lmx@: record (cast: (c.Lmx@) lmx_graph_get_in(g, (cast: (c.Lmx@) carrier), 0U))
+    c.Lmx@: actuals (cast: (c.Lmx@) lmx_graph_get_in(g, (cast: (c.Lmx@) carrier), 2U))
+    c.Lmx@: base c.lmx_types_model_description(arena, model)
+    if: base = 0
+        return: 3
+    c.Lmx@: reference 0
+    int: status lmx_graph_pieces_compose(g, record, 0U, base, @ reference)
+    if: status != 0
+        return: status
+    int: ctor 0
+    if: c.lmx_types_level(arena, reference, @ ctor, 0, 0, 0) = 0
+        return: 3
+    size_t: values lmx_graph_count(actuals)
+    @: made void 0
+    if: ctor = c.LMX_TYPE_CTOR_POINTER && values = 1U
+        if: lmx_graph_leaf_write(g, reference, 0, @ made) != 0
+            return: 3
+        ---
+    else:
+        if: ctor = c.LMX_TYPE_CTOR_POINTER && values = 2U
+            status := lmx_graph_pointer_admit(g, reference, 0, target)
+            if: status != 0 && status != 2
+                return: 4
+            status := lmx_graph_pointer_new(g, reference, 0, @ made)
+            if: status != 0 || lmx_graph_pointer_set(g, made, target) != 0
+                return: 3
+            ---
+        else:
+            if: ctor != c.LMX_TYPE_CTOR_ARRAY || values != 1U
+                return: 1
+            made := (cast: (@) c.lmx_types_uninit_composed(arena, reference))
+            if: made = 0
+                return: 3
+            ---
+        ---
+    ---
+    if: lmx_graph_publish(g, holder, index, made) != 0
+        return: 4
+    return: 0
+end: lmx_graph_publish_typed
+
 # Publish a computed declaration through the same runtime write, naming it with the canonical word in that declaration:
 # the declaration Frame `int: name expression` (an Lmx named int, §3.3) has the name as its first argument. The new
 # place stands in the slot of the declaration, where the registry of the block reads it (plan M11 5a), and answers the

@@ -3,7 +3,7 @@
 Opus, 30 ноября 2026, черновик 4 (разделы 9–12 ревью Fable: строка — по описанию; восстановитель — по полям описания;
 таблица конвертации). Черновик 2 (`a59df5909`) Fable согласовал как основу; счётчик pwn06 и код шага L1 разрешены
 (ревью, раздел 7, `f90b210d7`). Черновик 3 вносит поправки 7.1–7.7 (нового круга до кода они не требуют), затем дизайн
-идёт к Astra. Черновик 1 (`f73f004a7`) Fable не принял как основу (`dev/leaf_writer/fable/REVIEW-DESIGN-LEAF-WRITER.md`,
+идёт к Astra. Черновик 1 (`f73f004a7`) Fable не принял как основу (`design/leaf-writer/REVIEW-DESIGN-LEAF-WRITER.md`,
 `97953a6d3`). Входы: указание автора (ревью шага пути, раздел 11, `2b7e9050f`); правила ядра 2.0 (`d634c3bec`); числа
 `{typeDecimal value}` (`7ce297837`); указатели и вторая таблица (`290d294b6`); каталог helper
 `dev/leaf_writer/helper/INT-SPECIAL-CATALOGUE.md`; контроли Sonnet `dev/leaf_writer/sonnet/controls/` (`cd5b117ae`,
@@ -250,8 +250,8 @@ Opus, 30 ноября 2026, черновик 4 (разделы 9–12 ревью
 
 ## 11. Указатель — лист общего писателя (фаза A форм указателей)
 
-Opus, 1 декабря 2026, по черновику Sonnet (`dev/pointer_forms/sonnet/DRAFT-POINTER-LEAF.md`, `365f4caa4`) и ревью
-Fable, раздел 10.3 (`dev/pointer_forms/fable/REVIEW-DESIGN-POINTER-FORMS.md`, `00ed88fbb`). Решение Opus: указатель —
+Opus, 1 декабря 2026, по черновику Sonnet (`design/pointer-forms/DRAFT-POINTER-LEAF.md`, `365f4caa4`) и ревью
+Fable, раздел 10.3 (`design/pointer-forms/REVIEW-DESIGN-POINTER-FORMS.md`, `00ed88fbb`). Решение Opus: указатель —
 следующая часть того же писателя, а не второй механизм; запись та же, ветви по указателю нет. Раздел вступает в силу
 переключающим изменением раздела 5 дизайна TYPE и заменяет для указателей последнюю фразу раздела 7 и пункт
 `SPEC-L1-3.md` раздела 1 "ссылка листом не становится".

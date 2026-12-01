@@ -1,6 +1,6 @@
 # L1.1b: описания строк (код Sonnet, не собирался и не запускался)
 
-30 ноября 2026. Спецификация — `dev/leaf_writer/opus/SPEC-L1-1b.md` (`2e231a273`, `d179ff658`). Основа:
+30 ноября 2026. Спецификация — `design/leaf-writer/SPEC-L1-1b.md` (`2e231a273`, `d179ff658`). Основа:
 `tools/build.lm2` и `tests/dyn/graph_leaf_rows.lm2` из `dev/leaf_writer/opus/l1/tree1` (`bfb32ec73`);
 `lmx_types.lm2` и `types_ref_prefix.lm2` из `selfbuild` (в дереве L1.1a их нет).
 

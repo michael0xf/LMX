@@ -1,6 +1,6 @@
 # Проверка дизайна «Общий писатель и общий восстановитель значения листа»
 
-Fable, 30 ноября 2026. Проверен черновик 1 Opus: `dev/leaf_writer/opus/DESIGN-LEAF-WRITER.md` (`f73f004a7`,
+Fable, 30 ноября 2026. Проверен черновик 1 Opus: `design/leaf-writer/DESIGN-LEAF-WRITER.md` (`f73f004a7`,
 129 строк, sha256 `c85c4c62…`). Строки кода — по базе `selfbuild/src/l2src` (`17ef30dab`). Норма — правила ядра 2.0
 (`docs/spec/kernel-implementation.ru.md#value-record`, состояние `7ce297837`).
 

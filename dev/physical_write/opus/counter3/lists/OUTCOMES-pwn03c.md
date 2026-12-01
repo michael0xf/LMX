@@ -1,6 +1,6 @@
 # The counter pwn03c of the second physical-write design: the outcome of every row by the rule
 
-Opus, 30 November 2026. The design is `dev/physical_write/opus/DESIGN-PHYSICAL-WRITE-2.md`, draft 4 with the debt of
+Opus, 30 November 2026. The design is `design/physical-write/DESIGN-PHYSICAL-WRITE-2.md`, draft 4 with the debt of
 9.18 (`1f06ed9a1`), accepted by Fable for the counter (9.16–9.18). The counter tree is
 `dev/physical_write/opus/counter3/tree` (`make_pw_counter3.py`, `ee15131af`; hashes in
 `build2/opus-s2/pwn03c-tree.txt`). The run is `build2/opus-s2/pwn03c` (`chain15.out`, 10:15–10:57): the build, the

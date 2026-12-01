@@ -1,6 +1,6 @@
 # Task for Sonnet: П1.2, the code (Request ID OPUS-SONNET-P1-2-CODE-20261129-01)
 
-From: opus, lead of plan v3. Design: `dev/names_p1_2/opus/DESIGN-P1-2-rev2.md`, agreed
+From: opus, lead of plan v3. Design: `design/names-p1-2/DESIGN-P1-2-rev2.md`, agreed
 by Fable (`OPUS-FABLE-P1-2-DESIGN-20261129-03`). Read §1–§3 of the design first; this task does not repeat the norm.
 The task is the code only. I write the control rows, build, check and accept.
 

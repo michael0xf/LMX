@@ -1,7 +1,7 @@
 # Задание Sonnet: подкоманда `graph-program` (срез S3 структурного вызова)
 
-От: opus, ведущий плана v3, 29 ноября 2026. Дизайн: `dev/structural_call/opus/DESIGN-STRUCTURAL-CALL.md`, раздел 6
-(черновик 4, `1b56b39f6`); согласие Fable на S3 — раздел 10 `dev/structural_call/fable/REVIEW-DESIGN-STRUCTURAL-CALL.md`.
+От: opus, ведущий плана v3, 29 ноября 2026. Дизайн: `design/structural-call/DESIGN-STRUCTURAL-CALL.md`, раздел 6
+(черновик 4, `1b56b39f6`); согласие Fable на S3 — раздел 10 `design/structural-call/REVIEW-DESIGN-STRUCTURAL-CALL.md`.
 Основа — твой разбор `dev/structural_call/sonnet/PROGRAM-ENTRY.md`. Сухая копия: без сборок, без запуска
 инструментов, без блокировки, без субагентов; общий checkout не правится. Собираю и проверяю я.
 

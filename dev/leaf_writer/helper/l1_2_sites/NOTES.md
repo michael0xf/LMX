@@ -1,6 +1,6 @@
 # L1.2, часть 6: места чтения в `lmx_graph_run.lm2` (код helper, не собирался и не запускался)
 
-30 ноября 2026. Спецификация — `dev/leaf_writer/opus/SPEC-L1-2.md` (`dcfb0ace4`), часть 6; ядро —
+30 ноября 2026. Спецификация — `design/leaf-writer/SPEC-L1-2.md` (`dcfb0ace4`), часть 6; ядро —
 `dev/leaf_writer/sonnet/l1_2/` (e84bd56c4), его NOTES.md. База: `dev/leaf_writer/opus/l1/tree1b/src/l2src/lmx_graph_run.lm2`
 (в `dev/leaf_writer/sonnet/l1_2/src/` файла нет — проверено). Вызовов `lmx_graph_scalar_pool` в базе 32
 (не считая объявления и `end:`) — все 32 пройдены. Кода вызовов новых функций ядра: `c.lmx_graph_leaf_walk_value` ×3,

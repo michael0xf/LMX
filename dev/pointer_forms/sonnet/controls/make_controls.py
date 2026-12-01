@@ -164,6 +164,29 @@ case("L07_null", "@@int: q 0", "null", [],
      ["@@int: q 0", "if: q = nil", "    data\\seen := 1", "else:", "    if: q = 0", "        data\\seen := 42"],
      "exit 0", "int: seen 42", S1 + " (an explicit 0 initializer of a pointer is null)", "a null of depth two")
 
+# Plan 29.9 (next_core_tasks_v3.md:1516-1517): a qualified base Lib\T in both chains and a zero axis size.
+P29 = "plan 29.9 (next_core_tasks_v3.md:1516-1518); " + S2
+LIB = ["Lib:", "    T:", "        int: x 1"]
+place("Q01", "[]@Lib\\T: refs", "refs", LIB, P29)
+same_type("Q01", "[]@Lib\\T: refs", "refs", "[]@Lib\\T", LIB, [], P29)
+place("Q02", "@[]Lib\\T: arrayPtr", "arrayPtr", LIB, P29)
+same_type("Q02", "@[]Lib\\T: arrayPtr", "arrayPtr", "@[]Lib\\T", LIB, [], P29)
+case("Q_order", "@[]Lib\\T: b", "order", LIB,
+     ["[]@Lib\\T: a", "@[]Lib\\T: b", "if: typeof(a) = typeof(b)", "    data\\seen := 1", "else:",
+      "    data\\seen := 42"], "exit 0", "int: seen 42", P29 + " (the leftmost prefix is outermost)",
+     "the two chains over the qualified base are different types")
+ZERO = "plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634)"
+place("Z01", "[0]int: z", "z", [], ZERO + " (an initializer is still required for a ready empty value)")
+same_type("Z01", "[0]int: z", "z", "[0]int", [], [], ZERO)
+case("Z01_open", "[0]int: z", "order", [],
+     ["[]int: u", "[0]int: z", "if: typeof(z) = typeof(u)", "    data\\seen := 1", "else:", "    data\\seen := 42"],
+     "exit 0", "int: seen 42", ZERO + " (an exact zero differs from an unspecified size)",
+     "a zero axis is not an open axis")
+for ident, form in (("Z02", "[2][0]int: m []"), ("Z03", "[0][]int: m []"), ("Z04", "[][0]int: m []")):
+    case(ident + "_empty", form, "empty", [],
+         [form, "if: m = nil", "    data\\seen := 1", "else:", "    data\\seen := 42 + length(m)"], "exit 0",
+         "int: seen 42", ZERO + " (a ready empty value of length 0)", "a ready empty array")
+
 names = [r[0] for r in ROWS]
 assert len(names) == len(set(names)), "two controls share a name"
 head = "program\tform\tcheck\texpected\texpected printed line after the run\trule"

@@ -1,0 +1,13 @@
+# Q01_same_type: its type is the type of []@Lib\T
+# Form: []@Lib\T: refs
+# Norm: plan 29.9 (next_core_tasks_v3.md:1516-1518); TYPE_DECLARATION_FORMS section 2
+Case:
+    int: seen 0
+    Lib:
+        T:
+            int: x 1
+    run:
+        []@Lib\T: refs
+        []@Lib\T: other
+        if: typeof(refs) = typeof(other)
+            data\seen := 42

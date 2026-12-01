@@ -1,0 +1,8 @@
+# Z01_accept: the declaration is accepted
+# Form: [0]int: z
+# Norm: plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634) (an initializer is still required for a ready empty value)
+Case:
+    int: seen 0
+    run:
+        [0]int: z
+        data\seen := 42

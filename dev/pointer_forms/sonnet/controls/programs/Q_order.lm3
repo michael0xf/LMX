@@ -1,0 +1,15 @@
+# Q_order: the two chains over the qualified base are different types
+# Form: @[]Lib\T: b
+# Norm: plan 29.9 (next_core_tasks_v3.md:1516-1518); TYPE_DECLARATION_FORMS section 2 (the leftmost prefix is outermost)
+Case:
+    int: seen 0
+    Lib:
+        T:
+            int: x 1
+    run:
+        []@Lib\T: a
+        @[]Lib\T: b
+        if: typeof(a) = typeof(b)
+            data\seen := 1
+        else:
+            data\seen := 42

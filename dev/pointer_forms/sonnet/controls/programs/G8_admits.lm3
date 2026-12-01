@@ -1,6 +1,6 @@
 # G8_admits: a reference to [] admits the address of [3]
 # Form: p := @s
-# Norm: TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
+# Norm: TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
 Case:
     int: seen 0
     run:

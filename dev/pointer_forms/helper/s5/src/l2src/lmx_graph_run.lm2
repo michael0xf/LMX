@@ -7349,11 +7349,12 @@ fn: lmx_graph_array_place (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: declaration; @@
     # s5 (item 3): the type_form-3 carrier -- 0 the computed TYPE record of the written
     # pieces, 1 the word (), 2 the actuals [name, values...]. The Array type composes from
     # the pieces; a written initializer builds the literal; without one the uninit Array
-    # of the composed type. A computed count answers 1 -- its carrier composes at
-    # execution (item 11).
+    # of the composed type. A computed count composes at execution (item 11): the counts
+    # evaluate in the running activation and the record composes again.
     c.Lmx@: reference 0
     @: pieces void 0
     @: literal void 0
+    @: run_record void 0
     int: status 0
     if: c.lmx_graph_record_class(g, declaration) = c.LMX_TYPE_CTOR_COMPUTED
         pieces := declaration
@@ -7361,6 +7362,12 @@ fn: lmx_graph_array_place (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: declaration; @@
         pieces := c.lmx_graph_get_in(g, declaration, 0U)
     ---
     status := c.lmx_graph_pieces_compose(g, pieces, 0U, 0, @ reference)
+    if: status = 1
+        status := lmx_graph_piece_counts_run(g, code, pieces, @ run_record)
+        if: status = 0
+            status := c.lmx_graph_pieces_compose(g, run_record, 0U, 0, @ reference)
+        ---
+    ---
     if: status != 0
         return: status
     if: reference = 0
@@ -7379,6 +7386,93 @@ fn: lmx_graph_array_place (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: declaration; @@
     out[0] := c.lmx_types_uninit_composed(g\arena, reference)
     return: (cast: (int) (out[0] = 0))
 end: lmx_graph_array_place
+
+# s5 (item 11): the computed counts of a pieces record evaluate in the running
+# activation, and a literal replaces each -- the record then composes at execution
+# (pieces_compose refuses a computed count). The record copies only where a count
+# changed; every other piece is reused as written. 0 composed, or the status of an
+# evaluation; a piece that is no atom, word, square or count group reuses as written and
+# the composition refuses it as it refuses the written record.
+fn: lmx_graph_piece_counts_run (c.LmxGraph@: g; c.Lmx@: code; @: record; @@: out) int
+    c.Lmx@: made 0
+    c.Lmx@: square 0
+    @: piece void 0
+    @: only void 0
+    @: count_atom void 0
+    size_t: n c.lmx_graph_count(record)
+    size_t: i 0U
+    int: number 0
+    int: changed 0
+    int: status 0
+    if: c.lmx_graph_record_class(g, record) != c.LMX_TYPE_CTOR_COMPUTED
+        return: 4
+    ---
+    while: i < n && status = 0
+        piece := c.lmx_graph_get_in(g, record, i)
+        count_atom := 0
+        if: c.lmx_graph_record_class(g, piece) = c.LMX_TYPE_CTOR_SQUARE
+            if: c.lmx_graph_count(piece) = 1U
+                only := c.lmx_graph_get_in(g, piece, 0U)
+                if: c.lmx_graph_kind(g, only) != 1
+                    status := lmx_graph_eval(g, code, only, 1U, c.lmx_graph_count(only), @ number)
+                    if: status != 0
+                        return: status
+                    count_atom := c.lmx_graph_int(g, number)
+                    if: count_atom = 0
+                        return: 4
+                    ---
+                    square := c.lmx_graph_record(g, c.lmx_types_square((cast: (c.LmxArena@) g\arena)), 0, 1U)
+                    if: square = 0 || c.lmx_graph_put_in(g, square, 0U, count_atom) != 0
+                        return: 4
+                    ---
+                    piece := square
+                ---
+            ---
+        ---
+        else:
+            if: c.lmx_graph_kind(g, piece) = 4 && c.lmx_graph_record_class(g, piece) = 0 && c.lmx_graph_count(piece) = 1U
+                only := c.lmx_graph_get_in(g, piece, 0U)
+                if: c.lmx_graph_kind(g, only) != 1
+                    status := lmx_graph_eval(g, code, only, 1U, c.lmx_graph_count(only), @ number)
+                    if: status != 0
+                        return: status
+                    count_atom := c.lmx_graph_int(g, number)
+                    if: count_atom = 0
+                        return: 4
+                    ---
+                    piece := c.lmx_graph_lmx(g, 0, 1U)
+                    if: piece = 0 || c.lmx_graph_put_in(g, piece, 0U, count_atom) != 0
+                        return: 4
+                    ---
+                ---
+            ---
+        ---
+        if: piece != c.lmx_graph_get_in(g, record, i)
+            if: changed = 0
+                made := c.lmx_graph_record(g, c.lmx_types_computed_type((cast: (c.LmxArena@) g\arena)), 0, n)
+                if: made = 0
+                    return: 4
+                size_t: k 0U
+                while: k < i
+                    if: c.lmx_graph_put_in(g, made, k, c.lmx_graph_get_in(g, record, k)) != 0
+                        return: 4
+                    k := k + 1U
+                ---
+                changed := 1
+            ---
+        ---
+        if: changed != 0
+            if: c.lmx_graph_put_in(g, made, i, piece) != 0
+                return: 4
+        ---
+        i := i + 1U
+    ---
+    if: changed = 0
+        out[0] := record
+        return: 0
+    out[0] := made
+    return: 0
+end: lmx_graph_piece_counts_run
 
 fn: lmx_graph_reach_array_place (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: owner; size_t: slot) int
     c.Lmx@: declaration (cast: (c.Lmx@) c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, owner, slot)))

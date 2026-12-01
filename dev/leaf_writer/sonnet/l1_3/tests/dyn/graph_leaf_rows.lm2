@@ -407,6 +407,10 @@ fn: glr_places () int
     named_value\source_type := (cast: (@) c.lmx_graph_intern("c.int", 5U))
     if: c.lmx_graph_value_description_in(@ arena, named_value) != int_door || c.lmx_graph_leaf_store(g, five, named_value) != 0 || glr_holds(g, five, "9") = 0
         return: 75
+    # The receiver typeof of an int leaf, with a value or without, answers the int code.
+    int: code 0
+    if: c.lmx_graph_address_type(g, c.lmx_graph_ref_int(g, five), @ code) != 0 || code != c.LMX_TYPE_INT || c.lmx_graph_address_type(g, c.lmx_graph_ref_int(g, none), @ code) != 0 || code != c.LMX_TYPE_INT
+        return: 76
     if: c.lmx_graph_close(g) != 0 || c.lmx_arena_release(@ arena) != 0
         return: 74
     return: 0

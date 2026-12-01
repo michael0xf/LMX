@@ -1,0 +1,2 @@
+fn: ctl_scalar (int: a; size_t: n) int
+    return: 0

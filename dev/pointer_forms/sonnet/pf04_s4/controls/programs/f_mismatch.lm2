@@ -1,0 +1,4 @@
+fn: ctl_mismatch (@int: p) int
+
+fn: ctl_mismatch (@char: p) int
+    return: 0

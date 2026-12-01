@@ -6111,7 +6111,9 @@ fn: lmx_graph_block_declaration (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: holder; s
     if: kind = 10 || lmx_graph_deferred_kind(g, raw) = 1
         if: mode = 0
             status := lmx_graph_place_site(g, code, holder, index, @ token, @ required_kind)
-            if: status = 0 && kind = 10 && required_kind != 10
+            # s5: a pointer leaf answers own kind 5/6 (the emitted code compares 5/6), so
+            # the place's kind matches the leaf's own kind, not the leaf record's 10.
+            if: status = 0 && kind = 10 && required_kind != 10 && required_kind != 5 && required_kind != 6
                 status := 4
             if: status = 0 && kind != 10 && required_kind != 1
                 status := 4

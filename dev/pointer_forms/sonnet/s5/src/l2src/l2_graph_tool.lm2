@@ -315,7 +315,7 @@ fn: lm_graph_emit_type_reference (c.LmxGraph@: g; c.FILE@: f; @: value; size_t: 
         ---
     ---
     if: kind = c.LMX_TYPE_CTOR_ARRAY
-        if: element = 0 || count = 0U || axes = 0
+        if: count = 0U || axes = 0
             return: 2
         ---
         c.fprintf(f, "        []: size_t l2_axes%zu %zu\n", id, count)
@@ -327,7 +327,11 @@ fn: lm_graph_emit_type_reference (c.LmxGraph@: g; c.FILE@: f; @: value; size_t: 
             ---
             i := i + 1U
         ---
-        c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_array_of(arena, (cast: (@: Lmx) l2_gv%zu), l2_axes%zu, %zuU))\n", id, target, id, count)
+        if: element = 0
+            c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_array_of(arena, 0, l2_axes%zu, %zuU))\n", id, id, count)
+        else:
+            c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_array_of(arena, (cast: (@: Lmx) l2_gv%zu), l2_axes%zu, %zuU))\n", id, target, id, count)
+        ---
     ---
     if: kind = c.LMX_TYPE_CTOR_MODEL
         if: element = 0

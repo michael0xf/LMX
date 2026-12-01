@@ -1274,7 +1274,7 @@ end: lmx_types_pointer_in
 
 # Array(axes, element), the outer axes first: consecutive Array levels are one level with all the axes, and an Array of
 # one unspecified axis over the canonical int or char is the fixed []int or []char. Made visible to arena. Under the
-# gate. 0 without memory, without an element or an axis, or for a rank past the range.
+# gate. element 0 is the void Array. 0 without memory or an axis, or for a rank past the range.
 fn: lmx_types_array_in (@c.LmxTypes: ctx; @c.LmxArena: arena; @c.Lmx: element; const: (@size_t: axes); size_t: rank) @(c.Lmx)
     @c.Lmx: under lmx_types_element_of(ctx, element)
     @c.LmxTypeRefRow: row 0
@@ -1285,7 +1285,8 @@ fn: lmx_types_array_in (@c.LmxTypes: ctx; @c.LmxArena: arena; @c.Lmx: element; c
     @size_t: all 0
     @c.Lmx: result 0
     int: base 0
-    if: under = 0 || rank = 0U || axes = 0
+    # element 0: the void Array, no element requirement (the book, array_storage; not `[]@`)
+    if: (element != 0 && under = 0) || rank = 0U || axes = 0
         return: 0
     ---
     if: under = (cast: (@c.Lmx) ctx\int_array_type_ref) || under = (cast: (@c.Lmx) ctx\char_array_type_ref)
@@ -1671,7 +1672,8 @@ fn: lmx_types_admits (@c.LmxArena: arena; @c.Lmx: want; @c.Lmx: have) int
     if: ctor != c.LMX_TYPE_CTOR_ARRAY || axes = 0 || actual = 0
         return: 0
     ---
-    if: lmx_types_admits(arena, element, under) = 0
+    # a void requirement admits any element
+    if: element != 0 && lmx_types_admits(arena, element, under) = 0
         return: 0
     ---
     if: count = 1U

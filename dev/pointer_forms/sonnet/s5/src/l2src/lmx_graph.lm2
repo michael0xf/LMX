@@ -3979,9 +3979,10 @@ fn: lmx_graph_piece_literal (c.LmxGraph@: g; @: item; size_t@: out) int
     return: 0
 end: lmx_graph_piece_literal
 
-# Compose the TypeRef of the pieces of record from piece i over base, the last piece: `@` words with their group counts,
-# square records -- `[N]`, `[]` with a rank or sizes group, or open. 0 and the TypeRef in out; 1 for a computed count
-# or another piece; 3 without memory.
+# Compose the TypeRef of the pieces of record from piece i over base: `@` words with their group counts, square
+# records -- `[N]`, `[]` with a rank or sizes group, or open --, then the base word when one is written; a record that
+# ends in a prefix has no base: a void Array, or the universal reference under `@`. 0 and the TypeRef in out (0 itself
+# only past the last prefix); 1 for a computed count or another piece; 3 without memory.
 fn: lmx_graph_pieces_compose (c.LmxGraph@: g; c.Lmx@: record; size_t: i; c.Lmx@: base; c.Lmx@@: out) int
     c.LmxArena@: arena (cast: (c.LmxArena@) g\arena)
     size_t: n lmx_graph_count(record)
@@ -3996,16 +3997,19 @@ fn: lmx_graph_pieces_compose (c.LmxGraph@: g; c.Lmx@: record; size_t: i; c.Lmx@:
     c.Lmx@: made 0
     c.Lmx@: sizes 0
     int: grouped 0
-    if: i + 1U = n
-        out[0] := base
+    if: i >= n
+        out[0] := 0
         return: 0
     @: piece void lmx_graph_get_in(g, record, i)
+    char@: word lmx_graph_word_text(g, piece)
+    if: i + 1U = n && word != 0 && word[0] != 64
+        out[0] := base
+        return: 0
     @: following void 0
-    if: i + 2U < n
+    if: i + 1U < n
         following := lmx_graph_get_in(g, record, i + 1U)
         grouped := (cast: (int) (lmx_graph_kind(g, following) = 4 && lmx_graph_record_class(g, following) = 0))
     ---
-    char@: word lmx_graph_word_text(g, piece)
     int: pointer 0
     if: word != 0 && word[0] = 64
         pointer := 1

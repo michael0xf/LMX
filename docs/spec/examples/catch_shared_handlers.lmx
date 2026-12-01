@@ -1,0 +1,76 @@
+# DATA fragment. Load it normally, then call a named CODE in CatchExamples.
+# Source contract examples; production parser, admission and runtime: NOT_RUN.
+
+SharedHandlers:
+    return: int
+    run:
+        catch:
+            int: value 0
+            return: int
+            Read:
+                return: value
+            Double:
+                int: saved value
+                value := value * 2
+                return: value + saved
+            Chain:
+                int: saved value
+                int: result SharedHandlers\run\catch\Double(value + 1)
+                return: result + SharedHandlers\run\catch\Read() + saved
+        ---
+        return: 41
+
+CatchDeliveryState:
+    int: trace 0
+
+CatchSignal:
+    int: selected 0
+    return: int
+    raise:
+        throws: First Second Third
+        if: selected = 1
+            throw: First(1)
+        if: selected = 2
+            throw: Second(1)
+        if: selected = 3
+            throw: Third(1)
+        return: 0
+
+CatchDelivery:
+    int: selected 0
+    return: int
+    run:
+        CatchDeliveryState\trace := 0
+        CatchSignal\raise(selected)
+        catch:
+            int: value 9
+            First:
+                CatchDeliveryState\trace := CatchDeliveryState\trace * 10 + value
+            Second:
+                CatchDeliveryState\trace := CatchDeliveryState\trace * 10 + value * 2
+            Third:
+                CatchDeliveryState\trace := CatchDeliveryState\trace * 10 + value * 3
+        ---
+        CatchDeliveryState\trace := CatchDeliveryState\trace + 100
+        return: CatchDeliveryState\trace
+
+CatchExamples:
+    return: int
+    ordinary:
+        return: SharedHandlers\run\catch\Chain(3)
+    omitted:
+        int: value 100
+        return: SharedHandlers\run\catch\Read()
+    reference:
+        @: target SharedHandlers\run\catch\Double
+        return: target(4)
+    initialPass:
+        return: SharedHandlers\run()
+    noFailure:
+        return: CatchDelivery\run(0)
+    firstFailure:
+        return: CatchDelivery\run(1)
+    secondFailure:
+        return: CatchDelivery\run(2)
+    thirdFailure:
+        return: CatchDelivery\run(3)

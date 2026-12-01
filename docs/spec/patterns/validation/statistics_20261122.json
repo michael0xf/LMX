@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "method": "Complete nonwhitespace Unicode codepoints, nonblank lines and UTF-8 bytes; all declarations, Throws arguments and copy references are included. Where lmx_variants are declared, procedural and functional are both compared under one contract; their compatibility LMX listing is not a third comparison. Equal minimal forms share one physical source and retain both style metrics. Implementation comparisons use one common body with dependencies counted separately. Other published controls retain their declared comparison scope. No size-based style selection, runtime execution or performance claim.",
   "groups": [
     {
@@ -11565,13 +11565,13 @@
   "receiver_library": {
     "public_receivers": 215,
     "assembled": {
-      "characters": 267516,
-      "nonblank_lines": 10743,
-      "utf8_bytes": 385595,
-      "sha256": "042b887f171564c0a85db1bb8471a202d4f6069d701469417806aa4ad6e9c1b6"
+      "characters": 267462,
+      "nonblank_lines": 10731,
+      "utf8_bytes": 385385,
+      "sha256": "5645df7563f856abdbc150679935367c83e2a9c70eab3063fe30a320e06b87bb"
     },
-    "assembled_file_utf8_bytes": 385596,
-    "assembled_file_sha256": "54701402b349554fa9138dd5820dd15ccdf14f9e3baf3f10abcdba4524194c7a",
+    "assembled_file_utf8_bytes": 385386,
+    "assembled_file_sha256": "d6e6a33024e7acc4dbaf833de72f5549e89eea340b9bdb7be748c9cf56d721d3",
     "runtime_executed": false
   }
 }

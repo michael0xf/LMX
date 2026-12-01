@@ -119,7 +119,7 @@
   "input_sha256": {
     "docs/core_catalog/core/selfbuild_index.lmx": "4ad156de44ebb38f16a26319c46bb61cbd1d6421756df73403677ff6d9442bb9",
     "docs/core_catalog/core/wrapper_examples.lm3": "4e2ad3a9167f7f966abd37cdfcdb460467b674ae66d449e26bafc13af43c123e",
-    "docs/com.mtk.map/p0/example.lmx": "63b4481d519069e56c79d9d5b3206bb7f0fd97d7843e52800b564c39efa32b91",
+    "docs/com.mtk.map/p0/example.lmx": "0f1748c102794e895d1d6923646799e5a94861e4c4e5d723b13ea13bdbb15214",
     "docs/com.mtk.map/src/io.lmx": "2e3f3e221b36e7ac0f855efe9914aa4372759da0bdeaa64c9d1b80fc4b13c7e0",
     "docs/com.mtk.map/src/factory.lmx": "9b1bfe59af1b317d01aaa2e0b5de3ff3274290c05e00aa07c410a8a7a9829d31",
     "docs/com.mtk.map/src/storage.lmx": "ea6582544dd7d35009c3be63dd7f7df8564c57da3294678d8a4cbc198f0cba4b",
@@ -136,7 +136,7 @@
     "docs/runtime_server/src/agent.lmx": "fb4ff9076b6b0e87cfae42f59da8dc707c0daff7d088907622663561e305ca1a"
   },
   "checker_sha256": "d4a4f0736fff2f9d9b88378ba86ce7424de5c8ec796c2e7638e3261d49d602ac",
-  "selection": "All currently changed LMX sources; rechecked after the final MapKeyFind local-name correction",
+  "selection": "Seventeen-source receipt; after catch grouping the changed Map/P0 source was checked again and all sixteen other source hashes and the checker hash were verified unchanged.",
   "broader_run_counts": {
     "files": 1148,
     "errors": 0,
@@ -144,5 +144,11 @@
     "c_tokens": 41762
   },
   "production_parser": "NOT_RUN",
-  "runtime": "NOT_RUN"
+  "runtime": "NOT_RUN",
+  "catch_group_revision": {
+    "source": "docs/com.mtk.map/p0/example.lmx",
+    "static_check_repeated": true,
+    "other_source_hashes_unchanged": 16,
+    "broader_run_counts_role": "Historical broader scan before this catch-group revision; not a new full-catalogue execution."
+  }
 }

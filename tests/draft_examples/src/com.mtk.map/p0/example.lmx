@@ -110,14 +110,10 @@ P0MixEditAtCursor:
                 @: cause
                 MapFailure:
                     parserOwner\Failure\accept(cause := cause)
-            ---
-            catch:
-                @: cause
+                ---
                 P0MixFailure:
                     parserOwner\Failure\accept(cause := cause)
-            ---
-            catch:
-                @: cause
+                ---
                 P0MixPortFailure:
                     parserOwner\Failure\accept(cause := cause)
         ---

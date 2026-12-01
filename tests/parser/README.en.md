@@ -8,6 +8,7 @@ Current pending cohorts:
 - `current/prefix_revision_2026-12-01/pending.json`: complete prefix TYPEs and the structural catch contract.
 - `current/imported_revision_2026-12-01/pending.json`: current structural counterparts for imported scenarios, with preserved conditional checks and explicit native dependencies.
 - `current/data_frames/pending.json` and `current/dynamic_binding/pending.json`: exact canonical source mirrors and pending semantics.
+- [`../catch_groups/pending.json`](../catch_groups/pending.json): nine additional pending observations for shared catch DATA, three named handlers, ordinary direct/reference calls, failure delivery and no implicit CODE-local capture. This separate cohort supplies no exact P0 output.
 
 Only `::` declares signatures; implementations are named CODE structures with actual parent DATA. Pointer/array type constructors are prefixes in declaration and TYPE roles. Universal references with a genuine value initializer remain valid. Catch DATA is the parent of its named handler CODE. Pure P0 graph tests do not establish runtime type or call semantics.
 

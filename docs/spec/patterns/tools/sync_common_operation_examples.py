@@ -88,6 +88,9 @@ def sync_extended(definitions):
         row['implementation_sources']=[{'definition':n,'source':'../../LMX_Fn_Receivers/'+definitions[n]['source']} for n in names]
         row['lmx_notes_ru']='Точные общие определения '+', '.join(names)+' из текущего ядра. Общий договор сохраняет явно указанные типы, контекст вызова и отказы. Копия обновляется из единственного исходника; runtime LMX — NOT_RUN.'
         row['lmx_notes_en']='Exact common definitions '+', '.join(names)+' from the current core. This publication mirror preserves the stated type, context and failure contract; revised LMX runtime execution is NOT_RUN.'
+        if row['id']==97:
+            row['lmx_notes_ru']+=' В каждом из двух мест выбора соседние обработчики объединены в один catch с общим DATA. Поле failure без required читает только FxCallFailure; остальные обработчики допускают его пропуск и не обращаются к нему.'
+            row['lmx_notes_en']+=' At each of the two handler sites, adjacent handlers share one catch and its DATA. Only FxCallFailure reads the non-required failure field; the other handlers permit its omission and do not access it.'
         if row['id']==93:
             row['name']='Compose — generic implementation'
             row['summary_ru']='Общий compose строит callable outer(inner(...)); pipe применяет стадии к уже принятому значению.'

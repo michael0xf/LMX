@@ -52,14 +52,14 @@
       "incoming_sha256": "33c95079dedefd5b37e0edb25326e61a28d8fc45ffadc9de8cc6d4199dc9e30a",
       "removed_source": "tests/doc_examples/retired/src/05_cloud_and_resilience__097_retry_library_implementation_comparision.b01.lm3",
       "current_counterpart_ids": [
-        "05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b04"
+        "05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b05"
       ],
       "current_sources": [
-        "tests/doc_examples/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b04.lm3"
+        "tests/doc_examples/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b05.lm3"
       ],
       "reason": "Superseded source contains removed syntax; concrete current counterparts preserve the scenario. No old parser/build/run receipt is transferred.",
       "current_sha256": {
-        "tests/doc_examples/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b04.lm3": "94a74ae53d49f5bc7a99b93ff3c1b73181240b6e5ef3b31e5da7dc4ef8ae6077"
+        "tests/doc_examples/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b05.lm3": "cb2d23d2d0519cf67628fc987e994662c00777ce0a5cf6e6bb93face8527b438"
       }
     },
     {
@@ -67,14 +67,14 @@
       "incoming_sha256": "cc08655955706a0779dc16eef5b572209fa8dfe07aa80b40a23952d8a5941f11",
       "removed_source": "tests/doc_examples/retired/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b01.lm3",
       "current_counterpart_ids": [
-        "05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b04"
+        "05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b05"
       ],
       "current_sources": [
-        "tests/doc_examples/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b04.lm3"
+        "tests/doc_examples/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b05.lm3"
       ],
       "reason": "Superseded source contains removed syntax; concrete current counterparts preserve the scenario. No old parser/build/run receipt is transferred.",
       "current_sha256": {
-        "tests/doc_examples/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b04.lm3": "94a74ae53d49f5bc7a99b93ff3c1b73181240b6e5ef3b31e5da7dc4ef8ae6077"
+        "tests/doc_examples/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b05.lm3": "cb2d23d2d0519cf67628fc987e994662c00777ce0a5cf6e6bb93face8527b438"
       }
     },
     {
@@ -82,14 +82,14 @@
       "incoming_sha256": "5ccf74d344ef2f4a82e999a805af39f609b6d3897409833e86745d58e3d143a1",
       "removed_source": "tests/doc_examples/retired/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b02.lm3",
       "current_counterpart_ids": [
-        "05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b04"
+        "05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b05"
       ],
       "current_sources": [
-        "tests/doc_examples/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b04.lm3"
+        "tests/doc_examples/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b05.lm3"
       ],
       "reason": "Superseded source contains removed syntax; concrete current counterparts preserve the scenario. No old parser/build/run receipt is transferred.",
       "current_sha256": {
-        "tests/doc_examples/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b04.lm3": "94a74ae53d49f5bc7a99b93ff3c1b73181240b6e5ef3b31e5da7dc4ef8ae6077"
+        "tests/doc_examples/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b05.lm3": "cb2d23d2d0519cf67628fc987e994662c00777ce0a5cf6e6bb93face8527b438"
       }
     },
     {
@@ -3668,14 +3668,14 @@
       "incoming_sha256": "4ee59becec2d1a1aa3a41daf153f62901edb93d52c1960767a6b2a53009b0b22",
       "removed_source": "tests/doc_examples/retired/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b03.lm3",
       "current_counterpart_ids": [
-        "05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b04"
+        "05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b05"
       ],
       "current_sources": [
-        "tests/doc_examples/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b04.lm3"
+        "tests/doc_examples/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b05.lm3"
       ],
       "reason": "Superseded handler source predates final explicit boundary closures; use the exact current structural counterpart, not the old intermediate source.",
       "current_sha256": {
-        "tests/doc_examples/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b04.lm3": "94a74ae53d49f5bc7a99b93ff3c1b73181240b6e5ef3b31e5da7dc4ef8ae6077"
+        "tests/doc_examples/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b05.lm3": "cb2d23d2d0519cf67628fc987e994662c00777ce0a5cf6e6bb93face8527b438"
       }
     },
     {

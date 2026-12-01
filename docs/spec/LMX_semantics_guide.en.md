@@ -599,9 +599,10 @@ The result is described by the field `return` in data: `return: int` or a nested
 nothing and is not a shared mutable cell of recursive activations. In code `return` is the return receiver: `return`
 without a value is preserved, `return: value` passes the result to where it is described, and reaching the end of the
 code does not create a `return`. Both `call` and an ordinary Structure call may return a value; the former ban "a
-Structure launch has no result" is lifted together with `fncall`. `catch` is brought to the same model of data and
-call while keeping the semantics of the handler: it does not disappear together with `sub` and does not become an
-ordinary function.
+Structure launch has no result" is lifted together with `fncall`. One `catch` may contain shared DATA and several named handler CODE children.
+Each admits an ordinary call with arguments and a result under the common function-call rules.
+Failure delivery selects one handler and preserves its delivery scope and continuation after the entire `catch`;
+an explicit ordinary call returns to its call site.
 [named signature](LMX_semantics.en.md#fn-signature), [`return` in data](LMX_semantics.en.md#return-in-data),
 [`catch`](LMX_semantics.en.md#catch-common-model).
 

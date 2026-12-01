@@ -8,4 +8,6 @@ Of the 62 sources, 15 live under `native_pending/`. Their original conditions, c
 
 `data_frames/` retains the 12 canonical DATA-reuse examples and 16 pending observations. `../dynamic_binding/` retains the ten canonical binding sources and 18 pending observations. DATA remains the selected CODE's actual parent; normal argument admission overlays retained DATA at any nesting depth, and own CODE locals remain separate. No implicit dispatch to a child named code or run is introduced.
 
+The separate [`catch_groups` cohort](../../catch_groups/README.md) adds nine pending language observations for common catch DATA and several named CODE handlers. It distinguishes ordinary direct/reference calls from failure delivery and preserves separate CODE locals. Those sources are not silently added to this 67-case migration map or to a production runner.
+
 All changed parser, compiler and runtime cases remain **NOT_RUN**. `DATA_FRAGMENT` requires ordinary graph loading and the written explicit CODE call; `R0_CODE` executes the actual root. Missing arguments, unrelated parser errors, crashes and timeouts cannot stand in for a specified refusal.

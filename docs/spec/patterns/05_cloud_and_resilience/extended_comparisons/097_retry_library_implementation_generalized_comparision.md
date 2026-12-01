@@ -64,8 +64,6 @@ FxRetryPostJob:
             catch:
                 FxKernelFailure:
                     Events\failed("FxKernelFailure")
-            ---
-            catch:
                 FxTypeToken:
                     Events\failed("FxTypeToken")
     ---
@@ -168,24 +166,14 @@ FxRetryPostJob:
                 @: failure
                 FxCallFailure:
                     job\Completion\finish("policyFailure"; failure)
-            ---
-            catch:
                 FxKernelFailure:
                     job\Completion\finish("policyFailure"; FxRetryEmptyFailure\make("FxKernelFailure"))
-            ---
-            catch:
                 FxTypeToken:
                     job\Completion\finish("policyFailure"; FxRetryEmptyFailure\make("FxTypeToken"))
-            ---
-            catch:
                 FxPredicate:
                     job\Completion\finish("policyFailure"; FxRetryEmptyFailure\make("FxPredicate"))
-            ---
-            catch:
                 ReceiverIndex:
                     job\Completion\finish("policyFailure"; FxRetryEmptyFailure\make("ReceiverIndex"))
-            ---
-            catch:
                 FxRecordArity:
                     job\Completion\finish("policyFailure"; FxRetryEmptyFailure\make("FxRecordArity"))
     ---
@@ -254,7 +242,7 @@ FxRetryDelayMessage:
 
 [Исходник](source/lmx/097_retry_library_implementation_generalized.lm3)
 
-Точные общие определения FxRetryEmptyFailure, FxRetryPostResult, FxRetryPostJob, FxRetryPost, FxRetryOperationMessage, FxRetryDelayMessage из текущего ядра. Общий договор сохраняет явно указанные типы, контекст вызова и отказы. Копия обновляется из единственного исходника; runtime LMX — NOT_RUN.
+Точные общие определения FxRetryEmptyFailure, FxRetryPostResult, FxRetryPostJob, FxRetryPost, FxRetryOperationMessage, FxRetryDelayMessage из текущего ядра. Общий договор сохраняет явно указанные типы, контекст вызова и отказы. Копия обновляется из единственного исходника; runtime LMX — NOT_RUN. В каждом из двух мест выбора соседние обработчики объединены в один catch с общим DATA. Поле failure без required читает только FxCallFailure; остальные обработчики допускают его пропуск и не обращаются к нему.
 
 ## Go
 
@@ -483,7 +471,7 @@ public sealed class RetryJob<T> {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 3950 |
+| LMX | 3896 |
 | Go | 2456 |
 | C# | 3462 |
 

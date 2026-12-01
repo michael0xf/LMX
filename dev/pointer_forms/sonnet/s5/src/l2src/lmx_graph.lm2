@@ -4722,6 +4722,15 @@ fn: lmx_graph_dump_fields (c.LmxGraph@: g; c.Lmx@: inner; size_t: from; c.FILE@:
     return: 0
 end: lmx_graph_dump_fields
 
+# A declaration without a value of a composed or model requirement, in a line or a formal's position: `T: name` (the
+# book, nil-comparison), with no group around it. 0, or 1.
+fn: lmx_graph_dump_absent_place (c.LmxGraph@: g; @: value; c.FILE@: f) int
+    c.Lmx@: described c.lmx_types_record_reference((cast: (c.LmxArena@) g\arena), value)
+    if: described = 0 || lmx_graph_dump_type_head(g, described, f) != 0
+        return: 1
+    return: (cast: (int) (c.fprintf(f, ": %s", lmx_graph_name_of(g, value)) < 0))
+end: lmx_graph_dump_absent_place
+
 # One formal of a declaration's args in its written form: `int: name`, `int: name value`, `T: name`, `@: name T`. path
 # is the path of the print with args on it.
 fn: lmx_graph_dump_formal (c.LmxGraph@: g; c.Lmx@: args; size_t: index; c.FILE@: f; @@: path) int
@@ -4734,6 +4743,9 @@ fn: lmx_graph_dump_formal (c.LmxGraph@: g; c.Lmx@: args; size_t: index; c.FILE@:
         return: lmx_graph_dump_leaf(g, formal, f)
     if: kind = 0 && lmx_graph_typed_place(g, formal) != 0
         return: lmx_graph_dump_typed(g, formal, f)
+    ---
+    if: kind = 0 && c.lmx_range_type_of((cast: (c.LmxArena@) g\arena), formal) = c.LMX_TYPE_UNINIT_COMPOSED && lmx_graph_name_of(g, formal) != 0
+        return: lmx_graph_dump_absent_place(g, formal, f)
     ---
     if: kind != 4
         return: lmx_graph_dump_token(g, formal, f, path)
@@ -5023,6 +5035,21 @@ fn: lmx_graph_dump_at (c.LmxGraph@: g; c.Lmx@: lmx; c.FILE@: f; int: depth; @@: 
             if: status = 0
                 status := lmx_graph_dump_fields(g, (cast: (c.Lmx@) lmx_graph_get_in(g, (cast: (c.Lmx@) value), 2U)), 0U, f, opened)
             c.free((cast: (@) opened))
+            if: status != 0
+                return: 1
+            ---
+            c.fputc(10, f)
+            i := i + 1U
+            continue
+        ---
+        # a declaration without a value is written as one, `T: name`; an unnamed record of absence as `nil: T`
+        if: kind = 0 && c.lmx_range_type_of((cast: (c.LmxArena@) g\arena), value) = c.LMX_TYPE_UNINIT_COMPOSED
+            if: lmx_graph_name_of(g, value) != 0
+                status := lmx_graph_dump_absent_place(g, value, f)
+            else:
+                c.Lmx@: absent_type c.lmx_types_record_reference((cast: (c.LmxArena@) g\arena), value)
+                status := lmx_graph_dump_nil(g, absent_type, f, 0)
+            ---
             if: status != 0
                 return: 1
             ---

@@ -3743,6 +3743,8 @@ return: lm_compiler_body_expression((cast: (const: c.LmP0Structure@) fr\body))
 
 # Original: l2src/l2trans.lm1:7178
 fn: lm_compiler_ref_bind_site (const: (c.LmP0Node@: stmt); int: mi; c.LmP0Text@@: out_word; int@: out_meth) int
+    c.LmP0Text@: rbs_name
+    c.LmP0Text@: rbs_type
     int@: e_cell (cast: (int@) (@ c.l2_e))
     c.LmP0Text@: a
     int: k
@@ -3756,7 +3758,9 @@ fn: lm_compiler_ref_bind_site (const: (c.LmP0Node@: stmt); int: mi; c.LmP0Text@@
     if: a = 0
         return: (cast: (int) (0))
     if: mi = e_cell[0] && c.lm_compiler_unit_item(stmt) != 0
-        if: c.lm_compiler_head_absent((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(stmt))), stmt) = 0 || c.lm_compiler_retained_body((cast: (const: c.LmP0Frame@) (stmt\as\frame))) = 0 || c.lm_compiler_unit_ref_bind((cast: (const: c.LmP0Frame@) (stmt\as\frame)), stmt) = 0
+        rbs_name := (cast: (c.LmP0Text@) (c.lm_compiler_decl_head_name(stmt)))
+        rbs_type := (cast: (c.LmP0Text@) (c.lm_compiler_decl_type_word(stmt)))
+        if: c.lm_compiler_head_absent((cast: (const: c.LmP0Text@) (rbs_name)), (cast: (const: c.LmP0Text@) (rbs_type)), stmt) = 0 || c.lm_compiler_retained_body((cast: (const: c.LmP0Frame@) (stmt\as\frame))) = 0 || c.lm_compiler_unit_ref_bind((cast: (const: c.LmP0Frame@) (stmt\as\frame)), stmt) = 0
             return: (cast: (int) (0))
         k := c.lm_compiler_ref_tail_kind(mi, a, out_word, out_meth)
         if: k = 0

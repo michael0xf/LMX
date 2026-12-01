@@ -2229,11 +2229,11 @@ fn: lmx_graph_slot_leaf_store (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: c
 end: lmx_graph_slot_leaf_store
 
 # An int path write, `S\x := n` (the interpreter's route and the emitted one): a leaf field keeps
-# its record -- the number goes into it by the leaf store; another fragment is replaced by a new
-# int cell (lmx_graph_replace_leaf). The field's declared kind decides (lmx_graph_own_kind): an
-# int cell, a place without a value and a declaration record of an int place -- R0's own places
-# among them -- are replaced alike; an absence leaf refuses, as any graph absence write does.
-# 4 for an owner that is no Structure; 1 for a field that declares no int.
+# its record -- the number goes into it by the leaf store (an absence leaf refuses 4, as any
+# graph absence write does); the Frame of a computed declaration refuses 1, as lmx_graph_assign_int
+# did; another fragment is replaced by a new int cell (lmx_graph_replace_leaf). place_type answers
+# the field's own kind, so the leaf and Frame routes stand before the kind test. 4 for an owner
+# that is no Structure; 1 for a field that is no int place.
 fn: lmx_graph_store_path_int (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: number) int
     int: kind 0
     int: type 0
@@ -2242,21 +2242,24 @@ fn: lmx_graph_store_path_int (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: 
     @: field void 0
     if: c.lmx_graph_kind(g, (cast: (@) owner)) != 4
         return: 4
-    type := lmx_graph_place_type(g, owner, slot, @ kind)
-    if: kind != 1
-        return: 1
     if: c.lmx_graph_receiving_place(g, owner, slot, @ inner, @ at) = 0
         field := c.lmx_graph_value_in(g\arena, inner, at)
         if: field != 0 && c.lmx_graph_kind(g, field) = 10
             return: c.lmx_graph_leaf_store_int(g, field, number)
+        if: field != 0 && c.lmx_graph_kind(g, field) = 4
+            return: 1
         ---
     ---
+    type := lmx_graph_place_type(g, owner, slot, @ kind)
+    if: kind != 1
+        return: 1
     return: lmx_graph_replace_leaf(g, owner, slot, lmx_graph_int_typed(g, type, number))
 end: lmx_graph_store_path_int
 
 # The unchecked int path write of native L2: a leaf field keeps its record -- the number goes into
-# it by the leaf store; otherwise a new int cell of the number replaces the fragment; no owner or
-# kind test. 0, or 1 for no leaf or no memory.
+# it by the leaf store (an absence leaf refuses 4); the Frame of a computed declaration refuses 1,
+# as lmx_graph_assign_int did; otherwise a new int cell of the number replaces the fragment; no
+# owner or kind test. 0, or 1 for no leaf or no memory.
 fn: lmx_graph_path_int_store (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: number) int
     int: kind 0
     int: type 0
@@ -2268,6 +2271,8 @@ fn: lmx_graph_path_int_store (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: 
         field := c.lmx_graph_value_in(g\arena, inner, at)
         if: field != 0 && c.lmx_graph_kind(g, field) = 10
             return: c.lmx_graph_leaf_store_int(g, field, number)
+        if: field != 0 && c.lmx_graph_kind(g, field) = 4
+            return: 1
         ---
     ---
     type := lmx_graph_place_type(g, owner, slot, @ kind)
@@ -2386,12 +2391,15 @@ fn: lmx_graph_store_field (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: num
     if: c.lmx_graph_kind(g, (cast: (@) owner)) != 4
         return: 4
     type := lmx_graph_place_type(g, owner, slot, @ kind)
-    # L1.3: the leaf field keeps its record -- the number goes into it by the leaf store; another
-    # record (the Frame of a computed declaration, a fragment) is replaced as before.
     if: c.lmx_graph_receiving_place(g, owner, slot, @ inner, @ at) = 0
         field := c.lmx_graph_value_in(g\arena, inner, at)
+        # L1.3: the leaf field keeps its record -- the number goes into it by the leaf store.
         if: field != 0 && c.lmx_graph_kind(g, field) = 10
             return: c.lmx_graph_leaf_store_int(g, field, number)
+        # The Frame of a computed declaration refuses the write, as lmx_graph_assign_int
+        # refused it: the representation changed, this observable does not.
+        if: field != 0 && c.lmx_graph_kind(g, field) = 4
+            return: 1
         ---
     ---
     return: lmx_graph_replace_leaf(g, owner, slot, lmx_graph_int_typed(g, type, number))
@@ -2586,6 +2594,12 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
             if: name = 0 && c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) = 10
                 return: c.lmx_graph_leaf_store_atom(g, c.lmx_graph_get_in(g, owner, slot), rhs)
             ---
+            # The Frame of a computed declaration refuses the write, as lmx_graph_assign_int
+            # refused it; the store functions below answer the same for a computed right side.
+            if: name != 0 && c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) = 4
+                return: 1
+            if: name = 0 && c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) = 4
+                return: 1
         ---
         status := lmx_graph_eval_number(g, code, c.lmx_graph_get_in(g, statement, 2U), @ number)
         if: status != 0

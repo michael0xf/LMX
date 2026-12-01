@@ -10,40 +10,40 @@
 include: "<float.h>" "<limits.h>" "<stdint.h>"
 
 fn: lm_stg_convert_i8_i16 (i8: n) i16
-return: (cast: (i16) n)
+    return: (cast: (i16) n)
 
 fn: lm_stg_convert_i8_i32 (i8: n) i32
-return: (cast: (i32) n)
+    return: (cast: (i32) n)
 
 fn: lm_stg_convert_i8_i64 (i8: n) i64
-return: (cast: (i64) n)
+    return: (cast: (i64) n)
 
 fn: lm_stg_convert_i8_int (i8: n) int
-return: (cast: (int) n)
+    return: (cast: (int) n)
 
 fn: lm_stg_convert_i8_long (i8: n) long
-return: (cast: (long) n)
+    return: (cast: (long) n)
 
 fn: lm_stg_convert_i16_i32 (i16: n) i32
-return: (cast: (i32) n)
+    return: (cast: (i32) n)
 
 fn: lm_stg_convert_i16_i64 (i16: n) i64
-return: (cast: (i64) n)
+    return: (cast: (i64) n)
 
 fn: lm_stg_convert_i16_int (i16: n) int
-return: (cast: (int) n)
+    return: (cast: (int) n)
 
 fn: lm_stg_convert_i16_long (i16: n) long
-return: (cast: (long) n)
+    return: (cast: (long) n)
 
 fn: lm_stg_convert_i32_i64 (i32: n) i64
-return: (cast: (i64) n)
+    return: (cast: (i64) n)
 
 fn: lm_stg_convert_i32_long (i32: n) long
-return: (cast: (long) n)
+    return: (cast: (long) n)
 
 fn: lm_stg_convert_int_long (int: n) long
-return: (cast: (long) n)
+    return: (cast: (long) n)
 
 fn: lm_stg_convert_int_i64 (int: n) i64
     throws: range
@@ -52,37 +52,37 @@ fn: lm_stg_convert_int_i64 (int: n) i64
 return: (cast: (i64) n)
 
 fn: lm_stg_convert_short_int (short: n) int
-return: (cast: (int) n)
+    return: (cast: (int) n)
 
 fn: lm_stg_convert_short_long (short: n) long
-return: (cast: (long) n)
+    return: (cast: (long) n)
 
 fn: lm_stg_convert_char_int (char: n) int
-return: (cast: (int) n)
+    return: (cast: (int) n)
 
 fn: lm_stg_convert_u8_u16 (u8: n) u16
-return: (cast: (u16) n)
+    return: (cast: (u16) n)
 
 fn: lm_stg_convert_u8_u32 (u8: n) u32
-return: (cast: (u32) n)
+    return: (cast: (u32) n)
 
 fn: lm_stg_convert_u8_u64 (u8: n) u64
-return: (cast: (u64) n)
+    return: (cast: (u64) n)
 
 fn: lm_stg_convert_u8_size_t (u8: n) size_t
-return: (cast: (size_t) n)
+    return: (cast: (size_t) n)
 
 fn: lm_stg_convert_u16_u32 (u16: n) u32
-return: (cast: (u32) n)
+    return: (cast: (u32) n)
 
 fn: lm_stg_convert_u16_u64 (u16: n) u64
-return: (cast: (u64) n)
+    return: (cast: (u64) n)
 
 fn: lm_stg_convert_u16_size_t (u16: n) size_t
-return: (cast: (size_t) n)
+    return: (cast: (size_t) n)
 
 fn: lm_stg_convert_u32_u64 (u32: n) u64
-return: (cast: (u64) n)
+    return: (cast: (u64) n)
 
 fn: lm_stg_convert_u32_size_t (u32: n) size_t
     throws: range
@@ -91,7 +91,7 @@ fn: lm_stg_convert_u32_size_t (u32: n) size_t
 return: (cast: (size_t) n)
 
 fn: lm_stg_convert_unsigned_ulong (unsigned: n) ulong
-return: (cast: (ulong) n)
+    return: (cast: (ulong) n)
 
 fn: lm_stg_convert_size_t_u64 (size_t: n) u64
     throws: range
@@ -304,7 +304,7 @@ fn: lm_stg_convert_u64_double (u64: n) double
 return: (cast: (double) n)
 
 fn: lm_stg_convert_float_double (float: n) double
-return: (cast: (double) n)
+    return: (cast: (double) n)
 
 fn: lm_stg_convert_double_float (double: n) float
     throws: range
@@ -365,13 +365,13 @@ fn: lm_stg_convert_double_u32 (double: n) u32
 return: (cast: (u32) n)
 
 fn: lm_stg_convert_Boolean_int (Boolean: n) int
-return: (cast: (int) n)
+    return: (cast: (int) n)
 
 fn: lm_stg_convert_Boolean_i8 (Boolean: n) i8
-return: (cast: (i8) n)
+    return: (cast: (i8) n)
 
 fn: lm_stg_convert_bool_int (bool: n) int
-return: (cast: (int) n)
+    return: (cast: (int) n)
 
 fn: lm_stg_convert_int_Boolean (int: n) Boolean
     throws: range

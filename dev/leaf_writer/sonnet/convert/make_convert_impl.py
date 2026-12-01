@@ -232,7 +232,9 @@ def body(receiver, source, target, found):
         lines.append("    throws: range")
     for condition, _ in found:
         lines += ["    if: " + condition, "        throw: range"]
-    lines.append("return: (cast: (%s) n)" % target)
+    # a final return outdented closes a body of other lines; a body of the return alone is indented, or the
+    # translator sees no body
+    lines.append(("return: (cast: (%s) n)" if found else "    return: (cast: (%s) n)") % target)
     return "\n".join(lines) + "\n"
 
 

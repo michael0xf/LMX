@@ -1,60 +1,39 @@
 reason	word	occurrences	first example
-2-argument cast, word not on the list (not changed)	c.LmxScalarType9	11	selfbuild/tests/dyn/exact_scalar_storage.lm2:139
-2-argument cast, word not on the list (not changed)	c.LmxScalarType31	2	selfbuild/tests/dyn/exact_scalar_storage.lm2:161
-2-argument cast, word not on the list (not changed)	c.LmxScalarType26	1	selfbuild/tests/dyn/exact_scalar_storage.lm2:182
-2-argument cast, word not on the list (not changed)	c.LmxScalarType10	1	selfbuild/tests/dyn/exact_scalar_storage.lm2:190
-2-argument cast, word not on the list (not changed)	c.LmxScalarType8	1	selfbuild/tests/dyn/exact_scalar_storage.lm2:198
-c.X word not on the concrete list	c.void	19	tools/l2/lmxchild.lm2:17
-c.X word not on the concrete list	c.LmxScalarType9	12	selfbuild/tests/dyn/exact_scalar_storage.lm2:113
-c.X word not on the concrete list	c.Member139Steps	4	steps/witnesses/used-scope-20261020/ready-member139-dynamic-probe.lm2:2
-c.X word not on the concrete list	c.L2Tm	2	selfbuild/tests/cdoor/define_struct_tm.lm2:9
-c.X word not on the concrete list	c.LmxScalarType8	2	selfbuild/tests/dyn/exact_scalar_storage.lm2:116
-c.X word not on the concrete list	c.LmxScalarType10	2	selfbuild/tests/dyn/exact_scalar_storage.lm2:118
-c.X word not on the concrete list	c.LmxScalarType31	2	selfbuild/tests/dyn/exact_scalar_storage.lm2:120
-c.X word not on the concrete list	c.LmxScalarType26	2	selfbuild/tests/dyn/exact_scalar_storage.lm2:122
-c.X word not on the concrete list	c.int8_t	2	selfbuild/tests/dyn/index_integer_value.lm2:78
-c.X word not on the concrete list	c.div_t	2	steps/witnesses/colon-census-20261110/records/probes/m7i-assign.lm2:3
-c.X word not on the concrete list	c.L2Lconv	2	steps/witnesses/fix171-20261023/defects/cmember_char_actual.lm2:9
-c.X word not on the concrete list	c.Member139Cells	1	steps/witnesses/used-scope-20261020/ready-member139-store-probe.lm2:2
-capitalised word first (a name or a type?): type or role?	Hw	65	selfbuild/tests/dyn/bound_order_axby.lm2:99
-capitalised word first (a name or a type?): type or role?	Hc	12	selfbuild/tests/dyn/callable_place_fields.lm2:81
-capitalised word first (a name or a type?): type or role?	Hv	9	selfbuild/tests/dyn/callable_place_fields.lm2:103
-capitalised word first (a name or a type?): type or role?	Hb	7	selfbuild/tests/dyn/callable_place_signature.lm2:217
-capitalised word first (a name or a type?): type or role?	Hp	5	selfbuild/tests/dyn/entry_admission_order.lm2:271
-capitalised word first (a name or a type?): type or role?	Hf	4	selfbuild/tests/dyn/immutable_reached_write.lm2:46
-capitalised word first (a name or a type?): type or role?	Hq	3	selfbuild/tests/dyn/bound_order_axby.lm2:100
+capitalised word after the name, not on the list: type or role?	Missing	4	selfbuild/tests/graph/deferred_reference_places.lm3:43
+capitalised word first (a name or a type?): type or role?	Hw	15	selfbuild/tests/dyn/bound_order_axby.lm2:99
+capitalised word first (a name or a type?): type or role?	Hv	6	selfbuild/tests/dyn/callable_place_fields.lm2:103
+capitalised word first (a name or a type?): type or role?	Hb	3	selfbuild/tests/dyn/callable_place_signature.lm2:217
 capitalised word first (a name or a type?): type or role?	Banana	2	l2src/tests/unit_addr_unknown_type_refused.lm2:12
-capitalised word first (a name or a type?): type or role?	Hd	2	selfbuild/tests/dyn/bound_order_axby.lm2:101
-capitalised word first (a name or a type?): type or role?	Hs	2	selfbuild/tests/dyn/callable_place_signature.lm2:214
-capitalised word first (a name or a type?): type or role?	Hu	2	selfbuild/tests/dyn/callable_place_signature.lm2:216
-capitalised word first (a name or a type?): type or role?	Hn	2	selfbuild/tests/dyn/entry_admission_order.lm2:270
+capitalised word first (a name or a type?): type or role?	Hq	2	selfbuild/tests/dyn/bound_order_axby.lm2:100
+capitalised word first (a name or a type?): type or role?	Hf	2	selfbuild/tests/dyn/immutable_reached_write.lm2:46
 capitalised word first (a name or a type?): type or role?	Hi	2	selfbuild/tests/dyn/immutable_reached_write.lm2:101
-capitalised word first (a name or a type?): type or role?	Hx	2	selfbuild/tests/dyn/whole_arguments.lm2:160
-capitalised word first (a name or a type?): type or role?	Number	2	selfbuild/tests/graph/received_assignment_snapshots.lm3:23
-capitalised word first (a name or a type?): type or role?	Literal	2	selfbuild/tests/graph/received_assignment_snapshots.lm3:24
-capitalised word first (a name or a type?): type or role?	InA	1	l2src/tests/unit_walk_d105_nested.lm2:15
-capitalised word first (a name or a type?): type or role?	InB	1	l2src/tests/unit_walk_d105_nested.lm2:18
+capitalised word first (a name or a type?): type or role?	Hd	1	selfbuild/tests/dyn/bound_order_axby.lm2:101
 capitalised word first (a name or a type?): type or role?	Ww	1	selfbuild/tests/dyn/bound_typed_reception.lm2:88
+capitalised word first (a name or a type?): type or role?	Hc	1	selfbuild/tests/dyn/callable_place_fields.lm2:81
 capitalised word first (a name or a type?): type or role?	Ho	1	selfbuild/tests/dyn/callable_place_fields.lm2:218
+capitalised word first (a name or a type?): type or role?	Hs	1	selfbuild/tests/dyn/callable_place_signature.lm2:214
 capitalised word first (a name or a type?): type or role?	Hh	1	selfbuild/tests/dyn/callable_place_signature.lm2:215
+capitalised word first (a name or a type?): type or role?	Hu	1	selfbuild/tests/dyn/callable_place_signature.lm2:216
 capitalised word first (a name or a type?): type or role?	Hb2	1	selfbuild/tests/dyn/callable_place_signature.lm2:218
+capitalised word first (a name or a type?): type or role?	Hn	1	selfbuild/tests/dyn/entry_admission_order.lm2:270
+capitalised word first (a name or a type?): type or role?	Hp	1	selfbuild/tests/dyn/entry_admission_order.lm2:271
+capitalised word first (a name or a type?): type or role?	Hx	1	selfbuild/tests/dyn/whole_arguments.lm2:160
+capitalised word first (a name or a type?): type or role?	R1	1	selfbuild/tests/graph/fn_return_forms.lm2:13
+capitalised word first (a name or a type?): type or role?	R2	1	selfbuild/tests/graph/fn_return_forms.lm2:14
+capitalised word first (a name or a type?): type or role?	R3	1	selfbuild/tests/graph/fn_return_forms.lm2:15
+capitalised word first (a name or a type?): type or role?	Number	1	selfbuild/tests/graph/received_assignment_snapshots.lm3:23
+capitalised word first (a name or a type?): type or role?	Literal	1	selfbuild/tests/graph/received_assignment_snapshots.lm3:24
 capitalised word first (a name or a type?): type or role?	Ref	1	selfbuild/tests/graph/sc_reference_keeps_parent.lm3:11
 capitalised word first (a name or a type?): type or role?	Src	1	selfbuild/tests/graph/slot_atom_copy.lm3:26
 capitalised word first (a name or a type?): type or role?	Mixed	1	selfbuild/tests/graph/uninit_reference_merge.lm3:10
-group after or before a prefix: word not on the list and not a size word	c.L2TestAllocVTable	28	l2src/tests/library_fnptr_local_forms.lm2:5
-group after or before a prefix: word not on the list and not a size word	p	10	steps/witnesses/used-scope-20261020/index-value140-address-probe.lm2:9
 group after or before a prefix: word not on the list and not a size word	phase_cell	5	selfbuild/src/l2src/l2_driver.lm2:678
 group after or before a prefix: word not on the list and not a size word	withZero	5	selfbuild/tests/graph/array_axis_sizes.lm3:7
 group after or before a prefix: word not on the list and not a size word	value	4	selfbuild/tests/graph/receiving_group_roles.lm2:35
-group after or before a prefix: word not on the list and not a size word	c.L2TestOp	2	l2src/tests/repro_memcmp.lm2:19
-group after or before a prefix: word not on the list and not a size word	c.L2CallOp	2	l2src/tests/unit_ccall_value_expr.lm2:9
-group after or before a prefix: word not on the list and not a size word	c.L2ForeignPair	2	l2src/tests/unit_foreign_type.lm2:7
 group after or before a prefix: word not on the list and not a size word	Foo	2	l2src/tests/unit_unknown_type.lm2:1
 group after or before a prefix: word not on the list and not a size word	room_tag_cell	2	selfbuild/src/l2src/l2_frontend_alloc.lm2:248
 group after or before a prefix: word not on the list and not a size word	grid	2	selfbuild/tests/graph/formal_declarations.lm2:25
 group after or before a prefix: word not on the list and not a size word	[](value)	2	selfbuild/tests/graph/receiving_group_roles.lm2:35
 group after or before a prefix: word not on the list and not a size word	rn_shadow	2	selfbuild/tests/graph/receiving_names.lm2:23
-group after or before a prefix: word not on the list and not a size word	ptr	2	steps/witnesses/used-scope-20261020/pending-path138-const-refused.lm2:6
 group after or before a prefix: word not on the list and not a size word	char	1	l2src/tests/unit_own_pointer_fields.lm2:3
 group after or before a prefix: word not on the list and not a size word	getSizes()	1	selfbuild/tests/graph/array_axis_expression.lm3:6
 group after or before a prefix: word not on the list and not a size word	(initSizes)	1	selfbuild/tests/graph/array_axis_expression.lm3:10
@@ -62,52 +41,9 @@ group after or before a prefix: word not on the list and not a size word	(getSiz
 group after or before a prefix: word not on the list and not a size word	[](grid)	1	selfbuild/tests/graph/formal_declarations.lm2:25
 group after or before a prefix: word not on the list and not a size word	getDepth()	1	selfbuild/tests/graph/pointer_type_expression.lm3:5
 group after or before a prefix: word not on the list and not a size word	[](rn_shadow)	1	selfbuild/tests/graph/receiving_names.lm2:23
-group after or before a prefix: word not on the list and not a size word	box	1	steps/witnesses/used-scope-20261020/raw-const137-formal-refused.lm2:2
-line left unchanged: a group after a prefix that is not a count would remain	line	23	l2src/tests/library_fnptr_local_forms.lm2:5
+line left unchanged: a group after a prefix that is not a count would remain	line	7	selfbuild/src/l2src/l2_driver.lm2:678
 postfix mark in another context (not in the table)	c.LmxScalarABI (postfix, 1 marks)	1	selfbuild/src/l2src/lmx_graph.lm2:1517
-postfix mark, three marks on a type (not in the table)	c.LmP0Node (postfix, 3 marks)	1094	selfbuild/src/l2src/l2_frontend_context.lm2:69
-postfix mark, three marks on a type (not in the table)	c.LmP0Text (postfix, 3 marks)	601	selfbuild/src/l2src/l2_frontend_alloc.lm2:108
-postfix mark, three marks on a type (not in the table)	char (postfix, 3 marks)	165	selfbuild/src/l2src/l2_copy_uses.lm2:18
-postfix mark, three marks on a type (not in the table)	int (postfix, 3 marks)	48	selfbuild/src/l2src/l2_frontend_context.lm2:152
-postfix mark, three marks on a type (not in the table)	c.LmP0Document (postfix, 3 marks)	44	selfbuild/src/l2src/l2_frontend_context.lm2:11
-postfix mark, three marks on a type (not in the table)	c.L2GraphPlace (postfix, 3 marks)	36	selfbuild/src/l2src/l2_frontend_coords.lm2:690
-postfix mark, three marks on a type (not in the table)	c.LmP0Structure (postfix, 3 marks)	24	selfbuild/src/l2src/l2_frontend_context.lm2:667
-postfix mark, three marks on a type (not in the table)	c.L2Declaration (postfix, 3 marks)	22	selfbuild/src/l2src/l2_frontend_context.lm2:1208
-postfix mark, three marks on a type (not in the table)	size_t (postfix, 3 marks)	22	selfbuild/src/l2src/l2_frontend_core.lm2:353
-postfix mark, three marks on a type (not in the table)	c.L2UsePlanEdge (postfix, 3 marks)	20	selfbuild/src/l2src/l2_frontend_core.lm2:13964
-postfix mark, three marks on a type (not in the table)	c.LmP0Field (postfix, 3 marks)	16	selfbuild/src/l2src/l2_frontend_context.lm2:687
-postfix mark, three marks on a type (not in the table)	c.L2TypeContract (postfix, 3 marks)	12	selfbuild/src/l2src/l2_frontend_context.lm2:1206
-postfix mark, three marks on a type (not in the table)	c.Lmx (postfix, 3 marks)	12	selfbuild/src/l2src/l2_graph_tool.lm2:2333
-postfix mark, three marks on a type (not in the table)	c.LmP0Frame (postfix, 3 marks)	8	selfbuild/src/l2src/l2_frontend_core.lm2:369
-postfix mark, three marks on a type (not in the table)	c.L2ApplicationSite (postfix, 3 marks)	8	selfbuild/src/l2src/l2_frontend_core.lm2:2102
-postfix mark, three marks on a type (not in the table)	c.L2PathFact (postfix, 3 marks)	8	selfbuild/src/l2src/l2_frontend_values.lm2:1901
-postfix mark, three marks on a type (not in the table)	c.LmxMergePair (postfix, 3 marks)	1	selfbuild/src/l2src/lmx_merge_owned.lm2:1179
-postfix type not on the concrete list	c.void	48	selfbuild/tools/lmxchild.lm2:17
-postfix type not on the concrete list	c._Bool	2	selfbuild/tests/dyn/index_integer_value.lm2:334
-postfix type not on the concrete list	void	1	tools/lmx_dev/native/data.lm2:20
-result type in a head, word not on the list (not changed)	GArgs	2	selfbuild/tests/dyn/whole_arguments.lm2:81
-result type in a head, word not on the list (not changed)	c.void	2	tools/l2/lmxtool.lm2:15
-result type in a head, word not on the list (not changed)	c.L2ForeignPair	1	l2src/tests/unit_foreign_type.lm2:3
-triple prefix (not in the table)	p	8	selfbuild/tests/dyn/public_pointer_names.lm2:3
-triple prefix (not in the table)	m_fn_cell	7	selfbuild/src/l2src/l2_frontend_core.lm2:926
-triple prefix (not in the table)	m_dn_cell	6	selfbuild/src/l2src/l2_frontend_context.lm2:151
-triple prefix (not in the table)	refs_out	6	selfbuild/src/l2src/lmx_walk_values.lm2:6369
-triple prefix (not in the table)	ppp	3	selfbuild/tests/dyn/free_graph_address.lm2:33
-triple prefix (not in the table)	bnd_mem_cell	2	selfbuild/src/l2src/l2_frontend_alloc.lm2:219
-triple prefix (not in the table)	double	2	selfbuild/tests/dyn/public_pointer_names.lm2:3
-triple prefix (not in the table)	out	1	selfbuild/src/l2src/lmx_walk_values.lm2:51
-triple prefix (not in the table)	out_slot	1	selfbuild/src/l2src/lmx_walk_values.lm2:3863
-triple prefix (not in the table)	slot	1	selfbuild/src/l2src/lmx_walk_values.lm2:4041
-triple prefix (not in the table)	out_codes	1	selfbuild/src/l2src/lmx_walk_values.lm2:7870
-triple prefix (not in the table)	out_origins	1	selfbuild/src/l2src/lmx_walk_values.lm2:8254
-triple prefix (not in the table)	repeated	1	selfbuild/tests/graph/address_array_type_refs.lm3:8
-type before the name, no name follows it (not changed)	R merge	9	selfbuild/tests/graph/declare_merge.lm3:19
-type before the name, no name follows it (not changed)	Inner Other	2	steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283am_im_own_slot.lm2:11
-type before the name, no name follows it (not changed)	R1 merge	1	selfbuild/tests/graph/fn_return_forms.lm2:13
-type before the name, no name follows it (not changed)	R2 merge	1	selfbuild/tests/graph/fn_return_forms.lm2:14
-type before the name, no name follows it (not changed)	R3 merge	1	selfbuild/tests/graph/fn_return_forms.lm2:15
+result type in a head, word not on the list (not changed)	GArgs	1	selfbuild/tests/dyn/whole_arguments.lm2:81
+type before the name, no name follows it (not changed)	R merge	5	selfbuild/tests/graph/declare_merge.lm3:19
 type before the name, no name follows it (not changed)	S merge	1	selfbuild/tests/graph/merge_reference.lm3:9
-type before the name, no name follows it (not changed)	P M	1	selfbuild/tests/graph/reference_alias.lm3:10
 type before the name, no name follows it (not changed)	Alias S	1	selfbuild/tests/graph/selector_collision.lm3:16
-type before the name, no name follows it (not changed)	R copy	1	steps/witnesses/docs-20261121-map/probes/c_alias_copy.lm3:8
-type before the name, no name follows it (not changed)	Need Need	1	steps/witnesses/used-scope-20261020/contract-source145-before_binding_01.lm2:5

@@ -29,19 +29,28 @@ REV = 'main'
 DOCS = ('docs/',)
 DEV = ('dev/',)
 DERIVED = ('tests/doc_examples/', 'tests/spec_revision_examples/', 'tests/draft_examples/')
-FROZEN = ('steps/handoff/',)
+FROZEN = ('steps/handoff/', 'steps/witnesses/')  # frozen records; steps/witnesses are HISTORY (Opus, 1 Dec)
 HIST = re.compile(r'(^|/)history', re.I)
 OVERLAY = re.compile(r'(^|/)(overlay|live)[^/]*/', re.I)
 
+# The void type and C's void are the universal base (Opus, 1 Dec): a type of these kinds leaves only its marks.
+VOIDS = ('void', 'c.void')
 TY = r'[A-Za-z_]\w*(?:\.\w+)*'
-PFX = r'(@@|@|\[\d*\])'
-POST = re.compile(r'(?<![\w.@])(' + TY + r')(@{1,3})(?![\w@])')
-PREF = re.compile(r'(?<![\w.@])@(@?):(\s*)(' + TY + r')(?:(\s+)(' + TY + r'))?')
-PREF_TRIPLE = re.compile(r'(?<![\w.@])@@@:\s*(' + TY + r')?')
+PFX = r'(@+|\[\d*\])'
+# any count of marks (Opus, 1 Dec: one rule at any depth)
+POST = re.compile(r'(?<![\w.@])(' + TY + r')(@+)(?![\w@])')
+PREF = re.compile(r'(?<![\w.@])(@+):(\s*)(' + TY + r')(?:(\s+)(' + TY + r'))?')
+# @(N)T with N a digit: N marks in front of T (Opus, 1 Dec)
+DEPTH = re.compile(r'(?<![\w.])@\((\d+)\)(' + TY + r')(?![\w.])')
 HEAD_DECL = re.compile(r'(?<![\w.@])(' + TY + r')(@{0,2}):\s*([A-Za-z_]\w*)')
-TRIPLE_VOID = re.compile(r'(?<![\w.@])@@@:(\s*)void\s+(?=[A-Za-z_])')
-VOID_VAL = re.compile(r'(?<![\w.@])(@@?):(\s*)([A-Za-z_]\w*)(\s+)void(\s+)([A-Za-z_]\w*)(?![\w.:])')
-VOID_NAME = re.compile(r'(?<![\w.@])(@@?):(\s*)void(\s+)([A-Za-z_]\w*)(?![\w.:])(?:(\s+)([A-Za-z_]\w*)(?![\w.:]))?')
+VOID_VAL = re.compile(r'(?<![\w.@])(@+):(\s*)([A-Za-z_]\w*)(\s+)(?:void|c\.void)(\s+)([A-Za-z_]\w*)(?![\w.:])')
+VOID_NAME = re.compile(r'(?<![\w.@])(@+):(\s*)(?:void|c\.void)(\s+)([A-Za-z_]\w*)(?![\w.:])(?:(\s+)([A-Za-z_]\w*)(?![\w.:]))?')
+# a c.X word in a type position is a C door type (Opus (8)): postfix, cast, type after a name, result of a head
+C_TYPE_POS = (re.compile(r'(?<![\w.])c\.(\w+)@+'), re.compile(r'\(cast:\s*\(\s*(?:const:\s*)?c\.(\w+)(?![\w.(])'),
+              re.compile(r'@+:\s*[A-Za-z_]\w*\s+c\.(\w+)(?![\w.(\[\\:])'),
+              re.compile(r'^(?:fn|sub):.*\)\s*(?:const:\s*)?c\.(\w+)(?![\w.(])'),
+              # the first word of a group after a mark is the type (R10, R11): a C door type in that place
+              re.compile(r'(?<![\w.])(?:@+|\[\d*\])\(\s*c\.(\w+)(?=[\s)])'))
 CALL_C = re.compile(r'(?<![\w.])(c\.\w+)\(')
 
 
@@ -94,7 +103,7 @@ RULE_TABLE = [
     ('R9d', 'R9 for the double prefix: void after the name dropped: `@@: name v`', 'the same rule as R9 (Opus to confirm)'),
     ('R12d', 'type before the name, double prefix: `@@T: name v` (T on the list)', 'Opus (b)'),
     ('R12dv', 'void before the name, double prefix: `@@: name v`', 'Opus (b)'),
-    ('R12tv', 'void before the name, triple prefix: `@@@: name`', 'Opus (b)'),
+    ('R13', 'depth count after a single mark: `@(N)T` with N a digit becomes N marks: `@@T` for N = 2 (Opus, 1 Dec)', 'Opus, 1 Dec (depth is a count of marks)'),
 ]
 
 R_POST_TRIPLE = 'postfix mark, three marks on a type (not in the table)'
@@ -102,6 +111,7 @@ R_POST_OTHER = 'postfix mark in another context (not in the table)'
 R_POST_NOTLIST = 'postfix type not on the concrete list'
 R_DOUBLE = 'double prefix, word after the name not on the list'
 R_TRIPLE = 'triple prefix (not in the table)'
+R_DEPTH_NOTLIST = 'depth count after a mark, type not on the list (not changed)'
 R_CAST2 = '2-argument cast, word not on the list (not changed)'
 R_RESULT_NOTLIST = 'result type in a head, word not on the list (not changed)'
 R_TBN = 'type before the name, no name follows it (not changed)'
@@ -208,7 +218,7 @@ def one_pass(seg, depth0, is_head):
         if cont.isdigit():
             keeps.append((K_RANK, cont))
             return m.group(0)
-        if cont == 'void':
+        if cont in VOIDS:
             fired.append('R10')
             return pfx
         if cont in CONCRETE or cont in ROLE_TYPES:
@@ -222,6 +232,9 @@ def one_pass(seg, depth0, is_head):
 
     def group_before_cb(m):
         cont, pfx = m.group(1), m.group(2)
+        if cont in VOIDS:
+            fired.append('R10')
+            return pfx
         if cont in CONCRETE or cont in ROLE_TYPES:
             fired.append('R10')
             return pfx + cont
@@ -240,9 +253,6 @@ def one_pass(seg, depth0, is_head):
         t, ats = m.group(1), m.group(2)
         s = m.string
         after = s[m.end():]
-        if len(ats) == 3:
-            flags.append((R_POST_TRIPLE, t + ' (postfix, %d marks)' % len(ats)))
-            return m.group(0)
         if after.startswith(':'):
             rule = 'R1'
         elif SIZEOF_CTX.search(s[:m.start()]):
@@ -254,53 +264,56 @@ def one_pass(seg, depth0, is_head):
         else:
             flags.append((R_POST_OTHER, t + ' (postfix, %d marks)' % len(ats)))
             return m.group(0)
+        if t in VOIDS:
+            fired.append(rule)
+            return ats
         if t not in CONCRETE:
             flags.append((R_POST_NOTLIST, t))
             return m.group(0)
         fired.append(rule)
         return ats + t
 
-    def cast_or_result(name, dbl, rule, reason, m):
-        pre = '@@' if dbl else '@'
-        if name == 'void':
+    def cast_or_result(name, marks, rule, reason, m):
+        if name in VOIDS:
             fired.append(rule)
-            return pre
+            return marks
         if name in CONCRETE or name in ROLE_TYPES:
             fired.append(rule)
-            return pre + name
+            return marks + name
         flags.append((reason, name))
         return m.group(0)
 
     def pref_cb(m):
-        dbl = m.group(1) == '@'
+        marks = m.group(1)
+        dbl = len(marks) >= 2
         ws2, name, w2 = m.group(2), m.group(3), m.group(5)
         s = m.string
         if w2 is None:
             if CAST_CTX.search(s[:m.start()]):
-                return cast_or_result(name, dbl, 'R2b', R_CAST2, m)
+                return cast_or_result(name, marks, 'R2b', R_CAST2, m)
             if is_head and depth_at(s, m.start()) == 0:
-                return cast_or_result(name, dbl, 'R8', R_RESULT_NOTLIST, m)
-            keeps.append((K_UNTYPED, ('@@: ' if dbl else '@: ') + name))
+                return cast_or_result(name, marks, 'R8', R_RESULT_NOTLIST, m)
+            keeps.append((K_UNTYPED, marks + ': ' + name))
             return m.group(0)
         nx_w2 = s[m.end():m.end() + 1]
-        name_w2 = is_name_word(w2) and nx_w2 not in VALUE_NEXT and w2 != 'void' and w2 not in CONCRETE
+        name_w2 = is_name_word(w2) and nx_w2 not in VALUE_NEXT and w2 not in VOIDS and w2 not in CONCRETE
         if dbl:
-            if name_w2 and name != 'void' and name in CONCRETE:
+            if name_w2 and name not in VOIDS and name in CONCRETE:
                 fired.append('R12d')
-                return '@@' + name + ':' + ws2 + w2
-            if name_w2 and name == 'void':
+                return marks + name + ':' + ws2 + w2
+            if name_w2 and name in VOIDS:
                 fired.append('R12dv')
-                return '@@:' + ws2 + w2
-            if name in CONCRETE or name == 'void':
+                return marks + ':' + ws2 + w2
+            if name in CONCRETE or name in VOIDS:
                 flags.append((R_TBN, name + ' ' + w2))
                 return m.group(0)
             if name[:1].isupper() and name not in ROLE:
                 flags.append((R_CAPNAME, name))
                 return m.group(0)
             nx = s[m.end():m.end() + 1]
-            if w2 == 'void':
+            if w2 in VOIDS:
                 fired.append('R9d')
-                return '@@:' + ws2 + name
+                return marks + ':' + ws2 + name
             if w2 in CONCRETE:
                 if nx in VALUE_NEXT:
                     keeps.append((K_CALL, w2))
@@ -313,7 +326,7 @@ def one_pass(seg, depth0, is_head):
                 else:
                     rule = 'R5d'
                 fired.append(rule)
-                return '@@' + w2 + ':' + ws2 + name
+                return marks + w2 + ':' + ws2 + name
             if w2 in ROLE:
                 keeps.append((K_ROLE, w2))
                 return m.group(0)
@@ -330,20 +343,20 @@ def one_pass(seg, depth0, is_head):
             return m.group(0)
         if name_w2 and name in CONCRETE:
             fired.append('R12')
-            return '@' + name + ':' + ws2 + w2
-        if name_w2 and name == 'void':
+            return marks + name + ':' + ws2 + w2
+        if name_w2 and name in VOIDS:
             fired.append('R12v')
-            return '@:' + ws2 + w2
-        if name in CONCRETE or name == 'void':
+            return marks + ':' + ws2 + w2
+        if name in CONCRETE or name in VOIDS:
             flags.append((R_TBN, name + ' ' + w2))
             return m.group(0)
         if name[:1].isupper() and name not in ROLE:
             flags.append((R_CAPNAME, name))
             return m.group(0)
         nx = s[m.end():m.end() + 1]
-        if w2 == 'void':
+        if w2 in VOIDS:
             fired.append('R9')
-            return '@:' + ws2 + name
+            return marks + ':' + ws2 + name
         if w2 in CONCRETE:
             if nx in VALUE_NEXT:
                 keeps.append((K_CALL, w2))
@@ -356,7 +369,7 @@ def one_pass(seg, depth0, is_head):
             else:
                 rule = 'R5'
             fired.append(rule)
-            return '@' + w2 + ':' + ws2 + name
+            return marks + w2 + ':' + ws2 + name
         if w2 in ROLE:
             keeps.append((K_ROLE, w2))
             return m.group(0)
@@ -372,15 +385,22 @@ def one_pass(seg, depth0, is_head):
         keeps.append((K_LOWER, w2))
         return m.group(0)
 
-    for m in PREF_TRIPLE.finditer(seg):
-        flags.append((R_TRIPLE, m.group(1) or ''))
+    def depth_cb(m):
+        # @(N)T with N a digit: N marks in front of T (Opus, 1 Dec); other counts stay
+        n, t = int(m.group(1)), m.group(2)
+        if n < 1 or n > 9:
+            return m.group(0)
+        if t in VOIDS:
+            fired.append('R13')
+            return '@' * n
+        if t in CONCRETE or t in ROLE_TYPES:
+            fired.append('R13')
+            return '@' * n + t
+        flags.append((R_DEPTH_NOTLIST, t))
+        return m.group(0)
 
-    def triple_void_cb(m):
-        fired.append('R12tv')
-        return '@@@:' + m.group(1)
-
-    seg = TRIPLE_VOID.sub(triple_void_cb, seg)
-    new = GROUP_BEFORE.sub(group_before_cb, seg)
+    new = DEPTH.sub(depth_cb, seg)
+    new = GROUP_BEFORE.sub(group_before_cb, new)
     new = GROUP_NAMED.sub(group_named_cb, new)
     new = GROUP_AFTER.sub(group_after_cb, new)
     # every group after a prefix that is still not a count is flagged, nested or not (balanced parentheses)
@@ -407,12 +427,12 @@ def protect_void_values(seg, fired, held):
 
     def val_cb(m):
         # groups: 1 prefix, 2 space after the colon, 3 name, 4 space before void, 5 space after void, 6 value
-        fired.append('R9' if m.group(1) == '@' else 'R9d')
+        fired.append('R9' if len(m.group(1)) == 1 else 'R9d')
         return m.group(1) + ':' + m.group(2) + m.group(3) + m.group(5) + hold(m.group(6))
 
     def name_cb(m):
         # groups: 1 prefix, 2 space after the colon, 3 space after void, 4 name, 5 space before value, 6 value
-        fired.append('R12v' if m.group(1) == '@' else 'R12dv')
+        fired.append('R12v' if len(m.group(1)) == 1 else 'R12dv')
         tail = m.group(5) + hold(m.group(6)) if m.group(6) is not None else ''
         return m.group(1) + ':' + m.group(2) + m.group(4) + tail
 
@@ -498,13 +518,15 @@ CAP_DECISIONS = {}
 
 
 def load_cap_decisions():
-    """Opus (c): the per-file decisions on capitalised words after a single name, with their evidence
-    (dev/pointer_forms/haiku/CAPWORD-DECISIONS.tsv). A decided word is a type in its file only."""
+    """Opus (c) and (7): the per-file decisions on capitalised words after a single name (CAPWORD-DECISIONS.tsv) and
+    first in a line (CAPNAME-DECISIONS.tsv), with their evidence. A decided word is a type in its file only.
+    Decisions other than 'type' (value, out of scope) are not applied."""
     CAP_DECISIONS.clear()
-    with open(os.path.join(REPO, 'dev', 'pointer_forms', 'haiku', 'CAPWORD-DECISIONS.tsv'), encoding='utf-8') as fh:
-        for row in csv.DictReader(fh, delimiter='\t'):
-            if row['decision'] == 'type':
-                CAP_DECISIONS.setdefault(row['path'], set()).add(row['word'])
+    for name in ('CAPWORD-DECISIONS.tsv', 'CAPNAME-DECISIONS.tsv'):
+        with open(os.path.join(REPO, 'dev', 'pointer_forms', 'haiku', name), encoding='utf-8') as fh:
+            for row in csv.DictReader(fh, delimiter='\t'):
+                if row['decision'] == 'type':
+                    CAP_DECISIONS.setdefault(row['path'], set()).add(row['word'])
 
 
 def process_text(text, path, st, rows):
@@ -603,7 +625,7 @@ def scope():
         elif path.startswith(DERIVED):
             excl['tests/*examples (derived from docs/, through their registrars)'] += 1
         elif path.startswith(FROZEN):
-            excl['steps/handoff (frozen hand-over snapshots)'] += 1
+            excl['steps/handoff (frozen hand-over snapshots) and steps/witnesses (HISTORY, Opus 1 Dec)'] += 1
         elif HIST.search(path):
             excl['history-named paths'] += 1
         else:
@@ -671,6 +693,13 @@ def build_lists():
                     camel = w[2:3].isupper() if w.startswith('c.') else w[:1].isupper()
                     if camel:
                         CONCRETE.setdefault(w, 'declaration head T: name in the L2 sources (capitalised or c.X)')
+                for rx in C_TYPE_POS:
+                    for m in rx.finditer(seg):
+                        w = 'c.' + m.group(1)
+                        if w not in VOIDS:
+                            CONCRETE.setdefault(w, 'c.X word in a type position in the L2 sources (Opus (8))')
+    for v in VOIDS:
+        CONCRETE.pop(v, None)  # void and C's void are the universal base, not list words (Opus (6))
     # A name that the sources call as a function is not a type (the kernel's c.CloseHandle calls stay values).
     REMOVED_CALLED[:] = sorted(n for n in called if n in CONCRETE)
     for n in REMOVED_CALLED:
@@ -872,8 +901,13 @@ SELFTEST_CASES = [
     ('    k (cast: (@@: void) v)', '    k (cast: (@@) v)', {'R2b'}, []),
     ('    k (cast: (@: Zed) v)', '    k (cast: (@: Zed) v)', set(), [R_CAST2]),
     ('    @@: p int 0', '    @@int: p 0', {'R5d'}, []),
-    ('    @@@: p char', '    @@@: p char', set(), [R_TRIPLE]),
-    ('    int@@@: p', '    int@@@: p', set(), [R_POST_TRIPLE]),
+    ('    @@@: p char', '    @@@char: p', {'R6d'}, []),
+    ('    int@@@: p', '    @@@int: p', {'R1'}, []),
+    ('    c.void@: p', '    @: p', {'R1'}, []),
+    ('    c.void@@: p', '    @@: p', {'R1'}, []),
+    ('    c.LmP0Node@@@: x', '    @@@c.LmP0Node: x', {'R1'}, []),
+    ('    @(2)int: p', '    @@int: p', {'R13'}, []),
+    ('    @(2)zz: p', '    @(2)zz: p', set(), [R_DEPTH_NOTLIST]),
     ('    # int@: p is a comment', '    # int@: p is a comment', set(), []),
     ('    s := "int@: p in a string"', '    s := "int@: p in a string"', set(), []),
     ('fn: f (int: a) int@', 'fn: f (int: a) @int', {'R4'}, []),
@@ -891,7 +925,7 @@ SELFTEST_CASES = [
     ('    @: Model p', '    @: Model p', set(), []),
     ('    @@: int q 1', '    @@int: q 1', {'R12d'}, []),
     ('    @@: void q', '    @@: q', {'R12dv'}, []),
-    ('    @@@: void q 0', '    @@@: q 0', {'R12tv'}, [R_TRIPLE]),
+    ('    @@@: void q 0', '    @@@: q 0', {'R12dv'}, []),
     ('    @: z00 void ZeroX', '    @: z00 ZeroX', {'R9'}, []),
     ('    @: void p Point 0', '    @: p Point 0', {'R12v'}, []),
     ('    @: z00 void Point(1)', '    @: z00 Point(1)', {'R9'}, []),

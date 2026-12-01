@@ -145,7 +145,7 @@ fn: lm_graph_build_put (c.LmxGraph@: g; c.Lmx@: parent; size_t: index; @: value)
     c.Lmx@: child 0
     if: c.lmx_graph_put_in(g, parent, index, value) != 0
         return: 1
-    if: c.lmx_graph_kind(g, value) = 4 && c.lmx_types_reference_parts(g\arena, value, 0, 0, 0) = 0
+    if: c.lmx_graph_kind(g, value) = 4 && c.lmx_types_is_description(g\arena, value) = 0
         child := (cast: (c.Lmx@) value)
         child\parent := parent
     return: 0
@@ -999,11 +999,166 @@ fn: lm_graph_type_operation (c.LmxGraph@: g; int: mode; @: operand; @@: out) int
     return: 0
 end: lm_graph_type_operation
 
+# A count or a size written as one number literal in its region: 1 and the number in out, else 0.
+fn: lm_graph_literal_operand (@c.LmP0Node: region; @int: out) int
+    @c.LmP0Structure: body lm_graph_p0_structure(region)
+    @c.LmP0Field: field lm_graph_next_active(lm_graph_p0_first(body))
+    if: field = 0 || lm_graph_count_active(body) != 1U
+        return: 0
+    ---
+    @c.LmP0Node: item lm_graph_p0_value(field)
+    if: item\kind != c.LM_P0_NODE_ATOM
+        return: 0
+    ---
+    return: lm_graph_int_literal(lm_graph_p0_atom(item), out)
+end: lm_graph_literal_operand
+
+# A fully literal TYPE -- every count and size a number literal -- whose base is a catalog row or c.X, any (a chain
+# ending in `@`) or a one-member group of such is composed at build from the one P0 reading (lm_p0_type_level), the
+# innermost level first. 0 when source is no such TYPE: the caller goes on (a computed TYPE and a model base wait for
+# their own step; a VALUE keeps its reading). rejected[0] is 1 without memory.
+fn: lm_graph_literal_type (@c.LmxGraph: g; @c.LmP0Structure: source; @int: rejected) @(c.Lmx)
+    @c.LmP0Field: field lm_graph_next_active(lm_graph_p0_first(source))
+    @c.LmP0Field: each 0
+    @c.LmP0Field: next 0
+    @c.LmP0Node: operand 0
+    @c.LmP0Node: item 0
+    @c.LmP0Structure: group 0
+    size_t: count lm_graph_count_active(source)
+    size_t: n 0U
+    size_t: i 0U
+    size_t: j 0U
+    size_t: depth 0U
+    size_t: axis 0U
+    @int: kinds 0
+    @size_t: values 0
+    @size_t: axes 0
+    int: kind 0
+    int: array_chain 0
+    int: number 0
+    int: fits 1
+    @c.Lmx: reference 0
+    if: field = 0
+        return: 0
+    ---
+    # one written TYPE is one run of adjacent pieces
+    each := field
+    while: each != 0
+        next := lm_graph_next_active(lm_graph_p0_next(each))
+        if: next != 0 && lm_graph_type_adjacent(lm_graph_p0_value(each), lm_graph_p0_value(next)) = 0
+            return: 0
+        ---
+        each := next
+    ---
+    kinds := (cast: (@int) c.calloc(count, c.sizeof(c.int)))
+    values := (cast: (@size_t) c.calloc(count, c.sizeof(c.size_t)))
+    if: kinds = 0 || values = 0
+        rejected[0] := 1
+        fits := 0
+    ---
+    while: fits != 0 && field != 0
+        if: c.lm_p0_type_level(field, @ array_chain, @ kind, @ depth, @ operand, @ next) = 0
+            break
+        ---
+        number := 0
+        if: operand != 0
+            if: lm_graph_literal_operand(operand, @ number) = 0 || number < 0 || (kind != c.LM_P0_TYPE_SIZE && number = 0)
+                fits := 0
+            ---
+        ---
+        kinds[n] := kind
+        values[n] := (cast: (size_t) number)
+        if: kind = c.LM_P0_TYPE_ADDRESS
+            values[n] := depth + (cast: (size_t) number)
+        ---
+        n := n + 1U
+        field := next
+    ---
+    if: n = 0U
+        fits := 0
+    ---
+    # the base: the last field, or any under a chain ending in `@`
+    if: fits != 0 && field = 0 && kinds[n - 1U] != c.LM_P0_TYPE_ADDRESS
+        fits := 0
+    ---
+    if: fits != 0 && field != 0
+        item := lm_graph_p0_value(field)
+        if: lm_graph_next_active(lm_graph_p0_next(field)) != 0
+            fits := 0
+        ---
+        if: fits != 0 && item\kind = c.LM_P0_NODE_ATOM
+            reference := c.lmx_graph_row_description(g, lm_graph_p0_name_word(lm_graph_p0_atom(item)))
+        ---
+        if: fits != 0 && item\kind = c.LM_P0_NODE_STRUCTURE && (item\flags & c.LM_P0_NODE_SQUARE) = 0U
+            # a grouped base is the requirement the group writes: today a group of one member
+            group := lm_graph_p0_structure(item)
+            if: lm_graph_count_active(group) = 1U
+                item := lm_graph_p0_value(lm_graph_next_active(lm_graph_p0_first(group)))
+                if: item\kind = c.LM_P0_NODE_ATOM
+                    reference := c.lmx_graph_row_description(g, lm_graph_p0_name_word(lm_graph_p0_atom(item)))
+                ---
+            else:
+                reference := lm_graph_literal_type(g, group, rejected)
+            ---
+            if: reference != 0
+                reference := c.lmx_types_group_description(g\arena, @ reference, 1U)
+                if: reference = 0
+                    rejected[0] := 1
+                ---
+            ---
+        ---
+        if: reference = 0
+            fits := 0
+        ---
+    ---
+    i := n
+    while: fits != 0 && i > 0U
+        i := i - 1U
+        if: kinds[i] = c.LM_P0_TYPE_ADDRESS
+            reference := c.lmx_types_pointer_of(g\arena, reference, values[i])
+        ---
+        if: kinds[i] = c.LM_P0_TYPE_OPEN || kinds[i] = c.LM_P0_TYPE_SIZE
+            axis := (cast: (size_t) -1)
+            if: kinds[i] = c.LM_P0_TYPE_SIZE
+                axis := values[i]
+            ---
+            reference := c.lmx_types_array_of(g\arena, reference, @ axis, 1U)
+        ---
+        if: kinds[i] = c.LM_P0_TYPE_RANK
+            axes := (cast: (@size_t) c.calloc(values[i], c.sizeof(c.size_t)))
+            reference := 0
+            if: axes != 0
+                j := 0U
+                while: j < values[i]
+                    axes[j] := (cast: (size_t) -1)
+                    j := j + 1U
+                ---
+                reference := c.lmx_types_array_of(g\arena, reference, axes, values[i])
+            ---
+            c.free((cast: (@) axes))
+        ---
+        if: reference = 0
+            rejected[0] := 1
+            fits := 0
+        ---
+    ---
+    c.free((cast: (@) kinds))
+    c.free((cast: (@) values))
+    if: fits = 0
+        return: 0
+    ---
+    return: reference
+end: lm_graph_literal_type
+
 # Only a fully literal TYPE is interned before the code starts.
 fn: lm_graph_build_type_reference (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Structure@: source; int@: rejected) c.Lmx@
     rejected[0] := 0
     if: source = 0
         return: 0
+    ---
+    @c.Lmx: literal lm_graph_literal_type(g, source, rejected)
+    if: literal != 0 || rejected[0] != 0
+        return: literal
     ---
     c.LmP0Field@: field lm_graph_next_active(lm_graph_p0_first(source))
     if: field = 0
@@ -1192,11 +1347,14 @@ fn: lm_graph_build_typed_composition (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: sc
     c.LmP0Text@: head lm_graph_p0_head(frame)
     const: (char@: bytes lm_graph_p0_data(head))
     size_t: width lm_graph_p0_length(head)
-    if: width < 3U || (bytes[0] != '[' && bytes[0] != '@') || (frame\flags & c.LM_P0_FRAME_COLON) = 0U || frame\trailer != 0
+    if: width < 2U || (bytes[0] != '[' && bytes[0] != '@') || (frame\flags & c.LM_P0_FRAME_COLON) = 0U || frame\trailer != 0
         return: 0
     ---
     c.LmP0Document@: parsed 0
-    if: c.lm_p0_parse_bytes(bytes, width, @ parsed) != 0 || parsed = 0
+    if: c.lm_p0_type_head(bytes, width, @ parsed) != 0 || parsed = 0
+        if: parsed != 0
+            c.lm_p0_document_destroy(parsed)
+        ---
         return: 2
     ---
     c.LmP0Node@: root (cast: (c.LmP0Node@) c.lm_p0_document_root(parsed))

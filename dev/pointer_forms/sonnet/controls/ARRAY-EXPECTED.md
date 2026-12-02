@@ -20,6 +20,10 @@ type). A row that disagrees with the code is judged by this text, never fitted t
 | `V8g_int_write` | `a[1] := 7` on `[3]int` | the write stores the int in the element, read back by `a[1]`; `int: seen 42` |
 | `V8h_int_write_var` | `a[1] := k` | the value is an expression; the other elements are unchanged; `int: seen 42` |
 
+`V8g` and `V8h` stay open on purpose: the write into an element of a physical Array of int or char needs the element's row from the Array's TypeRef and the common
+leaf write (`lmx_graph_leaf_store_in`, L1.4's admission for range and conversion), not a branch per element type in `lmx_graph_eval_index_write`. The branch that
+was tried is kept as a patch in `dev/pointer_forms/sonnet/array_element_row/index-write-int-char.patch`, out of s5 (Opus, 2 December).
+
 `V8c`, `V8d` and `V8e` compare a double element with a literal: the interpreter evaluates only int (the step L2 of the plan), so any comparison of
 a double leaf answers 4 (`double: d 2.5` / `if: d = 2.5` does too, array or not). They stay as written by the norm and wait for L2.
 

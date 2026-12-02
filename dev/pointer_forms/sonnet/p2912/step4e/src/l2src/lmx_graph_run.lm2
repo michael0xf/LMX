@@ -2280,6 +2280,14 @@ fn: lmx_graph_place_store_reference (c.LmxGraph@: g; c.Lmx@: code; size_t: token
         row := lmx_graph_work_target(frame\rows + token)
         if: row = 0
             return: 3
+        # A frame row that still holds a declaration record (`@int: q @(data\x)` of the DATA of a call, opened by no read) is opened first, by the one opening of every route
+        # (lmx_graph_work_open_declaration; plan 29.12 step 4e): the write then goes into its pointer leaf.
+        if: lmx_graph_unopened_declaration(g, row) != 0
+            status := lmx_graph_work_open_declaration(g, @ row)
+            if: status != 0
+                return: status
+            ---
+        ---
         cell := row\cell
     ---
     # s5: the destination is the place's pointer leaf, and the value is its RECORD

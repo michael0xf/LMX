@@ -10440,7 +10440,7 @@ end: lmx_graph_language_word
 
 # A written field of an anonymous Structure in this subset, by its form only: a declaration of a place by its receiver
 # (the book, receiver-args-only) -- `int: name value` or `int: name` (2), `@: name int value` (3). Its name word and
-# value (0 for none) in the outs; 0 for any other form. A field `name: tail` is no field of this subset: it declares a
+# value (0 for none) in the outs, form 5 for a declaration record (class DECLARATION: its head's TypeRef is the place's description); 0 for any other form. A field `name: tail` is no field of this subset: it declares a
 # Structure name inside the written one (the book, colon-declares), no place (lmx_graph_merge_description).
 fn: lmx_graph_literal_field (c.LmxGraph@: g; @: raw; char@@: name; @@: value) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
@@ -10451,7 +10451,6 @@ fn: lmx_graph_literal_field (c.LmxGraph@: g; @: raw; char@@: name; @@: value) in
     c.Lmx@: record_leaf 0
     c.Lmx@: record_model 0
     c.Lmx@: record_candidate 0
-    c.Lmx@: int_pointer 0
     int: record_presence 0
     int: record_known 0
     name[0] := 0
@@ -10471,16 +10470,16 @@ fn: lmx_graph_literal_field (c.LmxGraph@: g; @: raw; char@@: name; @@: value) in
     # kind-10 arm above classified it.
     if: kind != 4
         return: 0
-    # A typed pointer record `@int: name value` (class DECLARATION, plan 29.12 step 5) is the field `@: name int value` of the old spelling: the same place, form 3 -- an int reference. The parts come as the
-    # builder stored them (lmx_graph_declaration_parts: the name, the head's TypeRef, the written value); a pointer to any other TYPE has no place in this subset.
+    # A declaration record (class DECLARATION: `@int: p @N\a`, plan 29.12 step 5) is a field of the written Structure by the ONE rule of a declaration: its place is made from the head's own TYPE (the TypeRef the builder stored,
+    # whatever it is) with the written value, the leaf maker of every route (lmx_graph_merge_literal_put). Form 5; the written value 0 for a record without one.
     if: c.lmx_graph_record_class(g, raw) = c.LMX_TYPE_CTOR_DECLARATION
         name[0] := c.lmx_graph_declaration_parts(g, raw, @ record_leaf, @ record_model, @ record_candidate, @ record_presence, @ record_known)
-        int_pointer := c.lmx_types_pointer_of((cast: (c.LmxArena@) g\arena), c.lmx_types_row_description((cast: (c.LmxArena@) g\arena), c.lmx_graph_code_row(c.LMX_TYPE_INT)), 1U)
-        if: name[0] = 0 || lmx_graph_language_word(state, name[0]) != 0 || record_candidate = 0 || record_model = 0 || record_model != int_pointer
+        if: name[0] = 0 || lmx_graph_language_word(state, name[0]) != 0 || record_model = 0
             name[0] := 0
             return: 0
-        value[0] := (cast: (@) record_candidate)
-        return: 3
+        if: record_presence != 0 && record_candidate != 0
+            value[0] := (cast: (@) record_candidate)
+        return: 5
     field := (cast: (c.Lmx@) raw)
     n := c.lmx_graph_count(field)
     head := c.lmx_graph_name_of(g, raw)
@@ -10785,13 +10784,34 @@ fn: lmx_graph_merge_literal_put (c.LmxGraph@: g; c.Lmx@: literal; c.Lmx@: made; 
     int: form 0
     int: number 0
     c.Lmx@: leaf_description 0
+    c.Lmx@: record_leaf 0
+    c.Lmx@: record_model 0
+    c.Lmx@: record_candidate 0
     size_t: leaf_size 0U
+    int: record_presence 0
+    int: record_known 0
+    int: status 0
     c.LmxWalkValue: leaf_value
     if: g = 0 || literal = 0 || made = 0 || index >= c.lmx_graph_count(literal) || index >= c.lmx_graph_count(made)
         return: 5
     form := lmx_graph_literal_field(g, c.lmx_graph_get_in(g, literal, index), @ name, @ written)
     if: form = 0
         return: 5
+    # A declaration record: the place is the leaf of the head's own description made with the evaluated written value (the one leaf maker, lmx_graph_leaf_from_value), or absent with the room of its value when none is
+    # written -- as the graph slot and the frame row of the same record are opened.
+    if: form = 5
+        if: c.lmx_graph_declaration_parts(g, c.lmx_graph_get_in(g, literal, index), @ record_leaf, @ record_model, @ record_candidate, @ record_presence, @ record_known) = 0 || record_model = 0
+            return: 4
+        if: value != 0
+            status := lmx_graph_leaf_from_value(g, record_model, value, @ place)
+        else:
+            status := c.lmx_graph_leaf_write(g, record_model, 0, @ place)
+        ---
+        if: status != 0
+            return: status
+        if: place = 0 || c.lmx_graph_name_address(g, place, name) != 0 || c.lmx_graph_put_in(g, made, index, place) != 0
+            return: 4
+        return: 0
     if: form = 4
         if: c.lmx_graph_put_in(g, made, index, c.lmx_graph_get_in(g, literal, index)) != 0
             return: 4

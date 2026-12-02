@@ -646,6 +646,14 @@ case("S4E_path_head_holder_record", "@int: q @(Box" + BS + "x), the head Box a r
      ["Case" + BS + "seen := " + BS + "(Case" + BS + "q) + 37"], "exit 0", "int: seen 42", STEP4,
      "the head of the path in the written value of q is a bare name, resolved backwards from the holder: Box stands before q; the step x after the `" + BS + "` is free of order")
 
+# ---- Plan 29.12 step 5 (Opus, 2 December): a written Structure of merge takes a declaration record as a field by the ONE rule -- the place is made from the record's own head TYPE, whatever it is.
+case("S5_merge_literal_pointer_int", "merge((int: a 1); (@int: p @x)): the field `@int: p @x` of the written Structure", "read", [],
+     ["int: x 5", "@: R merge((int: a 1); (@int: p @x))", "int: k 0", "k := " + BS + "(R" + BS + "p)", "Case" + BS + "seen := k + 37"], "exit 0", "int: seen 42", STEP4,
+     "the group `(@int: p @x)` is a field of the written Structure: its place is a pointer leaf to int made with the written value, read through R: 5")
+case("S5_merge_literal_pointer_char", "merge((int: a 1); (@char: p @c)): the field `@char: p @c` of the written Structure", "read", [],
+     ["char: c 5", "@: R merge((int: a 1); (@char: p @c))", "int: k 0", "k := " + BS + "(R" + BS + "p)", "Case" + BS + "seen := k + 37"], "exit 0", "int: seen 42", STEP4,
+     "the same rule for another head type: the place is a pointer leaf to char (no type branch); the read of its target into the int place goes by the table's pair char -> int: 5")
+
 names = [r[0] for r in ROWS]
 assert len(names) == len(set(names)), "two controls share a name"
 head = "program\tform\tcheck\texpected\texpected printed line after the run\trule"

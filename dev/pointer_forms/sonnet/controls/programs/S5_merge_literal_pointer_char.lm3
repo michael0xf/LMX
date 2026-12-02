@@ -1,0 +1,11 @@
+# S5_merge_literal_pointer_char: the same rule for another head type: the place is a pointer leaf to char (no type branch); the read of its target into the int place goes by the table's pair char -> int: 5
+# Form: merge((int: a 1); (@char: p @c)): the field `@char: p @c` of the written Structure
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    run:
+        char: c 5
+        @: R merge((int: a 1); (@char: p @c))
+        int: k 0
+        k := \(R\p)
+        Case\seen := k + 37

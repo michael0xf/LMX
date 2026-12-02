@@ -484,6 +484,22 @@ fn: lmx_graph_ref_of (c.LmxGraph@: g; @: cell) @
     return: lmx_graph_pointer_holding(g, c.lmx_types_pointer_of((cast: (c.LmxArena@) g\arena), under, 1U), cell)
 end: lmx_graph_ref_of
 
+# The read `\p` of a pointer LEAF as a VALUE (plan 29.12 step 4c; Opus, 2 December): the target of ANY TYPE -- the record at the address the leaf holds, with the TYPE of the target -- and nothing
+# else. A null pointer and a pointer without a value have no referent (2); an address the arena does not know is no place either (2). What a consumer needs of the value -- an int, a u8 -- is asked of it
+# by the table, as for any value. lmx_graph_deref_leaf below is the same read gated for the INT reader. 0 and the target in out; 2; 4 for no leaf.
+fn: lmx_graph_deref_target (c.LmxGraph@: g; @: pointer; @@: out) int
+    c.Lmx@: description 0
+    @: target void 0
+    if: g = 0 || pointer = 0 || out = 0
+        return: 4
+    if: lmx_graph_pointer_read(g, pointer, @ description, @ target) != 0 || target = 0
+        return: 2
+    if: c.lmx_range_classify(g\arena, target) = c.LMX_KIND_NONE
+        return: 2
+    out[0] := target
+    return: 0
+end: lmx_graph_deref_target
+
 # The read `\p` of a pointer LEAF, the ONE mechanism of the interpreter's `\` and of the code the tool emits: the address the leaf holds, the
 # data-read check by the pointer's reference class and the target's kind (lmx_check_data_read: a pointer to an int whose referent is an int
 # place; a null or valueless pointer has no referent), and the target in out -- the value record there, whatever its row; the caller reads the

@@ -2746,8 +2746,8 @@ end: lmx_graph_holder_atom
 # BEFORE the record (no forward visibility, so no cycle) and is opened by the same materialization in written order, the levels above answer lexically (lmx_graph_atom_target_context, never through an
 # activation) --; a `\` path takes its head so and the steps after it by lmx_graph_step, free of order. 0 and the target; 3 for a name that stands after the record or has two records; 0 - 1 for a name
 # that no level has (the caller reads the atom by the ordinary reader: the reserved `data`, a name of the C door); the answers of the opening and of the steps.
-fn: lmx_graph_holder_path (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: node; @@: out) int
-    @: inner void lmx_graph_ungroup(g, node)
+fn: lmx_graph_holder_path (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: reference_atom; @@: out) int
+    @: inner void lmx_graph_ungroup(g, reference_atom)
     @: left void 0
     c.Lmx@: above 0
     char@: name 0

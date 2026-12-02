@@ -2258,11 +2258,11 @@ end: lmx_graph_pointer_store_value
 fn: lmx_graph_admit_convert (@: place; c.Lmx@: held; c.Lmx@: source; c.LmxWalkValue@: value) int
     @: entry void 0
     @: storage void c.lmx_walk_value_storage(value)
-    c.LmxConvertEntry: convert 0
     if: storage = 0 || place = 0 || c.lmx_types_convert_find(source, held, @ entry) != 0 || entry = 0
         return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
-    convert := (cast: (c.LmxConvertEntry) entry)
-    if: convert(storage, place) != 0
+    # The entry is bound where the local is declared: the frontend lowers an assignment to a local of a function-pointer type as a call.
+    c.LmxConvertEntry: converter (cast: (c.LmxConvertEntry) entry)
+    if: converter(storage, place) != 0
         return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
     return: 0
 end: lmx_graph_admit_convert

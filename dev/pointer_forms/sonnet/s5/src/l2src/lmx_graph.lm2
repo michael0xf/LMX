@@ -2105,6 +2105,122 @@ fn: lmx_graph_array_step (c.LmxGraph@: g; @: value; c.Lmx@@: element; size_t@: s
     return: 0
 end: lmx_graph_array_step
 
+# The shape of an Array assignment (plan 29.12 step 3; ARRAY_STORAGE.en.md#array-assignment; the correction of design/revision-20261202/STEP3-ARRAY-ASSIGN.md rule 2a): the destination keeps
+# its length, so the source must be admitted by the shape the destination REQUIRES -- its axes over the element of the source, judged by the existing directed admission of Arrays (`[]int` takes a flat
+# `[2][3]int`, not the reverse; `[2][3]int` takes no `[3][2]int` and no `[][]int`) -- and hold exactly as many elements as the destination holds now. Nothing is written. 0; 4 for a
+# value that is no Array of a dense store, a TYPE the shape does not admit, or another count of elements.
+fn: lmx_graph_array_shape (c.LmxGraph@: g; @: destination; @: source) int
+    c.LmxArena@: arena (cast: (c.LmxArena@) g\arena)
+    c.Lmx@: dest_ref 0
+    c.Lmx@: source_ref 0
+    c.Lmx@: source_under 0
+    c.Lmx@: shape 0
+    size_t@: axes 0
+    size_t: rank 0U
+    int: ctor 0
+    c.LmxArray@: dest_array (cast: (c.LmxArray@) destination)
+    c.LmxArray@: source_array (cast: (c.LmxArray@) source)
+    c.VoidArray@: dest_data @ dest_array\array
+    c.VoidArray@: source_data @ source_array\array
+    if: g = 0 || lmx_graph_dense_array(g, destination) = 0 || lmx_graph_dense_array(g, source) = 0
+        return: 4
+    dest_ref := c.lmx_types_record_reference(arena, destination)
+    source_ref := c.lmx_types_record_reference(arena, source)
+    if: dest_ref = 0 || source_ref = 0
+        return: 4
+    if: c.lmx_types_level(arena, dest_ref, @ ctor, @ rank, @ axes, 0) = 0 || ctor != c.LMX_TYPE_CTOR_ARRAY || rank = 0U
+        return: 4
+    if: c.lmx_types_level(arena, source_ref, @ ctor, 0, 0, @ source_under) = 0 || ctor != c.LMX_TYPE_CTOR_ARRAY
+        return: 4
+    shape := c.lmx_types_array_of(arena, source_under, axes, rank)
+    if: shape = 0 || c.lmx_types_admits(arena, shape, source_ref) = 0
+        return: 4
+    if: dest_data\size != source_data\size
+        return: 4
+    return: 0
+end: lmx_graph_array_shape
+
+# 1 when the elements of two dense Arrays are one description: the same canonical description of the elements of their TypeRefs, or -- before an element row of the physical stores of int and
+# char -- the same physical store; the steps agree. A byte copy is then the copy of the elements.
+fn: lmx_graph_array_same_element (c.LmxGraph@: g; @: destination; @: source; c.Lmx@: dest_element; c.Lmx@: source_element; size_t: dest_stride; size_t: source_stride) int
+    int: type c.lmx_range_type_of(g\arena, destination)
+    if: dest_stride != source_stride
+        return: 0
+    if: dest_element != 0 && source_element != 0
+        return: (cast: (int) (lmx_graph_leaf_canonical(dest_element) = lmx_graph_leaf_canonical(source_element)))
+    return: (cast: (int) (type = c.lmx_range_type_of(g\arena, source) && type != c.LMX_TYPE_ARRAY_OF_DENSE))
+end: lmx_graph_array_same_element
+
+# The value of the element at cell of a dense Array, for the leaf writer: a described element is a leaf row (its walk value), the element of the physical store of int or char a cell of its pool
+# (the cell reader). 0, or 4.
+fn: lmx_graph_array_element_value (c.LmxGraph@: g; @: cell; c.LmxWalkValue@: out) int
+    if: lmx_graph_kind(g, cell) = 10
+        return: lmx_graph_leaf_walk_value(g, cell, out)
+    if: c.lmx_walk_value_cell((cast: (c.LmxArena@) g\arena), cell, out) != c.LMX_WALK_OK
+        return: 4
+    return: 0
+end: lmx_graph_array_element_value
+
+# An Array assignment (plan 29.12 step 3): `destination := source` of two Arrays copies the elements of the source into the existing storage of the destination; its descriptor, parent, TypeRef,
+# length, storage pointer and reserve stay and the source stays its own instance. Everything that can refuse is judged BEFORE the first write: the shape (lmx_graph_array_shape) and the element.
+# The same element description is a copy of the bytes (memmove: the snapshot of an overlapping source is the copy itself); another description is received element by element by the leaf writer
+# of the destination's element -- the pair of the table (L1.4) or the implicit throw convert -- into a staging Array of the destination's own TypeRef, and only a completed staging is moved
+# into the destination, so a refused element leaves no write. 0; 1 without memory; 4 for what the shape or an element description does not admit (a destination of the physical store of int or
+# char takes only its own element: those stores have no element row yet); the throw convert of a refused element as the leaf writer answers it.
+fn: lmx_graph_array_assign (c.LmxGraph@: g; @: destination; @: source) int
+    c.LmxArena@: arena (cast: (c.LmxArena@) g\arena)
+    c.Lmx@: dest_ref 0
+    c.Lmx@: dest_element 0
+    c.Lmx@: source_element 0
+    size_t: dest_stride 0U
+    size_t: source_stride 0U
+    c.LmxArray@: dest_array (cast: (c.LmxArray@) destination)
+    c.LmxArray@: source_array (cast: (c.LmxArray@) source)
+    c.VoidArray@: dest_data @ dest_array\array
+    c.VoidArray@: source_data @ source_array\array
+    c.LmxArray@: staging 0
+    c.VoidArray@: staging_data 0
+    @: source_cell void 0
+    @: staging_cell void 0
+    c.LmxWalkValue: value
+    size_t: count 0U
+    size_t: i 0U
+    int: same 0
+    int: status lmx_graph_array_shape(g, destination, source)
+    if: status != 0
+        return: status
+    count := dest_data\size
+    if: count = 0U
+        return: 0
+    if: lmx_graph_array_step(g, destination, @ dest_element, @ dest_stride) != 0 || lmx_graph_array_step(g, source, @ source_element, @ source_stride) != 0
+        return: 4
+    same := lmx_graph_array_same_element(g, destination, source, dest_element, source_element, dest_stride, source_stride)
+    if: same != 0
+        c.memmove(dest_data\data, (cast: (const: @) source_data\data), count * dest_stride)
+        return: 0
+    # Another element description: only a described destination has the element places the leaf writer admits into.
+    if: c.lmx_range_type_of(arena, destination) != c.LMX_TYPE_ARRAY_OF_DENSE || dest_element = 0
+        return: 4
+    dest_ref := c.lmx_types_record_reference(arena, destination)
+    status := c.lmx_array_new_typed(arena, 0, dest_ref, count, 0, @ staging)
+    if: status = c.LMX_ARRAY_NOMEM
+        return: 1
+    if: status != 0 || staging = 0
+        return: 4
+    staging_data := @ staging\array
+    while: i < count
+        if: lmx_graph_index_parts(g, source, (cast: (ullong) i), 0, @ source_cell) != 0 || lmx_graph_index_parts(g, (cast: (@) staging), (cast: (ullong) i), 0, @ staging_cell) != 0
+            return: 4
+        if: lmx_graph_array_element_value(g, source_cell, @ value) != 0
+            return: 4
+        status := lmx_graph_leaf_store(g, staging_cell, @ value)
+        if: status != 0
+            return: status
+        i := i + 1U
+    c.memmove(dest_data\data, (cast: (const: @) staging_data\data), count * dest_stride)
+    return: 0
+end: lmx_graph_array_assign
+
 fn: lmx_graph_leaf_read (c.LmxGraph@: g; @: value; c.Lmx@@: description; size_t@: size) int
     if: g = 0
         return: 4

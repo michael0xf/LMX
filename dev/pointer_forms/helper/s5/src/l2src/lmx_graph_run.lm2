@@ -1575,7 +1575,16 @@ fn: lmx_graph_work_open_row (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.Lmx@: da
         ---
     else:
         if: supplied != 0
-            status := lmx_graph_work_snapshot_value(g, row, supplied)
+            if: c.lmx_graph_dense_array(g, raw) != 0 && supplied\ref != 0 && c.lmx_graph_dense_array(g, supplied\ref) != 0
+                # An Array actual given to a DATA place that holds an Array instance is COPIED into it (plan 29.12 step 3; #retained-data-frame): the row takes the place as an
+                # unsupplied row does, and the elements of the actual go into the place's own storage -- descriptor, parent, TypeRef, length and storage stay.
+                status := lmx_graph_work_snapshot(g, row, raw)
+                if: status = 0
+                    status := c.lmx_graph_array_assign(g, raw, supplied\ref)
+                ---
+            else:
+                status := lmx_graph_work_snapshot_value(g, row, supplied)
+            ---
         else:
             # An own place opened with no actual and no value of its own: autofill first (lmx_graph_work_autofill).
             if: (row\loaded & 32) = 0 && lmx_graph_place_without_value(g, raw) != 0
@@ -2239,6 +2248,9 @@ end: lmx_graph_place_store_reference
 # The physical destination supplies ABI/SOURCE. A local destination is already
 # owned by its activation; explicit graph destinations use the same typed store.
 fn: lmx_graph_scalar_store_cell (c.LmxGraph@: g; @: cell; @: raw) int
+    # An Array place takes an Array by the element copy into its existing storage (plan 29.12 step 3): one operation for every route that ends here.
+    if: c.lmx_graph_dense_array(g, cell) != 0
+        return: c.lmx_graph_array_assign(g, cell, raw)
     return: lmx_graph_scalar_store_place(g, cell, raw, 1)
 end: lmx_graph_scalar_store_cell
 
@@ -2338,7 +2350,7 @@ fn: lmx_graph_known_place (c.LmxGraph@: g; c.Lmx@: code; char@: name; int: mode;
         return: 3
     value := c.lmx_graph_get_in(g, code, slot)
     actual := lmx_graph_own_kind(g, value)
-    if: kind = 0 || (actual != 1 && actual != 5 && actual != 6 && c.lmx_graph_kind(g, value) != 10 && lmx_graph_scalar_pool(g, value) = 0)
+    if: kind = 0 || (actual != 1 && actual != 5 && actual != 6 && c.lmx_graph_kind(g, value) != 10 && lmx_graph_scalar_pool(g, value) = 0 && c.lmx_graph_dense_array(g, value) = 0)
         return: 4
     if: lmx_graph_scalar_pool(g, value) != 0 && c.lmx_range_write_exact_blocked(g\arena, value, 0, 0, 0U) != 0
         return: 4
@@ -2612,6 +2624,9 @@ fn: lmx_graph_store_path_scalar (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @:
     c.LmxPool@: pool lmx_graph_scalar_pool(g, old)
     c.LmxWalkValue@: context 0
     @: fresh void 0
+    # The field is an Array instance: the assignment copies into its storage, the record stays where it is (plan 29.12 step 3); no fragment is replaced.
+    if: c.lmx_graph_dense_array(g, old) != 0
+        return: c.lmx_graph_array_assign(g, old, value)
     # L1.2 part 6, rule 3: a kind-10 element receives the value by the leaf writer; the record
     # and its TypeRef stay (no fragment replacement). The source arrives as a cell: its walk
     # value goes by the row's own route -- the restorer for a leaf record, the cell reader for
@@ -2820,7 +2835,7 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
             kind := 0
             # L1.2 part 6, rule 3: a kind-10 element takes the scalar branch and is written by
             # the leaf writer (lmx_graph_store_path_scalar).
-            if: c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) != 10 && lmx_graph_scalar_pool(g, c.lmx_graph_get_in(g, owner, slot)) = 0
+            if: c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) != 10 && lmx_graph_scalar_pool(g, c.lmx_graph_get_in(g, owner, slot)) = 0 && c.lmx_graph_dense_array(g, c.lmx_graph_get_in(g, owner, slot)) = 0
                 return: 4
             ---
         ---
@@ -5577,6 +5592,9 @@ fn: lmx_graph_admit_value (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; size_t: i
     ---
     if: out != actual
         c.memcpy((cast: (@) out), (cast: (const: @) actual), c.sizeof(c.LmxWalkValue))
+    # An Array formal admits an Array actual by its shape (plan 29.12 step 3); the elements go into the formal's own storage where the row is opened (lmx_graph_work_open_row).
+    if: c.lmx_graph_dense_array(g, formal) != 0 && out\ref != 0 && c.lmx_graph_dense_array(g, out\ref) != 0
+        return: c.lmx_graph_array_shape(g, formal, out\ref)
     branch := lmx_graph_primitive_branch(g, formal, pool)
     if: branch = 1
         return: lmx_graph_result_receive_as(g, c.LMX_TYPE_FOREIGN, (cast: (@) pool\scalar_abi), out)

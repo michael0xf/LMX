@@ -2027,7 +2027,9 @@ end: lm_graph_level_of
 
 # Is nd the switch of the target platform, a Frame `os:`? Its branches are structure only until the target selects one, and an unselected branch is
 # never read (the author, 2026-10-23, LMX_blog; docs/spec/kernel-implementation.en.md, "Target os selection occurs before semantic processing of
-# unselected branches"): no level inside it is compared here.
+# unselected branches"): no level inside it is compared here. The graph route selects no branch today (a program with an `os:` block answers run 3 on l14d: the block is
+# a Structure like another, and nothing in it is read), so no call of lm_graph_check_levels belongs to a selection here; the translator's selection
+# (lm_compiler_os_selected_branch, l2_frontend_helpers) is the one that reads a branch, and the check of the branch it selects is that selection's to make.
 fn: lm_graph_platform_switch (c.LmP0Node@: nd) int
     c.LmP0Frame@: fr 0
     c.LmP0Text@: head_text 0

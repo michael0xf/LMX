@@ -458,11 +458,11 @@ fn: lmx_graph_ref_int (c.LmxGraph@: g; @: cell) @
     return: lmx_graph_pointer_holding(g, c.lmx_types_pointer_of((cast: (c.LmxArena@) g\arena), row, 1U), cell)
 end: lmx_graph_ref_int
 
-# The read `\p` of a pointer leaf to an int, for the code the tool emits: the address the leaf holds, the data-read check by the
-# pointer's reference class and the target's kind (lmx_check_data_read: a pointer to an int whose referent is an int place; a null or
-# valueless pointer has no referent), then the number there. 0 and the number in out; 2 for a refused read, 1 for a target with no
-# number, 4 for no leaf. The emitted native code answers any other value than 0 by leaving.
-fn: lmx_graph_deref_leaf_int (c.LmxGraph@: g; @: pointer; int@: out) int
+# The read `\p` of a pointer LEAF, the ONE mechanism of the interpreter's `\` and of the code the tool emits: the address the leaf holds, the
+# data-read check by the pointer's reference class and the target's kind (lmx_check_data_read: a pointer to an int whose referent is an int
+# place; a null or valueless pointer has no referent), and the target in out -- the value record there, whatever its row; the caller reads the
+# value as its operation needs (the number of an int: lmx_graph_int_value). 0; 2 for a leaf without an address or a refused read; 4 for no leaf.
+fn: lmx_graph_deref_leaf (c.LmxGraph@: g; @: pointer; @@: out) int
     c.Lmx@: description 0
     @: target void 0
     int: status 0
@@ -473,8 +473,9 @@ fn: lmx_graph_deref_leaf_int (c.LmxGraph@: g; @: pointer; int@: out) int
     status := c.lmx_check_data_read(lmx_graph_pointer_class(g, pointer), lmx_graph_target_kind(g, target))
     if: status != 0
         return: status
-    return: lmx_graph_int_value(g, target, out)
-end: lmx_graph_deref_leaf_int
+    out[0] := target
+    return: 0
+end: lmx_graph_deref_leaf
 
 # An Lmx of count slots under parent (0: a root of the arena), its slots empty (§3.1). 0 without memory.
 fn: lmx_graph_lmx (c.LmxGraph@: g; c.Lmx@: parent; size_t: count) c.Lmx@

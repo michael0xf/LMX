@@ -30,6 +30,71 @@
 ([свидетельство](steps/witnesses/one-graph-typed-literals-20261118/notes.md)).
 Не выбирать bootstrap quick только потому, что в названии есть quick.
 
+<a id="s5-quick"></a>
+## Короткая сборка линии s5
+
+Для промежуточной проверки правок s5 используй `start_pf_s5.sh NEW_LABEL --quick FULL_BASE` в окне основного
+конвейера, согласованном с Opus. Сценарий собирает дерево s5 из коммита `HEAD` рабочего каталога
+`C:\Nyasha_Planet\LMX`. Сначала сохрани в коммите те исходники, которые хочешь проверить.
+
+Выбери **один** из двух вариантов запуска. Замени `sonnet` своим именем. Дата и время дают новую метку запуска.
+Метка начинается с латинской буквы или цифры и может содержать также `-` и `_`. В `base` укажи согласованную
+полную сборку с сохранённой сценой и журналами в `build2/opus-lw`. Для примеров подходит `a4e`.
+
+**Git Bash**
+
+~~~bash
+cd /c/Nyasha_Planet/LMX
+label="sonnet-s5-$(date -u +%Y%m%d-%H%M%S)"
+base=a4e
+bash dev/leaf_writer/opus/l1/start_pf_s5.sh "$label" --quick "$base"
+~~~
+
+**PowerShell**
+
+~~~powershell
+Set-Location 'C:\Nyasha_Planet\LMX'
+$label = 'sonnet-s5-' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss')
+$base = 'a4e'
+& 'C:\Git\bin\bash.exe' 'dev/leaf_writer/opus/l1/start_pf_s5.sh' $label --quick $base
+~~~
+
+При `label ... already used` задай новую метку. При `missing reference frontend` проверь, что на машине есть
+`build2/opus-lw/stage-<база>/opus-<база>-feh01/l2trans.exe`. Если базы здесь нет, уточни у Opus метку доступной
+полной сборки. Для `--quick` frontend задаёт аргумент `FULL_BASE`.
+
+### Что будет собрано и где посмотреть результат
+
+Сценарий сравнивает манифест с входами производителей полной базы. При правке ядра он один раз собирает runtime
+и затем Graph. При отдельной правке `l2_graph_tool.lm2` достаточно Graph, а при правке `tools/docs_*.lm2` —
+`lmxtool`. Изменения входов frontend (в том числе общего `l2_graph_build.lm2`), рецепта `tools/build.lm2`, общих
+модулей `lmxtool`, C-заголовков или неизвестного производственного входа включают полную цепочку сборки инструментов.
+При изменениях только в тестах инструменты берутся из базы.
+
+В `build2/opus-lw/` журнал `<метка>-overlay.out` содержит SHA коммита, `<метка>/quick-plan.log` — изменения и
+выбор производителей, `<метка>-build.out` — ход сборки. После сборки посмотри `<метка>-selftests.out` и
+`<метка>/quick-timing.txt`. Код возврата 0 означает успешное завершение короткого цикла. При совпадении всех
+входов, списка самопроверок и файлов инструментов сценарий может взять успешный результат из полной базы.
+В этом случае `<метка>/selftests-run/reused-from.txt` указывает исходный журнал. При правке ядра самопроверки
+выполняются заново. [Замеры и построчное сравнение с полной сборкой](steps/witnesses/s5-quick-build-20261202/notes.md)
+
+### Очередь и приёмка
+
+- Чтобы поставить запуск в очередь, в примере для Git Bash замени последнюю строку на
+  `bash dev/leaf_writer/opus/l1/queue_pf_s5.sh "$previous" "$label" --quick "$base"`. Перед этим присвой
+  `previous` метку прогона, окончания которого ждёшь. Сценарий возьмёт `HEAD` при старте новой сборки.
+- После правки ядра отдельно запусти контроли на уже собранном Graph из того же Git Bash. Команда использует
+  прикладной слот и пишет таблицу в `dev/pointer_forms/sonnet/controls/candidate-<метка>/RESULTS.md`.
+
+  ~~~bash
+  graph="build2/opus-lw/stage-$label/opus-$label-graph02/graph_trans-prod.exe"
+  python -I -B dev/pointer_forms/sonnet/controls/run_controls.py "$graph" "$label"
+  ~~~
+
+- Для приёмки уже собранного кандидата запусти четыре части графового набора командой
+  `bash dev/leaf_writer/opus/l1/run_lw_parts.sh "$label"`. Полный цикл с отдельной новой меткой запускается
+  командой `bash dev/leaf_writer/opus/l1/start_pf_s5.sh NEW_FULL_LABEL`.
+
 ## Какую команду выбирать
 
 Все команды ниже — существующие команды lmxtool, не новая сборочная инфраструктура.

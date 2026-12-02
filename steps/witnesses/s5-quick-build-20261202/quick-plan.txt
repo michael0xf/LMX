@@ -1,0 +1,12 @@
+reference C:\Nyasha_Planet\LMX\build2\opus-lw\stage-a4d, 1 changed producer inputs, 4 changed test inputs
+c59f56cbeb385090696b1eb42234eccf1e8f399610ae09451030d069d9c5515f -> 7a6a2a6f1c1bd5ff9edfef446bc2436d0ba4d7300843db846d250abdd06299cc  src/l2src/lmx_graph_run.lm2
+914a529b81fd62687bca7f150619ef2e917c994100188a2a93cd7a2cdd273475 -> 1fb442be917647d6c2fe6a09af358167911f2a9242a5c1a3d55fe5ba951899f2  tests/graph/checks_data_read_not_reference.expected
+ae6629a50c817d163db7ba01d2aa0884b6d6de24b30be047545af531be3e914b -> ba8e14d8213b4bc332cd995179c69a5af5fed1fe4949b8d82fc8e69f7c207884  tests/graph/checks_data_read_not_reference.lm3
+b270b6cee9bea49e4cc7e6da2ba88cd3723637afa7bafdcbc5c7ac654d0105c1 -> f197001f1944fdeb4114b281bbd7843feccb7c472219c9dc87370abd300c3d4f  tests/graph/received_field_read_refused.expected
+0e00ff52dba51dfeb61de988053a5aca641cc0cbea71551d306736c121c84f7c -> 921c1e6763b3fe62ffc8d53f3ed155817f7a1dca011f50c877add3d70791d982  tests/graph/received_field_read_refused.lm3
+reuse f0a602790c12206bbb1149956579cf06152059ea3dbe713ae5902a113d5a6dae  C:\Nyasha_Planet\LMX\build2\opus-lw\stage-a4d\opus-a4d-tool01\lmxtool-tool.exe
+reuse 2de9920171b8d5e265317347ef17f6b820e80cc94e5719883afdfe8f97a47199  C:\Nyasha_Planet\LMX\build2\opus-lw\stage-a4d\opus-a4d-feh01\l2trans.exe
+reuse 5e3ee03c00cd163a7d8ec6e2ca3942f65d25d6d77daa35f12d47f3d9ee157a42  C:\Nyasha_Planet\LMX\build2\opus-lw\stage-a4d\opus-a4d-feh01\l1trans.exe
+reuse af9fdae33655f8e6235310720787102921450f0f88f9b7bb2f365d372f553d37  C:\Nyasha_Planet\LMX\build2\opus-lw\stage-a4d\opus-a4d-feh01\l2_libc.o
+reuse 52ce29dadaeed2b1f2fcc601ad149b89f3e6fb5547dc32738e0e05b331807767  C:\Nyasha_Planet\LMX\build2\opus-lw\stage-a4d\opus-a4d-feh01\launch.txt
+plan quick reuse build build

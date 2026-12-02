@@ -1612,22 +1612,90 @@ fn: lmx_types_head_of (@c.LmxTypes: ctx; @c.Lmx: description; @@c.Lmx: under) in
     return: 1
 end: lmx_types_head_of
 
-# What stands after the TypeRef description (field 4 of its head): 0 nothing, 1 the value's bytes, 2 an address, 3 a
-# flat Lmx; -1 for another value.
-fn: lmx_types_payload_kind (@c.Lmx: description) int
+# The number in field `field` of the common head of a description a caller trusts -- the TypeRef a record carries, the
+# key of a pool (DESIGN-LEAF-WRITER 11.1): 1 the size and 2 the alignment of what stands after the TypeRef, 4 its payload
+# kind. Read without the table or its gate, as the restorer reads: the hot paths (the leaf record, the leaf taker, the
+# collector) use it. A fast path, not a second rule: PRECONDITION -- the description was taken from a TypeRef prefix (or
+# from the key of a pool that was made from one), canonical by construction; every other caller uses lmx_types_size,
+# lmx_types_align and lmx_types_payload_kind, which show the value to the table first. -1 for no description, a head
+# without that field, another field. The one reader of those fields: nothing outside this module reads them directly.
+fn: lmx_types_head_cell (@c.Lmx: description; size_t: field) int
+    if: description = 0 || (field != 1U && field != 2U && field != 4U)
+        return: 0 - 1
+    ---
+    @c.VoidArray: fields @ description\array
+    if: fields\size < 5U
+        return: 0 - 1
+    ---
+    @@: slots void (cast: (@@) fields\data)
+    @int: cell (cast: (@int) slots[field])
+    if: cell = 0
+        return: 0 - 1
+    ---
+    return: cell[0]
+end: lmx_types_head_cell
+
+# The same number of a value that must first be shown a description of the family with that head: -1 for another value.
+fn: lmx_types_head_number (@c.Lmx: description; size_t: field) int
     @c.Lmx: under 0
     int: found 0
+    if: description = 0
+        return: 0 - 1
+    ---
     lmx_types_enter()
     found := lmx_types_head_of(lmx_types_state(), description, @ under)
     lmx_types_leave()
     if: found = 0
         return: 0 - 1
     ---
-    @c.VoidArray: fields @ description\array
-    @@: slots void (cast: (@@) fields\data)
-    @int: cell (cast: (@int) slots[4])
-    return: cell[0]
+    return: lmx_types_head_cell(description, field)
+end: lmx_types_head_number
+
+# What stands after the TypeRef description (field 4 of its head): 0 nothing, 1 the value's bytes, 2 an address, 3 a
+# flat Lmx; -1 for another value.
+fn: lmx_types_payload_kind (@c.Lmx: description) int
+    return: lmx_types_head_number(description, 4U)
 end: lmx_types_payload_kind
+
+# The size of what stands after the TypeRef description (field 1 of its head), in bytes; -1 for another value.
+fn: lmx_types_size (@c.Lmx: description) int
+    return: lmx_types_head_number(description, 1U)
+end: lmx_types_size
+
+# The alignment of what stands after the TypeRef description (field 2 of its head); -1 for another value.
+fn: lmx_types_align (@c.Lmx: description) int
+    return: lmx_types_head_number(description, 2U)
+end: lmx_types_align
+
+# The element description of an Array description as it is written -- the fixed []int and []char and the composed
+# ones --, not its canonical form (lmx_types_element_of); 0 for any other value. Not seen by an arena: the caller
+# that needs the element in its own arena asks lmx_types_level.
+fn: lmx_types_array_element (@c.Lmx: description) c.Lmx@
+    @c.LmxTypes: ctx 0
+    @c.LmxTypeRefRow: row 0
+    @c.Lmx: under 0
+    if: description = 0
+        return: 0
+    ---
+    lmx_types_enter()
+    ctx := lmx_types_state()
+    if: ctx != 0
+        if: description = (cast: (@c.Lmx) ctx\int_array_type_ref)
+            under := lmx_types_element_of(ctx, (cast: (@c.Lmx) ctx\int_type_ref))
+        else:
+            if: description = (cast: (@c.Lmx) ctx\char_array_type_ref)
+                under := lmx_types_element_of(ctx, (cast: (@c.Lmx) ctx\char_type_ref))
+            else:
+                row := lmx_types_ref_of(ctx, description)
+                if: row != 0 && row\ctor = c.LMX_TYPE_CTOR_ARRAY
+                    under := (cast: (@c.Lmx) row\element)
+                ---
+            ---
+        ---
+    ---
+    lmx_types_leave()
+    return: under
+end: lmx_types_array_element
 
 # The description an absence description stands over -- its row description or its pointer --, or 0.
 fn: lmx_types_absent_of (@c.Lmx: description) c.Lmx@

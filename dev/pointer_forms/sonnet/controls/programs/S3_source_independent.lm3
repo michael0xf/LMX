@@ -1,11 +1,12 @@
-# S3_source_independent: the source stays its own instance: a later write into b is not seen by a
-# Form: a := b, b[0] := 9
+# S3_source_independent: the source stays its own instance: a later write into b (the elements of c) is not seen by a
+# Form: a := b, b := c
 # Norm: ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
 Case:
     int: seen 0
     run:
         [3]int: a [1 2 3]
         [3]int: b [4 5 6]
+        [3]int: c [7 8 9]
         a := b
-        b[0] := 9
+        b := c
         data\seen := a[0] + 38

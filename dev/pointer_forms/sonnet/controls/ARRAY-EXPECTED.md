@@ -94,13 +94,13 @@ write, so a refusal writes nothing; a snapshot is taken when the storages may ov
 | rows | expected |
 | --- | --- |
 | `G1_length_refused`, `G3_length_refused`, `G6_length_refused`, `V4_length_refused`, `V9_length_refused` (they were `*_admits`: the destination declared without a value, then `a := m`) | refusal: admitted by type, refused by length (the destination is empty) |
-| `G1_same_length` (`[][]int: a [[0 0 0] [0 0 0]]`), `G3_same_length` (`[]Model: a [Model Model Model]`), G6_same_length (below) | exit 0: the elements are copied, the length stays (`length(a) + a[5] + 30`, `length(a) + 39`) |
+| `G1_same_length` (`[][]int: a [[0 0 0] [0 0 0]]`), `G3_same_length` (`[3]Model: a` <- `[3]Model: m`, declarations without a value: a literal of Model elements answers run 4 on every candidate, T05_accept being open, so the directed admission of `[]Model` over `[3]Model` waits for it), G6_same_length (below) | exit 0: the elements are copied, the length stays (`length(a) + a[5] + 30`, `length(a) + 39`) |
 | `G1_keeps` | now with the destination of the matching length: after the assignment `typeof(a) = typeof(other)` holds |
 | `G6_same_length` | `[]int: a [0 0 0 0 0 0]` <- `[2][3]int`: exit 0. The shape check is the existing directed admission (`[]int` takes a flat `[2][3]int`, not the reverse; the author, 29 November) plus the source's element count equal to the destination's current length (Opus's correction of rule 2(a), 2 December): six elements are copied flat, the length stays 6, `a[5]` is the 6 of `m`. The refusal for the reverse stays in `G7_refused` (`[2][3]int` <- `[3][2]int`, refused by TYPE) |
 | `V4_empty_source` | `[]: a` <- `[]int: e`: exit 0, the lengths agree (0), nothing is copied. **V9 has no paired row**: a void destination of two axes has no layout to hold a nonempty source |
 | `G10_admits` | unchanged: exit 0, the lengths agree, `length(u) + 39` |
 | `G2`, `G4`, `G5`, `G7`, `G11`, `V5`, `V7`, `V10` | unchanged: refusals, now by the rule of the pair (shape, requirement) and no longer because every assignment answers 4 |
-| `S3_copy_local`, `S3_source_independent`, `S3_double_row` | the frame place by name: the elements of `b` are in `a`; a later write into `b` is not seen by `a`; an element row of double is copied the same way |
+| `S3_copy_local`, `S3_source_independent` (a later `b := c` stands for the write `b[0] := 9`, the int element write being the gap of V8g/V8h), `S3_double_row` | the frame place by name: the elements of `b` are in `a`; a later write into `b` is not seen by `a`; an element row of double is copied the same way |
 | `S3_copy_data_path`, `S3_copy_structure_path` | `data\arr := b`, `S\arr := b`: the same operation by the path routes |
 | `S3_self` | `a := a`: success, nothing changes (the snapshot) |
 | `S3_mismatch_no_write` | `[4]int` <- `[3]int` in a DATA field: refusal, the destination prints as it was: `([4]int: d [1 2 3 4])` (the harness checks the printed line of a refusal row) |

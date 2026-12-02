@@ -932,7 +932,9 @@ fn: lm_graph_emit_number (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: hol
                 return: status
             left := temps[0]
             temps[0] := temps[0] + 1
-            c.fprintf(f, "        int: l2_t%d 0\n        if: lmx_graph_kind(l2_g, l2_v%d) != 5\n            %s\n        if: lmx_graph_int_value(l2_g, lmx_arena_pointer_void_read(l2_v%d), @ l2_t%d) != 0\n            %s\n", left, value, leave_failure, value, left, leave_failure)
+            # s5: the operand of `\` is a pointer LEAF (the old int reference cell, kind 5, is gone): the read is the one entry of the graph
+            # module that checks the pointer's class and its target and gives the number (lmx_graph_deref_leaf_int; the interpreter's `\` does the same).
+            c.fprintf(f, "        int: l2_t%d 0\n        if: lmx_graph_deref_leaf_int(l2_g, l2_v%d, @ l2_t%d) != 0\n            %s\n", left, value, left, leave_failure)
             temp[0] := left
             return: 0
         if: count = 1U

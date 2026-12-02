@@ -518,6 +518,89 @@ fn: lmx_graph_work_snapshot_selected (c.LmxGraph@: g; c.LmxGraphWork@: row; @: r
     return: lmx_graph_work_snapshot_value(g, row, held)
 end: lmx_graph_work_snapshot_selected
 
+# The leaf of the head's description made WITH the written value (plan 29.12 step 4e): the value comes first, as a complete walker Value (the record read_received_value answers goes by the restorer of a leaf,
+# the cell reader of any other value), and the leaf is made with it by the one graph-side entry, never made absent and stored into (DESIGN-LEAF-WRITER 11.3). The one maker of the graph slot
+# (lmx_graph_slot_materialize) and of the frame row (lmx_graph_work_open_declaration). 0, or the answer of the walk and of the admission.
+fn: lmx_graph_leaf_from_value (c.LmxGraph@: g; c.Lmx@: model; @: value; @@: out) int
+    c.LmxWalkValue: walked
+    if: c.lmx_graph_kind(g, value) = 10
+        if: c.lmx_graph_leaf_walk_value(g, value, @ walked) != 0
+            return: 4
+        ---
+    else:
+        if: c.lmx_walk_value_cell(g\arena, value, @ walked) != c.LMX_WALK_OK
+            return: 4
+    ---
+    return: c.lmx_graph_leaf_with_value(g, model, @ walked, out)
+end: lmx_graph_leaf_from_value
+
+# A frame row whose cell is still a declaration record (class DECLARATION: `@int: q @x` of the DATA of a call, opened by no statement): 1 or 0.
+fn: lmx_graph_unopened_declaration (c.LmxGraph@: g; c.LmxGraphWork@: row) int
+    if: row = 0 || row\cell = 0
+        return: 0
+    return: (cast: (int) (c.lmx_graph_record_class(g, c.lmx_graph_binding_leaf(g, (cast: (@) row\cell))) = c.LMX_TYPE_CTOR_DECLARATION))
+end: lmx_graph_unopened_declaration
+
+# The opening of a declaration record on a FRAME ROW (plan 29.12 step 4e; Opus, 2 December: one materialization on every route). A bare-name read in the code of a call opens the row: the written value (when there is
+# one) is read in the scope of the owner of the row -- its code, a representative of the owner pushed over the running chain as lmx_graph_work_load does for its kinds --, the leaf of the head's description is
+# made WITH it (lmx_graph_leaf_from_value), or absent with the room of its value (lmx_graph_leaf_write) when nothing is written, and it replaces the record as the row's cell. A computed written value (a call, an
+# expression) runs here too: this is the bare-name read of a call, under the call-frame contract; an explicit path never gets here (PNX). The row is taken again by its index (the evaluation may grow the rows).
+# 0 and the new row in place[0]; 5 for a row of no live owner; the answers of the read and of the admission.
+fn: lmx_graph_work_open_declaration (c.LmxGraph@: g; c.LmxGraphWork@@: place) int
+    c.LmxGraphWork@: row place[0]
+    c.LmxGraphFrame@: owner 0
+    c.LmxActivation@: active 0
+    c.LmxActivation: representative
+    size_t: at 0U
+    c.Lmx@: leaf 0
+    c.Lmx@: model 0
+    c.Lmx@: candidate 0
+    int: presence 0
+    int: known 0
+    @: declaration void 0
+    @: value void 0
+    @: fresh void 0
+    int: status 0
+    if: row = 0 || row\cell = 0
+        return: 3
+    declaration := c.lmx_graph_binding_leaf(g, (cast: (@) row\cell))
+    if: c.lmx_graph_record_class(g, declaration) != c.LMX_TYPE_CTOR_DECLARATION
+        return: 0
+    if: c.lmx_graph_declaration_parts(g, declaration, @ leaf, @ model, @ candidate, @ presence, @ known) = 0 || model = 0
+        return: 4
+    active := lmx_graph_row_owner(g, row, @ owner, @ at)
+    if: active = 0
+        return: 5
+    row\loaded := row\loaded | 64
+    c.lmx_activation_push(g\arena, @ representative, 3, (cast: (c.Lmx@) active\code), (cast: (@@) active\refs), (cast: (@) active\values), active\width, (cast: (@) active\frame))
+    if: presence = 0 || candidate = 0
+        status := c.lmx_graph_leaf_write(g, model, 0, @ fresh)
+        if: status != 0
+            status := 4
+        ---
+    else:
+        status := lmx_graph_read_received_value(g, (cast: (c.Lmx@) active\code), candidate, 0, @ value)
+        if: status = 0
+            status := lmx_graph_leaf_from_value(g, model, value, @ fresh)
+        ---
+    ---
+    c.lmx_activation_pop(g\arena, @ representative)
+    row := owner\rows + at
+    place[0] := row
+    row\loaded := row\loaded & -65
+    if: status != 0
+        return: status
+    if: fresh = 0
+        return: 4
+    row\cell := fresh
+    row\expected_kind := c.lmx_graph_own_kind(g, fresh)
+    status := lmx_graph_frame_leaf_value(g, row)
+    if: status != 0
+        return: status
+    row\loaded := row\loaded | 1
+    return: 0
+end: lmx_graph_work_open_declaration
+
 fn: lmx_graph_work_load (c.LmxGraph@: g; c.LmxGraphWork@@: place) int
     c.LmxGraphWork@: row place[0]
     c.LmxGraphFrame@: owner 0
@@ -534,6 +617,14 @@ fn: lmx_graph_work_load (c.LmxGraph@: g; c.LmxGraphWork@@: place) int
         return: 3
     if: (row\loaded & 64) != 0
         return: 5
+    # A row that holds a declaration record no statement has opened (`@int: q @x` of the DATA of a call) is opened by the read -- the one opening of every route (lmx_graph_work_open_declaration).
+    if: lmx_graph_unopened_declaration(g, row) != 0
+        status := lmx_graph_work_open_declaration(g, place)
+        if: status != 0
+            return: status
+        row := place[0]
+        current := (cast: (c.LmxWalkValue@) (@ row\value))
+    ---
     kind := lmx_graph_deferred_kind(g, (cast: (@) row\cell))
     if: kind != 0 && (row\loaded & 1) = 0
         active := lmx_graph_row_owner(g, row, @ owner, @ at)
@@ -2619,15 +2710,7 @@ fn: lmx_graph_slot_materialize (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot) int
         status := lmx_graph_holder_value(g, owner, slot, candidate, @ value)
         if: status != 0
             return: status
-        if: c.lmx_graph_kind(g, value) = 10
-            if: c.lmx_graph_leaf_walk_value(g, value, @ walked) != 0
-                return: 4
-            ---
-        else:
-            if: c.lmx_walk_value_cell(g\arena, value, @ walked) != c.LMX_WALK_OK
-                return: 4
-        ---
-        status := c.lmx_graph_leaf_with_value(g, model, @ walked, @ fresh)
+        status := lmx_graph_leaf_from_value(g, model, value, @ fresh)
         if: status != 0
             return: status
         ---
@@ -2646,53 +2729,88 @@ fn: lmx_graph_ungroup (c.LmxGraph@: g; @: raw) @
     return: inner
 end: lmx_graph_ungroup
 
-# The value a declaration record of the graph writes, read in the scope of the Structure that HOLDS the record (plan 29.12 step 4d; Opus, 2 December): the lexical scope of its declaration, its own places -- the
-# running activation's rows are the working copies of its CODE and answer nothing for a graph record's own declaration. A name -- `p`, `(p)`, or the operand of `@p` or `@(p)`: a reference atom, which selects and executes nothing (#path-reads-no-execution) -- that is a record of owner (lmx_graph_data_find) must
-# stand BEFORE the record (no forward visibility: a record reaches only earlier records, so no cycle), is opened by the same materialization in written order, and is the place itself: the address `@p` of
-# a record is its leaf's address (lmx_graph_ref_of). A name no record of owner has -- a place of an enclosing level, a literal, any other expression -- is read by the ordinary reader. 0 and the value in out;
-# 3 for a name that stands after the record or has two records; the answers of the opening and of the read.
-fn: lmx_graph_holder_value (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: candidate; @@: out) int
+# A reference atom of a graph record's written value (the book #path-reads-no-execution; Opus, 2 December): a bare name, or a `\` path whose head is one -- a group around either is the same atom. 1 or 0.
+fn: lmx_graph_holder_atom (c.LmxGraph@: g; @: raw) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
-    c.Lmx@: expression 0
-    @: operand void 0
-    @: target void 0
+    @: inner void lmx_graph_ungroup(g, raw)
+    if: state = 0 || inner = 0
+        return: 0
+    if: c.lmx_graph_kind(g, inner) = 2 && c.lmx_graph_name_of(g, inner) = 0
+        return: 1
+    if: c.lmx_graph_kind(g, inner) = 4 && c.lmx_graph_name_of(g, inner) = 0 && c.lmx_graph_count((cast: (c.Lmx@) inner)) = 3U && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) inner), 1U)) = state\w_deref
+        return: lmx_graph_holder_atom(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) inner), 0U))
+    return: 0
+end: lmx_graph_holder_atom
+
+# The target of a reference atom of the record at slot of owner, resolved from the declaration (plan 29.12 step 4e): a BARE NAME goes backwards and upwards from the holder -- a record of owner must stand
+# BEFORE the record (no forward visibility, so no cycle) and is opened by the same materialization in written order, the levels above answer lexically (lmx_graph_atom_target_context, never through an
+# activation) --; a `\` path takes its head so and the steps after it by lmx_graph_step, free of order. 0 and the target; 3 for a name that stands after the record or has two records; 0 - 1 for a name
+# that no level has (the caller reads the atom by the ordinary reader: the reserved `data`, a name of the C door); the answers of the opening and of the steps.
+fn: lmx_graph_holder_path (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: reference_atom; @@: out) int
+    @: inner void lmx_graph_ungroup(g, reference_atom)
+    @: left void 0
+    c.Lmx@: above 0
     char@: name 0
     size_t: at 0U
+    size_t: above_at 0U
     size_t: found 0U
-    int: shaped 0
     int: status 0
-    if: out = 0 || state = 0
+    if: out = 0 || inner = 0
         return: 4
-    # A group selects and executes nothing: `(p)` is p, `((p))` too.
-    operand := lmx_graph_ungroup(g, candidate)
-    if: c.lmx_graph_kind(g, operand) = 2 && c.lmx_graph_name_of(g, operand) = 0
-        name := c.lmx_graph_word_text(g, operand)
-        shaped := 2
-    if: shaped = 0 && c.lmx_graph_kind(g, candidate) = 4 && c.lmx_graph_name_of(g, candidate) = 0 && c.lmx_graph_count((cast: (c.Lmx@) candidate)) = 2U
-        expression := (cast: (c.Lmx@) candidate)
-        operand := lmx_graph_ungroup(g, c.lmx_graph_get_in(g, expression, 1U))
-        if: c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, expression, 0U)) = state\w_at && c.lmx_graph_kind(g, operand) = 2 && c.lmx_graph_name_of(g, operand) = 0
-            name := c.lmx_graph_word_text(g, operand)
-            shaped := 1
-        ---
-    ---
-    if: shaped != 0 && name != 0
-        found := lmx_graph_data_find(g, owner, name, 0, 0U, @ at)
-        if: found = 0U
-            shaped := 0
-        ---
-    ---
-    if: shaped = 0 || name = 0
-        return: lmx_graph_read_received_value(g, owner, candidate, 0, out)
-    if: found != 1U || at >= slot
+    if: c.lmx_graph_kind(g, inner) = 4 && c.lmx_graph_name_of(g, inner) = 0 && c.lmx_graph_count((cast: (c.Lmx@) inner)) = 3U
+        status := lmx_graph_holder_path(g, owner, slot, c.lmx_graph_get_in(g, (cast: (c.Lmx@) inner), 0U), @ left)
+        if: status != 0
+            return: status
+        return: lmx_graph_step(g, left, c.lmx_graph_get_in(g, (cast: (c.Lmx@) inner), 2U), out)
+    name := c.lmx_graph_word_text(g, inner)
+    if: name = 0
+        return: 0 - 1
+    found := lmx_graph_data_find(g, owner, name, 0, 0U, @ at)
+    if: found > 1U
         return: 3
-    status := lmx_graph_slot_materialize(g, owner, at)
+    if: found = 1U
+        if: at >= slot
+            return: 3
+        status := lmx_graph_slot_materialize(g, owner, at)
+        if: status != 0
+            return: status
+        out[0] := c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, owner, at))
+        if: out[0] = 0
+            return: 3
+        return: 0
+    out[0] := lmx_graph_atom_target_context(g, owner, name, @ above, @ above_at, 1, @ status)
     if: status != 0
         return: status
-    target := c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, owner, at))
-    if: target = 0
-        return: 3
-    if: shaped = 1
+    if: out[0] = 0
+        return: 0 - 1
+    return: 0
+end: lmx_graph_holder_path
+
+# The value a declaration record of the graph writes, read in the scope of the Structure that HOLDS the record (plan 29.12 step 4d/4e; Opus, 2 December): the lexical scope of its declaration, its own places --
+# the running activation's rows are the working copies of its CODE and answer nothing for a graph record's own declaration. A reference atom -- a bare name, `@name`, `@(name)`, a `\` path whose head is a bare
+# name, a group around any of them: it selects and executes nothing (#path-reads-no-execution) -- resolves from the declaration by lmx_graph_holder_path; the address `@atom` of a record is its leaf's address
+# (lmx_graph_ref_of). Any other written value -- a literal, a call, an expression -- is read by the ordinary reader, as is an atom no level has (the reserved `data`). 0 and the value in out; 3 for a name that
+# stands after the record or has two records; the answers of the opening and of the read.
+fn: lmx_graph_holder_value (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: candidate; @@: out) int
+    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+    @: inner void lmx_graph_ungroup(g, candidate)
+    @: atom void inner
+    @: target void 0
+    int: reference 0
+    int: status 0
+    if: out = 0 || state = 0 || inner = 0
+        return: 4
+    if: c.lmx_graph_kind(g, inner) = 4 && c.lmx_graph_name_of(g, inner) = 0 && c.lmx_graph_count((cast: (c.Lmx@) inner)) = 2U && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) inner), 0U)) = state\w_at
+        atom := lmx_graph_ungroup(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) inner), 1U))
+        reference := 1
+    if: lmx_graph_holder_atom(g, atom) = 0
+        return: lmx_graph_read_received_value(g, owner, candidate, 0, out)
+    status := lmx_graph_holder_path(g, owner, slot, atom, @ target)
+    if: status = 0 - 1
+        return: lmx_graph_read_received_value(g, owner, candidate, 0, out)
+    if: status != 0
+        return: status
+    if: reference != 0
         out[0] := c.lmx_graph_ref_of(g, target)
         if: out[0] = 0
             return: 4
@@ -3978,6 +4096,12 @@ fn: lmx_graph_resolve_value (c.LmxGraph@: g; c.Lmx@: scope; char@: name; int: pr
     out[0] := 0
     if: status != 0
         return: status
+    if: row != 0 && prepare != 0 && lmx_graph_unopened_declaration(g, row) != 0
+        status := lmx_graph_work_load(g, @ row)
+        if: status != 0
+            return: status
+        value := row\cell
+    ---
     if: row != 0 && lmx_graph_deferred_kind(g, (cast: (@) row\cell)) != 0
         if: prepare = 0
             return: 0
@@ -6453,8 +6577,9 @@ fn: lmx_graph_block_declaration_record (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: ho
     if: c.lmx_graph_record_class(g, drow\cell) != c.LMX_TYPE_CTOR_DECLARATION
         return: lmx_graph_frame_leaf_store(g, drow, @ walked)
     ---
+    # The one leaf maker (lmx_graph_leaf_from_value), as the graph slot and the frame row of a read make theirs; mode 2 and the former place above store into an existing leaf with the walked value.
     @: fresh void 0
-    status := c.lmx_graph_leaf_with_value(g, model, @ walked, @ fresh)
+    status := lmx_graph_leaf_from_value(g, model, value, @ fresh)
     if: status != 0
         return: status
     drow\cell := fresh

@@ -55,3 +55,19 @@ actuals copy into that field under the same admission and shape contract». `ARR
 Строк набора, где Array присваивается Array, опись не нашла; примеры автора (`array_storage/021`, `022`,
 `assignment_forms/003`, `013`, `021`) и отложенные тесты `tests/array_pointer_revision/src/001`, `003`, `008` —
 кандидаты в контроли этого шага, их ожидания — как записаны автором.
+
+## Приёмка (Opus, 2 декабря)
+
+Шаг принят на сборке `a3c` (кандидат `1e1c3e1dd`; `cd78d6b35` и `5e43d898e` — маршрут по имени: место кадра с
+экземпляром Array доходит до `lmx_graph_array_assign`):
+- присваивание Array проходит по всем маршрутам: имя (`S3_copy_local`, `S3_self`, `S3_double_row`, `G1_same_length`,
+  `G1_keeps`, `G6_same_length` — плоский `[2][3]int` в `[]int` длины 6, `G10_admits`, `V4_empty_source`), путь
+  (`S3_copy_data_path`, `S3_copy_structure_path`), элемент другой строки по паре таблицы (`S3_element_pair`), удержанный
+  DATA (`S3_retained_actual`), независимость источника (`S3_source_independent`), элементы модели (`G3_same_length`);
+- отказы по правилу: длина (`G1/G3/G6/V4/V9_length_refused`), форма без частичной записи (`S3_mismatch_no_write`),
+  элемент вне пары без частичной записи (`S3_element_refused_no_write`);
+- самопроверки 19/0; набор равен шагу 2 (378 / 471).
+Правило контролей (Sonnet): отказная строка что-то значит, только если принимающая строка той же формы проходит; поэтому
+отказы `G3`/`G4`/`G5` с литералом `[Model Model Model]` пусты, пока литералы элементов модели не работают (открыто,
+как `T05`). Открыто: указатель на Array (`G8_admits`, `@[]int: p @a`) — шаг 4.
+

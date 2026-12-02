@@ -48,6 +48,18 @@ def place(ident, form, name, data, rule):
     absent(ident, form, name, data, [], rule)
 
 
+def instance(ident, form, name, data, before, rule, length):
+    """An Array declared without a value has its instance at once (step 2 of 29.12): `length(name)` is the product of the given lengths, 0 when one is not given."""
+    case(ident + "_instance", form, "instance", data, before + [form, "data" + BS + "seen := length(%s) + %d" % (name, 42 - length)], "exit 0",
+         "int: seen 42", rule + "; ARRAY_STORAGE #array-declaration (the declaration creates the instance, no uninit:Array)",
+         "the declaration creates its instance: length %d" % length)
+
+
+def place_instance(ident, form, name, data, rule, length):
+    accept(ident, form, data, [], rule)
+    instance(ident, form, name, data, [], rule, length)
+
+
 def same_type(ident, form, name, other, data, before, rule):
     """Two spellings of one complete requirement have one TypeRef."""
     case(ident + "_same_type", form, "same type", data,
@@ -69,8 +81,8 @@ place("T02", "@int: left", "left", [], S1)
 case("T02_assign", "@int: left", "assign", [],
      ["int: v 40", "@int: left", "left := @v", "data\\seen := \\left + 2"], "exit 0", "int: seen 42",
      S1 + "; section 2 (address initializer)", "an address written later is read through the reference")
-place("T03", "[]Model: arr", "arr", MODEL, S1)
-place("T04", "[]int: values", "values", [], S1)
+place_instance("T03", "[]Model: arr", "arr", MODEL, S1, 0)
+place_instance("T04", "[]int: values", "values", [], S1, 0)
 accept("T05", "[]Model: arr [Model Model]", MODEL, [], S1)
 case("T05_identity", "[]Model: arr [Model Model]", "identity", MODEL,
      ["[]Model: arr [Model Model]", "arr[0]\\x := 20", "data\\seen := Model\\x + arr[1]\\x + length(arr)"], "exit 0",
@@ -93,21 +105,21 @@ case("S1_null", "@int: q 0", "null", [],
 # Section 2, composed types.
 place("C01", "@@int: pp", "pp", [], S2)
 place("C02", "@@@int: ppp", "ppp", [], S2)
-place("C03", "[]@int: pointers", "pointers", [], S2)
+place_instance("C03", "[]@int: pointers", "pointers", [], S2, 0)
 place("C04", "@[]int: arrayPtr", "arrayPtr", [], S2)
 case("C04_address", "@[]int: arrayPtr", "initializer", [],
      ["[]int: a [1 2 3]", "@[]int: arrayPtr @a", "if: arrayPtr = nil", "    data\\seen := 1", "else:",
       "    data\\seen := 42"], "exit 0", "int: seen 42", S2 + " (an address initializer after the name)",
      "an address initializer gives a value")
-place("C05", "[][]int: plane", "plane", [], S2)
-place("C06", "[][][]int: arr", "arr", [], S2)
-place("C07", "[][3]int: plane", "plane", [], S2)
-place("C08", "[2][5]int: plane", "plane", [], S2)
-place("C09", "[2]Model: models", "models", MODEL, S2)
-place("C10", "[]@[]int: links", "links", [], S2)
-place("C11", "[]@@int: chains", "chains", [], S2)
+place_instance("C05", "[][]int: plane", "plane", [], S2, 0)
+place_instance("C06", "[][][]int: arr", "arr", [], S2, 0)
+place_instance("C07", "[][3]int: plane", "plane", [], S2, 0)
+place_instance("C08", "[2][5]int: plane", "plane", [], S2, 10)
+place_instance("C09", "[2]Model: models", "models", MODEL, S2, 2)
+place_instance("C10", "[]@[]int: links", "links", [], S2, 0)
+place_instance("C11", "[]@@int: chains", "chains", [], S2, 0)
 place("C12", "@[]@int: pointerArrayPtr", "pointerArrayPtr", [], S2)
-place("C13", "[]@: refs", "refs", [], S2)
+place_instance("C13", "[]@: refs", "refs", [], S2, 0)
 place("C14", "@[]Model: modelsPtr", "modelsPtr", MODEL, S2)
 case("C_order", "@[]int: b", "order", [],
      ["[]@int: a", "@[]int: b", "if: typeof(a) = typeof(b)", "    data\\seen := 1", "else:", "    data\\seen := 42"],
@@ -136,7 +148,7 @@ accept("D06", "[](2)@(3)int: pointers", [], [], S6)
 same_type("D06", "[](2)@(3)int: pointers", "pointers", "[][]@@@int", [], [], S6)
 accept("D07", "@(3)[](2)int: arrayPtr", [], [], S6)
 same_type("D07", "@(3)[](2)int: arrayPtr", "arrayPtr", "@@@[][]int", [], [], S6)
-place("D08", "[5]@: voidarray", "voidarray", [], S6)
+place_instance("D08", "[5]@: voidarray", "voidarray", [], S6, 5)
 accept("D09", "[](2)@(3): arr", [], [], S6)
 same_type("D09", "[](2)@(3): arr", "arr", "[][]@@@", [], [], S6)
 
@@ -175,7 +187,7 @@ case("L07_null", "@@int: q 0", "null", [],
 # Plan 29.9 (next_core_tasks_v3.md:1516-1517): a qualified base Lib\T in both chains and a zero axis size.
 P29 = "plan 29.9 (next_core_tasks_v3.md:1516-1518); " + S2
 LIB = ["Lib:", "    T:", "        int: x 1"]
-place("Q01", "[]@Lib\\T: refs", "refs", LIB, P29)
+place_instance("Q01", "[]@Lib\\T: refs", "refs", LIB, P29, 0)
 same_type("Q01", "[]@Lib\\T: refs", "refs", "[]@Lib\\T", LIB, [], P29)
 place("Q02", "@[]Lib\\T: arrayPtr", "arrayPtr", LIB, P29)
 same_type("Q02", "@[]Lib\\T: arrayPtr", "arrayPtr", "@[]Lib\\T", LIB, [], P29)
@@ -184,7 +196,7 @@ case("Q_order", "@[]Lib\\T: b", "order", LIB,
       "    data\\seen := 42"], "exit 0", "int: seen 42", P29 + " (the leftmost prefix is outermost)",
      "the two chains over the qualified base are different types")
 ZERO = "plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634)"
-place("Z01", "[0]int: z", "z", [], ZERO + " (an initializer is still required for a ready empty value)")
+place_instance("Z01", "[0]int: z", "z", [], ZERO + " (an initializer is still required for a ready empty value)", 0)
 same_type("Z01", "[0]int: z", "z", "[0]int", [], [], ZERO)
 case("Z01_open", "[0]int: z", "order", [],
      ["[]int: u", "[0]int: z", "if: typeof(z) = typeof(u)", "    data\\seen := 1", "else:", "    data\\seen := 42"],
@@ -307,6 +319,37 @@ case("V9_admits", "a := m", "admits", [], [MATRIX, "[](2): a", "a := m", "data\\
      "int: seen 42", VOID, "a void Array of two axes admits [2][3]int")
 case("V10_refused", "a := m", "refusal", [], [MATRIX, "[](3): a", "a := m", "data\\seen := 1"], "refusal", "", VOID,
      "three axes do not admit two")
+
+OK_EARLY = ["Case:", "    int: seen 0", "    run:", "        data" + BS + "seen := 42"]
+# Plan 29.12, step 2 (design/revision-20261202/STEP2-ARRAY-INSTANCE.md): the declaration of an Array creates its instance; fixed when every length is given
+# (storage at once, no capacity), dynamic otherwise (length 0, a reserve that is a multiple of the given lengths). The expectations are the norm's, written
+# before the build; no row reads an element that was not written.
+ARR = "ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2"
+case("A1_dynamic_empty", "[]int: a", "instance", [], ["[]int: a", "data" + BS + "seen := length(a) + 42"], "exit 0", "int: seen 42", ARR,
+     "a dynamic Array without a value is an empty instance: length 0")
+case("A1_capacity_zero", "[]int: a, sys" + BS + "capacity(a)", "instance", [], ["[]int: a", "data" + BS + "seen := sys" + BS + "capacity(a) + 42"], "exit 0", "int: seen 42", ARR,
+     "no given length: reserve 0")
+case("A1_required", "[]int: a, required: a", "instance", [], ["[]int: a", "required: a", "data" + BS + "seen := 42"], "exit 0", "int: seen 42", ARR,
+     "the instance is a value: required is satisfied")
+case("A1_typeof", "[]int: a, typeof(a)", "instance", [], ["[]int: a", "[]int: b [1 2]", "if: typeof(a) = typeof(b)", "    data" + BS + "seen := 42"], "exit 0", "int: seen 42", ARR,
+     "its type is the TypeRef []int")
+case("A2_fixed_write_read", "[3]int: a, a[1] := 5", "instance", [], ["[3]int: a", "a[1] := 5", "data" + BS + "seen := a[1] + 37"], "exit 0", "int: seen 42", ARR,
+     "a fixed Array: length 3 at once, a write at an index and the read give the written value (an unwritten element is never read)")
+case("A2_fixed_length", "[3]int: a, length(a)", "instance", [], ["[3]int: a", "data" + BS + "seen := length(a) + 39"], "exit 0", "int: seen 42", ARR,
+     "all lengths given: the length is the product")
+case("A3_zero_fixed", "[0]int: a", "instance", [], ["[0]int: a", "data" + BS + "seen := length(a) + 42"], "exit 0", "int: seen 42", ARR,
+     "a zero length is a given length: a fixed empty Array")
+case("A4_dynamic_reserve", "[][3]int: a, sys" + BS + "capacity(a)", "instance", [], ["[][3]int: a", "int: reserve sys" + BS + "capacity(a)", "if: reserve % 3 = 0",
+     "    data" + BS + "seen := 42"], "exit 0", "int: seen 42", ARR + "; the reserve is the implementation's, a multiple of the product of the given lengths",
+     "a dynamic Array with one given axis: length 0, the reserve is a multiple of 3")
+case("A5_computed_fixed", "[n]int: a with a computed n", "instance", [], ["int: n 4", "[n]int: a", "data" + BS + "seen := length(a) + 38"], "exit 0", "int: seen 42", ARR,
+     "a computed length known at the reach of the declaration is a given length: fixed")
+case("A6_axes_without_lengths", "[](2)int: a", "instance", [], ["[](2)int: a", "data" + BS + "seen := length(a) + 42"], "exit 0", "int: seen 42", ARR,
+     "axes without lengths: dynamic, length 0")
+case("A7_pointer_absent", "@[]int: p", "absent", [], ["@[]int: p", "if: p = nil", "    data" + BS + "seen := 42"], "exit 0", "int: seen 42", ARR + "; a pointer keeps its typed absence",
+     "an Array pointer without a value is still absent: no instance of its target")
+raw("A8_nil_refused", "[]int: a nil", "refusal", ["[]int: a nil"] + OK_EARLY, "refusal", "", ARR + "; design STEP2 section 5",
+    "an Array has no absent value: `T: name nil` of an Array TYPE is a build refusal (answer 2, 'an Array has no absent value')")
 
 # Plan 29.11, step 1 (design/revision-20261201/STEP1-REDECLARATION.md): two declarations of a variable of one name on one level are refused
 # at the graph build. The expectations are written from the book (#shadowing-levels) before the build; the accepting rows must pass for the

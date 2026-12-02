@@ -1,9 +1,0 @@
-# C06_absent: no value, so it is nil
-# Form: [][][]int: arr
-# Norm: TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
-Case:
-    int: seen 0
-    run:
-        [][][]int: arr
-        if: arr = nil
-            data\seen := 42

@@ -1,0 +1,9 @@
+# A7_pointer_absent: an Array pointer without a value is still absent: no instance of its target
+# Form: @[]int: p
+# Norm: ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2; a pointer keeps its typed absence
+Case:
+    int: seen 0
+    run:
+        @[]int: p
+        if: p = nil
+            data\seen := 42

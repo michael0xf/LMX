@@ -1,0 +1,8 @@
+# D08_instance: the declaration creates its instance: length 5
+# Form: [5]@: voidarray
+# Norm: TYPE_DECLARATION_FORMS section 6; ARRAY_STORAGE #array-declaration (the declaration creates the instance, no uninit:Array)
+Case:
+    int: seen 0
+    run:
+        [5]@: voidarray
+        data\seen := length(voidarray) + 37

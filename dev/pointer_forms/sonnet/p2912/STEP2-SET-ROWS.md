@@ -1,0 +1,27 @@
+# Plan 29.12, step 2: set rows whose print or answer changes (found by search, before the build)
+
+Sonnet, 2 December 2026. Rule: `design/revision-20261202/STEP2-ARRAY-INSTANCE.md` (the declaration of an Array creates its instance; point 6: the readers of the absence go).
+Search: every `.lm2`, `.lm3`, `.lmx` and `.expected` of `dev/test_migration`, `selfbuild/tests`, `tests` outside `history`, `docs/spec` for a line that starts with an Array TYPE head and
+declares a name with no value (`scan_arrays_loose.py`, scratchpad; a regular expression by line, nested parentheses of a head included), and for the `$array-place` forms of the goldens.
+The expectations by the rule are Opus's to write; each row below says what the old golden holds and what the rule touches.
+
+## Rows
+
+| row (program, golden) | declaration | old golden | what the rule changes |
+| --- | --- | --- | --- |
+| `selfbuild/tests/graph/address_array_type_refs.lm3` / `.expected` (copy in `dev/test_migration/helper/batches/20`, card `cards.tsv:587`, `graph-full`) | `[]@: openAddresses`, `[5]@: fiveAddresses`, `[](2)@(3): arr`, `[][]@@@: repeated` | `([]@: openAddresses)`, `([5]@: fiveAddresses)`, `([][]@(3): arr)`, `([][]@(3): repeated)`: the printed graph writes the declaration of absence, `T: name` | each is an instance: dynamic, length 0 (`[]@`, `[](2)@(3)`, `[][]@@@`), fixed, length 5 (`[5]@`, five null pointer elements); the print of the declaration is the print of an instance. The `Observed` values (`length`, `equal`, `upper`, `lower`) do not read these four |
+| `selfbuild/tests/graph/array_axis_sizes.lm3` / `.expected` (card `cards.tsv:590`) | `[](sizes)int: customTypeArray`, `[2][2][3][3]int: explicit`, `[7][](withZero)@: empty` | `$array-place: customTypeArray ($type 2 (1 sizes))`, `([2][2][3][3]int: explicit)`, `$array-place: empty ($type 0 (0 7) (1 withZero) (2 1))` | `sizes` holds `[2 2 3 3]` when the declaration is reached: fixed, 36 ints; `explicit` fixed, 36 ints; `empty` has the given length 7 and the sizes `[3 0 2]` of `withZero` (a zero is a given length): fixed, product 0, no storage. The place no longer prints as `$array-place` (the record of the unbuilt type); it prints as an instance. `Observed\equal`, `equalZero`, `reorderedEqual` read the descriptors, not the places: unchanged |
+| `selfbuild/tests/graph/array_axis_expression.lm3` / `.expected` | `[](getSizes())int: customTypeArray` | `$array-place: customTypeArray ($type 2 (1 (getSizes)))`; `Trace\calls` 1, `Trace\same` 1 | the call `getSizes()` is evaluated once at the reach and gives `[2 2 3 3]`: a fixed instance of 36 ints, its type `[2][2][3][3]int` (`Trace\same` stays 1, `Trace\calls` stays 1: one evaluation). The print of the place changes. The line `[]((initSizes))int: matrix [1 2 ; 3 4]` has a value and is a literal instance already: its `$array-place: matrix ($type 2 (1 (initSizes))) ((1 2) (3 4))` is touched only if the print of an instance is unified |
+| `selfbuild/tests/graph/pointer_type_expression.lm3` / `.expected` | `@(getDepth())int: pointer` | `$array-place: pointer ($type 2 (2 (getDepth)))` | a POINTER with a computed depth: no Array, no instance. The `$array-place` print of a pointer place stays unless the print of that form is the Array's (a question of the printer: the form is shared) |
+| `selfbuild/tests/graph/formal_declarations.lm2` (`fn: rectangular ([]x100: rectangle)`), `receiving_names.lm2` (`@: rn_rect ([]x100: rn_shadow; @: held rn_shadow)`) | a formal that is an Array of rank 100 with no element type and no value | the formal prints as `T: name`; `length(rectangular\data)` and `length(rn_rect[1])` read arities | an Array formal of the DATA is a declaration in the DATA of the method: with the rule it holds an instance (dynamic, length 0) from the build. The answers `rectangular_arity`, `rectangular_shape` read the DATA's count, not the formal's elements: expected unchanged; the print of the formal changes. **A question for the rule**: the element of `[]...[]: name` is not typed (void): which element description does the constructor take? (`V1`..`V10` of my controls are the same form) |
+
+`tests/l2/current` (the 47 current sources), `dev/test_migration/**/*.lm2` (all but one attempt) and `docs/spec/examples/**` outside the Array storage examples hold no Array declaration without a value that a set run reads.
+Outside the set: the author's examples `docs/spec/examples/array_storage/001`, `002`, `005` (`[2][2][2]int: arr`, then writes by index: normative values of `cases.json`) and `021`
+(`[]int: empty`, `[2]int: destination`) declare without a value and need step 2 to run; `dev/test_migration/haiku/part6/attempts/g4/receiving_names.lm2` is an attempt.
+
+## Controls (this commit)
+
+`controls/EXPECTED.tsv`: the `_absent` rows of an Array head (`T03`, `T04`, `C03`, `C05`-`C11`, `C13`, `D08`, **`Q01`** -- it is `[]@Lib\T`, an Array, and was missing from the list --, `Z01`) are `_instance` rows now
+(`length` of the declared Array: 0, 10, 2, 5 by the given lengths); the pointer-head rows `C04`, `C12`, `C14`, `Q02` keep the absence of a pointer. New: `A1_dynamic_empty`, `A1_capacity_zero`, `A1_required`,
+`A1_typeof`, `A2_fixed_write_read`, `A2_fixed_length`, `A3_zero_fixed`, `A4_dynamic_reserve`, `A5_computed_fixed`, `A6_axes_without_lengths`, `A7_pointer_absent`, `A8_nil_refused` (a build refusal, answer 2).
+`A2_fixed_write_read` waits on the int element row (V8g is open for the same reason). No row reads an element that was not written.

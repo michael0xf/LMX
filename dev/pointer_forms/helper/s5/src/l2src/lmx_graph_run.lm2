@@ -7796,17 +7796,25 @@ fn: lmx_graph_eval_value (c.LmxGraph@: g; c.Lmx@: scope; @: raw; @@: out) int
                 @: operand void c.lmx_graph_get_in(g, raw, 0U)
                 if: c.lmx_graph_count(raw) = 1U
                     if: c.lmx_graph_kind(g, operand) = 2
-                        operand := lmx_graph_resolve(g, scope, c.lmx_graph_word_text(g, operand))
-                        if: operand != 0
-                            type_ref := c.lmx_graph_typeof(g, operand)
+                        @: unread void 0
+                        @: named void lmx_graph_resolve(g, scope, c.lmx_graph_word_text(g, operand))
+                        if: named = 0
+                            # No such name: the refusal of its read. Never a fall into the number evaluation below, whose typeof
+                            # branch asks this one again (checks_index_read_negative: an endless recursion ended in a crash).
+                            status := lmx_graph_operand_read(g, scope, c.lmx_graph_word_text(g, operand), @ unread)
+                            if: status = 0
+                                status := 5
+                            return: status
                         ---
+                        type_ref := c.lmx_graph_typeof(g, named)
                     else:
-                        if: lmx_graph_read_received_value(g, scope, operand, 2, @ operand) = 0
-                            type_ref := c.lmx_graph_typeof(g, operand)
-                        ---
+                        # The operand's own refusal comes first (`typeof(S[0 - 1])`: the index read refuses, 7).
+                        status := lmx_graph_read_received_value(g, scope, operand, 2, @ operand)
+                        if: status != 0
+                            return: status
+                        type_ref := c.lmx_graph_typeof(g, operand)
                     ---
-                ---
-                if: type_ref != 0
+                    # 0 is the absence of a type (INTERFACE item 8).
                     out[0] := (cast: (@) type_ref)
                     return: 0
                 ---

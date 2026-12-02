@@ -140,3 +140,10 @@ target or a target that is not an Array is refused 4, and the pointer is never r
 The refusal rows count only when their accepting row of the same form passes: `S4_num_*refused` with `S4_num_bare_accepts` and the zero rows (both pass today); `S4_array_rhs_*` with `S4_array_rhs_copy`
 (run 4 today, because of the operator); `S4_bare_into_typed_refused` with `S4_typed_into_bare` (passes today). The pointer's state is not printed by the graph (a declaration prints as written), so a refusal row of
 a pointer cannot show its target after the run; the rows that need it read through the pointer in the accepting row instead (`S4_array_rhs_stays`).
+
+### 6.1 Added after the a4a candidate: the first write is in place on every route (Opus's ruling, 2 December)
+
+`S4_first_write_in_place` (`@int: p`, `@@int: pp @p`, `p := @i`, `\(\pp) + 37` = 42) and `S4_path_first_write_in_place` (the same through `data\p := @i` into an absent DATA pointer, read by `\(\(data\pp)) + 37`): the address of the
+absent pointer is taken BEFORE its first write (addresses are stable, `ARRAY_STORAGE.en.md:537`), so the write must be in place -- a replacement of the record in its slot leaves `pp` on a dead record and the read answers 4 or a
+wrong value. The read form `\(\pp)` of a double dereference is a guess: it is tried at the build, and the row's FORM changes, not its expectation, when the guess is wrong. On a3c neither row can run (`@p`, the operator over a
+pointer, answers 4); a4a replaces the record in the slot for the path row, which is the defect of this ruling.

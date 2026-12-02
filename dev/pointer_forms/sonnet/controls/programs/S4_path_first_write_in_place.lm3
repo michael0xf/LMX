@@ -1,0 +1,11 @@
+# S4_path_first_write_in_place: the same for a field of the graph: the record of an absent DATA pointer has the room of its value from the declaration, the first write through a path is in place
+# Form: @int: p; @@int: pp @p; data\p := @i
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    int: i 5
+    @int: p
+    @@int: pp @p
+    run:
+        data\p := @i
+        data\seen := \(\(data\pp)) + 37

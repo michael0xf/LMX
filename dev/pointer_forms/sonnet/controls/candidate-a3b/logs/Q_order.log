@@ -1,0 +1,37 @@
+C:/Nyasha_Planet/LMX/build2/lmx_dev/native/lmx-dev.exe --root C:/Nyasha_Planet/LMX sandbox-build --cwd C:/Nyasha_Planet/LMX/build2/sonnet-ptr/a3b -- C:/Nyasha_Planet/LMX/build2/opus-lw/stage-a3b/opus-a3b-graph02/graph_trans-prod.exe 0 entry 0 -- run C:/Nyasha_Planet/LMX/dev/pointer_forms/sonnet/controls/programs/Q_order.lm3 1 Case\run
+GRAPH-BEFORE-BEGIN
+Case:
+    int: seen 0
+    Lib:
+        T:
+            int: x 1
+        end: T
+    end: Lib
+    run:
+        []@Lib\T: a
+        @[]Lib\T: b
+        if: ((typeof a) = (typeof b)) ((:= (data \ seen) 1))
+        else: (:= (data \ seen) 42)
+    end: run
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Case:
+    int: seen 0
+    Lib:
+        T:
+            int: x 1
+        end: T
+    end: Lib
+    run:
+        []@Lib\T: a
+        @[]Lib\T: b
+        if: ((typeof a) = (typeof b)) ((:= (data \ seen) 1))
+        else: (:= (data \ seen) 42)
+    end: run
+end: Case
+GRAPH-AFTER-END
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 3, expected 0
+l2_eternal_driver: 1 failed of 42
+graph: run answered 3

@@ -539,6 +539,15 @@ case("S4_path_array_address", "data\\p := @a", "assign", ["[3]int: a [1 2 3]", "
 case("S4_path_array_rhs", "data\\p := b", "copy", ["[3]int: s [1 2 3]", "@[]int: p @s"], ["[3]int: b [7 8 9]", "data" + BS + "p := b", "data" + BS + "seen := s[0] + 35"],
      "exit 0", "int: seen 42", STEP4, "an Array RHS through a path into a pointer that targets an Array copies into the target")
 
+# Opus's ruling after the a4a candidate (2 December): the first write into an absent pointer is IN PLACE on every route, the graph's records included -- addresses are stable (ARRAY_STORAGE.en.md:537):
+# a pointer taken to the absent one before the write must see the value after it. The read forms of a double dereference are tried at the build: the form `\(\pp)` is the guess of these two rows.
+case("S4_first_write_in_place", "@int: p; @@int: pp @p; p := @i", "assign", [],
+     ["int: i 5", "@int: p", "@@int: pp @p", "p := @i", "data" + BS + "seen := " + BS + "(" + BS + "pp) + 37"], "exit 0", "int: seen 42", STEP4,
+     "the address of the absent pointer p was taken before its first write: the write is in place, so the read through pp sees the value (no replacement of the record)")
+case("S4_path_first_write_in_place", "@int: p; @@int: pp @p; data" + BS + "p := @i", "assign", ["int: i 5", "@int: p", "@@int: pp @p"],
+     ["data" + BS + "p := @i", "data" + BS + "seen := " + BS + "(" + BS + "(data" + BS + "pp)) + 37"], "exit 0", "int: seen 42", STEP4,
+     "the same for a field of the graph: the record of an absent DATA pointer has the room of its value from the declaration, the first write through a path is in place")
+
 names = [r[0] for r in ROWS]
 assert len(names) == len(set(names)), "two controls share a name"
 head = "program\tform\tcheck\texpected\texpected printed line after the run\trule"

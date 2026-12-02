@@ -1,0 +1,26 @@
+C:/Nyasha_Planet/LMX/build2/lmx_dev/native/lmx-dev.exe --root C:/Nyasha_Planet/LMX sandbox-build --cwd C:/Nyasha_Planet/LMX/build2/sonnet-ptr/pf07k -- C:/Nyasha_Planet/LMX/build2/opus-lw/stage-pf07k/opus-pf07k-graph02/graph_trans-prod.exe 0 entry 0 -- run C:/Nyasha_Planet/LMX/dev/pointer_forms/sonnet/controls/programs/L09_method.lm3 1 Case\run
+GRAPH-BEFORE-BEGIN
+Case:
+    int: seen 0
+    First: (:= (data \ seen) 1)
+    Second: (:= (data \ seen) 42)
+    run:
+        @: ptr First
+        @: ptr Second
+        ptr:
+    end: run
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Case:
+    int: seen 42
+    First: (:= (data \ seen) 1)
+    Second: (:= (data \ seen) 42)
+    run:
+        @: ptr First
+        @: ptr Second
+        ptr:
+    end: run
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

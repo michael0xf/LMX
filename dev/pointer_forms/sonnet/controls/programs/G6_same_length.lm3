@@ -1,4 +1,4 @@
-# G6_rank_refused: six elements are not the shape [2][3]: the destination has one axis, the source two (the number of axes and the length of each must be equal)
+# G6_same_length: the directed admission (`[]int` takes a flat `[2][3]int`, not the reverse) and six elements for a destination of length 6: copied flat, the length stays 6, a[5] is the 6 of m
 # Form: []int: a [0 0 0 0 0 0]
 # Norm: ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
 Case:
@@ -7,4 +7,4 @@ Case:
         [2][3]int: m [[1 2 3] [4 5 6]]
         []int: a [0 0 0 0 0 0]
         a := m
-        data\seen := 1
+        data\seen := length(a) + a[5] + 30

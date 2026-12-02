@@ -266,8 +266,8 @@ admits("G10", [], INTS + ["u := b", "data\\seen := length(u) + 39"], "u := b", "
 refused("G11", [], INTS + ["b := u"], "b := u", "[3]int refuses []int of current length 3")
 length_refused("G6", [], [MATRIX, "[]int: a", "a := m"], "[]int: a",
                "one open axis admits a flat matrix by type, but a is empty: refused by length")
-case("G6_rank_refused", "[]int: a [0 0 0 0 0 0]", "refusal", [], [MATRIX, "[]int: a [0 0 0 0 0 0]", "a := m", "data" + BS + "seen := 1"], "refusal", "", STEP3,
-     "six elements are not the shape [2][3]: the destination has one axis, the source two (the number of axes and the length of each must be equal)")
+same_length("G6", [], [MATRIX, "[]int: a [0 0 0 0 0 0]", "a := m", "data" + BS + "seen := length(a) + a[5] + 30"], "[]int: a [0 0 0 0 0 0]",
+            "the directed admission (`[]int` takes a flat `[2][3]int`, not the reverse) and six elements for a destination of length 6: copied flat, the length stays 6, a[5] is the 6 of m")
 refused("G7", [], ["[3][2]int: m [[1 2] [3 4] [5 6]]", "[2][3]int: b [[0 0 0] [0 0 0]]", "b := m"], "b := m",
         "the axis order is part of the requirement")
 admits("G8", [], ["[3]int: s [1 2 3]", "@[]int: p 0", "p := @s", "data\\seen := 42"], "p := @s",

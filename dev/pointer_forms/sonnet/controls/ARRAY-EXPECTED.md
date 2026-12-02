@@ -94,9 +94,9 @@ write, so a refusal writes nothing; a snapshot is taken when the storages may ov
 | rows | expected |
 | --- | --- |
 | `G1_length_refused`, `G3_length_refused`, `G6_length_refused`, `V4_length_refused`, `V9_length_refused` (they were `*_admits`: the destination declared without a value, then `a := m`) | refusal: admitted by type, refused by length (the destination is empty) |
-| `G1_same_length` (`[][]int: a [[0 0 0] [0 0 0]]`), `G3_same_length` (`[]Model: a [Model Model Model]`) | exit 0: the elements are copied, the length stays (`length(a) + a[5] + 30`, `length(a) + 39`) |
+| `G1_same_length` (`[][]int: a [[0 0 0] [0 0 0]]`), `G3_same_length` (`[]Model: a [Model Model Model]`), G6_same_length (below) | exit 0: the elements are copied, the length stays (`length(a) + a[5] + 30`, `length(a) + 39`) |
 | `G1_keeps` | now with the destination of the matching length: after the assignment `typeof(a) = typeof(other)` holds |
-| `G6_rank_refused` | `[]int: a [0 0 0 0 0 0]` <- `[2][3]int`: refusal, six elements are not the shape [2][3] (one axis against two). **The paired row of G6 cannot succeed**: a `[]int` destination has one axis and the matrix two |
+| `G6_same_length` | `[]int: a [0 0 0 0 0 0]` <- `[2][3]int`: exit 0. The shape check is the existing directed admission (`[]int` takes a flat `[2][3]int`, not the reverse; the author, 29 November) plus the source's element count equal to the destination's current length (Opus's correction of rule 2(a), 2 December): six elements are copied flat, the length stays 6, `a[5]` is the 6 of `m`. The refusal for the reverse stays in `G7_refused` (`[2][3]int` <- `[3][2]int`, refused by TYPE) |
 | `V4_empty_source` | `[]: a` <- `[]int: e`: exit 0, the lengths agree (0), nothing is copied. **V9 has no paired row**: a void destination of two axes has no layout to hold a nonempty source |
 | `G10_admits` | unchanged: exit 0, the lengths agree, `length(u) + 39` |
 | `G2`, `G4`, `G5`, `G7`, `G11`, `V5`, `V7`, `V10` | unchanged: refusals, now by the rule of the pair (shape, requirement) and no longer because every assignment answers 4 |

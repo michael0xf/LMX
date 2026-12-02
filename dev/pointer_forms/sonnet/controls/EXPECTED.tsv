@@ -112,7 +112,7 @@ G5_refused	b := u	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix;
 G10_admits	u := b	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
 G11_refused	b := u	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
 G6_length_refused	[]int: a	refusal	refusal		ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
-G6_rank_refused	[]int: a [0 0 0 0 0 0]	refusal	refusal		ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+G6_same_length	[]int: a [0 0 0 0 0 0]	admits	exit 0	int: seen 42	ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
 G7_refused	b := m	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
 G8_admits	p := @s	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
 G9_refused	q := @t	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)

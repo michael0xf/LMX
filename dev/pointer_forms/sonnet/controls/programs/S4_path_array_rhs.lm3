@@ -4,8 +4,9 @@
 Case:
     int: seen 0
     [3]int: s [1 2 3]
-    @[]int: p @s
+    @[]int: p
     run:
+        data\p := @(data\s)
         [3]int: b [7 8 9]
         data\p := b
         data\seen := s[0] + 35

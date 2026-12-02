@@ -1,10 +1,10 @@
 # S4_path_first_write: a pointer leaf in a path is a pointer place: the first address is written in place (the frame route had this arm, the path route did not)
-# Form: data\p := @i
+# Form: data\p := @(data\i)
 # Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
 Case:
     int: seen 0
     int: i 5
     @int: p
     run:
-        data\p := @i
+        data\p := @(data\i)
         data\seen := 42

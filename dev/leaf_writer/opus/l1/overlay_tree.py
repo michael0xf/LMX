@@ -10,11 +10,13 @@ inputs.sha256; a path listed there but absent from that overlay is refused.
     python -I overlay_tree.py REPO BASE_TREE OUT_TREE OVERLAY...
 """
 import hashlib
+import os
 import shutil
 import sys
 from pathlib import Path
 
 repo, base, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+base_stage = Path(os.environ.get("LW_BASE_STAGE", str(repo / "build2" / "opus-s3" / "stage-s3-01")))
 overlays = [Path(p) for p in sys.argv[4:]]
 if out.exists():
     raise SystemExit("the output tree exists: %s" % out)
@@ -56,9 +58,12 @@ for i, row in enumerate(lines):
     if p.is_file():
         lines[i] = hashlib.sha256(p.read_bytes()).hexdigest().encode() + b"  " + rel.encode()
     else:
-        src = repo / "selfbuild" / rel
-        if hashlib.sha256(src.read_bytes()).hexdigest().encode() != row.split(b"  ", 1)[0]:
-            raise SystemExit("published file differs from inputs.sha256 and is not in the tree: %s" % rel)
+        # opus, 2026-12-02: a file the tree does not hold comes from the base stage the build copies (lw_build.sh,
+        # BASE = build2/opus-s3/stage-s3-01), not from today's selfbuild: selfbuild moves on (the Linux bootstrap
+        # delivery 3f4d3b265 changed lmx_clock and others), the base stage does not.
+        src = base_stage / rel
+        if not src.is_file() or hashlib.sha256(src.read_bytes()).hexdigest().encode() != row.split(b"  ", 1)[0]:
+            raise SystemExit("base-stage file differs from inputs.sha256 and is not in the tree: %s" % rel)
 ends_with_newline = len(lines) > 1 and lines[-1] == b""
 if ends_with_newline:
     lines.pop()

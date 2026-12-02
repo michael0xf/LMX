@@ -6,6 +6,7 @@ Case:
     Lib:
         T:
             int: x 1
+        ---
     run:
         @[]Lib\T: arrayPtr
         @[]Lib\T: other

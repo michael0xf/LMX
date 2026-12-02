@@ -339,6 +339,18 @@ fn: lmx_array_new_declared (c.LmxArena@: arena; c.Lmx@: parent; c.Lmx@: referenc
     if: fixed = 0
         count := 0U
     ---
+    # A void element has no layout: an empty instance (a zero or open length) is a store of no element carrying the void reference; any element count is refused.
+    if: element = 0
+        if: count != 0U
+            return: c.LMX_ARRAY_INVALID
+        ---
+        array := lmx_array_new_physical_profiled(c.LMX_TYPE_ARRAY_OF_INT, 0U, arena, 0, 0U, 0, 0, parent, reference)
+        if: array = 0
+            return: c.LMX_ARRAY_NOMEM
+        ---
+        out[0] := array
+        return: 0
+    ---
     # The flat parts are int, char or nothing under no pointer: the physical store of the element, the reference its prefix.
     if: c.lmx_types_reference_details(arena, (cast: (@) reference), 0, @ flat_rank, @ depth, @ base) != 0 && flat_rank != 0U && depth = 0U
         if: base = c.LMX_TYPE_CHAR

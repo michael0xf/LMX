@@ -186,7 +186,7 @@ case("L07_null", "@@int: q 0", "null", [],
 
 # Plan 29.9 (next_core_tasks_v3.md:1516-1517): a qualified base Lib\T in both chains and a zero axis size.
 P29 = "plan 29.9 (next_core_tasks_v3.md:1516-1518); " + S2
-LIB = ["Lib:", "    T:", "        int: x 1"]
+LIB = ["Lib:", "    T:", "        int: x 1", "    ---"]
 place_instance("Q01", "[]@Lib\\T: refs", "refs", LIB, P29, 0)
 same_type("Q01", "[]@Lib\\T: refs", "refs", "[]@Lib\\T", LIB, [], P29)
 place("Q02", "@[]Lib\\T: arrayPtr", "arrayPtr", LIB, P29)

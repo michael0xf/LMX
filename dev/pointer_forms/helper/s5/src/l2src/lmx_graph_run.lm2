@@ -7717,6 +7717,27 @@ fn: lmx_graph_literal_cells (c.LmxGraph@: g; c.Lmx@: region; size_t@: shape; siz
     return: 1
 end: lmx_graph_literal_cells
 
+# The description of the base word the pieces of an Array declaration end in, for the composition at the reach (plan 29.12 step 2): a row of the language is its own description, a program name the
+# model it resolves to from code. 0 when the pieces end in a prefix (a void Array) or in a word that is neither. Without it the composition left every element void, which an instance cannot hold.
+fn: lmx_graph_array_base (c.LmxGraph@: g; c.Lmx@: code; @: pieces) c.Lmx@
+    size_t: n c.lmx_graph_count(pieces)
+    char@: word 0
+    c.Lmx@: row 0
+    @: model void 0
+    if: n = 0U
+        return: 0
+    word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, pieces, n - 1U))
+    if: word = 0 || word[0] = 64
+        return: 0
+    row := c.lmx_graph_row_description(g, word)
+    if: row != 0
+        return: row
+    model := lmx_graph_resolve(g, code, word)
+    if: model = 0
+        return: 0
+    return: c.lmx_types_model_description((cast: (c.LmxArena@) g\arena), (cast: (c.Lmx@) model))
+end: lmx_graph_array_base
+
 fn: lmx_graph_array_place (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: declaration; @@: out) int
     # s5 (item 3): the type_form-3 carrier -- 0 the computed TYPE record of the written
     # pieces, 1 the word (), 2 the actuals [name, values...]. The Array type composes from
@@ -7733,11 +7754,12 @@ fn: lmx_graph_array_place (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: declaration; @@
     else:
         pieces := c.lmx_graph_get_in(g, declaration, 0U)
     ---
-    status := c.lmx_graph_pieces_compose(g, pieces, 0U, 0, @ reference)
+    c.Lmx@: base lmx_graph_array_base(g, code, pieces)
+    status := c.lmx_graph_pieces_compose(g, pieces, 0U, base, @ reference)
     if: status = 1
         status := lmx_graph_piece_counts_run(g, code, pieces, @ run_record)
         if: status = 0
-            status := c.lmx_graph_pieces_compose(g, run_record, 0U, 0, @ reference)
+            status := c.lmx_graph_pieces_compose(g, run_record, 0U, base, @ reference)
         ---
     ---
     if: status != 0

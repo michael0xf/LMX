@@ -439,7 +439,9 @@ fn: lmx_graph_work_snapshot_value (c.LmxGraph@: g; c.LmxGraphWork@: row; c.LmxWa
         # the graph's managed Lmx is gone; lmx_graph_ref_lmx makes the leaf the callables' `code` part is held by), which every
         # read, rebinding and step of the row takes (lmx_graph_target, place_store_reference). graph_mutation: `take2 (@Point: p; ...)`
         # bound its actual into an old kind-6 cell, `p\y` found no Structure behind it and the step answered 3.
-        if: value\kind = c.LMX_WALK_VALUE_REFERENCE && c.lmx_type_base(value\type) = c.LMX_TYPE_LMX && value\ref != 0 && c.lmx_graph_kind(g, value\ref) = 4
+        # The transport type of a pointer to a Structure (lmx_graph_pointer_transport) is the managed reference's own, GRAPH_LMX_REF
+        # (graph_call_values: `ModelRead(A)`, A a pointer leaf, arrives so); a native reference to an Lmx is LMX. Both are such values.
+        if: value\kind = c.LMX_WALK_VALUE_REFERENCE && (c.lmx_type_base(value\type) = c.LMX_TYPE_LMX || c.lmx_type_base(value\type) = c.LMX_TYPE_GRAPH_LMX_REF) && value\ref != 0 && c.lmx_graph_kind(g, value\ref) = 4
             cell := c.lmx_graph_ref_lmx(g, (cast: (c.Lmx@) value\ref))
         else:
             c.memcpy((cast: (@) storage), (cast: (const: @) value), c.sizeof(c.LmxWalkValue))

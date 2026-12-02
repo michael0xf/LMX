@@ -1,6 +1,8 @@
 {
   "documents": {
     "docs/spec/LMX_semantics.en.md": "normative",
+    "docs/spec/REVISION_2026-12-01_LMX.md": "explanation",
+    "docs/spec/ARRAY_STORAGE.en.md": "normative",
     "docs/spec/LMX_grammar.en.md": "normative",
     "docs/spec/L1_spec_en.md": "normative",
     "docs/spec/L2_spec_en.md": "normative",
@@ -43,7 +45,7 @@
     {"id":"types.prefix_counts", "source":"docs/spec/LMX_grammar.en.md#dynamic-type-postfix", "aliases":["[](N)","@(N)","[](N)T","@(N)T","[](sizes)","[]([2 3])","ранг","число осей","глубина указателя","массив размеров осей","счётчик префикса","[](оси)Model","оси числом или массивом","dynamic prefix count"], "related":["types.prefix"]},
     {"id":"syntax.names", "source":"docs/spec/LMX_grammar.en.md#identifiers", "aliases":["backticks","обратные кавычки","`@name`","точные имена","identifier bytes","байты идентификатора"], "related":["syntax.name_keys","plan.names"]},
     {"id":"syntax.name_keys", "source":"docs/spec/LMX_semantics.en.md#field-name-keys", "aliases":["string name keys","строковые ключи имён"], "related":["syntax.names","plan.names"]},
-    {"id":"syntax.signature", "source":"docs/spec/LMX_semantics.en.md#fn-signature", "aliases":["::","Name :: DATA","сигнатура"]},
+    {"id":"syntax.signature", "source":"docs/spec/LMX_semantics.en.md#fn-signature", "aliases":["::","Name :: DATA","сигнатура","signature","->","сигнатура по типам"]},
     {"id":"binding.retained_data", "source":"docs/spec/LMX_semantics.en.md#retained-data-frame", "aliases":["retained DATA frame","shared DATA frame","кадр DATA","кадры DATA","общий кадр DATA","переиспользование кадра DATA"], "related":["docs/spec/LMX_semantics.ru.md#retained-data-frame","binding.autofill","docs/short/SEMANTICS.md#3-кадры-data","plan.retained_data","tests.data_frames"]},
     {"id":"graph.pure_graph", "source":"docs/spec/LMX_semantics.en.md#pure-graph-and-execution", "aliases":["pure graph and execution","чистый граф и исполнение"], "related":["docs/spec/LMX_semantics.ru.md#pure-graph-and-execution","binding.retained_data","docs/runtime_server/CATALOGUE.md#catalogue-facts"]},
     {"id":"binding.chain", "source":"docs/spec/LMX_semantics.en.md#binding-chain", "aliases":["dynamic binding","динамическое связывание"], "related":["binding.autofill","binding.caller","binding.own_default","binding.dynamic","binding.dynamic_write","binding.retained_data"]},
@@ -91,8 +93,8 @@
     {"id":"path.reads_no_execution", "source":"docs/spec/LMX_semantics.ru.md#path-reads-no-execution", "aliases":["явный путь не исполняет найденную запись","явный путь ничего не исполняет","путь не исполняет","чтение записи по пути","вычисляемые компоненты пути","explicit path executes nothing","computed path components","вычисляемое объявление","путь к вычисляемому объявлению","S\\int\\x"], "related":["docs/spec/LMX_semantics.en.md#path-reads-no-execution","docs/short/SEMANTICS.md#2-чтение-и-изменение-чистого-графа","path.modifier_step","guide.rules"]},
     {"id":"tests.data_frames", "source":"docs/spec/examples/data_frames/README.md#data-собственная-активация-и-сохранённые-внешние-кадры", "aliases":["тесты кадров DATA","DATA frame tests"], "related":["docs/spec/examples/data_frames/README.md#как-запускать-и-проверять","binding.retained_data","tests.reentry","plan.retained_data"]},
     {"id":"tests.reentry", "source":"docs/spec/patterns/LMX_Fn_Receivers/tests/ADAPTER_ACCEPTANCE.md#reentry-and-cleanup", "aliases":["тесты повторного входа","callback reentry tests"], "related":["tests.data_frames","plan.retained_data"]},
-    {"id":"tests.l2_migration", "source":"tests/l2/current/README.md#текущие-l2-кандидаты-после-datacode-миграции", "aliases":["миграция тестов L2","L2 test migration"], "related":["tests/l2/current/README.md#статус-и-запуск","tests.p0_migration","tests.data_frames"]},
-    {"id":"tests.p0_migration", "source":"tests/parser/README.ru.md#текущая-выборка-после-datacode-миграции--2026-11-30", "aliases":["выборка P0","P0 test migration"], "related":["tests.l2_migration","tests.data_frames"]},
+    {"id":"tests.l2_migration", "source":"tests/l2/current/README.md#current-l2-source-candidates", "aliases":["миграция тестов L2","L2 test migration"], "related":["tests.p0_migration","tests.data_frames"]},
+    {"id":"tests.p0_migration", "source":"tests/parser/README.ru.md#набор-проверок-парсера--2026-12-01", "aliases":["выборка P0","P0 test migration"], "related":["tests.l2_migration","tests.data_frames"]},
     {"id":"plan.structural_calls", "source":"next_core_tasks_v3.md#call-semantics-first-20261129", "aliases":["первый этап v3","первый приоритет v3","v3 first priority"], "related":["plan.retained_data","binding.retained_data"]},
     {"id":"plan.retained_data", "source":"next_core_tasks_v3.md#retained-data-acceptance", "aliases":["приёмка общего кадра DATA","retained DATA acceptance"], "related":["binding.retained_data","tests.data_frames","tests.reentry"]},
     {"id":"plan.grammar", "source":"next_core_tasks_v3.md#grammar-complete-20261127", "aliases":["очередь грамматики","grammar first"], "related":["expression.notation","tensor.brackets","plan.kernel"]},
@@ -106,6 +108,12 @@
     {"id":"runtime.catalogue", "source":"docs/runtime_server/CATALOGUE.md#thread-capture", "aliases":["каталог L3Thread","каталогизация до компиляции","L3Thread catalogue"], "related":["docs/runtime_server/CATALOGUE.md#catalogue-facts","docs/runtime_server/CATALOGUE.md#catalogue-publication","graph.from_lmx"]},
     {"id":"runtime.mcp", "source":"docs/runtime_server/MCP.md#runtime-mcp", "aliases":["MCP на LMX","LMX MCP server"], "related":["docs/runtime_server/MCP.md#mcp-versions","docs/runtime_server/MCP.md#development-parity","docs/runtime_server/ACCEPTANCE.md#runtime-acceptance"]},
     {"id":"plan.after_kernel", "source":"next_core_tasks_v3.md#after-kernel-20261127", "aliases":["полный runtime SLJIT","после приёмки API","второстепенная функциональность"], "related":["plan.runtime_api"]},
-    {"id":"kernel.interpreter_jit", "source":"docs/spec/INTERPRETER_AND_NATIVE.md#kernel-before-jit", "aliases":["общие операции интерпретатора","interpreter JIT design"], "related":["plan.kernel","plan.runtime_api","plan.after_kernel"]}
+    {"id":"kernel.interpreter_jit", "source":"docs/spec/INTERPRETER_AND_NATIVE.md#kernel-before-jit", "aliases":["общие операции интерпретатора","interpreter JIT design"], "related":["plan.kernel","plan.runtime_api","plan.after_kernel"]},
+    {"id":"revision.20261201", "source":"docs/spec/REVISION_2026-12-01_LMX.md#редакция-lmx-lmx-выражения-аргументы-и-копирование", "aliases":["ревизия 1 декабря","редакция 1 декабря","revision 2026-12-01","карта ревизии"], "related":["types.lmx","composition.copy_merge","expression.lmx_expansion","expression.operator_forms","syntax.signature","names.redeclaration"]},
+    {"id":"types.lmx", "source":"docs/spec/ARRAY_STORAGE.en.md#direct-storage", "aliases":["lmx","тип lmx","lmx type","lmx: x","[]lmx","[]@","массив void","указатель на структуру","указатель на массив как массив"], "related":["revision.20261201"]},
+    {"id":"composition.copy_merge", "source":"docs/spec/LMX_semantics.en.md#composition", "aliases":["copy","merge","copy и merge","copy and merge","поверхностный copy","глубокий merge","копирование графа"], "related":["revision.20261201"]},
+    {"id":"expression.lmx_expansion", "source":"docs/spec/EXPRESSION_ALGORITHM.md#2-раскрытие-lmx-и-продолжение", "aliases":["раскрытие lmx","lmx expansion","раскрытие аргументов","актуалы как массив"], "related":["expression.operator_forms","revision.20261201"]},
+    {"id":"expression.operator_forms", "source":"docs/spec/EXPRESSION_ALGORITHM.md#3-три-шаблона-оператора", "aliases":["формы операторов","infix prefix suffix","operator forms","linear","шаблон оператора"], "related":["expression.lmx_expansion","revision.20261201"]},
+    {"id":"names.redeclaration", "source":"docs/spec/kernel-implementation.ru.md#named-field-lookup", "aliases":["повторные объявления","повторное объявление","redeclaration","одноимённые объявления","повторные объявления переменных одного уровня"], "related":["revision.20261201"]}
   ]
 }

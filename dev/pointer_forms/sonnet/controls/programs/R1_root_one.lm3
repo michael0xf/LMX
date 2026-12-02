@@ -1,0 +1,8 @@
+# R1_root_one: one variable at the root is accepted
+# Form: int: x 1 at the root
+# Norm: LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
+int: x 1
+Case:
+    int: seen 0
+    run:
+        data\seen := 42

@@ -1,0 +1,11 @@
+# R6_loop_once: one source declaration executed twice is no duplicate
+# Form: int: w 1 in the body of a while
+# Norm: LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
+Case:
+    int: seen 0
+    int: n 0
+    run:
+        while: n < 2
+            int: w 1
+            n := n + 1
+        data\seen := 42

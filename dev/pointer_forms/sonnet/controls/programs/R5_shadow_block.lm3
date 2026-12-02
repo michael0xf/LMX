@@ -1,0 +1,10 @@
+# R5_shadow_block: a declaration of a nested level shadows the outer one; after the block y is the outer
+# Form: int: y 1 outside, int: y 2 in a block
+# Norm: LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
+Case:
+    int: seen 0
+    run:
+        int: y 1
+        if: 1
+            int: y 2
+        data\seen := y + 41

@@ -629,9 +629,14 @@ case("S4_path_first_write_in_place_by_path", "@(data\\p) taken before the first 
 case("S4D_holder_nested_group", "@@int: pp @(p), p opened by the path read of pp", "assign", ["int: i 5", "@int: p", "@@int: pp @(p)"],
      ["data" + BS + "p := @(data" + BS + "i)", "data" + BS + "seen := " + BS + "(" + BS + "(data" + BS + "pp)) + 37"], "exit 0", "int: seen 42", STEP4,
      "the name p inside the group `(p)` of a graph record's value is the holder's p (the graph's), not the working copy of the activation: the path write and the read through data" + BS + "pp meet in one place")
-case("S4D_holder_computed_reads_graph", "int: j (i + 1), read by path after i := 9", "read", ["int: i 5", "int: j (i + 1)"],
-     ["i := 9", "data" + BS + "seen := data" + BS + "j + 36"], "exit 0", "int: seen 42", STEP4,
-     "the computed declaration of the graph reads i in the holder's scope: the graph's i is 5, the working copy 9 is the activation's (a4b answers 46). A ruling to confirm: this moves a computed place read by path after a code assignment")
+case("S4D_holder_nested_path", "@@int: pp @(Case" + BS + "p), p opened by the path", "assign", ["int: i 5", "@int: p", "@@int: pp @(Case" + BS + "p)"],
+     ["Case" + BS + "p := @(Case" + BS + "i)", "Case" + BS + "seen := " + BS + "(" + BS + "(Case" + BS + "pp)) + 37"], "exit 0", "int: seen 42", STEP4,
+     "a `" + BS + "` path in the group of a graph record's reference value is absolute (the Structure's own name): its p is the graph's, the write and the read through pp meet in one place")
+# #path-reads-no-execution (LMX_semantics.en.md:2033; the author, 17 Nov): a path read does not execute the selected declaration record; `int: j (i + 1)` read by `Case\j` is the record, no number. a4b answers 46 (the
+# path EXECUTED the computed declaration through lmx_graph_declared_value, with the working copy i = 9): the defect to pin. Expected a refusal.
+case("S4D_path_read_computed_refused", "Case" + BS + "j of int: j (i + 1)", "refusal", ["int: i 5", "int: j (i + 1)"],
+     ["i := 9", "Case" + BS + "seen := Case" + BS + "j + 36", REFUSED4], "refusal", "", STEP4,
+     "a path reads the selected declaration record and executes nothing: Case" + BS + "j is the full Structure of the declaration, not a number, so the sum is refused (a4b answers seen 46: the path executed it)")
 
 names = [r[0] for r in ROWS]
 assert len(names) == len(set(names)), "two controls share a name"

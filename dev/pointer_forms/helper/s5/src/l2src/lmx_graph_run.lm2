@@ -2637,8 +2637,17 @@ fn: lmx_graph_slot_materialize (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot) int
     return: 0
 end: lmx_graph_slot_materialize
 
+# The field a written group stands for: `(p)` is the atom p, `((p))` too -- a one-field wrapper without a name keeps its field and executes nothing (lmx_graph_written_group). The record itself for any other raw.
+fn: lmx_graph_ungroup (c.LmxGraph@: g; @: raw) @
+    @: inner void raw
+    while: c.lmx_graph_kind(g, inner) = 4 && c.lmx_graph_name_of(g, inner) = 0 && c.lmx_graph_count((cast: (c.Lmx@) inner)) = 1U
+        inner := c.lmx_graph_get_in(g, (cast: (c.Lmx@) inner), 0U)
+    ---
+    return: inner
+end: lmx_graph_ungroup
+
 # The value a declaration record of the graph writes, read in the scope of the Structure that HOLDS the record (plan 29.12 step 4d; Opus, 2 December): the lexical scope of its declaration, its own places -- the
-# running activation's rows are the working copies of its CODE and answer nothing for a graph record's own declaration. A name -- `p`, or the operand of `@p` -- that is a record of owner (lmx_graph_data_find) must
+# running activation's rows are the working copies of its CODE and answer nothing for a graph record's own declaration. A name -- `p`, `(p)`, or the operand of `@p` or `@(p)`: a reference atom, which selects and executes nothing (#path-reads-no-execution) -- that is a record of owner (lmx_graph_data_find) must
 # stand BEFORE the record (no forward visibility: a record reaches only earlier records, so no cycle), is opened by the same materialization in written order, and is the place itself: the address `@p` of
 # a record is its leaf's address (lmx_graph_ref_of). A name no record of owner has -- a place of an enclosing level, a literal, any other expression -- is read by the ordinary reader. 0 and the value in out;
 # 3 for a name that stands after the record or has two records; the answers of the opening and of the read.
@@ -2654,12 +2663,14 @@ fn: lmx_graph_holder_value (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: cand
     int: status 0
     if: out = 0 || state = 0
         return: 4
-    if: c.lmx_graph_kind(g, candidate) = 2 && c.lmx_graph_name_of(g, candidate) = 0
-        name := c.lmx_graph_word_text(g, candidate)
+    # A group selects and executes nothing: `(p)` is p, `((p))` too.
+    operand := lmx_graph_ungroup(g, candidate)
+    if: c.lmx_graph_kind(g, operand) = 2 && c.lmx_graph_name_of(g, operand) = 0
+        name := c.lmx_graph_word_text(g, operand)
         shaped := 2
     if: shaped = 0 && c.lmx_graph_kind(g, candidate) = 4 && c.lmx_graph_name_of(g, candidate) = 0 && c.lmx_graph_count((cast: (c.Lmx@) candidate)) = 2U
         expression := (cast: (c.Lmx@) candidate)
-        operand := c.lmx_graph_get_in(g, expression, 1U)
+        operand := lmx_graph_ungroup(g, c.lmx_graph_get_in(g, expression, 1U))
         if: c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, expression, 0U)) = state\w_at && c.lmx_graph_kind(g, operand) = 2 && c.lmx_graph_name_of(g, operand) = 0
             name := c.lmx_graph_word_text(g, operand)
             shaped := 1

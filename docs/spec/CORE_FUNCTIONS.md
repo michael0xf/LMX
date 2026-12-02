@@ -57,7 +57,7 @@ including null, and whole Arrays are captured through their true records.
 | --- | --- | --- |
 | `type(value)` / `value type` | Capture one whole value through its true typed record and return its canonical `sys\typeof` TypeRef; distinct from field-vector types and TYPE-token signature composition | [operation_forms.lmx](patterns/LMX_Fn_Receivers/src/operation_forms.lmx) |
 | `types(source)` | canonical field TypeRef references; []@ by the current language contract | [reflection.lmx](patterns/LMX_Fn_Receivers/src/reflection.lmx) |
-| `names(source)` | physical canonical names; anonymous entries retain typed absence | [reflection_bridges.lmx](patterns/LMX_Fn_Receivers/src/reflection_bridges.lmx) |
+| `names(source)` | physical canonical-name pointers (@[]char); anonymous entries retain uninit:@[]char, not an absent Array | [reflection_bridges.lmx](patterns/LMX_Fn_Receivers/src/reflection_bridges.lmx) |
 | `signature(operation)` | ordinary positional signature description | [reflection_bridges.lmx](patterns/LMX_Fn_Receivers/src/reflection_bridges.lmx) |
 | `select(source; indices)` | actual-type selection preserving dense/reference profile | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
 | `omit(source; indices)` | actual-type omissions preserving dense/reference profile | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
@@ -380,7 +380,7 @@ preparation and publication remain **NOT_RUN**.
 
 The common depth transport accepts a signed integer and preserves absence. A custom method may interpret it as another setting and need no Map. Zero-as-maximum, nonnegative depth and the d<=Array-rank check belong to the selected standard Array traversal profile; they are not universal syntax or transport restrictions.
 
-The infix header is left/depth/right; prefix has depth/right and suffix left/depth. Each side is one argument. The bilateral template is checked first, PRIORITY remains, and PASS_ARGS_AS_IS is removed. Omitted depth remains absent; explicit zero means maximum only under the standard Array contract. Whole [op] keeps its default without a modifier. RAW/PLACE/TYPE/DATA roles retain their declared consumption; []@ is a raw void-pointer Array and lmx is a pointer to an existing graph Structure.
+The infix header is left/depth/right; prefix has depth/right and suffix left/depth. Each side is one argument. The bilateral template is checked first, PRIORITY remains, and PASS_ARGS_AS_IS is removed. Omitted depth remains absent; explicit zero means maximum only under the standard Array contract. Whole [op] keeps its default without a modifier. RAW/PLACE/TYPE/DATA roles retain their declared consumption; []@ is a raw void-pointer Array and lmx is the distinct lmx-link type referencing an existing graph Structure. @link produces an ordinary pointer with the same target Structure address, not a pointer to the link record.
 
 The [bracket subparser](BRACKET_SUBPARSER.en.md) delegates expression and brace
 contents to the main parser, which returns nextPosition. The subparser owns

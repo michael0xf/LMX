@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-01",
+  "revision": "2026-12-02",
   "positive": [
     {
       "id": "001_flat_and_coordinates",
@@ -41,12 +41,13 @@
           3
         ]
       },
-      "note_ru": "Плоский доступ и nD-доступ читают одно значение; flat selection не меняет rank исходника.",
+      "note_ru": "Плоский доступ и nD-доступ читают одно значение; flat selection не меняет rank исходника. Формал заранее объявлен [2][2][2]int; actual копирует элементы в его существующий экземпляр.",
       "source": "001_flat_and_coordinates.lm3",
       "entry_point": "Example\\run",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
-      "lmx_runtime": "NOT_RUN"
+      "lmx_runtime": "NOT_RUN",
+      "source_revision": "2026-12-02"
     },
     {
       "id": "002_same_place",
@@ -89,12 +90,13 @@
           2
         ]
       },
-      "note_ru": "Запись через линейный индекс видна через координаты того же места.",
+      "note_ru": "Запись через линейный индекс видна через координаты того же места. Формал заранее объявлен [2][2][2]int; actual копирует элементы в его существующий экземпляр.",
       "source": "002_same_place.lm3",
       "entry_point": "Example\\run",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
-      "lmx_runtime": "NOT_RUN"
+      "lmx_runtime": "NOT_RUN",
+      "source_revision": "2026-12-02"
     },
     {
       "id": "003_inline_whole_value",
@@ -127,13 +129,13 @@
         "replacement_record_shared": true,
         "slot_name_preserved": true
       },
-      "note_ru": "lmx named указывает на исходную вложенную Structure. []@ indexed заменяет адрес, хранимый в слоте second, адресом из replacement[0]; имя привязано к прежнему слоту, записи и их parent не копируются.",
+      "note_ru": "Обычный указатель named адресует исходную вложенную Structure. Указатель @[]@ indexed открывает её raw pointer storage: запись indexed[1] меняет адрес, хранимый в слоте second, на адрес из replacement[0]. Имя привязано к прежнему слоту; записи и их parent не копируются.",
       "source": "004_ordinary_structure_paths.lm3",
       "entry_point": "Example\\run",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
       "lmx_runtime": "NOT_RUN",
-      "source_revision": "2026-12-01"
+      "source_revision": "2026-12-02"
     },
     {
       "id": "005_axis_depth",
@@ -176,12 +178,13 @@
           2
         ]
       },
-      "note_ru": "Depth=3 проходит логические оси одного плоского Array; исходный shape сохраняется и для flat-чтения.",
+      "note_ru": "Depth=3 проходит логические оси одного плоского Array; исходный shape сохраняется и для flat-чтения. Формал заранее объявлен [2][2][2]int; actual копирует элементы в его существующий экземпляр.",
       "source": "005_axis_depth.lm3",
       "entry_point": "Example\\run",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
-      "lmx_runtime": "NOT_RUN"
+      "lmx_runtime": "NOT_RUN",
+      "source_revision": "2026-12-02"
     },
     {
       "id": "006_rectangular_initializers",
@@ -421,6 +424,68 @@
       "production_p0": "PASS",
       "production_translator": "PASS",
       "lmx_runtime": "INTERPRETER_PASS"
+    },
+    {
+      "id": "021_declaration_and_array_copy",
+      "source": "021_declaration_and_array_copy.lm3",
+      "expected": {
+        "value": [
+          0,
+          8,
+          13,
+          2
+        ],
+        "destination_descriptor": "same",
+        "destination_storage_pointer": "same",
+        "destination_type": "[2]int",
+        "fixed_has_capacity": false
+      },
+      "note_ru": "Объявления сразу создают экземпляры. Fixed destination получает элементы source; прежний alias видит запись, последующая запись source не меняет destination. Примитивы не читаются до присваивания.",
+      "source_revision": "2026-12-02",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN",
+      "entry_point": "Example\\run"
+    },
+    {
+      "id": "022_pointer_assignment_dispatch",
+      "source": "022_pointer_assignment_dispatch.lm3",
+      "expected": {
+        "value": [
+          8,
+          13,
+          21,
+          7
+        ],
+        "pointer_rhs": "rebinds p to second",
+        "integer_zero": "admitted address zero; pointer becomes null and scalar remains 7",
+        "array_rhs": "writes through to first",
+        "numeric_rhs": "bare @ admits 16384 as an address without a target-type requirement"
+      },
+      "note_ru": "Array RHS копирует элементы через p, pointer RHS меняет p. Числовой RHS проходит адресный допуск: bare @ принимает 16384, ноль проходит тот же договор и сбрасывает указатель, scalar остаётся 7.",
+      "source_revision": "2026-12-02",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN",
+      "entry_point": "Example\\run"
+    },
+    {
+      "id": "023_pointer_target_type_only",
+      "source": "023_pointer_target_type_only.lm3",
+      "expected": {
+        "array_type": "[][3]int materialized/interned",
+        "pointer_types": [
+          "@[][3]int",
+          "@@[][3]int"
+        ],
+        "target_array_instances": 0,
+        "pointer_payload": "uninitialized"
+      },
+      "note_ru": "Упоминание Array TYPE даже только в целевом типе указателя создаёт общее описание TYPE. Объявления указателей не создают целевых Array instances и не читают отсутствующий pointer payload.",
+      "source_revision": "2026-12-02",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
     }
   ],
   "negative": [

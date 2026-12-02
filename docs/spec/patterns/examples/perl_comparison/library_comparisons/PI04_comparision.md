@@ -12,7 +12,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 739 | 1278 | 42 |
+| LMX | 762 | 1325 | 43 |
 | Perl | <span style="color:#176233"><u>568</u></span> | 827 | 26 |
 
 ## LMX
@@ -56,7 +56,8 @@ FxGroupBy:
                     break
                 j += 1
             if: group = 0
-                group := (copy(@FxGroup))
+                @: freshGroup (@: key 0; @: items 0)
+                group := freshGroup
                 group\key := key
                 group\items := FxSeqAllocate\make([]@; 0)
                 FxSeqPush\append(result; group)

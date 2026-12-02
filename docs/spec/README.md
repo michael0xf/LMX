@@ -1,6 +1,6 @@
 # Lingvamyxa — current specification and examples
 
-**Current revision — 1 December 2026:** [lmx pointers, common expansion, three operator shapes, DATA filling and stored-address copy](REVISION_2026-12-01_LMX.md). The final author clarification supersedes old whole/expanded actual selection, variadic operator right tails, duplicate-variable declarations and deep-copy promises. Runtime receipts from earlier revisions remain historical.
+**Current revision — 2 December 2026:** [Array storage assignment, declaration and fixed/dynamic lifetime, shared TYPE descriptions, transparent pointer assignment and the distinct lmx-link type](REVISION_2026-12-02_ARRAYS.md). In particular, @link returns the target Structure address, not a pointer to the link record. The [1 December revision](REVISION_2026-12-01_LMX.md) remains provenance for common expansion, the three operator shapes, DATA filling and shallow copy versus deep merge; its pointer terminology is superseded. Runtime receipts from earlier revisions remain historical.
 
 
 **Concise reference:** [grammar and semantics separately](../short/README.md). The [DATA-frame rule](LMX_semantics.en.md#retained-data-frame) defines reused active DATA, repeated argument binding and separate CODE state; [written graph versus execution](LMX_semantics.en.md#pure-graph-and-execution) states the raw-graph and primitive-arena rules. [Runnable-source witness and declared validation scope](examples/data_frames/README.md#own-and-retained-outer).
@@ -21,11 +21,7 @@
 records the `->` signature name, shortened examples, refreshed comparisons and
 the author's final Expression grouping rules. See the [clean-graph grouping
 chapter](EXPRESSION_GROUPING.md) and [detailed algorithm with reference code](EXPRESSION_ALGORITHM.md).
-There are exactly two operand forms: no left atom, or one left atom; both have
-a right tail. The [26 November clarification](LMX_semantics.en.md#expression-structure-parent-guard)
-keeps a graph reference atom to a Structure as one Array value when the target
-fails the operand template check. Translation rejects ambiguous interpretations.
-The separate application adapter preserves one left actual and a right Array.
+Those historical two-form/right-tail and retained-nonoperator-lmx descriptions are superseded. Current infix, prefix and suffix forms have the inputs left/depth/right, depth/right and left/depth; right is one argument. Nonoperator lmx-links expand at their reached position, including computed results. The separate application adapter retains its explicitly declared group contract.
 
 This is the documentation layout of the current uploaded archive. Historical notes
 inside individual files can refer to the author's wider repository; those paths do
@@ -60,7 +56,7 @@ functional LMX source independently, including every written declaration and
 `copy(target\throws)` reference. Green cells mark the actual minimum full count
 in each comparable row. There is no statistical reduction of Throws.
 
-**Pointer and Array declarations.** `@: ptr myModel` declares a void pointer to the Structure `myModel`. `@Model: ptr myModel` declares `ptr` with the same target and requires that target to satisfy `Model`.
+**Pointer and Array declarations.** `@: ptr @myModel` declares a void pointer directly to the Structure referenced by the lmx-link `myModel`. `@Model: ptr @myModel` declares `ptr` with that same target and requires it to satisfy `Model`. The explicit @ does not add a pointer level to a link.
 The forms `@Model: p` and `@int: left` omit the pointer value. Typed arrays place `[]T` before the colon. Both named and
 anonymous square initialization are valid, including `[]Model: arr [Model Model]`,
 `[]Model: [Model Model]`, `[]int: values [1 2 3]`, and `[]int: [1 2 3]`.
@@ -91,7 +87,7 @@ wherever their receiver records occur. An anonymous Structure is not itself a
 call, but its contents can contain calls and initializers with their ordinary
 contracts.
 
-Expression uses the one semantic grouper. It selects occurrences without execution; operations consume values, places or retained expressions by their own contracts. Infix/prefix/suffix have left/depth/right, depth/right and left/depth respectively, with one right argument and preserved groups. Nonoperator lmx values expand recursively at their reached position, including computed results without replaying effects. `linear` evaluates left to right without priorities. [Current grouping](EXPRESSION_GROUPING.md) · [revision](REVISION_2026-12-01_LMX.md).
+Expression uses the one semantic grouper. It selects occurrences without execution; operations consume values, places or retained expressions by their own contracts. Infix/prefix/suffix have left/depth/right, depth/right and left/depth respectively, with one right argument and preserved groups. Nonoperator lmx values expand recursively at their reached position, including computed results without replaying effects. `linear` evaluates left to right without priorities. [Current grouping](EXPRESSION_GROUPING.md) · [revision](REVISION_2026-12-02_ARRAYS.md).
 
 The clean graph is the complete literal source representation, including terminal
 primitive leaves as `{type value}` at addresses referenced by Structure cells.

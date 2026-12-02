@@ -61,7 +61,9 @@ FxKernelOperandDepthContextAPI :: (@: frame; @: arguments; return: @)
 # descriptions preserve complete Structure/callable/Array requirements.
 # []T, [N]T and @T are prefix constructors producing canonical TypeRef values.
 # []: variable is AnyArray; []@: variable is an array of void pointers.
-# lmx is a graph pointer; its permitted []@ view exposes stored graph addresses.
+# lmx is a distinct link: bare argument use expands; @link keeps the target whole.
+# @link has the target Structure address, not the address of a link cell.
+# The target graph storage view as []@ exposes stored graph addresses.
 # signatureData creates ordinary declarations, without adding required or dynamic automatically.
 # callable publishes ordinary owner -> DATA -> CODE with genuine parent links.
 # Its policy maps external positions to real source declarations, keeps bound
@@ -122,7 +124,8 @@ FxKernelOperandDepthContextAPI :: (@: frame; @: arguments; return: @)
 # each outer activation performs its own cleanup when it exits.
 #
 # fieldNames and renameFields use the existing owning-field name association.
-# An anonymous field is represented by uninit:[]char, distinct from empty string.
+# A field name is an @[]char: ready pointer to a string, or uninit:@[]char.
+# An Array itself always has an instance descriptor; an empty string is present.
 # Detailed narrow-hook and lifetime contracts: ../KERNEL_REQUIREMENTS.md.
 
 # Common physical Array access used by sequence algorithms and Regex.

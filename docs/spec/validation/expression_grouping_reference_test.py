@@ -132,6 +132,31 @@ class Contracts(unittest.TestCase):
         target = Group((2, 3), object(), "S")
         self.assertEqual(shape(self.plan(1, ref.LmxLink(target), 4)), (1, 2, 3, 4))
 
+    def test_link_address_preserves_target_value_but_not_link_type(self):
+        target = Group((2, 3), object(), "S")
+        link = ref.LmxLink(target)
+        pointer = ref.address_of_link(link)
+        self.assertIs(pointer.target, link.target)
+        self.assertIsNot(pointer.target, link)
+        self.assertFalse(self.view.is_lmx(pointer))
+        self.assertEqual(shape(self.plan("p", ":=", pointer)), ((":=", "p", pointer),))
+        # A pointer destination gives no exemption to a bare lmx-link RHS.
+        self.assertEqual(shape(self.plan("p", ":=", link)), ((":=", "p", 2), 3))
+
+    def test_link_address_lowering_does_not_replay_producer(self):
+        calls = []
+        target = Group((2, 3), object(), "Computed")
+        def produce():
+            calls.append("called")
+            return ref.LmxLink(target)
+        obtained = produce()
+        pointer = ref.address_of_link(obtained)
+        stream = self.stream(pointer)
+        self.assertIs(stream.next_ready(), pointer)
+        self.assertIs(stream.next_ready(), ABSENT)
+        self.assertIs(pointer.target, target)
+        self.assertEqual(calls, ["called"])
+
     def test_nested_lmx_restarts_at_first_inserted_element(self):
         inner = Group((2, 3), object(), "Inner")
         outer = Group((ref.LmxLink(inner), 4), object(), "Outer")

@@ -10,8 +10,8 @@ Replacement:
 Example:
     return: @
     run:
-        lmx: named @struct\struct2\field
-        []@: indexed @struct[0]\[0]
-        []@: replacement @Replacement
+        @: named @struct\struct2\field
+        @[]@: indexed @struct[0]\[0]
+        @[]@: replacement @Replacement
         indexed[1] := replacement[0]
         return: (named\second struct\struct2\field\second indexed\second)

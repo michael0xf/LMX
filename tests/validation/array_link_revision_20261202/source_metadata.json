@@ -1,0 +1,26 @@
+{
+  "mode": "SOURCE_METADATA_SYNC_NOT_P0_NOT_RUNTIME",
+  "write": false,
+  "counts": {
+    "core_records_refreshed": 0,
+    "selfbuild_signature_files_preserved": 1,
+    "listing_json_files_inspected": 22
+  },
+  "changed_files": 0,
+  "files": [],
+  "warnings": [],
+  "embedded_cleanup": [],
+  "preserved": [
+    "selfbuild_index.lmx",
+    "unavailable source records",
+    "historical before/after/rejected source evidence",
+    "LMX implementation and example source bodies",
+    "foreign-language source and listings",
+    "PDF/XLSX exports"
+  ],
+  "next_steps": [
+    "Run the current publication generators after JSON synchronization",
+    "Run static checks; this script does not claim production P0/runtime execution",
+    "Refresh manifests after all final exports and reports"
+  ]
+}

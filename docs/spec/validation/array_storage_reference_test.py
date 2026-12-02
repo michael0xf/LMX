@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from array_expression_reference import Array, RankDiagnostic, ShapeDiagnostic, array_value, apply, python_profile
-from array_storage_reference import InitializerGroup as G, ValueOccurrence, scalar_offset, flat_selection, typed_initializer, ordinary_structure, ArenaValue, AddressSlot, GraphStructure, LmxPointer, VoidPointerArray
+from array_storage_reference import InitializerGroup as G, ValueOccurrence, scalar_offset, flat_selection, typed_initializer, ordinary_structure, ArenaValue, AddressSlot, GraphStructure, LmxLink, VoidPointerArray, declare_array, declare_array_pointer, UNWRITTEN_ELEMENT, UNINITIALIZED_POINTER, ArrayPointerRecord, PointerValue, pointer_type, ProfileError, NumericAddress, ADDRESS_REJECTED
 from ternary_slices_reference import SliceSpec
 
 
@@ -19,6 +19,190 @@ def ints(region, rank=2, obtain=lambda value, context: value, axes=None):
 
 
 class StorageContracts(unittest.TestCase):
+    def test_array_declaration_without_initializer_has_an_instance_value(self):
+        first = declare_array('int', (None,))
+        second = declare_array('int', (None,))
+        self.assertIs(first.type, second.type)
+        self.assertIsNot(first.value, second.value)
+        self.assertIs(first.value.type_descriptor, first.type)
+        self.assertEqual(first.value.length, 0)
+        self.assertFalse(first.value.fixed)
+        self.assertEqual(first.value.capacity_value(), 0)
+
+    def test_fixed_declaration_allocates_slots_without_invented_zero_fill(self):
+        record = declare_array('int', (2, 3))
+        self.assertTrue(record.value.fixed)
+        self.assertEqual((record.value.length, record.value.shape), (6, (2, 3)))
+        self.assertTrue(all(value is UNWRITTEN_ELEMENT for value in record.value.storage))
+        self.assertIsNone(record.value.capacity)
+        self.assertIsNone(record.value.capacity_entry)
+        with self.assertRaises(ShapeDiagnostic): record.value.capacity_value()
+        with self.assertRaises(ShapeDiagnostic): record.value.reserve(12)
+        with self.assertRaises(ShapeDiagnostic): record.value.resize(12)
+
+    def test_fixed_zero_extent_still_has_a_descriptor_and_no_capacity(self):
+        record = declare_array('int', (2, 0, 3))
+        self.assertEqual(record.value.storage, [])
+        self.assertTrue(record.value.fixed)
+        self.assertEqual(record.value.shape, (2, 0, 3))
+        with self.assertRaises(ShapeDiagnostic): record.value.capacity_value()
+
+    def test_dynamic_reserve_uses_supplied_policy_and_keeps_unknown_axes(self):
+        observed = []
+        def reserve(scale, length):
+            observed.append((scale, length))
+            return scale * 7  # Host fixture choice, not a language coefficient.
+        record = declare_array('int', (None, 2, None, 3), reserve_policy=reserve)
+        self.assertEqual(observed, [(6, 0)])
+        self.assertEqual(record.value.capacity_value(), 42)
+        self.assertEqual(record.type.axes, (None, 2, None, 3))
+        self.assertIsNone(record.value.shape)
+        self.assertFalse(record.value.fixed)
+
+    def test_pointer_only_declaration_materializes_type_without_target_instance(self):
+        pointer = declare_array_pointer('int', (2, 3))
+        another = declare_array_pointer('int', (2, 3))
+        self.assertIs(pointer.type, another.type)
+        self.assertIs(pointer.value, UNINITIALIZED_POINTER)
+        instance = declare_array('int', (2, 3))
+        self.assertIs(pointer.type.target, instance.type)
+        self.assertIsNot(pointer.type, instance.type)
+
+    def test_named_array_assignment_keeps_existing_instance_and_type(self):
+        destination = declare_array('int', (2,), values=[1, 2]).value
+        source = declare_array('int', (2,), values=[8, 13]).value
+        parent = object()
+        destination.parent = parent
+        record = ArenaValue(destination.type_descriptor, destination)
+        graph = GraphStructure.named([('values', record)])
+        before = (id(destination), id(destination.storage), destination.type_descriptor,
+                  destination.parent, destination.length)
+        graph.assign_named('values', source)
+        self.assertIs(record.value, destination)
+        self.assertEqual(destination.values(), [8, 13])
+        self.assertEqual(before, (id(destination), id(destination.storage), destination.type_descriptor,
+                                  destination.parent, destination.length))
+        source.storage[0] = 21
+        self.assertEqual(destination.values(), [8, 13])
+
+    def test_pointer_nonpointer_rhs_writes_array_but_pointer_rhs_rebinds(self):
+        first = declare_array('int', (2,), values=[1, 2]).value
+        second = declare_array('int', (2,), values=[8, 13]).value
+        pointer = declare_array_pointer('int', (2,))
+        pointer.assign_obtained(PointerValue(pointer.type, first))
+        saved_type, saved_storage = pointer.type, first.storage
+        pointer.assign_obtained(second)
+        self.assertIs(pointer.value, first)
+        self.assertIs(first.storage, saved_storage)
+        self.assertEqual(first.values(), [8, 13])
+        source_pointer = declare_array_pointer('int', (2,))
+        source_pointer.assign_obtained(PointerValue(source_pointer.type, second))
+        pointer.assign_obtained(source_pointer)
+        self.assertIs(pointer.value, second)
+        self.assertIs(pointer.type, saved_type)
+
+    def test_pointer_rhs_is_obtained_once_without_evaluating_a_target(self):
+        pointer = declare_array_pointer('int', (2,))
+        target = declare_array('int', (2,), values=[1, 2]).value
+        calls = []
+        def obtain():
+            calls.append('RHS')
+            return PointerValue(pointer.type, target)
+        pointer.assign_from(obtain)
+        self.assertEqual(calls, ['RHS'])
+        self.assertIs(pointer.value, target)
+
+    def test_numeric_rhs_uses_address_admission_without_target_write_fallback(self):
+        original = ArenaValue('int', 7)
+        accepted = ArenaValue('int', 11)
+        wrong = ArenaValue('char', 'a')
+        arena = {16384: accepted, 24576: wrong}
+        observed = []
+        def resolve(required, candidate):
+            observed.append((required, candidate))
+            record = arena.get(candidate)
+            return (record if record and record.declared_type == required.target
+                    else ADDRESS_REJECTED)
+        pointer = ArrayPointerRecord(pointer_type('int'), original, resolve)
+        pointer.assign_obtained(16384)
+        self.assertIs(pointer.value, accepted)
+        self.assertEqual(original.value, 7)
+        with self.assertRaises(ProfileError): pointer.assign_obtained(24576)
+        self.assertIs(pointer.value, accepted)
+        self.assertEqual(accepted.value, 11)
+        self.assertEqual([candidate for _, candidate in observed], [16384, 24576])
+        pointer.assign_obtained(0)
+        self.assertIsNone(pointer.value)
+        self.assertEqual(accepted.value, 11)
+        self.assertIs(pointer.type, pointer_type('int'))
+
+    def test_void_pointer_accepts_numeric_addresses_and_zero_by_same_admission(self):
+        pointer = ArrayPointerRecord(pointer_type(None))
+        pointer.assign_obtained(16384)
+        self.assertEqual(pointer.value, NumericAddress(16384))
+        pointer.assign_obtained(-8)
+        self.assertEqual(pointer.value, NumericAddress(-8))
+        pointer.assign_obtained(0)
+        self.assertIsNone(pointer.value)
+        pointer.assign_obtained(PointerValue(pointer_type('int'), ArenaValue('int', 5)))
+        self.assertEqual(pointer.value.value, 5)
+
+    def test_repeated_pointer_depth_preserves_rhs_type_dispatch(self):
+        target = ArenaValue('int', 7)
+        inner = ArrayPointerRecord(pointer_type('int'), target)
+        outer = ArrayPointerRecord(pointer_type(inner.type), inner)
+        address = 16384
+        outer.address_resolver = lambda required, candidate: (
+            inner if required.target is inner.type and candidate == address
+            else ADDRESS_REJECTED)
+        outer.assign_obtained(address)
+        self.assertEqual(target.value, 7)
+        self.assertIs(outer.value, inner)
+        with self.assertRaises(ProfileError):
+            outer.assign_obtained(PointerValue(inner.type, target))
+        self.assertIs(outer.value, inner)
+        self.assertEqual(target.value, 7)
+
+    def test_lmx_link_address_has_same_target_value_but_a_distinct_type(self):
+        record = ArenaValue('int', 3)
+        structure = GraphStructure.named([('x', record)])
+        link = LmxLink(structure)
+        pointer_value = link.address()
+        self.assertIs(pointer_value.target, link.value)
+        self.assertNotEqual(pointer_value.type, link.type)
+        self.assertIs(link.copy_link_value().target, structure)
+        pointer = ArrayPointerRecord(pointer_value.type)
+        with self.assertRaises(ProfileError): pointer.assign_obtained(link)
+        pointer.assign_obtained(pointer_value)
+        self.assertIs(pointer.value, structure)
+        with self.assertRaises(TypeError): link.copy_link_value(0)
+
+    def test_address_of_ordinary_pointer_addresses_its_place(self):
+        target = ArenaValue('int', 7)
+        pointer = ArrayPointerRecord(pointer_type('int'), target)
+        address = pointer.address()
+        self.assertIs(address.target, pointer)
+        self.assertIs(address.type.target, pointer.type)
+        self.assertIsNot(address.target, target)
+
+    def test_pointer_obtained_from_link_writes_existing_array_slots(self):
+        before, replacement = ArenaValue('int', 3), ArenaValue('int', 5)
+        structure = GraphStructure.named([('x', before)])
+        link = LmxLink(structure)
+        address = link.address()
+        pointer = ArrayPointerRecord(address.type, address.target)
+        slot = structure.storage[0]
+        pointer.assign_obtained(VoidPointerArray.addresses([replacement]))
+        self.assertIs(pointer.value, structure)
+        self.assertIs(structure.storage[0], slot)
+        self.assertIs(structure.names['x'], slot)
+        self.assertIs(structure.named_record('x'), replacement)
+        other = LmxLink(GraphStructure.named([('y', before)]))
+        pointer.assign_obtained(other.address())
+        self.assertIs(pointer.value, other.target)
+        self.assertIs(link.target, structure)
+        with self.assertRaises(TypeError): link.copy_link_value(other.as_void_array())
+
     def test_flat_and_rank_three_coordinates_share_one_place(self):
         source = Array(list(range(1, 9)), (2, 2, 2), "int")
         before = (id(source), id(source.storage), source.shape, source.element_type)
@@ -203,6 +387,20 @@ class StorageContracts(unittest.TestCase):
         self.assertIs(a.type_descriptor, b.type_descriptor)
         self.assertIsNone(a.capacity_entry)
         self.assertEqual(b.capacity_entry, 8)
+        self.assertFalse(a.fixed)
+        self.assertFalse(b.fixed)
+        self.assertEqual(a.capacity_value(), 2)
+
+    def test_dynamic_resize_is_separate_from_element_assignment(self):
+        array = declare_array('int', (None, 2), values=[1, 2]).value
+        descriptor, storage = array.type_descriptor, array.storage
+        array.reserve(6)
+        array.resize(4, [3, 4])
+        self.assertIs(array.type_descriptor, descriptor)
+        self.assertIs(array.storage, storage)
+        self.assertEqual((array.length, array.shape, array.capacity_value()), (4, (2, 2), 6))
+        with self.assertRaises(ShapeDiagnostic): array.resize(5, [5])
+        self.assertEqual(array.values(), [1, 2, 3, 4])
 
     def test_zero_constraints_do_not_invent_unknown_extent(self):
         a = ints(G(()), axes=(0, None))
@@ -274,12 +472,12 @@ class StorageContracts(unittest.TestCase):
             ints(nested, axes=(None, 2))
 
 
-    def test_lmx_assignment_shares_existing_descriptor_and_parent(self):
+    def test_explicit_link_value_copy_shares_existing_descriptor_and_parent(self):
         parent = object()
         record = ArenaValue('int', 7, parent)
         structure = GraphStructure.named([('x', record)], parent)
-        first = LmxPointer(structure)
-        second = first.assign_value()
+        first = LmxLink(structure)
+        second = first.copy_link_value()
         self.assertIs(second.target, structure)
         self.assertIs(second.target.storage, first.target.storage)
         self.assertIs(second.target.parent, parent)
@@ -290,7 +488,7 @@ class StorageContracts(unittest.TestCase):
     def test_lmx_widens_to_raw_pointer_storage_without_replacing_slots(self):
         record = ArenaValue('int', 5)
         structure = GraphStructure.named([('x', record)])
-        raw = LmxPointer(structure).as_void_array()
+        raw = LmxLink(structure).as_void_array()
         self.assertIs(raw.storage, structure.storage)
         self.assertIs(raw[0], record)
         with self.assertRaises(TypeError):
@@ -303,9 +501,9 @@ class StorageContracts(unittest.TestCase):
         with self.assertRaises(TypeError):
             raw.implicit_lmx()
         with self.assertRaises(TypeError):
-            LmxPointer(GraphStructure(None, raw.storage, {}))
+            LmxLink(GraphStructure(None, raw.storage, {}))
         with self.assertRaises(TypeError):
-            LmxPointer(arbitrary_pointer)
+            LmxLink(arbitrary_pointer)
 
     def test_slot_replacement_preserves_name_and_new_record_parent(self):
         old_parent, new_parent = object(), object()
@@ -313,7 +511,7 @@ class StorageContracts(unittest.TestCase):
         replacement = ArenaValue('int', 21, new_parent)
         target = GraphStructure.named([('second', before)], old_parent)
         named_slot = target.names['second']
-        raw = LmxPointer(target).as_void_array()
+        raw = LmxLink(target).as_void_array()
         raw[0] = replacement
         self.assertIs(target.names['second'], named_slot)
         self.assertIs(target.named_record('second'), replacement)
@@ -341,10 +539,10 @@ class StorageContracts(unittest.TestCase):
         dense = ints(G((3, 5, 8)), rank=1)
         self.assertEqual(dense.storage, [3, 5, 8])
         self.assertTrue(all(type(item) is int for item in dense.storage))
-        pointer = LmxPointer(GraphStructure.named([('x', ArenaValue('int', 7))]))
+        pointer = LmxLink(GraphStructure.named([('x', ArenaValue('int', 7))]))
         links = typed_initializer(G((pointer, pointer)), 1, 'lmx',
                                   lambda value, context: value,
-                                  lambda value: isinstance(value, LmxPointer))
+                                  lambda value: isinstance(value, LmxLink))
         self.assertIs(links.storage[0], pointer)
         self.assertIs(links.storage[1].target, pointer.target)
         self.assertEqual(links.rank, 1)
@@ -354,13 +552,14 @@ if __name__ == "__main__":
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(StorageContracts)
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     report = {
-        "revision": "2026-12-01", "status": "PASS" if result.wasSuccessful() else "FAIL",
+        "revision": "2026-12-02", "status": "PASS" if result.wasSuccessful() else "FAIL",
         "tests": result.testsRun, "failures": len(result.failures), "errors": len(result.errors),
-        "scope": "Flat/nD access, typed initializers, declared direct element storage, lmx pointer identity, directed conversion and stored-address copy; host only",
+        "scope": "Array declaration and TYPE materialization, fixed/dynamic capacity, element assignment preserving descriptors, flat/nD access, typed initializers, distinct lmx-links and explicit target addresses, stored-address copy; host only",
         "production_p0": "NOT_RUN", "production_translator": "NOT_RUN", "lmx_runtime": "NOT_RUN",
         "bounds": "Existing final scalar element check; no per-axis upper-bound restriction added",
         "metadata": "Canonical declared type is separate from validated access shape; unknown initializer extents are not retained",
         "initializer_parser": "NOT_RUN; initializer Structures are already delimited in this model",
+        "allocation_limits": "Prepared host lists model element positions, not arena bytes. Unknown-axis reserve factor is supplied by the fixture, not specified by the language model; unwritten elements are not zero-filled.",
     }
     Path(__file__).with_name("array_storage_reference_report.json").write_text(json.dumps(report, indent=2) + "\n")
     raise SystemExit(not result.wasSuccessful())

@@ -1,0 +1,17 @@
+Example:
+    return: @
+    run:
+        [2]int: first [1 2]
+        [2]int: second [8 13]
+        @[]int: p @first
+        p := second
+        int: copied first[0]
+        p := @second
+        p[1] := 21
+        int: scalar 7
+        @int: pointer @scalar
+        pointer := 0
+        @: rawAddress 0
+        rawAddress := 16384
+        rawAddress := 0
+        return: (copied first[1] second[1] scalar)

@@ -204,9 +204,17 @@ not a TYPE code and must not be reinterpreted as a descriptor address.
 Prefix `[]T`, `[N]T`, `@T` and dynamic rank/pointer forms produce TypeRef through
 the common canonicalizer. The complete normalized constructing description alone
 determines type identity: `[][]int` and `[](2)int` share a descriptor;
-initializer rows, actual length and reserve do not refine it. `[]: value` retains
-uninitialized AnyArray, and `[]@: value` the ordinary Structure/reference-array
-requirement. Neither form allocates a typed backing merely by naming a type.
+initializer rows, actual length and reserve do not refine it. Every consumed
+Array TYPE, including the target of a pointer TYPE, creates or reuses this
+shared descriptor. A pointer-only type occurrence creates no target Array instance.
+
+An Array declaration, including `[]: value` and `[]@: value`, immediately has an
+instance descriptor in `value`; there is no `uninit:Array`. All written axis
+lengths make storage fixed and allocate it immediately, with no capacity. Any
+unspecified axis makes the instance dynamic, with reserve proportional to the
+specified axes. An omitted element requirement remains omitted; it does not
+turn AnyArray into `[]@`. A declaration of `@[]T` is a pointer declaration and
+may be absent independently of its already interned target TYPE.
 
 The old int-code source prototypes are pending ABI migration. Invalid TYPE
 inputs retain the ordinary `FxTypeToken` boundary; they do not enable a second
@@ -214,7 +222,7 @@ numeric-code compatibility path.
 
 ### signatureData(inputs; result; labels)
 
-Build ordinary DATA declarations from normalized requirements. Labels match the input count; R=void means no return declaration. Type-only inputs are ordinary uninitialized declarations with no invented default or automatic required/dynamic modifier. Generated pN labels select public positions; candidate autofill keeps the candidate's own names.
+Build ordinary DATA declarations from normalized requirements. Labels match the input count; R=void means no return declaration. Type-only inputs use the ordinary declaration state of their type, with no invented default or automatic required/dynamic modifier. Scalar and pointer places may be uninitialized; an Array place already has its instance descriptor and follows fixed/dynamic allocation. Filling or refilling an existing Array place copies admitted elements into its existing storage after complete shape/length checks; it does not replace descriptor, parent, TypeRef, length or storage pointer. A changing array reference is represented by a pointer place. Generated pN labels select public positions; candidate autofill keeps the candidate's own names.
 
 ### callable(contract; labels; bodyGraph; state; failures; policy)
 
@@ -260,11 +268,11 @@ This remains a required provider contract, not evidence of runtime execution.
 
 ### fieldNames(source)
 
-Read the existing owning-field association in physical order, including repeated names. A named field yields a ready LMX string; an anonymous field yields `uninit:[]char`, not an empty string or @0. `sys\name(identifier)` is a different source-identifier operation. No second name table is stored in graph fields.
+Read the existing owning-field association in physical order, including repeated names. A named field yields a ready `@[]char` pointing to its LMX string; an anonymous field yields `uninit:@[]char`, distinct from a pointer to an empty string or a ready null pointer. The string Array itself always has an instance descriptor. `sys\name(identifier)` is a different source-identifier operation. No second name table is stored in graph fields.
 
 ### renameFields(target; indices; labels)
 
-Validate the complete index/name update before writing. Preserve ordinary repeated-name semantics. The caller performs one shared-map `copy(source)` before renaming selected owning fields, preserving aliases, cycles and parent relationships. This operation is not whole-program text refactoring and does not rewrite every external path.
+Validate the complete index/name update before writing. Labels use the same `@[]char`/`uninit:@[]char` protocol as `fieldNames`. Preserve ordinary repeated-name semantics. The caller performs shallow `copy(source)` before renaming selected owning fields: destination slots are distinct, while their stored target addresses and the targets' parents remain shared. This operation is not whole-program text refactoring and does not rewrite every external path.
 
 ## 3. Five ordinary call-phase hooks
 
@@ -349,7 +357,7 @@ The sequence and Regex implementations share the existing canonical type descrip
 
 | Operation | Contract |
 | --- | --- |
-| `arrayInfo(source)` | Require an initialized Array/Structure; return `arrayType` and `elementType` as canonical TypeRef references, and `elementBits`, `dense`, `maxLength` as ordinary int metadata. Complete normalized descriptions preserve full nested requirements; the array profile is linear, and maxLength accounts for index and actual byte-size overflow. |
+| `arrayInfo(source)` | Require an Array/Structure instance; return `arrayType` (the unconstrained linear result requirement with the source's full element requirement) and `elementType` as canonical TypeRef references, and `elementBits`, `dense`, `maxLength` as ordinary int metadata. `arrayType` is not the exact fixed source TypeRef; result allocation uses a dynamic linear type. maxLength accounts for index and actual byte-size overflow. |
 | `arrayRead(source,index)` | Return one direct stored value reference for []@ or an ordinary stable dense-T record using actual stride. Preserve full type/reference/uninit state where representable. Do not execute saved graph forms, require a value box, or pre-materialize the entire input. |
 | `arrayAdmit(target,value)` | Before commit, prepare the value against the actual target's complete element requirement. []@ takes the direct reference independently of the former slot. Dense T uses permitted ordinary representation preparation; no hidden user converter/initializer is added. |
 | `arrayWrite(target,index,value)` | Write an already prepared same-profile/admitted value with ordinary bounds/lifetime checks and no repeated full admission, converter or callback. Keep descriptor identity and parent links. |
@@ -422,10 +430,13 @@ that admits rows. No second automatic Map is inserted. `[*]` without a modifier
 is matmul, and `.(1)[*]` computes corresponding row dots.
 
 TypeRef is a direct canonical descriptor reference. Shape constraints belong to
-the complete type; optional capacity describes reserve, not shape. Parent can
+the complete type; only dynamic Arrays have capacity, describing reserve rather than shape. Parent can
 lead to an ordinary access context with source/lifetime/offset/strides/maps and
 permissions. The primary header remains parent/length/storage. No second reserve
-descriptor is needed when capacity=length. The TYPE branch of sys\descriptor
+descriptor is needed for a dynamic Array when capacity=length. A fixed Array
+has no capacity, and all Array declarations already have an instance descriptor.
+A pointer TYPE mentioning that Array creates only its shared TYPE descriptor.
+The TYPE branch of sys\descriptor
 returns the canonical type description rather than interpreting an integer code.
 
 RAW/DATA/TYPE/NAME/PLACE/callable roles are not blindly routed through this VALUE

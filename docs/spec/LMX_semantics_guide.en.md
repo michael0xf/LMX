@@ -9,17 +9,11 @@ These worked explanations consolidate the accepted requirements through 2026-12-
 [semantics](LMX_semantics.en.md) and [grammar](LMX_grammar.en.md) define the language contracts.
 Example results are required behavior, not claims of implementation tests.
 
-## lmx pointers and Array storage
+## lmx links, pointers and Array storage
 
-`lmx` is a typed pointer to an existing LMX Structure. `lmx: link @Model`
-initializes a link to a known graph Structure; assignment copies the stored pointer,
-without making another `parent/length/storage` header. `[]lmx` stores those pointers,
-`[]@` stores raw void-pointer addresses and `[]int` stores integers directly.
-A validated lmx can be admitted as `[]@`; arbitrary `[]@` cannot implicitly become
-lmx. Ordinary pointer-to-Array access is allowed independently of lmx expansion.
-Names are keyed by storage-slot addresses. Replacing a pointer held in a raw
-`[]@` slot keeps that slot's name. Copying held addresses shares the original
-records and their parents. [Storage rules](ARRAY_STORAGE.en.md#direct-storage).
+Pointers transparently support their target operations. Pointer assignment uses the existing conversion table and `satisfies`: an ordinary pointer RHS supplies its address, and a numeric RHS is an address candidate. For `@int: p`, `p := 16384` checks address 16384 against @int, not the int source value or pointee contents. Bare @ accepts numeric addresses; 0 passes ordinary address admission, so `p := 0` remains valid without a special assignment rule. Failure is not retried as pointee assignment. An Array RHS through a pointer-to-Array copies into existing target storage; to write a scalar target explicitly, use its dereferenced place. RHS is obtained once. [Full contract](LMX_semantics.en.md#pointer-assignment).
+
+`lmx` is a distinct link type referring to the Array representing an LMX Structure. The link value is the target Structure's address, without a copied `parent/length/storage` header or extra indirection. `lmx: link @Model` is validated link initialization. `[]lmx` stores link values, `[]@` raw void-pointer addresses, and `[]int` ints. Bare or computed lmx-link expands in ordinary Expression/actual processing; `@link` is an ordinary pointer with the same address value and different TYPE/translation. It addresses the target, not the link cell. Ordinary `@p` on a pointer variable still addresses that variable's cell. Pointer assignment uses `p := @link`. The directed lmx-to-`[]@` storage admission does not equate their types. [Link contract](LMX_semantics.en.md#lmx-link).
 
 <a id="data-receiver-execution"></a>
 ## Preparation does not execute the program
@@ -147,7 +141,7 @@ Typed requirements are written before the colon. These are again independent exa
 []int: [1 2 3]
 ```
 
-A square initializer is valid for both named and anonymous arrays. The anonymous forms yield one array without inventing a variable name; an omitted initializer preserves uninitialized absence. The requirement, including compositions such as `[]@int`, `@[]int`, `[][]int` and `@@int`, stays in the complete left head. In the two examples with `myModel`, `ptr` names the declared place. The value `@myModel` supplies the pointer target and the head determines the declared type. See the [eight positive forms and complete composition matrix](TYPE_DECLARATION_FORMS.md).
+A square initializer is valid for both named and anonymous arrays. The anonymous forms yield one array without inventing a variable name; an Array declaration without an initializer still constructs its instance descriptor; a pointer declaration may instead retain typed absence. The requirement, including compositions such as `[]@int`, `@[]int`, `[][]int` and `@@int`, stays in the complete left head. In the two examples with `myModel`, `ptr` names the declared place. The value `@myModel` supplies the pointer target and the head determines the declared type. See the [eight positive forms and complete composition matrix](TYPE_DECLARATION_FORMS.md).
 
 
 <a id="sized-array-declarations"></a>
@@ -157,7 +151,7 @@ The element type may be omitted: `[](3)` is a complete void Array TYPE
 with three unspecified axes, while `[]([2 3])` fixes extents 2 and 3 without
 an element requirement. `[](3)int` adds int. The group is a rank or an extent
 vector even with no following base; it is never a base model. `[](3): volume`
-declares an uninitialized place, not allocated or zero-filled storage.
+creates a dynamic instance descriptor. Its generic element layout is not invented, and missing axis sizes are not guessed.
 Void does not mean the reference-Array requirement `[]@`.
 [Complete forms](TYPE_DECLARATION_FORMS.md#omitted-array-element-type).
 
@@ -180,8 +174,10 @@ write `[2][3]int`. `[][]int` and `[](2)int` are the same normalized type, while
 `[2][3]int` and `[3][2]int` are different types even at the same total length.
 An ordinary newline within the bounded initializer is whitespace: it adds no
 row or declaration boundary. Omitting the name yields an anonymous initialized
-value of the same written requirement; an omitted initializer remains typed
-absence and allocates no elements.
+value of the same written requirement. An omitted initializer still creates the
+instance descriptor: incomplete sizes select dynamic storage; fully specified
+axis lengths allocate fixed storage immediately. Primitive elements need not
+thereby receive initialized values.
 
 A flat initializer is valid even when several axes remain unspecified:
 `[][]int: [1 2 3 4 5 6]` stores six elements without guessing `[2,3]` or `[3,2]`.
@@ -206,8 +202,7 @@ See [shape consumption](ARRAY_STORAGE.en.md#shape-inference).
 Struct denotes the element requirement; a through e are admitted existing
 values. `[2]Struct` means “Array of Struct of length 2”; its anonymous initializer
 creates that value, while the NAME form initializes var. `[]Struct` retains an
-unspecified length. `[2]Struct: var` without an initializer still declares typed
-absence and allocates no elements.
+unspecified length. `[2]Struct: var` without an initializer immediately creates a fixed descriptor and storage for two elements, with no capacity; the element values need not yet be initialized.
 
 N may be a full ordinary expression, for example `[][width + 1]int` or
 `[rows()][cols()]int`; the complete content of `[...]` uses the common parser.
@@ -238,8 +233,9 @@ reuse its TypeRef; initializer lengths/rows, variable names and reserve are not
 part of type identity. Known extents come from that description; a single missing
 extent can be derived from current length only when unique. There is no hidden
 per-instance shape entry, and the original initializer is not runtime metadata.
-At capacity=length no secondary Array descriptor exists; reserve needs only its
-optional capacity entry and never changes TYPE. Generic admission does not
+A fixed Array has no capacity. A dynamic Array may omit its separate reserve
+entry when capacity equals length; otherwise only that optional entry is needed.
+Reserve never changes TYPE. Generic admission does not
 retag a value or discard its full original requirement. Size-changing operations
 respect written bounds. Checks of current access geometry or bounds do not
 permit narrowing admission when the actual type does not establish the
@@ -256,7 +252,7 @@ payload waiting for its first assignment. The executing call can initialize its
 own local x without changing that source leaf. A write into the clean graph
 `S\x := 5` into such a leaf is impossible: there is no value place, and the translator and the interpreter reject it.
 With `int: x -1` the write `S\x := 0` is possible. The same
-distinction applies to other T; absence is not a zero value. [Semantics: zero-payload `uninit`](LMX_semantics.en.md#uninit-zero-payload).
+distinction applies to other types admitting absence, including pointers. Array declarations always create a descriptor in value; `uninit:Array` does not exist. Absence is not a zero value. [Semantics: zero-payload `uninit`](LMX_semantics.en.md#uninit-zero-payload).
 
 <a id="header-receivers"></a>
 ## Header and service tables
@@ -264,7 +260,7 @@ distinction applies to other T; absence is not a zero value. [Semantics: zero-pa
 Lmx's flat header contains parent/length/storage. `parent(S)`, `length(S)`, and `sys\storage(S)`
 load these fields directly. `sys\native(S)` returns the native descriptor of variants from the table
 `{Structure address → descriptor}`,
-or 0; `sys\capacity(S)` returns length when no reserve entry exists, or reads that entry. All five no-argument forms
+or 0; for a dynamic Array `sys\capacity(S)` returns length when no reserve entry exists, or reads that entry. Fixed Arrays have no capacity and this query is inapplicable. All five no-argument forms
 select the data of the current call; code requires an explicit argument. Reading neither compiles nor invokes native.
 `sys\changeParent(Struct, Parent)` changes the `parent` field, and `sys\moveStruct(Struct, Parent, index)` moves a
 Structure in the lexical tree ([norm](LMX_semantics.en.md#system-change-parent)).
@@ -273,20 +269,14 @@ These resolved receivers retain their contracts in DATA and CODE; merely storing
 For example, the path `D\length` (`D` is the data Structure) selects a user field while `length()` reads the length
 of the call's data. The parameters of `call` are named `args` and `code`; node keeps its existing meaning.
 
-An lmx points to a Structure and can supply the wider raw `[]@` view. The reverse is not an implicit narrowing. Ordinary `[]T` stores T directly, and `[]@` permits raw pointer addresses without promising arena records. Shared length/capacity machinery does not make their types interchangeable. An ordinary Array's canonical TypeRef follows its complete declared requirement, including rank and explicit extents. `[]int` with length two and three has the same type; `[][]int` equals `[](2)int`, while `[2][3]int` differs from `[3][2]int`. An lmx variable never receives a fresh copy of the target's header on assignment.
+An lmx-link refers to a Structure and can supply its wider raw `[]@` storage view, without equating link and pointer TYPEs. The reverse is not an implicit narrowing. Ordinary `[]T` stores T directly, and `[]@` permits raw pointer addresses without promising arena records. Shared length/capacity machinery does not make their types interchangeable. An ordinary Array's canonical TypeRef follows its complete declared requirement, including rank and explicit extents. `[]int` with length two and three has the same type; `[][]int` equals `[](2)int`, while `[2][3]int` differs from `[3][2]int`. An lmx variable never receives a fresh copy of the target's header on assignment.
 
-`sys\resize(S,n)` respects that original type and its explicit size constraints;
-`sys\reserve(S,n)` changes reserve only. Neither creates a new type for reserve
-or length. At capacity=length there is no secondary descriptor or hidden shape
-entry. A larger reserve needs only its optional compact capacity entry, removed
-when capacity again equals length. `sys\capacity(arr)` consults that entry or
-returns length. The primary descriptor remains stable; storage may move.
+`sys\resize(S,n)` is a separate dynamic-size operation respecting the original TYPE and its explicit axis constraints; `sys\reserve(S,n)` changes dynamic reserve only. Fully specified axis lengths, including zero, select fixed storage immediately: its size is immutable and it has no capacity. Any missing length selects dynamic storage, with reserve proportional to the written axes and no prescribed numerical multiplier. Only a dynamic Array may omit its reserve entry at capacity=length; its query then returns length. Dynamic resize may move storage while preserving descriptor identity and TypeRef. Ordinary Array assignment instead copies elements into the existing storage after exact-shape validation and snapshotting; it changes none of descriptor, parent, TypeRef, length or storage pointer.
 
 `sys\typeof(arr)` returns a reference to the canonical system TYPE Structure,
 not an int. A saved TypeRef remains immutable; reserve and admitted resize leave
 fresh queries equal to that saved reference. Passing through a generic requirement
-does not retag the target. Rebinding a place to a different value changes what a
-fresh query selects, without changing an old type description. Ordinary directed
+does not retag the target. Rebinding a pointer to a different target changes what a fresh target query selects, without changing an old type description. Array value assignment keeps the original destination descriptor and TypeRef. Ordinary directed
 compatibility remains distinct from identity of TypeRefs. Address and reference-
 place queries retain their own contract without recursive dereferencing.
 
@@ -306,8 +296,7 @@ For an ordinary Array/Structure value S, `sys\descriptor(S)` returns an ordinary
 Lmx **, size_t *, void **. Omitting the argument selects the data of the current call, including inside control bodies.
 This value-overload result covers the primary header only; it exposes neither native call data,
 shared type/shape metadata nor an optional reserve entry. Reading it does not
-allocate a secondary descriptor. A direct length write must still preserve
-capacity and written type constraints.
+allocate a secondary descriptor. A direct length write must still preserve fixed-size invariants or dynamic capacity and the written type constraints.
 
 With d = `sys\descriptor(S)`, `\(d\length) := n` directly changes S's length; `d\length := p` changes
 the pointer in d itself. The first example does not allocate storage; `sys\resize` performs a consistent
@@ -352,13 +341,11 @@ TYPE and compatibility relationships.
 Unspecified axes stay unspecified. Neither inspecting a type nor observing
 initializer rows manufactures per-object shape metadata.
 
-`sys\capacity(obj)` reads the optional capacity entry for that Array or returns its
-length when the entry is absent. When capacity=length there
-is no secondary per-Array descriptor, even for nD values.
+`sys\capacity(obj)` reads a dynamic Array's optional reserve entry or returns its length if that entry is absent. Fixed Arrays have no capacity. Every Array has its primary descriptor in value. Every mentioned Array TYPE has a shared canonical description, including the target TYPE behind `@[]int`; pointer-only declarations and TYPE inspection do not create an Array instance or execute an initializer.
 
 A saved TypeRef and its canonical description remain immutable. Reserve or an
 admitted resize does not change the Array's type, so fresh and saved queries
-agree. Rebinding a place to another value or replacing a graph fragment selects
+agree. Rebinding a pointer to another target or explicitly replacing a graph fragment selects
 the new value on a fresh query and does not mutate the old description. Address
 and reference-place queries retain their own contract; this is no universal
 recursive dereference rule. System TYPE Structures themselves have a finite
@@ -402,7 +389,7 @@ See [admission](LMX_semantics.en.md#admission) and [named signatures](#fn-signat
 <a id="method-pointer"></a>
 ## A method name and a pointer to it
 
-`myFunc()` calls the selected method. `@: ptr @myFunc` declares a whole method pointer; `ptr()` calls it. Assign another compatible target with `ptr := @otherFunc`. A second same-level `@: ptr ...` is a duplicate declaration error. A bare myFunc is an lmx link and follows common expression processing; explicit `@myFunc` passes it whole. `@ptr` instead addresses the variable's selected logical cell and must not be substituted for reading an already stored pointer. `(@...)` creates no hidden lifetime extension.
+`myFunc()` calls the selected method. `@: ptr @myFunc` declares a whole method pointer; `ptr()` calls it. Assign another compatible target with `ptr := @otherFunc`. A second same-level `@: ptr ...` is a duplicate declaration error. A bare myFunc is an lmx link and follows common expression processing; explicit `@myFunc` passes it whole. For an ordinary pointer variable, `@ptr` instead addresses its selected logical cell and must not be substituted for reading an already stored pointer. `(@...)` creates no hidden lifetime extension.
 
 <a id="native-structures"></a>
 ## Native and interpreter frames
@@ -608,7 +595,7 @@ an explicit ordinary call returns to its call site.
 
 A call supplies no actuals or one ordered Array of actual occurrences. The common expression mechanism reduces operators and expands nonoperator lmx links at their current position, including computed lmx results. It restarts at the first inserted element. Passing a Structure whole uses `@Struct`. An anonymous group and an ordinary Array remain single occurrences unless the selected consuming operation explicitly reads their contents.
 
-`f(a b)` has two written occurrences; `f((a b))` has one group. `f()` has no actuals; `f(())` has one empty group. There is no alternate whole/expanded reading and no automatic removal of sole groups. An explicit outer assignment selects a formal; it does not change the general type-driven processing of its RHS or grant bare lmx a special exemption. Use `f(arg := @S)` when that formal receives S as one pointer.
+`f(a b)` has two written occurrences; `f((a b))` has one group. `f()` has no actuals; `f(())` has one empty group. There is no alternate whole/expanded reading and no automatic removal of sole groups. An explicit outer assignment selects a formal and obtains its RHS once under the typed assignment contract. Ordinary pointer RHS values are not lmx-links and do not expand; bare/computed lmx-links still expand, while @link supplies the ordinary pointer; numeric RHS values are admitted as addresses, while an Array RHS through a pointer-to-Array copies into its target storage. `f(arg := @S)` explicitly passes S as one pointer. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
 
 <a id="two-kinds-of-receivers"></a>
 ### Argument roles belong to receivers
@@ -664,7 +651,7 @@ The receiver opts into contextual binding: **a visible `dynamic` declaration per
 
 For `dynamic: x`, `type` in the received `{type value}` gives the actual type. Translation rejects a use if its required `satisfies` is known to return `0`. The interpreter checks the reached operation against the actual type. Native L3 checks any outstanding type requirement before that operation. Native L2 uses the type information it needs without a mandatory check at every use. [Computed type and admission](LMX_semantics.en.md#dynamic-binding).
 
-**An omitted argument can be supplied by binding.** A current lexical DATA place needs no dynamic modifier; a source in another caller namespace requires receiving `dynamic`. A caller variable declared without an initializer can acquire its value in the frame and provide it through binding or an explicit actual. Its source graph stays uninitialized and cannot receive a write to that absent payload. This restates the ordinary call rule; selection, admission, existing own values and `required` remain in force. [Full clarification](LMX_semantics.en.md#binding-omitted-actual) and [actual LMX examples/check](examples/dynamic_binding/008_frame_value_binding.lm3).
+**An omitted argument can be supplied by binding.** A current lexical DATA place needs no dynamic modifier; a source in another caller namespace requires receiving `dynamic`. A caller variable of a type admitting absence, declared without an initializer, can acquire its value in the frame and provide it through binding or an explicit actual. Its source graph stays uninitialized and cannot receive a write to that absent payload. This restates the ordinary call rule; selection, admission, existing own values and `required` remain in force. [Full clarification](LMX_semantics.en.md#binding-omitted-actual) and [actual LMX examples/check](examples/dynamic_binding/008_frame_value_binding.lm3).
 
 <a id="binding-autofill"></a>
 **Own input/local.** Explicit actual → own ready value/initializer → caller filling only for a dynamic empty receiving declaration → ordinary uninitialized/unresolved state. A computed initializer is not absent because it has not run. Own places keep their own writes. An explicit actual and a default are not replaced by a same-named caller local. Input requiredness still participates in ordinary selection; hidden binding does not rescue a rejected call.
@@ -713,7 +700,7 @@ The general CODE-nesting rule reuses the frame at the CODE level and deeper, exc
 
 DATA is the selected CODE's actual `parent(C)`, possibly `0`. Every invocation has separate CODE locals/control/result. At any call depth, when the retained execution context already has an active frame for that DATA, its DATA places are reused; otherwise the ordinary call creates them. Same-level methods with the same active DATA are one example of shared argument places. A source-graph pointer alone does not share an activation across unrelated contexts or Threads.
 
-Every call repeats the existing ordinary actual-selection, evaluation, binding, admission and applicable `required` mechanism over those places. An admitted explicit actual updates the shared DATA field in the namespace/frame, not its source-graph declaration/default. An omitted actual keeps an existing value or retained computed description; it does not reinstall a source default. Default, dynamic-fill and uninitialized rules apply where no source/value is established. Signatures, arity and optional inputs are unchanged; all DATA fields need not be passed explicitly. Calls do not restore old DATA values at return or copy them back into source graph. Recursive calls follow this same reuse rule, without a fresh-DATA exception; a caller can explicitly keep a needed old value in its own CODE local.
+Every call repeats the existing ordinary actual-selection, evaluation, binding, admission and applicable `required` mechanism over those places. An admitted explicit actual updates the shared DATA field in the namespace/frame, not its source-graph declaration/default. For an existing Array field this is an element copy into its retained storage, with exact-shape validation and RHS snapshot before writes; descriptor, parent, TypeRef, length and storage pointer remain unchanged. Initial construction of a new Array field is separate. A pointer formal receives an admitted reference/alias. An omitted actual keeps an existing value or retained computed description; it does not reinstall a source default. Default, dynamic-fill and uninitialized rules apply where no source/value is established. Signatures, arity and optional inputs are unchanged; all DATA fields need not be passed explicitly. Calls do not restore old DATA values at return or copy them back into source graph. Recursive calls follow this same reuse rule, without a fresh-DATA exception; a caller can explicitly keep a needed old value in its own CODE local.
 
 Active outer lexical DATA owners are retained at arbitrary depth and across descendant branches. Own declarations still shadow farther owners; inactive intermediate DATA is not initialized. A saved CODE reference does not keep an ended frame alive, and an independent later call does not reuse an ended activation. Executable CODE declares no nested functions and implicitly captures no non-dynamic CODE locals. Explicit values/references/addresses and passed RAW/body source contexts keep their established contracts. See the [full DATA-frame rule](LMX_semantics.en.md#retained-data-frame) and [paired witness](examples/data_frames/README.md#own-and-retained-outer).
 
@@ -1282,7 +1269,7 @@ receiver remains unquoted in its ordinary use.
 @: found index(items := values; accepts := Positive\run)
 ```
 
-Here Positive\run is an ordinary predicate declared by the example's caller. Found is Maybe, not an index sentinel. Values has dense int storage; selection retains that storage profile. `[]: pending` is uninitialized, while `[]int: []` is a ready empty value. `[]@int` and `@[]int` differ. Use `@node\x`, not the compact declaration `@(node\x)`, for the address of a graph field. [Full examples and contracts](CORE_SEQUENCES_REGEX.en.md).
+Here Positive\run is an ordinary predicate declared by the example's caller. Found is Maybe, not an index sentinel. Values has dense int storage; selection retains that storage profile. `[]: pending` has a dynamic instance descriptor with the generic void element contract; it is not uninit:Array. `[]int: []` is an empty int Array. Absent names use `uninit:@[]char`; a ready name is a pointer to an existing character Array. `[]@int` and `@[]int` differ. Use `@node\x`, not the compact declaration `@(node\x)`, for the address of a graph field. [Full examples and contracts](CORE_SEQUENCES_REGEX.en.md).
 
 ```lmx
 wholeMatch(utf8Text("AB-09"); (then (within("A"; "Z") times 2) "-" (asciiDigit times 2)))

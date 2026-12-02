@@ -1,5 +1,7 @@
 # fuse: minimal Scalar and Map contract
 
+Array assignment copies elements into the existing destination storage after preparation and admission; it preserves descriptor identity, parent, TypeRef, length, storage address and reserve. It does not resize or alias the RHS. Pointer address assignment uses the existing conversion table and satisfies on the address, including numeric RHS and zero; bare @ admits numeric addresses and a typed pointer checks the address for its target requirement. Array target assignment through a pointer follows the storage-copy contract. See [Array lifetime](ARRAY_STORAGE.en.md#array-declaration) and [typed pointer assignment](LMX_semantics.en.md#pointer-assignment).
+
 `fuse(expression)` is a standard receiver consuming one **RAW Expression** through the common mechanism. It requires a supported plan without materializing the plan's intermediate Array results. The final result, scalar values and small access descriptions are allowed. It does not promise no RAM traffic, mandatory register allocation or faster elapsed time for every input.
 
 The complete normative contract is [TENSOR_EXPRESSIONS.md](TENSOR_EXPRESSIONS.md#fuse-contract). Ordinary Array operations are elementwise. `.(d)op` specifies one outer traversal; explicit depth 0 means maximum depth and scalar cells. `[op ...]` retains its selected indexed/whole-object contract inside fuse. General `.op` abbreviations and depth-based callable aliases are not used.

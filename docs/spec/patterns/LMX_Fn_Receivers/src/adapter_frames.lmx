@@ -40,9 +40,12 @@ FxOwnPolicy:
         @: out (@: source 0; @: positions 0; @: boundPositions 0; @: boundValues 0; @: pendingPositions 0; int: sourcePolicy 0)
         out\source := contract
         out\positions := FxIndices\make(0; length(info\inputTypes))
-        out\boundPositions := (copy(()))
-        out\boundValues := (copy(()))
-        out\pendingPositions := (copy(()))
+        @: emptyBoundPositions ()
+        @: emptyBoundValues ()
+        @: emptyPendingPositions ()
+        out\boundPositions := emptyBoundPositions
+        out\boundValues := emptyBoundValues
+        out\pendingPositions := emptyPendingPositions
         return: out
 
 # Each external position maps to one actual source declaration. Captured inputs
@@ -305,7 +308,8 @@ FxFrameObserve:
             observation\state := slot\state
             observation\requirement := slot\requirement
             if: slot\ready != 0
-                observation := (merge(observation; (@: value 0)))
+                @: readyObservation (merge(observation; (@: value 0)))
+                observation := readyObservation
                 observation\value := slot\value
             out[i] := observation
             i += 1

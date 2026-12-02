@@ -1,0 +1,3 @@
+Example:
+    @[][3]int: pending
+    @@[][3]int: indirect

@@ -1,0 +1,593 @@
+{
+  "schema": "lmx-documentation-revision-preservation-audit-v1",
+  "status": "PASS",
+  "observed_utc": "2026-12-02T09:34:55.743296+00:00",
+  "baseline": "/workspace/scratch/440a6671cc93/revision_20261202_v3/baseline/LMX",
+  "work": "/workspace/scratch/440a6671cc93/revision_20261202_v3/work/LMX",
+  "method": "Read-only byte inventory and SHA-256 comparison; exact fixture-ID/evidence comparison; foreign fenced-source text comparison; no runtime, parser, compiler or benchmark execution.",
+  "scope": {
+    "baseline_files": 6408,
+    "baseline_bytes": 313446916,
+    "work_files_after_new_bytecode_exclusion": 6448,
+    "unchanged_at_same_path": 6167,
+    "changed_existing_paths": 229,
+    "retired_moves_preserving_bytes": 12,
+    "new_paths_excluding_generated_bytecode": 52,
+    "excluded": [
+      ".git",
+      "only newly generated __pycache__ / .pyc / .pyo files"
+    ],
+    "new_generated_bytecode_excluded_count": 0,
+    "baseline_bytecode_files": 0,
+    "baseline_bytecode_unchanged": true,
+    "manifest_scope": "Final source/publication snapshot; root may subsequently add validation evidence and refresh manifests. No LMX/runtime execution was performed by this audit."
+  },
+  "protected_implementation_roots": {
+    "runtime": {
+      "baseline_files": 0,
+      "work_files": 0,
+      "status": "ABSENT_IN_BOTH_ARCHIVE_TREES",
+      "differences": []
+    },
+    "src": {
+      "baseline_files": 0,
+      "work_files": 0,
+      "status": "ABSENT_IN_BOTH_ARCHIVE_TREES",
+      "differences": []
+    },
+    "selfbuild": {
+      "baseline_files": 0,
+      "work_files": 0,
+      "status": "ABSENT_IN_BOTH_ARCHIVE_TREES",
+      "differences": []
+    },
+    "dev": {
+      "baseline_files": 0,
+      "work_files": 0,
+      "status": "ABSENT_IN_BOTH_ARCHIVE_TREES",
+      "differences": []
+    },
+    "third_party": {
+      "baseline_files": 0,
+      "work_files": 0,
+      "status": "ABSENT_IN_BOTH_ARCHIVE_TREES",
+      "differences": []
+    },
+    "vendor": {
+      "baseline_files": 0,
+      "work_files": 0,
+      "status": "ABSENT_IN_BOTH_ARCHIVE_TREES",
+      "differences": []
+    }
+  },
+  "unchanged_protected_evidence": {
+    "tests_outside_doc_and_spec_fixture_catalogues": {
+      "files": 1494,
+      "differences": []
+    },
+    "execution_outputs_goldens": {
+      "files": 387,
+      "extensions": {
+        ".log": 4,
+        ".before": 4,
+        ".tree": 62,
+        ".out": 61,
+        ".exit": 107,
+        ".stdout": 118,
+        ".p0": 31
+      },
+      "differences": []
+    },
+    "all_nonpython_foreign_source_files": {
+      "files": 457,
+      "extensions": [
+        ".c",
+        ".cc",
+        ".clj",
+        ".cpp",
+        ".cs",
+        ".cxx",
+        ".erl",
+        ".f",
+        ".f90",
+        ".f95",
+        ".go",
+        ".h",
+        ".hpp",
+        ".hs",
+        ".java",
+        ".jl",
+        ".js",
+        ".lisp",
+        ".mjs",
+        ".pl",
+        ".pm",
+        ".rb",
+        ".rs",
+        ".scala",
+        ".sql",
+        ".ts"
+      ],
+      "differences": []
+    },
+    "pattern_foreign_controls": {
+      "files": 387,
+      "extensions": {
+        ".cs": 49,
+        ".ts": 7,
+        ".go": 56,
+        ".java": 41,
+        ".py": 40,
+        ".erl": 15,
+        ".rs": 6,
+        ".hs": 44,
+        ".scala": 8,
+        ".cpp": 9,
+        ".js": 1,
+        ".mjs": 10,
+        ".lisp": 35,
+        ".jl": 33,
+        ".pm": 7,
+        ".pl": 26
+      },
+      "differences": [],
+      "python_scope": "Only examples/python and source/python controls; generators and model tests are classified separately."
+    },
+    "pattern_foreign_markdown_controls": {
+      "markdown_files": 272,
+      "blocks": 565,
+      "normalization": "Universal newlines to LF only; foreign-language fence sequence and content compared.",
+      "differences": []
+    },
+    "json_execution_evidence": {
+      "fields": 10188,
+      "baseline_json_files_byte_unchanged": 502,
+      "differences": [],
+      "field_selection": "runtime/execution/interpreter/native_run/forced_run/stdout/stderr/exit_code/production_p0/production_translator/lmx_runtime/verification/p0 keys recursively; fixture catalogues and storage cases are audited separately; current host-model report is allowed to change."
+    },
+    "historical_design_documents": {
+      "files": 33,
+      "differences": []
+    },
+    "doc_examples": {
+      "baseline_active_rows": 488,
+      "baseline_pass_rows": 124,
+      "baseline_retired_rows": 455,
+      "new_ids": 14,
+      "new_active_ids": 11,
+      "new_retired_ids": 3,
+      "new_active_id_list": [
+        "11_state_and_simulation_patterns__106_double_buffer_comparision.b11",
+        "11_state_and_simulation_patterns__107_dirty_flag_comparision.b09",
+        "examples__SBCL_comparison__library_comparisons__SI04_comparision.b06",
+        "examples__SBCL_comparison__library_comparisons__SI06_comparision.b06",
+        "examples__SBCL_comparison__source__implementations__lmx__shared_dependencies.v08",
+        "examples__julia_comparison__library_comparisons__JI03_comparision.b05",
+        "examples__julia_comparison__library_comparisons__JI04_comparision.b05",
+        "examples__julia_comparison__library_comparisons__shared_dependencies.v09",
+        "examples__perl_comparison__library_comparisons__PI02_comparision.b06",
+        "examples__perl_comparison__library_comparisons__PI04_comparision.b06",
+        "examples__perl_comparison__library_comparisons__shared_dependencies.v09"
+      ],
+      "new_retired_id_list": [
+        "examples__SBCL_comparison__library_comparisons__SI04_comparision.b05",
+        "examples__julia_comparison__library_comparisons__JI03_comparision.b04",
+        "examples__perl_comparison__library_comparisons__PI02_comparision.b05"
+      ],
+      "old_evidence_differences": [],
+      "retired_evidence_differences": [],
+      "new_ids_with_execution_claims": [],
+      "baseline_active_fixture_ids": 487,
+      "special_graph_header_rows": 1
+    },
+    "spec_revision_examples": {
+      "baseline_fixtures": 27,
+      "old_evidence_differences": [],
+      "new_ids": 4,
+      "new_ids_with_execution_claims": []
+    },
+    "array_storage_historical_pass_cases": {
+      "cases": 10,
+      "differences": []
+    },
+    "replaced_catalogue_receipt_history_copies": [
+      {
+        "previous": "tests/doc_examples/merge_receipt.json",
+        "history_copy": "tests/doc_examples/history/merge_receipt_703e01e68507f5dc.json",
+        "byte_identical": true
+      },
+      {
+        "previous": "tests/spec_revision_examples/manifest.json",
+        "history_copy": "tests/spec_revision_examples/history/manifest_c35e53625452f4d5.json",
+        "byte_identical": true
+      }
+    ],
+    "historical_implementation_note_bodies": [
+      {
+        "path": "docs/spec/implementation-notes.en.md",
+        "historical_body_unchanged": true
+      },
+      {
+        "path": "docs/spec/implementation-notes.ru.md",
+        "historical_body_unchanged": true
+      }
+    ]
+  },
+  "permitted_differences": {
+    "classification": "Active documentation, documented LMX helper/example bodies, documentation-model tests, source/statistics generators, publication artifacts, fixture registration and byte-identical retirement. No execution-output or foreign control algorithm differences found.",
+    "changed_paths_by_area": {
+      "design index": [
+        "design/README.md"
+      ],
+      "docs/core_catalog": [
+        "docs/core_catalog/core/ARRAY_EXPRESSIONS.md",
+        "docs/core_catalog/core/README.ru.md",
+        "docs/core_catalog/core/inventory.json",
+        "docs/core_catalog/core/inventory.lmx",
+        "docs/core_catalog/core/kernel_bridges.lmx",
+        "docs/core_catalog/core/profile_roles.lmx",
+        "docs/core_catalog/core/system_receivers.lmx"
+      ],
+      "docs/short": [
+        "docs/short/GRAMMAR.md",
+        "docs/short/KERNEL.md",
+        "docs/short/README.md",
+        "docs/short/SEMANTICS.md"
+      ],
+      "docs/spec": [
+        "docs/spec/ARRAY_EXPRESSIONS.en.md",
+        "docs/spec/ARRAY_EXPRESSIONS.ru.md",
+        "docs/spec/ARRAY_STORAGE.en.md",
+        "docs/spec/ARRAY_STORAGE.ru.md",
+        "docs/spec/ARROW_EXAMPLES.md",
+        "docs/spec/BRACKET_SUBPARSER.en.md",
+        "docs/spec/BRACKET_SUBPARSER.ru.md",
+        "docs/spec/CORE.md",
+        "docs/spec/CORE_FUNCTIONS.md",
+        "docs/spec/CORE_SEQUENCES_REGEX.en.md",
+        "docs/spec/CORE_SEQUENCES_REGEX.ru.md",
+        "docs/spec/EXPRESSION_ALGORITHM.md",
+        "docs/spec/EXPRESSION_GROUPING.md",
+        "docs/spec/FUSION.en.md",
+        "docs/spec/FUSION.ru.md",
+        "docs/spec/GENERIC_EQUALITY.md",
+        "docs/spec/L1_spec_en.md",
+        "docs/spec/L1_spec_ru.md",
+        "docs/spec/L2_L3_CODING_INSTRUCTION.md",
+        "docs/spec/L2_spec_en.md",
+        "docs/spec/L2_spec_ru.md",
+        "docs/spec/LMX_grammar.en.md",
+        "docs/spec/LMX_grammar.ru.md",
+        "docs/spec/LMX_semantics.en.md",
+        "docs/spec/LMX_semantics.ru.md",
+        "docs/spec/LMX_semantics_guide.en.md",
+        "docs/spec/LMX_semantics_guide.ru.md",
+        "docs/spec/MONADIC_OPERATIONS.md",
+        "docs/spec/OPERATOR_DEPTH.en.md",
+        "docs/spec/OPERATOR_DEPTH.ru.md",
+        "docs/spec/README.md",
+        "docs/spec/REVISION_2026-12-01_LMX.md",
+        "docs/spec/REVISION_ARRAY_EXTENTS_2026-11-26.md",
+        "docs/spec/SIGNATURE_EXPRESSION_REVIEW.md",
+        "docs/spec/TENSOR_EXPRESSIONS.md",
+        "docs/spec/TERNARY_AND_SLICES.en.md",
+        "docs/spec/TERNARY_AND_SLICES.ru.md",
+        "docs/spec/TYPE_DECLARATION_FORMS.md",
+        "docs/spec/TYPE_REFERENCES.md",
+        "docs/spec/examples/array_storage/001_flat_and_coordinates.lm3",
+        "docs/spec/examples/array_storage/002_same_place.lm3",
+        "docs/spec/examples/array_storage/004_ordinary_structure_paths.lm3",
+        "docs/spec/examples/array_storage/005_axis_depth.lm3",
+        "docs/spec/examples/array_storage/README.md",
+        "docs/spec/examples/array_storage/cases.json",
+        "docs/spec/examples/array_storage/doc_examples/README.md",
+        "docs/spec/examples/array_storage/doc_examples/index.tsv",
+        "docs/spec/examples/array_storage/doc_examples/places.tsv",
+        "docs/spec/examples/array_storage/doc_examples/src/array_storage__001_flat_and_coordinates.lm3",
+        "docs/spec/examples/array_storage/doc_examples/src/array_storage__002_same_place.lm3",
+        "docs/spec/examples/array_storage/doc_examples/src/array_storage__004_ordinary_structure_paths.lm3",
+        "docs/spec/examples/array_storage/doc_examples/src/array_storage__005_axis_depth.lm3",
+        "docs/spec/implementation-notes.en.md",
+        "docs/spec/implementation-notes.ru.md",
+        "docs/spec/kernel-implementation.en.md",
+        "docs/spec/kernel-implementation.ru.md",
+        "docs/spec/patterns/01_ui_and_navigation/LMX_Comparison_01_ui_and_navigation.md",
+        "docs/spec/patterns/02_architecture_and_boundaries/LMX_Comparison_02_architecture_and_boundaries.md",
+        "docs/spec/patterns/03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.md",
+        "docs/spec/patterns/04_events_and_consistency/LMX_Comparison_04_events_and_consistency.md",
+        "docs/spec/patterns/05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.md",
+        "docs/spec/patterns/06_async_and_messages/LMX_Comparison_06_async_and_messages.md",
+        "docs/spec/patterns/08_objects_and_composition/LMX_Comparison_08_objects_and_composition.md",
+        "docs/spec/patterns/09_functional_computation/IMPLEMENTATION_DEPENDENCIES.md",
+        "docs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.md",
+        "docs/spec/patterns/09_functional_computation/implementation_dependencies.json",
+        "docs/spec/patterns/09_functional_computation/patterns.json",
+        "docs/spec/patterns/11_state_and_simulation_patterns/106_double_buffer_comparision.md",
+        "docs/spec/patterns/11_state_and_simulation_patterns/107_dirty_flag_comparision.md",
+        "docs/spec/patterns/11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.md",
+        "docs/spec/patterns/11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.pdf",
+        "docs/spec/patterns/11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.xlsx",
+        "docs/spec/patterns/11_state_and_simulation_patterns/examples/lmx/shared/106_double_buffer.lm3",
+        "docs/spec/patterns/11_state_and_simulation_patterns/examples/lmx/shared/107_dirty_flag.lm3",
+        "docs/spec/patterns/11_state_and_simulation_patterns/patterns.json",
+        "docs/spec/patterns/LMX_Fn_Receivers/ADAPTER_IMPLEMENTATION.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/API.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/CORE_COMPARISON_GROUPS.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/CORE_STANDARD_OBJECTS_CONTRACT.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/CORE_STANDARD_OBJECTS_TZ.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/GENERIC_IMPLEMENTATION.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx",
+        "docs/spec/patterns/LMX_Fn_Receivers/README.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/SEQUENCES_IMPLEMENTATION.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/TENSOR_OPERATIONS_IMPLEMENTATION.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/operation_definitions.json",
+        "docs/spec/patterns/LMX_Fn_Receivers/src/adapter_frames.lmx",
+        "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
+        "docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx",
+        "docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx",
+        "docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx",
+        "docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx",
+        "docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx",
+        "docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx",
+        "docs/spec/patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
+        "docs/spec/patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
+        "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx",
+        "docs/spec/patterns/LMX_Fn_Receivers/src/reflection.lmx",
+        "docs/spec/patterns/LMX_Fn_Receivers/src/reflection_bridges.lmx",
+        "docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/STATIC_REPORT.json",
+        "docs/spec/patterns/LMX_Fn_Receivers/tools/assemble.py",
+        "docs/spec/patterns/LMX_Fn_Receivers/tools/check_operand_depth_contract.py",
+        "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+        "docs/spec/patterns/OPERAND_USAGE_PROFILE.md",
+        "docs/spec/patterns/PUBLICATION_DATA.json",
+        "docs/spec/patterns/RECEIVERS.md",
+        "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+        "docs/spec/patterns/STATISTICS_2026-11-22.md",
+        "docs/spec/patterns/STATISTICS_2026-11-22.pdf",
+        "docs/spec/patterns/STATISTICS_2026-11-22.xlsx",
+        "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+        "docs/spec/patterns/examples/LMX_Examples_Statistics_2026-11-23.pdf",
+        "docs/spec/patterns/examples/LMX_Examples_Statistics_2026-11-23.xlsx",
+        "docs/spec/patterns/examples/SBCL_comparison/LMX_Comparison_SBCL.md",
+        "docs/spec/patterns/examples/SBCL_comparison/LMX_Comparison_SBCL.pdf",
+        "docs/spec/patterns/examples/SBCL_comparison/LMX_Comparison_SBCL.xlsx",
+        "docs/spec/patterns/examples/SBCL_comparison/SOURCE_INVENTORY.json",
+        "docs/spec/patterns/examples/SBCL_comparison/examples.json",
+        "docs/spec/patterns/examples/SBCL_comparison/implementation_data.json",
+        "docs/spec/patterns/examples/SBCL_comparison/library_comparisons/README.md",
+        "docs/spec/patterns/examples/SBCL_comparison/library_comparisons/SI01_comparision.md",
+        "docs/spec/patterns/examples/SBCL_comparison/library_comparisons/SI02_comparision.md",
+        "docs/spec/patterns/examples/SBCL_comparison/library_comparisons/SI03_comparision.md",
+        "docs/spec/patterns/examples/SBCL_comparison/library_comparisons/SI04_comparision.md",
+        "docs/spec/patterns/examples/SBCL_comparison/library_comparisons/SI05_comparision.md",
+        "docs/spec/patterns/examples/SBCL_comparison/library_comparisons/SI06_comparision.md",
+        "docs/spec/patterns/examples/SBCL_comparison/source/implementations/lmx/SI04.lmx",
+        "docs/spec/patterns/examples/SBCL_comparison/source/implementations/lmx/SI06.lmx",
+        "docs/spec/patterns/examples/SBCL_comparison/source/implementations/lmx/shared_dependencies.lmx",
+        "docs/spec/patterns/examples/SBCL_comparison/statistics.csv",
+        "docs/spec/patterns/examples/SBCL_comparison/statistics.json",
+        "docs/spec/patterns/examples/SBCL_comparison/tools/rebuild.py",
+        "docs/spec/patterns/examples/SBCL_comparison/validation/implementation_dependencies.json",
+        "docs/spec/patterns/examples/SBCL_comparison/validation/implementation_source_checks.json",
+        "docs/spec/patterns/examples/SOURCE_INVENTORY.json",
+        "docs/spec/patterns/examples/STATISTICS.csv",
+        "docs/spec/patterns/examples/STATISTICS.json",
+        "docs/spec/patterns/examples/STATISTICS.md",
+        "docs/spec/patterns/examples/STATISTICS.pdf",
+        "docs/spec/patterns/examples/STATISTICS.xlsx",
+        "docs/spec/patterns/examples/haskell_comparision/A01_comparision.md",
+        "docs/spec/patterns/examples/haskell_comparision/H01_comparision.md",
+        "docs/spec/patterns/examples/haskell_comparision/H02_comparision.md",
+        "docs/spec/patterns/examples/haskell_comparision/H03_comparision.md",
+        "docs/spec/patterns/examples/haskell_comparision/H04_comparision.md",
+        "docs/spec/patterns/examples/haskell_comparision/H05_comparision.md",
+        "docs/spec/patterns/examples/haskell_comparision/H07_comparision.md",
+        "docs/spec/patterns/examples/haskell_comparision/LMX_Comparison_Haskell.md",
+        "docs/spec/patterns/examples/haskell_comparision/LMX_Comparison_Haskell.pdf",
+        "docs/spec/patterns/examples/haskell_comparision/LMX_Comparison_Haskell.xlsx",
+        "docs/spec/patterns/examples/haskell_comparision/R01_comparision.md",
+        "docs/spec/patterns/examples/haskell_comparision/R02_comparision.md",
+        "docs/spec/patterns/examples/haskell_comparision/R03_comparision.md",
+        "docs/spec/patterns/examples/haskell_comparision/R06a_comparision.md",
+        "docs/spec/patterns/examples/haskell_comparision/R06b_comparision.md",
+        "docs/spec/patterns/examples/haskell_comparision/R07_comparision.md",
+        "docs/spec/patterns/examples/haskell_comparision/comparison_index.json",
+        "docs/spec/patterns/examples/haskell_comparision/statistics.json",
+        "docs/spec/patterns/examples/julia_comparison/LMX_Comparison_Julia.md",
+        "docs/spec/patterns/examples/julia_comparison/LMX_Comparison_Julia.pdf",
+        "docs/spec/patterns/examples/julia_comparison/LMX_Comparison_Julia.xlsx",
+        "docs/spec/patterns/examples/julia_comparison/examples.json",
+        "docs/spec/patterns/examples/julia_comparison/library_comparisons/JI03.lmx",
+        "docs/spec/patterns/examples/julia_comparison/library_comparisons/JI03_comparision.md",
+        "docs/spec/patterns/examples/julia_comparison/library_comparisons/JI04.lmx",
+        "docs/spec/patterns/examples/julia_comparison/library_comparisons/JI04_comparision.md",
+        "docs/spec/patterns/examples/julia_comparison/library_comparisons/shared_dependencies.lmx",
+        "docs/spec/patterns/examples/julia_comparison/statistics.csv",
+        "docs/spec/patterns/examples/julia_comparison/statistics.json",
+        "docs/spec/patterns/examples/julia_comparison/tools/rebuild.py",
+        "docs/spec/patterns/examples/julia_comparison/validation/implementation_dependencies.json",
+        "docs/spec/patterns/examples/library_comparisons/h03_capture_comparision.md",
+        "docs/spec/patterns/examples/library_comparisons/h06_pipe_comparision.md",
+        "docs/spec/patterns/examples/library_comparisons/h07_evaluation_modes_comparision.md",
+        "docs/spec/patterns/examples/library_comparisons/h09_iterator_comparision.md",
+        "docs/spec/patterns/examples/perl_comparison/LMX_Comparison_Perl.md",
+        "docs/spec/patterns/examples/perl_comparison/LMX_Comparison_Perl.pdf",
+        "docs/spec/patterns/examples/perl_comparison/LMX_Comparison_Perl.xlsx",
+        "docs/spec/patterns/examples/perl_comparison/examples.json",
+        "docs/spec/patterns/examples/perl_comparison/library_comparisons/PI02_comparision.md",
+        "docs/spec/patterns/examples/perl_comparison/library_comparisons/PI04_comparision.md",
+        "docs/spec/patterns/examples/perl_comparison/library_comparisons/shared_dependencies.lmx",
+        "docs/spec/patterns/examples/perl_comparison/library_comparisons/source/lmx/PI02.lmx",
+        "docs/spec/patterns/examples/perl_comparison/library_comparisons/source/lmx/PI04.lmx",
+        "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+        "docs/spec/patterns/examples/perl_comparison/statistics.json",
+        "docs/spec/patterns/examples/perl_comparison/validation/implementation_dependencies.json",
+        "docs/spec/patterns/examples/perl_comparison/validation/library_coverage.json",
+        "docs/spec/patterns/examples/tools/refresh_examples_statistics.py",
+        "docs/spec/patterns/examples/validation/receiver_library_counts.json",
+        "docs/spec/patterns/examples/variants.json",
+        "docs/spec/patterns/tools/build_publication_data.py",
+        "docs/spec/patterns/validation/statistics_20261122.json",
+        "docs/spec/tools/array_expression_reference.py",
+        "docs/spec/tools/array_storage_reference.py",
+        "docs/spec/tools/expression_grouping_reference.py",
+        "docs/spec/tools/register_array_storage_examples.py",
+        "docs/spec/tools/test_array_expression_reference.py",
+        "docs/spec/validation/array_storage_reference_report.json",
+        "docs/spec/validation/array_storage_reference_test.py",
+        "docs/spec/validation/expression_grouping_reference_test.py"
+      ],
+      "docs/tasks": [
+        "docs/tasks/README.md",
+        "docs/tasks/to_fable_operands_arguments_priorities.md"
+      ],
+      "tests/doc_examples": [
+        "tests/doc_examples/README.md",
+        "tests/doc_examples/index.tsv",
+        "tests/doc_examples/merge_receipt.json",
+        "tests/doc_examples/places.tsv",
+        "tests/doc_examples/retired.tsv",
+        "tests/doc_examples/retired_places.tsv",
+        "tests/doc_examples/transitions.tsv"
+      ],
+      "tests/spec_revision_examples": [
+        "tests/spec_revision_examples/README.md",
+        "tests/spec_revision_examples/manifest.json",
+        "tests/spec_revision_examples/retired_manifest.json",
+        "tests/spec_revision_examples/source_selection.json"
+      ]
+    },
+    "retired_source_moves": [
+      {
+        "from": "tests/doc_examples/src/11_state_and_simulation_patterns__106_double_buffer_comparision.b09.lm3",
+        "to": [
+          "tests/doc_examples/retired/src/11_state_and_simulation_patterns__106_double_buffer_comparision.b09.lm3"
+        ],
+        "sha256": "2833f754ef8ba8520ef2ae2e7fc2bbb4bc9497fd92b27a80a23301981e9cd812",
+        "status": "BYTE_IDENTICAL_RETIRED"
+      },
+      {
+        "from": "tests/doc_examples/src/11_state_and_simulation_patterns__107_dirty_flag_comparision.b08.lm3",
+        "to": [
+          "tests/doc_examples/retired/src/11_state_and_simulation_patterns__107_dirty_flag_comparision.b08.lm3"
+        ],
+        "sha256": "1af131deee2ef8b26a4f3f13b349baa24ee00e61361b3a29ed5205e90909fa49",
+        "status": "BYTE_IDENTICAL_RETIRED"
+      },
+      {
+        "from": "tests/doc_examples/src/examples__SBCL_comparison__library_comparisons__SI04_comparision.b04.lm3",
+        "to": [
+          "tests/doc_examples/retired/src/examples__SBCL_comparison__library_comparisons__SI04_comparision.b04.lm3"
+        ],
+        "sha256": "fe3a72a4144e51bb7d4c10883361be5806ecfda724da1690ab1a45481cd31640",
+        "status": "BYTE_IDENTICAL_RETIRED"
+      },
+      {
+        "from": "tests/doc_examples/src/examples__SBCL_comparison__library_comparisons__SI06_comparision.b05.lm3",
+        "to": [
+          "tests/doc_examples/retired/src/examples__SBCL_comparison__library_comparisons__SI06_comparision.b05.lm3"
+        ],
+        "sha256": "cdca2f09657c8c824b6b4a3f9bdd3723ff4b667b1ecda24f4859ee48f2b9185a",
+        "status": "BYTE_IDENTICAL_RETIRED"
+      },
+      {
+        "from": "tests/doc_examples/src/examples__SBCL_comparison__source__implementations__lmx__shared_dependencies.v07.lmx",
+        "to": [
+          "tests/doc_examples/retired/src/examples__SBCL_comparison__source__implementations__lmx__shared_dependencies.v07.lmx"
+        ],
+        "sha256": "8093be1113d91c207fafffdf6e129c6f79d301f24cae24d96a89e4b8fbed2e7b",
+        "status": "BYTE_IDENTICAL_RETIRED"
+      },
+      {
+        "from": "tests/doc_examples/src/examples__julia_comparison__library_comparisons__JI03_comparision.b03.lm3",
+        "to": [
+          "tests/doc_examples/retired/src/examples__julia_comparison__library_comparisons__JI03_comparision.b03.lm3"
+        ],
+        "sha256": "e4abba4a23f43f025900e94e814e09257f579c0dfa4e911f627075afddf84b99",
+        "status": "BYTE_IDENTICAL_RETIRED"
+      },
+      {
+        "from": "tests/doc_examples/src/examples__julia_comparison__library_comparisons__JI04_comparision.b04.lm3",
+        "to": [
+          "tests/doc_examples/retired/src/examples__julia_comparison__library_comparisons__JI04_comparision.b04.lm3"
+        ],
+        "sha256": "6fd6116bfd23e15d9521dea06a3249837c1bb31996805b682b61ad9f181d450d",
+        "status": "BYTE_IDENTICAL_RETIRED"
+      },
+      {
+        "from": "tests/doc_examples/src/examples__julia_comparison__library_comparisons__shared_dependencies.v08.lmx",
+        "to": [
+          "tests/doc_examples/retired/src/examples__julia_comparison__library_comparisons__shared_dependencies.v08.lmx"
+        ],
+        "sha256": "7e204fb7bd168ad28f4bc39c8f5b34254d9688017aa1de3437dd756064c1ec5a",
+        "status": "BYTE_IDENTICAL_RETIRED"
+      },
+      {
+        "from": "tests/doc_examples/src/examples__perl_comparison__library_comparisons__PI02_comparision.b04.lm3",
+        "to": [
+          "tests/doc_examples/retired/src/examples__perl_comparison__library_comparisons__PI02_comparision.b04.lm3"
+        ],
+        "sha256": "4580a85037618724e089e8b26dff7f1710abbfaf35519e4caeaf5e7f799cc245",
+        "status": "BYTE_IDENTICAL_RETIRED"
+      },
+      {
+        "from": "tests/doc_examples/src/examples__perl_comparison__library_comparisons__PI04_comparision.b05.lm3",
+        "to": [
+          "tests/doc_examples/retired/src/examples__perl_comparison__library_comparisons__PI04_comparision.b05.lm3"
+        ],
+        "sha256": "19a4cae0c4241c8359cc840120b30c3f6bd4cade2ff941b39e9c4a5d270eb713",
+        "status": "BYTE_IDENTICAL_RETIRED"
+      },
+      {
+        "from": "tests/doc_examples/src/examples__perl_comparison__library_comparisons__shared_dependencies.v08.lmx",
+        "to": [
+          "tests/doc_examples/retired/src/examples__perl_comparison__library_comparisons__shared_dependencies.v08.lmx"
+        ],
+        "sha256": "76e36018430e04eb406f60ea71f128388317165a37c85062ed78c8fab00e7e5f",
+        "status": "BYTE_IDENTICAL_RETIRED"
+      },
+      {
+        "from": "tests/spec_revision_examples/src/MONADIC_OPERATIONS.s0a94c799c70d7933.lm3",
+        "to": [
+          "tests/spec_revision_examples/retired/src/MONADIC_OPERATIONS.s0a94c799c70d7933.lm3"
+        ],
+        "sha256": "0a94c799c70d79330974bec60ae3fd5f837fbf6ce9c115203c5722cc8da55339",
+        "status": "BYTE_IDENTICAL_RETIRED"
+      }
+    ],
+    "new_source_execution_policy": "14 new doc_examples IDs (11 currently active, 3 now retired) and 4 new focused-spec IDs have no inherited parser/build/runtime claims; 3 new array_storage cases are NOT_RUN. Historical verdicts remain attached to unchanged source identities.",
+    "dated_publication_exception": "Changed STATISTICS_2026-11-22 / 2026-11-23 publication artifacts and statistics_20261122.json contain current source metrics/publication data, not execution receipts. Active revision-map text is also not a historical runtime receipt."
+  },
+  "nonobvious_or_unapproved_differences": [],
+  "inventory_sha256": "dd43716a6450c997ef01bbc36969cfe0dbb937d576333193c9d2ecf0c10f9c80",
+  "evidence_sha256": "b56a045767c86c504387f345b14aabbf3f93b4c78d250fe33a684eed58b497d1",
+  "final_fixture_sync": {
+    "path": "/workspace/scratch/440a6671cc93/revision_20261202_v3/audits/fixture_sync.json",
+    "sha256": "6d4501cb7a452ae7a6568afa92620471914a3cc750ee7051555bcec8842ebba5",
+    "status": "PASS",
+    "identity_preservation": {
+      "status": "PASS",
+      "baseline_doc_ids": 942,
+      "baseline_spec_ids": 45,
+      "new_doc_ids": 14,
+      "new_spec_ids": 4,
+      "new_text_execution_policy": "All new IDs have parser/build/runtime NOT_RUN; no old runtime observations or results copied to changed text.",
+      "all_baseline_ids_unchanged": true,
+      "history_files_unchanged": 15,
+      "identity_issues": [],
+      "history_issues": []
+    },
+    "active_doc_texts": 487,
+    "active_doc_places": 927,
+    "focused_spec_fixtures": 30,
+    "focused_spec_places": 36,
+    "production_execution": {
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN"
+    }
+  }
+}

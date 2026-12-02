@@ -6,7 +6,7 @@
 
 RxTypesInto:
     @: source
-    []@: output
+    @[]@: output
     return: []@
     types:
         sys\resize(output; length(source))
@@ -14,7 +14,7 @@ RxTypesInto:
         while: i < length(source)
             output[i] := sys\typeof(source[i])
             i += 1
-        return: output
+        return: \output
 
 # The public allocation form shares the same observation loop with the explicit
 # output-buffer profile. No descriptor body is copied or turned into an int.
@@ -23,7 +23,7 @@ RxTypes:
     return: []@
     types:
         []@: output []
-        return: RxTypesInto\types(source; output)
+        return: RxTypesInto\types(source; @output)
 
 # Internal physical-field fixture delegates to the same canonical algorithm.
 # It is not a separate public callable alias or a scalar-signature analyzer.

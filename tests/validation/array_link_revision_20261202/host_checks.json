@@ -1,0 +1,54 @@
+{
+  "observed_revision": "2026-12-02",
+  "status": "PASS",
+  "scope": "Python reference models and fixture provenance checks; no production LMX execution.",
+  "suites": [
+    {
+      "name": "Array storage reference",
+      "tests": 48,
+      "status": "PASS",
+      "command": "python -B docs/spec/validation/array_storage_reference_test.py",
+      "report": "docs/spec/validation/array_storage_reference_report.json"
+    },
+    {
+      "name": "Array expression reference",
+      "tests": 45,
+      "status": "PASS",
+      "command": "python -B docs/spec/tools/test_array_expression_reference.py --json <output.json>",
+      "report": "tests/validation/array_link_revision_20261202/array_expression_host_output.json",
+      "report_revision_note": "The raw output retains the runner's legacy revision constant 2026-11-27. It is a new 45-test run; the historical in-tree output with 43 tests is preserved separately."
+    },
+    {
+      "name": "Expression grouping reference",
+      "tests": 29,
+      "status": "PASS",
+      "command": "python -B docs/spec/validation/expression_grouping_reference_test.py",
+      "report": "tests/validation/array_link_revision_20261202/fixture_sync.json"
+    },
+    {
+      "name": "Fixture provenance host checks",
+      "tests": 7,
+      "status": "PASS",
+      "command": "python -B tests/spec_revision_examples/sync_from_sources_test.py",
+      "report": "tests/validation/array_link_revision_20261202/fixture_sync.json"
+    }
+  ],
+  "reference_model_tests": 122,
+  "fixture_provenance_tests": 7,
+  "source_sha256": {
+    "docs/spec/tools/array_storage_reference.py": "3c53c8f617bc49f63e3dfcec69d6b958e6fb75c152e0b9cfbf573a761b4dfda8",
+    "docs/spec/validation/array_storage_reference_test.py": "0262033e73b63e76964a77c21ef1ef500c76e28c25a60c13e96ab9e49b23456c",
+    "docs/spec/tools/array_expression_reference.py": "2c5fe72d51650c60e02f33b9a8525a0731f42f3ba0adfc184eb89e6a417179ac",
+    "docs/spec/tools/test_array_expression_reference.py": "1625f350279b5ca199f758f9c044bdcf0d57560329096f460a257482cb624a1b",
+    "docs/spec/tools/expression_grouping_reference.py": "547beee8ca68c1c6accfc8218943e3881be540dc766dd86f222bed8d721920fc",
+    "docs/spec/validation/expression_grouping_reference_test.py": "01ef64a5a3a6c4056b6e364353768ee86a05f10ff2459c65ccc354d9257ec0ef",
+    "tests/spec_revision_examples/sync_from_sources.py": "566dea5203364426b03770cebef92b31ebfac87ea7d3c4bd98185f30d8fa4886",
+    "tests/spec_revision_examples/sync_from_sources_test.py": "5d05d8f9f6059b8c4e9cf794612520845dcaa3ceabc4b2cf6a590e1e58a1ea81",
+    "docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx": "ce0d0f7066b1f3e929241cea425b0322eeb85a883daeef9493b3a8f80bc243b0",
+    "docs/spec/patterns/LMX_Fn_Receivers/examples/array_storage_revision.lmx": "0cbe696741ea057777c9feebffc9cdf68780b45ba53195824b723447b19026eb",
+    "docs/spec/patterns/LMX_Fn_Receivers/examples/array_storage_revision.expectations.json": "21b5a2cfda689e162b3b23bf4ccb8dbdadb66f6fd6e0ef00c0b4b95e09777f29"
+  },
+  "production_p0": "NOT_RUN",
+  "production_translator": "NOT_RUN",
+  "lmx_runtime": "NOT_RUN"
+}

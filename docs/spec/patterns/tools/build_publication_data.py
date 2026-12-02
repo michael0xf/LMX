@@ -338,13 +338,15 @@ def publish_text(model, selected_stems=None):
         csv_path=ROOT/(doc['stem']+'.csv')
         with csv_path.open('w',encoding='utf-8-sig',newline='') as stream:
             writer=csv.writer(stream)
+            first_table=True
             for view in doc['sheets']:
                 for tab in view['tables']:
+                    if not first_table: writer.writerow([])
+                    first_table=False
                     writer.writerow([view['title']+' — '+tab['title']])
                     writer.writerow([h.replace('\n',' ') for h in tab['headers']])
                     writer.writerows(tab['rows'])
                     if tab.get('total'): writer.writerow(tab['total']['values'])
-                    writer.writerow([])
 
 
 def retain_document_editions(model, previous):

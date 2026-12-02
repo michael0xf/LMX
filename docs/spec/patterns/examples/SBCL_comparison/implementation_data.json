@@ -31,32 +31,32 @@
         {
           "name": "FxMap",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/collections.lmx",
-          "file_sha256": "69ce7e7d3deb6b54c13371809dc3d655d902958cd49f5bbf29446a1ebaf27038",
-          "sha256": "5346962740c011740240a35e5c83da98152b28152c927eb895028c0fe3ca3826"
+          "file_sha256": "5128976bad1683821b6c46c05c96a7c0082201ba14e45a6e91ab5b839b155e34",
+          "sha256": "523acaf87d8413337aaffb09004c0742adee4af1a11ac1f0e336d7b6b7ba9397"
         },
         {
           "name": "FxFilter",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/collections.lmx",
-          "file_sha256": "69ce7e7d3deb6b54c13371809dc3d655d902958cd49f5bbf29446a1ebaf27038",
-          "sha256": "fb70d62fc2381899c2655319a6d2d53c269a4d670da60d7c0c9dd24d4c7d17e5"
+          "file_sha256": "5128976bad1683821b6c46c05c96a7c0082201ba14e45a6e91ab5b839b155e34",
+          "sha256": "c512ac2e9777e024bb7c34f29eae47445134fb849a3fec805a47f8e5807f0643"
         },
         {
           "name": "FxSeqCompress",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/sequences.lmx",
-          "file_sha256": "6b9dc49d923ee00062279f0befa62217f9afd1b76a7b9baa852f55925e7e73d9",
+          "file_sha256": "3471317cc95013497af35c922c84eefb1089ff874f8931a1b7c3e4a52226e7f1",
           "sha256": "519258cab8aab1c86bcec20fbae54251e09e784790e13b88479e5f1d0538d315"
         },
         {
           "name": "FxFold",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/collections.lmx",
-          "file_sha256": "69ce7e7d3deb6b54c13371809dc3d655d902958cd49f5bbf29446a1ebaf27038",
+          "file_sha256": "5128976bad1683821b6c46c05c96a7c0082201ba14e45a6e91ab5b839b155e34",
           "sha256": "e4f80877ac7c85cc036a60ccf51bbc7e9286afdf7d20ed068c0872e937786f6c"
         },
         {
           "name": "FxZipWith",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/collections.lmx",
-          "file_sha256": "69ce7e7d3deb6b54c13371809dc3d655d902958cd49f5bbf29446a1ebaf27038",
-          "sha256": "4defbfd52de823d38f8967e740ebaa4059fedc7cccaa7c61cff166b1e7c32c88"
+          "file_sha256": "5128976bad1683821b6c46c05c96a7c0082201ba14e45a6e91ab5b839b155e34",
+          "sha256": "a75ca0234b4cf664b342c66479ea17579c86cf4b1a53f8539bfc1b8b41ec1eca"
         }
       ],
       "shared_lmx_definitions": [
@@ -124,50 +124,49 @@
         {
           "name": "FxSeqAny",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/sequences.lmx",
-          "file_sha256": "6b9dc49d923ee00062279f0befa62217f9afd1b76a7b9baa852f55925e7e73d9",
-          "sha256": "2dcb6c07a3a95b60683e0f6131a97f08770677ee3edabc73393d802a1154f1cd"
+          "file_sha256": "3471317cc95013497af35c922c84eefb1089ff874f8931a1b7c3e4a52226e7f1",
+          "sha256": "9ebaece53b0479feeaa30160d7e98dd50409fc17882af90c6fa708691e490052"
         },
         {
           "name": "FxSeqAll",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/sequences.lmx",
-          "file_sha256": "6b9dc49d923ee00062279f0befa62217f9afd1b76a7b9baa852f55925e7e73d9",
-          "sha256": "c0edbbda0cbf4307780420369ea2d4fabf5926dcec80629589c267ff8f657bbd"
+          "file_sha256": "3471317cc95013497af35c922c84eefb1089ff874f8931a1b7c3e4a52226e7f1",
+          "sha256": "3d963df3a0169936ae71b599a08fe8d0006b0f431d784a43268aa492c322470e"
         },
         {
           "name": "FxSeqIndex",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/sequences.lmx",
-          "file_sha256": "6b9dc49d923ee00062279f0befa62217f9afd1b76a7b9baa852f55925e7e73d9",
+          "file_sha256": "3471317cc95013497af35c922c84eefb1089ff874f8931a1b7c3e4a52226e7f1",
           "sha256": "4604292b7cd8ede49d8b0d257169bb85f5d7af565aa64c0856173b92cf82181e"
         },
         {
           "name": "FxRecordOperands",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-          "file_sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945",
-          "sha256": "bc9eea7b1ed13fbf19ba9dab65a8d66ba156fb32509a24c21eacc0144df7a51a"
+          "file_sha256": "3967eb2234015fc78529179d9ee05b8b6e4184504b93d369575fce54e313888a",
+          "sha256": "f248cd53fe26e119b8382d761b65f6e96f29392097573eadeb07185418218634"
         },
         {
           "name": "FxMaybe",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/containers.lmx",
-          "file_sha256": "5b83b695128c193a7d58c3a9368bff0077f16289057c93089b10725ccb48429a",
+          "file_sha256": "17749fdfed090cabf74350a6bd0c794adb4042252c90bba2e20ae64729417fa1",
           "sha256": "664720047844572e08d51e3c2c789c38ae145175e1ebefa63cc034bdecf2f2b5"
         },
         {
           "name": "FxSome",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/containers.lmx",
-          "file_sha256": "5b83b695128c193a7d58c3a9368bff0077f16289057c93089b10725ccb48429a",
-          "sha256": "e5bbcdc321dd21e5aeb68734681bf49e28d97c00599334cf960b025942f70b5f"
+          "file_sha256": "17749fdfed090cabf74350a6bd0c794adb4042252c90bba2e20ae64729417fa1",
+          "sha256": "6be6e6f63b74ae874995f101ade083030c297c5e2f6e7f934b80931e7edc3180"
         },
         {
           "name": "FxNone",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/containers.lmx",
-          "file_sha256": "5b83b695128c193a7d58c3a9368bff0077f16289057c93089b10725ccb48429a",
-          "sha256": "db7c7b45b474d620f5b8e32ff269e9cf7ff095fba9849bec92af3d18ef09a3cd"
+          "file_sha256": "17749fdfed090cabf74350a6bd0c794adb4042252c90bba2e20ae64729417fa1",
+          "sha256": "b06df3727f1251ec12a504f1a69930f47aa675668743100cc74399656e1381b5"
         }
       ],
       "shared_lmx_definitions": [
         "FxApply",
         "FxOne",
-        "FxPreparedOperands",
         "FxSeqInfo",
         "FxSeqPredicate",
         "FxSeqRead",
@@ -225,14 +224,14 @@
         {
           "name": "FxSort",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx",
-          "file_sha256": "2e6130ec00202b624c783c3dc1fc7cf567efc677709a995fe167adefb6026f1e",
+          "file_sha256": "9549338d0e674e2849a8465ab83a589341f0a54c41fcfd5c86eb4aace2915f99",
           "sha256": "5fd8e822852b96695d4ef795d36b63377a9f7821d0d4c84e2dfb85c55bde4fb6"
         },
         {
           "name": "FxUnique",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx",
-          "file_sha256": "2e6130ec00202b624c783c3dc1fc7cf567efc677709a995fe167adefb6026f1e",
-          "sha256": "a6bcafe9e0f9f5b18a599a9b48d34f1e36548bf43561d6bbefd095b331161715"
+          "file_sha256": "9549338d0e674e2849a8465ab83a589341f0a54c41fcfd5c86eb4aace2915f99",
+          "sha256": "3bb8915410dc6b8ad17ef60f57a898ab113edb6d5a67e15339082a9ef7835aee"
         }
       ],
       "shared_lmx_definitions": [
@@ -295,7 +294,7 @@
         "https://www.lispworks.com/documentation/HyperSpec/Body/f_mk_ar.htm"
       ],
       "dependency_role": "selected_clients",
-      "lmx": "FxSeqReplaceRange:\n    @: target\n    int: begin\n    int: end\n    @: values\n    required: target begin end values\n    return: @\n    replaceRange:\n        throws: copy(@FxThrows\\mutation)\n        @: info FxSeqInfo\\get(target)\n        FxSeqInfo\\get(values)\n        int: removed FxSeqBounds\\count(target; begin; end)\n        int: oldSize length(target)\n        int: added length(values)\n        int: retained oldSize - removed\n        int: newSize FxSeqSize\\sum(retained; added; info\\maxLength)\n        @: stage FxSeqAllocate\\make(info\\arrayType; added)\n        int: i 0\n        # This conservative overlap-safe path buffers only the inserted range.\n        # Dense preparation keeps dense T storage; []@ keeps direct references.\n        # No hidden user converter or initializer is called by arrayAdmit.\n        # Full ordinary admission belongs here, never in the commit loop.\n        while: i < added\n            @: sourceValue FxSeqRead\\read(values; i)\n            @: ready FxSeqAdmit\\admit(target; sourceValue)\n            FxKernel\\arrayWrite(target := stage; index := i; value := ready)\n            i += 1\n        # Capacity can change while descriptor identity is retained. Resource\n        # failure is ordinary; no general transactional promise is introduced.\n        sys\\reserve(target; newSize)\n        if: newSize > oldSize\n            int: shift newSize - oldSize\n            sys\\resize(target; newSize)\n            i := oldSize\n            # Move the tail backwards before inserting, like a typed memmove.\n            while: i > end\n                i -= 1\n                @: value FxSeqRead\\read(target; i)\n                FxKernel\\arrayWrite(target := target; index := i + shift; value := value)\n        ---\n        else:\n            int: destination begin + added\n            i := end\n            # For shrink/equal length the forward order does not overwrite a\n            # source tail element that has not yet been read.\n            while: i < oldSize\n                @: value FxSeqRead\\read(target; i)\n                FxKernel\\arrayWrite(target := target; index := destination; value := value)\n                destination += 1\n                i += 1\n            sys\\resize(target; newSize)\n        i := 0\n        while: i < added\n            @: value FxSeqRead\\read(stage; i)\n            FxKernel\\arrayWrite(target := target; index := begin + i; value := value)\n            i += 1\n        return: target\n",
+      "lmx": "FxSeqReplaceRange:\n    @: target\n    int: begin\n    int: end\n    @: values\n    required: target begin end values\n    return: @\n    replaceRange:\n        throws: copy(@FxThrows\\mutation)\n        @: info FxSeqInfo\\get(target)\n        FxSeqInfo\\get(values)\n        int: removed FxSeqBounds\\count(target; begin; end)\n        int: oldSize length(target)\n        int: added length(values)\n        int: retained oldSize - removed\n        int: newSize FxSeqSize\\sum(retained; added; info\\maxLength)\n        @: stage FxSeqAllocate\\make(info\\arrayType; added)\n        int: i 0\n        # This conservative overlap-safe path buffers only the inserted range.\n        # Dense preparation keeps dense T storage; []@ keeps direct references.\n        # No hidden user converter or initializer is called by arrayAdmit.\n        # Full ordinary admission belongs here, never in the commit loop.\n        while: i < added\n            @: sourceValue FxSeqRead\\read(values; i)\n            @: ready FxSeqAdmit\\admit(target; sourceValue)\n            FxKernel\\arrayWrite(target := stage; index := i; value := ready)\n            i += 1\n        # Equal-size replacement needs no capacity operation, including for a\n        # fixed Array. A size-changing fixed target rejects reserve before any\n        # target write. Dynamic reserve retains the same descriptor.\n        # Resource failure is ordinary; this is not a general transaction.\n        if: newSize != oldSize\n            sys\\reserve(target; newSize)\n        if: newSize > oldSize\n            int: shift newSize - oldSize\n            sys\\resize(target; newSize)\n            i := oldSize\n            # Move the tail backwards before inserting, like a typed memmove.\n            while: i > end\n                i -= 1\n                @: value FxSeqRead\\read(target; i)\n                FxKernel\\arrayWrite(target := target; index := i + shift; value := value)\n        ---\n        else:\n            int: destination begin + added\n            i := end\n            # For shrink/equal length the forward order does not overwrite a\n            # source tail element that has not yet been read.\n            while: i < oldSize\n                @: value FxSeqRead\\read(target; i)\n                FxKernel\\arrayWrite(target := target; index := destination; value := value)\n                destination += 1\n                i += 1\n            if: newSize < oldSize\n                sys\\resize(target; newSize)\n        ---\n        i := 0\n        while: i < added\n            @: value FxSeqRead\\read(stage; i)\n            FxKernel\\arrayWrite(target := target; index := begin + i; value := value)\n            i += 1\n        return: target\n",
       "foreign": "(in-package #:lmx-sbcl-reference)\n\n(defun replace-range (target begin end values)\n  (check-type target vector)\n  (unless (and (adjustable-array-p target)\n               (array-has-fill-pointer-p target))\n    (error \"Target must be an adjustable vector with a fill pointer\"))\n  (when (array-displacement target)\n    (error \"Target must own its backing storage\"))\n  (sequence-value values)\n  (let* ((old-size (length target))\n         (removed (checked-bounds old-size begin end))\n         (added (length values))\n         (new-size (+ (- old-size removed) added))\n         (stage (make-array added :element-type (array-element-type target))))\n    (when (or (>= new-size array-dimension-limit)\n              (>= new-size array-total-size-limit))\n      (error \"Sequence size exceeds the implementation limit\"))\n    (dotimes (i added)\n      (let ((value (elt values i)))\n        (unless (typep value (array-element-type target))\n          (error 'type-error :datum value\n                            :expected-type (array-element-type target)))\n        (setf (aref stage i) value)))\n    (when (> new-size (array-total-size target))\n      (adjust-array target new-size))\n    (if (> new-size old-size)\n        (let ((shift (- new-size old-size)))\n          (setf (fill-pointer target) new-size)\n          (loop for i downfrom (1- old-size) to end do\n            (setf (aref target (+ i shift)) (aref target i))))\n        (progn\n          (loop for i from end below old-size\n                for destination from (+ begin added) do\n                  (setf (aref target destination) (aref target i)))\n          (setf (fill-pointer target) new-size)))\n    (dotimes (i added)\n      (setf (aref target (+ begin i)) (aref stage i)))\n    target))\n",
       "source_files": {
         "lmx": "source/implementations/lmx/SI04.lmx",
@@ -305,8 +304,8 @@
         {
           "name": "FxSeqReplaceRange",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx",
-          "file_sha256": "db90518c6b96d2b3b720d54567092125ff0c36dae8e1b910d102705bdf59c2d4",
-          "sha256": "c1861b8a13c7aebf51124684181e37f9b76d094f3d3f44c925b58bc3a0cdc8ed"
+          "file_sha256": "26762b8e49427b5bc2f7ad6febdfa854501f5c07b356cade2ce13ab26f2a0c15",
+          "sha256": "c66fde25f93cd77230526719965d708d086eceabccba4184319a287b6ad7fd76"
         }
       ],
       "shared_lmx_definitions": [
@@ -331,10 +330,10 @@
       },
       "metrics": {
         "LMX": {
-          "characters_with_whitespace": 2420,
-          "characters_without_whitespace": 1602,
-          "nonblank_lines": 57,
-          "utf8_bytes": 2420
+          "characters_with_whitespace": 2649,
+          "characters_without_whitespace": 1749,
+          "nonblank_lines": 62,
+          "utf8_bytes": 2649
         },
         "Common Lisp": {
           "characters_with_whitespace": 1732,
@@ -368,8 +367,8 @@
         {
           "name": "FxPartial",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-          "file_sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945",
-          "sha256": "01fac71cac4c6bba64f0350c5c949a5a4ce6e13444f6c66d1b6bb3817e50e883"
+          "file_sha256": "3967eb2234015fc78529179d9ee05b8b6e4184504b93d369575fce54e313888a",
+          "sha256": "735aab8cb6888633ee818051a93452a9a71cb795bd05dcc20e52bc4a3461534e"
         }
       ],
       "shared_lmx_definitions": [
@@ -381,7 +380,6 @@
         "FxCapturePrefix",
         "FxConcat",
         "FxDecimal",
-        "FxEngineState",
         "FxEqualFields",
         "FxEqualityTypes",
         "FxFailureFilter",
@@ -391,14 +389,11 @@
         "FxFrameApply",
         "FxFrameAttempt",
         "FxIndices",
-        "FxInputPolicy",
         "FxLabels",
         "FxOne",
         "FxOwnPolicy",
         "FxPrefixPolicy",
-        "FxPreparedOperands",
         "FxRecordAdapter",
-        "FxRecordAdapterState",
         "FxRecordOperands",
         "FxSeqAllocate",
         "FxSeqBounds",
@@ -462,7 +457,7 @@
         "https://www.lispworks.com/documentation/HyperSpec/Body/s_fn.htm"
       ],
       "dependency_role": "functional_clients",
-      "lmx": "FxMemoEntry:\n    @: key 0\n    @: value 0\n\nFxMemoState:\n    @: operation 0\n    @: sameKey 0\n    @: entries 0\n\nFxMemoEngine:\n    @: state\n    @: frame\n    return: @\n    run:\n        throws: copy(@FxThrows\\snapshot) FxPredicate\n        @: activeState state\n        @: activeFrame frame\n        @: key FxFrameSnapshot\\snapshot(activeFrame)\n        int: i 0\n        while: i < length(activeState\\entries)\n            @FxMemoEntry: entry activeState\\entries[i]\n            if: FxValueSame\\test(entry\\key; key; activeState\\sameKey) != 0\n                return: entry\\value\n            i += 1\n        @: value FxFrameApply\\apply(activeFrame)\n        @: entry (@: key 0; @: value 0)\n        entry\\key := key\n        entry\\value := value\n        int: count length(activeState\\entries)\n        sys\\resize(activeState\\entries; count + 1)\n        activeState\\entries[count] := entry\n        return: value\n\nFxMemo:\n    @: operation\n    @: sameKey 0\n    required: operation\n    return: @\n    memo:\n        throws: copy(@FxThrows\\adapter)\n        @: info FxKernel\\signature(subject := operation)\n        @: state (@: operation 0; @: sameKey 0; @: entries 0)\n        state\\operation := operation\n        state\\sameKey := sameKey\n        state\\entries := (copy(()))\n        @: contract FxSignatures\\make(info\\inputTypes; info\\resultType)\n        @: failures info\\throws\n        if: sameKey != 0\n            @: equality FxKernel\\signature(subject := sameKey)\n            failures := FxFailures\\union(failures; equality\\throws)\n        return: FxWrap\\make(contract; @FxMemoEngine\\run; state; failures; FxFullPolicy\\make(operation))\n",
+      "lmx": "FxMemoEntry:\n    @: key 0\n    @: value 0\n\nFxMemoState:\n    @: operation 0\n    @: sameKey 0\n    @: entries 0\n\nFxMemoEngine:\n    @: state\n    @: frame\n    return: @\n    run:\n        throws: copy(@FxThrows\\snapshot) FxPredicate\n        @: activeState state\n        @: activeFrame frame\n        @: key FxFrameSnapshot\\snapshot(activeFrame)\n        int: i 0\n        while: i < length(activeState\\entries)\n            @FxMemoEntry: entry activeState\\entries[i]\n            if: FxValueSame\\test(entry\\key; key; activeState\\sameKey) != 0\n                return: entry\\value\n            i += 1\n        @: value FxFrameApply\\apply(activeFrame)\n        @: entry (@: key 0; @: value 0)\n        entry\\key := key\n        entry\\value := value\n        int: count length(activeState\\entries)\n        sys\\resize(activeState\\entries; count + 1)\n        activeState\\entries[count] := entry\n        return: value\n\nFxMemo:\n    @: operation\n    @: sameKey 0\n    required: operation\n    return: @\n    memo:\n        throws: copy(@FxThrows\\adapter)\n        @: info FxKernel\\signature(subject := operation)\n        @: state (@: operation 0; @: sameKey 0; @: entries 0)\n        state\\operation := operation\n        state\\sameKey := sameKey\n        @: emptyEntries ()\n        state\\entries := emptyEntries\n        @: contract FxSignatures\\make(info\\inputTypes; info\\resultType)\n        @: failures info\\throws\n        if: sameKey != 0\n            @: equality FxKernel\\signature(subject := sameKey)\n            failures := FxFailures\\union(failures; equality\\throws)\n        return: FxWrap\\make(contract; @FxMemoEngine\\run; state; failures; FxFullPolicy\\make(operation))\n",
       "foreign": "(in-package #:lmx-sbcl-reference)\n\n(defun memoize-values (operation same-key)\n  (function-value operation)\n  (function-value same-key)\n  (let ((entries (make-array 0 :adjustable t :fill-pointer 0)))\n    (lambda (&rest actuals)\n      (let ((key (snapshot actuals)))\n        (block lookup\n          (dotimes (i (length entries))\n            (let ((entry (aref entries i)))\n              (when (integer-truth (funcall same-key (car entry) key))\n                (return-from lookup (values-list (cdr entry))))))\n          (let ((values (multiple-value-list (apply operation actuals))))\n            (vector-push-extend (cons key values) entries)\n            (values-list values)))))))\n",
       "source_files": {
         "lmx": "source/implementations/lmx/SI06.lmx",
@@ -472,26 +467,26 @@
         {
           "name": "FxMemoEntry",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_combinators.lmx",
-          "file_sha256": "9d0fed40aee913bb368f9c9fd41e1048b4b389bbca8ebf1184a6fa4bac12594d",
+          "file_sha256": "94a4627687057448d20222322876c853f544e09ed4a1793ad377d98cbfd8ebbb",
           "sha256": "a02ea4be4da7690ed48b6aeebca2fa34f7d189fe1f09a6faf72168429884773f"
         },
         {
           "name": "FxMemoState",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_combinators.lmx",
-          "file_sha256": "9d0fed40aee913bb368f9c9fd41e1048b4b389bbca8ebf1184a6fa4bac12594d",
+          "file_sha256": "94a4627687057448d20222322876c853f544e09ed4a1793ad377d98cbfd8ebbb",
           "sha256": "b3c19624a4ad39492e9235a8a5ef0b0664d18ab16eac71b83a37417c0a48f10e"
         },
         {
           "name": "FxMemoEngine",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_combinators.lmx",
-          "file_sha256": "9d0fed40aee913bb368f9c9fd41e1048b4b389bbca8ebf1184a6fa4bac12594d",
-          "sha256": "a684bb0bf23c71f1a87edae6b3731577d9043b79a69f8769826ed39acdbabe1c"
+          "file_sha256": "94a4627687057448d20222322876c853f544e09ed4a1793ad377d98cbfd8ebbb",
+          "sha256": "9c3e9b690f6028362e3188247d9f5744efde97df8b692c01e70272d4c6d3381f"
         },
         {
           "name": "FxMemo",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_combinators.lmx",
-          "file_sha256": "9d0fed40aee913bb368f9c9fd41e1048b4b389bbca8ebf1184a6fa4bac12594d",
-          "sha256": "6d452f8cb07839abb4953071d7f349a1499396cb3b5e8ed5740552e3a74ec7cb"
+          "file_sha256": "94a4627687057448d20222322876c853f544e09ed4a1793ad377d98cbfd8ebbb",
+          "sha256": "54597b8866a488f77551655f33218c1b1be4ead8cc15b732a36a1ee2f8a8d0e1"
         }
       ],
       "shared_lmx_definitions": [
@@ -502,7 +497,6 @@
         "FxCaptureOne",
         "FxConcat",
         "FxDecimal",
-        "FxEngineState",
         "FxEqualFields",
         "FxEqualityTypes",
         "FxFailureFilter",
@@ -514,13 +508,10 @@
         "FxFrameSnapshot",
         "FxFullPolicy",
         "FxIndices",
-        "FxInputPolicy",
         "FxLabels",
         "FxOne",
         "FxOwnPolicy",
-        "FxPreparedOperands",
         "FxRecordAdapter",
-        "FxRecordAdapterState",
         "FxRecordOperands",
         "FxSeqAllocate",
         "FxSeqBounds",
@@ -556,10 +547,10 @@
       },
       "metrics": {
         "LMX": {
-          "characters_with_whitespace": 1612,
-          "characters_without_whitespace": 1134,
-          "nonblank_lines": 48,
-          "utf8_bytes": 1612
+          "characters_with_whitespace": 1641,
+          "characters_without_whitespace": 1152,
+          "nonblank_lines": 49,
+          "utf8_bytes": 1641
         },
         "Common Lisp": {
           "characters_with_whitespace": 680,
@@ -588,10 +579,10 @@
   },
   "totals": {
     "LMX": {
-      "characters_with_whitespace": 14195,
-      "characters_without_whitespace": 8940,
-      "nonblank_lines": 429,
-      "utf8_bytes": 14195
+      "characters_with_whitespace": 14415,
+      "characters_without_whitespace": 9075,
+      "nonblank_lines": 433,
+      "utf8_bytes": 14415
     },
     "Common Lisp": {
       "characters_with_whitespace": 7585,

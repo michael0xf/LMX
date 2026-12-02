@@ -40,9 +40,12 @@ FxSeqReplaceRange:
             @: ready FxSeqAdmit\admit(target; sourceValue)
             FxKernel\arrayWrite(target := stage; index := i; value := ready)
             i += 1
-        # Capacity can change while descriptor identity is retained. Resource
-        # failure is ordinary; no general transactional promise is introduced.
-        sys\reserve(target; newSize)
+        # Equal-size replacement needs no capacity operation, including for a
+        # fixed Array. A size-changing fixed target rejects reserve before any
+        # target write. Dynamic reserve retains the same descriptor.
+        # Resource failure is ordinary; this is not a general transaction.
+        if: newSize != oldSize
+            sys\reserve(target; newSize)
         if: newSize > oldSize
             int: shift newSize - oldSize
             sys\resize(target; newSize)
@@ -63,7 +66,9 @@ FxSeqReplaceRange:
                 FxKernel\arrayWrite(target := target; index := destination; value := value)
                 destination += 1
                 i += 1
-            sys\resize(target; newSize)
+            if: newSize < oldSize
+                sys\resize(target; newSize)
+        ---
         i := 0
         while: i < added
             @: value FxSeqRead\read(stage; i)
@@ -120,7 +125,7 @@ FxSeqReplaceRange:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 1601 | 57 | 2419 |
+| LMX | 1749 | 62 | 2649 |
 | Common Lisp | 1262 | 38 | 1732 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.
@@ -131,7 +136,7 @@ FxSeqReplaceRange:
 
 ## Происхождение LMX
 
-- `FxSeqReplaceRange` — [patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx](../../../LMX_Fn_Receivers/src/sequences_mutation.lmx), SHA-256 `c1861b8a13c7aebf51124684181e37f9b76d094f3d3f44c925b58bc3a0cdc8ed`.
+- `FxSeqReplaceRange` — [patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx](../../../LMX_Fn_Receivers/src/sequences_mutation.lmx), SHA-256 `c66fde25f93cd77230526719965d708d086eceabccba4184319a287b6ad7fd76`.
 
 ## Первичные источники Common Lisp
 

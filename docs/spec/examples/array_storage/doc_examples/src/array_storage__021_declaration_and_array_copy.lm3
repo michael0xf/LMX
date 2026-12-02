@@ -1,0 +1,10 @@
+Example:
+    return: @
+    run:
+        []int: empty
+        [2]int: destination
+        [2]int: source [8 13]
+        @[]int: alias @destination
+        destination := source
+        source[0] := 21
+        return: (length(empty) destination[0] alias[1] length(destination))

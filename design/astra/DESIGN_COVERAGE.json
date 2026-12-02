@@ -1,0 +1,247 @@
+{
+  "edition": "2026-12-02",
+  "authoritative_input": "LMX-2-Dec-2027-3.tar.gz",
+  "authoritative_input_sha256": "937b2970061e18562183ea91eea6755b641a1c1d6f75caafed012f5f8b3a9c8f",
+  "scope": "Original design Markdown files; documentation review, not runtime acceptance",
+  "source_count": 34,
+  "files": [
+    {
+      "source": "design/README.md",
+      "source_sha256": "87d3ef95cf58d0be29a5eac3249d6597721a9fa9707fe84a2aadf353ea0e622f",
+      "review": "README.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/dynamic-object/DESIGN-DYNAMIC-OBJECT.md",
+      "source_sha256": "b4e06013f11fb57d94a757fc20226b70588014c52021f595cbf8d4d31431329a",
+      "review": "POINTERS_PATHS_AND_MIGRATION.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/leaf-writer/DESIGN-LEAF-WRITER.md",
+      "source_sha256": "76b9d125bce8847c00367f48f13908f5ea89f2fe428898fed1724ae8c1a27cef",
+      "review": "STORAGE_AND_WRITES.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/leaf-writer/PLAN-L1.md",
+      "source_sha256": "a9ccf36f59199580438be338a2fc823f73f936b3913a31d80ee3ac848efb1193",
+      "review": "STORAGE_AND_WRITES.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/leaf-writer/REVIEW-DESIGN-LEAF-WRITER.md",
+      "source_sha256": "bf0c2f9ab2445c89a6b76b5526a3be61e432f03195ff20f85a028ecc27365238",
+      "review": "STORAGE_AND_WRITES.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/leaf-writer/SPEC-L1-1b.md",
+      "source_sha256": "bf1cf79345319a843071722fee426a612c3babeba2d6d3c675a8eda37cb0cd35",
+      "review": "STORAGE_AND_WRITES.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/leaf-writer/SPEC-L1-2.md",
+      "source_sha256": "d831ab46a63fb0a1ba89b81bf7342bf72ed93d559c1748221b689e81fd4e64ab",
+      "review": "STORAGE_AND_WRITES.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/leaf-writer/SPEC-L1-3.md",
+      "source_sha256": "25adf06c1978f4571e4da028fdc5b24d8d0fc56247f75ee7df793ee517a08b30",
+      "review": "STORAGE_AND_WRITES.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/leaf-writer/SPEC-L1-4.md",
+      "source_sha256": "29defff1cd7d38827156e4e897cb662687883b39244a7e2019ae7c09f7bcfda4",
+      "review": "STORAGE_AND_WRITES.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/names-p1-2/DESIGN-P1-2-rev2.md",
+      "source_sha256": "cd32fd3a3a53648b516731d0b767f4c903c035bf084e037faba9ffc36a141e96",
+      "review": "CALLS_NAMES_AND_DATA.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/names-p1-2/REVIEW-P1-2.md",
+      "source_sha256": "4034807b4fc0e3b7265784abab921f55359a222ca66f1a8c13316a5707d1f851",
+      "review": "CALLS_NAMES_AND_DATA.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/path-step/DESIGN-PATH-STEP.md",
+      "source_sha256": "b7ae819aac1fb56f594d960c9e52145664a8de817fc2cd2b2888994cd6c442cd",
+      "review": "POINTERS_PATHS_AND_MIGRATION.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/path-step/REVIEW-DESIGN-PATH-STEP.md",
+      "source_sha256": "b9fa3dd8a4bf8c6a2796fd059565dc662236d387dcfdfc5d71fdb89f692b41c1",
+      "review": "POINTERS_PATHS_AND_MIGRATION.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/physical-write/DESIGN-PHYSICAL-WRITE-2.md",
+      "source_sha256": "fd0177617d5fe63220d7625d657a1e412eb8f0ab20dddef64b1b7f870c4ca1e2",
+      "review": "STORAGE_AND_WRITES.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/physical-write/DESIGN-PHYSICAL-WRITE.md",
+      "source_sha256": "97fcc11f023d2e7870f4aaa884736afc80c5fb47e343273fdd13c608142aaafe",
+      "review": "STORAGE_AND_WRITES.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/physical-write/REVIEW-DESIGN-PHYSICAL-WRITE.md",
+      "source_sha256": "a40f48ac988849ba1e19d1f1ef88531206b7e25441541d2de985707c4d00b15b",
+      "review": "STORAGE_AND_WRITES.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/pointer-forms/ARRAY-ELEMENT-ROW.md",
+      "source_sha256": "84c34e412cb1edae4d5b671dc5c02bb493fbe9178129a034f308c19eaa54a61c",
+      "review": "POINTERS_PATHS_AND_MIGRATION.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/pointer-forms/DESIGN-POINTER-FORMS.md",
+      "source_sha256": "e447e809f97b6605ded84a294a25176c2c706bece26af3f5eed27b1646cc1ea7",
+      "review": "POINTERS_PATHS_AND_MIGRATION.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/pointer-forms/DESIGN-TYPE-CONSUMER.md",
+      "source_sha256": "80709d171bfe9cffb8098c88e67676597a3f8da87fb6fe536e47a39eab6c54b5",
+      "review": "POINTERS_PATHS_AND_MIGRATION.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/pointer-forms/DRAFT-POINTER-LEAF.md",
+      "source_sha256": "4d582f52e45c4821ab8086399f5ab5eed84bca35b77cdeca20c3916f149f727b",
+      "review": "POINTERS_PATHS_AND_MIGRATION.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/pointer-forms/NIL-ITEM.md",
+      "source_sha256": "61f794ca58a97b87fb275b65eeec071934b85a606f6006bb27d76347b2a16bce",
+      "review": "POINTERS_PATHS_AND_MIGRATION.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/pointer-forms/PF04-ACCESSORS.md",
+      "source_sha256": "bcc5fc098b20ab57c2a0f8a3cfd5bb30540eca1620187802be71d19874b6d6dd",
+      "review": "POINTERS_PATHS_AND_MIGRATION.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/pointer-forms/PF04-STAGE4.md",
+      "source_sha256": "c812b731505f4fa04658ff5c277b42c5689ce5c008283d601f57e888b9b3ca22",
+      "review": "POINTERS_PATHS_AND_MIGRATION.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/pointer-forms/PF04-STAGES.md",
+      "source_sha256": "401a90010c787b1cc0a2861aaf1f97d753e9f6a59b358bbb646692e8c869a128",
+      "review": "POINTERS_PATHS_AND_MIGRATION.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/pointer-forms/POINTER-LEAF-ROWS-EXPECTED.md",
+      "source_sha256": "cce078ff74402321cafce2ff71d0d1e1bdc75deb0c1f1e73d40f4f5f6aa53a3f",
+      "review": "POINTERS_PATHS_AND_MIGRATION.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/pointer-forms/REVIEW-DESIGN-POINTER-FORMS.md",
+      "source_sha256": "728927e76120f0fd857cffc494372082ada3cfae1c761e1d3bed7611127455f5",
+      "review": "POINTERS_PATHS_AND_MIGRATION.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/pointer-forms/S5-SWITCH-CRITERION.md",
+      "source_sha256": "08cc0cb3ebdbd58ffddc8f907029a4503727b6b0be17e055f36a63bd05d61508",
+      "review": "POINTERS_PATHS_AND_MIGRATION.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/pointer-forms/SECTION5-RECORDS.md",
+      "source_sha256": "df11783149b52ec6d6e7a232cd1ff38a78a64219b98ea77ffa9976ece61963fc",
+      "review": "POINTERS_PATHS_AND_MIGRATION.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/revision-20261201/SET-ROWS-EXPECTED.md",
+      "source_sha256": "83b429958a72cb0fcb470891b741c249d052e8d727659d5ecef2db3a9f407c3a",
+      "review": "POINTERS_PATHS_AND_MIGRATION.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/structural-call/DESIGN-INPUT.md",
+      "source_sha256": "b8217d7c0b499d8d179ee18a491a21b5e1579dd3b2008d0666cc9a4f690c71c9",
+      "review": "CALLS_NAMES_AND_DATA.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/structural-call/DESIGN-STRUCTURAL-CALL.md",
+      "source_sha256": "1bb65c1b98f4b01a719aedd758bafebebcc5bfe33a02777209036b8ed070c39e",
+      "review": "CALLS_NAMES_AND_DATA.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/structural-call/REVIEW-CALLABLE-FORM.md",
+      "source_sha256": "578a5130728d88aedc79ec62e089784d86fb4c96f8ea0aeff8a78ec062e91b5a",
+      "review": "CALLS_NAMES_AND_DATA.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/structural-call/REVIEW-DESIGN-STRUCTURAL-CALL.md",
+      "source_sha256": "99db9b51ae4631af12a8f44339db4f285dd1cbfe8e4ce26d41c42163d4180269",
+      "review": "CALLS_NAMES_AND_DATA.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "design/test-migration/PLAN.md",
+      "source_sha256": "d01e9ee1cea1d8fb7680ae0d64e31a63b08162cf5ccaa141cb085cc473fcdcde",
+      "review": "POINTERS_PATHS_AND_MIGRATION.md",
+      "coverage": "read_including_later_corrections",
+      "runtime_execution": "NOT_RUN"
+    }
+  ]
+}

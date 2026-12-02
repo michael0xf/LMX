@@ -1,5 +1,5 @@
 Example:
-    [][][]int: arr
+    [2][2][2]int: arr
     return: int
     run:
         arr[5] := 42

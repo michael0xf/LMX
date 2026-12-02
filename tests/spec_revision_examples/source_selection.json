@@ -1,6 +1,6 @@
 {
   "schema": "lmx-spec-revision-source-selection-v1",
-  "scope": "Exact surviving texts from the previous focused cohort, plus current LMX fences selected by explicit whole-document coverage or reviewed code hashes. A current block ordinal is a location, never an old fixture identity.",
+  "scope": "Exact surviving texts from the previous focused cohort, plus current LMX fences selected by explicit whole-document coverage or reviewed code hashes. This revision additionally registers changed Array-storage, main-semantics and TYPE-declaration snippets; separately catalogued example cohorts remain separate. A current block ordinal is a location, never an old fixture identity.",
   "documents": [
     {
       "doc": "docs/spec/GENERIC_EQUALITY.md",
@@ -41,7 +41,8 @@
         "docs/spec/MONADIC_OPERATIONS.md"
       ],
       "kinds_by_code_sha256": {
-        "a041bdc502049b2e186d2290be34130117df4dbedad4c0250094ba9568f3ea18": "implementation_listing"
+        "a041bdc502049b2e186d2290be34130117df4dbedad4c0250094ba9568f3ea18": "implementation_listing",
+        "804a54eabdf6d26cdfa0fd37f48336f06733204bf582542b7ca41e49d9523744": "implementation_listing"
       }
     },
     {
@@ -52,6 +53,56 @@
       "fixture_kind": "implementation_listing",
       "authority": [
         "docs/spec/TENSOR_EXPRESSIONS.md#view-context"
+      ]
+    },
+    {
+      "doc": "docs/spec/ARRAY_STORAGE.en.md",
+      "code_sha256": [
+        "e18d39f55766b0884c6020666d6b0333ce902f3c4c4a09e4668203fde218016e"
+      ],
+      "fixture_kind": "fragment",
+      "authority": [
+        "docs/spec/ARRAY_STORAGE.en.md"
+      ]
+    },
+    {
+      "doc": "docs/spec/ARRAY_STORAGE.ru.md",
+      "code_sha256": [
+        "e18d39f55766b0884c6020666d6b0333ce902f3c4c4a09e4668203fde218016e"
+      ],
+      "fixture_kind": "fragment",
+      "authority": [
+        "docs/spec/ARRAY_STORAGE.ru.md"
+      ]
+    },
+    {
+      "doc": "docs/spec/LMX_semantics.en.md",
+      "code_sha256": [
+        "1f9806b88e4f78e505ad85ee06a81a3053f7cce3ebd9466a2c152a5e9a3f2f3c"
+      ],
+      "fixture_kind": "fragment",
+      "authority": [
+        "docs/spec/LMX_semantics.en.md"
+      ]
+    },
+    {
+      "doc": "docs/spec/LMX_semantics.ru.md",
+      "code_sha256": [
+        "1f9806b88e4f78e505ad85ee06a81a3053f7cce3ebd9466a2c152a5e9a3f2f3c"
+      ],
+      "fixture_kind": "fragment",
+      "authority": [
+        "docs/spec/LMX_semantics.ru.md"
+      ]
+    },
+    {
+      "doc": "docs/spec/TYPE_DECLARATION_FORMS.md",
+      "code_sha256": [
+        "5e9b59303ec47e4b706518863041c9b4e9dc315c61288b1af4ef9c6d58639150"
+      ],
+      "fixture_kind": "fragment",
+      "authority": [
+        "docs/spec/TYPE_DECLARATION_FORMS.md"
       ]
     }
   ]

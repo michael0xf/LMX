@@ -1,6 +1,6 @@
 {
   "suite": "julia",
-  "edition": "2026-12-01",
+  "edition": "2026-12-02",
   "metrics": "Full-source Unicode code points; whitespace by str.isspace; comments and Throws retained.",
   "legacy_lmx_role": "functional compatibility mirror only",
   "totals": {
@@ -20,10 +20,10 @@
     },
     "implementation": {
       "LMX": {
-        "characters_with_whitespace": 22368,
-        "characters_without_whitespace": 13863,
-        "nonblank_lines": 699,
-        "utf8_bytes": 22368
+        "characters_with_whitespace": 22644,
+        "characters_without_whitespace": 14033,
+        "nonblank_lines": 705,
+        "utf8_bytes": 22644
       },
       "Julia": {
         "characters_with_whitespace": 11305,
@@ -39,10 +39,10 @@
     "foreign": 2752
   },
   "shared_lmx": {
-    "characters_with_whitespace": 23127,
-    "characters_without_whitespace": 15410,
-    "nonblank_lines": 816,
-    "utf8_bytes": 23180
+    "characters_with_whitespace": 23419,
+    "characters_without_whitespace": 15641,
+    "nonblank_lines": 821,
+    "utf8_bytes": 23472
   },
   "rows": [
     {
@@ -630,10 +630,10 @@
       "role": "implementation",
       "language": "LMX",
       "title": "Изменение диапазона с сохранением target",
-      "characters_with_whitespace": 3455,
-      "characters_without_whitespace": 2365,
-      "nonblank_lines": 85,
-      "utf8_bytes": 3455
+      "characters_with_whitespace": 3684,
+      "characters_without_whitespace": 2512,
+      "nonblank_lines": 90,
+      "utf8_bytes": 3684
     },
     {
       "id": "JI03",
@@ -650,10 +650,10 @@
       "role": "implementation",
       "language": "LMX",
       "title": "Сортировка, уникальность и группировка",
-      "characters_with_whitespace": 4449,
-      "characters_without_whitespace": 2395,
-      "nonblank_lines": 133,
-      "utf8_bytes": 4449
+      "characters_with_whitespace": 4496,
+      "characters_without_whitespace": 2418,
+      "nonblank_lines": 134,
+      "utf8_bytes": 4496
     },
     {
       "id": "JI04",

@@ -11,7 +11,8 @@ RxSignature:
         return: FxSignatures\make(inputs := info\inputTypes; result := info\resultType)
 
 # Один элемент на физическое поле, порядок и повторы сохраняются.
-# Именованное поле: готовая LMX-строка; безымянное: uninit:Array<char>, без payload.
+# Имя: готовый @[]char на строку; безымянное поле: uninit:@[]char, без payload.
+# Сам []char всегда имеет instance descriptor; отсутствие принадлежит указателю.
 # Пустое exact name не совпадает с отсутствием имени; никакого NUL-сентинела.
 RxNames:
     @: source
@@ -23,7 +24,7 @@ RxNames:
 # copy создаёт отдельные storage-слоты с теми же хранимыми адресами.
 # Цели ссылок и их parent сохраняются; переименование относится к новым слотам.
 # Переименовываются выбранные owning fields новой копии; исходник неизменён.
-# indices — обычная Structure int-записей; labels — строки/отсутствия имени.
+# indices — обычная Structure int-записей; labels — @[]char/uninit:@[]char.
 RxRename:
     @: source
     @: indices

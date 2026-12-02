@@ -162,7 +162,9 @@ FxFormat:
                 break
         ---
         if: negative != 0
-            out := \FxSeqConcat\concat((out; "-"))
+            int: at length(out)
+            sys\resize(out; FxSeqSize\sum(at; 1; info\maxLength))
+            out[at] := '-'
         return: \FxSeqReverse\reverse(out)
 
 FxForwardEngine:
@@ -260,9 +262,12 @@ FxOwnPolicy:
         @: out (@: source 0; @: positions 0; @: boundPositions 0; @: boundValues 0; @: pendingPositions 0; int: sourcePolicy 0)
         out\source := contract
         out\positions := FxIndices\make(0; length(info\inputTypes))
-        out\boundPositions := (copy(()))
-        out\boundValues := (copy(()))
-        out\pendingPositions := (copy(()))
+        @: emptyBoundPositions ()
+        @: emptyBoundValues ()
+        @: emptyPendingPositions ()
+        out\boundPositions := emptyBoundPositions
+        out\boundValues := emptyBoundValues
+        out\pendingPositions := emptyPendingPositions
         return: out
 
 FxPartial:
@@ -322,25 +327,25 @@ FxRecordAdapter:
             FxLabels\labels(1)
         )
         @: state (@: record 0; @FxRecordConstructor: constructor 0)
-        state\record := FxRecordOperands\record
+        state\record := @FxRecordOperands\record
         @: resultType FxKernel\normalizeType(FxTypeTokens\reference[0])
         @: failures FxCaptureFailures\names()
-        []char: body
+        []char: plainBody "return: (p0 node\\state\\record)\n"
+        []char: constructorBody "return: node\\state\\constructor((p0 node\\state\\record))\n"
+        @[]char: body @plainBody
         if: constructor != 0
             state\constructor := constructor
             @: shape FxKernel\signature(constructor)
             resultType := shape\resultType
             failures := FxFailures\union(failures; shape\throws)
-            body := "return: node\\state\\constructor((p0 node\\state\\record))\n"
-        else:
-            body := "return: (p0 node\\state\\record)\n"
+            body := @constructorBody
         @: outputs FxKernel\signatureData((); resultType; ())
         Captured :: (
             copy(inputs)
             required: p0
             copy(outputs)
         )
-        return: FxBuild\make(Captured; body; state; failures)
+        return: FxBuild\make(Captured; \body; state; failures)
 
 FxRecordConstructor :: (@: value; return: @)
 
@@ -851,13 +856,13 @@ FxWrap:
         @: state (@: engine 0; @: payload 0)
         state\engine := engine
         state\payload := payload
-        []char: exitText
+        []char: valueExit "return: \\fx_answer\n"
+        []char: voidExit "return\n"
+        @[]char: exitText @voidExit
         if: info\hasResult != 0
-            exitText := "return: \\fx_answer\n"
-        else:
-            exitText := "return\n"
+            exitText := @valueExit
         []char: text FxConcat\concat(
-            FxConcat\concat("@: fx_frame FxKernel\\currentCall(node)\n@: fx_engine node\\state\\engine\n@: fx_answer fx_engine(state := node\\state\\payload; frame := fx_frame)\n"; exitText);
+            FxConcat\concat("@: fx_frame FxKernel\\currentCall(node)\n@: fx_engine node\\state\\engine\n@: fx_answer fx_engine(state := node\\state\\payload; frame := fx_frame)\n"; \exitText);
             "catch:\n    @: outcome\n    FxCallFailure:\n        FxKernel\\raise(name := outcome\\failure; payload := outcome\\payload)\n"
         )
         @: engineInfo FxKernel\signature(subject := engine)

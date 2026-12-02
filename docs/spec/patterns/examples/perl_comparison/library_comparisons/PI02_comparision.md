@@ -12,7 +12,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 3407 | 5046 | 138 |
+| LMX | 3554 | 5275 | 143 |
 | Perl | <span style="color:#176233"><u>1168</u></span> | 1532 | 50 |
 
 ## LMX
@@ -114,9 +114,12 @@ FxSeqReplaceRange:
             @: ready FxSeqAdmit\admit(target; sourceValue)
             FxKernel\arrayWrite(target := stage; index := i; value := ready)
             i += 1
-        # Capacity can change while descriptor identity is retained. Resource
-        # failure is ordinary; no general transactional promise is introduced.
-        sys\reserve(target; newSize)
+        # Equal-size replacement needs no capacity operation, including for a
+        # fixed Array. A size-changing fixed target rejects reserve before any
+        # target write. Dynamic reserve retains the same descriptor.
+        # Resource failure is ordinary; this is not a general transaction.
+        if: newSize != oldSize
+            sys\reserve(target; newSize)
         if: newSize > oldSize
             int: shift newSize - oldSize
             sys\resize(target; newSize)
@@ -137,7 +140,9 @@ FxSeqReplaceRange:
                 FxKernel\arrayWrite(target := target; index := destination; value := value)
                 destination += 1
                 i += 1
-            sys\resize(target; newSize)
+            if: newSize < oldSize
+                sys\resize(target; newSize)
+        ---
         i := 0
         while: i < added
             @: value FxSeqRead\read(stage; i)

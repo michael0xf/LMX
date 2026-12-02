@@ -1,5 +1,15 @@
 # LMX core architecture
 
+**Array assignment and declaration, 2 December 2026.** An Array declaration creates its own instance descriptor in `value`; there is no `uninit:Array`. `A := B` copies admitted elements into A's existing `storage`. It preserves A's descriptor, `parent`, TypeRef, `length`, storage address and reserve; it neither aliases B nor silently resizes A. Shape/admission checks and the required RHS snapshot precede stores. An explicit allowed resize of a dynamic Array is a separate operation. References are passed as pointers.
+
+If every axis length is specified at creation, storage for the complete fixed extent is allocated immediately; the Array has no capacity and never changes size. A zero extent is still specified. Any unspecified axis makes the Array dynamic; its reserve is proportional to the explicitly specified axes under the allocation policy. Initializer length and `capacity == length` do not turn a dynamic Array into a fixed one. Creating an Array does not promise zero values for unspecified primitive elements.
+
+Every Array TYPE occurrence, including the target type in `@[]T`, obtains the shared canonical type descriptor. Constructing a typed pointer TYPE also obtains its canonical descriptor and retains the target TypeRef. The `type` field has an actual target; this is not deferred until an Array instance exists. A pointer declaration alone does not create that target instance. The shared TYPE descriptor and the instance descriptor in `value` are distinct. [Declaration](ARRAY_STORAGE.en.md#array-declaration) · [Fixed and dynamic](ARRAY_STORAGE.en.md#fixed-and-dynamic) · [TYPE materialization](ARRAY_STORAGE.en.md#type-materialization).
+
+`lmx` is the distinct **lmx-link** type: a reference to the existing Array that represents an LMX Structure, not that Array value or an ordinary pointer type. A bare Structure mention is such a link. `@link` yields an ordinary pointer directly to the target Structure, not the address of the link record and not a double pointer. The link and that pointer have the same `value` — the target Structure address — but different types and translation rules. A reached nonoperator lmx-link expands in expressions and actual sequences, including a computed link; `@link` passes the Structure whole. [lmx-link](LMX_semantics.en.md#lmx-link).
+
+Ordinary pointers transparently support target field access, indexing, calls and the applicable target-assignment operations. Assigning an address to a pointer uses the existing conversion table and `satisfies` on that address. A numeric RHS is an address candidate: zero passes the same check, bare `@` admits every numeric address, and `@int: p; p := 16384` checks address 16384 for `@int` rather than rejecting its numeric spelling or writing 16384 into the target int. Addresses are stable and the TypeRef before `value` supplies the addressed value’s type. A pointer-valued RHS retains its TYPE. Failed address admission does not trigger a second interpretation as target assignment. When the target-assignment contract consumes an Array value through a pointer to Array, it copies elements into the existing target storage without replacing the descriptor. Bare lmx-link follows its distinct expansion rule; `@link` supplies the target pointer. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
+
 **DATA-frame contract, 2026-11-30.** The selected CODE still takes DATA and expected arguments from its actual `parent(C)`, including `0`. At any depth a call reuses the applicable active DATA frame while retaining separate CODE locals/control/result. The existing argument mechanism runs again over these places; explicit actuals update them, omitted actuals preserve established values/descriptions, and no old DATA values are restored on return. Signatures, arity and optional inputs are unchanged; there is no requirement to supply every DATA field. Recursion uses the same rule. CODE contains no nested function declarations and does not implicitly expose non-dynamic CODE locals. [Normative contract](LMX_semantics.en.md#retained-data-frame) · [Raw graph and primitive arena records](LMX_semantics.en.md#pure-graph-and-execution).
 
 The active kernel milestone completes one graph, Message, `satisfies`, the receiving `test`, the primitive conversion table reachable in each Message, and every project script on L3. First finish grammar, parsing and Expression grouping. All builds exclude `third_party` through kernel acceptance. Full runtime SLJIT and the remaining integrations follow. [Kernel acceptance](kernel-implementation.en.md#interpreter-jit-stages) · [Interpreter and JIT](INTERPRETER_AND_NATIVE.md#kernel-before-jit).
@@ -93,14 +103,14 @@ fields inserted into every value.
 
 ### 2.1a Links, slots and declared Array elements
 
-`lmx` is a typed pointer to an existing Structure. Assigning it copies the pointer, not a second parent/length/storage header. `[]lmx` is an Array of those pointers. `[]int` stores ints directly, and `[]@` stores raw void-pointer addresses. Admission permits lmx to the wider `[]@` requirement, without the reverse implicit narrowing. Array pointers can be accessed as arrays; that alone does not cause expression expansion. Names remain attached to storage-slot addresses.
+`lmx` is the distinct lmx-link type referencing the Array of an existing LMX Structure. Copying a link value under a consumer that accepts it preserves the target address without creating another parent/length/storage header. `@link` produces an ordinary pointer with that same target address; it does not address the link record. `[]lmx` is an Array of link values. `[]int` stores ints directly, and `[]@` stores raw void-pointer addresses. The declared lmx-to-`[]@` admission exposes the target address-array view; it does not identify the link type with an Array or ordinary pointer type, and does not permit reverse implicit narrowing. Array pointers can be accessed as arrays; that alone does not cause expression expansion. Names remain attached to storage-slot addresses.
 
 ### 2.2 Value records and the arena
 
 An arena contains a stream of typed records. For an initialized value, a direct
 TypeRef immediately precedes its payload. This pointer-sized reference addresses
 the canonical immutable system Structure describing the complete normalized type;
-it is not an integer counter or table index. `uninit:T` consists of a TypeRef to
+it is not an integer counter or table index. For scalar and pointer types that admit absence, `uninit:T` consists of a TypeRef to
 the absence description alone: `sizeof(value) = 0`, with no reserved T payload.
 The prefix width is `sizeof(TypeRef)` and both prefix and payload alignment are
 maintained by padding before the prefix or between records. Physical access comes
@@ -135,15 +145,10 @@ the Structure's array of pointers. This explains their origin, not a rule that
 header fields have no storage or must be recomputed from source text on every access.
 Native descriptors are found through the arena table `{Structure address → native implementation descriptor}`,
 built like the name table; these are the call tables, and the compiler adds nothing to the compiled
-Structure. Instance capacity uses an optional
-arena association only when it exceeds length; at equality there is no second
-descriptor. Rank and written extents belong to the canonical type description,
+Structure. Only dynamic Array instances have capacity; their reserve uses an optional arena association when it exceeds length. At equality no extra reserve descriptor is needed. Fixed Arrays have no capacity. Rank and written extents belong to the canonical type description,
 without refinement from initializer rows or reserve. No header field is added. An lmx link admits the wider `[]@` requirement; an arbitrary `[]@` does not implicitly become lmx. This shared address-array view does not remove the lmx arena-record invariant. A numeric `Array<T>` holds actual T elements.
 
-Arrays and service arrays use the common variable-length allocation and capacity
-mechanism. The obsolete fixed-Array/separate-growable-List distinction does not
-define a second active container model. Descriptor addresses stay stable while
-backing storage may move.
+Fixed and dynamic Arrays use the same primary descriptor layout, not separate Array/List kinds. Fully specified extents allocate fixed storage immediately without capacity. Incomplete extents select dynamic allocation and reserve. Only explicit dynamic reserve/resize may move backing; ordinary Array assignment preserves both the descriptor and its backing address.
 
 Adjacent dimensions combine into one linear index. Interpreted L2 and L3
 check the reached final element under the common Array contract; native L2

@@ -1,7 +1,7 @@
 # LMX: ОБЩИЕ ПРЯМЫЕ РЕСИВЕРЫ И КОНТЕЙНЕРЫ
-# Редакция 2026-12-01, lmx pointers, singular operand sides, retained DATA. Собрано из src/ и явно запускаемых examples/.
+# Редакция 2026-12-02, distinct lmx-link, Array storage assignment, retained DATA. Собрано из src/ и явно запускаемых examples/.
 # DATA-описания ядра; старые Int-специализации сюда не входят.
-# 215 вызовных имён и отдельно готовые Pattern/config/type значения. lmx points to an existing Structure; []@ is a raw pointer array.
+# 215 вызовных имён и отдельно готовые Pattern/config/type значения. lmx-link references an existing Structure; @link is a pointer to that same target; []@ is a raw pointer array.
 # FxKernel: 8 исходных границ + 5 фаз вызова + 4 доступа к Array + AE01 + AR01 + PD01.
 # Это проект интеграции; реальное ядро и LMX-fixtures здесь не исполнялись.
 # Name :: DATA и -> строят одинаковый позиционный тип, кроме сохранённого отношения именованной сигнатуры с call.
@@ -72,7 +72,9 @@ FxKernelOperandDepthContextAPI :: (@: frame; @: arguments; return: @)
 # descriptions preserve complete Structure/callable/Array requirements.
 # []T, [N]T and @T are prefix constructors producing canonical TypeRef values.
 # []: variable is AnyArray; []@: variable is an array of void pointers.
-# lmx is a graph pointer; its permitted []@ view exposes stored graph addresses.
+# lmx is a distinct link: bare argument use expands; @link keeps the target whole.
+# @link has the target Structure address, not the address of a link cell.
+# The target graph storage view as []@ exposes stored graph addresses.
 # signatureData creates ordinary declarations, without adding required or dynamic automatically.
 # callable publishes ordinary owner -> DATA -> CODE with genuine parent links.
 # Its policy maps external positions to real source declarations, keeps bound
@@ -133,7 +135,8 @@ FxKernelOperandDepthContextAPI :: (@: frame; @: arguments; return: @)
 # each outer activation performs its own cleanup when it exits.
 #
 # fieldNames and renameFields use the existing owning-field name association.
-# An anonymous field is represented by uninit:[]char, distinct from empty string.
+# A field name is an @[]char: ready pointer to a string, or uninit:@[]char.
+# An Array itself always has an instance descriptor; an empty string is present.
 # Detailed narrow-hook and lifetime contracts: ../KERNEL_REQUIREMENTS.md.
 
 # Common physical Array access used by sequence algorithms and Regex.
@@ -318,7 +321,7 @@ FxThrows:
 
 RxTypesInto:
     @: source
-    []@: output
+    @[]@: output
     return: []@
     types:
         sys\resize(output; length(source))
@@ -326,7 +329,7 @@ RxTypesInto:
         while: i < length(source)
             output[i] := sys\typeof(source[i])
             i += 1
-        return: output
+        return: \output
 
 # The public allocation form shares the same observation loop with the explicit
 # output-buffer profile. No descriptor body is copied or turned into an int.
@@ -335,7 +338,7 @@ RxTypes:
     return: []@
     types:
         []@: output []
-        return: RxTypesInto\types(source; output)
+        return: RxTypesInto\types(source; @output)
 
 # Internal physical-field fixture delegates to the same canonical algorithm.
 # It is not a separate public callable alias or a scalar-signature analyzer.
@@ -388,9 +391,12 @@ FxOwnPolicy:
         @: out (@: source 0; @: positions 0; @: boundPositions 0; @: boundValues 0; @: pendingPositions 0; int: sourcePolicy 0)
         out\source := contract
         out\positions := FxIndices\make(0; length(info\inputTypes))
-        out\boundPositions := (copy(()))
-        out\boundValues := (copy(()))
-        out\pendingPositions := (copy(()))
+        @: emptyBoundPositions ()
+        @: emptyBoundValues ()
+        @: emptyPendingPositions ()
+        out\boundPositions := emptyBoundPositions
+        out\boundValues := emptyBoundValues
+        out\pendingPositions := emptyPendingPositions
         return: out
 
 # Each external position maps to one actual source declaration. Captured inputs
@@ -653,7 +659,8 @@ FxFrameObserve:
             observation\state := slot\state
             observation\requirement := slot\requirement
             if: slot\ready != 0
-                observation := (merge(observation; (@: value 0)))
+                @: readyObservation (merge(observation; (@: value 0)))
+                observation := readyObservation
                 observation\value := slot\value
             out[i] := observation
             i += 1
@@ -882,25 +889,25 @@ FxRecordAdapter:
             FxLabels\labels(1)
         )
         @: state (@: record 0; @FxRecordConstructor: constructor 0)
-        state\record := FxRecordOperands\record
+        state\record := @FxRecordOperands\record
         @: resultType FxKernel\normalizeType(FxTypeTokens\reference[0])
         @: failures FxCaptureFailures\names()
-        []char: body
+        []char: plainBody "return: (p0 node\\state\\record)\n"
+        []char: constructorBody "return: node\\state\\constructor((p0 node\\state\\record))\n"
+        @[]char: body @plainBody
         if: constructor != 0
             state\constructor := constructor
             @: shape FxKernel\signature(constructor)
             resultType := shape\resultType
             failures := FxFailures\union(failures; shape\throws)
-            body := "return: node\\state\\constructor((p0 node\\state\\record))\n"
-        else:
-            body := "return: (p0 node\\state\\record)\n"
+            body := @constructorBody
         @: outputs FxKernel\signatureData((); resultType; ())
         Captured :: (
             copy(inputs)
             required: p0
             copy(outputs)
         )
-        return: FxBuild\make(Captured; body; state; failures)
+        return: FxBuild\make(Captured; \body; state; failures)
 
 FxCaptureOne:
     @: requirement
@@ -1296,13 +1303,13 @@ FxWrap:
         @: state (@: engine 0; @: payload 0)
         state\engine := engine
         state\payload := payload
-        []char: exitText
+        []char: valueExit "return: \\fx_answer\n"
+        []char: voidExit "return\n"
+        @[]char: exitText @voidExit
         if: info\hasResult != 0
-            exitText := "return: \\fx_answer\n"
-        else:
-            exitText := "return\n"
+            exitText := @valueExit
         []char: text FxConcat\concat(
-            FxConcat\concat("@: fx_frame FxKernel\\currentCall(node)\n@: fx_engine node\\state\\engine\n@: fx_answer fx_engine(state := node\\state\\payload; frame := fx_frame)\n"; exitText);
+            FxConcat\concat("@: fx_frame FxKernel\\currentCall(node)\n@: fx_engine node\\state\\engine\n@: fx_answer fx_engine(state := node\\state\\payload; frame := fx_frame)\n"; \exitText);
             "catch:\n    @: outcome\n    FxCallFailure:\n        FxKernel\\raise(name := outcome\\failure; payload := outcome\\payload)\n"
         )
         @: engineInfo FxKernel\signature(subject := engine)
@@ -1420,7 +1427,8 @@ RxSignature:
         return: FxSignatures\make(inputs := info\inputTypes; result := info\resultType)
 
 # Один элемент на физическое поле, порядок и повторы сохраняются.
-# Именованное поле: готовая LMX-строка; безымянное: uninit:Array<char>, без payload.
+# Имя: готовый @[]char на строку; безымянное поле: uninit:@[]char, без payload.
+# Сам []char всегда имеет instance descriptor; отсутствие принадлежит указателю.
 # Пустое exact name не совпадает с отсутствием имени; никакого NUL-сентинела.
 RxNames:
     @: source
@@ -1432,7 +1440,7 @@ RxNames:
 # copy создаёт отдельные storage-слоты с теми же хранимыми адресами.
 # Цели ссылок и их parent сохраняются; переименование относится к новым слотам.
 # Переименовываются выбранные owning fields новой копии; исходник неизменён.
-# indices — обычная Structure int-записей; labels — строки/отсутствия имени.
+# indices — обычная Structure int-записей; labels — @[]char/uninit:@[]char.
 RxRename:
     @: source
     @: indices
@@ -2661,7 +2669,8 @@ FxSeqCount:
 # A single mutation algorithm. Preparation and shape/type validation finish
 # before the first target write. The staged inserted values are shallow;
 # this is overlap handling, not copy(graph), a transaction, or a saved scope.
-# Commit uses the existing variable-length Array/capacity mechanism.
+# Equal-size replacement writes elements of either fixed or dynamic Arrays.
+# Size changes use the existing dynamic Array/capacity mechanism.
 
 FxSeqReplaceRange:
     @: target
@@ -2690,9 +2699,12 @@ FxSeqReplaceRange:
             @: ready FxSeqAdmit\admit(target; sourceValue)
             FxKernel\arrayWrite(target := stage; index := i; value := ready)
             i += 1
-        # Capacity can change while descriptor identity is retained. Resource
-        # failure is ordinary; no general transactional promise is introduced.
-        sys\reserve(target; newSize)
+        # Equal-size replacement needs no capacity operation, including for a
+        # fixed Array. A size-changing fixed target rejects reserve before any
+        # target write. Dynamic reserve retains the same descriptor.
+        # Resource failure is ordinary; this is not a general transaction.
+        if: newSize != oldSize
+            sys\reserve(target; newSize)
         if: newSize > oldSize
             int: shift newSize - oldSize
             sys\resize(target; newSize)
@@ -2713,7 +2725,9 @@ FxSeqReplaceRange:
                 FxKernel\arrayWrite(target := target; index := destination; value := value)
                 destination += 1
                 i += 1
-            sys\resize(target; newSize)
+            if: newSize < oldSize
+                sys\resize(target; newSize)
+        ---
         i := 0
         while: i < added
             @: value FxSeqRead\read(stage; i)
@@ -3088,7 +3102,8 @@ FxGroupBy:
                     break
                 j += 1
             if: group = 0
-                group := (copy(@FxGroup))
+                @: freshGroup (@: key 0; @: items 0)
+                group := freshGroup
                 group\key := key
                 group\items := FxSeqAllocate\make([]@; 0)
                 FxSeqPush\append(result; group)
@@ -3444,7 +3459,8 @@ FxMemo:
         @: state (@: operation 0; @: sameKey 0; @: entries 0)
         state\operation := operation
         state\sameKey := sameKey
-        state\entries := (copy(()))
+        @: emptyEntries ()
+        state\entries := emptyEntries
         @: contract FxSignatures\make(info\inputTypes; info\resultType)
         @: failures info\throws
         if: sameKey != 0
@@ -4264,7 +4280,8 @@ FxRetryEmptyFailure:
         @: outcome (int: ok 0; @: value 0; []char: failure ""; @: payload 0)
         sys\resize(outcome\failure; length(name))
         outcome\failure := name
-        outcome\payload := (copy(()))
+        @: emptyPayload ()
+        outcome\payload := emptyPayload
         return: outcome
 
 FxRetryPostResult:
@@ -7245,7 +7262,8 @@ FxStdGroupAdjacent:
             if: starts != 0
                 if: i != 0
                     group\items := FxSeqSlice\slice(heldItems; begin; i)
-                group := (copy(@FxGroup))
+                @: freshGroup (@: key 0; @: items 0)
+                group := freshGroup
                 group\key := key
                 FxSeqPush\append(out; group)
                 begin := i
@@ -7639,7 +7657,7 @@ FxFindField:
         int: i 0
         int: matched 0
         while: i < length(labels)
-            []char: candidate \labels[i]
+            @[]char: candidate \labels[i]
             if: candidate != nil
                 if: FxEqualFields\equalFields(candidate; label) != 0
                     if: matched = occurrence
@@ -7977,6 +7995,7 @@ FxOperandValueEngine:
         else:
             @: left \FxFrameRead\read(heldFrame; 0)
             if: heldState\count = 2
+                sys\resize(args; 2)
                 args := RxLogicalArguments\collect(left := left; right := right)
             else:
                 @: tail \right
@@ -8005,17 +8024,23 @@ FxAsOperand:
         int: count length(source\inputTypes)
         []@: inputTypes [FxKernel\normalizeType(FxOperandInputTypes[1]) FxKernel\normalizeType(FxOperandInputTypes[2])]
         @: labels ("depth"; "right")
+        @: infixLabels ("left"; "depth"; "right")
         if: count >= 2
+            sys\resize(inputTypes; 3)
             inputTypes := [FxKernel\normalizeType(FxOperandInputTypes[0]) FxKernel\normalizeType(FxOperandInputTypes[1]) FxKernel\normalizeType(FxOperandInputTypes[2])]
-            labels := ("left"; "depth"; "right")
+            labels := infixLabels
         @: noResult FxKernel\normalizeType(void)
         @: inputs FxKernel\signatureData(inputTypes; noResult; labels)
         @: output FxKernel\signatureData((); source\resultType; ())
-        []char: properties FxConcat\concat("const: int: PRIORITY "; FxFormat\format(priority))
+        []char: bilateralRequired "\nrequired: left right"
+        []char: unilateralRequired "\nrequired: right"
+        @[]char: requiredText @unilateralRequired
         if: count >= 2
-            properties := FxConcat\concat(properties; "\nrequired: left right")
-        else:
-            properties := FxConcat\concat(properties; "\nrequired: right")
+            requiredText := @bilateralRequired
+        []char: properties FxConcat\concat(
+            FxConcat\concat("const: int: PRIORITY "; FxFormat\format(priority));
+            \requiredText
+        )
         @: readyProperties sys\fromLmx(properties)
         @: data (
             copy(inputs)
@@ -8345,7 +8370,9 @@ FxFormat:
                 break
         ---
         if: negative != 0
-            out := \FxSeqConcat\concat((out; "-"))
+            int: at length(out)
+            sys\resize(out; FxSeqSize\sum(at; 1; info\maxLength))
+            out[at] := '-'
         return: \FxSeqReverse\reverse(out)
 
 FxParse:

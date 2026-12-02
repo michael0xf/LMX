@@ -18,13 +18,30 @@ executors (code copies, controls, counters, inventories, OUTCOMES) stay under `d
 
 New designs go into the folder of their step; a new step gets a new folder and a row here.
 
+## Current author clarification: 2 December 2026
+
+The current [Array, pointer and lmx-link revision](../docs/spec/REVISION_2026-12-02_ARRAYS.md)
+supersedes conflicting rules in the earlier designs and reviews below:
+
+- Array assignment copies elements into the existing destination storage and preserves its descriptor;
+- every Array declaration creates an instance descriptor in value; there is no uninit Array;
+- fully specified axes allocate fixed storage immediately, without capacity or resizing; otherwise the Array is dynamic;
+- mentioning an Array TYPE, including only as a pointer target, materializes its shared TYPE descriptor;
+- ordinary pointers support target operations transparently; numeric and pointer-valued addresses use the existing conversion table and address-based `satisfies`. Bare `@` admits numeric addresses, typed pointers check their target requirement, and `0` passes that same check. Array target assignment copies elements into existing storage;
+- lmx is the distinct **lmx-link** type. `@link` returns the target Structure address, not the link-record address or a double pointer.
+  Link and pointer have the same value (the target address), but different types and translation rules.
+
+[Astra's review](astra/README.md) covers every design family, records the remaining conflicts and proposes
+implementation and acceptance steps. The original design/review documents remain historical inputs;
+their own later corrections and the current author clarification take precedence over earlier paragraphs.
+
 ## The author's revision of 1 December (lmx, expressions, arguments, copy/merge)
 
 The map is `docs/spec/REVISION_2026-12-01_LMX.md`; the kernel work is plan item 29.11 (`next_core_tasks_v3.md`,
 `#revision-20261201`). Where a design here states a rule the revision replaces, the revision wins:
 - a repeated declaration of the same variable on one level is forbidden (it no longer uses the former place):
   corrected in `pointer-forms/DESIGN-TYPE-CONSUMER.md`;
-- a written Structure is of type `lmx` (a pointer to an LMX Structure); `[]@` is an Array of void addresses:
+- a written Structure mention has type `lmx` (now precisely **lmx-link**, distinct from an ordinary pointer); `[]@` is an Array of void addresses:
   corrected in `pointer-forms/DESIGN-TYPE-CONSUMER.md`;
 - `copy` copies the address stored in a slot; only `merge` deep-copies through the source-to-clone map:
   corrected in `leaf-writer/DESIGN-LEAF-WRITER.md`;

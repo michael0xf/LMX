@@ -144,7 +144,8 @@ FxRetryEmptyFailure:
         @: outcome (int: ok 0; @: value 0; []char: failure ""; @: payload 0)
         sys\resize(outcome\failure; length(name))
         outcome\failure := name
-        outcome\payload := (copy(()))
+        @: emptyPayload ()
+        outcome\payload := emptyPayload
         return: outcome
 
 FxRetryPostResult:

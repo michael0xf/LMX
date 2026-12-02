@@ -53,7 +53,7 @@ sys:
 группой, например `x between (lo hi)`. Это один правый аргумент.
 `linear` применяет тот же договор слева направо без таблицы приоритетов.
 
-`lmx` — типизированный указатель на существующую LMX-структуру. Любой полученный
+`lmx` — отдельный тип lmx-link на Array существующей LMX-структуры. Любой полученный
 `lmx`, в том числе результат вызова, проверяется как возможный оператор;
 неоператорный `lmx` раскрывается по элементам с текущей позиции, и обработка
 продолжается с первого вставленного элемента. Статически известная часть
@@ -62,7 +62,11 @@ sys:
 `lmx`. Индексируемость обычного указателя не включает это раскрытие.
 
 Для передачи структуры или метода целиком используйте явный указатель
-`@Struct` или `@Owner\method`. Само получение указателя не вызывает метод.
+`@Struct` или `@Owner\method`. Для lmx-link форма `@link` даёт адрес целевой
+структуры: value тот же, что у bare link, а TYPE и обработка транслятором иные.
+Это не адрес link-ячейки и не второй уровень pointer. Обычное `@ptr` для
+переменной-указателя сохраняет прежний договор адреса её логической ячейки.
+Само получение указателя не вызывает метод.
 Явный `next(...)` запускает его тело в указанной точке алгоритма.
 У `some(x) bind @half bind @half` каждый `bind` получает ровно одну правую
 ссылку на продолжение. `pipe` также применяет одну стадию на один оператор.
@@ -102,7 +106,7 @@ RAW, DATA, TYPE, PLACE и callable сохраняют собственные р�
 ## Хранение, copy и merge
 
 Массив хранит элементы объявленного типа непосредственно: `[]int` — числа,
-`[]@` — указатели, `[]lmx` — указатели типа `lmx`. Путь `struct[i]\[j]`
+`[]@` — указатели, `[]lmx` — значения типа lmx-link. Путь `struct[i]\[j]`
 обходит граф и не обозначает ровную многомерную сетку.
 `copy` переносит адреса, хранящиеся в storage-слотах, а не адреса самих слотов
 и не новые копии записей `{type value}`. Имена относятся к адресам слотов;
@@ -126,9 +130,11 @@ Message-протоколы сохраняют явные `post`, корреля�
 The three operator headers are `left/depth/right`, `depth/right`, and
 `left/depth`. There is one right actual, including when it is a whole group.
 Grouping selects occurrences; the selected operation consumes values, places
-or unevaluated forms. Every obtained nonoperator `lmx` pointer expands at the
+or unevaluated forms. Every obtained nonoperator `lmx` link expands at the
 current position, including computed results. Anonymous groups and ordinary
 raw pointers do not acquire this rule. Explicit `@Struct` passes a structure
-whole. Argument binding fills established DATA slots; it does not select an
+whole. `@link` has the link target address, not the address of a link cell;
+the same address value has a different TYPE/translation behavior from bare lmx.
+Argument binding fills established DATA slots; it does not select an
 overload by alternative expression readings. Duplicate same-level variables
 are rejected. `copy` retains stored pointer targets and their parents.

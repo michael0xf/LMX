@@ -35,7 +35,7 @@ CacheMake:
     []int: values
     return: @
     make:
-        @: state (copy(@CachedMaximum))
+        @: state (@: values 0; int: dirty 1; int: cached 0; int: rebuilds 0)
         return: CacheWrite\reset(state; values)
 
 CacheWrite:
@@ -46,7 +46,7 @@ CacheWrite:
     return: @
     reset:
         []int: owned [copy(values)]
-        state\values := owned
+        state\values := @owned
         state\dirty := 1
         return: state
     set:
@@ -216,8 +216,8 @@ A cached maximum is invalidated by reset and every successful indexed write, inc
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 804 | 53 |
-| LMX — функциональный | 747 | 47 |
+| LMX — процедурный | 831 | 53 |
+| LMX — функциональный | 774 | 47 |
 | C++ | 555 | 28 |
 | JavaScript | <span style="color:#176233"><u>438</u></span> | 26 |
 

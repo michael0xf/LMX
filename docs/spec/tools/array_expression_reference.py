@@ -54,8 +54,18 @@ class ArrayType:
     element: Any
     axes: tuple
 
+    @property
+    def fixed(self): return all(n is not None for n in self.axes)
+
+
+@dataclass(frozen=True, eq=False)
+class PointerType:
+    """A pointer TYPE holds its target TypeRef, without a target instance."""
+    target: Any
+
 
 _TYPES = {}
+_POINTER_TYPES = {}
 
 
 def array_type(element, axes):
@@ -63,6 +73,16 @@ def array_type(element, axes):
     if not axes or any(n is not None and (type(n) is not int or n < 0) for n in axes):
         raise ShapeDiagnostic('Array type requires positive rank and valid constraints')
     return _TYPES.setdefault((element, axes), ArrayType(element, axes))
+
+
+def array_pointer_type(element, axes):
+    """Materialize/intern both TYPEs even when no Array value is declared."""
+    target = array_type(element, axes)
+    return pointer_type(target)
+
+
+def pointer_type(target):
+    return _POINTER_TYPES.setdefault(target, PointerType(target))
 
 
 def shape_from_type(axes, length):
@@ -92,7 +112,10 @@ class Array:
 
     shape=None represents owned storage whose declared dimensions are not known.
     An explicit non-contiguous shape/stride map is operation-context data only.
-    Full runtime owner-retention is outside this focused host model.
+    This object models an already existing instance descriptor in value.
+    Full runtime owner-retention is outside this focused host model. An Array
+    is fixed exactly when its declared TYPE specifies every axis; a dynamic
+    Array whose capacity equals length is still dynamic.
     """
     storage: list
     shape: tuple | None
@@ -130,9 +153,13 @@ class Array:
         if self.length is not None and self.length != actual_size:
             raise ShapeDiagnostic('length and access size differ')
         self.length = actual_size
-        self.capacity = self.length if self.capacity is None else self.capacity
-        if type(self.capacity) is not int or self.capacity < self.length:
-            raise ShapeDiagnostic('capacity must cover length')
+        if self.fixed:
+            if self.capacity is not None:
+                raise ShapeDiagnostic('a fixed Array has no capacity')
+        else:
+            self.capacity = self.length if self.capacity is None else self.capacity
+            if type(self.capacity) is not int or self.capacity < self.length:
+                raise ShapeDiagnostic('dynamic capacity must cover length')
         if type(self.offset) is not int:
             raise ShapeDiagnostic('offset must be integral')
         if self.shape is not None:
@@ -152,7 +179,51 @@ class Array:
     @property
     def rank(self): return len(self.type_axes)
     @property
-    def capacity_entry(self): return None if self.capacity == self.length else self.capacity
+    def fixed(self): return self.type_descriptor.fixed
+    @property
+    def capacity_entry(self):
+        return None if self.fixed or self.capacity == self.length else self.capacity
+
+    def capacity_value(self):
+        if self.fixed:
+            raise ShapeDiagnostic('capacity is inapplicable to a fixed Array')
+        return self.length if self.capacity_entry is None else self.capacity_entry
+
+    def reserve(self, capacity):
+        """Admit a prepared dynamic reserve size; no growth factor is chosen."""
+        if self.fixed:
+            raise ShapeDiagnostic('reserve is inapplicable to a fixed Array')
+        if self.parent is not None:
+            raise ProfileDiagnostic('reserve requires an owning Array')
+        if type(capacity) is not int or capacity < self.length:
+            raise ShapeDiagnostic('dynamic capacity must cover length')
+        self.capacity = max(self.capacity, capacity)
+        return self
+
+    def resize(self, length, new_values=()):
+        """Focused owned-storage resize after explicit reserve preparation.
+
+        Newly admitted element values are supplied by the host caller. This
+        model neither selects an allocator growth factor nor zero-fills them.
+        """
+        if self.fixed:
+            raise ShapeDiagnostic('a fixed Array cannot be resized')
+        if self.parent is not None or self.offset != 0:
+            raise ProfileDiagnostic('resize requires an owning Array')
+        if type(length) is not int or length < 0 or length > self.capacity:
+            raise ShapeDiagnostic('prepare sufficient dynamic reserve before resize')
+        shape = shape_from_type(self.type_axes, length)
+        added = list(new_values)
+        if len(added) != max(0, length - self.length):
+            raise ShapeDiagnostic('new element values must be explicit')
+        if self.admission and not all(self.admission(value) for value in added):
+            raise ProfileError('new elements fail admission')
+        self.storage[self.length:length] = added
+        if length < self.length:
+            del self.storage[length:]
+        self.length, self.shape = length, shape
+        self.strides = None if shape is None else row_major_strides(shape)
+        return self
 
     def require_shape(self):
         if self.shape is None:
@@ -508,7 +579,12 @@ def _assignment_values(destination, source, *, broadcast=False):
 
 
 def assign(destination, source, *, broadcast=False, depth=ABSENT):
-    """Whole assignment or one depth frame, with one snapshot before all stores."""
+    """Copy elements into the existing destination, snapshot before all stores.
+
+    This never rebinds the destination descriptor, parent, TypeRef, length or
+    storage pointer. Whole-Array and selected-slice writes share this element
+    path; resize and pointer assignment are separate operations.
+    """
     if broadcast:
         if depth is not ABSENT:
             depth = admit_depth(depth)

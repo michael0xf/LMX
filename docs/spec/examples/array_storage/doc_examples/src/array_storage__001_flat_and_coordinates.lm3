@@ -1,5 +1,5 @@
 Example:
-    [][][]int: arr
+    [2][2][2]int: arr
     return: @
     run:
         throws: copy(slice\throws)

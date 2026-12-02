@@ -5,7 +5,7 @@
       "id": "SI01",
       "language": "lmx",
       "file": "source/implementations/lmx/SI01.lmx",
-      "sha256": "3e4a62fe28020d259375ae52cd069764a8c4e1ca1a02fe9ab9e0db71d99482be",
+      "sha256": "76fb8d9fd9ff2ffab4c3716d70b8421f4f0e55a973aa8eff150b467cc3efa837",
       "status": "PASS",
       "check": "source_json_markdown_equal"
     },
@@ -21,7 +21,7 @@
       "id": "SI02",
       "language": "lmx",
       "file": "source/implementations/lmx/SI02.lmx",
-      "sha256": "6280b60943dc1d4dbcd1930178d9ded25e651eca517f12748ace3c624738f98a",
+      "sha256": "5433fbbc0cd335c7e91a41ace9393f7832a28524fc2748883545ca002bed7dfc",
       "status": "PASS",
       "check": "source_json_markdown_equal"
     },
@@ -37,7 +37,7 @@
       "id": "SI03",
       "language": "lmx",
       "file": "source/implementations/lmx/SI03.lmx",
-      "sha256": "5e24eeff403a439114768906b144dddcb89470b0f25df0895d3791af09e807b5",
+      "sha256": "0e1f86f0b34b6feef87186003a233d4a6537d69362a56b620b1113de9f166c46",
       "status": "PASS",
       "check": "source_json_markdown_equal"
     },
@@ -53,7 +53,7 @@
       "id": "SI04",
       "language": "lmx",
       "file": "source/implementations/lmx/SI04.lmx",
-      "sha256": "c1861b8a13c7aebf51124684181e37f9b76d094f3d3f44c925b58bc3a0cdc8ed",
+      "sha256": "c66fde25f93cd77230526719965d708d086eceabccba4184319a287b6ad7fd76",
       "status": "PASS",
       "check": "source_json_markdown_equal"
     },
@@ -69,7 +69,7 @@
       "id": "SI05",
       "language": "lmx",
       "file": "source/implementations/lmx/SI05.lmx",
-      "sha256": "01fac71cac4c6bba64f0350c5c949a5a4ce6e13444f6c66d1b6bb3817e50e883",
+      "sha256": "735aab8cb6888633ee818051a93452a9a71cb795bd05dcc20e52bc4a3461534e",
       "status": "PASS",
       "check": "source_json_markdown_equal"
     },
@@ -85,7 +85,7 @@
       "id": "SI06",
       "language": "lmx",
       "file": "source/implementations/lmx/SI06.lmx",
-      "sha256": "227a1b6e614e3b125c90e8e4834b9da5b5ce00209f76a0e4a108e912494ef2d7",
+      "sha256": "5bb79f7b7d2c6f5a980180e7371a6a0ecd21493056a44531943e33db2121de8b",
       "status": "PASS",
       "check": "source_json_markdown_equal"
     },

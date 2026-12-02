@@ -148,11 +148,11 @@ id	kind	places	p0	build	run	class	step_or_fix	note
 10_state_comparison.b03	fragment	3	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 11_chain_of_responsibility_comparison.b03	fragment	3	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 11_state_and_simulation_patterns__106_double_buffer_comparision.b05	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-26; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-11_state_and_simulation_patterns__106_double_buffer_comparision.b09	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 11_state_and_simulation_patterns__106_double_buffer_comparision.b10	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
+11_state_and_simulation_patterns__106_double_buffer_comparision.b11	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-02; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 11_state_and_simulation_patterns__107_dirty_flag_comparision.b05	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-26; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 11_state_and_simulation_patterns__107_dirty_flag_comparision.b06	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-26; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-11_state_and_simulation_patterns__107_dirty_flag_comparision.b08	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
+11_state_and_simulation_patterns__107_dirty_flag_comparision.b09	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-02; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 11_state_and_simulation_patterns__108_fixed_timestep_comparision.b05	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-26; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 11_state_and_simulation_patterns__108_fixed_timestep_comparision.b08	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 11_state_and_simulation_patterns__108_fixed_timestep_comparision.b09	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
@@ -357,9 +357,9 @@ examples__SBCL_comparison__alternatives__lmx__S23_core_memoize.v02	fragment	1	-	
 examples__SBCL_comparison__library_comparisons__SI01_comparision.b05	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 examples__SBCL_comparison__library_comparisons__SI02_comparision.b05	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 examples__SBCL_comparison__library_comparisons__SI03_comparision.b04	fragment	4	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
-examples__SBCL_comparison__library_comparisons__SI04_comparision.b04	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
-examples__SBCL_comparison__library_comparisons__SI06_comparision.b05	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
-examples__SBCL_comparison__source__implementations__lmx__shared_dependencies.v07	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
+examples__SBCL_comparison__library_comparisons__SI04_comparision.b06	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-02; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
+examples__SBCL_comparison__library_comparisons__SI06_comparision.b06	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-02; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
+examples__SBCL_comparison__source__implementations__lmx__shared_dependencies.v08	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-02; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 examples__julia_comparison__J01_comparision.b02	fragment	2	0	-	-	-	-	добавлен или изменён пакетом 2026-11-23; разбор: ok (Graph dfa3bc9a)
 examples__julia_comparison__J01_comparision.b03	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-26; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__julia_comparison__J02_comparision.b01	fragment	2	0	-	-	-	-	добавлен или изменён пакетом 2026-11-23; разбор: ok (Graph dfa3bc9a)
@@ -416,9 +416,9 @@ examples__julia_comparison__J27_comparision.b01	fragment	2	-	-	-	не прове
 examples__julia_comparison__J27_comparision.b03	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-27; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__julia_comparison__library_comparisons__JI01_comparision.b04	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 examples__julia_comparison__library_comparisons__JI02_comparision.b04	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
-examples__julia_comparison__library_comparisons__JI03_comparision.b03	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
-examples__julia_comparison__library_comparisons__JI04_comparision.b04	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
-examples__julia_comparison__library_comparisons__shared_dependencies.v08	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
+examples__julia_comparison__library_comparisons__JI03_comparision.b05	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-02; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
+examples__julia_comparison__library_comparisons__JI04_comparision.b05	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-02; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
+examples__julia_comparison__library_comparisons__shared_dependencies.v09	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-02; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 examples__libraries__lmx__Application	fragment	1	0	-	-	-	-	-
 examples__libraries__lmx__CharacterRange	fragment	1	0	-	-	-	-	p0 0, fable-s36-graph02
 examples__libraries__lmx__ProceduralCapture	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
@@ -477,10 +477,10 @@ examples__perl_comparison__P23_comparision.b06	fragment	2	-	-	-	не прове�
 examples__perl_comparison__P24_comparision.b07	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__perl_comparison__P24_comparision.b09	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 examples__perl_comparison__library_comparisons__PI01_comparision.b05	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
-examples__perl_comparison__library_comparisons__PI02_comparision.b04	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
-examples__perl_comparison__library_comparisons__PI04_comparision.b05	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
+examples__perl_comparison__library_comparisons__PI02_comparision.b06	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-02; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
+examples__perl_comparison__library_comparisons__PI04_comparision.b06	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-02; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 examples__perl_comparison__library_comparisons__PI07_comparision.b07	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
-examples__perl_comparison__library_comparisons__shared_dependencies.v08	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-01; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
+examples__perl_comparison__library_comparisons__shared_dependencies.v09	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-02; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 examples__perl_comparison__source__lmx__common__ascii	fragment	1	0	-	-	-	-	p0 0, lmx-dev (accepted), runId -, 2026-11-25
 examples__perl_comparison__source__lmx__procedural__P15.v02	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-26; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__perl_comparison__source__lmx__procedural__P16.v02	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-26; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился

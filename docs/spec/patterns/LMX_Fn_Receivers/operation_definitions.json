@@ -11184,7 +11184,7 @@
       "scalar_and_held": "original scalars and explicitly held actuals add no frame axes; a held Array stays whole for this outer traversal",
       "array_rank_exhaustion": "positive d greater than an iterated Array rank is a translator/interpreter diagnostic",
       "base_invocation": "selected base body does not re-enter automatic Array mapping; nested explicit operations keep their own contracts",
-      "structure": "lmx points to an existing LMX structure and uses ordinary array access; []@ stores raw void pointers, []lmx stores lmx pointers; struct[i]\\[j] follows graph links rather than rectangular tensor axes",
+      "structure": "lmx-link references an existing LMX structure; @link is an ordinary pointer with the same target address and no extra indirection; []@ stores raw void pointers, []lmx stores lmx-link values; struct[i]\\[j] follows graph links rather than rectangular tensor axes",
       "scope": "Common Map profile; not a universal requirement on arbitrary custom handlers"
     },
     "provider_status": "PD01_REQUIRED_NOT_IMPLEMENTED; production_runtime_NOT_RUN",

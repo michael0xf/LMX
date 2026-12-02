@@ -90,13 +90,13 @@ FxWrap:
         @: state (@: engine 0; @: payload 0)
         state\engine := engine
         state\payload := payload
-        []char: exitText
+        []char: valueExit "return: \\fx_answer\n"
+        []char: voidExit "return\n"
+        @[]char: exitText @voidExit
         if: info\hasResult != 0
-            exitText := "return: \\fx_answer\n"
-        else:
-            exitText := "return\n"
+            exitText := @valueExit
         []char: text FxConcat\concat(
-            FxConcat\concat("@: fx_frame FxKernel\\currentCall(node)\n@: fx_engine node\\state\\engine\n@: fx_answer fx_engine(state := node\\state\\payload; frame := fx_frame)\n"; exitText);
+            FxConcat\concat("@: fx_frame FxKernel\\currentCall(node)\n@: fx_engine node\\state\\engine\n@: fx_answer fx_engine(state := node\\state\\payload; frame := fx_frame)\n"; \exitText);
             "catch:\n    @: outcome\n    FxCallFailure:\n        FxKernel\\raise(name := outcome\\failure; payload := outcome\\payload)\n"
         )
         @: engineInfo FxKernel\signature(subject := engine)

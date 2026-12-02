@@ -13,9 +13,12 @@ common array-access boundaries and the ordinary prefix type machinery.
 
 ## 1. What was unified
 
-Universal sequence parameters are `@` references to existing values. A
-An lmx pointer has a permitted graph-storage view as `[]@`; a dense `[]T` retains its actual
-element layout. No new List/Sequence wrapper, conversion receiver, or user
+Universal sequence parameters are `@` references to existing values. An `lmx`
+link refers to an existing LMX Structure Array; bare argument use expands it.
+`@link` supplies an ordinary pointer to that target Array, not to a link cell.
+The link and this pointer have the same address value, with different TYPE and
+translation behavior. The graph storage is viewed as `[]@`; a dense `[]T`
+retains its actual element layout. No new List/Sequence wrapper, conversion receiver, or user
 requirement to call `records` before an operation is introduced.
 
 The algorithms share one element-access path, one representation-preserving
@@ -202,10 +205,21 @@ it, nor can a completed generic `[]int` be secretly retagged. Such results must
 be prepared by the common constructor/allocation boundary immediately under
 their complete evaluated requirement, with the required backing/count and
 initialization checked before publication. The old source prototype needs that
-integration. No separate allocator or growth family is introduced. `reserve/resize/capacity` remain the common mechanism with
-capacity stored outside the parent/length/storage descriptor only when it exceeds
-length. With equal capacity and length no secondary descriptor exists, and reserve
-does not change TypeRef.
+integration. No separate allocator or growth family is introduced. Every Array
+declaration immediately creates its instance descriptor in `value`; fully
+specified axes also allocate their fixed storage immediately. A fixed Array
+has no capacity and cannot change length. With at least one unspecified axis,
+reserve is proportional to the specified axes. Only these dynamic Arrays use
+`reserve/resize/capacity`; the separate capacity entry may be omitted when
+capacity equals length. Reserve does not change TypeRef.
+
+Whole-Array `:=` copies elements into the destination's existing storage after
+complete shape/length admission. It preserves that instance descriptor, parent,
+TypeRef, length and storage pointer. Resizing is a separate operation. A pointer
+RHS copies a pointer; a numeric RHS supplies an address checked by `satisfies`
+and the conversion table, with zero accepted by that same check. A nonpointer
+Array RHS assigned through a pointer writes its existing target. The helpers retain pointer-typed state when they need to
+select a different collection, and use indexed writes for prepared elements.
 
 All size additions check `extra <= limit - base` before calculating the sum.
 Selected indices, masks, lengths, and mutation intervals are validated before
@@ -254,9 +268,14 @@ implicit/system failures are not converted to false, none, or success.
 
 `copy` transfers stored addresses into distinct slots while retaining addressed records and their parents. `merge` instead deeply composes its explicit sources through one common graph map, preserving shared targets/cycles and remapping copied internal parents under the independent/immutable rules. The receiving DATA is not an implicit source. Fresh declarations or multi-source merge provide independent mutable state; duplicate same-level variable declarations are rejected. [Storage and assignment](../../ARRAY_STORAGE.en.md).
 
-After successful preparation, it reserves capacity. A growth moves the tail
-backwards after resize; shrink/equal length moves it forwards before final
-resize. It then writes the staged insertion. Append, insert, and deleteAt call
+After successful preparation, a size change reserves capacity before any
+target write. A fixed target rejects this size-changing path before mutation.
+A growth moves the tail backwards after resize; a shrink moves it forwards
+before the final resize. Equal-size replacement skips both reserve and resize,
+so it also works on a fixed target and writes only its elements. It then writes
+the staged insertion. The staging and slice result use `arrayInfo.arrayType`,
+the unconstrained linear type with the source's full element requirement;
+they do not reuse a fixed source extent as their result type. Append, insert, and deleteAt call
 this same algorithm; their alias/type semantics are not reimplemented and
 they do not allocate a result containing removed values.
 
@@ -388,3 +407,15 @@ and no runtime PASS is claimed for that integration.
 ## Profile-independent operations
 
 `range` keeps its exact integer profile and also accepts an explicit validated domain profile through `FxProfileRange`; output storage, step direction and progress remain part of that profile. `join`, `cycle`, `compare`, trim/pad/translate/remove operations and Pattern Array sources share existing sequence algorithms. Text defaults are adapters over those bodies. Generic selection and whole-value capture are specified in [GENERIC_OPERATIONS.md](../../GENERIC_OPERATIONS.md) and [PUBLICATION_CONTRACT.md](PUBLICATION_CONTRACT.md).
+
+
+## Array-instance revision acceptance
+
+[Prepared LMX probes](examples/array_storage_revision.lmx) and their
+[explicit pending expectations](examples/array_storage_revision.expectations.json)
+cover whole-Array element copy, pointer RHS selection, explicit dynamic resize,
+equal-size fixed range replacement, and both size-mismatch refusals before any
+target write. Runtime status is **NOT_RUN**. The integration harness must also
+observe parent, TypeRef, length, storage pointer and the absence of capacity
+operations on the fixed equal-size path; returned integers alone do not prove
+those storage guarantees.

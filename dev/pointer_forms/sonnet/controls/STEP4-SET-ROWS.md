@@ -45,3 +45,15 @@ TYPE does not satisfy the requirement; (d) leaves this branch as it is).
 (`p := @x`), `reference_state_in_frame` (`Observed\typed := @n`, `:= 0`), `deferred_reference_places`, `slot_atom_copy`, `slot_fact_growth` (`p := copied[0]`, `p := Grid[i]`), `reference_work`, `admission_structure_snapshot`,
 `received_assignment_snapshots`. Their verdicts today are FAIL with answers 3, 4 or 11; the operator written as `@(path)` is the form the rule (item 4) changes. Their goldens are not re-read here: the outcome after the build
 is read row by row, and a golden is changed only for a rule, never to a run.
+
+## F. Step 4c: the set rows whose answer 2 comes from `lmx_check_data_read` (written by the rule, before the code)
+
+Rule (Opus, 2 December): the read through a pointer `\p` is the read of the target of ANY TYPE; its TYPE is the target's; a null or a valueless pointer has no referent and is refused. `lmx_check_data_read` was the gate of the
+int reader (`given = 5` and `target = 1`), not a rule of the language. Of the four rows of the a3c set with the interpreter answer 2 (`checks_data_read_not_reference`, `sc_result_return_at_code`, `reference_number_refused`,
+`expr_n01`) only the first is a read through a pointer.
+
+| row | program | a3c | by the rule |
+| --- | --- | --- | --- |
+| `checks_data_read_not_reference` | `char: c 5`, `@: pc char @c`, `int: k 0`, `k := \pc`, `shared\Observed\seen := k` | PASS with the interpreter answer 2 (witness: "a read through `\pc`, which is not a reference to data, refuses") | the read of a char target is a char (TYPE char); `k := ` takes it by the table's pair char -> int (it exists: `char: c 5; k := c` is exit 0 on a4a), so the run completes with **`int: seen 5`**. The golden changes `seen 0` -> `seen 5`; the witness header records the old rule. Native follows once the emitter has the twin |
+| `checks_data_read` (a pointer to an int, the read of its number) | `\p` of an int | PASS | unchanged |
+| the rows that read a null or a valueless pointer (`\p` with `p := 0`, `@: p int`) | | the gate / `deref_leaf` answer 2 or 5 | unchanged: no referent, refused |

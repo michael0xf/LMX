@@ -1,0 +1,10 @@
+# S4C_read_double_deref: `\(\pp)` is an int: the read of the read
+# Form: \(\pp)
+# Norm: LMX_semantics #pointer-assignment (the read through a pointer); LMX_grammar.en.md:846; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4c (Opus, 2 December)
+Case:
+    int: seen 0
+    run:
+        int: i 5
+        @int: p @i
+        @@int: pp @p
+        data\seen := \(\pp) + 37

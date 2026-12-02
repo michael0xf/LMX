@@ -6171,6 +6171,11 @@ fn: lmx_graph_block_declaration_record (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: ho
         if: status != 0
             return: status
         c.lmx_graph_place_declared(g, code, token, raw)
+        # A supplied actual suppresses only the original DATA initializer (lmx_graph_place_supplied, as the leaf arm):
+        # the place keeps the value it was given, and the written value does not run.
+        if: lmx_graph_place_supplied(g, code, holder, index, token) != 0
+            return: 0
+        ---
     else:
         if: mode != 2
             return: 3
@@ -6200,15 +6205,20 @@ fn: lmx_graph_block_declaration_record (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: ho
     c.LmxActivation@: active (cast: (c.LmxActivation@) g\arena\activation)
     if: active = 0 || active\code != code || active\frame = 0 || token < active\width
         return: 4
-    @: fresh void 0
-    status := c.lmx_graph_leaf_with_value(g, model, @ walked, @ fresh)
-    if: status != 0
-        return: status
     # The evaluation may have grown the frame's rows, and grown rows move: the row is taken again by its token.
     c.LmxGraphFrame@: aframe (cast: (c.LmxGraphFrame@) active\frame)
     c.LmxGraphWork@: drow lmx_graph_work_target(aframe\rows + token - active\width)
     if: drow = 0
         return: 3
+    # A repeated declaration of the same level reaches the FORMER place (the row already holds a leaf, not the
+    # declaration record): its identity stays and the value is stored into it, as the leaf arm does.
+    if: c.lmx_graph_record_class(g, drow\cell) != c.LMX_TYPE_CTOR_DECLARATION
+        return: lmx_graph_frame_leaf_store(g, drow, @ walked)
+    ---
+    @: fresh void 0
+    status := c.lmx_graph_leaf_with_value(g, model, @ walked, @ fresh)
+    if: status != 0
+        return: status
     drow\cell := fresh
     drow\expected_kind := c.lmx_graph_own_kind(g, fresh)
     return: lmx_graph_frame_leaf_value(g, drow)

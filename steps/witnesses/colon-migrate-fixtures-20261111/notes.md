@@ -1,8 +1,8 @@
 # Фикстуры `selfbuild/tests` пишут `:=` — срез 349, 2026-11-11
 
 Исполнитель: fable. Норма — решения автора 2026-11-10 в журнале:
-[структурные формы объявляют или вызывают](../../../LMX_blog/2026-11-10.md#forms-declare-or-call),
-[объявление, а не присваивание](../../../LMX_blog/2026-11-10.md#colon-declares-not-assigns); поручение автора —
+[структурные формы объявляют или вызывают](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-10.md#forms-declare-or-call),
+[объявление, а не присваивание](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-10.md#colon-declares-not-assigns); поручение автора —
 «Вездев коде гдехотели присваивание в таких местах -- просто поменяй на ":="». План — раздел
 [M7](../../../next_core_tasks_v3.md#m7): шаги 1–3 для понижения L3 и обходчика — фикстуры `selfbuild/tests` вне
 `tests/graph`. Отказ (шаг 4) не вводился: понижение L3, машинный путь L2 и обходчик принимают запись двоеточием как
@@ -52,7 +52,7 @@
 Чтение текста по отчёту до уточнения (`records/probes/tails-f06.txt`, не механизм): у 79 мест записи хвост — атом
 с прописной буквы, имя Structure: `T: Swapped`, `First: Second`, `Box\kid: Other`. Понижение записывало в такое
 место ссылку, и ожидания фикстур проверяют присваивание; по норме оно пишется `:=`
-([ответы исполнителя](../../../LMX_blog/q/fable-self-answers-20261110.md), И1).
+([ответы исполнителя](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md), И1).
 
 ## Перевод
 
@@ -76,7 +76,7 @@
 ## Что осталось с двоеточием
 
 - **Объявления.** Письменные Structure на известном месте (54 места вида 10) и первые объявления `Имя: (поля)` —
-  [вопрос П2](../../../LMX_blog/q/colon-declares-answered-20261111.md); определение отсутствующей
+  [вопрос П2](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/colon-declares-answered-20261111.md); определение отсутствующей
   головы (`x: j`, `w: k`); объявления через `merge` (`pack: merge(...)`, `Copy: merge: Holder`,
   `b: immutable: merge(Holder)`) — вопрос П4; место под Structure в голове (`Point: p`, `Shape: p`, `Q: q`,
   `Inner: ref`, `Bad: p`) — вопрос П1; составная форма `cell: int: 1` и поле операнда `(a: int: 5)` — раздел

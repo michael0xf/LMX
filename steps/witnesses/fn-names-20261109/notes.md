@@ -3,7 +3,7 @@
 Исполнитель: opus. Основание — ответы Codex на вопросы RESULT 334 в сообщении CODEX-OPUS-QA-ONLY-20261109T110815Z-01
 ([копия](records/pins/codex-qa-only-answers.txt)), которое также передаёт организационное поручение автора: Codex
 только отвечает на вопросы, срезы на ревью не отправляются ([steps/current.md](../../current.md)). Авторские формы —
-[журнал 2026-11-09](../../../LMX_blog/2026-11-09.md): `fn: name: "test"; args: (); return: (); body: ()` и
+[журнал 2026-11-09](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-09.md): `fn: name: "test"; args: (); return: (); body: ()` и
 `fn: name := "test"; args := (); return := (); body := ()`. Предыдущий срез: [334](../fn-binder-20261109/notes.md).
 
 ## Изменение

@@ -122,14 +122,14 @@ end: anon
 
 ## 5а. Ответы автора 2026-11-16 и следствия для описи
 
-Слова автора записаны дословно в [журнале](../../LMX_blog/2026-11-16.md#answers-20261116); норма — в книге:
+Слова автора записаны дословно в [журнале](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-16.md#answers-20261116); норма — в книге:
 [ресиверы `call` и `fncall`](../../docs/spec/LMX_semantics.ru.md#call-receivers),
 [безымянная Structure в коде](../../docs/spec/LMX_semantics.ru.md#data-code-roles),
 [ресивер `required`](../../docs/spec/LMX_semantics.ru.md#required-receiver). Ниже — выводы исполнителя для плана описи,
 не слова автора.
 
 - **В1 → 4.** Безымянная Structure в коде не считается вызовом с аргументами, но её записи исполняются на месте, в
-  текущей активации ([журнал](../../LMX_blog/2026-11-16.md#unnamed-structure-executes)): `anon()` возвращает 4, не 0.
+  текущей активации ([журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-16.md#unnamed-structure-executes)): `anon()` возвращает 4, не 0.
   Замечание «Standalone `---` там теперь DATA» (to_fable.md, срез409) для кода отменено. Следствия: var_own_nested 89
   (`anon`) сохраняет ожидание 4 **без** `until: 1`; 251 открывающий `---` в 53 dyn-файлах и graph/post_loop
   сохраняют исполнение, переписывать их не нужно; исполнение безымянной Structure в коде — отдельная работа frontend,
@@ -137,18 +137,18 @@ end: anon
   безымянными Structure, как `(a b c) := myFn()`, — общий случай присваивания ([M6](../../next_core_tasks_v3.md#m6)).
 - **В2 → исполняется сама `s`.** Callable — просто Structure: `call(D s)` исполняет саму `s`, а не `s\code`; тело над
   другими данными — `call(D s\code)`, обычный вызов — `call(A s\data s\code)`
-  ([журнал](../../LMX_blog/2026-11-16.md#callable-is-structure)). Следствия: записи `call: held D` и `call: one D`, где
+  ([журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-16.md#callable-is-structure)). Следствия: записи `call: held D` и `call: one D`, где
   `held` или `one` — callable, переводятся в `call(D held\code)` (с actuals — `call(A held\data held\code)`, для функции —
   `fncall(… \return … \code)`); `call` над обычной Structure (`Step`, `Code`, `Self` черновика фикстуры из раздела 3) не
   меняется. Шаг 1: `struct_call_operands` не выбирает часть поданной Structure; шаг 3: ветка `var`-ребёнка в
   `lmx_call_unary_data` заменяется самой code (как и было в плане), ветка FN (`f\data` обычного вызова) сохраняется.
 - **В3 → исполняется, входы необязательны.** `E: int: x` и `call(E Step)` исполняются, `x` держит «T без
-  инициализации»; так же `f()` у `fn: f (int: a)` ([журнал](../../LMX_blog/2026-11-16.md#optional-inputs-required)).
+  инициализации»; так же `f()` у `fn: f (int: a)` ([журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-16.md#optional-inputs-required)).
   Новый ресивер `required` пишется где угодно и в любом объявлении, как `private:` — пометкой `required: (int: a)`
   или строкой `required: a`: в `data` запуска поле проверяется при подаче аргументов, в `code` — на своей строке;
   отдельного входного прохода нет (ответы автора 2026-11-16,
-  [журнал](../../LMX_blog/2026-11-16.md#required-anywhere)). Вид отказа — OPEN (Р29–Р31 в
-  [ответах](../../LMX_blog/q/fable-self-answers-20261110.md)). Следствия: из проверки формы вызова убирается проверка
+  [журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-16.md#required-anywhere)). Вид отказа — OPEN (Р29–Р31 в
+  [ответах](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md)). Следствия: из проверки формы вызова убирается проверка
   наличия значений у входов — искать в Lower `bind_defaults_check` (847–947), Core `check_call_data`/`check_struct_call`,
   Walk (`input_count != n` без signature → INVALID, раздел 1) и в чистом графе; отказа «вход без значения» в
   фикстурах больше нет.

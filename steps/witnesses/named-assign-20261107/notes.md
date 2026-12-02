@@ -8,7 +8,7 @@ Opus, 2026-11-07. Поручения автора через Codex: провер
 (CODEX-OPUS-AUTHOR-NO-COLON-NAMED-BINDING-20261107-01), контроль второго операнда над обычной Structure
 (CODEX-OPUS-MERGE-PARENS-BASELINE-REVIEW-20261107-01), ревью Codex итога пробы
 (CODEX-OPUS-302-BASELINE-REVIEW-DOCS-20261107-01) и формулировок книги (CODEX-OPUS-302-DOCS-WORDING-REVIEW-20261107-01).
-Дословные копии сообщений — [records/pins](records/pins); реплики автора — [журнал](../../../LMX_blog/2026-11-07.md),
+Дословные копии сообщений — [records/pins](records/pins); реплики автора — [журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-07.md),
 раздел «Именованная подача аргументов, `merge` и оператор `:=`». Ничего из результатов пробы не объявлено нормой;
 новой семантики в пробе нет; незавершённый WIP среза 302 (IDENTIFIER-CODES) не собирался и не участвовал.
 
@@ -84,7 +84,7 @@ CALL-WHOLE-ARGUMENTS-STRUCTURE ([реестр](../../defects.md)).
 
 ## Документация
 
-- [Журнал](../../../LMX_blog/2026-11-07.md): четыре сообщения автора дословно, с пометками цитат Codex; пояснения Codex
+- [Журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-07.md): четыре сообщения автора дословно, с пометками цитат Codex; пояснения Codex
   отдельно. Просьба автора «и надо проверить что merge в том примере работает» — поручение проверки, не уточнение языка;
   она выполнена этой пробой и в журнал не внесена.
 - Книга `provenance/semantics-book.md` (RU и EN) и сгенерированные `docs/LMX_semantics.ru.md`, `.en.md`: в главе

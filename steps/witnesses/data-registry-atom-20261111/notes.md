@@ -2,12 +2,12 @@
 
 Исполнитель: fable (чат «fable2»); правки исходников и фикстур писал помощник — чат «opus2» (Opus 5.5) — по заданию
 исполнителя. Норма — решения и уточнения автора 2026-11-11:
-[упоминание известной Structure не раскрывается, видимость в данных — в обе стороны](../../../LMX_blog/2026-11-11.md#known-name-not-expanded),
-[повтор объявления — проверка типа с присваиванием](../../../LMX_blog/2026-11-11.md#repeat-is-check-and-assignment),
-[роли `data` и `code`](../../../LMX_blog/2026-11-11.md#data-code-roles),
-[дерево парсера не раскрывается в новое дерево](../../../LMX_blog/2026-11-11.md#parser-tree-not-expanded). План —
+[упоминание известной Structure не раскрывается, видимость в данных — в обе стороны](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#known-name-not-expanded),
+[повтор объявления — проверка типа с присваиванием](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#repeat-is-check-and-assignment),
+[роли `data` и `code`](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#data-code-roles),
+[дерево парсера не раскрывается в новое дерево](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#parser-tree-not-expanded). План —
 раздел [M11](../../../next_core_tasks_v3.md#m11), шаг 5, подшаг 5а. Чтения исполнителя — Р12–Р15 и Р19 в
-[ответах](../../../LMX_blog/q/fable-self-answers-20261110.md).
+[ответах](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md).
 
 Срез меняет только чистый граф (построитель, ядро, интерпретатор, выпускаемый `native`) и его фикстуры. Рабочий
 frontend этих правил не исполняет — шаг 8.

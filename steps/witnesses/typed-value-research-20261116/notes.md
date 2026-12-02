@@ -13,11 +13,11 @@ record that keeps the type next to the value, and to compare memory and speed ho
 
 The task gave a C declaration with a `union` that contains `Lmx`. Read literally it sizes every
 record by its largest member: 40 bytes with the present 32-byte header. The author corrected this
-the same day ([journal](../../../LMX_blog/2026-11-16.md#typed-value-raw-layout)): the declaration is a
+the same day ([journal](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-16.md#typed-value-raw-layout)): the declaration is a
 conventional notation; the record is `int type` and, right after it, the raw bytes of a value of
 that type's own size; nobody searches for record starts by an arbitrary address.
 
-The author then decided ([journal](../../../LMX_blog/2026-11-16.md#typed-value-decision)): the record
+The author then decided ([journal](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-16.md#typed-value-decision)): the record
 is adopted; typing and the extraction of a value go through it, without checking addresses; the
 alignment is left to the implementation ("optimal and universal, not by the rules of a C union");
 typed chunks of the arena may stay; arenas attach other arenas within a Message and one arena is
@@ -244,7 +244,7 @@ first only; in pools of equal power-of-two step the second holds by itself anywa
 ## The order decided by the author
 
 After the first large run the author ordered two stages
-([journal](../../../LMX_blog/2026-11-16.md#typed-value-two-stages)): first the records inside the
+([journal](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-16.md#typed-value-two-stages)): first the records inside the
 present typed chunks, then the typed chunks removed and one stream. Plan M15 has them as steps 1–6
 and step 7.
 
@@ -252,7 +252,7 @@ and step 7.
 
 - The encoding of a reference was asked of the author and answered the same day: a stored
   reference is the address of the value, the code is four bytes before it
-  ([question and answer](../../../LMX_blog/q/typed-value-reference-encoding-answered-20261116.md)). In the prototype this is
+  ([question and answer](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/typed-value-reference-encoding-answered-20261116.md)). In the prototype this is
   the convention of `tv_prefix`; `tv_align` keeps the address of the code in the slot and differs
   from the norm by that constant only.
 - The timings are single-machine and single-session; the second run was taken on a busier machine

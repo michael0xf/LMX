@@ -2,12 +2,12 @@
 
 Исполнитель: fable (чат «fable2»); правки исходников и фикстур писал помощник — чат «opus2» (Opus 5.5) — по заданию
 исполнителя. Норма — решения и уточнения автора 2026-11-11:
-[Structure в коде вызывается по имени](../../../LMX_blog/2026-11-11.md#structure-call-by-name),
-[части описания вызываемого видят друг друга](../../../LMX_blog/2026-11-11.md#callable-parts-visibility),
-[роли `data` и `code`](../../../LMX_blog/2026-11-11.md#data-code-roles),
-[`data` перед `code`](../../../LMX_blog/2026-11-11.md#data-before-code). План — раздел
+[Structure в коде вызывается по имени](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#structure-call-by-name),
+[части описания вызываемого видят друг друга](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#callable-parts-visibility),
+[роли `data` и `code`](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#data-code-roles),
+[`data` перед `code`](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#data-before-code). План — раздел
 [M11](../../../next_core_tasks_v3.md#m11), шаг 5, подшаг 5б, первая часть. Чтения исполнителя — Р16 и Р20–Р23 в
-[ответах](../../../LMX_blog/q/fable-self-answers-20261110.md).
+[ответах](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md).
 
 Срез меняет только чистый граф (интерпретатор, выпускаемый `native`) и его фикстуры. Рабочий frontend этих правил не
 исполняет — шаг 8.

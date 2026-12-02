@@ -1,8 +1,8 @@
 # Отказ записи двоеточием в рабочем frontend — срез 350, 2026-11-11
 
 Исполнитель: fable. Норма — решение автора 2026-11-10:
-[структурные формы объявляют или вызывают](../../../LMX_blog/2026-11-10.md#forms-declare-or-call),
-[объявление, а не присваивание](../../../LMX_blog/2026-11-10.md#colon-declares-not-assigns); книга —
+[структурные формы объявляют или вызывают](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-10.md#forms-declare-or-call),
+[объявление, а не присваивание](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-10.md#colon-declares-not-assigns); книга —
 [структурные формы](../../../docs/spec/LMX_semantics.ru.md#forms-declare-or-call),
 [объявление Structure](../../../docs/spec/LMX_semantics.ru.md#colon-declares). План — раздел
 [M7](../../../next_core_tasks_v3.md#m7), шаг 4 для рабочего frontend: понижение L3, обходчик, машинный путь L2 и

@@ -1,9 +1,9 @@
 # Форма с двоеточием объявляет Structure, известное место её отказывает: чистый граф — срез 346, 2026-11-10
 
 Исполнитель: fable. Норма — решения автора 2026-11-10 в журнале:
-[структурные формы объявляют или вызывают](../../../LMX_blog/2026-11-10.md#forms-declare-or-call),
-[объявление, а не присваивание](../../../LMX_blog/2026-11-10.md#colon-declares-not-assigns),
-[место объявляет только `ресивер: аргументы`](../../../LMX_blog/2026-11-10.md#receiver-args-only); книга —
+[структурные формы объявляют или вызывают](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-10.md#forms-declare-or-call),
+[объявление, а не присваивание](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-10.md#colon-declares-not-assigns),
+[место объявляет только `ресивер: аргументы`](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-10.md#receiver-args-only); книга —
 [объявление Structure](../../../docs/spec/LMX_semantics.ru.md#colon-declares). План — раздел
 [M7](../../../next_core_tasks_v3.md#m7), шаги 2–4, и шаг 3 раздела [M9](../../../next_core_tasks_v3.md#m9), оба только
 для чистого графа: построителя, интерпретатора и эмиттера. Понижение L3, машинный путь L2 и обходчик не менялись.
@@ -58,7 +58,7 @@ Struct1: (Struct2 a b c)
 
 Поле `Struct1` одно, прежних `q w e r t` нет, внутри — сама `Struct2`. До среза чистый граф отвечал на этом тексте 3.
 Остаётся ли `Struct2` полем корня и как писать вложенную Structure в дампе, спрошено у автора
-([П3](../../../LMX_blog/q/colon-declares-answered-20261111.md)).
+([П3](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/colon-declares-answered-20261111.md)).
 
 ## Кортеж и проверки
 

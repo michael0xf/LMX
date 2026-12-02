@@ -100,7 +100,7 @@ P = `C:/Nyasha_Planet/LMX/build2/codex_fix250generationchain01`; стейдж `c
 | a14 | + `lm_compiler_unit_id` берёт payload точного идентификатора: `` `a` `` и `a` — один код (грамматика: одно имя) | fe165i `765a8404…` | — |
 | a15 | комментарий фикстуры `named_assign_quoted` дополнен (таблица идентификаторов); транслятор без изменений — fe165i остаётся frontend кандидата | — (fe165i) | f165q: 21/0, 126 проверок, native и forced, оба корня (22:57:02→22:58:18Z; [лог](records/pins/tp151-probe-f165q.log), [терминал](records/pins/tp151-probe-f165q.terminal.txt)); реестр r303c — байты `full-suite.tsv` после a13 ([копия](records/pins/registry303-e.tsv), `4b00e7bd…`): 130 рядов, 0 отказов, 1048 проверок, 22:58:28.01→23:13:37.22Z (909.21 с), кортеж tool165b, fe165i `765a8404…`, runtime G2 boot164a ([лог](records/pins/tp151-probe-r303c.log), [терминал](records/pins/tp151-probe-r303c.terminal.txt)) |
 
-Решение автора о whole-arguments пришло во время этого follow-up (22:37–22:42Z, три реплики — [журнал](../../../LMX_blog/2026-11-07.md);
+Решение автора о whole-arguments пришло во время этого follow-up (22:37–22:42Z, три реплики — [журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-07.md);
 копии [1](records/pins/CODEX-FABLE-AUTHOR-WHOLE-ARGUMENTS-20261107T223737232Z-01.txt), [2](records/pins/CODEX-FABLE-AUTHOR-STRUCTURE-AMBIGUITY-20261107T224133372Z-01.txt),
 [3](records/pins/CODEX-FABLE-AUTHOR-NO-SPECIAL-UNFOLD-20261107T224208236Z-01.txt)): первичные документы обновлены (книга RU/EN — абзац
 whole-arguments, реестр — CALL-WHOLE-ARGUMENTS-STRUCTURE и MERGE-OPERAND-FORMS, заметки 4.2, current.md, README), реализация —
@@ -178,7 +178,7 @@ observe `4e3fc11a68706feab90af250a594212451abaff260a76921ce7c81c13560ada6` (driv
   [копия](records/pins/CODEX-FABLE-WHOLE-ARGUMENTS-HOLD-20261107T195808558Z-01.txt); мой вопрос —
   [FABLE-Q-WHOLE-ARGUMENTS](records/pins/fable-q-whole-arguments.txt)). Операнд `merge` «часть вызываемого» `f\args`
   (MERGE-OPERAND-FORMS) — вместе с ним. Ответ автора получен 2026-11-07 22:37Z (CODEX-FABLE-AUTHOR-WHOLE-ARGUMENTS-20261107T223737232Z-01,
-  [копия](records/pins/CODEX-FABLE-AUTHOR-WHOLE-ARGUMENTS-20261107T223737232Z-01.txt); дословно — в [журнале](../../../LMX_blog/2026-11-07.md)):
+  [копия](records/pins/CODEX-FABLE-AUTHOR-WHOLE-ARGUMENTS-20261107T223737232Z-01.txt); дословно — в [журнале](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-07.md)):
   удержание снято. Пересказ Codex этого ответа как «принудительного раскрытия единственной позиционной Structure» отозван
   самим Codex по двум дальнейшим репликам автора (CODEX-FABLE-AUTHOR-STRUCTURE-AMBIGUITY-20261107T224133372Z-01,
   CODEX-FABLE-AUTHOR-NO-SPECIAL-UNFOLD-20261107T224208236Z-01; [копии](records/pins/), дословно — в журнале): позиционная
@@ -207,7 +207,7 @@ OPEN; строка 40 [чек-листа](../../../next_core_tasks_v3_checklist.
 (`P/pins/docs303-check-b.*`, не архивирован — receipts после последнего прохода архива) — 0 отказов: 35 парных глав семантики,
 27 парных разделов грамматики, 615 импортированных файлов, ссылки, LF в индексе для всех отслеживаемых файлов.
 
-Follow-up ревью: [журнал](../../../LMX_blog/2026-11-07.md) — раздел «Вся структура аргументов: единственная позиционная Structure»
+Follow-up ревью: [журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-07.md) — раздел «Вся структура аргументов: единственная позиционная Structure»
 с тремя дословными репликами автора и отозванным пересказом Codex; реестр — абзацы «Решение автора» у CALL-WHOLE-ARGUMENTS-STRUCTURE,
 статусы MERGE-OPERAND-FORMS и ASSIGN-KNOWN-OPERATOR (предел записи callable-поля единицы из метода), запись IDENTIFIER-CODES (payload
 точного идентификатора); заметки 4.2 RU/EN; current.md; README (255 входов); книга RU/EN — абзац whole-arguments (уточнения автора и

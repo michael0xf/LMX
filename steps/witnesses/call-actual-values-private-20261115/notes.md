@@ -3,8 +3,8 @@
 ## Scope
 
 Documentation and implementation plans only. No compiler/runtime code was changed in this package.
-Author quotations: [launch args](../../../LMX_blog/2026-11-15.md#call-actual-values),
-[private:](../../../LMX_blog/2026-11-15.md#private-binding).
+Author quotations: [launch args](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-15.md#call-actual-values),
+[private:](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-15.md#private-binding).
 
 - Document all six call/fncall forms. Args is actual supplied values; data describes input places.
   Omitting args adds no actuals; omitting data selects code itself.

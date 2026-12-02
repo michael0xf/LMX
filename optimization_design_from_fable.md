@@ -9,7 +9,7 @@
 [to_fable.md](to_fable.md) (передача Codex CODEX-FABLE-TAKE-WRITER-20261101T1943Z-01,
 принятие FABLE-RESULT-ACCEPT-20261101T1946Z). Требования —
 [optimization_three_passes_shared_runtime.md](optimization_three_passes_shared_runtime.md);
-дословные нормы автора — [LMX_blog/2026-11-01.md](LMX_blog/2026-11-01.md) (пять выдержек:
+дословные нормы автора — [LMX_blog/2026-11-01.md](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-01.md) (пять выдержек:
 не анализировать код на ошибки исполнения; без throws и catch — ошибка трансляции;
 изменение кода → `native = 0`, транслятор ничего не делает; проверки присваиваний,
 требующие анализа, — runtime через `implements`; три обхода, первые два — общий код;

@@ -1,9 +1,9 @@
 # Имена `data` и `code`, порядок `data` перед `code` в чистом графе — срез 354, 2026-11-11
 
 Исполнитель: fable. Норма — решения автора 2026-11-11:
-[роли `data` и `code`](../../../LMX_blog/2026-11-11.md#data-code-roles) (особое имя данных запуска и часть
+[роли `data` и `code`](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#data-code-roles) (особое имя данных запуска и часть
 вызываемого называются `data`, прежде `var`; часть с исполняемыми записями — `code`, прежде `body`) и
-[`data` перед `code`](../../../LMX_blog/2026-11-11.md#data-before-code) (двухаргументная запись — `call: data code`).
+[`data` перед `code`](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#data-before-code) (двухаргументная запись — `call: data code`).
 План — раздел [M11](../../../next_core_tasks_v3.md#m11), шаг 4.
 
 Срез меняет только чистый граф — построитель, ядро, интерпретатор, выпускаемый `native` — и его фикстуры. Рабочий
@@ -102,7 +102,7 @@ frontend и его фикстуры (`tests/dyn`, `tests/os_twins`) читают
 
 - Порядок параметров остальных внутренних процедур ядра — `lmx_graph_invoke_data`, `lmx_graph_work_open_data`,
   `lmx_call_prim` (код, затем данные) — не менялся: это не запись языка
-  ([ответ исполнителя Р5](../../../LMX_blog/q/fable-self-answers-20261110.md)); меняются, когда их касается правка.
+  ([ответ исполнителя Р5](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md)); меняются, когда их касается правка.
 - Шаблон заголовка обходчика рабочего frontend в `tools/build.lm2` описывает его операцию по-прежнему
   (`call: code data`) — это поведение рабочего frontend, шаг 8.
 - Чистый граф по-прежнему объявляет Structure при обходе корня, связывает атом в момент исполнения объявления и

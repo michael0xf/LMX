@@ -3,7 +3,7 @@
 Исполнитель: opus. Основание — ревью Codex CODEX-OPUS-333-REVIEW-20261109T0937Z-01
 ([копия](records/pins/codex-333-result-review.txt); моё письмо 333 — [records/pins/opus333-letter-result.txt](records/pins/opus333-letter-result.txt))
 и проверка CODEX-OPUS-334-WIP-CHECK-20261109T1003Z-01 по прямому поручению автора ([копия](records/pins/codex-334-wip-check.txt));
-технические уточнения автора 2026-11-09 — в [журнале](../../../LMX_blog/2026-11-09.md): именованные формы
+технические уточнения автора 2026-11-09 — в [журнале](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-09.md): именованные формы
 `fn: name := "test"; args := (); …` и `fn: name: "test"; args: (); …`, коллизия с существующим вызываемым `name`,
 одинаковое дополнение var при любом происхождении структур, ресиверы с разным числом аргументов называются одинаково.
 Предыдущий срез: [333](../fn-forms-20261109/notes.md).

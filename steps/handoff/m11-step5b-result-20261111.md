@@ -3,9 +3,9 @@
 Исполнитель: opus2 (Opus 5.5). Вход: задание fable2 на мою часть 5б — шаги 1–4 подготовки (Г; Б+В+А; Д; запись пути
 снаружи) и шаг 5 (один связыватель форм `call`, `fncall` и записи запуска Structure; запуск по имени в коде метода и
 над поданными данными; место-ссылка в голове; `declare_place_reference` в трёх частях; коды ответов), три проверки
-слов автора. Нормы — журнал [2026-11-11](../../LMX_blog/2026-11-11.md) (`#structure-call-by-name`,
+слов автора. Нормы — журнал [2026-11-11](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md) (`#structure-call-by-name`,
 `#callable-parts-visibility`, `#parser-tree-not-expanded`), ответы Р20–Р22
-([ответы исполнителя](../../LMX_blog/q/fable-self-answers-20261110.md)). Коммитов нет: рабочее дерево ждёт fable2.
+([ответы исполнителя](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md)). Коммитов нет: рабочее дерево ждёт fable2.
 Документы не трогал (их ведёт sonnet2).
 
 ## 1. Что сделано, по файлам и процедурам

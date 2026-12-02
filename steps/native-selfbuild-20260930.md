@@ -2702,7 +2702,7 @@ after code replacement.
    in this slice (handwritten L1, OPEN). The author clarified on 2026-10-24:
    generate the arena's and pools' declarations as L1 strings with L3 code
    in the existing L2/L3-to-L1-to-C chain, without a new mechanism in L2
-   ([verbatim source](../LMX_blog/2026-10-24.md)). Codex's earlier layout
+   ([verbatim source](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-10-24.md)). Codex's earlier layout
    question is withdrawn; the generation remains to be implemented, not
    waiting for author approval. Continue towards the self-build in small steps;
    the pools and the arena come next. Slice 181 (Verified181) ports the

@@ -412,7 +412,7 @@ Runtime lowering остальных qualifier chains не считать гот�
 
 **Последний пакет того же дня:** [явная компиляция и endturn](next_core_tasks_v3.md#explicit-compilation-plan),
 [переменные массивы и заголовок](next_core_tasks_v3.md#flat-lmx-descriptor).
-[Слова автора](LMX_blog/2026-11-15-explicit-compilation.md). Эти решения заменяют снимок code,
+[Слова автора](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-15-explicit-compilation.md). Эти решения заменяют снимок code,
 automatic native reset и фиксированный Array. Реализация OPEN; прежние срезы её не подтверждают.
 
 - Входные объявления fn/sub/catch объединены в data; args ресиверов передаёт actuals.
@@ -446,7 +446,7 @@ automatic native reset и фиксированный Array. Реализация
   `@f()` было исследовательским примером: отдельной задачи сделать эту форму возможной нет,
   как нет и задачи специально запретить её по аналогии с C. Согласовать границу поля и результата
   в книге и L2 RU/EN; актуальная норма уже согласована.
-  [Уточнение автора](LMX_blog/2026-11-15.md#m14-address-scope); подробности — M14, пункт 3.
+  [Уточнение автора](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-15.md#m14-address-scope); подробности — M14, пункт 3.
 - Обязательный снимок code отменён, включая прежний снимок только кода C-функции:
   до endturn момент применения правок не гарантируется, обходчик может увидеть их раньше native.
   Выбранные значения/описания namespace по-прежнему независимы от исходной data.
@@ -1181,7 +1181,7 @@ docs check прошёл, включая уточнение descriptor без а�
 [Квитанция и границы](steps/witnesses/m13-header-docs-20261113/notes.md).
 Окончательное имя ресивера адресов — descriptor вместо getDescriptor.
 Дополнение автора того же дня — [ТЗ Astra о Lmx и descriptor](add_all_struct_fields.md),
-[дословный источник](LMX_blog/2026-11-13-get-descriptor.md), [M13 основного плана](next_core_tasks_v3.md#flat-lmx-descriptor).
+[дословный источник](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-13-get-descriptor.md), [M13 основного плана](next_core_tasks_v3.md#flat-lmx-descriptor).
 Актуальное уточнение 2026-11-15: заголовок parent/length/storage, descriptor из трёх адресов,
 capacity и таблицы call/native в арене Thread, общий механизм переменных массивов.
 Все детали и очередность — [M13](next_core_tasks_v3.md#flat-lmx-descriptor) и начало этой передачи.
@@ -1224,7 +1224,7 @@ Structure общим с методами механизмом, без требо
 ## 0. Обязательные требования автора к продолжению — 2026-11-13
 
 Эти требования действуют на каждом шаге ниже и уточняют прежние задания по реализации и проверкам.
-Технические реплики и уточнение о допуске сохранены [дословно](LMX_blog/2026-11-13.md).
+Технические реплики и уточнение о допуске сохранены [дословно](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-13.md).
 
 1. **Только общие решения.** Исправлять механизм для всей его области действия. Никакого ситуативного кода
    по имени, виду скобок, вложенности, примеру или пути исполнения. Ошибка с отдельным разбором блоков внутри
@@ -1269,8 +1269,8 @@ Consumer: допуск к одному принимающему выражени
 не запускает её. Во вложенных данных нет отдельного поиска или исполнения `test`. Это следствие общего
 механизма, не специальный путь для тестов.
 
-Вопросы о `test` [закрыты](LMX_blog/q/sol-answers-20261113.md).
-[Q4 о координате Mix](LMX_blog/q/mix-coordinate-answered-20261115.md) закрыт 2026-11-15:
+Вопросы о `test` [закрыты](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/sol-answers-20261113.md).
+[Q4 о координате Mix](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/mix-coordinate-answered-20261115.md) закрыт 2026-11-15:
 номер относится к символу в отображаемом тексте — как он виден на экране. Символ вне BMP,
 например 🙂, считается одним символом. Эту норму учитывать в общем представлении якорей M12.
 
@@ -1278,9 +1278,9 @@ Consumer: допуск к одному принимающему выражени
 
 Читать [READ.ME](READ.ME), актуальные разделы [грамматики](docs/spec/LMX_grammar.ru.md) и
 [семантики](docs/spec/LMX_semantics.ru.md), [L2](docs/spec/L2_spec_ru.md), решения автора
-[10 ноября](LMX_blog/2026-11-10.md) и [11 ноября](LMX_blog/2026-11-11.md). Удобный указатель на изменения —
+[10 ноября](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-10.md) и [11 ноября](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md). Удобный указатель на изменения —
 [свод норм](steps/handoff/doc-norm-brief-20261111.md); поздние уточнения —
-[ответы исполнителя, части О и Р, особенно Р21–Р28](LMX_blog/q/fable-self-answers-20261110.md).
+[ответы исполнителя, части О и Р, особенно Р21–Р28](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md).
 Слова автора, вывод исполнителя и фактические возможности конкретного frontend различать явно.
 
 Основные правила, которые нельзя потерять при продолжении:
@@ -1375,10 +1375,10 @@ sonnet2 — ожидание коммита документов. Это не ч
 
 ## 3. Парсер: установленные дефекты и состояние исправления
 
-Основа: [обсуждение и согласованный пакет](LMX_blog/q/parser-forms-answered-20261111.md),
-[пять наблюдений о закрытиях](LMX_blog/q/parenthesis-closers-answered-20261111.md),
+Основа: [обсуждение и согласованный пакет](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/parser-forms-answered-20261111.md),
+[пять наблюдений о закрытиях](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/parenthesis-closers-answered-20261111.md),
 [проект opus2](steps/handoff/m11-p0-brackets-design-20261111.md),
-[решение автора](LMX_blog/2026-11-11.md#one-parser-everywhere-no-unwrap).
+[решение автора](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#one-parser-everywhere-no-unwrap).
 В раннем проекте есть альтернативный отдельный цикл и снятая находка о пропуске Mix при поиске скобки:
 они не являются действующим заданием. В `f(a {)} b)` ошибка правильна; фигурные скобки — не комментарий.
 
@@ -1731,7 +1731,7 @@ Array runtime и общий охват OPEN, Root Model-ref4 и quoted-selector 
   Историческая справка — `Lingvamyxa_MIX_design_note.txt`. Следующие отдельные задачи — целый атом `f{}or` с якорем
   отметки и листья P0 как ссылки на документ Mix вместо копий текста. При переносе использовать
   номер символа в отображаемом тексте, как он виден на экране (ответ автора 2026-11-15,
-  [Q4 закрыт](LMX_blog/q/mix-coordinate-answered-20261115.md)). Символ вне BMP, например 🙂,
+  [Q4 закрыт](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/mix-coordinate-answered-20261115.md)). Символ вне BMP, например 🙂,
   считается одним символом (ответ автора 2026-11-13), а не двумя единицами UTF-16.
   Применить правило через общее представление якорей документа Mix.
   Java-синхронизацию переносить через Messages согласно решению автора. Не смешивать всю эту замену

@@ -1,0 +1,10 @@
+# S4_path_array_address: the path route and the operator over an Array
+# Form: data\p := @a
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    [3]int: a [1 2 3]
+    @[]int: p
+    run:
+        data\p := @a
+        data\seen := 42

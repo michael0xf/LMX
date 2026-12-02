@@ -1,0 +1,11 @@
+# S4_addr_model_array: an Array of a model is addressed as any Array
+# Form: @[]Model: p @a
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    Model:
+        int: x 1
+    run:
+        [3]Model: a
+        @[]Model: p @a
+        data\seen := 42

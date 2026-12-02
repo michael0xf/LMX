@@ -1,0 +1,10 @@
+# S4_zero_array_ptr: 0 resets a pointer to an Array: the same address contract, no assignment rule of its own
+# Form: @[]int: p; p := 0
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    run:
+        [3]int: a [1 2 3]
+        @[]int: p @a
+        p := 0
+        data\seen := 42

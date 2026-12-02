@@ -32,8 +32,9 @@ fn: lmx_gc_note (int: a; int: b) int
     return: b
 end: lmx_gc_note
 
-# 1 when the leaf description holds an address: field 4 of its head is the payload kind 2 (DESIGN-LEAF-WRITER 11.1).
-fn: lmx_gc_leaf_address (c.Lmx@: description) int
+# The payload kind of a leaf description: field 4 of its head (DESIGN-LEAF-WRITER 11.1), 0 nothing, 1 the value's bytes, 2 an
+# address, 3 a flat Lmx; 0 for a description without the head.
+fn: lmx_gc_leaf_payload (c.Lmx@: description) int
     if: description = 0
         return: 0
     c.VoidArray@: fields @ description\array
@@ -41,8 +42,20 @@ fn: lmx_gc_leaf_address (c.Lmx@: description) int
         return: 0
     @@: slots void (cast: (@@) fields\data)
     int@: kind (cast: (int@) slots[4])
-    return: (cast: (int) (kind != 0 && \kind = 2))
+    if: kind = 0
+        return: 0
+    return: \kind
+end: lmx_gc_leaf_payload
+
+# 1 when the leaf description holds an address: field 4 of its head is the payload kind 2 (DESIGN-LEAF-WRITER 11.1).
+fn: lmx_gc_leaf_address (c.Lmx@: description) int
+    return: (cast: (int) (lmx_gc_leaf_payload(description) = 2))
 end: lmx_gc_leaf_address
+
+# 1 when the leaf description holds a flat Lmx header: payload kind 3. The header's parent and storage are arena edges.
+fn: lmx_gc_leaf_header (c.Lmx@: description) int
+    return: (cast: (int) (lmx_gc_leaf_payload(description) = 3))
+end: lmx_gc_leaf_header
 
 # Is this chunk a bag of VALUES rather than of references?  Scalar primitive domains
 # are; pointer domains are read through their physical pool contract below.
@@ -61,10 +74,10 @@ fn: lmx_gc_scalar (c.LmxPool@: pool) int
         return: 1
     if: base_type = c.LMX_TYPE_FOREIGN
         return: 1
-    # A leaf record holds a value of its description, no arena edge, unless the description's payload is an address;
-    # the description is the type family's, borrowed.
+    # A leaf record holds a value of its description, no arena edge, unless the description's payload is an address or a
+    # flat Lmx header; the description is the type family's, borrowed.
     if: base_type = c.LMX_TYPE_LEAF
-        return: (cast: (int) (lmx_gc_leaf_address((cast: (c.Lmx@) pool\type_ref)) = 0))
+        return: (cast: (int) (lmx_gc_leaf_address((cast: (c.Lmx@) pool\type_ref)) = 0 && lmx_gc_leaf_header((cast: (c.Lmx@) pool\type_ref)) = 0))
     return: 0
 end: lmx_gc_scalar
 
@@ -144,9 +157,16 @@ fn: lmx_gc_cells (c.LmxArena@: arena; c.LmxPool@: pool; c.LmxChunk@: chunk; unsi
                 status := lmx_gc_note(status, lmx_gc_value(arena, contexts + index, gen, depth + 1))
             index := index + 1U
             continue
-        # A pointer leaf holds one address, its payload.
+        # A pointer leaf holds one address, its payload; a leaf of a flat Lmx holds a header, followed as a Structure's is.
         if: pool\kind = c.LMX_KIND_PRIMITIVE && c.lmx_type_base(pool\type) = c.LMX_TYPE_LEAF
-            status := lmx_gc_note(status, lmx_gc_word(arena, (cast: (@@) cell), gen, depth))
+            if: lmx_gc_leaf_header((cast: (c.Lmx@) pool\type_ref)) != 0
+                header := (cast: (Lmx@) cell)
+                status := lmx_gc_note(status, lmx_gc_mark_value(arena, (cast: (@) header\parent), gen, depth + 1))
+                backing := @ header\array
+                status := lmx_gc_note(status, lmx_gc_mark_value(arena, (cast: (@) backing\data), gen, depth + 1))
+            else:
+                status := lmx_gc_note(status, lmx_gc_word(arena, (cast: (@@) cell), gen, depth))
+            ---
             index := index + 1U
             continue
         if: pool\kind = c.LMX_KIND_STRUCT || pool\kind = c.LMX_KIND_ARRAY

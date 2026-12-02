@@ -1745,11 +1745,26 @@ fn: lmx_graph_leaf_with_value (c.LmxGraph@: g; c.Lmx@: description; c.LmxWalkVal
             return: status
         out[0] := record
         return: 0
+    if: kind = 3
+        # A flat Lmx (L2 section 3 #value-record: the value record of a Structure or an Array holds a header with a pointer
+        # to storage). `Model: m v` writes v's HEADER: the leaf holds a reference to the same storage, no copy -- the book
+        # (LMX_semantics.ru.md, "Обычная передача Structure или Array переносит ссылку. Независимую изменяемую копию даёт
+        # явное копирование"; Opus ruling 2 Dec). The collector follows the header's parent and storage (lmx_gc_graph).
+        # A value that is no reference to a header is refused; the model requirement is the caller's admission.
+        size_t: header_size 0U
+        c.Lmx@: header_description 0
+        if: value\kind != c.LMX_WALK_VALUE_REFERENCE || value\ref = 0
+            return: 4
+        record := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), description)
+        if: record = 0
+            return: 3
+        if: lmx_graph_leaf_read(g, record, @ header_description, @ header_size) != 0 || header_size != c.sizeof(c.Lmx)
+            return: 3
+        c.memcpy(record, (cast: (const: @) value\ref), header_size)
+        out[0] := record
+        return: 0
     if: kind != 1
-        # OPEN ROUTE (Opus, 1 Dec): a description of payload kind 3 (a flat Lmx -- the value record of a Structure holds a
-        # header with a pointer to storage, L2 section 3 #value-record) or of none. What `Model: m v` puts in such a leaf --
-        # v's header (shared storage) or a copy -- is a norm question (the book's assignment and copy rules for Structures),
-        # not ruled here. Rows that reach this answer are measured, not guessed at.
+        # A description of none (payload kind 0) makes no leaf with a value: another route.
         return: 3
     record := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), description)
     if: record = 0

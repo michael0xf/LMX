@@ -3187,9 +3187,9 @@ end: lmx_walk_place_pointer_access
 # Only a real allocation/copy failure or missing physical lowering is returned; no checked load is re-entered.
 # The scalar ABI of a cell (ARRAY-ELEMENT-ROW): a dense Array element takes its row's ABI from its element description; any other
 # cell keeps its pool's ABI until the "no type by pool" follow-up. 0 when a dense element has no scalar row.
-fn: lmx_walk_cell_abi (c.LmxPool@: pool; c.Lmx@: element) c.LmxScalarABI@
+fn: lmx_walk_cell_abi (c.LmxPool@: pool; c.Lmx@: element) const: c.LmxScalarABI@
     if: element != 0
-        return: (cast: (c.LmxScalarABI@) c.lmx_primitive_profile_scalar(c.lmx_types_row_of(element)))
+        return: (cast: (const: c.LmxScalarABI@) c.lmx_primitive_profile_scalar(c.lmx_types_row_of(element)))
     if: pool = 0
         return: 0
     return: pool\scalar_abi
@@ -3197,7 +3197,7 @@ end: lmx_walk_cell_abi
 
 # The copy of one scalar cell into a place with the ABI of lmx_walk_cell_abi; 1 when there is no ABI to copy with.
 fn: lmx_walk_place_abi_copy (c.LmxPool@: pool; c.Lmx@: element; @: address; @: source) int
-    c.LmxScalarABI@: abi 0
+    const: (c.LmxScalarABI@: abi 0)
     abi := lmx_walk_cell_abi(pool, element)
     if: abi = 0
         return: 1

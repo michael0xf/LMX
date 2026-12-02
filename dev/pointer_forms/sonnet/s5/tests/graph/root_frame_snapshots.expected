@@ -20,7 +20,7 @@ int: snapshot x
 int: again snapshot
 int: left 10
 int: right 20
-@int: p (@ right)
+@int: p @right
 sub: move ()
     :=: (node \ p) (@ (node \ right))
 end: move

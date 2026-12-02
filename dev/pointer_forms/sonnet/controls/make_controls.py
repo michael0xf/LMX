@@ -638,6 +638,14 @@ case("S4D_path_read_computed_refused", "Case" + BS + "j of int: j (i + 1)", "ref
      ["i := 9", "Case" + BS + "seen := Case" + BS + "j + 36", REFUSED4], "refusal", "", STEP4,
      "a path reads the selected declaration record and executes nothing: Case" + BS + "j is the full Structure of the declaration, not a number, so the sum is refused (a4b answers seen 46: the path executed it)")
 
+# ---- Plan 29.12 step 4e (Opus, 2 December): the ONE opening of a declaration record on every route, a frame row included (a bare-name read in the code of a call opens it), and the path head of a graph record's
+# written value (a bare name at the head of a `\` path is a reference atom, resolved backwards and upwards from the holder).
+case("S4E_frame_row_declared_pointer", "@int: q @x in the DATA of a call, read by name", "read", ["int: x 5", "@int: q @x", "int: k 0"], ["k := " + BS + "q", "Case" + BS + "seen := k + 37"], "exit 0", "int: seen 42", STEP4,
+     "the row q of the frame holds the declaration record until a read opens it: `" + BS + "q` is the int of x (a4b answers 2: the row stays a record)")
+case("S4E_path_head_holder_record", "@int: q @(Box" + BS + "x), the head Box a record of the holder", "read", ["Box:", "    int: x 5", "@int: q @(Box" + BS + "x)"],
+     ["Case" + BS + "seen := " + BS + "(Case" + BS + "q) + 37"], "exit 0", "int: seen 42", STEP4,
+     "the head of the path in the written value of q is a bare name, resolved backwards from the holder: Box stands before q; the step x after the `" + BS + "` is free of order")
+
 names = [r[0] for r in ROWS]
 assert len(names) == len(set(names)), "two controls share a name"
 head = "program\tform\tcheck\texpected\texpected printed line after the run\trule"

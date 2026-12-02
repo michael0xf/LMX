@@ -1,0 +1,11 @@
+# S4E_frame_row_declared_pointer: the row q of the frame holds the declaration record until a read opens it: `\q` is the int of x (a4b answers 2: the row stays a record)
+# Form: @int: q @x in the DATA of a call, read by name
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    int: x 5
+    @int: q @x
+    int: k 0
+    run:
+        k := \q
+        Case\seen := k + 37

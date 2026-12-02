@@ -358,8 +358,11 @@ fn: lmx_graph_work_snapshot (c.LmxGraph@: g; c.LmxGraphWork@: row; @: raw) int
             ---
         ---
         row\cell := leaf_copy
-        # The row's Value names the row's own record -- the copy -- not the declaration's leaf.
-        value\ref := leaf_copy
+        # The row's Value names the row's own record -- the copy -- not the declaration's leaf. s5: a POINTER leaf's Value names the
+        # address the copy holds (the walk above gave it; lmx_graph_work_load compares exactly that on every load): graph_call_values
+        # `ModelRead(A)` read the root pointer `A` in the callee with the Value naming the copy itself, and answered 4 at work_load.
+        if: c.lmx_graph_pointer_class(g, leaf_copy) = 0
+            value\ref := leaf_copy
         # L1.3: the row is loaded when its copy holds a value -- an absent copy is a place
         # without one, and the read rule answers 5 at the read.
         if: value\present != 0

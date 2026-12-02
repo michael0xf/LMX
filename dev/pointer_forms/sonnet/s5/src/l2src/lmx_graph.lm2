@@ -1746,6 +1746,10 @@ fn: lmx_graph_leaf_with_value (c.LmxGraph@: g; c.Lmx@: description; c.LmxWalkVal
         out[0] := record
         return: 0
     if: kind != 1
+        # OPEN ROUTE (Opus, 1 Dec): a description of payload kind 3 (a flat Lmx -- the value record of a Structure holds a
+        # header with a pointer to storage, L2 section 3 #value-record) or of none. What `Model: m v` puts in such a leaf --
+        # v's header (shared storage) or a copy -- is a norm question (the book's assignment and copy rules for Structures),
+        # not ruled here. Rows that reach this answer are measured, not guessed at.
         return: 3
     record := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), description)
     if: record = 0

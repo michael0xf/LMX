@@ -10,8 +10,8 @@ SPEC = Path(__file__).resolve().parents[1]
 DOCS = SPEC.parent
 EXAMPLES = SPEC / "examples/array_storage"
 CATALOG = EXAMPLES / "doc_examples"
-REVISION = "2026-11-30"
-REPORT = SPEC / "validation/array_storage_examples_20261130.json"
+REVISION = "2026-12-01"
+REPORT = SPEC / "validation/array_storage_examples_20261201.json"
 BEGIN = "<!-- generated-source-blocks:start -->"
 END = "<!-- generated-source-blocks:end -->"
 
@@ -75,7 +75,7 @@ def expected_files():
 Регистратор сверяет исходники и Markdown. Колонки p0/build/run сохраняют
 отдельно записанные исторические результаты Graph. Прочерк означает отсутствие прогона.
 У отрицательных примеров `answered 2` означает проверенную диагностику
-формы при построении графа. Изменённый 004 имеет P0/build/runtime NOT_RUN;
+формы при построении графа. Изменённые 004 и 009 имеют P0/build/runtime NOT_RUN;
 исторические результаты не распространяются на его новую редакцию.
 
 Повторная синхронизация: `python spec/tools/register_array_storage_examples.py`
@@ -93,10 +93,11 @@ def expected_files():
         "positive": len(cases["positive"]), "negative": len(cases["negative"]),
         "cases": receipts, "production_execution": "NOT_RUN",
         "recorded_case_evidence": production,
-        "execution_note": "This registration run does not execute production P0, the translator or LMX runtime. Per-case production statuses retain previously recorded evidence; revised case 004 remains NOT_RUN.",
+        "execution_note": "This registration run does not execute production P0, the translator or LMX runtime. Per-case production statuses retain previously recorded evidence; revised cases 004 and 009 remain NOT_RUN.",
         "historical_reports": [
             "validation/array_storage_examples_20261126.json",
             "validation/array_storage_examples_20261127.json",
+            "validation/array_storage_examples_20261130.json",
         ],
         "normalization": "LF and exactly one final LF; all other source bytes retained",
     }, ensure_ascii=False, indent=2) + "\n"

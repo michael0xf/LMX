@@ -23,27 +23,26 @@ A dot immediately followed by `(` starts this modifier rather than a decimal fra
 
 The service parameter has the declared type int. The traversal rules in this chapter belong to **standard Map profiles**. A custom handler may interpret depth differently; unless it selects that Map profile, nonnegative-depth, depth>K and frame checks are not imposed globally. In particular an admitted negative int can be passed to such a custom method. This does not authorize an arbitrary non-int service argument.
 
-Prepared actuals retain the order **left, depth, right**:
+Prepared infix actuals retain the order **left, depth, right**. The prefix template has **depth, right**; the suffix template has **left, depth**. Each declared side is one argument, possibly a complete group or Array:
 
 ```lmx
 ExpressionActuals:
     @: left
     int: depth
-    []@: right
+    @: right
 ```
 
-This is a DATA transport fragment, not a complete operand template. Missing left and missing depth stay absent. No uninitialized number is read, no universal default zero is inserted, and no separate depthPresent flag or numeric absence sentinel is introduced. Presence belongs to the prepared occurrence; an outer dynamic field named depth does not manufacture a written modifier.
+This is the infix DATA transport fragment, not a complete operand template. A prefix does not declare left, and a suffix does not declare right. Missing depth stays absent. No uninitialized number is read, no universal default zero is inserted, and no separate depthPresent flag or numeric absence sentinel is introduced. Presence belongs to the prepared occurrence; an outer dynamic field named depth does not manufacture a written modifier.
 
 An explicitly written depth expression is obtained once when demanded in its source context. The method can independently use dynamic data to choose its own default. For ordinary arithmetic the default is maximum elementwise traversal. For a whole `[op]`, reducer or DATA/TYPE/RAW consumer, absence retains that receiver's default. **Absence and explicit zero therefore remain distinct:** `A [*] B` receives whole matrices; `A .(0)[*] B` selects scalar cells and needs an actual base-product contract admitting them, otherwise it diagnoses the application.
 
-The common operand template retains PASS_ARGS_AS_IS and PRIORITY. Candidate discovery examines roles and ready priority without executing depth or callbacks. There are still two ordinary placements: absent left or one left atom. Neither grouping nor binding moves right[0] into left; the operand establishes supported prefix/infix equivalence itself.
+The templates retain the constant PRIORITY; PASS_ARGS_AS_IS is removed. Matching checks the bilateral template before the unilateral templates. Grouping chooses occurrences without executing them; the selected method requests values, places or unevaluated material according to its contract. A computed lmx result resumes the same operator-check/splice mechanism after it is obtained, without premature demand or repeated effects. A binary method is not silently reinterpreted as prefix when left is missing.
 
 ```lmx
 DepthProbe:
     @: left
     int: depth
-    []@: right
-    const: int: PASS_ARGS_AS_IS 1
+    @: right
     const: int: PRIORITY sys\priority("+")
     required: depth
     return: int
@@ -104,7 +103,7 @@ Frames of iterated Arrays match exactly. Their cell shapes can differ if the han
 
 An empty frame tuple means one call. A zero frame extent means no calls. Result requirements and empty assembly are declared rather than guessed by a trial invocation. Required dimensions come from the actual type and valid instance access context. Forgotten initializer rows are not recovered. Cells refer to the same flat backing with temporary parent context; escape requires retained context or materialization.
 
-Structure `[]@` participates with actual typed records. References do not invent tensor axes, and `struct[i]\[j]` keeps its path meaning. Unsupported operations are diagnosed on actual elements, not by excluding a container class.
+An Array reached through an explicit pointer participates according to its actual element type. Dense []int stores int directly; []@ stores raw void-pointer values. A graph Structure is reached by lmx, a pointer to the existing structure; expression processing expands nonoperator lmx before ordinary argument consumption. Passing @Struct preserves one whole structural argument. Pointer links do not invent tensor axes, and struct[i]\[j] keeps its graph-path meaning.
 
 <a id="assignment"></a>
 ## 5. Special roles and writes

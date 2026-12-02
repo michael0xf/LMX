@@ -47,7 +47,7 @@ Nodes:
     on_number:
         throws: NoAction
         throw: NoAction()
-    on_pair: copy(on_number)
+    on_pair: copy(@on_number)
     Number:
         int: value 3
         return: int

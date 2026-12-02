@@ -27,7 +27,7 @@ Core:
     quote:
         return: quantity * price()
     demo:
-        return: quote(2; Adapters\memory) + quote(2; Adapters\alternate)
+        return: quote(2; @Adapters\memory) + quote(2; @Adapters\alternate)
 ```
 
 Вызов Core\demo(). price — явно supplied callable; ни глобального service locator, ни поиска реализации по имени нет.
@@ -82,7 +82,7 @@ func demo() int { return quote(2, memory) + quote(2, alternate) }
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 181 | 14 |
+| LMX | 183 | 14 |
 | Java | 264 | 9 |
 | Go | 183 | 5 |
 

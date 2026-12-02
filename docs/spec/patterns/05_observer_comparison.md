@@ -44,8 +44,8 @@ observer:
     int: value
     int: last 0
     int: total 0
-    @: first remember
-    @: second accumulate
+    @: first @remember
+    @: second @accumulate
     return: int
     remember:
         node\last := value

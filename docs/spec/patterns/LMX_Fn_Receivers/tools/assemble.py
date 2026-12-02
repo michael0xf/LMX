@@ -59,9 +59,9 @@ PARTS = [
 ]
 
 HEADER = '''# LMX: ОБЩИЕ ПРЯМЫЕ РЕСИВЕРЫ И КОНТЕЙНЕРЫ
-# Редакция 2026-11-30, initialized graph storage, retained DATA. Собрано из src/ и явно запускаемых examples/.
+# Редакция 2026-12-01, lmx pointers, singular operand sides, retained DATA. Собрано из src/ и явно запускаемых examples/.
 # DATA-описания ядра; старые Int-специализации сюда не входят.
-# {public_count} вызовных имён и отдельно готовые Pattern/config/type значения. Каждая Structure — []@.
+# {public_count} вызовных имён и отдельно готовые Pattern/config/type значения. lmx points to an existing Structure; []@ is a raw pointer array.
 # FxKernel: 8 исходных границ + 5 фаз вызова + 4 доступа к Array + AE01 + AR01 + PD01.
 # Это проект интеграции; реальное ядро и LMX-fixtures здесь не исполнялись.
 # Name :: DATA и -> строят одинаковый позиционный тип, кроме сохранённого отношения именованной сигнатуры с call.

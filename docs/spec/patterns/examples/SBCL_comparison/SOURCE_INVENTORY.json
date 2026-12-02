@@ -1,5 +1,5 @@
 {
-  "edition": "2026-11-27",
+  "edition": "2026-12-01",
   "files": [
     {
       "id": "S01",
@@ -62,11 +62,11 @@
         "functional"
       ],
       "path": "source/lmx/S02.lm3",
-      "characters_nonwhitespace": 294,
-      "characters_all": 400,
+      "characters_nonwhitespace": 295,
+      "characters_all": 401,
       "nonblank_lines": 14,
-      "utf8_bytes": 400,
-      "sha256": "ee41e639267989882ad58986c1da33d817a0e44b805d75a4048225a39eff183d"
+      "utf8_bytes": 401,
+      "sha256": "1028e2142101541e633054663f336d4c5fb26791512e3605b27730bbddb1d21b"
     },
     {
       "id": "S02",
@@ -621,11 +621,11 @@
         "functional"
       ],
       "path": "source/lmx/S18.lm3",
-      "characters_nonwhitespace": 371,
-      "characters_all": 560,
+      "characters_nonwhitespace": 381,
+      "characters_all": 572,
       "nonblank_lines": 25,
-      "utf8_bytes": 560,
-      "sha256": "776d613feb5b5ef1a11cad03f79dbb4473025894dd921fb02e42410575a7e5ef"
+      "utf8_bytes": 572,
+      "sha256": "36126f1770e829bde34e144b566bc8d50e6cd45095e241538103c58d5af24fe2"
     },
     {
       "id": "S18",
@@ -647,11 +647,11 @@
         "functional"
       ],
       "path": "source/lmx/S19.lm3",
-      "characters_nonwhitespace": 306,
-      "characters_all": 442,
+      "characters_nonwhitespace": 311,
+      "characters_all": 448,
       "nonblank_lines": 18,
-      "utf8_bytes": 442,
-      "sha256": "23ebb35d3663d61d50561f673384e97596cc8d5bb195451278aac0e5ae4cd79a"
+      "utf8_bytes": 448,
+      "sha256": "fa7a066bf9f6f99da741d2a699e044d1a2907910a1b2718a7366d810fb3e4414"
     },
     {
       "id": "S19",
@@ -672,11 +672,11 @@
         "procedural"
       ],
       "path": "source/lmx/procedural/S20.lm3",
-      "characters_nonwhitespace": 218,
-      "characters_all": 327,
+      "characters_nonwhitespace": 215,
+      "characters_all": 326,
       "nonblank_lines": 16,
-      "utf8_bytes": 327,
-      "sha256": "8d60e23778331030934866a3497b3580c446690d5a43de719528f3514d8e06ca"
+      "utf8_bytes": 326,
+      "sha256": "cfd0b37a4b449db68a960625e23e8b8ca7fbeb490f064a7036ab2eab0520b120"
     },
     {
       "id": "S20",
@@ -686,11 +686,11 @@
         "functional"
       ],
       "path": "source/lmx/S20.lm3",
-      "characters_nonwhitespace": 200,
-      "characters_all": 298,
+      "characters_nonwhitespace": 197,
+      "characters_all": 297,
       "nonblank_lines": 15,
-      "utf8_bytes": 298,
-      "sha256": "952b84fe606d198e605212677aca1af2d3a1b6d6af26e4ca2cfb8bc5bd56b436"
+      "utf8_bytes": 297,
+      "sha256": "c049cb4385983059d426914b8ba59ab09200a82eae4b99503d2af9045d260a26"
     },
     {
       "id": "S20",
@@ -750,11 +750,11 @@
         "procedural"
       ],
       "path": "source/lmx/procedural/S22.lm3",
-      "characters_nonwhitespace": 500,
-      "characters_all": 806,
+      "characters_nonwhitespace": 501,
+      "characters_all": 807,
       "nonblank_lines": 34,
-      "utf8_bytes": 806,
-      "sha256": "df02a1b29fe9cae536458ff8a161d365b867753e5df9364e146f465bfaeda1e0"
+      "utf8_bytes": 807,
+      "sha256": "ede9d0a5d553ee57534b2a1b34eedc3c317ff43ef6a561e280d373602db82886"
     },
     {
       "id": "S22",
@@ -764,11 +764,11 @@
         "functional"
       ],
       "path": "source/lmx/S22.lm3",
-      "characters_nonwhitespace": 792,
-      "characters_all": 1186,
+      "characters_nonwhitespace": 795,
+      "characters_all": 1189,
       "nonblank_lines": 47,
-      "utf8_bytes": 1186,
-      "sha256": "6d8dda8300033e5a65d5e62d1c1325221f743bb5a05229cdb2e9812bf9ae386f"
+      "utf8_bytes": 1189,
+      "sha256": "f660397e1551be4cf28a5488ed0615953bcf2a52ee350db0687a37e81deb4305"
     },
     {
       "id": "S22",
@@ -789,11 +789,11 @@
         "procedural"
       ],
       "path": "source/lmx/procedural/S23.lm3",
-      "characters_nonwhitespace": 532,
-      "characters_all": 854,
+      "characters_nonwhitespace": 539,
+      "characters_all": 866,
       "nonblank_lines": 33,
-      "utf8_bytes": 854,
-      "sha256": "962300bf0e771fd1ba1ffac90329b2c7fddaab67826d594324f454202bb6bf6a"
+      "utf8_bytes": 866,
+      "sha256": "765b11d2624e93d0448a5793fdf8b616f95e3ca9c9a6be5092fecae14c1550dc"
     },
     {
       "id": "S23",
@@ -842,11 +842,11 @@
         "functional"
       ],
       "path": "source/lmx/S24.lm3",
-      "characters_nonwhitespace": 576,
-      "characters_all": 1029,
+      "characters_nonwhitespace": 577,
+      "characters_all": 1030,
       "nonblank_lines": 46,
-      "utf8_bytes": 1029,
-      "sha256": "7649616d15752b140a8d895ddb20691b9119a53dde6da5511050d27d0ba40ec7"
+      "utf8_bytes": 1030,
+      "sha256": "d60514c38e03181cde474c23c47d4ba6dd344c74170fd687d9c0bf5e9a77e86e"
     },
     {
       "id": "S24",
@@ -864,11 +864,11 @@
       "scope": "implementation",
       "language": "lmx",
       "path": "source/implementations/lmx/SI01.lmx",
-      "characters_nonwhitespace": 2534,
-      "characters_all": 3955,
+      "characters_nonwhitespace": 2537,
+      "characters_all": 3958,
       "nonblank_lines": 127,
-      "utf8_bytes": 3955,
-      "sha256": "3e4a62fe28020d259375ae52cd069764a8c4e1ca1a02fe9ab9e0db71d99482be"
+      "utf8_bytes": 3958,
+      "sha256": "76fb8d9fd9ff2ffab4c3716d70b8421f4f0e55a973aa8eff150b467cc3efa837"
     },
     {
       "id": "SI01",
@@ -886,11 +886,11 @@
       "scope": "implementation",
       "language": "lmx",
       "path": "source/implementations/lmx/SI02.lmx",
-      "characters_nonwhitespace": 1554,
-      "characters_all": 2420,
-      "nonblank_lines": 89,
-      "utf8_bytes": 2420,
-      "sha256": "6280b60943dc1d4dbcd1930178d9ded25e651eca517f12748ace3c624738f98a"
+      "characters_nonwhitespace": 1499,
+      "characters_all": 2344,
+      "nonblank_lines": 87,
+      "utf8_bytes": 2344,
+      "sha256": "5433fbbc0cd335c7e91a41ace9393f7832a28524fc2748883545ca002bed7dfc"
     },
     {
       "id": "SI02",
@@ -908,11 +908,11 @@
       "scope": "implementation",
       "language": "lmx",
       "path": "source/implementations/lmx/SI03.lmx",
-      "characters_nonwhitespace": 1655,
-      "characters_all": 3169,
+      "characters_nonwhitespace": 1656,
+      "characters_all": 3170,
       "nonblank_lines": 91,
-      "utf8_bytes": 3169,
-      "sha256": "5e24eeff403a439114768906b144dddcb89470b0f25df0895d3791af09e807b5"
+      "utf8_bytes": 3170,
+      "sha256": "0e1f86f0b34b6feef87186003a233d4a6537d69362a56b620b1113de9f166c46"
     },
     {
       "id": "SI03",
@@ -930,11 +930,11 @@
       "scope": "implementation",
       "language": "lmx",
       "path": "source/implementations/lmx/SI04.lmx",
-      "characters_nonwhitespace": 1601,
-      "characters_all": 2419,
+      "characters_nonwhitespace": 1602,
+      "characters_all": 2420,
       "nonblank_lines": 57,
-      "utf8_bytes": 2419,
-      "sha256": "c1861b8a13c7aebf51124684181e37f9b76d094f3d3f44c925b58bc3a0cdc8ed"
+      "utf8_bytes": 2420,
+      "sha256": "fe3a72a4144e51bb7d4c10883361be5806ecfda724da1690ab1a45481cd31640"
     },
     {
       "id": "SI04",
@@ -952,11 +952,11 @@
       "scope": "implementation",
       "language": "lmx",
       "path": "source/implementations/lmx/SI05.lmx",
-      "characters_nonwhitespace": 480,
-      "characters_all": 651,
+      "characters_nonwhitespace": 482,
+      "characters_all": 653,
       "nonblank_lines": 17,
-      "utf8_bytes": 651,
-      "sha256": "01fac71cac4c6bba64f0350c5c949a5a4ce6e13444f6c66d1b6bb3817e50e883"
+      "utf8_bytes": 653,
+      "sha256": "735aab8cb6888633ee818051a93452a9a71cb795bd05dcc20e52bc4a3461534e"
     },
     {
       "id": "SI05",
@@ -974,11 +974,11 @@
       "scope": "implementation",
       "language": "lmx",
       "path": "source/implementations/lmx/SI06.lmx",
-      "characters_nonwhitespace": 1116,
-      "characters_all": 1581,
+      "characters_nonwhitespace": 1134,
+      "characters_all": 1612,
       "nonblank_lines": 48,
-      "utf8_bytes": 1581,
-      "sha256": "227a1b6e614e3b125c90e8e4834b9da5b5ce00209f76a0e4a108e912494ef2d7"
+      "utf8_bytes": 1612,
+      "sha256": "cdca2f09657c8c824b6b4a3f9bdd3723ff4b667b1ecda24f4859ee48f2b9185a"
     },
     {
       "id": "SI06",

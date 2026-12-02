@@ -77,7 +77,7 @@ FxUnique:
     required: items
     return: @
     unique:
-        throws: copy(FxThrows\predicate) SequenceElement SequenceSize
+        throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
         @: heldItems items
         @: info FxSeqInfo\get(heldItems)
         int: count length(heldItems)
@@ -115,7 +115,7 @@ FxGroupBy:
     required: items
     return: @
     groupBy:
-        throws: copy(FxThrows\predicate) SequenceElement SequenceSize
+        throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -140,7 +140,7 @@ FxGroupBy:
                     break
                 j += 1
             if: group = 0
-                group := (copy(FxGroup))
+                group := (copy(@FxGroup))
                 group\key := key
                 group\items := FxSeqAllocate\make([]@; 0)
                 FxSeqPush\append(result; group)
@@ -245,7 +245,7 @@ end
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 2392 | 4446 | 133 |
+| LMX | 2395 | 4449 | 133 |
 | Julia | <span style="color:#176233"><u>1614</u></span> | 2610 | 86 |
 
 Общие зависимости считаются один раз; отдельные style-копии библиотечных тел не создаются. Runtime execution: NOT_RUN.

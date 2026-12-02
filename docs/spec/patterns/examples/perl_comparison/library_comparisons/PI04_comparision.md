@@ -12,7 +12,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 737 | 1276 | 42 |
+| LMX | 739 | 1278 | 42 |
 | Perl | <span style="color:#176233"><u>568</u></span> | 827 | 26 |
 
 ## LMX
@@ -31,7 +31,7 @@ FxGroupBy:
     required: items
     return: @
     groupBy:
-        throws: copy(FxThrows\predicate) SequenceElement SequenceSize
+        throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -56,7 +56,7 @@ FxGroupBy:
                     break
                 j += 1
             if: group = 0
-                group := (copy(FxGroup))
+                group := (copy(@FxGroup))
                 group\key := key
                 group\items := FxSeqAllocate\make([]@; 0)
                 FxSeqPush\append(result; group)

@@ -12,7 +12,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 3099 | 4922 | 167 |
+| LMX | 3105 | 4928 | 167 |
 | Perl | <span style="color:#176233"><u>1387</u></span> | 1937 | 85 |
 
 ## LMX
@@ -26,7 +26,7 @@ FxMap:
     required: items transform
     return: @
     map:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -47,7 +47,7 @@ FxFilter:
     required: items accepts
     return: @
     filter:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: sourceItems items
         @: info FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -98,7 +98,7 @@ FxScan:
     required: items seed step
     return: @
     scan:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -125,7 +125,7 @@ FxSeqAny:
     required: items accepts
     return: int
     any:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -147,7 +147,7 @@ FxSeqAll:
     required: items accepts
     return: int
     all:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -169,7 +169,7 @@ FxSeqBind:
     required: items next
     return: @
     bind:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: heldItems items
         FxSeqInfo\get(heldItems)
         int: count length(heldItems)

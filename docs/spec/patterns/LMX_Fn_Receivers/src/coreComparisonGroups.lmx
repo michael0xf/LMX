@@ -8,7 +8,7 @@ FxFindFirst:
     required: items accepts
     return: @
     findFirst:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         @: heldItems items
         FxSeqInfo\get(heldItems)
         int: count length(heldItems)
@@ -35,7 +35,7 @@ FxEqualFields:
     required: first second
     return: int
     equalFields:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         FxSeqInfo\get(first)
         FxSeqInfo\get(second)
         if: length(first) != length(second)
@@ -83,7 +83,7 @@ FxAllOf:
     required: predicates
     return: @
     allOf:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         @: values FxSeqRecords\make(source := predicates)
         @: selected contract
         @: integerType FxKernel\normalizeType(FxAllOfTypeToken\integer[0])
@@ -118,9 +118,9 @@ FxAllOf:
                 position += 1
             failures := FxFailures\union(failures; info\throws)
             i += 1
-        @: state (copy(FxAllOfState))
+        @: state (@: predicates 0)
         state\predicates := values
-        return: FxWrap\make(selected; FxAllOfEngine\run; state; failures; policy)
+        return: FxWrap\make(selected; @FxAllOfEngine\run; state; failures; policy)
 
 # retryPost: asynchronous bounded retry over the existing Message post API.
 # Each job is persistent DATA in its sender Message arena, not a captured frame.
@@ -141,7 +141,7 @@ FxRetryEmptyFailure:
     []char: name
     return: @
     make:
-        @: outcome (copy(FxOutcome))
+        @: outcome (int: ok 0; @: value 0; []char: failure ""; @: payload 0)
         sys\resize(outcome\failure; length(name))
         outcome\failure := name
         outcome\payload := (copy(()))
@@ -233,7 +233,7 @@ FxRetryPostJob:
             @: job parent(node)
             if: job\completed != 0
                 return
-            @: result (copy(FxRetryPostResult))
+            @: result ([]char: kind ""; int: attempts 0; @: outcome 0)
             sys\resize(result\kind; length(kind))
             result\kind := kind
             result\attempts := job\attempts
@@ -343,7 +343,9 @@ FxRetryPost:
         throws: FxIndex
         if: attempts < 1 || firstDelay < 0 || maxDelay < firstDelay || timeoutMs <= maxDelay
             throw: FxIndex()
-        @: job (copy(FxRetryPostJob))
+        # Deep merge constructs the real job owner before external refs.
+        @: job (merge(@FxRetryPostJob; ()))
+        job := parent(job\dispatch)
         job\request := request
         job\retryOn := retryOn
         job\limit := attempts
@@ -364,7 +366,7 @@ FxRetryOperationMessage:
     @: arguments ()
     return: @
     run:
-        throws: copy(FxThrows\kernel)
+        throws: copy(@FxThrows\kernel)
         return: FxTry\attempt(operation; arguments)
 
 FxRetryDelayMessage:
@@ -385,13 +387,8 @@ PipeLibrary:
     const: int: PRIORITY sys\priority("+")
     return: int
     pipe:
-        int: value \left
-        int: i 0
-        while: i < length(right)
-            @: stage \right[i]
-            value := stage(value)
-            i += 1
-        return: value
+        @: stage \right
+        return: stage(\left)
 
 FindLibrary:
     copy: FxPreparedOperands
@@ -399,10 +396,8 @@ FindLibrary:
     return: @
     findById:
         throws: OperandArity
-        if: length(right) != 1
-            throw: OperandArity()
         @: rows \left
-        int: id \right[0]
+        int: id \right
         int: i 0
         while: i < length(rows)
             @: row rows[i]
@@ -428,9 +423,7 @@ SpecificationLibrary:
         return: @
         allOf:
             throws: OperandArity
-            if: length(right) != 1
-                throw: OperandArity()
-            @: instance (merge(AndData; (@: first \left; @: second \right[0])))
+            @: instance (merge(AndData; (@: first \left; @: second \right)))
             return: instance\inputs\accepts
 
 MoneyLibrary:
@@ -443,10 +436,8 @@ MoneyLibrary:
         return: int
         equals:
             throws: OperandArity
-            if: length(right) != 1
-                throw: OperandArity()
             @: a \left
-            @: b \right[0]
+            @: b \right
             return: a\cents = b\cents && a\currency = b\currency
 
 RetryLibrary:
@@ -455,9 +446,10 @@ RetryLibrary:
     return: int
     retry:
         throws: Attempts
-        if: length(right) < 1 || length(right) > 2
+        @: options \right
+        if: length(options) < 1 || length(options) > 2
             throw: Attempts()
-        int: limit \right[0]
+        int: limit \options[0]
         if: limit < 1 || limit > 31
             throw: Attempts()
         @: request \left
@@ -468,8 +460,8 @@ RetryLibrary:
             if: status != 503
                 return: status
             attempt += 1
-            if: attempt < limit && length(right) = 2
-                @: wait \right[1]
+            if: attempt < limit && length(options) = 2
+                @: wait \options[1]
                 wait(pause)
                 pause *= 2
         ---

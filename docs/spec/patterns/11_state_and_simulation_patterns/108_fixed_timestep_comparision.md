@@ -50,7 +50,7 @@ SimulationMake:
                 throw: TimeOverflow()
             total += elapsed
             i += 1
-        @: state (copy(SimulationState))
+        @: state (copy(@SimulationState))
         state\step := step
         return: state
 
@@ -109,7 +109,7 @@ Frame:
         throws: copy(foldl\throws) copy(range\throws)
         @: next (copy(state))
         next\lag += elapsed
-        foldl(range(0; next\lag / next\step); next; TickFold\advance)
+        foldl(range(0; next\lag / next\step); next; @TickFold\advance)
         return: FxStdPair\make(next; next)
 
 Frames:
@@ -119,7 +119,7 @@ Frames:
     run:
         throws: copy(SimulationMake\make\throws) copy(mapAccumL\throws)
         @: initial SimulationMake\make(step; deltas)
-        @: result mapAccumL(deltas; initial; Frame\advance)
+        @: result mapAccumL(deltas; initial; @Frame\advance)
         return: result\second
 ```
 
@@ -228,8 +228,8 @@ A finite delta stream feeds a fixed-step accumulator. Each whole step performs a
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 913 | 53 |
-| LMX — функциональный | 1091 | 61 |
+| LMX — процедурный | 914 | 53 |
+| LMX — функциональный | 1094 | 61 |
 | C++ | 713 | 28 |
 | JavaScript | <span style="color:#176233"><u>501</u></span> | 20 |
 

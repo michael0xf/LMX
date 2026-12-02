@@ -49,7 +49,7 @@ FxValueSame:
     required: first second
     return: int
     test:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         if: same != 0
             return: FxSeqPredicate\truth(FxApply\apply(same; FxTwo\make(first; second)))
         int: firstArray FxKernel\acceptsRequirement(
@@ -94,19 +94,23 @@ FxUnique:
     required: items
     return: @
     unique:
-        throws: copy(FxThrows\predicate) SequenceElement SequenceSize
-        @: info FxSeqInfo\get(items)
-        int: count length(items)
+        throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
+        @: heldItems items
+        @: info FxSeqInfo\get(heldItems)
+        int: count length(heldItems)
         @: result FxSeqAllocate\make(info\arrayType; count)
+        @: heldSame 0
+        if: count > 1
+            heldSame := same
         int: used 0
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
+            @: item FxSeqRead\read(heldItems; i)
             int: duplicate 0
             int: j 0
             while: j < used
                 @: previous FxSeqRead\read(result; j)
-                if: FxValueSame\test(previous; item; same) != 0
+                if: FxValueSame\test(previous; item; heldSame) != 0
                     duplicate := 1
                     break
                 j += 1
@@ -142,7 +146,7 @@ Example:
 
 `[]: xs` принимает любой Array. Сам вызов не зависит от `int`, строк или конкретного типа элемента. Для исходного сравнительного сценария с целыми числами можно оставить его исходную сигнатуру `[]int: xs`, если это часть согласованного контракта сравнения языков; локальный `Equal` при этом всё равно удаляется.
 
-Полный `throws` показывает ошибки, которые может породить метод. Считаю такую явность преимуществом языка: длинный список не создаёт необходимости скрывать контракт. При многократном использовании одного списка применяется штатное `throws: copy(Throws)`; в ядре выше уже переиспользован существующий `FxThrows\predicate`.
+Полный `throws` показывает ошибки, которые может породить метод. Считаю такую явность преимуществом языка: длинный список не создаёт необходимости скрывать контракт. При многократном использовании одного списка применяется штатное `throws: copy(@Throws)`; в ядре выше уже переиспользован существующий `FxThrows\predicate`.
 
 ## 5. Точное значение «обычного сравнения»
 

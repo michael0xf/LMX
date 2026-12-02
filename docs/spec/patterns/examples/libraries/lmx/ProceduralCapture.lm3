@@ -12,8 +12,8 @@ Curry:
     int: first
     return: @
     capture:
-        @: instance (copy(CapturePrototype))
+        @: instance (merge(@CapturePrototype; ()))
         @: owner parent(instance\inputs)
         owner\saved := first
         owner\binary := binary
-        return: instance\inputs\apply
+        return: @instance\inputs\apply

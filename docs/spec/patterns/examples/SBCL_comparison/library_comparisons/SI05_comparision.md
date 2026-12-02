@@ -18,7 +18,7 @@ FxPartial:
     @: prefix
     return: @
     partial:
-        throws: copy(FxThrows\capture)
+        throws: copy(@FxThrows\capture)
         @: target operation
         @: info FxKernel\signature(subject := target)
         int: n length(info\inputTypes)
@@ -29,7 +29,7 @@ FxPartial:
         @: remaining FxSlice\slice(info\inputTypes; k; n - k)
         @: contract FxSignatures\make(remaining; info\resultType)
         @: policy FxPrefixPolicy\make(target; captured)
-        return: FxWrap\make(contract; FxForwardEngine\run; (copy(())); info\throws; policy)
+        return: FxWrap\make(contract; @FxForwardEngine\run; (copy(())); info\throws; policy)
 ```
 
 ## Common Lisp: отдельная реализация того же профиля

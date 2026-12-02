@@ -91,7 +91,7 @@ FxReentryDeferredControls:
     @: probe
     @: release FxReentryControlProducer\fail(probe)
 
-FxReentryDeferredAround: merge(FxAround FxReentryDeferredControls)
+FxReentryDeferredAround: merge(@FxAround @FxReentryDeferredControls)
 
 FxReentryInnerAcquire:
     return: int
@@ -122,10 +122,10 @@ FxReentryInnerRelease:
 FxReentryOuterAcquire:
     return: int
     run:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         FxReentryBracketJournal\acquires += 1
         FxReentryBracketJournal\outerAcquires += 1
-        @: nested FxAround\around(FxReentryInnerAcquire\run; FxReentryInnerRelease\run; FxReentryInnerAction\run; arguments := (2))
+        @: nested FxAround\around(@FxReentryInnerAcquire\run; @FxReentryInnerRelease\run; @FxReentryInnerAction\run; arguments := (2))
         FxReentryBracketJournal\innerResult := \nested
         return: 10
 
@@ -151,18 +151,18 @@ FxReentryOuterRelease:
 FxReentryBracketCases:
     return: int
     controlDemand:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         FxReentryBracketReset\run()
-        FxReentryDeferredAround\around(acquire := FxReentryBracketAcquire\good; action := FxReentryBracketAction\good; probe := FxReentryBracketJournal)
+        FxReentryDeferredAround\around(acquire := @FxReentryBracketAcquire\good; action := @FxReentryBracketAction\good; probe := @FxReentryBracketJournal)
         return: 0
         catch:
             FxTypeToken:
                 return: 1
     ---
     acquireFailure:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         FxReentryBracketReset\run()
-        FxAround\around(FxReentryBracketAcquire\fail; FxReentryBracketRelease\good; FxReentryBracketAction\good)
+        FxAround\around(@FxReentryBracketAcquire\fail; @FxReentryBracketRelease\good; @FxReentryBracketAction\good)
         return: 0
         catch:
             @: outcome
@@ -171,9 +171,9 @@ FxReentryBracketCases:
                 return: 1
     ---
     actionFailure:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         FxReentryBracketReset\run()
-        FxAround\around(FxReentryBracketAcquire\good; FxReentryBracketRelease\good; FxReentryBracketAction\fail)
+        FxAround\around(@FxReentryBracketAcquire\good; @FxReentryBracketRelease\good; @FxReentryBracketAction\fail)
         return: 0
         catch:
             @: outcome
@@ -182,14 +182,14 @@ FxReentryBracketCases:
                 return: 1
     ---
     success:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         FxReentryBracketReset\run()
-        @: result FxAround\around(FxReentryBracketAcquire\good; FxReentryBracketRelease\good; FxReentryBracketAction\good)
+        @: result FxAround\around(@FxReentryBracketAcquire\good; @FxReentryBracketRelease\good; @FxReentryBracketAction\good)
         return: \result
     releaseFailure:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         FxReentryBracketReset\run()
-        FxAround\around(FxReentryBracketAcquire\good; FxReentryBracketRelease\fail; FxReentryBracketAction\good)
+        FxAround\around(@FxReentryBracketAcquire\good; @FxReentryBracketRelease\fail; @FxReentryBracketAction\good)
         return: 0
         catch:
             @: outcome
@@ -198,7 +198,7 @@ FxReentryBracketCases:
                 return: 1
     ---
     nestedAcquire:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         FxReentryBracketReset\run()
-        @: result FxAround\around(FxReentryOuterAcquire\run; FxReentryOuterRelease\run; FxReentryOuterAction\run; arguments := (3))
+        @: result FxAround\around(@FxReentryOuterAcquire\run; @FxReentryOuterRelease\run; @FxReentryOuterAction\run; arguments := (3))
         return: \result

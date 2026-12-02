@@ -29,8 +29,8 @@ Repository:
             return: row\id = id
     ---
     find:
-        throws: copy(FxThrows\predicate) copy(partial\throws)
-        @: found findFirst(rows; partial(Match\accepts; (id)))
+        throws: copy(@FxThrows\predicate) copy(partial\throws)
+        @: found findFirst(rows; partial(@Match\accepts; (id)))
         if: found\present != 0
             return: \found\value
         @: missing 0
@@ -88,7 +88,7 @@ findFirst выполняет единственный общий поиск; л�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 255 | 18 |
+| LMX | 257 | 18 |
 | Python | 189 | 8 |
 | C# | 227 | 7 |
 

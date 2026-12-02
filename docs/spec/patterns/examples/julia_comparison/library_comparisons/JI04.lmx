@@ -64,7 +64,7 @@ FxUnique:
     required: items
     return: @
     unique:
-        throws: copy(FxThrows\predicate) SequenceElement SequenceSize
+        throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
         @: heldItems items
         @: info FxSeqInfo\get(heldItems)
         int: count length(heldItems)
@@ -102,7 +102,7 @@ FxGroupBy:
     required: items
     return: @
     groupBy:
-        throws: copy(FxThrows\predicate) SequenceElement SequenceSize
+        throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -127,7 +127,7 @@ FxGroupBy:
                     break
                 j += 1
             if: group = 0
-                group := (copy(FxGroup))
+                group := (copy(@FxGroup))
                 group\key := key
                 group\items := FxSeqAllocate\make([]@; 0)
                 FxSeqPush\append(result; group)

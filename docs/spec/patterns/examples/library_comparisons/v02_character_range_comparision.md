@@ -1,10 +1,10 @@
 # Inclusive range: usage and implementation are separate
 
-Edition: 2026-11-27. Client: [V02](../haskell_comparision/source/lmx/V02.lm3), [scenario](../../LMX_examples_and_analogies.ru.md#v02).
+Edition: 2026-12-01. Client: [V02](../haskell_comparision/source/lmx/V02.lm3), [scenario](../../LMX_examples_and_analogies.ru.md#v02).
 
 ## Contract
 
-Two inclusive bounds, original ordered types, no int conversion, reversed interval false. The LMX operand checks exactly two right values and uses comparison priority. Haskell fixes two bounds by a pair and requires Ord. Neither helper is a regular-expression matcher.
+Two inclusive bounds, original ordered types, no int conversion, reversed interval false. The LMX operand receives one right group and checks its two bounds under its own contract; it uses comparison priority. Haskell fixes two bounds by a pair and requires Ord. Neither helper is a regular-expression matcher.
 
 LMX public names: `between`. These names belong to the proposed core; no user library import is needed.
 
@@ -21,9 +21,10 @@ FxBetween:
     return: int
     between:
         throws: RangeArity
-        if: length(right) != 2
+        @: bounds \right
+        if: length(bounds) != 2
             throw: RangeArity()
-        return: \right[0] <= \left && \left <= \right[1]
+        return: \bounds[0] <= \left && \left <= \bounds[1]
 ```
 
 Complete canonical source files for the entry and its LMX dependencies:
@@ -54,8 +55,8 @@ between value (lower, upper) = lower <= value && value <= upper
 
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
-| LMX entry definitions shown above | 182 | 9 | 260 |
-| All reachable LMX source roots, counted once | 251 | 14 | 357 |
+| LMX entry definitions shown above | 199 | 10 | 288 |
+| All reachable LMX source roots, counted once | 240 | 14 | 349 |
 | Complete Haskell comparison module | 315 | 6 | 373 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

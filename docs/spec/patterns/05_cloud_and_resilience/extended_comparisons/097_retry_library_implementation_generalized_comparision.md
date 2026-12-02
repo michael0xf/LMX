@@ -17,7 +17,7 @@ FxRetryEmptyFailure:
     []char: name
     return: @
     make:
-        @: outcome (copy(FxOutcome))
+        @: outcome (int: ok 0; @: value 0; []char: failure ""; @: payload 0)
         sys\resize(outcome\failure; length(name))
         outcome\failure := name
         outcome\payload := (copy(()))
@@ -109,7 +109,7 @@ FxRetryPostJob:
             @: job parent(node)
             if: job\completed != 0
                 return
-            @: result (copy(FxRetryPostResult))
+            @: result ([]char: kind ""; int: attempts 0; @: outcome 0)
             sys\resize(result\kind; length(kind))
             result\kind := kind
             result\attempts := job\attempts
@@ -211,7 +211,9 @@ FxRetryPost:
         throws: FxIndex
         if: attempts < 1 || firstDelay < 0 || maxDelay < firstDelay || timeoutMs <= maxDelay
             throw: FxIndex()
-        @: job (copy(FxRetryPostJob))
+        # Deep merge constructs the real job owner before external refs.
+        @: job (merge(@FxRetryPostJob; ()))
+        job := parent(job\dispatch)
         job\request := request
         job\retryOn := retryOn
         job\limit := attempts
@@ -228,7 +230,7 @@ FxRetryOperationMessage:
     @: arguments ()
     return: @
     run:
-        throws: copy(FxThrows\kernel)
+        throws: copy(@FxThrows\kernel)
         return: FxTry\attempt(operation; arguments)
 
 FxRetryDelayMessage:

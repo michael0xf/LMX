@@ -31,11 +31,11 @@ Curry:
     int: first
     return: @
     capture:
-        @: instance (copy(CapturePrototype))
+        @: instance (merge(@CapturePrototype; ()))
         @: owner parent(instance\inputs)
         owner\saved := first
         owner\binary := binary
-        return: instance\inputs\apply
+        return: @instance\inputs\apply
 
 Addition:
     int: first
@@ -47,13 +47,13 @@ Addition:
 Demo:
     return: int
     run:
-        @: add5 Curry\capture(Addition\apply; 5)
-        @: add100 Curry\capture(Addition\apply; 100)
+        @: add5 Curry\capture(@Addition\apply; 5)
+        @: add100 Curry\capture(@Addition\apply; 100)
         int: saved 1000
         return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)
 ```
 
-[Полный исходник](examples/lmx/procedural/085_currying.lm3). 493 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/procedural/085_currying.lm3). 501 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -69,12 +69,12 @@ Demo:
     return: int
     run:
         throws: copy(curry\throws) FxRecordArity
-        @: add curry(Addition\apply)
+        @: add curry(@Addition\apply)
         @: add5 add(5)
         return: add5(1) * 1000000 + add(100)(1) * 1000 + add5(1)
 ```
 
-[Полный исходник](examples/lmx/085_currying.lm3). 205 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/085_currying.lm3). 206 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
 
 
 ## Haskell
@@ -115,8 +115,8 @@ object CurryingExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 493 | 31 |
-| LMX — функциональный | 205 | 13 |
+| LMX — процедурный | 501 | 31 |
+| LMX — функциональный | 206 | 13 |
 | Haskell | <span style="color:#176233"><u>131</u></span> | 6 |
 | Scala | 169 | 8 |
 

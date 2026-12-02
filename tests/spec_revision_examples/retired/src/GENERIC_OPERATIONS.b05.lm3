@@ -1,0 +1,48 @@
+FxSequenceDifference:
+    @: first
+    @: second
+    @: same 0
+    int: firstStart 0
+    int: count
+    int: secondStart 0
+    required: first second count
+    return: int
+    find:
+        throws: copy(FxThrows\predicate)
+        FxSeqInfo\get(first)
+        FxSeqInfo\get(second)
+        if: firstStart < 0 || secondStart < 0 || count < 0
+            throw: ReceiverIndex()
+        if: firstStart > length(first) || secondStart > length(second)
+            throw: ReceiverIndex()
+        if: count > length(first) - firstStart || count > length(second) - secondStart
+            throw: ReceiverIndex()
+        int: i 0
+        while: i < count
+            if: FxValueSame\test(
+                FxSeqRead\read(first; firstStart + i);
+                FxSeqRead\read(second; secondStart + i);
+                same
+            ) = 0
+                return: i
+            i += 1
+        return: -1
+
+FxEqualFields:
+    @: first
+    @: second
+    @: same 0
+    required: first second
+    return: int
+    equalFields:
+        throws: copy(FxThrows\predicate)
+        FxSeqInfo\get(first)
+        FxSeqInfo\get(second)
+        if: length(first) != length(second)
+            return: 0
+        return: FxSequenceDifference\find(
+            first := first;
+            second := second;
+            same := same;
+            count := length(first)
+        ) < 0

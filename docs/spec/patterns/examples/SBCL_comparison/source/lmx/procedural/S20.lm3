@@ -13,6 +13,6 @@ Example:
     int: value
     return: @
     run:
-        @: counter (copy(Counter))
+        @: counter (int: calls 0)
         int: saved Producer\produce(counter; value)
         return: (saved + saved; counter\calls)

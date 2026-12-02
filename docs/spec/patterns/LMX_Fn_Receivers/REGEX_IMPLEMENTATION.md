@@ -44,7 +44,7 @@ The criterion is recognizability of the action and reuse of its existing mechani
 - Its nested `Call` Structure is actual DATA for `open`, with `source`, `position` and `captures` inputs.
 - `open` returns a nullary candidate cursor with its own copied owner and explicit ordinary state.
 
-Returning the selected method retains its actual parent and lexical links under the normal factory rules. The body uses `parent() = parent(D)`, where `D = parent(C)`, to reach the owner of the nested Call/Next DATA; it does not equate lexical `node` with that DATA. The copied Frame is shared by the collecting container and the actual copied owner through one copy map, so the explicit configuration writes address the same stored fields. Configuration enters those ordinary objects by explicit writes. No address of an automatic local, saved `left/right` activation or reconstructed native stack frame is retained.
+`copy` transfers stored addresses into distinct slots while retaining addressed records and their parents. `merge` instead deeply composes its explicit sources through one common graph map, preserving shared targets/cycles and remapping copied internal parents under the independent/immutable rules. The receiving DATA is not an implicit source. Fresh declarations or multi-source merge provide independent mutable state; duplicate same-level variable declarations are rejected. [Storage and assignment](../../ARRAY_STORAGE.en.md).
 
 A cursor's step returns the existing `Maybe`: `Some` carries an ordinary candidate with a new position and a capture-journal reference; `None` means exhaustion. A successful zero-length candidate is therefore distinct from exhaustion. The internal cursor protocol uses normal nullary calls and explicit state. Public `eachMatch` wraps that protocol with the existing `yield` suspension and declared `Stop` completion. It never catches a callback's `Stop` and misinterprets it as its own exhaustion.
 
@@ -147,30 +147,42 @@ Before search, the public role selects `RxReplacementLiteral\accept` or `RxRepla
 
 ## Operand integration
 
-The established five short Pattern words use `PASS_ARGS_AS_IS = 0`, ordinary unmarked `left`, optional `depth`, `right`, an optional left and required right. The runtime supplies an explicitly empty right vector for a postfix form. `then` has the ready priority obtained from `sys\priority("+")`; the four repetition words use `sys\priority("*")`. Their logical input order is left-to-right. Absent depth keeps the whole Pattern contract; an explicit modifier requires a compatible declared role profile. The existing priority, binding, modifiers and defaults of `|` remain unchanged.
+`then`, `times`, `atLeast` and `atMost` are binary infix operations with
+`left/depth/right`. `optional` is a genuine suffix with `left/depth` only.
+The binary template is checked first; there is no optional-left simulation of
+a prefix operator and no fabricated empty right vector for a suffix.
+`then` uses `sys\priority("+")`; repetitions use `sys\priority("*")`.
 
-An operand method explicitly calls `RxLogicalArguments` inside its body when its own algorithm needs a logical argument sequence. The helper appends the **whole** supplied left reference, if present, followed by the already prepared right elements. It does not reopen a group, unwrap an Array, fold a right tail automatically, re-evaluate any occurrence or inspect written arity to consume neighboring expressions. The parser and transport preserve an absent left and never move the first right argument into it; this method-owned collection is not a universal pre-call binder.
+Each right side is ONE argument. A longer sequence uses a binary chain or the
+ordinary receiver `then(patterns := (p q r))`. The receiver owns its explicit
+list contract; the Expression grouper does not gather an unparenthesized tail.
+`RxLogicalArguments` is now an ordinary binary collector producing `[left right]`.
+The `then` operand delegates directly to `RxSequence\then` with those two
+records. The ordinary receiver still admits zero parts (`emptyPattern`) or
+one part. Explicit nil remains a present invalid Pattern/text value; it is not
+an absent side of a binary operator.
 
-The absence check `left != nil` uses the current [ordinary absence-state comparison](../../LMX_semantics.en.md#colon-declares); it does **not** dereference `left` or read nonexistent payload bytes. In prepared operand ABI, a written nil/uninitialized value has a present reference to its typed record; an omitted left leaves the receiving reference cell uninitialized. Those must remain different. [The explicit-nil fixture](tests/regex/case_nil_left.lmx) checks that nil data is rejected as Pattern/text, rather than silently omitted.
+Grouping selects occurrences without executing producers. The selected
+Pattern operation consumes its reached values once. A produced nonoperator
+`lmx` continues general expansion, whereas a pre-obtained ordinary Pattern
+pointer remains a single value. Use `@PatternStructure` when passing a named
+structure whole. Anonymous grouping containers are not `lmx` links. Named
+links do not invoke a method implicitly: explicit `method()` or `method: args`
+forms invoke it.
 
-The [Expression grouper](../../LMX_semantics.en.md#expression-structural-grouping)
-handles priorities, groups and field streams from the supplied graph. In
-CODE/Expression an ordinary named Structure with the current lexical parent
-follows the ordinary call path; a named Structure with another parent and every
-anonymous Structure are grouped with the actual parent retained. Whole Pattern
-values remain under their receiving value contract. For a group of places, the
-grouper supplies one unnamed Structure. The application adapter passes one `left`
-actual and the current right arguments as an Array of references. The established argument vectors follow from
-that plan and ABI, not a conditional opening pass after grouping. Three right
-Structures remain three elements at that level. P0 retains the graph; Pattern
-values accepted under a whole-value contract are not automatically consumed as
-CODE. This package performs **zero additional openings**.
+The existing binary `|` implementation calls
+`RxAlternativeDispatch\probe(left := left; right := right)` after its
+contract-required consumption. When neither operand is a Pattern, the original
+numeric/Array branch runs with its own arguments. If either is a Pattern, the
+Pattern branch admits the two values and builds `choice`. A longer alternative
+uses a binary chain or `choice(patterns := (...))`; `|=` retains normal
+compound-assignment semantics. No target is selected by trying alternative
+readings of the call's arguments.
 
-All Pattern receivers also have the general operand representation under the [common form contract](../../OPERATION_FORMS.md); the five short words below retain their established arity/priority policies. Both `then` forms delegate to `RxSequence\then`: an ordinary zero-part call returns `emptyPattern`, a single part is returned, and the established operand form requires at least two logical arguments.
-
-The existing `|` implementation calls `RxAlternativeDispatch\probe(left := left; right := right)` after its existing preparation. When `handled` is false, it executes its original numeric/Array algorithm with the original arguments. When at least one logical argument satisfies `Pattern`, the branch requires two or more arguments and admits every one in its explicitly selected Pattern or domain-literal role before constructing `choice`. Arithmetic and Array operations with no Pattern are untouched. `|=` keeps ordinary compound-assignment evaluation and admission.
-
-The archive contains the high-level branch, not the old kernel's implementation body. Connecting that branch at the existing `|` entry is a concrete remaining integration step; replacing `|` with a Pattern-only function would be wrong.
+The archive supplies the high-level branch and source acceptance cases.
+Connection to the existing kernel `|` implementation and production execution
+remain **NOT_RUN**. Whole/RAW/PLACE/TYPE roles and optional depth retain their
+ordinary contracts; no mode property is installed in the operator template.
 
 ## Common kernel gates and failure contract
 
@@ -207,7 +219,7 @@ dynamic callable-failure contract remains the separate gate below.
 
 The implementation also uses the shared sequence layer's `FxSeqInfo`, `FxSeqRead`, `FxSeqPush` and checked-size helper `FxSeqSize`. Their underlying Array metadata and read/admit/write bridges preserve actual dense layout and the direct value-record references of `[]@`. `then` and `choice` do not require a dense source to be boxed into a new reference-array representation before reading its elements.
 
-The ordinary factories additionally need these existing language mechanisms to work on the real kernel: copy with correct lexical/parent maps, returned references to CODE contained in an explicitly stored DATA owner, typed-reference admission, direct calls, checked allocation/resize, `yield`/`Stop`, and ordinary graph-object lifetime retention. `RxPatternFactory` copies `RxPatternOwner`, stores `engine/config` in that graph and returns `owner\Call\open`; the cursor factory stores its state in the same explicit manner. Neither reference captures the factory's CODE locals or keeps its completed activation alive. Active outer DATA frames during an ordinary call follow the [common retention rule](../../LMX_semantics.en.md#retained-data-frame); persistent factory state remains in the copied graph. New Pattern/text values do not need a native object tag or special allocator.
+The ordinary factories additionally need these existing language mechanisms to work on the real kernel: merge with its common graph map and remapped internal parents, returned references to CODE contained in an explicitly stored DATA owner, typed-reference admission, direct calls, checked allocation/resize, `yield`/`Stop`, and ordinary graph-object lifetime retention. `RxPatternFactory` constructs `RxPatternOwner` through `merge(@RxPatternOwner; ())`, selects its actual owner, stores `engine/config` in that graph and returns `owner\Call\open`; the cursor factory stores its state in the same explicit manner. Neither reference captures the factory's CODE locals or keeps its completed activation alive. Active outer DATA frames during an ordinary call follow the [common retention rule](../../LMX_semantics.en.md#retained-data-frame); persistent factory state remains in the copied graph. New Pattern/text values do not need a native object tag or special allocator.
 
 A concrete remaining **common declared-failure integration gate** concerns dynamic callable dependencies. The Pattern and replacement entries must obtain the applicable failure sets through the existing signature/call admission mechanism, compose their finite declared-failure metadata and preserve original failure name and typed payload at the public call boundary. The matcher sources use ordinary direct callbacks and do not catch their failures. A runtime that requires the generic `FxCallFailure` transport envelope may use it internally, but must rethrow the original admitted failure transparently at the specified boundary; it must never reinterpret that envelope as `None`, false, or successful negative lookaround. The exact `throws` metadata must be validated together with these copied callable instances. This source bundle does not claim that this native integration or arbitrary callback failure metadata has already passed a compiler.
 

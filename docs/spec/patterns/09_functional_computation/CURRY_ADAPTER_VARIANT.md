@@ -35,7 +35,7 @@ FxLambdaMiddleEngine:
     @: frame
     return: @
     run:
-        throws: copy(FxThrows\retry)
+        throws: copy(@FxThrows\retry)
         @: activeState state
         @: activeFrame frame
         int: k length(activeState\prefix)
@@ -56,7 +56,7 @@ FxLambdaStages:
     @: prefix
     return: @
     build:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         @: inputs info\inputTypes
         int: n length(inputs)
         int: k length(prefix)
@@ -67,14 +67,14 @@ FxLambdaStages:
             count := 1
         @: ownInputs FxSlice\slice(inputs; k; count)
         @: ownResult info\resultType
-        @: engine FxForwardEngine\run
+        @: engine @FxForwardEngine\run
         @: failures info\throws
         if: k + 1 < n
             ownResult := FxKernel\normalizeType(token := FxTypeTokens\reference[0])
             engine := FxLambdaMiddleEngine\run
             failures := FxFailures\union(failures; FxStageFailures\names())
         @: contract FxSignatures\make(ownInputs; ownResult)
-        @: state (copy(FxCurryState))
+        @: state (@: target 0; @: info 0; @: prefix 0; @: stageBuilder 0)
         state\target := operation
         state\info := info
         state\prefix := prefix
@@ -92,7 +92,7 @@ FxLambda:
     @: operation
     return: @
     lambda:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         @: info FxKernel\signature(subject := operation)
         return: FxLambdaStages\build(operation; info; (copy(())))
 ```

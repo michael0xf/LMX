@@ -3,8 +3,7 @@
 ShapeProbe:
     @: left
     int: depth
-    []@: right
-    const: int: PASS_ARGS_AS_IS 0
+    @: right
     const: int: PRIORITY sys\priority("+")
     return: int
     shape:

@@ -41,7 +41,7 @@ Example:
         throws: copy(bracket\throws)
         Trace\mode := mode
         Trace\events := 0
-        int: value \bracket(Trace\Acquire\open; Trace\Release\close; Trace\Action\use)
+        int: value \bracket(@Trace\Acquire\open; @Trace\Release\close; @Trace\Action\use)
         return: (value; Trace\events)
         catch:
             @: failure

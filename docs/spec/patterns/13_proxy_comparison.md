@@ -48,10 +48,10 @@ requests:
             return: 0
         return: real(value)
     demo:
-        @: request proxy
+        @: request @proxy
         int: denied request(-3)
         int: allowed request(7)
-        request := real
+        request := @real
         return: denied + allowed + request(-3)
 ```
 Внешний вызов: `requests\demo()`. Он не входит в подсчёт.

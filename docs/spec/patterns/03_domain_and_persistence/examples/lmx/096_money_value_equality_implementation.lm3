@@ -6,7 +6,7 @@ FxEquals:
     required: first second
     return: int
     equals:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         @: heldFirst first
         @: heldSecond second
         @: heldProjection projection

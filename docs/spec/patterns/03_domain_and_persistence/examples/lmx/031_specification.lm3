@@ -9,5 +9,5 @@ Predicates:
 SpecificationExample:
     return: @
     build:
-        throws: copy(FxThrows\adapter)
-        return: allOf(predicates := (Predicates\nonnegative; Predicates\below100))
+        throws: copy(@FxThrows\adapter)
+        return: allOf(predicates := (Predicates\nonnegative; @Predicates\below100))

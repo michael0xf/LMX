@@ -8,7 +8,7 @@
 # Explicit depth 0 selects all logical axes, positive d selects d outer axes.
 # Positive d above the actual Array rank is invalid. The selected base entry
 # receives each cell without restarting automatic Array mapping.
-# An absent depth remains absent. Structure/[]@ and text use their actual types;
+# An absent depth remains absent. Graph views, []@ and text use their actual types;
 # typed-record access never implies blind recursive pointer dereferencing.
 # Invalid axes/shape/depth/fuse plans are translator/interpreter diagnostics.
 # Reached numerical, callback and admission failures retain ordinary throws.
@@ -21,12 +21,12 @@ FxArrayExpressionFill:
     @: cell
     int: count
     int: store 1
-    @: writer FxSeqStore\write
+    @: writer @FxSeqStore\write
     int: validate 1
     required: context target cell count
     return: @
     fill:
-        throws: copy(FxThrows\sequencefixture)
+        throws: copy(@FxThrows\sequencefixture)
         @: heldContext context
         @: heldTarget target
         @: heldCell cell
@@ -55,7 +55,7 @@ FxArrayResultTree:
     required: context layout
     return: @
     make:
-        throws: copy(FxThrows\sequencefixture)
+        throws: copy(@FxThrows\sequencefixture)
         return: FxApply\apply(operation := context\allocate; args := (context; layout))
 
 FxArrayBuild:
@@ -76,11 +76,11 @@ FxArrayBuild:
 FxArrayInputsAt:
     @: context
     int: index
-    @: reader FxSeqRead\read
+    @: reader @FxSeqRead\read
     required: context index
     return: @
     at:
-        throws: copy(FxThrows\sequencefixture)
+        throws: copy(@FxThrows\sequencefixture)
         @: heldContext context
         int: heldIndex index
         @: heldReader reader
@@ -112,7 +112,7 @@ FxArrayElementwise:
         throws: copy(FxArrayElementCell\at\throws)
         if: context\singleResult != 0
             return: FxArrayElementCell\at(context; 0)
-        return: FxArrayBuild\build(context; FxArrayElementCell\at)
+        return: FxArrayBuild\build(context; @FxArrayElementCell\at)
 
 # The context selects the actual base entry, not its automatic Array wrapper.
 # Zero means maximum traversal, not whole argument. Positive d traverses exactly
@@ -126,7 +126,7 @@ FxArrayDepthBase:
     required: context inputs
     return: @
     apply:
-        throws: copy(FxThrows\sequencefixture)
+        throws: copy(@FxThrows\sequencefixture)
         @: heldContext context
         @: heldInputs inputs
         if: heldContext\hasResult = 0
@@ -140,7 +140,7 @@ FxArrayDepthCell:
     required: context index
     return: @
     at:
-        throws: copy(FxThrows\sequencefixture)
+        throws: copy(@FxThrows\sequencefixture)
         @: heldContext context
         int: heldIndex index
         @: inputs FxArrayInputsAt\at(heldContext; heldIndex; reader := heldContext\read)
@@ -153,7 +153,7 @@ FxArrayDepth:
     required: context depth inputs
     return: @
     apply:
-        throws: copy(FxThrows\sequencefixture)
+        throws: copy(@FxThrows\sequencefixture)
         @: heldContext context
         int: heldDepth depth
         @: heldInputs inputs
@@ -162,8 +162,8 @@ FxArrayDepth:
             return: FxArrayDepthBase\apply(heldContext; FxArrayInputsAt\at(frame; 0; reader := frame\read))
         frame\root := heldContext
         if: heldContext\hasResult = 0
-            return: FxArrayExpressionFill\fill(frame; heldContext; FxArrayDepthCell\at; frame\count; 0)
-        return: FxArrayBuild\build(frame; FxArrayDepthCell\at)
+            return: FxArrayExpressionFill\fill(frame; heldContext; @FxArrayDepthCell\at; frame\count; 0)
+        return: FxArrayBuild\build(frame; @FxArrayDepthCell\at)
 
 # One indexed executor for every [op rules], not an implementation per symbol.
 # term(context,output,reduction) follows the common prepared coordinate map:
@@ -183,7 +183,7 @@ FxArrayIndexedCell:
     required: context index
     return: @
     at:
-        throws: copy(FxThrows\sequencefixture)
+        throws: copy(@FxThrows\sequencefixture)
         @: heldContext context
         int: heldIndex index
         if: heldContext\hasReduction = 0
@@ -215,7 +215,7 @@ FxArrayIndexed:
         throws: copy(FxArrayIndexedCell\at\throws)
         if: context\singleResult != 0
             return: FxArrayIndexedCell\at(context; 0)
-        return: FxArrayBuild\build(context; FxArrayIndexedCell\at)
+        return: FxArrayBuild\build(context; @FxArrayIndexedCell\at)
 
 # Whole matmul prepares its automatic axis rules and then reuses this executor.
 # No hidden conjugation, singleton-axis broadcast, min/max or GF(2) inference.
@@ -237,7 +237,7 @@ FxArrayFirstStart:
     required: context index
     return: @
     make:
-        return: (copy(FxArrayFoldState))
+        return: (int: present 0; @: value 0)
 
 FxArrayInitialStart:
     @: context
@@ -245,8 +245,8 @@ FxArrayInitialStart:
     required: context index
     return: @
     make:
-        throws: copy(FxThrows\sequencefixture)
-        @: state (copy(FxArrayFoldState))
+        throws: copy(@FxThrows\sequencefixture)
+        @: state (int: present 0; @: value 0)
         state\value := FxApply\apply(context\cloneInitial; FxOne\make(context\initial))
         state\present := 1
         return: state
@@ -266,26 +266,26 @@ FxArrayIndexDefaults:
         int: skipEvaluation 0
 
 FxArrayProductProfile:
-    copy(FxArrayIndexDefaults)
-    @: start FxArrayInitialStart\make
+    copy(@FxArrayIndexDefaults)
+    @: start @FxArrayInitialStart\make
     @: kernel `*`
     @: reduce `+`
 
 FxArrayMinPlusProfile:
-    copy(FxArrayIndexDefaults)
-    @: start FxArrayFirstStart\make
+    copy(@FxArrayIndexDefaults)
+    @: start @FxArrayFirstStart\make
     @: kernel `+`
     @: reduce min
 
 FxArrayBooleanProductProfile:
-    copy(FxArrayIndexDefaults)
-    @: start FxArrayInitialStart\make
+    copy(@FxArrayIndexDefaults)
+    @: start @FxArrayInitialStart\make
     @: kernel `&`
     @: reduce `|`
 
 FxArrayGf2ProductProfile:
-    copy(FxArrayIndexDefaults)
-    @: start FxArrayInitialStart\make
+    copy(@FxArrayIndexDefaults)
+    @: start @FxArrayInitialStart\make
     @: kernel `&`
     @: reduce `^`
 
@@ -296,7 +296,7 @@ FxArraySnapshot:
     required: source
     return: @
     capture:
-        throws: copy(FxThrows\sequencefixture)
+        throws: copy(@FxThrows\sequencefixture)
         FxSeqInfo\get(source)
         @: out FxSeqAllocate\make([]@; length(source))
         int: i 0
@@ -347,7 +347,7 @@ FxFusePrepared:
     required: context
     return: @
     run:
-        throws: copy(FxThrows\sequencefixture)
+        throws: copy(@FxThrows\sequencefixture)
         if: context\singleResult != 0
             return: FxApply\apply(context\cell; FxTwo\make(context; (0 record)))
         return: FxArrayBuild\build(context; context\cell)

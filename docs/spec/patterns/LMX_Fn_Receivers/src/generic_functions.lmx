@@ -10,11 +10,12 @@
 # Все захваченные зависимости — явные поля state. Исходное объявление
 # получателя определяет, разрешено ли для данного имени dynamic-связывание.
 #
-# prefix is any ready Array: Structure/[]@ supplies stored value records;
+# prefix is any ready Array: a graph storage view supplies stored addresses; []@ stores raw void pointers;
 # dense []T supplies one actual through its real typed access. It is never
 # reinterpreted as a pointer array. Примитивы принимаются
 # и сохраняются по значению; ссылочные значения сохраняют цель. copy(prefix)
-# для этого НЕ используется, поскольку он глубоко копировал бы цели ссылок.
+# копирует хранимые адреса, а не записи {type value}; он не заменяет приём
+# каждого значения по требованию типа целевого входа.
 #
 # Схема FxKernel\signature(subject): inputTypes, resultType, hasResult, names,
 # throws. subject — callable либо описание Name :: DATA. resultType всегда имеет описание,
@@ -34,25 +35,21 @@
 FxPreparedOperands:
     @: left
     int: depth
-    []@: right
-    const: int: PASS_ARGS_AS_IS 0
+    @: right
 
 # DATA/TYPE/RAW/PLACE and whole-family profiles retain their consuming roles.
 # An explicit depth requires a declared applicable profile; a mismatch is a
 # translator/interpreter diagnostic, never an invented callable throw.
-# Снимок уже принятого значения через существующий prepared operand protocol.
-# Ресивер принимает указатель на значение слева; RHS не разворачивает его.
-# Для postfix (value record) общий handler передаёт present empty right Array.
-# Поддержка lifetime проверяется отдельно в приёмке для четырёх комбинаций executors.
+# Suffix record selects one occurrence and obtains its typed value once.
+# Its VALUE_WHOLE consumer retains that record without dereferencing its payload.
+# There is no fabricated right input or empty-right vector.
 FxRecordOperands:
-    copy: FxPreparedOperands
+    @: left
+    int: depth
     const: int: PRIORITY sys\priority("+")
-    required: left right
+    required: left
     return: @
     record:
-        throws: FxRecordArity
-        if: length(right) != 0
-            throw: FxRecordArity()
         return: left
 
 # Неинициализированная запись @ служит TYPE SPEC, а не нулевым значением.
@@ -90,7 +87,7 @@ FxConcat:
     []char: second
     return: []char
     concat:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         @: out FxSeqConcat\concat(parts := (first; second))
         return: \out
 
@@ -98,7 +95,7 @@ FxDecimal:
     int: number
     return: []char
     decimal:
-        throws: copy(FxThrows\selection)
+        throws: copy(@FxThrows\selection)
         if: number < 0
             throw: FxIndex()
         return: FxFormat\format(number)
@@ -135,7 +132,7 @@ FxLabels:
     int: count
     return: @
     labels:
-        throws: copy(FxThrows\selection)
+        throws: copy(@FxThrows\selection)
         if: count < 0
             throw: FxIndex()
         @: out (copy(()))
@@ -154,7 +151,7 @@ FxSlice:
     int: count
     return: @
     slice:
-        throws: copy(FxThrows\selection)
+        throws: copy(@FxThrows\selection)
         if: start < 0 || count < 0 || start > length(values)
             throw: FxIndex()
         if: count > length(values) - start
@@ -170,11 +167,11 @@ FxSignatures:
     @: result
     return: @
     make:
-        throws: copy(FxThrows\selection)
+        throws: copy(@FxThrows\selection)
         @: labels FxLabels\labels(length(inputs))
         @: data FxKernel\signatureData(inputs := inputs; result := result; labels := labels)
         Built :: data
-        return: Built
+        return: @Built
 
 FxBuild:
     @: contract
@@ -206,7 +203,7 @@ FxRecordAdapter:
     required: typeToken
     return: @
     make:
-        throws: copy(FxThrows\selection)
+        throws: copy(@FxThrows\selection)
         @: inputType FxKernel\normalizeType(typeToken)
         @: noResult FxKernel\normalizeType(void)
         @: inputs FxKernel\signatureData(
@@ -214,7 +211,7 @@ FxRecordAdapter:
             noResult;
             FxLabels\labels(1)
         )
-        @: state (copy(FxRecordAdapterState))
+        @: state (@: record 0; @FxRecordConstructor: constructor 0)
         state\record := FxRecordOperands\record
         @: resultType FxKernel\normalizeType(FxTypeTokens\reference[0])
         @: failures FxCaptureFailures\names()
@@ -240,7 +237,7 @@ FxCaptureOne:
     @: sourceRecord
     return: @
     capture:
-        throws: copy(FxThrows\selection) FxRecordArity
+        throws: copy(@FxThrows\selection) FxRecordArity
         @: receiver FxRecordAdapter\make(requirement)
         return: receiver(p0 := \sourceRecord)
 
@@ -249,7 +246,7 @@ FxCapturePrefix:
     @: prefix
     return: @
     capture:
-        throws: copy(FxThrows\capture)
+        throws: copy(@FxThrows\capture)
         @: sourcePrefix prefix
         @: sourceTypes inputTypes
         if: length(sourcePrefix) > length(sourceTypes)
@@ -270,7 +267,7 @@ FxPartial:
     @: prefix
     return: @
     partial:
-        throws: copy(FxThrows\capture)
+        throws: copy(@FxThrows\capture)
         @: target operation
         @: info FxKernel\signature(subject := target)
         int: n length(info\inputTypes)
@@ -281,7 +278,7 @@ FxPartial:
         @: remaining FxSlice\slice(info\inputTypes; k; n - k)
         @: contract FxSignatures\make(remaining; info\resultType)
         @: policy FxPrefixPolicy\make(target; captured)
-        return: FxWrap\make(contract; FxForwardEngine\run; (copy(())); info\throws; policy)
+        return: FxWrap\make(contract; @FxForwardEngine\run; (copy(())); info\throws; policy)
 
 FxCurryState:
     @: target 0
@@ -297,7 +294,7 @@ FxLambdaMiddleEngine:
     @: frame
     return: @
     run:
-        throws: copy(FxThrows\retry)
+        throws: copy(@FxThrows\retry)
         @: activeState state
         @: activeFrame frame
         int: k length(activeState\prefix)
@@ -312,7 +309,7 @@ FxLambdaStages:
     @: prefix
     return: @
     build:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         @: inputs info\inputTypes
         int: n length(inputs)
         int: k length(prefix)
@@ -323,14 +320,14 @@ FxLambdaStages:
             count := 1
         @: ownInputs FxSlice\slice(inputs; k; count)
         @: ownResult info\resultType
-        @: engine FxForwardEngine\run
+        @: engine @FxForwardEngine\run
         @: failures info\throws
         if: k + 1 < n
             ownResult := FxKernel\normalizeType(token := FxTypeTokens\reference[0])
             engine := FxLambdaMiddleEngine\run
             failures := FxFailures\union(failures; FxStageFailures\names())
         @: contract FxSignatures\make(ownInputs; ownResult)
-        @: state (copy(FxCurryState))
+        @: state (@: target 0; @: info 0; @: prefix 0; @: stageBuilder 0)
         state\target := operation
         state\info := info
         state\prefix := prefix
@@ -346,7 +343,7 @@ FxLambda:
     @: operation
     return: @
     lambda:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         @: info FxKernel\signature(subject := operation)
         return: FxLambdaStages\build(operation; info; (copy(())))
 
@@ -354,7 +351,7 @@ FxFlip:
     @: operation
     return: @
     flip:
-        throws: copy(FxThrows\permutation)
+        throws: copy(@FxThrows\permutation)
         @: info FxKernel\signature(subject := operation)
         int: n length(info\inputTypes)
         if: n < 2
@@ -422,13 +419,13 @@ FxUncurry:
     @: failures
     return: @
     uncurry:
-        throws: copy(FxThrows\selection)
+        throws: copy(@FxThrows\selection)
         @: info FxKernel\signature(subject := contract)
-        @: state (copy(FxUncurryState))
+        @: state (@: operation 0; @: contract 0; @: failures 0; int: count 0; int: hasResult 0)
         state\operation := operation
         state\contract := contract
         state\failures := failures
         state\count := length(info\inputTypes)
         state\hasResult := info\hasResult
         @: flatContract FxSignatures\make(info\inputTypes; info\resultType)
-        return: FxWrap\make(flatContract; FxUncurryEngine\run; state; failures; FxOwnPolicy\make(flatContract))
+        return: FxWrap\make(flatContract; @FxUncurryEngine\run; state; failures; FxOwnPolicy\make(flatContract))

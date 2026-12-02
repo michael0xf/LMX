@@ -140,7 +140,7 @@ for row in catalog:
         if not variant.get('roles') or not variant.get('implementation_contract'):
             errors.append('variant lacks role/actual contract '+row['name'])
 
-for required in ['(a b c) := (b c a)', '(a b c) := copy(s)']:
+for required in ['(a b c) := (b c a)', '(a b c) := (copy(s))']:
     if required not in code:
         errors.append(f'missing current assignment example: {required}')
 
@@ -158,7 +158,7 @@ if 'fun:\n    const:\n' not in public:
 if re.search(r'^\s*@:\s+fn\s',public,re.M):
     errors.append('removed public fn alias remains')
 for row in catalog:
-    if '        @: '+spell(row['name'])+' '+row['api'] not in public:
+    if '        @: '+spell(row['name'])+' @'+row['api'] not in public:
         errors.append('missing constant export '+row['name'])
 public_names = [decode(n) for n in re.findall(r'^        @: ('+IDENT+r') ', public, re.M)]
 if set(public_names) != {row['name'] for row in catalog}:

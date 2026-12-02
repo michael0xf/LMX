@@ -20,7 +20,7 @@ FxSeqProbeScale:
     int: factor 3
     return: int
     run:
-        throws: copy(FxThrows\fixture)
+        throws: copy(@FxThrows\fixture)
         return: value * factor
 
 FxSeqProbeSubtract:
@@ -28,7 +28,7 @@ FxSeqProbeSubtract:
     int: value
     return: int
     run:
-        throws: copy(FxThrows\fixture)
+        throws: copy(@FxThrows\fixture)
         return: accumulated - value
 
 FxSeqProbeLog:
@@ -38,7 +38,7 @@ FxSeqProbeOdd:
     int: value
     return: int
     run:
-        throws: copy(FxThrows\fixture)
+        throws: copy(@FxThrows\fixture)
         FxSeqProbeLog\calls += 1
         return: value % 2 != 0
 
@@ -46,7 +46,7 @@ FxSeqProbeBelowFive:
     int: value
     return: int
     run:
-        throws: copy(FxThrows\fixture)
+        throws: copy(@FxThrows\fixture)
         FxSeqProbeLog\calls += 1
         return: value < 5
 
@@ -54,14 +54,14 @@ FxSeqProbeDuplicate:
     int: value
     return: @
     run:
-        throws: copy(FxThrows\fixture)
+        throws: copy(@FxThrows\fixture)
         return: ([]int: [value value])
 
 FxSeqProbeKey:
     int: value
     return: int
     run:
-        throws: copy(FxThrows\fixture)
+        throws: copy(@FxThrows\fixture)
         return: value % 2
 
 FxSeqProbeSameKey:
@@ -69,30 +69,30 @@ FxSeqProbeSameKey:
     int: second
     return: int
     run:
-        throws: copy(FxThrows\fixture)
+        throws: copy(@FxThrows\fixture)
         return: first = second
 
 FxSeqProbeSome:
     int: value
     return: @
     run:
-        throws: copy(FxThrows\fixture)
+        throws: copy(@FxThrows\fixture)
         return: FxSome\some(value := (value FxRecordOperands\record))
 
 FxSeqProbeNumeric:
     return: int
     run:
-        throws: copy(FxThrows\sequencefixture)
+        throws: copy(@FxThrows\sequencefixture)
         []int: input [1 2 3]
-        @: mapped FxMap\map(input; FxSeqProbeScale\run)
+        @: mapped FxMap\map(input; @FxSeqProbeScale\run)
         FxSeqProbeEqualInts\check(mapped; (3; 6; 9))
         sys\assert(sys\typeof(mapped) = []@)
-        @: filtered FxFilter\filter(input; FxSeqProbeOdd\run)
+        @: filtered FxFilter\filter(input; @FxSeqProbeOdd\run)
         FxSeqProbeEqualInts\check(filtered; (1; 3))
         sys\assert(sys\typeof(filtered) = []int)
-        @: total FxFold\fold(input; (10 FxRecordOperands\record); FxSeqProbeSubtract\run)
+        @: total FxFold\fold(input; (10 FxRecordOperands\record); @FxSeqProbeSubtract\run)
         sys\assert(\total = 4)
-        @: states FxScan\scan(input; (10 FxRecordOperands\record); FxSeqProbeSubtract\run)
+        @: states FxScan\scan(input; (10 FxRecordOperands\record); @FxSeqProbeSubtract\run)
         FxSeqProbeEqualInts\check(states; (10; 9; 7; 4))
         @: positions FxSeqRange\range(1; 7; 2)
         FxSeqProbeEqualInts\check(positions; (1; 3; 5))
@@ -113,16 +113,16 @@ FxSeqProbeNumeric:
         @: listed FxSeqList\list(input)
         input[0] := 100
         FxSeqProbeEqualInts\check(listed; (1; 2; 3))
-        @: flattened FxSeqBind\bind((1; 2); FxSeqProbeDuplicate\run)
+        @: flattened FxSeqBind\bind((1; 2); @FxSeqProbeDuplicate\run)
         FxSeqProbeEqualInts\check(flattened; (1; 1; 2; 2))
         @: zipped FxZip\zip(first := (1; 2; 3); second := (10; 20))
         sys\assert(length(zipped) = 2)
         @FxPair: pair zipped[1]
         sys\assert(\pair\first = 2 && \pair\second = 20)
-        @: traversed FxTraverse\traverse((1; 2); FxSeqProbeSome\run)
+        @: traversed FxTraverse\traverse((1; 2); @FxSeqProbeSome\run)
         sys\assert(traversed\present = 1)
         FxSeqProbeEqualInts\check(traversed\value; (1; 2))
-        @: groups FxGroupBy\groupBy((1; 2; 3; 4); FxSeqProbeKey\run; FxSeqProbeSameKey\run)
+        @: groups FxGroupBy\groupBy((1; 2; 3; 4); @FxSeqProbeKey\run; @FxSeqProbeSameKey\run)
         sys\assert(length(groups) = 2)
         @FxGroup: firstGroup groups[0]
         FxSeqProbeEqualInts\check(firstGroup\items; (1; 3))
@@ -145,33 +145,33 @@ FxSeqProbeQueries:
             ReceiverIndex
         []int: input [2 4 5 8]
         FxSeqProbeLog\calls := 0
-        sys\assert(FxSeqAny\any(input; FxSeqProbeOdd\run) = 1)
+        sys\assert(FxSeqAny\any(input; @FxSeqProbeOdd\run) = 1)
         sys\assert(FxSeqProbeLog\calls = 3)
         FxSeqProbeLog\calls := 0
-        sys\assert(FxSeqAll\all(input; FxSeqProbeBelowFive\run) = 0)
+        sys\assert(FxSeqAll\all(input; @FxSeqProbeBelowFive\run) = 0)
         sys\assert(FxSeqProbeLog\calls = 3)
         FxSeqProbeLog\calls := 0
-        @: found FxSeqIndex\index(input; FxSeqProbeOdd\run)
+        @: found FxSeqIndex\index(input; @FxSeqProbeOdd\run)
         sys\assert(found\present = 1 && \found\value = 2)
         sys\assert(FxSeqProbeLog\calls = 3)
         FxSeqProbeLog\calls := 0
-        sys\assert(FxSeqCount\count(input; FxSeqProbeOdd\run) = 1)
+        sys\assert(FxSeqCount\count(input; @FxSeqProbeOdd\run) = 1)
         sys\assert(FxSeqProbeLog\calls = 4)
         []int: empty []
-        sys\assert(FxSeqAny\any(empty; FxSeqProbeOdd\run) = 0)
-        sys\assert(FxSeqAll\all(empty; FxSeqProbeOdd\run) = 1)
-        sys\assert(FxSeqCount\count(empty; FxSeqProbeOdd\run) = 0)
-        @: missing FxSeqIndex\index(empty; FxSeqProbeOdd\run)
+        sys\assert(FxSeqAny\any(empty; @FxSeqProbeOdd\run) = 0)
+        sys\assert(FxSeqAll\all(empty; @FxSeqProbeOdd\run) = 1)
+        sys\assert(FxSeqCount\count(empty; @FxSeqProbeOdd\run) = 0)
+        @: missing FxSeqIndex\index(empty; @FxSeqProbeOdd\run)
         sys\assert(missing\present = 0)
         sys\assert(FxSeqProbeLog\calls = 4)
-        @: zeroIndex FxSeqIndex\index((1); FxSeqProbeOdd\run)
+        @: zeroIndex FxSeqIndex\index((1); @FxSeqProbeOdd\run)
         sys\assert(zeroIndex\present = 1 && \zeroIndex\value = 0)
         return: 1
 
 FxSeqProbeMutation:
     return: int
     run:
-        throws: copy(FxThrows\mutationfixture)
+        throws: copy(@FxThrows\mutationfixture)
         []int: values [1 2 3 4]
         @: alias values
         @: replaced FxSeqReplaceRange\replaceRange(values; 1; 3; (9; 8; 7))
@@ -207,7 +207,7 @@ FxSeqProbeMutation:
 FxSeqProbeSpliceDense:
     return: int
     run:
-        throws: copy(FxThrows\mutationfixture)
+        throws: copy(@FxThrows\mutationfixture)
         []int: values [1 2 3 4]
         @: alias values
         @: removed FxSeqSplice\splice(values; 1; 3; (9; 8; 7))
@@ -242,7 +242,7 @@ FxSeqProbeSpliceDense:
 FxSeqProbeSpliceReferences:
     return: int
     run:
-        throws: copy(FxThrows\mutationfixture)
+        throws: copy(@FxThrows\mutationfixture)
         @: first (int: width 1)
         @: second (int: width 2)
         @: third (int: width 3)
@@ -271,7 +271,7 @@ FxSeqProbeSpliceReferences:
 FxSeqProbeSpliceTypedReferences:
     return: int
     run:
-        throws: copy(FxThrows\mutationfixture)
+        throws: copy(@FxThrows\mutationfixture)
         int: first 10
         int: second 20
         int: third 30
@@ -293,7 +293,7 @@ FxSeqProbeSpliceTypedReferences:
 FxSeqProbeSpliceEmpty:
     return: int
     run:
-        throws: copy(FxThrows\mutationfixture)
+        throws: copy(@FxThrows\mutationfixture)
         []int: values [1 2]
         @: alias values
         @: emptyCut FxSeqSplice\splice(values; 1; 1; (7))
@@ -316,7 +316,7 @@ FxSeqProbeSpliceEmpty:
 FxSeqProbeSpliceBadInsert:
     return: int
     run:
-        throws: copy(FxThrows\mutationfixture)
+        throws: copy(@FxThrows\mutationfixture)
         []int: values [1 2 3]
         @: alias values
         # A valid first inserted value must not commit before the bad second.
@@ -336,7 +336,7 @@ FxSeqProbeSpliceBadBounds:
     required: begin end
     return: int
     run:
-        throws: copy(FxThrows\mutationfixture)
+        throws: copy(@FxThrows\mutationfixture)
         []char: values "abc"
         @: alias values
         FxSeqSplice\splice(values; begin; end; "X")
@@ -373,7 +373,7 @@ FxSeqProbeBadMask:
 FxSeqProbeBadInsert:
     return: int
     run:
-        throws: copy(FxThrows\mutationfixture)
+        throws: copy(@FxThrows\mutationfixture)
         []int: values [1 2]
         FxSeqReplaceRange\replaceRange(values; 0; 1; (7; "bad"))
         return: 0
@@ -385,7 +385,7 @@ FxSeqProbeBadInsert:
 FxSeqProbeZeroStep:
     return: int
     run:
-        throws: copy(FxThrows\rangefixture)
+        throws: copy(@FxThrows\rangefixture)
         FxSeqRange\range(2; 2; 0)
         return: 0
         catch:
@@ -399,7 +399,7 @@ FxSeqProbeRangeBoundary:
     required: maxInt
     return: int
     run:
-        throws: copy(FxThrows\rangefixture)
+        throws: copy(@FxThrows\rangefixture)
         []int: values FxSeqRange\range(maxInt - 1; maxInt; 2)
         sys\assert(length(values) = 1 && values[0] = maxInt - 1)
         return: 1
@@ -407,7 +407,7 @@ FxSeqProbeRangeBoundary:
 FxSequenceExamples:
     return: int
     run:
-        throws: copy(FxThrows\sequencefixture)
+        throws: copy(@FxThrows\sequencefixture)
         sys\assert(FxSeqProbeNumeric\run() = 1)
         sys\assert(FxSeqProbeQueries\run() = 1)
         sys\assert(FxSeqProbeMutation\run() = 1)

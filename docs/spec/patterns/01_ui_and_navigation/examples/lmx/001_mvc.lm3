@@ -4,13 +4,13 @@ Model:
         node\count += 1
 
 View:
-    @: model Model
+    @: model @Model
     return: int
     render:
         return: model\count
 
 Controller:
-    @: model Model
+    @: model @Model
     click:
         model\increment()
 

@@ -1,0 +1,326 @@
+{
+  "audit": "foreign-controls-and-historical-receipts",
+  "created_at_utc": "2026-12-02T03:10:12.196447+00:00",
+  "baseline_root": "<original-archive>/LMX",
+  "work_root": ".",
+  "mode": "READ_ONLY_REPOSITORY_COMPARISON",
+  "production_execution_performed": false,
+  "scope": [
+    "docs/spec/patterns",
+    "docs/spec/examples"
+  ],
+  "findings": [],
+  "foreign_source_files": {
+    "count": 370,
+    "unchanged_count": 370,
+    "changed_or_missing": [],
+    "baseline_set_sha256": "ed0670a9d9473d0b59d2b36cf15daa81856467567889c8a1c9b712317ca0cd98",
+    "work_set_sha256": "ed0670a9d9473d0b59d2b36cf15daa81856467567889c8a1c9b712317ca0cd98",
+    "by_extension": {
+      ".cpp": 6,
+      ".cs": 49,
+      ".erl": 15,
+      ".go": 55,
+      ".hs": 43,
+      ".java": 41,
+      ".jl": 31,
+      ".js": 1,
+      ".lisp": 32,
+      ".mjs": 2,
+      ".pl": 24,
+      ".pm": 7,
+      ".py": 43,
+      ".rs": 6,
+      ".scala": 8,
+      ".ts": 7
+    },
+    "selection": "Non-LMX code extensions under the scoped trees, excluding tools/validation/tests directories and the explicit external operator adapter."
+  },
+  "all_non_lmx_code_files": {
+    "count": 469,
+    "unchanged_count": 455,
+    "changed_or_missing": [
+      "docs/spec/examples/external_gpl_operators/run.py",
+      "docs/spec/patterns/LMX_Fn_Receivers/tools/assemble.py",
+      "docs/spec/patterns/LMX_Fn_Receivers/tools/build_operation_catalog.py",
+      "docs/spec/patterns/LMX_Fn_Receivers/tools/check_operand_depth_contract.py",
+      "docs/spec/patterns/LMX_Fn_Receivers/tools/sync_effects.py",
+      "docs/spec/patterns/examples/SBCL_comparison/tools/rebuild.py",
+      "docs/spec/patterns/examples/julia_comparison/tools/rebuild.py",
+      "docs/spec/patterns/examples/perl_comparison/tools/rebuild.py",
+      "docs/spec/patterns/examples/tools/refresh_examples_statistics.py",
+      "docs/spec/patterns/examples/tools/update_receiver_comparisons.py",
+      "docs/spec/patterns/tools/publish_pdfs.py",
+      "docs/spec/patterns/tools/publish_workbooks.mjs",
+      "docs/spec/patterns/tools/rebuild_manifests.py",
+      "docs/spec/patterns/tools/verify_publication.py"
+    ],
+    "baseline_set_sha256": "2880668066190db437c1c4ff7d88098c30deaa3af8024931c593a53452a3eda9",
+    "work_set_sha256": "9de3db035266826b014a7317645538b122f4ecb08448f724e02a75248d749928",
+    "changed_file_classification": {
+      "docs/spec/examples/external_gpl_operators/run.py": "operator harness adapted to consume one explicit right group; foreign algorithms unchanged",
+      "docs/spec/patterns/LMX_Fn_Receivers/tools/assemble.py": "publication, source-contract or metadata tooling",
+      "docs/spec/patterns/LMX_Fn_Receivers/tools/build_operation_catalog.py": "publication, source-contract or metadata tooling",
+      "docs/spec/patterns/LMX_Fn_Receivers/tools/check_operand_depth_contract.py": "publication, source-contract or metadata tooling",
+      "docs/spec/patterns/LMX_Fn_Receivers/tools/sync_effects.py": "publication, source-contract or metadata tooling",
+      "docs/spec/patterns/examples/SBCL_comparison/tools/rebuild.py": "publication, source-contract or metadata tooling",
+      "docs/spec/patterns/examples/julia_comparison/tools/rebuild.py": "publication, source-contract or metadata tooling",
+      "docs/spec/patterns/examples/perl_comparison/tools/rebuild.py": "publication, source-contract or metadata tooling",
+      "docs/spec/patterns/examples/tools/refresh_examples_statistics.py": "publication, source-contract or metadata tooling",
+      "docs/spec/patterns/examples/tools/update_receiver_comparisons.py": "publication, source-contract or metadata tooling",
+      "docs/spec/patterns/tools/publish_pdfs.py": "publication, source-contract or metadata tooling",
+      "docs/spec/patterns/tools/publish_workbooks.mjs": "publication, source-contract or metadata tooling",
+      "docs/spec/patterns/tools/rebuild_manifests.py": "publication, source-contract or metadata tooling",
+      "docs/spec/patterns/tools/verify_publication.py": "publication, source-contract or metadata tooling"
+    }
+  },
+  "external_operator_adapter": {
+    "path": "docs/spec/examples/external_gpl_operators/run.py",
+    "unchanged_functions": [
+      "finite_vector",
+      "mip_max",
+      "cut_between",
+      "apply_example",
+      "vertex_id",
+      "resolve",
+      "fields",
+      "is_structure",
+      "name",
+      "parent",
+      "binding",
+      "obtain"
+    ],
+    "changed_functions": [
+      "main",
+      "invoke"
+    ],
+    "interpretation": "Only invoke/main changed to pack and consume a single right group. mip_max, cut_between and finite_vector are unchanged."
+  },
+  "embedded_foreign_json": {
+    "files": 273,
+    "foreign_fields": 1154,
+    "foreign_listing_objects": 234,
+    "changes": []
+  },
+  "embedded_foreign_markdown": {
+    "files": 441,
+    "baseline_foreign_fences": 541,
+    "changes": []
+  },
+  "historical_runtime_p0_stdout_data": {
+    "count": 321,
+    "unchanged_count": 321,
+    "changed_or_missing": [],
+    "baseline_set_sha256": "6227d97ea5f80ef5c178d25e1ed64ca6bc525061b7fd3c73d42bad2963475eae",
+    "work_set_sha256": "6227d97ea5f80ef5c178d25e1ed64ca6bc525061b7fd3c73d42bad2963475eae"
+  },
+  "all_golden_files": {
+    "count": 258,
+    "unchanged_count": 258,
+    "changed_or_missing": [],
+    "baseline_set_sha256": "a6f87dfb8a94d96b4dda68149d335c8f9acc09b4efd31cb1743d660b4db40c9a",
+    "work_set_sha256": "a6f87dfb8a94d96b4dda68149d335c8f9acc09b4efd31cb1743d660b4db40c9a"
+  },
+  "dated_validation_files": {
+    "count": 204,
+    "unchanged_count": 203,
+    "changed_or_missing": [
+      "docs/spec/patterns/validation/statistics_20261122.json"
+    ],
+    "baseline_set_sha256": "ef3561b1551c635dc7f1eef1a1f84192da7de6c3cd7b1799b7ba019523cade65",
+    "work_set_sha256": "904b85268fe326859d0d5302387261796147b0a51d05390982c6c41da8ac9a33",
+    "allowed_changed_current_metadata": [
+      "docs/spec/patterns/validation/statistics_20261122.json"
+    ],
+    "note": "statistics_20261122.json is a current code-size/hash aggregate despite its dated filename; no runtime/execution/status field changed."
+  },
+  "current_validation_data": {
+    "count": 323,
+    "unchanged_count": 315,
+    "changed_or_missing": [
+      "docs/spec/patterns/examples/julia_comparison/validation/implementation_dependencies.json",
+      "docs/spec/patterns/examples/julia_comparison/validation/source_checks.json",
+      "docs/spec/patterns/examples/perl_comparison/validation/implementation_dependencies.json",
+      "docs/spec/patterns/examples/perl_comparison/validation/library_coverage.json",
+      "docs/spec/patterns/examples/validation/receiver_library_counts.json",
+      "docs/spec/patterns/validation/statistics_20261122.json",
+      "docs/spec/validation/array_storage_reference_report.json",
+      "docs/spec/validation/type_declaration_checks.json"
+    ],
+    "baseline_set_sha256": "ef360f5b91e4c2df2ec2de2456d79bc3fe4f2bb483faae8ab01285c8bcb4f9ed",
+    "work_set_sha256": "8dcee87c88d0b82092b4e0e04d13a1e9063812a376bf5b7bec13b6a4253890ad"
+  },
+  "pass_provenance_checks": {
+    "retained_array_storage_verdicts": [
+      {
+        "case": "012_flatten_rank1",
+        "source": "docs/spec/examples/array_storage/012_flatten_rank1.lm3",
+        "source_unchanged": true,
+        "status_values_unchanged": true,
+        "statuses": {
+          "production_p0": "PASS",
+          "production_translator": "PASS",
+          "lmx_runtime": "INTERPRETER_PASS"
+        }
+      },
+      {
+        "case": "014_flat_lines_width3",
+        "source": "docs/spec/examples/array_storage/014_flat_lines_width3.lm3",
+        "source_unchanged": true,
+        "status_values_unchanged": true,
+        "statuses": {
+          "production_p0": "PASS",
+          "production_translator": "PASS",
+          "lmx_runtime": "INTERPRETER_PASS"
+        }
+      },
+      {
+        "case": "016_nested_rank3",
+        "source": "docs/spec/examples/array_storage/016_nested_rank3.lm3",
+        "source_unchanged": true,
+        "status_values_unchanged": true,
+        "statuses": {
+          "production_p0": "PASS",
+          "production_translator": "PASS",
+          "lmx_runtime": "INTERPRETER_PASS"
+        }
+      },
+      {
+        "case": "017_partial_rank3",
+        "source": "docs/spec/examples/array_storage/017_partial_rank3.lm3",
+        "source_unchanged": true,
+        "status_values_unchanged": true,
+        "statuses": {
+          "production_p0": "PASS",
+          "production_translator": "PASS",
+          "lmx_runtime": "INTERPRETER_PASS"
+        }
+      },
+      {
+        "case": "020_mixed_nesting_depth",
+        "source": "docs/spec/examples/array_storage/020_mixed_nesting_depth.lm3",
+        "source_unchanged": true,
+        "status_values_unchanged": true,
+        "statuses": {
+          "production_p0": "PASS",
+          "production_translator": "PASS",
+          "lmx_runtime": "INTERPRETER_PASS"
+        }
+      },
+      {
+        "case": "011_ragged_rank2",
+        "source": "docs/spec/examples/array_storage/negative/011_ragged_rank2.lm3",
+        "source_unchanged": true,
+        "status_values_unchanged": true,
+        "statuses": {
+          "production_p0": "PASS"
+        }
+      },
+      {
+        "case": "013_explicit_wrong_width",
+        "source": "docs/spec/examples/array_storage/negative/013_explicit_wrong_width.lm3",
+        "source_unchanged": true,
+        "status_values_unchanged": true,
+        "statuses": {
+          "production_p0": "PASS"
+        }
+      },
+      {
+        "case": "015_flat_lines_width5",
+        "source": "docs/spec/examples/array_storage/negative/015_flat_lines_width5.lm3",
+        "source_unchanged": true,
+        "status_values_unchanged": true,
+        "statuses": {
+          "production_p0": "PASS"
+        }
+      },
+      {
+        "case": "018_partial_wrong_layer",
+        "source": "docs/spec/examples/array_storage/negative/018_partial_wrong_layer.lm3",
+        "source_unchanged": true,
+        "status_values_unchanged": true,
+        "statuses": {
+          "production_p0": "PASS"
+        }
+      },
+      {
+        "case": "019_explicit_groups_override_total",
+        "source": "docs/spec/examples/array_storage/negative/019_explicit_groups_override_total.lm3",
+        "source_unchanged": true,
+        "status_values_unchanged": true,
+        "statuses": {
+          "production_p0": "PASS"
+        }
+      }
+    ],
+    "unchanged_foreign_PASS_listings": 17,
+    "foreign_listing_failures": [],
+    "sbcl_implementation_verdicts": [
+      {
+        "id": "SI01",
+        "runtime_execution": {
+          "LMX": "NOT_RUN",
+          "SBCL": "PASS"
+        },
+        "unchanged_verdicts": true
+      },
+      {
+        "id": "SI02",
+        "runtime_execution": {
+          "LMX": "NOT_RUN",
+          "SBCL": "PASS"
+        },
+        "unchanged_verdicts": true
+      },
+      {
+        "id": "SI03",
+        "runtime_execution": {
+          "LMX": "NOT_RUN",
+          "SBCL": "PASS"
+        },
+        "unchanged_verdicts": true
+      },
+      {
+        "id": "SI04",
+        "runtime_execution": {
+          "LMX": "NOT_RUN",
+          "SBCL": "PASS"
+        },
+        "unchanged_verdicts": true
+      },
+      {
+        "id": "SI05",
+        "runtime_execution": {
+          "LMX": "NOT_RUN",
+          "SBCL": "PASS"
+        },
+        "unchanged_verdicts": true
+      },
+      {
+        "id": "SI06",
+        "runtime_execution": {
+          "LMX": "NOT_RUN",
+          "SBCL": "PASS"
+        },
+        "unchanged_verdicts": true
+      }
+    ],
+    "violations": [],
+    "conclusion": "No old runtime/P0 PASS was reassigned to a changed LMX source hash in the audited current manifests. Retained positive LMX verdicts are only for byte-identical storage cases; changed storage cases remain NOT_RUN. Other positive current validation values are source checks or host reference checks."
+  },
+  "preservation_status": "PASS",
+  "documentation_format_status": "PASS",
+  "limitations": [
+    "No production LMX parser/translator/runtime was executed. This audit verifies preservation and metadata provenance, not new-language runtime correctness.",
+    "The work tree may continue to receive publication metadata updates from the parent agent; set hashes identify the compared preservation cohorts."
+  ],
+  "resolved_observations": [
+    {
+      "paths": [
+        "docs/spec/patterns/lmx_beauty.en.md",
+        "docs/spec/patterns/lmx_beauty.ru.md"
+      ],
+      "reason": "An edited code fence was initially joined to prose and the RU explanation still described a right-argument array. Reported to parent without editing; a subsequent read-only rerun confirms corrected fences, all 541 foreign fenced blocks preserved, and obsolete RU phrase removed."
+    }
+  ]
+}

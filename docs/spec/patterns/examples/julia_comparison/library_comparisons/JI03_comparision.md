@@ -19,7 +19,7 @@ FxSeqReplaceRange:
     required: target begin end values
     return: @
     replaceRange:
-        throws: copy(FxThrows\mutation)
+        throws: copy(@FxThrows\mutation)
         @: info FxSeqInfo\get(target)
         FxSeqInfo\get(values)
         int: removed FxSeqBounds\count(target; begin; end)
@@ -77,7 +77,7 @@ FxSeqSplice:
     required: target begin end values
     return: @
     splice:
-        throws: copy(FxThrows\mutation)
+        throws: copy(@FxThrows\mutation)
         # Snapshot the removed range before reserve, resize, or any target
         # write. Slice preserves the complete physical element profile and
         # copies outer slots only: referenced targets remain shared.
@@ -94,7 +94,7 @@ FxSeqAppend:
     required: target values
     return: @
     append:
-        throws: copy(FxThrows\mutation)
+        throws: copy(@FxThrows\mutation)
         FxSeqInfo\get(target)
         int: end length(target)
         return: FxSeqReplaceRange\replaceRange(target; end; end; values)
@@ -160,7 +160,7 @@ end
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 2362 | 3452 | 85 |
+| LMX | 2365 | 3455 | 85 |
 | Julia | <span style="color:#176233"><u>1230</u></span> | 1668 | 50 |
 
 Общие зависимости считаются один раз; отдельные style-копии библиотечных тел не создаются. Runtime execution: NOT_RUN.

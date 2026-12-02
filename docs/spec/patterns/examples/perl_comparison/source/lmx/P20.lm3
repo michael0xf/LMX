@@ -3,7 +3,7 @@ RepeatedWord:
     return: @FxMaybe
     parse:
         throws: copy(byteText\throws) copy(atLeast\throws) copy(capture\throws) copy(sameAs\throws) copy(RxThenOperand\then\throws) copy(wholeMatch\throws) copy(captureValue\throws)
-        @: parsed wholeMatch(byteText(text); (then capture("word"; (asciiLetter atLeast 1)) " " sameAs("word")))
+        @: parsed wholeMatch(byteText(text); then(patterns := (capture("word"; (asciiLetter atLeast 1)) " " sameAs("word"))))
         if: parsed\present = 0
             return: none()
         return: captureValue(parsed\value; "word")
@@ -13,5 +13,5 @@ Example:
     return: @
     run:
         throws: copy(filterMap\throws)
-        @: repaired filterMap(lines; RepeatedWord\parse)
+        @: repaired filterMap(lines; @RepeatedWord\parse)
         return: (repaired; length(lines) - length(repaired))

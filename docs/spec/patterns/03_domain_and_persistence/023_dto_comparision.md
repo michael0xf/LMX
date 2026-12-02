@@ -21,7 +21,7 @@ Export:
     @: account
     return: @
     dto:
-        return: (merge(AccountDto; (int: id account\id; int: cents account\cents)))
+        return: (merge(@AccountDto; (int: id account\id; int: cents account\cents)))
 ```
 
 AccountDto — independent-шаблон двух готовых примитивных полей. dto копирует его, явно записывает вычисленные значения в слоты и возвращает готовый DTO. HTTP-профиль LMX уже передаёт application/lmx; проекция предшествует сериализации и Message intake. Сокращение 23-Nov: One merge initializes both independent DTO fields; the source account is not returned.
@@ -70,7 +70,7 @@ AccountDto — independent-шаблон двух готовых примитив
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 136 | 8 |
+| LMX | 137 | 8 |
 | Python | 145 | 7 |
 | C# | 197 | 5 |
 

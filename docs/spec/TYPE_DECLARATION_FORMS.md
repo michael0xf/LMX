@@ -74,21 +74,19 @@ redeclarations in one program.
 | T02 | `@int: left` | A named, uninitialized reference to int. |
 | T03 | `[]Model: arr` | A named, uninitialized array place whose elements satisfy Model. |
 | T04 | `[]int: values` | A named, uninitialized array-of-int place. |
-| T05 | `[]Model: arr [Model Model]` | One named array initialized with two references to the existing Model value. |
-| T06 | `[]Model: [Model Model]` | One anonymous array with the same two element values; no variable is invented. |
+| T05 | `[]Model: arr [@Model @Model]` | One named array initialized with two references to the existing Model value. |
+| T06 | `[]Model: [@Model @Model]` | One anonymous array with the same two element values; no variable is invented. |
 | T07 | `[]int: values [1 2 3]` | One named int array initialized with three elements. |
 | T08 | `[]int: [1 2 3]` | One anonymous int array initialized with three elements. |
+
+The table rows are independent fragments. For example, the initialized named
+and anonymous forms can be written in one program without redeclaring arr:
 
 ```lmx
 @Model: p
 @int: left
-
-[]Model: arr
-[]int: values
-
-[]Model: arr [Model Model]
-[]Model: [Model Model]
-
+[]Model: arr [@Model @Model]
+[]Model: [@Model @Model]
 []int: values [1 2 3]
 []int: [1 2 3]
 ```
@@ -111,13 +109,16 @@ undeclared name. A same-named value elsewhere does not change these roles.
 No initializer means typed absence with zero payload bytes. It does not allocate
 an empty Array or manufacture a null reference. An explicitly written `[]`
 initializer does create an empty Array, and an explicitly written `0` initializer
-for an admitted pointer is null. The existing rules for DATA, CODE, repeated
-declarations, const/immutable places and admission continue to apply.
+for an admitted pointer is null. DATA/CODE placement, const/immutable places
+and admission keep their ordinary rules. Repeated same-named variable
+declarations at one level are forbidden; repeated execution of one source
+declaration is not a second declaration. Same-named Structures may coexist and
+are selected explicitly by occurrence index.
 
 The square constructor admits each element against the complete left requirement
 and retains its actual value, reference identity and supported storage profile.
-Two occurrences of `Model` do not implicitly copy its fields or construct two new
-Model objects. Initializer expressions execute once in their ordinary order;
+The two explicit `@Model` occurrences preserve the same Structure identity;
+they neither expand its fields nor construct two new Model objects. Initializer expressions execute once in their ordinary order;
 ready source records are not executed as code. Admission of an existing Array
 does not retag its actual elements or invent a new storage layout.
 
@@ -165,7 +166,9 @@ the arrays or pointees described by it.
 | `[]@[]int` | `[]@[]int: links` | Ordinary Array of references satisfying the int-array requirement; no extra container kind. |
 | `[]@@int` | `[]@@int: chains` | Array of references of depth two. |
 | `@[]@int` | `@[]@int: pointerArrayPtr` | Reference to an array of int references. |
-| `[]@` | `[]@: refs` | The existing Structure/reference-array requirement. |
+| `[]@` | `[]@: refs` | Array of raw void-pointer values. |
+| `lmx` | `lmx: link` | Typed pointer to an existing LMX Structure; no independent Array header. |
+| `[]lmx` | `[]lmx: links` | Array storing such Structure pointers directly. |
 | `@[]Model` | `@[]Model: modelsPtr` | Reference to an array with the complete Model element requirement. |
 
 A prefix applies to the entire base type. `[]@Lib\Model` is an Array of references to `Lib\Model`, and `@[]Lib\Model` is a reference to an Array of that type. Qualified bases retain their path as written. A round group attached to a
@@ -212,13 +215,14 @@ or the empty Array value `[]` in VALUE role.
 ## 3. Universal references are still ordinary value declarations
 
 ```lmx
-@: model Model
-@: resource Resource
+@: model @Model
+@: resource @Resource
 ```
 
-Both declarations create void pointers. `Model` and `Resource` are the values that supply their targets.
-For another example, let `myModel` denote a Structure satisfying `Model`. In `@: ptr myModel`,
-`ptr` is a void pointer to that Structure. In `@Model: ptr myModel`, the place name and target
+Both declarations create void-pointer places. Explicit `@Model` and `@Resource`
+supply pointers to the existing Structures without expanding their fields.
+For another example, let `myModel` denote a Structure satisfying `Model`. In `@: ptr @myModel`,
+`ptr` is a void pointer to that Structure. In `@Model: ptr @myModel`, the place name and target
 are the same, and the `@Model` head requires the target to satisfy `Model`. Omitting the value
 as in `@Model: ptr` leaves a typed pointer place uninitialized. The same argument order applies in
 `@: Model p`: `Model` names the void-pointer place and `p` supplies its value. Preserve these roles when migrating declarations.
@@ -235,9 +239,9 @@ call meaning.
 | Head and name | The complete type is in the head; a declaration NAME is consumed as written, without evaluating a same-named value. |
 | Anonymous square initialization | T06 and T08 yield one Array value and declare no invented name; named and anonymous initializers have the same element admission. |
 | Absence versus empty | T03/T04 remain uninitialized; an explicit empty square initializer creates an initialized empty Array. |
-| Model identity | Both positions of `[Model Model]` preserve the original reference identity without deep copy or reparenting. |
+| Model identity | Both positions of `[@Model @Model]` preserve the original reference identity without deep copy or reparenting. |
 | Composition | Pointer/array prefix order, complete model requirements and arbitrary supported finite depth survive normalization, copy, serialization, interpreter and native lowering. |
-| Value initializers | Genuine `@: model Model` and `@: resource Resource` remain valid universal-reference initializers. |
+| Value initializers | Genuine `@: model @Model` and `@: resource @Resource` remain valid universal-reference initializers. |
 | Source carriers | Check standalone `.lmx`/`.lm3` files, Markdown LMX fences, JSON code fields and source-generating strings; generated mirrors agree with canonical inputs. |
 | Declaration, call and write | `[N]T: value`, `T[N]: args` and `T[N] := value` select declaration, call and write before effects. |
 
@@ -245,8 +249,9 @@ Square brackets also retain their other ordinary roles. An attached type
 prefix `[]T` or `[N]T` constructs an unsized or sized axis requirement in TYPE;
 `a[i]` indexes a value in VALUE/PLACE; a square initializer
 supplies elements. Standalone `[items]` in VALUE position constructs an ordinary
-anonymous reference Array, with the same element contract as `[]@: [items]`.
-It is one VALUE even when empty or singleton. A single `arr[k]` is flat access
+anonymous Array using its constructor's element-storage contract. Square
+syntax alone does not give it `lmx` or `[]@` type. It is one VALUE even when
+empty or singleton; no special sole-argument or sole-Structure rule opens it. A single `arr[k]` is flat access
 at every rank; a complete adjacent coordinate chain uses the same flat storage.
 Backslash indexes use ordinary Structure paths: when i selects struct2 and j
 selects field, `struct\struct2\field` equals `struct[i]\[j]`, and
@@ -265,7 +270,10 @@ When the required dimensions are available, `arr[5]` and `arr[1][0][1]`
 address the same place without manufacturing row or layer objects. Flat access
 remains available when complete coordinates cannot be resolved.
 
-Every Array retains the same primary Lmx with parent/length/storage. Capacity
+Every Array object retains its primary Lmx with parent/length/storage. A
+`lmx` variable stores a pointer to an existing Structure and allocates no copy
+of that header. Assigning this value copies the pointer and preserves the
+receiving place's declared type. Capacity
 is independent of TYPE: at capacity=length no extra reserve entry is needed;
 otherwise an optional capacity-only entry uses the existing arena association.
 `sys\capacity` reads the association or returns length. No hidden shape prefix
@@ -680,8 +688,15 @@ Array rank in a type constructor is the positive number of logical axes; `.(d)op
 
 Once cells are selected, the wrapper invokes the base handler without another automatic Map that would erase depth. Unsupported remaining Array cells are diagnosed. Explicit ordinary operations in a user's body are unaffected. Scalars and explicitly held arguments contribute no synthetic axes.
 
-Ordinary Array operators are pointwise, including `*` and `:=`. `[*]` selects a matrix/tensor product; `.:` assigns a slice with RHS broadcasting. Structure `[]@` is admitted to the same Array mechanism with actual typed records; text remains an Array of its character type. Unsupported element operations are ordinary application diagnostics, not a container-class exclusion.
+Ordinary Array operators are pointwise, including `*` and `:=`. `[*]` selects
+a matrix/tensor product; `.:` assigns a slice with RHS broadcasting. The element
+contract remains concrete: `[]int` stores ints, `[]@` raw pointers, and `[]lmx`
+validated Structure pointers. Text remains an Array of its character type.
+Unsupported element operations are application diagnostics. In Expression and
+call arguments, a nonoperator `lmx` is expanded by the common sequence rule,
+including when produced by computation; passing the Structure whole uses
+explicit `@Struct`. Anonymous groups are not type `lmx`.
 
-The complete descriptor required for a particular Array is available through its **system parent**. Ordinary templates and copy/merge build a derived access context while retaining source/owner references, logical region, lifetime and rights. A same-named user field is not a hidden header accessor. Context does not refine an owner's canonical type from initializer rows. Persistent Views initially retain their source and reject invalidating backing/shape/length changes; temporary depth-selected cells cannot escape without retained context or materialization. [Storage and parent contract](ARRAY_STORAGE.en.md#parent-context).
+The complete descriptor required for a particular Array is available through its **system parent**. Ordinary construction and deep merge build a derived access context; copy transfers prepared field addresses with shared original targets. Their respective contracts preserve required source/owner relationships, logical region, lifetime and rights. A same-named user field is not a hidden header accessor. Context does not refine an owner's canonical type from initializer rows. Persistent Views initially retain their source and reject invalidating backing/shape/length changes; temporary depth-selected cells cannot escape without retained context or materialization. [Storage and parent contract](ARRAY_STORAGE.en.md#parent-context).
 
 This distinction preserves all prefix type forms and the TypeRef ABI above. New `[op ...]` grammar is documented in [the bracket subparser](BRACKET_SUBPARSER.en.md); complete algebra, result, View and execution contracts are in [the tensor specification](TENSOR_EXPRESSIONS.md). These documents specify support to implement; production acceptance remains NOT_RUN.

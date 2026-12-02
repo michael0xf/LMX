@@ -17,11 +17,9 @@ TypeData:
     int: damage 2
 
 First:
-    @: kind TypeData
-
+    @: kind @TypeData
 Second:
-    @: kind TypeData
-
+    @: kind @TypeData
 Operations:
     @: item
     return: int
@@ -29,9 +27,9 @@ Operations:
         return: item\kind\damage
     demo:
         TypeData\damage := 2
-        int: before damage(item := First)
+        int: before damage(item := @First)
         TypeData\damage := 3
-        return: before * 10 + damage(item := Second)
+        return: before * 10 + damage(item := @Second)
 ```
 
 Вызов Operations\demo(). TypeData — пользовательский доменный объект, не физический type code записи и не замена typeof.
@@ -96,7 +94,7 @@ def demo():
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 225 | 16 |
+| LMX | 229 | 16 |
 | Java | 283 | 11 |
 | Python | 265 | 14 |
 

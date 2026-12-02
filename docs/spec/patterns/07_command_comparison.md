@@ -45,7 +45,7 @@ CommandState:
 
 commands:
     @: state
-    @: command add_two
+    @: command @add_two
     return: int
     add_two:
         state\value += 2
@@ -54,9 +54,9 @@ commands:
     invoke:
         command(state)
     demo:
-        @: state (copy(CommandState))
+        @: state (int: value 0)
         invoke(state)
-        invoke(state; twice)
+        invoke(state; @twice)
         return: state\value
 ```
 Внешний вызов: `commands\demo()`. Он не входит в подсчёт.

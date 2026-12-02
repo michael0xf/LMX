@@ -4,7 +4,7 @@ FxMap:
     required: items transform
     return: @
     map:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -25,7 +25,7 @@ FxFilter:
     required: items accepts
     return: @
     filter:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: sourceItems items
         @: info FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -76,7 +76,7 @@ FxScan:
     required: items seed step
     return: @
     scan:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -103,7 +103,7 @@ FxSeqAny:
     required: items accepts
     return: int
     any:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -125,7 +125,7 @@ FxSeqAll:
     required: items accepts
     return: int
     all:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -147,7 +147,7 @@ FxSeqBind:
     required: items next
     return: @
     bind:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: heldItems items
         FxSeqInfo\get(heldItems)
         int: count length(heldItems)

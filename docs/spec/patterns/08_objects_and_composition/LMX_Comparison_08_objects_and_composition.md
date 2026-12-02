@@ -1,6 +1,6 @@
 # Объекты, зависимости и композиция
 
-Редакция 24 ноября 2026 года. Полные размеры листингов.
+Редакция 1 декабря 2026 года. Полные размеры листингов.
 
 ## Объекты, зависимости и композиция
 
@@ -8,16 +8,16 @@
 
 | ID | Сценарий | LMX | Java | Python | Слой |
 | --- | --- | --- | --- | --- | --- |
-| 072 | Dependency Injection | 163 | 246 | <span style="color:#176233"><u>154</u></span> | Сценарий |
-| 073 | Service Locator | 223 | 238 | <span style="color:#176233"><u>151</u></span> | Сценарий |
-| 074 | Null Object | 138 | 205 | <span style="color:#176233"><u>98</u></span> | Сценарий |
-| 075 | Object Pool | <span style="color:#176233"><u>266</u></span> | 350 | 280 | Сценарий |
-| 076 | Simple Factory | 201 | 155 | <span style="color:#176233"><u>141</u></span> | Сценарий |
+| 072 | Dependency Injection | 165 | 246 | <span style="color:#176233"><u>154</u></span> | Сценарий |
+| 073 | Service Locator | 224 | 238 | <span style="color:#176233"><u>151</u></span> | Сценарий |
+| 074 | Null Object | 139 | 205 | <span style="color:#176233"><u>98</u></span> | Сценарий |
+| 075 | Object Pool | <span style="color:#176233"><u>268</u></span> | 350 | 280 | Сценарий |
+| 076 | Simple Factory | 211 | 155 | <span style="color:#176233"><u>141</u></span> | Сценарий |
 | 077 | Multiton | <span style="color:#176233"><u>246</u></span> | 283 | 291 | Сценарий |
-| 078 | Marker Interface | <span style="color:#176233"><u>175</u></span> | 238 | 177 | Сценарий |
-| 079 | Fluent Interface | 285 | 251 | <span style="color:#176233"><u>220</u></span> | Сценарий |
-| 080 | Type Object | <span style="color:#176233"><u>225</u></span> | 283 | 265 | Сценарий |
-| 081 | Extension Object | <span style="color:#176233"><u>255</u></span> | 285 | 308 | Сценарий |
+| 078 | Marker Interface | 178 | 238 | <span style="color:#176233"><u>177</u></span> | Сценарий |
+| 079 | Fluent Interface | 280 | 251 | <span style="color:#176233"><u>220</u></span> | Сценарий |
+| 080 | Type Object | <span style="color:#176233"><u>229</u></span> | 283 | 265 | Сценарий |
+| 081 | Extension Object | <span style="color:#176233"><u>257</u></span> | 285 | 308 | Сценарий |
 
 Java показывает номинальные интерфейсы, классы и явные объектные контракты; Python — динамическую композицию и функции. Такое сравнение не вынуждает все языки копировать Java-иерархии и выявляет реальные различия nominal/structural.
 

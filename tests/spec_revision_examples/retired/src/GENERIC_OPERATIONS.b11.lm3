@@ -1,0 +1,41 @@
+RxClassConfig:
+    @: values 0
+    int: inverted 0
+
+RxClassMake:
+    @: values
+    int: inverted
+    required: values inverted
+    return: @
+    make:
+        @: config (copy(RxClassConfig))
+        config\values := values
+        config\inverted := inverted
+        return: RxPrimitiveMake\make(RxClassProbe\probe; config)
+
+RxMembers:
+    @: values
+    required: values
+    return: @
+    oneOf:
+        return: RxClassMake\make(values; 0)
+    noneOf:
+        return: RxClassMake\make(values; 1)
+
+RxClassProbe:
+    @RxClassConfig: payload
+    @RxPreparedSource: source
+    int: position
+    @: captures
+    return: int
+    probe:
+        throws: copy(FxThrows\predicate) FxShape SequenceSize PatternArgument PatternEncoding
+        @: prepare source\domain\literalUnits
+        @: values prepare(value := payload\values; profile := source\profile)
+        if: position = length(source\units)
+            return: -1
+        @: item FxSeqRead\read(source\units; position)
+        int: found FxKeyIndex\find(values; item) >= 0
+        if: found = payload\inverted
+            return: -1
+        return: position + 1

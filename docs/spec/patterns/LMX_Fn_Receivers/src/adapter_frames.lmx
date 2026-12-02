@@ -37,7 +37,7 @@ FxOwnPolicy:
     make:
         throws: FxIndex FxKernelFailure FxTypeToken
         @: info FxKernel\signature(contract)
-        @: out (copy(FxInputPolicy))
+        @: out (@: source 0; @: positions 0; @: boundPositions 0; @: boundValues 0; @: pendingPositions 0; int: sourcePolicy 0)
         out\source := contract
         out\positions := FxIndices\make(0; length(info\inputTypes))
         out\boundPositions := (copy(()))
@@ -58,7 +58,7 @@ FxSourcePolicy:
     @: pendingPositions
     return: @
     make:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         @: info FxKernel\signature(operation)
         int: n length(info\inputTypes)
         if: length(boundPositions) != length(boundValues)
@@ -88,7 +88,7 @@ FxSourcePolicy:
             if: \covered[i] = 0
                 throw: FxArity()
             i += 1
-        @: out (copy(FxInputPolicy))
+        @: out (@: source 0; @: positions 0; @: boundPositions 0; @: boundValues 0; @: pendingPositions 0; int: sourcePolicy 0)
         out\source := operation
         out\positions := FxSlice\slice(positions; 0; length(positions))
         out\boundPositions := FxSlice\slice(boundPositions; 0; length(boundPositions))
@@ -101,7 +101,7 @@ FxFullPolicy:
     @: operation
     return: @
     make:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         @: info FxKernel\signature(operation)
         @: empty (copy(()))
         return: FxSourcePolicy\make(operation; FxIndices\make(0; length(info\inputTypes)); empty; empty; empty)
@@ -111,7 +111,7 @@ FxPrefixPolicy:
     @: captured
     return: @
     make:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         @: info FxKernel\signature(operation)
         int: n length(info\inputTypes)
         int: k length(captured)
@@ -120,7 +120,7 @@ FxPrefixPolicy:
         return: FxSourcePolicy\make(operation; FxIndices\make(k; n - k); FxIndices\make(0; k); captured; (copy(())))
 
 # These entries describe existing call transport. They are not user values,
-# not a lazy Array type, and never undergo the ordinary single-Structure W/E.
+# not a lazy Array type, and never undergo a second ordinary actual expansion.
 # A place entry is internal transport of an already selected source place,
 # identified by destination position and (frame, sourcePosition). It is NOT a
 # source declaration actual or an eagerly evaluated `pN`. The kernel provider
@@ -144,7 +144,7 @@ FxReadyEntry:
     @: value
     return: @
     make:
-        @: out (copy(FxTransportEntry))
+        @: out (int: position 0; int: kind 0; @: value 0; @: frame 0; int: sourcePosition 0)
         out\position := position
         out\kind := FxTransportKinds\const\ready
         out\value := value
@@ -156,7 +156,7 @@ FxPlaceEntry:
     int: sourcePosition
     return: @
     make:
-        @: out (copy(FxTransportEntry))
+        @: out (int: position 0; int: kind 0; @: value 0; @: frame 0; int: sourcePosition 0)
         out\position := position
         out\kind := FxTransportKinds\const\place
         out\frame := frame
@@ -203,14 +203,14 @@ FxFrameAttempt:
     @: frame
     return: @
     attempt:
-        throws: copy(FxThrows\kernel)
+        throws: copy(@FxThrows\kernel)
         return: FxKernel\enter(frame; frame\failures)
 
 FxFrameApply:
     @: frame
     return: @
     apply:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         @: outcome FxFrameAttempt\attempt(frame)
         if: outcome\ok = 0
             throw: FxCallFailure(outcome)
@@ -225,7 +225,7 @@ FxInvokeEntries:
     @: failures
     return: @
     attempt:
-        throws: copy(FxThrows\kernel)
+        throws: copy(@FxThrows\kernel)
         @: callFailures failures
         @: prepared FxKernel\prepare(operation; entries)
         finally:
@@ -237,7 +237,7 @@ FxApplyEntries:
     @: entries
     return: @
     apply:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         @: info FxKernel\signature(operation)
         @: outcome FxInvokeEntries\attempt(operation; entries; info\throws)
         if: outcome\ok = 0
@@ -249,7 +249,7 @@ FxApplyPlaces:
     @: frame
     return: @
     apply:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         return: FxApplyEntries\apply(operation; FxFrameEntries\make(frame))
 
 # Memoization explicitly observes all exposed accepted values, in position order,
@@ -259,7 +259,7 @@ FxFrameSnapshot:
     @: frame
     return: @
     snapshot:
-        throws: copy(FxThrows\snapshot)
+        throws: copy(@FxThrows\snapshot)
         @: activeFrame frame
         @: out (copy(()))
         sys\resize(out; length(activeFrame\inputTypes))
@@ -294,7 +294,7 @@ FxFrameObserve:
         int: i 0
         while: i < length(out)
             @: slot FxKernel\frameSlot(frame; i; demand := 0)
-            @: observation (copy(FxArgumentObservation))
+            @: observation (int: position 0; int: supplied 0; int: ready 0; int: declaration 0; int: ownPlace 0; int: transparentPlace 0; []char: state ""; @: requirement 0; @: value)
             observation\position := i
             observation\supplied := slot\supplied
             observation\ready := slot\ready
@@ -316,5 +316,5 @@ FxForwardEngine:
     @: frame
     return: @
     run:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         return: FxFrameApply\apply(frame)

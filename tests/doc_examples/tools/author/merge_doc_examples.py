@@ -473,7 +473,7 @@ def merge(root: Path, baseline: Path, path_map, revision):
             allocated.append(identifier)
             row = dict(id=identifier, kind='fragment', places='0', p0='-',
                        build='-', run='-', **{'class':'не проверен'}, step_or_fix='-',
-                       note=f'добавлено или изменено редакцией {revision}; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился')
+                       note=f'добавлено или изменено редакцией {revision}; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился')
             known[identifier] = {'row':row,'data':places[0]['data'],'extension':extension}
             by_hash[digest] = identifier
         row = dict(known[identifier]['row'])
@@ -518,7 +518,7 @@ def merge(root: Path, baseline: Path, path_map, revision):
         retired_rows.append(dict(item['row'], source_sha256=sha(item['data']),
                                  source=f'retired/src/{identifier}{item["extension"]}',
                                  retired_reason='changed_at_recorded_place' if successors[identifier] else 'no_current_occurrence',
-                                 successor_ids=';'.join(sorted(successors[identifier]))))
+                                 successor_ids=';'.join(sorted(successors[identifier])) or '-'))
     historic_places = []
     for place in sorted(prior, key=lambda p:(p['id'],p['doc'],int(p['line']),p['revision'])):
         if place['id'] in retired_ids:
@@ -618,7 +618,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)
     parser.add_argument('--baseline', type=Path, required=True)
-    parser.add_argument('--revision', default='2026-11-29')
+    parser.add_argument('--revision', default='2026-12-01')
     parser.add_argument('--path-map', type=Path,
                         default=Path(__file__).parent/'haskell/path_mapping.json')
     parser.add_argument('--check', action='store_true')

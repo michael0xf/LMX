@@ -42,7 +42,7 @@
 
 **Импорт и переданные формы.** import открывает корневые const-объявления DATA; пользовательские структуры константны без отдельного const. Обычные переменные не импортируются, DATA импортированного метода не меняется. Квалифицированный вызов также может обойтись без import. В Iterator аргумент-декларация сохраняет свою форму до исполнения iteration(), затем предоставляет общее место item телу. [Import и декларации в аргументах](../LMX_semantics.en.md#declaration-arguments)
 
-**Копирование и потоки полей.** `import`, `copy` и `merge` в любом месте записи получают обычные аргументы в роли CODE. `copy` принимает один допущенный источник, `merge` — не меньше двух; оба выдают поток полей. Когда нужен один объект, поток явно собирается в группу: `(copy(Product))` или `(merge(Model Settings))`. Текущая принимающая структура не становится дополнительным источником `merge`. Ресиверы остаются в исходном графе, а их результаты обрабатываются в namespace. У обычных вызовов W/E-правила сохраняются и после группировки. Группировщик Expression строит по дереву левый участок и правый поток текущего уровня; для группы мест группировщик собирает ссылки в безымянную Structure для `left`. Адаптер передаёт один левый аргумент и массив правых ссылок в `right`. В `(a b) op (c d)` это даёт целую левую группу и два правых элемента; три соседние правые группы остаются тремя элементами. Прежнее условие anonymous LEFT и единственной anonymous RIGHT описывает следствие этого плана и ABI, а не дополнительный проход раскрытия. P0 сохраняет исходный граф. Готовое значение в принимающей роли VALUE/TYPE/DATA не становится CODE автоматически. В Expression атом-ссылка по графу на Structure передаёт один Array, если цель не удовлетворяет шаблону операнда. Трансляция отклоняет неоднозначные чтения до эффектов. Для остальных достигнутых Structure действует правило имени и фактического parent. Для группового случая исходный parent сохраняется и вызов не вводится. Группировщик получает граф без скобок. Для группового списка мест `(a b) := copy(Pair)` отдельная группа вокруг copy не нужна. [Копирование, композиция и группировка][S]
+Expression выбирает одно левое и одно правое вхождение для infix-оператора. Группы `(a b)` и `(c d)` в `(a b) op (c d)` остаются целыми; предметный оператор сам потребляет их элементы. Отдельного правила раскрытия единственной группы нет. Любой полученный неоператорный `lmx`, включая вычисленный результат, раскрывается с текущей позиции с возобновлением на первом элементе; безымянные группы не имеют типа `lmx`. Чтобы передать структуру или метод целиком, записывают `@Struct`. Группировка не исполняет невостребованные аргументы и не повторяет уже выполненные эффекты. Статический анализ продолжается после получения вычисленного `lmx`. DATA-поля целевого метода определены заранее; альтернативные чтения аргументов не выбирают другую функцию. [Общий алгоритм](../EXPRESSION_GROUPING.md).
 
 <a id="iterator"></a>
 
@@ -99,7 +99,7 @@ Python-функции twice, thrice, apply и demo стали методами �
 ```lmx
 strategy:
     int: value
-    @: operation twice
+    @: operation @twice
     return: int
     twice:
         return: value * 2
@@ -108,9 +108,9 @@ strategy:
     apply:
         return: operation(value)
     demo:
-        @: selected twice
+        @: selected @twice
         int: first apply(5; selected)
-        selected := thrice
+        selected := @thrice
         return: first + apply(5; selected)
 ```
 **Вызов:** `strategy\demo()`. **Ожидаемый результат: 25.**
@@ -139,13 +139,13 @@ Product:
         return: Product
         small:
             Product\payload := 10
-            return: (copy(Product))
+            return: (merge(@Product; ()))
         large:
             Product\payload := 20
-            return: (copy(Product))
+            return: (merge(@Product; ()))
 
 add1:
-    @: product Product
+    @: product @Product
     return: int
     execute:
         return: product\read() + 1
@@ -208,8 +208,8 @@ observer:
     int: value
     int: last 0
     int: total 0
-    @: first remember
-    @: second accumulate
+    @: first @remember
+    @: second @accumulate
     return: int
     remember:
         node\last := value
@@ -276,7 +276,7 @@ CommandState:
 
 commands:
     @: state
-    @: command add_two
+    @: command @add_two
     return: int
     add_two:
         state\value += 2
@@ -285,9 +285,9 @@ commands:
     invoke:
         command(state)
     demo:
-        @: state (copy(CommandState))
+        @: state (int: value 0)
         invoke(state)
-        invoke(state; twice)
+        invoke(state; @twice)
         return: state\value
 ```
 **Вызов:** `commands\demo()`. **Ожидаемый результат: 4.**
@@ -322,8 +322,8 @@ pipeline:
         value := prepare(value)
         return: finish(value)
     demo:
-        int: first execute(4; increment; twice)
-        return: first + execute(4; increment; square)
+        int: first execute(4; @increment; @twice)
+        return: first + execute(4; @increment; @square)
 ```
 **Вызов:** `pipeline\demo()`. **Ожидаемый результат: 35.**
 
@@ -347,7 +347,7 @@ Nodes:
     on_number:
         throws: NoAction
         throw: NoAction()
-    on_pair: copy(on_number)
+    on_pair: copy(@on_number)
     Number:
         int: value 3
         return: int

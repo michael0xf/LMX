@@ -23,8 +23,8 @@ Screen:
         node\shown := value
 
 Presenter:
-    @: model Model
-    @: view Screen
+    @: model @Model
+    @: view @Screen
     int: delta
     click:
         model\count += delta
@@ -110,7 +110,7 @@ static class Example {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 252 | 20 |
+| LMX | 254 | 20 |
 | TypeScript | 390 | 17 |
 | C# | 478 | 21 |
 

@@ -8,8 +8,8 @@ Screen:
         node\shown := value
 
 Presenter:
-    @: model Model
-    @: view Screen
+    @: model @Model
+    @: view @Screen
     int: delta
     click:
         model\count += delta

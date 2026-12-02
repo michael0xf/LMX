@@ -20,18 +20,18 @@ Options:
     return: @
     withCount:
         @: target \left
-        target\count := \right[0]
+        target\count := \right
         return: target
     withPrice:
         @: target \left
-        target\price := \right[0]
+        target\price := \right
         return: target
 
 Demo:
     return: int
     run:
         import: Options
-        @: options (Options withCount 3) withPrice 7
+        @: options (@Options withCount 3) withPrice 7
         return: options\count * options\price
 ```
 
@@ -90,7 +90,7 @@ LMX теперь показывает саму fluent-цепочку в expressi
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 285 | 19 |
+| LMX | 280 | 19 |
 | Java | 251 | 9 |
 | Python | 220 | 11 |
 

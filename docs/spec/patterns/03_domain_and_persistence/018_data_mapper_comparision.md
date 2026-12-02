@@ -24,7 +24,7 @@ Mapper:
     return: @
     load:
         @: row rowStore\read(id)
-        @: result (copy(AccountData))
+        @: result (int: id 0; int: cents 0)
         result\id := row[0]
         result\cents := row[1]
         return: result
@@ -95,7 +95,7 @@ rowStore.read(id) возвращает массив из двух int; write(id,
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 244 | 17 |
+| LMX | 245 | 17 |
 | Python | 260 | 13 |
 | C# | 302 | 15 |
 

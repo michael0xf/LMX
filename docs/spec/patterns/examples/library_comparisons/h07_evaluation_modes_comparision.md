@@ -1,6 +1,6 @@
 # Lazy and evaluation modes: usage and implementation are separate
 
-Edition: 2026-11-27. Client: [H07](../haskell_comparision/source/lmx/H07.lm3), [scenario](../../LMX_examples_and_analogies.ru.md#h07).
+Edition: 2026-12-01. Client: [H07](../haskell_comparision/source/lmx/H07.lm3), [scenario](../../LMX_examples_and_analogies.ru.md#h07).
 
 ## Contract
 
@@ -48,19 +48,19 @@ FxOnce:
     @: operation
     return: @
     once:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         @: info FxKernel\signature(subject := operation)
         @: contract FxSignatures\make(info\inputTypes; info\resultType)
-        @: state (copy(FxLazyState))
+        @: state (@: operation 0; int: status 0; @: value 0)
         state\operation := operation
         @: failures FxFailures\union(info\throws; ("FxLazyCycle"))
-        return: FxWrap\make(contract; FxLazyEngine\run; state; failures; FxFullPolicy\make(operation))
+        return: FxWrap\make(contract; @FxLazyEngine\run; state; failures; FxFullPolicy\make(operation))
 
 FxLazy:
     @: operation
     return: @
     lazy:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         @: info FxKernel\signature(subject := operation)
         if: length(info\inputTypes) != 0
             throw: FxArity()
@@ -81,7 +81,7 @@ Complete canonical source files for the entry and its LMX dependencies:
 - [sequences.lmx](../../LMX_Fn_Receivers/src/sequences.lmx)
 - [sequences_core.lmx](../../LMX_Fn_Receivers/src/sequences_core.lmx)
 
-The reachable roots are: `FxLazyState`, `FxThrows`, `FxFrameAttempt`, `FxFrameApply`, `FxLazyEngine`, `FxSeqInfo`, `FxSeqAllocate`, `FxSeqRead`, `FxSeqSize`, `FxSeqConcat`, `FxAppend`, `FxFailures`, `FxPreparedOperands`, `FxRecordOperands`, `FxIndices`, `FxInputPolicy`, `FxSeqBounds`, `FxSeqSlice`, `FxSlice`, `FxSourcePolicy`, `FxFullPolicy`, `FxConcat`, `FxSeqReverse`, `FxFormat`, `FxDecimal`, `FxLabels`, `FxSignatures`, `FxOwnPolicy`, `FxBuild`, `FxEngineState`, `FxTry`, `FxApply`, `FxEqualityTypes`, `FxBooleanToken`, `FxPredicateEngine`, `FxPredicateState`, `FxPredicate`, `FxSeqPredicate`, `FxTwo`, `FxValueSame`, `FxSequenceDifference`, `FxEqualFields`, `FxFailureFilter`, `FxStageFailures`, `FxWrap`, `FxOnce`, `FxLazy`.
+The reachable roots are: `FxLazyState`, `FxThrows`, `FxFrameAttempt`, `FxFrameApply`, `FxLazyEngine`, `FxSeqInfo`, `FxSeqAllocate`, `FxSeqRead`, `FxSeqSize`, `FxSeqConcat`, `FxAppend`, `FxFailures`, `FxRecordOperands`, `FxIndices`, `FxSeqBounds`, `FxSeqSlice`, `FxSlice`, `FxSourcePolicy`, `FxFullPolicy`, `FxConcat`, `FxSeqReverse`, `FxFormat`, `FxDecimal`, `FxLabels`, `FxSignatures`, `FxOwnPolicy`, `FxBuild`, `FxTry`, `FxApply`, `FxEqualityTypes`, `FxBooleanToken`, `FxPredicateEngine`, `FxPredicate`, `FxSeqPredicate`, `FxTwo`, `FxValueSame`, `FxSequenceDifference`, `FxEqualFields`, `FxFailureFilter`, `FxStageFailures`, `FxWrap`, `FxOnce`, `FxLazy`.
 These shared definitions are kept once in the canonical source package rather than copied into every comparison. Their full bodies remain available by the links above and in [LMX_Receivers.lmx](../../LMX_Fn_Receivers/LMX_Receivers.lmx).
 
 The kernel-provider boundary is explicit in [KERNEL_REQUIREMENTS.md](../../LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md). The declaration/body bridge and ownership contract are detailed in [CORE_EXAMPLE_HELPERS.md](../../LMX_Fn_Receivers/CORE_EXAMPLE_HELPERS.md). A linked integration requirement is not a claim that its native implementation has already run.
@@ -145,7 +145,7 @@ PreparedOps:
         return: \left + \left
 
 RawOps:
-    merge: sys\OPERANDS_TEMPLATE (const: int: PASS_ARGS_AS_IS 1)
+    copy: sys\OPERANDS_TEMPLATE
     return: int
     twice:
         return: sys\eval(left) + sys\eval(left)
@@ -225,8 +225,8 @@ separate interruption models. All runtime statuses remain NOT_RUN.
 
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
-| LMX entry definitions shown above | 1003 | 47 | 1448 |
-| All reachable LMX source roots, counted once | 14051 | 759 | 21450 |
+| LMX entry definitions shown above | 1022 | 47 | 1475 |
+| All reachable LMX source roots, counted once | 13929 | 740 | 21249 |
 | Complete Haskell comparison module | 1309 | 35 | 1639 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

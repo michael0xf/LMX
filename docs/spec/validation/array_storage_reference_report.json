@@ -1,10 +1,10 @@
 {
-  "revision": "2026-11-27",
+  "revision": "2026-12-01",
   "status": "PASS",
-  "tests": 27,
+  "tests": 33,
   "failures": 0,
   "errors": 0,
-  "scope": "Flat/nD access, anonymous Structures in rank-one and rectangular initializers, ordinary DATA fields, inline identity; host only",
+  "scope": "Flat/nD access, typed initializers, declared direct element storage, lmx pointer identity, directed conversion and stored-address copy; host only",
   "production_p0": "NOT_RUN",
   "production_translator": "NOT_RUN",
   "lmx_runtime": "NOT_RUN",

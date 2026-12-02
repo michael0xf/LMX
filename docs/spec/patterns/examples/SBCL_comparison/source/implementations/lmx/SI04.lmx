@@ -6,7 +6,7 @@ FxSeqReplaceRange:
     required: target begin end values
     return: @
     replaceRange:
-        throws: copy(FxThrows\mutation)
+        throws: copy(@FxThrows\mutation)
         @: info FxSeqInfo\get(target)
         FxSeqInfo\get(values)
         int: removed FxSeqBounds\count(target; begin; end)

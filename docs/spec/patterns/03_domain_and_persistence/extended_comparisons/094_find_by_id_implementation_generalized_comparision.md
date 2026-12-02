@@ -19,7 +19,7 @@ FxFindFirst:
     required: items accepts
     return: @
     findFirst:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         @: heldItems items
         FxSeqInfo\get(heldItems)
         int: count length(heldItems)

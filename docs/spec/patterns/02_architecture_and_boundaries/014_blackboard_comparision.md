@@ -19,7 +19,7 @@ Board:
     int: result 0
 
 Experts:
-    @: board Board
+    @: board @Board
     return: int
     normalize:
         if: board\normalized = 0
@@ -110,7 +110,7 @@ func demo() int {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 354 | 24 |
+| LMX | 355 | 24 |
 | Java | 351 | 18 |
 | Go | 325 | 18 |
 

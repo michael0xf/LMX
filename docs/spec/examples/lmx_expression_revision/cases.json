@@ -1,0 +1,33 @@
+{
+  "revision": "2026-12-01",
+  "scope": "Normative source expectations, not runtime receipts",
+  "cases": [
+    {
+      "source": "001_static_expansion.lm3",
+      "entry": "Example\\run",
+      "expected": 102,
+      "contract": "static lmx in the middle; explicit whole @Values",
+      "production_parser": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "source": "002_computed_expansion.lm3",
+      "entry": "Example\\run",
+      "expected": 101,
+      "contract": "computed lmx expansion, exactly one producer effect",
+      "production_parser": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "source": "003_operator_sides.lm3",
+      "entry": "Example\\run",
+      "expected": 8,
+      "contract": "infix, prefix and suffix have fixed declared sides",
+      "production_parser": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    }
+  ]
+}

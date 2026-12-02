@@ -9,9 +9,10 @@ FxBetween:
     return: int
     between:
         throws: RangeArity
-        if: length(right) != 2
+        @: bounds \right
+        if: length(bounds) != 2
             throw: RangeArity()
-        return: \right[0] <= \left && \left <= \right[1]
+        return: \bounds[0] <= \left && \left <= \bounds[1]
 
 # Explicit bridge contract: see CORE_EXAMPLE_HELPERS.md. This is a required
 # kernel provider, not an implemented ordinary LMX function hidden in a comment.
@@ -23,7 +24,7 @@ FxIterateUntilStop:
     @: iteration
     @: body
     iterateUntilStop:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         @: heldIteration iteration
         @: heldBody body
         while: 1

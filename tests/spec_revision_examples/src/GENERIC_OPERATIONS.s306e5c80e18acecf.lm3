@@ -1,0 +1,9 @@
+Throws:
+    FxIndex
+    FxArity
+    FxRecordArity
+    FxTypeToken
+    FxKernelFailure
+    FxCallFailure
+    ReceiverIndex
+    SequenceSize

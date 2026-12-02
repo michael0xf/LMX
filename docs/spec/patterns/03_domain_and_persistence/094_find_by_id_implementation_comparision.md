@@ -23,7 +23,7 @@ FxFindFirst:
     required: items accepts
     return: @
     findFirst:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         @: heldItems items
         FxSeqInfo\get(heldItems)
         int: count length(heldItems)
@@ -96,7 +96,7 @@ namespace ExampleLib {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 413 | 21 |
+| LMX | 414 | 21 |
 | Python | 68 | 5 |
 | C# | 266 | 13 |
 

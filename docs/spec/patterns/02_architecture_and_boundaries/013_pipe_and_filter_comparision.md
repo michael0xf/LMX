@@ -29,10 +29,10 @@ Filters:
     offset:
         return: value + 1
     pipeline:
-        throws: copy(FxThrows\call) FxArity FxRecordArity ReceiverIndex
-        return: value pipe normalize double offset
+        throws: copy(@FxThrows\call) FxArity FxRecordArity ReceiverIndex
+        return: value pipe (@normalize @double @offset)
     demo:
-        throws: copy(FxThrows\call) FxArity FxRecordArity ReceiverIndex
+        throws: copy(@FxThrows\call) FxArity FxRecordArity ReceiverIndex
         return: pipeline(-3)
 ```
 
@@ -87,7 +87,7 @@ pipe применяет стадии к фактическому значени�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 302 | 17 |
+| LMX | 309 | 17 |
 | Java | 374 | 11 |
 | Go | 246 | 6 |
 

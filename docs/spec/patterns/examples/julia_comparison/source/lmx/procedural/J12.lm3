@@ -15,7 +15,7 @@ Example:
                 while: j < length(out) && \out[j]\key != key
                     j += 1
                 if: j = length(out)
-                    @: group (copy(FxGroup))
+                    @: group (@: key 0; @: items 0)
                     group\key := (key record)
                     group\items := (copy(()))
                     FxSeqPush\append(out; group)

@@ -8,7 +8,7 @@ FxProjectValue:
     required: value
     return: @
     get:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         if: projection = 0
             return: value
         return: FxApply\apply(projection; FxOne\make(value))
@@ -21,7 +21,7 @@ FxEquals:
     required: first second
     return: int
     equals:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         @: heldFirst first
         @: heldSecond second
         @: heldProjection projection
@@ -36,7 +36,7 @@ FxPipe:
     required: value stages
     return: @
     pipe:
-        throws: copy(FxThrows\call) FxArity ReceiverIndex
+        throws: copy(@FxThrows\call) FxArity ReceiverIndex
         @: heldStages stages
         FxSeqInfo\get(heldStages)
         @: current value
@@ -60,7 +60,7 @@ FxPipeEngine:
     @: frame
     return: @
     run:
-        throws: copy(FxThrows\call) FxArity ReceiverIndex
+        throws: copy(@FxThrows\call) FxArity ReceiverIndex
         @: heldState state
         @: heldFrame frame
         @: slot FxKernel\frameSlot(heldFrame; 0; 1)
@@ -72,7 +72,7 @@ FxPipeBuild:
     required: inputType stages
     return: @
     make:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         @: resultType FxKernel\normalizeType(inputType)
         @: failures (copy(()))
         int: i 0
@@ -86,9 +86,9 @@ FxPipeBuild:
             i += 1
         @: input FxKernel\normalizeType(inputType)
         @: contract FxSignatures\make(FxOne\make(input); resultType)
-        @: state (copy(FxPipeState))
+        @: state (@: stages 0)
         state\stages := FxSeqRecords\make(stages)
-        return: FxWrap\make(contract; FxPipeEngine\run; state; failures)
+        return: FxWrap\make(contract; @FxPipeEngine\run; state; failures)
 
 FxRetryValue:
     @: operation
@@ -99,7 +99,7 @@ FxRetryValue:
     required: operation retryOn limit
     return: @
     retry:
-        throws: copy(FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
+        throws: copy(@FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
         int: heldLimit limit
         if: heldLimit < 1
             throw: FxArity()
@@ -137,7 +137,7 @@ FxRetryValueEngine:
     @: frame
     return: @
     run:
-        throws: copy(FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
+        throws: copy(@FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
         return: FxRetryValue\retry(
             state\operation;
             state\retryOn;
@@ -155,7 +155,7 @@ FxRetryBuild:
     required: operation retryOn limit
     return: @
     make:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         @: shape FxKernel\signature(operation)
         if: shape\hasResult = 0 || limit < 1
             throw: FxArity()
@@ -169,10 +169,10 @@ FxRetryBuild:
                 throw: FxArity()
             failures := FxFailures\union(failures; delayShape\throws)
         @: contract FxSignatures\make((); shape\resultType)
-        @: state (copy(FxRetryValueState))
+        @: state (@: operation 0; @: retryOn 0; int: limit 0; @: delay 0; @: arguments ())
         state\operation := operation
         state\retryOn := retryOn
         state\limit := limit
         state\delay := delay
         state\arguments := arguments
-        return: FxWrap\make(contract; FxRetryValueEngine\run; state; failures)
+        return: FxWrap\make(contract; @FxRetryValueEngine\run; state; failures)

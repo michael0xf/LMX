@@ -12,7 +12,15 @@ The component is inside **one main parser**. Ignoring a delegated region means n
 
 The common P0 delegates every structural `[` to one square subparser. This covers TYPE, VALUE and DATA, the symbolic head `[]:`, indexing, slicing, field occurrence selection and compact matrix operations. Shielded bracket bytes belong to their string, comment or exact name. An explicit call such as `` `[]`(…) `` starts with one identifier.
 
-The subparser owns the separators of its current production and its `]`. The common P0 reads every full expression and Mix region. Nested structural `[` uses the same entry. The grouper receives a clean graph with spans and contexts. The contents of structural square brackets remain an ordinary LMX Structure, including when the brackets occur inside an Expression. Nested calls, expressions, and comments belong to the same graph and survive [serialization to LMX](LMX_semantics.en.md#source-codec). Method resolution and argument evaluation follow parsing.
+The subparser owns the separators of its current production and its `]`.
+Common P0 reads every full expression and Mix region; nested structural `[` uses
+the same entry. The grouper receives the clean graph with spans and contexts.
+Structural bracket contents remain ordinary graph regions, including inside an
+Expression. Being represented by an LMX node does not give an anonymous group
+the value type `lmx`. Nested calls, expressions and comments survive
+[serialization to LMX](LMX_semantics.en.md#source-codec). Target resolution and
+argument consumption follow parsing; any later demanded `lmx` result is expanded
+by the common sequence mechanism, without rerunning the producer.
 
 ## 2. Production recognition and context validation
 
@@ -26,7 +34,10 @@ The subparser owns the separators of its current production and its `]`. The com
 
 The compact `[op …]` production takes recognition precedence. The subparser uses common tokens, the full designator and the configuration structure. The initial sign alone does not identify the production. A spaced `[ op]` uses the same entry and retains ordinary group grammar. Production recognition precedence and operator priority in the surrounding Expression are separate.
 
-The common P0 checks whether the recognized production is admissible at its position. `A [*1:0] B` and `[rows() * cols()]int: a` are syntactically admissible; `[*1:0]int: a` fails on the matrix form in TYPE in P0 itself, for both file and buffer input. In `[(length(A [*1:0] B))]int: a` the operation is admitted inside the argument and the outer TYPE receives an extent expression. The common structural mechanism resolves residual ambiguity among admissible readings before effects. The consumer validates values.
+The common P0 checks whether the recognized production is admissible at its position. `A [*1:0] B` and `[rows() * cols()]int: a` are syntactically admissible; `[*1:0]int: a` fails on the matrix form in TYPE in P0 itself, for both file and buffer input. In `[(length(A [*1:0] B))]int: a` the operation is admitted inside the argument and the outer TYPE receives an extent expression. The receiving syntax and structural role select the production without
+executing arguments. They do not select a target method by trying alternative
+argument readings. The consumer validates demanded values; a computed `lmx`
+resumes the common expansion after it is obtained.
 
 `[arr2]` in VALUE yields an Array with one whole element. `[]` in VALUE gives a present empty Array; in TYPE it gives an unspecified extent. In `[]: pending` an absent initializer leaves the place uninitialized.
 
@@ -62,7 +73,7 @@ The common lexer/parser recognizes complete tokens before testing a current-leve
 | Indexed rule | Current rule separators `:`, `=`, `*`, comma, `;`, `->`, final `]` according to rule position | Full axis expressions; nested expression groups shield their operators |
 | Options or output order | Their ordinary current-level option/list boundaries and final `]` | Complete named actuals, method references and permutation expressions |
 
-The rule grammar owns a relation token only in the position where that relation is expected. To use a relation token as part of an axis expression, enclose that expression in an ordinary group: `A [* (axis * 2):(other + 1)] B`. The group is parsed by the full common parser; no special arithmetic evaluator is introduced. Options such as `reduce := min` are ordinary named arguments, so their `:=` is not an axis colon.
+The rule grammar owns a relation token only in the position where that relation is expected. To use a relation token as part of an axis expression, enclose that expression in an ordinary group: `A [* (axis * 2):(other + 1)] B`. The group is parsed by the full common parser; no special arithmetic evaluator is introduced. Options such as `reduce := @min` are ordinary named arguments, so their `:=` is not an axis colon.
 
 `a[flag ? 1 : 2:6]` has start expression `flag ? 1 : 2` and stop expression `6`. `a[(f :: int -> int):end]` preserves the nested signature syntax if its receiving contract admits the resulting value; parsing alone does not make it a valid integer bound. A bound expression beginning with `{` similarly delegates the complete Mix region; its type is checked by the receiving contract after parsing. More than two top-level slice colons is a slice syntax error.
 
@@ -102,7 +113,7 @@ The following distinctions must survive graph construction:
 | `A [* -> 1 0] B` | Absent | The same multiplication, then its output permutation |
 | `A [* ()] B` | Present empty list | Indexed outer product |
 | `A [* 1:0] B` | Present rule list | Indexed multiply-and-sum |
-| `A [+ 1:0; reduce := min] B` | Present rule list | Indexed addition with explicit minimum reduction |
+| `A [+ 1:0; reduce := @min] B` | Present rule list | Indexed addition with explicit minimum reduction |
 | `A [/] B` | Absent | Declared right solve |
 | `A [/ 0=0] B` | Present rule list | Declared indexed scalar/cell division |
 | `[+ 1:] A` | Present rule list | Unary sum along axis 1 |
@@ -173,6 +184,15 @@ The explicit call uses the exact key `60 5B 5D 60` (`` `[]` ``). With equivalent
 | `A [*1:0] B` | `` `[]`(op := "*"; left := A; right := B; axisRules := (contract: 1 0)) `` |
 
 The graph preserves internal argument order, absence separately from present emptiness, external operands, depth, TYPE, NAME and the receiving role. `name := field` supplies the written key even if a variable shares the name. Occurrences are counted from zero among the owner's same-named fields. Physical slot access `S[i]` and dense Array coordinates have their own contracts. Reads, writes and address-taking use the selected place.
+
+Pointers to Arrays support the same admitted Array access, using their existing
+target's type, length and storage; no descriptor is allocated merely to index
+a pointer. Graph navigation `struct[i]\[j]\[k]` follows successive values and
+is separate from adjacent coordinate suffixes of one flat tensor. A pointer
+being indexable does not make it `lmx` or enable automatic expansion. The
+anonymous group `(a b c)` is not a `lmx`; `(a b c)[0]` is not authorized by its
+graph representation. A standalone `[items]` retains its ordinary Array VALUE
+constructor role.
 
 Arguments can be computed. Parsing, printing and clean graph construction retain their expressions without running them. The consumer obtains each demanded argument once in contract order. A slice obtains the source and each present start, stop and step. A named occurrence obtains the owner and index before selecting by name. User matrix methods are installed by ordinary declarations.
 

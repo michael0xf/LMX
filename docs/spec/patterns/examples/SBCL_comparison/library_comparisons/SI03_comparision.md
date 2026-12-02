@@ -79,7 +79,7 @@ FxUnique:
     required: items
     return: @
     unique:
-        throws: copy(FxThrows\predicate) SequenceElement SequenceSize
+        throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
         @: heldItems items
         @: info FxSeqInfo\get(heldItems)
         int: count length(heldItems)

@@ -12,7 +12,7 @@ Dijkstra:
     return: @
     run:
         throws: copy(AlgorithmArray\make\throws) copy(FxApply\apply\throws) ReceiverIndex
-        @: state (copy(DijkstraState))
+        @: state (@: graph 0; int: n 0; @: distance 0; @: settled 0; int: best -1)
         state\graph := graph
         state\n := length(graph)
         state\distance := AlgorithmArray\make([]bigint; state\n; (-1 record))

@@ -8,7 +8,7 @@ FxSeqIndices:
     required: source indices
     return: @
     check:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         FxSeqInfo\get(source)
         FxSeqInfo\get(indices)
         int: total length(source)
@@ -32,7 +32,7 @@ FxSeqSelection:
     required: source positions
     return: @
     copySelected:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         @: info FxSeqInfo\get(source)
         int: count length(positions)
         @: out FxSeqAllocate\make(info\arrayType; count)
@@ -49,7 +49,7 @@ FxSeqSelect:
     required: source indices
     return: @
     select:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         @: positions FxSeqIndices\check(source; indices)
         return: FxSeqSelection\copySelected(source; positions)
 
@@ -59,7 +59,7 @@ FxSeqOmit:
     required: source indices
     return: @
     omit:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         @: positions FxSeqIndices\check(source; indices)
         @: info FxSeqInfo\get(source)
         int: count length(source)
@@ -90,7 +90,7 @@ FxSeqReorder:
     required: source permutation
     return: @
     reorder:
-        throws: copy(FxThrows\reorder)
+        throws: copy(@FxThrows\reorder)
         FxSeqInfo\get(source)
         FxSeqInfo\get(permutation)
         int: count length(source)
@@ -117,17 +117,18 @@ FxSeqProject:
     required: source indices
     return: @
     project:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         @: selected FxSeqSelect\select(source; indices)
-        # One ordinary copy map, including repeated targets, cycles and owners.
-        return: (copy(selected))
+        # One merge map, including repeated targets, cycles and owners.
+        # The empty overlay supplies the second explicit merge source.
+        return: (merge(selected; ()))
 
 FxSeqList:
     @: values
     required: values
     return: @
     list:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         return: FxSeqRecords\make(values)
 
 FxSeqBind:
@@ -136,7 +137,7 @@ FxSeqBind:
     required: items next
     return: @
     bind:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: heldItems items
         FxSeqInfo\get(heldItems)
         int: count length(heldItems)

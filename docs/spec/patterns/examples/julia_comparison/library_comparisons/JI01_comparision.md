@@ -17,7 +17,7 @@ FxMap:
     required: items transform
     return: @
     map:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -38,7 +38,7 @@ FxFilter:
     required: items accepts
     return: @
     filter:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: sourceItems items
         @: info FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -89,7 +89,7 @@ FxScan:
     required: items seed step
     return: @
     scan:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -120,7 +120,7 @@ FxZip:
     required: first second
     return: @
     zip:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         FxSeqInfo\get(first)
         FxSeqInfo\get(second)
         int: count length(first)
@@ -129,7 +129,7 @@ FxZip:
         @: result FxSeqAllocate\make([]@; count)
         int: i 0
         while: i < count
-            @: pair (copy(FxPair))
+            @: pair (@: first 0; @: second 0)
             pair\first := FxSeqRead\read(first; i)
             pair\second := FxSeqRead\read(second; i)
             result[i] := pair
@@ -143,7 +143,7 @@ FxZipWith:
     required: first second combine
     return: @
     zipWith:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: leftItems first
         @: rightItems second
         FxSeqInfo\get(leftItems)
@@ -169,7 +169,7 @@ FxListBind:
     required: input next
     return: []@
     bind:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: result FxSeqBind\bind(items := input; next := next)
         return: \result
 
@@ -179,7 +179,7 @@ FxSeqBind:
     required: items next
     return: @
     bind:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: heldItems items
         FxSeqInfo\get(heldItems)
         int: count length(heldItems)
@@ -210,7 +210,7 @@ FxSeqAny:
     required: items accepts
     return: int
     any:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -232,7 +232,7 @@ FxSeqAll:
     required: items accepts
     return: int
     all:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -276,7 +276,7 @@ FxSeqCount:
     required: items accepts
     return: int
     count:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -294,14 +294,12 @@ FxSeqCount:
         return: matched
 
 FxRecordOperands:
-    copy: FxPreparedOperands
+    @: left
+    int: depth
     const: int: PRIORITY sys\priority("+")
-    required: left right
+    required: left
     return: @
     record:
-        throws: FxRecordArity
-        if: length(right) != 0
-            throw: FxRecordArity()
         return: left
 
 FxMaybe:
@@ -313,7 +311,7 @@ FxSome:
     required: value
     return: @FxMaybe
     some:
-        @: result (copy(FxMaybe))
+        @: result (int: present 0; @: value 0)
         result\present := 1
         result\value := value
         return: result
@@ -321,7 +319,7 @@ FxSome:
 FxNone:
     return: @FxMaybe
     none:
-        return: (copy(FxMaybe))
+        return: (int: present 0; @: value 0)
 ```
 
 ## Julia: самостоятельная реализация
@@ -459,7 +457,7 @@ end
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 5397 | 8452 | 295 |
+| LMX | 5356 | 8395 | 293 |
 | Julia | <span style="color:#176233"><u>2758</u></span> | 3610 | 125 |
 
 Общие зависимости считаются один раз; отдельные style-копии библиотечных тел не создаются. Runtime execution: NOT_RUN.

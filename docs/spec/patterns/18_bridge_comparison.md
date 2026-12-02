@@ -52,14 +52,14 @@ bridge:
         level += 1
         return: output(level)
     demo:
-        @: control basic
-        @: output radio
+        @: control @basic
+        @: output @radio
         int: total control(4; output)
-        output := speaker
+        output := @speaker
         total += control(4; output)
-        control := boost
+        control := @boost
         total += control(4; output)
-        output := radio
+        output := @radio
         return: total + control(4; output)
 ```
 Внешний вызов: `bridge\demo()`. Он не входит в подсчёт.

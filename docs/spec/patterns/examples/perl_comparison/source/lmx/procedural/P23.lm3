@@ -18,7 +18,7 @@ Example:
     return: @
     run:
         throws: copy(Squares\Next\next\throws) copy(FxSeqPush\append\throws) copy(record\throws)
-        @: source (merge(Squares; (int: limit limit)))
+        @: source (merge(@Squares; (int: limit limit)))
         []@: out []
         while: 1
             int: value source\Next\next()

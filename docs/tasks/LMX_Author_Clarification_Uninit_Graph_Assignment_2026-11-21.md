@@ -1,5 +1,8 @@
 # Author clarification: complete program graph, methods binary, zero-payload uninit, and graph assignment
 
+> **Историческая постановка; не текущая норма.** Уточнения 1 декабря 2026 заменяют ниже любые требования W/E, глубокого copy, повторных объявлений переменных и вариативного right. Для реализации используются [текущая редакция](../spec/REVISION_2026-12-01_LMX.md) и основные главы. Примеры и результаты этого датированного задания относятся к прежней постановке и не заявляют прохождения новым ядром.
+
+
 > **Reconciled · 30 November 2026.** The original note is retained under its stable filename and anchors. The record stores a canonical TypeRef. An uninitialized primitive has no value payload and cannot receive a value through graph assignment. A frame assignment does not publish into that graph record. The old replacement example and `private` rule have been corrected below. [Current references](README.md#standalone-status)
 
 Original date: 2026-11-21. Status: accepted author clarification, reconciled with the current declarations and binding rules on 2026-11-30.

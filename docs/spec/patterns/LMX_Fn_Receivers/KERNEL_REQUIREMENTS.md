@@ -31,92 +31,15 @@ parser with an internal helper, not two expression parsers.
 
 Signature inspection and `satisfies` execute no candidate, default, test or converter. Source expressions and declaration actuals keep their normal effect timing. Compilation remains explicit; a new ABI never borrows an incompatible native entry. Plain graph mutation and subsequent interpretation require neither compilation nor `endturn`. Installing a newly compiled machine implementation follows the existing explicit compilation and `endturn` rules; graph editing alone does not patch an old native caller.
 
-P0 retains the graph and diagnostic provenance. The single Expression **grouper** handles priorities,
-groups and field streams in the supplied pure graph, regardless of notation or origin; its result is
-a structured operation/stream plan, not rewritten text to parse again. The
-source builder, interpreter and native emitter use that same implementation;
-none keeps a separate precedence table or regrouping algorithm.
-For a left-hand group of places, the grouper collects references to its places
-in one unnamed Structure. The **application adapter** passes a single `left`
-actual and the operand's current-level right arguments as an Array of references.
-The familiar argument vectors follow from this plan and ABI; there is no
-conditional container-opening pass after grouping. `RxLogicalArguments` and
-library `asOperand` forward the prepared vector without traversing its elements.
-Logical argument collection is explicitly requested inside the operand method
-body. The two common forms retain an absent left or one left atom at method
-entry; neither parser nor transport moves the first right item into left.
-Equivalent assignment forms are handled by the assignment method itself,
-without an assignment-specific parser branch or a universal pre-call binder.
-See [grouping and application](../../LMX_semantics.en.md#expression-structural-grouping)
-and the [accepted vector outcomes](../../LMX_semantics.en.md#operand-right-only-opening).
+P0 retains graph structure and diagnostic provenance. The common Expression grouper selects occurrences and priorities without executing arguments. It produces a structured plan rather than rewritten source text. Interpreter and native lowering use the same grouping contract.
 
-For `(a b c) := (a c b)`, the plan contains the two ordered streams and the
-adapter supplies one whole left argument with three right values. For
-`(a b c) := (f g h) (f g h) (f g h)`, the current right level has three whole
-Structures, never their nine fields. An explicit field stream may be written
-directly: `(a b c) := copy(d)` and the grouped RHS spelling have the same
-group-assignment effect. A scalar whole-Structure receiver still retains its
-`(copy(d))` container.
+Each operator receives only the sides in its selected form. In `(a b c) := (a c b)`, left and right are each one group; the assignment consumer reads right members before writing the selected places. Three nested right groups require one explicit enclosing group. `RxLogicalArguments` is an ordinary binary collector; only a receiver whose own contract accepts a group traverses that group's members. There is no universal right vector or sole-group opening pass.
 
-Recursive scalar Expression grouping gives `1 + ((2)) = 3` on either side.
-In a graph consumed as CODE/Expression, an ordinary named Structure with the
-current lexical parent follows the ordinary call path. A named Structure with
-a different parent, and every anonymous Structure, is traversed as a group.
-The actual parent is retained; the decision uses the graph name and parent
-relative to the traversal owner, not reference provenance.
-VALUE/TYPE/DATA boundaries do not become CODE merely because their
-objects are Structures. No source-origin or parenthesis flag decides grouping.
-With `S: a b c d` owned by a different parent, `1 + S + 2` therefore sees the
-same group as its direct graph equivalent. With the current parent, named S
-follows ordinary call admission instead. Neither case asserts numeric admission
-of four neighboring atoms by `+`.
-Planning does not spread whole-value inputs, run DATA initializers or force RAW input.
-RAW retains a complete inner Expression as one original occurrence with its
-context, not a list of that Expression's physical source tokens.
-Ordinary callable W/E remains separate. These are required integration
-behaviors; the package contains no executable common grouper or application adapter.
+Every obtained nonoperator lmx expands at the current position, including a demanded computed result. Processing resumes with its first inserted member without replaying completed effects. Static analysis continues once a computed lmx becomes available; the grouper does not force an undemanded producer. Anonymous groups are not lmx. Explicit @Struct supplies a structure or method whole. Value, TYPE, DATA, PLACE and RAW consumption retain their own contracts and original contexts.
 
-`Name :: DATA` uses the general Expression mechanism and one
-whole right description. It does not open a Frame or invent an `end:` target.
-Its [description-consumption contract](../../LMX_semantics.en.md#signature-description-consumption)
-consumes **all arguments exclusively as DATA**: the left datum is the NAME to
-declare, and the right is one description. A single Structure remains one whole
-external operand actual. When the receiving contract requires a declaration or
-field list, the [common namespace/field-consumption mechanism](../../LMX_semantics.en.md#receiver-structure-sequences)
-reads the ordered immediate fields of that Structure or of the target DATA
-selected by a reference. `::` uses this common mechanism for signature declarations;
-modifiers use it under their own DATA contracts. DATA or CODE governs the handling
-of the elements, while the receiver contract chooses a list or a whole value.
-This is not a special `::` helper and does not change the outer argument vector,
-extend CODE W/E to DATA, call that Structure or recursively flatten nested models
-and `return` descriptions. Whole TYPE/model/value contracts preserve the object.
-A ready positional profile is also DATA and is not reopened by reflecting its
-service fields. If the common Expression mechanism has prepared a
-constructor result, `::` consumes that ready result. Reading a DATA template does not
-execute its formal initializers or an associated executable body. Ready signatures are consumed
-by their positional profile, not by reinterpreting service fields as inputs.
-The [resolved receiver keeps its own contract](../../LMX_semantics.en.md#receiver-context-invariance):
-a system operation is not reclassified as an ordinary user Structure by an
-outer DATA context. `::` still declares a signature in CODE. Modifiers such as
-`const` and `dynamic` retain their own contracts and always consume DATA
-arguments. Expression is CODE; an ordinary
-explicit callable form inside it remains a call. RAW delays execution without
-changing that meaning. Grouping, priorities and expression preparation belong
-to the common Expression mechanism; `::` has no CODE-argument branch, DATA/value
-selector or `sys\eval` of its RHS. Thus the two spellings
-`f :: int -> int int` and `f :: (int -> int int)` are normative equivalents;
-any needed constructor preparation belongs to that common mechanism, while `::`
-receives the resulting profile as DATA. An anonymous Structure is not called;
-it may execute in place in CODE/Expression under the ordinary rules. No selector
-by operator spelling, declaration contents or field streams is introduced.
-An ordinary value declaration followed by
-`f :: description` remains an explicit equivalent path.
-The builtin consumer's executable implementation and mode metadata are absent
-here; no `PASS_ARGS_AS_IS` value is inferred for it. Runtime verification is
-**NOT_RUN**. This adds no
-bridge or parser profile. `->` retains its existing
-operand and explicit named-call forms. Both create the same positional
-signature kind, with the existing named-signature/`call` relationship unchanged.
+Ordinary actual binding fills already established DATA places. Neither alternative actual readings nor a trial execution select another target. These are required production integration behaviours; the documentation host model is not a production runtime.
+
+The actual DATA selects the operator: check bilateral `left`, `depth`, `right` before unilateral `depth`, `right` or `left`, `depth`. `right` is one argument, including a whole group. Grouping selects occurrences without execution; the operation consumes a value, place or unevaluated source under its own contract. `\left` and `\right` read demanded values; `sys\eval` explicitly evaluates a source occurrence. `PRIORITY` remains a ready property and the concrete operation owns its result declaration. [Current contract](../../EXPRESSION_GROUPING.md).
 
 All public receivers are part of the one current kernel namespace. `fun\const` is a physical source export group, not an optional package version or second registry. Service inputs are ordinary lexical declarations and are passed explicitly; source user inputs retain their receiving dynamic policy.
 
@@ -162,7 +85,7 @@ one exists; otherwise create a DATA frame. Sibling methods with the same DATA
 and recursive calls share its formal places. CODE locals, control, cleanup and
 result remain separate for every entry.
 
-Every entry performs the full actual-evaluation/W/E/binding/admission/required
+Every entry performs the full actual-evaluation/lmx-expansion/binding/admission/required
 mechanism. Explicit actuals update shared DATA places in the namespace/frame,
 not the raw source graph; omissions preserve ready
 retained values without replaying defaults. Uninitialized or not-yet-received
@@ -313,9 +236,9 @@ No target/default runs at construction. No generated text is reparsed per call. 
 
 ### attempt(operation; args; failures)
 
-Perform an ordinary call from a **ready finite sequence of actual values**. The sequence may be Structure/[]@ or a dense Array; typed access uses the actual element type/stride. []@ is read directly; a dense native argument can use its normal ABI without a mandatory record allocation. The bridge does not reinterpret dense backing as pointers or create an extra items container.
+Perform an ordinary call from a **ready finite sequence of actual values**. The sequence may be graph view / []@ or a dense Array; typed access uses the actual element type/stride. []@ is read directly; a dense native argument can use its normal ABI without a mandatory record allocation. The bridge does not reinterpret dense backing as pointers or create an extra items container.
 
-The number of actuals may be smaller than the full formal count. The actual candidate's defaults, required/dynamic and ordinary binding rules govern remaining positions. A ready Structure element is exactly one actual; W/E and source expression evaluation are not repeated by this internal transport.
+The number of actuals may be smaller than the full formal count. The actual candidate's defaults, required/dynamic and ordinary binding rules govern remaining positions. A ready Structure element is exactly one actual; lmx expansion and source expression evaluation are not repeated by this internal transport.
 
 Return `FxOutcome {ok,value,failure,payload}`. Success contains a stable record of the true R. A procedure produces explicit void with no payload. A Structure/Array/callable result is referenced directly as its real typed value, without an obligatory extra @ wrapper.
 
@@ -490,7 +413,7 @@ cell shapes and actual types. Source R can itself be Array/Structure; void never
 allocates Array<void>. The full dependent result and native ABI must be selected
 before execution without hidden compilation on demand or mutation of source DATA.
 
-Structure/[]@ and text remain admitted Array values. Slots referring to typed
+graph view / []@ and text remain admitted Array values. Slots referring to typed
 records are read by that layout; actual reference values remain references.
 Index access such as `struct[i]\[j]` does not create extra outer axes or another
 arrays-of-arrays kind. For rank-2 Arrays ordinary `*` is elementwise by default. Explicit depths 0

@@ -21,6 +21,15 @@ MoneyLibrary:
     immutable: Money:
         int: cents 100
         int: currency 840
+    Equality:
+        copy: FxPreparedOperands
+        const: int: PRIORITY sys\priority("+")
+        return: int
+        equals:
+            throws: OperandArity
+            @: a \left
+            @: b \right
+            return: a\cents = b\cents && a\currency = b\currency
 
 MoneyFields:
     @: value
@@ -31,15 +40,15 @@ MoneyFields:
 Demo:
     return: int
     run:
-        throws: copy(FxThrows\predicate) FxRecordArity
+        throws: copy(@FxThrows\predicate) FxRecordArity
         @: money MoneyLibrary\immutable\Money
         @: first (copy(money))
         @: second (copy(money))
         @: third (merge(money; immutable: (int: currency 978)))
-        return: equals(first; second; MoneyFields\select) * 10 + equals(first; third; MoneyFields\select)
+        return: equals(first; second; @MoneyFields\select) * 10 + equals(first; third; @MoneyFields\select)
 ```
 
-equals использует единственный общий выбор равенства и явно переданную проекцию MoneyFields. Проекция выбирает только cents/currency, вычисляется один раз для каждого достигнутого значения и возвращает целые поля. Общее equalFields не применяется ко всей Money-структуре вместо предметного отношения. run возвращает 10, как раньше; copy/merge создают новые значения и не меняют существующие. Профиль Money является частью клиента, алгоритм равенства — частью ядра.
+equals использует единственный общий выбор равенства и явно переданную проекцию MoneyFields. Проекция выбирает только cents/currency, вычисляется один раз для каждого достигнутого значения и возвращает целые поля. Общее equalFields не применяется ко всей Money-структуре вместо предметного отношения. run возвращает 10, как раньше; copy/merge копируют хранимые адреса; независимые изменяемые поля должны создаваться явно, а неизменяемые значения можно разделять. Профиль Money является частью клиента, алгоритм равенства — частью ядра.
 
 [Отдельный листинг](examples/lmx/032_value_object.lm3)
 
@@ -80,7 +89,7 @@ public static class Example {
 
 ## Разбор LMX
 
-equals использует единственный общий выбор равенства и явно переданную проекцию MoneyFields. Проекция выбирает только cents/currency, вычисляется один раз для каждого достигнутого значения и возвращает целые поля. Общее equalFields не применяется ко всей Money-структуре вместо предметного отношения. run возвращает 10, как раньше; copy/merge создают новые значения и не меняют существующие. Профиль Money является частью клиента, алгоритм равенства — частью ядра.
+equals использует единственный общий выбор равенства и явно переданную проекцию MoneyFields. Проекция выбирает только cents/currency, вычисляется один раз для каждого достигнутого значения и возвращает целые поля. Общее equalFields не применяется ко всей Money-структуре вместо предметного отношения. run возвращает 10, как раньше; copy/merge копируют хранимые адреса; независимые изменяемые поля должны создаваться явно, а неизменяемые значения можно разделять. Профиль Money является частью клиента, алгоритм равенства — частью ядра.
 
 ## Сопоставление
 
@@ -90,7 +99,7 @@ equals использует единственный общий выбор ра�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 401 | 18 |
+| LMX | 569 | 27 |
 | Python | 213 | 8 |
 | C# | 203 | 7 |
 

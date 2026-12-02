@@ -1,28 +1,21 @@
-# Shared signature construction. Public -> uses inputs first and result last.
-# FxSignatureOperand is the internal result/inputs engine; FxToTypes and
-# FxToTokens map both public forms into that one body. TYPE tokens remain
-# complete requirements, including uninitialised records and exact void.
-# Name :: DATA is the distinct named declaration role. See PUBLICATION_CONTRACT.md.
-
+# Public -> keeps TYPE inputs first and the result TYPE last.
+# This ordinary internal engine takes explicit result/input sequences; it is
+# not an additional operator header or a second expression grouper.
 FxSignatureOperand:
-    copy: FxPreparedOperands
-    const: int: PRIORITY sys\priority("+")
-    required: left right
+    @: result
+    []@: inputs
+    required: result inputs
     return: @
     make:
-        throws: copy(FxThrows\selection)
-        if: left = 0
-            throw: FxTypeToken()
-        @: resultType FxKernel\normalizeType(token := left)
-        @: inputTypes (copy(()))
-        sys\resize(inputTypes; length(right))
+        throws: copy(@FxThrows\selection)
+        @: resultType FxKernel\normalizeType(token := result)
+        []@: inputTypes []
+        sys\resize(inputTypes; length(inputs))
         int: i 0
-        while: i < length(right)
-            inputTypes[i] := FxKernel\normalizeType(token := right[i])
+        while: i < length(inputs)
+            inputTypes[i] := FxKernel\normalizeType(token := inputs[i])
             i += 1
         return: FxSignatures\make(inputs := inputTypes; result := resultType)
-
-
 
 FxToTypes:
     []@: inputs
@@ -30,31 +23,43 @@ FxToTypes:
     required: inputs result
     return: @
     `->`:
-        throws: copy(FxThrows\selection)
-        return: FxSignatureOperand\make(
-            left := result;
-            right := inputs
-        )
+        throws: copy(@FxThrows\selection)
+        return: FxSignatureOperand\make(result := result; inputs := inputs)
 
 FxToTokens:
     []@: tokens
     required: tokens
     return: @
     `->`:
-        throws: FxArity copy(FxThrows\selection)
+        throws: FxArity copy(@FxThrows\selection)
         if: length(tokens) = 0
             throw: FxArity()
         int: last length(tokens) - 1
         []@: inputs FxSeqSlice\slice(tokens; 0; last)
         return: FxToTypes\`->`(inputs := inputs; result := tokens[last])
 
+# Existing operation-owned TYPE consumption supplies ONE right description:
+# an explicit TYPE group contributes its members to that description; a single
+# TYPE or a complete nested callable TYPE contributes one token. This is a
+# receiver's TYPE contract, not universal grouping or a new public role/API.
+# int -> (double int): input int,double; result int.
+# int -> (int -> int): input int; one callable TYPE as result.
+# The production TYPE-consumption integration remains a required NOT_RUN gate.
 FxToOperand:
     copy: FxPreparedOperands
     const: int: PRIORITY sys\priority("+")
     required: left right
     return: @
     `->`:
-        throws: FxArity copy(FxThrows\selection)
-        return: FxToTokens\`->`(
-            tokens := RxLogicalArguments\collect(left := left; right := right)
-        )
+        throws: FxArity copy(@FxThrows\selection)
+        @: tail \right
+        if: length(tail) = 0
+            throw: FxArity()
+        []@: tokens []
+        sys\resize(tokens; length(tail) + 1)
+        tokens[0] := left
+        int: i 0
+        while: i < length(tail)
+            tokens[i + 1] := tail[i]
+            i += 1
+        return: FxToTokens\`->`(tokens := tokens)

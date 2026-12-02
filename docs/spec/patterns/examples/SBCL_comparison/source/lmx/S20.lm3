@@ -13,5 +13,5 @@ Example:
     int: value
     return: @
     run:
-        @: counter (copy(Counter))
+        @: counter (int: calls 0)
         return: (Producer\produce(counter; value) * 2; counter\calls)

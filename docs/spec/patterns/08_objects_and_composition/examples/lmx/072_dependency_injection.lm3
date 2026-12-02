@@ -11,4 +11,4 @@ Client:
     execute:
         return: read() * 2
     demo:
-        return: execute(read := Sources\first) + execute(read := Sources\second)
+        return: execute(read := @Sources\first) + execute(read := @Sources\second)

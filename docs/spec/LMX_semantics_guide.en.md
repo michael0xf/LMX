@@ -5,9 +5,21 @@ Written receivers, operators, modifiers and expressions, including square-bracke
 
 **Current extension:** [types, universal sequences, generic patterns, and callable adapters](CORE_SEQUENCES_REGEX.en.md). The root specifications of this uploaded archive govern this edition; old contradictory spellings are superseded.
 
-These worked explanations consolidate the accepted requirements through 2026-11-21. The
+These worked explanations consolidate the accepted requirements through 2026-12-01. The
 [semantics](LMX_semantics.en.md) and [grammar](LMX_grammar.en.md) define the language contracts.
 Example results are required behavior, not claims of implementation tests.
+
+## lmx pointers and Array storage
+
+`lmx` is a typed pointer to an existing LMX Structure. `lmx: link @Model`
+initializes a link to a known graph Structure; assignment copies the stored pointer,
+without making another `parent/length/storage` header. `[]lmx` stores those pointers,
+`[]@` stores raw void-pointer addresses and `[]int` stores integers directly.
+A validated lmx can be admitted as `[]@`; arbitrary `[]@` cannot implicitly become
+lmx. Ordinary pointer-to-Array access is allowed independently of lmx expansion.
+Names are keyed by storage-slot addresses. Replacing a pointer held in a raw
+`[]@` slot keeps that slot's name. Copying held addresses shares the original
+records and their parents. [Storage rules](ARRAY_STORAGE.en.md#direct-storage).
 
 <a id="data-receiver-execution"></a>
 ## Preparation does not execute the program
@@ -94,10 +106,10 @@ range, lifetime, or access checks. An in-progress recursive pair is not a comple
 ## Input description and composition
 
 For a selected executable Structure C, the actual `parent(C)` supplies DATA. Explicit actuals are separate material;
-`call(A C)` passes A as arguments and executes C itself. Code locals belong to the activation namespace.
+`call(@A @C)` passes A as arguments and executes C itself. Code locals belong to the activation namespace.
 A reference to C stored in another container does not reparent C.
 
-copy and merge explicitly copy graph material and emit field streams. The receiving DATA context accepts these
+copy transfers stored slot addresses, while merge deeply copies its composed graph with one internal-reference/parent map. Both supply result fields under the surrounding contract. The receiving DATA context accepts these
 through its namespace; it is neither an implicit source nor an extra model. The source receiver remains in the
 graph. A named signature is declared as `name :: data` and checked by ordered input types and result, while an
 ordinary structural template requires its entire explicitly described tree. See
@@ -115,8 +127,8 @@ int: x 5       # int with value 5
 
 @: ptr         # void reference without an initial address
 @: ptr 0       # void reference with an explicit null address
-@: ptr myModel       # void pointer to the Structure myModel
-@Model: ptr myModel  # same target, with the Model requirement in the head
+@: ptr @myModel       # void pointer to the Structure myModel
+@Model: ptr @myModel  # same target, with the Model requirement in the head
 ```
 
 Typed requirements are written before the colon. These are again independent examples; the two Model initializer positions refer to the existing Model value, preserving its identity:
@@ -128,14 +140,14 @@ Typed requirements are written before the colon. These are again independent exa
 []Model: arr
 []int: values
 
-[]Model: arr [Model Model]
-[]Model: [Model Model]
+[]Model: arr [@Model @Model]
+[]Model: [@Model @Model]
 
 []int: values [1 2 3]
 []int: [1 2 3]
 ```
 
-A square initializer is valid for both named and anonymous arrays. The anonymous forms yield one array without inventing a variable name; an omitted initializer preserves uninitialized absence. The requirement, including compositions such as `[]@int`, `@[]int`, `[][]int` and `@@int`, stays in the complete left head. In the two examples with `myModel`, `ptr` names the declared place. The value `myModel` supplies the pointer target and the head determines the declared type. See the [eight positive forms and complete composition matrix](TYPE_DECLARATION_FORMS.md).
+A square initializer is valid for both named and anonymous arrays. The anonymous forms yield one array without inventing a variable name; an omitted initializer preserves uninitialized absence. The requirement, including compositions such as `[]@int`, `@[]int`, `[][]int` and `@@int`, stays in the complete left head. In the two examples with `myModel`, `ptr` names the declared place. The value `@myModel` supplies the pointer target and the head determines the declared type. See the [eight positive forms and complete composition matrix](TYPE_DECLARATION_FORMS.md).
 
 
 <a id="sized-array-declarations"></a>
@@ -236,14 +248,7 @@ receiving size requirement. See [canonical types](ARRAY_STORAGE.en.md#array-prof
 
 These are documentation examples; production parser/translator/runtime acceptance is **NOT_RUN**.
 
-A first definition establishes the place; in code a repeated form with a
-candidate writes after admission, and a repeated form without a candidate
-only checks the requirement (in data a repeated form is one more occurrence
-of the name, [names and paths](LMX_semantics.en.md#fields)). The composed forms with the place in the outer head —
-`x: int()`, `x: int: 5`, `ptr: @()`, `ptr: @: 0`, `ptr: @: Model` — are
-withdrawn by the author's decision of 2026-11-10
-([semantics](LMX_semantics.en.md#receiver-args-only)): in data `ms: int: time`
-declares a Structure `ms` with a field `time`, not a place `ms`.
+A declaration establishes a new place. Two distinct variable declarations at one lexical level are forbidden, whether or not the second supplies a candidate. Use `:=` to update an existing place. Reexecution of one source declaration in a loop/call remains ordinary execution. Same-named ordinary Structure definitions remain distinct indexed occurrences. A form with the place in an outer head, such as `x: int: 5`, does not declare int x: in DATA it declares an ordinary Structure x, and in CODE it calls x. [Declarations](LMX_semantics.en.md#receiver-args-only).
 
 For `int: x` without a value, the graph leaf is only the TypeRef of `uninit:int`:
 `sizeof(value) = 0`. There is no hidden int cell, inner int record, or reserved
@@ -268,13 +273,7 @@ These resolved receivers retain their contracts in DATA and CODE; merely storing
 For example, the path `D\length` (`D` is the data Structure) selects a user field while `length()` reads the length
 of the call's data. The parameters of `call` are named `args` and `code`; node keeps its existing meaning.
 
-Structure and `Array<@>` are interchangeable; numeric `Array<T>` stores T
-in one flat backing. All Arrays use the same length/capacity mechanism. Their
-canonical TypeRef is determined by the normalized complete left requirement,
-including declared rank and explicit extents. Initializer rows check and flatten
-input but do not turn unknown axes into persistent type metadata. Thus `[]int`
-with length two and three has the same type, `[][]int` equals `[](2)int`, and
-`[2][3]int` differs from `[3][2]int`.
+An lmx points to a Structure and can supply the wider raw `[]@` view. The reverse is not an implicit narrowing. Ordinary `[]T` stores T directly, and `[]@` permits raw pointer addresses without promising arena records. Shared length/capacity machinery does not make their types interchangeable. An ordinary Array's canonical TypeRef follows its complete declared requirement, including rank and explicit extents. `[]int` with length two and three has the same type; `[][]int` equals `[](2)int`, while `[2][3]int` differs from `[3][2]int`. An lmx variable never receives a fresh copy of the target's header on assignment.
 
 `sys\resize(S,n)` respects that original type and its explicit size constraints;
 `sys\reserve(S,n)` changes reserve only. Neither creates a new type for reserve
@@ -403,13 +402,7 @@ See [admission](LMX_semantics.en.md#admission) and [named signatures](#fn-signat
 <a id="method-pointer"></a>
 ## A method name and a pointer to it
 
-`myFunc()` directly calls a declared method. After `@: ptr myFunc`,
-`ptr()` calls through the pointer; repeated `@: ptr otherFunc` in code
-assigns another compatible method to that same execution place (in data a repeated
-form is one more occurrence of the name). Bare `myFunc` or `ptr` only
-reads a value. `(\ptr)()` calls after explicit dereference; `\ptr()`
-applies `\` to the **result** of the call under ordinary precedence,
-not through a special pointer-call rule.
+`myFunc()` calls the selected method. `@: ptr @myFunc` declares a whole method pointer; `ptr()` calls it. Assign another compatible target with `ptr := @otherFunc`. A second same-level `@: ptr ...` is a duplicate declaration error. A bare myFunc is an lmx link and follows common expression processing; explicit `@myFunc` passes it whole. `@ptr` instead addresses the variable's selected logical cell and must not be substituted for reading an already stored pointer. `(@...)` creates no hidden lifetime extension.
 
 <a id="native-structures"></a>
 ## Native and interpreter frames
@@ -423,33 +416,37 @@ parts a particular repository build already implements.
 <a id="structural-call"></a>
 ### Structural call: `call`, `C()` and `C(args)`
 
-The selected Structure `C` executes. In every call form DATA comes solely from `parent(C)` and describes the inputs and result. Within DATA, a modifier preserves the root declaration role of the record it modifies. There is no special word for data, no separate data parameter of `call`, and no substitution of
-data by the call itself.
+Select one target C by name/path and explicit occurrence index when needed.
+Its actual `parent(C)` alone supplies DATA and the result description.
 
-| Form | Executed | Actual arguments | Data |
-|---|---|---|---|
-| `call(C)` | `C` | not supplied | `parent(C)` |
-| `call(A C)` | `C` | Structure `A` | `parent(C)` |
-| `C()` | `C` | empty tail | `parent(C)` |
-| `C(args)` | `C` | the written `args` | `parent(C)` |
+| Form | Executed | Actual material | DATA |
+| --- | --- | --- | --- |
+| `call(@C)` | C | None | `parent(C)` |
+| `call(@A @C)` | C | A's supplied arguments | `parent(C)` |
+| `C()` | C | Empty sequence | `parent(C)` |
+| `C(args)` | C | Written actual sequence | `parent(C)` |
 
-The parameters of `call` are named `args` and `code`: the one-argument form requires `code`, the two-argument form
-requires `args` and `code`, so `call(code := C)` does not fit the two-argument form. `call` executes the selected `C`
-itself; a child field `code` is not searched for automatically. `args` is the Structure of actual supplied values,
-exactly the argument Structure of an ordinary call: it is not formal declarations and not a signature. Input
-places, requirements, and defaults are described by the data, that is, `parent(C)`.
+A and C here name known Structures, passed whole by address. A pointer variable
+already holding a target address is passed by its stored value, without another
+`@`. The receiver formals retain their names args and code and requiredness:
+`call(code := @C)` or `call(args := @A; code := @C)` supplies the corresponding
+resolved form. No whole/expanded candidate search selects a declaration.
 
-Other data cannot be substituted by the call itself. To execute code over other data, first create a structural
-link — a declaration, a copy, merge, under their rules about `parent` — and then call the selected occurrence.
-`NewContainer: ExistingCode` stores a reference and does not change `parent`. The former `call(D C)` and `C(D)` no
-longer substitute data: the first argument of the two-argument form is now `args`.
+Prepare C's ordered DATA places, then fill them with the one actual sequence.
+Common processing expands every reached nonoperator lmx, including a computed
+result, at its current position; anonymous groups remain groups. A demanded
+argument executes once under the consumer's value/place/raw contract.
+The call does not execute unused defaults. Active DATA is reused under its
+established rule; CODE state remains local to each call.
 
-Every call — `call`, `C()`, `C(args)`, a call through a pointer — follows one interpreter path:
-declaration selection → binding actuals to data → common admission → applicable retained DATA plus separate CODE state → execution and result.
-Receiving actuals neither changes source data nor runs entry initializers. Calls from test and converters use the
-same mechanism. Known native-to-native calls may still go directly through C without graph packaging.
-[Full contract and named arguments](LMX_semantics.en.md#call-receivers),
-[structural call](LMX_semantics.en.md#structural-call).
+`NewContainer: ExistingCode` stores a link and leaves ExistingCode's parent
+unchanged. Copy also retains that original target and parent. Merge instead
+constructs the used graph with corresponding copied DATA/code relationships
+through one map. A different existing target parent may be changed explicitly
+through the separate system operation. Merely placing a copied pointer
+in another container does not make that container the method's DATA. Ordinary
+calls, pointer calls, call, test and converters use one execution mechanism.
+[Full call contract](LMX_semantics.en.md#call-receivers).
 
 <a id="data-name-and-explicit-path"></a>
 **A bare name and an explicit path to the same Structure**
@@ -524,12 +521,12 @@ SumContext:
     sum:
         return: lhs + rhs
 
-@SumSignature: sumPtr SumContext\sum
+@SumSignature: sumPtr @SumContext\sum
 ~~~
 
 The typed head `@SumSignature` supplies the requirement; its two fields are the reference name
-and actual candidate. In `@: p Model`, `@` declares `p` as a void pointer to the value `Model` itself.
-Selecting an implementation by signature uses the typed head.
+and actual candidate. In `@: p @Model`, `@` declares `p` as a void pointer to the value `Model` itself.
+The typed head checks the already selected implementation; it does not search for a different target by signature.
 
 The candidate's DATA is still SumContext. Signature matching compares two int input positions and an int result, so lhs/rhs
 may differ from the signature's a/b. A call through the typed reference uses its public labels:
@@ -571,7 +568,7 @@ PriorityProvider:
     lookup:
         return: sys\priority(query)
 
-@PrioritySignature: priorityCall PriorityProvider\lookup
+@PrioritySignature: priorityCall @PriorityProvider\lookup
 ~~~
 
 PrioritySignature accepts lookup by its one `Array<char>` input and int result. In executable context,
@@ -591,7 +588,7 @@ PairData:
 PairSignature :: PairData
 ~~~
 
-In `PairSignature :: PairData`, the left occurrence is the declaration identifier and the single right occurrence is the whole DATA template. Its own DATA opening reads the input/result declaration list without changing outer arguments. Ordinary-call CODE W/E does not expand that template or execute its nested forms.
+In `PairSignature :: PairData`, the left occurrence is the declaration identifier and the single right occurrence is the whole DATA template. Its own DATA opening reads the input/result declaration list without changing outer arguments. The DATA reader extracts frame-variable requirements without executing initializers; there is no alternative whole/expanded candidate search.
 [Full contract](LMX_semantics.en.md#fn-signature).
 
 <a id="return-in-data"></a>
@@ -606,49 +603,54 @@ an explicit ordinary call returns to its call site.
 [named signature](LMX_semantics.en.md#fn-signature), [`return` in data](LMX_semantics.en.md#return-in-data),
 [`catch`](LMX_semantics.en.md#catch-common-model).
 
+<a id="whole-arguments"></a>
+### One actual sequence and preserved groups
+
+A call supplies no actuals or one ordered Array of actual occurrences. The common expression mechanism reduces operators and expands nonoperator lmx links at their current position, including computed lmx results. It restarts at the first inserted element. Passing a Structure whole uses `@Struct`. An anonymous group and an ordinary Array remain single occurrences unless the selected consuming operation explicitly reads their contents.
+
+`f(a b)` has two written occurrences; `f((a b))` has one group. `f()` has no actuals; `f(())` has one empty group. There is no alternate whole/expanded reading and no automatic removal of sole groups. An explicit outer assignment selects a formal; it does not change the general type-driven processing of its RHS or grant bare lmx a special exemption. Use `f(arg := @S)` when that formal receives S as one pointer.
+
+<a id="two-kinds-of-receivers"></a>
+### Argument roles belong to receivers
+
+| Consumer | Contract |
+| --- | --- |
+| Ordinary callable and CODE-consuming receiver | Common sequence processing, then each selected actual's VALUE/PLACE/body contract |
+| `::`, modifiers and other DATA consumers | Inspect the selected DATA under their declaration contract, without executing initializers |
+| `copy`, `merge`, `import` | Their ordinary source-argument contracts; pass a whole named source with `@Source` |
+| Retained declaration or associated body | Preserve the written form and the established execution context |
+
+There is no special argument algorithm based on receiver placement or number of written Structures. `copy` requires one source, `merge` at least two, and `import` at least one under their established contracts. Their output fields or constructed lmx results enter the same surrounding consumer mechanism; a result that is lmx is not exempt from expansion because it was computed.
+
+An anonymous group used as a standalone CODE statement still executes in place under its consumer, without creating a callable activation. At a value, DATA or retained-body position that position's contract determines consumption.
+
 <a id="declaration-selection"></a>
-### Declaration selection: readings W and E
+### Resolve the target, then fill its DATA places
 
-First the ordinary rules resolve the name of the callee and the set of its visible declarations; then a declaration
-is selected only from the explicitly supplied material; then the selected variant is executed and implicit binding is
-applied. The unit of selection is (a visible declaration, a reading of the explicit actuals, a map actual → formal).
-There are two readings, and they are equal:
+1. Resolve the explicitly named/referenced target by ordinary visibility. Same-named Structures remain distinct and must be selected explicitly by index, for example `S\[1]func()`. Argument types do not choose between them.
+2. Read the target's DATA variable declarations, preserving their known order. Establish or reuse the active DATA frame under [the retained-frame rule](LMX_semantics.en.md#retained-data-frame). Ordinary Structure definitions are not variable places.
+3. Process the one actual sequence with the common expression/link mechanism, without evaluating unneeded occurrences or repeating effects. Checks possible before effects remain before them; processing resumes after a computed lmx becomes available.
+4. Fill the already determined places by index. A named actual selecting the current position also advances the positional counter. Naming a different position disables further positional supply; it never restarts. Unknown names, repeated supply of a place and excess actuals are errors.
+5. Apply normal admission and the selected target's required/default/dynamic contracts. Missing actuals retain their ordinary behavior; explicit zero is not omission. An error does not try another target or another interpretation of the same actuals.
+6. Enter the selected CODE with its separate CODE-local state. Later omitted actuals continue to observe active DATA reuse as previously specified; binding does not recreate an otherwise active DATA frame.
 
-- W — "as written": the explicit actuals are matched to formals in the supplied form.
-- E — "the single Structure expanded": exactly one actual is supplied, it is a Structure or a reference to one, and
-  it is not supplied by an assignment to a formal; its immediate fields form the sequence of actuals. The expansion
-  is performed once, one level deep, and the graph does not change. `f(arg := S)` creates no reading E.
-
-There is no preference for a whole Structure, for arity, or for the first declaration found; E is not tried after W
-fails. No candidates — a refusal; exactly one — it is executed without a second expansion; more than one — an
-ambiguity error. Selection executes nothing: no assignments, no defaults, no `test`. The one implicit binding rule,
-including autofill and external-place selection, does not take part in selection, rescue a rejected candidate, or restart selection.
-This replaces the rule of 2026-11-18 "expansion is an attempt to find other signatures; a signature with one argument
-expands nothing".
-[Full contract](LMX_semantics.en.md#declaration-selection).
+A signature-constrained pointer maps its public labels to the known target positions and checks their ordered type requirements. Names and defaults do not select a target. Native variants of an already resolved call follow existing execution dispatch; they are not alternative language overloads.
 
 <a id="selection-examples"></a>
-The contract notation in the table is analytic: it is not a new grammar for declaring overloads.
+#### Required call observations
 
-| Conditions | Call | Result |
-|---|---|---|
-| `f(int a)` and `f(int a; int b)`, `b` optional | `f(5)` | two variants, an error |
-| `f(int a)` and `f(int a; required int b)`; the caller's `b` exists | `f(5)` | the first; the caller's `b` does not rescue the second |
-| the same contracts | `f(5; 6)` | the second |
-| only `f(required int b)` without a default; the caller's `b` exists | `f()` | no variant |
-| only `f(required int b = 9)` | `f()` | the own default is admissible |
-| only `f(int a; int b)`; the caller has `b = 6` | `f(5)` | selection without `b`; then an admissible autofill may fill `b` |
-| `S` as a whole fits one formal; E does not fit | `f(S)` | W; `S` is passed as a whole |
-| `h(int x)`; `Arg` contains `int: x 9`, whole `Arg` does not fit | `h(Arg)` | E with one field; `h` receives 9 |
-| the fields of `S` fit two formals; whole `S` does not fit | `f(S)` | E; the selected fields are passed |
-| W and E fit one declaration | `f(S)` | two resulting variants, an error |
-| W fits one declaration, E another | `f(S)` | an error, no priority between them |
-| `S` is explicitly assigned to a formal | `f(a := S)` | W only, no E |
-| whole `C` fits `call(code)`, the fields of `C` fit `call(args code)` | `call(C)` | an ambiguity error |
-| the same `C` is explicitly supplied as `code` | `call(code := C)` | no expansion; hidden `args` creates no second form |
-| A named signature uses a nested data template | `SignatureName :: DataTemplate` | Left declaration identifier and one whole right DATA template; the receiver opens DATA into a declaration list without changing outer actuals; CODE W/E does not apply |
-
-[The table in the semantics](LMX_semantics.en.md#selection-examples).
+| Source/condition | Required behavior |
+| --- | --- |
+| Two same-named Structures with compatible inputs | Explicit occurrence index; no selection by arity or input types |
+| `f(S)` where S is nonoperator lmx | Expand S here, process its elements and fill the one known frame |
+| `f(@S)` | One whole structural pointer |
+| `f((a b))` | One group, without sole-group unwrapping |
+| `f(makeLmx())` | Producer runs once; process its lmx result before continuing |
+| `f(a := 1; b := 2)` in a,b order | Named supply also advances positional order |
+| `f(b := 2; 1)` for a,b inputs | Positional supply after an out-of-position name is rejected |
+| Two written same-level variable declarations x | Reject before treating them as selectable frame positions |
+| Same source declaration runs again in a loop | Normal repeated execution of that declaration |
+| An active DATA frame is reused by a later call | Fill supplied positions; preserve the established retained-DATA behavior |
 
 <a id="binding-places"></a>
 <a id="dynamic-binding"></a>
@@ -685,21 +687,15 @@ For `dynamic: x`, `type` in the received `{type value}` gives the actual type. T
 Source lookup does not merge namespaces or modify the lexical graph. Explicit paths retain their targets, and actual parent links are unchanged. Interpreter and native use the same declaration, source and place rules; native bridge locals do not become an extra language caller.
 
 <a id="shadowing-levels"></a>
-### Shadowing of levels
+### Declaration levels and repeated execution
 
-The author's rule in the section on [declaration levels](LMX_semantics.en.md#shadowing-levels) is:
+Two distinct declarations of the same variable name at one lexical level are forbidden, in DATA and CODE, even if their types agree or the later declaration omits an initializer. Assignment to an existing place uses `:=` or another admitted assignment operation. The former last-declaration-wins and same-level redeclaration-as-write rules are removed.
 
-> A declaration at a nested level shadows the outer declaration of the same name. At one level there is nothing to
-> shadow; the parent one is used.
+An own declaration in a nested lexical level creates its own place and shadows the visible outer declaration. Sequential visibility remains: before that declaration is reached, lookup uses already visible bindings. After leaving that nested level the outer place is visible again. A future declaration is not hoisted into an earlier use.
 
-The rule is applied through the owner of the declaration and the lexical scope, not through a coincidence of a string
-anywhere in the body. An inner `Text x` shadows an outer `int x`: this is not a write of `Text` into the outer `int`
-cell, and after leaving the inner scope the outer one is visible again with its own place, write mode, and receiving binding policy.
-At the same level there is nothing to shadow: repeating a declaration works with the already existing place under the
-receiver contract — a new right-hand side is evaluated and assigned, the absence of a right-hand side does not zero
-the value, and there is no second cell. Sequential visibility is preserved: a use of `x` before a later own
-declaration is resolved in the ordinary way through the outer context.
-[Shadowing of levels](LMX_semantics.en.md#shadowing-levels).
+This restriction concerns distinct **source declarations**. Executing one declaration again in a loop, executing a retained declaration form again, or invoking the same method in another activation is not a duplicate declaration. Initializer timing follows the existing reached/deferred contract, and the DATA frame still follows its established active-reuse rule.
+
+Same-named ordinary Structure definitions remain legal and retain distinct indexed occurrences. They are not frame variables. Access/call selects the intended occurrence explicitly, such as `S\[1]func()`; neither a last declaration nor argument-type selection resolves the name.
 
 <a id="inline-declaration-control"></a>
 The [control example](LMX_semantics.en.md#inline-declaration-control) asks for this derivation:
@@ -732,8 +728,8 @@ argument name. Supplying it does not call it or execute its initializer, as desc
 
 There is no eager initializer pass. An unused computed DATA input does not run. When its selected namespace place
 is first needed, the common mechanism evaluates the stored initializer and retains the value in that activation's
-place. Later reads use that place's current value rather than invoking the initializer again; an executed repeated
-declaration can explicitly obtain and assign a new value. A resulting reference does not automatically call its referent. For @: fptr `getFuncPtr()`, the explicit call `fptr("hello world")` first obtains the pointer as
+place. Later reads use that place's current value rather than invoking the initializer again; reexecution of that same original
+declaration can obtain and assign a new value under its existing contract. A second same-level source declaration is forbidden. A resulting reference does not automatically call its referent. For @: fptr `getFuncPtr()`, the explicit call `fptr("hello world")` first obtains the pointer as
 needed and then calls the selected function. A direct source path only inspects the written source record;
 it neither obtains a transformed namespace result nor runs a receiver. A computed declaration `int: field f()` is
 the Structure `int`: the path to it is `D\int`.
@@ -743,8 +739,7 @@ the branch. Previously written code does not resolve a bare name to a later decl
 or cycle is built only by direct hops from an accessible base over fields/slots, e.g. `S\[n]x`; the ordinary
 clean-graph construction collects them. At entry the runtime fills only the arguments and executes CODE; a headed
 record (`K: ...`) in CODE is a call.
-In CODE, a reached same-level declaration int: x `bump()` evaluates/adopts the new RHS and updates the same place.
-In DATA, repeated physical declarations remain separate occurrences addressed with `S\[n]x`.
+Reexecuting the same original `int: x bump()` performs its required computation. A second source declaration of x at that level is rejected in DATA and CODE. Same-named ordinary Structure definitions remain separate occurrences selected with `S\[n]name`.
 
 Bare x and `@x` select the place established by binding: an own place for an ordinary actual, autofill, or preserved
 fallback without an active lexical owner, the retained place of an active outer DATA owner, or the caller's real place for transparent dynamic binding. Own selected values/descriptions remain independent
@@ -925,193 +920,91 @@ retranslation. Tables are not silently added to arbitrary S; R0 is one particula
 root.
 
 <a id="field-streams"></a>
-## Import, copy, and merge supply fields through the namespace
+## Copying slots and retaining their targets
 
-These receivers process only their explicit admitted sources. All three always use the ordinary CODE argument algorithm, independent of whether their result is consumed in DATA or CODE. A DATA placement does not make their source arguments DATA.
+Copy receives one whole source through `@Source`. It copies the addresses held in source storage into distinct receiving slots. It does not duplicate the records at those addresses or change their parents. Import selects original root constant declarations. Merge has the separate deep-copy contract described below, preserving relationships through a map instead of retaining ordinary mutable target addresses.
 
-| Receiver | Argument role in every placement | Number of admitted sources | Output |
-|---|---|---|---|
-| `import` | CODE | One or more | Selected root constant declarations by original reference |
-| `copy` | CODE | Exactly one | Copied fields |
-| `merge` | CODE | Two or more | Composed fields |
+```lmx
+Source:
+    int: x 5
+    int: y 8
 
-The source record remains intact. DATA acceptance uses the namespace and does not replace an import/copy/merge
-Frame with physical output fields in the clean graph. A terminal primitive declaration is represented there
-as `{type value}`; it remains part of the full source. An unevaluated RHS remains its written form.
+Destination:
+    copy(@Source)
 
-~~~lmx
-Struct:
-    merge(A B)
-    merge(C D)
-    copy(E)
-~~~
+[]@: sourceSlots @Source
+[]@: destinationSlots @Destination
+```
 
-Struct is an ordinary DATA declaration. The first merge composes A and B using A as its model; the second
-independently composes C and D using C as its model; copy has only E. Their streams are accepted in source order.
-Struct is not an implicit source or model, and the three operations do not share one hidden copy map. Their bare A/B/C/D/E references are source values, not implicit calls. Anonymous Structures work through that same algorithm:
-
-~~~lmx
-Struct:
-    merge((int: x 1) (int: y 2))
-~~~
-
-The two groups are structural values, not calls merely because they are anonymous containers. Their contents can still contain explicit calls and computed initializers, processed under the ordinary contracts when needed. Grouping is not a special quotation mechanism that suppresses those calls, and CODE argument processing is not a blanket eager-initializer pass. These receivers use the same common algorithm without a DATA-argument variant.
-
-Inside one merge, compatible overlapping fields replace values in the first source's model slots, preserving
-their indices; new fields append. Across independently supplied streams, collisions use ordinary DATA
-redeclaration/occurrence rules, not merge overlay. For example, an already written `int: x 1` in `Struct` does not
-become a model slot of `merge(A B)`.
-
-The short form `Struct: merge(A B)` has the same meaning as its vertical form. It does not introduce a special
-“declaration by merge” syntax. `Struct: Existing` keeps its ordinary reference field and does not assign or expand
-Existing.
+Initially each pair of corresponding slots holds the same address. `destinationSlots[0] := sourceSlots[1]` changes the address held in destination slot 0, whose name remains x. Source slot 0 is unchanged. A named write `Destination\x := 9` now changes the shared record selected by destination x; Source's y sees that value. The names remain properties of their slots, not of the shared record.
 
 <a id="stream-grouping"></a>
-### A field stream and one explicitly grouped Structure
+### Groups and sources
 
-~~~lmx
-f(copy(A))
-f((copy(A)))
-f(arg0 := (copy(A)))
-~~~
-
-The first supplies the copied fields to f's argument consumer. The second uses a written group to collect one
-Structure; f then still applies ordinary W/E selection. The third supplies that whole Structure to actual formal
-arg0, suppressing E. Groups survive even when empty or single-field: `copy(Empty)` gives zero fields, whereas
-`(copy(Empty))` gives one empty Structure.
-
-For an already declared compatible reference variable:
-
-~~~lmx
-struct := (copy(A))
-struct := (merge(A B))
-~~~
-
-The grouping expresses one structural result. Ungrouped `struct := copy(A)` remains a stream consumed by ordinary
-assignment rules; it is neither automatically the former single-container assignment nor automatically a syntax
-error. A Structure declaration's name does not become assignable.
-
-Ordinary CODE W/E applies to the source arguments of all three receivers in every placement, including inside DATA. Arity is checked after ordinary selection:
-`merge(S)` is not forbidden by P0 merely because one source is written, since E may supply two or more admitted
-sources. If W and E both fit, the result is the usual ambiguity error; import has no hidden preference for W.
-The ordinary named-signature expression `Name :: DATA` separately reads its one right template in the DATA role. This declaration contract does not turn the source arguments of import, copy or merge into DATA arguments merely because their output is accepted in a DATA context.
-
-~~~lmx
-(a b) := copy(Pair)
-(c b d a) := (a b c d)
-~~~
-
-For [group positional assignment](LMX_semantics.en.md#group-assign), `(a b) := copy(Pair)` and `(a b) := (copy(Pair))` consume the same two emitted fields when the source and targets satisfy the contract. The collector is optional for this sequence consumer. The grouper opens the left group and gathers references to its places back into one unnamed Structure; application adaptation passes it as the one `left` actual. By the type of `left` the operand `:=` recognizes a group of places, and the right group is its own arguments. Three sibling RHS groups remain three Structure values, not a recursively flattened stream. Obtain and retain all RHS values and check their count before the first target write; RHS names do not reorder targets and previous RHS effects are not rolled back. A function-returned Structure remains one value. Scalar `ptr := (copy(Pair))` still receives one collected Structure.
+Ordinary groups retain their written boundaries. `f((a b))` has one group, while `f(a b)` has two occurrences. A nonoperator lmx link expands wherever reached, including a computed result; no sole-group exception or alternate reading applies. Use `@Destination` to pass the existing Structure as one pointer. A raw `[]@` is not implicitly narrowed to lmx.
 
 <a id="import-selection"></a>
-### Import keeps original identities and parents
+### Names and import
 
-~~~lmx
-Library:
-    const: int: limit 10
-    int: counter 0
-    Settings:
-        int: width 2
-    PrioritySignature :: ([]char: name; return: int)
-
-Other:
-    Tool:
-        int: value 3
-
-Use:
-    import: Library Other
-~~~
-
-Use's namespace receives limit, Settings, PrioritySignature, and Tool. User Structure declarations are
-intrinsically constant without an explicit const. `Name :: DATA` declares a constant signature name under the same rule.
-The mutable counter is not imported, and nested width/value are not lifted to the root. Root status follows the
-ordinary DATA rules, including modifiers; it is not restricted to direct physical children.
-
-Import preserves declaration identity, contents, original references, and parent. An imported method keeps its
-original DATA parent. A constant Structure name does not make all its fields immutable. Repeated imported names
-use ordinary redeclaration, not a special last-source-wins or merge rule.
-
-`import(A Producer())` uses CODE arguments in every placement. A is a bare reference value; the explicitly written `Producer()` is called once when the source argument is consumed, and the returned source is filtered by the same constant-declaration rule. This also applies inside `Use: import(A Producer())`: parsing and source-graph construction do not eagerly execute the call or replace its receiver. Multiple computed sources keep left-to-right evaluation with no rerun during selection. `copy` and `merge` use this same ordinary argument algorithm.
-
-A standalone import supplies its declarations to the current namespace. In `f(import(A B))`, the surrounding
-argument consumer receives the stream; the caller namespace gets no second hidden import.
-`f((import(A B)))` explicitly groups it, with ordinary W/E at f.
+Imported declarations retain original targets and parents. Ordinary Structure definitions remain constant and may be same-named, with explicit occurrence indexing. A second variable declaration of the same name at the same level is rejected, including when introduced through import or a received field sequence. This is separate from replacing a model slot within one merge.
 
 <a id="copy-relations"></a>
-### Copy maps preserve graph relationships
+### Sharing is not independent state
 
-Each copy/merge operation has one source-to-copy map spanning all its sources. Shared targets stay shared and
-cycles stay cycles. Ordinary references and parent links are redirected to the corresponding copied nodes,
-including necessary lexical chains. Fields are not copied as unrelated little graphs merely because output is a
-stream. Grouping that stream neither starts a second copy nor redirects references back into the source graph.
-
-The existing source domain includes admitted reference Arrays as well as Structures. Mutable fields are copied;
-they do not disappear under import's const-only filter. Qualified independent: immutable branches and reusable
-native implementation references retain their established exceptions. Access, ownership, and lifetime remain
-ordinary. Separate receiver applications have separate maps.
-
-Accepting copied fields does not redefine node as the stream recipient. Copied methods retain the lexical
-relationships established through the copy map, and dynamic/lexical binding order stays unchanged.
-The grouping container is a different Structure with its own slots, distinct from the copied lexical owner's
-slots. Corresponding slots can refer to the same copied fragment without becoming one assignment destination.
-Replacing the group's slot does not replace the owner's slot. To change the DATA or lexical state used by a
-copied method, address its actual owner and intended field. When two routes follow a shared reference into
-the same nested Structure, they can still reach that nested Structure's same slot.
-
-Import supplies the original eligible declarations and preserves their original owners. Copy and merge
-deeply copy the used graph and preserve the corresponding copied owners through one operation map.
-Grouping either stream supplies a distinct container with its own cells; it neither performs another deep
-copy nor becomes the lexical owner of the received methods.
-[Composition](LMX_semantics.en.md#composition),
-[field-stream observations](LMX_semantics.en.md#field-stream-observations).
+A copied method pointer still uses its original actual parent/DATA. Changing the receiving container does not reparent that method. `sys\changeParent` is explicit and affects the one existing target seen through all aliases. Copy does not clone the owner's graph, capture activation locals or extend their lifetime.
 
 <a id="factory-result"></a>
-## A returned method and a copied product
+## Deep merge and independent results
 
-In CODE, `@: add5 makeAdder(5)` explicitly calls the factory and stores its returned method;
-`add5(1)` then calls through that reference. In DATA, `add5: makeAdder 5` is an ordinary Structure declaration and does
-not run makeAdder. A returned method's free names use the general [binding order](#binding-places);
-explicit node paths retain lexical meaning.
+Merge accepts at least two sources and uses one source-to-clone map for their
+complete used graph, internal references and required lexical chains. Shared
+targets and cycles remain shared/cyclic inside the new graph. Model slots retain
+their order; later compatible sources replace their admitted values. The source
+graph is not changed. The methods of a result use the corresponding copied DATA
+owners, not the container that later collects the output stream.
 
-The following complete factory example uses copy for its one source and a written group for one returned product.
-Blank lines close the three root declarations; none occurs within a continuing declaration.
-
-~~~lmx
+```lmx
 Product:
     int: payload 0
     return: int
     read:
         return: payload
-    create:
-        return: Product
-        small:
-            Product\payload := 10
-            return: (copy(Product))
-        large:
-            Product\payload := 20
-            return: (copy(Product))
 
-add1:
-    @: product Product
-    return: int
-    execute:
-        return: product\read() + 1
+Factory:
+    return: Product
+    small:
+        return: (merge(@Product (int: payload 10)))
+    large:
+        return: (merge(@Product (int: payload 20)))
 
 Demo:
     return: int
     run:
-        import: Product add1
-        int: first execute(create\small())
-        int: second execute(create\large())
-        return: first + second
-~~~
+        @Product: first Factory\small()
+        @Product: second Factory\large()
+        Product\payload := 99
+        return: first\read() + second\read()
+```
 
-If the call `Demo\run()` is written in the same source right after `Demo`, a blank line separates it from the declaration. In executable context, `Demo\run()` is expected to return 32. A product retained after small reads 10; one retained
-after large reads 20. These are acceptance expectations, not reported runtime results. The group collects the
-copied field stream as one returned Structure under return's ordinary contract. The copy map preserves methods,
-their lexical data, and shared internal references. The original Product graph still holds the written receivers;
-explicit `Product\payload` writes have their normal graph-write contract. The stream recipient does not become node.
-The prototype's `payload` is deliberately initialized persistent state, and finishes at 20 after the two factory calls. This is a write to an existing ready graph payload; it does not publish an originally uninitialized formal or a CODE-local frame value.
+`Demo\run()` is expected to return **30**. The two merge operations have separate
+maps and copy Product's mutable payload and method owner independently. The
+first product reads 10, the second 20; the later explicit source write to 99
+does not change either copy. These are normative expectations, with production
+parser/translator/runtime execution **NOT_RUN**. A shallow `copy(@Product)`
+would retain the original records and cannot make that independence claim.
+
+A qualified `independent: immutable` branch retains its original physical
+reference after the existing preflight, and reusable native implementations
+remain terminal machine references. Mutable callable occurrences and required
+lexical owners are copied. Neither merge nor copy captures a stack frame,
+extends stored stack-address lifetime or compiles code. A grouping container
+has distinct outer slots; it does not perform another deep copy or become node.
+[Deep merge contract](LMX_semantics.en.md#merge-graph-copy).
+
+A factory result declared lmx still enters common caller-side expansion after
+acquisition. A whole structural/callable pointer follows its declared pointer
+and receiving contract; `@pointerVariable` addresses that variable's cell and
+is not a way to read its stored target.
 
 <a id="dynamic-fallback"></a>
 ## Dynamic and lexical sources
@@ -1154,13 +1047,24 @@ declare types, create a runtime namespace, or search providers automatically.
 Source precedence, conflict resolution, and a missing-cell marker belong to
 the profile selected by the Table's consumer, not a universal hidden registry.
 
-### Groups are structural, application packaging is separate
+### Groups and operator inputs
 
-The grouper reads the clean graph. In Expression, a graph reference atom to a Structure supplies one Array value when its target fails the operand template check. Translation rejects ambiguous interpretations before effects. Other reached Structures follow the name/actual-parent rule. References preserve the target's parent and context. Whole VALUE/TYPE/DATA positions retain their own contracts. [Classification rules](LMX_semantics.en.md#expression-structure-parent-guard).
+The common grouper selects source occurrences without executing them. A reached
+lmx is tested against the bilateral operator template first, then unilateral
+ones. A nonoperator lmx expands at its current position and processing resumes
+from the first inserted element. This also applies after obtaining a computed
+lmx. Anonymous groups are not lmx, and no `(a b c)[0]` rule follows from their
+physical graph representation.
 
-`1 + ((2))` is 3 and `(1) + (2 * 3)` is 7: an Expression group contains one complete expression. Material `(1 2 3 4)` and nested `((1 2))` do not become implicit arithmetic. The same rule works on the tree of any source form, not only parentheses. A Structure received as a whole value stays one value; a graph received as CODE/Expression follows the same occurrence-role and name/actual-parent rules; `(copy(Model))` collects a field stream even when it emits zero or one field.
-
-The grouper builds priority dependencies and current-level sequences. For a left-hand group of places, the grouper gathers the references in one unnamed Structure. Application adaptation passes one `left` actual and the right arguments as an Array of references in `right`. Thus `(a b c) := (a c b)` supplies one left PLACE bundle and three right values; `(a b c) := (f g h) (f g h) (f g h)` supplies three right Structure values. The general form `arg0 operand arg1 arg2 arg3` includes ordinary binary expressions, without automatic folding or shifting a missing left argument. Receiving contracts preserve DATA, NAME, TYPE, PLACE and RAW. [Full rule](LMX_semantics.en.md#expression-structural-grouping).
+An infix receives left/depth/right, a prefix depth/right and a suffix left/depth.
+Right is one argument, which may be a group or Array. `(a b c) := (a c b)`
+supplies one left PLACE group and one right group; assignment decides how to
+consume their elements. Several right groups must themselves be grouped when
+one operation is meant to consume them. `arg0 op arg1 arg2` does not grant op
+a variadic right tail. VALUE, PLACE, DATA, NAME, TYPE and retained-expression
+contracts determine consumption and effects. Known material may be analyzed
+statically; a computed lmx continues the same mechanism after acquisition.
+[Grouping](LMX_semantics.en.md#expression-structural-grouping).
 
 <a id="expression-priority"></a>
 ## Priorities, value dependencies, and assignment effects
@@ -1208,229 +1112,91 @@ activation and does one read per check. For A, B, EOF there are three reads and 
 named actual must also satisfy while's contract. See [expression semantics](LMX_semantics.en.md#assignment-inside-expression).
 
 <a id="operand-templates"></a>
-## A user operand is an ordinary method
+## Three operator shapes
 
-Operand discovery has no `sys\operand` registration or separate operand-name registry. Normal resolution finds a method whose
-DATA matches the explicit structural header:
+The shared structural test first checks a bilateral operator, then unilateral forms:
 
-~~~lmx
-operand_template:
-    @: left
-    int: depth
-    []@: right
-    const: int: PASS_ARGS_AS_IS
-    const: int: PRIORITY
-~~~
+| Form | Inputs |
+| --- | --- |
+| Infix | left, depth, right |
+| Prefix | depth, right |
+| Suffix | left, depth |
 
-All five named fields are required. The actual method must have ready constant integer `PASS_ARGS_AS_IS` equal to
-0 or 1 and a ready integer `PRIORITY` on the common scale before operator grouping. Missing properties acquire
-no defaults. The mode and priority are independent; a special numeric priority does not encode raw mode.
-
-The general template does not prescribe a result type. An expression consumer still requires an ordinary
-compatible method result; a procedure cannot supply a value merely by matching this header.
-A numeric specialization can require int targets and an int result:
-
-~~~lmx
-int_operand_template:
-    @int: left
-    int: depth
-    []@int: right
-    const: int: PASS_ARGS_AS_IS
-    const: int: PRIORITY
-    return: int
-~~~
-
-An ordinary satisfies check tests the written template; it does not add missing fields or install defaults.
-Explicit composition can build a descriptor first, for example a DATA structure with `merge(Base Additional)`,
-but that is a separate field-stream operation. Any method body explicitly included in a model is part of that
-model's requirement; extra implementation fields absent from the model are not.
-
-A signature remains a distinct positional contract. For example,
-`TripleSignature :: (@: first; int: level; []@: rest; return: int)`
-can match inputs named lhs/level/rhs by position. It does not establish operand discovery, for which the names left,
-depth, right, `PASS_ARGS_AS_IS`, and `PRIORITY` are significant. Through such a signature-constrained reference, public labels map to positions;
-hidden binding still uses the real candidate's names and DATA.
+The right side is one argument. It may be a group or an Array, but is not a collected variadic tail. `PRIORITY` remains an explicit ready constant. The removed argument-passing flag has no field or runtime role.
 
 <a id="operand-values"></a>
-### Prepared-value mode: PASS_ARGS_AS_IS 0
-
-An operator application preserves one left reference or its absence, the optional middle actual depth, and an Array of right references. The following table shows the two sides; no modifier is supplied in these examples, so depth remains absent.
-Containers remain one actual before the selected method applies its Array/role contract:
-
-| Expression | left | right |
-|---|---|---|
-| `(1 foo 2 3 4)` | Reference to 1 | Three references: 2, 3, 4 |
-| `(foo 1 2 3 4)` | Not supplied by this spelling | Four references: 1, 2, 3, 4 |
-| `(foo A)`, with A an Array | Not supplied | One reference to A |
-| `(A foo B C)`, with container values | One reference to A | References to B and C |
-
-A missing left actual uses the ordinary optional/default/required/binding contract. It is not filled by moving the
-first right value to the left. An explicitly supplied empty right Array and an omitted actual remain different.
-Ordinary call W/E stays in its own scope; this packaging does not generally expand Arrays or strings.
-
-The complete prepared-value example is:
-
-~~~lmx
-operands:
-    @int: left
-    int: depth
-    []@int: right
-    const: int: PASS_ARGS_AS_IS 0
-    const: int: PRIORITY sys\priority("+")
-    return: int
-    add:
-        return: \left + \right[0]
-
-Example:
-    int: n
-    return: int
-    calculate:
-        import: operands
-        return: (n add 3) add n
-    demo:
-        return: calculate(2) + calculate(5)
-~~~
-
-| Call | Expression | Expected result |
-|---|---|---:|
-| `Example\calculate(2)` | (2 + 3) + 2 | 7 |
-| `Example\calculate(5)` | (5 + 3) + 5 | 13 |
-| `Example\demo()` | 7 + 13 | 20 |
-
-The outer add receives a reference to the prepared result of the inner add. Reading left again does not rerun the
-inner expression. This example consumes one right value; a reusable binary method validates its right length
-under the existing contract, while a variadic implementation must process every element itself.
-
-The body returns an ordinary int, both for operator application and explicit call. A return of reference type
-would instead return a reference with no hidden extra dereference. The logical result is not universally @.
-
 <a id="operand-raw"></a>
-### Original-occurrence mode: PASS_ARGS_AS_IS 1
+### Select occurrences; consume them when required
 
-Raw mode uses the same grouping rules but supplies original occurrences without evaluating them. They may be
-names, literals, calls, assignments, or groups. General raw code therefore uses unconstrained references, not
-`@int: left` as a promise that an unevaluated Structure will eventually become int.
+The grouper does not run the selected arguments. Each operation consumes its occurrence as a VALUE, PLACE, DATA or retained expression according to its contract. For `(a b c) op (d e f)`, the resolved operation receives two whole groups and decides what to do with their elements. Short-circuiting can leave a selected branch unexecuted; a retained expression is executed only when its contract demands it, using the common evaluator.
 
-~~~lmx
-raw_operands:
-    @: left
-    int: depth
-    []@: right
-    const: int: PASS_ARGS_AS_IS 1
-    const: int: PRIORITY sys\priority("+")
-    return: int
-    add:
-        int: a sys\eval(left)
-        int: b sys\eval(right[0])
-        return: a + b
+```lmx
+int: normal 2 + 3 * 4
+int: sequential linear(2 + 3 * 4)
+```
 
-RawExample:
-    int: n
-    return: int
-    calculate:
-        import: raw_operands
-        return: (n add 3) add n
-    demo:
-        return: calculate(2) + calculate(5)
-~~~
-
-`RawExample\calculate(2)`, `RawExample\calculate(5)`, and `RawExample\demo()` have expected results 7, 13, and 20.
-The outer add receives original group (n add 3) on the left and original n on the right.
-Its `sys\eval(left)` executes the group, including the inner raw add; its second eval obtains the right n.
-
-`sys\eval(fragment)` enters the same value-evaluation mechanism. Each explicit invocation is a new evaluation;
-two evals of an effectful occurrence produce two executions, each obeying once-per-evaluation rules. An occurrence
-that the method never evaluates has no effects. A plain reference or dereference does not execute it.
-
-The occurrence retains its original active context, including the relevant DATA for embedded assignment, binding,
-and receiving dynamic permission. Passing it to a helper preserves this origin; the helper's own same-named n cannot capture the
-argument's n. Transport does not supply a new caller namespace or invent a receiving dynamic declaration. Retaining a reference does not extend or restore an expired activation. A persistent computation
-must use the ordinary callable/DATA and explicit copy/merge contracts. No second parser, VM, or permanent graph
-cache is introduced.
+Normal gives 14, linear gives 20. `linear` processes left to right without priorities at that level, with the same group boundaries and consuming contracts. It does not change operator arity or execute skipped branches.
 
 <a id="operand-references"></a>
-### References, storage, and explicit addresses
+### Links, groups and computed results
 
-A method name supplied as a value denotes a reference; `add()` is an explicit call and `a add b` is operator use. A named Structure reached by CODE/Expression traversal follows the [actual-parent guard](LMX_semantics.en.md#expression-structure-parent-guard).
-Taking `@add` produces a numeric address. Prefix `\` follows a reference and never means `sys\eval`.
+```lmx
+Parts:
+    int: first 2
+    int: second 3
 
-~~~lmx
-@: ptr SomeStructure
-int: address 1 + @SomeStructure
-~~~
+Producer:
+    return: lmx
+    make:
+        return: @Parts
+```
 
-The first line uses the ordinary reference contract; the second explicitly performs address arithmetic.
-An ordinary storage reference points to the value, whose TypeRef lies immediately before it under the
-[L2 record contract](L2_spec_en.md#value-record). A reference to a container points to its descriptor, the value of the container's record with the TypeRef before it.
-A packed `Array<int>` is not an Array of references. Native temporaries that need a storage reference use the
-common typed-value representation; a raw machine address is not passed off as a tagged record.
-Neither mandatory copies of all values nor a new per-value wrapper type follows. The prefix cell is one TypeRef wide:
-from a genuine initialized record-value address p, read once at
-`byteAddress(p) - sizeof(TypeRef)` to obtain the system description address.
-This explanatory ABI formula is not a new LMX receiver. The width follows the
-reference ABI, not a fixed four bytes or universal sizeof(size_t). Uninit has no
-payload to address; dense elements and arbitrary native locals have no such
-individual prefix. [TypeRef layout](LMX_semantics.en.md#type-reference-layout).
+In an ordinary actual sequence, bare Parts is an lmx link: if it is not an operator, its elements are inserted at that position and processing resumes from the first inserted element. The same happens to the declared lmx result of `Producer\make()`, after make has been called once. A whole pointer is passed as `@Parts`. Neither an anonymous group `(2 3)` nor an ordinary `[]int` has the automatic lmx rule. The pointer-to-Array access rule is separate.
+
+Known material may be analyzed statically; a computed lmx continues the same mechanism after acquisition. No preliminary sweep runs producers or defaults only to settle every future role. Source graph links and lexical parents stay unchanged.
 
 <a id="operand-name-priority"></a>
-### Name strings and priorities
+### Depth, names and priorities
 
-`sys\name(foo)` returns the ordinary LMX char Array "foo", even if foo is undeclared, a variable holding 42, or a
-method with an effectful body. It consumes the written identifier, not its value or target. Exact identifiers use
-their normal unescaped content; an empty exact identifier yields an empty Array. A string stays one argument in
-`f(sys\name(foo))` or `f(a := sys\name(foo))`. No trailing NUL is part of the LMX string.
+`.(depth)op` passes depth in the position shown above. Absence retains the selected operation's policy; standard Array depth 0 means maximum and positive depth selects outer axes. `sys\name` reads a name under its NAME contract, while `sys\priority` reads the ready priority of an available operation. These queries do not execute the method. See [full semantics](LMX_semantics.en.md#operand-receiver) and [reference checks](EXPRESSION_GROUPING.md).
 
-`sys\priority("+")` and `sys\priority(sys\name(foo))` resolve the named accessible operand and read its ready `PRIORITY`.
-They do not invoke its body or register its name. Equal string contents give equal lookup behavior without
-requiring canonical-string address identity. The "+" query selects the addition priority, not a contextually
-guessed unary priority. Missing or ambiguous operands cause ordinary resolution errors, rather than a fictitious
-priority. The named signature is `PrioritySignature :: ([]char: name; return: int)`, distinct from the ordinary
-PrioritiesTemplate explained [above](#fn-signature).
-
-The [operand observations](LMX_semantics.en.md#operand-observations) give the full acceptance matrix for these
-templates, argument modes, effects, priorities, strings, and signatures.
-
-<!-- receiver-integration-2026-11-22 -->
 <a id="general-receiver-guide"></a>
 ## General receivers: values, records and callable factories
 
-One operation has receiver and operand spellings under its canonical name.
-For example `unique(xs)` / `xs unique` use optional shared default equality,
-`some(x) bind half bind half` hides typed-record packing in the adaptive
-constructor, and `type(x)` / `x type` query the same actual physical type.
-`` `->`(A; B) `` / `A -> B` describe an A-to-B signature; result is always last.
-
-Group the complete signature expression when that makes the declaration clearer:
+Ordinary receiver and operator forms retain their declared contracts. For
+signatures, inputs come first and the final TYPE is the result. The operator
+`->` has one right argument: `A -> B` describes one input and one result;
+`A -> (B R)` describes inputs A/B and result R. Its TYPE consumer reads the
+contents of that explicit right group. A nested signature is one complete TYPE.
 
 ```lmx
-f :: (int -> int int)
+f :: (int -> (int int))
+fFlat :: int -> (int int)
+f3 :: int -> (int int int)
+fNested :: int -> (int -> int)
+f0 :: (return: int)
 ```
 
-The direct spellings produce the same description. Expression is CODE,
-and `::` remains a signature-declaration receiver with its own NAME and
-description contracts. Its priority `sys\priority(":=")`, below
-`sys\priority("+")` of `->`, groups the whole constructor. This is not field expansion inside a group.
-The [context rule](LMX_semantics.en.md#receiver-context-invariance) also preserves
-the contracts of `const`, `dynamic`, `return` and system queries. Explicit DATA
-formal declarations keep their unexecuted initializers. Ready signatures keep
-their positional profile, not a new interpretation of service fields.
+The first two have two int inputs and result int; f3 has three int inputs.
+fNested has one int input and a callable result; f0 has no inputs.
+The receiver projection is `` `->`(tokens := (A B R)) ``, with one token
+sequence. Nullary construction is `` `->`(tokens := (R)) ``. The former
+variadic call `` `->`(A; B; R) `` is not this operator/receiver contract.
 
-The following independent examples are normative targets; runtime is **NOT_RUN**.
-
-| Form | Target description or retained argument shape |
-| --- | --- |
-| `fFlat :: int -> int int` | Two int inputs, int result |
-| `f3 :: (int -> int int int)` | Three int inputs, int result |
-| `fNested :: int -> (int -> int)` | One int input, one callable result |
-| `` f0 :: `->`(int) `` | No inputs, int result |
-| `fModel :: int -> Model` | One int input, the whole valid named Model as result |
-| `int -> (int int)` | One right group; its TYPE admission is separate, and it is not the flat two-occurrence right side |
-| `int -> ()` | One present empty right Structure; it is not the nullary form |
-
-Full TYPE models and computed signature descriptors remain whole under their contract. A left group alone proves no TYPE-list opening; `(int int) -> ((char char))` is not a basis for erasing an inner model. DATA template initializers remain unexecuted. See [signature grouping](LMX_semantics.en.md#signature-grouping) and the [common structural grouper](LMX_semantics.en.md#expression-structural-grouping). No constructor-specific grouping profile or automatic currying is introduced; parser, translator and runtime execution are **NOT_RUN**.
+`::` consumes one DATA description, with declaration NAME on the left. It
+extracts frame-variable requirements: `int: x f()` contributes int without
+executing f, while a nested ordinary Structure contributes no input. Names
+and defaults do not enter type identity. The weaker assignment priority of
+`::` and addition priority of `->` make the outer parentheses optional;
+multiple TYPEs on the right of `->` still require one explicit group.
+`int -> int int` is not the same two-input constructor. An empty right group
+supplies no final result TYPE and does not mean nullary construction. Anonymous
+groups are not automatically stripped or recursively opened as TYPE lists.
+[Signature grouping](LMX_semantics.en.md#signature-grouping).
+These are normative targets; parser/translator/runtime execution is **NOT_RUN**.
 
 The source-form role chooses a declared representation of one family, after
-which ordinary overload selection applies. Maybe, Result and Array do not become
+which the concrete receiving contract applies ordinary admission. Maybe, Result and Array do not become
 interchangeable merely because they share Structure storage. Whole-value capture
 does not expand a nested Array and does not erase a reference result.
 The [complete monadic example](MONADIC_OPERATIONS.md#7-полный-пользовательский-пример)
@@ -1466,7 +1232,7 @@ instruction to call the saved final value again.
 
 Declared failures are handled by a covering `catch` or forwarded through the
 caller's own `throws`. Repeated finite lists can use ordinary field-stream
-composition, for example `throws: copy(Steps\throws)` with an explicit source
+composition, for example `throws: copy(@Steps\throws)` with an explicit source
 path. Sharing the list does not install a handler. The [failure chapter](LMX_semantics.en.md#shared-throws)
 shows list reuse together with actual handlers; the [package API](patterns/LMX_Fn_Receivers/API.md#ошибки)
 separates declared failures from implicit failures and explains the generic

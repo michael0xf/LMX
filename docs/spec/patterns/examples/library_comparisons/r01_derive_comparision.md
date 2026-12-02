@@ -1,8 +1,6 @@
 # R01 — derive: usage and the complete thin implementation
 
-The current uploaded R01 scenario has all three result fields: width=2,
-height=5, depth=7. It leaves both input structures unchanged and performs one
-ordinary model composition with one copy map. The expected result remains 257.
+`copy` creates distinct result slots containing the stored addresses; addressed records and their parents remain shared. `merge` instead constructs a deep graph composition through one common copy map, preserving internal sharing and cycles and remapping copied internal parents under its existing independent/immutable rules. The receiving DATA is not an implicit merge source. Independent mutable state uses fresh declarations or explicit multi-source `merge`; duplicate same-level variable declarations are rejected. [Storage and assignment](../../../ARRAY_STORAGE.en.md).
 
 ## Client and one-line equivalent
 
@@ -23,11 +21,8 @@ RxDerive:
     derive:
         return: (merge(base; extension))
 ```
-This is the complete thin helper, 71 nonwhitespace characters. It
-collects the ordinary merge stream once. It does not deep-copy a second time,
-remove width, manufacture a fixed record type, execute copied methods, or add
-an implicit synchronization of other copies. The common implementation of
-merge remains a language primitive in both versions.
+
+`copy` creates distinct result slots containing the stored addresses; addressed records and their parents remain shared. `merge` instead constructs a deep graph composition through one common copy map, preserving internal sharing and cycles and remapping copied internal parents under its existing independent/immutable rules. The receiving DATA is not an implicit merge source. Independent mutable state uses fresh declarations or explicit multi-source `merge`; duplicate same-level variable declarations are rejected. [Storage and assignment](../../../ARRAY_STORAGE.en.md).
 
 ## Haskell control retained from the current guide
 

@@ -1,7 +1,7 @@
 # Подготовленные проверки приёмки, а не отчёт о выполненном прогоне ядра.
 # Нужны generic_functions.lmx, fn_operand.lmx и поставщик FxKernel из KERNEL_REQUIREMENTS.md.
 # Реальный метод операнда — FxToOperand\`->`. Каноническое написание
-# T0 -> T1 R — обычное ядерное имя в стандартном namespace ядра.
+# T0 -> (T1 R) — обычное ядерное имя в стандартном namespace ядра.
 # Именованное объявление полностью перенесено в Name :: Signature.
 # Пустые строки разделяют только корневые формы.
 # Каждый run возвращает 1 при выполнении всех проверок.
@@ -32,7 +32,7 @@ FxFnMixedTarget:
     @: reference
     return: int
     run:
-        throws: copy(FxThrows\fixture)
+        throws: copy(@FxThrows\fixture)
         return: number
 
 # Именованное объявление сохраняет свой собственный DATA-контракт.
@@ -46,15 +46,15 @@ FxFnExpectedMixed :: (int: p0; double: p1; @: p2; return: int)
 FxFnReadyCodesExample:
     return: int
     run:
-        throws: copy(FxThrows\fixture)
-        @: made (sys\typeof(FxFnReadySamples[0]) FxToOperand\`->` sys\typeof(FxFnReadySamples[1]) sys\typeof(FxFnReadySamples[2]) sys\typeof(FxFnReadySamples[0]))
+        throws: copy(@FxThrows\fixture)
+        @: made (sys\typeof(FxFnReadySamples[0]) FxToOperand\`->` (sys\typeof(FxFnReadySamples[1]) sys\typeof(FxFnReadySamples[2]) sys\typeof(FxFnReadySamples[0])))
         @: info FxKernel\signature(subject := made)
         sys\assert(length(info\inputTypes) = 3)
         sys\assert(info\hasResult = 1)
-        @made: selected FxFnMixedTarget\run
-        sys\assert(selected(p0 := 7; p1 := 1.5; p2 := FxFnReadySamples) = 7)
-        @FxFnExpectedMixed: oldStyle FxFnMixedTarget\run
-        sys\assert(oldStyle(p0 := 9; p1 := 2.0; p2 := FxFnReadySamples) = 9)
+        @made: selected @FxFnMixedTarget\run
+        sys\assert(selected(p0 := 7; p1 := 1.5; p2 := @FxFnReadySamples) = 7)
+        @FxFnExpectedMixed: oldStyle @FxFnMixedTarget\run
+        sys\assert(oldStyle(p0 := 9; p1 := 2.0; p2 := @FxFnReadySamples) = 9)
         return: 1
 
 # 2. Обычный explicit named call того же метода.
@@ -64,7 +64,7 @@ FxFnReadyCodesExample:
 FxFnUninitExample:
     return: int
     run:
-        throws: copy(FxThrows\capture)
+        throws: copy(@FxThrows\capture)
         @: integralTag sys\typeof(FxFnUninitSamples\integral[0])
         @: realTag sys\typeof(FxFnUninitSamples\real[0])
         @: referenceTag sys\typeof(FxFnUninitSamples\reference[0])
@@ -77,8 +77,8 @@ FxFnUninitExample:
         @: info FxKernel\signature(subject := made)
         sys\assert(length(info\inputTypes) = 3)
         sys\assert(info\hasResult = 1)
-        @made: selected FxFnMixedTarget\run
-        sys\assert(selected(p0 := 11; p1 := 3.0; p2 := FxFnReadySamples) = 11)
+        @made: selected @FxFnMixedTarget\run
+        sys\assert(selected(p0 := 11; p1 := 3.0; p2 := @FxFnReadySamples) = 11)
         sys\assert(sys\typeof(FxFnUninitSamples\integral[0]) = integralTag)
         sys\assert(sys\typeof(FxFnUninitSamples\real[0]) = realTag)
         sys\assert(sys\typeof(FxFnUninitSamples\reference[0]) = referenceTag)
@@ -91,7 +91,7 @@ FxFnProcedureState:
 
 FxFnProcedureTarget:
     run:
-        throws: copy(FxThrows\fixture)
+        throws: copy(@FxThrows\fixture)
         FxFnProcedureState\calls += 1
 
 # 3. Полное описание void берётся из согласованного результата signature.
@@ -100,9 +100,9 @@ FxFnProcedureTarget:
 FxFnProcedureExample:
     return: int
     run:
-        throws: copy(FxThrows\capture)
+        throws: copy(@FxThrows\capture)
         FxFnProcedureState\calls := 0
-        @: original FxKernel\signature(subject := FxFnProcedureTarget\run)
+        @: original FxKernel\signature(subject := @FxFnProcedureTarget\run)
         sys\assert(original\hasResult = 0)
         []@: tokens []
         @: made FxToTypes\`->`(inputs := tokens; result := original\resultType)
@@ -110,7 +110,7 @@ FxFnProcedureExample:
         sys\assert(length(info\inputTypes) = 0)
         sys\assert(info\hasResult = 0)
         sys\assert(FxFnProcedureState\calls = 0)
-        @made: selected FxFnProcedureTarget\run
+        @made: selected @FxFnProcedureTarget\run
         selected()
         sys\assert(FxFnProcedureState\calls = 1)
         return: 1
@@ -121,7 +121,7 @@ FxFnProcedureExample:
 FxGroupRotateExample:
     return: int
     run:
-        throws: copy(FxThrows\fixture)
+        throws: copy(@FxThrows\fixture)
         int: a 1
         int: b 2
         int: c 3
@@ -143,12 +143,12 @@ FxAssignmentSource:
 FxGroupCopyExample:
     return: int
     run:
-        throws: copy(FxThrows\fixture)
+        throws: copy(@FxThrows\fixture)
         int: a 0
         int: b 0
         int: c 0
-        @: s FxAssignmentSource
-        (a b c) := copy(s)
+        @: s @FxAssignmentSource
+        (a b c) := (copy(s))
         sys\assert(a = 4)
         sys\assert(b = 5)
         sys\assert(c = 6)
@@ -160,7 +160,7 @@ FxGroupCopyExample:
 FxFnAndAssignmentExamples:
     return: int
     run:
-        throws: copy(FxThrows\capture)
+        throws: copy(@FxThrows\capture)
         sys\assert(FxFnReadyCodesExample\run() = 1)
         sys\assert(FxFnUninitExample\run() = 1)
         sys\assert(FxFnProcedureExample\run() = 1)
@@ -176,6 +176,6 @@ FxFnAndAssignmentExamples:
 #   совместимость с FxFnExpectedMixed :: (...);
 # - недопустимый TYPE/TypeRef отказывает с FxTypeToken, не создавая успешный descriptor;
 # - mismatch длины в групповом присваивании обнаруживается до первой записи;
-# - присваивание как операнд выражения сохраняет общий variadic right-контракт;
+# - присваивание принимает один правый аргумент; список значений потребляет его собственный договор;
 # - группа передаёт только непосредственные поля, без рекурсивного снятия оболочек;
 # - для void отдельно отличать отсутствие результата от пустой возвращённой Structure.

@@ -8,7 +8,7 @@ CacheMake:
     []int: values
     return: @
     make:
-        @: state (copy(CachedMaximum))
+        @: state (copy(@CachedMaximum))
         return: CacheWrite\reset(state; values)
 
 CacheWrite:

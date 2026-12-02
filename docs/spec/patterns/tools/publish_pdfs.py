@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 from xml.sax.saxutils import escape
 
@@ -97,13 +98,17 @@ def footer(canvas,doc):
 def main():
     global EDITION_LABEL
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--only',help='Only document stems containing this text')
+    parser.add_argument('--only',help='Document stem substring, or re: followed by a regular expression')
+    parser.add_argument('--receipt-suffix',default='',help='Separate receipt for another revision on the same date')
     args=parser.parse_args()
     model=json.loads((ROOT/'PUBLICATION_DATA.json').read_text())
     EDITION_LABEL=edition_label(model['edition'])
     sty=styles();generated=[]
     previous={}
-    target=ROOT/f"validation/pdf_generation_{model['edition'].replace('-', '')}.json"
+    if args.receipt_suffix and not all(c.isascii() and (c.isalnum() or c == '_') for c in args.receipt_suffix):
+        parser.error('receipt suffix must use ASCII letters, numbers or underscore')
+    suffix='_'+args.receipt_suffix if args.receipt_suffix else ''
+    target=ROOT/f"validation/pdf_generation_{model['edition'].replace('-', '')}{suffix}.json"
     if args.only:
         previous_path=target if target.is_file() else next(iter(sorted(
             (ROOT/'validation').glob('pdf_generation_*.json'),reverse=True)),None)
@@ -113,7 +118,9 @@ def main():
                 item.setdefault('generation_receipt',previous_path.relative_to(ROOT).as_posix())
                 item.setdefault('generation_edition',previous.get('edition'))
     for source in model['documents']:
-        if args.only and args.only not in source['stem']:continue
+        if args.only:
+            selected = bool(re.search(args.only[3:], source['stem'])) if args.only.startswith('re:') else args.only in source['stem']
+            if not selected:continue
         story=[]
         for index,view in enumerate(source['sheets']):
             if index:story.append(PageBreak())

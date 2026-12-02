@@ -1,6 +1,6 @@
 # Распространённые алгоритмы
 
-Редакция 30 ноября 2026 года. Полные размеры листингов.
+Редакция 1 декабря 2026 года. Полные размеры листингов.
 
 ## Распространённые алгоритмы
 
@@ -9,11 +9,11 @@
 | ID | Сценарий | LMX процедурный | LMX функциональный | Язык 1 | Символы | Язык 2 | Символы |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 100 | Lower bound / двоичный поиск границы | 528 | 815 | Python | <span style="color:#176233"><u>182</u></span> | C++ | 328 |
-| 101 | Breadth-first search / поиск в ширину | 1200 | 1349 | Python | <span style="color:#176233"><u>293</u></span> | Java | 447 |
-| 102 | Kahn topological sort / порядок зависимостей | 1532 | 1772 | Python | <span style="color:#176233"><u>333</u></span> | Java | 423 |
-| 103 | Union–find / непересекающиеся множества | 1685 | 1635 | C++ | <span style="color:#176233"><u>578</u></span> | Java | 608 |
-| 104 | Levenshtein distance / расстояние редактирования | 1153 | 1478 | Python | <span style="color:#176233"><u>296</u></span> | JavaScript | 388 |
-| 105 | Dijkstra / кратчайшие взвешенные пути | 1556 | 1641 | Python | <span style="color:#176233"><u>443</u></span> | C++ | 753 |
+| 101 | Breadth-first search / поиск в ширину | 1253 | 1404 | Python | <span style="color:#176233"><u>293</u></span> | Java | 447 |
+| 102 | Kahn topological sort / порядок зависимостей | 1571 | 1816 | Python | <span style="color:#176233"><u>333</u></span> | Java | 423 |
+| 103 | Union–find / непересекающиеся множества | 1714 | 1667 | C++ | <span style="color:#176233"><u>578</u></span> | Java | 608 |
+| 104 | Levenshtein distance / расстояние редактирования | 1192 | 1519 | Python | <span style="color:#176233"><u>296</u></span> | JavaScript | 388 |
+| 105 | Dijkstra / кратчайшие взвешенные пути | 1586 | 1674 | Python | <span style="color:#176233"><u>443</u></span> | C++ | 753 |
 
 Языки выбираются по задаче: generic search и weighted graphs — Python/C++; обходы и зависимости — Python/Java; индексная union-find — C++/Java; обработка токенов — Python/JavaScript.
 

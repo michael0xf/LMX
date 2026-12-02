@@ -3,10 +3,10 @@ id	kind	places	p0	build	run	class	step_or_fix	note
 array_storage__001_flat_and_coordinates	fragment	2	-	-	-	не проверен	2026-11-27	Production NOT_RUN
 array_storage__002_same_place	fragment	2	-	-	-	не проверен	2026-11-27	Production NOT_RUN
 array_storage__003_inline_whole_value	fragment	2	-	-	-	не проверен	2026-11-27	Production NOT_RUN
-array_storage__004_ordinary_structure_paths	fragment	2	-	-	-	не проверен	2026-11-30	Production NOT_RUN
+array_storage__004_ordinary_structure_paths	fragment	2	-	-	-	не проверен	2026-12-01	Production NOT_RUN
 array_storage__005_axis_depth	fragment	2	-	-	-	не проверен	2026-11-27	Production NOT_RUN
 array_storage__006_rectangular_initializers	fragment	2	-	-	-	не проверен	2026-11-27	Production NOT_RUN
-array_storage__009_data_structure_groups	fragment	2	-	-	-	не проверен	2026-11-27	Production NOT_RUN
+array_storage__009_data_structure_groups	fragment	2	-	-	-	не проверен	2026-12-01	Production NOT_RUN
 array_storage__012_flatten_rank1	fragment	2	0	0	0	проверен	2026-11-27	Graph interpreter
 array_storage__014_flat_lines_width3	fragment	2	0	0	0	проверен	2026-11-27	Graph interpreter
 array_storage__016_nested_rank3	fragment	2	0	0	0	проверен	2026-11-27	Graph interpreter

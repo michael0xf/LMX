@@ -36,7 +36,7 @@ RxMatchAt:
     required: source pattern position
     return: @
     matchAt:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: prepared RxPrepareSource\make(source := source)
         @: ready RxNormalize\make(value := pattern)
         return: RxSelectAt\select(source := prepared; pattern := ready; position := position)
@@ -47,7 +47,7 @@ RxWholeMatch:
     required: source pattern
     return: @
     wholeMatch:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: prepared RxPrepareSource\make(source := source)
         @: ready RxNormalize\make(value := pattern)
         return: RxSelectAt\select(source := prepared; pattern := ready; position := 0; whole := 1)
@@ -64,7 +64,7 @@ RxFindStateMake:
     @Pattern: pattern
     return: @
     make:
-        @: out (copy(RxFindState))
+        @: out (@: source 0; @: pattern 0; int: position 0; int: nonEmpty 0; int: finished 0)
         out\source := source
         out\pattern := pattern
         return: out
@@ -105,7 +105,7 @@ RxFind:
     required: source pattern
     return: @
     find:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: prepared RxPrepareSource\make(source := source)
         @: ready RxNormalize\make(value := pattern)
         @: state RxFindStateMake\make(prepared; ready)
@@ -131,12 +131,14 @@ RxEachMatch:
     required: source pattern
     return: @
     eachMatch:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: prepared RxPrepareSource\make(source := source)
         @: ready RxNormalize\make(value := pattern)
-        @: owner (copy(RxFindAllOwner))
+        # Construct the graph before installing this search state.
+        @: owner (merge(@RxFindAllOwner; ()))
+        owner := parent(parent(owner\Next\next))
         owner\state := RxFindStateMake\make(prepared; ready)
-        return: owner\Next\next
+        return: @owner\Next\next
 
 RxContains:
     @: source
@@ -144,7 +146,7 @@ RxContains:
     required: source pattern
     return: int
     contains:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: found RxFind\find(source := source; pattern := pattern)
         return: found\present
 
@@ -154,7 +156,7 @@ RxHasPrefix:
     required: source pattern
     return: int
     hasPrefix:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: found RxMatchAt\matchAt(source := source; pattern := pattern; position := 0)
         return: found\present
 
@@ -164,7 +166,7 @@ RxHasSuffix:
     required: source pattern
     return: int
     hasSuffix:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: prepared RxPrepareSource\make(source := source)
         @: ready RxNormalize\make(value := pattern)
         int: position 0
@@ -186,7 +188,7 @@ RxMatches:
     required: source pattern
     return: int
     matches:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: found RxWholeMatch\wholeMatch(source := source; pattern := pattern)
         return: found\present
 
@@ -275,7 +277,7 @@ RxReplaceFirst:
     required: source pattern replacement
     return: @
     replaceFirst:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: admittedReplacement replacement
         @: prepared RxPrepareSource\make(source := source)
         @: ready RxNormalize\make(value := pattern)
@@ -298,7 +300,7 @@ RxReplace:
     required: source pattern replacement
     return: @
     replace:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: admittedReplacement replacement
         @: prepared RxPrepareSource\make(source := source)
         @: ready RxNormalize\make(value := pattern)
@@ -323,7 +325,7 @@ RxSplit:
     required: source pattern
     return: @
     split:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: prepared RxPrepareSource\make(source := source)
         @: ready RxNormalize\make(value := pattern)
         @: state RxFindStateMake\make(prepared; ready)

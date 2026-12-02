@@ -8,7 +8,7 @@ SenderMessage:
     []char: payload
     send:
         int: key blobs\put(payload)
-        @: ticket (copy(TicketData))
+        @: ticket (int: key 0; int: size 0)
         ticket\key := key
         ticket\size := length(payload)
         transport\publish(ticket := ticket)

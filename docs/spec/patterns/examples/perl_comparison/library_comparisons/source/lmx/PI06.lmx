@@ -5,7 +5,7 @@ FxAround:
     @: arguments ()
     return: @
     around:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: openResource acquire
         @: closeResource release
         @: useResource action

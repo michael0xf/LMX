@@ -19,11 +19,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 208,
-              "characters_with_whitespace": 328,
+              "characters": 210,
+              "characters_with_whitespace": 330,
               "nonblank_lines": 19,
-              "utf8_bytes": 328,
-              "sha256": "125ef120139607a97fb6967c9d17d17ac6562e86642a0038adcd254ec39a1fb5"
+              "utf8_bytes": 330,
+              "sha256": "49423a49a4b747e336a80fd7c93d699e6314e892515afdfcdd02ca2aef125f43"
             },
             "TypeScript": {
               "characters": 302,
@@ -46,11 +46,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 252,
-              "characters_with_whitespace": 389,
+              "characters": 254,
+              "characters_with_whitespace": 391,
               "nonblank_lines": 20,
-              "utf8_bytes": 389,
-              "sha256": "7772255cdcf208ec00debc704c163c451beb003362d4b7ebd578fd2984dc7de8"
+              "utf8_bytes": 391,
+              "sha256": "e30be24ff64bcd2ccf769117c34a6ee8ead6a03e4373d6670e4093577ff725ca"
             },
             "TypeScript": {
               "characters": 390,
@@ -73,11 +73,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 207,
-              "characters_with_whitespace": 322,
+              "characters": 208,
+              "characters_with_whitespace": 323,
               "nonblank_lines": 17,
-              "utf8_bytes": 322,
-              "sha256": "5d749bdbc791b0ad5162c7fae1a3bcc663de35707cb0e30105c80a18f3bcc408"
+              "utf8_bytes": 323,
+              "sha256": "18e76fb1f8fa28651705957b1d012dafd9ece1a560ba6f4eb4361f6a3037af36"
             },
             "TypeScript": {
               "characters": 268,
@@ -245,11 +245,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 181,
-              "characters_with_whitespace": 274,
+              "characters": 183,
+              "characters_with_whitespace": 276,
               "nonblank_lines": 14,
-              "utf8_bytes": 274,
-              "sha256": "ebba2b9c5532317e5cd4771feee68e47414904c202550ba3545229bc1f2a3a6c"
+              "utf8_bytes": 276,
+              "sha256": "6d5ac400aa6848154f2ab2e12dddb7ffb1a59ae248fb290538c290c20ab2f166"
             },
             "Java": {
               "characters": 264,
@@ -272,11 +272,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 300,
-              "characters_with_whitespace": 454,
+              "characters": 301,
+              "characters_with_whitespace": 455,
               "nonblank_lines": 22,
-              "utf8_bytes": 454,
-              "sha256": "710cd6d04052c4f7ffceab1d91e8f3135066d85c668b2f126029f9d22adb856c"
+              "utf8_bytes": 455,
+              "sha256": "995d8091e2064bd6aa9e5315bb3e11f362f04be30bf181f95e49f8e9c08e4942"
             },
             "Java": {
               "characters": 341,
@@ -299,11 +299,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 234,
-              "characters_with_whitespace": 365,
+              "characters": 236,
+              "characters_with_whitespace": 367,
               "nonblank_lines": 20,
-              "utf8_bytes": 365,
-              "sha256": "90c338235424274aea2ddc4cd640b46f8f5a60e263e47bef8bc714dd2ee92360"
+              "utf8_bytes": 367,
+              "sha256": "70e493af175b46a4adf70c40d6c5d8d5efa84d2918494862d0e318caa64ff7c1"
             },
             "Java": {
               "characters": 363,
@@ -380,11 +380,11 @@
           "role": "Клиент",
           "metrics": {
             "LMX": {
-              "characters": 302,
-              "characters_with_whitespace": 450,
+              "characters": 309,
+              "characters_with_whitespace": 457,
               "nonblank_lines": 17,
-              "utf8_bytes": 450,
-              "sha256": "845a57dcfc75a68d5643d7aa31b906a624f8aece6ccca4ccaf4314ce3ca35b23"
+              "utf8_bytes": 457,
+              "sha256": "accf547ccb25fd0af80257eddf352b6408ca87a5b34f97e1dd4b9d69ec653001"
             },
             "Java": {
               "characters": 374,
@@ -407,11 +407,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 389,
-              "characters_with_whitespace": 596,
+              "characters": 390,
+              "characters_with_whitespace": 597,
               "nonblank_lines": 19,
-              "utf8_bytes": 596,
-              "sha256": "bfec087883199d091bd633a7c63d6b198d05419997693ceaab727caa49464a31"
+              "utf8_bytes": 597,
+              "sha256": "1d06223a80e6e4d8dd5e6e8c16d07c2228e1f47283f3f54e5be327c4cd3bf7b1"
             },
             "Java": {
               "characters": 215,
@@ -434,11 +434,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 354,
-              "characters_with_whitespace": 588,
+              "characters": 355,
+              "characters_with_whitespace": 589,
               "nonblank_lines": 24,
-              "utf8_bytes": 588,
-              "sha256": "67bddc01b33f147f1033a5f3a7247213cf31b529fa6834492cefbf371f91b345"
+              "utf8_bytes": 589,
+              "sha256": "2fdedac6d68ec90362dc9801625fb259e1df7d58231d2fda859488d3c5938937"
             },
             "Java": {
               "characters": 351,
@@ -461,11 +461,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 361,
-              "characters_with_whitespace": 532,
+              "characters": 364,
+              "characters_with_whitespace": 535,
               "nonblank_lines": 22,
-              "utf8_bytes": 532,
-              "sha256": "a869197c1ac32a32b91bdc23c1e2ac9e2e4b695da622c7fa9f7d5266203d766c"
+              "utf8_bytes": 535,
+              "sha256": "78b0452ae7fed23dbbd5f7f16b45b122199f7af5bce0247d4482131d801da623"
             },
             "Java": {
               "characters": 356,
@@ -552,11 +552,11 @@
           "role": "Клиент",
           "metrics": {
             "LMX": {
-              "characters": 255,
-              "characters_with_whitespace": 415,
+              "characters": 257,
+              "characters_with_whitespace": 417,
               "nonblank_lines": 18,
-              "utf8_bytes": 415,
-              "sha256": "26596c033c6e4d0d10837eba044eacfe3b52a4cb340512b9fb90cc9d6c9a726c"
+              "utf8_bytes": 417,
+              "sha256": "8128e50bfd25b0ce1bb0e626eca2e1d899d1fc9fd46fc19a6b409c143735c313"
             },
             "Python": {
               "characters": 189,
@@ -579,11 +579,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 413,
-              "characters_with_whitespace": 638,
+              "characters": 414,
+              "characters_with_whitespace": 639,
               "nonblank_lines": 21,
-              "utf8_bytes": 638,
-              "sha256": "5d14a4fc9dc20aac281ecd283f0857adfd0ffb74f3abf0d312b2a573f166b7fb"
+              "utf8_bytes": 639,
+              "sha256": "ed75a96006412d9c2af510a7b1f4648b2c32ca1d6ad4dbd6942a54dd92a276c3"
             },
             "Python": {
               "characters": 68,
@@ -633,11 +633,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 244,
-              "characters_with_whitespace": 370,
+              "characters": 245,
+              "characters_with_whitespace": 376,
               "nonblank_lines": 17,
-              "utf8_bytes": 370,
-              "sha256": "5b2a03261fc32a681ac15e777218accfb0d6e912bc045ce865da8b6e862a4d61"
+              "utf8_bytes": 376,
+              "sha256": "484322150575fc7ec8772161c2f687efa9f73a0c0ba62ad5125f869aba635e00"
             },
             "Python": {
               "characters": 260,
@@ -768,11 +768,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 136,
-              "characters_with_whitespace": 187,
+              "characters": 137,
+              "characters_with_whitespace": 188,
               "nonblank_lines": 8,
-              "utf8_bytes": 187,
-              "sha256": "7e16425b871af37557f75ce43d51cc586e067eb7c33615ef8a602a6e16724a25"
+              "utf8_bytes": 188,
+              "sha256": "f86291102b99b68e88d00b178a569ce123d07b63c2aeb36d95780deefff87176"
             },
             "Python": {
               "characters": 145,
@@ -822,11 +822,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 292,
-              "characters_with_whitespace": 442,
+              "characters": 293,
+              "characters_with_whitespace": 443,
               "nonblank_lines": 16,
-              "utf8_bytes": 442,
-              "sha256": "1f56862e976daf4973e514d09637598e9e28fcdce155b1806b50afa83a780500"
+              "utf8_bytes": 443,
+              "sha256": "79c3e6ec0ef8c3f97c6805dacd9bd4d6044aa092ee8a38cccced9a754319b8d7"
             },
             "Python": {
               "characters": 222,
@@ -876,11 +876,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 248,
-              "characters_with_whitespace": 341,
+              "characters": 249,
+              "characters_with_whitespace": 342,
               "nonblank_lines": 12,
-              "utf8_bytes": 341,
-              "sha256": "a7b237aecc8ec57d41b831975ac45a7562ccca10e3545b8a3a1940747901bcd0"
+              "utf8_bytes": 342,
+              "sha256": "11ff7b23dd6282e7b3b0328930ec2a7eaeb3ba0733c78d809e33d35ea82beef6"
             },
             "Python": {
               "characters": 150,
@@ -984,11 +984,11 @@
           "role": "Клиент",
           "metrics": {
             "LMX": {
-              "characters": 216,
-              "characters_with_whitespace": 299,
+              "characters": 218,
+              "characters_with_whitespace": 301,
               "nonblank_lines": 12,
-              "utf8_bytes": 299,
-              "sha256": "79e54f011d49d512690b733ff25cfe05b5d9c349ab25dcffbb8bfb766a81e359"
+              "utf8_bytes": 301,
+              "sha256": "569791fe2ef6dc590088a6df71fbbb9f7642a49a526102c8220b8e44ef677eb4"
             },
             "Python": {
               "characters": 140,
@@ -1011,11 +1011,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 1583,
-              "characters_with_whitespace": 2362,
+              "characters": 1580,
+              "characters_with_whitespace": 2361,
               "nonblank_lines": 65,
-              "utf8_bytes": 2362,
-              "sha256": "62ea8a8960ab3e7b310c601ef4cd62c2918e189445a8a07fa13a9a12df3208cd"
+              "utf8_bytes": 2361,
+              "sha256": "df9ed2e49c4c878dfe208e9aecad621ff1ca4d1963a068fff751632ab9a705ad"
             },
             "Python": {
               "characters": 83,
@@ -1038,11 +1038,11 @@
           "role": "Клиент",
           "metrics": {
             "LMX": {
-              "characters": 401,
-              "characters_with_whitespace": 550,
-              "nonblank_lines": 18,
-              "utf8_bytes": 550,
-              "sha256": "3a4a5a0fbf469854e659a6b7781cf7db017d539ce2e7aa5971ea854cb41a8ecd"
+              "characters": 569,
+              "characters_with_whitespace": 828,
+              "nonblank_lines": 27,
+              "utf8_bytes": 828,
+              "sha256": "180cda42922dda233dd9dcb2ccfc57c1404f02397b642b7a5c3356499dd2c0c8"
             },
             "Python": {
               "characters": 213,
@@ -1065,11 +1065,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 318,
-              "characters_with_whitespace": 453,
+              "characters": 319,
+              "characters_with_whitespace": 454,
               "nonblank_lines": 16,
-              "utf8_bytes": 453,
-              "sha256": "d0802e5bf955cb20f519cf599d9d0bfd307ce3e6fd8a55b2c3038224a93f17a8"
+              "utf8_bytes": 454,
+              "sha256": "bdaad60c51f2c06ef44ad31598a3b11be0b19a6bbbdd889fca812816feb188b0"
             },
             "Python": {
               "characters": 268,
@@ -1237,11 +1237,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 391,
-              "characters_with_whitespace": 583,
+              "characters": 392,
+              "characters_with_whitespace": 584,
               "nonblank_lines": 22,
-              "utf8_bytes": 583,
-              "sha256": "b8049981ad5bae425018d3d0477c27d2c3eed58f77eb1a3e1946ec2b6b0f29ef"
+              "utf8_bytes": 584,
+              "sha256": "12621be6bed7c958a9d8d4f359f265fcd1c90b26df03e3c4b2ae8b1417f9ca0a"
             },
             "Java": {
               "characters": 563,
@@ -1345,11 +1345,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 388,
-              "characters_with_whitespace": 567,
+              "characters": 390,
+              "characters_with_whitespace": 574,
               "nonblank_lines": 23,
-              "utf8_bytes": 567,
-              "sha256": "59b756539cc360fd6001cc4f5c98df0f6f2636bdac154753ea2d6b8dc4156bb9"
+              "utf8_bytes": 574,
+              "sha256": "f5a503a2c45eacacd9508503766dcde526159be4ac4237ac1aa79985092b7100"
             },
             "Java": {
               "characters": 488,
@@ -1372,11 +1372,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 250,
-              "characters_with_whitespace": 355,
+              "characters": 251,
+              "characters_with_whitespace": 356,
               "nonblank_lines": 14,
-              "utf8_bytes": 355,
-              "sha256": "7d3be2eb213fc564259bdb5fb5a5dbab40ea8e7da49608cc7263372742a9bf9e"
+              "utf8_bytes": 356,
+              "sha256": "702cf542421113bc82a3a827afd8eed1f2fa8b94a7a080db59bafee867d202cc"
             },
             "Java": {
               "characters": 337,
@@ -1436,11 +1436,11 @@
           "role": "Общий клиент",
           "metrics": {
             "LMX": {
-              "characters": 260,
-              "characters_with_whitespace": 371,
+              "characters": 263,
+              "characters_with_whitespace": 374,
               "nonblank_lines": 13,
-              "utf8_bytes": 371,
-              "sha256": "996002d74bd04b5f53cb4f745e5f896eb0d9dcf060c8175aeb4ff77f8376d5ca"
+              "utf8_bytes": 374,
+              "sha256": "0d2b67e47fc46756cd5a6299dbf20813c6c31a4f7a90ac2af21a83395fd6c4a8"
             },
             "Go": {
               "characters": 112,
@@ -1463,11 +1463,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 746,
-              "characters_with_whitespace": 1145,
+              "characters": 747,
+              "characters_with_whitespace": 1146,
               "nonblank_lines": 37,
-              "utf8_bytes": 1145,
-              "sha256": "e808403b1853104d08c24dc40f348793bac9da700dd710464a2af1a54936d285"
+              "utf8_bytes": 1146,
+              "sha256": "ae7d3b501d4de77962909ae1886bfd741e322920b865fe2566016ce17c36cc12"
             },
             "Go": {
               "characters": 276,
@@ -1598,11 +1598,11 @@
           "role": "Общий клиент",
           "metrics": {
             "LMX": {
-              "characters": 217,
-              "characters_with_whitespace": 277,
+              "characters": 220,
+              "characters_with_whitespace": 280,
               "nonblank_lines": 8,
-              "utf8_bytes": 277,
-              "sha256": "3e0aff5e98a993566d1d50b7e0fabe3bfbeea993f1e10d7cbbca3e9b72ddf276"
+              "utf8_bytes": 280,
+              "sha256": "2cd55e1fe1a8378e6d2c3e74378897c851352364aa02280c3dc8fe7b276130f6"
             },
             "Go": {
               "characters": 177,
@@ -2094,11 +2094,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 900,
-              "characters_with_whitespace": 1386,
+              "characters": 907,
+              "characters_with_whitespace": 1398,
               "nonblank_lines": 52,
-              "utf8_bytes": 1386,
-              "sha256": "18e93d8a7a88dc3bc5752f9bb4beac9478d9c078ac2a1d938ee8452cac0cb07a"
+              "utf8_bytes": 1398,
+              "sha256": "2c5577a9f6ae2163fd85d288d8461aa571b33d15c26033da0986a38d14681bc2"
             },
             "Go": {
               "characters": 799,
@@ -2384,11 +2384,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 163,
-              "characters_with_whitespace": 252,
+              "characters": 165,
+              "characters_with_whitespace": 254,
               "nonblank_lines": 13,
-              "utf8_bytes": 252,
-              "sha256": "ca56abb0e6b98216f45a3ab6da613f0830c3e5b8701617a40327eda829c32bf6"
+              "utf8_bytes": 254,
+              "sha256": "2b444e529f6b06809b5ce598044533c885efe6dd9cc473b3563e4b9051a8529f"
             },
             "Java": {
               "characters": 246,
@@ -2411,11 +2411,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 223,
-              "characters_with_whitespace": 358,
+              "characters": 224,
+              "characters_with_whitespace": 359,
               "nonblank_lines": 19,
-              "utf8_bytes": 358,
-              "sha256": "de3603e71fed649a32d6402eab4a8948eb5cdb8574f2772204876c181d708209"
+              "utf8_bytes": 359,
+              "sha256": "e2b6f30e7fcc4cd00a5c4a8d7a3e4e0d85d385ce01dbeccb4b8989d1226d95f9"
             },
             "Java": {
               "characters": 238,
@@ -2438,11 +2438,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 138,
-              "characters_with_whitespace": 223,
+              "characters": 139,
+              "characters_with_whitespace": 224,
               "nonblank_lines": 13,
-              "utf8_bytes": 223,
-              "sha256": "9dea4a65cc02cf7f43f5004fcd127de253109d5b76dc95b3a867c103e8751f2b"
+              "utf8_bytes": 224,
+              "sha256": "030bc1e6a9589d4d66b568a29555d202e4431ec869d1c45dd6f93833dc425211"
             },
             "Java": {
               "characters": 205,
@@ -2465,11 +2465,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 266,
-              "characters_with_whitespace": 442,
+              "characters": 268,
+              "characters_with_whitespace": 444,
               "nonblank_lines": 22,
-              "utf8_bytes": 442,
-              "sha256": "47528a9c9ed541a5703c3fa42186e0c5bfba0b96c859f979efdc554aa8bf72ab"
+              "utf8_bytes": 444,
+              "sha256": "7e0528926bff622c9fdea038678c3c1ec796648807f748e2a44bb203cfa3c4e7"
             },
             "Java": {
               "characters": 350,
@@ -2492,11 +2492,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 201,
-              "characters_with_whitespace": 324,
+              "characters": 211,
+              "characters_with_whitespace": 336,
               "nonblank_lines": 17,
-              "utf8_bytes": 324,
-              "sha256": "7dfc258cf84c02e2355b97a441a0fb64fcfb74dabe1a906b4ca3ace77aebe04b"
+              "utf8_bytes": 336,
+              "sha256": "90574eeefc424297ee1a1b56da6286a2883195a3d403f067458aeda5d8961d6c"
             },
             "Java": {
               "characters": 155,
@@ -2546,11 +2546,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 175,
-              "characters_with_whitespace": 252,
+              "characters": 178,
+              "characters_with_whitespace": 255,
               "nonblank_lines": 13,
-              "utf8_bytes": 252,
-              "sha256": "87073e884a126dfee65be9a16ec47a3786f884780dee23581845371670cc0941"
+              "utf8_bytes": 255,
+              "sha256": "c4743d80c097e0664d211c3a1afe6943bc738698e481bd48193eaa88ecacda7b"
             },
             "Java": {
               "characters": 238,
@@ -2573,11 +2573,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 285,
-              "characters_with_whitespace": 436,
+              "characters": 280,
+              "characters_with_whitespace": 431,
               "nonblank_lines": 19,
-              "utf8_bytes": 436,
-              "sha256": "36b082e5272e1b05d9f01c7c1e70366b20da7429a2277043bb60117ec051df9e"
+              "utf8_bytes": 431,
+              "sha256": "71d7f0c75898f13d56908d01d0494ce1c02ae8e137f015f97dec2c431f686e41"
             },
             "Java": {
               "characters": 251,
@@ -2600,11 +2600,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 225,
-              "characters_with_whitespace": 336,
+              "characters": 229,
+              "characters_with_whitespace": 338,
               "nonblank_lines": 16,
-              "utf8_bytes": 336,
-              "sha256": "3970d32887b7692fbc4759071165fd4ad23d2b2e88186eb911637f769c4c4dd4"
+              "utf8_bytes": 338,
+              "sha256": "e8c92b240828106644b00f0c79984d9d0f3a2f6e3ae81df4927b8c27f14299e9"
             },
             "Java": {
               "characters": 283,
@@ -2627,11 +2627,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 255,
-              "characters_with_whitespace": 400,
+              "characters": 257,
+              "characters_with_whitespace": 402,
               "nonblank_lines": 21,
-              "utf8_bytes": 400,
-              "sha256": "5cecfa56f9da2141d73d9dfb86508c96991a6a036f9dffe90cc249933b2de876"
+              "utf8_bytes": 402,
+              "sha256": "790ec229f476ae79460343bc90ae1dc88a43ebfb64c6f3e065d270b8906d1652"
             },
             "Java": {
               "characters": 285,
@@ -2664,11 +2664,11 @@
           "role": "Клиент",
           "metrics": {
             "LMX": {
-              "characters": 180,
-              "characters_with_whitespace": 278,
+              "characters": 182,
+              "characters_with_whitespace": 280,
               "nonblank_lines": 11,
-              "utf8_bytes": 278,
-              "sha256": "52489d8dc04eb07fc65a4b5af011734da5226e2d3a4cf9b8b8d16890746244ec"
+              "utf8_bytes": 280,
+              "sha256": "633d880f2faae8322cde70a8c696b1a44884eae52f7c007ec31dd07798de6bb1"
             },
             "Haskell": {
               "characters": 125,
@@ -2694,11 +2694,11 @@
               "sha256": "6c7fb3432f7151d782da817357f06003ed6d4344af9db84689a69c67c1ed5754"
             },
             "functional": {
-              "characters": 180,
-              "characters_with_whitespace": 278,
+              "characters": 182,
+              "characters_with_whitespace": 280,
               "nonblank_lines": 11,
-              "utf8_bytes": 278,
-              "sha256": "52489d8dc04eb07fc65a4b5af011734da5226e2d3a4cf9b8b8d16890746244ec"
+              "utf8_bytes": 280,
+              "sha256": "633d880f2faae8322cde70a8c696b1a44884eae52f7c007ec31dd07798de6bb1"
             }
           }
         },
@@ -2707,11 +2707,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 404,
-              "characters_with_whitespace": 611,
+              "characters": 421,
+              "characters_with_whitespace": 638,
               "nonblank_lines": 28,
-              "utf8_bytes": 611,
-              "sha256": "067a67d3f663528b25f8a9116557d7419b3ed565e060321ed40e7ca9dc5e1d9e"
+              "utf8_bytes": 638,
+              "sha256": "b9f5a0963000fada175f4399afe2338ff34a0377c2e3c0e22dd6d58112929cf6"
             },
             "Haskell": {
               "characters": 271,
@@ -2734,11 +2734,11 @@
           "role": "Клиент",
           "metrics": {
             "LMX": {
-              "characters": 347,
-              "characters_with_whitespace": 594,
+              "characters": 349,
+              "characters_with_whitespace": 596,
               "nonblank_lines": 25,
-              "utf8_bytes": 594,
-              "sha256": "fd303492de028ac7bc10b84048c59d7ac0d1022cac0122f027976a0952779432"
+              "utf8_bytes": 596,
+              "sha256": "017ba6211ba9746229f18ca96cc1f99fa62e4090e749ef769ad4670e679bdcad"
             },
             "Haskell": {
               "characters": 307,
@@ -2764,11 +2764,11 @@
               "sha256": "77b276c0c5842d3cce0a6c1e672b5e27d74f23a1f3fd4e59855b42b3e74cf8ec"
             },
             "functional": {
-              "characters": 347,
-              "characters_with_whitespace": 594,
+              "characters": 349,
+              "characters_with_whitespace": 596,
               "nonblank_lines": 25,
-              "utf8_bytes": 594,
-              "sha256": "fd303492de028ac7bc10b84048c59d7ac0d1022cac0122f027976a0952779432"
+              "utf8_bytes": 596,
+              "sha256": "017ba6211ba9746229f18ca96cc1f99fa62e4090e749ef769ad4670e679bdcad"
             }
           }
         },
@@ -2777,11 +2777,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 549,
-              "characters_with_whitespace": 834,
+              "characters": 574,
+              "characters_with_whitespace": 875,
               "nonblank_lines": 34,
-              "utf8_bytes": 834,
-              "sha256": "623a9b65837f77a03e94e5eea97a1d707716ebb7ed12abc20aba4790604cbe75"
+              "utf8_bytes": 875,
+              "sha256": "2dfb5f1e60609f77bb1daf5c4c3e74ac834845301658f71c26fcf8ae661d8ae2"
             },
             "Haskell": {
               "characters": 198,
@@ -2804,11 +2804,11 @@
           "role": "Клиент",
           "metrics": {
             "LMX": {
-              "characters": 622,
-              "characters_with_whitespace": 1143,
+              "characters": 626,
+              "characters_with_whitespace": 1147,
               "nonblank_lines": 47,
-              "utf8_bytes": 1143,
-              "sha256": "dcc0f8f5fb04f82095d70898424253a06946827fd4e98cc60265b7d35b4b2dbd"
+              "utf8_bytes": 1147,
+              "sha256": "4d7886f589cd4a0d04566f0e3f13232f575528f692d587f8f157ef5f577fd0f6"
             },
             "Haskell": {
               "characters": 642,
@@ -2827,18 +2827,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 745,
-              "characters_with_whitespace": 1322,
+              "characters": 748,
+              "characters_with_whitespace": 1325,
               "nonblank_lines": 56,
-              "utf8_bytes": 1322,
-              "sha256": "b65f49348614cb87d1db1e0df78c396aed6d9a7b6efcc3e705b2590877f2a8d1"
+              "utf8_bytes": 1325,
+              "sha256": "0946ee6185816740fc11bd7946ec6925040252209876deef8aa4c0254229b2f4"
             },
             "functional": {
-              "characters": 622,
-              "characters_with_whitespace": 1143,
+              "characters": 626,
+              "characters_with_whitespace": 1147,
               "nonblank_lines": 47,
-              "utf8_bytes": 1143,
-              "sha256": "dcc0f8f5fb04f82095d70898424253a06946827fd4e98cc60265b7d35b4b2dbd"
+              "utf8_bytes": 1147,
+              "sha256": "4d7886f589cd4a0d04566f0e3f13232f575528f692d587f8f157ef5f577fd0f6"
             }
           }
         },
@@ -2847,11 +2847,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 403,
-              "characters_with_whitespace": 562,
+              "characters": 404,
+              "characters_with_whitespace": 563,
               "nonblank_lines": 18,
-              "utf8_bytes": 562,
-              "sha256": "1f9c2acc38ca19b410e45ce10feae1e9a25ef4777d42020d2bf1fb4bd5217852"
+              "utf8_bytes": 563,
+              "sha256": "da47de8297b35ee33dacdc5b78131e96ec696d9966e49282bc0f2b17111756b9"
             },
             "Haskell": {
               "characters": 390,
@@ -2874,11 +2874,11 @@
           "role": "Клиент",
           "metrics": {
             "LMX": {
-              "characters": 205,
-              "characters_with_whitespace": 305,
+              "characters": 206,
+              "characters_with_whitespace": 306,
               "nonblank_lines": 13,
-              "utf8_bytes": 305,
-              "sha256": "2ef8a81b5f357f9cdf6d268997f9d60021b45892aede22ce9753aac768e59675"
+              "utf8_bytes": 306,
+              "sha256": "1b2bbb978b9b3d46b88a10088a7104fd8e9a01819592e9ba79082881846d14c0"
             },
             "Haskell": {
               "characters": 131,
@@ -2897,18 +2897,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 493,
-              "characters_with_whitespace": 739,
+              "characters": 501,
+              "characters_with_whitespace": 748,
               "nonblank_lines": 31,
-              "utf8_bytes": 739,
-              "sha256": "8d77eafb2834507ac5bc069593ad9b290683b84325d49daa90d92372ffecf7ac"
+              "utf8_bytes": 748,
+              "sha256": "5a819ace4f533f0b0af842173b4a87de79343229a6655f9e1422ef3c4efdb928"
             },
             "functional": {
-              "characters": 205,
-              "characters_with_whitespace": 305,
+              "characters": 206,
+              "characters_with_whitespace": 306,
               "nonblank_lines": 13,
-              "utf8_bytes": 305,
-              "sha256": "2ef8a81b5f357f9cdf6d268997f9d60021b45892aede22ce9753aac768e59675"
+              "utf8_bytes": 306,
+              "sha256": "1b2bbb978b9b3d46b88a10088a7104fd8e9a01819592e9ba79082881846d14c0"
             }
           }
         },
@@ -2917,11 +2917,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 480,
-              "characters_with_whitespace": 651,
+              "characters": 482,
+              "characters_with_whitespace": 653,
               "nonblank_lines": 17,
-              "utf8_bytes": 651,
-              "sha256": "01fac71cac4c6bba64f0350c5c949a5a4ce6e13444f6c66d1b6bb3817e50e883"
+              "utf8_bytes": 653,
+              "sha256": "735aab8cb6888633ee818051a93452a9a71cb795bd05dcc20e52bc4a3461534e"
             },
             "Haskell": {
               "characters": 699,
@@ -3004,11 +3004,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 1349,
-              "characters_with_whitespace": 1904,
+              "characters": 1404,
+              "characters_with_whitespace": 1976,
               "nonblank_lines": 65,
-              "utf8_bytes": 1904,
-              "sha256": "c26bd35909f2343aa3e5250d1cdea8e9538c4f1fa8ef3c808fdb49b0aeee1894"
+              "utf8_bytes": 1976,
+              "sha256": "8de960d6d5f014d723e5d788131f20f54f1ce60ba1146d2466331359326714ad"
             },
             "Python": {
               "characters": 293,
@@ -3027,18 +3027,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 1200,
-              "characters_with_whitespace": 1780,
+              "characters": 1253,
+              "characters_with_whitespace": 1850,
               "nonblank_lines": 62,
-              "utf8_bytes": 1780,
-              "sha256": "fdea296b837856b579e884047a61619cd851a3b9585c2ffa5448bae01ec791a3"
+              "utf8_bytes": 1850,
+              "sha256": "f9e6dff049a05131e6963d063237b7940af653ac769675b4df278f45f351e454"
             },
             "functional": {
-              "characters": 1349,
-              "characters_with_whitespace": 1904,
+              "characters": 1404,
+              "characters_with_whitespace": 1976,
               "nonblank_lines": 65,
-              "utf8_bytes": 1904,
-              "sha256": "c26bd35909f2343aa3e5250d1cdea8e9538c4f1fa8ef3c808fdb49b0aeee1894"
+              "utf8_bytes": 1976,
+              "sha256": "8de960d6d5f014d723e5d788131f20f54f1ce60ba1146d2466331359326714ad"
             }
           },
           "languages": [
@@ -3051,11 +3051,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 1772,
-              "characters_with_whitespace": 2506,
+              "characters": 1816,
+              "characters_with_whitespace": 2567,
               "nonblank_lines": 89,
-              "utf8_bytes": 2506,
-              "sha256": "43746268cf1e5cae180c7163c423acb05fbec08feaa88cf5e0da3fc28072e8b7"
+              "utf8_bytes": 2567,
+              "sha256": "f387fccbf0c784a18bf632f83d530ee46bdbe86b04d67653251661c507441f4c"
             },
             "Python": {
               "characters": 333,
@@ -3074,18 +3074,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 1532,
-              "characters_with_whitespace": 2373,
+              "characters": 1571,
+              "characters_with_whitespace": 2429,
               "nonblank_lines": 88,
-              "utf8_bytes": 2373,
-              "sha256": "3096500c8c7ea471276b79b85f7756607bbb19c7fb938e25452fbabd947b65d1"
+              "utf8_bytes": 2429,
+              "sha256": "7c19c6cc446f8fa0303b776ea2e8520097e4ac0700509b66114da2642b98bf88"
             },
             "functional": {
-              "characters": 1772,
-              "characters_with_whitespace": 2506,
+              "characters": 1816,
+              "characters_with_whitespace": 2567,
               "nonblank_lines": 89,
-              "utf8_bytes": 2506,
-              "sha256": "43746268cf1e5cae180c7163c423acb05fbec08feaa88cf5e0da3fc28072e8b7"
+              "utf8_bytes": 2567,
+              "sha256": "f387fccbf0c784a18bf632f83d530ee46bdbe86b04d67653251661c507441f4c"
             }
           },
           "languages": [
@@ -3098,11 +3098,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 1635,
-              "characters_with_whitespace": 2315,
+              "characters": 1667,
+              "characters_with_whitespace": 2361,
               "nonblank_lines": 82,
-              "utf8_bytes": 2315,
-              "sha256": "0d25cb8385a696b5857f03f893fd88923c47f237a814ffff6520a9b69bcb9a1d"
+              "utf8_bytes": 2361,
+              "sha256": "0d4d71dea4f24a19139e5056d68c779e3d9b6fe479c1daf29441670917faaa04"
             },
             "C++": {
               "characters": 578,
@@ -3121,18 +3121,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 1685,
-              "characters_with_whitespace": 2485,
+              "characters": 1714,
+              "characters_with_whitespace": 2528,
               "nonblank_lines": 91,
-              "utf8_bytes": 2485,
-              "sha256": "30c7b6041bdd69eb600666d69bfd52d0aba4cafaf6a59227393dc8a78023e582"
+              "utf8_bytes": 2528,
+              "sha256": "03109ad5f68966fd4b80dd054d7b585a0bd7508a8e40584dc2d1beb7e232872f"
             },
             "functional": {
-              "characters": 1635,
-              "characters_with_whitespace": 2315,
+              "characters": 1667,
+              "characters_with_whitespace": 2361,
               "nonblank_lines": 82,
-              "utf8_bytes": 2315,
-              "sha256": "0d25cb8385a696b5857f03f893fd88923c47f237a814ffff6520a9b69bcb9a1d"
+              "utf8_bytes": 2361,
+              "sha256": "0d4d71dea4f24a19139e5056d68c779e3d9b6fe479c1daf29441670917faaa04"
             }
           },
           "languages": [
@@ -3145,11 +3145,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 1478,
-              "characters_with_whitespace": 2099,
+              "characters": 1519,
+              "characters_with_whitespace": 2157,
               "nonblank_lines": 70,
-              "utf8_bytes": 2099,
-              "sha256": "0a51230eb009a68aacfda56733f1f19900f77bf5f542d42bc270fae61ff87fee"
+              "utf8_bytes": 2157,
+              "sha256": "55a431b413079b014988601b521a1466bd4f37c96d149beaf2f9e979c6ae6392"
             },
             "Python": {
               "characters": 296,
@@ -3168,18 +3168,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 1153,
-              "characters_with_whitespace": 1795,
+              "characters": 1192,
+              "characters_with_whitespace": 1851,
               "nonblank_lines": 62,
-              "utf8_bytes": 1795,
-              "sha256": "b37c8dced414907699beab2ac40796c23659f2f653e0392c88fcf45c649abab6"
+              "utf8_bytes": 1851,
+              "sha256": "f3176fb1ab0dedf751e4c1b6b52643fc09312304c3e69183d489e3abce2c6377"
             },
             "functional": {
-              "characters": 1478,
-              "characters_with_whitespace": 2099,
+              "characters": 1519,
+              "characters_with_whitespace": 2157,
               "nonblank_lines": 70,
-              "utf8_bytes": 2099,
-              "sha256": "0a51230eb009a68aacfda56733f1f19900f77bf5f542d42bc270fae61ff87fee"
+              "utf8_bytes": 2157,
+              "sha256": "55a431b413079b014988601b521a1466bd4f37c96d149beaf2f9e979c6ae6392"
             }
           },
           "languages": [
@@ -3192,11 +3192,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 1641,
-              "characters_with_whitespace": 2312,
+              "characters": 1674,
+              "characters_with_whitespace": 2359,
               "nonblank_lines": 76,
-              "utf8_bytes": 2312,
-              "sha256": "defc9fcd49ca074782fb88e9fcecb4634a7e3a2778bd2531c8ae8d7ba064c891"
+              "utf8_bytes": 2359,
+              "sha256": "31e79de7fb895c07da90e05fbef2abfffd1d6b2ae8bca540b35568066ce47158"
             },
             "Python": {
               "characters": 443,
@@ -3215,18 +3215,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 1556,
-              "characters_with_whitespace": 2365,
+              "characters": 1586,
+              "characters_with_whitespace": 2409,
               "nonblank_lines": 80,
-              "utf8_bytes": 2365,
-              "sha256": "cc2e3233190d08925682d271b01b5389f27c9dd590cdd701f67c89a8314e1d77"
+              "utf8_bytes": 2409,
+              "sha256": "028500fe3b67d7f2e1533273e477b39764ee266492c0928cd780e7afd0ebaec2"
             },
             "functional": {
-              "characters": 1641,
-              "characters_with_whitespace": 2312,
+              "characters": 1674,
+              "characters_with_whitespace": 2359,
               "nonblank_lines": 76,
-              "utf8_bytes": 2312,
-              "sha256": "defc9fcd49ca074782fb88e9fcecb4634a7e3a2778bd2531c8ae8d7ba064c891"
+              "utf8_bytes": 2359,
+              "sha256": "31e79de7fb895c07da90e05fbef2abfffd1d6b2ae8bca540b35568066ce47158"
             }
           },
           "languages": [
@@ -3251,11 +3251,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 1149,
-              "characters_with_whitespace": 1730,
+              "characters": 1152,
+              "characters_with_whitespace": 1733,
               "nonblank_lines": 66,
-              "utf8_bytes": 1730,
-              "sha256": "2fccb41fcfe6b4d9fd9e89a5878eec6ce7cedf69b93942d646db6cf84d7cff70"
+              "utf8_bytes": 1733,
+              "sha256": "de81e6ba293d3bcbb0ce7288ec0486be314137a848ceca3ebba444220e3aa01c"
             },
             "C++": {
               "characters": 516,
@@ -3274,18 +3274,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 906,
-              "characters_with_whitespace": 1487,
+              "characters": 907,
+              "characters_with_whitespace": 1488,
               "nonblank_lines": 58,
-              "utf8_bytes": 1487,
-              "sha256": "2c86d5c4f7e0232415810d709d427570ef2cad427bf859da9b4f563bb8d38b2e"
+              "utf8_bytes": 1488,
+              "sha256": "ea6ed507707d6907319f882a37dfa3cb6c38e82fde3d8a1d5c5441c5109ea476"
             },
             "functional": {
-              "characters": 1149,
-              "characters_with_whitespace": 1730,
+              "characters": 1152,
+              "characters_with_whitespace": 1733,
               "nonblank_lines": 66,
-              "utf8_bytes": 1730,
-              "sha256": "2fccb41fcfe6b4d9fd9e89a5878eec6ce7cedf69b93942d646db6cf84d7cff70"
+              "utf8_bytes": 1733,
+              "sha256": "de81e6ba293d3bcbb0ce7288ec0486be314137a848ceca3ebba444220e3aa01c"
             }
           },
           "languages": [
@@ -3298,11 +3298,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 746,
-              "characters_with_whitespace": 1134,
+              "characters": 747,
+              "characters_with_whitespace": 1135,
               "nonblank_lines": 47,
-              "utf8_bytes": 1134,
-              "sha256": "32f17db450434f60f007d60a81e50547b077ec4636c21715196943f66fb66daf"
+              "utf8_bytes": 1135,
+              "sha256": "def93e5dacd9f4545984cf0546cafa57bdeee88bd62c957bfca59c251bcb4d2c"
             },
             "C++": {
               "characters": 555,
@@ -3321,18 +3321,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 803,
-              "characters_with_whitespace": 1274,
+              "characters": 804,
+              "characters_with_whitespace": 1275,
               "nonblank_lines": 53,
-              "utf8_bytes": 1274,
-              "sha256": "f9cfe1c500307af4dd9a98fcf96e334259bf7d44605747d439898547be62c762"
+              "utf8_bytes": 1275,
+              "sha256": "c93e5f06fd5a8d390925957c92217cfa2af6f39cfa0bba5e061129361bfd3f3e"
             },
             "functional": {
-              "characters": 746,
-              "characters_with_whitespace": 1134,
+              "characters": 747,
+              "characters_with_whitespace": 1135,
               "nonblank_lines": 47,
-              "utf8_bytes": 1134,
-              "sha256": "32f17db450434f60f007d60a81e50547b077ec4636c21715196943f66fb66daf"
+              "utf8_bytes": 1135,
+              "sha256": "def93e5dacd9f4545984cf0546cafa57bdeee88bd62c957bfca59c251bcb4d2c"
             }
           },
           "languages": [
@@ -3345,11 +3345,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 1091,
-              "characters_with_whitespace": 1641,
+              "characters": 1094,
+              "characters_with_whitespace": 1644,
               "nonblank_lines": 61,
-              "utf8_bytes": 1641,
-              "sha256": "462f29cdf98da0662f9338ecfae009bc190cbc63eaa62e322029371f789b2d44"
+              "utf8_bytes": 1644,
+              "sha256": "fa778181c8d27ebb32e26d498e13ded2981b2cf94f8dcb18e28314cc4aa0c7dd"
             },
             "C++": {
               "characters": 713,
@@ -3368,18 +3368,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 913,
-              "characters_with_whitespace": 1454,
+              "characters": 914,
+              "characters_with_whitespace": 1455,
               "nonblank_lines": 53,
-              "utf8_bytes": 1454,
-              "sha256": "ae12b5d1ee86d06ad5a6a296243db83f4f5a78caf3507cecfcbb3b6c7b51caf5"
+              "utf8_bytes": 1455,
+              "sha256": "0ae0e833dab99228a3de514c3e4414ee09e77f8bdbbd01257b7d264f51ee367c"
             },
             "functional": {
-              "characters": 1091,
-              "characters_with_whitespace": 1641,
+              "characters": 1094,
+              "characters_with_whitespace": 1644,
               "nonblank_lines": 61,
-              "utf8_bytes": 1641,
-              "sha256": "462f29cdf98da0662f9338ecfae009bc190cbc63eaa62e322029371f789b2d44"
+              "utf8_bytes": 1644,
+              "sha256": "fa778181c8d27ebb32e26d498e13ded2981b2cf94f8dcb18e28314cc4aa0c7dd"
             }
           },
           "languages": [
@@ -3396,8 +3396,8 @@
       "language": "Haskell",
       "cases": 24,
       "paired": 9,
-      "procedural": 2575,
-      "functional": 2127,
+      "procedural": 2586,
+      "functional": 2132,
       "foreign": 2794
     },
     {
@@ -3405,8 +3405,8 @@
       "language": "Julia",
       "cases": 27,
       "paired": 27,
-      "procedural": 10104,
-      "functional": 5190,
+      "procedural": 10106,
+      "functional": 5203,
       "foreign": 2752
     },
     {
@@ -3414,8 +3414,8 @@
       "language": "Perl",
       "cases": 24,
       "paired": 24,
-      "procedural": 10965,
-      "functional": 6280,
+      "procedural": 10968,
+      "functional": 6346,
       "foreign": 3963
     },
     {
@@ -3423,8 +3423,8 @@
       "language": "Common Lisp (SBCL)",
       "cases": 24,
       "paired": 23,
-      "procedural": 6476,
-      "functional": 5743,
+      "procedural": 6496,
+      "functional": 5759,
       "foreign": 4411
     }
   ],
@@ -3442,11 +3442,11 @@
           "sha256": "6c7fb3432f7151d782da817357f06003ed6d4344af9db84689a69c67c1ed5754"
         },
         "functional": {
-          "characters": 180,
-          "characters_with_whitespace": 278,
+          "characters": 182,
+          "characters_with_whitespace": 280,
           "nonblank_lines": 11,
-          "utf8_bytes": 278,
-          "sha256": "52489d8dc04eb07fc65a4b5af011734da5226e2d3a4cf9b8b8d16890746244ec"
+          "utf8_bytes": 280,
+          "sha256": "633d880f2faae8322cde70a8c696b1a44884eae52f7c007ec31dd07798de6bb1"
         }
       },
       "foreign": {
@@ -3480,11 +3480,11 @@
           "sha256": "77b276c0c5842d3cce0a6c1e672b5e27d74f23a1f3fd4e59855b42b3e74cf8ec"
         },
         "functional": {
-          "characters": 347,
-          "characters_with_whitespace": 594,
+          "characters": 349,
+          "characters_with_whitespace": 596,
           "nonblank_lines": 25,
-          "utf8_bytes": 594,
-          "sha256": "fd303492de028ac7bc10b84048c59d7ac0d1022cac0122f027976a0952779432"
+          "utf8_bytes": 596,
+          "sha256": "017ba6211ba9746229f18ca96cc1f99fa62e4090e749ef769ad4670e679bdcad"
         }
       },
       "foreign": {
@@ -3511,18 +3511,18 @@
       "title": "Execute Around",
       "lmx_variants": {
         "procedural": {
-          "characters": 745,
-          "characters_with_whitespace": 1322,
+          "characters": 748,
+          "characters_with_whitespace": 1325,
           "nonblank_lines": 56,
-          "utf8_bytes": 1322,
-          "sha256": "b65f49348614cb87d1db1e0df78c396aed6d9a7b6efcc3e705b2590877f2a8d1"
+          "utf8_bytes": 1325,
+          "sha256": "0946ee6185816740fc11bd7946ec6925040252209876deef8aa4c0254229b2f4"
         },
         "functional": {
-          "characters": 622,
-          "characters_with_whitespace": 1143,
+          "characters": 626,
+          "characters_with_whitespace": 1147,
           "nonblank_lines": 47,
-          "utf8_bytes": 1143,
-          "sha256": "dcc0f8f5fb04f82095d70898424253a06946827fd4e98cc60265b7d35b4b2dbd"
+          "utf8_bytes": 1147,
+          "sha256": "4d7886f589cd4a0d04566f0e3f13232f575528f692d587f8f157ef5f577fd0f6"
         }
       },
       "foreign": {
@@ -3549,18 +3549,18 @@
       "title": "Currying",
       "lmx_variants": {
         "procedural": {
-          "characters": 493,
-          "characters_with_whitespace": 739,
+          "characters": 501,
+          "characters_with_whitespace": 748,
           "nonblank_lines": 31,
-          "utf8_bytes": 739,
-          "sha256": "8d77eafb2834507ac5bc069593ad9b290683b84325d49daa90d92372ffecf7ac"
+          "utf8_bytes": 748,
+          "sha256": "5a819ace4f533f0b0af842173b4a87de79343229a6655f9e1422ef3c4efdb928"
         },
         "functional": {
-          "characters": 205,
-          "characters_with_whitespace": 305,
+          "characters": 206,
+          "characters_with_whitespace": 306,
           "nonblank_lines": 13,
-          "utf8_bytes": 305,
-          "sha256": "2ef8a81b5f357f9cdf6d268997f9d60021b45892aede22ce9753aac768e59675"
+          "utf8_bytes": 306,
+          "sha256": "1b2bbb978b9b3d46b88a10088a7104fd8e9a01819592e9ba79082881846d14c0"
         }
       },
       "foreign": {
@@ -3625,18 +3625,18 @@
       "title": "Breadth-first search / поиск в ширину",
       "lmx_variants": {
         "procedural": {
-          "characters": 1200,
-          "characters_with_whitespace": 1780,
+          "characters": 1253,
+          "characters_with_whitespace": 1850,
           "nonblank_lines": 62,
-          "utf8_bytes": 1780,
-          "sha256": "fdea296b837856b579e884047a61619cd851a3b9585c2ffa5448bae01ec791a3"
+          "utf8_bytes": 1850,
+          "sha256": "f9e6dff049a05131e6963d063237b7940af653ac769675b4df278f45f351e454"
         },
         "functional": {
-          "characters": 1349,
-          "characters_with_whitespace": 1904,
+          "characters": 1404,
+          "characters_with_whitespace": 1976,
           "nonblank_lines": 65,
-          "utf8_bytes": 1904,
-          "sha256": "c26bd35909f2343aa3e5250d1cdea8e9538c4f1fa8ef3c808fdb49b0aeee1894"
+          "utf8_bytes": 1976,
+          "sha256": "8de960d6d5f014d723e5d788131f20f54f1ce60ba1146d2466331359326714ad"
         }
       },
       "foreign": {
@@ -3663,18 +3663,18 @@
       "title": "Kahn topological sort / порядок зависимостей",
       "lmx_variants": {
         "procedural": {
-          "characters": 1532,
-          "characters_with_whitespace": 2373,
+          "characters": 1571,
+          "characters_with_whitespace": 2429,
           "nonblank_lines": 88,
-          "utf8_bytes": 2373,
-          "sha256": "3096500c8c7ea471276b79b85f7756607bbb19c7fb938e25452fbabd947b65d1"
+          "utf8_bytes": 2429,
+          "sha256": "7c19c6cc446f8fa0303b776ea2e8520097e4ac0700509b66114da2642b98bf88"
         },
         "functional": {
-          "characters": 1772,
-          "characters_with_whitespace": 2506,
+          "characters": 1816,
+          "characters_with_whitespace": 2567,
           "nonblank_lines": 89,
-          "utf8_bytes": 2506,
-          "sha256": "43746268cf1e5cae180c7163c423acb05fbec08feaa88cf5e0da3fc28072e8b7"
+          "utf8_bytes": 2567,
+          "sha256": "f387fccbf0c784a18bf632f83d530ee46bdbe86b04d67653251661c507441f4c"
         }
       },
       "foreign": {
@@ -3701,18 +3701,18 @@
       "title": "Union–find / непересекающиеся множества",
       "lmx_variants": {
         "procedural": {
-          "characters": 1685,
-          "characters_with_whitespace": 2485,
+          "characters": 1714,
+          "characters_with_whitespace": 2528,
           "nonblank_lines": 91,
-          "utf8_bytes": 2485,
-          "sha256": "30c7b6041bdd69eb600666d69bfd52d0aba4cafaf6a59227393dc8a78023e582"
+          "utf8_bytes": 2528,
+          "sha256": "03109ad5f68966fd4b80dd054d7b585a0bd7508a8e40584dc2d1beb7e232872f"
         },
         "functional": {
-          "characters": 1635,
-          "characters_with_whitespace": 2315,
+          "characters": 1667,
+          "characters_with_whitespace": 2361,
           "nonblank_lines": 82,
-          "utf8_bytes": 2315,
-          "sha256": "0d25cb8385a696b5857f03f893fd88923c47f237a814ffff6520a9b69bcb9a1d"
+          "utf8_bytes": 2361,
+          "sha256": "0d4d71dea4f24a19139e5056d68c779e3d9b6fe479c1daf29441670917faaa04"
         }
       },
       "foreign": {
@@ -3739,18 +3739,18 @@
       "title": "Levenshtein distance / расстояние редактирования",
       "lmx_variants": {
         "procedural": {
-          "characters": 1153,
-          "characters_with_whitespace": 1795,
+          "characters": 1192,
+          "characters_with_whitespace": 1851,
           "nonblank_lines": 62,
-          "utf8_bytes": 1795,
-          "sha256": "b37c8dced414907699beab2ac40796c23659f2f653e0392c88fcf45c649abab6"
+          "utf8_bytes": 1851,
+          "sha256": "f3176fb1ab0dedf751e4c1b6b52643fc09312304c3e69183d489e3abce2c6377"
         },
         "functional": {
-          "characters": 1478,
-          "characters_with_whitespace": 2099,
+          "characters": 1519,
+          "characters_with_whitespace": 2157,
           "nonblank_lines": 70,
-          "utf8_bytes": 2099,
-          "sha256": "0a51230eb009a68aacfda56733f1f19900f77bf5f542d42bc270fae61ff87fee"
+          "utf8_bytes": 2157,
+          "sha256": "55a431b413079b014988601b521a1466bd4f37c96d149beaf2f9e979c6ae6392"
         }
       },
       "foreign": {
@@ -3777,18 +3777,18 @@
       "title": "Dijkstra / кратчайшие взвешенные пути",
       "lmx_variants": {
         "procedural": {
-          "characters": 1556,
-          "characters_with_whitespace": 2365,
+          "characters": 1586,
+          "characters_with_whitespace": 2409,
           "nonblank_lines": 80,
-          "utf8_bytes": 2365,
-          "sha256": "cc2e3233190d08925682d271b01b5389f27c9dd590cdd701f67c89a8314e1d77"
+          "utf8_bytes": 2409,
+          "sha256": "028500fe3b67d7f2e1533273e477b39764ee266492c0928cd780e7afd0ebaec2"
         },
         "functional": {
-          "characters": 1641,
-          "characters_with_whitespace": 2312,
+          "characters": 1674,
+          "characters_with_whitespace": 2359,
           "nonblank_lines": 76,
-          "utf8_bytes": 2312,
-          "sha256": "defc9fcd49ca074782fb88e9fcecb4634a7e3a2778bd2531c8ae8d7ba064c891"
+          "utf8_bytes": 2359,
+          "sha256": "31e79de7fb895c07da90e05fbef2abfffd1d6b2ae8bca540b35568066ce47158"
         }
       },
       "foreign": {
@@ -3815,18 +3815,18 @@
       "title": "Double Buffer",
       "lmx_variants": {
         "procedural": {
-          "characters": 906,
-          "characters_with_whitespace": 1487,
+          "characters": 907,
+          "characters_with_whitespace": 1488,
           "nonblank_lines": 58,
-          "utf8_bytes": 1487,
-          "sha256": "2c86d5c4f7e0232415810d709d427570ef2cad427bf859da9b4f563bb8d38b2e"
+          "utf8_bytes": 1488,
+          "sha256": "ea6ed507707d6907319f882a37dfa3cb6c38e82fde3d8a1d5c5441c5109ea476"
         },
         "functional": {
-          "characters": 1149,
-          "characters_with_whitespace": 1730,
+          "characters": 1152,
+          "characters_with_whitespace": 1733,
           "nonblank_lines": 66,
-          "utf8_bytes": 1730,
-          "sha256": "2fccb41fcfe6b4d9fd9e89a5878eec6ce7cedf69b93942d646db6cf84d7cff70"
+          "utf8_bytes": 1733,
+          "sha256": "de81e6ba293d3bcbb0ce7288ec0486be314137a848ceca3ebba444220e3aa01c"
         }
       },
       "foreign": {
@@ -3853,18 +3853,18 @@
       "title": "Dirty Flag",
       "lmx_variants": {
         "procedural": {
-          "characters": 803,
-          "characters_with_whitespace": 1274,
+          "characters": 804,
+          "characters_with_whitespace": 1275,
           "nonblank_lines": 53,
-          "utf8_bytes": 1274,
-          "sha256": "f9cfe1c500307af4dd9a98fcf96e334259bf7d44605747d439898547be62c762"
+          "utf8_bytes": 1275,
+          "sha256": "c93e5f06fd5a8d390925957c92217cfa2af6f39cfa0bba5e061129361bfd3f3e"
         },
         "functional": {
-          "characters": 746,
-          "characters_with_whitespace": 1134,
+          "characters": 747,
+          "characters_with_whitespace": 1135,
           "nonblank_lines": 47,
-          "utf8_bytes": 1134,
-          "sha256": "32f17db450434f60f007d60a81e50547b077ec4636c21715196943f66fb66daf"
+          "utf8_bytes": 1135,
+          "sha256": "def93e5dacd9f4545984cf0546cafa57bdeee88bd62c957bfca59c251bcb4d2c"
         }
       },
       "foreign": {
@@ -3891,18 +3891,18 @@
       "title": "Fixed Timestep Game Loop",
       "lmx_variants": {
         "procedural": {
-          "characters": 913,
-          "characters_with_whitespace": 1454,
+          "characters": 914,
+          "characters_with_whitespace": 1455,
           "nonblank_lines": 53,
-          "utf8_bytes": 1454,
-          "sha256": "ae12b5d1ee86d06ad5a6a296243db83f4f5a78caf3507cecfcbb3b6c7b51caf5"
+          "utf8_bytes": 1455,
+          "sha256": "0ae0e833dab99228a3de514c3e4414ee09e77f8bdbbd01257b7d264f51ee367c"
         },
         "functional": {
-          "characters": 1091,
-          "characters_with_whitespace": 1641,
+          "characters": 1094,
+          "characters_with_whitespace": 1644,
           "nonblank_lines": 61,
-          "utf8_bytes": 1641,
-          "sha256": "462f29cdf98da0662f9338ecfae009bc190cbc63eaa62e322029371f789b2d44"
+          "utf8_bytes": 1644,
+          "sha256": "fa778181c8d27ebb32e26d498e13ded2981b2cf94f8dcb18e28314cc4aa0c7dd"
         }
       },
       "foreign": {
@@ -3929,18 +3929,18 @@
       "title": "Replace and invoke a first-class callable",
       "lmx_variants": {
         "procedural": {
-          "characters": 191,
-          "characters_with_whitespace": 298,
+          "characters": 193,
+          "characters_with_whitespace": 300,
           "nonblank_lines": 14,
-          "utf8_bytes": 298,
-          "sha256": "5c9e0e0175c28a8002667ba607c18ef246b4de250362328ac0605a907a762061"
+          "utf8_bytes": 300,
+          "sha256": "1b2329d7dbea9f72313db3c125ceea1268a8176b94a51d2d62595f3de46b34a1"
         },
         "functional": {
-          "characters": 191,
-          "characters_with_whitespace": 298,
+          "characters": 193,
+          "characters_with_whitespace": 300,
           "nonblank_lines": 14,
-          "utf8_bytes": 298,
-          "sha256": "5c9e0e0175c28a8002667ba607c18ef246b4de250362328ac0605a907a762061"
+          "utf8_bytes": 300,
+          "sha256": "1b2329d7dbea9f72313db3c125ceea1268a8176b94a51d2d62595f3de46b34a1"
         }
       },
       "foreign": {
@@ -3960,18 +3960,18 @@
       "title": "Named signature positions versus candidate names",
       "lmx_variants": {
         "procedural": {
-          "characters": 245,
-          "characters_with_whitespace": 362,
+          "characters": 246,
+          "characters_with_whitespace": 363,
           "nonblank_lines": 14,
-          "utf8_bytes": 362,
-          "sha256": "9809f081a0f5bde159b0a944d03cfa30275a5667d3ef8341323183ccee166702"
+          "utf8_bytes": 363,
+          "sha256": "728219099ff56a37b0977cff194184ae4b02bd08618952f4800cceac2a25b401"
         },
         "functional": {
-          "characters": 215,
-          "characters_with_whitespace": 310,
+          "characters": 216,
+          "characters_with_whitespace": 311,
           "nonblank_lines": 12,
-          "utf8_bytes": 310,
-          "sha256": "6e3810038be0f44f703144ed2effb616174b3e1223a4b4d28da5532f91460e22"
+          "utf8_bytes": 311,
+          "sha256": "098b4b7f650736db23002473480f61a8328b25b46bb8e9e6aaf8858bd8e1b6f9"
         }
       },
       "foreign": {
@@ -3991,18 +3991,18 @@
       "title": "Independent bound prefixes and residual callable admission",
       "lmx_variants": {
         "procedural": {
-          "characters": 495,
-          "characters_with_whitespace": 741,
+          "characters": 503,
+          "characters_with_whitespace": 750,
           "nonblank_lines": 31,
-          "utf8_bytes": 741,
-          "sha256": "6505baaf9fa1353319900de9484fd8dff8d5e85d4800c6596537df59f905a8d1"
+          "utf8_bytes": 750,
+          "sha256": "ae38b07daab4d98f010632be8f98aa2715033f417deec0b72d1b584715b47891"
         },
         "functional": {
-          "characters": 239,
-          "characters_with_whitespace": 351,
+          "characters": 241,
+          "characters_with_whitespace": 353,
           "nonblank_lines": 14,
-          "utf8_bytes": 351,
-          "sha256": "29df456d160dbebb7f55cdc14c13dac04a0ff1918f2d84d9370fb7efb4afba33"
+          "utf8_bytes": 353,
+          "sha256": "d19bc66d2fdf5dd8d04331fbc98e21aa95045dd7aa2b723947d5873b10a4b73f"
         }
       },
       "foreign": {
@@ -4022,18 +4022,18 @@
       "title": "Overrideable copied default",
       "lmx_variants": {
         "procedural": {
-          "characters": 265,
-          "characters_with_whitespace": 422,
+          "characters": 266,
+          "characters_with_whitespace": 423,
           "nonblank_lines": 17,
-          "utf8_bytes": 422,
-          "sha256": "f95caed4e498307ca0786adc291705127094c7a6cf9a52950360d0cb29d5661c"
+          "utf8_bytes": 423,
+          "sha256": "4405a277012d81a467b2f615498c26bb765de814a104fb8ca3fec51232c41b41"
         },
         "functional": {
-          "characters": 205,
-          "characters_with_whitespace": 318,
+          "characters": 206,
+          "characters_with_whitespace": 319,
           "nonblank_lines": 13,
-          "utf8_bytes": 318,
-          "sha256": "8df2b2495dbe10e31c0230e9f3b0b5a66dfb4d70a636be3d735e0e64a46c1234"
+          "utf8_bytes": 319,
+          "sha256": "3ecac2190be105933b369d970cd5df2f6d98c90cfd472023241fff74c00f1e94"
         }
       },
       "foreign": {
@@ -4053,18 +4053,18 @@
       "title": "Dynamic and lexical binding after a graph copy",
       "lmx_variants": {
         "procedural": {
-          "characters": 264,
-          "characters_with_whitespace": 445,
+          "characters": 269,
+          "characters_with_whitespace": 451,
           "nonblank_lines": 19,
-          "utf8_bytes": 445,
-          "sha256": "ed0eeca9387d09e0a5e18e3ec7894ffd5d3dc37e9a5e34b1b12017572d64ea0b"
+          "utf8_bytes": 451,
+          "sha256": "53d8489650db4b6d0dd98bc435b6d4b7d89d1a38f464cc92b9e771f04946019b"
         },
         "functional": {
-          "characters": 252,
-          "characters_with_whitespace": 411,
+          "characters": 257,
+          "characters_with_whitespace": 417,
           "nonblank_lines": 17,
-          "utf8_bytes": 411,
-          "sha256": "410f52473a245313ed363bdbef12bfbd333fdfaeecf40b777d29030ab13eb9db"
+          "utf8_bytes": 417,
+          "sha256": "2721d27caa6b7b1f3aa541652771195486138ae9a371e7e9a1738a6e33210cc5"
         }
       },
       "foreign": {
@@ -4115,18 +4115,18 @@
       "title": "Prepared value versus raw source occurrence",
       "lmx_variants": {
         "procedural": {
-          "characters": 354,
-          "characters_with_whitespace": 502,
+          "characters": 325,
+          "characters_with_whitespace": 469,
           "nonblank_lines": 22,
-          "utf8_bytes": 502,
-          "sha256": "37c80f57054abb22f7bdea1153c9b0f319d3db236466e4994df220c7a09bd225"
+          "utf8_bytes": 469,
+          "sha256": "58b688cf9187c4127ce9c01ac6546f49d218ce72cdf62e9800031f13aa80d214"
         },
         "functional": {
-          "characters": 354,
-          "characters_with_whitespace": 502,
+          "characters": 325,
+          "characters_with_whitespace": 469,
           "nonblank_lines": 22,
-          "utf8_bytes": 502,
-          "sha256": "37c80f57054abb22f7bdea1153c9b0f319d3db236466e4994df220c7a09bd225"
+          "utf8_bytes": 469,
+          "sha256": "58b688cf9187c4127ce9c01ac6546f49d218ce72cdf62e9800031f13aa80d214"
         }
       },
       "foreign": {
@@ -4208,18 +4208,18 @@
       "title": "Merge an existing record and add a field",
       "lmx_variants": {
         "procedural": {
-          "characters": 184,
-          "characters_with_whitespace": 258,
+          "characters": 186,
+          "characters_with_whitespace": 260,
           "nonblank_lines": 11,
-          "utf8_bytes": 258,
-          "sha256": "44ab8ad94a93860b38f084465e82020ab6ee52f28d043d576acb698ea93867bc"
+          "utf8_bytes": 260,
+          "sha256": "c3509b510013061b88c017c8c57b78334770bcda6073607bc656bc410f0615cd"
         },
         "functional": {
-          "characters": 183,
-          "characters_with_whitespace": 257,
+          "characters": 185,
+          "characters_with_whitespace": 259,
           "nonblank_lines": 11,
-          "utf8_bytes": 257,
-          "sha256": "7c9c547785d0630e2a6e524650ad4be5a2ab3b0bb99cdcca99f53e0dba75dd4f"
+          "utf8_bytes": 259,
+          "sha256": "81c61f50a26a05648d756ba5bf1d79412cd20d7a6318259975e023209fbd7351"
         }
       },
       "foreign": {
@@ -4239,18 +4239,18 @@
       "title": "Copy a field stream into group assignment",
       "lmx_variants": {
         "procedural": {
-          "characters": 93,
-          "characters_with_whitespace": 169,
+          "characters": 96,
+          "characters_with_whitespace": 172,
           "nonblank_lines": 10,
-          "utf8_bytes": 169,
-          "sha256": "e2fc29d306076753d8fd7d9f777ddb59356ca0ea7ef640ab4007220e07ac0089"
+          "utf8_bytes": 172,
+          "sha256": "591990ddf16614dc81c41f0d7600a231704451804b77e9a44703a6120333fc08"
         },
         "functional": {
-          "characters": 93,
-          "characters_with_whitespace": 169,
+          "characters": 96,
+          "characters_with_whitespace": 172,
           "nonblank_lines": 10,
-          "utf8_bytes": 169,
-          "sha256": "e2fc29d306076753d8fd7d9f777ddb59356ca0ea7ef640ab4007220e07ac0089"
+          "utf8_bytes": 172,
+          "sha256": "591990ddf16614dc81c41f0d7600a231704451804b77e9a44703a6120333fc08"
         }
       },
       "foreign": {
@@ -4270,18 +4270,18 @@
       "title": "Imported parent identity versus copied parent identity",
       "lmx_variants": {
         "procedural": {
-          "characters": 226,
-          "characters_with_whitespace": 347,
+          "characters": 231,
+          "characters_with_whitespace": 353,
           "nonblank_lines": 15,
-          "utf8_bytes": 347,
-          "sha256": "8a0f6994503baba726d5244625f31cfd5edc48111741b22d6af0ba37aa2d99fa"
+          "utf8_bytes": 353,
+          "sha256": "28e4acf03eedb3643d767bf85efa9899021865e7449af6cf2beff835fbc79f5d"
         },
         "functional": {
-          "characters": 226,
-          "characters_with_whitespace": 347,
+          "characters": 231,
+          "characters_with_whitespace": 353,
           "nonblank_lines": 15,
-          "utf8_bytes": 347,
-          "sha256": "8a0f6994503baba726d5244625f31cfd5edc48111741b22d6af0ba37aa2d99fa"
+          "utf8_bytes": 353,
+          "sha256": "28e4acf03eedb3643d767bf85efa9899021865e7449af6cf2beff835fbc79f5d"
         }
       },
       "foreign": {
@@ -4332,18 +4332,18 @@
       "title": "Graph copy preserving shared targets",
       "lmx_variants": {
         "procedural": {
-          "characters": 189,
-          "characters_with_whitespace": 262,
+          "characters": 196,
+          "characters_with_whitespace": 269,
           "nonblank_lines": 11,
-          "utf8_bytes": 262,
-          "sha256": "89651e6ebb49598ba2835aa155dc1ada59ad18b3bfea79ad3f47d844e66f2ecf"
+          "utf8_bytes": 269,
+          "sha256": "e5c4efe7c65b4003bc9eac99ec2bb42d753e426459cd6a6223ef2116cc858a97"
         },
         "functional": {
-          "characters": 189,
-          "characters_with_whitespace": 262,
+          "characters": 196,
+          "characters_with_whitespace": 269,
           "nonblank_lines": 11,
-          "utf8_bytes": 262,
-          "sha256": "89651e6ebb49598ba2835aa155dc1ada59ad18b3bfea79ad3f47d844e66f2ecf"
+          "utf8_bytes": 269,
+          "sha256": "e5c4efe7c65b4003bc9eac99ec2bb42d753e426459cd6a6223ef2116cc858a97"
         }
       },
       "foreign": {
@@ -4363,18 +4363,18 @@
       "title": "Graph copy preserving a cycle",
       "lmx_variants": {
         "procedural": {
-          "characters": 140,
-          "characters_with_whitespace": 215,
+          "characters": 146,
+          "characters_with_whitespace": 222,
           "nonblank_lines": 10,
-          "utf8_bytes": 215,
-          "sha256": "c82796e0bd852ba87fb83763dbb8dbcb8b15117a2687da61292660bab4347561"
+          "utf8_bytes": 222,
+          "sha256": "da47f9648442899d020cf3e69710aff8b25672281775717b864a5bfd75b90a35"
         },
         "functional": {
-          "characters": 140,
-          "characters_with_whitespace": 215,
+          "characters": 146,
+          "characters_with_whitespace": 222,
           "nonblank_lines": 10,
-          "utf8_bytes": 215,
-          "sha256": "c82796e0bd852ba87fb83763dbb8dbcb8b15117a2687da61292660bab4347561"
+          "utf8_bytes": 222,
+          "sha256": "da47f9648442899d020cf3e69710aff8b25672281775717b864a5bfd75b90a35"
         }
       },
       "foreign": {
@@ -4394,18 +4394,18 @@
       "title": "User operand and preserved computation",
       "lmx_variants": {
         "procedural": {
-          "characters": 159,
-          "characters_with_whitespace": 266,
+          "characters": 156,
+          "characters_with_whitespace": 263,
           "nonblank_lines": 12,
-          "utf8_bytes": 266,
-          "sha256": "c217ade3cd30247ba7e03c5435d98caf05aa146218c86715089ebd074506f9cb"
+          "utf8_bytes": 263,
+          "sha256": "b4589a4bf38c9cfbdeaaa37b7b33a8b67e3e214a4ee2642fd9e2ab2dfd3be460"
         },
         "functional": {
-          "characters": 159,
-          "characters_with_whitespace": 266,
+          "characters": 156,
+          "characters_with_whitespace": 263,
           "nonblank_lines": 12,
-          "utf8_bytes": 266,
-          "sha256": "c217ade3cd30247ba7e03c5435d98caf05aa146218c86715089ebd074506f9cb"
+          "utf8_bytes": 263,
+          "sha256": "b4589a4bf38c9cfbdeaaa37b7b33a8b67e3e214a4ee2642fd9e2ab2dfd3be460"
         }
       },
       "foreign": {
@@ -4456,18 +4456,18 @@
       "title": "Shared structural slots and replacement field identity",
       "lmx_variants": {
         "procedural": {
-          "characters": 126,
-          "characters_with_whitespace": 199,
+          "characters": 128,
+          "characters_with_whitespace": 201,
           "nonblank_lines": 11,
-          "utf8_bytes": 199,
-          "sha256": "fe7e44ff9bf3a9188a9da359003f633d5b6c9167128420f73f5223be1a044b86"
+          "utf8_bytes": 201,
+          "sha256": "f1003fe6d830107f374ad55838e2d920e541f433a907f9c753525215307cb0a3"
         },
         "functional": {
-          "characters": 126,
-          "characters_with_whitespace": 199,
+          "characters": 128,
+          "characters_with_whitespace": 201,
           "nonblank_lines": 11,
-          "utf8_bytes": 199,
-          "sha256": "fe7e44ff9bf3a9188a9da359003f633d5b6c9167128420f73f5223be1a044b86"
+          "utf8_bytes": 201,
+          "sha256": "f1003fe6d830107f374ad55838e2d920e541f433a907f9c753525215307cb0a3"
         }
       },
       "foreign": {
@@ -4866,11 +4866,11 @@
           "sha256": "7710e03d7aa85470f1b012ddf09e0145d54464047b2950ec77944bd2d5e1ae3e"
         },
         "functional": {
-          "characters": 227,
-          "characters_with_whitespace": 349,
+          "characters": 228,
+          "characters_with_whitespace": 350,
           "nonblank_lines": 16,
-          "utf8_bytes": 349,
-          "sha256": "1af035009e94b70573a57e76494dec7aab95c557d3d91dc286e5d846799a598d"
+          "utf8_bytes": 350,
+          "sha256": "75ba4ace554b244ac2d50740fd806917b48b1a86c13cb6379e56b03ade2964e4"
         }
       },
       "foreign": {
@@ -4897,11 +4897,11 @@
           "sha256": "272259bf6604e02cd7ddf3175f4fe1db5693178edd97a7b152fbfda5ddaa80bd"
         },
         "functional": {
-          "characters": 207,
-          "characters_with_whitespace": 288,
+          "characters": 208,
+          "characters_with_whitespace": 289,
           "nonblank_lines": 12,
-          "utf8_bytes": 288,
-          "sha256": "429798787d85d57c46bf02701502c99d586e70654822aeb45cda6c5806c272d6"
+          "utf8_bytes": 289,
+          "sha256": "a9f0440326539ec780026bd5ebfba777f4fece90d86aae29e53d3a99163ca1b7"
         }
       },
       "foreign": {
@@ -4928,11 +4928,11 @@
           "sha256": "43e4eb19db1a76950a5c734764f28ea736d782613b3382d3862e20ce063d231b"
         },
         "functional": {
-          "characters": 234,
-          "characters_with_whitespace": 355,
+          "characters": 235,
+          "characters_with_whitespace": 356,
           "nonblank_lines": 16,
-          "utf8_bytes": 355,
-          "sha256": "095a110c08ee40d93a30f79e267c05e77cb95142fb5a21dbfa0388e01fe74632"
+          "utf8_bytes": 356,
+          "sha256": "2b17512aaf361184fb0c5eb1b794f14e94e0bbe5f3873b75441349d4e3ac8907"
         }
       },
       "foreign": {
@@ -4990,11 +4990,11 @@
           "sha256": "4b8bb39b6c45346a9da20036bf09f27c641b9eb1bf54b7bbcfb83176769314a2"
         },
         "functional": {
-          "characters": 277,
-          "characters_with_whitespace": 385,
+          "characters": 279,
+          "characters_with_whitespace": 387,
           "nonblank_lines": 16,
-          "utf8_bytes": 385,
-          "sha256": "65add297dd59068b3de390ea2075a0c9539d55722e599859e377d1328476cb43"
+          "utf8_bytes": 387,
+          "sha256": "bf2ca87cecb263be56040c20076a7e9d4cc10c172606b3c5972b02e37c0ed223"
         }
       },
       "foreign": {
@@ -5014,18 +5014,18 @@
       "title": "Группировка уникальных ID по разделам",
       "lmx_variants": {
         "procedural": {
-          "characters": 407,
-          "characters_with_whitespace": 785,
+          "characters": 409,
+          "characters_with_whitespace": 792,
           "nonblank_lines": 24,
-          "utf8_bytes": 785,
-          "sha256": "8bb5f1d99b32276537cd1af62e811d3b72d330cd4715897f9423ddb09075cd52"
+          "utf8_bytes": 792,
+          "sha256": "fafac85b722a7673a42e3d8ce612796437522ec3e074cfcd8e93294701c8c9a6"
         },
         "functional": {
-          "characters": 158,
-          "characters_with_whitespace": 232,
+          "characters": 159,
+          "characters_with_whitespace": 233,
           "nonblank_lines": 11,
-          "utf8_bytes": 232,
-          "sha256": "8e7f1eabb8e6b3a5fe6681cbbc924faba02b4366d5ccb6c94f63128f3908a412"
+          "utf8_bytes": 233,
+          "sha256": "0a113922f811f0146c0537af5056c7e0b05f70c1c792aa3df6b1cd831eaa060f"
         }
       },
       "foreign": {
@@ -5052,11 +5052,11 @@
           "sha256": "30ef7e0711c4a58f668a441018dc397db87d3a32cbe0f6ba1cccaf773c77b9ae"
         },
         "functional": {
-          "characters": 269,
-          "characters_with_whitespace": 369,
+          "characters": 270,
+          "characters_with_whitespace": 370,
           "nonblank_lines": 14,
-          "utf8_bytes": 369,
-          "sha256": "e61e51250b7af46d99a4a1f5e7d19009c68c1c14ee1b9f3e211eddf56873f459"
+          "utf8_bytes": 370,
+          "sha256": "5b2851b365ae98113132c2efba77482fd61a7b65011b2263b6fce33d8fc1faf8"
         }
       },
       "foreign": {
@@ -5083,11 +5083,11 @@
           "sha256": "feaeb9dce0a92cf0b691748f2d53eac6df3ddc39af277b709bc2dc6e4f6b5363"
         },
         "functional": {
-          "characters": 355,
-          "characters_with_whitespace": 479,
+          "characters": 356,
+          "characters_with_whitespace": 480,
           "nonblank_lines": 16,
-          "utf8_bytes": 479,
-          "sha256": "17f86047454110c8606bad4e1ece0ca9dd7b22c9deb85494b3b779d55407c4db"
+          "utf8_bytes": 480,
+          "sha256": "d030a9a7173487d5da61eb1c5ae664fb8d9618b6a755698b360b7f149543dd65"
         }
       },
       "foreign": {
@@ -5114,11 +5114,11 @@
           "sha256": "fc97d176ac80b04521a274da724826b55283be4fc3fe4d4da12a2c36a37f2056"
         },
         "functional": {
-          "characters": 189,
-          "characters_with_whitespace": 273,
+          "characters": 190,
+          "characters_with_whitespace": 274,
           "nonblank_lines": 13,
-          "utf8_bytes": 273,
-          "sha256": "ab19f883ed5514fb3965486998536be3d13d1500cf51c77e609dda9291b9c42b"
+          "utf8_bytes": 274,
+          "sha256": "2e3ea534427debc042b4888d0cbcb31d41c15f937f17efdf17308d986f0c2864"
         }
       },
       "foreign": {
@@ -5238,11 +5238,11 @@
           "sha256": "212770553af27948b217a2e2e2932e18248db3d5cb7fae3bdf7a7cc1ab501475"
         },
         "functional": {
-          "characters": 315,
-          "characters_with_whitespace": 413,
+          "characters": 316,
+          "characters_with_whitespace": 414,
           "nonblank_lines": 14,
-          "utf8_bytes": 413,
-          "sha256": "ee108a957fe0cddad7283fa559d649c75e854ac277f80849085e675e1c30277a"
+          "utf8_bytes": 414,
+          "sha256": "873f438b1d80c8195fbfb2c4f51729b5e98a0fbc5dbebc2c7460bcd468baf250"
         }
       },
       "foreign": {
@@ -5269,11 +5269,11 @@
           "sha256": "2e3974627b3e4b0ed211cb0be92550e5d25b716a892f36e45f88babcbfcf8c0b"
         },
         "functional": {
-          "characters": 291,
-          "characters_with_whitespace": 429,
+          "characters": 292,
+          "characters_with_whitespace": 430,
           "nonblank_lines": 17,
-          "utf8_bytes": 429,
-          "sha256": "cee5dc8bd2126c8e0e3706a3fb5a89669fc3b1cbe7d9043ecc9aed3a56d4af5e"
+          "utf8_bytes": 430,
+          "sha256": "0cd2b3d3b2c25b94a3a386e22b04e366bddbdccac924d10537a492367fd0ecf9"
         }
       },
       "foreign": {
@@ -5393,11 +5393,11 @@
           "sha256": "ddde38e2ebeecb121ffd1e81d9dbc0967e1a4c3857d76fbf42659215d2822e11"
         },
         "functional": {
-          "characters": 396,
-          "characters_with_whitespace": 547,
+          "characters": 398,
+          "characters_with_whitespace": 549,
           "nonblank_lines": 22,
-          "utf8_bytes": 547,
-          "sha256": "beead931d18a2e4f429af4c0b7da25da5ccd871c67b8672908e30701e580c69f"
+          "utf8_bytes": 549,
+          "sha256": "01df33d53c9921f991df84a8ca8a120c5492bd4b456f2082e68bfac07277e806"
         }
       },
       "foreign": {
@@ -5641,11 +5641,11 @@
           "sha256": "312019bed8ab0c26386368f2041459fa1976eed0bfd6ed68f5caf448b777336c"
         },
         "functional": {
-          "characters": 254,
-          "characters_with_whitespace": 347,
+          "characters": 256,
+          "characters_with_whitespace": 349,
           "nonblank_lines": 13,
-          "utf8_bytes": 347,
-          "sha256": "37d85270c13a6c2c857e264af52a35d59e20ddfe09777c1fbb9ae294263291a2"
+          "utf8_bytes": 349,
+          "sha256": "2c35196dd7bf165e9d7c564e45ffc837c58282ce35ed441a7b545936867740ea"
         }
       },
       "foreign": {
@@ -5734,11 +5734,11 @@
           "sha256": "382463fd03d51428a05ed6af87ddf81f4bfd95c3c0d8872c0741c699f14807ce"
         },
         "functional": {
-          "characters": 357,
-          "characters_with_whitespace": 489,
+          "characters": 359,
+          "characters_with_whitespace": 491,
           "nonblank_lines": 19,
-          "utf8_bytes": 489,
-          "sha256": "eca371a8e5b269586d6a8d14a2cd33b9ddc1c7ccc016b5db29f984a2abd338e1"
+          "utf8_bytes": 491,
+          "sha256": "fffc6ef9f0df8222a9c450937a770fbd27470b8b1d0599a37b63e34339586b6b"
         }
       },
       "foreign": {
@@ -5796,11 +5796,11 @@
           "sha256": "91c8272cffc507993b80b8337153055e1b088491f4931da9b31d4117e8e97098"
         },
         "functional": {
-          "characters": 189,
-          "characters_with_whitespace": 259,
+          "characters": 190,
+          "characters_with_whitespace": 260,
           "nonblank_lines": 11,
-          "utf8_bytes": 259,
-          "sha256": "77b5d68e0dada4d4c625b42ff74e3827ea7017f0e28b5a3d35c7398fcf058cfb"
+          "utf8_bytes": 260,
+          "sha256": "472547838cf773e5f386bc4dceff5cec9559f501ca27481dff4b1ec8eb72f46c"
         }
       },
       "foreign": {
@@ -5827,11 +5827,11 @@
           "sha256": "489cb3f6b8ad3e8d281c719ed38fd14fa9c689339de532f7a0470ca160433dd1"
         },
         "functional": {
-          "characters": 225,
-          "characters_with_whitespace": 325,
+          "characters": 227,
+          "characters_with_whitespace": 327,
           "nonblank_lines": 16,
-          "utf8_bytes": 325,
-          "sha256": "e47af7f0ede9344bf827d006e820a9caf1c02704d6d95250a91645be1353edab"
+          "utf8_bytes": 327,
+          "sha256": "64c7b7c73ee7e810e3a90db953d2854919fbc313bac0bed95e3770f8b4099ee6"
         }
       },
       "foreign": {
@@ -5920,11 +5920,11 @@
           "sha256": "add2f3dec7bfb6eb8e027a737cba7533b12dd65c71c4c0e9bd89ea594dc7dacb"
         },
         "functional": {
-          "characters": 255,
-          "characters_with_whitespace": 349,
+          "characters": 256,
+          "characters_with_whitespace": 350,
           "nonblank_lines": 13,
-          "utf8_bytes": 349,
-          "sha256": "5cf03188ef797198d8c15750d7d3a39b4c1ecfc6a824710e86a8ddf7e7fac08d"
+          "utf8_bytes": 350,
+          "sha256": "575fa313fc7ca7d562533740a119d3b9c591a26be52cc588845cc5c79d2bf3af"
         }
       },
       "foreign": {
@@ -5951,11 +5951,11 @@
           "sha256": "a968bd8bef7c8e6a4f89c6a90836f8efb01cc29c1bf68e4257b7331944d11c9f"
         },
         "functional": {
-          "characters": 343,
-          "characters_with_whitespace": 443,
+          "characters": 356,
+          "characters_with_whitespace": 457,
           "nonblank_lines": 13,
-          "utf8_bytes": 443,
-          "sha256": "05e9ae1880141b7ece8033e94e5b726838c703c6d100a7cb9612d326f0172437"
+          "utf8_bytes": 457,
+          "sha256": "5ae91612e8d965131cfabba57723d894924fad3426275b4a5360470bc6f91058"
         }
       },
       "foreign": {
@@ -5982,11 +5982,11 @@
           "sha256": "241036e648a43df14b556fb5b1e644c62faf3b9a831c181f12d958c928dea395"
         },
         "functional": {
-          "characters": 442,
-          "characters_with_whitespace": 560,
+          "characters": 454,
+          "characters_with_whitespace": 573,
           "nonblank_lines": 11,
-          "utf8_bytes": 560,
-          "sha256": "0444909b7ea0caedbc94063ef18749bc8e78a496ba6f6a6b9f6e73d4c94e450b"
+          "utf8_bytes": 573,
+          "sha256": "cb00b0319224ebcc82728b0e53d025b9558a3f1b18b8b50faef8272e8b71a440"
         }
       },
       "foreign": {
@@ -6013,11 +6013,11 @@
           "sha256": "6071c74073cd9b0186938a699d9683e5314da30ed770188a3da579230b1f8ddc"
         },
         "functional": {
-          "characters": 471,
-          "characters_with_whitespace": 590,
+          "characters": 472,
+          "characters_with_whitespace": 591,
           "nonblank_lines": 15,
-          "utf8_bytes": 590,
-          "sha256": "d0b0bb906d322a1fe867ba03ea7803fb020fedbae32d592d51dcb216ead33abe"
+          "utf8_bytes": 591,
+          "sha256": "2aa2e82505a853a53bf1c8225354e450f504de1d53a55892691730a47d789e1f"
         }
       },
       "foreign": {
@@ -6044,11 +6044,11 @@
           "sha256": "60ca18214cd92f798a27a743614c96c9ca20502e0188b30ecb1479c9ad0da791"
         },
         "functional": {
-          "characters": 494,
-          "characters_with_whitespace": 655,
+          "characters": 506,
+          "characters_with_whitespace": 672,
           "nonblank_lines": 22,
-          "utf8_bytes": 655,
-          "sha256": "eee303023deeba37c1ac5ad2702cbab186e2c82ee1998668fda27f85eca68706"
+          "utf8_bytes": 672,
+          "sha256": "7f3e736efa6c2222dd43a436df59bd1dde0fb94109de0f812c3ac3ec64649f5d"
         }
       },
       "foreign": {
@@ -6075,11 +6075,11 @@
           "sha256": "00f4e7410566f1f01f3d76e8aabd682f8dd1afa21c5a16a1ad27cafe18c19227"
         },
         "functional": {
-          "characters": 304,
-          "characters_with_whitespace": 391,
+          "characters": 305,
+          "characters_with_whitespace": 392,
           "nonblank_lines": 12,
-          "utf8_bytes": 391,
-          "sha256": "c5744aba0c87688f1c3866ea01c5f50796330f1550e2979c74b1f2feabbc5883"
+          "utf8_bytes": 392,
+          "sha256": "61efe8a1d6c95803a352eefaaccbe3b6732a20f788c329a00107c9961323a5fe"
         }
       },
       "foreign": {
@@ -6106,11 +6106,11 @@
           "sha256": "67d6ce597888e655eb367e821c00fcbbacd8832834d9ce9b3e9c0fb61277f57d"
         },
         "functional": {
-          "characters": 526,
-          "characters_with_whitespace": 670,
+          "characters": 539,
+          "characters_with_whitespace": 684,
           "nonblank_lines": 16,
-          "utf8_bytes": 670,
-          "sha256": "28cb0db83a90ec0214121ba9d51d66a96107de2a8aa5f6a4f89446f6b749c45f"
+          "utf8_bytes": 684,
+          "sha256": "247528f518de6c86b3be5b94a60af206f2b29749bb574e8f6c59d6110424f122"
         }
       },
       "foreign": {
@@ -6161,18 +6161,18 @@
       "title": "Независимые замыкания со своим счётчиком",
       "lmx_variants": {
         "procedural": {
-          "characters": 522,
-          "characters_with_whitespace": 777,
+          "characters": 524,
+          "characters_with_whitespace": 779,
           "nonblank_lines": 26,
-          "utf8_bytes": 777,
-          "sha256": "b904c6256f789118a5987b9b9a17f8c1310a2c5aff35b48dd4bb849057a6fa32"
+          "utf8_bytes": 779,
+          "sha256": "96cee144df6476494552a2982ea636bdc83b5a0fcffd09a7d87e4b3b541eba88"
         },
         "functional": {
-          "characters": 290,
-          "characters_with_whitespace": 436,
+          "characters": 292,
+          "characters_with_whitespace": 438,
           "nonblank_lines": 16,
-          "utf8_bytes": 436,
-          "sha256": "515828c9b2cdc6a71355d03eecd7d55b46ae4a79ce86a68f905142d5e29db976"
+          "utf8_bytes": 438,
+          "sha256": "cd5d333b37ae4e76dcd540ec9210c762e65f609d1f9e69e0ec646e73922e48af"
         }
       },
       "foreign": {
@@ -6192,18 +6192,18 @@
       "title": "Ленивый итератор, в котором ноль не означает конец",
       "lmx_variants": {
         "procedural": {
-          "characters": 372,
-          "characters_with_whitespace": 655,
+          "characters": 373,
+          "characters_with_whitespace": 656,
           "nonblank_lines": 25,
-          "utf8_bytes": 655,
-          "sha256": "79eebb762bb25792f210f89ee3b69e634128c298c265ac88754dd07eceb0c6af"
+          "utf8_bytes": 656,
+          "sha256": "63d219458cbbe715b5e5c968298b1732b07aae26023bec54e14a7a24af100608"
         },
         "functional": {
-          "characters": 247,
-          "characters_with_whitespace": 445,
+          "characters": 248,
+          "characters_with_whitespace": 446,
           "nonblank_lines": 19,
-          "utf8_bytes": 445,
-          "sha256": "e932e1569c6f8be907690eac43e77393ad573ba0ee8fa556fc44bb730ff72e52"
+          "utf8_bytes": 446,
+          "sha256": "a282225e37f5c13849d64100f930ec5b99829f85ab9fb6a6bbb280f783ddd477"
         }
       },
       "foreign": {
@@ -6230,11 +6230,11 @@
           "sha256": "8ef92608c1d5bbe8aafebe52e9da8236b7de892a80fa62465eb52e7df6334e5e"
         },
         "functional": {
-          "characters": 677,
-          "characters_with_whitespace": 1144,
+          "characters": 680,
+          "characters_with_whitespace": 1147,
           "nonblank_lines": 47,
-          "utf8_bytes": 1144,
-          "sha256": "c746d5e24c0cd9d7ce27aff02f6162b3f43c90d1e8220889acd51310b9066438"
+          "utf8_bytes": 1147,
+          "sha256": "4d8ed35ac53f151470f89f27bc946d93b249731645baef39056bf4b239e30845"
         }
       },
       "foreign": {
@@ -6292,11 +6292,11 @@
           "sha256": "fe3a7e437c37379b46daa9caea0871399066133ca97698fa28fc4101445458c2"
         },
         "functional": {
-          "characters": 294,
-          "characters_with_whitespace": 400,
+          "characters": 295,
+          "characters_with_whitespace": 401,
           "nonblank_lines": 14,
-          "utf8_bytes": 400,
-          "sha256": "ee41e639267989882ad58986c1da33d817a0e44b805d75a4048225a39eff183d"
+          "utf8_bytes": 401,
+          "sha256": "1028e2142101541e633054663f336d4c5fb26791512e3605b27730bbddb1d21b"
         }
       },
       "foreign": {
@@ -6781,18 +6781,18 @@
       "title": "CLOS: общий вызов для разных объектов",
       "lmx_variants": {
         "procedural": {
-          "characters": 371,
-          "characters_with_whitespace": 560,
+          "characters": 381,
+          "characters_with_whitespace": 572,
           "nonblank_lines": 25,
-          "utf8_bytes": 560,
-          "sha256": "776d613feb5b5ef1a11cad03f79dbb4473025894dd921fb02e42410575a7e5ef"
+          "utf8_bytes": 572,
+          "sha256": "36126f1770e829bde34e144b566bc8d50e6cd45095e241538103c58d5af24fe2"
         },
         "functional": {
-          "characters": 371,
-          "characters_with_whitespace": 560,
+          "characters": 381,
+          "characters_with_whitespace": 572,
           "nonblank_lines": 25,
-          "utf8_bytes": 560,
-          "sha256": "776d613feb5b5ef1a11cad03f79dbb4473025894dd921fb02e42410575a7e5ef"
+          "utf8_bytes": 572,
+          "sha256": "36126f1770e829bde34e144b566bc8d50e6cd45095e241538103c58d5af24fe2"
         }
       },
       "foreign": {
@@ -6812,18 +6812,18 @@
       "title": "CLOS: изменяемый слот и сохранение полей",
       "lmx_variants": {
         "procedural": {
-          "characters": 306,
-          "characters_with_whitespace": 442,
+          "characters": 311,
+          "characters_with_whitespace": 448,
           "nonblank_lines": 18,
-          "utf8_bytes": 442,
-          "sha256": "23ebb35d3663d61d50561f673384e97596cc8d5bb195451278aac0e5ae4cd79a"
+          "utf8_bytes": 448,
+          "sha256": "fa7a066bf9f6f99da741d2a699e044d1a2907910a1b2718a7366d810fb3e4414"
         },
         "functional": {
-          "characters": 306,
-          "characters_with_whitespace": 442,
+          "characters": 311,
+          "characters_with_whitespace": 448,
           "nonblank_lines": 18,
-          "utf8_bytes": 442,
-          "sha256": "23ebb35d3663d61d50561f673384e97596cc8d5bb195451278aac0e5ae4cd79a"
+          "utf8_bytes": 448,
+          "sha256": "fa7a066bf9f6f99da741d2a699e044d1a2907910a1b2718a7366d810fb3e4414"
         }
       },
       "foreign": {
@@ -6843,18 +6843,18 @@
       "title": "Макрос: вычислить форму ровно один раз",
       "lmx_variants": {
         "procedural": {
-          "characters": 218,
-          "characters_with_whitespace": 327,
+          "characters": 215,
+          "characters_with_whitespace": 326,
           "nonblank_lines": 16,
-          "utf8_bytes": 327,
-          "sha256": "8d60e23778331030934866a3497b3580c446690d5a43de719528f3514d8e06ca"
+          "utf8_bytes": 326,
+          "sha256": "cfd0b37a4b449db68a960625e23e8b8ca7fbeb490f064a7036ab2eab0520b120"
         },
         "functional": {
-          "characters": 200,
-          "characters_with_whitespace": 298,
+          "characters": 197,
+          "characters_with_whitespace": 297,
           "nonblank_lines": 15,
-          "utf8_bytes": 298,
-          "sha256": "952b84fe606d198e605212677aca1af2d3a1b6d6af26e4ca2cfb8bc5bd56b436"
+          "utf8_bytes": 297,
+          "sha256": "c049cb4385983059d426914b8ba59ab09200a82eae4b99503d2af9045d260a26"
         }
       },
       "foreign": {
@@ -6905,18 +6905,18 @@
       "title": "UNWIND-PROTECT: полный жизненный цикл",
       "lmx_variants": {
         "procedural": {
-          "characters": 500,
-          "characters_with_whitespace": 806,
+          "characters": 501,
+          "characters_with_whitespace": 807,
           "nonblank_lines": 34,
-          "utf8_bytes": 806,
-          "sha256": "df02a1b29fe9cae536458ff8a161d365b867753e5df9364e146f465bfaeda1e0"
+          "utf8_bytes": 807,
+          "sha256": "ede9d0a5d553ee57534b2a1b34eedc3c317ff43ef6a561e280d373602db82886"
         },
         "functional": {
-          "characters": 792,
-          "characters_with_whitespace": 1186,
+          "characters": 795,
+          "characters_with_whitespace": 1189,
           "nonblank_lines": 47,
-          "utf8_bytes": 1186,
-          "sha256": "6d8dda8300033e5a65d5e62d1c1325221f743bb5a05229cdb2e9812bf9ae386f"
+          "utf8_bytes": 1189,
+          "sha256": "f660397e1551be4cf28a5488ed0615953bcf2a52ee350db0687a37e81deb4305"
         }
       },
       "foreign": {
@@ -6936,11 +6936,11 @@
       "title": "Мемоизация через HASH-TABLE",
       "lmx_variants": {
         "procedural": {
-          "characters": 532,
-          "characters_with_whitespace": 854,
+          "characters": 539,
+          "characters_with_whitespace": 866,
           "nonblank_lines": 33,
-          "utf8_bytes": 854,
-          "sha256": "962300bf0e771fd1ba1ffac90329b2c7fddaab67826d594324f454202bb6bf6a"
+          "utf8_bytes": 866,
+          "sha256": "765b11d2624e93d0448a5793fdf8b616f95e3ca9c9a6be5092fecae14c1550dc"
         },
         "functional": {
           "characters": 230,
@@ -6974,11 +6974,11 @@
           "sha256": "48987844bc8227348e33de2c544c90365fb55d26433dc28faa52d92a2e4e87f6"
         },
         "functional": {
-          "characters": 576,
-          "characters_with_whitespace": 1029,
+          "characters": 577,
+          "characters_with_whitespace": 1030,
           "nonblank_lines": 46,
-          "utf8_bytes": 1029,
-          "sha256": "7649616d15752b140a8d895ddb20691b9119a53dde6da5511050d27d0ba40ec7"
+          "utf8_bytes": 1030,
+          "sha256": "d60514c38e03181cde474c23c47d4ba6dd344c74170fd687d9c0bf5e9a77e86e"
         }
       },
       "foreign": {
@@ -6997,7 +6997,7 @@
     {
       "stem": "01_ui_and_navigation/LMX_Comparison_01_ui_and_navigation",
       "title": "Интерфейс и навигация",
-      "edition": "2026-11-24",
+      "edition": "2026-12-01",
       "sheets": [
         {
           "name": "Сравнение",
@@ -7017,7 +7017,7 @@
                 [
                   "001",
                   "MVC (Model-View-Controller)",
-                  208,
+                  210,
                   302,
                   422,
                   "Сценарий"
@@ -7025,7 +7025,7 @@
                 [
                   "002",
                   "MVP (Model-View-Presenter)",
-                  252,
+                  254,
                   390,
                   478,
                   "Сценарий"
@@ -7033,7 +7033,7 @@
                 [
                   "003",
                   "MVVM (Model-View-ViewModel)",
-                  207,
+                  208,
                   268,
                   463,
                   "Сценарий"
@@ -7108,7 +7108,7 @@
     {
       "stem": "02_architecture_and_boundaries/LMX_Comparison_02_architecture_and_boundaries",
       "title": "Архитектура и границы компонентов",
-      "edition": "2026-11-30",
+      "edition": "2026-12-01",
       "sheets": [
         {
           "name": "Сравнение",
@@ -7136,7 +7136,7 @@
                 [
                   "006",
                   "Hexagonal Architecture (Ports and Adapters)",
-                  181,
+                  183,
                   264,
                   183,
                   "Сценарий"
@@ -7144,7 +7144,7 @@
                 [
                   "007",
                   "Clean Architecture",
-                  300,
+                  301,
                   341,
                   268,
                   "Сценарий"
@@ -7152,7 +7152,7 @@
                 [
                   "008",
                   "Onion Architecture",
-                  234,
+                  236,
                   363,
                   308,
                   "Сценарий"
@@ -7176,7 +7176,7 @@
                 [
                   "013",
                   "Pipe and Filter",
-                  302,
+                  309,
                   374,
                   246,
                   "Клиент"
@@ -7184,7 +7184,7 @@
                 [
                   "093",
                   "Pipe — implementation",
-                  389,
+                  390,
                   215,
                   111,
                   "Реализация"
@@ -7192,7 +7192,7 @@
                 [
                   "014",
                   "Blackboard",
-                  354,
+                  355,
                   351,
                   325,
                   "Сценарий"
@@ -7200,7 +7200,7 @@
                 [
                   "015",
                   "Microkernel / Plug-in",
-                  361,
+                  364,
                   356,
                   326,
                   "Сценарий"
@@ -7264,7 +7264,7 @@
     {
       "stem": "03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence",
       "title": "Доменная модель и хранение данных",
-      "edition": "2026-11-30",
+      "edition": "2026-12-01",
       "sheets": [
         {
           "name": "Сравнение",
@@ -7284,7 +7284,7 @@
                 [
                   "016",
                   "Repository",
-                  255,
+                  257,
                   189,
                   227,
                   "Клиент"
@@ -7292,7 +7292,7 @@
                 [
                   "094",
                   "FindById — implementation",
-                  413,
+                  414,
                   68,
                   266,
                   "Реализация"
@@ -7308,7 +7308,7 @@
                 [
                   "018",
                   "Data Mapper",
-                  244,
+                  245,
                   260,
                   302,
                   "Сценарий"
@@ -7348,7 +7348,7 @@
                 [
                   "023",
                   "DTO — Data Transfer Object",
-                  136,
+                  137,
                   145,
                   197,
                   "Сценарий"
@@ -7364,7 +7364,7 @@
                 [
                   "025",
                   "Transaction Script",
-                  292,
+                  293,
                   222,
                   387,
                   "Сценарий"
@@ -7380,7 +7380,7 @@
                 [
                   "027",
                   "Service Layer",
-                  248,
+                  249,
                   150,
                   387,
                   "Сценарий"
@@ -7412,7 +7412,7 @@
                 [
                   "031",
                   "Specification",
-                  216,
+                  218,
                   140,
                   274,
                   "Клиент"
@@ -7420,7 +7420,7 @@
                 [
                   "095",
                   "Specification combinator — implementation",
-                  1583,
+                  1580,
                   83,
                   176,
                   "Реализация"
@@ -7428,7 +7428,7 @@
                 [
                   "032",
                   "Value Object",
-                  401,
+                  569,
                   213,
                   203,
                   "Клиент"
@@ -7436,7 +7436,7 @@
                 [
                   "096",
                   "Money value equality — implementation",
-                  318,
+                  319,
                   268,
                   335,
                   "Реализация"
@@ -7510,7 +7510,7 @@
     {
       "stem": "04_events_and_consistency/LMX_Comparison_04_events_and_consistency",
       "title": "События, распределённое состояние и согласованность",
-      "edition": "2026-11-29",
+      "edition": "2026-12-01",
       "sheets": [
         {
           "name": "Сравнение",
@@ -7554,7 +7554,7 @@
                 [
                   "048",
                   "Transactional Outbox",
-                  391,
+                  392,
                   563,
                   588,
                   "Сценарий"
@@ -7586,7 +7586,7 @@
                 [
                   "057",
                   "Claim Check",
-                  388,
+                  390,
                   488,
                   476,
                   "Сценарий"
@@ -7594,7 +7594,7 @@
                 [
                   "086",
                   "Idempotent Consumer / Transactional Inbox",
-                  250,
+                  251,
                   337,
                   405,
                   "Сценарий"
@@ -7639,7 +7639,7 @@
     {
       "stem": "05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience",
       "title": "Облако, HTTP и отказоустойчивость",
-      "edition": "2026-11-30",
+      "edition": "2026-12-01",
       "sheets": [
         {
           "name": "Сравнение",
@@ -7667,7 +7667,7 @@
                 [
                   "039",
                   "Retry",
-                  260,
+                  263,
                   112,
                   125,
                   "Общий клиент"
@@ -7675,7 +7675,7 @@
                 [
                   "097",
                   "Retry Library — Implementation",
-                  746,
+                  747,
                   276,
                   420,
                   "Реализация"
@@ -7715,7 +7715,7 @@
                 [
                   "045",
                   "Ambassador",
-                  217,
+                  220,
                   177,
                   167,
                   "Общий клиент"
@@ -7813,7 +7813,7 @@
     {
       "stem": "06_async_and_messages/LMX_Comparison_06_async_and_messages",
       "title": "Асинхронность, исполнители и Message",
-      "edition": "2026-11-30",
+      "edition": "2026-12-01",
       "sheets": [
         {
           "name": "Сравнение",
@@ -7921,7 +7921,7 @@
                 [
                   "109",
                   "Request-Response / Ask",
-                  900,
+                  907,
                   799,
                   1024,
                   "Сценарий"
@@ -8098,7 +8098,7 @@
     {
       "stem": "08_objects_and_composition/LMX_Comparison_08_objects_and_composition",
       "title": "Объекты, зависимости и композиция",
-      "edition": "2026-11-24",
+      "edition": "2026-12-01",
       "sheets": [
         {
           "name": "Сравнение",
@@ -8118,7 +8118,7 @@
                 [
                   "072",
                   "Dependency Injection",
-                  163,
+                  165,
                   246,
                   154,
                   "Сценарий"
@@ -8126,7 +8126,7 @@
                 [
                   "073",
                   "Service Locator",
-                  223,
+                  224,
                   238,
                   151,
                   "Сценарий"
@@ -8134,7 +8134,7 @@
                 [
                   "074",
                   "Null Object",
-                  138,
+                  139,
                   205,
                   98,
                   "Сценарий"
@@ -8142,7 +8142,7 @@
                 [
                   "075",
                   "Object Pool",
-                  266,
+                  268,
                   350,
                   280,
                   "Сценарий"
@@ -8150,7 +8150,7 @@
                 [
                   "076",
                   "Simple Factory",
-                  201,
+                  211,
                   155,
                   141,
                   "Сценарий"
@@ -8166,7 +8166,7 @@
                 [
                   "078",
                   "Marker Interface",
-                  175,
+                  178,
                   238,
                   177,
                   "Сценарий"
@@ -8174,7 +8174,7 @@
                 [
                   "079",
                   "Fluent Interface",
-                  285,
+                  280,
                   251,
                   220,
                   "Сценарий"
@@ -8182,7 +8182,7 @@
                 [
                   "080",
                   "Type Object",
-                  225,
+                  229,
                   283,
                   265,
                   "Сценарий"
@@ -8190,7 +8190,7 @@
                 [
                   "081",
                   "Extension Object",
-                  255,
+                  257,
                   285,
                   308,
                   "Сценарий"
@@ -8257,7 +8257,7 @@
                   "082",
                   "Monad",
                   191,
-                  180,
+                  182,
                   125,
                   135
                 ],
@@ -8265,23 +8265,23 @@
                   "083",
                   "Trampoline",
                   82,
-                  347,
+                  349,
                   307,
                   265
                 ],
                 [
                   "084",
                   "Execute Around",
-                  745,
-                  622,
+                  748,
+                  626,
                   642,
                   521
                 ],
                 [
                   "085",
                   "Currying",
-                  493,
-                  205,
+                  501,
+                  206,
                   131,
                   169
                 ]
@@ -8311,8 +8311,8 @@
                 "values": [
                   "Итого",
                   null,
-                  1511,
-                  1354,
+                  1522,
+                  1363,
                   1205,
                   1090
                 ],
@@ -8344,28 +8344,28 @@
                 [
                   "091",
                   "Maybe container and bind implementation",
-                  404,
+                  421,
                   271,
                   265
                 ],
                 [
                   "092",
                   "Trampoline container and runner implementation",
-                  549,
+                  574,
                   198,
                   303
                 ],
                 [
                   "098",
                   "Execute Around implementation",
-                  403,
+                  404,
                   390,
                   836
                 ],
                 [
                   "099",
                   "General partial-application implementation",
-                  480,
+                  482,
                   699,
                   263
                 ]
@@ -8404,7 +8404,7 @@
     {
       "stem": "10_algorithms/LMX_Comparison_10_algorithms",
       "title": "Распространённые алгоритмы",
-      "edition": "2026-11-30",
+      "edition": "2026-12-01",
       "sheets": [
         {
           "name": "Сравнение",
@@ -8436,8 +8436,8 @@
                 [
                   "101",
                   "Breadth-first search / поиск в ширину",
-                  1200,
-                  1349,
+                  1253,
+                  1404,
                   "Python",
                   293,
                   "Java",
@@ -8446,8 +8446,8 @@
                 [
                   "102",
                   "Kahn topological sort / порядок зависимостей",
-                  1532,
-                  1772,
+                  1571,
+                  1816,
                   "Python",
                   333,
                   "Java",
@@ -8456,8 +8456,8 @@
                 [
                   "103",
                   "Union–find / непересекающиеся множества",
-                  1685,
-                  1635,
+                  1714,
+                  1667,
                   "C++",
                   578,
                   "Java",
@@ -8466,8 +8466,8 @@
                 [
                   "104",
                   "Levenshtein distance / расстояние редактирования",
-                  1153,
-                  1478,
+                  1192,
+                  1519,
                   "Python",
                   296,
                   "JavaScript",
@@ -8476,8 +8476,8 @@
                 [
                   "105",
                   "Dijkstra / кратчайшие взвешенные пути",
-                  1556,
-                  1641,
+                  1586,
+                  1674,
                   "Python",
                   443,
                   "C++",
@@ -8524,7 +8524,7 @@
     {
       "stem": "11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns",
       "title": "Состояние и последовательные симуляции",
-      "edition": "2026-11-30",
+      "edition": "2026-12-01",
       "sheets": [
         {
           "name": "Сравнение",
@@ -8546,8 +8546,8 @@
                 [
                   "106",
                   "Double Buffer",
-                  906,
-                  1149,
+                  907,
+                  1152,
                   "C++",
                   516,
                   "Go",
@@ -8556,8 +8556,8 @@
                 [
                   "107",
                   "Dirty Flag",
-                  803,
-                  746,
+                  804,
+                  747,
                   "C++",
                   555,
                   "JavaScript",
@@ -8566,8 +8566,8 @@
                 [
                   "108",
                   "Fixed Timestep Game Loop",
-                  913,
-                  1091,
+                  914,
+                  1094,
                   "C++",
                   713,
                   "JavaScript",
@@ -9212,32 +9212,32 @@
                   "Haskell",
                   24,
                   9,
-                  2575,
-                  2127,
+                  2586,
+                  2132,
                   2794
                 ],
                 [
                   "Julia",
                   27,
                   27,
-                  10104,
-                  5190,
+                  10106,
+                  5203,
                   2752
                 ],
                 [
                   "Perl",
                   24,
                   24,
-                  10965,
-                  6280,
+                  10968,
+                  6346,
                   3963
                 ],
                 [
                   "Common Lisp (SBCL)",
                   24,
                   23,
-                  6476,
-                  5743,
+                  6496,
+                  5759,
                   4411
                 ]
               ],
@@ -9287,40 +9287,40 @@
                 [
                   "H01",
                   "Replace and invoke a first-class callable",
-                  191,
-                  191,
+                  193,
+                  193,
                   256,
                   "Полная пара"
                 ],
                 [
                   "H02",
                   "Named signature positions versus candidate names",
-                  245,
-                  215,
+                  246,
+                  216,
                   332,
                   "Аналогия"
                 ],
                 [
                   "H03",
                   "Independent bound prefixes and residual callable admission",
-                  495,
-                  239,
+                  503,
+                  241,
                   137,
                   "Полная пара"
                 ],
                 [
                   "H04",
                   "Overrideable copied default",
-                  265,
-                  205,
+                  266,
+                  206,
                   162,
                   "Полная пара"
                 ],
                 [
                   "H05",
                   "Dynamic and lexical binding after a graph copy",
-                  264,
-                  252,
+                  269,
+                  257,
                   362,
                   "Аналогия"
                 ],
@@ -9335,8 +9335,8 @@
                 [
                   "H07",
                   "Prepared value versus raw source occurrence",
-                  354,
-                  354,
+                  325,
+                  325,
                   582,
                   "Аналогия"
                 ],
@@ -9359,24 +9359,24 @@
                 [
                   "R01",
                   "Merge an existing record and add a field",
-                  184,
-                  183,
+                  186,
+                  185,
                   293,
                   "Аналогия"
                 ],
                 [
                   "R02",
                   "Copy a field stream into group assignment",
-                  93,
-                  93,
+                  96,
+                  96,
                   192,
                   "Аналогия"
                 ],
                 [
                   "R03",
                   "Imported parent identity versus copied parent identity",
-                  226,
-                  226,
+                  231,
+                  231,
                   568,
                   "Аналогия"
                 ],
@@ -9391,24 +9391,24 @@
                 [
                   "R06a",
                   "Graph copy preserving shared targets",
-                  189,
-                  189,
+                  196,
+                  196,
                   909,
                   "Аналогия"
                 ],
                 [
                   "R06b",
                   "Graph copy preserving a cycle",
-                  140,
-                  140,
+                  146,
+                  146,
                   911,
                   "Аналогия"
                 ],
                 [
                   "R07",
                   "User operand and preserved computation",
-                  159,
-                  159,
+                  156,
+                  156,
                   217,
                   "Аналогия"
                 ],
@@ -9423,8 +9423,8 @@
                 [
                   "A01",
                   "Shared structural slots and replacement field identity",
-                  126,
-                  126,
+                  128,
+                  128,
                   486,
                   "Аналогия"
                 ],
@@ -9521,8 +9521,8 @@
                 "values": [
                   "Итого",
                   null,
-                  2575,
-                  2127,
+                  2586,
+                  2132,
                   2794,
                   null
                 ],
@@ -9619,7 +9619,7 @@
                   "J07",
                   "Последовательные списания и возвраты с нижней границей",
                   131,
-                  227,
+                  228,
                   95,
                   "Полная пара"
                 ],
@@ -9627,7 +9627,7 @@
                   "J08",
                   "История отрицательных остатков",
                   225,
-                  207,
+                  208,
                   90,
                   "Полная пара"
                 ],
@@ -9635,7 +9635,7 @@
                   "J09",
                   "Общий дефицит по сопоставленным позициям склада",
                   153,
-                  234,
+                  235,
                   121,
                   "Полная пара"
                 ],
@@ -9651,15 +9651,15 @@
                   "J11",
                   "Уникальные позиции вокруг событий",
                   297,
-                  277,
+                  279,
                   110,
                   "Полная пара"
                 ],
                 [
                   "J12",
                   "Группировка уникальных ID по разделам",
-                  407,
-                  158,
+                  409,
+                  159,
                   90,
                   "Полная пара"
                 ],
@@ -9667,7 +9667,7 @@
                   "J13",
                   "Сигнал только после двух превышений подряд",
                   112,
-                  269,
+                  270,
                   94,
                   "Полная пара"
                 ],
@@ -9675,7 +9675,7 @@
                   "J14",
                   "Проверка заказа против доступных запасов",
                   190,
-                  355,
+                  356,
                   141,
                   "Полная пара"
                 ],
@@ -9683,7 +9683,7 @@
                   "J15",
                   "Первый найденный индекс без sentinel",
                   147,
-                  189,
+                  190,
                   90,
                   "Полная пара"
                 ],
@@ -9715,7 +9715,7 @@
                   "J19",
                   "Итоги каналов после вычитания фона",
                   523,
-                  315,
+                  316,
                   105,
                   "Полная пара"
                 ],
@@ -9723,7 +9723,7 @@
                   "J20",
                   "Ограниченная очередь по приоритету",
                   569,
-                  291,
+                  292,
                   111,
                   "Полная пара"
                 ],
@@ -9755,7 +9755,7 @@
                   "J24",
                   "Пары покупок в пределах бюджета",
                   261,
-                  396,
+                  398,
                   78,
                   "Полная пара"
                 ],
@@ -9831,8 +9831,8 @@
                 "values": [
                   "Итого",
                   null,
-                  10104,
-                  5190,
+                  10106,
+                  5203,
                   2752,
                   null
                 ],
@@ -9931,7 +9931,7 @@
                   "P05",
                   "Короткое замыкание any и all",
                   194,
-                  254,
+                  256,
                   123,
                   "Полная пара"
                 ],
@@ -9955,7 +9955,7 @@
                   "P08",
                   "Ограниченный приоритетный пакет и суммарная ширина",
                   704,
-                  357,
+                  359,
                   242,
                   "Полная пара"
                 ],
@@ -9971,7 +9971,7 @@
                   "P10",
                   "Частотная таблица с порядком первых вхождений",
                   298,
-                  189,
+                  190,
                   166,
                   "Полная пара"
                 ],
@@ -9979,7 +9979,7 @@
                   "P11",
                   "Автовивификация групп записей",
                   430,
-                  225,
+                  227,
                   218,
                   "Полная пара"
                 ],
@@ -10003,7 +10003,7 @@
                   "P14",
                   "Проверка строки импорта и пустых полей",
                   402,
-                  255,
+                  256,
                   170,
                   "Полная пара"
                 ],
@@ -10011,7 +10011,7 @@
                   "P15",
                   "Отбор допустимых имён и число отклонений",
                   669,
-                  343,
+                  356,
                   154,
                   "Полная пара"
                 ],
@@ -10019,7 +10019,7 @@
                   "P16",
                   "Именованные группы с явным отсутствием",
                   549,
-                  442,
+                  454,
                   144,
                   "Полная пара"
                 ],
@@ -10027,7 +10027,7 @@
                   "P17",
                   "Слова журнала с порогом длины",
                   577,
-                  471,
+                  472,
                   182,
                   "Полная пара"
                 ],
@@ -10035,7 +10035,7 @@
                   "P18",
                   "Буквальная замена с отчётом о числе изменений",
                   488,
-                  494,
+                  506,
                   155,
                   "Полная пара"
                 ],
@@ -10043,7 +10043,7 @@
                   "P19",
                   "Вычисляемая замена с сохранением ширины",
                   390,
-                  304,
+                  305,
                   88,
                   "Полная пара"
                 ],
@@ -10051,7 +10051,7 @@
                   "P20",
                   "Исправление повторённого слова в списке строк",
                   724,
-                  526,
+                  539,
                   153,
                   "Полная пара"
                 ],
@@ -10066,16 +10066,16 @@
                 [
                   "P22",
                   "Независимые замыкания со своим счётчиком",
-                  522,
-                  290,
+                  524,
+                  292,
                   224,
                   "Полная пара"
                 ],
                 [
                   "P23",
                   "Ленивый итератор, в котором ноль не означает конец",
-                  372,
-                  247,
+                  373,
+                  248,
                   242,
                   "Полная пара"
                 ],
@@ -10083,7 +10083,7 @@
                   "P24",
                   "Освобождение ресурса при успехе и исключении",
                   799,
-                  677,
+                  680,
                   365,
                   "Полная пара"
                 ]
@@ -10132,8 +10132,8 @@
                 "values": [
                   "Итого",
                   null,
-                  10965,
-                  6280,
+                  10968,
+                  6346,
                   3963,
                   null
                 ],
@@ -10194,49 +10194,49 @@
                 [
                   "Julia / JI01",
                   "Упорядоченные обходы, предикаты и свёртки",
-                  5397,
+                  5356,
                   2758
                 ],
                 [
                   "Julia / JI02",
                   "Границы, маски и устройство массивов",
-                  3744,
+                  3747,
                   2529
                 ],
                 [
                   "Julia / JI03",
                   "Изменение диапазона с сохранением target",
-                  2362,
+                  2365,
                   1230
                 ],
                 [
                   "Julia / JI04",
                   "Сортировка, уникальность и группировка",
-                  2392,
+                  2395,
                   1614
                 ],
                 [
                   "Perl / PI01",
                   "Общие последовательные коллекции",
-                  3099,
+                  3105,
                   1387
                 ],
                 [
                   "Perl / PI02",
                   "Срез и изменение диапазона",
-                  3401,
+                  3407,
                   1168
                 ],
                 [
                   "Perl / PI03",
                   "Стабильная сортировка и unique",
-                  1655,
+                  1656,
                   1174
                 ],
                 [
                   "Perl / PI04",
                   "Группировка с произвольным ключом",
-                  737,
+                  739,
                   568
                 ],
                 [
@@ -10248,73 +10248,73 @@
                 [
                   "Perl / PI06",
                   "Полный синхронный bracket",
-                  403,
+                  404,
                   454
                 ],
                 [
                   "Perl / PI07",
                   "Построение шаблонов и операции над regex-движком",
-                  9467,
+                  8942,
                   3999
                 ],
                 [
                   "Common Lisp (SBCL) / SI01",
                   "Обходы, фильтрация и свёртка",
-                  2534,
+                  2537,
                   1503
                 ],
                 [
                   "Common Lisp (SBCL) / SI02",
                   "Короткие предикаты, первый индекс и запись значения",
-                  1554,
+                  1499,
                   674
                 ],
                 [
                   "Common Lisp (SBCL) / SI03",
                   "Устойчивая сортировка и первые уникальные элементы",
-                  1655,
+                  1656,
                   1218
                 ],
                 [
                   "Common Lisp (SBCL) / SI04",
                   "Замена диапазона и сохранение target",
-                  1601,
+                  1602,
                   1262
                 ],
                 [
                   "Common Lisp (SBCL) / SI05",
                   "Частичное применение произвольной конечной функции",
-                  480,
+                  482,
                   454
                 ],
                 [
                   "Common Lisp (SBCL) / SI06",
                   "Мемоизация с явным равенством полного ключа",
-                  1116,
+                  1134,
                   508
                 ],
                 [
                   "Haskell / H01",
                   "apply",
-                  2051,
+                  2053,
                   79
                 ],
                 [
                   "Haskell / H03",
                   "partial",
-                  15681,
+                  15501,
                   699
                 ],
                 [
                   "Haskell / H06",
                   "compose",
-                  13828,
+                  13648,
                   389
                 ],
                 [
                   "Haskell / H07",
                   "lazy, once",
-                  14051,
+                  13929,
                   1309
                 ],
                 [
@@ -10326,7 +10326,7 @@
                 [
                   "Haskell / V02",
                   "between",
-                  251,
+                  240,
                   315
                 ],
                 [
@@ -10407,7 +10407,7 @@
                   "S02",
                   "REMOVE-IF-NOT: допуск заявок и сводка отказов",
                   318,
-                  294,
+                  295,
                   165,
                   "Полная пара"
                 ],
@@ -10534,24 +10534,24 @@
                 [
                   "S18",
                   "CLOS: общий вызов для разных объектов",
-                  371,
-                  371,
+                  381,
+                  381,
                   389,
                   "Полная пара"
                 ],
                 [
                   "S19",
                   "CLOS: изменяемый слот и сохранение полей",
-                  306,
-                  306,
+                  311,
+                  311,
                   281,
                   "Полная пара"
                 ],
                 [
                   "S20",
                   "Макрос: вычислить форму ровно один раз",
-                  218,
-                  200,
+                  215,
+                  197,
                   169,
                   "Полная пара"
                 ],
@@ -10566,15 +10566,15 @@
                 [
                   "S22",
                   "UNWIND-PROTECT: полный жизненный цикл",
-                  500,
-                  792,
+                  501,
+                  795,
                   532,
                   "Полная пара"
                 ],
                 [
                   "S23",
                   "Мемоизация через HASH-TABLE",
-                  532,
+                  539,
                   230,
                   231,
                   "Полная пара"
@@ -10583,7 +10583,7 @@
                   "S24",
                   "SBCL: очередь сообщений и отдельный поток",
                   435,
-                  576,
+                  577,
                   251,
                   "Аналогия"
                 ]
@@ -10632,8 +10632,8 @@
                 "values": [
                   "Итого",
                   null,
-                  6476,
-                  5743,
+                  6496,
+                  5759,
                   4411,
                   null
                 ],
@@ -10702,40 +10702,40 @@
                 [
                   "H01",
                   "Replace and invoke a first-class callable",
-                  191,
-                  191,
+                  193,
+                  193,
                   256,
                   "Полная пара"
                 ],
                 [
                   "H02",
                   "Named signature positions versus candidate names",
-                  245,
-                  215,
+                  246,
+                  216,
                   332,
                   "Аналогия"
                 ],
                 [
                   "H03",
                   "Independent bound prefixes and residual callable admission",
-                  495,
-                  239,
+                  503,
+                  241,
                   137,
                   "Полная пара"
                 ],
                 [
                   "H04",
                   "Overrideable copied default",
-                  265,
-                  205,
+                  266,
+                  206,
                   162,
                   "Полная пара"
                 ],
                 [
                   "H05",
                   "Dynamic and lexical binding after a graph copy",
-                  264,
-                  252,
+                  269,
+                  257,
                   362,
                   "Аналогия"
                 ],
@@ -10750,8 +10750,8 @@
                 [
                   "H07",
                   "Prepared value versus raw source occurrence",
-                  354,
-                  354,
+                  325,
+                  325,
                   582,
                   "Аналогия"
                 ],
@@ -10774,24 +10774,24 @@
                 [
                   "R01",
                   "Merge an existing record and add a field",
-                  184,
-                  183,
+                  186,
+                  185,
                   293,
                   "Аналогия"
                 ],
                 [
                   "R02",
                   "Copy a field stream into group assignment",
-                  93,
-                  93,
+                  96,
+                  96,
                   192,
                   "Аналогия"
                 ],
                 [
                   "R03",
                   "Imported parent identity versus copied parent identity",
-                  226,
-                  226,
+                  231,
+                  231,
                   568,
                   "Аналогия"
                 ],
@@ -10806,24 +10806,24 @@
                 [
                   "R06a",
                   "Graph copy preserving shared targets",
-                  189,
-                  189,
+                  196,
+                  196,
                   909,
                   "Аналогия"
                 ],
                 [
                   "R06b",
                   "Graph copy preserving a cycle",
-                  140,
-                  140,
+                  146,
+                  146,
                   911,
                   "Аналогия"
                 ],
                 [
                   "R07",
                   "User operand and preserved computation",
-                  159,
-                  159,
+                  156,
+                  156,
                   217,
                   "Аналогия"
                 ],
@@ -10838,8 +10838,8 @@
                 [
                   "A01",
                   "Shared structural slots and replacement field identity",
-                  126,
-                  126,
+                  128,
+                  128,
                   486,
                   "Аналогия"
                 ],
@@ -10936,8 +10936,8 @@
                 "values": [
                   "Итого",
                   null,
-                  2575,
-                  2127,
+                  2586,
+                  2132,
                   2794,
                   null
                 ],
@@ -10983,25 +10983,25 @@
                 [
                   "H01",
                   "apply",
-                  2051,
+                  2053,
                   79
                 ],
                 [
                   "H03",
                   "partial",
-                  15681,
+                  15501,
                   699
                 ],
                 [
                   "H06",
                   "compose",
-                  13828,
+                  13648,
                   389
                 ],
                 [
                   "H07",
                   "lazy, once",
-                  14051,
+                  13929,
                   1309
                 ],
                 [
@@ -11013,7 +11013,7 @@
                 [
                   "V02",
                   "between",
-                  251,
+                  240,
                   315
                 ],
                 [
@@ -11055,7 +11055,7 @@
     {
       "stem": "examples/julia_comparison/LMX_Comparison_Julia",
       "title": "LMX / Julia",
-      "edition": "2026-11-30",
+      "edition": "2026-12-01",
       "sheets": [
         {
           "name": "Примеры",
@@ -11124,7 +11124,7 @@
                   "J07",
                   "Последовательные списания и возвраты с нижней границей",
                   131,
-                  227,
+                  228,
                   95,
                   "Полная пара"
                 ],
@@ -11132,7 +11132,7 @@
                   "J08",
                   "История отрицательных остатков",
                   225,
-                  207,
+                  208,
                   90,
                   "Полная пара"
                 ],
@@ -11140,7 +11140,7 @@
                   "J09",
                   "Общий дефицит по сопоставленным позициям склада",
                   153,
-                  234,
+                  235,
                   121,
                   "Полная пара"
                 ],
@@ -11156,15 +11156,15 @@
                   "J11",
                   "Уникальные позиции вокруг событий",
                   297,
-                  277,
+                  279,
                   110,
                   "Полная пара"
                 ],
                 [
                   "J12",
                   "Группировка уникальных ID по разделам",
-                  407,
-                  158,
+                  409,
+                  159,
                   90,
                   "Полная пара"
                 ],
@@ -11172,7 +11172,7 @@
                   "J13",
                   "Сигнал только после двух превышений подряд",
                   112,
-                  269,
+                  270,
                   94,
                   "Полная пара"
                 ],
@@ -11180,7 +11180,7 @@
                   "J14",
                   "Проверка заказа против доступных запасов",
                   190,
-                  355,
+                  356,
                   141,
                   "Полная пара"
                 ],
@@ -11188,7 +11188,7 @@
                   "J15",
                   "Первый найденный индекс без sentinel",
                   147,
-                  189,
+                  190,
                   90,
                   "Полная пара"
                 ],
@@ -11220,7 +11220,7 @@
                   "J19",
                   "Итоги каналов после вычитания фона",
                   523,
-                  315,
+                  316,
                   105,
                   "Полная пара"
                 ],
@@ -11228,7 +11228,7 @@
                   "J20",
                   "Ограниченная очередь по приоритету",
                   569,
-                  291,
+                  292,
                   111,
                   "Полная пара"
                 ],
@@ -11260,7 +11260,7 @@
                   "J24",
                   "Пары покупок в пределах бюджета",
                   261,
-                  396,
+                  398,
                   78,
                   "Полная пара"
                 ],
@@ -11336,8 +11336,8 @@
                 "values": [
                   "Итого",
                   null,
-                  10104,
-                  5190,
+                  10106,
+                  5203,
                   2752,
                   null
                 ],
@@ -11401,25 +11401,25 @@
                 [
                   "JI01",
                   "Упорядоченные обходы, предикаты и свёртки",
-                  5397,
+                  5356,
                   2758
                 ],
                 [
                   "JI02",
                   "Границы, маски и устройство массивов",
-                  3744,
+                  3747,
                   2529
                 ],
                 [
                   "JI03",
                   "Изменение диапазона с сохранением target",
-                  2362,
+                  2365,
                   1230
                 ],
                 [
                   "JI04",
                   "Сортировка, уникальность и группировка",
-                  2392,
+                  2395,
                   1614
                 ]
               ],
@@ -11505,7 +11505,7 @@
                   "P05",
                   "Короткое замыкание any и all",
                   194,
-                  254,
+                  256,
                   123,
                   "Полная пара"
                 ],
@@ -11529,7 +11529,7 @@
                   "P08",
                   "Ограниченный приоритетный пакет и суммарная ширина",
                   704,
-                  357,
+                  359,
                   242,
                   "Полная пара"
                 ],
@@ -11545,7 +11545,7 @@
                   "P10",
                   "Частотная таблица с порядком первых вхождений",
                   298,
-                  189,
+                  190,
                   166,
                   "Полная пара"
                 ],
@@ -11553,7 +11553,7 @@
                   "P11",
                   "Автовивификация групп записей",
                   430,
-                  225,
+                  227,
                   218,
                   "Полная пара"
                 ],
@@ -11577,7 +11577,7 @@
                   "P14",
                   "Проверка строки импорта и пустых полей",
                   402,
-                  255,
+                  256,
                   170,
                   "Полная пара"
                 ],
@@ -11585,7 +11585,7 @@
                   "P15",
                   "Отбор допустимых имён и число отклонений",
                   669,
-                  343,
+                  356,
                   154,
                   "Полная пара"
                 ],
@@ -11593,7 +11593,7 @@
                   "P16",
                   "Именованные группы с явным отсутствием",
                   549,
-                  442,
+                  454,
                   144,
                   "Полная пара"
                 ],
@@ -11601,7 +11601,7 @@
                   "P17",
                   "Слова журнала с порогом длины",
                   577,
-                  471,
+                  472,
                   182,
                   "Полная пара"
                 ],
@@ -11609,7 +11609,7 @@
                   "P18",
                   "Буквальная замена с отчётом о числе изменений",
                   488,
-                  494,
+                  506,
                   155,
                   "Полная пара"
                 ],
@@ -11617,7 +11617,7 @@
                   "P19",
                   "Вычисляемая замена с сохранением ширины",
                   390,
-                  304,
+                  305,
                   88,
                   "Полная пара"
                 ],
@@ -11625,7 +11625,7 @@
                   "P20",
                   "Исправление повторённого слова в списке строк",
                   724,
-                  526,
+                  539,
                   153,
                   "Полная пара"
                 ],
@@ -11640,16 +11640,16 @@
                 [
                   "P22",
                   "Независимые замыкания со своим счётчиком",
-                  522,
-                  290,
+                  524,
+                  292,
                   224,
                   "Полная пара"
                 ],
                 [
                   "P23",
                   "Ленивый итератор, в котором ноль не означает конец",
-                  372,
-                  247,
+                  373,
+                  248,
                   242,
                   "Полная пара"
                 ],
@@ -11657,7 +11657,7 @@
                   "P24",
                   "Освобождение ресурса при успехе и исключении",
                   799,
-                  677,
+                  680,
                   365,
                   "Полная пара"
                 ]
@@ -11706,8 +11706,8 @@
                 "values": [
                   "Итого",
                   null,
-                  10965,
-                  6280,
+                  10968,
+                  6346,
                   3963,
                   null
                 ],
@@ -11768,25 +11768,25 @@
                 [
                   "PI01",
                   "Общие последовательные коллекции",
-                  3099,
+                  3105,
                   1387
                 ],
                 [
                   "PI02",
                   "Срез и изменение диапазона",
-                  3401,
+                  3407,
                   1168
                 ],
                 [
                   "PI03",
                   "Стабильная сортировка и unique",
-                  1655,
+                  1656,
                   1174
                 ],
                 [
                   "PI04",
                   "Группировка с произвольным ключом",
-                  737,
+                  739,
                   568
                 ],
                 [
@@ -11798,13 +11798,13 @@
                 [
                   "PI06",
                   "Полный синхронный bracket",
-                  403,
+                  404,
                   454
                 ],
                 [
                   "PI07",
                   "Построение шаблонов и операции над regex-движком",
-                  9467,
+                  8942,
                   3999
                 ]
               ],
@@ -11869,7 +11869,7 @@
                   "S02",
                   "REMOVE-IF-NOT: допуск заявок и сводка отказов",
                   318,
-                  294,
+                  295,
                   165,
                   "Полная пара"
                 ],
@@ -11996,24 +11996,24 @@
                 [
                   "S18",
                   "CLOS: общий вызов для разных объектов",
-                  371,
-                  371,
+                  381,
+                  381,
                   389,
                   "Полная пара"
                 ],
                 [
                   "S19",
                   "CLOS: изменяемый слот и сохранение полей",
-                  306,
-                  306,
+                  311,
+                  311,
                   281,
                   "Полная пара"
                 ],
                 [
                   "S20",
                   "Макрос: вычислить форму ровно один раз",
-                  218,
-                  200,
+                  215,
+                  197,
                   169,
                   "Полная пара"
                 ],
@@ -12028,15 +12028,15 @@
                 [
                   "S22",
                   "UNWIND-PROTECT: полный жизненный цикл",
-                  500,
-                  792,
+                  501,
+                  795,
                   532,
                   "Полная пара"
                 ],
                 [
                   "S23",
                   "Мемоизация через HASH-TABLE",
-                  532,
+                  539,
                   230,
                   231,
                   "Полная пара"
@@ -12045,7 +12045,7 @@
                   "S24",
                   "SBCL: очередь сообщений и отдельный поток",
                   435,
-                  576,
+                  577,
                   251,
                   "Аналогия"
                 ]
@@ -12094,8 +12094,8 @@
                 "values": [
                   "Итого",
                   null,
-                  6476,
-                  5743,
+                  6496,
+                  5759,
                   4411,
                   null
                 ],
@@ -12155,37 +12155,37 @@
                 [
                   "SI01",
                   "Обходы, фильтрация и свёртка",
-                  2534,
+                  2537,
                   1503
                 ],
                 [
                   "SI02",
                   "Короткие предикаты, первый индекс и запись значения",
-                  1554,
+                  1499,
                   674
                 ],
                 [
                   "SI03",
                   "Устойчивая сортировка и первые уникальные элементы",
-                  1655,
+                  1656,
                   1218
                 ],
                 [
                   "SI04",
                   "Замена диапазона и сохранение target",
-                  1601,
+                  1602,
                   1262
                 ],
                 [
                   "SI05",
                   "Частичное применение произвольной конечной функции",
-                  480,
+                  482,
                   454
                 ],
                 [
                   "SI06",
                   "Мемоизация с явным равенством полного ключа",
-                  1116,
+                  1134,
                   508
                 ]
               ],
@@ -12245,7 +12245,7 @@
                   "Интерфейс и навигация",
                   "Сценарий",
                   7,
-                  1307,
+                  1312,
                   null,
                   null,
                   "TypeScript",
@@ -12257,7 +12257,7 @@
                   "Архитектура и границы компонентов",
                   "Сценарий",
                   10,
-                  2507,
+                  2516,
                   null,
                   null,
                   "Java",
@@ -12269,7 +12269,7 @@
                   "Архитектура и границы компонентов",
                   "Клиент",
                   1,
-                  302,
+                  309,
                   null,
                   null,
                   "Java",
@@ -12281,7 +12281,7 @@
                   "Архитектура и границы компонентов",
                   "Реализация",
                   1,
-                  389,
+                  390,
                   null,
                   null,
                   "Java",
@@ -12293,7 +12293,7 @@
                   "Доменная модель и хранение данных",
                   "Клиент",
                   3,
-                  872,
+                  1044,
                   null,
                   null,
                   "Python",
@@ -12305,7 +12305,7 @@
                   "Доменная модель и хранение данных",
                   "Реализация",
                   3,
-                  2314,
+                  2313,
                   null,
                   null,
                   "Python",
@@ -12317,7 +12317,7 @@
                   "Доменная модель и хранение данных",
                   "Сценарий",
                   16,
-                  2791,
+                  2795,
                   null,
                   null,
                   "Python",
@@ -12329,7 +12329,7 @@
                   "События, распределённое состояние и согласованность",
                   "Сценарий",
                   9,
-                  2413,
+                  2417,
                   null,
                   null,
                   "Java",
@@ -12353,7 +12353,7 @@
                   "Облако, HTTP и отказоустойчивость",
                   "Общий клиент",
                   2,
-                  477,
+                  483,
                   null,
                   null,
                   "Go",
@@ -12365,7 +12365,7 @@
                   "Облако, HTTP и отказоустойчивость",
                   "Реализация",
                   1,
-                  746,
+                  747,
                   null,
                   null,
                   "Go",
@@ -12377,7 +12377,7 @@
                   "Асинхронность, исполнители и Message",
                   "Сценарий",
                   15,
-                  6431,
+                  6438,
                   null,
                   null,
                   "Go",
@@ -12401,7 +12401,7 @@
                   "Объекты, зависимости и композиция",
                   "Сценарий",
                   10,
-                  2177,
+                  2197,
                   null,
                   null,
                   "Java",
@@ -12414,8 +12414,8 @@
                   "Сценарии",
                   2,
                   null,
-                  2084,
-                  2456,
+                  2114,
+                  2489,
                   "Python",
                   625,
                   "C++",
@@ -12426,8 +12426,8 @@
                   "Сценарии",
                   2,
                   null,
-                  2732,
-                  3121,
+                  2824,
+                  3220,
                   "Python",
                   626,
                   "Java",
@@ -12438,8 +12438,8 @@
                   "Сценарии",
                   1,
                   null,
-                  1685,
-                  1635,
+                  1714,
+                  1667,
                   "C++",
                   578,
                   "Java",
@@ -12450,8 +12450,8 @@
                   "Сценарии",
                   1,
                   null,
-                  1153,
-                  1478,
+                  1192,
+                  1519,
                   "Python",
                   296,
                   "JavaScript",
@@ -12462,8 +12462,8 @@
                   "Сценарии",
                   1,
                   null,
-                  906,
-                  1149,
+                  907,
+                  1152,
                   "C++",
                   516,
                   "Go",
@@ -12474,8 +12474,8 @@
                   "Сценарии",
                   2,
                   null,
-                  1716,
-                  1837,
+                  1718,
+                  1841,
                   "C++",
                   1268,
                   "JavaScript",
@@ -12538,28 +12538,28 @@
                 [
                   "82",
                   191,
-                  180,
+                  182,
                   125,
                   135
                 ],
                 [
                   "83",
                   82,
-                  347,
+                  349,
                   307,
                   265
                 ],
                 [
                   "84",
-                  745,
-                  622,
+                  748,
+                  626,
                   642,
                   521
                 ],
                 [
                   "85",
-                  493,
-                  205,
+                  501,
+                  206,
                   131,
                   169
                 ]
@@ -12587,8 +12587,8 @@
               "total": {
                 "values": [
                   "Итого",
-                  1511,
-                  1354,
+                  1522,
+                  1363,
                   1205,
                   1090
                 ],
@@ -12618,25 +12618,25 @@
               "rows": [
                 [
                   "91",
-                  404,
+                  421,
                   271,
                   265
                 ],
                 [
                   "92",
-                  549,
+                  574,
                   198,
                   303
                 ],
                 [
                   "98",
-                  403,
+                  404,
                   390,
                   836
                 ],
                 [
                   "99",
-                  480,
+                  482,
                   699,
                   263
                 ]
@@ -12685,40 +12685,40 @@
                 [
                   "H01",
                   "Replace and invoke a first-class callable",
-                  191,
-                  191,
+                  193,
+                  193,
                   256,
                   "Полная пара"
                 ],
                 [
                   "H02",
                   "Named signature positions versus candidate names",
-                  245,
-                  215,
+                  246,
+                  216,
                   332,
                   "Аналогия"
                 ],
                 [
                   "H03",
                   "Independent bound prefixes and residual callable admission",
-                  495,
-                  239,
+                  503,
+                  241,
                   137,
                   "Полная пара"
                 ],
                 [
                   "H04",
                   "Overrideable copied default",
-                  265,
-                  205,
+                  266,
+                  206,
                   162,
                   "Полная пара"
                 ],
                 [
                   "H05",
                   "Dynamic and lexical binding after a graph copy",
-                  264,
-                  252,
+                  269,
+                  257,
                   362,
                   "Аналогия"
                 ],
@@ -12733,8 +12733,8 @@
                 [
                   "H07",
                   "Prepared value versus raw source occurrence",
-                  354,
-                  354,
+                  325,
+                  325,
                   582,
                   "Аналогия"
                 ],
@@ -12757,24 +12757,24 @@
                 [
                   "R01",
                   "Merge an existing record and add a field",
-                  184,
-                  183,
+                  186,
+                  185,
                   293,
                   "Аналогия"
                 ],
                 [
                   "R02",
                   "Copy a field stream into group assignment",
-                  93,
-                  93,
+                  96,
+                  96,
                   192,
                   "Аналогия"
                 ],
                 [
                   "R03",
                   "Imported parent identity versus copied parent identity",
-                  226,
-                  226,
+                  231,
+                  231,
                   568,
                   "Аналогия"
                 ],
@@ -12789,24 +12789,24 @@
                 [
                   "R06a",
                   "Graph copy preserving shared targets",
-                  189,
-                  189,
+                  196,
+                  196,
                   909,
                   "Аналогия"
                 ],
                 [
                   "R06b",
                   "Graph copy preserving a cycle",
-                  140,
-                  140,
+                  146,
+                  146,
                   911,
                   "Аналогия"
                 ],
                 [
                   "R07",
                   "User operand and preserved computation",
-                  159,
-                  159,
+                  156,
+                  156,
                   217,
                   "Аналогия"
                 ],
@@ -12821,8 +12821,8 @@
                 [
                   "A01",
                   "Shared structural slots and replacement field identity",
-                  126,
-                  126,
+                  128,
+                  128,
                   486,
                   "Аналогия"
                 ],
@@ -12919,8 +12919,8 @@
                 "values": [
                   "Итого",
                   null,
-                  2575,
-                  2127,
+                  2586,
+                  2132,
                   2794,
                   null
                 ],
@@ -13028,36 +13028,36 @@
               "rows": [
                 [
                   "H01",
-                  191,
-                  191,
+                  193,
+                  193,
                   "Одна минимальная форма",
                   "Сценарий наблюдает две записи и два чтения одной callable-ячейки. Эти эффекты обязательны в обоих стилях; прямой вызов выбранной функции уже является минимальной композицией."
                 ],
                 [
                   "H02",
-                  245,
-                  215,
+                  246,
+                  216,
                   "Два алгоритмических подхода",
                   "Процедурный вариант сохраняет результаты двух вызовов явно; функциональный объединяет их арифметическим выражением. Позиционное принятие сигнатуры и именованные аргументы проверяются одинаково."
                 ],
                 [
                   "H03",
-                  495,
-                  239,
+                  503,
+                  241,
                   "Два алгоритмических подхода",
                   "Процедурный вариант целиком показывает отдельные копии окружения и прямой вызов. Функциональный использует общий partial; сохранённый вход не становится доступным именованным аргументом остаточной функции."
                 ],
                 [
                   "H04",
-                  265,
-                  205,
+                  266,
+                  206,
                   "Два алгоритмических подхода",
                   "Процедурный вариант сохраняет четыре наблюдения по шагам; функциональный непосредственно компонует их. Оба проверяют отсутствующий аргумент, явные25/0 и повторное значение по умолчанию."
                 ],
                 [
                   "H05",
-                  264,
-                  252,
+                  269,
+                  257,
                   "Два алгоритмических подхода",
                   "Копирование графа и последующая запись в источник обязательны. Процедурный вариант сохраняет два чтения; функциональный объединяет их выражением, сохраняя динамический и лексический пути."
                 ],
@@ -13070,8 +13070,8 @@
                 ],
                 [
                   "H07",
-                  354,
-                  354,
+                  325,
+                  325,
                   "Одна минимальная форма",
                   "Это проверка prepared/raw ролей и повторного вычисления исходного occurrence. Замена сохраняемого узла на lambda или заранее вычисленное значение изменила бы договор, поэтому минимальная запись общая."
                 ],
@@ -13091,22 +13091,22 @@
                 ],
                 [
                   "R01",
-                  184,
-                  183,
+                  186,
+                  185,
                   "Два алгоритмических подхода",
                   "Процедурный вариант использует прямой merge полей, функциональный — канонический derive. Оба добавляют отсутствовавшее поле depth и сохраняют исходные структуры."
                 ],
                 [
                   "R02",
-                  93,
-                  93,
+                  96,
+                  96,
                   "Одна минимальная форма",
                   "Групповое присваивание принимает поток полей `copy(Pair)` напрямую; внешняя группа вокруг `copy` для этого списка мест не нужна. В обоих стилях сохранены позиционные записи a=2 и b=7, чтение всех правых значений до первой записи и результат 27. Минимальная форма общая."
                 ],
                 [
                   "R03",
-                  226,
-                  226,
+                  231,
+                  231,
                   "Одна минимальная форма",
                   "Обязательны import исходного владельца, copy графа и запись в владельца копии. Эти наблюдаемые операции одинаковы; искусственная функциональная обвязка не вводится."
                 ],
@@ -13119,22 +13119,22 @@
                 ],
                 [
                   "R06a",
-                  189,
-                  189,
+                  196,
+                  196,
                   "Одна минимальная форма",
                   "Оба стиля должны выполнить настоящий graph copy и проверить сохранённую общую цель после записи. Числовая имитация или сборка новой записи не эквивалентна этому договору."
                 ],
                 [
                   "R06b",
-                  140,
-                  140,
+                  146,
+                  146,
                   "Одна минимальная форма",
                   "Оба стиля обязаны сохранить и проверить цикл графа. copy, запись через self и чтение исходника — минимальные необходимые операции."
                 ],
                 [
                   "R07",
-                  159,
-                  159,
+                  156,
+                  156,
                   "Одна минимальная форма",
                   "Это упражнение самого пользовательского операнда в обычном Expression, а не только вычисления числа20. Общий шаблон и форма вызова обязательны в обоих стилях."
                 ],
@@ -13147,8 +13147,8 @@
                 ],
                 [
                   "A01",
-                  126,
-                  126,
+                  128,
+                  128,
                   "Одна минимальная форма",
                   "Проверяется замена структурной позиции с изменением видимого имени поля и сохранением общего descriptor. Нужна настоящая запись в слот; обе формы минимально совпадают."
                 ],

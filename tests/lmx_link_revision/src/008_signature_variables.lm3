@@ -1,0 +1,8 @@
+Source:
+    int: calls 0
+    return: int
+    next:
+        node\calls += 1
+        return: node\calls
+WithInitializer :: (int: x Source\next(); Extra: 1 2; return: int)
+Plain :: (int: y; return: int)

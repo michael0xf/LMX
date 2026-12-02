@@ -1,0 +1,16 @@
+# LMX link and argument revision — pending acceptance cases
+
+These sources encode the final 1 December rules. They are acceptance expectations,
+not execution receipts. Run each source in a fresh independent fixture. The
+archive contains documentation and examples; it does not supply a working LMX
+compiler/interpreter to execute these tests here.
+
+The ten cases cover static and computed nonoperator `lmx` expansion, a computed
+operator link, explicit whole-pointer passing, duplicate-variable rejection,
+indexed same-named structures, repeated execution of one declaration, signature
+extraction without initializer execution, a single grouped right argument and
+an unselected producer with no effects.
+
+The expectation file retains `NOT_RUN` for both interpreter and native paths.
+A producer's declared `lmx` result is expanded only after that producer is
+actually demanded; already completed effects must not be repeated.

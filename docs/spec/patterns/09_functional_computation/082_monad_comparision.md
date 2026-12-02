@@ -48,10 +48,10 @@ Example:
         return: none()
     run:
         throws: FxRecordArity copy(FxMaybeBindOperand\bind\throws)
-        return: some(x) bind half bind half
+        return: some(x) bind @half bind @half
 ```
 
-[Полный исходник](examples/lmx/082_monad.lm3). 180 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/082_monad.lm3). 182 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 
 ## Haskell
@@ -89,7 +89,7 @@ object MonadExample {
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
 | LMX — процедурный | 191 | 14 |
-| LMX — функциональный | 180 | 11 |
+| LMX — функциональный | 182 | 11 |
 | Haskell | <span style="color:#176233"><u>125</u></span> | 5 |
 | Scala | 135 | 5 |
 

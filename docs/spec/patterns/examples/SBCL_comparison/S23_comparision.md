@@ -64,7 +64,7 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 532 | 854 | 33 |
+| LMX — процедурный | 539 | 866 | 33 |
 | LMX — функциональный | 230 | 346 | 16 |
 | Common Lisp / SBCL | 231 | 353 | 8 |
 
@@ -100,7 +100,7 @@ Example:
     return: @
     run:
         throws: copy(sys\resize\throws) copy(Memo\get\throws)
-        @: state (copy(MemoState))
+        @: state ([]@: cache []; int: calls 0)
         []int: result []
         sys\resize(result; length(items))
         int: i 0
@@ -110,7 +110,7 @@ Example:
         return: (result; state\calls)
 ```
 
-[Полный исходник](source/lmx/procedural/S23.lm3). 532 непробельных символов; 33 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S23.lm3). 539 непробельных символов; 33 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 

@@ -1,7 +1,7 @@
 {
   "format": "receiver-library-comparisons-v2",
   "status": "publication_consistency_not_execution",
-  "date": "2026-11-27",
+  "date": "2026-12-01",
   "comparisons": [
     {
       "file": "library_comparisons/h01_apply_comparision.md",
@@ -20,16 +20,16 @@
         "LMX_Fn_Receivers/src/generic_runtime.lmx"
       ],
       "lmx_entry": {
-        "characters": 183,
+        "characters": 184,
         "nonblank_lines": 10,
-        "utf8_bytes": 269,
-        "sha256": "ca501436901701d2b7f38372e4b878124dd6e1cd42a9cdda850d51c923fca83f"
+        "utf8_bytes": 270,
+        "sha256": "5894c0acf0e7413ae66e710edc3ee227b5373814e8c692be53c2b0b3ff30aeb9"
       },
       "lmx": {
-        "characters": 2051,
+        "characters": 2053,
         "nonblank_lines": 165,
-        "utf8_bytes": 3433,
-        "sha256": "909527d73d4a132ebbfc17c37a84c7327a4afc3a192352f3018bc00c6a987e25"
+        "utf8_bytes": 3435,
+        "sha256": "c96c5dc1d69604a85c00302fc84d69e1fd5683c98f8457bd1279393ed043a752"
       },
       "haskell": {
         "characters": 79,
@@ -51,10 +51,8 @@
         "partial"
       ],
       "roots": [
-        "FxPreparedOperands",
         "FxRecordOperands",
         "FxIndices",
-        "FxInputPolicy",
         "FxOwnPolicy",
         "FxBuild",
         "FxCaptureFailures",
@@ -73,7 +71,6 @@
         "FxLabels",
         "FxOne",
         "FxRecordConstructor",
-        "FxRecordAdapterState",
         "FxTypeTokens",
         "FxRecordAdapter",
         "FxCaptureOne",
@@ -87,14 +84,12 @@
         "FxSourcePolicy",
         "FxPrefixPolicy",
         "FxSignatures",
-        "FxEngineState",
         "FxTry",
         "FxApply",
         "FxEqualityTypes",
         "FxBooleanToken",
         "FxFullPolicy",
         "FxPredicateEngine",
-        "FxPredicateState",
         "FxPredicate",
         "FxSeqPredicate",
         "FxTwo",
@@ -119,16 +114,16 @@
         "LMX_Fn_Receivers/src/sequences_core.lmx"
       ],
       "lmx_entry": {
-        "characters": 480,
+        "characters": 482,
         "nonblank_lines": 17,
-        "utf8_bytes": 651,
-        "sha256": "01fac71cac4c6bba64f0350c5c949a5a4ce6e13444f6c66d1b6bb3817e50e883"
+        "utf8_bytes": 653,
+        "sha256": "735aab8cb6888633ee818051a93452a9a71cb795bd05dcc20e52bc4a3461534e"
       },
       "lmx": {
-        "characters": 15681,
-        "nonblank_lines": 829,
-        "utf8_bytes": 23727,
-        "sha256": "33a983eec3386a1692186b3bb3d4e88955e68e632565e3bc03db8bddc5dffae9"
+        "characters": 15501,
+        "nonblank_lines": 807,
+        "utf8_bytes": 23449,
+        "sha256": "d7dde5b082f44000ed733e307253d5f8e93d6a19244efaa90122d37dcad69d15"
       },
       "haskell": {
         "characters": 699,
@@ -157,7 +152,6 @@
         "FxFrameApply",
         "FxOne",
         "FxCompositionEngine",
-        "FxCompositionState",
         "FxSeqInfo",
         "FxSeqAllocate",
         "FxSeqRead",
@@ -165,10 +159,8 @@
         "FxSeqConcat",
         "FxAppend",
         "FxFailures",
-        "FxPreparedOperands",
         "FxRecordOperands",
         "FxIndices",
-        "FxInputPolicy",
         "FxSeqBounds",
         "FxSeqSlice",
         "FxSlice",
@@ -182,11 +174,9 @@
         "FxSignatures",
         "FxOwnPolicy",
         "FxBuild",
-        "FxEngineState",
         "FxEqualityTypes",
         "FxBooleanToken",
         "FxPredicateEngine",
-        "FxPredicateState",
         "FxPredicate",
         "FxSeqPredicate",
         "FxTwo",
@@ -211,16 +201,16 @@
         "LMX_Fn_Receivers/src/sequences_core.lmx"
       ],
       "lmx_entry": {
-        "characters": 459,
+        "characters": 454,
         "nonblank_lines": 16,
         "utf8_bytes": 620,
-        "sha256": "d551fb721d50b5e3cf986dbf4a41ba7d03a1e8aed5ae45b377259c1177459e22"
+        "sha256": "4652a73fd712e701065b19dde0f5c2362ec926a0cb8961082c0480765e68e477"
       },
       "lmx": {
-        "characters": 13828,
-        "nonblank_lines": 749,
-        "utf8_bytes": 21099,
-        "sha256": "e55fae2a8c00a306702e1ec8ba3de606d88e1b65049bc8e92363bce8b5686b72"
+        "characters": 13648,
+        "nonblank_lines": 727,
+        "utf8_bytes": 20821,
+        "sha256": "fe993a0105ed7b5ad7bf2222ae07af028f58ca9c1f938a7f832102943f1aa48c"
       },
       "haskell": {
         "characters": 389,
@@ -255,10 +245,8 @@
         "FxSeqConcat",
         "FxAppend",
         "FxFailures",
-        "FxPreparedOperands",
         "FxRecordOperands",
         "FxIndices",
-        "FxInputPolicy",
         "FxSeqBounds",
         "FxSeqSlice",
         "FxSlice",
@@ -272,13 +260,11 @@
         "FxSignatures",
         "FxOwnPolicy",
         "FxBuild",
-        "FxEngineState",
         "FxTry",
         "FxApply",
         "FxEqualityTypes",
         "FxBooleanToken",
         "FxPredicateEngine",
-        "FxPredicateState",
         "FxPredicate",
         "FxSeqPredicate",
         "FxTwo",
@@ -305,16 +291,16 @@
         "LMX_Fn_Receivers/src/sequences_core.lmx"
       ],
       "lmx_entry": {
-        "characters": 1003,
+        "characters": 1022,
         "nonblank_lines": 47,
-        "utf8_bytes": 1448,
-        "sha256": "899c316666b3c5c73e97162515577732f1549fa5e2dc656ffca130d03f1d5bec"
+        "utf8_bytes": 1475,
+        "sha256": "6c3b71dd66881409f9ce5da9b5241af9b7c9d21a9d584dbf1216aa9b35eb7bd4"
       },
       "lmx": {
-        "characters": 14051,
-        "nonblank_lines": 759,
-        "utf8_bytes": 21450,
-        "sha256": "3309943f931ab4690e85712e4d4a1a0cfb6d252efb177179fefa86c8b5eb54e3"
+        "characters": 13929,
+        "nonblank_lines": 740,
+        "utf8_bytes": 21249,
+        "sha256": "e7b1c0a63a8ec604fab1acd399de618270f76dea41d18263dc324b0a3ce7f0c8"
       },
       "haskell": {
         "characters": 1309,
@@ -378,10 +364,8 @@
           "FxApply",
           "FxEqualityTypes",
           "FxBooleanToken",
-          "FxPreparedOperands",
           "FxRecordOperands",
           "FxIndices",
-          "FxInputPolicy",
           "FxSeqAllocate",
           "FxSeqBounds",
           "FxSeqSlice",
@@ -391,7 +375,6 @@
           "FxFrameAttempt",
           "FxFrameApply",
           "FxPredicateEngine",
-          "FxPredicateState",
           "FxSeqSize",
           "FxSeqConcat",
           "FxConcat",
@@ -402,7 +385,6 @@
           "FxSignatures",
           "FxOwnPolicy",
           "FxBuild",
-          "FxEngineState",
           "FxFailureFilter",
           "FxAppend",
           "FxFailures",
@@ -430,16 +412,16 @@
           "LMX_Fn_Receivers/src/sequences_core.lmx"
         ],
         "lmx_entry": {
-          "characters": 343,
+          "characters": 344,
           "nonblank_lines": 16,
-          "utf8_bytes": 541,
-          "sha256": "15560395af5924555c34b09f596d441f4fa9349e1485ec58e43ff2e64b38334a"
+          "utf8_bytes": 542,
+          "sha256": "47a5d87462cf4f56945ea5f8bf2fb1a7373196c740b7993dee74fe6187d37f2c"
         },
         "lmx": {
-          "characters": 13391,
-          "nonblank_lines": 728,
-          "utf8_bytes": 20543,
-          "sha256": "2427ccc4ed2c9dd4bb0848985d30df39702fcda6feee39774f967dda7c437a0d"
+          "characters": 13251,
+          "nonblank_lines": 709,
+          "utf8_bytes": 20316,
+          "sha256": "5e887b8c0c270fbf03a094bf6d8e41450ca9d0045db4fe546908dda6b578e2e4"
         },
         "different_failure_api": true,
         "included_in_primary_metric": false
@@ -461,16 +443,16 @@
         "LMX_Fn_Receivers/src/generic_functions.lmx"
       ],
       "lmx_entry": {
-        "characters": 182,
-        "nonblank_lines": 9,
-        "utf8_bytes": 260,
-        "sha256": "7f947f3590c6b3fb7a2b47c3dd2a26ff8cd9ef0a75ff32dc7d8d82c045ddcf16"
+        "characters": 199,
+        "nonblank_lines": 10,
+        "utf8_bytes": 288,
+        "sha256": "ac97ddedc4b51251f859c529805554efc231872acce20f3bbbe02a201d986462"
       },
       "lmx": {
-        "characters": 251,
+        "characters": 240,
         "nonblank_lines": 14,
-        "utf8_bytes": 357,
-        "sha256": "e46c9230a9241a0ac31eb5e641895876161a62f79003266f8601d113ade366ca"
+        "utf8_bytes": 349,
+        "sha256": "5b3aba3d7ddaa17af13cdd86dc5fc20a8c106c413c63ccce17394fa4ee8fde55"
       },
       "haskell": {
         "characters": 315,

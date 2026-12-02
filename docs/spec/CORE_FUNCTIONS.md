@@ -63,7 +63,7 @@ including null, and whole Arrays are captured through their true records.
 | `omit(source; indices)` | actual-type omissions preserving dense/reference profile | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
 | `rename(source; indices; labels)` | one graph copy then canonical field names updated | [reflection_bridges.lmx](patterns/LMX_Fn_Receivers/src/reflection_bridges.lmx) |
 | `reorder(source; permutation)` | full checked permutation, any field value types | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
-| `project(source; indices)` | one shared graph copy of selected fields | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
+| `project(source; indices)` | deep merge of selected fields under one shared graph map | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
 | `defaults(source; fallback)` | merge(fallback; source), existing presence including uninit wins | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
 | `diff(before; after)` | identity-vector patch, not deep payload equality | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
 | `patch(source; change)` | prevalidated identity-vector patch in fresh container | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
@@ -73,31 +73,17 @@ including null, and whole Arrays are captured through their true records.
 
 ### Callable construction, composition and lifetime
 
-`f :: (int -> int int)` and `f :: int -> int int` produce the same two-input
-signature. The constructor is CODE Expression, and `::` keeps its declaration
-contract ([context invariance](LMX_semantics.en.md#receiver-context-invariance)).
-The weaker `sys\priority(":=")` of `::` groups the whole `->` constructor,
-whose priority is `sys\priority("+")`. Explicit DATA templates keep unexecuted initializers;
-ready descriptions retain their positional profile, not service fields as formals.
+`f :: (int -> (int int))` describes two int inputs and an int result. The infix arrow has one left TYPE and one right group consumed by its TYPE contract; the public order is inputs first, result last. `int -> (int -> int)` has one callable result, and `` `->`(tokens := (int)) `` is nullary. A present empty group is not an omitted result.
 
-This outer grouping is distinct from `int -> (int int)`, which has one whole
-right group whose TYPE admission is separate. The nested value Expression
-`int -> (int -> int)` produces one callable result, while `` `->`(int) ``
-is the ordinary nullary constructor. `int -> ()` has a present empty right
-Structure, not a nullary shorthand. The [group rules](LMX_semantics.en.md#signature-grouping)
-separate whole TYPE admission from Expression evaluation. No constructor-specific algorithm or automatic currying is added.
-The built-in `::` implementation is not supplied, and execution is **NOT_RUN**.
+:: consumes DATA and extracts frame-variable requirements and the result. Variable names and initializers do not affect signature identity; an ordinary structure definition adds no input. `int: x f()` still contributes int without executing f. No method is selected by alternative readings of actuals; same-named structures require explicit indexed selection.
 
-The [common Expression grouper](LMX_semantics.en.md#expression-structural-grouping)
-handles priorities and groups in the clean graph. It is the one shared implementation used by every Expression consumer; independent binding algorithms or scale adapters are removed under the [shared-code requirement](EXPRESSION_ALGORITHM.md#single-parser-and-grouper). In Expression, a graph reference atom to a Structure supplies one Array value when its target fails the operand template check. Translation rejects ambiguous interpretations before effects. Other reached Structures follow the name/actual-parent rule. The actual parent is preserved.
-A separate application adapter packages one left actual and the current-level
-right sequence; complete TYPE/model and whole-value contracts keep their objects whole, while a graph received as CODE/Expression follows the same grouping through its references.
-`1 + ((2))` follows ordinary scalar grouping, while `int -> (int int)` retains
-one whole TYPE candidate. No special TYPE-tail constructor rule is added.
+The common grouper chooses occurrences without execution, checks the bilateral operator template first, and passes one argument per declared side. Any obtained nonoperator lmx, including a computed result, is spliced into the current sequence and processing restarts at its first element. Anonymous groups are not lmx. @Struct passes one whole structural pointer. Static analysis and runtime continuation share the same mechanism and preserve parent and effects. Production acceptance remains NOT_RUN.
+
+
 
 | Function / operand | Contract | LMX source |
 | --- | --- | --- |
-| `` `->`(T0; ...; TN; R) `` / `T0 -> ... TN R` | Full input TYPE tokens followed by the result token; `` `->`(R) `` is nullary | [fn_operand.lmx](patterns/LMX_Fn_Receivers/src/fn_operand.lmx) |
+| `` `->`(tokens := (T0 ... TN R)) `` / `T0 -> (... TN R)` | Full input TYPE tokens followed by the result token; `` `->`(tokens := (R)) `` is nullary | [fn_operand.lmx](patterns/LMX_Fn_Receivers/src/fn_operand.lmx) |
 | `curry(operation)` | arbitrary finite arity, exact stage input type and terminal result | [generic_functions.lmx](patterns/LMX_Fn_Receivers/src/generic_functions.lmx) |
 | `apply(operation; args)` | arbitrary actual record vector; result record including explicit void | [generic_runtime.lmx](patterns/LMX_Fn_Receivers/src/generic_runtime.lmx) |
 | `partial(operation; prefix)` | prefix 0..N; exact residual signature, complete prefix yields thunk | [generic_functions.lmx](patterns/LMX_Fn_Receivers/src/generic_functions.lmx) |
@@ -124,7 +110,7 @@ one whole TYPE candidate. No special TYPE-tail constructor rule is added.
 | `guard(operation; accepts)` | same exact signature with precondition over all actuals | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) |
 | `trace(operation; sink)` | arbitrary signature, events retain typed args/result/void distinction | [generic_wrappers.lmx](patterns/LMX_Fn_Receivers/src/generic_wrappers.lmx) |
 | `contract(operation; pre; post)` | same signature, pre(args), post(args,result) or post(args) for void | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) |
-| `record(left; right=())` | prepared postfix capture; pointer to typed record, no value dereference | [generic_functions.lmx](patterns/LMX_Fn_Receivers/src/generic_functions.lmx) |
+| `record(left)` | suffix left/depth capture, no right field; pointer to typed record, no value dereference | [generic_functions.lmx](patterns/LMX_Fn_Receivers/src/generic_functions.lmx) |
 
 ### Universal sequences
 
@@ -219,7 +205,7 @@ materialized as `matchedValue` / `captureValue` / `captureValues`.
 | `times(left; right)` | ordinary Pattern operand with common left/right ABI | [operands.lmx](patterns/LMX_Fn_Receivers/src/regex/operands.lmx) |
 | `atLeast(left; right)` | ordinary Pattern operand with common left/right ABI | [operands.lmx](patterns/LMX_Fn_Receivers/src/regex/operands.lmx) |
 | `atMost(left; right)` | ordinary Pattern operand with common left/right ABI | [operands.lmx](patterns/LMX_Fn_Receivers/src/regex/operands.lmx) |
-| `optional(left; right)` | ordinary Pattern operand with common left/right ABI | [operands.lmx](patterns/LMX_Fn_Receivers/src/regex/operands.lmx) |
+| `optional(left)` | suffix Pattern operand with left/depth and no right | [operands.lmx](patterns/LMX_Fn_Receivers/src/regex/operands.lmx) |
 
 ### Selection, predicates, equality and Message retry
 
@@ -234,7 +220,7 @@ materialized as `matchedValue` / `captureValue` / `captureValues`.
 
 | Function / operand | Contract | LMX source |
 | --- | --- | --- |
-| `between(left; right)` | prepared operand for inclusive ordered bounds; exactly two right values, ordinary actual comparison types and the priority of <= | [coreComparisonExamples.lmx](patterns/LMX_Fn_Receivers/src/coreComparisonExamples.lmx) |
+| `between(left; right)` | prepared operand for inclusive ordered bounds; one right group containing exactly two bound values, ordinary actual comparison types and the priority of <= | [coreComparisonExamples.lmx](patterns/LMX_Fn_Receivers/src/coreComparisonExamples.lmx) |
 | `iterateUntilStop(iteration; body)` | execute accepted declaration DATA and associated body in their receiving activation; source Stop terminates, other declared exits retain name/payload in FxCallFailure; requires AE01 | [coreComparisonExamples.lmx](patterns/LMX_Fn_Receivers/src/coreComparisonExamples.lmx) |
 
 ### Stable ordering and distinct values
@@ -314,7 +300,7 @@ materialized as `matchedValue` / `captureValue` / `captureValues`.
 | `setProperty(properties; key; value; same=0)` | Update first matching value, otherwise append a key/value pair; return same target Array. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
 | `removeProperty(properties; key; same=0)` | Remove first matching key/value pair; return int 1 if found, otherwise 0. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
 | `getProperties(properties; indicators; same=0)` | First property whose key matches any indicator; Maybe of key/value/index; Array index is explicit, not a Lisp cons tail. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
-| `asOperand(operation; priority)` | Construct one ordinary OPERANDS_TEMPLATE-compatible prepared operand; present left then right actuals, exact source R/void and named failures. No new syntax mode. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
+| `asOperand(operation; priority)` | Construct the declared infix/prefix/suffix template with one argument per side, exact source R/void and named failures. No new syntax mode. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
 | `mismatch(first; second; same=0)` | Maybe of first differing index, or shared-prefix length when only lengths differ; no difference yields none. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
 | `searchSequence(items; pattern; same=0; start=0)` | Maybe of first full subsequence start at or after start; empty pattern matches start; shared default or explicit equality. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
 | `substitute(items; oldValue; newValue; same=0)` | Fresh same-profile Array, replacing every equivalent element; source unchanged and referenced targets shared. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
@@ -341,8 +327,8 @@ materialized as `matchedValue` / `captureValue` / `captureValues`.
 
 | Function / operand | Contract | LMX source |
 | --- | --- | --- |
-| `sum(items; initial=(0 record))` | Common (+ initial copy(items)) Expression over actual ready numeric fields; empty input returns the initial value record. | [coreStandardNumeric.lmx](patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
-| `product(items; initial=(1 record))` | Common (* initial copy(items)) Expression over actual ready numeric fields; empty input returns the initial value record. | [coreStandardNumeric.lmx](patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
+| `sum(items; initial=(0 record))` | Shared left-to-right numeric fold; each item is read once and combined with the accumulated value by ordinary binary +; empty input returns the initial record. | [coreStandardNumeric.lmx](patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
+| `product(items; initial=(1 record))` | Shared left-to-right numeric fold; each item is read once and combined with the accumulated value by ordinary binary *; empty input returns the initial record. | [coreStandardNumeric.lmx](patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
 | `minimum(items)` | First least ordered numeric value as its original typed record; empty input raises SequenceSize. | [coreStandardNumeric.lmx](patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
 | `maximum(items)` | First greatest ordered numeric value as its original typed record; empty input raises SequenceSize. | [coreStandardNumeric.lmx](patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
 | `argMin(items)` | Zero-based first index of the least ordered numeric value, using the same extremum loop. | [coreStandardNumeric.lmx](patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
@@ -394,11 +380,7 @@ preparation and publication remain **NOT_RUN**.
 
 The common depth transport accepts a signed integer and preserves absence. A custom method may interpret it as another setting and need no Map. Zero-as-maximum, nonnegative depth and the d<=Array-rank check belong to the selected standard Array traversal profile; they are not universal syntax or transport restrictions.
 
-The common operand header is **left, depth, right**. Omitted depth remains
-absent until profile selection. Explicit 0 means maximum; whole `[op]` with
-absent depth retains whole arguments. Structural forms use the base name and
-named depth; no `.op` aliases are created. RAW/PLACE/TYPE/DATA roles retain
-ordinary consuming contracts. There is no general exception for Structure []@.
+The infix header is left/depth/right; prefix has depth/right and suffix left/depth. Each side is one argument. The bilateral template is checked first, PRIORITY remains, and PASS_ARGS_AS_IS is removed. Omitted depth remains absent; explicit zero means maximum only under the standard Array contract. Whole [op] keeps its default without a modifier. RAW/PLACE/TYPE/DATA roles retain their declared consumption; []@ is a raw void-pointer Array and lmx is a pointer to an existing graph Structure.
 
 The [bracket subparser](BRACKET_SUBPARSER.en.md) delegates expression and brace
 contents to the main parser, which returns nextPosition. The subparser owns
@@ -407,8 +389,7 @@ specification, not a claim of production parser implementation.
 
 ## Integration and acceptance
 
-The shared publication distinguishes call/operand representations and
-semantic families without a global dispatch registry. Adaptive value entry
+Shared publication preserves call/operand representations of an explicitly selected method. Same-named structures require explicit indexed selection; actuals do not select an overload or an alternative reading. Adaptive value entry
 captures once; a factory that exists but is not connected to public `some(x)`,
 `type(x)` or `element(x)` does not satisfy the contract. Pattern source adapters
 preserve whole units and profile-specific encoding/coordinate rules. Range and

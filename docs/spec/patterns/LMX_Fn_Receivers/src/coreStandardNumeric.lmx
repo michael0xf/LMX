@@ -1,33 +1,50 @@
 # Numeric conveniences use the selected scalar arithmetic/comparison profile.
-# Numeric values travel as ordinary type/value records, never as int payloads
-# disguised as pointers. Reduction uses the common Expression, with one shared extremum loop.
-# Default sum/product seeds are int zero/one; supply the profile's own record
-# when a different neutral value or non-default numeric context is required.
+# Values travel as explicit type/value records. A shared loop consumes the
+# actual finite typed Array and invokes one ordinary binary operation per item.
+# Default seeds are int zero/one; callers may supply their profile's own record.
+FxNumericFold:
+    @: items
+    @: initial
+    int: multiply
+    return: @
+    fold:
+        throws: copy(@FxThrows\sequence) FxRecordArity
+        @: heldItems items
+        @: total initial
+        int: product multiply
+        FxSeqInfo\get(heldItems)
+        int: i 0
+        while: i < length(heldItems)
+            @: value FxSeqRead\read(heldItems; i)
+            if: product != 0
+                total := ((\total * \value) record)
+            else:
+                total := ((\total + \value) record)
+            i += 1
+        return: total
 
-# Explicit copy opens the caller's ready sequence into the common Expression
-# argument stream. Empty arrays still contribute the neutral initial value.
 FxSum:
     @: items
     @: initial (0 record)
     return: @
     sum:
-        throws: FxRecordArity
-        return: ((+ \initial copy(items)) record)
+        throws: copy(@FxThrows\sequence) FxRecordArity
+        return: FxNumericFold\fold(items; initial; 0)
 
 FxProduct:
     @: items
     @: initial (1 record)
     return: @
     product:
-        throws: FxRecordArity
-        return: ((* \initial copy(items)) record)
+        throws: copy(@FxThrows\sequence) FxRecordArity
+        return: FxNumericFold\fold(items; initial; 1)
 
 FxNumericExtreme:
     @: items
     int: greatest
     return: @
     find:
-        throws: copy(FxThrows\sequence) FxRecordArity
+        throws: copy(@FxThrows\sequence) FxRecordArity
         FxSeqInfo\get(items)
         if: length(items) = 0
             throw: SequenceSize()
@@ -47,7 +64,7 @@ FxMinimum:
     @: items
     return: @
     minimum:
-        throws: copy(FxThrows\sequence) FxRecordArity
+        throws: copy(@FxThrows\sequence) FxRecordArity
         @: result FxNumericExtreme\find(items; 0)
         return: result[0]
 
@@ -55,7 +72,7 @@ FxMaximum:
     @: items
     return: @
     maximum:
-        throws: copy(FxThrows\sequence) FxRecordArity
+        throws: copy(@FxThrows\sequence) FxRecordArity
         @: result FxNumericExtreme\find(items; 1)
         return: result[0]
 
@@ -63,7 +80,7 @@ FxArgMin:
     @: items
     return: int
     argMin:
-        throws: copy(FxThrows\sequence) FxRecordArity
+        throws: copy(@FxThrows\sequence) FxRecordArity
         @: result FxNumericExtreme\find(items; 0)
         return: \result[1]
 
@@ -71,7 +88,7 @@ FxArgMax:
     @: items
     return: int
     argMax:
-        throws: copy(FxThrows\sequence) FxRecordArity
+        throws: copy(@FxThrows\sequence) FxRecordArity
         @: result FxNumericExtreme\find(items; 1)
         return: \result[1]
 
@@ -79,7 +96,7 @@ FxExtrema:
     @: items
     return: @
     extrema:
-        throws: copy(FxThrows\sequence) FxRecordArity
+        throws: copy(@FxThrows\sequence) FxRecordArity
         return: FxTwo\make(FxMinimum\minimum(items); FxMaximum\maximum(items))
 
 FxNumericPair:

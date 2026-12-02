@@ -42,7 +42,7 @@ Python-функции twice, thrice, apply и demo стали методами �
 ```lmx
 strategy:
     int: value
-    @: operation twice
+    @: operation @twice
     return: int
     twice:
         return: value * 2
@@ -51,9 +51,9 @@ strategy:
     apply:
         return: operation(value)
     demo:
-        @: selected twice
+        @: selected @twice
         int: first apply(5; selected)
-        selected := thrice
+        selected := @thrice
         return: first + apply(5; selected)
 ```
 Внешний вызов: `strategy\demo()`. Он не входит в подсчёт.

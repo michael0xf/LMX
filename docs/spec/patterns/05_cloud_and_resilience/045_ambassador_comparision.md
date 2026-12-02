@@ -23,8 +23,8 @@ AmbassadorMessage:
     read:
         return: node\http\post("https://catalog.example"; "/catalog/read")
     catalog:
-        throws: copy(FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
-        return: retry(read; Http503\retryOn; 2)
+        throws: copy(@FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
+        return: retry(@read; @Http503\retryOn; 2)
 ```
 
 retry использует общий алгоритм с Http503 как явной политикой и двумя попытками. Endpoint и route остаются в read; отсутствие delay передано обычным пропуском аргумента. read получает установленный provider через node\http, поэтому промежуточные вызовы не подменяют его. Результат сохраняет фактический int-профиль клиента. Асинхронный retryPost остаётся другой операцией с Message job и отдельным жизненным циклом.
@@ -75,7 +75,7 @@ retry использует общий алгоритм с Http503 как явн�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 217 | 8 |
+| LMX | 220 | 8 |
 | Go | 177 | 5 |
 | C# | 167 | 5 |
 

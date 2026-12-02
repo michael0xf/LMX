@@ -40,8 +40,8 @@ negative обрабатывает отрицательное число и во�
 ```lmx
 chain:
     int: value
-    @: first negative
-    @: second even
+    @: first @negative
+    @: second @even
     return: int
     negative:
         if: value < 0
@@ -60,7 +60,7 @@ chain:
         int: result dispatch(-2)
         result += dispatch(4)
         result += dispatch(3)
-        result += dispatch(-2; even; negative)
+        result += dispatch(-2; @even; @negative)
         return: result
 ```
 Внешний вызов: `chain\demo()`. Он не входит в подсчёт.

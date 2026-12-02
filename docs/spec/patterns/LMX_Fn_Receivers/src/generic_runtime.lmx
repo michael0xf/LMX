@@ -41,7 +41,7 @@ FxAppend:
     @: second
     return: @
     append:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         @: empty (copy(()))
         return: FxSeqConcat\concat(parts := (empty; first; second))
 
@@ -53,7 +53,7 @@ FxArguments:
     @: args
     return: @
     capture:
-        throws: copy(FxThrows\capture)
+        throws: copy(@FxThrows\capture)
         @: info FxKernel\signature(subject := operation)
         if: length(args) > length(info\inputTypes)
             throw: FxArity()
@@ -64,7 +64,7 @@ FxApply:
     @: args
     return: @
     apply:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         @: outcome FxTry\attempt(operation := operation; args := args)
         if: outcome\ok = 0
             throw: FxCallFailure(outcome)
@@ -85,9 +85,9 @@ FxWrap:
     @: policy 0
     return: @
     make:
-        throws: copy(FxThrows\selection)
+        throws: copy(@FxThrows\selection)
         @: info FxKernel\signature(subject := contract)
-        @: state (copy(FxEngineState))
+        @: state (@: engine 0; @: payload 0)
         state\engine := engine
         state\payload := payload
         []char: exitText
@@ -116,7 +116,7 @@ FxTry:
     @: args
     return: @
     attempt:
-        throws: copy(FxThrows\kernel)
+        throws: copy(@FxThrows\kernel)
         @: info FxKernel\signature(subject := operation)
         return: FxKernel\attempt(operation; args; info\throws)
 
@@ -125,7 +125,7 @@ FxFailures:
     @: second
     return: @
     union:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         # Builder интернирует и устраняет повторные имена. Список не фиксирован.
         return: FxAppend\append(first; second)
 
@@ -164,7 +164,7 @@ FxValueSame:
     required: first second
     return: int
     test:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         if: same != 0
             return: FxSeqPredicate\truth(FxApply\apply(same; FxTwo\make(first; second)))
         int: firstArray FxKernel\acceptsRequirement(
@@ -187,7 +187,7 @@ FxUnaryPredicate:
     required: operation
     return: @
     check:
-        throws: copy(FxThrows\selection) FxArity
+        throws: copy(@FxThrows\selection) FxArity
         @: shape FxKernel\signature(operation)
         if: length(shape\inputTypes) != 1
             throw: FxArity()

@@ -1,6 +1,6 @@
 # UNIVERSAL SEQUENTIAL COLLECTIONS.
 # items/source/rows are direct @ references to any admitted Array: dense []T
-# or the ordinary Structure/[]@. FxSeqRead uses the actual layout, never void**
+# or the ordinary graph view or []@. FxSeqRead uses the actual layout, never void**
 # reinterpretation. One selected element is one prepared actual, including a
 # whole Structure. Callbacks retain their own defaults, required/receiving-dynamic and R.
 # Calls are ordered in one Message. A callback must not change source slots or
@@ -12,7 +12,7 @@ FxMap:
     required: items transform
     return: @
     map:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -33,7 +33,7 @@ FxFilter:
     required: items accepts
     return: @
     filter:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: sourceItems items
         @: info FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -87,7 +87,7 @@ FxZip:
     required: first second
     return: @
     zip:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         FxSeqInfo\get(first)
         FxSeqInfo\get(second)
         int: count length(first)
@@ -96,7 +96,7 @@ FxZip:
         @: result FxSeqAllocate\make([]@; count)
         int: i 0
         while: i < count
-            @: pair (copy(FxPair))
+            @: pair (@: first 0; @: second 0)
             pair\first := FxSeqRead\read(first; i)
             pair\second := FxSeqRead\read(second; i)
             result[i] := pair
@@ -110,7 +110,7 @@ FxZipWith:
     required: first second combine
     return: @
     zipWith:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: leftItems first
         @: rightItems second
         FxSeqInfo\get(leftItems)
@@ -137,7 +137,7 @@ FxScan:
     required: items seed step
     return: @
     scan:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -164,7 +164,7 @@ FxTraverse:
     required: items next
     return: @
     traverse:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -232,7 +232,7 @@ FxGroupBy:
     required: items
     return: @
     groupBy:
-        throws: copy(FxThrows\predicate) SequenceElement SequenceSize
+        throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -257,7 +257,7 @@ FxGroupBy:
                     break
                 j += 1
             if: group = 0
-                group := (copy(FxGroup))
+                group := (copy(@FxGroup))
                 group\key := key
                 group\items := FxSeqAllocate\make([]@; 0)
                 FxSeqPush\append(result; group)

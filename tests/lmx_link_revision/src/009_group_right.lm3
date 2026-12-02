@@ -1,0 +1,13 @@
+Ops:
+    @int: left
+    int: depth
+    @: right
+    const: int: PRIORITY sys\priority("+")
+    return: int
+    weighted:
+        @: values \right
+        return: \left * 100 + \values[0] * 10 + \values[1]
+Probe:
+    return: int
+    run:
+        return: 2 Ops\weighted (3 4)

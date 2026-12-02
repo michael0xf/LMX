@@ -156,3 +156,94 @@ def typed_initializer(
                    type_axes=axes, length=len(values))
     assert result.type_descriptor is declared_type
     return result
+
+
+@dataclass(eq=False)
+class ArenaValue:
+    """Host identity for an existing {type value} record, not a byte layout."""
+    declared_type: Any
+    value: Any
+    parent: Any = None
+
+
+@dataclass(eq=False)
+class AddressSlot:
+    """Slot identity is its host object; address is the value stored in it."""
+    address: Any
+
+
+@dataclass(eq=False)
+class GraphStructure:
+    """Existing Structure descriptor with storage-slot-based field names.
+
+    Names map to slots, not the ArenaValue objects currently addressed there.
+    Physical alignment, serialization and native ABI are outside this model.
+    """
+    parent: Any
+    storage: list[AddressSlot]
+    names: dict[str, AddressSlot]
+
+    @classmethod
+    def named(cls, fields, parent=None):
+        storage, names = [], {}
+        for name, record in fields:
+            if name in names:
+                raise ValueError('this prepared-variable fixture requires unique names')
+            slot = AddressSlot(record)
+            storage.append(slot)
+            names[name] = slot
+        return cls(parent, storage, names)
+
+    @property
+    def length(self):
+        return len(self.storage)
+
+    def named_record(self, name):
+        return self.names[name].address
+
+    def assign_named(self, name, value):
+        # The already admitted payload is assigned; the place's type remains.
+        self.named_record(name).value = value
+
+
+@dataclass(frozen=True)
+class LmxPointer:
+    """An admitted pointer shares one existing descriptor, never copies it."""
+    target: GraphStructure
+
+    def __post_init__(self):
+        if not isinstance(self.target, GraphStructure):
+            raise TypeError('lmx requires an existing LMX Structure')
+        if any(not isinstance(slot.address, ArenaValue) for slot in self.target.storage):
+            raise TypeError('Structure slots require addresses of arena values')
+
+    def assign_value(self):
+        # Object identity stands for the one stored machine pointer value.
+        return self
+
+    def as_void_array(self):
+        # Host access adapter only; it shares storage and creates no Lmx header.
+        return VoidPointerArray(self.target.storage)
+
+
+@dataclass(eq=False)
+class VoidPointerArray:
+    """Host adapter for direct []@ slots, permitting arbitrary pointer targets."""
+    storage: list[AddressSlot]
+
+    @classmethod
+    def addresses(cls, values):
+        return cls([AddressSlot(value) for value in values])
+
+    def __getitem__(self, index):
+        return self.storage[index].address
+
+    def __setitem__(self, index, address):
+        self.storage[index].address = address
+
+    def implicit_lmx(self):
+        raise TypeError('[]@ does not implicitly narrow to lmx')
+
+    def copy_slots(self):
+        # New slots, same addresses; not slot aliases or cloned arena records.
+        return VoidPointerArray.addresses(slot.address for slot in self.storage)

@@ -28,8 +28,8 @@ merge задаёт limit в модельном слоте отдельного �
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 372 | 655 | 25 |
-| LMX функциональный | 247 | 445 | 19 |
+| LMX процедурный | 373 | 656 | 25 |
+| LMX функциональный | 248 | 446 | 19 |
 | Perl | <span style="color:#176233"><u>242</u></span> | 346 | 16 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -57,7 +57,7 @@ Example:
     return: @
     run:
         throws: copy(Squares\Next\next\throws) copy(FxSeqPush\append\throws) copy(record\throws)
-        @: source (merge(Squares; (int: limit limit)))
+        @: source (merge(@Squares; (int: limit limit)))
         []@: out []
         while: 1
             int: value source\Next\next()
@@ -67,7 +67,7 @@ Example:
                 return: out
 ```
 
-[Полный исходник](source/lmx/procedural/P23.lm3). 372 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P23.lm3). 373 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -90,11 +90,11 @@ Example:
     return: @
     run:
         throws: copy(collect\throws)
-        @: source (merge(Squares; (int: limit limit)))
+        @: source (merge(@Squares; (int: limit limit)))
         return: collect(source\Next\next)
 ```
 
-[Полный исходник](source/lmx/P23.lm3). 247 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P23.lm3). 248 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

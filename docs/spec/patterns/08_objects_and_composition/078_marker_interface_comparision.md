@@ -26,9 +26,9 @@ Check:
     @: item
     return: int
     accepts:
-        return: satisfies(item; Marker) != 0
+        return: satisfies(item; @Marker) != 0
     demo:
-        return: accepts(item := Marked) * 10 + accepts(item := Unmarked)
+        return: accepts(item := @Marked) * 10 + accepts(item := @Unmarked)
 ```
 
 Вызов Check\demo(). Используется непустой структурный шаблон с именованной ветвью auditable. Совершенно пустая Structure не различала бы наличие метки.
@@ -90,7 +90,7 @@ Java и Python проверяют номинальную принадлежно�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 175 | 13 |
+| LMX | 178 | 13 |
 | Java | 238 | 7 |
 | Python | 177 | 10 |
 

@@ -1,7 +1,9 @@
 # Array dimensions, storage, and square values
 
-Revision 27 November 2026. `[][][]int: arr` describes one flat Array of int
-with three logical axes. Every Array has the same primary Lmx descriptor.
+Revision 1 December 2026. `[][][]int: arr` describes one flat Array of int
+with three logical axes. Every Array object has the same primary Lmx descriptor.
+A value of type `lmx` is a pointer to an existing LMX Structure; storing or
+assigning that pointer does not allocate another Array descriptor.
 Its canonical TypeRef is determined only by the normalized complete left
 requirement. Capacity is independent of that type. When capacity equals length,
 no additional capacity entry is needed. An instance access/lifetime context,
@@ -27,9 +29,11 @@ Array nor guessed dimensions or zero-filled elements.
 
 The earlier description of `[][]int` as a separate array-of-arrays kind is
 superseded. `[]@[]int` remains an ordinary composition of reference and Array
-requirements, without a new container kind. Structure is the ordinary `[]@`.
-Its elements may refer to other ordinary Structures through normal graph
-links, without dedicated storage, a recursive-container type, or dispatch.
+requirements. A source-created or merged LMX Structure is accessed through
+`lmx`, a pointer to that existing Structure. `[]lmx` is an Array whose elements
+are such pointers; it is not the spelling of a single Structure and does not
+add flat tensor axes to the pointed-to objects. Ordinary graph paths continue
+through their existing values.
 
 The element-type base may be omitted. In TYPE, `[]` is an Array of void,
 with no element-type requirement. It is not shorthand for `[]@`, whose elements
@@ -226,7 +230,11 @@ translator, or LMX runtime implementation: **NOT_RUN**.
 <a id="side-metadata"></a>
 ## 2. Primary descriptor and optional capacity storage
 
-Every initialized Array has its own primary `Lmx` with `parent`, `length`, and `storage` and no hidden shape prefix.
+An initialized Array object has its primary `Lmx` with `parent`, `length`, and
+`storage` and no hidden shape prefix. Any number of pointers may address that
+same object. In particular, the payload of `lmx: link` is only the stored
+pointer; copying it shares the original descriptor, including its parent,
+length and storage. It does not copy those fields into an independent header.
 At `capacity == length` no additional capacity header is required. The system
 parent may still carry the instance context required by a selected access profile. The TypeRefs of `[]int`
 arrays of different lengths point to the same system Structure describing the type `[]int`.
@@ -258,7 +266,7 @@ contract. Names such as `arr\rank` or `arr\capacity` gain no special field role.
 
 The system parent contains the complete instance descriptor and ordinary context needed for the selected Array access. A reference to the Array makes that context available to its receiving executor. Source/owner references, logical region, geometry, lifetime and rights are not new mandatory fields of every canonical TypeRef or of the Lmx header.
 
-Ordinary Structure templates and copy/merge build the correct derived parent. They retain the required source context and add the transformation data. This is a resolved construction mechanism, not an open problem requiring another graph, parser or metadata language. TypeRef still describes the type; capacity, length, rank, extents and instance access information remain different things. A user field called parent is not redefined as a hidden header accessor; existing system-descriptor access is used.
+Ordinary Structure construction and deep merge build the correct derived parent. Copy may transfer prepared context-field addresses, retaining their original targets; it does not clone the context graph. They retain the required source context and add the transformation data. This is a resolved construction mechanism, not an open problem requiring another graph, parser or metadata language. TypeRef still describes the type; capacity, length, rank, extents and instance access information remain different things. A user field called parent is not redefined as a hidden header accessor; existing system-descriptor access is used.
 
 ```lmx
 ArrayViewFields:
@@ -434,6 +442,65 @@ ordinary graph representation is not a disguised per-Array shape allocation.
 Production P0/translator/runtime acceptance of this documentation change is
 **NOT_RUN**; earlier integer-code/profile receipts do not validate the new ABI.
 
+<a id="direct-storage"></a>
+### 2.4. Declared element storage, `lmx`, and pointer slots
+
+An Array stores elements of its **declared element type directly**. The storage
+of `[]int` is a contiguous sequence of int values, not addresses of separate
+`{int value}` records. `[]@` stores void-pointer values directly. Those addresses
+need not refer to typed arena records. `[]lmx` stores validated pointers to
+existing LMX Structures directly. A typed wrapper around the Array itself does
+not add a `{type value}` prefix before each dense element.
+
+The existing LMX Structure has a different element contract: its storage holds
+addresses of the `value` parts of typed arena records. A `lmx` value points to
+that Structure; it is neither a newly allocated pointer Array nor a copied
+`parent/length/storage` header. The conversion table admits `lmx` to `[]@` under
+the ordinary value-assignment rule and preserves the receiving place's type.
+The reverse implicit conversion is not admitted. The narrower contract must
+validate the required graph addresses; a raw address is not promoted to a
+Structure merely because it fits in a pointer. This is one directed conversion
+rule, not a second assignment operation.
+
+Names identify **storage-slot addresses**, not the record addresses currently
+stored in those slots. These two write contracts therefore remain distinct:
+
+| Target | What changes |
+| --- | --- |
+| Named place `T\y` | The existing place's admitted `value`; its declared `type` stays. For a `lmx` place that value is a pointer. |
+| Pointer-array element `p[i]`, where `p` has type `[]@` | The pointer value stored in slot i. A field name associated with that slot still selects the same slot. |
+| Dense element `a[i]`, where `a` has type `[]int` | The int stored directly at i; there is no implicit record-pointer replacement. |
+
+The `copy` operation on Structure fields copies the **addresses stored in the source slots**
+into destination slots. It does not copy the addresses of the slots themselves
+and does not clone the addressed `{type value}` records. Destination slot
+addresses can differ while both sets of slots refer to the same records.
+Those records retain their parents. Changing parent is an explicit system
+operation; pointer assignment or copy does not reparent the target.
+
+The separate `merge` operation deeply copies the used graph of its admitted
+sources through one source-to-clone map, including internal references and
+corresponding parent relationships. Shared targets/cycles remain shared within
+the copies, subject to the established immutable-independent retention rule.
+This does not change shallow copy or ordinary pointer assignment.
+[Composition](LMX_semantics.en.md#merge-graph-copy).
+
+The descriptor belonging to the Structure addressed by an `lmx` remains shared
+after ordinary pointer assignment. Rules for copying the payload of
+an ordinary Array value do not authorize manufacturing a descriptor for each
+`lmx` variable.
+
+Pointers to Arrays can be used through the ordinary Array access contract,
+just as callable pointers can be called. Their target, element type and valid
+range must satisfy that contract. This does **not** make every Array pointer a
+`lmx`: only type `lmx` triggers the expression/argument expansion rule. A
+nonoperator `lmx`, including a computed result, is expanded at its current
+sequence position; processing resumes at the first inserted occurrence.
+Grouping selects occurrences without executing them, and demand remains the
+consumer's contract. Passing a Structure whole uses explicit `@Struct`.
+An anonymous grouping node is not type `lmx`; `(a b c)[0]` is not inferred as
+an Array-access form from its internal graph representation.
+
 <a id="indexing"></a>
 ## 3. Linear access, coordinates, and ordinary paths
 
@@ -487,9 +554,12 @@ must not be applied to scalar-only chains as new per-coordinate checks.
 <a id="constructors"></a>
 ## 4. Standalone `[items]` is one VALUE
 
-In VALUE position, standalone squares construct an ordinary anonymous Array
-of unrestricted element types, as `[]@: [items]` does. This extends the
-existing declaration initializer through the same P0 machinery.
+In VALUE position, standalone squares construct one ordinary anonymous Array
+through the existing declaration-initializer P0 machinery. Its elements obey
+the constructor's element-storage contract. The spelling does not make it a
+`lmx` or turn direct numeric storage into a void-pointer Array. `[]@` specifically
+requires pointer elements; the graph representation alone does not supply that
+type to every square value.
 
 ```lmx
 []int: arr2 [10 20]
@@ -506,8 +576,9 @@ to infer the complete result type.
 Element expressions are obtained once in their normal order. Explicit
 copy/merge streams follow the existing initializer contract. A ready VALUE
 is not executed again as code. The constructed Array stays one value at
-zero, one, or many elements; ordinary singleton expression-group transparency
-does not flatten it. P0 retains the structural constructor form and original
+zero, one, or many elements. There is no special single-argument or
+single-Structure opening rule. Its ordinary Array contract is distinct from
+the type-driven expansion of a `lmx`. P0 retains the structural constructor form and original
 context; the grouper consumes graph contracts without scanning brackets.
 
 `[]T`, `[extent]T` in TYPE, `arr[i]` in VALUE/PLACE, `arr[:]`, `[items]`,
@@ -595,9 +666,9 @@ Struct: (a b c) (a b d) (a b c d)
 ```
 
 Each declares three ordinary anonymous Structure fields with lengths 3, 3, 4.
-Structure is `[]@`; its fields may hold ordinary references without a special
-array-of-arrays kind. This receiving DATA role retains three structural values
-and imposes no shared rectangular shape on their individual fields.
+These are grouping regions of the clean graph, not atoms of type `lmx` and not
+an inference of `[]@` storage for their contained values. This receiving DATA
+role retains the three regions and imposes no shared rectangular shape on them.
 
 The grouper does not choose this behavior by the original bracket characters.
 In VALUE position, the ordinary constructor for `[arr2]` has been consumed and
@@ -701,11 +772,13 @@ method; that method obeys the selected type and access-context contract.
 ## 6. Copying, restoration, and native code
 
 References to one Array share its primary descriptor and canonical TypeRef.
-Copying preserves values, complete type requirements, and ordinary reference
-relationships through the existing source-to-copy mapping. It does not create
+A copied `lmx` pointer still addresses that one descriptor. Copying Structure
+fields copies stored record addresses into destination slots, without cloning
+the records or changing their parents. Dense Array storage retains its own
+element-copy contract: copying int elements copies ints. Copying does not create
 shape that the source type lacks. A copy or restoration may choose capacity equal
 to length without allocating an extra capacity entry; required access/owner context is
-retained or rebuilt by ordinary copy/merge. Reserve is not type identity.
+retained by shallow copy of field addresses or rebuilt through deep merge under their distinct contracts. Reserve is not type identity.
 
 Type-description addresses remain stable while needed. Same-context attach
 preserves references and identities under the ordinary ownership/lifetime
@@ -738,7 +811,12 @@ Ordinary `A * B` multiplies elements. `A [*] B` uses matrix/tensor multiplicatio
 
 An `[][]int` with unknown dimensions does not recover initializer rows when depth is requested. Required missing dimensions are diagnosed; a flat consumer can still proceed. An explicit View's valid context can describe its own coordinates without changing the owner's TypeRef or recovering forgotten initializer data. Temporary cells share backing and do not allocate graph rows; their escape follows the context lifetime rule.
 
-Structure `[]@` remains in the Array mechanism with real typed records. A reference element does not add a flat axis or create a separate array-of-arrays category. Frame agreement and actual operator admission are checked independently.
+The Array mechanism uses the actual element contract. `[]@` has raw address
+elements; a source/merged Structure addressed by `lmx` has graph-record targets.
+Neither an address element nor a graph path step adds a flat tensor axis.
+Expression expansion of a nonoperator `lmx` precedes the receiving operator's
+own Array contract; an explicit whole-Structure argument uses `@Struct`.
+Frame agreement and actual operator admission are checked independently.
 
 
 <a id="examples"></a>

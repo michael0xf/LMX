@@ -25,7 +25,7 @@ Host:
         return: node\extension
 
 Report:
-    @: target Host
+    @: target @Host
     return: int
     render:
         return: target\value * 2
@@ -33,7 +33,7 @@ Report:
 Demo:
     return: int
     run:
-        Host\install(addon := Report)
+        Host\install(addon := @Report)
         @: report Host\query()
         return: report\render()
 ```
@@ -102,7 +102,7 @@ def demo():
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 255 | 21 |
+| LMX | 257 | 21 |
 | Java | 285 | 12 |
 | Python | 308 | 16 |
 

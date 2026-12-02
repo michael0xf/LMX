@@ -20,7 +20,7 @@ Silent:
 
 Client:
     int: value
-    @: log Silent\write
+    @: log @Silent\write
     return: int
     execute:
         log(value := value)
@@ -81,7 +81,7 @@ def demo():
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 138 | 13 |
+| LMX | 139 | 13 |
 | Java | 205 | 9 |
 | Python | 98 | 7 |
 

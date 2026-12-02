@@ -50,8 +50,8 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 371 | 560 | 25 |
-| LMX — функциональный | 371 | 560 | 25 |
+| LMX — процедурный | 381 | 572 | 25 |
+| LMX — функциональный | 381 | 572 | 25 |
 | Common Lisp / SBCL | 389 | 489 | 13 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -80,9 +80,9 @@ Example:
     int: side
     return: @
     run:
-        @: rectangle (copy(Rectangle))
+        @: rectangle (merge(@Rectangle; ()))
         rectangle := parent(rectangle\area)
-        @: square (copy(Square))
+        @: square (merge(@Square; ()))
         square := parent(square\area)
         rectangle\width := width
         rectangle\height := height
@@ -90,7 +90,7 @@ Example:
         return: (rectangle\area(); square\area())
 ```
 
-[Общий исходник](source/lmx/S18.lm3). Обе формы используют этот текст. 371 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
+[Общий исходник](source/lmx/S18.lm3). Обе формы используют этот текст. 381 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

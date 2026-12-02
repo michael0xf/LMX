@@ -11,7 +11,7 @@ FxSequenceSearch:
     required: text part start backwards
     return: int
     search:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         FxSeqInfo\get(text)
         FxSeqInfo\get(part)
         if: length(part) > length(text)
@@ -47,7 +47,7 @@ FxIndexOf:
     required: text part
     return: int
     indexOf:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         return: FxSequenceSearch\search(text; part; start; 0; same)
 
 FxLastIndexOf:
@@ -58,7 +58,7 @@ FxLastIndexOf:
     required: text part
     return: int
     lastIndexOf:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         return: FxSequenceSearch\search(text; part; start; 1; same)
 
 FxValueOrder:
@@ -68,7 +68,7 @@ FxValueOrder:
     required: first second
     return: int
     compare:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         if: order != 0
             @: record FxApply\apply(order; FxTwo\make(first; second))
             int: result \record
@@ -96,7 +96,7 @@ FxCompare:
     required: first second
     return: int
     compare:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: a FxSeqInfo\get(first)
         @: b FxSeqInfo\get(second)
         @: selected order
@@ -118,7 +118,7 @@ FxTrimMember:
     required: item members
     return: int
     test:
-        throws: copy(FxThrows\predicate) FxShape
+        throws: copy(@FxThrows\predicate) FxShape
         if: predicate != 0
             return: FxSeqPredicate\truth(FxApply\apply(predicate; FxOne\make(item)))
         return: FxKeyIndex\find(members; item; same) >= 0
@@ -132,7 +132,7 @@ FxSequenceTrim:
     required: text members side
     return: @
     trim:
-        throws: copy(FxThrows\predicate) FxShape SequenceSize
+        throws: copy(@FxThrows\predicate) FxShape SequenceSize
         FxSeqInfo\get(text)
         FxSeqInfo\get(members)
         int: begin 0
@@ -162,19 +162,19 @@ FxTrimInputs:
 FxTrim:
     copy: FxTrimInputs
     trim:
-        throws: copy(FxThrows\predicate) FxShape SequenceSize
+        throws: copy(@FxThrows\predicate) FxShape SequenceSize
         return: FxSequenceTrim\trim(text; chars; 0; predicate; same)
 
 FxTrimStart:
     copy: FxTrimInputs
     trim:
-        throws: copy(FxThrows\predicate) FxShape SequenceSize
+        throws: copy(@FxThrows\predicate) FxShape SequenceSize
         return: FxSequenceTrim\trim(text; chars; 1; predicate; same)
 
 FxTrimEnd:
     copy: FxTrimInputs
     trim:
-        throws: copy(FxThrows\predicate) FxShape SequenceSize
+        throws: copy(@FxThrows\predicate) FxShape SequenceSize
         return: FxSequenceTrim\trim(text; chars; 2; predicate; same)
 
 FxSequencePad:
@@ -185,7 +185,7 @@ FxSequencePad:
     required: text width fill right
     return: @
     pad:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         FxSeqInfo\get(text)
         FxSeqInfo\get(fill)
         if: width <= length(text)
@@ -212,13 +212,13 @@ FxPadInputs:
 FxPadLeft:
     copy: FxPadInputs
     pad:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         return: FxSequencePad\pad(text; width; fill; 0)
 
 FxPadRight:
     copy: FxPadInputs
     pad:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         return: FxSequencePad\pad(text; width; fill; 1)
 
 FxTranslate:
@@ -229,7 +229,7 @@ FxTranslate:
     required: text from to
     return: @
     translate:
-        throws: copy(FxThrows\predicate) FxShape SequenceElement SequenceSize
+        throws: copy(@FxThrows\predicate) FxShape SequenceElement SequenceSize
         FxSeqInfo\get(text)
         FxSeqInfo\get(from)
         FxSeqInfo\get(to)
@@ -252,7 +252,7 @@ FxRemoveAffix:
     required: text affix suffix
     return: @
     remove:
-        throws: copy(FxThrows\predicate) SequenceSize
+        throws: copy(@FxThrows\predicate) SequenceSize
         FxSeqInfo\get(text)
         FxSeqInfo\get(affix)
         int: begin 0
@@ -279,13 +279,13 @@ FxAffixInputs:
 FxRemovePrefix:
     copy: FxAffixInputs
     remove:
-        throws: copy(FxThrows\predicate) SequenceSize
+        throws: copy(@FxThrows\predicate) SequenceSize
         return: FxRemoveAffix\remove(text; affix; 0; same)
 
 FxRemoveSuffix:
     copy: FxAffixInputs
     remove:
-        throws: copy(FxThrows\predicate) SequenceSize
+        throws: copy(@FxThrows\predicate) SequenceSize
         return: FxRemoveAffix\remove(text; affix; 1; same)
 
 # Exact integer encoding is one explicit format/parse profile.
@@ -295,7 +295,7 @@ FxFormat:
     int: base 10
     return: []char
     format:
-        throws: copy(FxThrows\selection)
+        throws: copy(@FxThrows\selection)
         if: base < 2 || base > 36
             throw: FxIndex()
         []char: digits "0123456789abcdefghijklmnopqrstuvwxyz"
@@ -323,7 +323,7 @@ FxParse:
     int: base 10
     return: bigint
     parse:
-        throws: NumericDomain copy(FxThrows\predicate) FxShape FxRecordArity
+        throws: NumericDomain copy(@FxThrows\predicate) FxShape FxRecordArity
         if: base < 2 || base > 36 || length(text) = 0
             throw: NumericDomain()
         []char: digits "0123456789abcdefghijklmnopqrstuvwxyz"

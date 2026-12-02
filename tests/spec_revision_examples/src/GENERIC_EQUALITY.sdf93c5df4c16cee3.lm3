@@ -1,0 +1,13 @@
+Example:
+    []: xs
+    return: @
+    run:
+        throws:
+            FxCallFailure
+            FxKernelFailure
+            FxPredicate
+            FxTypeToken
+            ReceiverIndex
+            SequenceElement
+            SequenceSize
+        return: unique(xs)

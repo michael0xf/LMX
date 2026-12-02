@@ -23,7 +23,7 @@ FxBindChain:
     required: current steps step active
     return: @
     run:
-        throws: copy(FxThrows\call) FxArity
+        throws: copy(@FxThrows\call) FxArity
         if: length(steps) = 0
             throw: FxArity()
         int: i 0
@@ -36,9 +36,8 @@ FxBindChain:
 
 FxBindOperandTail:
     int: depth
-    []@: right
+    @: right
     required: right
-    const: int: PASS_ARGS_AS_IS 0
     const: int: PRIORITY sys\priority("+")
 
 FxMaybeBindOperand:
@@ -47,8 +46,8 @@ FxMaybeBindOperand:
     required: left
     return: @FxMaybe
     bind:
-        throws: copy(FxThrows\call) FxArity
-        return: FxBindChain\run(\left; right; FxBind\bind; FxMaybeActive\active)
+        throws: copy(@FxThrows\call) FxArity
+        return: FxBind\bind(input := \left; next := \right)
 
 FxResultBindOperand:
     @@FxResult: left
@@ -56,11 +55,11 @@ FxResultBindOperand:
     required: left
     return: @FxResult
     bind:
-        throws: copy(FxThrows\call) FxArity
-        return: FxBindChain\run(\left; right; FxBindResult\bind; FxResultActive\active)
+        throws: copy(@FxThrows\call) FxArity
+        return: FxBindResult\bind(input := \left; next := \right)
 
 MonadBindings:
     import: FxBind FxBindResult FxMaybeBindOperand FxResultBindOperand
 
 ArrayBinding:
-    const: @: bind FxAsOperand\asOperand(FxListBind\bind; sys\priority("+"))
+    const: @: bind FxAsOperand\asOperand(@FxListBind\bind; sys\priority("+"))

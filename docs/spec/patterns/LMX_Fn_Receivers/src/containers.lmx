@@ -12,7 +12,7 @@ FxSome:
     required: value
     return: @FxMaybe
     some:
-        @: result (copy(FxMaybe))
+        @: result (int: present 0; @: value 0)
         result\present := 1
         result\value := value
         return: result
@@ -20,7 +20,7 @@ FxSome:
 FxNone:
     return: @FxMaybe
     none:
-        return: (copy(FxMaybe))
+        return: (int: present 0; @: value 0)
 
 FxBind:
     @FxMaybe: input
@@ -28,7 +28,7 @@ FxBind:
     required: input next
     return: @FxMaybe
     bind:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         if: input\present = 0
             return: input
         @: record FxApply\apply(next; FxOne\make(input\value))
@@ -48,7 +48,7 @@ FxOk:
     required: value
     return: @FxResult
     ok:
-        @: result (copy(FxResult))
+        @: result (int: ok 0; @: value 0; @: reason 0)
         result\ok := 1
         result\value := value
         return: result
@@ -58,7 +58,7 @@ FxErr:
     required: reason
     return: @FxResult
     err:
-        @: result (copy(FxResult))
+        @: result (int: ok 0; @: value 0; @: reason 0)
         result\reason := reason
         return: result
 
@@ -68,7 +68,7 @@ FxBindResult:
     required: input next
     return: @FxResult
     bind:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         if: input\ok = 0
             return: input
         @: record FxApply\apply(next; FxOne\make(input\value))
@@ -87,7 +87,7 @@ FxList:
     required: values
     return: @
     list:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         return: FxSeqList\list(values)
 
 FxListBind:
@@ -96,7 +96,7 @@ FxListBind:
     required: input next
     return: []@
     bind:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: result FxSeqBind\bind(items := input; next := next)
         return: \result
 
@@ -116,7 +116,7 @@ FxDone:
     required: value
     return: @FxBounce
     done:
-        @: result (copy(FxBounce))
+        @: result (int: done 0; @: value 0; @: next 0)
         result\done := 1
         result\value := value
         return: result
@@ -129,7 +129,7 @@ FxMore:
         @: shape FxKernel\signature(subject := thunk)
         if: length(shape\inputTypes) != 0
             throw: FxArity()
-        @: result (copy(FxBounce))
+        @: result (int: done 0; @: value 0; @: next 0)
         result\next := thunk
         return: result
 
@@ -137,7 +137,7 @@ FxTrampoline:
     @FxBounce: current
     return: @
     trampoline:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         @: empty (copy(()))
         while: current\done = 0
             @: record FxApply\apply(current\next; empty)

@@ -59,7 +59,7 @@ P0 builds ordered Structures, Frames with their complete written heads, atoms, a
 
 The colon separates a head from its argument Structure. It does not by itself mean assignment, a key–value pair, or a type annotation. `if:`, `int:`, `[]:`, and user heads use the same form. Named signature declarations use the ordinary expression operand `::`, described below; it is not another colon-Frame form. A consuming profile determines the head's meaning and field roles after parsing. Nesting alone does not make a Structure executable.
 
-`name :: data` uses the ordinary expression operand `::` to declare a signature. The left occurrence is the declaration identifier and the defined single-template form receives one complete DATA description on the right. The right side describes ordered input types and, when present, a `return` result. The left identifier is consumed as a name to declare, not resolved as an existing value. `::` is recognized as one operator token before the single colon. Whitespace is not required around that token: `Name::A`, `Name ::A`, `Name:: A`, and `Name :: A` have the same operator and operand boundaries. They are not two nested single-colon Frames. Common expression rules form its operands: `Name :: A B` has two right arguments; `Name :: (A B)` has one Structure argument. The single-colon Frame rule is unchanged, and neither short-form nor compact-call argument interpretation is substituted for the expression contract. This is the only current named-signature spelling; the former named receiver is removed without an alias. For example, `SumSignature :: (int: a; int: b; return: int)` creates a named signature description, not executable code. A selected callable is an ordinary Structure `C`, and its actual `parent(C)` supplies DATA. Methods are ordinary Structures declared in DATA; CODE does not declare nested lexical functions. A structural `catch` contains immediate shared DATA fields followed by one or more named CODE children. Each has `catch` as its actual parent and admits an ordinary call. Failure delivery preserves the handler scope and its control-flow targets; see [structural handlers](LMX_semantics.en.md#catch-common-model). P0 preserves every written receiver and group; it does not resolve a signature, prepare a namespace, or execute initializers. Qualified helper heads such as `sys\check(S)` and `sys\translate(S)` use ordinary paths and Frames. See [named signatures](LMX_semantics.en.md#fn-signature) and [structural calls](LMX_semantics.en.md#call-receivers).
+`name :: data` uses the ordinary expression operand `::` to declare a signature. The left occurrence is the declaration identifier and the defined single-template form receives one complete DATA description on the right. The right side describes ordered input types and, when present, a `return` result. The left identifier is consumed as a name to declare, not resolved as an existing value. `::` is recognized as one operator token before the single colon. Whitespace is not required around that token: `Name::A`, `Name ::A`, `Name:: A`, and `Name :: A` have the same operator and operand boundaries. They are not two nested single-colon Frames. Common expression rules form its operands: `Name :: A B` does not provide the required single right description; `Name :: (A B)` has one Structure argument. The single-colon Frame rule is unchanged, and neither short-form nor compact-call argument interpretation is substituted for the expression contract. This is the only current named-signature spelling; the former named receiver is removed without an alias. For example, `SumSignature :: (int: a; int: b; return: int)` creates a named signature description, not executable code. A selected callable is an ordinary Structure `C`, and its actual `parent(C)` supplies DATA. Methods are ordinary Structures declared in DATA; CODE does not declare nested lexical functions. A structural `catch` contains immediate shared DATA fields followed by one or more named CODE children. Each has `catch` as its actual parent and admits an ordinary call. Failure delivery preserves the handler scope and its control-flow targets; see [structural handlers](LMX_semantics.en.md#catch-common-model). P0 preserves every written receiver and group; it does not resolve a signature, prepare a namespace, or execute initializers. Qualified helper heads such as `sys\check(S)` and `sys\translate(S)` use ordinary paths and Frames. See [named signatures](LMX_semantics.en.md#fn-signature) and [structural calls](LMX_semantics.en.md#call-receivers).
 
 Positional fields retain their order. A nested Frame stays an ordinary Frame and does not by itself name a formal; a named argument of a callable is written with the operator `:=` ([§21](#operators)), whose meaning the semantics defines after P0. Parameter names, table meaning, column count, named-argument validation, and execution are not inferred by P0 from visual alignment. There is no separate anonymous-function or label grammar; `outerLoop:` with a body is an ordinary Frame.
 
@@ -274,7 +274,7 @@ The two-field `int: i 5` and typed-head `@Model: ptr Other` use ordinary Frames.
 
 The type requirement in a declaration is entirely before the colon: `@Model: p` and `@int: left` are typed reference declarations; `[]Model: arr` and `[]int: values` are typed array declarations. Array receivers accept both a NAME followed by a square initializer and an anonymous square initializer: `[]Model: arr [Model Model]`, `[]Model: [Model Model]`, `[]int: values [1 2 3]`, and `[]int: [1 2 3]`. The square group supplies initializer elements under the receiver contract; it is not an index attached to an inferred declaration name. These [eight positive forms](TYPE_DECLARATION_FORMS.md#1-eight-author-approved-forms) use the same Frames and preserve the complete head, source group and ordinary element admission.
 
-The same frames describe field-stream receivers. `import` has one or more admitted sources, `copy` exactly one, and `merge` at least two. All three read their source arguments as CODE, regardless of where the receiver is written. The common translator/consumer algorithm performs ordinary W/E selection and then checks admitted source arity. P0 must therefore not reject `merge(S)` merely for one written Structure: E may supply multiple sources. In DATA, `Struct: merge(A B)` is an ordinary declaration of `Struct`, with a receiver in its body. Its namespace consumes the result; `Struct` is not an implicit source or model. Several such operations retain their written order and separate operation maps.
+P0 preserves every written argument boundary: `f()` has no actuals, `f(())` one empty group, `f(a b)` two occurrences and `f((a b))` one group. The consumer processes one ordered actual sequence. Only a reached nonoperator lmx expands, including a computed result, restarting from its first inserted element. An anonymous group is not lmx. Whole named structural sources use `@S`; copy/merge/import check their source counts on the resulting sequence under their own contracts. The target is resolved explicitly and no alternative actual reading chooses it. [Current actual contract](LMX_semantics.en.md#whole-arguments).
 
 ```lmx
 Struct:
@@ -369,7 +369,7 @@ Whitespace separates fields. `print: getTypedValue values[i]` does not turn into
 
 Application with explicit actual arguments requires its own Frame: short `merge: A C`, compact `merge(A C)`, or an equivalent vertical form. This rule applies to all heads without name-based exceptions. In `b: merge A C`, the body of Frame `b` contains neighboring atoms `merge`, `A`, `C`, not a nested `merge` Frame. P0 forms the complete written structural model without knowing the head's role or consulting its availability, signature, or category. A bare identifier remains an atom and captures no neighboring fields. Subsequent common resolution and consumption belong to [semantics](LMX_semantics.en.md#resolved-head-consumption), not additional P0 grouping rules.
 
-Expression-like sequences consist of atoms and operator fields. `print: a+b c` and `print: a + b c` have the same structural split. One P0 parses expressions and every other form; name resolution, operator roles, priorities, and value dependencies are analyzed after this parse. An operator application is a receiver application with a left occurrence and a right sequence: `(1 + 2 + 3 + 4)` preserves the written chain corresponding to `(1 plus: 2 plus: 3 plus: 4)`, while `(+ 1 2 3 4)` has no written left occurrence. Bare names used as ordinary values do not capture neighbors or execute code. The common expression mechanism applies C-like relative priorities and Python-like power grouping ([§21](#operators)), with assignment at the lowest priority. It obtains necessary values on demand: a dependent receiver can run before a stronger-priority consumer without shortening its RHS or changing the written graph. All execution plans and intermediate values belong to namespace processing.
+Expression-like sequences consist of ordinary atoms, groups and operator fields. The common semantic mechanism supplies one left/right occurrence according to the selected infix/prefix/suffix shape. An occurrence may be a group; the consumer determines how it is used. A bare identifier captures no neighbors during P0. Later resolution can recognize an lmx operator or expand a nonoperator lmx, including a computed result. This never invents a signature-based P0 parse or executes unneeded occurrences. See [the common expression rules](LMX_semantics.en.md#expression-structural-grouping).
 
 **Source excerpt** — `Lingvamyxa_spec.txt`, 3105–3105.
 
@@ -703,7 +703,7 @@ end: else
 
 Source: §§4.0.1, 4.1 and 15 of the previous specification; the author's direct correction of 2026-09-23; the author's decision of 2026-11-10.
 
-A Frame's argument list is itself a Structure. P0 retains every anonymous group, even a sole or empty one: `s(a b)` has two fields; `s((a b))` has one Structure field. `f()`, bare `f:`, and `f:` with an explicitly empty vertical body have the same empty Frame-body; a blank physical line after `f:` completes that empty body without creating a return or anonymous field. `f: ()` is instead `f(())`, one field containing an empty Structure. In DATA, `A: (int: x 1)` retains its anonymous inner Structure, whereas `A(int: x 1)` and `A: int: x 1` directly describe the field `x`. A receiver whose contract takes DATA arguments accepts them as written. A receiver whose arguments are CODE may consider the equal readings W (whole) and E (one-level expansion of one Structure not assigned to a named formal). Exactly one accepted declaration/reading/map is used, with no second expansion; zero candidates fail and multiple candidates are ambiguous. For `import`, `copy`, and `merge`, the source argument role is always CODE; placement inside DATA does not suppress W/E. This is semantic admission, never a P0 unwrapping pass. See [whole arguments](LMX_semantics.en.md#whole-arguments) and [selection](LMX_semantics.en.md#declaration-selection).
+P0 preserves every written argument boundary: `f()` has no actuals, `f(())` one empty group, `f(a b)` two occurrences and `f((a b))` one group. The consumer processes one ordered actual sequence. Only a reached nonoperator lmx expands, including a computed result, restarting from its first inserted element. An anonymous group is not lmx. Whole named structural sources use `@S`; copy/merge/import check their source counts on the resulting sequence under their own contracts. The target is resolved explicitly and no alternative actual reading chooses it. [Current actual contract](LMX_semantics.en.md#whole-arguments).
 
 Parentheses are not a call marker. P0 gives `f()` and an empty `f:` the same Frame without checking whether `f` exists. Only an ordinary user structural form outside Expression takes the DATA declaration role. Expression is CODE; resolved system or special receivers retain their own contracts, including declaration actions ([context invariance](LMX_semantics.en.md#receiver-context-invariance)). The callable `C` itself executes over its actual `parent(C)`; the path used to obtain it does not substitute another parent. A head with its own receiver contract follows that contract. These forms perform no assignment merely because a colon is present. See [construction](LMX_semantics.en.md#construction) and [structural calls](LMX_semantics.en.md#call-receivers).
 
@@ -715,7 +715,7 @@ f((copy(A)))
 f(arg0 := (copy(A)))
 ```
 
-The first supplies result fields; the second forms one Structure before `f` applies ordinary W/E; the third supplies that whole Structure explicitly to real formal `arg0`, suppressing E. `copy(Empty)` emits zero fields, while `(copy(Empty))` is one empty structural result. P0 preserves the grouping in every case, including `struct := (merge(A B))` and `return: (copy(A))`; the namespace performs the computation. The same distinction applies to nested `import`: its surrounding consumer receives the stream, with no duplicate hidden import into the caller. See [field streams](LMX_semantics_guide.en.md#field-streams).
+P0 preserves every written argument boundary: `f()` has no actuals, `f(())` one empty group, `f(a b)` two occurrences and `f((a b))` one group. The consumer processes one ordered actual sequence. Only a reached nonoperator lmx expands, including a computed result, restarting from its first inserted element. An anonymous group is not lmx. Whole named structural sources use `@S`; copy/merge/import check their source counts on the resulting sequence under their own contracts. The target is resolved explicitly and no alternative actual reading chooses it. [Current actual contract](LMX_semantics.en.md#whole-arguments).
 
 Bare `f:` without arguments and without a vertical body is the short form without arguments: a Frame with an empty body, like `f()`. Bare `f` is an ordinary admitted atomic expression; P0 retains it as an atom and does not create a call Frame. A whole-value consumer reads a reference under its own contract. In CODE/Expression, the [name/actual-parent guard](LMX_semantics.en.md#expression-structure-parent-guard) distinguishes a group from ordinary receiver/call handling; P0 itself makes neither decision. Explicit `call: f` and `f()` remain ordinary launch forms. The translator does not distinguish Frame forms by COLON/COMPACT or source spelling. An empty inline tail followed by a nonempty vertical body is valid. Bare `end` remains forbidden.
 
@@ -793,93 +793,41 @@ P0 does not reduce active entries to one flat table of winning values. A rendere
 
 ## 21. Operator tokens and expression boundaries
 
-Expression uses the ordinary source graph plus a semantic grouper for both priorities and structural groups. The rule depends on the tree, not a particular delimiter spelling: `1 + ((2))` is 3, while a material group `(1 2 3 4)` is not an implicit arithmetic expression. P0 preserves both groups. The later Expression application adapter separately packages one left actual and the current-level right stream, with a present numeric depth or its absence between them; it does not insert that package into the source graph. See [structural grouping](LMX_semantics.en.md#expression-structural-grouping).
+P0 preserves the written expression graph, groups and token boundaries. The semantic grouper selects occurrences without executing them. Binary infix applications have `left, depth, right`; prefix applications have `depth, right`; suffix applications have `left, depth`. The bilateral template is checked before unilateral templates. `right` is one occurrence, possibly a whole group or Array. `(a b c) op (d e f)` therefore supplies one group on each side after inner operations are resolved. A group is not removed because it is the only argument.
 
-The existing attached-unary class has a side, left or right, and exactly one atom. It applies generally, rather than being hardcoded to `++` and `--`. Ordinary infix/prefix operands, including `:=`, receive no parser exception by name or PLACE/NAME role. The common analysis retains each left occurrence and its value context; role consumption belongs to the resolved method. `(:= a 1)` is delivered as absent left, depth absent and right [a,1], while `(a := 1)` is delivered as left a, depth absent and right [1]. Only the assignment method makes their effects equivalent; the parser and binder never transpose these actuals. [Method consumption](LMX_semantics.en.md#operand-left-view).
+An operator symbol is not an ordinary bare identifier. Compact unquoted `a+b*c` is split into its ordinary fields and tokens; exact identifiers preserve their token. The receiver call uses its published exact key, for example `` `+`(a; b) ``. Colon stays a structural delimiter. Attached updates use the complete variants `++var`, `var++`, `--var`, `var--`; `var` denotes the one argument position. Prefix/suffix role is semantic information, not a second parser.
 
-A receiver call uses the published key. For example, `` `+`(a; b) `` calls a method declared under that exact name. The bare operator `+` has its own key. Colon is the existing structural delimiter and
-is not appended to an operator name. One-argument attached applications select
-the complete variants `++var`, `var++`, `--var` and `var--` from their already
-parsed placement. `var` denotes the one argument position, not a variable name
-to substitute into an identifier. Existing whitespace and source-grouping rules
-are unchanged; graph-created applications need no original byte spans.
+`::` is one token, recognized before `:`. It declares its left name and consumes one right DATA description. Names and initializers are ignored for signature identity, while every frame-variable requirement is retained, including a computed declaration written as a Structure. Ordinary nested Structure definitions add no input. No initializers execute during extraction.
 
-Sources: §§4.2.2, 4.7, 6.1–6.4, 20.3.
+`->` is one token, not `-` followed by `>`. It preserves the order **inputs first, final TYPE as result**. Multiple TYPE items on its right are one group: `int -> (int int)`. The receiver form `` `->`(int; int; int) `` retains its explicit call contract. The ordinary priority of `->` is that of `+`; `::` has that of `:=`, so `f :: int -> (int int)` and `f :: (int -> (int int))` describe the same signature. A nested `int -> (int -> int)` keeps one callable result TYPE; the constructor does not flatten the internals of that TYPE.
 
-Operator symbols are not bare identifiers. P0 splits compact unquoted spellings such as `a+b*c==d` into ordinary fields and operator tokens. Exact identifiers are not split. An operator field is not by itself a named head and requires no colon.
+`:=`, `.:`, `**`, and compound assignments are single tokens. `=` remains comparison. Structural `i: 5` is not assignment; use `i := 5`. A second same-level variable declaration is an error, not another write. Repeated execution of one original declaration remains valid.
 
-`::` is one ordinary expression-operator token, recognized before a single `:`. It
-keeps the written left identifier and complete right-hand signature description
-in the common graph. P0 does not turn it into nested colon Frames, look up the
-left name, open the description as actual call arguments, or execute its fields.
-The signature consumer applies its declaration contract through the common operand mechanism after parsing, with its DATA-only argument contract and a ready priority; no unverified built-in raw-mode flag is assigned. The
-single-colon Frame grammar and ordinary expression/group boundaries remain in
-force; `::` is not an assignment with a different spelling.
+| Level | Operations | Associativity |
+| --- | --- | --- |
+| Access | call, index, field access, suffix updates | left to right |
+| Power | `**`, priority 131 | right to left |
+| Unary | prefix operations and addresses | right to left, with the established power interaction |
+| Multiplication | `*`, `/`, `%` | left to right |
+| Addition | `+`, `-` | left to right |
+| Shifts | `<<`, `>>` | left to right |
+| Relations | `<`, `<=`, `>`, `>=` | left to right |
+| Equality | `=`, `!=` | left to right |
+| Bitwise | `&`, then `^`, then `\|` | left to right |
+| Logical | `&&`, then `\|\|` | left to right |
+| Conditional | `?:` | right to left |
+| Assignment | `:=`, `.:` and compound assignments | right to left |
 
-`->` is one ordinary symbolic operand token, not the consecutive operations `-`
-and `>`. The existing operator-token path handles both `A->B` and `A -> B`.
-Its ready priority is `sys\priority("+")`; `::` has `sys\priority(":=")` and
-therefore binds less tightly. In `f :: int -> int int`, common Expression
-grouping forms the complete constructor on the right. Expression is CODE,
-while `::` retains its DATA-only declaration contract. The receiver form is
-`` `->`(int; int; int) ``. Inputs remain first and result last, without automatic
-currying ([receiver context](LMX_semantics.en.md#receiver-context-invariance)).
+Power retains its established asymmetric unary boundary: `-2 ** 2` is `-(2 ** 2)`, `2 ** -2` is `2 ** (-2)`, and `a ** b ** c` is `a ** (b ** c)`. Its RHS minimum is 131, not 132. Calls/index/field access bind first. Assignment still resolves its written PLACE once and obtains dependencies on demand. Grouping does not force eager execution: `0 && touch()` never calls touch.
 
-`f :: (int -> int int)` and `f :: int -> int int` have the same signature
-result. The lower priority makes outer parentheses optional; P0 keeps them
-when written. `int -> (int int)` has one right argument, while `int -> int int`
-has two. `int -> (int -> int)` contains one inner Expression producing one
-signature descriptor. `int -> ()` has one present empty group.
-The [grouping contract](LMX_semantics.en.md#signature-grouping) separates these
-shapes from TYPE admission and uses the common structural grouper plus receiving contracts. No operator-specific parser or additional flattening is introduced.
+A reached nonoperator value of type lmx inserts its target's elements into the current sequence, then processing restarts from the first inserted element. A computed lmx follows exactly the same rule after it becomes available. P0 does not perform this operation and the source graph is not rewritten. `@Struct` passes a whole structural pointer in actuals. Anonymous groups are not lmx; neither ordinary Arrays nor arbitrary pointers acquire automatic expansion just because they support indexing.
 
-The previous minimal L2 profile lists grouping `(expr)`; prefixes `@`, `\`, `++`, `--`, `+`, `-`, `!`, `~`; postfixes `++`, `--`; infixes `+`, `-`, `*`, `/`, `%`, `=`, `!=`, `<`, `<=`, `>`, `>=`, `&&`, `||`, `&`, `|`, `^`; and the index suffix. Writing a prefix adjacent to its operand is style, not a mandatory P0 boundary.
-
-In this profile, `=` is comparison, not assignment syntax or a named field. An update is written with the operator `i := newValue`; P0 still parses `i: newValue` as an ordinary head form, but in translation and interpretation it no longer serves as an assignment (author's decision of 2026-11-10, [semantics](LMX_semantics.en.md#forms-declare-or-call)).
-
-`:=` is one operator token: P0 neither splits it into `:` and `=` nor makes a Frame head `a:` from `a:=5`. Compact and spaced assignments have the same fields. The operator writes a resolved place or supplies a named actual according to its structural position ([semantics](LMX_semantics.en.md#assign-known)). Assignment receivers remain tied to their written left places; `1 + v := 2 * 3` does not become a C-style assignment to `1 + v`. Assignment has the lowest relative priority, groups right, and keeps the expression on its right through the enclosing group boundary. The stronger operations appear above weaker ones in the table. Necessary values are obtained on demand: `1 + v := 2 + 3` gives 6 with `v = 5`; `10 * v := 2 + 3` gives 50; `1 + v := 2 * 3` gives 7 with `v = 6`. Explicit `1 + (v := 2) + 3` instead leaves `v = 2`. `a := b := 10` assigns both places; `v := 2 - 3` and the existing receiver form `(+ 2 - 3)` give −1. This is value-dependency execution, not temporary promotion of assignment priority or graph regrouping. Effects and result admission follow [semantics](LMX_semantics.en.md#assignment-inside-expression).
-
-| level | operations | associativity |
-|---|---|---|
-| postfix | call, index, field access; postfix `++` and `--` | left to right |
-| unary | prefix `+`, `-`, `!`, `~`, `++`, `--`; the address operations | right to left |
-| multiplication | `*`, `/`, `%` | left to right |
-| addition | `+`, `-` | left to right |
-| shifts | `<<`, `>>` | left to right |
-| relations | `<`, `<=`, `>`, `>=` | left to right |
-| equality | `=`, `!=` | left to right |
-| bitwise and | `&` | left to right |
-| bitwise exclusive or | `^` | left to right |
-| bitwise or | `\|` | left to right |
-| logical and | `&&` | left to right |
-| logical or | `\|\|` | left to right |
-| conditional | `?:` | right to left |
-| assignment | `:=`, `.:` and compound assignments, including `**=` | right to left |
-
-The logical `&&` and `||` obtain their right operand only when needed. A user operand is an ordinary method discovered through its DATA's explicit structural header: `left` is a reference, `depth` describes the optional numeric actual; absence is retained rather than replaced by 0, `right` is an Array of references, and `PASS_ARGS_AS_IS` and `PRIORITY` are required constant integer fields. Mode must be `0` or `1`; priority must be ready before grouping. No `sys\operand` registration, separate implementation name, or implicit default property is used. The method's ordinary `return` describes its result; an operator application does not add a hidden dereference. Mode `0` supplies prepared values by reference; mode `1` supplies original occurrences and their live source context, evaluated only when the method calls `sys\eval`. Arrays and strings remain single actuals, then the selected method applies its Array contract. Structure `[]@` is not excluded from elementwise operations; actual element types determine admission. A lexical identifier can therefore have operator, ordinary-call, or reference use after P0 without a spelling-specific parser branch. `sys\name(identifier)` reads the identifier spelling without resolving or executing it; `sys\priority(name)` reads an accessible operand's ready priority by string content. The full contracts are in [semantics](LMX_semantics.en.md#operand-receiver), the [worked guide](LMX_semantics_guide.en.md#operand-templates).
-
-Compound assignments `+=`, `-=`, `*=`, `/=`, `%=`, `<<=`, `>>=`, `&=`, `^=`, `|=`, `**=` and power `**` are single operator tokens; spacing does not alter them. Standard power has `sys\priority("**") = 131`, calculated as `max(110, 130) + 1` on the existing scale. Its derived RHS minimum is also `131`, so equal-level power belongs to the right operand; a strict `p + 1` threshold would instead group left. This is the common binding policy, with no new public operand field or sign/bit encoding. [Numeric derivation and implementation boundary](EXPRESSION_ALGORITHM.md#power-priority). Power groups right and binds above multiplication/addition but below call, index, and field access. On its left it binds above unary `+`, `-`, and `~`; on its right it admits a unary operand. Thus `-2 ** 2` is `-(2 ** 2)`, `2 ** -2` is `2 ** (-2)`, `2 ** 3 ** 2` is `2 ** (3 ** 2)`, and `2 * 3 ** 2` is `2 * (3 ** 2)`; conversely, `2 ** 3 * 4` is `(2 ** 3) * 4`. `.(depth)**` and `[**]` retain level `131` and right grouping. `**=` retains assignment priority. `^` stays bitwise exclusive-or. Numeric admission and the result of negative powers follow LMX's numeric contract, not all of Python's semantics. [Compound assignment semantics](LMX_semantics.en.md#compound-assign) also govern effects; implementation acceptance verifies the common token and expression mechanisms.
+`sys\name` consumes the written identifier under its NAME contract; `sys\priority` obtains an available operator's ready priority. Neither query supplies missing operator fields or executes an implementation. See [operator contracts](LMX_semantics.en.md#operand-receiver) and [the shared grouping algorithm](EXPRESSION_ALGORITHM.md).
 
 <a id="expression-notation"></a>
-### Expression notation
+### Ordinary expressions and `linear`
 
-The `prefix` and `infix` operators select a notation for the following Expression region. Parentheses first delimit nested regions. Inside its region a notation operator binds before every ordinary operation, including `**`. The selection lasts to the end of that region. With no separate parentheses the enclosing expression parser supplies the boundary. Leaving the region restores the outer mode.
-
-In `prefix` the operation precedes its arguments. Strict prefix parsing makes no priority comparisons. Groups and uniquely determined application boundaries supply nesting. In `infix` the ordinary LMX grouper applies its precedence, associativity and ordinary prefix applications. Both notations use the same graph, operand selection and `left/depth/right` contract. The mode neither supplies a left argument nor changes the method's formals. An ambiguous role or boundary is refused at translation or during interpreted preparation before effects.
-
-For example, `prefix (op a (sub b c))` passes two right occurrences to `op`, `a` and the result of the `sub` group, with `left` absent. In `prefix (op a (infix (b + c * d)))` multiplication binds before addition inside the `infix` region. Ordinary `a ** b ** c` keeps its right grouping. Test this rule by comparing trees before user operations execute.
-
-**Source excerpt** — `Lingvamyxa_spec.txt`, 4259–4259.
-
-````text
-    i = 1
-````
-
-**Source excerpt** — `Lingvamyxa_spec.txt`, 4271–4271.
-
-````text
-    print: 1 + 2
-````
+`linear` is an ordinary receiver using the common written expression graph. It evaluates its region from left to right without priority comparisons at that level; explicit nested groups retain their boundaries. `linear(2 + 3 * 4)` gives 20, while the ordinary expression gives 14. It changes neither argument roles nor short-circuit behavior. The former notation-mode operators are removed; no special `linear` production, alternative parser or global mode is needed. Prefix/infix/suffix remain names of operator shapes.
 
 <a id="paths"></a>
 
@@ -895,7 +843,7 @@ The same spelling `@type` has two roles. In TYPE, including a declaration head, 
 
 The full declaration head and constructor order are retained for `[]@int: pointers`, `@[]int: arrayPtr`, `[][]int: plane`, `[][][]int: arr`, `[][3]int: matrix`, `[2][5]int: fixed`, and arbitrary supported finite pointer depth. A square declaration initializer is an admitted array-construction form in addition to type prefixes and index suffixes; the name is optional only where that receiver contract explicitly permits the anonymous form. See the [positive forms and composition matrix](TYPE_DECLARATION_FORMS.md).
 
-Prefix `@x` (a VALUE address), prefix `@T` (a TYPE constructor), and `\x` differ from declaration heads `@:` and paths `x\field`. `@x` explicitly obtains a numeric address; ordinary references do not require it. `\x` dereferences and does not execute code. Reserved `node` is lexical and stays fixed across nested bodies; it is not a synonym for the current DATA/stream recipient or a dynamically selected namespace. Field and index chains bind tighter than prefix operators. A scalar Array index must be nonnegative and within its allowed bounds. Diagnose a known negative index during preparation; L3 and interpreted L2 check reached computed indexes. Native L2 adds no automatic check, which does not make an invalid Array access valid. Express backward offsets from an existing address through a pointer, for example `@int: p @values[1]` and `\(p - 1)` within valid backing. Negative from-end slice bounds have their separate contract in [§30](#conditional-slice-grammar). L3 reduces adjacent indexes to one linear index with one length check; this is common index-path semantics, not a separate P0 parse. `arr[k]` is flat element access at any rank; the complete adjacent chain `arr[i][j][k]` uses coordinates of one flat Array. `struct[i]\[j]\[k]` is an ordinary indexed Structure path. When i selects struct2 and j selects field, `struct\struct2\field` corresponds to `struct[i]\[j]`, while `struct\struct2\field[k]` corresponds to `struct[i]\[j]\[k]`. No separate nested-container kind is introduced. P0 also parses `s\[N]field`: in a Structure in the role of data, it is the zero-based Nth occurrence of the name `field` at its root level, not an Array field; bare `s\field` is allowed only with one occurrence. A repeated declaration in data, including repeated declarations accepted from separate receiver streams, neither replaces the former one nor writes into it — it is one more occurrence of the name: after it the name is addressed only with the index of an occurrence, and access without an index is an error ([semantics](LMX_semantics.en.md#fields)). Fields do not use C `.` or `->`. Address and type semantics are in [L3](LMX_semantics.en.md) and [L2](L2_spec_en.md). The index suffix on a Structure, `S[i]`, is the same attached form; it reads a Structure's slot as an `@` reference ([semantics](LMX_semantics.en.md#structure-index)).
+Prefix `@x` (a VALUE address), prefix `@T` (a TYPE constructor), and `\x` differ from declaration heads `@:` and paths `x\field`. `@x` explicitly obtains a numeric address; whole structural references in actuals use explicit `@Struct`. `\x` dereferences and does not execute code. Reserved `node` is lexical and stays fixed across nested bodies; it is not a synonym for the current DATA/stream recipient or a dynamically selected namespace. Field and index chains bind tighter than prefix operators. A scalar Array index must be nonnegative and within its allowed bounds. Diagnose a known negative index during preparation; L3 and interpreted L2 check reached computed indexes. Native L2 adds no automatic check, which does not make an invalid Array access valid. Express backward offsets from an existing address through a pointer, for example `@int: p @values[1]` and `\(p - 1)` within valid backing. Negative from-end slice bounds have their separate contract in [§30](#conditional-slice-grammar). L3 reduces adjacent indexes to one linear index with one length check; this is common index-path semantics, not a separate P0 parse. `arr[k]` is flat element access at any rank; the complete adjacent chain `arr[i][j][k]` uses coordinates of one flat Array. `struct[i]\[j]\[k]` is an ordinary indexed Structure path. When i selects struct2 and j selects field, `struct\struct2\field` corresponds to `struct[i]\[j]`, while `struct\struct2\field[k]` corresponds to `struct[i]\[j]\[k]`. No separate nested-container kind is introduced. P0 also parses `s\[N]field`: in a Structure in the role of data, it is the zero-based Nth occurrence of the name `field` at its root level, not an Array field; bare `s\field` is allowed only with one occurrence. A repeated declaration in data, including repeated declarations accepted from separate receiver streams, neither replaces the former one nor writes into it — it is one more occurrence of the name: after it the name is addressed only with the index of an occurrence, and access without an index is an error ([semantics](LMX_semantics.en.md#fields)). Fields do not use C `.` or `->`. Address and type semantics are in [L3](LMX_semantics.en.md) and [L2](L2_spec_en.md). The index suffix on a Structure, `S[i]`, is the same attached form; it reads a Structure's slot as an `@` reference ([semantics](LMX_semantics.en.md#structure-index)).
 
 **Source excerpt** — `Lingvamyxa_spec.txt`, 7458–7460.
 
@@ -1237,10 +1185,9 @@ Square productions enter through `square_form`; the common P0 validates position
     indexed_or_named_occurrence ::= admitted_target access_suffix
                                     { access_suffix }
 
-    expression          ::= [ notation_operator ] expression_region
-    notation_operator   ::= "prefix" | "infix"
-    // The common parser supplies the bounded expression_region and its nested groups.
-    // Each nested Expression may select a mode; the grouper applies the selected notation.
+    expression          ::= expression_region
+    // One common parser retains the bounded region and its groups.
+    // linear(...) is an ordinary receiver Frame, not a separate grammar mode.
 ````
 
 <a id="normal-form"></a>
@@ -1365,7 +1312,7 @@ labels do not alter positional type compatibility. Dispatch on the resolved
 receiver's contract follows structural parsing and does not change written
 boundaries. The named declaration uses the ordinary expression operand `::`; it does not add a special signature delimiter or argument parser. The old named receiver is removed. The core type-token constructor `->` is another entry to the same signature kind.
 
-Expression is the ordinary Structure graph interpreted with a [structural grouper](LMX_semantics.en.md#expression-structural-grouping): it determines priorities, complete expression units and streams at the current tree level, independently of source spelling. For a left-hand group of places, the grouper gathers the references in one unnamed Structure. Application adaptation passes one `left` actual, preserves optional depth next, and passes the right arguments as an Array of references in `right`. `arg0 operand arg1 arg2 arg3` is the general form; a binary contract uses one right item, with no automatic fold or movement of the first right item into an absent left. The receiving contract selects whole-value or current-level sequence consumption. `(a b c) := (a c b)` therefore has one left bundle and three right values; three sibling RHS groups remain three Structure items. There is no extra conditional unwrapping pass after grouping. The grouper reads the clean graph. When translating Expression, ordinary `satisfies` against the operand template determines the role of a graph reference atom to a Structure. A result of `1` selects the operand and an established `0` preserves one whole Array of references (`[]@`). If both results are possible, translation rejects the expression before effects. Other reached Structures follow the name/actual-parent rule. Reference resolution preserves the actual parent. Whole VALUE/TYPE/DATA material is not automatically reclassified as CODE. `1 + ((2))` is 3; field collectors such as `(copy(Model))` remain containers for zero, one or many fields. `::` and modifiers keep DATA consumption and the common immediate-field reader; they gain no RHS evaluator. P0, ordinary callable W/E and the existing lifetime/effect rules remain intact. See [architecture and acceptance](EXPRESSION_GROUPING.md); execution is **NOT_RUN**.
+P0 preserves every written argument boundary: `f()` has no actuals, `f(())` one empty group, `f(a b)` two occurrences and `f((a b))` one group. The consumer processes one ordered actual sequence. Only a reached nonoperator lmx expands, including a computed result, restarting from its first inserted element. An anonymous group is not lmx. Whole named structural sources use `@S`; copy/merge/import check their source counts on the resulting sequence under their own contracts. The target is resolved explicitly and no alternative actual reading chooses it. [Current actual contract](LMX_semantics.en.md#whole-arguments).
 
 Generated LMX must preserve written anonymous groups, the current operand rule,
 blank-line root termination and explicit tail cutters. A reference sequence is
@@ -1380,7 +1327,6 @@ and the [signature interchangeability rule](LMX_semantics.en.md#fn-forms-equival
 The [unified contract](CORE_SEQUENCES_REGEX.en.md#types) supplies NAME/TYPE/VALUE roles after the common structural parse. Empty and nonempty square regions remain distinguishable in the graph, including spans and roundtrip. A leading square region in TYPE can give an extent; a square suffix on a VALUE is an index or slice. An occurrence step `\[N]name` consumes the written name with its occurrence number ([§33](#sized-array-postfix)). Prefix @ before a VALUE addresses it; prefix @ before a complete TYPE requirement constructs a reference type. The symbolic TYPE atom @ in []@ is accepted by the common normalizer. Type interning, array creation, and initializer execution do not occur in P0.
 
 `then`, `times`, `atLeast`, `atMost`, and `optional` are ordinary discovered Expression operands. Repetition has multiplication priority; then has addition priority; the existing | retains its priority and gains a Pattern branch. Arity is checked after grouping. Neither these words nor ordinary sequence receiver names create a new grammar or change the common structural grouping or the application adapter. All exact contracts and examples are in [the Expression and Pattern sections](CORE_SEQUENCES_REGEX.en.md#patterns).
-
 
 <a id="conditional-slice-grammar"></a>
 
@@ -1471,7 +1417,6 @@ Decimals `1.5`, `.5`, `1.` and `1.+2` retain their numeric reading; the last con
 The square helper owns only its current-level separators and closing `]`. On `{`, `(`, nested `[` or a literal it delegates the complete region to the common parser and resumes from the returned `nextPosition`; it does not search for nested closers, particularly `}`. Its successful result points immediately after its own `]`. Source grouping is finished before the pure-graph Expression grouper runs. The full interface, slice/axis boundary policies and phase contracts are in [BRACKET_SUBPARSER](BRACKET_SUBPARSER.en.md).
 
 `fuse(expression)` is an ordinary RAW receiver. The source parser does not decide eligibility. The required initial executor profile is Scalar/Map with a fresh result; reductions, contractions and merged stores require explicitly supported additional profiles.
-
 
 <a id="array-rank-and-values"></a>
 
@@ -1573,7 +1518,6 @@ and positive depth=3 on a rank-three Array reaches scalar elements. It does not
 count separately allocated blocks or recursively followed references.
 Production P0/translator/runtime acceptance: **NOT_RUN**.
 
-
 <a id="dynamic-type-postfix"></a>
 
 ## 32. Dynamic type-prefix counts
@@ -1637,7 +1581,6 @@ These dynamic count forms are specified here; production implementation and
 acceptance are not supplied by this documentation patch.
 Production P0/translator/runtime: **NOT_RUN**. The previous 14 Array-storage
 host checks do not validate dynamic prefixes.
-
 
 <a id="sized-array-postfix"></a>
 

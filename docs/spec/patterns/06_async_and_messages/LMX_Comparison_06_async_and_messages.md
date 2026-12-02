@@ -1,6 +1,6 @@
 # Асинхронность, исполнители и Message
 
-Редакция 30 ноября 2026 года. Полные размеры листингов.
+Редакция 1 декабря 2026 года. Полные размеры листингов.
 
 ## Асинхронность, исполнители и Message
 
@@ -19,7 +19,7 @@
 | 088 | Structured Concurrency | <span style="color:#176233"><u>316</u></span> | 517 | 602 | Сценарий |
 | 089 | Supervision Tree | 205 | <span style="color:#176233"><u>181</u></span> | 269 | Сценарий |
 | 090 | MapReduce | <span style="color:#176233"><u>216</u></span> | 290 | 267 | Сценарий |
-| 109 | Request-Response / Ask | 900 | <span style="color:#176233"><u>799</u></span> | 1024 | Сценарий |
+| 109 | Request-Response / Ask | 907 | <span style="color:#176233"><u>799</u></span> | 1024 | Сценарий |
 | 110 | Become / Selective Stash | 1072 | <span style="color:#176233"><u>936</u></span> | 1120 | Сценарий |
 | 111 | Phased Message Lifecycle | 1482 | <span style="color:#176233"><u>1233</u></span> | 1858 | Сценарий |
 | 112 | External Blocking Adapter | <span style="color:#176233"><u>837</u></span> | 1031 | 1109 | Сценарий |

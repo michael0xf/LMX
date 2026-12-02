@@ -19,18 +19,18 @@ FxReentryOnceInner:
 FxReentryOnceOuter:
     return: int
     read:
-        throws: copy(FxThrows\lazyfixture)
+        throws: copy(@FxThrows\lazyfixture)
         FxReentryOnceJournal\outerCalls += 1
         return: FxReentryOnceJournal\inner() + 1
 
 FxReentryOnceCase:
     return: int
     run:
-        throws: copy(FxThrows\adapter) FxLazyCycle FxRecordArity
+        throws: copy(@FxThrows\adapter) FxLazyCycle FxRecordArity
         FxReentryOnceJournal\outerCalls := 0
         FxReentryOnceJournal\innerCalls := 0
-        @: inner FxOnce\once(FxReentryOnceInner\read)
-        @: outer FxOnce\once(FxReentryOnceOuter\read)
+        @: inner FxOnce\once(@FxReentryOnceInner\read)
+        @: outer FxOnce\once(@FxReentryOnceOuter\read)
         FxReentryOnceJournal\inner := inner
         FxReentryOnceJournal\outer := outer
         int: first outer()

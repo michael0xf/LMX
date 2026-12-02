@@ -1,6 +1,6 @@
 {
   "format": "lmx-full-dual-style-statistics-v1",
-  "edition": "2026-11-30",
+  "edition": "2026-12-01",
   "metric": "Full nonwhitespace Unicode source, all declarations, local helpers, comments and Throws included; LF normalized.",
   "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
   "ratio": "foreign / full LMX style; only complete pairs, with identical membership for both ratios; no cross-suite language ranking",
@@ -23,28 +23,28 @@
       "lmx_only": 0,
       "lmx_variants": {
         "procedural": {
-          "all_characters": 5597,
-          "paired_characters": 2575,
-          "paired_ratio": 1.0850485436893205
+          "all_characters": 5607,
+          "paired_characters": 2586,
+          "paired_ratio": 1.0804331013147719
         },
         "functional": {
-          "all_characters": 5106,
-          "paired_characters": 2127,
-          "paired_ratio": 1.313587212035731
+          "all_characters": 5110,
+          "paired_characters": 2132,
+          "paired_ratio": 1.3105065666041276
         }
       },
       "paired_foreign_characters": 2794,
       "implementation_comparisons": 7,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
-      "all_lmx_procedural_characters": 5597,
-      "paired_lmx_procedural_characters": 2575,
-      "paired_procedural_ratio": 1.0850485436893205,
-      "all_lmx_functional_characters": 5106,
-      "paired_lmx_functional_characters": 2127,
-      "paired_functional_ratio": 1.313587212035731,
-      "all_lmx_characters": 5106,
-      "paired_lmx_characters": 2127,
-      "paired_ratio": 1.313587212035731
+      "all_lmx_procedural_characters": 5607,
+      "paired_lmx_procedural_characters": 2586,
+      "paired_procedural_ratio": 1.0804331013147719,
+      "all_lmx_functional_characters": 5110,
+      "paired_lmx_functional_characters": 2132,
+      "paired_functional_ratio": 1.3105065666041276,
+      "all_lmx_characters": 5110,
+      "paired_lmx_characters": 2132,
+      "paired_ratio": 1.3105065666041276
     },
     {
       "suite": "julia",
@@ -56,28 +56,28 @@
       "lmx_only": 0,
       "lmx_variants": {
         "procedural": {
-          "all_characters": 10104,
-          "paired_characters": 10104,
-          "paired_ratio": 0.2723673792557403
+          "all_characters": 10106,
+          "paired_characters": 10106,
+          "paired_ratio": 0.2723134771422917
         },
         "functional": {
-          "all_characters": 5190,
-          "paired_characters": 5190,
-          "paired_ratio": 0.5302504816955684
+          "all_characters": 5203,
+          "paired_characters": 5203,
+          "paired_ratio": 0.5289256198347108
         }
       },
       "paired_foreign_characters": 2752,
       "implementation_comparisons": 4,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
-      "all_lmx_procedural_characters": 10104,
-      "paired_lmx_procedural_characters": 10104,
-      "paired_procedural_ratio": 0.2723673792557403,
-      "all_lmx_functional_characters": 5190,
-      "paired_lmx_functional_characters": 5190,
-      "paired_functional_ratio": 0.5302504816955684,
-      "all_lmx_characters": 5190,
-      "paired_lmx_characters": 5190,
-      "paired_ratio": 0.5302504816955684
+      "all_lmx_procedural_characters": 10106,
+      "paired_lmx_procedural_characters": 10106,
+      "paired_procedural_ratio": 0.2723134771422917,
+      "all_lmx_functional_characters": 5203,
+      "paired_lmx_functional_characters": 5203,
+      "paired_functional_ratio": 0.5289256198347108,
+      "all_lmx_characters": 5203,
+      "paired_lmx_characters": 5203,
+      "paired_ratio": 0.5289256198347108
     },
     {
       "suite": "perl",
@@ -89,28 +89,28 @@
       "lmx_only": 0,
       "lmx_variants": {
         "procedural": {
-          "all_characters": 10965,
-          "paired_characters": 10965,
-          "paired_ratio": 0.36142270861833103
+          "all_characters": 10968,
+          "paired_characters": 10968,
+          "paired_ratio": 0.3613238512035011
         },
         "functional": {
-          "all_characters": 6280,
-          "paired_characters": 6280,
-          "paired_ratio": 0.6310509554140128
+          "all_characters": 6346,
+          "paired_characters": 6346,
+          "paired_ratio": 0.6244878663725181
         }
       },
       "paired_foreign_characters": 3963,
       "implementation_comparisons": 7,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
-      "all_lmx_procedural_characters": 10965,
-      "paired_lmx_procedural_characters": 10965,
-      "paired_procedural_ratio": 0.36142270861833103,
-      "all_lmx_functional_characters": 6280,
-      "paired_lmx_functional_characters": 6280,
-      "paired_functional_ratio": 0.6310509554140128,
-      "all_lmx_characters": 6280,
-      "paired_lmx_characters": 6280,
-      "paired_ratio": 0.6310509554140128
+      "all_lmx_procedural_characters": 10968,
+      "paired_lmx_procedural_characters": 10968,
+      "paired_procedural_ratio": 0.3613238512035011,
+      "all_lmx_functional_characters": 6346,
+      "paired_lmx_functional_characters": 6346,
+      "paired_functional_ratio": 0.6244878663725181,
+      "all_lmx_characters": 6346,
+      "paired_lmx_characters": 6346,
+      "paired_ratio": 0.6244878663725181
     },
     {
       "suite": "sbcl",
@@ -122,28 +122,28 @@
       "lmx_only": 0,
       "lmx_variants": {
         "procedural": {
-          "all_characters": 6911,
-          "paired_characters": 6476,
-          "paired_ratio": 0.6811303273625695
+          "all_characters": 6931,
+          "paired_characters": 6496,
+          "paired_ratio": 0.6790332512315271
         },
         "functional": {
-          "all_characters": 6319,
-          "paired_characters": 5743,
-          "paired_ratio": 0.7680654710081839
+          "all_characters": 6336,
+          "paired_characters": 5759,
+          "paired_ratio": 0.7659315853446779
         }
       },
       "paired_foreign_characters": 4411,
       "implementation_comparisons": 6,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
-      "all_lmx_procedural_characters": 6911,
-      "paired_lmx_procedural_characters": 6476,
-      "paired_procedural_ratio": 0.6811303273625695,
-      "all_lmx_functional_characters": 6319,
-      "paired_lmx_functional_characters": 5743,
-      "paired_functional_ratio": 0.7680654710081839,
-      "all_lmx_characters": 6319,
-      "paired_lmx_characters": 5743,
-      "paired_ratio": 0.7680654710081839
+      "all_lmx_procedural_characters": 6931,
+      "paired_lmx_procedural_characters": 6496,
+      "paired_procedural_ratio": 0.6790332512315271,
+      "all_lmx_functional_characters": 6336,
+      "paired_lmx_functional_characters": 5759,
+      "paired_functional_ratio": 0.7659315853446779,
+      "all_lmx_characters": 6336,
+      "paired_lmx_characters": 5759,
+      "paired_ratio": 0.7659315853446779
     }
   ],
   "examples": [
@@ -155,18 +155,18 @@
       "comparison_status": "complete_pair",
       "lmx_variants": {
         "procedural": {
-          "characters": 191,
-          "characters_with_whitespace": 298,
+          "characters": 193,
+          "characters_with_whitespace": 300,
           "nonblank_lines": 14,
-          "utf8_bytes": 298,
-          "sha256": "5c9e0e0175c28a8002667ba607c18ef246b4de250362328ac0605a907a762061"
+          "utf8_bytes": 300,
+          "sha256": "1b2329d7dbea9f72313db3c125ceea1268a8176b94a51d2d62595f3de46b34a1"
         },
         "functional": {
-          "characters": 191,
-          "characters_with_whitespace": 298,
+          "characters": 193,
+          "characters_with_whitespace": 300,
           "nonblank_lines": 14,
-          "utf8_bytes": 298,
-          "sha256": "5c9e0e0175c28a8002667ba607c18ef246b4de250362328ac0605a907a762061"
+          "utf8_bytes": 300,
+          "sha256": "1b2329d7dbea9f72313db3c125ceea1268a8176b94a51d2d62595f3de46b34a1"
         }
       },
       "lmx_sources": {
@@ -174,20 +174,20 @@
         "functional": "haskell_comparision/source/lmx/H01.lm3"
       },
       "ratios": {
-        "procedural": 1.3403141361256545,
-        "functional": 1.3403141361256545
+        "procedural": 1.3264248704663213,
+        "functional": 1.3264248704663213
       },
       "style_relation": "same_minimal_form",
       "style_note": "Сценарий наблюдает две записи и два чтения одной callable-ячейки. Эти эффекты обязательны в обоих стилях; прямой вызов выбранной функции уже является минимальной композицией.",
       "lmx": {
-        "characters": 191,
-        "characters_with_whitespace": 298,
+        "characters": 193,
+        "characters_with_whitespace": 300,
         "nonblank_lines": 14,
-        "utf8_bytes": 298,
-        "sha256": "5c9e0e0175c28a8002667ba607c18ef246b4de250362328ac0605a907a762061"
+        "utf8_bytes": 300,
+        "sha256": "1b2329d7dbea9f72313db3c125ceea1268a8176b94a51d2d62595f3de46b34a1"
       },
       "lmx_source": "haskell_comparision/source/lmx/H01.lm3",
-      "ratio": 1.3403141361256545,
+      "ratio": 1.3264248704663213,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 256,
@@ -214,18 +214,18 @@
       "comparison_status": "related_analogy",
       "lmx_variants": {
         "procedural": {
-          "characters": 245,
-          "characters_with_whitespace": 362,
+          "characters": 246,
+          "characters_with_whitespace": 363,
           "nonblank_lines": 14,
-          "utf8_bytes": 362,
-          "sha256": "9809f081a0f5bde159b0a944d03cfa30275a5667d3ef8341323183ccee166702"
+          "utf8_bytes": 363,
+          "sha256": "728219099ff56a37b0977cff194184ae4b02bd08618952f4800cceac2a25b401"
         },
         "functional": {
-          "characters": 215,
-          "characters_with_whitespace": 310,
+          "characters": 216,
+          "characters_with_whitespace": 311,
           "nonblank_lines": 12,
-          "utf8_bytes": 310,
-          "sha256": "6e3810038be0f44f703144ed2effb616174b3e1223a4b4d28da5532f91460e22"
+          "utf8_bytes": 311,
+          "sha256": "098b4b7f650736db23002473480f61a8328b25b46bb8e9e6aaf8858bd8e1b6f9"
         }
       },
       "lmx_sources": {
@@ -239,11 +239,11 @@
       "style_relation": "distinct",
       "style_note": "Процедурный вариант сохраняет результаты двух вызовов явно; функциональный объединяет их арифметическим выражением. Позиционное принятие сигнатуры и именованные аргументы проверяются одинаково.",
       "lmx": {
-        "characters": 215,
-        "characters_with_whitespace": 310,
+        "characters": 216,
+        "characters_with_whitespace": 311,
         "nonblank_lines": 12,
-        "utf8_bytes": 310,
-        "sha256": "6e3810038be0f44f703144ed2effb616174b3e1223a4b4d28da5532f91460e22"
+        "utf8_bytes": 311,
+        "sha256": "098b4b7f650736db23002473480f61a8328b25b46bb8e9e6aaf8858bd8e1b6f9"
       },
       "lmx_source": "haskell_comparision/source/lmx/H02.lm3",
       "ratio": null,
@@ -273,18 +273,18 @@
       "comparison_status": "complete_pair",
       "lmx_variants": {
         "procedural": {
-          "characters": 495,
-          "characters_with_whitespace": 741,
+          "characters": 503,
+          "characters_with_whitespace": 750,
           "nonblank_lines": 31,
-          "utf8_bytes": 741,
-          "sha256": "6505baaf9fa1353319900de9484fd8dff8d5e85d4800c6596537df59f905a8d1"
+          "utf8_bytes": 750,
+          "sha256": "ae38b07daab4d98f010632be8f98aa2715033f417deec0b72d1b584715b47891"
         },
         "functional": {
-          "characters": 239,
-          "characters_with_whitespace": 351,
+          "characters": 241,
+          "characters_with_whitespace": 353,
           "nonblank_lines": 14,
-          "utf8_bytes": 351,
-          "sha256": "29df456d160dbebb7f55cdc14c13dac04a0ff1918f2d84d9370fb7efb4afba33"
+          "utf8_bytes": 353,
+          "sha256": "d19bc66d2fdf5dd8d04331fbc98e21aa95045dd7aa2b723947d5873b10a4b73f"
         }
       },
       "lmx_sources": {
@@ -292,20 +292,20 @@
         "functional": "haskell_comparision/source/lmx/H03.lm3"
       },
       "ratios": {
-        "procedural": 0.2767676767676768,
-        "functional": 0.5732217573221757
+        "procedural": 0.27236580516898606,
+        "functional": 0.5684647302904564
       },
       "style_relation": "distinct",
       "style_note": "Процедурный вариант целиком показывает отдельные копии окружения и прямой вызов. Функциональный использует общий partial; сохранённый вход не становится доступным именованным аргументом остаточной функции.",
       "lmx": {
-        "characters": 239,
-        "characters_with_whitespace": 351,
+        "characters": 241,
+        "characters_with_whitespace": 353,
         "nonblank_lines": 14,
-        "utf8_bytes": 351,
-        "sha256": "29df456d160dbebb7f55cdc14c13dac04a0ff1918f2d84d9370fb7efb4afba33"
+        "utf8_bytes": 353,
+        "sha256": "d19bc66d2fdf5dd8d04331fbc98e21aa95045dd7aa2b723947d5873b10a4b73f"
       },
       "lmx_source": "haskell_comparision/source/lmx/H03.lm3",
-      "ratio": 0.5732217573221757,
+      "ratio": 0.5684647302904564,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 137,
@@ -332,18 +332,18 @@
       "comparison_status": "complete_pair",
       "lmx_variants": {
         "procedural": {
-          "characters": 265,
-          "characters_with_whitespace": 422,
+          "characters": 266,
+          "characters_with_whitespace": 423,
           "nonblank_lines": 17,
-          "utf8_bytes": 422,
-          "sha256": "f95caed4e498307ca0786adc291705127094c7a6cf9a52950360d0cb29d5661c"
+          "utf8_bytes": 423,
+          "sha256": "4405a277012d81a467b2f615498c26bb765de814a104fb8ca3fec51232c41b41"
         },
         "functional": {
-          "characters": 205,
-          "characters_with_whitespace": 318,
+          "characters": 206,
+          "characters_with_whitespace": 319,
           "nonblank_lines": 13,
-          "utf8_bytes": 318,
-          "sha256": "8df2b2495dbe10e31c0230e9f3b0b5a66dfb4d70a636be3d735e0e64a46c1234"
+          "utf8_bytes": 319,
+          "sha256": "3ecac2190be105933b369d970cd5df2f6d98c90cfd472023241fff74c00f1e94"
         }
       },
       "lmx_sources": {
@@ -351,20 +351,20 @@
         "functional": "haskell_comparision/source/lmx/H04.lm3"
       },
       "ratios": {
-        "procedural": 0.6113207547169811,
-        "functional": 0.7902439024390244
+        "procedural": 0.6090225563909775,
+        "functional": 0.7864077669902912
       },
       "style_relation": "distinct",
       "style_note": "Процедурный вариант сохраняет четыре наблюдения по шагам; функциональный непосредственно компонует их. Оба проверяют отсутствующий аргумент, явные25/0 и повторное значение по умолчанию.",
       "lmx": {
-        "characters": 205,
-        "characters_with_whitespace": 318,
+        "characters": 206,
+        "characters_with_whitespace": 319,
         "nonblank_lines": 13,
-        "utf8_bytes": 318,
-        "sha256": "8df2b2495dbe10e31c0230e9f3b0b5a66dfb4d70a636be3d735e0e64a46c1234"
+        "utf8_bytes": 319,
+        "sha256": "3ecac2190be105933b369d970cd5df2f6d98c90cfd472023241fff74c00f1e94"
       },
       "lmx_source": "haskell_comparision/source/lmx/H04.lm3",
-      "ratio": 0.7902439024390244,
+      "ratio": 0.7864077669902912,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 162,
@@ -391,18 +391,18 @@
       "comparison_status": "related_analogy",
       "lmx_variants": {
         "procedural": {
-          "characters": 264,
-          "characters_with_whitespace": 445,
+          "characters": 269,
+          "characters_with_whitespace": 451,
           "nonblank_lines": 19,
-          "utf8_bytes": 445,
-          "sha256": "ed0eeca9387d09e0a5e18e3ec7894ffd5d3dc37e9a5e34b1b12017572d64ea0b"
+          "utf8_bytes": 451,
+          "sha256": "53d8489650db4b6d0dd98bc435b6d4b7d89d1a38f464cc92b9e771f04946019b"
         },
         "functional": {
-          "characters": 252,
-          "characters_with_whitespace": 411,
+          "characters": 257,
+          "characters_with_whitespace": 417,
           "nonblank_lines": 17,
-          "utf8_bytes": 411,
-          "sha256": "410f52473a245313ed363bdbef12bfbd333fdfaeecf40b777d29030ab13eb9db"
+          "utf8_bytes": 417,
+          "sha256": "2721d27caa6b7b1f3aa541652771195486138ae9a371e7e9a1738a6e33210cc5"
         }
       },
       "lmx_sources": {
@@ -416,11 +416,11 @@
       "style_relation": "distinct",
       "style_note": "Копирование графа и последующая запись в источник обязательны. Процедурный вариант сохраняет два чтения; функциональный объединяет их выражением, сохраняя динамический и лексический пути.",
       "lmx": {
-        "characters": 252,
-        "characters_with_whitespace": 411,
+        "characters": 257,
+        "characters_with_whitespace": 417,
         "nonblank_lines": 17,
-        "utf8_bytes": 411,
-        "sha256": "410f52473a245313ed363bdbef12bfbd333fdfaeecf40b777d29030ab13eb9db"
+        "utf8_bytes": 417,
+        "sha256": "2721d27caa6b7b1f3aa541652771195486138ae9a371e7e9a1738a6e33210cc5"
       },
       "lmx_source": "haskell_comparision/source/lmx/H05.lm3",
       "ratio": null,
@@ -509,18 +509,18 @@
       "comparison_status": "related_analogy",
       "lmx_variants": {
         "procedural": {
-          "characters": 354,
-          "characters_with_whitespace": 502,
+          "characters": 325,
+          "characters_with_whitespace": 469,
           "nonblank_lines": 22,
-          "utf8_bytes": 502,
-          "sha256": "37c80f57054abb22f7bdea1153c9b0f319d3db236466e4994df220c7a09bd225"
+          "utf8_bytes": 469,
+          "sha256": "58b688cf9187c4127ce9c01ac6546f49d218ce72cdf62e9800031f13aa80d214"
         },
         "functional": {
-          "characters": 354,
-          "characters_with_whitespace": 502,
+          "characters": 325,
+          "characters_with_whitespace": 469,
           "nonblank_lines": 22,
-          "utf8_bytes": 502,
-          "sha256": "37c80f57054abb22f7bdea1153c9b0f319d3db236466e4994df220c7a09bd225"
+          "utf8_bytes": 469,
+          "sha256": "58b688cf9187c4127ce9c01ac6546f49d218ce72cdf62e9800031f13aa80d214"
         }
       },
       "lmx_sources": {
@@ -534,11 +534,11 @@
       "style_relation": "same_minimal_form",
       "style_note": "Это проверка prepared/raw ролей и повторного вычисления исходного occurrence. Замена сохраняемого узла на lambda или заранее вычисленное значение изменила бы договор, поэтому минимальная запись общая.",
       "lmx": {
-        "characters": 354,
-        "characters_with_whitespace": 502,
+        "characters": 325,
+        "characters_with_whitespace": 469,
         "nonblank_lines": 22,
-        "utf8_bytes": 502,
-        "sha256": "37c80f57054abb22f7bdea1153c9b0f319d3db236466e4994df220c7a09bd225"
+        "utf8_bytes": 469,
+        "sha256": "58b688cf9187c4127ce9c01ac6546f49d218ce72cdf62e9800031f13aa80d214"
       },
       "lmx_source": "haskell_comparision/source/lmx/H07.lm3",
       "ratio": null,
@@ -686,18 +686,18 @@
       "comparison_status": "related_analogy",
       "lmx_variants": {
         "procedural": {
-          "characters": 184,
-          "characters_with_whitespace": 258,
+          "characters": 186,
+          "characters_with_whitespace": 260,
           "nonblank_lines": 11,
-          "utf8_bytes": 258,
-          "sha256": "44ab8ad94a93860b38f084465e82020ab6ee52f28d043d576acb698ea93867bc"
+          "utf8_bytes": 260,
+          "sha256": "c3509b510013061b88c017c8c57b78334770bcda6073607bc656bc410f0615cd"
         },
         "functional": {
-          "characters": 183,
-          "characters_with_whitespace": 257,
+          "characters": 185,
+          "characters_with_whitespace": 259,
           "nonblank_lines": 11,
-          "utf8_bytes": 257,
-          "sha256": "7c9c547785d0630e2a6e524650ad4be5a2ab3b0bb99cdcca99f53e0dba75dd4f"
+          "utf8_bytes": 259,
+          "sha256": "81c61f50a26a05648d756ba5bf1d79412cd20d7a6318259975e023209fbd7351"
         }
       },
       "lmx_sources": {
@@ -711,11 +711,11 @@
       "style_relation": "distinct",
       "style_note": "Процедурный вариант использует прямой merge полей, функциональный — канонический derive. Оба добавляют отсутствовавшее поле depth и сохраняют исходные структуры.",
       "lmx": {
-        "characters": 183,
-        "characters_with_whitespace": 257,
+        "characters": 185,
+        "characters_with_whitespace": 259,
         "nonblank_lines": 11,
-        "utf8_bytes": 257,
-        "sha256": "7c9c547785d0630e2a6e524650ad4be5a2ab3b0bb99cdcca99f53e0dba75dd4f"
+        "utf8_bytes": 259,
+        "sha256": "81c61f50a26a05648d756ba5bf1d79412cd20d7a6318259975e023209fbd7351"
       },
       "lmx_source": "haskell_comparision/source/lmx/R01.lm3",
       "ratio": null,
@@ -745,18 +745,18 @@
       "comparison_status": "related_analogy",
       "lmx_variants": {
         "procedural": {
-          "characters": 93,
-          "characters_with_whitespace": 169,
+          "characters": 96,
+          "characters_with_whitespace": 172,
           "nonblank_lines": 10,
-          "utf8_bytes": 169,
-          "sha256": "e2fc29d306076753d8fd7d9f777ddb59356ca0ea7ef640ab4007220e07ac0089"
+          "utf8_bytes": 172,
+          "sha256": "591990ddf16614dc81c41f0d7600a231704451804b77e9a44703a6120333fc08"
         },
         "functional": {
-          "characters": 93,
-          "characters_with_whitespace": 169,
+          "characters": 96,
+          "characters_with_whitespace": 172,
           "nonblank_lines": 10,
-          "utf8_bytes": 169,
-          "sha256": "e2fc29d306076753d8fd7d9f777ddb59356ca0ea7ef640ab4007220e07ac0089"
+          "utf8_bytes": 172,
+          "sha256": "591990ddf16614dc81c41f0d7600a231704451804b77e9a44703a6120333fc08"
         }
       },
       "lmx_sources": {
@@ -770,11 +770,11 @@
       "style_relation": "same_minimal_form",
       "style_note": "Групповое присваивание принимает поток полей `copy(Pair)` напрямую; внешняя группа вокруг `copy` для этого списка мест не нужна. В обоих стилях сохранены позиционные записи a=2 и b=7, чтение всех правых значений до первой записи и результат 27. Минимальная форма общая.",
       "lmx": {
-        "characters": 93,
-        "characters_with_whitespace": 169,
+        "characters": 96,
+        "characters_with_whitespace": 172,
         "nonblank_lines": 10,
-        "utf8_bytes": 169,
-        "sha256": "e2fc29d306076753d8fd7d9f777ddb59356ca0ea7ef640ab4007220e07ac0089"
+        "utf8_bytes": 172,
+        "sha256": "591990ddf16614dc81c41f0d7600a231704451804b77e9a44703a6120333fc08"
       },
       "lmx_source": "haskell_comparision/source/lmx/R02.lm3",
       "ratio": null,
@@ -804,18 +804,18 @@
       "comparison_status": "related_analogy",
       "lmx_variants": {
         "procedural": {
-          "characters": 226,
-          "characters_with_whitespace": 347,
+          "characters": 231,
+          "characters_with_whitespace": 353,
           "nonblank_lines": 15,
-          "utf8_bytes": 347,
-          "sha256": "8a0f6994503baba726d5244625f31cfd5edc48111741b22d6af0ba37aa2d99fa"
+          "utf8_bytes": 353,
+          "sha256": "28e4acf03eedb3643d767bf85efa9899021865e7449af6cf2beff835fbc79f5d"
         },
         "functional": {
-          "characters": 226,
-          "characters_with_whitespace": 347,
+          "characters": 231,
+          "characters_with_whitespace": 353,
           "nonblank_lines": 15,
-          "utf8_bytes": 347,
-          "sha256": "8a0f6994503baba726d5244625f31cfd5edc48111741b22d6af0ba37aa2d99fa"
+          "utf8_bytes": 353,
+          "sha256": "28e4acf03eedb3643d767bf85efa9899021865e7449af6cf2beff835fbc79f5d"
         }
       },
       "lmx_sources": {
@@ -829,11 +829,11 @@
       "style_relation": "same_minimal_form",
       "style_note": "Обязательны import исходного владельца, copy графа и запись в владельца копии. Эти наблюдаемые операции одинаковы; искусственная функциональная обвязка не вводится.",
       "lmx": {
-        "characters": 226,
-        "characters_with_whitespace": 347,
+        "characters": 231,
+        "characters_with_whitespace": 353,
         "nonblank_lines": 15,
-        "utf8_bytes": 347,
-        "sha256": "8a0f6994503baba726d5244625f31cfd5edc48111741b22d6af0ba37aa2d99fa"
+        "utf8_bytes": 353,
+        "sha256": "28e4acf03eedb3643d767bf85efa9899021865e7449af6cf2beff835fbc79f5d"
       },
       "lmx_source": "haskell_comparision/source/lmx/R03.lm3",
       "ratio": null,
@@ -922,18 +922,18 @@
       "comparison_status": "related_analogy",
       "lmx_variants": {
         "procedural": {
-          "characters": 189,
-          "characters_with_whitespace": 262,
+          "characters": 196,
+          "characters_with_whitespace": 269,
           "nonblank_lines": 11,
-          "utf8_bytes": 262,
-          "sha256": "89651e6ebb49598ba2835aa155dc1ada59ad18b3bfea79ad3f47d844e66f2ecf"
+          "utf8_bytes": 269,
+          "sha256": "e5c4efe7c65b4003bc9eac99ec2bb42d753e426459cd6a6223ef2116cc858a97"
         },
         "functional": {
-          "characters": 189,
-          "characters_with_whitespace": 262,
+          "characters": 196,
+          "characters_with_whitespace": 269,
           "nonblank_lines": 11,
-          "utf8_bytes": 262,
-          "sha256": "89651e6ebb49598ba2835aa155dc1ada59ad18b3bfea79ad3f47d844e66f2ecf"
+          "utf8_bytes": 269,
+          "sha256": "e5c4efe7c65b4003bc9eac99ec2bb42d753e426459cd6a6223ef2116cc858a97"
         }
       },
       "lmx_sources": {
@@ -947,11 +947,11 @@
       "style_relation": "same_minimal_form",
       "style_note": "Оба стиля должны выполнить настоящий graph copy и проверить сохранённую общую цель после записи. Числовая имитация или сборка новой записи не эквивалентна этому договору.",
       "lmx": {
-        "characters": 189,
-        "characters_with_whitespace": 262,
+        "characters": 196,
+        "characters_with_whitespace": 269,
         "nonblank_lines": 11,
-        "utf8_bytes": 262,
-        "sha256": "89651e6ebb49598ba2835aa155dc1ada59ad18b3bfea79ad3f47d844e66f2ecf"
+        "utf8_bytes": 269,
+        "sha256": "e5c4efe7c65b4003bc9eac99ec2bb42d753e426459cd6a6223ef2116cc858a97"
       },
       "lmx_source": "haskell_comparision/source/lmx/R06a.lm3",
       "ratio": null,
@@ -981,18 +981,18 @@
       "comparison_status": "related_analogy",
       "lmx_variants": {
         "procedural": {
-          "characters": 140,
-          "characters_with_whitespace": 215,
+          "characters": 146,
+          "characters_with_whitespace": 222,
           "nonblank_lines": 10,
-          "utf8_bytes": 215,
-          "sha256": "c82796e0bd852ba87fb83763dbb8dbcb8b15117a2687da61292660bab4347561"
+          "utf8_bytes": 222,
+          "sha256": "da47f9648442899d020cf3e69710aff8b25672281775717b864a5bfd75b90a35"
         },
         "functional": {
-          "characters": 140,
-          "characters_with_whitespace": 215,
+          "characters": 146,
+          "characters_with_whitespace": 222,
           "nonblank_lines": 10,
-          "utf8_bytes": 215,
-          "sha256": "c82796e0bd852ba87fb83763dbb8dbcb8b15117a2687da61292660bab4347561"
+          "utf8_bytes": 222,
+          "sha256": "da47f9648442899d020cf3e69710aff8b25672281775717b864a5bfd75b90a35"
         }
       },
       "lmx_sources": {
@@ -1006,11 +1006,11 @@
       "style_relation": "same_minimal_form",
       "style_note": "Оба стиля обязаны сохранить и проверить цикл графа. copy, запись через self и чтение исходника — минимальные необходимые операции.",
       "lmx": {
-        "characters": 140,
-        "characters_with_whitespace": 215,
+        "characters": 146,
+        "characters_with_whitespace": 222,
         "nonblank_lines": 10,
-        "utf8_bytes": 215,
-        "sha256": "c82796e0bd852ba87fb83763dbb8dbcb8b15117a2687da61292660bab4347561"
+        "utf8_bytes": 222,
+        "sha256": "da47f9648442899d020cf3e69710aff8b25672281775717b864a5bfd75b90a35"
       },
       "lmx_source": "haskell_comparision/source/lmx/R06b.lm3",
       "ratio": null,
@@ -1040,18 +1040,18 @@
       "comparison_status": "related_analogy",
       "lmx_variants": {
         "procedural": {
-          "characters": 159,
-          "characters_with_whitespace": 266,
+          "characters": 156,
+          "characters_with_whitespace": 263,
           "nonblank_lines": 12,
-          "utf8_bytes": 266,
-          "sha256": "c217ade3cd30247ba7e03c5435d98caf05aa146218c86715089ebd074506f9cb"
+          "utf8_bytes": 263,
+          "sha256": "b4589a4bf38c9cfbdeaaa37b7b33a8b67e3e214a4ee2642fd9e2ab2dfd3be460"
         },
         "functional": {
-          "characters": 159,
-          "characters_with_whitespace": 266,
+          "characters": 156,
+          "characters_with_whitespace": 263,
           "nonblank_lines": 12,
-          "utf8_bytes": 266,
-          "sha256": "c217ade3cd30247ba7e03c5435d98caf05aa146218c86715089ebd074506f9cb"
+          "utf8_bytes": 263,
+          "sha256": "b4589a4bf38c9cfbdeaaa37b7b33a8b67e3e214a4ee2642fd9e2ab2dfd3be460"
         }
       },
       "lmx_sources": {
@@ -1065,11 +1065,11 @@
       "style_relation": "same_minimal_form",
       "style_note": "Это упражнение самого пользовательского операнда в обычном Expression, а не только вычисления числа20. Общий шаблон и форма вызова обязательны в обоих стилях.",
       "lmx": {
-        "characters": 159,
-        "characters_with_whitespace": 266,
+        "characters": 156,
+        "characters_with_whitespace": 263,
         "nonblank_lines": 12,
-        "utf8_bytes": 266,
-        "sha256": "c217ade3cd30247ba7e03c5435d98caf05aa146218c86715089ebd074506f9cb"
+        "utf8_bytes": 263,
+        "sha256": "b4589a4bf38c9cfbdeaaa37b7b33a8b67e3e214a4ee2642fd9e2ab2dfd3be460"
       },
       "lmx_source": "haskell_comparision/source/lmx/R07.lm3",
       "ratio": null,
@@ -1158,18 +1158,18 @@
       "comparison_status": "related_analogy",
       "lmx_variants": {
         "procedural": {
-          "characters": 126,
-          "characters_with_whitespace": 199,
+          "characters": 128,
+          "characters_with_whitespace": 201,
           "nonblank_lines": 11,
-          "utf8_bytes": 199,
-          "sha256": "fe7e44ff9bf3a9188a9da359003f633d5b6c9167128420f73f5223be1a044b86"
+          "utf8_bytes": 201,
+          "sha256": "f1003fe6d830107f374ad55838e2d920e541f433a907f9c753525215307cb0a3"
         },
         "functional": {
-          "characters": 126,
-          "characters_with_whitespace": 199,
+          "characters": 128,
+          "characters_with_whitespace": 201,
           "nonblank_lines": 11,
-          "utf8_bytes": 199,
-          "sha256": "fe7e44ff9bf3a9188a9da359003f633d5b6c9167128420f73f5223be1a044b86"
+          "utf8_bytes": 201,
+          "sha256": "f1003fe6d830107f374ad55838e2d920e541f433a907f9c753525215307cb0a3"
         }
       },
       "lmx_sources": {
@@ -1183,11 +1183,11 @@
       "style_relation": "same_minimal_form",
       "style_note": "Проверяется замена структурной позиции с изменением видимого имени поля и сохранением общего descriptor. Нужна настоящая запись в слот; обе формы минимально совпадают.",
       "lmx": {
-        "characters": 126,
-        "characters_with_whitespace": 199,
+        "characters": 128,
+        "characters_with_whitespace": 201,
         "nonblank_lines": 11,
-        "utf8_bytes": 199,
-        "sha256": "fe7e44ff9bf3a9188a9da359003f633d5b6c9167128420f73f5223be1a044b86"
+        "utf8_bytes": 201,
+        "sha256": "f1003fe6d830107f374ad55838e2d920e541f433a907f9c753525215307cb0a3"
       },
       "lmx_source": "haskell_comparision/source/lmx/A01.lm3",
       "ratio": null,
@@ -1990,11 +1990,11 @@
           "sha256": "7710e03d7aa85470f1b012ddf09e0145d54464047b2950ec77944bd2d5e1ae3e"
         },
         "functional": {
-          "characters": 227,
-          "characters_with_whitespace": 349,
+          "characters": 228,
+          "characters_with_whitespace": 350,
           "nonblank_lines": 16,
-          "utf8_bytes": 349,
-          "sha256": "1af035009e94b70573a57e76494dec7aab95c557d3d91dc286e5d846799a598d"
+          "utf8_bytes": 350,
+          "sha256": "75ba4ace554b244ac2d50740fd806917b48b1a86c13cb6379e56b03ade2964e4"
         }
       },
       "lmx_sources": {
@@ -2003,19 +2003,19 @@
       },
       "ratios": {
         "procedural": 0.7251908396946565,
-        "functional": 0.4185022026431718
+        "functional": 0.4166666666666667
       },
       "style_relation": "distinct",
       "style_note": "Обе полные реализации выполняют один новый прикладной сценарий: процедурная задаёт алгоритм явно, функциональная использует общие операции ядра. Изменённые тексты требуют нового P0-прогона.",
       "lmx": {
-        "characters": 227,
-        "characters_with_whitespace": 349,
+        "characters": 228,
+        "characters_with_whitespace": 350,
         "nonblank_lines": 16,
-        "utf8_bytes": 349,
-        "sha256": "1af035009e94b70573a57e76494dec7aab95c557d3d91dc286e5d846799a598d"
+        "utf8_bytes": 350,
+        "sha256": "75ba4ace554b244ac2d50740fd806917b48b1a86c13cb6379e56b03ade2964e4"
       },
       "lmx_source": "julia_comparison/source/lmx/J07.lm3",
-      "ratio": 0.4185022026431718,
+      "ratio": 0.4166666666666667,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 95,
@@ -2058,11 +2058,11 @@
           "sha256": "272259bf6604e02cd7ddf3175f4fe1db5693178edd97a7b152fbfda5ddaa80bd"
         },
         "functional": {
-          "characters": 207,
-          "characters_with_whitespace": 288,
+          "characters": 208,
+          "characters_with_whitespace": 289,
           "nonblank_lines": 12,
-          "utf8_bytes": 288,
-          "sha256": "429798787d85d57c46bf02701502c99d586e70654822aeb45cda6c5806c272d6"
+          "utf8_bytes": 289,
+          "sha256": "a9f0440326539ec780026bd5ebfba777f4fece90d86aae29e53d3a99163ca1b7"
         }
       },
       "lmx_sources": {
@@ -2071,19 +2071,19 @@
       },
       "ratios": {
         "procedural": 0.4,
-        "functional": 0.43478260869565216
+        "functional": 0.4326923076923077
       },
       "style_relation": "distinct",
       "style_note": "Обе полные реализации выполняют один новый прикладной сценарий: процедурная задаёт алгоритм явно, функциональная использует общие операции ядра. Изменённые тексты требуют нового P0-прогона.",
       "lmx": {
-        "characters": 207,
-        "characters_with_whitespace": 288,
+        "characters": 208,
+        "characters_with_whitespace": 289,
         "nonblank_lines": 12,
-        "utf8_bytes": 288,
-        "sha256": "429798787d85d57c46bf02701502c99d586e70654822aeb45cda6c5806c272d6"
+        "utf8_bytes": 289,
+        "sha256": "a9f0440326539ec780026bd5ebfba777f4fece90d86aae29e53d3a99163ca1b7"
       },
       "lmx_source": "julia_comparison/source/lmx/J08.lm3",
-      "ratio": 0.43478260869565216,
+      "ratio": 0.4326923076923077,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 90,
@@ -2128,11 +2128,11 @@
           "sha256": "43e4eb19db1a76950a5c734764f28ea736d782613b3382d3862e20ce063d231b"
         },
         "functional": {
-          "characters": 234,
-          "characters_with_whitespace": 355,
+          "characters": 235,
+          "characters_with_whitespace": 356,
           "nonblank_lines": 16,
-          "utf8_bytes": 355,
-          "sha256": "095a110c08ee40d93a30f79e267c05e77cb95142fb5a21dbfa0388e01fe74632"
+          "utf8_bytes": 356,
+          "sha256": "2b17512aaf361184fb0c5eb1b794f14e94e0bbe5f3873b75441349d4e3ac8907"
         }
       },
       "lmx_sources": {
@@ -2141,19 +2141,19 @@
       },
       "ratios": {
         "procedural": 0.7908496732026143,
-        "functional": 0.5170940170940171
+        "functional": 0.5148936170212766
       },
       "style_relation": "distinct",
       "style_note": "Обе полные реализации выполняют один новый прикладной сценарий: процедурная задаёт алгоритм явно, функциональная использует общие операции ядра. Изменённые тексты требуют нового P0-прогона.",
       "lmx": {
-        "characters": 234,
-        "characters_with_whitespace": 355,
+        "characters": 235,
+        "characters_with_whitespace": 356,
         "nonblank_lines": 16,
-        "utf8_bytes": 355,
-        "sha256": "095a110c08ee40d93a30f79e267c05e77cb95142fb5a21dbfa0388e01fe74632"
+        "utf8_bytes": 356,
+        "sha256": "2b17512aaf361184fb0c5eb1b794f14e94e0bbe5f3873b75441349d4e3ac8907"
       },
       "lmx_source": "julia_comparison/source/lmx/J09.lm3",
-      "ratio": 0.5170940170940171,
+      "ratio": 0.5148936170212766,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 121,
@@ -2265,11 +2265,11 @@
           "sha256": "4b8bb39b6c45346a9da20036bf09f27c641b9eb1bf54b7bbcfb83176769314a2"
         },
         "functional": {
-          "characters": 277,
-          "characters_with_whitespace": 385,
+          "characters": 279,
+          "characters_with_whitespace": 387,
           "nonblank_lines": 16,
-          "utf8_bytes": 385,
-          "sha256": "65add297dd59068b3de390ea2075a0c9539d55722e599859e377d1328476cb43"
+          "utf8_bytes": 387,
+          "sha256": "bf2ca87cecb263be56040c20076a7e9d4cc10c172606b3c5972b02e37c0ed223"
         }
       },
       "lmx_sources": {
@@ -2278,19 +2278,19 @@
       },
       "ratios": {
         "procedural": 0.37037037037037035,
-        "functional": 0.3971119133574007
+        "functional": 0.3942652329749104
       },
       "style_relation": "distinct",
       "style_note": "Обе полные реализации выполняют один новый прикладной сценарий: процедурная задаёт алгоритм явно, функциональная использует общие операции ядра. Изменённые тексты требуют нового P0-прогона.",
       "lmx": {
-        "characters": 277,
-        "characters_with_whitespace": 385,
+        "characters": 279,
+        "characters_with_whitespace": 387,
         "nonblank_lines": 16,
-        "utf8_bytes": 385,
-        "sha256": "65add297dd59068b3de390ea2075a0c9539d55722e599859e377d1328476cb43"
+        "utf8_bytes": 387,
+        "sha256": "bf2ca87cecb263be56040c20076a7e9d4cc10c172606b3c5972b02e37c0ed223"
       },
       "lmx_source": "julia_comparison/source/lmx/J11.lm3",
-      "ratio": 0.3971119133574007,
+      "ratio": 0.3942652329749104,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 110,
@@ -2328,18 +2328,18 @@
       "comparison_status": "complete_pair",
       "lmx_variants": {
         "procedural": {
-          "characters": 407,
-          "characters_with_whitespace": 785,
+          "characters": 409,
+          "characters_with_whitespace": 792,
           "nonblank_lines": 24,
-          "utf8_bytes": 785,
-          "sha256": "8bb5f1d99b32276537cd1af62e811d3b72d330cd4715897f9423ddb09075cd52"
+          "utf8_bytes": 792,
+          "sha256": "fafac85b722a7673a42e3d8ce612796437522ec3e074cfcd8e93294701c8c9a6"
         },
         "functional": {
-          "characters": 158,
-          "characters_with_whitespace": 232,
+          "characters": 159,
+          "characters_with_whitespace": 233,
           "nonblank_lines": 11,
-          "utf8_bytes": 232,
-          "sha256": "8e7f1eabb8e6b3a5fe6681cbbc924faba02b4366d5ccb6c94f63128f3908a412"
+          "utf8_bytes": 233,
+          "sha256": "0a113922f811f0146c0537af5056c7e0b05f70c1c792aa3df6b1cd831eaa060f"
         }
       },
       "lmx_sources": {
@@ -2347,20 +2347,20 @@
         "functional": "julia_comparison/source/lmx/J12.lm3"
       },
       "ratios": {
-        "procedural": 0.22113022113022113,
-        "functional": 0.569620253164557
+        "procedural": 0.2200488997555012,
+        "functional": 0.5660377358490566
       },
       "style_relation": "distinct",
       "style_note": "Обе полные реализации выполняют один новый прикладной сценарий: процедурная задаёт алгоритм явно, функциональная использует общие операции ядра. Изменённые тексты требуют нового P0-прогона.",
       "lmx": {
-        "characters": 158,
-        "characters_with_whitespace": 232,
+        "characters": 159,
+        "characters_with_whitespace": 233,
         "nonblank_lines": 11,
-        "utf8_bytes": 232,
-        "sha256": "8e7f1eabb8e6b3a5fe6681cbbc924faba02b4366d5ccb6c94f63128f3908a412"
+        "utf8_bytes": 233,
+        "sha256": "0a113922f811f0146c0537af5056c7e0b05f70c1c792aa3df6b1cd831eaa060f"
       },
       "lmx_source": "julia_comparison/source/lmx/J12.lm3",
-      "ratio": 0.569620253164557,
+      "ratio": 0.5660377358490566,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 90,
@@ -2404,11 +2404,11 @@
           "sha256": "30ef7e0711c4a58f668a441018dc397db87d3a32cbe0f6ba1cccaf773c77b9ae"
         },
         "functional": {
-          "characters": 269,
-          "characters_with_whitespace": 369,
+          "characters": 270,
+          "characters_with_whitespace": 370,
           "nonblank_lines": 14,
-          "utf8_bytes": 369,
-          "sha256": "e61e51250b7af46d99a4a1f5e7d19009c68c1c14ee1b9f3e211eddf56873f459"
+          "utf8_bytes": 370,
+          "sha256": "5b2851b365ae98113132c2efba77482fd61a7b65011b2263b6fce33d8fc1faf8"
         }
       },
       "lmx_sources": {
@@ -2417,19 +2417,19 @@
       },
       "ratios": {
         "procedural": 0.8392857142857143,
-        "functional": 0.34944237918215615
+        "functional": 0.34814814814814815
       },
       "style_relation": "distinct",
       "style_note": "Обе полные реализации выполняют один новый прикладной сценарий: процедурная задаёт алгоритм явно, функциональная использует общие операции ядра. Изменённые тексты требуют нового P0-прогона.",
       "lmx": {
-        "characters": 269,
-        "characters_with_whitespace": 369,
+        "characters": 270,
+        "characters_with_whitespace": 370,
         "nonblank_lines": 14,
-        "utf8_bytes": 369,
-        "sha256": "e61e51250b7af46d99a4a1f5e7d19009c68c1c14ee1b9f3e211eddf56873f459"
+        "utf8_bytes": 370,
+        "sha256": "5b2851b365ae98113132c2efba77482fd61a7b65011b2263b6fce33d8fc1faf8"
       },
       "lmx_source": "julia_comparison/source/lmx/J13.lm3",
-      "ratio": 0.34944237918215615,
+      "ratio": 0.34814814814814815,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 94,
@@ -2473,11 +2473,11 @@
           "sha256": "feaeb9dce0a92cf0b691748f2d53eac6df3ddc39af277b709bc2dc6e4f6b5363"
         },
         "functional": {
-          "characters": 355,
-          "characters_with_whitespace": 479,
+          "characters": 356,
+          "characters_with_whitespace": 480,
           "nonblank_lines": 16,
-          "utf8_bytes": 479,
-          "sha256": "17f86047454110c8606bad4e1ece0ca9dd7b22c9deb85494b3b779d55407c4db"
+          "utf8_bytes": 480,
+          "sha256": "d030a9a7173487d5da61eb1c5ae664fb8d9618b6a755698b360b7f149543dd65"
         }
       },
       "lmx_sources": {
@@ -2486,19 +2486,19 @@
       },
       "ratios": {
         "procedural": 0.7421052631578947,
-        "functional": 0.3971830985915493
+        "functional": 0.3960674157303371
       },
       "style_relation": "distinct",
       "style_note": "Обе полные реализации выполняют один новый прикладной сценарий: процедурная задаёт алгоритм явно, функциональная использует общие операции ядра. Изменённые тексты требуют нового P0-прогона.",
       "lmx": {
-        "characters": 355,
-        "characters_with_whitespace": 479,
+        "characters": 356,
+        "characters_with_whitespace": 480,
         "nonblank_lines": 16,
-        "utf8_bytes": 479,
-        "sha256": "17f86047454110c8606bad4e1ece0ca9dd7b22c9deb85494b3b779d55407c4db"
+        "utf8_bytes": 480,
+        "sha256": "d030a9a7173487d5da61eb1c5ae664fb8d9618b6a755698b360b7f149543dd65"
       },
       "lmx_source": "julia_comparison/source/lmx/J14.lm3",
-      "ratio": 0.3971830985915493,
+      "ratio": 0.3960674157303371,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 141,
@@ -2542,11 +2542,11 @@
           "sha256": "fc97d176ac80b04521a274da724826b55283be4fc3fe4d4da12a2c36a37f2056"
         },
         "functional": {
-          "characters": 189,
-          "characters_with_whitespace": 273,
+          "characters": 190,
+          "characters_with_whitespace": 274,
           "nonblank_lines": 13,
-          "utf8_bytes": 273,
-          "sha256": "ab19f883ed5514fb3965486998536be3d13d1500cf51c77e609dda9291b9c42b"
+          "utf8_bytes": 274,
+          "sha256": "2e3ea534427debc042b4888d0cbcb31d41c15f937f17efdf17308d986f0c2864"
         }
       },
       "lmx_sources": {
@@ -2555,19 +2555,19 @@
       },
       "ratios": {
         "procedural": 0.6122448979591837,
-        "functional": 0.47619047619047616
+        "functional": 0.47368421052631576
       },
       "style_relation": "distinct",
       "style_note": "Обе формы сохраняют один наблюдаемый договор; процедурная запись показывает управление и изменение данных, функциональная использует общие операции ядра.",
       "lmx": {
-        "characters": 189,
-        "characters_with_whitespace": 273,
+        "characters": 190,
+        "characters_with_whitespace": 274,
         "nonblank_lines": 13,
-        "utf8_bytes": 273,
-        "sha256": "ab19f883ed5514fb3965486998536be3d13d1500cf51c77e609dda9291b9c42b"
+        "utf8_bytes": 274,
+        "sha256": "2e3ea534427debc042b4888d0cbcb31d41c15f937f17efdf17308d986f0c2864"
       },
       "lmx_source": "julia_comparison/source/lmx/J15.lm3",
-      "ratio": 0.47619047619047616,
+      "ratio": 0.47368421052631576,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 90,
@@ -2814,11 +2814,11 @@
           "sha256": "212770553af27948b217a2e2e2932e18248db3d5cb7fae3bdf7a7cc1ab501475"
         },
         "functional": {
-          "characters": 315,
-          "characters_with_whitespace": 413,
+          "characters": 316,
+          "characters_with_whitespace": 414,
           "nonblank_lines": 14,
-          "utf8_bytes": 413,
-          "sha256": "ee108a957fe0cddad7283fa559d649c75e854ac277f80849085e675e1c30277a"
+          "utf8_bytes": 414,
+          "sha256": "873f438b1d80c8195fbfb2c4f51729b5e98a0fbc5dbebc2c7460bcd468baf250"
         }
       },
       "lmx_sources": {
@@ -2827,19 +2827,19 @@
       },
       "ratios": {
         "procedural": 0.20076481835564053,
-        "functional": 0.3333333333333333
+        "functional": 0.3322784810126582
       },
       "style_relation": "distinct",
       "style_note": "Обе полные реализации выполняют один новый прикладной сценарий: процедурная задаёт алгоритм явно, функциональная использует общие операции ядра. Изменённые тексты требуют нового P0-прогона.",
       "lmx": {
-        "characters": 315,
-        "characters_with_whitespace": 413,
+        "characters": 316,
+        "characters_with_whitespace": 414,
         "nonblank_lines": 14,
-        "utf8_bytes": 413,
-        "sha256": "ee108a957fe0cddad7283fa559d649c75e854ac277f80849085e675e1c30277a"
+        "utf8_bytes": 414,
+        "sha256": "873f438b1d80c8195fbfb2c4f51729b5e98a0fbc5dbebc2c7460bcd468baf250"
       },
       "lmx_source": "julia_comparison/source/lmx/J19.lm3",
-      "ratio": 0.3333333333333333,
+      "ratio": 0.3322784810126582,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 105,
@@ -2884,11 +2884,11 @@
           "sha256": "2e3974627b3e4b0ed211cb0be92550e5d25b716a892f36e45f88babcbfcf8c0b"
         },
         "functional": {
-          "characters": 291,
-          "characters_with_whitespace": 429,
+          "characters": 292,
+          "characters_with_whitespace": 430,
           "nonblank_lines": 17,
-          "utf8_bytes": 429,
-          "sha256": "cee5dc8bd2126c8e0e3706a3fb5a89669fc3b1cbe7d9043ecc9aed3a56d4af5e"
+          "utf8_bytes": 430,
+          "sha256": "0cd2b3d3b2c25b94a3a386e22b04e366bddbdccac924d10537a492367fd0ecf9"
         }
       },
       "lmx_sources": {
@@ -2897,19 +2897,19 @@
       },
       "ratios": {
         "procedural": 0.19507908611599298,
-        "functional": 0.38144329896907214
+        "functional": 0.3801369863013699
       },
       "style_relation": "distinct",
       "style_note": "Обе полные реализации выполняют один новый прикладной сценарий: процедурная задаёт алгоритм явно, функциональная использует общие операции ядра. Изменённые тексты требуют нового P0-прогона.",
       "lmx": {
-        "characters": 291,
-        "characters_with_whitespace": 429,
+        "characters": 292,
+        "characters_with_whitespace": 430,
         "nonblank_lines": 17,
-        "utf8_bytes": 429,
-        "sha256": "cee5dc8bd2126c8e0e3706a3fb5a89669fc3b1cbe7d9043ecc9aed3a56d4af5e"
+        "utf8_bytes": 430,
+        "sha256": "0cd2b3d3b2c25b94a3a386e22b04e366bddbdccac924d10537a492367fd0ecf9"
       },
       "lmx_source": "julia_comparison/source/lmx/J20.lm3",
-      "ratio": 0.38144329896907214,
+      "ratio": 0.3801369863013699,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 111,
@@ -3158,11 +3158,11 @@
           "sha256": "ddde38e2ebeecb121ffd1e81d9dbc0967e1a4c3857d76fbf42659215d2822e11"
         },
         "functional": {
-          "characters": 396,
-          "characters_with_whitespace": 547,
+          "characters": 398,
+          "characters_with_whitespace": 549,
           "nonblank_lines": 22,
-          "utf8_bytes": 547,
-          "sha256": "beead931d18a2e4f429af4c0b7da25da5ccd871c67b8672908e30701e580c69f"
+          "utf8_bytes": 549,
+          "sha256": "01df33d53c9921f991df84a8ca8a120c5492bd4b456f2082e68bfac07277e806"
         }
       },
       "lmx_sources": {
@@ -3171,19 +3171,19 @@
       },
       "ratios": {
         "procedural": 0.2988505747126437,
-        "functional": 0.19696969696969696
+        "functional": 0.19597989949748743
       },
       "style_relation": "distinct",
       "style_note": "Обе полные реализации выполняют один новый прикладной сценарий: процедурная задаёт алгоритм явно, функциональная использует общие операции ядра. Изменённые тексты требуют нового P0-прогона.",
       "lmx": {
-        "characters": 396,
-        "characters_with_whitespace": 547,
+        "characters": 398,
+        "characters_with_whitespace": 549,
         "nonblank_lines": 22,
-        "utf8_bytes": 547,
-        "sha256": "beead931d18a2e4f429af4c0b7da25da5ccd871c67b8672908e30701e580c69f"
+        "utf8_bytes": 549,
+        "sha256": "01df33d53c9921f991df84a8ca8a120c5492bd4b456f2082e68bfac07277e806"
       },
       "lmx_source": "julia_comparison/source/lmx/J24.lm3",
-      "ratio": 0.19696969696969696,
+      "ratio": 0.19597989949748743,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 78,
@@ -3706,11 +3706,11 @@
           "sha256": "312019bed8ab0c26386368f2041459fa1976eed0bfd6ed68f5caf448b777336c"
         },
         "functional": {
-          "characters": 254,
-          "characters_with_whitespace": 347,
+          "characters": 256,
+          "characters_with_whitespace": 349,
           "nonblank_lines": 13,
-          "utf8_bytes": 347,
-          "sha256": "37d85270c13a6c2c857e264af52a35d59e20ddfe09777c1fbb9ae294263291a2"
+          "utf8_bytes": 349,
+          "sha256": "2c35196dd7bf165e9d7c564e45ffc837c58282ce35ed441a7b545936867740ea"
         }
       },
       "lmx_sources": {
@@ -3719,19 +3719,19 @@
       },
       "ratios": {
         "procedural": 0.634020618556701,
-        "functional": 0.484251968503937
+        "functional": 0.48046875
       },
       "style_relation": "distinct",
       "style_note": "Обе формы сохраняют один наблюдаемый договор; процедурная запись показывает управление и изменение данных, функциональная использует общие операции ядра.",
       "lmx": {
-        "characters": 254,
-        "characters_with_whitespace": 347,
+        "characters": 256,
+        "characters_with_whitespace": 349,
         "nonblank_lines": 13,
-        "utf8_bytes": 347,
-        "sha256": "37d85270c13a6c2c857e264af52a35d59e20ddfe09777c1fbb9ae294263291a2"
+        "utf8_bytes": 349,
+        "sha256": "2c35196dd7bf165e9d7c564e45ffc837c58282ce35ed441a7b545936867740ea"
       },
       "lmx_source": "perl_comparison/source/lmx/P05.lm3",
-      "ratio": 0.484251968503937,
+      "ratio": 0.48046875,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 123,
@@ -3911,11 +3911,11 @@
           "sha256": "382463fd03d51428a05ed6af87ddf81f4bfd95c3c0d8872c0741c699f14807ce"
         },
         "functional": {
-          "characters": 357,
-          "characters_with_whitespace": 489,
+          "characters": 359,
+          "characters_with_whitespace": 491,
           "nonblank_lines": 19,
-          "utf8_bytes": 489,
-          "sha256": "eca371a8e5b269586d6a8d14a2cd33b9ddc1c7ccc016b5db29f984a2abd338e1"
+          "utf8_bytes": 491,
+          "sha256": "fffc6ef9f0df8222a9c450937a770fbd27470b8b1d0599a37b63e34339586b6b"
         }
       },
       "lmx_sources": {
@@ -3924,19 +3924,19 @@
       },
       "ratios": {
         "procedural": 0.34375,
-        "functional": 0.6778711484593838
+        "functional": 0.6740947075208914
       },
       "style_relation": "distinct",
       "style_note": "Обе формы решают полный прикладной сценарий. Процедурная показывает алгоритм циклами и ветвлениями, функциональная использует общие операции; все поля, порядок, ошибки и полезный результат сохраняются.",
       "lmx": {
-        "characters": 357,
-        "characters_with_whitespace": 489,
+        "characters": 359,
+        "characters_with_whitespace": 491,
         "nonblank_lines": 19,
-        "utf8_bytes": 489,
-        "sha256": "eca371a8e5b269586d6a8d14a2cd33b9ddc1c7ccc016b5db29f984a2abd338e1"
+        "utf8_bytes": 491,
+        "sha256": "fffc6ef9f0df8222a9c450937a770fbd27470b8b1d0599a37b63e34339586b6b"
       },
       "lmx_source": "perl_comparison/source/lmx/P08.lm3",
-      "ratio": 0.6778711484593838,
+      "ratio": 0.6740947075208914,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 242,
@@ -4052,11 +4052,11 @@
           "sha256": "91c8272cffc507993b80b8337153055e1b088491f4931da9b31d4117e8e97098"
         },
         "functional": {
-          "characters": 189,
-          "characters_with_whitespace": 259,
+          "characters": 190,
+          "characters_with_whitespace": 260,
           "nonblank_lines": 11,
-          "utf8_bytes": 259,
-          "sha256": "77b5d68e0dada4d4c625b42ff74e3827ea7017f0e28b5a3d35c7398fcf058cfb"
+          "utf8_bytes": 260,
+          "sha256": "472547838cf773e5f386bc4dceff5cec9559f501ca27481dff4b1ec8eb72f46c"
         }
       },
       "lmx_sources": {
@@ -4065,19 +4065,19 @@
       },
       "ratios": {
         "procedural": 0.5570469798657718,
-        "functional": 0.8783068783068783
+        "functional": 0.8736842105263158
       },
       "style_relation": "distinct",
       "style_note": "Обе формы сохраняют один наблюдаемый договор; процедурная запись показывает управление и изменение данных, функциональная использует общие операции ядра.",
       "lmx": {
-        "characters": 189,
-        "characters_with_whitespace": 259,
+        "characters": 190,
+        "characters_with_whitespace": 260,
         "nonblank_lines": 11,
-        "utf8_bytes": 259,
-        "sha256": "77b5d68e0dada4d4c625b42ff74e3827ea7017f0e28b5a3d35c7398fcf058cfb"
+        "utf8_bytes": 260,
+        "sha256": "472547838cf773e5f386bc4dceff5cec9559f501ca27481dff4b1ec8eb72f46c"
       },
       "lmx_source": "perl_comparison/source/lmx/P10.lm3",
-      "ratio": 0.8783068783068783,
+      "ratio": 0.8736842105263158,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 166,
@@ -4124,11 +4124,11 @@
           "sha256": "489cb3f6b8ad3e8d281c719ed38fd14fa9c689339de532f7a0470ca160433dd1"
         },
         "functional": {
-          "characters": 225,
-          "characters_with_whitespace": 325,
+          "characters": 227,
+          "characters_with_whitespace": 327,
           "nonblank_lines": 16,
-          "utf8_bytes": 325,
-          "sha256": "e47af7f0ede9344bf827d006e820a9caf1c02704d6d95250a91645be1353edab"
+          "utf8_bytes": 327,
+          "sha256": "64c7b7c73ee7e810e3a90db953d2854919fbc313bac0bed95e3770f8b4099ee6"
         }
       },
       "lmx_sources": {
@@ -4137,19 +4137,19 @@
       },
       "ratios": {
         "procedural": 0.5069767441860465,
-        "functional": 0.9688888888888889
+        "functional": 0.960352422907489
       },
       "style_relation": "distinct",
       "style_note": "Обе формы сохраняют один наблюдаемый договор; процедурная запись показывает управление и изменение данных, функциональная использует общие операции ядра.",
       "lmx": {
-        "characters": 225,
-        "characters_with_whitespace": 325,
+        "characters": 227,
+        "characters_with_whitespace": 327,
         "nonblank_lines": 16,
-        "utf8_bytes": 325,
-        "sha256": "e47af7f0ede9344bf827d006e820a9caf1c02704d6d95250a91645be1353edab"
+        "utf8_bytes": 327,
+        "sha256": "64c7b7c73ee7e810e3a90db953d2854919fbc313bac0bed95e3770f8b4099ee6"
       },
       "lmx_source": "perl_comparison/source/lmx/P11.lm3",
-      "ratio": 0.9688888888888889,
+      "ratio": 0.960352422907489,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 218,
@@ -4330,11 +4330,11 @@
           "sha256": "add2f3dec7bfb6eb8e027a737cba7533b12dd65c71c4c0e9bd89ea594dc7dacb"
         },
         "functional": {
-          "characters": 255,
-          "characters_with_whitespace": 349,
+          "characters": 256,
+          "characters_with_whitespace": 350,
           "nonblank_lines": 13,
-          "utf8_bytes": 349,
-          "sha256": "5cf03188ef797198d8c15750d7d3a39b4c1ecfc6a824710e86a8ddf7e7fac08d"
+          "utf8_bytes": 350,
+          "sha256": "575fa313fc7ca7d562533740a119d3b9c591a26be52cc588845cc5c79d2bf3af"
         }
       },
       "lmx_sources": {
@@ -4343,19 +4343,19 @@
       },
       "ratios": {
         "procedural": 0.4228855721393035,
-        "functional": 0.6666666666666666
+        "functional": 0.6640625
       },
       "style_relation": "distinct",
       "style_note": "Обе формы решают полный прикладной сценарий. Процедурная показывает алгоритм циклами и ветвлениями, функциональная использует общие операции; все поля, порядок, ошибки и полезный результат сохраняются.",
       "lmx": {
-        "characters": 255,
-        "characters_with_whitespace": 349,
+        "characters": 256,
+        "characters_with_whitespace": 350,
         "nonblank_lines": 13,
-        "utf8_bytes": 349,
-        "sha256": "5cf03188ef797198d8c15750d7d3a39b4c1ecfc6a824710e86a8ddf7e7fac08d"
+        "utf8_bytes": 350,
+        "sha256": "575fa313fc7ca7d562533740a119d3b9c591a26be52cc588845cc5c79d2bf3af"
       },
       "lmx_source": "perl_comparison/source/lmx/P14.lm3",
-      "ratio": 0.6666666666666666,
+      "ratio": 0.6640625,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 170,
@@ -4398,11 +4398,11 @@
           "sha256": "a968bd8bef7c8e6a4f89c6a90836f8efb01cc29c1bf68e4257b7331944d11c9f"
         },
         "functional": {
-          "characters": 343,
-          "characters_with_whitespace": 443,
+          "characters": 356,
+          "characters_with_whitespace": 457,
           "nonblank_lines": 13,
-          "utf8_bytes": 443,
-          "sha256": "05e9ae1880141b7ece8033e94e5b726838c703c6d100a7cb9612d326f0172437"
+          "utf8_bytes": 457,
+          "sha256": "5ae91612e8d965131cfabba57723d894924fad3426275b4a5360470bc6f91058"
         }
       },
       "lmx_sources": {
@@ -4411,19 +4411,19 @@
       },
       "ratios": {
         "procedural": 0.23019431988041852,
-        "functional": 0.4489795918367347
+        "functional": 0.43258426966292135
       },
       "style_relation": "distinct",
       "style_note": "Обе формы решают полный прикладной сценарий. Процедурная показывает алгоритм циклами и ветвлениями, функциональная использует общие операции; все поля, порядок, ошибки и полезный результат сохраняются.",
       "lmx": {
-        "characters": 343,
-        "characters_with_whitespace": 443,
+        "characters": 356,
+        "characters_with_whitespace": 457,
         "nonblank_lines": 13,
-        "utf8_bytes": 443,
-        "sha256": "05e9ae1880141b7ece8033e94e5b726838c703c6d100a7cb9612d326f0172437"
+        "utf8_bytes": 457,
+        "sha256": "5ae91612e8d965131cfabba57723d894924fad3426275b4a5360470bc6f91058"
       },
       "lmx_source": "perl_comparison/source/lmx/P15.lm3",
-      "ratio": 0.4489795918367347,
+      "ratio": 0.43258426966292135,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 154,
@@ -4467,11 +4467,11 @@
           "sha256": "241036e648a43df14b556fb5b1e644c62faf3b9a831c181f12d958c928dea395"
         },
         "functional": {
-          "characters": 442,
-          "characters_with_whitespace": 560,
+          "characters": 454,
+          "characters_with_whitespace": 573,
           "nonblank_lines": 11,
-          "utf8_bytes": 560,
-          "sha256": "0444909b7ea0caedbc94063ef18749bc8e78a496ba6f6a6b9f6e73d4c94e450b"
+          "utf8_bytes": 573,
+          "sha256": "cb00b0319224ebcc82728b0e53d025b9558a3f1b18b8b50faef8272e8b71a440"
         }
       },
       "lmx_sources": {
@@ -4480,19 +4480,19 @@
       },
       "ratios": {
         "procedural": 0.26229508196721313,
-        "functional": 0.3257918552036199
+        "functional": 0.31718061674008813
       },
       "style_relation": "distinct",
       "style_note": "Обе формы сохраняют один наблюдаемый договор; процедурная запись показывает управление и изменение данных, функциональная использует общие операции ядра.",
       "lmx": {
-        "characters": 442,
-        "characters_with_whitespace": 560,
+        "characters": 454,
+        "characters_with_whitespace": 573,
         "nonblank_lines": 11,
-        "utf8_bytes": 560,
-        "sha256": "0444909b7ea0caedbc94063ef18749bc8e78a496ba6f6a6b9f6e73d4c94e450b"
+        "utf8_bytes": 573,
+        "sha256": "cb00b0319224ebcc82728b0e53d025b9558a3f1b18b8b50faef8272e8b71a440"
       },
       "lmx_source": "perl_comparison/source/lmx/P16.lm3",
-      "ratio": 0.3257918552036199,
+      "ratio": 0.31718061674008813,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 144,
@@ -4536,11 +4536,11 @@
           "sha256": "6071c74073cd9b0186938a699d9683e5314da30ed770188a3da579230b1f8ddc"
         },
         "functional": {
-          "characters": 471,
-          "characters_with_whitespace": 590,
+          "characters": 472,
+          "characters_with_whitespace": 591,
           "nonblank_lines": 15,
-          "utf8_bytes": 590,
-          "sha256": "d0b0bb906d322a1fe867ba03ea7803fb020fedbae32d592d51dcb216ead33abe"
+          "utf8_bytes": 591,
+          "sha256": "2aa2e82505a853a53bf1c8225354e450f504de1d53a55892691730a47d789e1f"
         }
       },
       "lmx_sources": {
@@ -4549,19 +4549,19 @@
       },
       "ratios": {
         "procedural": 0.31542461005199307,
-        "functional": 0.386411889596603
+        "functional": 0.3855932203389831
       },
       "style_relation": "distinct",
       "style_note": "Обе формы решают полный прикладной сценарий. Процедурная показывает алгоритм циклами и ветвлениями, функциональная использует общие операции; все поля, порядок, ошибки и полезный результат сохраняются.",
       "lmx": {
-        "characters": 471,
-        "characters_with_whitespace": 590,
+        "characters": 472,
+        "characters_with_whitespace": 591,
         "nonblank_lines": 15,
-        "utf8_bytes": 590,
-        "sha256": "d0b0bb906d322a1fe867ba03ea7803fb020fedbae32d592d51dcb216ead33abe"
+        "utf8_bytes": 591,
+        "sha256": "2aa2e82505a853a53bf1c8225354e450f504de1d53a55892691730a47d789e1f"
       },
       "lmx_source": "perl_comparison/source/lmx/P17.lm3",
-      "ratio": 0.386411889596603,
+      "ratio": 0.3855932203389831,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 182,
@@ -4608,11 +4608,11 @@
           "sha256": "60ca18214cd92f798a27a743614c96c9ca20502e0188b30ecb1479c9ad0da791"
         },
         "functional": {
-          "characters": 494,
-          "characters_with_whitespace": 655,
+          "characters": 506,
+          "characters_with_whitespace": 672,
           "nonblank_lines": 22,
-          "utf8_bytes": 655,
-          "sha256": "eee303023deeba37c1ac5ad2702cbab186e2c82ee1998668fda27f85eca68706"
+          "utf8_bytes": 672,
+          "sha256": "7f3e736efa6c2222dd43a436df59bd1dde0fb94109de0f812c3ac3ec64649f5d"
         }
       },
       "lmx_sources": {
@@ -4621,19 +4621,19 @@
       },
       "ratios": {
         "procedural": 0.3176229508196721,
-        "functional": 0.31376518218623484
+        "functional": 0.30632411067193677
       },
       "style_relation": "distinct",
       "style_note": "Обе формы решают полный прикладной сценарий. Процедурная показывает алгоритм циклами и ветвлениями, функциональная использует общие операции; все поля, порядок, ошибки и полезный результат сохраняются.",
       "lmx": {
-        "characters": 494,
-        "characters_with_whitespace": 655,
+        "characters": 506,
+        "characters_with_whitespace": 672,
         "nonblank_lines": 22,
-        "utf8_bytes": 655,
-        "sha256": "eee303023deeba37c1ac5ad2702cbab186e2c82ee1998668fda27f85eca68706"
+        "utf8_bytes": 672,
+        "sha256": "7f3e736efa6c2222dd43a436df59bd1dde0fb94109de0f812c3ac3ec64649f5d"
       },
       "lmx_source": "perl_comparison/source/lmx/P18.lm3",
-      "ratio": 0.31376518218623484,
+      "ratio": 0.30632411067193677,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 155,
@@ -4677,11 +4677,11 @@
           "sha256": "00f4e7410566f1f01f3d76e8aabd682f8dd1afa21c5a16a1ad27cafe18c19227"
         },
         "functional": {
-          "characters": 304,
-          "characters_with_whitespace": 391,
+          "characters": 305,
+          "characters_with_whitespace": 392,
           "nonblank_lines": 12,
-          "utf8_bytes": 391,
-          "sha256": "c5744aba0c87688f1c3866ea01c5f50796330f1550e2979c74b1f2feabbc5883"
+          "utf8_bytes": 392,
+          "sha256": "61efe8a1d6c95803a352eefaaccbe3b6732a20f788c329a00107c9961323a5fe"
         }
       },
       "lmx_sources": {
@@ -4690,19 +4690,19 @@
       },
       "ratios": {
         "procedural": 0.22564102564102564,
-        "functional": 0.2894736842105263
+        "functional": 0.28852459016393445
       },
       "style_relation": "distinct",
       "style_note": "Обе формы сохраняют один наблюдаемый договор; процедурная запись показывает управление и изменение данных, функциональная использует общие операции ядра.",
       "lmx": {
-        "characters": 304,
-        "characters_with_whitespace": 391,
+        "characters": 305,
+        "characters_with_whitespace": 392,
         "nonblank_lines": 12,
-        "utf8_bytes": 391,
-        "sha256": "c5744aba0c87688f1c3866ea01c5f50796330f1550e2979c74b1f2feabbc5883"
+        "utf8_bytes": 392,
+        "sha256": "61efe8a1d6c95803a352eefaaccbe3b6732a20f788c329a00107c9961323a5fe"
       },
       "lmx_source": "perl_comparison/source/lmx/P19.lm3",
-      "ratio": 0.2894736842105263,
+      "ratio": 0.28852459016393445,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 88,
@@ -4747,11 +4747,11 @@
           "sha256": "67d6ce597888e655eb367e821c00fcbbacd8832834d9ce9b3e9c0fb61277f57d"
         },
         "functional": {
-          "characters": 526,
-          "characters_with_whitespace": 670,
+          "characters": 539,
+          "characters_with_whitespace": 684,
           "nonblank_lines": 16,
-          "utf8_bytes": 670,
-          "sha256": "28cb0db83a90ec0214121ba9d51d66a96107de2a8aa5f6a4f89446f6b749c45f"
+          "utf8_bytes": 684,
+          "sha256": "247528f518de6c86b3be5b94a60af206f2b29749bb574e8f6c59d6110424f122"
         }
       },
       "lmx_sources": {
@@ -4760,19 +4760,19 @@
       },
       "ratios": {
         "procedural": 0.21132596685082872,
-        "functional": 0.2908745247148289
+        "functional": 0.28385899814471244
       },
       "style_relation": "distinct",
       "style_note": "Обе формы решают полный прикладной сценарий. Процедурная показывает алгоритм циклами и ветвлениями, функциональная использует общие операции; все поля, порядок, ошибки и полезный результат сохраняются.",
       "lmx": {
-        "characters": 526,
-        "characters_with_whitespace": 670,
+        "characters": 539,
+        "characters_with_whitespace": 684,
         "nonblank_lines": 16,
-        "utf8_bytes": 670,
-        "sha256": "28cb0db83a90ec0214121ba9d51d66a96107de2a8aa5f6a4f89446f6b749c45f"
+        "utf8_bytes": 684,
+        "sha256": "247528f518de6c86b3be5b94a60af206f2b29749bb574e8f6c59d6110424f122"
       },
       "lmx_source": "perl_comparison/source/lmx/P20.lm3",
-      "ratio": 0.2908745247148289,
+      "ratio": 0.28385899814471244,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 153,
@@ -4880,18 +4880,18 @@
       "comparison_status": "complete_pair",
       "lmx_variants": {
         "procedural": {
-          "characters": 522,
-          "characters_with_whitespace": 777,
+          "characters": 524,
+          "characters_with_whitespace": 779,
           "nonblank_lines": 26,
-          "utf8_bytes": 777,
-          "sha256": "b904c6256f789118a5987b9b9a17f8c1310a2c5aff35b48dd4bb849057a6fa32"
+          "utf8_bytes": 779,
+          "sha256": "96cee144df6476494552a2982ea636bdc83b5a0fcffd09a7d87e4b3b541eba88"
         },
         "functional": {
-          "characters": 290,
-          "characters_with_whitespace": 436,
+          "characters": 292,
+          "characters_with_whitespace": 438,
           "nonblank_lines": 16,
-          "utf8_bytes": 436,
-          "sha256": "515828c9b2cdc6a71355d03eecd7d55b46ae4a79ce86a68f905142d5e29db976"
+          "utf8_bytes": 438,
+          "sha256": "cd5d333b37ae4e76dcd540ec9210c762e65f609d1f9e69e0ec646e73922e48af"
         }
       },
       "lmx_sources": {
@@ -4899,20 +4899,20 @@
         "functional": "perl_comparison/source/lmx/P22.lm3"
       },
       "ratios": {
-        "procedural": 0.42911877394636017,
-        "functional": 0.7724137931034483
+        "procedural": 0.42748091603053434,
+        "functional": 0.7671232876712328
       },
       "style_relation": "distinct",
       "style_note": "Обе формы сохраняют один наблюдаемый договор; процедурная запись показывает управление и изменение данных, функциональная использует общие операции ядра.",
       "lmx": {
-        "characters": 290,
-        "characters_with_whitespace": 436,
+        "characters": 292,
+        "characters_with_whitespace": 438,
         "nonblank_lines": 16,
-        "utf8_bytes": 436,
-        "sha256": "515828c9b2cdc6a71355d03eecd7d55b46ae4a79ce86a68f905142d5e29db976"
+        "utf8_bytes": 438,
+        "sha256": "cd5d333b37ae4e76dcd540ec9210c762e65f609d1f9e69e0ec646e73922e48af"
       },
       "lmx_source": "perl_comparison/source/lmx/P22.lm3",
-      "ratio": 0.7724137931034483,
+      "ratio": 0.7671232876712328,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 224,
@@ -4947,18 +4947,18 @@
       "comparison_status": "complete_pair",
       "lmx_variants": {
         "procedural": {
-          "characters": 372,
-          "characters_with_whitespace": 655,
+          "characters": 373,
+          "characters_with_whitespace": 656,
           "nonblank_lines": 25,
-          "utf8_bytes": 655,
-          "sha256": "79eebb762bb25792f210f89ee3b69e634128c298c265ac88754dd07eceb0c6af"
+          "utf8_bytes": 656,
+          "sha256": "63d219458cbbe715b5e5c968298b1732b07aae26023bec54e14a7a24af100608"
         },
         "functional": {
-          "characters": 247,
-          "characters_with_whitespace": 445,
+          "characters": 248,
+          "characters_with_whitespace": 446,
           "nonblank_lines": 19,
-          "utf8_bytes": 445,
-          "sha256": "e932e1569c6f8be907690eac43e77393ad573ba0ee8fa556fc44bb730ff72e52"
+          "utf8_bytes": 446,
+          "sha256": "a282225e37f5c13849d64100f930ec5b99829f85ab9fb6a6bbb280f783ddd477"
         }
       },
       "lmx_sources": {
@@ -4966,20 +4966,20 @@
         "functional": "perl_comparison/source/lmx/P23.lm3"
       },
       "ratios": {
-        "procedural": 0.6505376344086021,
-        "functional": 0.979757085020243
+        "procedural": 0.6487935656836461,
+        "functional": 0.9758064516129032
       },
       "style_relation": "distinct",
       "style_note": "Обе формы сохраняют один наблюдаемый договор; процедурная запись показывает управление и изменение данных, функциональная использует общие операции ядра.",
       "lmx": {
-        "characters": 247,
-        "characters_with_whitespace": 445,
+        "characters": 248,
+        "characters_with_whitespace": 446,
         "nonblank_lines": 19,
-        "utf8_bytes": 445,
-        "sha256": "e932e1569c6f8be907690eac43e77393ad573ba0ee8fa556fc44bb730ff72e52"
+        "utf8_bytes": 446,
+        "sha256": "a282225e37f5c13849d64100f930ec5b99829f85ab9fb6a6bbb280f783ddd477"
       },
       "lmx_source": "perl_comparison/source/lmx/P23.lm3",
-      "ratio": 0.979757085020243,
+      "ratio": 0.9758064516129032,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 242,
@@ -5023,11 +5023,11 @@
           "sha256": "8ef92608c1d5bbe8aafebe52e9da8236b7de892a80fa62465eb52e7df6334e5e"
         },
         "functional": {
-          "characters": 677,
-          "characters_with_whitespace": 1144,
+          "characters": 680,
+          "characters_with_whitespace": 1147,
           "nonblank_lines": 47,
-          "utf8_bytes": 1144,
-          "sha256": "c746d5e24c0cd9d7ce27aff02f6162b3f43c90d1e8220889acd51310b9066438"
+          "utf8_bytes": 1147,
+          "sha256": "4d8ed35ac53f151470f89f27bc946d93b249731645baef39056bf4b239e30845"
         }
       },
       "lmx_sources": {
@@ -5036,19 +5036,19 @@
       },
       "ratios": {
         "procedural": 0.4568210262828536,
-        "functional": 0.5391432791728212
+        "functional": 0.5367647058823529
       },
       "style_relation": "distinct",
       "style_note": "Обе формы сохраняют один наблюдаемый договор; процедурная запись показывает управление и изменение данных, функциональная использует общие операции ядра.",
       "lmx": {
-        "characters": 677,
-        "characters_with_whitespace": 1144,
+        "characters": 680,
+        "characters_with_whitespace": 1147,
         "nonblank_lines": 47,
-        "utf8_bytes": 1144,
-        "sha256": "c746d5e24c0cd9d7ce27aff02f6162b3f43c90d1e8220889acd51310b9066438"
+        "utf8_bytes": 1147,
+        "sha256": "4d8ed35ac53f151470f89f27bc946d93b249731645baef39056bf4b239e30845"
       },
       "lmx_source": "perl_comparison/source/lmx/P24.lm3",
-      "ratio": 0.5391432791728212,
+      "ratio": 0.5367647058823529,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 365,
@@ -5160,11 +5160,11 @@
           "sha256": "fe3a7e437c37379b46daa9caea0871399066133ca97698fa28fc4101445458c2"
         },
         "functional": {
-          "characters": 294,
-          "characters_with_whitespace": 400,
+          "characters": 295,
+          "characters_with_whitespace": 401,
           "nonblank_lines": 14,
-          "utf8_bytes": 400,
-          "sha256": "ee41e639267989882ad58986c1da33d817a0e44b805d75a4048225a39eff183d"
+          "utf8_bytes": 401,
+          "sha256": "1028e2142101541e633054663f336d4c5fb26791512e3605b27730bbddb1d21b"
         }
       },
       "lmx_sources": {
@@ -5173,19 +5173,19 @@
       },
       "ratios": {
         "procedural": 0.5188679245283019,
-        "functional": 0.5612244897959183
+        "functional": 0.559322033898305
       },
       "style_relation": "distinct",
       "style_note": "Процедурный проход явно отбирает, сохраняет и суммирует. Функциональный объединяет filter и sum, сохраняя порядок и повторные подходящие заявки.",
       "lmx": {
-        "characters": 294,
-        "characters_with_whitespace": 400,
+        "characters": 295,
+        "characters_with_whitespace": 401,
         "nonblank_lines": 14,
-        "utf8_bytes": 400,
-        "sha256": "ee41e639267989882ad58986c1da33d817a0e44b805d75a4048225a39eff183d"
+        "utf8_bytes": 401,
+        "sha256": "1028e2142101541e633054663f336d4c5fb26791512e3605b27730bbddb1d21b"
       },
       "lmx_source": "SBCL_comparison/source/lmx/S02.lm3",
-      "ratio": 0.5612244897959183,
+      "ratio": 0.559322033898305,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 165,
@@ -6254,18 +6254,18 @@
       "comparison_status": "complete_pair",
       "lmx_variants": {
         "procedural": {
-          "characters": 371,
-          "characters_with_whitespace": 560,
+          "characters": 381,
+          "characters_with_whitespace": 572,
           "nonblank_lines": 25,
-          "utf8_bytes": 560,
-          "sha256": "776d613feb5b5ef1a11cad03f79dbb4473025894dd921fb02e42410575a7e5ef"
+          "utf8_bytes": 572,
+          "sha256": "36126f1770e829bde34e144b566bc8d50e6cd45095e241538103c58d5af24fe2"
         },
         "functional": {
-          "characters": 371,
-          "characters_with_whitespace": 560,
+          "characters": 381,
+          "characters_with_whitespace": 572,
           "nonblank_lines": 25,
-          "utf8_bytes": 560,
-          "sha256": "776d613feb5b5ef1a11cad03f79dbb4473025894dd921fb02e42410575a7e5ef"
+          "utf8_bytes": 572,
+          "sha256": "36126f1770e829bde34e144b566bc8d50e6cd45095e241538103c58d5af24fe2"
         }
       },
       "lmx_sources": {
@@ -6273,20 +6273,20 @@
         "functional": "SBCL_comparison/source/lmx/S18.lm3"
       },
       "ratios": {
-        "procedural": 1.0485175202156334,
-        "functional": 1.0485175202156334
+        "procedural": 1.020997375328084,
+        "functional": 1.020997375328084
       },
       "style_relation": "same_minimal_form",
       "style_note": "Объекты с полями и реальными methods создаются и вызываются полностью. Функциональная свёртка по двум заранее известным объектам добавила бы обход, не сокращая object/dispatch договор; обе формы оставлены минимальными.",
       "lmx": {
-        "characters": 371,
-        "characters_with_whitespace": 560,
+        "characters": 381,
+        "characters_with_whitespace": 572,
         "nonblank_lines": 25,
-        "utf8_bytes": 560,
-        "sha256": "776d613feb5b5ef1a11cad03f79dbb4473025894dd921fb02e42410575a7e5ef"
+        "utf8_bytes": 572,
+        "sha256": "36126f1770e829bde34e144b566bc8d50e6cd45095e241538103c58d5af24fe2"
       },
       "lmx_source": "SBCL_comparison/source/lmx/S18.lm3",
-      "ratio": 1.0485175202156334,
+      "ratio": 1.020997375328084,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 389,
@@ -6323,18 +6323,18 @@
       "comparison_status": "complete_pair",
       "lmx_variants": {
         "procedural": {
-          "characters": 306,
-          "characters_with_whitespace": 442,
+          "characters": 311,
+          "characters_with_whitespace": 448,
           "nonblank_lines": 18,
-          "utf8_bytes": 442,
-          "sha256": "23ebb35d3663d61d50561f673384e97596cc8d5bb195451278aac0e5ae4cd79a"
+          "utf8_bytes": 448,
+          "sha256": "fa7a066bf9f6f99da741d2a699e044d1a2907910a1b2718a7366d810fb3e4414"
         },
         "functional": {
-          "characters": 306,
-          "characters_with_whitespace": 442,
+          "characters": 311,
+          "characters_with_whitespace": 448,
           "nonblank_lines": 18,
-          "utf8_bytes": 442,
-          "sha256": "23ebb35d3663d61d50561f673384e97596cc8d5bb195451278aac0e5ae4cd79a"
+          "utf8_bytes": 448,
+          "sha256": "fa7a066bf9f6f99da741d2a699e044d1a2907910a1b2718a7366d810fb3e4414"
         }
       },
       "lmx_sources": {
@@ -6342,20 +6342,20 @@
         "functional": "SBCL_comparison/source/lmx/S19.lm3"
       },
       "ratios": {
-        "procedural": 0.9183006535947712,
-        "functional": 0.9183006535947712
+        "procedural": 0.9035369774919614,
+        "functional": 0.9035369774919614
       },
       "style_relation": "same_minimal_form",
       "style_note": "Обновление настоящего width в скопированном владельце и чтение height/area входят в договор. Последовательность этих stateful операций уже минимальна, поэтому обе формы совпадают.",
       "lmx": {
-        "characters": 306,
-        "characters_with_whitespace": 442,
+        "characters": 311,
+        "characters_with_whitespace": 448,
         "nonblank_lines": 18,
-        "utf8_bytes": 442,
-        "sha256": "23ebb35d3663d61d50561f673384e97596cc8d5bb195451278aac0e5ae4cd79a"
+        "utf8_bytes": 448,
+        "sha256": "fa7a066bf9f6f99da741d2a699e044d1a2907910a1b2718a7366d810fb3e4414"
       },
       "lmx_source": "SBCL_comparison/source/lmx/S19.lm3",
-      "ratio": 0.9183006535947712,
+      "ratio": 0.9035369774919614,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 281,
@@ -6390,18 +6390,18 @@
       "comparison_status": "complete_pair",
       "lmx_variants": {
         "procedural": {
-          "characters": 218,
-          "characters_with_whitespace": 327,
+          "characters": 215,
+          "characters_with_whitespace": 326,
           "nonblank_lines": 16,
-          "utf8_bytes": 327,
-          "sha256": "8d60e23778331030934866a3497b3580c446690d5a43de719528f3514d8e06ca"
+          "utf8_bytes": 326,
+          "sha256": "cfd0b37a4b449db68a960625e23e8b8ca7fbeb490f064a7036ab2eab0520b120"
         },
         "functional": {
-          "characters": 200,
-          "characters_with_whitespace": 298,
+          "characters": 197,
+          "characters_with_whitespace": 297,
           "nonblank_lines": 15,
-          "utf8_bytes": 298,
-          "sha256": "952b84fe606d198e605212677aca1af2d3a1b6d6af26e4ca2cfb8bc5bd56b436"
+          "utf8_bytes": 297,
+          "sha256": "c049cb4385983059d426914b8ba59ab09200a82eae4b99503d2af9045d260a26"
         }
       },
       "lmx_sources": {
@@ -6409,20 +6409,20 @@
         "functional": "SBCL_comparison/source/lmx/S20.lm3"
       },
       "ratios": {
-        "procedural": 0.7752293577981652,
-        "functional": 0.845
+        "procedural": 0.786046511627907,
+        "functional": 0.8578680203045685
       },
       "style_relation": "distinct",
       "style_note": "Один сохранённый результат, использованный дважды, и одно вычисление producer с умножением на 2 дают одинаковый int-результат и число вызовов на заявленном домене; произвольный macroexpand не сравнивается.",
       "lmx": {
-        "characters": 200,
-        "characters_with_whitespace": 298,
+        "characters": 197,
+        "characters_with_whitespace": 297,
         "nonblank_lines": 15,
-        "utf8_bytes": 298,
-        "sha256": "952b84fe606d198e605212677aca1af2d3a1b6d6af26e4ca2cfb8bc5bd56b436"
+        "utf8_bytes": 297,
+        "sha256": "c049cb4385983059d426914b8ba59ab09200a82eae4b99503d2af9045d260a26"
       },
       "lmx_source": "SBCL_comparison/source/lmx/S20.lm3",
-      "ratio": 0.845,
+      "ratio": 0.8578680203045685,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 169,
@@ -6527,18 +6527,18 @@
       "comparison_status": "complete_pair",
       "lmx_variants": {
         "procedural": {
-          "characters": 500,
-          "characters_with_whitespace": 806,
+          "characters": 501,
+          "characters_with_whitespace": 807,
           "nonblank_lines": 34,
-          "utf8_bytes": 806,
-          "sha256": "df02a1b29fe9cae536458ff8a161d365b867753e5df9364e146f465bfaeda1e0"
+          "utf8_bytes": 807,
+          "sha256": "ede9d0a5d553ee57534b2a1b34eedc3c317ff43ef6a561e280d373602db82886"
         },
         "functional": {
-          "characters": 792,
-          "characters_with_whitespace": 1186,
+          "characters": 795,
+          "characters_with_whitespace": 1189,
           "nonblank_lines": 47,
-          "utf8_bytes": 1186,
-          "sha256": "6d8dda8300033e5a65d5e62d1c1325221f743bb5a05229cdb2e9812bf9ae386f"
+          "utf8_bytes": 1189,
+          "sha256": "f660397e1551be4cf28a5488ed0615953bcf2a52ee350db0687a37e81deb4305"
         }
       },
       "lmx_sources": {
@@ -6546,20 +6546,20 @@
         "functional": "SBCL_comparison/source/lmx/S22.lm3"
       },
       "ratios": {
-        "procedural": 1.064,
-        "functional": 0.6717171717171717
+        "procedural": 1.06187624750499,
+        "functional": 0.6691823899371069
       },
       "style_relation": "distinct",
       "style_note": "Обе записи сохраняют полный договор; процедурная раскрывает прикладной обход, функциональная использует общие операции/Expression без копии ядрового алгоритма.",
       "lmx": {
-        "characters": 792,
-        "characters_with_whitespace": 1186,
+        "characters": 795,
+        "characters_with_whitespace": 1189,
         "nonblank_lines": 47,
-        "utf8_bytes": 1186,
-        "sha256": "6d8dda8300033e5a65d5e62d1c1325221f743bb5a05229cdb2e9812bf9ae386f"
+        "utf8_bytes": 1189,
+        "sha256": "f660397e1551be4cf28a5488ed0615953bcf2a52ee350db0687a37e81deb4305"
       },
       "lmx_source": "SBCL_comparison/source/lmx/S22.lm3",
-      "ratio": 0.6717171717171717,
+      "ratio": 0.6691823899371069,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 532,
@@ -6598,11 +6598,11 @@
       "comparison_status": "complete_pair",
       "lmx_variants": {
         "procedural": {
-          "characters": 532,
-          "characters_with_whitespace": 854,
+          "characters": 539,
+          "characters_with_whitespace": 866,
           "nonblank_lines": 33,
-          "utf8_bytes": 854,
-          "sha256": "962300bf0e771fd1ba1ffac90329b2c7fddaab67826d594324f454202bb6bf6a"
+          "utf8_bytes": 866,
+          "sha256": "765b11d2624e93d0448a5793fdf8b616f95e3ca9c9a6be5092fecae14c1550dc"
         },
         "functional": {
           "characters": 230,
@@ -6617,7 +6617,7 @@
         "functional": "SBCL_comparison/source/lmx/S23.lm3"
       },
       "ratios": {
-        "procedural": 0.4342105263157895,
+        "procedural": 0.42857142857142855,
         "functional": 1.0043478260869565
       },
       "style_relation": "distinct",
@@ -6675,11 +6675,11 @@
           "sha256": "48987844bc8227348e33de2c544c90365fb55d26433dc28faa52d92a2e4e87f6"
         },
         "functional": {
-          "characters": 576,
-          "characters_with_whitespace": 1029,
+          "characters": 577,
+          "characters_with_whitespace": 1030,
           "nonblank_lines": 46,
-          "utf8_bytes": 1029,
-          "sha256": "7649616d15752b140a8d895ddb20691b9119a53dde6da5511050d27d0ba40ec7"
+          "utf8_bytes": 1030,
+          "sha256": "d60514c38e03181cde474c23c47d4ba6dd344c74170fd687d9c0bf5e9a77e86e"
         }
       },
       "lmx_sources": {
@@ -6693,11 +6693,11 @@
       "style_relation": "distinct",
       "style_note": "Оба стиля используют один owning Message и тот же FIFO post/reply. Функциональный foldl только обходит конечный вход, каждый Send посылает один Add; Finish идёт после него. S24 остаётся протокольной аналогией, runtime NOT_RUN.",
       "lmx": {
-        "characters": 576,
-        "characters_with_whitespace": 1029,
+        "characters": 577,
+        "characters_with_whitespace": 1030,
         "nonblank_lines": 46,
-        "utf8_bytes": 1029,
-        "sha256": "7649616d15752b140a8d895ddb20691b9119a53dde6da5511050d27d0ba40ec7"
+        "utf8_bytes": 1030,
+        "sha256": "d60514c38e03181cde474c23c47d4ba6dd344c74170fd687d9c0bf5e9a77e86e"
       },
       "lmx_source": "SBCL_comparison/source/lmx/S24.lm3",
       "ratio": null,
@@ -6756,11 +6756,11 @@
         "record"
       ],
       "lmx": {
-        "characters": 5397,
-        "characters_with_whitespace": 8452,
-        "nonblank_lines": 295,
-        "utf8_bytes": 8452,
-        "sha256": "f2d78992a1d38e8b3174de6f87f67158b54345668c860668a83cfefe9f84b6b8"
+        "characters": 5356,
+        "characters_with_whitespace": 8395,
+        "nonblank_lines": 293,
+        "utf8_bytes": 8395,
+        "sha256": "314d3c1f2dccd7cd8bd958ac74efb5bf9a332cd9d1cea6ad59c36d6e6cf4c645"
       },
       "foreign": {
         "characters": 2758,
@@ -6789,12 +6789,12 @@
         {
           "name": "FxMap",
           "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-          "sha256": "5346962740c011740240a35e5c83da98152b28152c927eb895028c0fe3ca3826"
+          "sha256": "523acaf87d8413337aaffb09004c0742adee4af1a11ac1f0e336d7b6b7ba9397"
         },
         {
           "name": "FxFilter",
           "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-          "sha256": "fb70d62fc2381899c2655319a6d2d53c269a4d670da60d7c0c9dd24d4c7d17e5"
+          "sha256": "c512ac2e9777e024bb7c34f29eae47445134fb849a3fec805a47f8e5807f0643"
         },
         {
           "name": "FxFold",
@@ -6804,7 +6804,7 @@
         {
           "name": "FxScan",
           "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-          "sha256": "bb11bb794ed5e8cfda388bbeac7c9cba4440488bcfd7d583ea09448cb9b2899c"
+          "sha256": "1ef19acbb9e2ee43f97461f5701de3b3531b1a8c7631a16ac54391030c81770b"
         },
         {
           "name": "FxPair",
@@ -6814,32 +6814,32 @@
         {
           "name": "FxZip",
           "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-          "sha256": "5f58b5437ea89ff230761f38a90cbfd6884e6702e9257cfe54fd1892686375f6"
+          "sha256": "ad85cc628df2dbf24585df26894ff3f33a07b1bbab7c7ea81735a1a0c49f16fc"
         },
         {
           "name": "FxZipWith",
           "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-          "sha256": "4defbfd52de823d38f8967e740ebaa4059fedc7cccaa7c61cff166b1e7c32c88"
+          "sha256": "a75ca0234b4cf664b342c66479ea17579c86cf4b1a53f8539bfc1b8b41ec1eca"
         },
         {
           "name": "FxListBind",
           "source": "../../LMX_Fn_Receivers/src/containers.lmx",
-          "sha256": "fc6c4c51a48abae79562efa50cf16ce8cbbbf637b2129a258d7fb1d44f44f139"
+          "sha256": "93cf9ff821f83072635a50574a2af1796bbf9d22f584068e3110a6943719768f"
         },
         {
           "name": "FxSeqBind",
           "source": "../../LMX_Fn_Receivers/src/sequences_selection.lmx",
-          "sha256": "a516067e47653913a273390396b80ee49fd89fd8c88adfb845b1f06ed7c97ef0"
+          "sha256": "f8513fbfd0ca527697cd8a9e3c33e40608d236dee52f9834f2be7bda33e4b166"
         },
         {
           "name": "FxSeqAny",
           "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-          "sha256": "2dcb6c07a3a95b60683e0f6131a97f08770677ee3edabc73393d802a1154f1cd"
+          "sha256": "9ebaece53b0479feeaa30160d7e98dd50409fc17882af90c6fa708691e490052"
         },
         {
           "name": "FxSeqAll",
           "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-          "sha256": "c0edbbda0cbf4307780420369ea2d4fabf5926dcec80629589c267ff8f657bbd"
+          "sha256": "3d963df3a0169936ae71b599a08fe8d0006b0f431d784a43268aa492c322470e"
         },
         {
           "name": "FxSeqIndex",
@@ -6849,12 +6849,12 @@
         {
           "name": "FxSeqCount",
           "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-          "sha256": "9da350785fd23375a6c663478b3a14cd5df8e7029ca74649792b70721a609df9"
+          "sha256": "638e09a67a6d316743ef4aac129d425d3a5b48ea68c7e13db9487b962289c8d7"
         },
         {
           "name": "FxRecordOperands",
           "source": "../../LMX_Fn_Receivers/src/generic_functions.lmx",
-          "sha256": "bc9eea7b1ed13fbf19ba9dab65a8d66ba156fb32509a24c21eacc0144df7a51a"
+          "sha256": "f248cd53fe26e119b8382d761b65f6e96f29392097573eadeb07185418218634"
         },
         {
           "name": "FxMaybe",
@@ -6864,18 +6864,17 @@
         {
           "name": "FxSome",
           "source": "../../LMX_Fn_Receivers/src/containers.lmx",
-          "sha256": "e5bbcdc321dd21e5aeb68734681bf49e28d97c00599334cf960b025942f70b5f"
+          "sha256": "6be6e6f63b74ae874995f101ade083030c297c5e2f6e7f934b80931e7edc3180"
         },
         {
           "name": "FxNone",
           "source": "../../LMX_Fn_Receivers/src/containers.lmx",
-          "sha256": "db7c7b45b474d620f5b8e32ff269e9cf7ff095fba9849bec92af3d18ef09a3cd"
+          "sha256": "b06df3727f1251ec12a504f1a69930f47aa675668743100cc74399656e1381b5"
         }
       ],
       "shared_lmx_definitions": [
         "FxApply",
         "FxOne",
-        "FxPreparedOperands",
         "FxSeqAllocate",
         "FxSeqInfo",
         "FxSeqPredicate",
@@ -6904,11 +6903,11 @@
         "transpose"
       ],
       "lmx": {
-        "characters": 3744,
-        "characters_with_whitespace": 6066,
+        "characters": 3747,
+        "characters_with_whitespace": 6069,
         "nonblank_lines": 188,
-        "utf8_bytes": 6066,
-        "sha256": "b7b7264ddf2ef5bf26319e0a8b1c19880cf82bda209e666a74a006ef0a25a871"
+        "utf8_bytes": 6069,
+        "sha256": "c36272665745245779f3e39d97acf084921dee95080e2c5c50095cbab8f5e48d"
       },
       "foreign": {
         "characters": 2529,
@@ -6941,12 +6940,12 @@
         {
           "name": "FxSeqSlice",
           "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-          "sha256": "235c2985e1e179129aca6892cbf789f5840122a9ee252bffcaaa0a0fa1e857da"
+          "sha256": "bd4a68e22c1386d6468012089758a9c782bbe9dbd9c318572556090d2a59cae3"
         },
         {
           "name": "FxSeqReverse",
           "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-          "sha256": "00e1b4f33dd94d156722d524c744164fed55674cc2d1c2d1d2d92b859b44c949"
+          "sha256": "5b605dfe1bbd708a2232355575cd893d6d0e22a954c0760137b3a4650f26bad5"
         },
         {
           "name": "FxSeqCompress",
@@ -6956,7 +6955,7 @@
         {
           "name": "FxSeqConcat",
           "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-          "sha256": "5513cf4d68e4454c506089378fcc56f34607675286b9cd85692b9f6d6453fe85"
+          "sha256": "ea582807a3bbb6754d93c789d88fbc4ccfc01949f525a2254bed1907dac85b76"
         },
         {
           "name": "FxTranspose",
@@ -6989,11 +6988,11 @@
         "replaceRange"
       ],
       "lmx": {
-        "characters": 2362,
-        "characters_with_whitespace": 3452,
+        "characters": 2365,
+        "characters_with_whitespace": 3455,
         "nonblank_lines": 85,
-        "utf8_bytes": 3452,
-        "sha256": "8f408b5400d2a667c0ea3028a2c4b04f33f25bc56130345f3cebcecbda23041f"
+        "utf8_bytes": 3455,
+        "sha256": "e4abba4a23f43f025900e94e814e09257f579c0dfa4e911f627075afddf84b99"
       },
       "foreign": {
         "characters": 1230,
@@ -7022,17 +7021,17 @@
         {
           "name": "FxSeqReplaceRange",
           "source": "../../LMX_Fn_Receivers/src/sequences_mutation.lmx",
-          "sha256": "c1861b8a13c7aebf51124684181e37f9b76d094f3d3f44c925b58bc3a0cdc8ed"
+          "sha256": "fe3a72a4144e51bb7d4c10883361be5806ecfda724da1690ab1a45481cd31640"
         },
         {
           "name": "FxSeqSplice",
           "source": "../../LMX_Fn_Receivers/src/sequences_mutation.lmx",
-          "sha256": "b3ef0ba74fd0d9ec0ad85e5f585485ee0c0e399eae0ba7feab64cf75ff21e497"
+          "sha256": "a4d427d4ed66dc46936b5da40bb3440b02fa7a3e366ec5ffec32819d98a53ef5"
         },
         {
           "name": "FxSeqAppend",
           "source": "../../LMX_Fn_Receivers/src/sequences_mutation.lmx",
-          "sha256": "7c0f089ed5e43e74bb80ac8c37a8d80465e1f3f924b8d1e6d1a72904a252396e"
+          "sha256": "420b9780764a325b378b998f39562d282771861d75504f37e0c706f704d772b8"
         }
       ],
       "shared_lmx_definitions": [
@@ -7061,11 +7060,11 @@
         "groupBy"
       ],
       "lmx": {
-        "characters": 2392,
-        "characters_with_whitespace": 4446,
+        "characters": 2395,
+        "characters_with_whitespace": 4449,
         "nonblank_lines": 133,
-        "utf8_bytes": 4446,
-        "sha256": "0f04a6cc3debfd877f3862a0db8248e0996951a80ee5595133f1a15df5af1bda"
+        "utf8_bytes": 4449,
+        "sha256": "6fd6116bfd23e15d9521dea06a3249837c1bb31996805b682b61ad9f181d450d"
       },
       "foreign": {
         "characters": 1614,
@@ -7101,7 +7100,7 @@
         {
           "name": "FxUnique",
           "source": "../../LMX_Fn_Receivers/src/corePerlExamples.lmx",
-          "sha256": "a6bcafe9e0f9f5b18a599a9b48d34f1e36548bf43561d6bbefd095b331161715"
+          "sha256": "3bb8915410dc6b8ad17ef60f57a898ab113edb6d5a67e15339082a9ef7835aee"
         },
         {
           "name": "FxGroup",
@@ -7111,7 +7110,7 @@
         {
           "name": "FxGroupBy",
           "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-          "sha256": "d3ff2f703737b7dc3e8f04c4c753ef4d2dbfa8701cb0d18ef88f34bd81a39e02"
+          "sha256": "d20c2075df817b46b3ddea49bca13432a52f759d3eaf62995c637c90efa8257b"
         }
       ],
       "shared_lmx_definitions": [
@@ -7157,11 +7156,11 @@
         "bind"
       ],
       "lmx": {
-        "characters": 3099,
-        "characters_with_whitespace": 4922,
+        "characters": 3105,
+        "characters_with_whitespace": 4928,
         "nonblank_lines": 167,
-        "utf8_bytes": 4922,
-        "sha256": "5da959ccdef6876cf177fe128eea28226b80422e56de3f9d70ae69bd1f4d740b"
+        "utf8_bytes": 4928,
+        "sha256": "ebd86d302b4672fcd69c48ebea30ae827cbbce243f3026add7499dc2f4327e5c"
       },
       "foreign": {
         "characters": 1387,
@@ -7214,11 +7213,11 @@
         "splice"
       ],
       "lmx": {
-        "characters": 3401,
-        "characters_with_whitespace": 5040,
+        "characters": 3407,
+        "characters_with_whitespace": 5046,
         "nonblank_lines": 138,
-        "utf8_bytes": 5040,
-        "sha256": "350a36dfdecd63b40a7e782df1c91d0835e02687fa2b3ad24e800174c966fae5"
+        "utf8_bytes": 5046,
+        "sha256": "4580a85037618724e089e8b26dff7f1710abbfaf35519e4caeaf5e7f799cc245"
       },
       "foreign": {
         "characters": 1168,
@@ -7267,11 +7266,11 @@
         "unique"
       ],
       "lmx": {
-        "characters": 1655,
-        "characters_with_whitespace": 3169,
+        "characters": 1656,
+        "characters_with_whitespace": 3170,
         "nonblank_lines": 91,
-        "utf8_bytes": 3169,
-        "sha256": "5e24eeff403a439114768906b144dddcb89470b0f25df0895d3791af09e807b5"
+        "utf8_bytes": 3170,
+        "sha256": "0e1f86f0b34b6feef87186003a233d4a6537d69362a56b620b1113de9f166c46"
       },
       "foreign": {
         "characters": 1174,
@@ -7327,11 +7326,11 @@
         "groupBy"
       ],
       "lmx": {
-        "characters": 737,
-        "characters_with_whitespace": 1276,
+        "characters": 739,
+        "characters_with_whitespace": 1278,
         "nonblank_lines": 42,
-        "utf8_bytes": 1276,
-        "sha256": "184ead39de0456dfc9e2db297274e1ee23117e971967d87629db06950063e8aa"
+        "utf8_bytes": 1278,
+        "sha256": "19a4cae0c4241c8359cc840120b30c3f6bd4cade2ff941b39e9c4a5d270eb713"
       },
       "foreign": {
         "characters": 568,
@@ -7428,11 +7427,11 @@
         "bracket"
       ],
       "lmx": {
-        "characters": 403,
-        "characters_with_whitespace": 562,
+        "characters": 404,
+        "characters_with_whitespace": 563,
         "nonblank_lines": 18,
-        "utf8_bytes": 562,
-        "sha256": "1f9c2acc38ca19b410e45ce10feae1e9a25ef4777d42020d2bf1fb4bd5217852"
+        "utf8_bytes": 563,
+        "sha256": "da47de8297b35ee33dacdc5b78131e96ec696d9966e49282bc0f2b17111756b9"
       },
       "foreign": {
         "characters": 454,
@@ -7486,11 +7485,11 @@
         "replace"
       ],
       "lmx": {
-        "characters": 9467,
-        "characters_with_whitespace": 13642,
-        "nonblank_lines": 421,
-        "utf8_bytes": 13642,
-        "sha256": "50e10fc4686332fe91588b5f61a7ed53bb40bdd33d2087520be45995376437a1"
+        "characters": 8942,
+        "characters_with_whitespace": 12810,
+        "nonblank_lines": 392,
+        "utf8_bytes": 12810,
+        "sha256": "1b4f4641df92c281f44fcaef9c0f619c9a2027efa39e02d87fc88a116f2c3450"
       },
       "foreign": {
         "characters": 3999,
@@ -7539,19 +7538,17 @@
         "FxSeqRead",
         "FxSeqReplaceRange",
         "FxSeqSize",
+        "FxSeqSlice",
         "FxSequenceDifference",
         "FxSome",
         "FxThrows",
         "FxTry",
         "FxTwo",
         "FxValueSame",
-        "RxCandidate",
         "RxCandidateMake",
         "RxCaptureAdd",
-        "RxCaptureEntry",
         "RxCaptureLatest",
         "RxCaptureOpen",
-        "RxCaptureState",
         "RxCaptureStep",
         "RxCursorFactory",
         "RxCursorOwner",
@@ -7569,25 +7566,26 @@
         "RxPreparedText",
         "RxPrimitiveMake",
         "RxPrimitiveOpen",
-        "RxPrimitiveState",
         "RxPrimitiveStep",
-        "RxRepeatFrame",
         "RxRepeatFrameMake",
         "RxRepeatOpen",
-        "RxRepeatState",
         "RxRepeatStep",
         "RxSameAsProbe",
-        "RxSequenceFrame",
         "RxSequenceFrameMake",
         "RxSequenceOpen",
-        "RxSequenceState",
         "RxSequenceStep",
         "RxSourceAppend",
         "RxSourceAppendSpan",
         "RxSourceDomain",
+        "RxSourceMake",
         "RxSourceSlice",
         "RxSpanMake",
         "RxTextBuild",
+        "RxTextDomain",
+        "RxTextLiteralUnits",
+        "RxTextPrepareSource",
+        "RxTextRangeUnit",
+        "RxTextSourceSlice",
         "RxUnbounded"
       ],
       "external_boundaries": [],
@@ -7606,11 +7604,11 @@
         "zipWith"
       ],
       "lmx": {
-        "characters": 2534,
-        "characters_with_whitespace": 3955,
+        "characters": 2537,
+        "characters_with_whitespace": 3958,
         "nonblank_lines": 127,
-        "utf8_bytes": 3955,
-        "sha256": "3e4a62fe28020d259375ae52cd069764a8c4e1ca1a02fe9ab9e0db71d99482be"
+        "utf8_bytes": 3958,
+        "sha256": "76fb8d9fd9ff2ffab4c3716d70b8421f4f0e55a973aa8eff150b467cc3efa837"
       },
       "foreign": {
         "characters": 1503,
@@ -7695,11 +7693,11 @@
         "record"
       ],
       "lmx": {
-        "characters": 1554,
-        "characters_with_whitespace": 2420,
-        "nonblank_lines": 89,
-        "utf8_bytes": 2420,
-        "sha256": "6280b60943dc1d4dbcd1930178d9ded25e651eca517f12748ace3c624738f98a"
+        "characters": 1499,
+        "characters_with_whitespace": 2344,
+        "nonblank_lines": 87,
+        "utf8_bytes": 2344,
+        "sha256": "5433fbbc0cd335c7e91a41ace9393f7832a28524fc2748883545ca002bed7dfc"
       },
       "foreign": {
         "characters": 674,
@@ -7793,11 +7791,11 @@
         "unique"
       ],
       "lmx": {
-        "characters": 1655,
-        "characters_with_whitespace": 3169,
+        "characters": 1656,
+        "characters_with_whitespace": 3170,
         "nonblank_lines": 91,
-        "utf8_bytes": 3169,
-        "sha256": "5e24eeff403a439114768906b144dddcb89470b0f25df0895d3791af09e807b5"
+        "utf8_bytes": 3170,
+        "sha256": "0e1f86f0b34b6feef87186003a233d4a6537d69362a56b620b1113de9f166c46"
       },
       "foreign": {
         "characters": 1218,
@@ -7868,11 +7866,11 @@
         "replaceRange"
       ],
       "lmx": {
-        "characters": 1601,
-        "characters_with_whitespace": 2419,
+        "characters": 1602,
+        "characters_with_whitespace": 2420,
         "nonblank_lines": 57,
-        "utf8_bytes": 2419,
-        "sha256": "c1861b8a13c7aebf51124684181e37f9b76d094f3d3f44c925b58bc3a0cdc8ed"
+        "utf8_bytes": 2420,
+        "sha256": "fe3a72a4144e51bb7d4c10883361be5806ecfda724da1690ab1a45481cd31640"
       },
       "foreign": {
         "characters": 1262,
@@ -7928,11 +7926,11 @@
         "partial"
       ],
       "lmx": {
-        "characters": 480,
-        "characters_with_whitespace": 651,
+        "characters": 482,
+        "characters_with_whitespace": 653,
         "nonblank_lines": 17,
-        "utf8_bytes": 651,
-        "sha256": "01fac71cac4c6bba64f0350c5c949a5a4ce6e13444f6c66d1b6bb3817e50e883"
+        "utf8_bytes": 653,
+        "sha256": "735aab8cb6888633ee818051a93452a9a71cb795bd05dcc20e52bc4a3461534e"
       },
       "foreign": {
         "characters": 454,
@@ -8027,11 +8025,11 @@
         "memoize"
       ],
       "lmx": {
-        "characters": 1116,
-        "characters_with_whitespace": 1581,
+        "characters": 1134,
+        "characters_with_whitespace": 1612,
         "nonblank_lines": 48,
-        "utf8_bytes": 1581,
-        "sha256": "227a1b6e614e3b125c90e8e4834b9da5b5ce00209f76a0e4a108e912494ef2d7"
+        "utf8_bytes": 1612,
+        "sha256": "cdca2f09657c8c824b6b4a3f9bdd3723ff4b667b1ecda24f4859ee48f2b9185a"
       },
       "foreign": {
         "characters": 508,
@@ -8145,18 +8143,18 @@
         "apply"
       ],
       "lmx": {
-        "characters": 2051,
-        "characters_with_whitespace": 3433,
+        "characters": 2053,
+        "characters_with_whitespace": 3435,
         "nonblank_lines": 165,
-        "utf8_bytes": 3433,
-        "sha256": "909527d73d4a132ebbfc17c37a84c7327a4afc3a192352f3018bc00c6a987e25"
+        "utf8_bytes": 3435,
+        "sha256": "c96c5dc1d69604a85c00302fc84d69e1fd5683c98f8457bd1279393ed043a752"
       },
       "lmx_entry": {
-        "characters": 183,
-        "characters_with_whitespace": 269,
+        "characters": 184,
+        "characters_with_whitespace": 270,
         "nonblank_lines": 10,
-        "utf8_bytes": 269,
-        "sha256": "ca501436901701d2b7f38372e4b878124dd6e1cd42a9cdda850d51c923fca83f"
+        "utf8_bytes": 270,
+        "sha256": "5894c0acf0e7413ae66e710edc3ee227b5373814e8c692be53c2b0b3ff30aeb9"
       },
       "foreign": {
         "characters": 79,
@@ -8183,18 +8181,18 @@
         "partial"
       ],
       "lmx": {
-        "characters": 15681,
-        "characters_with_whitespace": 23674,
-        "nonblank_lines": 829,
-        "utf8_bytes": 23727,
-        "sha256": "33a983eec3386a1692186b3bb3d4e88955e68e632565e3bc03db8bddc5dffae9"
+        "characters": 15501,
+        "characters_with_whitespace": 23396,
+        "nonblank_lines": 807,
+        "utf8_bytes": 23449,
+        "sha256": "d7dde5b082f44000ed733e307253d5f8e93d6a19244efaa90122d37dcad69d15"
       },
       "lmx_entry": {
-        "characters": 480,
-        "characters_with_whitespace": 651,
+        "characters": 482,
+        "characters_with_whitespace": 653,
         "nonblank_lines": 17,
-        "utf8_bytes": 651,
-        "sha256": "01fac71cac4c6bba64f0350c5c949a5a4ce6e13444f6c66d1b6bb3817e50e883"
+        "utf8_bytes": 653,
+        "sha256": "735aab8cb6888633ee818051a93452a9a71cb795bd05dcc20e52bc4a3461534e"
       },
       "foreign": {
         "characters": 699,
@@ -8229,18 +8227,18 @@
         "compose"
       ],
       "lmx": {
-        "characters": 13828,
-        "characters_with_whitespace": 21046,
-        "nonblank_lines": 749,
-        "utf8_bytes": 21099,
-        "sha256": "e55fae2a8c00a306702e1ec8ba3de606d88e1b65049bc8e92363bce8b5686b72"
+        "characters": 13648,
+        "characters_with_whitespace": 20768,
+        "nonblank_lines": 727,
+        "utf8_bytes": 20821,
+        "sha256": "fe993a0105ed7b5ad7bf2222ae07af028f58ca9c1f938a7f832102943f1aa48c"
       },
       "lmx_entry": {
-        "characters": 459,
+        "characters": 454,
         "characters_with_whitespace": 620,
         "nonblank_lines": 16,
         "utf8_bytes": 620,
-        "sha256": "d551fb721d50b5e3cf986dbf4a41ba7d03a1e8aed5ae45b377259c1177459e22"
+        "sha256": "4652a73fd712e701065b19dde0f5c2362ec926a0cb8961082c0480765e68e477"
       },
       "foreign": {
         "characters": 389,
@@ -8276,18 +8274,18 @@
         "once"
       ],
       "lmx": {
-        "characters": 14051,
-        "characters_with_whitespace": 21397,
-        "nonblank_lines": 759,
-        "utf8_bytes": 21450,
-        "sha256": "3309943f931ab4690e85712e4d4a1a0cfb6d252efb177179fefa86c8b5eb54e3"
+        "characters": 13929,
+        "characters_with_whitespace": 21196,
+        "nonblank_lines": 740,
+        "utf8_bytes": 21249,
+        "sha256": "e7b1c0a63a8ec604fab1acd399de618270f76dea41d18263dc324b0a3ce7f0c8"
       },
       "lmx_entry": {
-        "characters": 1003,
-        "characters_with_whitespace": 1448,
+        "characters": 1022,
+        "characters_with_whitespace": 1475,
         "nonblank_lines": 47,
-        "utf8_bytes": 1448,
-        "sha256": "899c316666b3c5c73e97162515577732f1549fa5e2dc656ffca130d03f1d5bec"
+        "utf8_bytes": 1475,
+        "sha256": "6c3b71dd66881409f9ce5da9b5241af9b7c9d21a9d584dbf1216aa9b35eb7bd4"
       },
       "foreign": {
         "characters": 1309,
@@ -8360,18 +8358,18 @@
         "between"
       ],
       "lmx": {
-        "characters": 251,
-        "characters_with_whitespace": 357,
+        "characters": 240,
+        "characters_with_whitespace": 349,
         "nonblank_lines": 14,
-        "utf8_bytes": 357,
-        "sha256": "e46c9230a9241a0ac31eb5e641895876161a62f79003266f8601d113ade366ca"
+        "utf8_bytes": 349,
+        "sha256": "5b3aba3d7ddaa17af13cdd86dc5fc20a8c106c413c63ccce17394fa4ee8fde55"
       },
       "lmx_entry": {
-        "characters": 182,
-        "characters_with_whitespace": 260,
-        "nonblank_lines": 9,
-        "utf8_bytes": 260,
-        "sha256": "7f947f3590c6b3fb7a2b47c3dd2a26ff8cd9ef0a75ff32dc7d8d82c045ddcf16"
+        "characters": 199,
+        "characters_with_whitespace": 288,
+        "nonblank_lines": 10,
+        "utf8_bytes": 288,
+        "sha256": "ac97ddedc4b51251f859c529805554efc231872acce20f3bbbe02a201d986462"
       },
       "foreign": {
         "characters": 315,

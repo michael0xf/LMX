@@ -17,7 +17,7 @@ Resource:
     int: id 7
 
 Pool:
-    @: free Resource
+    @: free @Resource
     @: item
     return: @
     take:
@@ -31,7 +31,7 @@ Pool:
 Demo:
     return: int
     run:
-        Pool\free := Resource
+        Pool\free := @Resource
         @: first Pool\take()
         @: busy Pool\take()
         Pool\give(item := first)
@@ -109,7 +109,7 @@ def demo():
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 266 | 22 |
+| LMX | 268 | 22 |
 | Java | 350 | 14 |
 | Python | 280 | 16 |
 

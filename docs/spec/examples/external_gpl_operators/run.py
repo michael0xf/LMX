@@ -134,9 +134,14 @@ class UserOperand:
     def invoke(self, left, depth, right, namespace, evaluate):
         if left is expr.ABSENT or depth is not expr.ABSENT:
             raise ValueError("these whole-object methods require left and omit depth")
-        # Bind the number of occurrences before demanding a single value.
-        inspect.signature(self.function).bind(left, *right)
-        result = self.function(evaluate(left.region), *(evaluate(item) for item in right))
+        # ONE selected right group is consumed by this domain adapter. The
+        # grouper did not collect a right tail or execute these inputs.
+        group = expr.prepared_value(right)
+        if not isinstance(group, expr.PreparedGroup):
+            raise ValueError("these methods require one explicit right group")
+        inspect.signature(self.function).bind(left, *group.items)
+        result = self.function(evaluate(left.region),
+                               *(evaluate(item) for item in group.items))
         return expr.MethodOutcome(result, left.region)
 
 
@@ -185,17 +190,17 @@ def main():
     margin = [12.0, 9.0, 2.0]
     usage = [[4.0, 3.0, 1.0], [2.0, 3.0, 0.0]]
     stock = [10.5, 6.0]
-    mixed = apply_example(margin, mip, usage, stock, "IIC", 2500)
-    whole = apply_example(margin, mip, usage, stock, "III", 2500)
+    mixed = apply_example(margin, mip, Expression((usage, stock, "IIC", 2500)))
+    whole = apply_example(margin, mip, Expression((usage, stock, "III", 2500)))
     assert mixed == {"status": "optimal", "quantity": [2, 0, 2.5], "score": 29}
     assert whole == {"status": "optimal", "quantity": [2, 0, 2], "score": 28}
 
     network = Network(("порт", "север", "юг", "завод"),
                       ((0, 1), (0, 2), (1, 3), (2, 3), (1, 2)))
     capacity = [5.0, 4.0, 2.0, 3.0, 1.0]
-    cut = apply_example(network, split, 0, "завод", capacity)
+    cut = apply_example(network, split, Expression((0, "завод", capacity)))
     assert cut == {"capacity": 5, "edgeIds": [2, 3], "sourceSide": ["порт", "север", "юг"]}
-    assert cut == apply_example(network, split, "порт", 3, capacity)
+    assert cut == apply_example(network, split, Expression(("порт", 3, capacity)))
     print(json.dumps({
         "GLPK": gl.glp_version(), "igraph": ig.__igraph_version__,
         "mipMax": mixed, "mipMaxAllInteger": whole, "cutBetween": cut,

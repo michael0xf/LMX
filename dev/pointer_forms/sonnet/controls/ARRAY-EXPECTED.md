@@ -110,3 +110,33 @@ write, so a refusal writes nothing; a snapshot is taken when the storages may ov
 Not written, because the interpreter has no form for them yet: the write through a view of its own storage with a shift (the View constructor and range slices are not in the interpreter), the address of
 the destination and its storage pointer (`@destination`, `sys\storage`, `sys\capacity`: the pending test `tests/array_pointer_revision/src/001_storage_copy.lmx` reads them), and the pointer-to-Array
 routes (`@[]int: p @a` answers 4 today: step 4). The author's `array_storage/021`, `022` and the pending `001`, `003`, `008` stay the acceptance of steps 3 and 4 as the author wrote them.
+
+## 6. Plan 29.12 step 4: the pointer assignment chooses its branch by the TYPE of the RHS (written 2 December, before the build)
+
+Design `design/revision-20261202/STEP4-POINTER-ASSIGN.md`; inventory `dev/pointer_forms/sonnet/p2912/STEP4-SITES.md`. The rule: one pointer-assign operation chosen by the DESCRIPTION of the place (a pointer leaf in a
+path included), on every route; the RHS is obtained once and its TypeRef chooses the branch: (a) a pointer RHS is admitted by `lmx_types_admits` of the pointer TYPEs and the place is rebound (a bare `@` does
+not fit `@int`, `@int` fits `@`); (b) a numeric RHS is an address candidate: negative, inexact (1.5) or too large is refused 4, 0 is admitted and resets, a bare `@` accepts any address, a typed pointer reads the
+TypeRef before the value, an unknown address is refused 4, the number never goes into the pointee; (c) an Array RHS is copied (`lmx_graph_array_assign`) into the Array the pointer targets: no target, a null
+target or a target that is not an Array is refused 4, and the pointer is never rebound; (d) other RHS unchanged (lmx-link is step 5). The operator `@x` is one function for every value (TYPE `@T` from the TypeRef of
+`x`; for an element of an Array the description of the element).
+
+| rows | expected (a3c answers in the right column of the build's RESULTS) |
+| --- | --- |
+| `S4_addr_array`, `S4_addr_fixed`, `S4_addr_pointer`, `S4_addr_double_array`, `S4_addr_model_array` | exit 0: the operator over an Array (`@[]int` admits `@[3]int`, a fixed `@[3]int` admits the same shape), over a pointer, over Arrays of double and of a model (one mechanism, no element-type branch). Today run 4 (the operator, `lmx_graph_ref_int`) |
+| `S4_addr_element` | exit 0: the address of an element, read back through the pointer (`\p + 40` = 42). Today already exit 0 (an int store element is an int cell); it must stay |
+| `G8_admits` (existing) | exit 0 now by the operator; `G9_refused` stays a refusal, now by the TYPE admission (`@[3]int` requires the shape `[3]int`, the target is `[]int`) and no longer by the operator: its refusal means something only because `S4_addr_array` passes |
+| `S4_ptr_rebind`, `S4_typed_into_bare` | exit 0: `@int` <- `@int`, `@` <- `@int`; the first write into an absent pointer is part of the operation |
+| `S4_bare_into_typed_refused` | refusal 4: a bare `@` does not fit `@int`. **Today exit 0 (the wrong answer: the address is stored whatever the TYPE)** |
+| `S4_num_refused`, `S4_num_variable_refused`, `S4_num_negative_refused`, `S4_num_double_refused` | refusal 4 each (7 and the number 5 of `int: i 5` are unknown addresses; -1 and 1.5 are no address); the target is not changed (a refused run ends, nothing after it runs) |
+| `S4_num_bare_accepts` | exit 0: `@: p` then `p := 7`, a bare `@` accepts any address, no dereference |
+| `S4_zero_typed`, `S4_zero_array_ptr`, `S4_zero_bare` | exit 0: 0 is the null address of `@int`, of `@[]int`, of a bare `@` |
+| `S4_array_rhs_copy` | exit 0: `p := b` copies the elements of b into s (`s[0]` = 7), 7 + 35 = 42 |
+| `S4_array_rhs_stays` | exit 0: after `p := b` and `p := c` the pointer is still on s: `s[0]` is 5 (a rebinding to b would leave s at 1), 5 + 37 = 42 |
+| `S4_array_rhs_no_target`, `S4_array_rhs_null`, `S4_array_rhs_not_array_target` | refusal 4 each. **Today exit 0 (the pointer is rebound to b)**; the third has `@: q @i` (an int target) |
+| `S4_array_rhs_shape_refused` | refusal 4 by the shape (`[2]int` into `[3]int`) and the printed line `([3]int: s [1 2 3])` stays (no partial write) |
+| `S4_path_first_write`, `S4_path_array_address` | exit 0: `data\p := @i` and `data\p := @a` into an absent DATA pointer (the first write on the path route). Today run 4 |
+| `S4_path_array_rhs` | exit 0: `data\p := b` copies into s (`s[0]` = 7) |
+
+The refusal rows count only when their accepting row of the same form passes: `S4_num_*refused` with `S4_num_bare_accepts` and the zero rows (both pass today); `S4_array_rhs_*` with `S4_array_rhs_copy`
+(run 4 today, because of the operator); `S4_bare_into_typed_refused` with `S4_typed_into_bare` (passes today). The pointer's state is not printed by the graph (a declaration prints as written), so a refusal row of
+a pointer cannot show its target after the run; the rows that need it read through the pointer in the accepting row instead (`S4_array_rhs_stays`).

@@ -469,6 +469,76 @@ raw("R8_author_005_owner", "Owner: with int: x 1, int: x 2 (tests/lmx_link_revis
     SHADOW + "; the author's case 005_duplicate_variable_rejected: diagnostic 'duplicate variable declaration x at the same level'",
     "the author's own case: two variables of one name in one Structure are refused (answer 2 at the build)")
 
+# ---- Plan 29.12 step 4: the pointer assignment chooses its branch by the TYPE of the RHS obtained once (design/revision-20261202/STEP4-POINTER-ASSIGN.md) ----
+# Written before the build, by the rule: (a) a pointer RHS is admitted by TYPE and rebinds; (b) a numeric RHS is an address candidate (0 admitted, bare `@` takes any address, a typed pointer reads the
+# TypeRef before the value, an unknown address, a negative, an inexact or a double number are refused 4; the number never goes into the pointee); (c) an Array RHS is copied into the Array the
+# pointer targets, no rebinding, no target = 4; the operator `@x` gives the address of any value with its TYPE `@T`.
+STEP4 = ("LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; "
+         "design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4")
+END4 = "data" + BS + "seen := 42"
+REFUSED4 = "data" + BS + "seen := 1"
+
+# the operator `@x` over every kind of value
+case("S4_addr_array", "@[]int: p @a", "accept", [], ["[3]int: a [1 2 3]", "@[]int: p @a", END4], "exit 0", "int: seen 42", STEP4,
+     "the operator gives the address of an Array with its TYPE @[3]int; the requirement @[]int admits it (a more general Array requirement admits a more specific Array)")
+case("S4_addr_fixed", "@[3]int: p @s", "accept", [], ["[3]int: s [1 2 3]", "@[3]int: p @s", END4], "exit 0", "int: seen 42", STEP4,
+     "the requirement of exactly the shape of the target")
+case("S4_addr_element", "@int: p @values[1]", "accept", [], ["[3]int: values [1 2 3]", "@int: p @values[1]", "data" + BS + "seen := " + BS + "p + 40"], "exit 0",
+     "int: seen 42", STEP4, "the address of an element of an Array (the description of the element); the read through the pointer is the element 2")
+case("S4_addr_pointer", "@@int: q @p", "accept", [], ["int: i 5", "@int: p @i", "@@int: q @p", END4], "exit 0", "int: seen 42", STEP4,
+     "the operator over a pointer: its TYPE is @ over the pointer's TYPE")
+case("S4_addr_double_array", "@[]double: p @a", "accept", [], ["[3]double: a [1.5 2.5 3.5]", "@[]double: p @a", END4], "exit 0", "int: seen 42", STEP4,
+     "one mechanism for every element type: the operator is no int-only function")
+case("S4_addr_model_array", "@[]Model: p @a", "accept", MODEL, ["[3]Model: a", "@[]Model: p @a", END4], "exit 0", "int: seen 42", STEP4,
+     "an Array of a model is addressed as any Array")
+
+# (a) a pointer RHS: admitted by the TYPE of the pointer, then rebinding
+case("S4_ptr_rebind", "q := p", "assign", [], ["int: i 5", "@int: p @i", "@int: q", "q := p", "data" + BS + "seen := " + BS + "q + 37"], "exit 0", "int: seen 42", STEP4,
+     "@int takes @int: the first write into an absent pointer is part of the operation; the RHS is not dereferenced")
+case("S4_bare_into_typed_refused", "@int: p <- @: u", "refusal", [], ["int: i 5", "@: u @i", "@int: p", "p := u", REFUSED4], "refusal", "", STEP4,
+     "a bare @ does not fit @int: a more general TYPE does not fit a more specific requirement")
+case("S4_typed_into_bare", "@: u <- @int: p", "assign", [], ["int: i 5", "@int: p @i", "@: u", "u := p", END4], "exit 0", "int: seen 42", STEP4,
+     "a bare @ takes a pointer of any TYPE")
+
+# (b) a numeric RHS: an address candidate
+case("S4_num_refused", "p := 7", "refusal", [], ["int: j 5", "@int: p @j", "p := 7", REFUSED4], "refusal", "", STEP4,
+     "7 is an address the arena does not know: refused 4; the number is never written into the pointee")
+case("S4_num_variable_refused", "p := i", "refusal", [], ["int: i 5", "int: j 5", "@int: p @j", "p := i", REFUSED4], "refusal", "", STEP4,
+     "an int variable is a numeric row: its number 5 is the address candidate, unknown: refused 4")
+case("S4_num_negative_refused", "p := -1", "refusal", [], ["int: j 5", "@int: p @j", "p := -1", REFUSED4], "refusal", "", STEP4,
+     "a negative number is no address: refused 4 (Р137: an inexact conversion is refused)")
+case("S4_num_double_refused", "p := 1.5", "refusal", [], ["int: j 5", "@int: p @j", "p := 1.5", REFUSED4], "refusal", "", STEP4,
+     "1.5 is not exactly an address: refused 4")
+case("S4_num_bare_accepts", "@: p; p := 7", "assign", [], ["@: p", "p := 7", END4], "exit 0", "int: seen 42", STEP4,
+     "a bare @ accepts every numeric address and is not dereferenced")
+case("S4_zero_typed", "@int: p; p := 0", "assign", [], ["int: j 5", "@int: p @j", "p := 0", END4], "exit 0", "int: seen 42", STEP4, "0 is the null address of @int")
+case("S4_zero_array_ptr", "@[]int: p; p := 0", "assign", [], ["[3]int: a [1 2 3]", "@[]int: p @a", "p := 0", END4], "exit 0", "int: seen 42", STEP4,
+     "0 resets a pointer to an Array: the same address contract, no assignment rule of its own")
+case("S4_zero_bare", "@: p; p := 0", "assign", [], ["int: j 5", "@: p @j", "p := 0", END4], "exit 0", "int: seen 42", STEP4, "0 is the null address of a bare @")
+
+# (c) an Array RHS: copied into the Array the pointer targets
+case("S4_array_rhs_copy", "p := b", "copy", [], ["[3]int: s [1 2 3]", "[3]int: b [7 8 9]", "@[]int: p @s", "p := b", "data" + BS + "seen := s[0] + 35"], "exit 0",
+     "int: seen 42", STEP4, "the elements of b go into s, the Array p targets")
+case("S4_array_rhs_stays", "p := b; p := c", "copy", [],
+     ["[3]int: s [1 2 3]", "[3]int: b [7 8 9]", "[3]int: c [5 5 5]", "@[]int: p @s", "p := b", "p := c", "data" + BS + "seen := s[0] + 37"], "exit 0", "int: seen 42", STEP4,
+     "p is not rebound by the first copy: the second copy reaches s again (5), not b")
+case("S4_array_rhs_no_target", "@[]int: p; p := b", "refusal", [], ["[3]int: b [7 8 9]", "@[]int: p", "p := b", REFUSED4], "refusal", "", STEP4,
+     "a pointer without a value supplies no write-through place: refused 4, no rebinding")
+case("S4_array_rhs_null", "@[]int: p 0; p := b", "refusal", [], ["[3]int: b [7 8 9]", "@[]int: p 0", "p := b", REFUSED4], "refusal", "", STEP4,
+     "a null target supplies no write-through place: refused 4")
+case("S4_array_rhs_not_array_target", "@: q @i; q := b", "refusal", [], ["int: i 5", "[3]int: b [7 8 9]", "@: q @i", "q := b", REFUSED4], "refusal", "", STEP4,
+     "the pointer targets an int, not an Array: refused 4")
+case("S4_array_rhs_shape_refused", "q := t", "refusal", ["[3]int: s [1 2 3]"], ["[2]int: t [7 8]", "@[3]int: q @s", "q := t", REFUSED4], "refusal",
+     "([3]int: s [1 2 3])", STEP4, "two elements are not [3]int: refused 4 by the shape; s keeps its elements (no partial write)")
+
+# the path route: the first write into an absent pointer is part of the one operation
+case("S4_path_first_write", "data\\p := @i", "assign", ["int: i 5", "@int: p"], ["data" + BS + "p := @i", END4], "exit 0", "int: seen 42", STEP4,
+     "a pointer leaf in a path is a pointer place: the first address is written in place (the frame route had this arm, the path route did not)")
+case("S4_path_array_address", "data\\p := @a", "assign", ["[3]int: a [1 2 3]", "@[]int: p"], ["data" + BS + "p := @a", END4], "exit 0", "int: seen 42", STEP4,
+     "the path route and the operator over an Array")
+case("S4_path_array_rhs", "data\\p := b", "copy", ["[3]int: s [1 2 3]", "@[]int: p @s"], ["[3]int: b [7 8 9]", "data" + BS + "p := b", "data" + BS + "seen := s[0] + 35"],
+     "exit 0", "int: seen 42", STEP4, "an Array RHS through a path into a pointer that targets an Array copies into the target")
+
 names = [r[0] for r in ROWS]
 assert len(names) == len(set(names)), "two controls share a name"
 head = "program\tform\tcheck\texpected\texpected printed line after the run\trule"

@@ -1,0 +1,9 @@
+# S4_addr_array: the operator gives the address of an Array with its TYPE @[3]int; the requirement @[]int admits it (a more general Array requirement admits a more specific Array)
+# Form: @[]int: p @a
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    run:
+        [3]int: a [1 2 3]
+        @[]int: p @a
+        data\seen := 42

@@ -1,0 +1,11 @@
+# S4_bare_into_typed_refused: a bare @ does not fit @int: a more general TYPE does not fit a more specific requirement
+# Form: @int: p <- @: u
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    run:
+        int: i 5
+        @: u @i
+        @int: p
+        p := u
+        data\seen := 1

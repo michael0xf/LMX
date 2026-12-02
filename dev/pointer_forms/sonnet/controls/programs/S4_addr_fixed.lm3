@@ -1,0 +1,9 @@
+# S4_addr_fixed: the requirement of exactly the shape of the target
+# Form: @[3]int: p @s
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    run:
+        [3]int: s [1 2 3]
+        @[3]int: p @s
+        data\seen := 42

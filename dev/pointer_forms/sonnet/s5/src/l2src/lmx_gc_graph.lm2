@@ -37,14 +37,8 @@ end: lmx_gc_note
 fn: lmx_gc_leaf_payload (c.Lmx@: description) int
     if: description = 0
         return: 0
-    c.VoidArray@: fields @ description\array
-    if: fields\size < 5U
-        return: 0
-    @@: slots void (cast: (@@) fields\data)
-    int@: kind (cast: (int@) slots[4])
-    if: kind = 0
-        return: 0
-    return: \kind
+    # The head of a description a leaf record or a pool key names is trusted (lmx_types_head_cell reads no table): field 4.
+    return: c.lmx_types_head_cell(description, 4U)
 end: lmx_gc_leaf_payload
 
 # 1 when the leaf description holds an address: field 4 of its head is the payload kind 2 (DESIGN-LEAF-WRITER 11.1).
@@ -78,6 +72,10 @@ fn: lmx_gc_scalar (c.LmxPool@: pool) int
     # flat Lmx header; the description is the type family's, borrowed.
     if: base_type = c.LMX_TYPE_LEAF
         return: (cast: (int) (lmx_gc_leaf_address((cast: (c.Lmx@) pool\type_ref)) = 0 && lmx_gc_leaf_header((cast: (c.Lmx@) pool\type_ref)) = 0))
+    # A dense store of a described element (ARRAY-ELEMENT-ROW) holds the value's bytes: an element that is an address or
+    # a flat Lmx is stored in a pointer pool or a pool of Structure records, never in a DENSE one.
+    if: base_type = c.LMX_TYPE_DENSE
+        return: 1
     return: 0
 end: lmx_gc_scalar
 
@@ -132,8 +130,11 @@ fn: lmx_gc_cells (c.LmxArena@: arena; c.LmxPool@: pool; c.LmxChunk@: chunk; unsi
     # have explicit roots; bytes of maps, marks and unused slots are not edges.
     if: pool\kind = c.LMX_DOMAIN_KIND_SCRATCH
         return: c.LMX_GC_OK
+    # The description a dense store is keyed by stays as long as the store does.
+    if: pool\role = c.LMX_POOL_ROLE_DENSE && pool\element != 0
+        status := lmx_gc_note(status, lmx_gc_mark_value(arena, (cast: (@) pool\element), gen, depth + 1))
     if: lmx_gc_scalar(pool) != 0 && chunk\value_contexts = 0
-        return: c.LMX_GC_OK
+        return: status
     if: pool\type_ref != 0
         prefix := sizeof(@) + pool\record_pad
     ---

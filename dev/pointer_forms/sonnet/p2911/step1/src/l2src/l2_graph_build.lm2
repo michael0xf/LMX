@@ -2025,6 +2025,23 @@ fn: lm_graph_level_of (c.LmP0Node@: nd) c.LmP0Structure@
     return: 0
 end: lm_graph_level_of
 
+# Is nd the switch of the target platform, a Frame `os:`? Its branches are structure only until the target selects one, and an unselected branch is
+# never read (the author, 2026-10-23, LMX_blog; docs/spec/kernel-implementation.en.md, "Target os selection occurs before semantic processing of
+# unselected branches"): no level inside it is compared here.
+fn: lm_graph_platform_switch (c.LmP0Node@: nd) int
+    c.LmP0Frame@: fr 0
+    c.LmP0Text@: head_text 0
+    if: nd = 0 || nd\kind != c.LM_P0_NODE_FRAME
+        return: 0
+    fr := lm_graph_p0_frame(nd)
+    head_text := lm_graph_p0_head(fr)
+    if: head_text = 0
+        return: 0
+    if: lm_graph_p0_name_word(head_text) = c.lmx_graph_intern("os", 2U)
+        return: 1
+    return: 0
+end: lm_graph_platform_switch
+
 # One level and, below it, every level of its fields: two declarations of a variable of one name among the direct fields of a Structure are
 # refused (the book #shadowing-levels, REVISION 2026-12-01 section 4); a declaration of a nested level shadows the outer one, a declaration in
 # a loop is one source declaration, same-named definitions of Structures are no variables. 0, 1 without memory, 2 for the second declaration,
@@ -2038,7 +2055,7 @@ fn: lm_graph_check_levels (c.LmxGraph@: g; c.LmP0Node@: nd; size_t@: line; size_
     size_t: count 0U
     size_t: i 0U
     int: status 0
-    if: level = 0
+    if: level = 0 || lm_graph_platform_switch(nd) != 0
         return: 0
     seen := (cast: (char@@) c.calloc(lm_graph_count_active(level) + 1U, sizeof(char@)))
     if: seen = 0

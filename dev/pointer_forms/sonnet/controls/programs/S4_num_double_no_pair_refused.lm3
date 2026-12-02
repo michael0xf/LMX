@@ -1,11 +1,10 @@
-# S4_num_i8_zero: 0 of any numeric row is the null address of a typed pointer
-# Form: @int: p @j; i8: z 0; p := z
+# S4_num_double_no_pair_refused: a double has no pair into size_t in the table: 16.0 is refused 4 by the rule, though it is exactly an integer
+# Form: @: p; double: d 16.0; p := d
 # Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
 Case:
     int: seen 0
     run:
-        int: j 5
-        @int: p @j
-        i8: z 0
-        p := z
-        data\seen := 42
+        @: p
+        double: d 16.0
+        p := d
+        data\seen := 1

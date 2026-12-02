@@ -1,4 +1,4 @@
-# S4_num_i8_negative_refused: a negative i8 is no address: the exact conversion is refused 4 even for a bare @
+# S4_num_i8_negative_refused: a negative number is no address: refused 4 even for a bare @ (an i8 has no pair into size_t either)
 # Form: @: p; i8: v -1; p := v
 # Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
 Case:

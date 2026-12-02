@@ -560,21 +560,23 @@ case("S4_path_first_write_in_place", "@int: p; @@int: pp @p; data" + BS + "p := 
      ["data" + BS + "p := @(data" + BS + "i)", "data" + BS + "seen := " + BS + "(" + BS + "(data" + BS + "pp)) + 37"], "exit 0", "int: seen 42", STEP4,
      "the same for a field of the graph: the record of an absent DATA pointer has the room of its value from the declaration, the first write through a path is in place")
 
-# Opus's ruling 2 after the a4a candidate: a numeric row other than int (i8, u16, ...) converts EXACTLY to the address (rule 2b), it is not refused as a FOREIGN value; the same address contract follows.
-case("S4_num_i8_bare_accepts", "@: p; i8: v 5; p := v", "assign", [], ["@: p", "i8: v 5", "p := v", END4], "exit 0", "int: seen 42", STEP4,
-     "an i8 is a numeric row: 5 converts exactly to the address 5, and a bare @ accepts any address")
+# Opus's rule (fa245c607, 2 December): a number becomes an address through the PAIR of the conversion table from its row into size_t, exactly; no pair, a negative, an inexact or an out-of-range value is refused 4.
+# The table is the author's data and the step adds no pair. On a4a the rows with a pair into size_t are int, size_t, u8, u16, u32, u64; char, schar, short, long, llong, uchar, ushort, unsigned, ulong,
+# ullong, i8, i16, i32, i64, float and double have none (probes `size_t: n 0; n := v`, answer 11).
+case("S4_num_u8_bare_accepts", "@: p; u8: v 5; p := v", "assign", [], ["@: p", "u8: v 5", "p := v", END4], "exit 0", "int: seen 42", STEP4,
+     "a u8 has a pair into size_t: 5 converts exactly to the address 5, and a bare @ accepts any address")
 case("S4_num_u16_typed_refused", "@int: p @j; u16: n 7; p := n", "refusal", [], ["int: j 5", "@int: p @j", "u16: n 7", "p := n", REFUSED4], "refusal", "", STEP4,
-     "a u16 is a numeric row: 7 converts exactly, and the address 7 is unknown to the arena: refused 4 by the address check, not as a foreign value")
+     "a u16 has a pair into size_t: 7 converts exactly, and the address 7 is unknown to the arena: refused 4 by the address check")
+case("S4_num_u8_zero", "@int: p @j; u8: z 0; p := z", "assign", [], ["int: j 5", "@int: p @j", "u8: z 0", "p := z", END4], "exit 0", "int: seen 42", STEP4,
+     "0 of a row with a pair is the null address of a typed pointer")
+case("S4_num_i8_no_pair_refused", "@: p; i8: v 5; p := v", "refusal", [], ["@: p", "i8: v 5", "p := v", REFUSED4], "refusal", "", STEP4,
+     "an i8 has no pair into size_t in the table: refused 4 by the rule, even for a bare @ and a small value (the table is the author's data, the step adds no pair)")
 case("S4_num_i8_negative_refused", "@: p; i8: v -1; p := v", "refusal", [], ["@: p", "i8: v -1", "p := v", REFUSED4], "refusal", "", STEP4,
-     "a negative i8 is no address: the exact conversion is refused 4 even for a bare @")
-case("S4_num_i8_zero", "@int: p @j; i8: z 0; p := z", "assign", [], ["int: j 5", "@int: p @j", "i8: z 0", "p := z", END4], "exit 0", "int: seen 42", STEP4,
-     "0 of any numeric row is the null address of a typed pointer")
-
-# Opus's ruling 2, the double: a double is a numeric row too; an exact integral double in range converts to the address through the table, a fraction is refused (inexact) -- the same exact conversion as the integer rows.
-case("S4_num_double_exact", "@: p; double: d 16.0; p := d", "assign", [], ["@: p", "double: d 16.0", "p := d", END4], "exit 0", "int: seen 42", STEP4,
-     "16.0 is exactly the address 16: converted by the table, accepted by a bare @")
+     "a negative number is no address: refused 4 even for a bare @ (an i8 has no pair into size_t either)")
+case("S4_num_double_no_pair_refused", "@: p; double: d 16.0; p := d", "refusal", [], ["@: p", "double: d 16.0", "p := d", REFUSED4], "refusal", "", STEP4,
+     "a double has no pair into size_t in the table: 16.0 is refused 4 by the rule, though it is exactly an integer")
 case("S4_num_double_fraction_refused", "@: p; double: e 1.5; p := e", "refusal", [], ["@: p", "double: e 1.5", "p := e", REFUSED4], "refusal", "", STEP4,
-     "1.5 is no exact address: the conversion is refused (inexact), even for a bare @")
+     "1.5 is no exact address (and a double has no pair): refused 4, even for a bare @")
 
 names = [r[0] for r in ROWS]
 assert len(names) == len(set(names)), "two controls share a name"

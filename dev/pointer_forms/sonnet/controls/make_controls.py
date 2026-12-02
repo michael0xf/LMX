@@ -161,8 +161,8 @@ case("L04_refusal", "@Model: ptr Other", "refusal", MODEL + ["Other:", "    doub
      ["@Model: ptr Other", "data\\seen := 1"], "refusal", "", L18 + " (the head requires the target to satisfy Model)",
      "a Structure that does not satisfy Model is not admitted")
 case("L09_method", "@: ptr method", "call", ["First:", "    data\\seen := 1", "Second:", "    data\\seen := 42"],
-     ["@: ptr First", "@: ptr Second", "ptr()"], "exit 0", "int: seen 42",
-     "L2 section 18 (L2_spec_ru.md:1049-1050)", "`@: ptr method` writes the reference, and ptr() calls it")
+     ["@: ptr First", "ptr := Second", "ptr()"], "exit 0", "int: seen 42",
+     "L2 section 18 (L2_spec_ru.md:1049-1050)", "`@: ptr method` writes the reference, an assignment writes another, and ptr() calls it")
 case("L10_address", "@int: p @i", "address", [],
      ["int: i 5", "@int: p @i", "\\p := 42", "data\\seen := i"], "exit 0", "int: seen 42",
      L18 + "; L2_spec_ru.md:1057-1059 (`@x` addresses the local place)", "a write through the address of a local")

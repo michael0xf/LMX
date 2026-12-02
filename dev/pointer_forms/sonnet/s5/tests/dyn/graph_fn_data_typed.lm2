@@ -646,7 +646,7 @@ fn: fd_merge_check () int
         return: 133
     if: c.lmx_graph_name(g, only_m, "onlyM", 5U) != 0 || c.lmx_graph_name(g, cell_pointer, "cellAlias", 9U) != 0 || c.lmx_graph_name(g, slot_pointer, "slotAlias", 9U) != 0 || c.lmx_graph_put_in(g, m, 0U, x) != 0 || c.lmx_graph_put_in(g, m, 1U, only_m) != 0 || c.lmx_graph_put_in(g, n, 0U, cell_pointer) != 0 || c.lmx_graph_put_in(g, n, 1U, slot_pointer) != 0 || c.lmx_graph_put_in(g, n, 2U, late) != 0 || c.lmx_graph_put_in(g, bad, 0U, mismatch) != 0 || c.lmx_pointer_store_in(@ arena, slot_pointer, c.lmx_graph_ref_cell_in(@ arena, n, 2U)) != 0
         return: 134
-    if: c.fputs("int: merge_checks 0\nMergeObserver:\n    @: target M\n    VerifyMerge:\n    end: VerifyMerge\nend: MergeObserver\nsub: MergeWork () ()\n    @: merged merge(M; N)\n    MergeObserver\\VerifyMerge(target := merged)\n    @: merged merge(M; N; M)\n    MergeObserver\\VerifyMerge(target := merged)\nend: MergeWork\nsub: BadMergeWork () ()\n    @: merged merge(M; Bad)\n    MergeObserver\\VerifyMerge(target := merged)\nend: BadMergeWork\n", file) < 0 || c.fclose(file) != 0
+    if: c.fputs("int: merge_checks 0\nMergeObserver:\n    @: target M\n    VerifyMerge:\n    end: VerifyMerge\nend: MergeObserver\nsub: MergeWork () ()\n    @: merged merge(M; N)\n    MergeObserver\\VerifyMerge(target := merged)\n    merged := merge(M; N; M)\n    MergeObserver\\VerifyMerge(target := merged)\nend: MergeWork\nsub: BadMergeWork () ()\n    @: merged merge(M; Bad)\n    MergeObserver\\VerifyMerge(target := merged)\nend: BadMergeWork\n", file) < 0 || c.fclose(file) != 0
         return: 135
     status := c.lm_graph_build_file(g, "graph_merge_typed_code.lm3", @ root)
     c.remove("graph_merge_typed_code.lm3")

@@ -1,7 +1,9 @@
 # Plan 29.11, step 1: the second declaration of a variable on one level (side copy, not in s5 until a build names it)
 
-Sonnet, 2 December 2026. Design: `design/revision-20261201/STEP1-REDECLARATION.md`. Written before any run; nothing here is translated yet
-(no translators during the ae02 build).
+Sonnet, 2 December 2026. Design: `design/revision-20261201/STEP1-REDECLARATION.md`. The builder (`step1/src/l2src/l2_graph_build.lm2`) and the frontend
+graph route (`step1/src/l2src/l2_frontend_graph.lm2`) translate with the frontend of `l14d` (`l29_check`, 2 December); nothing here has run yet: the runtime
+and the hosted frontend exist only after a build. The changes of self-tests and controls and the texts found by the scan: [SELFTEST-CHANGES.md](SELFTEST-CHANGES.md).
+From 2 December the same files are in `dev/pointer_forms/sonnet/s5` (candidate of the step).
 
 ## Where the check stands
 
@@ -16,6 +18,8 @@ Sonnet, 2 December 2026. Design: `design/revision-20261201/STEP1-REDECLARATION.m
     a body), `fn:`, `sub:`, an assignment and every other statement declare no variable; same-named definitions stay legal. The old
     three-argument local `[]: T name N` keeps its reading (its name is not the first argument). The name is the first argument, a literal value, a
     computed one or none.
+  - The branches of an `os:` Frame are not entered (`lm_graph_platform_switch`): an unselected branch is never read (the author, 2026-10-23), and the
+    builder does not know the target; a duplicate in the selected branch is the translation's to say.
   - The refusal is the answer 2 of the build and the message `graph: FILE:LINE:COL: a second declaration of the variable 'x' on one level`.
     No part of the program is built or printed. The route interp, native and forced builds one graph, so all refuse alike.
 - `dev/pointer_forms/sonnet/controls`: the rows `R1`..`R7` of `make_controls.py` (13 programs): the refusals at the root, in DATA, in CODE, in the

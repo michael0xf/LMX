@@ -2137,10 +2137,18 @@ fn: lmx_graph_place_store_reference (c.LmxGraph@: g; c.Lmx@: code; size_t: token
             return: 3
         cell := row\cell
     ---
-    # s5: the destination is the place's pointer leaf. pointer_store admits the source by
-    # the leaf's requirement and writes the address; the leaf already exists (the builder
-    # made it), so there is no cell creation. A place that is no pointer leaf answers 4.
-    status := c.lmx_graph_pointer_store(g, cell, value, target)
+    # s5: the destination is the place's pointer leaf, and the value is its RECORD
+    # (read_received_value answers @@): the source description and address come as
+    # assign_reference takes them -- pointer_read for a pointer leaf; otherwise no source
+    # and the address the value stands for (reference_target: a pointer leaf its address,
+    # an int its number as an address). pointer_store admits by the leaf's requirement
+    # and writes the address; the leaf already exists, so there is no cell creation.
+    c.Lmx@: source 0
+    @: former void 0
+    if: c.lmx_graph_pointer_read(g, value, @ source, @ former) != 0
+        source := 0
+    status := c.lmx_graph_pointer_store(g, cell, source, c.lmx_graph_reference_target(g, value))
+    ---
     if: status = 0 && row != 0
         row\loaded := row\loaded | 1
     return: status
@@ -4884,7 +4892,9 @@ fn: lmx_graph_source_fact (@: context; c.LmxArena@: arena; c.Lmx@: owner; size_t
             out\declared := 2
             out_answer[0] := c.LMX_IMPLEMENTS_UNKNOWN
             return: c.LMX_WALK_OK
-        leaf_description := c.lmx_types_absent_of(leaf_description)
+        if: c.lmx_graph_leaf_absent(leaf_description) != 0
+            leaf_description := c.lmx_types_absent_of(leaf_description)
+        ---
         out\declared := 1
         out\declared_type := leaf_description
         out_answer[0] := c.LMX_IMPLEMENTS_YES
@@ -4918,7 +4928,9 @@ fn: lmx_graph_source_fact (@: context; c.LmxArena@: arena; c.Lmx@: owner; size_t
         size_t: leaf_size 0U
         if: c.lmx_graph_leaf_read(g, leaf, @ leaf_description, @ leaf_size) != 0
             return: c.LMX_WALK_OK
-        leaf_description := c.lmx_types_absent_of(leaf_description)
+        if: c.lmx_graph_leaf_absent(leaf_description) != 0
+            leaf_description := c.lmx_types_absent_of(leaf_description)
+        ---
         out\declared_type := leaf_description
     else:
         if: kind != 4 || c.lmx_graph_declaration_receiver(c.lmx_graph_name_of(g, leaf)) != 1
@@ -5354,7 +5366,9 @@ fn: lmx_graph_admit_field (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: args; size_t: i
         if: c.lmx_graph_leaf_read(g, formal, @ held_description, @ held_size) != 0
             return: 4
         # An absence formal compares the description under it (field 6), not the absence record.
-        held_description := c.lmx_types_absent_of(held_description)
+        if: c.lmx_graph_leaf_absent(held_description) != 0
+            held_description := c.lmx_types_absent_of(held_description)
+        ---
         # Fable 19.3: a number atom of the code is received by the formal row's literal entry,
         # like a declaration's written literal -- it is not compared as an int value. The check
         # runs on a throwaway leaf of the row; the frame store receives the atom into the
@@ -5437,10 +5451,14 @@ fn: lmx_graph_admit_value (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; size_t: i
         size_t: formal_size 0U
         if: actual_description = 0
             return: 5
-        actual_description := c.lmx_types_absent_of(actual_description)
+        if: c.lmx_graph_leaf_absent(actual_description) != 0
+            actual_description := c.lmx_types_absent_of(actual_description)
+        ---
         if: c.lmx_graph_leaf_read(g, formal, @ formal_description, @ formal_size) != 0
             return: 5
-        formal_description := c.lmx_types_absent_of(formal_description)
+        if: c.lmx_graph_leaf_absent(formal_description) != 0
+            formal_description := c.lmx_types_absent_of(formal_description)
+        ---
         if: actual_description = 0 || formal_description = 0
             return: 5
         # s5 (item 10): the pair is judged by type (ARRAY_STORAGE 2.2) -- a void
@@ -5469,7 +5487,9 @@ fn: lmx_graph_admit_value (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; size_t: i
         if: c.lmx_graph_leaf_read(g, formal, @ held_description, @ held_size) != 0
             return: 4
         # An absence formal compares the description under it (field 6), not the absence record.
-        held_description := c.lmx_types_absent_of(held_description)
+        if: c.lmx_graph_leaf_absent(held_description) != 0
+            held_description := c.lmx_types_absent_of(held_description)
+        ---
         # Fable 18/#binding-omitted-actual: the admission never writes the declaration leaf nor
         # the launch's data. The value is received into a new leaf of the formal's row, and the
         # walk of that leaf goes to the frame: the evaluator's NUMBER of the row, the row's
@@ -7489,16 +7509,47 @@ fn: lmx_graph_piece_counts_run (c.LmxGraph@: g; c.Lmx@: code; @: record; @@: out
             if: c.lmx_graph_kind(g, piece) = 4 && c.lmx_graph_record_class(g, piece) = 0 && c.lmx_graph_count(piece) = 1U
                 only := c.lmx_graph_get_in(g, piece, 0U)
                 if: c.lmx_graph_kind(g, only) != 1
-                    status := lmx_graph_eval(g, code, piece, 0U, 1U, @ number)
+                    # s5 (D05; TYPE_DECLARATION_FORMS section 6, "Array of axis sizes"): the group's expression is
+                    # obtained ONCE, by its value. An Array of int gives the exact axis sizes, outer to inner: the group
+                    # then holds the square of those sizes written as literals -- the form the composition already reads
+                    # for `[]([2 3])T`; an integer is the count of unspecified axes, as before.
+                    @: held void 0
+                    status := lmx_graph_eval_value(g, code, only, @ held)
                     if: status != 0
                         return: status
-                    count_atom := c.lmx_graph_int(g, number)
-                    if: count_atom = 0
-                        return: 4
-                    ---
-                    piece := c.lmx_graph_lmx(g, 0, 1U)
-                    if: piece = 0 || c.lmx_graph_put_in(g, piece, 0U, count_atom) != 0
-                        return: 4
+                    if: held != 0 && c.lmx_range_type_of(g\arena, held) = c.LMX_TYPE_ARRAY_OF_INT
+                        c.LmxArray@: sizes_array (cast: (c.LmxArray@) held)
+                        c.VoidArray@: sizes_data @ sizes_array\array
+                        int@: extents (cast: (int@) (sizes_data\data))
+                        size_t: axis_count sizes_data\size
+                        size_t: axis 0U
+                        if: axis_count = 0U
+                            return: 4
+                        c.Lmx@: sizes_square c.lmx_graph_record(g, c.lmx_types_square((cast: (c.LmxArena@) g\arena)), 0, axis_count)
+                        if: sizes_square = 0
+                            return: 4
+                        while: axis < axis_count
+                            if: extents[axis] < 0 || c.lmx_graph_put_in(g, sizes_square, axis, c.lmx_graph_int(g, extents[axis])) != 0
+                                return: 4
+                            axis := axis + 1U
+                        ---
+                        piece := c.lmx_graph_lmx(g, 0, 1U)
+                        if: piece = 0 || c.lmx_graph_put_in(g, piece, 0U, sizes_square) != 0
+                            return: 4
+                        ---
+                    else:
+                        status := c.lmx_graph_value_int(g, held, @ number)
+                        if: status != 0
+                            status := c.lmx_graph_int_value(g, held, @ number)
+                        if: status != 0
+                            return: status
+                        count_atom := c.lmx_graph_int(g, number)
+                        if: count_atom = 0
+                            return: 4
+                        ---
+                        piece := c.lmx_graph_lmx(g, 0, 1U)
+                        if: piece = 0 || c.lmx_graph_put_in(g, piece, 0U, count_atom) != 0
+                            return: 4
                     ---
                 ---
             ---

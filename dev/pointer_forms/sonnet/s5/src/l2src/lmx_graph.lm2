@@ -1633,12 +1633,7 @@ end: lmx_graph_literal_read
 fn: lmx_graph_leaf_kind (c.Lmx@: description) int
     if: lmx_graph_count(description) < 5U
         return: 0 - 1
-    c.VoidArray@: fields @ description\array
-    @@: slots void (cast: (@@) fields\data)
-    int@: cell (cast: (int@) slots[4])
-    if: cell = 0
-        return: 0 - 1
-    return: \cell
+    return: c.lmx_types_head_cell(description, 4U)
 end: lmx_graph_leaf_kind
 
 # 1 when description types a leaf without a value: its payload kind is nothing -- a description of absence, or a row
@@ -2032,13 +2027,11 @@ fn: lmx_graph_leaf_record (@: value; c.Lmx@@: description; size_t@: size) int
     found := prefix[0]
     if: lmx_graph_count(found) < 6U
         return: 4
-    c.VoidArray@: fields @ found\array
-    @@: slots void (cast: (@@) fields\data)
-    int@: bytes (cast: (int@) slots[1])
-    if: bytes = 0 || \bytes < 0
+    int: bytes c.lmx_types_head_cell(found, 1U)
+    if: bytes < 0
         return: 4
     description[0] := found
-    size[0] := (cast: (size_t) \bytes)
+    size[0] := (cast: (size_t) bytes)
     return: 0
 end: lmx_graph_leaf_record
 

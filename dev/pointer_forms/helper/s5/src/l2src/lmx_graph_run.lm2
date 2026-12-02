@@ -435,14 +435,20 @@ fn: lmx_graph_work_snapshot_value (c.LmxGraph@: g; c.LmxGraphWork@: row; c.LmxWa
             return: lmx_graph_frame_leaf_value(g, row)
         ---
         # The activation's binding cell is mutable even when its selected
-        # value was immutable. Graph's managed Lmx reference has its existing
-        # pool type; the semantic Value keeps the native LMX representation.
-        c.memcpy((cast: (@) storage), (cast: (const: @) value), c.sizeof(c.LmxWalkValue))
-        storage\type := c.lmx_type_base(value\type)
-        if: storage\kind = c.LMX_WALK_VALUE_REFERENCE && storage\type = c.LMX_TYPE_LMX
-            storage\type := c.LMX_TYPE_GRAPH_LMX_REF
-        if: c.lmx_walk_value_materialize(g\arena, storage, @ cell) != c.LMX_WALK_OK
-            return: 4
+        # value was immutable. s5: a reference to a Structure or a callable is held by a universal pointer LEAF (the reference cell of
+        # the graph's managed Lmx is gone; lmx_graph_ref_lmx makes the leaf the callables' `code` part is held by), which every
+        # read, rebinding and step of the row takes (lmx_graph_target, place_store_reference). graph_mutation: `take2 (@Point: p; ...)`
+        # bound its actual into an old kind-6 cell, `p\y` found no Structure behind it and the step answered 3.
+        if: value\kind = c.LMX_WALK_VALUE_REFERENCE && c.lmx_type_base(value\type) = c.LMX_TYPE_LMX && value\ref != 0 && c.lmx_graph_kind(g, value\ref) = 4
+            cell := c.lmx_graph_ref_lmx(g, (cast: (c.Lmx@) value\ref))
+        else:
+            c.memcpy((cast: (@) storage), (cast: (const: @) value), c.sizeof(c.LmxWalkValue))
+            storage\type := c.lmx_type_base(value\type)
+            if: storage\kind = c.LMX_WALK_VALUE_REFERENCE && storage\type = c.LMX_TYPE_LMX
+                storage\type := c.LMX_TYPE_GRAPH_LMX_REF
+            if: c.lmx_walk_value_materialize(g\arena, storage, @ cell) != c.LMX_WALK_OK
+                return: 4
+            ---
         ---
     ---
     if: cell = 0

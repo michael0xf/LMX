@@ -1,0 +1,2 @@
+# The result folders of the build harness (run_controls.py LABEL) are not sources; the coordinator keeps them on disk.
+candidate-*/

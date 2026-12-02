@@ -68,6 +68,22 @@ fn: lm_graph_emit_name_row (c.LmxGraph@: g; c.FILE@: f; @: address; char@: local
     return: 0
 end: lm_graph_emit_name_row
 
+# 1 when the Array of size elements at a TypeRef is the instance the declaration makes by itself (lmx_array_declared_length): the generated code then builds it by lmx_array_new_declared, the
+# constructor the builder calls -- a fixed shape, a zero length or an open axis with no element --, and writes any values after it. An open axis holding the elements of a literal is another count:
+# it keeps its construction by the written count (plan 29.12 step 3 follow-up: one constructor for the instances a declaration makes without a value).
+fn: lm_graph_declared_matches (c.LmxGraph@: g; c.Lmx@: type_ref; size_t: size) int
+    size_t: derived 0U
+    if: c.lmx_array_declared_length((cast: (c.LmxArena@) g\arena), type_ref, @ derived) != 0
+        return: 0
+    return: (cast: (int) (derived = size))
+end: lm_graph_declared_matches
+
+# The generated call of the builder's constructor over the TypeRef of local gv, its Array in local arr.
+fn: lm_graph_emit_declared (c.FILE@: f; size_t: id; size_t: target) int
+    c.fprintf(f, "        @: LmxArray l2_arr%zu 0\n        if: lmx_array_new_declared(arena, 0, (cast: (@: Lmx) l2_gv%zu), 0, @ l2_arr%zu) != 0\n            return: 1\n        ---\n        l2_gv%zu: (cast: (@: void) l2_arr%zu)\n", id, target, id, id, id)
+    return: 0
+end: lm_graph_emit_declared
+
 # One temporary source-address map covers the emitted graph, primitives and uninitialized referents. Each live
 # address is allocated once; subsequent edges use that generated local. The map is destroyed by this translation.
 fn: lm_graph_emit_node (c.LmxGraph@: g; c.FILE@: f; @: value; c.LmxCopyMap@: map; size_t@: next; size_t@: out) int
@@ -119,7 +135,11 @@ fn: lm_graph_emit_node (c.LmxGraph@: g; c.FILE@: f; @: value; c.LmxCopyMap@: map
                 # constructor, over the TypeRef and the length; the elements are written by the program, as for an Array declared without a value.
                 c.LmxArray@: dense (cast: (c.LmxArray@) value)
                 c.VoidArray@: dense_payload @ dense\array
-                c.fprintf(f, "        @: LmxArray l2_arr%zu 0\n        if: lmx_array_new_typed(arena, 0, (cast: (@: Lmx) l2_gv%zu), %zuU, 0, @ l2_arr%zu) != 0\n            return: 1\n        ---\n        l2_gv%zu: (cast: (@: void) l2_arr%zu)\n", id, target, (cast: (size_t) dense_payload\size), id, id, id)
+                if: lm_graph_declared_matches(g, type_ref, dense_payload\size) != 0
+                    status := lm_graph_emit_declared(f, id, target)
+                else:
+                    c.fprintf(f, "        @: LmxArray l2_arr%zu 0\n        if: lmx_array_new_typed(arena, 0, (cast: (@: Lmx) l2_gv%zu), %zuU, 0, @ l2_arr%zu) != 0\n            return: 1\n        ---\n        l2_gv%zu: (cast: (@: void) l2_arr%zu)\n", id, target, (cast: (size_t) dense_payload\size), id, id, id)
+                ---
                 if: dense\parent != 0
                     status := lm_graph_emit_node(g, f, (cast: (@) dense\parent), map, next, @ target)
                     if: status != 0 || target = 0U
@@ -132,9 +152,8 @@ fn: lm_graph_emit_node (c.LmxGraph@: g; c.FILE@: f; @: value; c.LmxCopyMap@: map
                 c.LmxArray@: array (cast: (c.LmxArray@) value)
                 c.VoidArray@: payload @ array\array
                 int@: values (cast: (int@) payload\data)
-                if: c.lmx_types_array_element(type_ref) = 0
-                    # A void Array (plan 29.12 step 2) is an empty instance made by the constructor the builder calls, never by a second path: the physical store of int cannot carry a void reference.
-                    c.fprintf(f, "        @: LmxArray l2_arr%zu 0\n        if: lmx_array_new_declared(arena, 0, (cast: (@: Lmx) l2_gv%zu), 0, @ l2_arr%zu) != 0\n            return: 1\n        ---\n        l2_gv%zu: (cast: (@: void) l2_arr%zu)\n", id, target, id, id, id)
+                if: lm_graph_declared_matches(g, type_ref, payload\size) != 0
+                    status := lm_graph_emit_declared(f, id, target)
                 else:
                     c.fprintf(f, "        @: LmxArray l2_arr%zu lmx_array_new_int_with_reference(arena, 0, (cast: (@: Lmx) l2_gv%zu), %zuU)\n        if: l2_arr%zu = 0\n            return: 1\n        ---\n        l2_gv%zu: (cast: (@: void) l2_arr%zu)\n", id, target, (cast: (size_t) payload\size), id, id, id)
                 ---

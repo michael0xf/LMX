@@ -298,30 +298,21 @@ fn: lmx_array_new_typed (c.LmxArena@: arena; c.Lmx@: parent; c.Lmx@: reference; 
     return: lmx_array_new_dense(arena, parent, element, reference, count, pool_profile, out)
 end: lmx_array_new_typed
 
-# The instance of an Array TYPE at its declaration, with no value written (plan 29.12 step 2; ARRAY_STORAGE.en.md#array-declaration): the
-# TypeRef as written decides. Every length of the rank given -- a written count, or a computed one the caller has composed in -- is a FIXED
-# Array: storage for the product at once, a zero length is a given length. A length not given makes it DYNAMIC: length 0, no storage. A void
-# element has no layout to size anything by (TYPE_DECLARATION_FORMS.md:193): a fixed void Array of a nonzero length is INVALID, a zero length
-# or a dynamic one is an empty instance. The physical stores of int, char and of nothing keep their constructors; every other element is the
-# described one (lmx_array_new_typed). 0 and the Array in out; LMX_ARRAY_NOMEM; LMX_ARRAY_INVALID for a TYPE that is no Array, a product that
-# overflows, or a void fixed Array of a nonzero length.
-fn: lmx_array_new_declared (c.LmxArena@: arena; c.Lmx@: parent; c.Lmx@: reference; c.Lmx@: pool_profile; c.LmxArray@@: out) int
+# The element count of the instance lmx_array_new_declared makes of an Array TYPE: the product of its lengths when every axis of the rank is given (a zero is a given length),
+# 0 when one is open. The one place of that rule: the constructor and the emitter of the generated code ask it. 0 and the count in out; LMX_ARRAY_INVALID for a TYPE that is no Array
+# or a product that overflows.
+fn: lmx_array_declared_length (c.LmxArena@: arena; c.Lmx@: reference; size_t@: out) int
     int: ctor 0
     size_t: rank 0U
     size_t@: axes 0
-    c.Lmx@: element 0
     size_t: count 1U
     size_t: axis 0U
     size_t: given 0U
     int: fixed 1
-    size_t: flat_rank 0U
-    size_t: depth 0U
-    int: base c.LMX_TYPE_NONE
-    c.LmxArray@: array 0
     if: out = 0
         return: c.LMX_ARRAY_INVALID
     out[0] := 0
-    if: arena = 0 || reference = 0 || c.lmx_types_level(arena, reference, @ ctor, @ rank, @ axes, @ element) = 0 || ctor != c.LMX_TYPE_CTOR_ARRAY || rank = 0U
+    if: arena = 0 || reference = 0 || c.lmx_types_level(arena, reference, @ ctor, @ rank, @ axes, 0) = 0 || ctor != c.LMX_TYPE_CTOR_ARRAY || rank = 0U
         return: c.LMX_ARRAY_INVALID
     ---
     while: axis < rank
@@ -339,6 +330,35 @@ fn: lmx_array_new_declared (c.LmxArena@: arena; c.Lmx@: parent; c.Lmx@: referenc
     if: fixed = 0
         count := 0U
     ---
+    out[0] := count
+    return: 0
+end: lmx_array_declared_length
+
+# The instance of an Array TYPE at its declaration, with no value written (plan 29.12 step 2; ARRAY_STORAGE.en.md#array-declaration): the
+# TypeRef as written decides. Every length of the rank given -- a written count, or a computed one the caller has composed in -- is a FIXED
+# Array: storage for the product at once, a zero length is a given length. A length not given makes it DYNAMIC: length 0, no storage. A void
+# element has no layout to size anything by (TYPE_DECLARATION_FORMS.md:193): a fixed void Array of a nonzero length is INVALID, a zero length
+# or a dynamic one is an empty instance. The physical stores of int, char and of nothing keep their constructors; every other element is the
+# described one (lmx_array_new_typed). 0 and the Array in out; LMX_ARRAY_NOMEM; LMX_ARRAY_INVALID for a TYPE that is no Array, a product that
+# overflows, or a void fixed Array of a nonzero length.
+fn: lmx_array_new_declared (c.LmxArena@: arena; c.Lmx@: parent; c.Lmx@: reference; c.Lmx@: pool_profile; c.LmxArray@@: out) int
+    int: ctor 0
+    size_t: rank 0U
+    size_t@: axes 0
+    c.Lmx@: element 0
+    size_t: count 0U
+    size_t: flat_rank 0U
+    size_t: depth 0U
+    int: base c.LMX_TYPE_NONE
+    c.LmxArray@: array 0
+    if: out = 0
+        return: c.LMX_ARRAY_INVALID
+    out[0] := 0
+    if: arena = 0 || reference = 0 || c.lmx_types_level(arena, reference, @ ctor, @ rank, @ axes, @ element) = 0 || ctor != c.LMX_TYPE_CTOR_ARRAY || rank = 0U
+        return: c.LMX_ARRAY_INVALID
+    ---
+    if: lmx_array_declared_length(arena, reference, @ count) != 0
+        return: c.LMX_ARRAY_INVALID
     # A void element has no layout: an empty instance (a zero or open length) is a store of no element carrying the void reference; any element count is refused.
     if: element = 0
         if: count != 0U

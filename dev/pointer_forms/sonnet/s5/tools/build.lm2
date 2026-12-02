@@ -2371,7 +2371,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     char@@: chars_owned_names c.calloc(2U, sizeof(char@))
     char@@: array_ref_names c.calloc(4U, sizeof(char@))
     char@@: refs_names c.calloc(15U, sizeof(char@))
-    char@@: array_names c.calloc(13U, sizeof(char@))
+    char@@: array_names c.calloc(14U, sizeof(char@))
     char@@: scratch_names c.calloc(5U, sizeof(char@))
     char@@: value_names c.calloc(65U, sizeof(char@))
     char@@: source_names c.calloc(16U, sizeof(char@))
@@ -3472,6 +3472,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     array_names[10] := "lmx_array_new_dense"
     array_names[11] := "lmx_array_new_typed"
     array_names[12] := "lmx_array_new_declared"
+    array_names[13] := "lmx_array_declared_length"
     scratch_names[0] := "lmx_scratch_open"
     scratch_names[1] := "lmx_scratch_take"
     scratch_names[2] := "lmx_scratch_mark"
@@ -3632,7 +3633,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_arena_refs", refs_names, 15, 1) != 0
         return: 1
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_array_owned", array_names, 13, 1) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_array_owned", array_names, 14, 1) != 0
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_scratch", scratch_names, 5, 0) != 0
         return: 1

@@ -1,6 +1,6 @@
 ---
     Observed:
-        int: seen 0
+        int: seen 5
     end: Observed
 ---
 sub: main () (

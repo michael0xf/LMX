@@ -211,14 +211,14 @@ fn: gs_int_ref_pool (@: g c.LmxGraph; @: pool c.LmxPool) int
         return: 0
     return: (cast: (int) (pool\type_ref = c.lmx_types_pointer_of(arena, int_row, 1U)))
 
-# The assertion owner keeps the current int-reference chunk through one real
-# reference cell. It fills that chunk before the call, isolating pending actuals in a new chunk.
-# The full-Value route no longer consumes that temporary reference wrapper.
-# Its target survives as the received Value; this unused wrapper is reclaimed.
+# The property of the row (Opus, 1 Dec: not WHERE the pending actual lives): while Collect() runs, a real collection sweeps the arena
+# and the actual `@number`, received by Pending's pointer formal but not yet bound to its frame, survives it -- its value is intact
+# after the call (the answer below) and the roots of the call are gone once it returns. The port asserted a location (the first cell of
+# a second chunk of the old reference pool, freed by the sweep); that was an artifact of the old chunk layout, and a pointer leaf
+# shares its pool chunk with other leaves, so no chunk is isolated here. The collection of garbage is the GC's own tests'
+# (arena_hot_subsequence), not this row's.
 # Complete pending-Value metadata lifetime is covered by graph_call_values.
 fn: gs_pending_collect (@: owner void; @@: refs void; size_t: nargs; @: dest void; @@: out void; @: arena c.LmxArena; @: code c.Lmx; @: inputs c.LmxWalkValue; @: result c.LmxWalkValue) int
-    @: pool c.LmxPool arena\arrays
-    @: pending void 0
     @: counter void c.lmx_graph_get((cast: (@: c.Lmx) owner), 0U)
     @: g c.LmxGraph arena\graph_metadata
     int: counter_value 0
@@ -228,14 +228,7 @@ fn: gs_pending_collect (@: owner void; @@: refs void; size_t: nargs; @: dest voi
     int: number 7
     if: nargs != 0U || counter = 0 || abi = 0
         return: 120
-    while: pool != 0
-        if: gs_int_ref_pool(g, pool) != 0 && pool\tail != 0 && pool\tail != pool\head
-            pending := c.lmx_chunk_data(pool\tail)
-            break
-        pool := pool\next
-    if: pending = 0 || c.lmx_range_cell_pool(arena, pending) = 0
-        return: 121
-    if: c.lmx_gc_sweep(arena, c.lmx_arena_generation_next(arena)) != c.LMX_GC_OK || c.lmx_range_cell_pool(arena, pending) != 0
+    if: c.lmx_gc_sweep(arena, c.lmx_arena_generation_next(arena)) != c.LMX_GC_OK
         return: 122
     if: c.lmx_graph_int_value(g, counter, @ counter_value) != 0 || c.lmx_graph_leaf_store_int(g, c.lmx_graph_binding_leaf(g, counter), counter_value + 1) != 0 || c.lmx_walk_value_foreign_capture(arena, @ number, c.LMX_TYPE_FOREIGN, abi, 0, 0, @ value) != c.LMX_WALK_OK
         return: 123
@@ -249,8 +242,8 @@ fn: gs_pending_actuals () int
     @: data c.Lmx 0
     @: counter void 0
     @: answer void 0
-    @: pool c.LmxPool 0
-    @: first_chunk c.LmxChunk 0
+    c.Lmx@: held 0
+    @: held_target void 0
     @: target void 0
     @: anchor void 0
     @: pending c.Lmx 0
@@ -285,24 +278,11 @@ fn: gs_pending_actuals () int
     pending := (cast: (@: c.Lmx) c.lmx_graph_resolve(g, root, c.lmx_graph_intern("Pending", 7U)))
     target := c.lmx_graph_get(root, c.lmx_graph_named(g, root, c.lmx_graph_intern("number", 6U)))
     anchor := c.lmx_graph_ref_int(g, target)
-    pool := c.lmx_range_cell_pool(@ arena, anchor)
     # The anchor is a pointer leaf: the check reads its description (a pointer to a primitive is reference kind 5), never the
     # pool's type code (s5: a leaf pool answers its role, not a graph reference code).
-    if: pending = 0 || pool = 0 || c.lmx_graph_reference_kind(g, anchor) != 5 || pool\tail = 0 || c.lmx_graph_kind(g, target) != 10
-        c.fprintf(c.stderr, "pending setup Pending=%p target=%p kind=%d anchor=%p pool=%p\n", (cast: (@: void) pending), target, c.lmx_graph_kind(g, target), anchor, (cast: (@: void) pool))
-        if: pool != 0
-            c.fprintf(c.stderr, "pending setup reference kind=%d expected=5 head=%p tail=%p\n", c.lmx_graph_reference_kind(g, anchor), (cast: (@: void) pool\head), (cast: (@: void) pool\tail))
-        ---
+    if: pending = 0 || anchor = 0 || c.lmx_graph_reference_kind(g, anchor) != 5 || c.lmx_graph_kind(g, target) != 10
+        c.fprintf(c.stderr, "pending setup Pending=%p target=%p kind=%d anchor=%p\n", (cast: (@: void) pending), target, c.lmx_graph_kind(g, target), anchor)
         return: 125
-    first_chunk := c.lmx_pool_chunk_at(pool, anchor)
-    if: first_chunk = 0 || first_chunk != pool\tail
-        c.fprintf(c.stderr, "pending setup anchor chunk=%p tail=%p\n", (cast: (@: void) first_chunk), (cast: (@: void) pool\tail))
-        return: 125
-    while: c.lmx_chunk_cells(first_chunk, pool\stride) < c.lmx_chunk_room(first_chunk, pool\stride)
-        if: c.lmx_graph_ref_int(g, target) = 0
-            c.fprintf(c.stderr, "pending setup filling reference anchor chunk: cells=%zu room=%zu\n", (cast: (size_t) c.lmx_chunk_cells(first_chunk, pool\stride)), c.lmx_chunk_room(first_chunk, pool\stride))
-            return: 125
-    ---
     if: c.lmx_native_install(@arena, collect, (cast: (c.LmxPrimitiveEntry) c.gs_pending_collect), 0, 0, 0, 0, 0) != 0
         return: 1
     roots_before := c.lmx_execution_roots_mark(@ arena)
@@ -314,19 +294,15 @@ fn: gs_pending_actuals () int
     if: status != 0 || c.lmx_graph_int_value(g, answer, @ number) != 0 || number != 80 || gs_read(g, counter) != 2 || arena\activation != 0 || span_ok = 0 || arena\execution_roots != 0
         c.fprintf(c.stderr, "pending actuals status=%d answer=%d counter=%d\n", status, number, gs_read(g, counter))
         return: 126
-    # The retained declaration namespace legitimately owns older reference
-    # chunks. Close it before proving that only the explicit anchor survives.
+    # The retained declaration namespace is closed first. The explicit anchor, rooted by the caller alone, survives a collection that
+    # follows the call and still points at the leaf it was made for (the property, not the chunk it lives in).
     c.lmx_graph_space_close(g, opened)
     opened := 0
-    # Neither an execution span nor its transient pointers survive the call.
     gen := c.lmx_arena_generation_next(@ arena)
     if: c.lmx_gc_mark_value(@ arena, anchor, gen, 0) != c.LMX_GC_OK || c.lmx_gc_sweep(@ arena, gen) != c.LMX_GC_OK
         return: 127
-    pool := arena\arrays
-    while: pool != 0
-        if: gs_int_ref_pool(g, pool) != 0 && (pool\head != first_chunk || pool\tail != first_chunk)
-            return: 128
-        pool := pool\next
+    if: c.lmx_range_cell_pool(@ arena, anchor) = 0 || c.lmx_graph_pointer_read(g, anchor, @ held, @ held_target) != 0 || held_target != target
+        return: 128
     c.lmx_graph_space_close(g, opened)
     c.lmx_graph_close(g)
     c.lmx_arena_release(@ arena)

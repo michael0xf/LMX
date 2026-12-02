@@ -486,19 +486,73 @@ end: lmx_graph_ref_of
 
 # The read `\p` of a pointer LEAF as a VALUE (plan 29.12 step 4c; Opus, 2 December): the target of ANY TYPE -- the record at the address the leaf holds, with the TYPE of the target -- and nothing
 # else. A null pointer and a pointer without a value have no referent (2); an address the arena does not know is no place either (2). What a consumer needs of the value -- an int, a u8 -- is asked of it
-# by the table, as for any value. lmx_graph_deref_leaf below is the same read gated for the INT reader. 0 and the target in out; 2; 4 for no leaf.
+# by the table, as for any value. lmx_graph_deref_leaf below is the older read gated for the INT reader (kept, no caller now: its gate is a narrowing the rule removed). 0 and the target in out; 2; 4 for no leaf.
 fn: lmx_graph_deref_target (c.LmxGraph@: g; @: pointer; @@: out) int
     c.Lmx@: description 0
     @: target void 0
     if: g = 0 || pointer = 0 || out = 0
         return: 4
-    if: lmx_graph_pointer_read(g, pointer, @ description, @ target) != 0 || target = 0
-        return: 2
-    if: c.lmx_range_classify(g\arena, target) = c.LMX_KIND_NONE
+    if: lmx_graph_pointer_class(g, pointer) != 0
+        if: lmx_graph_pointer_read(g, pointer, @ description, @ target) != 0
+            return: 2
+        ---
+    else:
+        # A pointer cell of the older kind 5 reads by the same entry; any other operand is no pointer (2).
+        if: lmx_graph_kind(g, pointer) != 5
+            return: 2
+        target := c.lmx_arena_pointer_void_read(pointer)
+    ---
+    if: target = 0 || c.lmx_range_classify(g\arena, target) = c.LMX_KIND_NONE
         return: 2
     out[0] := target
     return: 0
 end: lmx_graph_deref_target
+
+# The int an int place receives of a value of ANY row (plan 29.12 step 4c; Opus, 2 December): an int cell is read as it is; any other row goes through the PAIR of the conversion table from its
+# row into int (SPEC-L1-4), exactly as the assignment of that value into an int leaf does (lmx_graph_leaf_store_in): no pair, a forbidden pair and a refusal of the converter are the implicit throw
+# convert, LMX_WALK_THROWN + LMX_WALK_NAME_CONVERT (11). 0 and the int in out; 2 for a value that cannot be read; 4 without memory.
+fn: lmx_graph_value_as_int (c.LmxGraph@: g; @: target; int@: out) int
+    c.LmxWalkValue: walked
+    c.Lmx@: source_row 0
+    c.Lmx@: int_row 0
+    @: entry void 0
+    @: storage void 0
+    int: converted 0
+    if: g = 0 || target = 0 || out = 0
+        return: 4
+    if: lmx_graph_target_kind(g, target) = 1
+        return: lmx_graph_int_value(g, target, out)
+    if: lmx_graph_kind(g, target) = 10
+        if: lmx_graph_leaf_walk_value(g, target, @ walked) != 0
+            return: 2
+        ---
+    else:
+        if: c.lmx_walk_value_cell((cast: (c.LmxArena@) g\arena), target, @ walked) != c.LMX_WALK_OK
+            return: 2
+    ---
+    source_row := lmx_graph_value_description_in((cast: (c.LmxArena@) g\arena), @ walked)
+    int_row := c.lmx_types_row_description((cast: (c.LmxArena@) g\arena), lmx_graph_code_row(c.LMX_TYPE_INT))
+    storage := c.lmx_walk_value_storage(@ walked)
+    if: source_row = 0 || int_row = 0 || storage = 0 || c.lmx_types_convert_find(source_row, int_row, @ entry) != 0 || entry = 0
+        return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
+    # The entry is bound where the local is declared (as lmx_graph_admit_convert does): the frontend lowers an assignment to a function-pointer local as a call.
+    c.LmxConvertEntry: int_converter (cast: (c.LmxConvertEntry) entry)
+    if: int_converter(storage, (cast: (@) (@ converted))) != 0
+        return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
+    out[0] := converted
+    return: 0
+end: lmx_graph_value_as_int
+
+# The read `\p` in an INT context, the one entry of the interpreter's number route and of the code the tool emits: the target of the pointer (lmx_graph_deref_target, of any TYPE) received as an int
+# by the table (lmx_graph_value_as_int). A null or valueless pointer and an operand that is no pointer answer 2 as they did; a row without a pair into int answers 11.
+fn: lmx_graph_deref_as_int (c.LmxGraph@: g; @: pointer; int@: out) int
+    @: target void 0
+    int: status 0
+    status := lmx_graph_deref_target(g, pointer, @ target)
+    if: status != 0
+        return: status
+    return: lmx_graph_value_as_int(g, target, out)
+end: lmx_graph_deref_as_int
 
 # The read `\p` of a pointer LEAF, the ONE mechanism of the interpreter's `\` and of the code the tool emits: the address the leaf holds, the
 # data-read check by the pointer's reference class and the target's kind (lmx_check_data_read: a pointer to an int whose referent is an int

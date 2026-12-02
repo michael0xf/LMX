@@ -8236,19 +8236,9 @@ fn: lmx_graph_eval_value (c.LmxGraph@: g; c.Lmx@: scope; @: raw; @@: out) int
                             status := lmx_graph_eval_value(g, scope, c.lmx_graph_get_in(g, expression, 1U), @ value)
                             if: status != 0
                                 return: status
-                            if: c.lmx_graph_pointer_class(g, value) != 0
-                                status := c.lmx_graph_deref_target(g, value, @ value)
-                                if: status != 0
-                                    return: status
-                                out[0] := value
-                                return: 0
-                            ---
-                            status := lmx_graph_deref_number(g, value, @ number)
+                            status := c.lmx_graph_deref_target(g, value, @ value)
                             if: status != 0
                                 return: status
-                            value := c.lmx_graph_int(g, number)
-                            if: value = 0
-                                return: 4
                             out[0] := value
                             return: 0
                         ---
@@ -8451,33 +8441,11 @@ fn: lmx_graph_eval_number (c.LmxGraph@: g; c.Lmx@: scope; @: raw; int@: out) int
         status := lmx_graph_eval_value(g, scope, c.lmx_graph_get_in(g, expression, 1U), @ value)
         if: status != 0
             return: status
-        return: lmx_graph_deref_number(g, value, out)
+        return: c.lmx_graph_deref_as_int(g, value, out)
     if: count = 1U
         return: lmx_graph_eval_number(g, scope, c.lmx_graph_get_in(g, expression, 0U), out)
     return: 2
 end: lmx_graph_eval_number
-
-# The int read `\x` of a value already obtained (the two readers of the unary deref share it; plan 29.12 step 4c). s5: a pointer LEAF (kind 10, payload an address) is read by the ONE entry of the int read,
-# lmx_graph_deref_leaf -- the address the leaf holds, checked by its reference class and the target's kind (the emitted native code calls the same entry) --, and the number at the target is then read
-# by the int read of a value record. A null or valueless pointer has no referent and answers 2. A read through a pointer to data of the older cells: the value read through and its referent are checked
-# by the module of checks (L1.3: the target is an int place by its canonical description -- an int leaf included).
-fn: lmx_graph_deref_number (c.LmxGraph@: g; @: value; int@: out) int
-    @: deref_target void 0
-    int: referent 0
-    int: status 0
-    if: c.lmx_graph_pointer_class(g, value) != 0
-        status := c.lmx_graph_deref_leaf(g, value, @ deref_target)
-        if: status != 0
-            return: status
-        return: c.lmx_graph_int_value(g, deref_target, out)
-    ---
-    if: c.lmx_graph_kind(g, value) = 5
-        referent := c.lmx_graph_target_kind(g, c.lmx_arena_pointer_void_read(value))
-    status := c.lmx_check_data_read(c.lmx_graph_kind(g, value), referent)
-    if: status != 0
-        return: status
-    return: c.lmx_graph_int_value(g, c.lmx_arena_pointer_void_read(value), out)
-end: lmx_graph_deref_number
 
 # A receiving expression occupies one field: the builder has already put every operation into its ordinary Lmx.
 fn: lmx_graph_eval (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: expr; size_t: from; size_t: to; int@: out) int

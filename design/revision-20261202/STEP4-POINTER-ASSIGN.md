@@ -72,3 +72,19 @@ twice. … An absent/null target cannot supply a write-through place». Опер
 сегодня отвечают 4 из-за маршрута пути (`k3_reference_places`, `uninit_reference_visibility`,
 `physical_reference_records`), — исход по правилу 1 после сборки; Sonnet до сборки выписывает их ожидания по правилу,
 Opus подтверждает.
+
+## Приёмка (Opus, 2 декабря)
+
+Шаг 4 и пункт PNX (путь ничего не исполняет, книга `#path-reads-no-execution`) приняты на сборке `a4e` (наложение
+`6ca4e6940`, s5 `1e1c8bb86`; подшаги 4b–4e и перевод исходников — `from_opus.md`, раздел 3):
+- контроли: 190 из 236, все строки шага (`S4_*`, `S4C_*`, `S4D_*`, `S4E_*`, `S5_merge_literal_*`) как записаны,
+  включая `S4D_path_read_computed_refused` (PNX); ни один контроль, проходивший на `a4d`, не падает;
+- самопроверки: 19 программ, 0 отказов;
+- набор: 394 проходят (`a3c` — 378); против `a4d` новых падений нет, `marks_ref_code_private` проходит; строки PNX
+  движутся ровно по описи `dev/pointer_forms/sonnet/pnx/ROWS.md` (`merge_held` 3→4, `own_initializer` 5→11,
+  `known_data_deferred` →11, `merge_nested_part` ok→3, `merge_reference` →3, `received_field_read_refused` —
+  исполняется до конца, `calls 0`); переведённые программы — по вердиктам `MIGRATION-POINTER-FORM.md`.
+Открыто: у `checks_data_read_not_reference` эталон и заголовок уже по правилу 4c (`seen 5`), но ожидаемый код выхода
+в списке набора `dev/acceptance/a4-wide/graph-full-1.tsv` (и `row-provenance.tsv`) ещё старый (`2`) — поправить
+список тем же правилом; приём указателя-актуала в удержанное DATA; строки с текстом вне нормы — фаза B.
+

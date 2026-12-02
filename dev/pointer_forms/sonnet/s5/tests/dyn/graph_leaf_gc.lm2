@@ -1,0 +1,84 @@
+# The collection of pointer leaves (s5). A pointer leaf is a record of a pool keyed by its description (LMX_TYPE_LEAF and the TypeRef);
+# a sweep reclaims a chunk of that pool once nothing in it is reachable, and keeps the chunk (and so every leaf in it) while one of
+# its leaves is marked. This row owns that property for pointer leaves; graph_scalar_working asserts only that a pending actual
+# survives a collection (Opus, 1 Dec: the "garbage is collected" control of the old row moved here, where it needs no isolation by
+# the call under test).
+#   - the pointer leaf `kept` is marked; its chunk, filled to the brim with further pointer leaves, survives the sweep whole;
+#   - the next chunk is filled with pointer leaves nothing reaches: after the sweep its leaves are no cell of any pool;
+#   - `kept` still points at the leaf it was made for.
+predef: "l2src/lmx_graph.h.lm1"
+predef: "l2src/lmx_gc.h.lm1"
+predef: "l2src/lmx_pool.h.lm1"
+include: "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+# A hand-built int leaf with a value (the target of the pointer leaves).
+fn: glg_int_leaf (@: g c.LmxGraph; int: value) @: void
+    @: arena c.LmxArena (cast: (@: c.LmxArena) g\arena)
+    @: row c.Lmx c.lmx_graph_row_description(g, c.lmx_graph_intern("int", 3U))
+    @: leaf void 0
+    if: g = 0 || row = 0
+        return: 0
+    leaf := c.lmx_arena_take_leaf(arena, row)
+    if: leaf = 0 || c.lmx_graph_leaf_store_int(g, leaf, value) != 0
+        return: 0
+    return: leaf
+end: glg_int_leaf
+
+fn: glg_check () int
+    c.LmxArena: arena
+    @: g c.LmxGraph 0
+    @: target void 0
+    @: kept void 0
+    @: dropped void 0
+    @: pool c.LmxPool 0
+    @: kept_chunk c.LmxChunk 0
+    @: dropped_chunk c.LmxChunk 0
+    c.Lmx@: held 0
+    @: held_target void 0
+    unsigned: gen 0U
+    c.memset((cast: (@: void) (@ arena)), 0, c.sizeof(c.LmxArena))
+    if: c.lmx_arena_open(@ arena) != 0
+        return: 101
+    g := c.lmx_graph_open(@ arena)
+    if: g = 0
+        return: 101
+    target := glg_int_leaf(g, 5)
+    if: target = 0
+        return: 102
+    kept := c.lmx_graph_ref_int(g, target)
+    if: kept = 0 || c.lmx_graph_reference_kind(g, kept) != 5
+        return: 103
+    pool := c.lmx_range_cell_pool(@ arena, kept)
+    kept_chunk := c.lmx_pool_chunk_at(pool, kept)
+    if: pool = 0 || kept_chunk = 0 || pool\type != c.LMX_TYPE_LEAF
+        return: 104
+    # `kept`'s chunk is filled with further pointer leaves, so that the next leaf takes a chunk of its own.
+    while: c.lmx_chunk_cells(kept_chunk, pool\stride) < c.lmx_chunk_room(kept_chunk, pool\stride)
+        if: c.lmx_graph_ref_int(g, target) = 0
+            return: 105
+    ---
+    dropped := c.lmx_graph_ref_int(g, target)
+    dropped_chunk := c.lmx_pool_chunk_at(pool, dropped)
+    if: dropped = 0 || dropped_chunk = 0 || dropped_chunk = kept_chunk
+        return: 106
+    while: c.lmx_chunk_cells(dropped_chunk, pool\stride) < c.lmx_chunk_room(dropped_chunk, pool\stride)
+        if: c.lmx_graph_ref_int(g, target) = 0
+            return: 107
+    ---
+    gen := c.lmx_arena_generation_next(@ arena)
+    if: c.lmx_gc_mark_value(@ arena, kept, gen, 0) != c.LMX_GC_OK || c.lmx_gc_mark_value(@ arena, target, gen, 0) != c.LMX_GC_OK
+        return: 108
+    if: c.lmx_gc_sweep(@ arena, gen) != c.LMX_GC_OK
+        return: 109
+    # Reclaimed: no leaf of the unreachable chunk is a cell of any pool any more.
+    if: c.lmx_range_cell_pool(@ arena, dropped) != 0
+        return: 110
+    # Kept: the marked leaf, its target, and the leaf's address.
+    if: c.lmx_range_cell_pool(@ arena, kept) = 0 || c.lmx_range_cell_pool(@ arena, target) = 0
+        return: 111
+    if: c.lmx_graph_pointer_read(g, kept, @ held, @ held_target) != 0 || held_target != target
+        return: 112
+    c.lmx_graph_close(g)
+    c.lmx_arena_release(@ arena)
+    return: 7
+end: glg_check

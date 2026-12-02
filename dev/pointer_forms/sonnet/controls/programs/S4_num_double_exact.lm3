@@ -1,0 +1,10 @@
+# S4_num_double_exact: 16.0 is exactly the address 16: converted by the table, accepted by a bare @
+# Form: @: p; double: d 16.0; p := d
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    run:
+        @: p
+        double: d 16.0
+        p := d
+        data\seen := 42

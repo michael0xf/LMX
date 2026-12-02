@@ -2366,6 +2366,26 @@ fn: lmx_graph_value_description_in (c.LmxArena@: arena; c.LmxWalkValue@: value) 
     return: c.lmx_types_c_description(arena, word)
 end: lmx_graph_value_description_in
 
+# The exact conversion of a numeric value of a row that is no integer one (a double) to an address (plan 29.12 step 4, rule 2b): the pair of the table from the row of the value to the row of an address,
+# size_t (lmx_types_convert_find), run by the ABI adapter of the pair (SPEC-L1-4 section 6) into a size_t. 0 and the address in out; 4 for no pair, a fraction, a negative or a value out of range.
+fn: lmx_graph_convert_to_address (c.LmxArena@: arena; c.LmxWalkValue@: value; ullong@: out) int
+    @: entry void 0
+    c.Lmx@: source_row lmx_graph_value_description_in(arena, value)
+    c.Lmx@: address_row c.lmx_types_row_description(arena, lmx_graph_code_row(c.LMX_TYPE_SIZE_T))
+    size_t: converted 0U
+    @: storage void c.lmx_walk_value_storage(value)
+    if: arena = 0 || out = 0 || source_row = 0 || address_row = 0 || storage = 0
+        return: 4
+    if: c.lmx_types_convert_find(source_row, address_row, @ entry) != 0 || entry = 0
+        return: 4
+    # The entry is bound where the local is declared (as lmx_graph_admit_convert does): the frontend lowers an assignment to a function-pointer local as a call.
+    c.LmxConvertEntry: address_converter (cast: (c.LmxConvertEntry) entry)
+    if: address_converter(storage, (cast: (@) (@ converted))) != 0
+        return: 4
+    out[0] := (cast: (ullong) converted)
+    return: 0
+end: lmx_graph_convert_to_address
+
 # A write of a value into the pointer leaf place of description held: a reference value gives its address with its
 # pointer description, an int number the address it writes. 0; 4 refused or another value; 2 a model requirement
 # (lmx_graph_pointer_admit_in).
@@ -2385,7 +2405,11 @@ fn: lmx_graph_pointer_store_value (c.LmxArena@: arena; @: place; c.Lmx@: held; c
         # the profile (i8, u16, ...) by the row's own integer projection (lmx_walk_value_magnitude); a double is no exact address and is refused, never read as the null address.
         if: value\kind = c.LMX_WALK_VALUE_FOREIGN
             if: c.lmx_walk_value_magnitude(value, @ magnitude, @ negative) != c.LMX_WALK_OK
-                return: 4
+                # Not an integer row (a double): the CONVERSION TABLE converts it exactly to the row of an address (size_t); a pair that is not there, a fraction and a value out
+                # of range are refused by the converter (SPEC-L1-4 section 6): the same exact conversion as the integer rows, never a refusal by row.
+                if: lmx_graph_convert_to_address(arena, value, @ magnitude) != 0
+                    return: 4
+                negative := 0
             ---
         else:
             if: value\kind != c.LMX_WALK_VALUE_NUMBER

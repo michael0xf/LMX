@@ -1,7 +1,0 @@
-FxLambda:
-    @: operation
-    return: @
-    lambda:
-        throws: copy(FxThrows\adapter)
-        @: info FxKernel\signature(subject := operation)
-        return: FxLambdaStages\build(operation; info; (copy(())))

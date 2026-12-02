@@ -1,5 +1,10 @@
 # One TYPE: a recursive description and one consumer
 
+> **Редакция автора 2 декабря** (`docs/spec/REVISION_2026-12-02_ARRAYS.md`, обзор `design/astra/`). §5 п.1 (`[]int:
+> values` в семействе отсутствия, `lmx_types_uninit_array`) заменён: Array из семейства отсутствия исключён,
+> отсутствует только указатель на Array (Astra C02). Остаток R1/R2 в §5 и строки с группой-основой в §4.1 сняты ревью
+> §12: группа после префикса — счётчик (Astra C09, C10).
+
 Sonnet, 1 December 2026 (FABLE-OPUS-POINTER-FORMS-20261201-01, phase A1/A2). Fourth text: Fable's review sections 6
 (`7712636f3`), 7 (`52ec2de2a`), 8 (`a29ef10e9`, the third text agreed) and 9 (`fbac494cd`) and the anchor on plan §29.9 (`4b8c92736`) are taken in. Code of sections 3 and 4 is
 in `dev/pointer_forms/sonnet/src` and `tools` (graph side `e78ceae72`); the module translator part is open.

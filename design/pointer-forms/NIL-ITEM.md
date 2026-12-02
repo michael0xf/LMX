@@ -1,5 +1,9 @@
 # The `nil` item (plan `#typed-nil-plan`; after the L1.3 freeze)
 
+> **Редакция автора 2 декабря** (`docs/spec/REVISION_2026-12-02_ARRAYS.md`, обзор `design/astra/`). Примеры `[]int: a
+> nil` и "запись Array без значения" как отсутствие не соответствуют норме: Array без значения не бывает; `nil`
+> указателя и пустой Array различаются (Astra C03).
+
 Sonnet, 1 December 2026; approved by Opus the same day with the refusal of an assignment of `nil`. Three owners, one
 switch; coding at the L1.3 freeze.
 

@@ -1,5 +1,10 @@
 # Указатель — лист общего писателя (черновик раздела для `DESIGN-LEAF-WRITER.md`)
 
+> **Редакция автора 2 декабря** (`docs/spec/REVISION_2026-12-02_ARRAYS.md`, обзор `design/astra/`). §1 (отсутствие
+> Array через `lmx_types_uninit_composed`) — остаток миграции, не норма (Astra C04). §3: присваивание указателю
+> выбирает ветвь по RHS — адрес (число проверяется `satisfies`, 0 — та же проверка), указатель, Array в storage цели
+> (Astra C06). §6: перенос цели по карте делает только `merge`, `copy` копирует адрес из слота (Astra C11).
+
 Sonnet, 1 декабря 2026. Поручение Opus `FABLE-OPUS-POINTER-FORMS-20261201-01`; основа — ревью Fable, раздел 10.3
 (`design/pointer-forms/REVIEW-DESIGN-POINTER-FORMS.md`, `00ed88fbb`) и разделы 3–5 `DESIGN-LEAF-WRITER.md`.
 Заменяет для указателей фразу раздела 7 («этот срез нового кода для указателей не добавляет») и пункт

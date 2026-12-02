@@ -433,7 +433,11 @@ fn: fd_index_storage (@: g c.LmxGraph) int
         return: 176
     # Writing the actual primitive pointer cell of executable Array code takes effect on the cell and keeps native
     # (kernel-implementation §6.5: graph writes do not invalidate native).
-    code_array := c.lmx_array_new_owned(c.LMX_TYPE_ARRAY_OF_POINTER_BASE + c.LMX_TYPE_GRAPH_LMX_REF - c.LMX_TYPE_POINTER_BASE, 1U, arena)
+    # The Array of one reference cell is built by its element description (ARRAY-ELEMENT-ROW): the universal pointer `@`, payload kind 2, in a
+    # pointer pool keyed by it. Every check below stays as written; only this build moved from the physical code of a reference cell.
+    @: pointer_element c.Lmx c.lmx_types_pointer_of(arena, 0, 1U)
+    if: pointer_element = 0 || c.lmx_array_new_described(arena, pointer_element, 1U, 0, @ code_array) != 0
+        code_array := 0
     cell := c.lmx_graph_cell_in(arena, (cast: (@: c.Lmx) code_array), 0U)
     if: code_array = 0 || cell = 0 || c.lmx_pointer_store_in(arena, cell, (cast: (@: void) target)) != 0
         return: 177

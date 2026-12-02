@@ -257,7 +257,7 @@ fn: lmx_array_new_described (c.LmxArena@: arena; c.Lmx@: element; size_t: count;
         if: kind = 1
             backing := (cast: (@) c.lmx_arena_take_dense(arena, element, stride, pool_profile, count))
         if: kind = 2
-            backing := (cast: (@) c.lmx_arena_pointer_cells_profiled(arena, c.LMX_TYPE_GRAPH_REF, pool_profile, sizeof(@), c.lmx_arena_pointer_void_read, c.lmx_arena_pointer_void_write, count))
+            backing := (cast: (@) c.lmx_arena_take_pointers(arena, element, pool_profile, count))
         if: kind = 3
             backing := (cast: (@) c.lmx_arena_take_flat(arena, element, pool_profile, count))
         if: backing = 0

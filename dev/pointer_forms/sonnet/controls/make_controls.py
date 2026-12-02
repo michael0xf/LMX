@@ -290,7 +290,13 @@ case("P2_published_absent", "@Model: p", "publish", MODEL + ["S:", "    @Model: 
 VOID = "TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5)"
 accept("V1", "[]: anyArray", [], [], VOID)
 same_type("V2", "[](3): anyVolume", "anyVolume", "[][][]", [], [], VOID)
-same_type("V3", "[]([2 3]): shaped", "shaped", "[2][3]", [], [], VOID)
+# `[]([2 3])` and `[2][3]` are FIXED void Arrays of volume 6: under the one rule of A9 (TYPE_DECLARATION_FORMS.md:193) they have no element layout, so declaring them as places is a
+# build refusal (Opus's ruling, 2 December). Their TYPE equality is tested behind a pointer (V3p): a pointer place without a value builds no instance, so it passes already (a3a);
+# the pointer-to-Array declaration WITH a value (`@[]int: p @a`) is step 4.
+case("V3_same_type", "[]([2 3]): shaped", "refusal", [], ["[]([2 3]): shaped", "[2][3]: other", "if: typeof(shaped) = typeof(other)", "    data" + BS + "seen := 42"],
+     "refusal", "", VOID + "; TYPE_DECLARATION_FORMS.md:193 (a fixed void Array of a nonzero volume has no element layout; as A9)",
+     "both declarations are FIXED void Arrays of volume 6: a build refusal (answer 2, 'an Array of void has no element layout'); r1a accepted them only because no instance was built")
+same_type("V3p", "@[]([2 3]): shaped", "shaped", "@[2][3]", [], [], VOID + "; TYPE_DECLARATION_FORMS #omitted-array-element-type (`[]([2 3])` is `[2][3]`; its TYPE is real behind a pointer; a pointer place without a value builds no instance)")
 case("V4_length_refused", "a := m", "refusal", [], [MATRIX, "[]: a", "a := m", "data" + BS + "seen := 1"], "refusal", "", VOID + "; " + STEP3,
      "a void Array of one open axis admits any Array by type, but it is empty and has no layout to hold six ints: refused by length")
 case("V4_empty_source", "a := e", "admits", [], ["[]: a", "[]int: e", "a := e", "data" + BS + "seen := length(a) + 42"], "exit 0", "int: seen 42", VOID + "; " + STEP3,

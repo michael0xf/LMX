@@ -1,10 +1,11 @@
-# S4_num_i8_bare_accepts: an i8 is a numeric row: 5 converts exactly to the address 5, and a bare @ accepts any address
-# Form: @: p; i8: v 5; p := v
+# S4_num_u8_zero: 0 of a row with a pair is the null address of a typed pointer
+# Form: @int: p @j; u8: z 0; p := z
 # Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
 Case:
     int: seen 0
     run:
-        @: p
-        i8: v 5
-        p := v
+        int: j 5
+        @int: p @j
+        u8: z 0
+        p := z
         data\seen := 42

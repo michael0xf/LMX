@@ -1,4 +1,4 @@
-# S4_num_u16_typed_refused: a u16 is a numeric row: 7 converts exactly, and the address 7 is unknown to the arena: refused 4 by the address check, not as a foreign value
+# S4_num_u16_typed_refused: a u16 has a pair into size_t: 7 converts exactly, and the address 7 is unknown to the arena: refused 4 by the address check
 # Form: @int: p @j; u16: n 7; p := n
 # Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
 Case:

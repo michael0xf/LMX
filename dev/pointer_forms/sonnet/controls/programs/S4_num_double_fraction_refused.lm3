@@ -1,4 +1,4 @@
-# S4_num_double_fraction_refused: 1.5 is no exact address: the conversion is refused (inexact), even for a bare @
+# S4_num_double_fraction_refused: 1.5 is no exact address (and a double has no pair): refused 4, even for a bare @
 # Form: @: p; double: e 1.5; p := e
 # Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
 Case:

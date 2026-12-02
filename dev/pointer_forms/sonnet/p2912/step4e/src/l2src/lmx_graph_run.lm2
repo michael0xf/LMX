@@ -6540,7 +6540,7 @@ end: lmx_graph_block
 # the ordinary admission of the head's TypeRef, whatever it is (an int number by the row's
 # store, a pointer value by its address, a model by the structural entry). A reach without
 # a value keeps the leaf as it is. 0, or the status of an evaluation or store.
-fn: lmx_graph_block_declaration_record (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: holder; size_t: index; @: raw; int: mode) int
+fn: lmx_graph_block_declaration_record (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: holder; size_t: index; @: raw; @: declared; int: mode) int
     c.Lmx@: leaf 0
     c.Lmx@: model 0
     c.Lmx@: candidate 0
@@ -6564,7 +6564,8 @@ fn: lmx_graph_block_declaration_record (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: ho
         status := lmx_graph_place_site(g, code, holder, index, @ token, @ required_kind)
         if: status != 0
             return: status
-        c.lmx_graph_place_declared(g, code, token, raw)
+        # The place's declared record is the WRITTEN one, the modifiers above the record included (`private: @int: p @x`: raw is the record under them, binding_leaf): the privacy of the binding is read from it.
+        c.lmx_graph_place_declared(g, code, token, declared)
         # A supplied actual suppresses only the original DATA initializer (lmx_graph_place_supplied, as the leaf arm):
         # the place keeps the value it was given, and the written value does not run.
         if: lmx_graph_place_supplied(g, code, holder, index, token) != 0
@@ -6636,7 +6637,7 @@ fn: lmx_graph_block_declaration (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: holder; s
     # evaluates and the place's leaf receives it by the head's TypeRef; the tool emits
     # block_declaration for it as for a leaf declaration.
     if: c.lmx_graph_record_class(g, raw) = c.LMX_TYPE_CTOR_DECLARATION
-        return: lmx_graph_block_declaration_record(g, code, holder, index, raw, mode)
+        return: lmx_graph_block_declaration_record(g, code, holder, index, raw, declared, mode)
     ---
     if: name = 0
         return: 0
@@ -10447,6 +10448,12 @@ fn: lmx_graph_literal_field (c.LmxGraph@: g; @: raw; char@@: name; @@: value) in
     char@: head 0
     size_t: n 0U
     int: kind 0
+    c.Lmx@: record_leaf 0
+    c.Lmx@: record_model 0
+    c.Lmx@: record_candidate 0
+    c.Lmx@: int_pointer 0
+    int: record_presence 0
+    int: record_known 0
     name[0] := 0
     value[0] := 0
     if: g = 0 || state = 0
@@ -10464,6 +10471,16 @@ fn: lmx_graph_literal_field (c.LmxGraph@: g; @: raw; char@@: name; @@: value) in
     # kind-10 arm above classified it.
     if: kind != 4
         return: 0
+    # A typed pointer record `@int: name value` (class DECLARATION, plan 29.12 step 5) is the field `@: name int value` of the old spelling: the same place, form 3 -- an int reference. The parts come as the
+    # builder stored them (lmx_graph_declaration_parts: the name, the head's TypeRef, the written value); a pointer to any other TYPE has no place in this subset.
+    if: c.lmx_graph_record_class(g, raw) = c.LMX_TYPE_CTOR_DECLARATION
+        name[0] := c.lmx_graph_declaration_parts(g, raw, @ record_leaf, @ record_model, @ record_candidate, @ record_presence, @ record_known)
+        int_pointer := c.lmx_types_pointer_of((cast: (c.LmxArena@) g\arena), c.lmx_types_row_description((cast: (c.LmxArena@) g\arena), c.lmx_graph_code_row(c.LMX_TYPE_INT)), 1U)
+        if: name[0] = 0 || lmx_graph_language_word(state, name[0]) != 0 || record_candidate = 0 || record_model = 0 || record_model != int_pointer
+            name[0] := 0
+            return: 0
+        value[0] := (cast: (@) record_candidate)
+        return: 3
     field := (cast: (c.Lmx@) raw)
     n := c.lmx_graph_count(field)
     head := c.lmx_graph_name_of(g, raw)

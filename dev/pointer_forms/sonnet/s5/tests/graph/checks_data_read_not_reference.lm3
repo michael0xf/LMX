@@ -1,4 +1,5 @@
-# Witness: a read through `\pc`, which is not a reference to data, refuses (answer 2).
+# Witness: a read through `\pc` is the read of the TARGET of any TYPE (the TYPE of the result is the target's): a char, received by the `int` place by the table's pair char -> int (seen 5).
+# (The first rule, a read refused as a read through what is no pointer to data with answer 2, was the gate of the int reader, withdrawn 2 December: Opus, plan 29.12 step 4c.)
 # Norm: the book #scope, journal 2026-11-17 #l3-own-types.
 # Slice C1 (plan #one-graph-plan, P1): the check lives in src/l2src/lmx_checks.lm2.
 (

@@ -1,0 +1,9 @@
+# S4C_read_short_in_int_expression: the number route reads the target of a pointer to a short and receives it as an int by the pair short -> int: 5 + 37
+# Form: data\seen := \pc + 37
+# Norm: LMX_semantics #pointer-assignment (the read through a pointer); LMX_grammar.en.md:846; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4c (Opus, 2 December)
+Case:
+    int: seen 0
+    run:
+        short: c 5
+        @short: pc @c
+        data\seen := \pc + 37

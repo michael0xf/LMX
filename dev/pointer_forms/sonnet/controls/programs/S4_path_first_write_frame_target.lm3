@@ -1,0 +1,10 @@
+# S4_path_first_write_frame_target: the answer is right (seen 42); the graph does not print: the pointer's target lies in no slot of the printed graph -- the outcome by the ruling, not a defect
+# Form: data\p := @i
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    int: i 5
+    @int: p
+    run:
+        data\p := @i
+        data\seen := 42

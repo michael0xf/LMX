@@ -2570,10 +2570,68 @@ end: lmx_graph_store_path_reference
 # the value after it (ARRAY_STORAGE.en.md:537). An Array value into a pointer without a value is 4 (no target to write through).
 fn: lmx_graph_pointer_assign_slot (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: value) int
     @: leaf void c.lmx_graph_get_in(g, owner, slot)
-    if: leaf = 0 || c.lmx_graph_kind(g, leaf) != 10
+    int: status 0
+    if: leaf = 0
         return: 4
+    if: c.lmx_graph_kind(g, leaf) != 10
+        # A declaration record that no activation has opened (`@[]int: p @s` in DATA) is opened by the same materialization the frame route does -- the value read once, the leaf made
+        # WITH it -- before the operation runs (plan 29.12 step 4, rule 1: every route).
+        status := lmx_graph_slot_materialize(g, owner, slot)
+        if: status != 0
+            return: status
+        leaf := c.lmx_graph_get_in(g, owner, slot)
+        if: leaf = 0 || c.lmx_graph_kind(g, leaf) != 10
+            return: 4
+        ---
+    ---
     return: c.lmx_graph_pointer_assign(g, leaf, value)
 end: lmx_graph_pointer_assign_slot
+
+# The leaf of a declaration record of the graph (a DECLARATION record with its head's TypeRef, `@[]int: p @s`, not opened by any activation): the written value is read once in the scope of the
+# declaring Structure and the leaf of the head's description is made WITH it (lmx_graph_leaf_with_value) -- or absent, with the room of its value, when nothing is written -- and replaces the record in
+# its slot, as the frame route does for the row of a frame. 0 when the slot holds no declaration record (nothing to open); the answers of the read and of the admission.
+fn: lmx_graph_slot_materialize (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot) int
+    @: field void c.lmx_graph_get_in(g, owner, slot)
+    @: raw void c.lmx_graph_binding_leaf(g, field)
+    c.Lmx@: leaf 0
+    c.Lmx@: model 0
+    c.Lmx@: candidate 0
+    int: presence 0
+    int: known 0
+    @: value void 0
+    @: fresh void 0
+    c.LmxWalkValue: walked
+    int: status 0
+    if: raw = 0 || c.lmx_graph_record_class(g, raw) != c.LMX_TYPE_CTOR_DECLARATION
+        return: 0
+    if: c.lmx_graph_declaration_parts(g, raw, @ leaf, @ model, @ candidate, @ presence, @ known) = 0 || model = 0
+        return: 4
+    if: presence = 0 || candidate = 0
+        status := c.lmx_graph_leaf_write(g, model, 0, @ fresh)
+        if: status != 0
+            return: 4
+        ---
+    else:
+        status := lmx_graph_read_received_value(g, owner, candidate, 0, @ value)
+        if: status != 0
+            return: status
+        if: c.lmx_graph_kind(g, value) = 10
+            if: c.lmx_graph_leaf_walk_value(g, value, @ walked) != 0
+                return: 4
+            ---
+        else:
+            if: c.lmx_walk_value_cell(g\arena, value, @ walked) != c.LMX_WALK_OK
+                return: 4
+        ---
+        status := c.lmx_graph_leaf_with_value(g, model, @ walked, @ fresh)
+        if: status != 0
+            return: status
+        ---
+    ---
+    if: lmx_graph_slot_leaf_store(g, owner, slot, fresh) != 0
+        return: 4
+    return: 0
+end: lmx_graph_slot_materialize
 
 # The unchecked reference path write of native L2. kind is the field's receiving context
 # the translator prepared from its declaration (lm_graph_path_context in the Graph tool),

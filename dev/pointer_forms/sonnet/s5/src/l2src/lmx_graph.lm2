@@ -1720,7 +1720,7 @@ fn: lmx_graph_leaf_write (c.LmxGraph@: g; c.Lmx@: description; c.LmxScalarLitera
         absence := c.lmx_types_uninit_description((cast: (c.LmxArena@) g\arena), description)
         if: absence = 0
             return: 3
-        record := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), absence)
+        record := lmx_graph_leaf_take_absent_frame((cast: (c.LmxArena@) g\arena), absence)
         if: record = 0
             return: 3
         out[0] := record
@@ -2366,6 +2366,26 @@ fn: lmx_graph_value_description_in (c.LmxArena@: arena; c.LmxWalkValue@: value) 
     return: c.lmx_types_c_description(arena, word)
 end: lmx_graph_value_description_in
 
+# The exact conversion of a numeric value of a row that is no integer one (a double) to an address (plan 29.12 step 4, rule 2b): the pair of the table from the row of the value to the row of an address,
+# size_t (lmx_types_convert_find), run by the ABI adapter of the pair (SPEC-L1-4 section 6) into a size_t. 0 and the address in out; 4 for no pair, a fraction, a negative or a value out of range.
+fn: lmx_graph_convert_to_address (c.LmxArena@: arena; c.LmxWalkValue@: value; ullong@: out) int
+    @: entry void 0
+    c.Lmx@: source_row lmx_graph_value_description_in(arena, value)
+    c.Lmx@: address_row c.lmx_types_row_description(arena, lmx_graph_code_row(c.LMX_TYPE_SIZE_T))
+    size_t: converted 0U
+    @: storage void c.lmx_walk_value_storage(value)
+    if: arena = 0 || out = 0 || source_row = 0 || address_row = 0 || storage = 0
+        return: 4
+    if: c.lmx_types_convert_find(source_row, address_row, @ entry) != 0 || entry = 0
+        return: 4
+    # The entry is bound where the local is declared (as lmx_graph_admit_convert does): the frontend lowers an assignment to a function-pointer local as a call.
+    c.LmxConvertEntry: address_converter (cast: (c.LmxConvertEntry) entry)
+    if: address_converter(storage, (cast: (@) (@ converted))) != 0
+        return: 4
+    out[0] := (cast: (ullong) converted)
+    return: 0
+end: lmx_graph_convert_to_address
+
 # A write of a value into the pointer leaf place of description held: a reference value gives its address with its
 # pointer description, an int number the address it writes. 0; 4 refused or another value; 2 a model requirement
 # (lmx_graph_pointer_admit_in).
@@ -2381,13 +2401,24 @@ fn: lmx_graph_pointer_store_value (c.LmxArena@: arena; @: place; c.Lmx@: held; c
             source := 0
         ---
     else:
-        if: value\kind != c.LMX_WALK_VALUE_NUMBER
-            return: 4
-        # A numeric row of an integer type only (branch (b)): a double is no exact address and is refused, never read as the null address.
-        int: number_base c.lmx_type_base(value\type)
-        if: number_base != c.LMX_TYPE_NONE && number_base != c.LMX_TYPE_CHAR && number_base != c.LMX_TYPE_INT && number_base != c.LMX_TYPE_UNSIGNED_CHAR && number_base != c.LMX_TYPE_UNSIGNED && number_base != c.LMX_TYPE_ULONG && number_base != c.LMX_TYPE_SIZE_T
-            return: 4
-        c.lmx_walk_value_integer_parts(value, @ magnitude, @ negative)
+        # A numeric row of an integer type (branch (b), rule 2b): the number converts EXACTLY to an address -- a NUMBER of the kernel's integer types and a FOREIGN value of any integer row of
+        # the profile (i8, u16, ...) by the row's own integer projection (lmx_walk_value_magnitude); a double is no exact address and is refused, never read as the null address.
+        if: value\kind = c.LMX_WALK_VALUE_FOREIGN
+            if: c.lmx_walk_value_magnitude(value, @ magnitude, @ negative) != c.LMX_WALK_OK
+                # Not an integer row (a double): the CONVERSION TABLE converts it exactly to the row of an address (size_t); a pair that is not there, a fraction and a value out
+                # of range are refused by the converter (SPEC-L1-4 section 6): the same exact conversion as the integer rows, never a refusal by row.
+                if: lmx_graph_convert_to_address(arena, value, @ magnitude) != 0
+                    return: 4
+                negative := 0
+            ---
+        else:
+            if: value\kind != c.LMX_WALK_VALUE_NUMBER
+                return: 4
+            int: number_base c.lmx_type_base(value\type)
+            if: number_base != c.LMX_TYPE_NONE && number_base != c.LMX_TYPE_CHAR && number_base != c.LMX_TYPE_INT && number_base != c.LMX_TYPE_UNSIGNED_CHAR && number_base != c.LMX_TYPE_UNSIGNED && number_base != c.LMX_TYPE_ULONG && number_base != c.LMX_TYPE_SIZE_T
+                return: 4
+            c.lmx_walk_value_integer_parts(value, @ magnitude, @ negative)
+        ---
         if: negative != 0 && magnitude != (cast: (ullong) 0)
             return: 4
         if: (cast: (ullong) (cast: (size_t) magnitude)) != magnitude
@@ -2575,13 +2606,13 @@ fn: lmx_graph_leaf_store_atom (c.LmxGraph@: g; @: place; @: cell) int
     return: lmx_graph_leaf_store_atom_in((cast: (c.LmxArena@) g\arena), place, cell, 0)
 end: lmx_graph_leaf_store_atom
 
-# The frame place of a declaration without a value (SPEC-L1-3 section 4; Fable 21): a record whose TypeRef is the
+# The ONE allocation of a record of absence (SPEC-L1-3 section 4; Fable 21; plan 29.12 step 4, Opus's ruling of 2 December): a record whose TypeRef is the
 # description of absence and whose memory is that of the row or pointer it stands over (lmx_types_absent_of) -- a record of the row's pool,
-# its TypeRef rewritten. Its value keeps one address from its creation, so a reference taken before the first write sees
-# the value after it. While the TypeRef names the absence description it is a record of absence for every reader: its
-# size is that description's, zero, and every read refuses. Only a frame place has this form; a record of the graph never
-# has. The record's type is told by its TypeRef alone, never by its pool. 0 without arena or memory, or when absence is
-# no description of absence.
+# its TypeRef rewritten. Absence is a state of the value, not a smaller record: its value keeps one address from its creation, so a reference taken
+# before the first write sees the value after it, and the first write is in place (lmx_graph_leaf_open_value). While the TypeRef names the absence description it
+# is a record of absence for every reader: its size is that description's, zero, and every read refuses. The frame's copy, the declaration the builder makes, the copy
+# of the graph and the generated code all take it here (the name keeps the frame it was written for). The record's type is told by its TypeRef alone, never by
+# its pool. 0 without arena or memory, or when absence is no description of absence.
 fn: lmx_graph_leaf_take_absent_frame (c.LmxArena@: arena; c.Lmx@: absence) @
     c.Lmx@@: prefix 0
     @: record void 0
@@ -2597,8 +2628,8 @@ end: lmx_graph_leaf_take_absent_frame
 
 # Open the record place for its first value: a frame place with a TypeRef of absence takes the description it stands
 # over (a row's or a pointer's) in place, and former receives the absence description for a refused store; a record that holds a row already
-# stays, former 0. 4 for no record, and for a record of absence whose memory is not its row's -- a record of the graph,
-# a copy made by the absence description --: it has no place for a value.
+# stays, former 0. 4 for no record, and for a record of absence whose memory is not its row's: since the one allocation (lmx_graph_leaf_take_absent_frame) no record that
+# this build makes is such, so the refusal is for a record of an older graph alone.
 fn: lmx_graph_leaf_open_value (c.LmxArena@: arena; @: place; c.Lmx@@: former) int
     c.Lmx@@: prefix 0
     c.Lmx@: held 0
@@ -4201,7 +4232,7 @@ fn: lmx_graph_pointer_assign (c.LmxGraph@: g; @: place; @: value) int
             return: 4
         ready := 1
     else:
-        if: ps = 4 && c.lmx_walk_value_cell((cast: (c.LmxArena@) g\arena), value, @ walked) = c.LMX_WALK_OK && walked\kind = c.LMX_WALK_VALUE_NUMBER
+        if: ps = 4 && c.lmx_walk_value_cell((cast: (c.LmxArena@) g\arena), value, @ walked) = c.LMX_WALK_OK && (walked\kind = c.LMX_WALK_VALUE_NUMBER || walked\kind = c.LMX_WALK_VALUE_FOREIGN)
             ready := 1
         ---
     ---

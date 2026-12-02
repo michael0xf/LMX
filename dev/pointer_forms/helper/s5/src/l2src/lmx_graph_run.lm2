@@ -2565,42 +2565,73 @@ fn: lmx_graph_store_path_reference (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot;
     return: lmx_graph_pointer_assign_slot(g, owner, slot, value)
 end: lmx_graph_store_path_reference
 
-# The pointer-assign operation for the field slot of owner (plan 29.12 step 4): a field that holds a pointer is written in place by lmx_graph_pointer_assign; a field that holds NO value (a pointer
-# leaf of absence in the graph, which has no place for a value) is REPLACED in its slot by a new leaf of its pointer description made WITH the value (lmx_graph_leaf_with_value: the admission of
-# the TYPE or of the address by the requirement, the same arm), as the unchecked native path write replaces it. An Array value has no target to be written through: 4.
+# The pointer-assign operation for the field slot of owner (plan 29.12 step 4): the pointer leaf of the field is written IN PLACE by lmx_graph_pointer_assign, a field that holds no value
+# included -- a record of absence has the room of its value from its declaration (lmx_graph_leaf_take_absent_frame), so the address of the field taken before the first write stays the address of
+# the value after it (ARRAY_STORAGE.en.md:537). An Array value into a pointer without a value is 4 (no target to write through).
 fn: lmx_graph_pointer_assign_slot (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: value) int
     @: leaf void c.lmx_graph_get_in(g, owner, slot)
-    c.Lmx@: held 0
-    c.Lmx@: under 0
-    @: former void 0
+    int: status 0
+    if: leaf = 0
+        return: 4
+    if: c.lmx_graph_kind(g, leaf) != 10
+        # A declaration record that no activation has opened (`@[]int: p @s` in DATA) is opened by the same materialization the frame route does -- the value read once, the leaf made
+        # WITH it -- before the operation runs (plan 29.12 step 4, rule 1: every route).
+        status := lmx_graph_slot_materialize(g, owner, slot)
+        if: status != 0
+            return: status
+        leaf := c.lmx_graph_get_in(g, owner, slot)
+        if: leaf = 0 || c.lmx_graph_kind(g, leaf) != 10
+            return: 4
+        ---
+    ---
+    return: c.lmx_graph_pointer_assign(g, leaf, value)
+end: lmx_graph_pointer_assign_slot
+
+# The leaf of a declaration record of the graph (a DECLARATION record with its head's TypeRef, `@[]int: p @s`, not opened by any activation): the written value is read once in the scope of the
+# declaring Structure and the leaf of the head's description is made WITH it (lmx_graph_leaf_with_value) -- or absent, with the room of its value, when nothing is written -- and replaces the record in
+# its slot, as the frame route does for the row of a frame. 0 when the slot holds no declaration record (nothing to open); the answers of the read and of the admission.
+fn: lmx_graph_slot_materialize (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot) int
+    @: field void c.lmx_graph_get_in(g, owner, slot)
+    @: raw void c.lmx_graph_binding_leaf(g, field)
+    c.Lmx@: leaf 0
+    c.Lmx@: model 0
+    c.Lmx@: candidate 0
+    int: presence 0
+    int: known 0
+    @: value void 0
     @: fresh void 0
     c.LmxWalkValue: walked
     int: status 0
-    if: leaf = 0 || c.lmx_graph_kind(g, leaf) != 10
+    if: raw = 0 || c.lmx_graph_record_class(g, raw) != c.LMX_TYPE_CTOR_DECLARATION
+        return: 0
+    if: c.lmx_graph_declaration_parts(g, raw, @ leaf, @ model, @ candidate, @ presence, @ known) = 0 || model = 0
         return: 4
-    status := c.lmx_graph_pointer_read(g, leaf, @ held, @ former)
-    if: status = 0
-        return: c.lmx_graph_pointer_assign(g, leaf, value)
-    if: status != 1
-        return: 4
-    under := c.lmx_types_absent_of(held)
-    if: under = 0 || c.lmx_graph_dense_array(g, value) != 0
-        return: 4
-    if: c.lmx_graph_kind(g, value) = 10
-        if: c.lmx_graph_leaf_walk_value(g, value, @ walked) != 0
+    if: presence = 0 || candidate = 0
+        status := c.lmx_graph_leaf_write(g, model, 0, @ fresh)
+        if: status != 0
             return: 4
         ---
     else:
-        if: c.lmx_walk_value_cell(g\arena, value, @ walked) != c.LMX_WALK_OK
-            return: 4
+        status := lmx_graph_read_received_value(g, owner, candidate, 0, @ value)
+        if: status != 0
+            return: status
+        if: c.lmx_graph_kind(g, value) = 10
+            if: c.lmx_graph_leaf_walk_value(g, value, @ walked) != 0
+                return: 4
+            ---
+        else:
+            if: c.lmx_walk_value_cell(g\arena, value, @ walked) != c.LMX_WALK_OK
+                return: 4
+        ---
+        status := c.lmx_graph_leaf_with_value(g, model, @ walked, @ fresh)
+        if: status != 0
+            return: status
+        ---
     ---
-    status := c.lmx_graph_leaf_with_value(g, under, @ walked, @ fresh)
-    if: status != 0
-        return: status
     if: lmx_graph_slot_leaf_store(g, owner, slot, fresh) != 0
         return: 4
     return: 0
-end: lmx_graph_pointer_assign_slot
+end: lmx_graph_slot_materialize
 
 # The unchecked reference path write of native L2. kind is the field's receiving context
 # the translator prepared from its declaration (lm_graph_path_context in the Graph tool),
@@ -7761,6 +7792,33 @@ fn: lmx_graph_array_base (c.LmxGraph@: g; c.Lmx@: code; @: pieces) c.Lmx@
     return: c.lmx_types_model_description((cast: (c.LmxArena@) g\arena), (cast: (c.Lmx@) model))
 end: lmx_graph_array_base
 
+# A declaration of a pointer TYPE composed at the reach, with a written value (plan 29.12 step 4): the value is read once in the running activation -- a pointer, a number, an Array -- and the pointer
+# leaf of the composed description is made WITH it by the one graph-side entry (lmx_graph_leaf_with_value, the same admission as every route). 0 and the leaf in out; the answers of the read and of the
+# admission (4 refused; 2 a model requirement).
+fn: lmx_graph_pointer_declared (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: reference; @: literal; @@: out) int
+    @: value void 0
+    @: fresh void 0
+    c.LmxWalkValue: walked
+    int: status lmx_graph_read_received_value(g, code, literal, 0, @ value)
+    if: status != 0
+        return: status
+    if: c.lmx_graph_dense_array(g, value) != 0
+        return: 4
+    if: c.lmx_graph_kind(g, value) = 10
+        if: c.lmx_graph_leaf_walk_value(g, value, @ walked) != 0
+            return: 4
+        ---
+    else:
+        if: c.lmx_walk_value_cell(g\arena, value, @ walked) != c.LMX_WALK_OK
+            return: 4
+    ---
+    status := c.lmx_graph_leaf_with_value(g, reference, @ walked, @ fresh)
+    if: status != 0
+        return: status
+    out[0] := fresh
+    return: 0
+end: lmx_graph_pointer_declared
+
 fn: lmx_graph_array_place (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: declaration; @@: out) int
     # s5 (item 3): the type_form-3 carrier -- 0 the computed TYPE record of the written
     # pieces, 1 the word (), 2 the actuals [name, values...]. The Array type composes from
@@ -7793,6 +7851,11 @@ fn: lmx_graph_array_place (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: declaration; @@
         @: actuals void c.lmx_graph_get_in(g, declaration, 2U)
         if: c.lmx_graph_count(actuals) = 2U
             literal := c.lmx_graph_get_in(g, actuals, 1U)
+            # A POINTER TYPE with a written value (`@[]Model: p @a`; plan 29.12 step 4): the value is an address expression of the running activation, not the literal of an Array:
+            # it is read once and the pointer leaf is made WITH it (the admission of the TYPE or of the address by the requirement).
+            int: written_ctor 0
+            if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), reference, @ written_ctor, 0, 0, 0) != 0 && written_ctor = c.LMX_TYPE_CTOR_POINTER
+                return: lmx_graph_pointer_declared(g, code, reference, literal, out)
             status := lmx_graph_array_literal(g, (cast: (c.Lmx@) declaration\parent), reference, literal, out)
             if: status < 0 || status = 2
                 return: 4

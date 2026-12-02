@@ -538,10 +538,18 @@ case("S4_path_first_write", "data\\p := @(data\\i)", "assign", ["int: i 5", "@in
      "a pointer leaf in a path is a pointer place: the first address is written in place (the frame route had this arm, the path route did not)")
 case("S4_path_array_address", "data\\p := @a", "assign", ["[3]int: a [1 2 3]", "@[]int: p"], ["data" + BS + "p := @a", END4], "exit 0", "int: seen 42", STEP4,
      "the path route and the operator over an Array")
-# `@[]int: p @s` in DATA stays a declaration record until its row is opened (the builder makes a leaf only for a ready TYPE), and the path write needs a leaf: p is written by the path first.
-case("S4_path_array_rhs", "data\\p := b", "copy", ["[3]int: s [1 2 3]", "@[]int: p"],
+# `@[]int: p @s` declared with its value in DATA is a declaration record until it is opened: the path write of the one operation opens it by the same materialization the frame route uses (Opus, 2 December).
+case("S4_path_array_rhs", "data" + BS + "p := b", "copy", ["[3]int: s [1 2 3]", "@[]int: p @s"],
+     ["[3]int: b [7 8 9]", "data" + BS + "p := b", "data" + BS + "seen := s[0] + 35"],
+     "exit 0", "int: seen 42", STEP4, "an Array RHS through a path into a pointer that targets an Array copies into the target; the declaration record of the pointer is opened first")
+case("S4_path_array_rhs_by_path", "data" + BS + "p := b", "copy", ["[3]int: s [1 2 3]", "@[]int: p"],
      ["data" + BS + "p := @(data" + BS + "s)", "[3]int: b [7 8 9]", "data" + BS + "p := b", "data" + BS + "seen := s[0] + 35"],
-     "exit 0", "int: seen 42", STEP4, "an Array RHS through a path into a pointer that targets an Array copies into the target")
+     "exit 0", "int: seen 42", STEP4, "the same with a pointer declared without a value and written by the path first")
+# The original form of the first write: `@i` in the code is the working copy of the activation's DATA; taking its address does not extend its life (LMX_semantics.ru.md, "Взятие адреса не продлевает время жизни"),
+# so the assignment is allowed, and the interpreter and L3 report a tracked print error for a target outside every slot (LMX_blog/q/pointer-to-ended-frame-place-print-ruled-20261202.md; native does not check).
+case("S4_path_first_write_frame_target", "data" + BS + "p := @i", "assign", ["int: i 5", "@int: p"], ["data" + BS + "p := @i", END4], "exit 1", "int: seen 42", STEP4,
+     "the answer is right (seen 42); the graph does not print: the pointer's target lies in no slot of the printed graph -- the outcome by the ruling, not a defect")
+
 
 # Opus's ruling after the a4a candidate (2 December): the first write into an absent pointer is IN PLACE on every route, the graph's records included -- addresses are stable (ARRAY_STORAGE.en.md:537):
 # a pointer taken to the absent one before the write must see the value after it. The read forms of a double dereference are tried at the build: the form `\(\pp)` is the guess of these two rows.
@@ -561,6 +569,12 @@ case("S4_num_i8_negative_refused", "@: p; i8: v -1; p := v", "refusal", [], ["@:
      "a negative i8 is no address: the exact conversion is refused 4 even for a bare @")
 case("S4_num_i8_zero", "@int: p @j; i8: z 0; p := z", "assign", [], ["int: j 5", "@int: p @j", "i8: z 0", "p := z", END4], "exit 0", "int: seen 42", STEP4,
      "0 of any numeric row is the null address of a typed pointer")
+
+# Opus's ruling 2, the double: a double is a numeric row too; an exact integral double in range converts to the address through the table, a fraction is refused (inexact) -- the same exact conversion as the integer rows.
+case("S4_num_double_exact", "@: p; double: d 16.0; p := d", "assign", [], ["@: p", "double: d 16.0", "p := d", END4], "exit 0", "int: seen 42", STEP4,
+     "16.0 is exactly the address 16: converted by the table, accepted by a bare @")
+case("S4_num_double_fraction_refused", "@: p; double: e 1.5; p := e", "refusal", [], ["@: p", "double: e 1.5", "p := e", REFUSED4], "refusal", "", STEP4,
+     "1.5 is no exact address: the conversion is refused (inexact), even for a bare @")
 
 names = [r[0] for r in ROWS]
 assert len(names) == len(set(names)), "two controls share a name"

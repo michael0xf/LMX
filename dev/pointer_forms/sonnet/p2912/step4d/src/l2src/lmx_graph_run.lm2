@@ -2616,7 +2616,7 @@ fn: lmx_graph_slot_materialize (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot) int
             return: 4
         ---
     else:
-        status := lmx_graph_read_received_value(g, owner, candidate, 0, @ value)
+        status := lmx_graph_holder_value(g, owner, slot, candidate, @ value)
         if: status != 0
             return: status
         if: c.lmx_graph_kind(g, value) = 10
@@ -2636,6 +2636,59 @@ fn: lmx_graph_slot_materialize (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot) int
         return: 4
     return: 0
 end: lmx_graph_slot_materialize
+
+# The value a declaration record of the graph writes, read in the scope of the Structure that HOLDS the record (plan 29.12 step 4d; Opus, 2 December): the lexical scope of its declaration, its own places -- the
+# running activation's rows are the working copies of its CODE and answer nothing for a graph record's own declaration. A name -- `p`, or the operand of `@p` -- that is a record of owner (lmx_graph_data_find) must
+# stand BEFORE the record (no forward visibility: a record reaches only earlier records, so no cycle), is opened by the same materialization in written order, and is the place itself: the address `@p` of
+# a record is its leaf's address (lmx_graph_ref_of). A name no record of owner has -- a place of an enclosing level, a literal, any other expression -- is read by the ordinary reader. 0 and the value in out;
+# 3 for a name that stands after the record or has two records; the answers of the opening and of the read.
+fn: lmx_graph_holder_value (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: candidate; @@: out) int
+    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+    c.Lmx@: expression 0
+    @: operand void 0
+    @: target void 0
+    char@: name 0
+    size_t: at 0U
+    size_t: found 0U
+    int: shaped 0
+    int: status 0
+    if: out = 0 || state = 0
+        return: 4
+    if: c.lmx_graph_kind(g, candidate) = 2 && c.lmx_graph_name_of(g, candidate) = 0
+        name := c.lmx_graph_word_text(g, candidate)
+        shaped := 2
+    if: shaped = 0 && c.lmx_graph_kind(g, candidate) = 4 && c.lmx_graph_name_of(g, candidate) = 0 && c.lmx_graph_count((cast: (c.Lmx@) candidate)) = 2U
+        expression := (cast: (c.Lmx@) candidate)
+        operand := c.lmx_graph_get_in(g, expression, 1U)
+        if: c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, expression, 0U)) = state\w_at && c.lmx_graph_kind(g, operand) = 2 && c.lmx_graph_name_of(g, operand) = 0
+            name := c.lmx_graph_word_text(g, operand)
+            shaped := 1
+        ---
+    ---
+    if: shaped != 0 && name != 0
+        found := lmx_graph_data_find(g, owner, name, 0, 0U, @ at)
+        if: found = 0U
+            shaped := 0
+        ---
+    ---
+    if: shaped = 0 || name = 0
+        return: lmx_graph_read_received_value(g, owner, candidate, 0, out)
+    if: found != 1U || at >= slot
+        return: 3
+    status := lmx_graph_slot_materialize(g, owner, at)
+    if: status != 0
+        return: status
+    target := c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, owner, at))
+    if: target = 0
+        return: 3
+    if: shaped = 1
+        out[0] := c.lmx_graph_ref_of(g, target)
+        if: out[0] = 0
+            return: 4
+        return: 0
+    out[0] := target
+    return: 0
+end: lmx_graph_holder_value
 
 # The unchecked reference path write of native L2. kind is the field's receiving context
 # the translator prepared from its declaration (lm_graph_path_context in the Graph tool),

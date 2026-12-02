@@ -7,5 +7,5 @@ Case:
     @int: p
     @@int: pp @p
     run:
-        data\p := @i
+        data\p := @(data\i)
         data\seen := \(\(data\pp)) + 37

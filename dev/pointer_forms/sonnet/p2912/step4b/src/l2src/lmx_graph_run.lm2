@@ -7734,6 +7734,33 @@ fn: lmx_graph_array_base (c.LmxGraph@: g; c.Lmx@: code; @: pieces) c.Lmx@
     return: c.lmx_types_model_description((cast: (c.LmxArena@) g\arena), (cast: (c.Lmx@) model))
 end: lmx_graph_array_base
 
+# A declaration of a pointer TYPE composed at the reach, with a written value (plan 29.12 step 4): the value is read once in the running activation -- a pointer, a number, an Array -- and the pointer
+# leaf of the composed description is made WITH it by the one graph-side entry (lmx_graph_leaf_with_value, the same admission as every route). 0 and the leaf in out; the answers of the read and of the
+# admission (4 refused; 2 a model requirement).
+fn: lmx_graph_pointer_declared (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: reference; @: literal; @@: out) int
+    @: value void 0
+    @: fresh void 0
+    c.LmxWalkValue: walked
+    int: status lmx_graph_read_received_value(g, code, literal, 0, @ value)
+    if: status != 0
+        return: status
+    if: c.lmx_graph_dense_array(g, value) != 0
+        return: 4
+    if: c.lmx_graph_kind(g, value) = 10
+        if: c.lmx_graph_leaf_walk_value(g, value, @ walked) != 0
+            return: 4
+        ---
+    else:
+        if: c.lmx_walk_value_cell(g\arena, value, @ walked) != c.LMX_WALK_OK
+            return: 4
+    ---
+    status := c.lmx_graph_leaf_with_value(g, reference, @ walked, @ fresh)
+    if: status != 0
+        return: status
+    out[0] := fresh
+    return: 0
+end: lmx_graph_pointer_declared
+
 fn: lmx_graph_array_place (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: declaration; @@: out) int
     # s5 (item 3): the type_form-3 carrier -- 0 the computed TYPE record of the written
     # pieces, 1 the word (), 2 the actuals [name, values...]. The Array type composes from
@@ -7766,6 +7793,11 @@ fn: lmx_graph_array_place (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: declaration; @@
         @: actuals void c.lmx_graph_get_in(g, declaration, 2U)
         if: c.lmx_graph_count(actuals) = 2U
             literal := c.lmx_graph_get_in(g, actuals, 1U)
+            # A POINTER TYPE with a written value (`@[]Model: p @a`; plan 29.12 step 4): the value is an address expression of the running activation, not the literal of an Array:
+            # it is read once and the pointer leaf is made WITH it (the admission of the TYPE or of the address by the requirement).
+            int: written_ctor 0
+            if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), reference, @ written_ctor, 0, 0, 0) != 0 && written_ctor = c.LMX_TYPE_CTOR_POINTER
+                return: lmx_graph_pointer_declared(g, code, reference, literal, out)
             status := lmx_graph_array_literal(g, (cast: (c.Lmx@) declaration\parent), reference, literal, out)
             if: status < 0 || status = 2
                 return: 4

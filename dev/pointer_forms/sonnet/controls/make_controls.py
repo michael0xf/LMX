@@ -532,11 +532,15 @@ case("S4_array_rhs_shape_refused", "q := t", "refusal", ["[3]int: s [1 2 3]"], [
      "([3]int: s [1 2 3])", STEP4, "two elements are not [3]int: refused 4 by the shape; s keeps its elements (no partial write)")
 
 # the path route: the first write into an absent pointer is part of the one operation
-case("S4_path_first_write", "data\\p := @i", "assign", ["int: i 5", "@int: p"], ["data" + BS + "p := @i", END4], "exit 0", "int: seen 42", STEP4,
+# The target is written as a path of the graph, `@(data\i)`: `@i` in the code names the working copy of the activation's DATA, and an address of that copy stored into a field of the graph lies in no
+# slot of the printed graph (a4a: seen 42, the answer right, but "the print: the pointer's target lies in no slot of the printed graph").
+case("S4_path_first_write", "data\\p := @(data\\i)", "assign", ["int: i 5", "@int: p"], ["data" + BS + "p := @(data" + BS + "i)", END4], "exit 0", "int: seen 42", STEP4,
      "a pointer leaf in a path is a pointer place: the first address is written in place (the frame route had this arm, the path route did not)")
 case("S4_path_array_address", "data\\p := @a", "assign", ["[3]int: a [1 2 3]", "@[]int: p"], ["data" + BS + "p := @a", END4], "exit 0", "int: seen 42", STEP4,
      "the path route and the operator over an Array")
-case("S4_path_array_rhs", "data\\p := b", "copy", ["[3]int: s [1 2 3]", "@[]int: p @s"], ["[3]int: b [7 8 9]", "data" + BS + "p := b", "data" + BS + "seen := s[0] + 35"],
+# `@[]int: p @s` in DATA stays a declaration record until its row is opened (the builder makes a leaf only for a ready TYPE), and the path write needs a leaf: p is written by the path first.
+case("S4_path_array_rhs", "data\\p := b", "copy", ["[3]int: s [1 2 3]", "@[]int: p"],
+     ["data" + BS + "p := @(data" + BS + "s)", "[3]int: b [7 8 9]", "data" + BS + "p := b", "data" + BS + "seen := s[0] + 35"],
      "exit 0", "int: seen 42", STEP4, "an Array RHS through a path into a pointer that targets an Array copies into the target")
 
 # Opus's ruling after the a4a candidate (2 December): the first write into an absent pointer is IN PLACE on every route, the graph's records included -- addresses are stable (ARRAY_STORAGE.en.md:537):
@@ -545,7 +549,7 @@ case("S4_first_write_in_place", "@int: p; @@int: pp @p; p := @i", "assign", [],
      ["int: i 5", "@int: p", "@@int: pp @p", "p := @i", "data" + BS + "seen := " + BS + "(" + BS + "pp) + 37"], "exit 0", "int: seen 42", STEP4,
      "the address of the absent pointer p was taken before its first write: the write is in place, so the read through pp sees the value (no replacement of the record)")
 case("S4_path_first_write_in_place", "@int: p; @@int: pp @p; data" + BS + "p := @i", "assign", ["int: i 5", "@int: p", "@@int: pp @p"],
-     ["data" + BS + "p := @i", "data" + BS + "seen := " + BS + "(" + BS + "(data" + BS + "pp)) + 37"], "exit 0", "int: seen 42", STEP4,
+     ["data" + BS + "p := @(data" + BS + "i)", "data" + BS + "seen := " + BS + "(" + BS + "(data" + BS + "pp)) + 37"], "exit 0", "int: seen 42", STEP4,
      "the same for a field of the graph: the record of an absent DATA pointer has the room of its value from the declaration, the first write through a path is in place")
 
 # Opus's ruling 2 after the a4a candidate: a numeric row other than int (i8, u16, ...) converts EXACTLY to the address (rule 2b), it is not refused as a FOREIGN value; the same address contract follows.

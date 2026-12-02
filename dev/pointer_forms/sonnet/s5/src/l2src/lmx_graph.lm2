@@ -2746,6 +2746,26 @@ fn: lmx_graph_print_visible (c.LmxGraphPrint@: p; @: segment; @: from) int
     return: 0
 end: lmx_graph_print_visible
 
+# The printed slot a callable made at execution stands for: `fn: f ...` makes a callable named f that lives in the namespace of the
+# traversal while the graph keeps the declaration as written in its slot, so the callable itself is in no slot of the printed graph.
+# A pointer to it points at what that declaration declares and is printed by the path of the slot (DESIGN-LEAF-WRITER 11.5: a target
+# in a slot is printed by its path; the inline form is for a target outside all slots). The first printed slot whose declared name
+# is the callable's name; 0 when target is no named callable or no slot declares it.
+fn: lmx_graph_print_declaration (c.LmxGraph@: g; c.LmxGraphPrint@: p; @: target) @
+    char@: name lmx_graph_name_of(g, target)
+    c.Lmx@: holder 0
+    size_t: i 0U
+    if: name = 0 || p = 0 || lmx_graph_kind(g, target) != 4 || lmx_graph_method(g, (cast: (c.Lmx@) target)) = 0
+        return: 0
+    while: i < p\count
+        holder := (cast: (c.Lmx@) p\holders[i])
+        if: holder != 0 && lmx_graph_slot_name(g, holder, (cast: (size_t) p\indexes[i])) = name
+            return: (cast: (@) p\targets[i])
+        i := i + 1U
+    ---
+    return: 0
+end: lmx_graph_print_declaration
+
 # One segment of a path, the value walked in its holder: its name, after `\` when joined, or its index `[N]`. 0, or 1.
 fn: lmx_graph_print_segment (c.LmxGraph@: g; @: walked; c.FILE@: f; int: joined) int
     c.LmxGraphPrint@: p g\printing
@@ -2980,6 +3000,10 @@ fn: lmx_graph_dump_pointer (c.LmxGraph@: g; @: value; c.FILE@: f; const: (char@:
         return: lmx_graph_print_path(g, target, value, f, "@", "@(", ")")
     ---
     if: printing != 0 && lmx_graph_kind(g, target) = 4
+        # A callable made at execution is no slot of the printed graph, but a slot declares it: the pointer is printed by that path.
+        @: declared void lmx_graph_print_declaration(g, printing, target)
+        if: declared != 0
+            return: lmx_graph_print_path(g, declared, value, f, "", "", "")
         if: lmx_graph_print_add(printing, target, 0, 0U, value) != 0 || lmx_graph_print_walk(g, printing, (cast: (c.Lmx@) target)) != 0
             return: 1
         return: lmx_graph_dump_token(g, target, f, 0)

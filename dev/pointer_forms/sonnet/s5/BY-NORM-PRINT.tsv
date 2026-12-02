@@ -71,3 +71,11 @@ copy_descriptor_refused	ans5	ans5	yes	yes
 # copy_callable_current writes `@: descriptor merge(leaf)` (line 20). Measured on pf07k: the answer is lw13p's (ok) and the AFTER differs from the .expected by the one
 # hunk `@:` + `descriptor` + `merge: leaf` -> `@: descriptor (merge leaf)`.
 copy_callable_current	ok	ok	yes	yes
+# ---- ADDED 2 Dec 2026, before the pf07o run (Opus ruling on pf07n: decision 1 of S5-SWITCH-CRITERION, the source writes `@: Model ()`) ----
+# The source of each of these five wrote the declaration `@: Model ()` itself (line 10, 12, 7, 7, 7 of the programs); the L1.3 builder printed the named Structure block `Model:` / `end: Model`,
+# the s5 dump prints the declaration inline. Measured on pf07n: the answer is lw13p's and the AFTER differs from the .expected by that one hunk.
+receiving_bare_read	ans3	ans3	yes	yes
+select_nested_carried	ok	ok	yes	yes
+select_nested_inner_ambiguous	ans3	ans3	yes	yes
+select_opened_name_field	ans3	ans3	yes	yes
+select_receiver_two_ref	ok	ok	yes	yes

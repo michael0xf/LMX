@@ -2144,10 +2144,27 @@ fn: lmx_graph_place_store_reference (c.LmxGraph@: g; c.Lmx@: code; size_t: token
     # an int its number as an address). pointer_store admits by the leaf's requirement
     # and writes the address; the leaf already exists, so there is no cell creation.
     c.Lmx@: source 0
+    c.Lmx@: held 0
     @: former void 0
+    c.LmxWalkValue: walked
     if: c.lmx_graph_pointer_read(g, value, @ source, @ former) != 0
         source := 0
-    status := c.lmx_graph_pointer_store(g, cell, source, c.lmx_graph_reference_target(g, value))
+    # A FRAME place of a pointer without a value takes its first address in place: the assignment in the frame of a
+    # call keeps the value in the frame and the source record stays an absence (DESIGN-LEAF-WRITER 11.3; L2 section 18:
+    # `@: p` then `p := myModel`, a later address write imposes no model). The frame copy is the place that
+    # lmx_graph_leaf_open_value opens; a record of the graph itself is refused as before (4).
+    if: row != 0 && c.lmx_graph_pointer_read(g, cell, @ held, @ former) = 1
+        if: c.lmx_graph_kind(g, value) = 10
+            if: c.lmx_graph_leaf_walk_value(g, value, @ walked) != 0
+                return: 4
+            ---
+        else:
+            if: c.lmx_walk_value_cell(g\arena, value, @ walked) != c.LMX_WALK_OK
+                return: 4
+        ---
+        status := c.lmx_graph_leaf_establish_in((cast: (c.LmxArena@) g\arena), cell, @ walked)
+    else:
+        status := c.lmx_graph_pointer_store(g, cell, source, c.lmx_graph_reference_target(g, value))
     ---
     if: status = 0 && row != 0
         row\loaded := row\loaded | 1

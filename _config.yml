@@ -1,0 +1,43 @@
+# Serve Markdown as source for the browser reader. GitHub Pages builds main:/.
+optional_front_matter:
+  enabled: false
+readme_index:
+  enabled: false
+# Publish html/ in full. Only the four canonical specifications are needed from docs/.
+include: [docs, spec, LMX_grammar.en.md, LMX_grammar.ru.md, LMX_semantics.en.md, LMX_semantics.ru.md]
+exclude:
+  - docs
+  - bin
+  - claude
+  - design
+  - dev
+  - fable_chat
+  - include_languages
+  - l1src
+  - l2src
+  - lm1
+  - LMX_blog
+  - memory
+  - projects
+  - provenance
+  - selfbuild
+  - steps
+  - tests
+  - third_party
+  - tools
+  - work_chat
+  - AGENT
+  - LICENSE
+  - L1_PIN
+  - READ
+  - add_all_
+  - build_performance_
+  - chat_config
+  - for_
+  - from_
+  - next_
+  - optimization_
+  - plan_
+  - tmp_
+  - to_
+  - to+helper

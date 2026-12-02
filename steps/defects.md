@@ -26,6 +26,38 @@ CHILDREN slots и отдельно копировал late REF_LMX Value-cell co
 
 ## Текущие и недавно закрытые
 
+### FRONTEND-FNPTR-LOCAL-ASSIGN-LOWERED-AS-CALL — 2026-12-02, Sonnet (сборка l14c, фронтенд A шага L1.4), OPEN, не блокирует
+
+Присваивание локальной переменной типа указателя на функцию (`fnptr`) выпускается как ВЫЗОВ, а не как запись указателя.
+Минимальная программа (модуль машинных функций, `--library --machine fnptr_assign_probe`; предописания ядра `lmx_arena.h`, `lmx_types.h`,
+`libc_abi`; тип `c.LmxConvertEntry` — `fnptr: LmxConvertEntry (@: void source; @: void destination) int` из `lmx.h`):
+
+```lmx
+fn: fnptr_assign_probe (@: void: e) int
+    c.LmxConvertEntry: f 0
+    f := (cast: (c.LmxConvertEntry) e)
+    if: f(0, 0) != 0
+        return: 1
+    return: 0
+end: fnptr_assign_probe
+```
+
+Выпущенный L1 (фронтенд сборки l14a, `opus-l14a-feh01/l2trans.exe`):
+
+```
+    LmxConvertEntry: f 0
+    f(((cast: (LmxConvertEntry) l2_p0_0_e)))
+    if: f(0, 0) != 0
+```
+
+Ожидается (правила L2 и C: `:=` кладёт значение в место; для остальных локальных выпускается запись `имя: значение`, как `l2_q272_entry: (cast: (@: void) (0))` в той же функции):
+
+```
+    f: (cast: (LmxConvertEntry) l2_p0_0_e)
+```
+
+Следствие: C-компиляция отказывает «too few arguments to function» (`driver.c`, сборка l14c, `lmx_graph_admit_convert`). Обход, которым пользуется ядро (`c.LmxPointerCellWrite: write c.lmx_pointer_store_known`): значение в объявлении, `c.LmxConvertEntry: converter (cast: (c.LmxConvertEntry) entry)`; тогда выпускается `LmxConvertEntry: converter ((cast: ...))`. В `lmx_graph_admit_convert` (s5, `45ed6b191`) обход применён; других присваиваний указателей на функцию в исходниках шагов нет. Внутри функции без предописаний ядра та же запись отказывается другой диагностикой (`:= writes a place already known: its left side is not one here`), поэтому воспроизведение требует предописаний ядра. Место исправления — присваивание в `l2_frontend_lower` (выпуск `:=` по типу места); правка фронтенда — шаг после L1.4.
+
 ### NATIVE-RAW-DEREF-NULL-HOLDER-UNCHECKED — 2026-11-01, Opus (срез247, сырой нативный маршрут DEREF на FE93 + RT92), FIXED в build2 coherent94 (не выпущено)
 
 Сырой нативный маршрут того же обычного управляемого DEREF (Lower `lm_compiler_emit_indirect_value`: `DECL NEXT

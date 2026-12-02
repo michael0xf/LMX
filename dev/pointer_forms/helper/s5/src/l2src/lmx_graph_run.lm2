@@ -10456,15 +10456,21 @@ fn: lmx_graph_field_value (c.LmxGraph@: g; @: value) @
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     @: field void 0
     int: kind 0
+    int: form 0
     if: g = 0 || state = 0 || value = 0
         return: value
-    if: c.lmx_graph_kind(g, value) = 6
+    # s5: the reference to a Structure or a universal one is a pointer LEAF of the reference class 6 (9 without a value) where the
+    # old reference cell was kind 6; it answers its target in the same places (merge_callable: the `code` part of a callable made
+    # at execution is such a leaf, and the part copied by `merge(f1)` has to give the Structure it points to, not the leaf).
+    form := c.lmx_graph_pointer_class(g, value)
+    if: c.lmx_graph_kind(g, value) = 6 || form = 6 || form = 9
         return: c.lmx_graph_target(g, value)
     if: c.lmx_graph_kind(g, value) != 4 || c.lmx_graph_count((cast: (c.Lmx@) value)) != 1U
         return: value
     field := c.lmx_graph_get_in(g, (cast: (c.Lmx@) value), 0U)
     kind := c.lmx_graph_kind(g, field)
-    if: kind = 6
+    form := c.lmx_graph_pointer_class(g, field)
+    if: kind = 6 || form = 6 || form = 9
         return: c.lmx_graph_target(g, field)
     if: kind = 4 && c.lmx_graph_name_of(g, field) = 0 && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) field), 0U)) = state\w_assign
         return: value

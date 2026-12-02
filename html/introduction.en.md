@@ -1,7 +1,20 @@
-In LMX, data and code share the same building blocks. A record, a table and an executable expression are all made of structures. Structures can nest inside one another and refer to structures elsewhere, forming a graph.
+**Lingvamyxa (LMX)** is a self-hosted (written in itself), homoiconic actor language for Live Programming, with a persistent runtime. A program modifies itself while running using the language's own facilities — including loading new code fragments on the fly — and can automatically save (serialize) its current state back into source files.
 
-For example, the declaration `int: x 10` introduces an integer field named `x` with the value `10`. A body nested in the same scope can refer to that field by name.
+**Cross-platform support and bootstrapping.** LMX is implemented entirely in LMX. Porting it to a new platform requires only a compact, automatically generated C99 snapshot of the core: it is compiled on the target system and then bootstraps the rest of the environment itself.
 
-The [grammar](../docs/spec/LMX_grammar.en.md) explains how to read the notation. The [semantics](../docs/spec/LMX_semantics.en.md) explains what those structures mean and how a program runs.
+**Built-in AI integration.** The LMX runtime provides a full-featured textual API for LLM agents and also acts as an MCP server compatible with the Model Context Protocol developed by Anthropic. It indexes its current state in a database to help models navigate it.
+
+**Architecture and data model.** Code and data in LMX are isomorphic: they are represented by the same universal primitive arrays, and every executable body is a complete abstract expression. Structurally, a program is a lexical forest of these arrays connected into a dynamic graph. This architecture scales uniformly from local actors, with direct physical addressing in memory, to distributed interactions between machines, with compound network addressing.
+
+**A unified syntax for all data.** With a minimal set of rules and markup symbols, the LMX grammar supports the description of hierarchical and tabular structures, as well as overlapping sets — which is particularly useful for complex text markup. As a result, LMX applications do not need external formats such as JSON, XML, or CSV: configurations, knowledge bases, and user data can all be described directly in the language itself.
+
+**Analytical typing.** Type checking operates at the level of lexical branches. When an argument is passed, the actual interfaces of the fields required for specific calls (`Consumer`) are checked, along with explicit contracts (`test`) defined in the receiving expression. Successfully verified access bindings are cached by the runtime.
+
+**Two levels of abstraction and hybrid execution.** The language combines two subsets:
+
+- *Low-level* — for systems programming, direct memory access, resource management, and latency-critical tasks, at the level of C99.
+- *High-level* — for rapid development of business logic, working with dynamic structures, metaprogramming, and orchestration, at the level of Python.
+
+The runtime can switch on the fly between two execution modes for the same code: a **safe sandbox** (strictly controlled interpretation) and **native mode** (maximally optimized execution of compiled machine code).
 
 [Project repository](https://github.com/michael0xf/LMX)

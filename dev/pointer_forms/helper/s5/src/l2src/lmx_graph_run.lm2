@@ -2716,15 +2716,39 @@ end: lmx_graph_path_field
 fn: lmx_graph_eval_index_write (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: left; @: operand) int
     @: base void 0
     @: value void 0
+    @: element void 0
+    @: rhs void operand
     ullong: magnitude (cast: (ullong) 0)
     int: negative 0
     int: status 0
+    int: rhs_kind 0
     status := lmx_graph_read_received_value(g, code, c.lmx_graph_get_in(g, left, 0U), 2, @ base)
     if: status != 0
         return: status
     status := lmx_graph_eval_index_parts(g, code, c.lmx_graph_get_in(g, left, 2U), @ magnitude, @ negative)
     if: status != 0
         return: status
+    # An element of a dense Array -- int, char or of a described element -- is written in place: the value goes into the element by
+    # its row (ARRAY_STORAGE 2.4: `a[i]` is the element stored directly at i; no address replaces it). The index is checked against the
+    # length by lmx_graph_index_parts, which answers the element.
+    if: c.lmx_graph_dense_array(g, c.lmx_graph_target(g, base)) != 0
+        status := c.lmx_graph_index_parts(g, base, magnitude, negative, @ element)
+        if: status != 0
+            return: status
+        rhs_kind := c.lmx_graph_kind(g, rhs)
+        if: rhs_kind = 4 && c.lmx_graph_name_of(g, rhs) = 0 && c.lmx_graph_count((cast: (c.Lmx@) rhs)) = 1U
+            rhs := c.lmx_graph_get_in(g, (cast: (c.Lmx@) rhs), 0U)
+            rhs_kind := c.lmx_graph_kind(g, rhs)
+        ---
+        # A written number is the atom the builder made: the element's row receives it as a declaration receives a literal.
+        if: c.lmx_graph_kind(g, element) = 10 && (rhs_kind = 1 || (rhs_kind = 0 && lmx_graph_scalar_pool(g, rhs) != 0))
+            return: c.lmx_graph_leaf_store_atom(g, element, rhs)
+        ---
+        status := lmx_graph_read_received_value(g, code, operand, 0, @ value)
+        if: status != 0
+            return: status
+        return: lmx_graph_scalar_store_cell(g, element, value)
+    ---
     status := lmx_graph_read_received_value(g, code, operand, 2, @ value)
     if: status != 0
         return: status
@@ -7403,7 +7427,12 @@ fn: lmx_graph_array_literal (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: reference; 
     int@: values 0
     int@: codes 0
     size_t: i 0U
-    if: c.lmx_types_reference_details(g\arena, reference, @ axes, @ rank, @ depth, @ base) = 0 || depth != 0U || rank = 0U
+    # A base that is neither int nor char -- `[2][2]double` --: the element is described, the store is dense by its description and each
+    # literal goes straight into its element place (ARRAY-ELEMENT-ROW).
+    if: c.lmx_types_reference_details(g\arena, reference, @ axes, @ rank, @ depth, @ base) = 0
+        return: lmx_graph_array_literal_described(g, parent, reference, initializer, out)
+    ---
+    if: depth != 0U || rank = 0U
         return: 2
     ---
     if: c.lmx_graph_kind(g, initializer) != 4
@@ -7480,6 +7509,108 @@ fn: lmx_graph_array_literal (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: reference; 
     return: (cast: (int) (array = 0))
 end: lmx_graph_array_literal
 
+# A typed square initializer of an Array whose element is described and is neither int nor char -- `[2][2]double: a [2 0; 0 4]`
+# (ARRAY-ELEMENT-ROW; the author, cc5782ef5: the literals are written straight into the places of the required type, no int Array is
+# built first). The shape is checked as for int and char (lmx_graph_literal_cells with no values, counting only); the Array is
+# the dense store of the element description of the reference, its TypeRef the reference as written; then each literal is received
+# by the row of its element place (lmx_graph_leaf_store_atom -- rule 19). The same answers as lmx_graph_array_literal: 0 and the
+# Array in out; 1 without memory; 2 when the literal does not read as an Array of this element -- the element is no bytes, the
+# shape does not fit, or a literal the row does not take --; -1 when a field is no cell (the declaration stays a written computation).
+fn: lmx_graph_array_literal_described (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: reference; @: initializer; @@: out) int
+    int: ctor 0
+    size_t: rank 0U
+    size_t@: axes 0
+    c.Lmx@: element 0
+    c.LmxArray@: array 0
+    size_t: count 0U
+    size_t: axis 1U
+    size_t: cursor 0U
+    int: admitted 0
+    int: status 0
+    if: out = 0 || c.lmx_types_level((cast: (c.LmxArena@) g\arena), reference, @ ctor, @ rank, @ axes, @ element) = 0 || ctor != c.LMX_TYPE_CTOR_ARRAY || rank = 0U || element = 0
+        return: 2
+    ---
+    if: c.lmx_types_payload_kind(element) != 1 || c.lmx_graph_kind(g, initializer) != 4
+        return: 2
+    ---
+    if: rank > ((cast: (size_t) -1) / c.sizeof(c.size_t)) / 2U
+        return: 2
+    ---
+    c.Lmx@: region (cast: (c.Lmx@) initializer)
+    size_t: shape_bytes rank * c.sizeof(c.size_t)
+    size_t@: shape (cast: (size_t@) c.malloc(2U * shape_bytes))
+    if: shape = 0
+        return: 1
+    ---
+    size_t@: counts shape + rank
+    c.memset((cast: (@) counts), 255, shape_bytes)
+    if: axes = 0
+        c.memset((cast: (@) shape), 255, shape_bytes)
+    else:
+        c.memcpy((cast: (@) shape), (cast: (const: @) axes), shape_bytes)
+    ---
+    admitted := lmx_graph_literal_cells(g, region, shape, counts, 0U, rank, c.LMX_TYPE_FOREIGN, 0, @ count)
+    if: admitted != 1
+        c.free((cast: (@) shape))
+        if: admitted < 0
+            return: -1
+        ---
+        return: 2
+    ---
+    if: lmx_graph_flat_array_extent(shape, rank, count) = 0
+        c.free((cast: (@) shape))
+        return: 2
+    ---
+    while: axis < rank && counts[axis] != (cast: (size_t) -1)
+        if: lmx_graph_flat_array_extent(shape + axis, rank - axis, counts[axis]) = 0
+            c.free((cast: (@) shape))
+            return: 2
+        ---
+        axis := axis + 1U
+    ---
+    c.free((cast: (@) shape))
+    status := c.lmx_array_new_typed((cast: (c.LmxArena@) g\arena), parent, reference, count, 0, @ array)
+    if: status = c.LMX_ARRAY_NOMEM
+        return: 1
+    ---
+    if: status != 0 || array = 0
+        return: 2
+    ---
+    status := lmx_graph_literal_places(g, region, array, @ cursor)
+    if: status != 0 || cursor != count
+        return: 2
+    ---
+    out[0] := (cast: (@) array)
+    return: 0
+end: lmx_graph_array_literal_described
+
+# Each literal of the written region, in the order of the Array, received by the row of its element place; the groups (an anonymous
+# Structure without a name) are entered as lmx_graph_literal_cells entered them. 0; 4 for a cell outside the Array or a literal
+# the place's row does not take.
+fn: lmx_graph_literal_places (c.LmxGraph@: g; c.Lmx@: region; c.LmxArray@: array; size_t@: cursor) int
+    size_t: count c.lmx_graph_count(region)
+    size_t: i 0U
+    int: status 0
+    @: item void 0
+    @: place void 0
+    while: i < count && status = 0
+        item := c.lmx_graph_get_in(g, region, i)
+        if: c.lmx_graph_kind(g, item) = 4 && c.lmx_graph_name_of(g, item) = 0
+            status := lmx_graph_literal_places(g, (cast: (c.Lmx@) item), array, cursor)
+        else:
+            place := c.lmx_array_cell_in(g\arena, array, cursor[0])
+            if: place = 0
+                status := 4
+            else:
+                status := c.lmx_graph_leaf_store_atom(g, place, item)
+                cursor[0] := cursor[0] + 1U
+            ---
+        ---
+        i := i + 1U
+    ---
+    return: status
+end: lmx_graph_literal_places
+
 # The cells of the written region in the order of the array: each is a cell of the base's row; the geometry -- the
 # groups of a rank above one, the open axes, the counts -- is read the same way for int and for char. With values the
 # cells are written there (an int cell gives its number, a cell of the char row its byte), without them only counted.
@@ -7519,6 +7650,11 @@ fn: lmx_graph_literal_cells (c.LmxGraph@: g; c.Lmx@: region; size_t@: shape; siz
         else:
             if: kind = 4 && item_name = 0
                 return: 0
+            ---
+            # A literal of a described element -- `2.5` for a double --, whose value cell is of a FOREIGN row, not an int cell
+            # (base FOREIGN: the Array is built by lmx_graph_array_literal_described).
+            if: kind = 0 && base = c.LMX_TYPE_FOREIGN && item_name = 0 && lmx_graph_scalar_pool(g, item) != 0
+                kind := 1
             ---
             if: (kind != 1 && kind != 2) || item_name != 0
                 return: -1
@@ -7799,6 +7935,11 @@ fn: lmx_graph_eval_value (c.LmxGraph@: g; c.Lmx@: scope; @: raw; @@: out) int
         ---
         # An Array of char passes as a value as an Array of int does (the prerequisite П1 of the names).
         if: c.lmx_range_type_of(g\arena, raw) = c.LMX_TYPE_ARRAY_OF_CHAR
+            out[0] := raw
+            return: 0
+        ---
+        # So does an Array of a described element (ARRAY-ELEMENT-ROW).
+        if: c.lmx_range_type_of(g\arena, raw) = c.LMX_TYPE_ARRAY_OF_DENSE
             out[0] := raw
             return: 0
         ---

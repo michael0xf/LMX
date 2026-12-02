@@ -198,14 +198,12 @@ end: lmx_array_new_positive_owned
 # writes every element. The Array is put in out and the answer is 0; LMX_ARRAY_INVALID for no arena or out, a source
 # view, an element that is no description, an alignment above 16, a payload kind outside 1..3, a profile that is no
 # Structure of the arena or a count that does not fit; LMX_ARRAY_NOMEM when memory or the TypeRef is not there.
-fn: lmx_array_new_described (c.LmxArena@: arena; c.Lmx@: element; size_t: count; c.Lmx@: pool_profile; c.LmxArray@@: out) int
-    size_t: open_axis (cast: (size_t) -1)
+fn: lmx_array_new_dense (c.LmxArena@: arena; c.Lmx@: parent; c.Lmx@: element; c.Lmx@: array_ref; size_t: count; c.Lmx@: pool_profile; c.LmxArray@@: out) int
     size_t: stride 0U
     size_t: unit 0U
     int: size_value 0
     int: align_value 0
     int: kind 0
-    c.Lmx@: array_ref 0
     c.LmxArray@: desc 0
     c.VoidArray@: va 0
     @: backing void 0
@@ -234,17 +232,16 @@ fn: lmx_array_new_described (c.LmxArena@: arena; c.Lmx@: element; size_t: count;
         stride := unit
     if: count > (cast: (size_t) -1) / stride
         return: c.LMX_ARRAY_INVALID
-    array_ref := c.lmx_types_array_of(arena, element, @ open_axis, 1U)
     if: array_ref = 0
-        return: c.LMX_ARRAY_NOMEM
+        return: c.LMX_ARRAY_INVALID
     if: array_ref = c.lmx_types_reference(arena, c.LMX_TYPE_ARRAY_OF_INT)
-        desc := lmx_array_new_physical_profiled(c.LMX_TYPE_ARRAY_OF_INT, count, arena, pool_profile, 0U, 0, 0, 0, array_ref)
+        desc := lmx_array_new_physical_profiled(c.LMX_TYPE_ARRAY_OF_INT, count, arena, pool_profile, 0U, 0, 0, parent, array_ref)
         if: desc = 0
             return: c.LMX_ARRAY_NOMEM
         out[0] := desc
         return: 0
     if: array_ref = c.lmx_types_reference(arena, c.LMX_TYPE_ARRAY_OF_CHAR)
-        desc := lmx_array_new_physical_profiled(c.LMX_TYPE_ARRAY_OF_CHAR, count, arena, pool_profile, 0U, 0, 0, 0, array_ref)
+        desc := lmx_array_new_physical_profiled(c.LMX_TYPE_ARRAY_OF_CHAR, count, arena, pool_profile, 0U, 0, 0, parent, array_ref)
         if: desc = 0
             return: c.LMX_ARRAY_NOMEM
         out[0] := desc
@@ -267,11 +264,36 @@ fn: lmx_array_new_described (c.LmxArena@: arena; c.Lmx@: element; size_t: count;
     desc := c.lmx_pool_take_array_record(arena, c.LMX_TYPE_ARRAY_OF_DENSE, pool_profile, array_ref)
     if: desc = 0
         return: c.LMX_ARRAY_NOMEM
-    desc\parent := 0
+    desc\parent := parent
     # The header's by-value VoidArray is written through its address.
     va := @ desc\array
     va\size := count
     va\data := backing
     out[0] := desc
     return: 0
+end: lmx_array_new_dense
+
+# An Array of an element description whose TypeRef is the rank-one open one (`[]element`): lmx_array_new_dense of the composed reference.
+fn: lmx_array_new_described (c.LmxArena@: arena; c.Lmx@: element; size_t: count; c.Lmx@: pool_profile; c.LmxArray@@: out) int
+    size_t: open_axis (cast: (size_t) -1)
+    c.Lmx@: array_ref 0
+    if: out = 0 || arena = 0 || element = 0
+        return: c.LMX_ARRAY_INVALID
+    array_ref := c.lmx_types_array_of(arena, element, @ open_axis, 1U)
+    if: array_ref = 0
+        return: c.LMX_ARRAY_NOMEM
+    return: lmx_array_new_dense(arena, 0, element, array_ref, count, pool_profile, out)
 end: lmx_array_new_described
+
+# An Array of the whole TypeRef reference -- `[2][2]double`, rank, extents and the element as written -- of count elements, its graph parent the Lmx parent
+# (0: none): the element description is the element of that composite (lmx_types_array_element); the store, the pool and the record are those of
+# lmx_array_new_described. The same answers; INVALID also for a reference that is no Array type.
+fn: lmx_array_new_typed (c.LmxArena@: arena; c.Lmx@: parent; c.Lmx@: reference; size_t: count; c.Lmx@: pool_profile; c.LmxArray@@: out) int
+    c.Lmx@: element 0
+    if: out = 0 || arena = 0 || reference = 0
+        return: c.LMX_ARRAY_INVALID
+    element := c.lmx_types_array_element(reference)
+    if: element = 0
+        return: c.LMX_ARRAY_INVALID
+    return: lmx_array_new_dense(arena, parent, element, reference, count, pool_profile, out)
+end: lmx_array_new_typed

@@ -123,5 +123,9 @@ V5_refused	r := u	refusal	refusal		TYPE_DECLARATION_FORMS #omitted-array-element
 V6_differs	[]: a	order	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5)
 V7_refused	b := a	refusal	refusal		TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5)
 V8_double	[2][2]double: a [2 0; 0 4]	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5)
+V8b_length	[3]double: a [1.5 2.5 3.5]	accept	exit 0	int: seen 42	ARRAY_STORAGE 2.4 and 3; TYPE_DECLARATION_FORMS #initializer-literals; ARRAY-ELEMENT-ROW
+V8c_read	a[1] = 2.5	read	exit 0	int: seen 42	ARRAY_STORAGE 2.4 and 3; TYPE_DECLARATION_FORMS #initializer-literals; ARRAY-ELEMENT-ROW
+V8d_write	a[1] := 4.5	write	exit 0	int: seen 42	ARRAY_STORAGE 2.4 and 3; TYPE_DECLARATION_FORMS #initializer-literals; ARRAY-ELEMENT-ROW
+V8e_neighbour	a[1] := 4.5	write	exit 0	int: seen 42	ARRAY_STORAGE 2.4 and 3; TYPE_DECLARATION_FORMS #initializer-literals; ARRAY-ELEMENT-ROW
 V9_admits	a := m	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5)
 V10_refused	a := m	refusal	refusal		TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5)

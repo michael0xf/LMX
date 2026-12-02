@@ -552,7 +552,9 @@ fn: lmx_arena_pointer_cells_profiled (c.LmxArena@: arena; int: type; c.Lmx@: poo
     # physical pool for every later read, copy, walk and collection.
     pool := (cast: (LmxPool@) lmx_arena_kind_list(arena, c.LMX_KIND_PRIMITIVE))
     while: pool != 0
-        if: pool\kind = c.LMX_KIND_PRIMITIVE && pool\type = type && pool\profile = pool_profile && pool\stride = stride && pool\pointer_read = read && pool\pointer_write = write
+        # A pool of the role DENSE is keyed by an element description and holds the elements of one Array family (lmx_arena_take_pointers); an
+        # ordinary reference cell never comes from it.
+        if: pool\kind = c.LMX_KIND_PRIMITIVE && pool\type = type && pool\role != c.LMX_POOL_ROLE_DENSE && pool\profile = pool_profile && pool\stride = stride && pool\pointer_read = read && pool\pointer_write = write
             break
         ---
         pool := (cast: (LmxPool@) pool\next)

@@ -1716,6 +1716,47 @@ fn: lmx_graph_leaf_write (c.LmxGraph@: g; c.Lmx@: description; c.LmxScalarLitera
     return: 0
 end: lmx_graph_leaf_write
 
+# A new leaf of the description description holding value, a complete walker Value (DESIGN-LEAF-WRITER 11.3, 11.1): the
+# leaf is made WITH the value, never made absent and then stored into -- a store into a record of absence is refused. The
+# description's payload kind decides, here and nowhere else: an address (a pointer description) makes what
+# lmx_graph_pointer_new makes and takes the value's address by the requirement of the description; bytes (a row
+# description) make a value leaf the row's own store then fills. Any other payload (none, or a flat Lmx) is another route:
+# 3. 0 and the leaf in out; 4 for a value that is absent or refused; LMX_WALK_THROWN + LMX_WALK_NAME_CONVERT for a value of
+# another description (the implicit throw convert, until step L1.4); 2 a model requirement of a pointer description
+# (lmx_graph_pointer_admit_in); 3 without memory or for a description that cannot make a leaf with a value.
+fn: lmx_graph_leaf_with_value (c.LmxGraph@: g; c.Lmx@: description; c.LmxWalkValue@: value; @@: out) int
+    @: record void 0
+    int: status 0
+    int: kind 0
+    if: g = 0 || out = 0 || value = 0
+        return: 3
+    out[0] := 0
+    if: description = 0 || c.lmx_types_absent_of(description) != 0
+        return: 3
+    if: value\present = 0
+        return: 4
+    kind := lmx_graph_leaf_kind(description)
+    if: kind = 2
+        status := lmx_graph_pointer_new(g, description, 0, @ record)
+        if: status != 0
+            return: status
+        status := lmx_graph_pointer_store_value((cast: (c.LmxArena@) g\arena), record, description, value)
+        if: status != 0
+            return: status
+        out[0] := record
+        return: 0
+    if: kind != 1
+        return: 3
+    record := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), description)
+    if: record = 0
+        return: 3
+    status := lmx_graph_leaf_store_in((cast: (c.LmxArena@) g\arena), record, value)
+    if: status != 0
+        return: status
+    out[0] := record
+    return: 0
+end: lmx_graph_leaf_with_value
+
 # The address a number literal writes: an integral literal that is not negative. 0 and the address in target; 1 outside
 # the addresses; 2 another literal.
 fn: lmx_graph_literal_address (c.LmxScalarLiteral@: literal; @@: target) int

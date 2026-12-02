@@ -1,0 +1,10 @@
+# S3_double_row: an element of another row than int: the same description is a copy of the row, no branch per element type
+# Form: a := b of double
+# Norm: ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+Case:
+    int: seen 0
+    run:
+        [2]double: a [1.5 2.5]
+        [2]double: b [3.5 4.5]
+        a := b
+        data\seen := 42

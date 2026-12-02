@@ -101,15 +101,18 @@ E2_same_type	[](2)int: a	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #e
 E3_same_type	[]([2 3])Model: a	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; LMX_blog/2026-12-01-type-prefix-forms.md
 E4_same_type	[]([2 3])int: a	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; LMX_blog/2026-12-01-type-prefix-forms.md
 E5_order	[]([2 3])int: a	order	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; LMX_blog/2026-12-01-type-prefix-forms.md (the sizes are the axes in written order)
-G1_admits	[][]int: a	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
-G1_keeps	[][]int: a	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8) (the place keeps its type)
+G1_length_refused	[][]int: a	refusal	refusal		ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+G1_same_length	[][]int: a [[0 0 0] [0 0 0]]	admits	exit 0	int: seen 42	ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+G1_keeps	[][]int: a	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8) (the place keeps its type); ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
 G2_refused	b := u	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
-G3_admits	[]Model: a	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
+G3_length_refused	[]Model: a	refusal	refusal		ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+G3_same_length	[]Model: a [Model Model Model]	admits	exit 0	int: seen 42	ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
 G4_refused	b := u	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
 G5_refused	b := u	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
 G10_admits	u := b	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
 G11_refused	b := u	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
-G6_admits	[]int: a	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
+G6_length_refused	[]int: a	refusal	refusal		ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+G6_rank_refused	[]int: a [0 0 0 0 0 0]	refusal	refusal		ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
 G7_refused	b := m	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
 G8_admits	p := @s	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
 G9_refused	q := @t	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
@@ -118,7 +121,8 @@ P2_published_absent	@Model: p	publish	exit 0	int: seen 42	DESIGN-TYPE-CONSUMER 4
 V1_accept	[]: anyArray	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5)
 V2_same_type	[](3): anyVolume	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5)
 V3_same_type	[]([2 3]): shaped	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5)
-V4_admits	a := m	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5)
+V4_length_refused	a := m	refusal	refusal		TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5); ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+V4_empty_source	a := e	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5); ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
 V5_refused	r := u	refusal	refusal		TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5)
 V6_differs	[]: a	order	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5)
 V7_refused	b := a	refusal	refusal		TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5)
@@ -130,8 +134,18 @@ V8e_neighbour	a[1] := 4.5	write	exit 0	int: seen 42	ARRAY_STORAGE 2.4 and 3; TYP
 V8f_write_print	a[1] := 4.5	write	exit 0	([3]double: a [1.5 4.5 3.5])	ARRAY_STORAGE 2.4 and 3; TYPE_DECLARATION_FORMS #initializer-literals; ARRAY-ELEMENT-ROW
 V8g_int_write	a[1] := 7	write	exit 0	int: seen 42	ARRAY_STORAGE 2.4 and 3; TYPE_DECLARATION_FORMS #initializer-literals; ARRAY-ELEMENT-ROW
 V8h_int_write_var	a[1] := k	write	exit 0	int: seen 42	ARRAY_STORAGE 2.4 and 3; TYPE_DECLARATION_FORMS #initializer-literals; ARRAY-ELEMENT-ROW
-V9_admits	a := m	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5)
+V9_length_refused	a := m	refusal	refusal		TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5); ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
 V10_refused	a := m	refusal	refusal		TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5)
+S3_copy_local	a := b	copy	exit 0	int: seen 42	ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+S3_source_independent	a := b, b[0] := 9	copy	exit 0	int: seen 42	ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+S3_self	a := a	copy	exit 0	int: seen 42	ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+S3_double_row	a := b of double	copy	exit 0	int: seen 42	ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+S3_copy_data_path	data\arr := b	copy	exit 0	int: seen 42	ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+S3_copy_structure_path	S\arr := b	copy	exit 0	int: seen 42	ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+S3_mismatch_no_write	data\d := s, d of 4, s of 3	refusal	refusal	([4]int: d [1 2 3 4])	ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+S3_element_pair	[3]i8: d := [3]int: s	copy	exit 0	([3]i8: d [5 100 7])	ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing); SPEC-L1-4 (the table pair int -> i8)
+S3_element_refused_no_write	[3]i8: d := [3]int: s with 300	refusal	refusal	([3]i8: d [1 2 3])	ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing); SPEC-L1-4 (the converter refuses 300)
+S3_retained_actual	inspect(b) then inspect(c)	copy	exit 0	int: seen 42	ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing); LMX_semantics #retained-data-frame
 A1_dynamic_empty	[]int: a	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
 A1_capacity_zero	[]int: a, sys\capacity(a)	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
 A1_required	[]int: a, required: a	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2

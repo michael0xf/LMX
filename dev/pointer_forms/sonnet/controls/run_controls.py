@@ -80,6 +80,9 @@ def main():
         seen = next((text for text in printed if text.startswith("int: seen")), "")
         if row["expected"] == "refusal":
             same = result.startswith("run ") or result.startswith("build answered ")
+            # A refusal row with a printed line also says what the graph holds after the refusal (no partial write): the line must stand in it.
+            if same and line and result.startswith("run "):
+                same = line in printed
         else:
             same = result == row["expected"] and line in printed
         rows.append((name, row["form"], row["expected"] + (", " + line if line else ""),

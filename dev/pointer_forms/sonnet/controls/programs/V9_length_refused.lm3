@@ -1,0 +1,10 @@
+# V9_length_refused: a void Array of two axes admits [2][3]int by type, but it is empty: refused by length
+# Form: a := m
+# Norm: TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5); ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+Case:
+    int: seen 0
+    run:
+        [2][3]int: m [[1 2 3] [4 5 6]]
+        [](2): a
+        a := m
+        data\seen := 1

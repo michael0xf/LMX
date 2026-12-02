@@ -1,0 +1,10 @@
+# S3_element_pair: another element row is received by the pair of the table: the values arrive converted, the length and the row stay
+# Form: [3]i8: d := [3]int: s
+# Norm: ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing); SPEC-L1-4 (the table pair int -> i8)
+Case:
+    [3]i8: d [1 2 3]
+    int: seen 0
+    run:
+        [3]int: s [5 100 7]
+        data\d := s
+        data\seen := 42

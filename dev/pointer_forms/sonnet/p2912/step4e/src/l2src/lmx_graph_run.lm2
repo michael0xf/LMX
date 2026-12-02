@@ -6577,8 +6577,9 @@ fn: lmx_graph_block_declaration_record (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: ho
     if: c.lmx_graph_record_class(g, drow\cell) != c.LMX_TYPE_CTOR_DECLARATION
         return: lmx_graph_frame_leaf_store(g, drow, @ walked)
     ---
+    # The one leaf maker (lmx_graph_leaf_from_value), as the graph slot and the frame row of a read make theirs; mode 2 and the former place above store into an existing leaf with the walked value.
     @: fresh void 0
-    status := c.lmx_graph_leaf_with_value(g, model, @ walked, @ fresh)
+    status := lmx_graph_leaf_from_value(g, model, value, @ fresh)
     if: status != 0
         return: status
     drow\cell := fresh

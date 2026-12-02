@@ -1,0 +1,12 @@
+# G3_same_length: the same destination with three elements: the copy runs, the length stays 3
+# Form: []Model: a [Model Model Model]
+# Norm: ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+Case:
+    int: seen 0
+    Model:
+        int: x 1
+    run:
+        [3]Model: m [Model Model Model]
+        []Model: a [Model Model Model]
+        a := m
+        data\seen := length(a) + 39

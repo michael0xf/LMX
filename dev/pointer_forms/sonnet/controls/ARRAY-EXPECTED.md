@@ -84,3 +84,29 @@ Design `design/revision-20261202/STEP2-ARRAY-INSTANCE.md`; sites `dev/pointer_fo
 
 `A1_capacity_zero` and `A4_dynamic_reserve` read `sys\capacity(a)`. The interpreter does not know `sys\capacity` (a probe on `r1a`: `sys\capacity(b)` of `[]int: b [1 2]` answers `run 3`),
 so these two rows differ for that reason, whatever the declaration does (Opus, 2 December: the capacity query is a kernel gap, not part of step 2). Their expectations stay as the norm writes them.
+
+## 5. Plan 29.12 step 3: the Array assignment copies into the existing storage (written 2 December, before the build)
+
+Design `design/revision-20261202/STEP3-ARRAY-ASSIGN.md`; sites `dev/pointer_forms/sonnet/p2912/STEP3-SITES.md`. The rule: `destination := source` copies the admitted elements into the destination's
+storage; the number of axes and the length of each must be equal (no resize: an empty dynamic destination refuses a nonempty source); the admission of every element and the shape are checked before the first
+write, so a refusal writes nothing; a snapshot is taken when the storages may overlap; descriptor, parent, TypeRef, length, storage and reserve stay. Today every such assignment answers 4 (STEP3-SITES.md).
+
+| rows | expected |
+| --- | --- |
+| `G1_length_refused`, `G3_length_refused`, `G6_length_refused`, `V4_length_refused`, `V9_length_refused` (they were `*_admits`: the destination declared without a value, then `a := m`) | refusal: admitted by type, refused by length (the destination is empty) |
+| `G1_same_length` (`[][]int: a [[0 0 0] [0 0 0]]`), `G3_same_length` (`[]Model: a [Model Model Model]`) | exit 0: the elements are copied, the length stays (`length(a) + a[5] + 30`, `length(a) + 39`) |
+| `G1_keeps` | now with the destination of the matching length: after the assignment `typeof(a) = typeof(other)` holds |
+| `G6_rank_refused` | `[]int: a [0 0 0 0 0 0]` <- `[2][3]int`: refusal, six elements are not the shape [2][3] (one axis against two). **The paired row of G6 cannot succeed**: a `[]int` destination has one axis and the matrix two |
+| `V4_empty_source` | `[]: a` <- `[]int: e`: exit 0, the lengths agree (0), nothing is copied. **V9 has no paired row**: a void destination of two axes has no layout to hold a nonempty source |
+| `G10_admits` | unchanged: exit 0, the lengths agree, `length(u) + 39` |
+| `G2`, `G4`, `G5`, `G7`, `G11`, `V5`, `V7`, `V10` | unchanged: refusals, now by the rule of the pair (shape, requirement) and no longer because every assignment answers 4 |
+| `S3_copy_local`, `S3_source_independent`, `S3_double_row` | the frame place by name: the elements of `b` are in `a`; a later write into `b` is not seen by `a`; an element row of double is copied the same way |
+| `S3_copy_data_path`, `S3_copy_structure_path` | `data\arr := b`, `S\arr := b`: the same operation by the path routes |
+| `S3_self` | `a := a`: success, nothing changes (the snapshot) |
+| `S3_mismatch_no_write` | `[4]int` <- `[3]int` in a DATA field: refusal, the destination prints as it was: `([4]int: d [1 2 3 4])` (the harness checks the printed line of a refusal row) |
+| `S3_element_pair`, `S3_element_refused_no_write` | `[3]i8: d` <- `[3]int: s`: all in range: `([3]i8: d [5 100 7])`; with 300 as the second element: refusal and `([3]i8: d [1 2 3])`, the first element is not written either (SPEC-L1-4: the pair `int -> i8`, its converter refuses 300) |
+| `S3_retained_actual` | `inspect(b)` then `inspect(c)` over a retained DATA `[3]int: held`: each Array actual is copied into the same place; after the second call `held[0]` is 4 |
+
+Not written, because the interpreter has no form for them yet: the write through a view of its own storage with a shift (the View constructor and range slices are not in the interpreter), the address of
+the destination and its storage pointer (`@destination`, `sys\storage`, `sys\capacity`: the pending test `tests/array_pointer_revision/src/001_storage_copy.lmx` reads them), and the pointer-to-Array
+routes (`@[]int: p @a` answers 4 today: step 4). The author's `array_storage/021`, `022` and the pending `001`, `003`, `008` stay the acceptance of steps 3 and 4 as the author wrote them.

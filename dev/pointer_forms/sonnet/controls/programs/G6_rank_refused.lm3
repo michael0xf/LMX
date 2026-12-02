@@ -1,0 +1,10 @@
+# G6_rank_refused: six elements are not the shape [2][3]: the destination has one axis, the source two (the number of axes and the length of each must be equal)
+# Form: []int: a [0 0 0 0 0 0]
+# Norm: ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+Case:
+    int: seen 0
+    run:
+        [2][3]int: m [[1 2 3] [4 5 6]]
+        []int: a [0 0 0 0 0 0]
+        a := m
+        data\seen := 1

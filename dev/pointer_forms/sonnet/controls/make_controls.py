@@ -233,15 +233,30 @@ def refused(ident, data, code, form, purpose):
     case(ident + "_refused", form, "refusal", data, code + ["data\\seen := 1"], "refusal", "", GEN, purpose)
 
 
-admits("G1", [], [MATRIX, "[][]int: a", "a := m", "data\\seen := length(a) + 36"], "[][]int: a",
-       "two unspecified axes admit [2][3]")
+STEP3 = "ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)"
+
+
+def length_refused(ident, data, code, form, purpose):
+    case(ident + "_length_refused", form, "refusal", data, code + ["data" + BS + "seen := 1"], "refusal", "", STEP3, purpose)
+
+
+def same_length(ident, data, code, form, purpose):
+    case(ident + "_same_length", form, "admits", data, code, "exit 0", "int: seen 42", STEP3, purpose)
+
+
+length_refused("G1", [], [MATRIX, "[][]int: a", "a := m"], "[][]int: a",
+               "two unspecified axes admit [2][3] by type, but a is empty and the assignment resizes nothing: refused by length")
+same_length("G1", [], [MATRIX, "[][]int: a [[0 0 0] [0 0 0]]", "a := m", "data" + BS + "seen := length(a) + a[5] + 30"], "[][]int: a [[0 0 0] [0 0 0]]",
+            "the same destination with the shape [2][3]: the elements are copied, the length stays 6, a[5] is the 6 of m")
 case("G1_keeps", "[][]int: a", "same type", [],
-     [MATRIX, "[][]int: a", "a := m", "[][]int: other", "if: typeof(a) = typeof(other)", "    data\\seen := 42"],
-     "exit 0", "int: seen 42", GEN + " (the place keeps its type)", "admission does not change the place's type")
+     [MATRIX, "[][]int: a [[0 0 0] [0 0 0]]", "a := m", "[][]int: other", "if: typeof(a) = typeof(other)", "    data" + BS + "seen := 42"],
+     "exit 0", "int: seen 42", GEN + " (the place keeps its type); " + STEP3, "an assignment does not change the place's type or length")
 refused("G2", [], ["[][]int: u [[1 2 3] [4 5 6]]", "[2][3]int: b [[0 0 0] [0 0 0]]", "b := u"], "b := u",
         "two unspecified axes do not give [2][3]")
-admits("G3", MODEL, [THREE, "[]Model: a", "a := m", "data\\seen := length(a) + 39"], "[]Model: a",
-       "[]Model admits [3]Model")
+length_refused("G3", MODEL, [THREE, "[]Model: a", "a := m"], "[]Model: a",
+               "[]Model admits [3]Model by type, but a is empty: refused by length")
+same_length("G3", MODEL, [THREE, "[]Model: a [Model Model Model]", "a := m", "data" + BS + "seen := length(a) + 39"], "[]Model: a [Model Model Model]",
+            "the same destination with three elements: the copy runs, the length stays 3")
 refused("G4", MODEL, ["[]Model: u [Model Model]", THREE.replace(" m ", " b "), "b := u"], "b := u",
         "two elements are not [3]Model")
 refused("G5", MODEL, ["[]Model: u [Model Model Model]", THREE.replace(" m ", " b "), "b := u"], "b := u",
@@ -249,8 +264,10 @@ refused("G5", MODEL, ["[]Model: u [Model Model Model]", THREE.replace(" m ", " b
 INTS = ["[]int: u [1 2 3]", "[3]int: b [0 0 0]"]
 admits("G10", [], INTS + ["u := b", "data\\seen := length(u) + 39"], "u := b", "[]int admits [3]int")
 refused("G11", [], INTS + ["b := u"], "b := u", "[3]int refuses []int of current length 3")
-admits("G6", [], [MATRIX, "[]int: a", "a := m", "data\\seen := length(a) + 36"], "[]int: a",
-       "one open axis admits a flat matrix")
+length_refused("G6", [], [MATRIX, "[]int: a", "a := m"], "[]int: a",
+               "one open axis admits a flat matrix by type, but a is empty: refused by length")
+case("G6_rank_refused", "[]int: a [0 0 0 0 0 0]", "refusal", [], [MATRIX, "[]int: a [0 0 0 0 0 0]", "a := m", "data" + BS + "seen := 1"], "refusal", "", STEP3,
+     "six elements are not the shape [2][3]: the destination has one axis, the source two (the number of axes and the length of each must be equal)")
 refused("G7", [], ["[3][2]int: m [[1 2] [3 4] [5 6]]", "[2][3]int: b [[0 0 0] [0 0 0]]", "b := m"], "b := m",
         "the axis order is part of the requirement")
 admits("G8", [], ["[3]int: s [1 2 3]", "@[]int: p 0", "p := @s", "data\\seen := 42"], "p := @s",
@@ -274,8 +291,10 @@ VOID = "TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literal
 accept("V1", "[]: anyArray", [], [], VOID)
 same_type("V2", "[](3): anyVolume", "anyVolume", "[][][]", [], [], VOID)
 same_type("V3", "[]([2 3]): shaped", "shaped", "[2][3]", [], [], VOID)
-case("V4_admits", "a := m", "admits", [], [MATRIX, "[]: a", "a := m", "data\\seen := length(a) + 36"], "exit 0",
-     "int: seen 42", VOID, "a void Array of one open axis admits any Array")
+case("V4_length_refused", "a := m", "refusal", [], [MATRIX, "[]: a", "a := m", "data" + BS + "seen := 1"], "refusal", "", VOID + "; " + STEP3,
+     "a void Array of one open axis admits any Array by type, but it is empty and has no layout to hold six ints: refused by length")
+case("V4_empty_source", "a := e", "admits", [], ["[]: a", "[]int: e", "a := e", "data" + BS + "seen := length(a) + 42"], "exit 0", "int: seen 42", VOID + "; " + STEP3,
+     "a void Array admits an empty Array of ints: the lengths agree (0), nothing is copied, the length stays 0")
 case("V5_refused", "r := u", "refusal", [], ["[]int: u [1 2]", "[]@: r", "r := u", "data\\seen := 1"], "refusal", "",
      VOID, "`[]@` requires a reference Array; a dense int Array is refused")
 case("V6_differs", "[]: a", "order", [],
@@ -315,10 +334,45 @@ case("V8g_int_write", "a[1] := 7", "write", [],
 case("V8h_int_write_var", "a[1] := k", "write", [],
      ["[3]int: a [1 2 3]", "int: k 5", "a[1] := k", "data\\seen := a[1] + a[0] + a[2] + 33"], "exit 0", "int: seen 42", ELEMENT,
      "the value written is an expression, the other elements are unchanged")
-case("V9_admits", "a := m", "admits", [], [MATRIX, "[](2): a", "a := m", "data\\seen := length(a) + 36"], "exit 0",
-     "int: seen 42", VOID, "a void Array of two axes admits [2][3]int")
+case("V9_length_refused", "a := m", "refusal", [], [MATRIX, "[](2): a", "a := m", "data" + BS + "seen := 1"], "refusal", "", VOID + "; " + STEP3,
+     "a void Array of two axes admits [2][3]int by type, but it is empty: refused by length")
 case("V10_refused", "a := m", "refusal", [], [MATRIX, "[](3): a", "a := m", "data\\seen := 1"], "refusal", "", VOID,
      "three axes do not admit two")
+
+# Plan 29.12, step 3 (design/revision-20261202/STEP3-ARRAY-ASSIGN.md): `destination := source` of two Arrays copies the admitted elements into the existing storage;
+# descriptor, parent, TypeRef, length, storage and reserve of the destination stay; shape and element admission are checked before the first write, so a refusal writes
+# nothing; the source stays a separate instance. The expectations are the norm's, written before the build.
+case("S3_copy_local", "a := b", "copy", [], ["[3]int: a [1 2 3]", "[3]int: b [4 5 6]", "a := b", "data" + BS + "seen := a[0] + 38"], "exit 0", "int: seen 42", STEP3,
+     "a frame place by name: the elements of b are in a")
+case("S3_source_independent", "a := b, b[0] := 9", "copy", [],
+     ["[3]int: a [1 2 3]", "[3]int: b [4 5 6]", "a := b", "b[0] := 9", "data" + BS + "seen := a[0] + 38"], "exit 0", "int: seen 42", STEP3,
+     "the source stays its own instance: a later write into b is not seen by a")
+case("S3_self", "a := a", "copy", [], ["[3]int: a [1 2 3]", "a := a", "data" + BS + "seen := a[0] + a[1] + a[2] + 36"], "exit 0", "int: seen 42", STEP3,
+     "the source is the destination: the snapshot is taken before the first write, nothing changes")
+case("S3_double_row", "a := b of double", "copy", [], ["[2]double: a [1.5 2.5]", "[2]double: b [3.5 4.5]", "a := b", "data" + BS + "seen := 42"], "exit 0",
+     "int: seen 42", STEP3, "an element of another row than int: the same description is a copy of the row, no branch per element type")
+raw("S3_copy_data_path", "data" + BS + "arr := b", "copy",
+    ["Case:", "    [3]int: arr [1 2 3]", "    int: seen 0", "    run:", "        [3]int: b [4 5 6]", "        data" + BS + "arr := b", "        data" + BS + "seen := arr[0] + 38"],
+    "exit 0", "int: seen 42", STEP3, "a path `S" + BS + "a := b` into a DATA field: the same operation")
+raw("S3_copy_structure_path", "S" + BS + "arr := b", "copy",
+    ["Case:", "    int: seen 0", "    @: S ([3]int: arr [1 2 3])", "    run:", "        [3]int: b [4 5 6]", "        S" + BS + "arr := b", "        data" + BS + "seen := S" + BS + "arr[0] + 38"],
+    "exit 0", "int: seen 42", STEP3, "a path into the field of a Structure: the same operation")
+raw("S3_mismatch_no_write", "data" + BS + "d := s, d of 4, s of 3", "refusal",
+    ["Case:", "    [4]int: d [1 2 3 4]", "    int: seen 0", "    run:", "        [3]int: s [7 8 9]", "        data" + BS + "d := s", "        data" + BS + "seen := 1"],
+    "refusal", "([4]int: d [1 2 3 4])", STEP3, "a source of another length is refused before the first write: the destination prints as it was")
+raw("S3_element_pair", "[3]i8: d := [3]int: s", "copy",
+    ["Case:", "    [3]i8: d [1 2 3]", "    int: seen 0", "    run:", "        [3]int: s [5 100 7]", "        data" + BS + "d := s", "        data" + BS + "seen := 42"],
+    "exit 0", "([3]i8: d [5 100 7])", STEP3 + "; SPEC-L1-4 (the table pair int -> i8)",
+    "another element row is received by the pair of the table: the values arrive converted, the length and the row stay")
+raw("S3_element_refused_no_write", "[3]i8: d := [3]int: s with 300", "refusal",
+    ["Case:", "    [3]i8: d [1 2 3]", "    int: seen 0", "    run:", "        [3]int: s [5 300 7]", "        data" + BS + "d := s", "        data" + BS + "seen := 1"],
+    "refusal", "([3]i8: d [1 2 3])", STEP3 + "; SPEC-L1-4 (the converter refuses 300)",
+    "the second element is out of the row's range: every admission is made before the first write, so the first element is not written either")
+raw("S3_retained_actual", "inspect(b) then inspect(c)", "copy",
+    ["Case:", "    [3]int: held [1 2 3]", "    int: seen 0", "    inspect:", "        data" + BS + "seen := held[0] + 38", "    run:", "        [3]int: b [0 5 6]", "        [3]int: c [4 5 6]",
+     "        inspect(b)", "        inspect(c)"],
+    "exit 0", "int: seen 42", STEP3 + "; LMX_semantics #retained-data-frame",
+    "an Array actual given twice to an existing DATA place is copied into it each time: after the second call held[0] is 4")
 
 OK_EARLY = ["Case:", "    int: seen 0", "    run:", "        data" + BS + "seen := 42"]
 # Plan 29.12, step 2 (design/revision-20261202/STEP2-ARRAY-INSTANCE.md): the declaration of an Array creates its instance; fixed when every length is given

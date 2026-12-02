@@ -1,6 +1,0 @@
-C:/Nyasha_Planet/LMX/build2/lmx_dev/native/lmx-dev.exe --root C:/Nyasha_Planet/LMX sandbox-build --cwd C:/Nyasha_Planet/LMX/build2/sonnet-ptr/pf07e -- C:/Nyasha_Planet/LMX/build2/opus-lw/stage-pf07e/opus-pf07e-graph02/graph_trans-prod.exe 0 entry 0 -- run C:/Nyasha_Planet/LMX/dev/pointer_forms/sonnet/controls/programs/Q02_accept.lm3 1 Case\run
-FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
-l2_eternal_driver: exit 2, expected 0
-l2_eternal_driver: 1 failed of 42
-graph: C:/Nyasha_Planet/LMX/dev/pointer_forms/sonnet/controls/programs/Q02_accept.lm3:9:5: source level decrease must be one step unless a tail cutter is used
-graph: build answered 2

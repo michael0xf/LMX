@@ -62,3 +62,8 @@ selector_overflow	ans3	ans3	yes	yes
 computed_body_groups	ok	ok	yes	yes
 selector_escaped	ok	ok	yes	yes
 receiver_name_refused	ans5	ans5	yes	yes
+# ---- ADDED 2 Dec 2026, before the pf07j run: a pointer declaration whose value is a call (Opus decision 1, S5-SWITCH-CRITERION) ----
+# The source of the row wrote `@: descriptor merge(leaf)`: the pointer declaration `@: name value` with a call as its value. The L1.3 builder
+# printed it as the block `@:` with the fields `descriptor` and `merge: leaf`; the s5 dump prints the declaration inline, `@: descriptor (merge leaf)`,
+# the same rule as `@: Name (group)` above. Measured on pf07i: the answer is the row's own (ans5), and the AFTER differs from the .expected by that hunk only.
+copy_descriptor_refused	ans5	ans5	yes	yes

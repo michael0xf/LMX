@@ -1,0 +1,31 @@
+diff --git a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2 b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+index c5fa50463..1c2ab5aca 100644
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -2722,6 +2722,7 @@ fn: lmx_graph_eval_index_write (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: left; @: o
+     int: negative 0
+     int: status 0
+     int: rhs_kind 0
++    int: number 0
+     status := lmx_graph_read_received_value(g, code, c.lmx_graph_get_in(g, left, 0U), 2, @ base)
+     if: status != 0
+         return: status
+@@ -2735,6 +2736,18 @@ fn: lmx_graph_eval_index_write (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: left; @: o
+         status := c.lmx_graph_index_parts(g, base, magnitude, negative, @ element)
+         if: status != 0
+             return: status
++        # An element of the physical store of int or of char is a raw cell of its pool, no leaf row: the right side is a number, and the
++        # cell takes it as the kernel stores it; a number outside the char row is the implicit throw convert.
++        if: c.lmx_range_type_of(g\arena, element) = c.LMX_TYPE_INT || c.lmx_range_type_of(g\arena, element) = c.LMX_TYPE_CHAR
++            status := lmx_graph_eval_number(g, code, operand, @ number)
++            if: status != 0
++                return: status
++            if: c.lmx_range_type_of(g\arena, element) = c.LMX_TYPE_INT
++                return: (cast: (int) (c.lmx_int_store_known(element, number) != 0)) * 4
++            if: number < 0 - 128 || number > 127
++                return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
++            return: (cast: (int) (c.lmx_char_store_known(element, number) != 0)) * 4
++        ---
+         rhs_kind := c.lmx_graph_kind(g, rhs)
+         if: rhs_kind = 4 && c.lmx_graph_name_of(g, rhs) = 0 && c.lmx_graph_count((cast: (c.Lmx@) rhs)) = 1U
+             rhs := c.lmx_graph_get_in(g, (cast: (c.Lmx@) rhs), 0U)

@@ -795,7 +795,7 @@ fn: lm_graph_emit_operand (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: ho
             ---
             if: status != 0
                 return: status
-            c.fprintf(f, "        l2_v%d: lmx_graph_ref_int(l2_g, l2_v%d)\n        if: l2_v%d = 0\n            %s\n", value, value, value, leave_failure)
+            c.fprintf(f, "        l2_v%d: lmx_graph_ref_of(l2_g, l2_v%d)\n        if: l2_v%d = 0\n            %s\n", value, value, value, leave_failure)
             temp[0] := value
             return: 0
         if: count = 1U && c.lmx_graph_method(g, (cast: (c.Lmx@) c.lmx_graph_target(g, c.lmx_graph_resolve(g, scope, word)))) = 0

@@ -2222,19 +2222,8 @@ fn: lmx_graph_place_store_reference (c.LmxGraph@: g; c.Lmx@: code; size_t: token
             row\expected_kind := lmx_graph_own_kind(g, fresh)
         ---
     else:
-        if: row != 0 && c.lmx_graph_pointer_read(g, cell, @ held, @ former) = 1
-            if: c.lmx_graph_kind(g, value) = 10
-                if: c.lmx_graph_leaf_walk_value(g, value, @ walked) != 0
-                    return: 4
-                ---
-            else:
-                if: c.lmx_walk_value_cell(g\arena, value, @ walked) != c.LMX_WALK_OK
-                    return: 4
-            ---
-            status := c.lmx_graph_leaf_establish_in((cast: (c.LmxArena@) g\arena), cell, @ walked)
-        else:
-            status := c.lmx_graph_pointer_store(g, cell, source, c.lmx_graph_reference_target(g, value))
-        ---
+        # The one pointer-assign operation of step 4 (the first write into a pointer without a value included).
+        status := c.lmx_graph_pointer_assign(g, cell, value)
     ---
     # The row's Value names the address the leaf holds now (lmx_graph_work_load compares them on every load): the write moved it,
     # so the row takes the walk of the leaf again (graph_call_frames' leaf store does the same). L08_later: `@: p`, `p := myModel`,
@@ -2571,27 +2560,47 @@ end: lmx_graph_path_int_store
 # the source by the leaf's requirement and writes the address. No fragment replacement:
 # the leaf stays the field's record. 0, or 4.
 fn: lmx_graph_store_path_reference (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: value) int
-    c.Lmx@: source 0
-    @: target void 0
-    @: field void 0
-    int: kind 0
-    int: status 0
     if: c.lmx_graph_kind(g, (cast: (@) owner)) != 4
         return: 4
-    lmx_graph_place_type(g, owner, slot, @ kind)
-    field := c.lmx_graph_get_in(g, owner, slot)
-    if: field = 0 || c.lmx_graph_kind(g, field) != 10
-        return: 4
-    # s5: the address comes as assign_reference takes it -- the description and address
-    # pointer_read gives for the value (no pointer: no source, the target by
-    # reference_target -- an int is its number as an address, the author 2026-11-23).
-    status := c.lmx_graph_pointer_read(g, value, @ source, @ target)
-    if: status != 0
-        source := 0
-        target := c.lmx_graph_reference_target(g, value)
-    ---
-    return: c.lmx_graph_pointer_store(g, field, source, target)
+    return: lmx_graph_pointer_assign_slot(g, owner, slot, value)
 end: lmx_graph_store_path_reference
+
+# The pointer-assign operation for the field slot of owner (plan 29.12 step 4): a field that holds a pointer is written in place by lmx_graph_pointer_assign; a field that holds NO value (a pointer
+# leaf of absence in the graph, which has no place for a value) is REPLACED in its slot by a new leaf of its pointer description made WITH the value (lmx_graph_leaf_with_value: the admission of
+# the TYPE or of the address by the requirement, the same arm), as the unchecked native path write replaces it. An Array value has no target to be written through: 4.
+fn: lmx_graph_pointer_assign_slot (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: value) int
+    @: leaf void c.lmx_graph_get_in(g, owner, slot)
+    c.Lmx@: held 0
+    c.Lmx@: under 0
+    @: former void 0
+    @: fresh void 0
+    c.LmxWalkValue: walked
+    int: status 0
+    if: leaf = 0 || c.lmx_graph_kind(g, leaf) != 10
+        return: 4
+    status := c.lmx_graph_pointer_read(g, leaf, @ held, @ former)
+    if: status = 0
+        return: c.lmx_graph_pointer_assign(g, leaf, value)
+    if: status != 1
+        return: 4
+    under := c.lmx_types_absent_of(held)
+    if: under = 0 || c.lmx_graph_dense_array(g, value) != 0
+        return: 4
+    if: c.lmx_graph_kind(g, value) = 10
+        if: c.lmx_graph_leaf_walk_value(g, value, @ walked) != 0
+            return: 4
+        ---
+    else:
+        if: c.lmx_walk_value_cell(g\arena, value, @ walked) != c.LMX_WALK_OK
+            return: 4
+    ---
+    status := c.lmx_graph_leaf_with_value(g, under, @ walked, @ fresh)
+    if: status != 0
+        return: status
+    if: lmx_graph_slot_leaf_store(g, owner, slot, fresh) != 0
+        return: 4
+    return: 0
+end: lmx_graph_pointer_assign_slot
 
 # The unchecked reference path write of native L2. kind is the field's receiving context
 # the translator prepared from its declaration (lm_graph_path_context in the Graph tool),
@@ -2632,6 +2641,9 @@ fn: lmx_graph_store_path_scalar (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @:
     c.LmxPool@: pool lmx_graph_scalar_pool(g, old)
     c.LmxWalkValue@: context 0
     @: fresh void 0
+    # A pointer leaf is written by the one pointer-assign operation, whatever the route and the kind the caller chose (plan 29.12 step 4).
+    if: c.lmx_graph_pointer_leaf(g, old) != 0
+        return: lmx_graph_pointer_assign_slot(g, owner, slot, value)
     # The field is an Array instance: the assignment copies into its storage, the record stays where it is (plan 29.12 step 3); no fragment is replaced.
     if: c.lmx_graph_dense_array(g, old) != 0
         return: c.lmx_graph_array_assign(g, old, value)
@@ -2682,7 +2694,7 @@ fn: lmx_graph_store_reference (c.LmxGraph@: g; c.Lmx@: code; char@: name; int: m
     if: kind != 5 && kind != 6
         return: 4
     slot := lmx_graph_visible_slot(g, code, name)
-    return: c.lmx_graph_assign_reference(g, c.lmx_graph_get_in(g, code, slot), value)
+    return: lmx_graph_pointer_assign_slot(g, code, slot, value)
 end: lmx_graph_store_reference
 
 # Explicit paths write the graph, even when they address this activation's data. They neither publish nor refresh
@@ -2838,6 +2850,9 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
         # L1.3: a leaf field (int included) takes the scalar branch; the leaf writer decides.
         if: c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) = 10
             kind := 0
+            # A pointer leaf in a path is a pointer place (plan 29.12 step 4): the reference branch reads the RHS by its content and the one operation writes it.
+            if: c.lmx_graph_pointer_leaf(g, c.lmx_graph_get_in(g, owner, slot)) != 0
+                kind := 5
         ---
         if: kind != 1 && kind != 5 && kind != 6
             kind := 0
@@ -8145,7 +8160,7 @@ fn: lmx_graph_eval_value (c.LmxGraph@: g; c.Lmx@: scope; @: raw; @@: out) int
                             return: status
                         if: c.lmx_graph_kind(g, value) = 3
                             value := c.lmx_arena_pointer_void_read(value)
-                        value := c.lmx_graph_ref_int(g, value)
+                        value := c.lmx_graph_ref_of(g, value)
                         if: value = 0
                             return: 4
                         ---

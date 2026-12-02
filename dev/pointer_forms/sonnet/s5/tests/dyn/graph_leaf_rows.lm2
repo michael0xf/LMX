@@ -418,7 +418,7 @@ fn: glr_places () int
     if: int_type = 0 || int_absence = 0 || c.lmx_graph_typeof(g, five) != c.lmx_graph_leaf_canonical(int_type) || c.lmx_graph_typeof(g, none) != c.lmx_graph_leaf_canonical(int_absence) || c.lmx_graph_reference_kind(g, c.lmx_graph_ref_int(g, five)) != 5 || c.lmx_graph_reference_kind(g, c.lmx_graph_ref_int(g, none)) != 5
         return: 76
     # A frame place of a declaration without a value keeps its address: absent for every reader until the first write,
-    # which establishes it in place, so a reference taken before sees the value. A record of the graph has no such place.
+    # which establishes it in place, so a reference taken before sees the value. A record of the graph made without a value has the same place (plan 29.12 step 4).
     c.Lmx@: int_absent 0
     c.Lmx@: found_type 0
     c.Lmx@: u8_absent 0
@@ -434,7 +434,7 @@ fn: glr_places () int
         return: 78
     if: c.lmx_graph_leaf_establish_in(@ arena, framed, named_value) != 0 || glr_holds(g, framed, "9") = 0 || c.lmx_graph_int_value(g, c.lmx_arena_pointer_void_read(before), @ value) != 0 || value != 9
         return: 78
-    # A refused write leaves the place absent; an atom establishes it; the graph's own record is refused and unchanged.
+    # A refused write leaves the place absent; an atom establishes it; the first write into a record of the graph made without a value establishes it in place as well.
     @: small void c.lmx_graph_leaf_take_absent_frame(@ arena, u8_absent)
     if: small = 0 || c.lmx_graph_leaf_establish_atom_in(@ arena, small, c.lmx_graph_int(g, 300), 0) != c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
         return: 79
@@ -442,7 +442,7 @@ fn: glr_places () int
         return: 79
     if: c.lmx_graph_leaf_establish_atom_in(@ arena, small, c.lmx_graph_int(g, 200), 0) != 0 || glr_holds(g, small, "200") = 0
         return: 80
-    if: c.lmx_graph_leaf_establish_in(@ arena, none, named_value) != 4 || c.lmx_graph_leaf_read(g, none, @ found_type, @ absent_size) != 0 || found_type != int_absent
+    if: c.lmx_graph_leaf_establish_in(@ arena, none, named_value) != 0 || glr_holds(g, none, "9") = 0
         return: 80
     if: c.lmx_graph_close(g) != 0 || c.lmx_arena_release(@ arena) != 0
         return: 74

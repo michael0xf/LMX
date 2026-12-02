@@ -2399,10 +2399,10 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     char@@: thread_names c.calloc(44U, sizeof(char@))
     char@@: root_names c.calloc(34U, sizeof(char@))
     char@@: walk_value_names c.calloc(202U, sizeof(char@))
-    char@@: checks_names c.calloc(6U, sizeof(char@))
+    char@@: checks_names c.calloc(5U, sizeof(char@))
     char@@: convert_impl_names c.calloc(72U, sizeof(char@))
     char@@: language_names c.calloc(3U, sizeof(char@))
-    char@@: graph_names c.calloc(155U, sizeof(char@))
+    char@@: graph_names c.calloc(154U, sizeof(char@))
     char@@: graph_run_names c.calloc(102U, sizeof(char@))
     char@: src txt_path(stage, "src")
     if: list_names = 0 || range_names = 0 || pool_names = 0 || block_names = 0 || arena_names = 0 || src = 0
@@ -2485,7 +2485,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     graph_names[57] := "lmx_graph_typeof"
     graph_names[143] := "lmx_graph_is_nil"
     graph_names[144] := "lmx_graph_dump_marked_unchecked"
-    graph_names[145] := "lmx_graph_deref_leaf"
+    graph_names[145] := "lmx_graph_deref_as_int"
     graph_names[146] := "lmx_graph_dense_array"
     graph_names[147] := "lmx_graph_array_step"
     graph_names[148] := "lmx_graph_array_shape"
@@ -2494,7 +2494,6 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     graph_names[151] := "lmx_graph_pointer_assign"
     graph_names[152] := "lmx_graph_pointer_leaf"
     graph_names[153] := "lmx_graph_deref_target"
-    graph_names[154] := "lmx_graph_deref_as_int"
     graph_names[58] := "lmx_graph_index_form"
     graph_names[59] := "lmx_graph_index"
     graph_names[60] := "lmx_graph_index_write"
@@ -2656,9 +2655,8 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     checks_names[0] := "lmx_l3_type"
     checks_names[1] := "lmx_check_index"
     checks_names[2] := "lmx_check_reference"
-    checks_names[3] := "lmx_check_data_read"
-    checks_names[4] := "lmx_check_nulled"
-    checks_names[5] := "lmx_check_place_writable"
+    checks_names[3] := "lmx_check_nulled"
+    checks_names[4] := "lmx_check_place_writable"
     graph_run_names[0] := "lmx_graph_eval"
     graph_run_names[1] := "lmx_graph_run"
     graph_run_names[2] := "lmx_graph_call"
@@ -3648,7 +3646,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     # unit predefs for the adapters of its converter entries; so before every module that predefs the profile unit.
     if: bld_machine_module(rec, fe, src, base, out, res, "convert_impl", convert_impl_names, 71, 1) != 0
         return: 1
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_checks", checks_names, 6, 1) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_checks", checks_names, 5, 1) != 0
         return: 1
     # The words of the language (step 21.26 (b), revision 2): the module P0 and the kernel share, before lmx_graph, which predefs its header and interns its words.
     if: language_names = 0
@@ -3658,7 +3656,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     language_names[2] := "lmx_language_call_word"
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_language_words", language_names, 3, 1) != 0
         return: 1
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 155, 1) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 154, 1) != 0
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 102, 1) != 0
         return: 1

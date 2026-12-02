@@ -1,0 +1,10 @@
+# S4D_path_read_pointer_to_pointer: the record of pp is opened by the path read, and its value `@(data\p)` opens p (written order: a record reaches only earlier records)
+# Form: data\seen := \(\(data\pp)) + 37
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    int: i 5
+    @int: p @i
+    @@int: pp @(data\p)
+    run:
+        data\seen := \(\(data\pp)) + 37

@@ -445,6 +445,11 @@ fn: lmx_graph_work_snapshot_value (c.LmxGraph@: g; c.LmxGraphWork@: row; c.LmxWa
     if: cell = 0
         return: 4
     row\cell := cell
+    # s5: the cell the value was materialized into is a pointer LEAF; the row's Value names the address that leaf holds
+    # (lmx_graph_work_load compares exactly that on every load), whatever the given value carried as its ref.
+    if: c.lmx_graph_kind(g, cell) = 10 && c.lmx_graph_pointer_class(g, cell) != 0
+        return: lmx_graph_frame_leaf_value(g, row)
+    ---
     # L1.3: a NUMBER actual fills the row's number with itself.
     if: value\kind = c.LMX_WALK_VALUE_NUMBER
         row\number := value\number
@@ -472,8 +477,19 @@ fn: lmx_graph_work_value (c.LmxGraph@: g; c.LmxGraphWork@: row; c.LmxWalkValue@:
         return: c.lmx_graph_value_int(g, row\cell, @ out\number)
     if: held\kind = c.LMX_WALK_VALUE_REFERENCE
         out\ref := row\cell
-        if: c.lmx_domain_kind(g\arena, (cast: (@) row\cell)) = c.LMX_KIND_PRIMITIVE
-            out\ref := c.lmx_arena_pointer_void_read(row\cell)
+        # s5: a pointer LEAF names the address it holds (lmx_graph_work_load's identity check compares exactly that); the leaf's own
+        # address is the reference of the old reference cell. graph_call_values: `ModelRead(A)` copied the root row of the pointer
+        # `A` into the callee's frame with ref = the leaf, and the first read of A there answered 4 at work_load.
+        if: c.lmx_graph_pointer_class(g, row\cell) != 0
+            c.Lmx@: refreshed_description 0
+            @: refreshed_target void 0
+            if: c.lmx_graph_pointer_read(g, row\cell, @ refreshed_description, @ refreshed_target) = 0
+                out\ref := refreshed_target
+            ---
+        else:
+            if: c.lmx_domain_kind(g\arena, (cast: (@) row\cell)) = c.LMX_KIND_PRIMITIVE
+                out\ref := c.lmx_arena_pointer_void_read(row\cell)
+        ---
     ---
     return: 0
 end: lmx_graph_work_value

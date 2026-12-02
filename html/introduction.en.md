@@ -17,4 +17,6 @@
 
 The runtime can switch on the fly between two execution modes for the same code: a **safe sandbox** (strictly controlled interpretation) and **native mode** (maximally optimized execution of compiled machine code).
 
+[Comparative examples of design pattern implementations in LMX](patterns.en.md)
+
 [Project repository](https://github.com/michael0xf/LMX)

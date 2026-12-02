@@ -92,6 +92,7 @@ a:focus-visible { outline: 2px solid cyan; outline-offset: 2px; }
 .doc-page li > :is(ul,ol) { margin-bottom: 0; }
 .doc-page table { border-collapse: collapse; font: inherit; }
 .doc-page :is(td,th) { padding: 0.15em 1ch; border: 1px solid rgba(232,232,232,0.18); text-align: left; }
+.doc-page .comparison-minimum { color: #8ce09c; text-decoration: underline; }
 .line-content:has(> table) { overflow-x: auto; }
 .document-modified[hidden] { display: none; }
 @media (max-width: 400px) {

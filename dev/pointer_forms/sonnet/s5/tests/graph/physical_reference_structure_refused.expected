@@ -1,0 +1,23 @@
+Observed:
+    int: before 1
+    int: after 0
+    int: touches 1
+    int: p_checked 1
+end: Observed
+fn: touch () int
+    :=: (Observed \ touches) ((Observed \ touches) + 1)
+    return: 0
+end: touch
+A:
+    int: v 7
+end: A
+Bad:
+    @int: p (data [] (touch))
+    int: s 99
+    Types:
+        @int: p
+        :=: (Observed \ p_checked) 1
+        @: s A
+    end: Types
+end: Bad
+Main: (int control (touch)) (:= (Observed \ before) 1) Bad\Types() (:= (Observed \ after) 1)

@@ -1,0 +1,14 @@
+---
+    Observed:
+        int: seen 1
+    end: Observed
+---
+sub: main () (
+    int: x 5
+    @int: q (@ x)
+)
+    @: shared (node [] 0)
+    :=: q 0
+    :=: ((shared \ Observed) \ seen) 1
+end: main
+main:

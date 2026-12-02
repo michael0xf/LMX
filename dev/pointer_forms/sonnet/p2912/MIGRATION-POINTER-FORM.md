@@ -137,3 +137,89 @@ Every new line builds on a4b (48 of 48 rows build). `old` and `new` are the answ
 | `uninit_reference_places.lm3` | 11 | 11 | yes | yes |
 | `uninit_reference_visibility.lm3` | 11 | 11 | yes | yes |
 | `uninit_reference_wrong.lm3` | 4 | 4 | yes | yes |
+
+## The goldens (`.expected`): the declaration lines follow the text (Opus, 2 December)
+
+The print is canonical from the record: a typed pointer prints `@T: name [value]`, and inside a statement `(@T name value)`. Same rule, by `migrate_goldens.py`; nothing else in a golden changes. Only the goldens of the migrated rows move. Overlay `dev/pointer_forms/sonnet/s5/tests/graph/*.expected`.
+
+47 goldens, 77 lines.
+
+| golden | line | old | new |
+| --- | --- | --- | --- |
+| `bind_inner_other_type.expected` | 9 | `if: 1 ((@ x int (@ y)))` | `if: 1 ((@int x (@ y)))` |
+| `bind_place_address_fallback.expected` | 7 | `@: p int (@ x)` | `@int: p (@ x)` |
+| `bind_place_address_free.expected` | 7 | `@: p int (@ x)` | `@int: p (@ x)` |
+| `bind_place_address_own.expected` | 7 | `@: p int (@ x)` | `@int: p (@ x)` |
+| `bind_place_autofill_kind.expected` | 11 | `@: x int (@ y)` | `@int: x (@ y)` |
+| `bind_place_autofill_kind_read.expected` | 11 | `@: x int (@ y)` | `@int: x (@ y)` |
+| `bind_place_code_autofill_kind.expected` | 12 | `@: x int (@ y)` | `@int: x (@ y)` |
+| `checks_data_pointer_null_read.expected` | 8 | `@: q int (@ x)` | `@int: q (@ x)` |
+| `checks_data_pointer_nulled.expected` | 8 | `@: q int (@ x)` | `@int: q (@ x)` |
+| `checks_data_read.expected` | 8 | `@: q int (@ x)` | `@int: q (@ x)` |
+| `checks_data_read_not_reference.expected` | 8 | `@: pc char (@ c)` | `@char: pc (@ c)` |
+| `checks_pointer_nulled_path.expected` | 5 | `@: q int 0` | `@int: q 0` |
+| `checks_reference_int_takes_structure.expected` | 11 | `@: q int (@ x)` | `@int: q (@ x)` |
+| `checks_reference_path_int_takes_structure.expected` | 4 | `@: q int` | `@int: q` |
+| `copy_held_state.expected` | 11 | `@: count_place int (@ ((leaf \ data) \ count))` | `@int: count_place (@ ((leaf \ data) \ count))` |
+| `declaration_site_reference.expected` | 7 | `fn: declaration (@: p int) int (` | `fn: declaration (@int: p) int (` |
+| `declaration_site_reference.expected` | 8 | `@: p int (@ (A \ x))` | `@int: p (@ (A \ x))` |
+| `declaration_site_reference.expected` | 10 | `@: p int (@ (B \ x))` | `@int: p (@ (B \ x))` |
+| `declaration_site_reference.expected` | 13 | `fn: bare (@: p int) int (` | `fn: bare (@int: p) int (` |
+| `declaration_site_reference.expected` | 14 | `@: p int (@ (A \ x))` | `@int: p (@ (A \ x))` |
+| `deferred_reference_head_refused.expected` | 8 | `@: p int (data [] (touch))` | `@int: p (data [] (touch))` |
+| `deferred_reference_places.expected` | 16 | `@: p int (Self [] 0)` | `@int: p (Self [] 0)` |
+| `deferred_reference_places.expected` | 27 | `@: p int (data [] (touch))` | `@int: p (data [] (touch))` |
+| `deferred_reference_places.expected` | 32 | `@: p int (data [] 1)` | `@int: p (data [] 1)` |
+| `deferred_reference_places.expected` | 41 | `@: p int (data [] (touch))` | `@int: p (data [] (touch))` |
+| `deferred_reference_places.expected` | 43 | `Writer: (@ p int (data [] 1)) (:= (data \ seen) (\ p))` | `Writer: (@int p (data [] 1)) (:= (data \ seen) (\ p))` |
+| `deferred_reference_read_refused.expected` | 8 | `@: p int (data [] (touch))` | `@int: p (data [] (touch))` |
+| `deferred_reference_type_refused.expected` | 11 | `Code: (@ p int (data [] (touch))) (:= seen 1)` | `Code: (@int p (data [] (touch))) (:= seen 1)` |
+| `indirect_int.expected` | 20 | `@: p int (@ i)` | `@int: p (@ i)` |
+| `k3_reference_places.expected` | 4 | `@: typed int` | `@int: typed` |
+| `known_assignment.expected` | 5 | `@: p int @i` | `@int: p @i` |
+| `marks_ref_code_private.expected` | 14 | `private: (@ p int (@ x))` | `private: (@int p (@ x))` |
+| `marks_ref_code_public.expected` | 14 | `@: p int (@ x)` | `@int: p (@ x)` |
+| `merge_reference.expected` | 10 | `merge: M N ((@ p int (@ (N \ a))))` | `merge: M N ((@int p (@ (N \ a))))` |
+| `merge_reference.expected` | 14 | `merge: M ((@ p int (@ (N \ a)))) N` | `merge: M ((@int p (@ (N \ a)))) N` |
+| `merge_reference.expected` | 32 | `@: p int @a` | `@int: p @a` |
+| `merge_reference.expected` | 36 | `@: p int @a` | `@int: p @a` |
+| `physical_reference_int_refused.expected` | 18 | `@: p int` | `@int: p` |
+| `physical_reference_records.expected` | 10 | `@: ip int (@ j)` | `@int: ip (@ j)` |
+| `physical_reference_records.expected` | 13 | `@: ip int (@ i)` | `@int: ip (@ i)` |
+| `physical_reference_structure_refused.expected` | 15 | `@: p int (data [] (touch))` | `@int: p (data [] (touch))` |
+| `physical_reference_structure_refused.expected` | 18 | `@: p int` | `@int: p` |
+| `physical_reference_type_only.expected` | 12 | `@: p int (@ i)` | `@int: p (@ i)` |
+| `physical_reference_type_only.expected` | 15 | `@: p int` | `@int: p` |
+| `received_structure_values.expected` | 69 | `@: pointer int @y` | `@int: pointer @y` |
+| `received_structure_values.expected` | 71 | `@: twin int @y` | `@int: twin @y` |
+| `reference_int_work.expected` | 4 | `@: q int (@ (data \ x))` | `@int: q (@ (data \ x))` |
+| `reference_int_work.expected` | 9 | `@: r int (@ (data \ x))` | `@int: r (@ (data \ x))` |
+| `reference_state_in_frame.expected` | 2 | `@: typed int 0` | `@int: typed 0` |
+| `reference_state_in_frame.expected` | 4 | `@: untouched_int int` | `@int: untouched_int` |
+| `root_frame_snapshots.expected` | 23 | `@: p int (@ right)` | `@int: p (@ right)` |
+| `root_frame_snapshots.expected` | 31 | `@: address int (@ value)` | `@int: address (@ value)` |
+| `saved_address.expected` | 8 | `@: p int (@ i)` | `@int: p (@ i)` |
+| `saved_address_unfilled.expected` | 2 | `@: p int (@ i)` | `@int: p (@ i)` |
+| `scan_free_name_address_assigned.expected` | 9 | `@: p int` | `@int: p` |
+| `scan_free_name_address_first_use.expected` | 9 | `@: p int (@ x)` | `@int: p (@ x)` |
+| `slot_atom_copy.expected` | 14 | `@: p int (@ j)` | `@int: p (@ j)` |
+| `slot_atom_copy.expected` | 42 | `@: result int @number` | `@int: result @number` |
+| `slot_fact_growth.expected` | 21 | `@: p int (@ j)` | `@int: p (@ j)` |
+| `struct_index.expected` | 10 | `@: p int (S [] 0)` | `@int: p (S [] 0)` |
+| `struct_index.expected` | 40 | `@: q int (S [] 0)` | `@int: q (S [] 0)` |
+| `struct_index.expected` | 43 | `@: r int (S [] 1)` | `@int: r (S [] 1)` |
+| `struct_index.expected` | 68 | `@: observed_p int @a` | `@int: observed_p @a` |
+| `struct_index.expected` | 69 | `@: observed_q int @j` | `@int: observed_q @j` |
+| `struct_index.expected` | 70 | `@: observed_r int @j` | `@int: observed_r @j` |
+| `typeof.expected` | 3 | `@: p int @i` | `@int: p @i` |
+| `uninit_reference_merge.expected` | 10 | `@: p int (@ (Source \ x))` | `@int: p (@ (Source \ x))` |
+| `uninit_reference_merge.expected` | 13 | `@: p int` | `@int: p` |
+| `uninit_reference_missing.expected` | 4 | `fn: take (@: p int) int` | `fn: take (@int: p) int` |
+| `uninit_reference_places.expected` | 4 | `@: p int` | `@int: p` |
+| `uninit_reference_places.expected` | 7 | `@: p int` | `@int: p` |
+| `uninit_reference_places.expected` | 13 | `@: p int (@ (data \ x))` | `@int: p (@ (data \ x))` |
+| `uninit_reference_places.expected` | 16 | `@: p int (@ (data \ y))` | `@int: p (@ (data \ y))` |
+| `uninit_reference_places.expected` | 19 | `@: p int` | `@int: p` |
+| `uninit_reference_places.expected` | 27 | `fn: take (@: p int; int: x 0; int: y 0) int` | `fn: take (@int: p; int: x 0; int: y 0) int` |
+| `uninit_reference_visibility.expected` | 11 | `@: p int` | `@int: p` |
+| `uninit_reference_wrong.expected` | 6 | `fn: take (@: p int) int` | `fn: take (@int: p) int` |

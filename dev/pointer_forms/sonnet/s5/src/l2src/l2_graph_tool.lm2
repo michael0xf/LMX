@@ -132,7 +132,12 @@ fn: lm_graph_emit_node (c.LmxGraph@: g; c.FILE@: f; @: value; c.LmxCopyMap@: map
                 c.LmxArray@: array (cast: (c.LmxArray@) value)
                 c.VoidArray@: payload @ array\array
                 int@: values (cast: (int@) payload\data)
-                c.fprintf(f, "        @: LmxArray l2_arr%zu lmx_array_new_int_with_reference(arena, 0, (cast: (@: Lmx) l2_gv%zu), %zuU)\n        if: l2_arr%zu = 0\n            return: 1\n        ---\n        l2_gv%zu: (cast: (@: void) l2_arr%zu)\n", id, target, (cast: (size_t) payload\size), id, id, id)
+                if: c.lmx_types_array_element(type_ref) = 0
+                    # A void Array (plan 29.12 step 2) is an empty instance made by the constructor the builder calls, never by a second path: the physical store of int cannot carry a void reference.
+                    c.fprintf(f, "        @: LmxArray l2_arr%zu 0\n        if: lmx_array_new_declared(arena, 0, (cast: (@: Lmx) l2_gv%zu), 0, @ l2_arr%zu) != 0\n            return: 1\n        ---\n        l2_gv%zu: (cast: (@: void) l2_arr%zu)\n", id, target, id, id, id)
+                else:
+                    c.fprintf(f, "        @: LmxArray l2_arr%zu lmx_array_new_int_with_reference(arena, 0, (cast: (@: Lmx) l2_gv%zu), %zuU)\n        if: l2_arr%zu = 0\n            return: 1\n        ---\n        l2_gv%zu: (cast: (@: void) l2_arr%zu)\n", id, target, (cast: (size_t) payload\size), id, id, id)
+                ---
                 if: payload\size != 0U
                     c.fprintf(f, "        @: VoidArray l2_payload%zu @ l2_arr%zu\\array\n        @: int l2_data%zu (cast: (@: int) l2_payload%zu\\data)\n", id, id, id, id)
                 ---

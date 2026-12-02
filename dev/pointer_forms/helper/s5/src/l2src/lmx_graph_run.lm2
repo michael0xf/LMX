@@ -2019,7 +2019,7 @@ fn: lmx_graph_place_name (c.LmxGraph@: g; c.Lmx@: code; char@: name; size_t@: to
     actual := lmx_graph_own_kind(g, value)
     if: row != 0 && lmx_graph_work_scalar_contract(g, row) != 0
         return: 4
-    if: actual != 1 && actual != 5 && actual != 6 && c.lmx_graph_kind(g, value) != 10 && lmx_graph_scalar_pool(g, value) = 0
+    if: actual != 1 && actual != 5 && actual != 6 && c.lmx_graph_kind(g, value) != 10 && lmx_graph_scalar_pool(g, value) = 0 && c.lmx_graph_dense_array(g, value) = 0
         return: 4
     # A scalar row names this activation's binding. Its selected immutable
     # Value may stay shared until a real local store creates mutable storage.

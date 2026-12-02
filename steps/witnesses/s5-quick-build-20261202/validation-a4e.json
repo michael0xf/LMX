@@ -1,0 +1,183 @@
+{
+  "reference": "a4e",
+  "quickCandidate": "cfb01",
+  "referenceForQuickProducers": "a4d",
+  "inputCommit": "6ca4e69403e84beb413daba9fe7d32b5278561fc",
+  "inputFiles": 1939,
+  "manifestSha256": "7cebf02a327fe6661ba0cbb6d8f286cc0bf4eaaf160b3923cdcf3231bc2dc962",
+  "referenceWall": {
+    "producersSeconds": 866,
+    "throughWideSetSeconds": 3825
+  },
+  "quickWall": {
+    "producersSeconds": 516,
+    "throughKernelChecksSeconds": 992
+  },
+  "unchangedWall": {
+    "producersSeconds": 12,
+    "throughKernelChecksSeconds": 14
+  },
+  "unchangedChecks": "reused 19 passing kernel rows from C:/Nyasha_Planet/LMX/build2/opus-lw/a4e/selftests-run/selftests.log (identical inputs, list and producers)",
+  "runtimeSha256": {
+    "driver.o": {
+      "a4e": "bce38b4200529865a1573a91a833855080ac23f5a30d21fcd2653eecc3994762",
+      "cfb01": "bce38b4200529865a1573a91a833855080ac23f5a30d21fcd2653eecc3994762"
+    },
+    "driver-observe.o": {
+      "a4e": "81df1289ef874bb6c378504a87e0ca2963d8daa71d6f0742920d13858be6314a",
+      "cfb01": "81df1289ef874bb6c378504a87e0ca2963d8daa71d6f0742920d13858be6314a"
+    }
+  },
+  "graphExecutable": {
+    "rawSha256": {
+      "a4e": "ede4101d24da20913d8395feae94d222c8a90924b5b668846b0eac0157a5a3b0",
+      "cfb01": "b2b0c79e99ca7131a1f9f1646ac036247d5e328ae671a8774beecd007eab074e"
+    },
+    "identicalSections": [
+      ".text",
+      ".data",
+      ".rdata",
+      ".pdata",
+      ".xdata",
+      ".bss",
+      ".idata",
+      ".CRT",
+      ".tls",
+      ".reloc"
+    ],
+    "maskedDifferingBytes": 64,
+    "differencesInCoffStringTable": true,
+    "symbolPairs": [
+      [
+        "l2_uA7664B12A0178D93_frames0",
+        "l2_u0B8A1E88CD8C33A1_frames0"
+      ],
+      [
+        "l2_uA7664B12A0178D93_frames1",
+        "l2_u0B8A1E88CD8C33A1_frames1"
+      ],
+      [
+        "l2_uA7664B12A0178D93_pc12_write",
+        "l2_u0B8A1E88CD8C33A1_pc12_write"
+      ],
+      [
+        "l2_uA7664B12A0178D93_pc17_write",
+        "l2_u0B8A1E88CD8C33A1_pc17_write"
+      ]
+    ]
+  },
+  "selftests": {
+    "reference": "SUITE 19 rows, 0 failures",
+    "quick": "SUITE 19 rows, 0 failures",
+    "matchingVerdictLines": true,
+    "lineCount": 115
+  },
+  "controls": {
+    "rows": 236,
+    "metExpectation": 190,
+    "differentRows": [],
+    "runner": {
+      "exitCode": 1,
+      "seconds": 42.62
+    }
+  },
+  "wideGraph": {
+    "rows": 665,
+    "identicalRows": 665,
+    "differentRows": [],
+    "outcomes": {
+      "exit 1": 270,
+      "exit 0": 394,
+      "exit TIMEOUT": 1
+    },
+    "parts": [
+      {
+        "part": 1,
+        "rows": 167,
+        "listSha256": "a6dd98580acd0cbd1d29214c6e0ff5da9f69c874302f60606b87a8f0520341a8"
+      },
+      {
+        "part": 2,
+        "rows": 166,
+        "listSha256": "e1505041e31e4e80aaa7fc97d0fb1318f335d84ce5cb14ca7697e8d356aa1e9b"
+      },
+      {
+        "part": 3,
+        "rows": 166,
+        "listSha256": "4f18cf0af7ce4860e3090b067a935836b6e12610c628405b297383192b3b5050"
+      },
+      {
+        "part": 4,
+        "rows": 166,
+        "listSha256": "2fc6654118e35e1bba9e48b57b91b04b78dffd2aec01e45331f84153a671858a"
+      }
+    ],
+    "timeouts": [
+      "control_flow"
+    ]
+  },
+  "previousFullWall": {
+    "producersSeconds": 868,
+    "throughWideSetSeconds": 2871
+  },
+  "widePhaseTiming": {
+    "a4d": {
+      "allPartsSeconds": 1796,
+      "partSeconds": [
+        1130,
+        221,
+        218,
+        226
+      ]
+    },
+    "a4e": {
+      "allPartsSeconds": 2761,
+      "partSeconds": [
+        1373,
+        479,
+        464,
+        445
+      ]
+    },
+    "cfb01": {
+      "allPartsSeconds": 2739,
+      "partSeconds": [
+        1349,
+        469,
+        468,
+        452
+      ]
+    }
+  },
+  "quickPlan": "plan quick reuse build build",
+  "powerContext": "The a4e producers ran before AC disconnection. The quick run began afterwards.",
+  "wideRowTiming": {
+    "a4d": {
+      "medianSeconds": 1.1,
+      "controlFlowSeconds": 900.51
+    },
+    "a4e": {
+      "medianSeconds": 2.37,
+      "controlFlowSeconds": 900.53
+    }
+  },
+  "controlFlowCpuSample": {
+    "wallSeconds": 71.163,
+    "cpuSeconds": 70.078125
+  },
+  "powerEvent": {
+    "source": "System / Microsoft-Windows-Kernel-Power / 105",
+    "timeLocal": "2026-12-02T19:12:47-03:00",
+    "acOnline": false
+  },
+  "additionalUnchangedRun": {
+    "label": "cfb03",
+    "inputCommit": "0c7527a0fe47c8a265ae2dc4e4f6eed2c6a2379f",
+    "namedFrontend": "C:/Nyasha_Planet/LMX/build2/opus-lw/stage-a4e/opus-a4e-feh01/l2trans.exe",
+    "timing": {
+      "producersSeconds": 14,
+      "throughKernelChecksSeconds": 16
+    },
+    "identicalManifest": true
+  }
+}

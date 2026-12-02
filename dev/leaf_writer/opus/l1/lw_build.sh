@@ -7,12 +7,15 @@
 # frontend and the driver.o of the published runtime (the S2 fix, s2k04 rt02). One heavy producer: the common
 # machine.lock.d for the whole script; each build under the memory guard dev/acceptance/guarded_build.ps1 (floor 600 MB).
 # Nothing is removed.
-#   bash pw_build.sh LABEL TREE
+#   bash lw_build.sh LABEL TREE [REFERENCE_FULL_LABEL]
 # LABEL names the stage and receipts (build2/opus-lw/stage-LABEL, build2/opus-lw/LABEL); TREE holds the files at their
 # paths under the stage root and inputs.sha256.
 set -u
-LABEL=$1; TREE=$2
+LABEL=$1; TREE=$2; REF=${3:-}
+[[ $LABEL =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]] || exit 2
+if [[ -n $REF && ! $REF =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]]; then exit 2; fi
 R=C:/Nyasha_Planet/LMX
+D=$R/dev/leaf_writer/opus/l1
 CF=$R/build2/codex_fix250generationchain01
 TZ=$CF/runs/fable-m10-call-forms-20261116-01/fable/tz-20261121
 LOCK=$TZ/machine.lock.d
@@ -27,15 +30,14 @@ S=$R/build2/opus-lw/stage-$LABEL
 A=$R/build2/opus-lw/$LABEL
 TAG=opus-$LABEL
 PS="powershell -NoProfile -ExecutionPolicy Bypass -File $R/dev/acceptance/guarded_build.ps1"
-RELS=$(cd "$TREE" && find . -type f | sed 's#^\./##' | sort | tr '\n' ' ')
 [ -e "$S" ] && { echo "LW-REFUSED: the stage exists $S"; exit 5; }
 [ -e "$A" ] && { echo "LW-REFUSED: the receipts exist $A"; exit 5; }
-mkdir -p "$A"
 if mkdir "$LOCK" 2>/dev/null; then echo "lw build $LABEL $$, $(date '+%H:%M:%S')" > "$A.lock.txt"; else
   echo "LW-REFUSED: machine.lock.d exists (another producer holds the machine)"; exit 4
 fi
 finish() { rm -f "$A.lock.txt"; rmdir "$LOCK" 2>/dev/null; echo "lock released $(date '+%H:%M:%S')"; }
 trap finish EXIT
+mkdir "$A" || exit 5
 build() {
   local tool=$1 name=$2 log=$3; shift 3
   local args=""; for a in "$@"; do args="$args $a"; done
@@ -45,25 +47,56 @@ build() {
   [ $rc = 0 ] || { echo "LW-STOPPED at $name $(date '+%H:%M:%S')"; tail -n 5 $log; exit 3; }
 }
 echo "start $(date '+%H:%M:%S')"
+if [[ -n $REF ]]; then
+  FE0=$R/build2/opus-lw/stage-$REF/opus-$REF-feh01/l2trans.exe
+fi
 echo "accepted: tool $(sha256sum $T1 | cut -c1-8) frontend $(sha256sum $FE0 | cut -c1-8) driver.o $(sha256sum $RT0/driver.o | cut -c1-8)"
-# d7_stage.py wants a tree root with src/: the build input tree is assembled in build2 from TREE.
-IN=$R/build2/opus-lw/tree-$LABEL
-[ -e "$IN" ] && { echo "LW-REFUSED: the input tree exists $IN"; exit 5; }
-mkdir -p "$IN/src"
-for rel in $RELS; do mkdir -p "$(dirname "$IN/$rel")"; cp "$TREE/$rel" "$IN/$rel" || { echo "LW-STOPPED at the input tree: $rel"; exit 3; }; done
-python -I C:/Users/mtkra/AppData/Local/Temp/lmx_coder_assemble/d7_stage.py "$BASE" "$S" "$IN" $RELS > $A/stage.log 2>&1 \
+# The overlay is already a tree with src/. The checked-in stage copier verifies every copy.
+mapfile -t rels < <(cd "$TREE" && find . -type f | sed 's#^\./##' | LC_ALL=C sort)
+python -I "$R/steps/handoff/coder-20261129/coder-tools-20261129/d7_stage.py" "$BASE" "$S" "$TREE" "${rels[@]}" > "$A/stage.log" 2>&1 \
   || { echo "LW-STOPPED at the stage"; cat $A/stage.log; exit 3; }
 echo "stage: $(tail -n 1 $A/stage.log)"
-for rel in $RELS; do cmp -s "$S/$rel" "$TREE/$rel" || { echo "LW-STOPPED: $rel of the stage is not the tree's"; exit 3; }; echo "  $rel $(sha256sum "$S/$rel" | cut -c1-16)"; done
 $T1 0 entry 0 -- verify $S/inputs.sha256 $S > $A/verify-stage.log 2>&1
 rc=$?
 echo "verify stage exit $rc | $(tail -n 1 $A/verify-stage.log)"
 [ $rc = 0 ] || { echo "LW-STOPPED at verify stage"; exit 3; }
 cd "$S" || exit 2
-build $T1 "build-self" $A/build-self.log 0 entry 0 -- build-self $R $S $B $FE0 $RT0/driver.o $TAG-tool01
+mode=full; tool_action=build; runtime_action=build; graph_action=build
+if [[ -n $REF ]]; then
+  plan=$(python -I "$D/quick_s5.py" "$R/build2/opus-lw/stage-$REF" "$S" 2>"$A/quick-plan.log") || {
+    cat "$A/quick-plan.log"; exit 3;
+  }
+  read -r mode tool_action runtime_action graph_action <<< "${plan%$'\r'}"
+  echo "plan $mode $tool_action $runtime_action $graph_action" >> "$A/quick-plan.log"
+  echo "plan: $plan | reference $REF | $A/quick-plan.log"
+fi
+if [[ $tool_action == build ]]; then
+  build $T1 "build-self" $A/build-self.log 0 entry 0 -- build-self $R $S $B $FE0 $RT0/driver.o $TAG-tool01
+fi
 T2=$S/$TAG-tool01/lmxtool-tool.exe
 [ -x "$T2" ] || { echo "LW-STOPPED: no new tool $T2"; exit 3; }
-echo "new tool: $(sha256sum $T2 | cut -c1-16)"
+if [[ $tool_action == build ]]; then
+  echo "new tool: $(sha256sum $T2 | cut -c1-16)"
+else
+  echo "reused tool: $(sha256sum $T2 | cut -c1-16)"
+fi
+if [[ $mode == quick ]]; then
+  # Keep the normal bundle paths for suite, graph-check and run_controls.py.
+  # rt02 here is the runtime used by Graph, built once with the pinned frontend.
+  FE=$S/$TAG-feh01/l2trans.exe
+  if [[ $runtime_action == build ]]; then
+    build $T2 "build-runtime (reference frontend)" $A/build-rt01.log 0 entry 0 -- build-runtime $R $S $B $FE $TAG-rt02
+  fi
+  if [[ $graph_action == build ]]; then
+    build $T2 "build-graph" $A/build-graph02.log 0 entry 0 -- build-graph $R $S $B $FE $S/$TAG-rt02 $TAG-graph02
+  fi
+  for product in "$S/$TAG-rt02/driver.o" "$S/$TAG-rt02/driver-observe.o" "$S/$TAG-graph02/graph_trans-prod.exe"; do
+    [[ -s $product ]] || { echo "LW-STOPPED: missing product $product"; exit 3; }
+    sha256sum "$product" || exit 3
+  done
+  echo "LW-QUICK-BUILT $(date '+%H:%M:%S')"
+  exit 0
+fi
 build $T2 "build-runtime (accepted frontend)" $A/build-rt01.log 0 entry 0 -- build-runtime $R $S $B $FE0 $TAG-rt01
 echo "rt01: driver.o $(sha256sum $S/$TAG-rt01/driver.o | cut -c1-8) observe $(sha256sum $S/$TAG-rt01/driver-observe.o | cut -c1-8)"
 build $T2 "build-frontend-host" $A/build-feh01.log 0 entry 0 -- build-frontend-host $R $S $B $FE0 $S/$TAG-rt01 $TAG-feh01

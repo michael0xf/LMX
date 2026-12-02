@@ -52,7 +52,7 @@ Topological:
     return: @FxMaybe
     run:
         throws: copy(AlgorithmArray\make\throws) copy(FxSeqAllocate\make\throws) copy(FxApply\apply\throws) FxRecordArity
-        @: state (copy(TopoState))
+        @: state (@: graph 0; int: n 0; @: degree 0; @: queue 0; int: head 0; int: tail 0)
         state\graph := graph
         state\n := length(graph)
         state\degree := AlgorithmArray\make([]int; state\n; (0 record))
@@ -141,7 +141,7 @@ TopoRow:
     return: int
     count:
         throws: copy(foldl\throws) copy(partial\throws)
-        return: \foldl(row; (0 record); partial(TopoCount\run; (state)))
+        return: \foldl(row; (0 record); partial(@TopoCount\run; (state)))
 
 TopoVisit:
     @: state
@@ -152,7 +152,7 @@ TopoVisit:
             throw: Stop()
         int: vertex state\queue[state\head]
         state\head += 1
-        state\tail := \foldl(state\graph[vertex]; (state\tail record); partial(TopoRemove\run; (state)))
+        state\tail := \foldl(state\graph[vertex]; (state\tail record); partial(@TopoRemove\run; (state)))
         return: vertex
 
 TopoFunctional:
@@ -160,9 +160,9 @@ TopoFunctional:
     return: int
     run:
         throws: copy(map\throws) copy(range\throws) copy(collect\throws) copy(partial\throws)
-        map(state\graph; partial(TopoRow\count; (state)))
-        map(range(0; state\n); partial(TopoEnqueue\run; (state)))
-        collect(partial(TopoVisit\next; (state)))
+        map(state\graph; partial(@TopoRow\count; (state)))
+        map(range(0; state\n); partial(@TopoEnqueue\run; (state)))
+        collect(partial(@TopoVisit\next; (state)))
         return: 0
 ```
 
@@ -235,8 +235,8 @@ final class TopologicalExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1532 | 88 |
-| LMX — функциональный | 1772 | 89 |
+| LMX — процедурный | 1571 | 88 |
+| LMX — функциональный | 1816 | 89 |
 | Python | <span style="color:#176233"><u>333</u></span> | 15 |
 | Java | 423 | 18 |
 

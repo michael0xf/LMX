@@ -60,7 +60,7 @@ FxSeqSlice:
     required: source begin end
     return: @
     slice:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         int: count FxSeqBounds\count(source; begin; end)
         @: info FxSeqInfo\get(source)
         @: out FxSeqAllocate\make(info\arrayType; count)
@@ -76,7 +76,7 @@ FxSeqReverse:
     required: source
     return: @
     reverse:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         @: info FxSeqInfo\get(source)
         int: count length(source)
         @: out FxSeqAllocate\make(info\arrayType; count)
@@ -126,7 +126,7 @@ FxSeqConcat:
     required: parts
     return: @
     concat:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         FxSeqInfo\get(parts)
         int: count length(parts)
         @: arrayType []@
@@ -330,7 +330,7 @@ end
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 3744 | 6066 | 188 |
+| LMX | 3747 | 6069 | 188 |
 | Julia | <span style="color:#176233"><u>2529</u></span> | 3417 | 114 |
 
 Общие зависимости считаются один раз; отдельные style-копии библиотечных тел не создаются. Runtime execution: NOT_RUN.

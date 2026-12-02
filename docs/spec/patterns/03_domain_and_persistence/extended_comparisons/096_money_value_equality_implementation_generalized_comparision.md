@@ -20,7 +20,7 @@ FxEqualFields:
     required: first second
     return: int
     equalFields:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         FxSeqInfo\get(first)
         FxSeqInfo\get(second)
         if: length(first) != length(second)

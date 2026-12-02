@@ -49,10 +49,10 @@ Trampoline:
             return: more(thunk := partial(next; (n - 1)))
     evenStep:
         throws: copy(Throws)
-        return: lib\f(1; n; oddStep)
+        return: lib\f(1; n; @oddStep)
     oddStep:
         throws: copy(Throws)
-        return: lib\f(0; n; evenStep)
+        return: lib\f(0; n; @evenStep)
     Example:
         int: n
         return: int
@@ -61,7 +61,7 @@ Trampoline:
             return: \trampoline(evenStep(n))
 ```
 
-[Полный исходник](examples/lmx/083_trampoline.lm3). 347 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/083_trampoline.lm3). 349 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
 
 
 ## Haskell
@@ -108,7 +108,7 @@ object TrampolineExample {
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
 | LMX — процедурный | <span style="color:#176233"><u>82</u></span> | 10 |
-| LMX — функциональный | 347 | 25 |
+| LMX — функциональный | 349 | 25 |
 | Haskell | 307 | 10 |
 | Scala | 265 | 8 |
 

@@ -2,7 +2,7 @@
 
 Редакция: **23 ноября 2026 года**. Все перечисленные операции и контейнеры входят в единое текущее ядро и доступны по прямым именам. Клиентский import не требуется. `fun\const` — внутренний источник постоянных экспортов; исходный владелец метода и его DATA сохраняются. Разных подключаемых версий библиотек нет.
 
-В каталоге нет ограничения пользовательских значений типом int или произвольной фиксированной арностью. Используются полные типовые требования и ссылки на записи `{type value}`. Любая структура уже является массивом @ и служит последовательностью без обязательной обёртки items. Индексы, длины и логические флаги сохраняют служебный int по смыслу языка. TYPE — прямая ссылка на канонический системный дескриптор; `types` возвращает []@ таких ссылок. Числовые TYPE-интерфейсы в прежних отдельных исходниках подлежат миграции по [новому ABI](../TYPE_REFERENCES.md#type-reference).
+В каталоге нет ограничения пользовательских значений типом int или произвольной фиксированной арностью. Используются полные типовые требования и ссылки на записи `{type value}`. Указатель lmx допускает представление хранилища структуры как []@; самостоятельный []@ хранит сырые void-указатели. Дополнительная обёртка items не требуется. Индексы, длины и логические флаги сохраняют служебный int по смыслу языка. TYPE — прямая ссылка на канонический системный дескриптор; `types` возвращает []@ таких ссылок. Числовые TYPE-интерфейсы в прежних отдельных исходниках подлежат миграции по [новому ABI](../TYPE_REFERENCES.md#type-reference).
 
 ## Документы и реализация
 
@@ -131,7 +131,7 @@ P0 уже принимает все ресиверы в Expression. Поддер
 | `times` | `times(left; right)` | default: [RxRepeatOperands\times](LMX_Fn_Receivers/src/regex/operands.lmx) |
 | `atLeast` | `atLeast(left; right)` | default: [RxRepeatOperands\atLeast](LMX_Fn_Receivers/src/regex/operands.lmx) |
 | `atMost` | `atMost(left; right)` | default: [RxRepeatOperands\atMost](LMX_Fn_Receivers/src/regex/operands.lmx) |
-| `optional` | `optional(left; right)` | default: [RxRepeatOperands\optional](LMX_Fn_Receivers/src/regex/operands.lmx) |
+| `optional` | `optional(left; right)` | default: [RxOptionalOperand\optional](LMX_Fn_Receivers/src/regex/operands.lmx) |
 | `findFirst` | `findFirst(items; accepts)` | default: [FxFindFirst\findFirst](LMX_Fn_Receivers/src/coreComparisonGroups.lmx) |
 | `allOf` | `allOf(predicates; contract=0)` | default: [FxAllOf\allOf](LMX_Fn_Receivers/src/coreComparisonGroups.lmx) |
 | `equalFields` | `equalFields(first; second; same=0)` | default: [FxEqualFields\equalFields](LMX_Fn_Receivers/src/coreComparisonGroups.lmx) |

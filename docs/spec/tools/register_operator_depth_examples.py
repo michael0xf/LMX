@@ -16,6 +16,8 @@ END = "<!-- generated-source-blocks:end -->"
 
 def expected_files():
     cases = json.loads((EXAMPLES / "cases.json").read_text())
+    revision = cases["revision"]
+    receipt_name = "operator_depth_examples_" + revision.replace("-", "") + ".json"
     readme_path = EXAMPLES / "README.md"
     readme = readme_path.read_text().split(BEGIN)[0].rstrip()
     readme += "\n\n" + BEGIN + "\n\n## Полные листинги\n"
@@ -35,7 +37,7 @@ def expected_files():
             [ident, "docs/" + readme_path.relative_to(DOCS).as_posix(), "block", block, line],
         ])
         index.append([ident, "fragment", 2, "-", "-", "-", "не проверен",
-                      "2026-11-27", "Normative source; P0/translator/LMX runtime NOT_RUN"])
+                      revision, "Normative source; P0/translator/LMX runtime NOT_RUN"])
         receipts.append({
             **case, "id": ident, "source": source.relative_to(DOCS).as_posix(),
             "sha256": hashlib.sha256(code.encode()).hexdigest(),
@@ -47,9 +49,9 @@ def expected_files():
     outputs[CATALOG / "index.tsv"] = table(
         ["id", "kind", "places", "p0", "build", "run", "class", "step_or_fix", "note"], index)
     outputs[CATALOG / "places.tsv"] = table(["id", "doc", "kind", "block", "line"], places)
-    outputs[CATALOG / "README.md"] = """# Дополнительный doc_examples: глубина обхода операций
+    outputs[CATALOG / "README.md"] = f"""# Дополнительный doc_examples: глубина обхода операций
 
-Пять полных исходников и десять мест текста: каждый отдельный `.lm3` также
+{len(receipts)} полных исходников и {len(places)} мест текста: каждый отдельный `.lm3` также
 приведён целиком в README рядом с ним. Формат `src`, `index.tsv`, `places.tsv`
 сохраняет действующую схему каталога; стабильные ID начинаются operator_depth__.
 Пути в places.tsv относительны директории, содержащей docs. При слиянии
@@ -62,11 +64,15 @@ p0/build/run стоят `-`, класс — «не проверен»; стро�
 
 Повторная синхронизация: `python spec/tools/register_operator_depth_examples.py`
 из docs; проверка без записи — та же команда с `--check`.
-SHA-256 и ожидаемые наблюдения: [отчёт](../../../validation/operator_depth_examples_20261127.json).
+SHA-256 и ожидаемые наблюдения: [текущая сверка](../../../validation/{receipt_name}).
+Отчёты от 26 и 27 ноября остаются историческими; новые исходники не получают
+из них parser/build/runtime-результатов.
 """
-    outputs[SPEC / "validation/operator_depth_examples_20261127.json"] = json.dumps({
-        "revision": "2026-11-27", "status": "SOURCE_MD_SYNC_PASS",
-        "scope": "Additive depth cohort; no production execution",
+    outputs[SPEC / "validation" / receipt_name] = json.dumps({
+        "schema": "lmx-operator-depth-source-sync-v2",
+        "revision": revision, "status": "SOURCE_MD_SYNC_PASS",
+        "scope": "Current depth cohort; old dated receipts remain historical",
+        "parser_execution": "NOT_RUN", "build_execution": "NOT_RUN", "runtime_execution": "NOT_RUN",
         "examples": len(receipts), "places": len(places), "cases": receipts,
         "negative_cases": cases["negative"],
         "invalid_depth": "Translator/interpreter diagnostic, not an LMX throw",
@@ -86,7 +92,8 @@ def main():
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(content)
     print(json.dumps({"status": "FAIL" if args.check and mismatches else "PASS",
-                      "examples": 5, "locations": 10, "changed": mismatches,
+                      "examples": len(json.loads((EXAMPLES / "cases.json").read_text())["positive"]),
+                      "changed": mismatches,
                       "production_execution": "NOT_RUN"}, ensure_ascii=False))
     raise SystemExit(bool(args.check and mismatches))
 

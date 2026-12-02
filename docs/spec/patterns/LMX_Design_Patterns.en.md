@@ -38,7 +38,7 @@ The order follows the companion files and serves navigation, rather than ranking
 
 **Declarations and imports retain their roles.** A supplied declaration form can be executed repeatedly while its body uses the resulting place, as in Iterator. `import` exposes const root declarations from DATA, including user structures; it neither imports ordinary mutable variables nor changes a method's actual parent. Factory uses it to expose `create`. [Declarations and import](../LMX_semantics.en.md#declaration-arguments)
 
-**Copying and field streams.** `import`, `copy`, and `merge` use ordinary CODE arguments in every placement. `copy` accepts one admitted source, while `merge` accepts at least two; both emit field streams. When one object is required, an explicit group collects that result: `(copy(Product))` or `(merge(Model Settings))`. The receiving structure is not an additional merge source. Written receivers remain in the source graph; namespace processing consumes their results. Ordinary callable W/E rules still apply after grouping. The Expression grouper produces a left segment and a right stream at the selected tree level; for a group of places the grouper collects the references in an unnamed Structure for `left`. The adapter passes one left argument and the right references in `right`. Thus `(a b) op (c d)` supplies one whole left group and two right items, while three adjacent right groups remain three items. The former anonymous-LEFT/sole-anonymous-RIGHT condition is a consequence of that plan and ABI, not an additional opening pass. P0 retains the graph. A ready value consumed as VALUE/TYPE/DATA does not automatically become CODE. In a CODE/Expression graph an anonymous Structure is always a group. A named Structure is a group when its parent differs from the current lexical parent; when those parents coincide, ordinary call processing applies. This decision uses the node name and parent, not whether the node was written inline or reached through a reference. The group case preserves the original parent and introduces no call. The grouper receives the graph without parentheses. A place-list assignment `(a b) := copy(Pair)` needs no extra group around copy. [Copying, composition and grouping][S]
+Expression selects one left and one right occurrence for an infix operator. In `(a b) op (c d)` both anonymous groups remain whole; the operation decides how to consume their members. There is no sole-group opening rule. Every obtained nonoperator `lmx`, including a computed result, expands at the current position and processing resumes with its first member. Anonymous groups are not `lmx`; explicit `@Struct` passes a structure or method whole. Grouping does not execute undemanded arguments or replay completed effects. Static analysis continues when a computed `lmx` becomes available. The target DATA slots are already established; alternative argument readings do not choose another function. [Common algorithm](../EXPRESSION_GROUPING.md).
 
 <a id="iterator"></a>
 
@@ -93,7 +93,7 @@ The qualified call `cycles\iterate:` avoids importing a single name. The local a
 ```lmx
 strategy:
     int: value
-    @: operation twice
+    @: operation @twice
     return: int
     twice:
         return: value * 2
@@ -102,9 +102,9 @@ strategy:
     apply:
         return: operation(value)
     demo:
-        @: selected twice
+        @: selected @twice
         int: first apply(5; selected)
-        selected := thrice
+        selected := @thrice
         return: first + apply(5; selected)
 ```
 **Call:** `strategy\demo()`. **Expected result: 25.**
@@ -133,13 +133,13 @@ Product:
         return: Product
         small:
             Product\payload := 10
-            return: (copy(Product))
+            return: (merge(@Product; ()))
         large:
             Product\payload := 20
-            return: (copy(Product))
+            return: (merge(@Product; ()))
 
 add1:
-    @: product Product
+    @: product @Product
     return: int
     execute:
         return: product\read() + 1
@@ -152,7 +152,7 @@ add1:
 
 The author's `Product` structure supplies the prototype, its reader, and two factory methods. The consumer and its demonstration share `add1`.
 
-`Product\payload` selects the persistent prototype field, initialized to 0. Each factory sets its value before `(copy(Product))` creates a separate product. `execute` reads the supplied product and adds one: the two calls return 11 and 21.
+`Product\payload` selects the persistent prototype field, initialized to 0. Each factory sets its value before `(merge(@Product; ()))` creates a separate product. `execute` reads the supplied product and adds one: the two calls return 11 and 21.
 
 If both products are retained, their readers continue to return 10 and 20 after the second creation; the prototype itself contains 20. `import: Product` exposes `create`, while `execute` is already available in its own group.
 
@@ -202,8 +202,8 @@ observer:
     int: value
     int: last 0
     int: total 0
-    @: first remember
-    @: second accumulate
+    @: first @remember
+    @: second @accumulate
     return: int
     remember:
         node\last := value
@@ -270,7 +270,7 @@ CommandState:
 
 commands:
     @: state
-    @: command add_two
+    @: command @add_two
     return: int
     add_two:
         state\value += 2
@@ -279,9 +279,9 @@ commands:
     invoke:
         command(state)
     demo:
-        @: state (copy(CommandState))
+        @: state (int: value 0)
         invoke(state)
-        invoke(state; twice)
+        invoke(state; @twice)
         return: state\value
 ```
 **Call:** `commands\demo()`. **Expected result: 4.**
@@ -316,8 +316,8 @@ pipeline:
         value := prepare(value)
         return: finish(value)
     demo:
-        int: first execute(4; increment; twice)
-        return: first + execute(4; increment; square)
+        int: first execute(4; @increment; @twice)
+        return: first + execute(4; @increment; @square)
 ```
 **Call:** `pipeline\demo()`. **Expected result: 35.**
 
@@ -341,7 +341,7 @@ Nodes:
     on_number:
         throws: NoAction
         throw: NoAction()
-    on_pair: copy(on_number)
+    on_pair: copy(@on_number)
     Number:
         int: value 3
         return: int

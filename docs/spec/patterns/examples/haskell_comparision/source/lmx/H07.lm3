@@ -5,7 +5,7 @@ PreparedOps:
         return: \left + \left
 
 RawOps:
-    merge: sys\OPERANDS_TEMPLATE (const: int: PASS_ARGS_AS_IS 1)
+    copy: sys\OPERANDS_TEMPLATE
     return: int
     twice:
         return: sys\eval(left) + sys\eval(left)

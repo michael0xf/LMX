@@ -20,7 +20,7 @@ A physical blank line closes the entire root syntax block. An inner `---` is use
 
 [Binding rules](../LMX_semantics.en.md#binding-places) · [Import](../LMX_semantics.en.md#import-receiver) · [Block boundaries](../LMX_grammar.en.md#levels)
 
-**Copying and field streams.** `import`, `copy`, and `merge` use ordinary CODE arguments in every placement. `copy` accepts one admitted source, while `merge` accepts at least two; both emit field streams. When one object is required, an explicit group collects that result: `(copy(Product))` or `(merge(Model Settings))`. The receiving structure is not an additional merge source. Written receivers remain in the source graph; namespace processing consumes their results. Ordinary callable W/E rules still apply after grouping. The Expression grouper produces a left segment and a right stream at the selected tree level; for a group of places the grouper collects the references in an unnamed Structure for `left`. The adapter passes one left argument and the right references in `right`. Thus `(a b) op (c d)` supplies one whole left group and two right items, while three adjacent right groups remain three items. The former anonymous-LEFT/sole-anonymous-RIGHT condition is a consequence of that plan and ABI, not an additional opening pass. P0 retains the graph. A ready value consumed as VALUE/TYPE/DATA does not automatically become CODE. In a CODE/Expression graph an anonymous Structure is always a group. A named Structure is a group when its parent differs from the current lexical parent; when those parents coincide, ordinary call processing applies. This decision uses the node name and parent, not whether the node was written inline or reached through a reference. The group case preserves the original parent and introduces no call. The grouper receives the graph without parentheses. A place-list assignment `(a b) := copy(Pair)` needs no extra group around copy. [Copying, composition and grouping][S]
+Expression selects one left and one right occurrence for an infix operator. In `(a b) op (c d)` both anonymous groups remain whole; the operation decides how to consume their members. There is no sole-group opening rule. Every obtained nonoperator `lmx`, including a computed result, expands at the current position and processing resumes with its first member. Anonymous groups are not `lmx`; explicit `@Struct` passes a structure or method whole. Grouping does not execute undemanded arguments or replay completed effects. Static analysis continues when a computed `lmx` becomes available. The target DATA slots are already established; alternative argument readings do not choose another function. [Common algorithm](../EXPRESSION_GROUPING.md).
 
 ## Comparison table
 
@@ -48,19 +48,19 @@ The current state chooses the behavior of the next call.
 
 ```lmx
 MachineState:
-    @: current machine\closed
+    @: current @machine\closed
 
 machine:
     @: state
     return: int
     closed:
-        state\current := opened
+        state\current := @opened
         return: 0
     opened:
-        state\current := closed
+        state\current := @closed
         return: 1
     demo:
-        @: state (copy(MachineState))
+        @: state (@: current @machine\closed)
         int: result state\current(state)
         result += state\current(state)
         result += state\current(state)
@@ -83,8 +83,8 @@ Two replaceable handlers: the second receives a request only if the first declin
 ```lmx
 chain:
     int: value
-    @: first negative
-    @: second even
+    @: first @negative
+    @: second @even
     return: int
     negative:
         if: value < 0
@@ -103,7 +103,7 @@ chain:
         int: result dispatch(-2)
         result += dispatch(4)
         result += dispatch(3)
-        result += dispatch(-2; even; negative)
+        result += dispatch(-2; @even; @negative)
         return: result
 ```
 **Invocation:** `chain\demo()`. **Expected result: 5.**
@@ -134,11 +134,11 @@ Pair:
     total:
         return: left\total() + right\total()
     demo:
-        @: a derive(Leaf; (int: value 2))
-        @: b derive(Leaf; (int: value 3))
-        @: c derive(Leaf; (int: value 5))
-        @: inner derive(Pair; (@: left b; @: right c))
-        @: tree derive(Pair; (@: left a; @: right inner))
+        @: a derive(@Leaf; (int: value 2))
+        @: b derive(@Leaf; (int: value 3))
+        @: c derive(@Leaf; (int: value 5))
+        @: inner derive(@Pair; (@: left b; @: right c))
+        @: tree derive(@Pair; (@: left a; @: right inner))
         return: tree\total()
 ```
 Each derive applies the same structural construction as the former collected merge: it takes the model and overlay, producing one object for the corresponding reference variable. The core implementation is disclosed alongside the receiver sources; all original fields and construction values remain present.
@@ -170,11 +170,11 @@ Pair:
     total:
         return: left\total() + right\total()
     demo:
-        @: a (merge(Leaf; (int: value 2)))
-        @: b (merge(Leaf; (int: value 3)))
-        @: c (merge(Leaf; (int: value 5)))
-        @: inner (merge(Pair; (@: left b; @: right c)))
-        @: tree (merge(Pair; (@: left a; @: right inner)))
+        @: a (merge(@Leaf; (int: value 2)))
+        @: b (merge(@Leaf; (int: value 3)))
+        @: c (merge(@Leaf; (int: value 5)))
+        @: inner (merge(@Pair; (@: left b; @: right c)))
+        @: tree (merge(@Pair; (@: left a; @: right inner)))
         return: tree\total()
 ```
 ## 13. Proxy
@@ -192,10 +192,10 @@ requests:
             return: 0
         return: real(value)
     demo:
-        @: request proxy
+        @: request @proxy
         int: denied request(-3)
         int: allowed request(7)
-        request := real
+        request := @real
         return: denied + allowed + request(-3)
 ```
 **Invocation:** `requests\demo()`. **Expected result: 8.**
@@ -257,7 +257,7 @@ Rectangle:
         set_height:
             node\height := value
         finish:
-            return: (copy(Rectangle))
+            return: (merge(@Rectangle; ()))
     ---
     demo:
         builder\set_width(3)
@@ -292,7 +292,7 @@ Point:
         return: x * 10 + y
     demo:
         throws: ReceiverParent
-        @: original bindFields(Point\score; (int: x 7))
+        @: original bindFields(@Point\score; (int: x 7))
         @: replica bindFields(original; (int: y 9))
         return: original() + replica()
 ```
@@ -317,10 +317,10 @@ Point:
     score:
         return: x * 10 + y
     demo:
-        @: original (copy(Point))
+        @: original (merge(@Point; ()))
         original := parent(original\score)
         original\x := 7
-        @: replica (copy(original))
+        @: replica (merge(original; ()))
         replica := parent(replica\score)
         replica\y := 9
         return: original\score() + replica\score()
@@ -344,7 +344,7 @@ Editor:
         @: snapshot
         return: Editor
         save:
-            return: (copy(Editor))
+            return: (merge(@Editor; ()))
         restore:
             node\state := snapshot\state
     ---
@@ -388,14 +388,14 @@ bridge:
         level += 1
         return: output(level)
     demo:
-        @: control basic
-        @: output radio
+        @: control @basic
+        @: output @radio
         int: total control(4; output)
-        output := speaker
+        output := @speaker
         total += control(4; output)
-        control := boost
+        control := @boost
         total += control(4; output)
-        output := radio
+        output := @radio
         return: total + control(4; output)
 ```
 **Invocation:** `bridge\demo()`. **Expected result: 45.**

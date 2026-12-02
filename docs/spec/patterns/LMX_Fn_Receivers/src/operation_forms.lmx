@@ -11,8 +11,8 @@ FxForms:
     required: operation priority
     return: @
     make:
-        throws: copy(FxThrows\selection)
-        @: forms (copy(FxOperationForms))
+        throws: copy(@FxThrows\selection)
+        @: forms (@: call 0; @: operand 0)
         forms\call := operation
         forms\operand := FxAsOperand\asOperand(operation; priority)
         return: forms
@@ -25,12 +25,10 @@ FxValueType:
         return: sys\typeof(value)
 
 FxTypeOperand:
-    copy: FxPreparedOperands
+    @: left
+    int: depth
     const: int: PRIORITY sys\priority("+")
-    required: left right
+    required: left
     return: @
     type:
-        throws: FxRecordArity
-        return: FxValueType\type(
-            value := FxRecordOperands\record(left := left; right := right)
-        )
+        return: FxValueType\type(value := left)

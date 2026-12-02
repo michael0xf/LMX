@@ -27,7 +27,7 @@ FxMemoEngine:
     @: frame
     return: @
     run:
-        throws: copy(FxThrows\snapshot) FxPredicate
+        throws: copy(@FxThrows\snapshot) FxPredicate
         @: activeState state
         @: activeFrame frame
         @: key FxFrameSnapshot\snapshot(activeFrame)
@@ -38,7 +38,7 @@ FxMemoEngine:
                 return: entry\value
             i += 1
         @: value FxFrameApply\apply(activeFrame)
-        @: entry (copy(FxMemoEntry))
+        @: entry (@: key 0; @: value 0)
         entry\key := key
         entry\value := value
         int: count length(activeState\entries)
@@ -52,9 +52,9 @@ FxMemo:
     required: operation
     return: @
     memo:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         @: info FxKernel\signature(subject := operation)
-        @: state (copy(FxMemoState))
+        @: state (@: operation 0; @: sameKey 0; @: entries 0)
         state\operation := operation
         state\sameKey := sameKey
         state\entries := (copy(()))
@@ -63,7 +63,7 @@ FxMemo:
         if: sameKey != 0
             @: equality FxKernel\signature(subject := sameKey)
             failures := FxFailures\union(failures; equality\throws)
-        return: FxWrap\make(contract; FxMemoEngine\run; state; failures; FxFullPolicy\make(operation))
+        return: FxWrap\make(contract; @FxMemoEngine\run; state; failures; FxFullPolicy\make(operation))
 ```
 
 ## Common Lisp: отдельная реализация того же профиля

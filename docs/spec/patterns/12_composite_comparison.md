@@ -51,11 +51,11 @@ Pair:
     total:
         return: left\total() + right\total()
     demo:
-        @: a derive(Leaf; (int: value 2))
-        @: b derive(Leaf; (int: value 3))
-        @: c derive(Leaf; (int: value 5))
-        @: inner derive(Pair; (@: left b; @: right c))
-        @: tree derive(Pair; (@: left a; @: right inner))
+        @: a derive(@Leaf; (int: value 2))
+        @: b derive(@Leaf; (int: value 3))
+        @: c derive(@Leaf; (int: value 5))
+        @: inner derive(@Pair; (@: left b; @: right c))
+        @: tree derive(@Pair; (@: left a; @: right inner))
         return: tree\total()
 ```
 Внешний вызов: `Pair\demo()`. Он не входит в подсчёт.

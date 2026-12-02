@@ -1,0 +1,334 @@
+{
+  "status": "PASS",
+  "scope": "Rendered final comparison publications; existing templates retained.",
+  "review": "All 30 regenerated PDF pages and 28 regenerated workbook sheets visually inspected; the Haskell examples sheet also inspected at full resolution.",
+  "pdf_pages": 30,
+  "workbook_sheets": 28,
+  "new_layout_defects_observed": [],
+  "publication_model_sha256": "304513f5a7cbfafbff645bdb50fee5ff23a139a6f757422d0905227ea03cb513",
+  "last_helper_separator_fix_changed_publication_model": false,
+  "contacts": [
+    {
+      "contact": "previews/pdf-contact-01.jpg",
+      "sha256": "37de3395243f72bb17b234390e31ddb6f1f003edb87ca74632f42be10fcf8cd2",
+      "sources": [
+        {
+          "file": "01_ui_and_navigation/LMX_Comparison_01_ui_and_navigation.pdf",
+          "page": 1
+        },
+        {
+          "file": "02_architecture_and_boundaries/LMX_Comparison_02_architecture_and_boundaries.pdf",
+          "page": 1
+        },
+        {
+          "file": "03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.pdf",
+          "page": 1
+        },
+        {
+          "file": "04_events_and_consistency/LMX_Comparison_04_events_and_consistency.pdf",
+          "page": 1
+        },
+        {
+          "file": "05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.pdf",
+          "page": 1
+        },
+        {
+          "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.pdf",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "contact": "previews/pdf-contact-02.jpg",
+      "sha256": "f1d369962726e2cf573177393b92eea13b58ed561d1d74b284f29ec036bb7823",
+      "sources": [
+        {
+          "file": "08_objects_and_composition/LMX_Comparison_08_objects_and_composition.pdf",
+          "page": 1
+        },
+        {
+          "file": "09_functional_computation/LMX_Comparison_09_functional_computation.pdf",
+          "page": 1
+        },
+        {
+          "file": "10_algorithms/LMX_Comparison_10_algorithms.pdf",
+          "page": 1
+        },
+        {
+          "file": "11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.pdf",
+          "page": 1
+        },
+        {
+          "file": "examples/STATISTICS.pdf",
+          "page": 1
+        },
+        {
+          "file": "examples/STATISTICS.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "contact": "previews/pdf-contact-03.jpg",
+      "sha256": "5ad1f299aa6b875ba4c9cc848209671e5b644885b3f41f0a6c7da25093018ea1",
+      "sources": [
+        {
+          "file": "examples/STATISTICS.pdf",
+          "page": 3
+        },
+        {
+          "file": "examples/STATISTICS.pdf",
+          "page": 4
+        },
+        {
+          "file": "examples/STATISTICS.pdf",
+          "page": 5
+        },
+        {
+          "file": "examples/STATISTICS.pdf",
+          "page": 6
+        },
+        {
+          "file": "examples/haskell_comparision/LMX_Comparison_Haskell.pdf",
+          "page": 1
+        },
+        {
+          "file": "examples/haskell_comparision/LMX_Comparison_Haskell.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "contact": "previews/pdf-contact-04.jpg",
+      "sha256": "e2e0f0c7772dd9aee920e8b653e5b1e260a8834caf1d01313967291376a12aef",
+      "sources": [
+        {
+          "file": "examples/julia_comparison/LMX_Comparison_Julia.pdf",
+          "page": 1
+        },
+        {
+          "file": "examples/julia_comparison/LMX_Comparison_Julia.pdf",
+          "page": 2
+        },
+        {
+          "file": "examples/perl_comparison/LMX_Comparison_Perl.pdf",
+          "page": 1
+        },
+        {
+          "file": "examples/perl_comparison/LMX_Comparison_Perl.pdf",
+          "page": 2
+        },
+        {
+          "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.pdf",
+          "page": 1
+        },
+        {
+          "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "contact": "previews/pdf-contact-05.jpg",
+      "sha256": "9ef6a5b8b1c7b61ebc20cbe4f1fae480db7aeb7d02d07dec21d6d928cf3ac285",
+      "sources": [
+        {
+          "file": "STATISTICS_2026-11-22.pdf",
+          "page": 1
+        },
+        {
+          "file": "STATISTICS_2026-11-22.pdf",
+          "page": 2
+        },
+        {
+          "file": "STATISTICS_2026-11-22.pdf",
+          "page": 3
+        },
+        {
+          "file": "STATISTICS_2026-11-22.pdf",
+          "page": 4
+        },
+        {
+          "file": "STATISTICS_2026-11-22.pdf",
+          "page": 5
+        },
+        {
+          "file": "STATISTICS_2026-11-22.pdf",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "contact": "previews/xlsx-contact-01.jpg",
+      "sha256": "f4850ad221ab58bdf8e0b2e2ebf3e9068e3f3fa681aeaa5a5d8cd93db5bed2e3",
+      "sources": [
+        {
+          "file": "01_ui_and_navigation/LMX_Comparison_01_ui_and_navigation.xlsx",
+          "sheet": "Сравнение",
+          "range": "A1:F30"
+        },
+        {
+          "file": "02_architecture_and_boundaries/LMX_Comparison_02_architecture_and_boundaries.xlsx",
+          "sheet": "Сравнение",
+          "range": "A1:F37"
+        },
+        {
+          "file": "03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.xlsx",
+          "sheet": "Сравнение",
+          "range": "A1:F51"
+        },
+        {
+          "file": "04_events_and_consistency/LMX_Comparison_04_events_and_consistency.xlsx",
+          "sheet": "Сравнение",
+          "range": "A1:F41"
+        },
+        {
+          "file": "05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.xlsx",
+          "sheet": "Сравнение",
+          "range": "A1:F39"
+        },
+        {
+          "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.xlsx",
+          "sheet": "Сравнение",
+          "range": "A1:F39"
+        }
+      ]
+    },
+    {
+      "contact": "previews/xlsx-contact-02.jpg",
+      "sha256": "b6589ee343a0138ba6bc8dc64064ba9a815f275a57b4476c354080282fbf02bb",
+      "sources": [
+        {
+          "file": "08_objects_and_composition/LMX_Comparison_08_objects_and_composition.xlsx",
+          "sheet": "Сравнение",
+          "range": "A1:F35"
+        },
+        {
+          "file": "09_functional_computation/LMX_Comparison_09_functional_computation.xlsx",
+          "sheet": "Сравнение",
+          "range": "A1:F41"
+        },
+        {
+          "file": "10_algorithms/LMX_Comparison_10_algorithms.xlsx",
+          "sheet": "Сравнение",
+          "range": "A1:H33"
+        },
+        {
+          "file": "11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.xlsx",
+          "sheet": "Сравнение",
+          "range": "A1:H30"
+        },
+        {
+          "file": "STATISTICS_2026-11-22.xlsx",
+          "sheet": "GoF",
+          "range": "A1:I17"
+        },
+        {
+          "file": "STATISTICS_2026-11-22.xlsx",
+          "sheet": "Варианты",
+          "range": "A1:E45"
+        }
+      ]
+    },
+    {
+      "contact": "previews/xlsx-contact-03.jpg",
+      "sha256": "acca8f27d3ef71140dd411379fbe33ff54cbf06a1e131eadd59509903575a8da",
+      "sources": [
+        {
+          "file": "STATISTICS_2026-11-22.xlsx",
+          "sheet": "Группы",
+          "range": "A1:J56"
+        },
+        {
+          "file": "STATISTICS_2026-11-22.xlsx",
+          "sheet": "Примеры",
+          "range": "A1:F49"
+        },
+        {
+          "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.xlsx",
+          "sheet": "Реализации",
+          "range": "A1:D25"
+        },
+        {
+          "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.xlsx",
+          "sheet": "Сравнения",
+          "range": "A1:F49"
+        },
+        {
+          "file": "examples/LMX_Examples_Statistics_2026-11-23.xlsx",
+          "sheet": "Haskell",
+          "range": "A1:F49"
+        },
+        {
+          "file": "examples/LMX_Examples_Statistics_2026-11-23.xlsx",
+          "sheet": "Julia",
+          "range": "A1:F52"
+        }
+      ]
+    },
+    {
+      "contact": "previews/xlsx-contact-04.jpg",
+      "sha256": "9b773e1d5d4e608f05749fd12923471ae290588653df3168436136b9e232bb9b",
+      "sources": [
+        {
+          "file": "examples/LMX_Examples_Statistics_2026-11-23.xlsx",
+          "sheet": "Perl",
+          "range": "A1:F49"
+        },
+        {
+          "file": "examples/LMX_Examples_Statistics_2026-11-23.xlsx",
+          "sheet": "SBCL",
+          "range": "A1:F49"
+        },
+        {
+          "file": "examples/LMX_Examples_Statistics_2026-11-23.xlsx",
+          "sheet": "Обзор",
+          "range": "A1:F28"
+        },
+        {
+          "file": "examples/LMX_Examples_Statistics_2026-11-23.xlsx",
+          "sheet": "Реализации",
+          "range": "A1:D43"
+        },
+        {
+          "file": "examples/haskell_comparision/LMX_Comparison_Haskell.xlsx",
+          "sheet": "Примеры",
+          "range": "A1:F49"
+        },
+        {
+          "file": "examples/haskell_comparision/LMX_Comparison_Haskell.xlsx",
+          "sheet": "Реализации",
+          "range": "A1:D26"
+        }
+      ]
+    },
+    {
+      "contact": "previews/xlsx-contact-05.jpg",
+      "sha256": "5d68a52ca14774d23abe02a6c5cba49b4c17932366e090ae047e65a18b13492e",
+      "sources": [
+        {
+          "file": "examples/julia_comparison/LMX_Comparison_Julia.xlsx",
+          "sheet": "Примеры",
+          "range": "A1:F52"
+        },
+        {
+          "file": "examples/julia_comparison/LMX_Comparison_Julia.xlsx",
+          "sheet": "Реализации",
+          "range": "A1:D23"
+        },
+        {
+          "file": "examples/perl_comparison/LMX_Comparison_Perl.xlsx",
+          "sheet": "Примеры",
+          "range": "A1:F49"
+        },
+        {
+          "file": "examples/perl_comparison/LMX_Comparison_Perl.xlsx",
+          "sheet": "Реализации",
+          "range": "A1:D26"
+        }
+      ]
+    }
+  ],
+  "native_excel_execution": "NOT_RUN",
+  "lmx_execution": "NOT_RUN"
+}

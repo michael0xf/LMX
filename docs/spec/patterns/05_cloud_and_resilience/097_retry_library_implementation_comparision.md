@@ -26,7 +26,7 @@ FxRetryValue:
     required: operation retryOn limit
     return: @
     retry:
-        throws: copy(FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
+        throws: copy(@FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
         int: heldLimit limit
         if: heldLimit < 1
             throw: FxArity()
@@ -129,7 +129,7 @@ namespace PatternHelpers {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 746 | 37 |
+| LMX | 747 | 37 |
 | Go | 276 | 14 |
 | C# | 420 | 20 |
 

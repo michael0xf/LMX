@@ -38,7 +38,7 @@
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
 | LMX процедурный | 669 | 1025 | 32 |
-| LMX функциональный | 343 | 443 | 13 |
+| LMX функциональный | 356 | 457 | 13 |
 | Perl | <span style="color:#176233"><u>154</u></span> | 191 | 7 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -92,18 +92,18 @@ Identifier:
     return: int
     test:
         throws: copy(byteText\throws) copy(atLeast\throws) copy(RxThenOperand\then\throws) copy(matches\throws)
-        return: matches(byteText(text); (then asciiLetter (asciiWord atLeast 0)))
+        return: matches(byteText(text); then(patterns := (asciiLetter (asciiWord atLeast 0))))
 
 Example:
     @: items
     return: @
     run:
         throws: copy(filter\throws)
-        @: accepted filter(items; Identifier\test)
+        @: accepted filter(items; @Identifier\test)
         return: (accepted; length(items) - length(accepted))
 ```
 
-[Полный исходник](source/lmx/P15.lm3). 343 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P15.lm3). 356 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

@@ -30,11 +30,11 @@ def main():
     def body(name):
         return roots.get(name, ('', ''))[1]
 
-    expected = r'@: left\s+int: depth\s+\[\]@: right'
+    expected = r'@: left\s+int: depth\s+@: right'
     for name in ['FxPreparedOperands', 'FxOperandInputTypes', 'RxThenOperand', 'RxRepeatOperands']:
         require(name + ' input order', re.search(expected, body(name)), roots.get(name, ('MISSING',))[0])
     require('typed bind tail keeps depth before right',
-            re.search(r'int: depth\s+\[\]@: right', body('FxBindOperandTail')),
+            re.search(r'int: depth\s+@: right', body('FxBindOperandTail')),
             'src/monadic_forms.lmx')
     require('logical collector has no service depth',
             not re.search(r'(?m)^\s+int: depth', body('RxLogicalArguments')),
@@ -45,24 +45,38 @@ def main():
             all(f'FxOperandInputTypes[{i}]' in builder for i in range(3)),
             'src/coreStandardLisp.lmx')
     require('source result remains exact', 'source\\resultType' in builder and
-            'FxWrap\\make(Operand; FxOperandValueEngine\\run;' in builder,
+            'FxWrap\\make(@Operand; @FxOperandValueEngine\\run;' in builder,
             'FxWrap projects the selected public R/void, engine @ is internal transport')
     require('dependent result policy is explicit',
             'operandDepthSource operation' in builder,
             'PD01 integration contract; this check does not implement the provider')
     engine = body('FxOperandValueEngine')
-    require('depth read uses ABI slot 1', 'FxFrameRead\\read(frame; 1)' in engine,
-            'left/depth/right indexes are 0/1/2')
-    require('right read uses ABI slot 2', 'FxFrameRead\\read(frame; 2)' in engine,
-            'left/depth/right indexes are 0/1/2')
+    require('fixed prefix or infix transport indexes',
+            all(part in engine for part in ['int: depthIndex 0', 'int: rightIndex 1',
+                                           'depthIndex := 1', 'rightIndex := 2']),
+            'Prefix indexes 0/1; infix indexes 0/1/2')
+    require('right is one occurrence, consumed by arity',
+            'FxFrameRead\\read(heldFrame; rightIndex)' in engine and
+            '@: tail \\right' in engine and 'heldState\\count = 2' in engine,
+            'Only the selected adapter consumes a group for a multi-input source')
     require('ordinary source never receives depth',
-            'RxLogicalArguments\\collect(left := left; right := \\right)' in engine and
-            'FxApply\\apply(state; args)' in engine,
+            'RxLogicalArguments\\collect(left := left; right := right)' in engine and
+            'FxApply\\apply(heldState\\target; args)' in engine,
             'Only logical args reach the original callable')
     require('explicit depth including zero shares Array executor',
-            'FxKernel\\operandDepthContext(frame; args)' in engine and
+            'FxKernel\\operandDepthContext(heldFrame; args)' in engine and
             'FxArrayDepth\\apply(context; depth; args)' in engine,
             'One lifting body, no per-dot aliases')
+    require('suffix capture has no right field',
+            '@: left' in body('FxRecordOperands') and
+            not re.search(r'(?m)^\s+@:\s+right', body('FxRecordOperands')),
+            'The suffix ABI is left/depth')
+    require('bilateral sources require both structural sides',
+            'required: left right' in builder and 'required: right' in builder,
+            'The builder publishes one selected form, preserving optional depth')
+    require('empty TYPE right group is diagnosed',
+            'length(tail) = 0' in body('FxToOperand') and
+            'throw: FxArity()' in body('FxToOperand'), 'src/fn_operand.lmx')
     for name in ['FxRecordOperands', 'FxSignatureOperand', 'FxToOperand', 'FxTypeOperand',
                  'FxMaybeBindOperand', 'FxResultBindOperand', 'RxThenOperand',
                  'RxRepeatOperands', 'FxBetween', 'PipeLibrary', 'FindLibrary',
@@ -74,6 +88,12 @@ def main():
     definitions = json.loads((ROOT / 'operation_definitions.json').read_text())
     require('metadata ABI order', definitions['operand_contract']['input_order'] ==
             ['left', 'depth', 'right'], 'operation_definitions.json')
+    require('metadata fixes three forms and singular right',
+            definitions['operand_contract'].get('forms') == {
+                'infix': ['left', 'depth', 'right'],
+                'prefix': ['depth', 'right'], 'suffix': ['left', 'depth']}
+            and 'one selected occurrence' in definitions['operand_contract'].get('right', ''),
+            'operation_definitions.json')
     require('explicit depth uses round modifier syntax',
             set(definitions['operand_contract']['depth_syntax']) ==
             {'op', '.(expression)op'} and
@@ -89,12 +109,12 @@ def main():
             axis.get('flat_matrix_shape_2x2', {}).get('depth 1 [*]') == 'corresponding row-vector dot products',
             'Positive d counts leading axes, zero is maximum; selected base does not implicitly remap')
     require('Structure participates and reference indexing stays ordinary',
-            'Structure is []@ and participates' in axis.get('structure', '') and
+            'lmx points to an existing LMX structure' in axis.get('structure', '') and
             r'struct[i]\[j]' in axis.get('structure', ''),
-            'No []@ exception or separate array-of-arrays kind')
+            'lmx pointer access and direct typed array payloads retain distinct roles')
     require('optional depth tested before demand',
             'depthSlot\\supplied = 0' in engine and
-            engine.index('depthSlot\\supplied = 0') < engine.index('FxFrameRead\\read(frame; 1)') and
+            engine.index('depthSlot\\supplied = 0') < engine.index('int: depth \\FxFrameRead\\read(heldFrame; depthIndex)') and
             'required: depth right' not in builder,
             'Missing modifier is not unconditional zero or dynamic autofill')
     require('zero depth has no whole-call bypass',
@@ -102,8 +122,8 @@ def main():
             'Explicit zero selects scalar cells')
     indexed = body('FxArrayIndexedCell')
     require('stop precedes the next term evaluation',
-            'context\\hasStop' in indexed and
-            indexed.index('context\\hasStop') < indexed.index('@: term'),
+            'heldContext\\hasStop' in indexed and
+            indexed.index('heldContext\\hasStop') < indexed.index('@: term'),
             'A stopped reduction must not invoke later kernels')
     require('minimal fuse has no implicit streaming store',
             'FxFuseIntoPrepared' not in roots and 'FxFusePrepared' in roots,
@@ -126,7 +146,7 @@ def main():
     contract = (ROOT / 'PUBLICATION_CONTRACT.md').read_text()
     require('publication contract follows outer depth and optional presence',
             'Explicit depth 0 means' in contract and
-            'A .(1)[*] B' in contract and 'slot 1 without demanding it' in contract,
+            'A .(1)[*] B' in contract and 'without demanding' in contract,
             'The authored guide retains the source transport and selection contract')
     failed = [check for check in checks if not check['passed']]
     report = {'status': 'FAIL' if failed else 'PASS', 'kind': 'limited_source_and_metadata_checks',

@@ -96,7 +96,7 @@ CONFIG=[
  ('h06_pipe_comparision.md','Composition','H06',['compose'],['FxCompose'],'IntPipe.hs','Native (.) for composition; Data.List.foldl\' / Control.Monad.foldM for stage lists.','Construction does not execute stages. The stored callable preserves the first input policy and receives the exact final result. Pure and effectful Haskell variants are separate contracts; all effectful stages execute in order.'),
  ('h07_evaluation_modes_comparision.md','Lazy and evaluation modes','H07',['lazy','once'],['FxLazyState','FxLazyEngine','FxOnce','FxLazy'],'Lazy.hs','Native let / do and Control.Monad.replicateM.','lazy accepts a zero-input thunk; partial may bind all arguments first. once retains its general input contract. The first successful result is cached; failure permits retry, recursive forcing fails. LMX state belongs to one Message, Haskell Lazy.hs enforces one owning ThreadId. This does not replace the separate raw-occurrence test.'),
  ('h09_iterator_comparision.md','Iteration until Stop','H09',['iterateUntilStop'],['FxIterateUntilStop'],'StepIterator.hs','Control.Monad.Loops.whileJust_ from the actual monad-loops package.','The accepted declaration remains DATA until execution. Its established item and caller total stay live in the receiving activation. The primary H09 loop uses ordinary iteration()/body() and catches only source Stop. A Stop raised by the body and all other failures retain their original names. This is the authored declaration/body contract in LMX_semantics.en.md, with no string comparison or failure envelope. Haskell passes each yielded value explicitly and propagates exceptions normally. The separately retained core adapter deliberately has a different FxCallFailure API; it is not a semantic substitute for this short primary loop.'),
- ('v02_character_range_comparision.md','Inclusive range','V02',['between'],['FxBetween'],'CharacterRange.hs','Data.Ix.inRange from base.','Two inclusive bounds, original ordered types, no int conversion, reversed interval false. The LMX operand checks exactly two right values and uses comparison priority. Haskell fixes two bounds by a pair and requires Ord. Neither helper is a regular-expression matcher.')]
+ ('v02_character_range_comparision.md','Inclusive range','V02',['between'],['FxBetween'],'CharacterRange.hs','Data.Ix.inRange from base.','Two inclusive bounds, original ordered types, no int conversion, reversed interval false. The LMX operand receives one right group and checks its two bounds under its own contract; it uses comparison priority. Haskell fixes two bounds by a pair and requires Ord. Neither helper is a regular-expression matcher.')]
 def main():
  defs,loc=definitions();rows=[]
  for filename,title,ident,public,entries,hsfile,usage,contract in CONFIG:
@@ -110,7 +110,7 @@ def main():
   if ident=='H07':extra+=lazy_review(defs)
   text=f'''# {title}: usage and implementation are separate
 
-Edition: 2026-11-27. Client: [{ident}](../haskell_comparision/source/lmx/{ident}.lm3), [scenario](../../LMX_examples_and_analogies.ru.md#{ident.lower()}).
+Edition: 2026-12-01. Client: [{ident}](../haskell_comparision/source/lmx/{ident}.lm3), [scenario](../../LMX_examples_and_analogies.ru.md#{ident.lower()}).
 
 ## Contract
 
@@ -186,6 +186,6 @@ The following retained adapter converts failures to FxCallFailure records and us
    row.update({'entry':'Cycles','public':'Cycles\\iterate','public_names':['Cycles\\iterate'],'roots':['Cycles'],'source_files':['examples/libraries/lmx/Cycles.lm3'],'lmx_entry':metric(local),'lmx':metric(local),'kernel_provider_excluded_and_disclosed':False,'primary_contract':'Ordinary named propagation; only source Stop is caught.','adapter_alternative':{'entry':entries[0],'public_names':public,'roots':roots,'source_files':paths,'lmx_entry':metric(body),'lmx':metric(allcode),'different_failure_api':True,'included_in_primary_metric':False}})
   (EX/'library_comparisons'/filename).write_text(text)
   rows.append(row)
- (EX/'validation/receiver_library_counts.json').write_text(json.dumps({'format':'receiver-library-comparisons-v2','status':'publication_consistency_not_execution','date':'2026-11-27','comparisons':rows},ensure_ascii=False,indent=2)+'\n')
+ (EX/'validation/receiver_library_counts.json').write_text(json.dumps({'format':'receiver-library-comparisons-v2','status':'publication_consistency_not_execution','date':'2026-12-01','comparisons':rows},ensure_ascii=False,indent=2)+'\n')
  print(json.dumps({'comparisons':len(rows),'all_foreign_implementation_only':True}))
 if __name__=='__main__':main()

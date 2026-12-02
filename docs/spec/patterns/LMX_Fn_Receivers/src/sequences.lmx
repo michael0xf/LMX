@@ -50,7 +50,7 @@ FxSeqSlice:
     required: source begin end
     return: @
     slice:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         int: count FxSeqBounds\count(source; begin; end)
         @: info FxSeqInfo\get(source)
         @: out FxSeqAllocate\make(info\arrayType; count)
@@ -66,7 +66,7 @@ FxSeqReverse:
     required: source
     return: @
     reverse:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         @: info FxSeqInfo\get(source)
         int: count length(source)
         @: out FxSeqAllocate\make(info\arrayType; count)
@@ -82,7 +82,7 @@ FxSeqConcat:
     required: parts
     return: @
     concat:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         FxSeqInfo\get(parts)
         int: count length(parts)
         @: arrayType []@
@@ -165,7 +165,7 @@ FxSeqAny:
     required: items accepts
     return: int
     any:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -187,7 +187,7 @@ FxSeqAll:
     required: items accepts
     return: int
     all:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -231,7 +231,7 @@ FxSeqCount:
     required: items accepts
     return: int
     count:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)

@@ -4072,7 +4072,7 @@
     "api": "FxRecordOperands\\record",
     "source": "src/generic_functions.lmx",
     "signature": "record(left; right=())",
-    "scope": "prepared postfix capture; pointer to typed record, no value dereference",
+    "scope": "suffix value capture; pointer to typed record, no value dereference",
     "status": "BODY_WITH_BRIDGE",
     "implementation_layer": "core",
     "availability": "source_and_publication_contract",
@@ -4123,20 +4123,19 @@
         },
         "implementation_contract": {
           "source": "src/generic_functions.lmx",
-          "declared_inputs": [],
-          "computed_type_inputs": [],
-          "declaration_copies": [
-            "copy: FxPreparedOperands"
+          "declared_inputs": [
+            "@: left",
+            "int: depth"
           ],
+          "computed_type_inputs": [],
+          "declaration_copies": [],
           "required": [
-            "left right"
+            "left"
           ],
           "result_declaration": "@",
-          "declared_throws": [
-            "FxRecordArity"
-          ],
+          "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxRecordOperands:\n    copy: FxPreparedOperands\n    const: int: PRIORITY sys\\priority(\"+\")\n    required: left right\n    return: @"
+          "source_declaration": "FxRecordOperands:\n    @: left\n    int: depth\n    const: int: PRIORITY sys\\priority(\"+\")\n    required: left\n    return: @"
         }
       }
     ],
@@ -9022,12 +9021,12 @@
           "declared_inputs": [
             "@: left",
             "int: depth",
-            "[]@: right"
+            "@: right"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
-            "right"
+            "left right"
           ],
           "result_declaration": "@",
           "declared_throws": [
@@ -9047,7 +9046,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    []@: right\n    required: right\n    const: int: PASS_ARGS_AS_IS 0\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
+          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    @: right\n    required: left right\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
         }
       }
     ],
@@ -9114,12 +9113,12 @@
           "declared_inputs": [
             "@: left",
             "int: depth",
-            "[]@: right"
+            "@: right"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
-            "right"
+            "left right"
           ],
           "result_declaration": "@",
           "declared_throws": [
@@ -9139,7 +9138,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    []@: right\n    required: right\n    const: int: PASS_ARGS_AS_IS 0\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
+          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    @: right\n    required: left right\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
         }
       }
     ],
@@ -9206,12 +9205,12 @@
           "declared_inputs": [
             "@: left",
             "int: depth",
-            "[]@: right"
+            "@: right"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
-            "right"
+            "left right"
           ],
           "result_declaration": "@",
           "declared_throws": [
@@ -9231,7 +9230,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    []@: right\n    required: right\n    const: int: PASS_ARGS_AS_IS 0\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
+          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    @: right\n    required: left right\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
         }
       }
     ],
@@ -9241,7 +9240,7 @@
     "id": 111,
     "name": "optional",
     "public_name": "optional",
-    "api": "RxRepeatOperands\\optional",
+    "api": "RxOptionalOperand\\optional",
     "source": "src/regex/operands.lmx",
     "signature": "optional(left; right)",
     "scope": "ordinary Pattern operand with common left/right ABI",
@@ -9252,14 +9251,14 @@
     "lmx_executed": false,
     "forms": {
       "call": {
-        "target": "RxRepeatOperands\\optional",
+        "target": "RxOptionalOperand\\optional",
         "route": "existing-receiver",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ]
       },
       "operand": {
-        "target": "RxRepeatOperands\\optional",
+        "target": "RxOptionalOperand\\optional",
         "route": "role-aware-translator",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -9270,7 +9269,7 @@
     "variants": [
       {
         "family": "default",
-        "api": "RxRepeatOperands\\optional",
+        "api": "RxOptionalOperand\\optional",
         "source": "src/regex/operands.lmx",
         "roles": [
           "DECLARED_INPUT_ROLES"
@@ -9279,14 +9278,14 @@
         "throws": "finite declared source contract plus actually reached adaptive preparation",
         "publication_status": "source_and_contract_integrated; runtime_NOT_RUN",
         "call": {
-          "target": "RxRepeatOperands\\optional",
+          "target": "RxOptionalOperand\\optional",
           "route": "existing-receiver",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
           ]
         },
         "operand": {
-          "target": "RxRepeatOperands\\optional",
+          "target": "RxOptionalOperand\\optional",
           "route": "role-aware-translator",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9297,13 +9296,12 @@
           "source": "src/regex/operands.lmx",
           "declared_inputs": [
             "@: left",
-            "int: depth",
-            "[]@: right"
+            "int: depth"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
-            "right"
+            "left"
           ],
           "result_declaration": "@",
           "declared_throws": [
@@ -9323,7 +9321,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    []@: right\n    required: right\n    const: int: PASS_ARGS_AS_IS 0\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
+          "source_declaration": "RxOptionalOperand:\n    @: left\n    int: depth\n    required: left\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
         }
       }
     ],
@@ -13991,7 +13989,7 @@
           "declared_inputs": [],
           "computed_type_inputs": [],
           "declaration_copies": [
-            "copy(FxFieldArguments)"
+            "copy(@FxFieldArguments)"
           ],
           "required": [],
           "result_declaration": "@",
@@ -14003,7 +14001,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxFindField:\n    copy(FxFieldArguments)\n    return: @"
+          "source_declaration": "FxFindField:\n    copy(@FxFieldArguments)\n    return: @"
         }
       }
     ],
@@ -14070,7 +14068,7 @@
           "declared_inputs": [],
           "computed_type_inputs": [],
           "declaration_copies": [
-            "copy(FxFieldArguments)"
+            "copy(@FxFieldArguments)"
           ],
           "required": [],
           "result_declaration": "int",
@@ -14082,7 +14080,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxHasField:\n    copy(FxFieldArguments)\n    return: int"
+          "source_declaration": "FxHasField:\n    copy(@FxFieldArguments)\n    return: int"
         }
       }
     ],
@@ -14149,7 +14147,7 @@
           "declared_inputs": [],
           "computed_type_inputs": [],
           "declaration_copies": [
-            "copy(FxFieldArguments)"
+            "copy(@FxFieldArguments)"
           ],
           "required": [],
           "result_declaration": "@",
@@ -14161,7 +14159,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxGetField:\n    copy(FxFieldArguments)\n    return: @"
+          "source_declaration": "FxGetField:\n    copy(@FxFieldArguments)\n    return: @"
         }
       }
     ],
@@ -16490,7 +16488,11 @@
           "required": [],
           "result_declaration": "@",
           "declared_throws": [
-            "FxRecordArity"
+            "FxKernelFailure",
+            "FxRecordArity",
+            "FxTypeToken",
+            "ReceiverIndex",
+            "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
           "source_declaration": "FxSum:\n    @: items\n    @: initial (0 record)\n    return: @"
@@ -16566,7 +16568,11 @@
           "required": [],
           "result_declaration": "@",
           "declared_throws": [
-            "FxRecordArity"
+            "FxKernelFailure",
+            "FxRecordArity",
+            "FxTypeToken",
+            "ReceiverIndex",
+            "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
           "source_declaration": "FxProduct:\n    @: items\n    @: initial (1 record)\n    return: @"

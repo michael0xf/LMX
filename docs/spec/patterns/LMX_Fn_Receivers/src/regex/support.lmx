@@ -4,7 +4,7 @@
 # Internal cursors return the existing Maybe. Public eachMatch uses yield / Stop.
 
 TextView:
-    @: prepare RxTextPrepareSource\make
+    @: prepare @RxTextPrepareSource\make
     int: profile 0
     []char: source ""
 
@@ -45,7 +45,7 @@ PatternEncoding:
 PatternPosition:
 
 # parent() below is parent(D), D = parent(current CODE), so it selects the
-# actual copied owner of Call/Next. It makes no assumption that node equals D.
+# actual freshly constructed owner of Call/Next. It makes no assumption that node equals D.
 
 # Configuration values, not negative limits or machine-count sentinels.
 RxUnbounded:
@@ -55,7 +55,7 @@ const: int: extendFirst 0
 
 const: int: stopFirst 1
 
-const: @: unbounded RxUnbounded
+const: @: unbounded @RxUnbounded
 
 RxCandidate:
     int: position 0
@@ -66,7 +66,7 @@ RxCandidateMake:
     @: captures
     return: @
     make:
-        @: out (copy(RxCandidate))
+        @: out (int: position 0; @: captures 0)
         out\position := position
         out\captures := captures
         return: out
@@ -86,7 +86,7 @@ RxCaptureAdd:
     int: end
     return: @
     add:
-        @: out (copy(RxCaptureEntry))
+        @: out (@: previous 0; []char: name ""; int: begin 0; int: end 0)
         out\previous := previous
         sys\resize(out\name; length(name))
         out\name := name
@@ -106,6 +106,9 @@ RxCaptureLatest:
             cursor := cursor\previous
         return: FxNone\none()
 
+# merge constructs an independent ordinary graph with its common copy map.
+# Normalize the actual owner through the copied CODE parent before installing
+# external engine/config/state references. Plain copy would retain the old owner.
 # A real owner -> Call DATA -> open CODE. The configuration is an ordinary
 # enclosing Structure, not an argument of Pattern or a copied native local.
 # Returning owner\Call\open retains this explicit graph owner, not the factory's
@@ -130,12 +133,13 @@ RxPatternFactory:
     @: config
     return: @
     make:
-        @: owner (copy(RxPatternOwner))
+        @: owner (merge(@RxPatternOwner; ()))
+        owner := parent(parent(owner\Call\open))
         owner\engine := engine
         owner\config := config
-        return: owner\Call\open
+        return: @owner\Call\open
 
-# Cursor state is owned by a freshly copied object. Calling its nullary next
+# Cursor state is owned by a freshly constructed object. Calling its nullary next
 # advances this cursor only. It yields Maybe<Candidate> internally, so a genuine
 # empty match is Some with equal positions and exhaustion alone is None.
 RxCursorOwner:
@@ -153,16 +157,17 @@ RxCursorFactory:
     @: state
     return: @
     make:
-        @: owner (copy(RxCursorOwner))
+        @: owner (merge(@RxCursorOwner; ()))
+        owner := parent(parent(owner\Next\next))
         owner\engine := engine
         owner\state := state
-        return: owner\Next\next
+        return: @owner\Next\next
 
 RxIsPattern:
     @: value
     return: int
     test:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         # Read the existing directed interface check without trial execution.
         # Unresolved compatibility is a service failure, never a false result.
         return: FxKernel\acceptsRequirement(candidate := value; requirement := Pattern)
@@ -172,7 +177,7 @@ RxNormalize:
     required: value
     return: @
     make:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         if: RxIsPattern\test(value := value) != 0
             return: value
         return: RxLiteral\literal(value := value)
@@ -184,7 +189,7 @@ RxOpen:
     @: captures
     return: @
     open:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         if: position < 0 || position > length(source\units)
             throw: PatternPosition()
         # The signature-qualified reference applies its ordinary label map.
@@ -196,7 +201,7 @@ RxSpanMake:
     int: end
     return: @
     make:
-        @: out (copy(Span))
+        @: out (@: source 0; int: begin 0; int: end 0; @RxPreparedSource: prepared 0)
         out\source := source\view
         out\prepared := source
         out\begin := begin
@@ -209,7 +214,7 @@ RxMatchMake:
     @: candidate
     return: @
     make:
-        @: out (copy(Match))
+        @: out (@: source 0; int: begin 0; int: end 0; @: captures 0; @RxPreparedSource: prepared 0)
         out\source := source\view
         out\prepared := source
         out\begin := begin

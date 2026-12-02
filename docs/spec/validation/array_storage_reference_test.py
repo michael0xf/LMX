@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from array_expression_reference import Array, RankDiagnostic, ShapeDiagnostic, array_value, apply, python_profile
-from array_storage_reference import InitializerGroup as G, ValueOccurrence, scalar_offset, flat_selection, typed_initializer, ordinary_structure
+from array_storage_reference import InitializerGroup as G, ValueOccurrence, scalar_offset, flat_selection, typed_initializer, ordinary_structure, ArenaValue, AddressSlot, GraphStructure, LmxPointer, VoidPointerArray
 from ternary_slices_reference import SliceSpec
 
 
@@ -132,13 +132,13 @@ class StorageContracts(unittest.TestCase):
         typed = typed_initializer(G((child,), "reference initializer"), 1, "@",
                                   lambda node, context: node, lambda value: True)
         self.assertEqual(outer.shape, (1,))
-        self.assertEqual(outer.element_type, "@")
+        self.assertEqual(outer.element_type, "host-value")
         self.assertIs(outer.storage[0], child)
         self.assertIs(typed.storage[0], child)
         child.storage[1] = 21
         self.assertEqual(outer.storage[0].storage[1], 21)
         empty = array_value([])
-        self.assertEqual((empty.shape, empty.element_type), ((0,), "@"))
+        self.assertEqual((empty.shape, empty.element_type), ((0,), "host-value"))
 
     def test_ordinary_data_fields_have_independent_sizes_for_both_source_forms(self):
         data = ((1, 2, 3), (1, 2, 4), (1, 2, 3, 4))
@@ -274,13 +274,89 @@ class StorageContracts(unittest.TestCase):
             ints(nested, axes=(None, 2))
 
 
+    def test_lmx_assignment_shares_existing_descriptor_and_parent(self):
+        parent = object()
+        record = ArenaValue('int', 7, parent)
+        structure = GraphStructure.named([('x', record)], parent)
+        first = LmxPointer(structure)
+        second = first.assign_value()
+        self.assertIs(second.target, structure)
+        self.assertIs(second.target.storage, first.target.storage)
+        self.assertIs(second.target.parent, parent)
+        structure.assign_named('x', 9)
+        self.assertEqual(second.target.named_record('x').value, 9)
+        self.assertEqual(record.declared_type, 'int')
+
+    def test_lmx_widens_to_raw_pointer_storage_without_replacing_slots(self):
+        record = ArenaValue('int', 5)
+        structure = GraphStructure.named([('x', record)])
+        raw = LmxPointer(structure).as_void_array()
+        self.assertIs(raw.storage, structure.storage)
+        self.assertIs(raw[0], record)
+        with self.assertRaises(TypeError):
+            raw.implicit_lmx()
+
+    def test_raw_pointer_array_does_not_assert_arena_provenance(self):
+        arbitrary_pointer = object()
+        raw = VoidPointerArray.addresses([arbitrary_pointer])
+        self.assertIs(raw[0], arbitrary_pointer)
+        with self.assertRaises(TypeError):
+            raw.implicit_lmx()
+        with self.assertRaises(TypeError):
+            LmxPointer(GraphStructure(None, raw.storage, {}))
+        with self.assertRaises(TypeError):
+            LmxPointer(arbitrary_pointer)
+
+    def test_slot_replacement_preserves_name_and_new_record_parent(self):
+        old_parent, new_parent = object(), object()
+        before = ArenaValue('int', 20, old_parent)
+        replacement = ArenaValue('int', 21, new_parent)
+        target = GraphStructure.named([('second', before)], old_parent)
+        named_slot = target.names['second']
+        raw = LmxPointer(target).as_void_array()
+        raw[0] = replacement
+        self.assertIs(target.names['second'], named_slot)
+        self.assertIs(target.named_record('second'), replacement)
+        self.assertEqual(target.named_record('second').value, 21)
+        self.assertIs(replacement.parent, new_parent)
+        self.assertIs(before.parent, old_parent)
+
+    def test_copy_moves_stored_addresses_not_slot_addresses_or_records(self):
+        parent = object()
+        first = ArenaValue('int', 5, parent)
+        second = ArenaValue('int', 8, parent)
+        source = VoidPointerArray.addresses([first, second])
+        copied = source.copy_slots()
+        self.assertIsNot(copied.storage, source.storage)
+        self.assertIsNot(copied.storage[0], source.storage[0])
+        self.assertIs(copied[0], first)
+        self.assertIs(copied[1], second)
+        self.assertIs(first.parent, parent)
+        first.value = 13
+        self.assertEqual(copied[0].value, 13)
+        copied[0] = second
+        self.assertIs(source[0], first)
+
+    def test_dense_int_and_lmx_array_store_declared_elements_directly(self):
+        dense = ints(G((3, 5, 8)), rank=1)
+        self.assertEqual(dense.storage, [3, 5, 8])
+        self.assertTrue(all(type(item) is int for item in dense.storage))
+        pointer = LmxPointer(GraphStructure.named([('x', ArenaValue('int', 7))]))
+        links = typed_initializer(G((pointer, pointer)), 1, 'lmx',
+                                  lambda value, context: value,
+                                  lambda value: isinstance(value, LmxPointer))
+        self.assertIs(links.storage[0], pointer)
+        self.assertIs(links.storage[1].target, pointer.target)
+        self.assertEqual(links.rank, 1)
+
+
 if __name__ == "__main__":
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(StorageContracts)
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     report = {
-        "revision": "2026-11-27", "status": "PASS" if result.wasSuccessful() else "FAIL",
+        "revision": "2026-12-01", "status": "PASS" if result.wasSuccessful() else "FAIL",
         "tests": result.testsRun, "failures": len(result.failures), "errors": len(result.errors),
-        "scope": "Flat/nD access, anonymous Structures in rank-one and rectangular initializers, ordinary DATA fields, inline identity; host only",
+        "scope": "Flat/nD access, typed initializers, declared direct element storage, lmx pointer identity, directed conversion and stored-address copy; host only",
         "production_p0": "NOT_RUN", "production_translator": "NOT_RUN", "lmx_runtime": "NOT_RUN",
         "bounds": "Existing final scalar element check; no per-axis upper-bound restriction added",
         "metadata": "Canonical declared type is separate from validated access shape; unknown initializer extents are not retained",

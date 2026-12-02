@@ -1,5 +1,5 @@
 {
-  "revision": "2026-11-27",
+  "revision": "2026-12-01",
   "scope": "Normative source examples, not parser receipts",
   "positive": [
     {
@@ -50,7 +50,7 @@
           1
         ]
       },
-      "note_ru": "Один операнд получает left/depth/right; явное выражение depth вычисляется один раз, prefix сохраняет отсутствие left.",
+      "note_ru": "Раздельные infix left/depth/right и prefix depth/right; один right, явное выражение depth получается один раз.",
       "source": "003_custom_dynamic_depth.lm3",
       "entry_point": "Example\\run",
       "production_p0": "NOT_RUN",

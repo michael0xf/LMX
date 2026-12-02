@@ -70,14 +70,14 @@ Trace:
         run:
             Trace\mode := mode
             Trace\events := 0
-            int: value Around\use(Acquire\open; Release\close; Action\use)
+            int: value Around\use(@Acquire\open; @Release\close; @Action\use)
             return: value * 1000 + Trace\events
             catch:
                 ResourceFailure:
                     return: -Trace\events
 ```
 
-[Полный исходник](examples/lmx/procedural/084_execute_around.lm3). 745 непробельных символов; 56 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/procedural/084_execute_around.lm3). 748 непробельных символов; 56 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -121,10 +121,10 @@ Trace:
         int: mode
         return: int
         run:
-            throws: copy(FxThrows\sequence)
+            throws: copy(@FxThrows\sequence)
             Trace\mode := mode
             Trace\events := 0
-            int: value \bracket(Acquire\open; Release\close; Action\use)
+            int: value \bracket(@Acquire\open; @Release\close; @Action\use)
             return: value * 1000 + Trace\events
             catch:
                 @: error
@@ -132,7 +132,7 @@ Trace:
                     return: -Trace\events
 ```
 
-[Полный исходник](examples/lmx/084_execute_around.lm3). 622 непробельных символов; 47 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/084_execute_around.lm3). 626 непробельных символов; 47 непустых строк. Все объявления и Throws включены.
 
 
 ## Haskell
@@ -208,8 +208,8 @@ object ExecuteAroundExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 745 | 56 |
-| LMX — функциональный | 622 | 47 |
+| LMX — процедурный | 748 | 56 |
+| LMX — функциональный | 626 | 47 |
 | Haskell | 642 | 21 |
 | Scala | <span style="color:#176233"><u>521</u></span> | 27 |
 

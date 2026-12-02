@@ -20,7 +20,7 @@ FxAround:
     @: arguments ()
     return: @
     around:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: openResource acquire
         @: closeResource release
         @: useResource action
@@ -108,7 +108,7 @@ object Around {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — общая реализация | 403 | 18 |
+| LMX — общая реализация | 404 | 18 |
 | Haskell | <span style="color:#176233"><u>390</u></span> | 11 |
 | Scala | 836 | 36 |
 

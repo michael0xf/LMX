@@ -11,7 +11,7 @@ FxCompositionEngine:
     @: frame
     return: @
     run:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         @: activeState state
         @: activeFrame frame
         @: middle FxFrameApply\apply(activeFrame)
@@ -22,23 +22,23 @@ FxCompose:
     @: inner
     return: @
     compose:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         @: a FxKernel\signature(subject := outer)
         @: b FxKernel\signature(subject := inner)
         if: length(a\inputTypes) != 1 || b\hasResult = 0
             throw: FxArity()
         @: contract FxSignatures\make(b\inputTypes; a\resultType)
-        @: state (copy(FxCompositionState))
+        @: state (@: outer 0; @: inner 0)
         state\outer := outer
         state\inner := inner
         @: failures FxFailures\union(a\throws; b\throws)
-        return: FxWrap\make(contract; FxCompositionEngine\run; state; failures; FxFullPolicy\make(inner))
+        return: FxWrap\make(contract; @FxCompositionEngine\run; state; failures; FxFullPolicy\make(inner))
 
 FxIdentity:
     @: typeToken
     return: @
     identity:
-        throws: copy(FxThrows\selection)
+        throws: copy(@FxThrows\selection)
         @: requirement FxKernel\normalizeType(token := typeToken)
         @: contract FxSignatures\make(FxOne\make(requirement); requirement)
         @: state (copy(()))
@@ -54,7 +54,7 @@ FxPermutationEngine:
     @: frame
     return: @
     run:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         return: FxFrameApply\apply(frame)
 
 FxPermute:
@@ -62,16 +62,16 @@ FxPermute:
     @: permutation
     return: @
     permute:
-        throws: copy(FxThrows\permutation)
+        throws: copy(@FxThrows\permutation)
         @: info FxKernel\signature(subject := operation)
         @: reordered RxReorder\reorder(info\inputTypes; permutation)
-        @: state (copy(FxPermutationState))
+        @: state (@: operation 0; @: permutation 0)
         state\operation := operation
         state\permutation := FxSeqRecords\make(permutation)
         @: contract FxSignatures\make(reordered; info\resultType)
         @: empty (copy(()))
         @: policy FxSourcePolicy\make(operation; state\permutation; empty; empty; empty)
-        return: FxWrap\make(contract; FxPermutationEngine\run; state; info\throws; policy)
+        return: FxWrap\make(contract; @FxPermutationEngine\run; state; info\throws; policy)
 
 FxMemoEntry:
     @: key 0
@@ -87,7 +87,7 @@ FxMemoEngine:
     @: frame
     return: @
     run:
-        throws: copy(FxThrows\snapshot) FxPredicate
+        throws: copy(@FxThrows\snapshot) FxPredicate
         @: activeState state
         @: activeFrame frame
         @: key FxFrameSnapshot\snapshot(activeFrame)
@@ -98,7 +98,7 @@ FxMemoEngine:
                 return: entry\value
             i += 1
         @: value FxFrameApply\apply(activeFrame)
-        @: entry (copy(FxMemoEntry))
+        @: entry (@: key 0; @: value 0)
         entry\key := key
         entry\value := value
         int: count length(activeState\entries)
@@ -118,9 +118,9 @@ FxMemo:
     required: operation
     return: @
     memo:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         @: info FxKernel\signature(subject := operation)
-        @: state (copy(FxMemoState))
+        @: state (@: operation 0; @: sameKey 0; @: entries 0)
         state\operation := operation
         state\sameKey := sameKey
         state\entries := (copy(()))
@@ -129,7 +129,7 @@ FxMemo:
         if: sameKey != 0
             @: equality FxKernel\signature(subject := sameKey)
             failures := FxFailures\union(failures; equality\throws)
-        return: FxWrap\make(contract; FxMemoEngine\run; state; failures; FxFullPolicy\make(operation))
+        return: FxWrap\make(contract; @FxMemoEngine\run; state; failures; FxFullPolicy\make(operation))
 
 FxFixState:
     @: operation 0
@@ -140,7 +140,7 @@ FxFixEngine:
     @: frame
     return: @
     run:
-        throws: copy(FxThrows\recordcall)
+        throws: copy(@FxThrows\recordcall)
         return: FxFrameApply\apply(frame)
 
 # F(self; T0...Tn)->R превращается в T0...Tn->R.
@@ -149,17 +149,17 @@ FxFix:
     @: operation
     return: @
     fix:
-        throws: copy(FxThrows\capture)
+        throws: copy(@FxThrows\capture)
         @: info FxKernel\signature(subject := operation)
         if: length(info\inputTypes) = 0
             throw: FxArity()
         @: inputs FxSlice\slice(info\inputTypes; 1; length(info\inputTypes) - 1)
         @: contract FxSignatures\make(inputs; info\resultType)
-        @: state (copy(FxFixState))
+        @: state (@: operation 0; @: self 0)
         state\operation := operation
         @: values FxOne\make(FxTypeTokens\reference[0])
         @: policy FxSourcePolicy\make(operation; FxIndices\make(1; length(inputs)); FxIndices\make(0; 1); values; (copy(())))
-        @: result FxWrap\make(contract; FxFixEngine\run; state; info\throws; policy)
+        @: result FxWrap\make(contract; @FxFixEngine\run; state; info\throws; policy)
         state\self := result
         policy\boundValues[0] := FxRecords\reference(result)
         return: result
@@ -174,7 +174,7 @@ FxAdapterEngine:
     @: frame
     return: @
     run:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         @: activeState state
         @: activeFrame frame
         @: mappedRecord FxFrameApply\apply(activeFrame)
@@ -196,16 +196,16 @@ FxAdapter:
     @: contract
     return: @
     adapter:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         @: a FxKernel\signature(subject := operation)
         @: b FxKernel\signature(subject := before)
         @: c FxKernel\signature(subject := after)
         @: failures FxFailures\union(a\throws; FxFailures\union(b\throws; c\throws))
-        @: state (copy(FxAdapterState))
+        @: state (@: operation 0; @: before 0; @: after 0)
         state\operation := operation
         state\before := before
         state\after := after
-        return: FxWrap\make(contract; FxAdapterEngine\run; state; failures; FxFullPolicy\make(before))
+        return: FxWrap\make(contract; @FxAdapterEngine\run; state; failures; FxFullPolicy\make(before))
 
 FxPredicateState:
     @: operation 0
@@ -215,7 +215,7 @@ FxPredicateEngine:
     @: frame
     return: @
     run:
-        throws: copy(FxThrows\recordcall)
+        throws: copy(@FxThrows\recordcall)
         @: record FxFrameApply\apply(frame)
         int: truth \record
         return: ((truth != 0) FxRecordOperands\record)
@@ -227,13 +227,13 @@ FxPredicate:
     @: operation
     return: @
     predicate:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         @: info FxKernel\signature(subject := operation)
         @: booleanType FxKernel\normalizeType(token := FxBooleanToken[0])
         @: contract FxSignatures\make(info\inputTypes; booleanType)
-        @: state (copy(FxPredicateState))
+        @: state (@: operation 0)
         state\operation := operation
-        return: FxWrap\make(contract; FxPredicateEngine\run; state; info\throws; FxFullPolicy\make(operation))
+        return: FxWrap\make(contract; @FxPredicateEngine\run; state; info\throws; FxFullPolicy\make(operation))
 
 FxContractState:
     @: operation 0
@@ -273,7 +273,7 @@ FxContract:
     @: post
     return: @
     contract:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         @: info FxKernel\signature(subject := operation)
         @: failures FxAppend\append(info\throws; ("FxPredicate"))
         if: pre != 0
@@ -282,19 +282,19 @@ FxContract:
         if: post != 0
             @: postInfo FxKernel\signature(subject := post)
             failures := FxFailures\union(failures; postInfo\throws)
-        @: state (copy(FxContractState))
+        @: state (@: operation 0; @: pre 0; @: post 0)
         state\operation := operation
         state\pre := pre
         state\post := post
         @: contract FxSignatures\make(info\inputTypes; info\resultType)
-        return: FxWrap\make(contract; FxContractEngine\run; state; failures; FxFullPolicy\make(operation))
+        return: FxWrap\make(contract; @FxContractEngine\run; state; failures; FxFullPolicy\make(operation))
 
 FxGuard:
     @: operation
     @: accepts
     return: @
     guard:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         return: FxContract\contract(operation; accepts; 0)
 
 FxOverloadState:
@@ -332,7 +332,7 @@ FxOverload:
     @: contract
     return: @
     overload:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         if: length(candidates) != length(accepts)
             throw: FxArity()
         @: failures ("FxAmbiguous"; "FxNoMatch")
@@ -344,7 +344,7 @@ FxOverload:
             @: b FxKernel\signature(subject := test)
             failures := FxFailures\union(failures; FxFailures\union(a\throws; b\throws))
             i += 1
-        @: state (copy(FxOverloadState))
+        @: state (@: candidates 0; @: accepts 0)
         state\candidates := FxSlice\slice(candidates; 0; length(candidates))
         state\accepts := FxSlice\slice(accepts; 0; length(accepts))
-        return: FxWrap\make(contract; FxOverloadEngine\run; state; failures; FxOwnPolicy\make(contract))
+        return: FxWrap\make(contract; @FxOverloadEngine\run; state; failures; FxOwnPolicy\make(contract))

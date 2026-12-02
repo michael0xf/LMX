@@ -60,7 +60,8 @@ FxKernelOperandDepthContextAPI :: (@: frame; @: arguments; return: @)
 # record supplies its full type without reading its payload. Existing type
 # descriptions preserve complete Structure/callable/Array requirements.
 # []T, [N]T and @T are prefix constructors producing canonical TypeRef values.
-# []: variable is AnyArray; []@: variable has the Structure/[]@ requirement.
+# []: variable is AnyArray; []@: variable is an array of void pointers.
+# lmx is a graph pointer; its permitted []@ view exposes stored graph addresses.
 # signatureData creates ordinary declarations, without adding required or dynamic automatically.
 # callable publishes ordinary owner -> DATA -> CODE with genuine parent links.
 # Its policy maps external positions to real source declarations, keeps bound
@@ -105,7 +106,7 @@ FxKernelOperandDepthContextAPI :: (@: frame; @: arguments; return: @)
 # positional/outer-label mapping. A declaration stays an ordinary DATA Structure:
 # no internal-name remapping or initializer execution during transfer. An omitted
 # input cannot be made supplied by this entry. All maps are
-# checked before effects; W/E and source expressions are never applied a second time.
+# checked before effects; actual expansion and source expressions are not replayed.
 # Its ordinary dynamic context is the reached call site, not a saved factory scope.
 # Preparation reuses the exact active DATA owner or creates its new frame,
 # performs the complete argument mechanism and preserves live lexical ancestors. Match the exact graph owner occurrence and activation, not a name,

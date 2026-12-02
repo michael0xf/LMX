@@ -8,4 +8,4 @@ Example:
         return: none()
     run:
         throws: FxRecordArity copy(FxMaybeBindOperand\bind\throws)
-        return: some(x) bind half bind half
+        return: some(x) bind @half bind @half

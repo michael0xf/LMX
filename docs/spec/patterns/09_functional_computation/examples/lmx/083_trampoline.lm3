@@ -13,10 +13,10 @@ Trampoline:
             return: more(thunk := partial(next; (n - 1)))
     evenStep:
         throws: copy(Throws)
-        return: lib\f(1; n; oddStep)
+        return: lib\f(1; n; @oddStep)
     oddStep:
         throws: copy(Throws)
-        return: lib\f(0; n; evenStep)
+        return: lib\f(0; n; @evenStep)
     Example:
         int: n
         return: int

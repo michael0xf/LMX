@@ -20,7 +20,7 @@ return: flag ? (x := first) : (x := second)
 return: `?:`(flag; first; second)
 ```
 
-The second example is `flag ? first : (second ? other : fallback)`. The third executes one selected assignment. The operand has one left condition occurrence and two right RAW arm occurrences. The common public header has `left`, optional actual `depth`, `right`, followed by constant `PASS_ARGS_AS_IS` and `PRIORITY`; the conditional adds no form-specific field. Its ordinary application leaves depth absent and retains RAW mode 1. An explicit depth expression is obtained only on demand; a skipped arm cannot cause its effects. Absence of depth is not globally replaced by 0. See [depth](OPERATOR_DEPTH.en.md). A missing-left application remains a distinct actual vector, interpreted only by the method. The receiver adapter supplies the same three roles to the shared body.
+The second example is `flag ? first : (second ? other : fallback)`. The third executes one selected assignment. The infix operand has one left condition occurrence and **one right argument: a group containing the two RAW arms**. Its template declares left, depth, right and constant PRIORITY; PASS_ARGS_AS_IS is removed. Grouping does not evaluate either arm. The method obtains the condition and only the selected arm. Explicit depth is obtained only when demanded, and absence is not globally replaced by zero. A receiver adapter supplies the same roles to the shared body. [Depth](OPERATOR_DEPTH.en.md).
 
 <a id="colon-contexts"></a>
 ## 2. Colon contexts and graph boundaries
@@ -74,9 +74,9 @@ values[::-1] := values
 values[:] := 0
 ```
 
-In `(a b c) := (b c a)`, the grouper opens the left-hand group and gathers references to the places `a`, `b`, `c` back into one unnamed Structure (`[]@`) to pass in `left`. The `:=` operand recognizes a group of places from its type. On the right, `b`, `c`, `a` form the operand's own argument group. It pairs them with the places by position and checks that each value is admissible. [Group assignment](LMX_semantics.en.md#group-assign).
+In `(a b c) := (b c a)`, the grouper passes the complete left group as left and the complete right group as the single right argument. It does not open a sole group or rebuild a left wrapper. The := method consumes the left elements as places and the right elements according to its value contract, snapshots required RHS values, validates all pairs and then writes. [Group assignment](LMX_semantics.en.md#group-assign).
 
-For a store through a slice, the source array's element type determines the type of each destination. In `[]int`, storing `0` writes integer zero. In a Structure accessed as `Array<@>`, an element holds an address, and storing `0` writes the null address. The translator checks the types with `satisfies`. Assignment changes only the element's value. Its address and index follow the ordinary array rules for the execution mode. [Graph assignment](LMX_semantics.en.md#receiver-replacement).
+For a store through a slice, the source array element type determines each destination type. []int stores integer values directly; []@ stores raw void-pointer values, so an admitted zero is a null address there. An lmx graph slot requires an address of a valid arena value record, checked under its narrower conversion contract; an arbitrary []@ address is not implicitly admitted. Assignment changes the contents of the chosen storage slot, while a named field keeps its declared type and name-to-slot binding. [Graph assignment](LMX_semantics.en.md#receiver-replacement).
 
 A slice matches the element count and shape. All required RHS values and the destination are established before the first store. Overlapping selections therefore read the pre-write values, and RHS effects cannot silently retarget a store. The destination keeps its length and shape. Resizing uses an explicit operation such as `replaceRange` or `splice` under its own contract.
 
@@ -190,7 +190,7 @@ condition ? yes : no
 ```
 
 The method receives RAW occurrences: one condition through `left` and two
-arms through `right` in the infix form; the receiver supplies the same roles.
+arms together as one group in `right` in the infix form; the receiver supplies the same roles.
 It obtains the condition once in its original context, admits it under the
 ordinary `if` contract, then obtains only the selected arm in that arm's
 original context. The selected value keeps its identity. Neither grouping,

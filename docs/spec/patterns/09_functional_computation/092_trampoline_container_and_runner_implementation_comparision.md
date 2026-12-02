@@ -23,7 +23,7 @@ FxDone:
     required: value
     return: @FxBounce
     done:
-        @: result (copy(FxBounce))
+        @: result (int: done 0; @: value 0; @: next 0)
         result\done := 1
         result\value := value
         return: result
@@ -36,7 +36,7 @@ FxMore:
         @: shape FxKernel\signature(subject := thunk)
         if: length(shape\inputTypes) != 0
             throw: FxArity()
-        @: result (copy(FxBounce))
+        @: result (int: done 0; @: value 0; @: next 0)
         result\next := thunk
         return: result
 
@@ -44,7 +44,7 @@ FxTrampoline:
     @FxBounce: current
     return: @
     trampoline:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         @: empty (copy(()))
         while: current\done = 0
             @: record FxApply\apply(current\next; empty)
@@ -104,7 +104,7 @@ object Bounce {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — общая реализация | 549 | 34 |
+| LMX — общая реализация | 574 | 34 |
 | Haskell | <span style="color:#176233"><u>198</u></span> | 9 |
 | Scala | 303 | 13 |
 

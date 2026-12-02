@@ -29,12 +29,9 @@ The packet is reviewed through its local files and anchors.
 The author removed the proposed DATA-argument variants.
 
 **All three receivers use standard CODE arguments in every placement.** This
-includes their records inside a surrounding DATA Structure. The same general
-translator/evaluator argument mechanism applies; W/E does not acquire a special
-DATA-placement exception.
+includes their records inside a surrounding DATA Structure. The same general translator/evaluator argument mechanism applies. The target is selected first; one actual sequence fills its known DATA places. Alternative W/E readings do not select targets.
 
-A bare Structure reference and an anonymous Structure value are not themselves
-calls. An anonymous Structure can nevertheless contain calls or computed
+A named whole Structure source is explicitly supplied as `@Struct`; an existing pointer variable is supplied by value. Reached non-operator lmx links expand, including computed results, without implicitly calling the referenced Structure. Anonymous groups do not become lmx through their graph representation. An anonymous Structure can nevertheless contain calls or computed
 declarations. Their normal contracts determine when they execute. Grouping is
 neither a universal quotation nor a request to execute every initializer early.
 
@@ -114,25 +111,27 @@ that representation under an alternative name.
 
 ## 3. Integrated changes
 
+Current rule reconciliation: [1 December 2026](REVISION_2026-12-01_LMX.md). The following contract table is updated; dated execution receipts elsewhere on this page remain historical.
+
 | Area | Resulting contract | Principal files |
 | --- | --- | --- |
 | Callable structure | Ordinary C executes with its actual parent as DATA; call has code or args/code; R0 has no DATA/user actuals | Semantics, L2, kernel, CORE, guide |
 | Result | return in DATA is a result description; return in CODE returns a value; no synthesized return | Semantics, L2, guide |
 | Named signature | name :: data consumes a declaration identifier and the complete right-hand DATA; it creates a constant positional signature description | Semantics, grammar, L2, guide |
 | Structural versus signature matching | A structural template checks its required tree; positional signature matching checks ordered input types/count and result contract | Semantics, L2, kernel, CORE |
-| Selection | W/E are equal candidates; explicit actuals only; selected mapping is not expanded again | Semantics, L2, guide |
+| Selection | Explicit target first, known ordered DATA places, one actual sequence; computed lmx resumes the common processor without replaying effects | Semantics, L2, guide |
 | Binding | Own actual/default/autofill places; transparent caller place; former own-copy fallback; derived uninit for the specified inline local | Semantics, L2, kernel, CORE |
 | Admission stages | Nonexecuting construction checks; explicit interpreted build tests (after L1/C generation, before machine compilation); interpreted reached-call satisfies; prepared native contract; explicit satisfies in either path | Semantics, guide, kernel, CORE |
 | Receiving dynamic | Only the receiver permits caller lookup; plain receivers remain lexical, computed-type DATA declarations retain formal positions, and explicit passing remains ordinary | Semantics, guide, kernel |
-| Declaration actuals | DATA Structure; ordinary positional reception or explicit outer name := value; internal name is never matched to an input; transmission does not call the declaration | Semantics, guide, kernel |
+| Declaration actuals | The receiving contract preserves the declaration as DATA without executing its initializer during supply | Semantics, guide, kernel |
 | Iterate behavior | Step repeatedly executes the retained declaration; body uses the same receiving item and its original live demo.total place without an extra initializer call | Guide, semantics, coding instruction |
-| Operands | Ordinary resolution and unchanged left/reference, right/Array header. Structural grouper handles priorities/current-level sequences; separate application adaptation packages one left actual. Whole/sequence follows the receiving contract, without another opening pass. P0 and ordinary callable W/E remain separate | Semantics, grammar, L2, guide |
+| Operands | Infix left/depth/right, prefix depth/right, suffix left/depth; bilateral match first. Right is one value, possibly a group. Grouping selects occurrences, the operation consumes them, and reached lmx values use common matching/expansion | Semantics, grammar, L2, guide |
 | Raw expression arguments | Original occurrence/context, explicit sys eval, no hidden evaluation by dereference, no permanent graph cache | Semantics, guide, kernel |
 | Expression order | Demand dependencies, per-evaluation effect count, normal C ordering plus the specified exponentiation rule | Semantics, grammar, coding instruction |
 | Sys name/priority | Identifier spelling without value lookup; priority from the available operand's ordinary properties | Semantics, L2, guide |
 | Import | Root const declarations, including intrinsically constant user Structures; preserved source identity/parent; multiple sources | Semantics, guide |
-| Copy and merge | One source versus at least two admitted sources; field streams; explicit grouping for one Structure | Semantics, L2, kernel, guide |
-| Stream input and result | Always-CODE input algorithm; source count separate from output count; ordinary W/E; no destination model | All affected contracts and the field-stream observations |
+| Copy and merge | Copy transfers stored slot addresses and keeps original targets/parents. Merge deeply copies its used graph with one shared reference/parent map; first source supplies model slots | Semantics, L2, kernel, guide |
+| Stream input and result | Common CODE source consumption; input source count separate from output count; whole named sources use @Struct; no implicit destination model | All affected contracts and the field-stream observations |
 | Arrays and physical types | Common variable-length descriptor/storage model; direct canonical TypeRef immediately before value; ownership intervals do not determine type | L2, kernel, CORE |
 | Uninitialized graph leaves and graph assignment | `uninit:T` is code only with zero payload; no graph write into it; frame assignment leaves source unchanged; P01 resolved by the author | Semantics, L2, kernel, guide |
 | Native/editing | Explicit compilation/update boundary; no restoration of old load-dirty or automatic invalidation mechanisms | Semantics, L2, kernel |
@@ -237,7 +236,7 @@ implementation review.
 The companion review read the primary contracts, including the carried author
 requirements, the author clarification and the integrated supplements.
 The always-CODE source roles, const-root
-import identity, stream arities/grouping, independent copy maps, native-update
+import identity, stream arities/grouping, shallow-copy identity, independent merge graph maps, native-update
 boundary, local place behavior, test scheduling, and Message/Thread boundary were
 checked against those current rules. Derived inline-local and entry-role
 cases are recorded in §5; P01 records the author's completed answer and the
@@ -339,7 +338,7 @@ The root type/sequence/Pattern specifications have been applied to the uploaded 
 - `LMX_Fn_Receivers__API.b07`: `(a b c) .: copy(d)`.
 - `LMX_examples_and_analogies.ru.b17`: `(a b) .: copy(Pair)`.
 
-Это исторически записанный долг парсера для группового присваивания в указанной редакции. В текущем синтаксисе те же примеры записываются `(a b c) := copy(d)` и `(a b) := copy(Pair)`; старая запись в цитате не сохраняется как алиас. Дополнительную оболочку вокруг `copy` ради обхода долга возвращать не нужно. Результаты P0 прочитаны из предоставленного индекса; новый запуск настоящего парсера здесь не производился.
+Это исторически записанный долг парсера для группового присваивания в указанной редакции. В текущем синтаксисе пример с именованной структурой записывается `(a b) := (copy(@Pair))`: группировщик передаёт одну левую и одну правую группу, а `:=` потребляет их по своему договору. Если d уже является переменной указателя, используется `(a b c) := (copy(d))`. Старая запись в цитате не сохраняется как алиас; прежняя эквивалентность с неогруппированным потоком не переносится автоматически. Результаты P0 прочитаны из предоставленного индекса; новый запуск настоящего парсера здесь не производился.
 
 ### Что подтверждено на исходной загрузке
 

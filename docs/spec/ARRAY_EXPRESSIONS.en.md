@@ -4,11 +4,25 @@ This chapter is the Array-facing entry to the complete normative [tensor specifi
 
 ## 1. Values, types and selection
 
-An ordinary Structure is the Array type `[]@`. It participates in Array operations with the actual typed records of its elements; it is not excluded because it contains references or named fields. A method that cannot add, multiply or otherwise consume particular element types diagnoses that application. It does not ban the entire container class. Text is likewise an Array with its declared character element type. Whole-text and whole-object methods keep their own receiving contracts.
+`lmx` is a pointer to an existing LMX Structure, whose storage holds addresses
+of graph-record values. `[]@` is an ordinary Array of raw void pointers; `[]int`
+stores int values directly, and `[]lmx` stores Structure pointers. These contracts
+must not be conflated. Array operations use the actual admitted element type;
+a method that cannot consume an element diagnoses that application. Text remains
+an Array with its declared character element type.
 
-The Array header remains `parent/length/storage`. TypeRef points directly to a canonical immutable type description. The complete normalized left declaration determines that type: `[2][3]int` retains shape `(2,3)`, whereas `[][]int` retains two unspecified extents. Initializer rows validate rectangularity and flatten data without silently specializing `[][]int`. An operation obtains dimensions from the actual type, uniquely derivable information and its available instance access context; missing required dimensions cause a diagnostic. Flat operations remain valid when they do not need those dimensions.
+In an Expression or argument sequence, a nonoperator `lmx` is expanded at its
+current position and processing resumes at its first inserted occurrence.
+The rule applies equally to a computed `lmx` result. An ordinary Array or an
+anonymous grouping region does not acquire this behavior merely from its graph
+representation. A whole Structure is passed explicitly as `@Struct`. Grouping
+selects occurrences without executing them; each operation obtains values,
+places or unevaluated expressions according to its own contract.
 
-The system parent provides the complete instance descriptor/context, including a View's source and access map when needed. It is constructed with ordinary Structure templates and copy/merge. No extra LMX header field or second type system is introduced. Equality of length and capacity removes the need for extra reserve information; it does not forbid a parent context needed for lifetime or access. [Storage](ARRAY_STORAGE.en.md) distinguishes type, capacity and instance context.
+The existing Array object retains `parent/length/storage`; a `lmx` value stores
+only a pointer to that object, with no duplicated header. TypeRef points directly to a canonical immutable type description. The complete normalized left declaration determines that type: `[2][3]int` retains shape `(2,3)`, whereas `[][]int` retains two unspecified extents. Initializer rows validate rectangularity and flatten data without silently specializing `[][]int`. An operation obtains dimensions from the actual type, uniquely derivable information and its available instance access context; missing required dimensions cause a diagnostic. Flat operations remain valid when they do not need those dimensions.
+
+The system parent provides the complete instance descriptor/context, including a View's source and access map when needed. It is constructed with ordinary Structure templates and deep merge; copy only transfers ready field addresses and shares their targets. No extra LMX header field or second type system is introduced. Equality of length and capacity removes the need for extra reserve information; it does not forbid a parent context needed for lifetime or access. [Storage](ARRAY_STORAGE.en.md) distinguishes type, capacity and instance context.
 
 Stored references and ordinary graph identity are preserved. `struct[i]\[j]` is ordinary indexed path traversal, not evidence of another flat axis. A Structure containing Arrays can be consumed by methods that accept those values, but a rectangular tensor extent is not inferred from arbitrary nested fields or the first element.
 
@@ -44,7 +58,13 @@ Iterated Array shapes/frames match exactly. Scalars contribute no axes and can b
 <a id="inline"></a>
 ### 2.1. Inline Array values
 
-In VALUE position `[items]` constructs one anonymous freely typed `[]@` through common P0. This is one explicit Array VALUE, not an anonymous grouping node to unwrap. Its elements are obtained in the ordinary demand order; its first element does not select a dense primitive type. A typed constructor such as `[]int: [10 20]` uses the declared element requirement directly.
+In VALUE position `[items]` constructs one anonymous Array through common P0.
+Its element type and storage follow its ordinary constructor contract. The
+brackets do not assign type `lmx` or identify every Array with `[]@`. Elements
+are obtained in ordinary demand order; the first element is not trial-executed
+to choose a type. A typed constructor such as `[]int: [10 20]` uses the declared
+element requirement directly. Empty and singleton Arrays remain Array values;
+there is no special sole-argument or sole-Structure expansion rule.
 
 ```lmx
 int: a 1
@@ -87,7 +107,12 @@ Absent depth remains absent and selects the method's default. Ordinary arithmeti
 
 These examples use the rank-two A and B above. After selecting cells, the wrapper calls the **base handler without re-entering automatic Map**. `A .(1)* B` therefore does not silently map the row inputs again or reinterpret them as dot products: a scalar base `*` diagnoses them unless it has a separately admitted whole-cell contract. `A .(3)* B` fails because three outer axes do not exist. `A .(0)[*] B` likewise needs a base-product contract accepting scalar cells; absence of the modifier is the normal whole-product form.
 
-The explicit depth expression is obtained once on demand in its original context, not during grouping, priority calculation or candidate inspection. Common transport is left/depth/right, with missing left preserved. The operand itself establishes any prefix/infix equivalence.
+The explicit depth expression is obtained once on demand in its original
+context, not during grouping or priority calculation. Operator transport is
+infix `(left, depth, right)`, prefix `(depth, right)`, or suffix `(left, depth)`.
+The bilateral template is checked before either unilateral template. `right`
+is one argument, possibly an operator-free group or an Array. Missing sides
+remain absent; a method establishes its own admitted forms.
 
 `$x` or `$(expression)` holds an actual whole for the current traversal, obtaining it once without copying. For Z `(rows,cols)` and bias `(cols)`, `Z .(1)rowAdd $bias` passes a row and the whole bias. A declared rowAdd can explicitly write ordinary `+` in its body; the wrapper does not introduce that second Map automatically. With depth 0 it passes one Z element and the whole bias, never hidden bias[j].
 
@@ -182,7 +207,11 @@ int: c 3
 # a=2, b=3, c=1
 ```
 
-`(a b c) := copy(d)` uses the established group/field-stream consumer; extra parentheses are not required. No post-call global flattening pass is added. A ready Array destination retains its count, shape and identity. A declared reference PLACE keeps its separate ordinary reference-assignment admission; real row/plane regions do not have fictitious pointer slots to rebind.
+`(a b c) := copy(@d)` uses the group/field-stream consumer when d names the
+source Structure; the explicit pointer preserves d as the copy input. Copy
+moves stored addresses, without cloning their records. Any result whose type
+is `lmx` resumes the common expansion mechanism at its current position. No
+special single-argument or single-Structure rule is added. A ready Array destination retains its count, shape and identity. A declared reference PLACE keeps its separate ordinary reference-assignment admission; real row/plane regions do not have fictitious pointer slots to rebind.
 
 `slice .: source` broadcasts the RHS to the already selected destination shape. Align source axes to the right, pad missing leading axes with one, and require each source extent to equal its target extent or be one. Extent 1 may expand to zero; extent zero cannot expand to a positive length. The destination is not resized.
 
@@ -203,7 +232,7 @@ matrix[:][:] .: column
 
 `.(N).:` keeps the name **depth**; rank is the number of axes in the resulting target slice. For `(2,3,4)`, positive depth 1 selects `(3,4)`, depth 2 selects `(4)`, and zero means maximum and individual places. Its PLACE profile first prepares one RHS broadcast map to the **complete original target shape**. Depth then controls traversal granularity over those prepared places. It does not run generic exact-frame VALUE Map on raw RHS shapes. Thus RHS `(4)` is admitted for `(2,3,4)` at depth 0, 1 or 2; shape admission and the assignment map are unchanged. Prepared scalar places at depth zero are not rejected as non-slices. No extra ban on broadcasting inside a cell is introduced. All needed RHS values across the entire frame are retained before the first store.
 
-Both assignment contracts share preparation, snapshot, admission and store. Overlap uses pre-write RHS values; broadcasting need not materialize a repeated destination-sized RHS. Duplicate physical target addresses require an explicitly supported deterministic scatter/reduce rule, otherwise they are rejected. Compound updates resolve the target once, compute with the corresponding base operation, then reuse this writer. Prefix/postfix updates keep their ordinary result identity and pre-update snapshot rules.
+Both assignment contracts share preparation, snapshot, admission and store. Overlap uses pre-write RHS values; broadcasting need not materialize a repeated destination-sized RHS. Duplicate physical target addresses require an explicitly supported deterministic scatter/reduce rule, otherwise they are rejected. Compound updates resolve the target once, compute with the corresponding base operation, then reuse this writer. Prefix/suffix updates keep their ordinary result identity and pre-update snapshot rules.
 
 A VALUE slice retains its ordinary fresh-selection contract unless a View is explicitly selected. A PLACE slice supplies actual cells for this operation. Range resizing remains the separate replace/splice contract. Negative direct Array indexes remain invalid; use pointer arithmetic for a valid relative-address task. [Slices and ternary](TERNARY_AND_SLICES.en.md) define defaults and checked/native boundaries.
 
@@ -220,7 +249,14 @@ return: compress(scores; mask)
 `destination := fuse(expression)` and `slice .: fuse(expression)` first obtain the final fresh result, then perform ordinary assignment. A late arithmetic failure cannot silently leave a prefix written merely because fuse appears on the RHS. [Fusion](FUSION.en.md) defines the exact minimum and unsupported-plan diagnostics.
 
 <a id="implementation"></a>
-Preparation selects actual methods, roles, complete result requirements, dimensions and access maps. Ordinary structures/templates and copy/merge carry these settings and parent context. The executor still has to read and implement them. The graph is live; there is no expanded program clone, alternate namespace or eager evaluation during candidate discovery.
+Preparation uses the statically available method, role, type, dimension and
+access information. If demanded execution produces a `lmx`, processing resumes
+with its type-driven expansion; a complete final sequence need not be known
+before all execution. Ordinary Structures/templates and copy/merge carry
+settings and parent context. The executor consumes them without an expanded
+program clone, alternate namespace, eager evaluation of unused arguments or
+replaying a completed producer. Call arguments fill the already defined DATA
+places; alternative readings are not used to choose another same-named method.
 
 Malformed depth, unavailable required dimensions, incompatible shapes, invalid axis rules and unsupported plans are translator diagnostics when known, otherwise interpreter diagnostics at the reached operation. User expressions, scalar methods and external library failures retain their existing throws contracts. Error lists are copied from actual base methods, not fictitious dotted aliases.
 

@@ -423,7 +423,7 @@ def load_receipt(root, name, model_hash, expected_files, global_checks):
     return report, {"file": name, "sha256": sha(data), "source_sha256": report.get("source_sha256")}
 
 
-def verify(root):
+def verify(root, receipt_suffix=""):
     global_checks = Checks()
     model_path = root / "PUBLICATION_DATA.json"
     model_bytes = model_path.read_bytes()
@@ -443,8 +443,8 @@ def verify(root):
     receipts = {}
     receipt_info = {}
     for kind, suffix, filename in (
-        ("workbooks", ".xlsx", f"validation/workbook_publication_{model['edition'].replace('-', '')}.json"),
-        ("pdfs", ".pdf", f"validation/pdf_generation_{model['edition'].replace('-', '')}.json"),
+        ("workbooks", ".xlsx", f"validation/workbook_publication_{model['edition'].replace('-', '')}{'_' + receipt_suffix if receipt_suffix else ''}.json"),
+        ("pdfs", ".pdf", f"validation/pdf_generation_{model['edition'].replace('-', '')}{'_' + receipt_suffix if receipt_suffix else ''}.json"),
     ):
         receipts[kind], receipt_info[kind] = load_receipt(root, filename, model_hash,
                                                        [stem + suffix for stem, _, _ in outputs], global_checks)
@@ -501,9 +501,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--output", type=Path, help="Default: ROOT/validation/publication_checks.json")
+    parser.add_argument("--receipt-suffix", default="", help="Select a separately named revision receipt")
     args = parser.parse_args()
     root = args.root.resolve()
-    report = verify(root)
+    if args.receipt_suffix and not re.fullmatch(r"[A-Za-z0-9_]+", args.receipt_suffix):
+        parser.error("receipt suffix must use ASCII letters, numbers or underscore")
+    report = verify(root, args.receipt_suffix)
     output = args.output or root / "validation/publication_checks.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")

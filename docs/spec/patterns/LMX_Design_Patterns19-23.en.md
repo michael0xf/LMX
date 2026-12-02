@@ -20,7 +20,7 @@ A physical blank line closes the entire root syntax block. An inner `---` is use
 
 [Binding rules](../LMX_semantics.en.md#binding-places) · [Import](../LMX_semantics.en.md#import-receiver) · [Block boundaries](../LMX_grammar.en.md#levels) · [Operand contract](../LMX_semantics.en.md#operand-receiver)
 
-**Copying and field streams.** `import`, `copy`, and `merge` use ordinary CODE arguments in every placement. `copy` accepts one admitted source, while `merge` accepts at least two; both emit field streams. When one object is required, an explicit group collects that result: `(copy(Product))` or `(merge(Model Settings))`. The receiving structure is not an additional merge source. Written receivers remain in the source graph; namespace processing consumes their results. Ordinary callable W/E rules still apply after grouping. The Expression grouper produces a left segment and a right stream at the selected tree level; for a group of places the grouper collects the references in an unnamed Structure for `left`. The adapter passes one left argument and the right references in `right`. Thus `(a b) op (c d)` supplies one whole left group and two right items, while three adjacent right groups remain three items. The former anonymous-LEFT/sole-anonymous-RIGHT condition is a consequence of that plan and ABI, not an additional opening pass. P0 retains the graph. A ready value consumed as VALUE/TYPE/DATA does not automatically become CODE. In a CODE/Expression graph an anonymous Structure is always a group. A named Structure is a group when its parent differs from the current lexical parent; when those parents coincide, ordinary call processing applies. This decision uses the node name and parent, not whether the node was written inline or reached through a reference. The group case preserves the original parent and introduces no call. The grouper receives the graph without parentheses. A place-list assignment `(a b) := copy(Pair)` needs no extra group around copy. [Copying, composition and grouping][S]
+Expression selects one left and one right occurrence for an infix operator. In `(a b) op (c d)` both anonymous groups remain whole; the operation decides how to consume their members. There is no sole-group opening rule. Every obtained nonoperator `lmx`, including a computed result, expands at the current position and processing resumes with its first member. Anonymous groups are not `lmx`; explicit `@Struct` passes a structure or method whole. Grouping does not execute undemanded arguments or replay completed effects. Static analysis continues when a computed `lmx` becomes available. The target DATA slots are already established; alternative argument readings do not choose another function. [Common algorithm](../EXPRESSION_GROUPING.md).
 
 ## Comparison table
 
@@ -91,11 +91,11 @@ Light:
     int: theme 1
     return: @
     button:
-        return: derive(Button; (int: value theme))
+        return: derive(@Button; (int: value theme))
     frame:
-        return: derive(Frame; (int: value theme * 10))
+        return: derive(@Frame; (int: value theme * 10))
 
-Dark: merge(Light; (int: theme 2))
+Dark: merge(@Light; (int: theme 2))
 
 Client:
     @: factory
@@ -105,7 +105,7 @@ Client:
         @: frame factory\frame()
         return: frame\render(button := button)
     demo:
-        return: render(factory := Light) + render(factory := Dark)
+        return: render(factory := @Light) + render(factory := @Dark)
 ```
 Each factory method explicitly groups its merge stream before returning one product. The factory DATA is not a source of that composition.
 
@@ -141,16 +141,16 @@ Frame:
 Light:
     return: @
     button:
-        return: (merge(Button; (int: value 1)))
+        return: (merge(@Button; (int: value 1)))
     frame:
-        return: (merge(Frame; (int: value 10)))
+        return: (merge(@Frame; (int: value 10)))
 
 Dark:
     return: @
     button:
-        return: (merge(Button; (int: value 2)))
+        return: (merge(@Button; (int: value 2)))
     frame:
-        return: (merge(Frame; (int: value 20)))
+        return: (merge(@Frame; (int: value 20)))
 
 Client:
     @: factory
@@ -160,7 +160,7 @@ Client:
         @: frame factory\frame()
         return: frame\render()
     demo:
-        return: render(factory := Light) + render(factory := Dark)
+        return: render(factory := @Light) + render(factory := @Dark)
 ```
 ## 21. Flyweight
 
@@ -256,7 +256,7 @@ Room:
 Demo:
     return: int
     run:
-        @: room (copy(Room))
+        @: room (merge(@Room; ()))
         room\control\toggle()
         int: first room\fan\running
         room\fan\stop()
@@ -284,7 +284,7 @@ operands:
     copy: sys\OPERANDS_TEMPLATE
     return: int
     add:
-        return: \left + \right[0]
+        return: \left + \right
     example:
         int: n
         return: int
@@ -297,7 +297,7 @@ operands:
 
 `calculate(2)` evaluates `(2 + 3) + 2 = 7`; `calculate(5)` evaluates `(5 + 3) + 5 = 13`; `demo` adds the results. Both methods use the nested `example` group as DATA. That group sees `add` lexically, so no separate import is needed. The DATA of `add` itself is `operands`.
 
-`copy: sys\OPERANDS_TEMPLATE` supplies the common operand header. `PASS_ARGS_AS_IS 0` passes references to prepared values. `\left` reads the left value and `\right[0]` reads the first right value. For the outer `add`, the left value is already the result of the inner operation. The operation has its method's name; no separate `sys\operand` registration is needed. [Operand contract](../LMX_semantics.en.md#prepared-operands)
+The actual DATA selects the operator: check bilateral `left`, `depth`, `right` before unilateral `depth`, `right` or `left`, `depth`. `right` is one argument, including a whole group. Grouping selects occurrences without execution; the operation consumes a value, place or unevaluated source under its own contract. `\left` and `\right` read demanded values; `sys\eval` explicitly evaluates a source occurrence. `PRIORITY` remains a ready property and the concrete operation owns its result declaration. [Current contract](../EXPRESSION_GROUPING.md).
 
 ### Kernel template — explanatory code excluded from the count
 
@@ -307,15 +307,14 @@ sys:
     OPERANDS_TEMPLATE:
         @: left
         int: depth
-        []@: right
-        const: int: PASS_ARGS_AS_IS 0
+        @: right
         const: int: PRIORITY priority("+")
 ```
 The template uses general `@` references rather than constraining the arguments to `int`. Inside `sys`, the priority method is available as `priority("+")`. The template supplies no `return`: the concrete result is declared once in the application's `operands` as `return: int`. No repeated DATA declaration needs overriding, and no special copy rule is introduced.
 
 The application count includes the line that uses the template. Its definition belongs to the kernel and is excluded just as Python's and other languages' standard-library internals are excluded. It is shown here to make the origins of `left`, `right`, and the settings visible.
 
-Mode `PASS_ARGS_AS_IS 1` passes original occurrences for explicit evaluation through `sys\eval`; this example only needs mode `0`. Dereferencing alone does not execute code. The comparison demonstrates a retained computation and two execution contexts. A separate text parser, printing traversal, and a general runtime expression-tree builder are outside the scenario.
+The actual DATA selects the operator: check bilateral `left`, `depth`, `right` before unilateral `depth`, `right` or `left`, `depth`. `right` is one argument, including a whole group. Grouping selects occurrences without execution; the operation consumes a value, place or unevaluated source under its own contract. `\left` and `\right` read demanded values; `sys\eval` explicitly evaluates a source occurrence. `PRIORITY` remains a ready property and the concrete operation owns its result declaration. [Current contract](../EXPRESSION_GROUPING.md).
 
 **LMX: 159** non-whitespace characters, **266** characters including whitespace/LF, **12** lines. **Python: 185** non-whitespace characters. LMX is **14.05%** shorter by the primary metric in this pair. [Eight-language comparison](23_interpreter_comparison.md).
 

@@ -16,7 +16,7 @@ FxProfileRange:
     required: start stop step profile
     return: @
     range:
-        throws: copy(FxThrows\traversal) FxPredicate SequenceElement SequenceStep
+        throws: copy(@FxThrows\traversal) FxPredicate SequenceElement SequenceStep
         if: profile\direction != 1 && profile\direction != -1
             throw: SequenceStep()
         FxApply\apply(profile\validate; (start; stop; step))
@@ -41,7 +41,7 @@ FxCodecApply:
     required: value operation
     return: @
     apply:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         return: FxApply\apply(operation; FxSeqConcat\concat((FxOne\make(value); arguments)))
 
 FxProfileFormat:
@@ -51,7 +51,7 @@ FxProfileFormat:
     required: value profile
     return: @
     format:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         return: FxCodecApply\apply(value; profile; arguments)
 
 FxProfileParse:
@@ -61,7 +61,7 @@ FxProfileParse:
     required: source profile
     return: @
     parse:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         return: FxCodecApply\apply(source; profile; arguments)
 
 # These exact public text representations supply defaults only for text. They
@@ -74,13 +74,13 @@ FxTextTrim:
     required: text
     return: []char
     trim:
-        throws: copy(FxThrows\predicate) FxShape SequenceSize
+        throws: copy(@FxThrows\predicate) FxShape SequenceSize
         return: \FxSequenceTrim\trim(text; chars; 0; predicate; same)
     trimStart:
-        throws: copy(FxThrows\predicate) FxShape SequenceSize
+        throws: copy(@FxThrows\predicate) FxShape SequenceSize
         return: \FxSequenceTrim\trim(text; chars; 1; predicate; same)
     trimEnd:
-        throws: copy(FxThrows\predicate) FxShape SequenceSize
+        throws: copy(@FxThrows\predicate) FxShape SequenceSize
         return: \FxSequenceTrim\trim(text; chars; 2; predicate; same)
 
 FxTextPad:
@@ -90,10 +90,10 @@ FxTextPad:
     required: text width
     return: []char
     padLeft:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         return: \FxSequencePad\pad(text; width; fill; 0)
     padRight:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         return: \FxSequencePad\pad(text; width; fill; 1)
 
 FxTextJoin:
@@ -102,7 +102,7 @@ FxTextJoin:
     required: parts
     return: []char
     join:
-        throws: copy(FxThrows\mutation)
+        throws: copy(@FxThrows\mutation)
         return: \FxStdJoin\join(parts; separator)
 
 FxTextCycle:
@@ -112,5 +112,5 @@ FxTextCycle:
     required: items count
     return: []char
     cycle:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         return: \FxStdCycle\cycle(items; count; rejectNegative)

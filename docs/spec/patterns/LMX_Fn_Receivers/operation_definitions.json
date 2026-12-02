@@ -2547,7 +2547,7 @@
     {
       "name": "record",
       "signature": "record(left; right=())",
-      "scope": "prepared postfix capture; pointer to typed record, no value dereference",
+      "scope": "suffix value capture; pointer to typed record, no value dereference",
       "variants": [
         {
           "family": "default",
@@ -5657,7 +5657,7 @@
       "variants": [
         {
           "family": "default",
-          "api": "RxRepeatOperands\\optional",
+          "api": "RxOptionalOperand\\optional",
           "source": "src/regex/operands.lmx",
           "roles": [
             "DECLARED_INPUT_ROLES"
@@ -5666,14 +5666,14 @@
           "throws": "finite declared source contract plus actually reached adaptive preparation",
           "publication_status": "source_and_contract_integrated; runtime_NOT_RUN",
           "call": {
-            "target": "RxRepeatOperands\\optional",
+            "target": "RxOptionalOperand\\optional",
             "route": "existing-receiver",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
             ]
           },
           "operand": {
-            "target": "RxRepeatOperands\\optional",
+            "target": "RxOptionalOperand\\optional",
             "route": "role-aware-translator",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -5684,14 +5684,14 @@
       ],
       "forms": {
         "call": {
-          "target": "RxRepeatOperands\\optional",
+          "target": "RxOptionalOperand\\optional",
           "route": "existing-receiver",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
           ]
         },
         "operand": {
-          "target": "RxRepeatOperands\\optional",
+          "target": "RxOptionalOperand\\optional",
           "route": "role-aware-translator",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11166,7 +11166,6 @@
       ".(expression)op": "explicit integer depth actual; standard Map interprets zero as maximum logical-axis traversal and positive d as d outer axes; custom methods define their own meaning"
     },
     "ready_properties": [
-      "PASS_ARGS_AS_IS",
       "PRIORITY"
     ],
     "receiver_spelling": "quoted canonical base name and ordinary named depth actual on the selected outer profile",
@@ -11185,12 +11184,30 @@
       "scalar_and_held": "original scalars and explicitly held actuals add no frame axes; a held Array stays whole for this outer traversal",
       "array_rank_exhaustion": "positive d greater than an iterated Array rank is a translator/interpreter diagnostic",
       "base_invocation": "selected base body does not re-enter automatic Array mapping; nested explicit operations keep their own contracts",
-      "structure": "Structure is []@ and participates in Array expressions; struct[i]\\[j] is ordinary reference/index access, not another arrays-of-arrays kind",
+      "structure": "lmx points to an existing LMX structure and uses ordinary array access; []@ stores raw void pointers, []lmx stores lmx pointers; struct[i]\\[j] follows graph links rather than rectangular tensor axes",
       "scope": "Common Map profile; not a universal requirement on arbitrary custom handlers"
     },
     "provider_status": "PD01_REQUIRED_NOT_IMPLEMENTED; production_runtime_NOT_RUN",
     "whole_profile": "absent modifier keeps selected whole/role contract; explicit depth requires a declared compatible profile; standard Map zero means maximum, while custom handlers retain their own meaning",
     "diagnostics": "invalid axes/shape/profile/fuse and standard Map depth are translator/interpreter diagnostics; integer transport itself allows negative custom actuals; no fabricated FxDepth or synthetic throws",
-    "custom_depth_contract": "Direct custom operands receive int depth without being routed through asOperand/PD01; Array traversal, nonnegative limits and depth-versus-rank admission apply only when common Map or an explicitly compatible standard profile is selected"
+    "custom_depth_contract": "Direct custom operands receive int depth without being routed through asOperand/PD01; Array traversal, nonnegative limits and depth-versus-rank admission apply only when common Map or an explicitly compatible standard profile is selected",
+    "forms": {
+      "infix": [
+        "left",
+        "depth",
+        "right"
+      ],
+      "prefix": [
+        "depth",
+        "right"
+      ],
+      "suffix": [
+        "left",
+        "depth"
+      ]
+    },
+    "matching_order": "bilateral template before unilateral templates",
+    "right": "one selected occurrence, which may be a whole group or Array; no variadic right transport",
+    "consumption": "grouping selects without execution; operation consumes value, place or unevaluated source; demanded computed lmx continues common expansion"
   }
 }

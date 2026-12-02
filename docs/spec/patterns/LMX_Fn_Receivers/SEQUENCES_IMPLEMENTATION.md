@@ -14,19 +14,19 @@ common array-access boundaries and the ordinary prefix type machinery.
 ## 1. What was unified
 
 Universal sequence parameters are `@` references to existing values. A
-Structure already is the ordinary `[]@`; a dense `[]T` retains its actual
+An lmx pointer has a permitted graph-storage view as `[]@`; a dense `[]T` retains its actual
 element layout. No new List/Sequence wrapper, conversion receiver, or user
 requirement to call `records` before an operation is introduced.
 
 The algorithms share one element-access path, one representation-preserving
 allocation path, and ordinary callback transport. A selected Structure is one
-prepared actual. Reading it neither executes it nor applies W/E again.
+prepared actual. Reading it neither executes it nor repeats lmx expansion.
 Callbacks receive one explicit actual in map/filter/queries and two in
 foldl/scanl/zipWith. Their own additional defaults, uninitialized inputs,
 required/dynamic policies, full requirements, results, and declared exits
 remain those of the selected callable.
 
-Every collection operation has its ordinary receiver and common operand form under one canonical name. `map`, `slice` and `replaceRange` reuse the original body and full contract; the existing Expression mechanism and actor publication route the prepared roles. Existing numeric Expression operands retain their arithmetic/scalar-expansion semantics. The tree grouper handles priorities, groups and field streams; the separate application adapter packages left as one actual and the current right stream as references. Collection adapters use that prepared vector without an extra opening pass and never recursively flatten returned arrays passed as values. See [structural grouping](../../LMX_semantics.en.md#expression-structural-grouping), [operation forms](../../OPERATION_FORMS.md) and [publication](PUBLICATION_CONTRACT.md).
+Expression selects one left and one right occurrence for an infix operator. In `(a b) op (c d)` both anonymous groups remain whole; the operation decides how to consume their members. There is no sole-group opening rule. Every obtained nonoperator `lmx`, including a computed result, expands at the current position and processing resumes with its first member. Anonymous groups are not `lmx`; explicit `@Struct` passes a structure or method whole. Grouping does not execute undemanded arguments or replay completed effects. Static analysis continues when a computed `lmx` becomes available. The target DATA slots are already established; alternative argument readings do not choose another function. [Common algorithm](../../EXPRESSION_GROUPING.md).
 
 `index` is the sequence search receiver. It returns the existing Maybe.
 It is distinct from Regex `find(source; pattern)`, whose result is a Match;
@@ -233,20 +233,7 @@ permit writing B bytes into A storage.
 
 ## 6. Result and effect contracts
 
-| Family | Storage/result behavior |
-| --- | --- |
-| map/scanl/zip/zipWith/bind/list | New ordinary `[]@`; arbitrary result types retained |
-| filter/slice/reverse/select/compress/omit/reorder | New outer container preserving the source's physical element profile |
-| foldl | Last accumulator reference; empty input returns the original seed |
-| scanl | Seed followed by every returned state; no automatic deep snapshots |
-| zip/zipWith | Stop at the shorter input; zip pairs retain `first` and `second` fields |
-| transpose | First validate equal row lengths; result columns are ordinary `[]@` |
-| traverse | Existing Maybe; stop at first none; success contains `[]@` |
-| groupBy | Stable groups with key/items; one selected keyOf call per element, or the item itself; optional sameKey uses shared equality by default |
-| project | Select followed by one ordinary copy operation and one shared copy map |
-| concat | Same complete dense T in all parts gives dense T; all other valid combinations give `[]@` |
-| replaceRange/append/insert/deleteAt | Mutate the existing target and return that same target |
-| splice | Mutate the existing target and return a new outer container of the values removed from its pre-write `[begin,end)` |
+`copy` transfers stored addresses into distinct slots while retaining addressed records and their parents. `merge` instead deeply composes its explicit sources through one common graph map, preserving shared targets/cycles and remapping copied internal parents under the independent/immutable rules. The receiving DATA is not an implicit source. Fresh declarations or multi-source merge provide independent mutable state; duplicate same-level variable declarations are rejected. [Storage and assignment](../../ARRAY_STORAGE.en.md).
 
 The container's slots are independent of the source's slots. Shared referenced
 targets remain shared. Selecting an uninitialized record does not read its
@@ -265,11 +252,7 @@ implicit/system failures are not converted to false, none, or success.
 
 ## 7. Mutation algorithm and identity
 
-`replaceRange` first validates `[begin,end)`, the source sequence, the new
-length, and all inserted values. It stages exactly the inserted values in a
-temporary container of the target's actual profile. This conservative path is
-safe even when values is target or overlaps its storage. It does not deep-copy
-targets, owners, code, or dynamic environments.
+`copy` transfers stored addresses into distinct slots while retaining addressed records and their parents. `merge` instead deeply composes its explicit sources through one common graph map, preserving shared targets/cycles and remapping copied internal parents under the independent/immutable rules. The receiving DATA is not an implicit source. Fresh declarations or multi-source merge provide independent mutable state; duplicate same-level variable declarations are rejected. [Storage and assignment](../../ARRAY_STORAGE.en.md).
 
 After successful preparation, it reserves capacity. A growth moves the tail
 backwards after resize; shrink/equal length moves it forwards before final

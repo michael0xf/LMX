@@ -56,7 +56,7 @@ for index, d in enumerate(definitions, 1):
     row = {'id':index, 'name':name, 'public_name':name, 'api':first['api'], 'source':first['source'], 'signature':d['signature'], 'scope':d['scope'], 'status':'BODY_WITH_BRIDGE', 'implementation_layer':'core', 'availability':'source_and_publication_contract', 'namespace_root':'fun\\const', 'lmx_executed':False, 'forms':d['forms'], 'variants':d['variants']}
     row['former_name'] = next((e['old'] for e in migration['entries'] if e['new']==name), None)
     rows.append(row)
-    public.append('        @: '+spell(name)+' '+first['api'])
+    public.append('        @: '+spell(name)+' @'+first['api'])
     if index > 1:
         families.append('    ---')
     families.append('    '+spell(name)+':')
@@ -64,8 +64,8 @@ for index, d in enumerate(definitions, 1):
         assert (R/variant['source']).is_file(), variant
         if variant['operand']['route']=='asOperand':
             field = variant['operand']['target'].split('\\')[-1]
-            operands.append('        @: '+field+' FxAsOperand\\asOperand('+variant['api']+'; sys\\priority("+"))')
-        families += ['        '+variant['family']+':', '            @: call '+variant['call']['target'], '            @: operand '+variant['operand']['target']]
+            operands.append('        @: '+field+' FxAsOperand\\asOperand(@'+variant['api']+'; sys\\priority("+"))')
+        families += ['        '+variant['family']+':', '            @: call @'+variant['call']['target'], '            @: operand '+('' if variant['operand']['route']=='asOperand' else '@')+variant['operand']['target']]
 write_lmx(R/'src/public.lmx', public)
 write_lmx(R/'src/public_operands.lmx', operands)
 write_lmx(R/'src/public_families.lmx', families)
@@ -73,7 +73,7 @@ write_lmx(R/'src/public_families.lmx', families)
 lines = ['# Canonical library operations and their two forms', '',
     f'{len(rows)} canonical names. Every input export is accounted for in [the migration inventory](CANONICAL_MIGRATION.json). Former names are not callable aliases.', '',
     'Both forms use the same algorithms and real owner DATA. Complete family/role binding, adaptive capture and exact result projection are defined in [PUBLICATION_CONTRACT.md](PUBLICATION_CONTRACT.md). Runtime execution is **NOT_RUN**.', '',
-    'Operand DATA order is `left`, optional `int: depth`, `right`, with ready `PASS_ARGS_AS_IS` and `PRIORITY`. Absent depth preserves the ordinary method contract. Explicit `.(expression)op` uses zero for maximum logical-axis traversal and positive d for d outer axes. Positive d above an Array rank is diagnosed. The selected base entry is called without re-entering automatic Array Map. Ordinary operations are elementwise; [*] is matmul and .(1)[*] gives row dot products. There is no .op shorthand or array-of-arrays primitive. Structure/[]@ and text participate through actual types. Whole/RAW/DATA/TYPE/PLACE profiles retain their consuming roles. PD01 is required production integration, not a passed runtime implementation. Settings are ordinary LMX structures. See [source tensor contracts](TENSOR_OPERATIONS_IMPLEMENTATION.md).', '',
+    'Operator shapes are infix `left/depth/right`, prefix `depth/right`, and suffix `left/depth`; bilateral matching precedes unilateral matching. `right` is one argument, possibly a whole group. Grouping selects occurrences without execution; consumer roles determine value, place or unevaluated consumption. Every obtained nonoperator `lmx`, including computed results, expands through the common mechanism; explicit `@Struct` passes the structure whole. The only ready common property is `PRIORITY`. Optional depth, maximum zero in common Map, exact results and PD01 integration retain their documented contracts. Runtime execution is **NOT_RUN**.', '',
     '| Name | Ordinary form | Implementations and operand form |', '| --- | --- | --- |']
 for row in rows:
     variants = '; '.join(f"**{v['family']}** [{markdown_code(v['api'])}]({v['source']}) → {markdown_code(v['operand']['target'])} ({v['operand']['route']})" for v in row['variants'])

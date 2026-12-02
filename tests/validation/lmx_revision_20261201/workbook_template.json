@@ -1,0 +1,1675 @@
+{
+  "audit": "workbook-native-template-preservation",
+  "created_at_utc": "2026-12-02T03:16:43.020681+00:00",
+  "baseline_root": "<original-archive>/LMX/docs/spec/patterns",
+  "current_root": "docs/spec/patterns",
+  "recorded_current_checks": "<revision-workspace>/outputs/publication/saved-workbook-checks.json",
+  "read_only": true,
+  "workbook_writes": false,
+  "checker_python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "checker_paths": [
+    "/home/agent/.codex/skills/builtins/spreadsheets/container_tools/check_formulas.py",
+    "/home/agent/.codex/skills/builtins/spreadsheets/container_tools/check_worksheet_order.py"
+  ],
+  "status": "PASS",
+  "summary": {
+    "workbooks": 16,
+    "worksheets": 28,
+    "identical_formula_style_diagnostics": 16,
+    "identical_full_formula_checker_output": 0,
+    "resolved_baseline_calculation_settings_findings": 16,
+    "baseline_formula_exit1": 16,
+    "current_formula_exit1": 16,
+    "all_native_cf_unchanged": true,
+    "all_styles_xml_byte_identical": true,
+    "all_cell_formulas_unchanged": true,
+    "all_defined_names_unchanged": true,
+    "isnumber_cf_expression_count": 1149,
+    "worksheet_order_checks_baseline_pass": 16,
+    "worksheet_order_checks_current_pass": 16,
+    "new_diagnostic_files": [],
+    "changed_native_formula_style_files": [],
+    "changed_existing_cell_styles": [],
+    "inputs_changed_during_checks": []
+  },
+  "conclusion": "The full-workbook formula checker flags inherited ISNUMBER expressions in native conditional formatting in both baseline and current workbooks. The ISNUMBER formula-style diagnostics are identical; native CF, saved styles, cell formulas and defined names were preserved. The baseline additionally reports calcMode=auto and iterate=False; the current files resolve those settings findings with autoNoTable and iterate=True. No new diagnostic was introduced by this revision. The remaining nonzero checker exit is not a newly observed Excel calculation error.",
+  "limits": [
+    "Read-only XML and checker comparison; no native Excel application recalculation was performed.",
+    "The checklist deliberately does not run set_default_font.py or any mutating formatter on baseline or current workbooks.",
+    "Worksheet data values may be updated later by the parent publication step; the compared CF/formula/style hashes identify the retained template parts."
+  ],
+  "workbooks": [
+    {
+      "file": "01_ui_and_navigation/LMX_Comparison_01_ui_and_navigation.xlsx",
+      "baseline_sha256": "176ea80e089301e0216a88262067e83bc44c94f4ba3eb6cdbf3d62e58a7cc9b6",
+      "current_sha256": "953edbcff1f9a437fecd151eb404c02eb644644e0d2f6c757637fa686e39bf29",
+      "inputs_unchanged_during_readonly_checks": true,
+      "styles_xml_unchanged": true,
+      "styles_xml_sha256": {
+        "baseline": "accdd0e265558923b02cb632036b849871ef0b9aaf88adf9c81a6efa2b3631ac",
+        "current": "accdd0e265558923b02cb632036b849871ef0b9aaf88adf9c81a6efa2b3631ac"
+      },
+      "native_conditional_formatting_unchanged": true,
+      "conditional_formatting_blocks": {
+        "baseline": 21,
+        "current": 21
+      },
+      "isnumber_cf_expressions": {
+        "baseline": 21,
+        "current": 21
+      },
+      "conditional_formatting_sha256": {
+        "baseline": "62c72d9f74bf68374837715f5e6a8eb6b20b964504532df35b03ec9b7cc156a7",
+        "current": "62c72d9f74bf68374837715f5e6a8eb6b20b964504532df35b03ec9b7cc156a7"
+      },
+      "cell_formulas_unchanged": true,
+      "cell_formula_count": {
+        "baseline": 0,
+        "current": 0
+      },
+      "defined_names_unchanged": true,
+      "calculation_properties": {
+        "baseline": [],
+        "current": [
+          {
+            "calcMode": "autoNoTable",
+            "iterate": "1",
+            "iterateCount": "100",
+            "iterateDelta": "0.001"
+          }
+        ]
+      },
+      "checks": {
+        "check_formulas.py": {
+          "baseline": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 21; examples: Сравнение!C7 conditional formatting, Сравнение!D7 conditional formatting, Сравнение!E7 conditional formatting, Сравнение!C8 conditional formatting, Сравнение!D8 conditional formatting, Сравнение!E8 conditional formatting\nincorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True\nApply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only.\n"
+          },
+          "current": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 21; examples: Сравнение!C7 conditional formatting, Сравнение!D7 conditional formatting, Сравнение!E7 conditional formatting, Сравнение!C8 conditional formatting, Сравнение!D8 conditional formatting, Сравнение!E8 conditional formatting\n"
+          },
+          "identical_diagnostics": false,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": [
+            "incorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True",
+            "Apply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only."
+          ]
+        },
+        "check_worksheet_order.py": {
+          "baseline": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (1 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "current": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (1 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "identical_diagnostics": true,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": []
+        }
+      },
+      "current_formula_diagnostic_matches_recorded_check": true,
+      "worksheets": [
+        {
+          "part": "xl/worksheets/sheet1.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        }
+      ]
+    },
+    {
+      "file": "02_architecture_and_boundaries/LMX_Comparison_02_architecture_and_boundaries.xlsx",
+      "baseline_sha256": "f4717c4213afc875f3059e066c67db04d11f3a64702288327dd9f0207bb6dc7a",
+      "current_sha256": "9adfc384ec1c0524a1a6b4acddee4d017a4371d8f7dcd5e476107f740e79cf47",
+      "inputs_unchanged_during_readonly_checks": true,
+      "styles_xml_unchanged": true,
+      "styles_xml_sha256": {
+        "baseline": "bdfa991acbcbcebc6e4243090073eac22fb1d0bd9b22d8920cc8e33e8a9d90c0",
+        "current": "bdfa991acbcbcebc6e4243090073eac22fb1d0bd9b22d8920cc8e33e8a9d90c0"
+      },
+      "native_conditional_formatting_unchanged": true,
+      "conditional_formatting_blocks": {
+        "baseline": 36,
+        "current": 36
+      },
+      "isnumber_cf_expressions": {
+        "baseline": 36,
+        "current": 36
+      },
+      "conditional_formatting_sha256": {
+        "baseline": "d6cb65cc557bc6a286d9fd037f473779246dc3fe18850ce03b8f0f53d9002f3c",
+        "current": "d6cb65cc557bc6a286d9fd037f473779246dc3fe18850ce03b8f0f53d9002f3c"
+      },
+      "cell_formulas_unchanged": true,
+      "cell_formula_count": {
+        "baseline": 0,
+        "current": 0
+      },
+      "defined_names_unchanged": true,
+      "calculation_properties": {
+        "baseline": [],
+        "current": [
+          {
+            "calcMode": "autoNoTable",
+            "iterate": "1",
+            "iterateCount": "100",
+            "iterateDelta": "0.001"
+          }
+        ]
+      },
+      "checks": {
+        "check_formulas.py": {
+          "baseline": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 36; examples: Сравнение!C7 conditional formatting, Сравнение!D7 conditional formatting, Сравнение!E7 conditional formatting, Сравнение!C8 conditional formatting, Сравнение!D8 conditional formatting, Сравнение!E8 conditional formatting\nincorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True\nApply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only.\n"
+          },
+          "current": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 36; examples: Сравнение!C7 conditional formatting, Сравнение!D7 conditional formatting, Сравнение!E7 conditional formatting, Сравнение!C8 conditional formatting, Сравнение!D8 conditional formatting, Сравнение!E8 conditional formatting\n"
+          },
+          "identical_diagnostics": false,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": [
+            "incorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True",
+            "Apply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only."
+          ]
+        },
+        "check_worksheet_order.py": {
+          "baseline": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (1 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "current": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (1 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "identical_diagnostics": true,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": []
+        }
+      },
+      "current_formula_diagnostic_matches_recorded_check": true,
+      "worksheets": [
+        {
+          "part": "xl/worksheets/sheet1.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        }
+      ]
+    },
+    {
+      "file": "03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.xlsx",
+      "baseline_sha256": "493b5161174955e14913390942dff9577263ce6ef49a87c30dbbb882bb364ee2",
+      "current_sha256": "ef6b050180b53e9c9b37273c57a30154069e182cf02757fdc3211aa255ea9a37",
+      "inputs_unchanged_during_readonly_checks": true,
+      "styles_xml_unchanged": true,
+      "styles_xml_sha256": {
+        "baseline": "16d7d72142a7597645e28e061f70441a3c79abcaf02629651145861e91a703db",
+        "current": "16d7d72142a7597645e28e061f70441a3c79abcaf02629651145861e91a703db"
+      },
+      "native_conditional_formatting_unchanged": true,
+      "conditional_formatting_blocks": {
+        "baseline": 66,
+        "current": 66
+      },
+      "isnumber_cf_expressions": {
+        "baseline": 66,
+        "current": 66
+      },
+      "conditional_formatting_sha256": {
+        "baseline": "e18803f9a082595c986f4211f01117ab53c0db23c863ca0f65360e82ddd63d39",
+        "current": "e18803f9a082595c986f4211f01117ab53c0db23c863ca0f65360e82ddd63d39"
+      },
+      "cell_formulas_unchanged": true,
+      "cell_formula_count": {
+        "baseline": 0,
+        "current": 0
+      },
+      "defined_names_unchanged": true,
+      "calculation_properties": {
+        "baseline": [],
+        "current": [
+          {
+            "calcMode": "autoNoTable",
+            "iterate": "1",
+            "iterateCount": "100",
+            "iterateDelta": "0.001"
+          }
+        ]
+      },
+      "checks": {
+        "check_formulas.py": {
+          "baseline": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 66; examples: Сравнение!C7 conditional formatting, Сравнение!D7 conditional formatting, Сравнение!E7 conditional formatting, Сравнение!C8 conditional formatting, Сравнение!D8 conditional formatting, Сравнение!E8 conditional formatting\nincorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True\nApply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only.\n"
+          },
+          "current": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 66; examples: Сравнение!C7 conditional formatting, Сравнение!D7 conditional formatting, Сравнение!E7 conditional formatting, Сравнение!C8 conditional formatting, Сравнение!D8 conditional formatting, Сравнение!E8 conditional formatting\n"
+          },
+          "identical_diagnostics": false,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": [
+            "incorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True",
+            "Apply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only."
+          ]
+        },
+        "check_worksheet_order.py": {
+          "baseline": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (1 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "current": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (1 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "identical_diagnostics": true,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": []
+        }
+      },
+      "current_formula_diagnostic_matches_recorded_check": true,
+      "worksheets": [
+        {
+          "part": "xl/worksheets/sheet1.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        }
+      ]
+    },
+    {
+      "file": "04_events_and_consistency/LMX_Comparison_04_events_and_consistency.xlsx",
+      "baseline_sha256": "fbf2241deeb1c0422f98acf4d704fc93c914bee5fd4f7858334d750765b62c1a",
+      "current_sha256": "9fb88fdf9ed2d00e53ea81ec7b7ff8a78e19de573f839079c00ca8d295d5bde6",
+      "inputs_unchanged_during_readonly_checks": true,
+      "styles_xml_unchanged": true,
+      "styles_xml_sha256": {
+        "baseline": "a19559ed892d226d51f2d24a21c686abd0c4b00d71ea7d80253178bf6c207db6",
+        "current": "a19559ed892d226d51f2d24a21c686abd0c4b00d71ea7d80253178bf6c207db6"
+      },
+      "native_conditional_formatting_unchanged": true,
+      "conditional_formatting_blocks": {
+        "baseline": 27,
+        "current": 27
+      },
+      "isnumber_cf_expressions": {
+        "baseline": 27,
+        "current": 27
+      },
+      "conditional_formatting_sha256": {
+        "baseline": "3d50fce577bc43d55496fd5cc86ebead694d15564e3fd16ad13cd963d3db984f",
+        "current": "3d50fce577bc43d55496fd5cc86ebead694d15564e3fd16ad13cd963d3db984f"
+      },
+      "cell_formulas_unchanged": true,
+      "cell_formula_count": {
+        "baseline": 0,
+        "current": 0
+      },
+      "defined_names_unchanged": true,
+      "calculation_properties": {
+        "baseline": [],
+        "current": [
+          {
+            "calcMode": "autoNoTable",
+            "iterate": "1",
+            "iterateCount": "100",
+            "iterateDelta": "0.001"
+          }
+        ]
+      },
+      "checks": {
+        "check_formulas.py": {
+          "baseline": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 27; examples: Сравнение!C7 conditional formatting, Сравнение!D7 conditional formatting, Сравнение!E7 conditional formatting, Сравнение!C8 conditional formatting, Сравнение!D8 conditional formatting, Сравнение!E8 conditional formatting\nincorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True\nApply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only.\n"
+          },
+          "current": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 27; examples: Сравнение!C7 conditional formatting, Сравнение!D7 conditional formatting, Сравнение!E7 conditional formatting, Сравнение!C8 conditional formatting, Сравнение!D8 conditional formatting, Сравнение!E8 conditional formatting\n"
+          },
+          "identical_diagnostics": false,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": [
+            "incorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True",
+            "Apply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only."
+          ]
+        },
+        "check_worksheet_order.py": {
+          "baseline": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (1 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "current": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (1 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "identical_diagnostics": true,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": []
+        }
+      },
+      "current_formula_diagnostic_matches_recorded_check": true,
+      "worksheets": [
+        {
+          "part": "xl/worksheets/sheet1.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        }
+      ]
+    },
+    {
+      "file": "05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.xlsx",
+      "baseline_sha256": "0fc01c80336ae2a7d8a9e102c62e3ac3e4c6ac582e359adfcf68381741d4ebcf",
+      "current_sha256": "b72b78d5ed666bdc2e1c9f2d9fc1cac6fdd3dd79dd88915e9acc0ddb3f5d8ac4",
+      "inputs_unchanged_during_readonly_checks": true,
+      "styles_xml_unchanged": true,
+      "styles_xml_sha256": {
+        "baseline": "df836a224870a795d45a1696270309a843d8477052c759be41265340657b0a7a",
+        "current": "df836a224870a795d45a1696270309a843d8477052c759be41265340657b0a7a"
+      },
+      "native_conditional_formatting_unchanged": true,
+      "conditional_formatting_blocks": {
+        "baseline": 42,
+        "current": 42
+      },
+      "isnumber_cf_expressions": {
+        "baseline": 42,
+        "current": 42
+      },
+      "conditional_formatting_sha256": {
+        "baseline": "93c178f95c54581dd66bad0b00c03666600ed1d4dec1e74f9918dc09fa6997e9",
+        "current": "93c178f95c54581dd66bad0b00c03666600ed1d4dec1e74f9918dc09fa6997e9"
+      },
+      "cell_formulas_unchanged": true,
+      "cell_formula_count": {
+        "baseline": 0,
+        "current": 0
+      },
+      "defined_names_unchanged": true,
+      "calculation_properties": {
+        "baseline": [],
+        "current": [
+          {
+            "calcMode": "autoNoTable",
+            "iterate": "1",
+            "iterateCount": "100",
+            "iterateDelta": "0.001"
+          }
+        ]
+      },
+      "checks": {
+        "check_formulas.py": {
+          "baseline": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 42; examples: Сравнение!C7 conditional formatting, Сравнение!D7 conditional formatting, Сравнение!E7 conditional formatting, Сравнение!C8 conditional formatting, Сравнение!D8 conditional formatting, Сравнение!E8 conditional formatting\nincorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True\nApply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only.\n"
+          },
+          "current": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 42; examples: Сравнение!C7 conditional formatting, Сравнение!D7 conditional formatting, Сравнение!E7 conditional formatting, Сравнение!C8 conditional formatting, Сравнение!D8 conditional formatting, Сравнение!E8 conditional formatting\n"
+          },
+          "identical_diagnostics": false,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": [
+            "incorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True",
+            "Apply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only."
+          ]
+        },
+        "check_worksheet_order.py": {
+          "baseline": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (1 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "current": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (1 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "identical_diagnostics": true,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": []
+        }
+      },
+      "current_formula_diagnostic_matches_recorded_check": true,
+      "worksheets": [
+        {
+          "part": "xl/worksheets/sheet1.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        }
+      ]
+    },
+    {
+      "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.xlsx",
+      "baseline_sha256": "326141a34e557485fa1cb5ea66ec7de333d29b25c0009b73bd3c38a746baf895",
+      "current_sha256": "2958f459abd1e0bb6d1d14aed1968478ae81289408b7825d78b8eeee62c57c59",
+      "inputs_unchanged_during_readonly_checks": true,
+      "styles_xml_unchanged": true,
+      "styles_xml_sha256": {
+        "baseline": "0db70a84abe0d3354307556828ee4028c83b19901f5b3174eacf45b71ded6b4c",
+        "current": "0db70a84abe0d3354307556828ee4028c83b19901f5b3174eacf45b71ded6b4c"
+      },
+      "native_conditional_formatting_unchanged": true,
+      "conditional_formatting_blocks": {
+        "baseline": 45,
+        "current": 45
+      },
+      "isnumber_cf_expressions": {
+        "baseline": 45,
+        "current": 45
+      },
+      "conditional_formatting_sha256": {
+        "baseline": "bd4426a8221e5136d0a5cf8d3315526a8fe58901d8c6da8cb28dc9632ee98f11",
+        "current": "bd4426a8221e5136d0a5cf8d3315526a8fe58901d8c6da8cb28dc9632ee98f11"
+      },
+      "cell_formulas_unchanged": true,
+      "cell_formula_count": {
+        "baseline": 0,
+        "current": 0
+      },
+      "defined_names_unchanged": true,
+      "calculation_properties": {
+        "baseline": [],
+        "current": [
+          {
+            "calcMode": "autoNoTable",
+            "iterate": "1",
+            "iterateCount": "100",
+            "iterateDelta": "0.001"
+          }
+        ]
+      },
+      "checks": {
+        "check_formulas.py": {
+          "baseline": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 45; examples: Сравнение!C7 conditional formatting, Сравнение!D7 conditional formatting, Сравнение!E7 conditional formatting, Сравнение!C8 conditional formatting, Сравнение!D8 conditional formatting, Сравнение!E8 conditional formatting\nincorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True\nApply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only.\n"
+          },
+          "current": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 45; examples: Сравнение!C7 conditional formatting, Сравнение!D7 conditional formatting, Сравнение!E7 conditional formatting, Сравнение!C8 conditional formatting, Сравнение!D8 conditional formatting, Сравнение!E8 conditional formatting\n"
+          },
+          "identical_diagnostics": false,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": [
+            "incorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True",
+            "Apply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only."
+          ]
+        },
+        "check_worksheet_order.py": {
+          "baseline": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (1 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "current": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (1 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "identical_diagnostics": true,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": []
+        }
+      },
+      "current_formula_diagnostic_matches_recorded_check": true,
+      "worksheets": [
+        {
+          "part": "xl/worksheets/sheet1.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        }
+      ]
+    },
+    {
+      "file": "08_objects_and_composition/LMX_Comparison_08_objects_and_composition.xlsx",
+      "baseline_sha256": "e3c47b3411a0bdf9ce65185afe787c604690afcbac2cae3369809ac71f733048",
+      "current_sha256": "b0731738ff42c4442129429745d552b52f72aa56b1af9b46d539b86c3da34e3e",
+      "inputs_unchanged_during_readonly_checks": true,
+      "styles_xml_unchanged": true,
+      "styles_xml_sha256": {
+        "baseline": "e9c388cd6d4c4f025f35abb393a1c5cd7b055a1bfd6ffdcad58e9bbdb00ad5d3",
+        "current": "e9c388cd6d4c4f025f35abb393a1c5cd7b055a1bfd6ffdcad58e9bbdb00ad5d3"
+      },
+      "native_conditional_formatting_unchanged": true,
+      "conditional_formatting_blocks": {
+        "baseline": 30,
+        "current": 30
+      },
+      "isnumber_cf_expressions": {
+        "baseline": 30,
+        "current": 30
+      },
+      "conditional_formatting_sha256": {
+        "baseline": "72ec6e5c7ac97e3c3775a9c02bc235c063c97da36cd09f260cafabe87c702860",
+        "current": "72ec6e5c7ac97e3c3775a9c02bc235c063c97da36cd09f260cafabe87c702860"
+      },
+      "cell_formulas_unchanged": true,
+      "cell_formula_count": {
+        "baseline": 0,
+        "current": 0
+      },
+      "defined_names_unchanged": true,
+      "calculation_properties": {
+        "baseline": [],
+        "current": [
+          {
+            "calcMode": "autoNoTable",
+            "iterate": "1",
+            "iterateCount": "100",
+            "iterateDelta": "0.001"
+          }
+        ]
+      },
+      "checks": {
+        "check_formulas.py": {
+          "baseline": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 30; examples: Сравнение!C7 conditional formatting, Сравнение!D7 conditional formatting, Сравнение!E7 conditional formatting, Сравнение!C8 conditional formatting, Сравнение!D8 conditional formatting, Сравнение!E8 conditional formatting\nincorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True\nApply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only.\n"
+          },
+          "current": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 30; examples: Сравнение!C7 conditional formatting, Сравнение!D7 conditional formatting, Сравнение!E7 conditional formatting, Сравнение!C8 conditional formatting, Сравнение!D8 conditional formatting, Сравнение!E8 conditional formatting\n"
+          },
+          "identical_diagnostics": false,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": [
+            "incorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True",
+            "Apply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only."
+          ]
+        },
+        "check_worksheet_order.py": {
+          "baseline": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (1 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "current": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (1 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "identical_diagnostics": true,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": []
+        }
+      },
+      "current_formula_diagnostic_matches_recorded_check": true,
+      "worksheets": [
+        {
+          "part": "xl/worksheets/sheet1.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        }
+      ]
+    },
+    {
+      "file": "09_functional_computation/LMX_Comparison_09_functional_computation.xlsx",
+      "baseline_sha256": "8b1e73d0da7614bb5e0e45c15a90551d09a1b3e968c3417217576ca12448e70e",
+      "current_sha256": "dd9f4c8148335ea3b3fdae565edddbc660d8abdb65227e56602becb0183fa2d3",
+      "inputs_unchanged_during_readonly_checks": true,
+      "styles_xml_unchanged": true,
+      "styles_xml_sha256": {
+        "baseline": "62cc5a946344c321a38106c7b1992ab6d1f075c33b1b25314f0a2689f7d5301f",
+        "current": "62cc5a946344c321a38106c7b1992ab6d1f075c33b1b25314f0a2689f7d5301f"
+      },
+      "native_conditional_formatting_unchanged": true,
+      "conditional_formatting_blocks": {
+        "baseline": 32,
+        "current": 32
+      },
+      "isnumber_cf_expressions": {
+        "baseline": 32,
+        "current": 32
+      },
+      "conditional_formatting_sha256": {
+        "baseline": "bf6d41a28787c841ecbc8bc909de30d184efeb4f07feba229dc6b789d4658fee",
+        "current": "bf6d41a28787c841ecbc8bc909de30d184efeb4f07feba229dc6b789d4658fee"
+      },
+      "cell_formulas_unchanged": true,
+      "cell_formula_count": {
+        "baseline": 4,
+        "current": 4
+      },
+      "defined_names_unchanged": true,
+      "calculation_properties": {
+        "baseline": [],
+        "current": [
+          {
+            "calcMode": "autoNoTable",
+            "iterate": "1",
+            "iterateCount": "100",
+            "iterateDelta": "0.001"
+          }
+        ]
+      },
+      "checks": {
+        "check_formulas.py": {
+          "baseline": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 32; examples: Сравнение!C7 conditional formatting, Сравнение!D7 conditional formatting, Сравнение!E7 conditional formatting, Сравнение!F7 conditional formatting, Сравнение!C8 conditional formatting, Сравнение!D8 conditional formatting\nincorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True\nApply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only.\n"
+          },
+          "current": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 32; examples: Сравнение!C7 conditional formatting, Сравнение!D7 conditional formatting, Сравнение!E7 conditional formatting, Сравнение!F7 conditional formatting, Сравнение!C8 conditional formatting, Сравнение!D8 conditional formatting\n"
+          },
+          "identical_diagnostics": false,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": [
+            "incorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True",
+            "Apply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only."
+          ]
+        },
+        "check_worksheet_order.py": {
+          "baseline": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (1 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "current": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (1 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "identical_diagnostics": true,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": []
+        }
+      },
+      "current_formula_diagnostic_matches_recorded_check": true,
+      "worksheets": [
+        {
+          "part": "xl/worksheets/sheet1.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        }
+      ]
+    },
+    {
+      "file": "10_algorithms/LMX_Comparison_10_algorithms.xlsx",
+      "baseline_sha256": "c0222da21049449b0ec5634a3b142e66456545d66ecc1432c294105aa60f22d4",
+      "current_sha256": "18048d9b802c2e480413e98cff041259fee2daa86b3e4ec8b3ba083245e04ec1",
+      "inputs_unchanged_during_readonly_checks": true,
+      "styles_xml_unchanged": true,
+      "styles_xml_sha256": {
+        "baseline": "72375987d625a02e91a4933f5586823b3fad9316ed2a618e62ab0f4734c2090b",
+        "current": "72375987d625a02e91a4933f5586823b3fad9316ed2a618e62ab0f4734c2090b"
+      },
+      "native_conditional_formatting_unchanged": true,
+      "conditional_formatting_blocks": {
+        "baseline": 24,
+        "current": 24
+      },
+      "isnumber_cf_expressions": {
+        "baseline": 24,
+        "current": 24
+      },
+      "conditional_formatting_sha256": {
+        "baseline": "fd3af13742375b29268308153da2a9b8144ca2fec7653796f1d0e2d9eba66c81",
+        "current": "fd3af13742375b29268308153da2a9b8144ca2fec7653796f1d0e2d9eba66c81"
+      },
+      "cell_formulas_unchanged": true,
+      "cell_formula_count": {
+        "baseline": 0,
+        "current": 0
+      },
+      "defined_names_unchanged": true,
+      "calculation_properties": {
+        "baseline": [],
+        "current": [
+          {
+            "calcMode": "autoNoTable",
+            "iterate": "1",
+            "iterateCount": "100",
+            "iterateDelta": "0.001"
+          }
+        ]
+      },
+      "checks": {
+        "check_formulas.py": {
+          "baseline": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 24; examples: Сравнение!C7 conditional formatting, Сравнение!D7 conditional formatting, Сравнение!F7 conditional formatting, Сравнение!H7 conditional formatting, Сравнение!C8 conditional formatting, Сравнение!D8 conditional formatting\nincorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True\nApply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only.\n"
+          },
+          "current": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 24; examples: Сравнение!C7 conditional formatting, Сравнение!D7 conditional formatting, Сравнение!F7 conditional formatting, Сравнение!H7 conditional formatting, Сравнение!C8 conditional formatting, Сравнение!D8 conditional formatting\n"
+          },
+          "identical_diagnostics": false,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": [
+            "incorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True",
+            "Apply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only."
+          ]
+        },
+        "check_worksheet_order.py": {
+          "baseline": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (1 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "current": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (1 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "identical_diagnostics": true,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": []
+        }
+      },
+      "current_formula_diagnostic_matches_recorded_check": true,
+      "worksheets": [
+        {
+          "part": "xl/worksheets/sheet1.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        }
+      ]
+    },
+    {
+      "file": "11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.xlsx",
+      "baseline_sha256": "79efd7ec14194d790a27b818b16d0c45d279d9d4c786bf5499768282ed59bcdd",
+      "current_sha256": "48e4595d5afc527c8fd902cea59a79baebb7fe4dc6ea72c52af57969de07c370",
+      "inputs_unchanged_during_readonly_checks": true,
+      "styles_xml_unchanged": true,
+      "styles_xml_sha256": {
+        "baseline": "597dbb41e7eb5e10956eedaa2b8742f7396f400b90e9ace477cfbe31345a51a3",
+        "current": "597dbb41e7eb5e10956eedaa2b8742f7396f400b90e9ace477cfbe31345a51a3"
+      },
+      "native_conditional_formatting_unchanged": true,
+      "conditional_formatting_blocks": {
+        "baseline": 12,
+        "current": 12
+      },
+      "isnumber_cf_expressions": {
+        "baseline": 12,
+        "current": 12
+      },
+      "conditional_formatting_sha256": {
+        "baseline": "de4e8599dcd179d8361683d2c03205dd8d7d89fc771b76ea7f92fe44c953d2fe",
+        "current": "de4e8599dcd179d8361683d2c03205dd8d7d89fc771b76ea7f92fe44c953d2fe"
+      },
+      "cell_formulas_unchanged": true,
+      "cell_formula_count": {
+        "baseline": 0,
+        "current": 0
+      },
+      "defined_names_unchanged": true,
+      "calculation_properties": {
+        "baseline": [],
+        "current": [
+          {
+            "calcMode": "autoNoTable",
+            "iterate": "1",
+            "iterateCount": "100",
+            "iterateDelta": "0.001"
+          }
+        ]
+      },
+      "checks": {
+        "check_formulas.py": {
+          "baseline": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 12; examples: Сравнение!C7 conditional formatting, Сравнение!D7 conditional formatting, Сравнение!F7 conditional formatting, Сравнение!H7 conditional formatting, Сравнение!C8 conditional formatting, Сравнение!D8 conditional formatting\nincorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True\nApply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only.\n"
+          },
+          "current": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 12; examples: Сравнение!C7 conditional formatting, Сравнение!D7 conditional formatting, Сравнение!F7 conditional formatting, Сравнение!H7 conditional formatting, Сравнение!C8 conditional formatting, Сравнение!D8 conditional formatting\n"
+          },
+          "identical_diagnostics": false,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": [
+            "incorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True",
+            "Apply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only."
+          ]
+        },
+        "check_worksheet_order.py": {
+          "baseline": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (1 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "current": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (1 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "identical_diagnostics": true,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": []
+        }
+      },
+      "current_formula_diagnostic_matches_recorded_check": true,
+      "worksheets": [
+        {
+          "part": "xl/worksheets/sheet1.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        }
+      ]
+    },
+    {
+      "file": "examples/STATISTICS.xlsx",
+      "baseline_sha256": "12653368109f09d1136933ff23128024731090253f8303e38b719d6d553aa1bd",
+      "current_sha256": "b610927d7d9e10d7fd6407be0d50874615d1f94099d35aa86dbc77e939499512",
+      "inputs_unchanged_during_readonly_checks": true,
+      "styles_xml_unchanged": true,
+      "styles_xml_sha256": {
+        "baseline": "2fd0ac91b2a5024a0b2041f1fadefe4413d771fe20dac1017a0dde243ff4245e",
+        "current": "2fd0ac91b2a5024a0b2041f1fadefe4413d771fe20dac1017a0dde243ff4245e"
+      },
+      "native_conditional_formatting_unchanged": true,
+      "conditional_formatting_blocks": {
+        "baseline": 321,
+        "current": 321
+      },
+      "isnumber_cf_expressions": {
+        "baseline": 321,
+        "current": 321
+      },
+      "conditional_formatting_sha256": {
+        "baseline": "603984e1086241df5705ab0903f7589c51ae033de502789d6824acc90f3edaf0",
+        "current": "603984e1086241df5705ab0903f7589c51ae033de502789d6824acc90f3edaf0"
+      },
+      "cell_formulas_unchanged": true,
+      "cell_formula_count": {
+        "baseline": 12,
+        "current": 12
+      },
+      "defined_names_unchanged": true,
+      "calculation_properties": {
+        "baseline": [],
+        "current": [
+          {
+            "calcMode": "autoNoTable",
+            "iterate": "1",
+            "iterateCount": "100",
+            "iterateDelta": "0.001"
+          }
+        ]
+      },
+      "checks": {
+        "check_formulas.py": {
+          "baseline": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 321; examples: Обзор!D7 conditional formatting, Обзор!E7 conditional formatting, Обзор!F7 conditional formatting, Обзор!D8 conditional formatting, Обзор!E8 conditional formatting, Обзор!F8 conditional formatting\nincorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True\nApply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only.\n"
+          },
+          "current": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 321; examples: Обзор!D7 conditional formatting, Обзор!E7 conditional formatting, Обзор!F7 conditional formatting, Обзор!D8 conditional formatting, Обзор!E8 conditional formatting, Обзор!F8 conditional formatting\n"
+          },
+          "identical_diagnostics": false,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": [
+            "incorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True",
+            "Apply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only."
+          ]
+        },
+        "check_worksheet_order.py": {
+          "baseline": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (6 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "current": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (6 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "identical_diagnostics": true,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": []
+        }
+      },
+      "current_formula_diagnostic_matches_recorded_check": true,
+      "worksheets": [
+        {
+          "part": "xl/worksheets/sheet1.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        },
+        {
+          "part": "xl/worksheets/sheet2.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        },
+        {
+          "part": "xl/worksheets/sheet3.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        },
+        {
+          "part": "xl/worksheets/sheet4.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        },
+        {
+          "part": "xl/worksheets/sheet5.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        },
+        {
+          "part": "xl/worksheets/sheet6.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        }
+      ]
+    },
+    {
+      "file": "examples/haskell_comparision/LMX_Comparison_Haskell.xlsx",
+      "baseline_sha256": "4dc553d229a5549d8dbb311c4d7b001dbfa85361674e7057b78c594b8740a17c",
+      "current_sha256": "24b9053f758aae24c03e39ee35f3527200e794d16a45139ecbd60697fc42c663",
+      "inputs_unchanged_during_readonly_checks": true,
+      "styles_xml_unchanged": true,
+      "styles_xml_sha256": {
+        "baseline": "08379d47ac1e57255bf3d979a9eb015aeae6975d2492e7ec707e2642bb7a784b",
+        "current": "08379d47ac1e57255bf3d979a9eb015aeae6975d2492e7ec707e2642bb7a784b"
+      },
+      "native_conditional_formatting_unchanged": true,
+      "conditional_formatting_blocks": {
+        "baseline": 44,
+        "current": 44
+      },
+      "isnumber_cf_expressions": {
+        "baseline": 44,
+        "current": 44
+      },
+      "conditional_formatting_sha256": {
+        "baseline": "0fa88b02ffc125a5e817da25edd86ca0cc5453b785525bb2f9d0510f8a0d94ea",
+        "current": "0fa88b02ffc125a5e817da25edd86ca0cc5453b785525bb2f9d0510f8a0d94ea"
+      },
+      "cell_formulas_unchanged": true,
+      "cell_formula_count": {
+        "baseline": 3,
+        "current": 3
+      },
+      "defined_names_unchanged": true,
+      "calculation_properties": {
+        "baseline": [],
+        "current": [
+          {
+            "calcMode": "autoNoTable",
+            "iterate": "1",
+            "iterateCount": "100",
+            "iterateDelta": "0.001"
+          }
+        ]
+      },
+      "checks": {
+        "check_formulas.py": {
+          "baseline": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 44; examples: Примеры!C7 conditional formatting, Примеры!D7 conditional formatting, Примеры!E7 conditional formatting, Примеры!C9 conditional formatting, Примеры!D9 conditional formatting, Примеры!E9 conditional formatting\nincorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True\nApply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only.\n"
+          },
+          "current": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 44; examples: Примеры!C7 conditional formatting, Примеры!D7 conditional formatting, Примеры!E7 conditional formatting, Примеры!C9 conditional formatting, Примеры!D9 conditional formatting, Примеры!E9 conditional formatting\n"
+          },
+          "identical_diagnostics": false,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": [
+            "incorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True",
+            "Apply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only."
+          ]
+        },
+        "check_worksheet_order.py": {
+          "baseline": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (2 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "current": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (2 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "identical_diagnostics": true,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": []
+        }
+      },
+      "current_formula_diagnostic_matches_recorded_check": true,
+      "worksheets": [
+        {
+          "part": "xl/worksheets/sheet1.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        },
+        {
+          "part": "xl/worksheets/sheet2.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        }
+      ]
+    },
+    {
+      "file": "examples/julia_comparison/LMX_Comparison_Julia.xlsx",
+      "baseline_sha256": "10f1d4d85b93265c1087db9752e436a835b76737b302f36b4627075b4579f763",
+      "current_sha256": "b182f360bba9220cdba2f422d1113ae3946c3ff6ea9da519cff428baf8a16fb6",
+      "inputs_unchanged_during_readonly_checks": true,
+      "styles_xml_unchanged": true,
+      "styles_xml_sha256": {
+        "baseline": "3765387dfd447ffd369102253d37b17133520aee6987377a9e044c9c7e6f0c8a",
+        "current": "3765387dfd447ffd369102253d37b17133520aee6987377a9e044c9c7e6f0c8a"
+      },
+      "native_conditional_formatting_unchanged": true,
+      "conditional_formatting_blocks": {
+        "baseline": 92,
+        "current": 92
+      },
+      "isnumber_cf_expressions": {
+        "baseline": 92,
+        "current": 92
+      },
+      "conditional_formatting_sha256": {
+        "baseline": "2f42d55a660d8038dc9b9ca6ed9509d964531b78c36c8d1472efe1e42bf03a39",
+        "current": "2f42d55a660d8038dc9b9ca6ed9509d964531b78c36c8d1472efe1e42bf03a39"
+      },
+      "cell_formulas_unchanged": true,
+      "cell_formula_count": {
+        "baseline": 3,
+        "current": 3
+      },
+      "defined_names_unchanged": true,
+      "calculation_properties": {
+        "baseline": [],
+        "current": [
+          {
+            "calcMode": "autoNoTable",
+            "iterate": "1",
+            "iterateCount": "100",
+            "iterateDelta": "0.001"
+          }
+        ]
+      },
+      "checks": {
+        "check_formulas.py": {
+          "baseline": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 92; examples: Примеры!C7 conditional formatting, Примеры!D7 conditional formatting, Примеры!E7 conditional formatting, Примеры!C8 conditional formatting, Примеры!D8 conditional formatting, Примеры!E8 conditional formatting\nincorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True\nApply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only.\n"
+          },
+          "current": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 92; examples: Примеры!C7 conditional formatting, Примеры!D7 conditional formatting, Примеры!E7 conditional formatting, Примеры!C8 conditional formatting, Примеры!D8 conditional formatting, Примеры!E8 conditional formatting\n"
+          },
+          "identical_diagnostics": false,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": [
+            "incorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True",
+            "Apply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only."
+          ]
+        },
+        "check_worksheet_order.py": {
+          "baseline": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (2 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "current": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (2 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "identical_diagnostics": true,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": []
+        }
+      },
+      "current_formula_diagnostic_matches_recorded_check": true,
+      "worksheets": [
+        {
+          "part": "xl/worksheets/sheet1.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        },
+        {
+          "part": "xl/worksheets/sheet2.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        }
+      ]
+    },
+    {
+      "file": "examples/perl_comparison/LMX_Comparison_Perl.xlsx",
+      "baseline_sha256": "dbc45f04ba8ceeda236a0fa84135368a798c52ddb9b6c2a402bec2d432ea9f40",
+      "current_sha256": "64771856d5806389eb1548ccfa0e99964b60dca7830f7dea80dccf61acabe97d",
+      "inputs_unchanged_during_readonly_checks": true,
+      "styles_xml_unchanged": true,
+      "styles_xml_sha256": {
+        "baseline": "ad4fc2aa7230c882de6daaf3ffb7677d872c39d5e7d862a118719f5f6817115c",
+        "current": "ad4fc2aa7230c882de6daaf3ffb7677d872c39d5e7d862a118719f5f6817115c"
+      },
+      "native_conditional_formatting_unchanged": true,
+      "conditional_formatting_blocks": {
+        "baseline": 89,
+        "current": 89
+      },
+      "isnumber_cf_expressions": {
+        "baseline": 89,
+        "current": 89
+      },
+      "conditional_formatting_sha256": {
+        "baseline": "506ace42211df000e747c503d2efaf63ae12987dccda8d973389091e1422e83c",
+        "current": "506ace42211df000e747c503d2efaf63ae12987dccda8d973389091e1422e83c"
+      },
+      "cell_formulas_unchanged": true,
+      "cell_formula_count": {
+        "baseline": 3,
+        "current": 3
+      },
+      "defined_names_unchanged": true,
+      "calculation_properties": {
+        "baseline": [],
+        "current": [
+          {
+            "calcMode": "autoNoTable",
+            "iterate": "1",
+            "iterateCount": "100",
+            "iterateDelta": "0.001"
+          }
+        ]
+      },
+      "checks": {
+        "check_formulas.py": {
+          "baseline": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 89; examples: Примеры!C7 conditional formatting, Примеры!D7 conditional formatting, Примеры!E7 conditional formatting, Примеры!C8 conditional formatting, Примеры!D8 conditional formatting, Примеры!E8 conditional formatting\nincorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True\nApply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only.\n"
+          },
+          "current": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 89; examples: Примеры!C7 conditional formatting, Примеры!D7 conditional formatting, Примеры!E7 conditional formatting, Примеры!C8 conditional formatting, Примеры!D8 conditional formatting, Примеры!E8 conditional formatting\n"
+          },
+          "identical_diagnostics": false,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": [
+            "incorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True",
+            "Apply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only."
+          ]
+        },
+        "check_worksheet_order.py": {
+          "baseline": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (2 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "current": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (2 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "identical_diagnostics": true,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": []
+        }
+      },
+      "current_formula_diagnostic_matches_recorded_check": true,
+      "worksheets": [
+        {
+          "part": "xl/worksheets/sheet1.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        },
+        {
+          "part": "xl/worksheets/sheet2.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        }
+      ]
+    },
+    {
+      "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.xlsx",
+      "baseline_sha256": "45a9d869f5e21dd866937172b07a4c3e5126a76d534cfba958f7c72598fcfe56",
+      "current_sha256": "b97a34cbc473c7e48f9047a7c63837d3defc7b0e3141ec3e2fe4ee8727214103",
+      "inputs_unchanged_during_readonly_checks": true,
+      "styles_xml_unchanged": true,
+      "styles_xml_sha256": {
+        "baseline": "7da2488e437ffec9e1622d5eb6a378328f74a080e177bc6e612b1e0731c51569",
+        "current": "7da2488e437ffec9e1622d5eb6a378328f74a080e177bc6e612b1e0731c51569"
+      },
+      "native_conditional_formatting_unchanged": true,
+      "conditional_formatting_blocks": {
+        "baseline": 84,
+        "current": 84
+      },
+      "isnumber_cf_expressions": {
+        "baseline": 84,
+        "current": 84
+      },
+      "conditional_formatting_sha256": {
+        "baseline": "669dcd3a291e6883b184de1ed836bb8226276fa0e2e15f11a8114016045caeff",
+        "current": "669dcd3a291e6883b184de1ed836bb8226276fa0e2e15f11a8114016045caeff"
+      },
+      "cell_formulas_unchanged": true,
+      "cell_formula_count": {
+        "baseline": 3,
+        "current": 3
+      },
+      "defined_names_unchanged": true,
+      "calculation_properties": {
+        "baseline": [],
+        "current": [
+          {
+            "calcMode": "autoNoTable",
+            "iterate": "1",
+            "iterateCount": "100",
+            "iterateDelta": "0.001"
+          }
+        ]
+      },
+      "checks": {
+        "check_formulas.py": {
+          "baseline": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 84; examples: Сравнения!C7 conditional formatting, Сравнения!D7 conditional formatting, Сравнения!E7 conditional formatting, Сравнения!C8 conditional formatting, Сравнения!D8 conditional formatting, Сравнения!E8 conditional formatting\nincorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True\nApply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only.\n"
+          },
+          "current": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 84; examples: Сравнения!C7 conditional formatting, Сравнения!D7 conditional formatting, Сравнения!E7 conditional formatting, Сравнения!C8 conditional formatting, Сравнения!D8 conditional formatting, Сравнения!E8 conditional formatting\n"
+          },
+          "identical_diagnostics": false,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": [
+            "incorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True",
+            "Apply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only."
+          ]
+        },
+        "check_worksheet_order.py": {
+          "baseline": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (2 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "current": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (2 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "identical_diagnostics": true,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": []
+        }
+      },
+      "current_formula_diagnostic_matches_recorded_check": true,
+      "worksheets": [
+        {
+          "part": "xl/worksheets/sheet1.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        },
+        {
+          "part": "xl/worksheets/sheet2.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        }
+      ]
+    },
+    {
+      "file": "STATISTICS_2026-11-22.xlsx",
+      "baseline_sha256": "5e27fbc4b163025ad44c81e0100413987ea9afc0fc59315971cced39a539b3ba",
+      "current_sha256": "80d827ef9bc1fa2f2b7cc3ceb6057d3259042135c42f393fa3e9fa40bcd54a1e",
+      "inputs_unchanged_during_readonly_checks": true,
+      "styles_xml_unchanged": true,
+      "styles_xml_sha256": {
+        "baseline": "389ac6a6092da02db15b53daab693f4d878f15c2769e40a611ef92d3d5371293",
+        "current": "389ac6a6092da02db15b53daab693f4d878f15c2769e40a611ef92d3d5371293"
+      },
+      "native_conditional_formatting_unchanged": true,
+      "conditional_formatting_blocks": {
+        "baseline": 184,
+        "current": 184
+      },
+      "isnumber_cf_expressions": {
+        "baseline": 184,
+        "current": 184
+      },
+      "conditional_formatting_sha256": {
+        "baseline": "f7f8b3ebfbc5a459ad5cec07e5fff1d88c9076d349141515fc3840ab194a74f7",
+        "current": "f7f8b3ebfbc5a459ad5cec07e5fff1d88c9076d349141515fc3840ab194a74f7"
+      },
+      "cell_formulas_unchanged": true,
+      "cell_formula_count": {
+        "baseline": 7,
+        "current": 7
+      },
+      "defined_names_unchanged": true,
+      "calculation_properties": {
+        "baseline": [],
+        "current": [
+          {
+            "calcMode": "autoNoTable",
+            "iterate": "1",
+            "iterateCount": "100",
+            "iterateDelta": "0.001"
+          }
+        ]
+      },
+      "checks": {
+        "check_formulas.py": {
+          "baseline": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 184; examples: Группы!D7 conditional formatting, Группы!H7 conditional formatting, Группы!J7 conditional formatting, Группы!D8 conditional formatting, Группы!H8 conditional formatting, Группы!J8 conditional formatting\nincorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True\nApply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only.\n"
+          },
+          "current": {
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "ISNUMBER expression: 184; examples: Группы!D7 conditional formatting, Группы!H7 conditional formatting, Группы!J7 conditional formatting, Группы!D8 conditional formatting, Группы!H8 conditional formatting, Группы!J8 conditional formatting\n"
+          },
+          "identical_diagnostics": false,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": [
+            "incorrect workbook calculation settings: 2; examples: calcMode is 'auto', expected 'autoNoTable', iterate is False, expected True",
+            "Apply the requested settings to the saved XLSX and rerun this check. For the skill defaults, run set_default_font.py on the file with --calculation-only."
+          ]
+        },
+        "check_worksheet_order.py": {
+          "baseline": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (4 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "current": {
+            "exit_code": 0,
+            "stdout": "Worksheet order and error-cache checks passed (4 worksheet parts checked).\n",
+            "stderr": ""
+          },
+          "identical_diagnostics": true,
+          "formula_style_diagnostics_identical": true,
+          "new_diagnostic_lines": [],
+          "resolved_diagnostic_lines": []
+        }
+      },
+      "current_formula_diagnostic_matches_recorded_check": true,
+      "worksheets": [
+        {
+          "part": "xl/worksheets/sheet1.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        },
+        {
+          "part": "xl/worksheets/sheet2.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        },
+        {
+          "part": "xl/worksheets/sheet3.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        },
+        {
+          "part": "xl/worksheets/sheet4.xml",
+          "conditional_formatting_unchanged": true,
+          "existing_cell_styles_unchanged": true,
+          "style_changed_cells": [],
+          "added_cells": 0,
+          "removed_cells": 0,
+          "row_attributes_unchanged": true,
+          "column_attributes_unchanged": true,
+          "merges_unchanged": true,
+          "data_validation_unchanged": true
+        }
+      ]
+    }
+  ]
+}

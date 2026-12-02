@@ -30,14 +30,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Sources:\n    return: int\n    first:\n        return: 5\n    second:\n        return: 7\n\nClient:\n    @: read\n    return: int\n    execute:\n        return: read() * 2\n    demo:\n        return: execute(read := Sources\\first) + execute(read := Sources\\second)\n",
+          "code": "Sources:\n    return: int\n    first:\n        return: 5\n    second:\n        return: 7\n\nClient:\n    @: read\n    return: int\n    execute:\n        return: read() * 2\n    demo:\n        return: execute(read := @Sources\\first) + execute(read := @Sources\\second)\n",
           "notes_ru": "Вызов Client\\demo(). Именованный actual read явно задаёт зависимость; это не неявное автодозаполнение и не скрытый registry.",
           "notes_en": "Call Client\\demo(). The named actual read explicitly supplies a dependency; this is neither implicit autofill nor a hidden registry.",
           "metrics": {
-            "characters": 163,
+            "characters": 165,
             "nonblank_lines": 13,
-            "utf8_bytes": 252,
-            "sha256": "ca56abb0e6b98216f45a3ab6da613f0830c3e5b8701617a40327eda829c32bf6"
+            "utf8_bytes": 254,
+            "sha256": "2b444e529f6b06809b5ce598044533c885efe6dd9cc473b3563e4b9051a8529f"
           }
         },
         {
@@ -94,14 +94,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Services:\n    return: int\n    answer:\n        return: 42\n    fallback:\n        return: 0\n\nLocator:\n    int: key\n    return: @\n    resolve:\n        if: key = 1\n            return: Services\\answer\n        return: Services\\fallback\n\nClient:\n    @: locator Locator\n    return: int\n    demo:\n        @: service locator\\resolve(key := 1)\n        return: service()\n",
+          "code": "Services:\n    return: int\n    answer:\n        return: 42\n    fallback:\n        return: 0\n\nLocator:\n    int: key\n    return: @\n    resolve:\n        if: key = 1\n            return: Services\\answer\n        return: Services\\fallback\n\nClient:\n    @: locator @Locator\n    return: int\n    demo:\n        @: service locator\\resolve(key := 1)\n        return: service()\n",
           "notes_ru": "Вызов Client\\demo(). Locator — пользовательская Structure, явно доступная через DATA. Он не создаёт встроенного process-global namespace.",
           "notes_en": "Call Client\\demo(). Locator is a user Structure explicitly available through DATA, not a built-in process-global namespace.",
           "metrics": {
-            "characters": 223,
+            "characters": 224,
             "nonblank_lines": 19,
-            "utf8_bytes": 358,
-            "sha256": "de3603e71fed649a32d6402eab4a8948eb5cdb8574f2772204876c181d708209"
+            "utf8_bytes": 359,
+            "sha256": "e2b6f30e7fcc4cd00a5c4a8d7a3e4e0d85d385ce01dbeccb4b8989d1226d95f9"
           }
         },
         {
@@ -158,14 +158,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Silent:\n    int: value\n    write:\n        return\n\nClient:\n    int: value\n    @: log Silent\\write\n    return: int\n    execute:\n        log(value := value)\n        return: value\n    demo:\n        return: execute(value := 10)\n",
+          "code": "Silent:\n    int: value\n    write:\n        return\n\nClient:\n    int: value\n    @: log @Silent\\write\n    return: int\n    execute:\n        log(value := value)\n        return: value\n    demo:\n        return: execute(value := 10)\n",
           "notes_ru": "Вызов Client\\demo(). Silent\\write — существующий метод-процедура; initialized null-reference 0 или uninit вместо него не подставляются.",
           "notes_en": "Call Client\\demo(). Silent\\write is an existing procedure; neither initialized null 0 nor uninit substitutes for it.",
           "metrics": {
-            "characters": 138,
+            "characters": 139,
             "nonblank_lines": 13,
-            "utf8_bytes": 223,
-            "sha256": "9dea4a65cc02cf7f43f5004fcd127de253109d5b76dc95b3a867c103e8751f2b"
+            "utf8_bytes": 224,
+            "sha256": "030bc1e6a9589d4d66b568a29555d202e4431ec869d1c45dd6f93833dc425211"
           }
         },
         {
@@ -222,14 +222,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Resource:\n    int: id 7\n\nPool:\n    @: free Resource\n    @: item\n    return: @\n    take:\n        @: result node\\free\n        node\\free := 0\n        return: result\n    give:\n        node\\free := item\n        return: item\n\nDemo:\n    return: int\n    run:\n        Pool\\free := Resource\n        @: first Pool\\take()\n        @: busy Pool\\take()\n        Pool\\give(item := first)\n        @: again Pool\\take()\n        return: first = again && busy = 0\n",
+          "code": "Resource:\n    int: id 7\n\nPool:\n    @: free @Resource\n    @: item\n    return: @\n    take:\n        @: result node\\free\n        node\\free := 0\n        return: result\n    give:\n        node\\free := item\n        return: item\n\nDemo:\n    return: int\n    run:\n        Pool\\free := @Resource\n        @: first Pool\\take()\n        @: busy Pool\\take()\n        Pool\\give(item := first)\n        @: again Pool\\take()\n        return: first = again && busy = 0\n",
           "notes_ru": "Вызов Demo\\run(). Pool принадлежит одному Message и обслуживает последовательные запросы. Для конкурентных клиентов take/give вызываются почтовым протоколом владельца, а не чужими прямыми записями в free.",
           "notes_en": "Call Demo\\run(). Pool belongs to one Message and handles requests serially. Concurrent clients use the owner’s Message protocol for take/give rather than writing free directly.",
           "metrics": {
-            "characters": 266,
+            "characters": 268,
             "nonblank_lines": 22,
-            "utf8_bytes": 442,
-            "sha256": "47528a9c9ed541a5703c3fa42186e0c5bfba0b96c859f979efdc554aa8bf72ab"
+            "utf8_bytes": 444,
+            "sha256": "7e0528926bff622c9fdea038678c3c1ec796648807f748e2a44bb203cfa3c4e7"
           }
         },
         {
@@ -288,14 +288,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Small:\n    int: cost 5\n\nLarge:\n    int: cost 9\n\nFactory:\n    int: kind\n    return: @\n    create:\n        if: kind = 0\n            return: (copy(Small))\n        return: (copy(Large))\n\nDemo:\n    return: int\n    run:\n        @: a Factory\\create(kind := 0)\n        @: b Factory\\create(kind := 1)\n        return: a\\cost + b\\cost\n",
+          "code": "Small:\n    int: cost 5\n\nLarge:\n    int: cost 9\n\nFactory:\n    int: kind\n    return: @\n    create:\n        if: kind = 0\n            return: (merge(@Small; ()))\n        return: (merge(@Large; ()))\n\nDemo:\n    return: int\n    run:\n        @: a Factory\\create(kind := 0)\n        @: b Factory\\create(kind := 1)\n        return: a\\cost + b\\cost\n",
           "notes_ru": "Вызов Demo\\run(). Явная группа собирает поля copy в один новый продукт. У продукта нет метода, поэтому отдельные слоты группирующего контейнера не создают неоднозначности владельца состояния.",
           "notes_en": "Call Demo\\run(). The explicit group collects copy’s fields into one new product. The product has no method, so grouping slots introduce no method-owner ambiguity.",
           "metrics": {
-            "characters": 201,
+            "characters": 211,
             "nonblank_lines": 17,
-            "utf8_bytes": 324,
-            "sha256": "7dfc258cf84c02e2355b97a441a0fb64fcfb74dabe1a906b4ca3ace77aebe04b"
+            "utf8_bytes": 336,
+            "sha256": "90574eeefc424297ee1a1b56da6286a2883195a3d403f067458aeda5d8961d6c"
           }
         },
         {
@@ -416,14 +416,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Marker:\n    auditable:\n\nMarked:\n    auditable:\n\nUnmarked:\n    int: value 7\n\nCheck:\n    @: item\n    return: int\n    accepts:\n        return: satisfies(item; Marker) != 0\n    demo:\n        return: accepts(item := Marked) * 10 + accepts(item := Unmarked)\n",
+          "code": "Marker:\n    auditable:\n\nMarked:\n    auditable:\n\nUnmarked:\n    int: value 7\n\nCheck:\n    @: item\n    return: int\n    accepts:\n        return: satisfies(item; @Marker) != 0\n    demo:\n        return: accepts(item := @Marked) * 10 + accepts(item := @Unmarked)\n",
           "notes_ru": "Вызов Check\\demo(). Используется непустой структурный шаблон с именованной ветвью auditable. Совершенно пустая Structure не различала бы наличие метки.",
           "notes_en": "Call Check\\demo(). A nonempty structural requirement contains a named auditable branch. An entirely empty Structure would not distinguish the marker.",
           "metrics": {
-            "characters": 175,
+            "characters": 178,
             "nonblank_lines": 13,
-            "utf8_bytes": 252,
-            "sha256": "87073e884a126dfee65be9a16ec47a3786f884780dee23581845371670cc0941"
+            "utf8_bytes": 255,
+            "sha256": "c4743d80c097e0664d211c3a1afe6943bc738698e481bd48193eaa88ecacda7b"
           }
         },
         {
@@ -482,14 +482,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Options:\n    copy: sys\\OPERANDS_TEMPLATE\n    int: count 0\n    int: price 0\n    return: @\n    withCount:\n        @: target \\left\n        target\\count := \\right[0]\n        return: target\n    withPrice:\n        @: target \\left\n        target\\price := \\right[0]\n        return: target\n\nDemo:\n    return: int\n    run:\n        import: Options\n        @: options (Options withCount 3) withPrice 7\n        return: options\\count * options\\price\n",
+          "code": "Options:\n    copy: sys\\OPERANDS_TEMPLATE\n    int: count 0\n    int: price 0\n    return: @\n    withCount:\n        @: target \\left\n        target\\count := \\right\n        return: target\n    withPrice:\n        @: target \\left\n        target\\price := \\right\n        return: target\n\nDemo:\n    return: int\n    run:\n        import: Options\n        @: options (@Options withCount 3) withPrice 7\n        return: options\\count * options\\price\n",
           "notes_ru": "Вызов Demo\\run(). sys\\OPERANDS_TEMPLATE — предоставленный DATA-фрагмент из примера Interpreter; строка copy учитывается. Режим 0 передаёт подготовленные target и число. Каждый setter использует ровно один правый аргумент и возвращает ту же ссылку; скобки явно задают левую группировку.",
           "notes_en": "Call Demo\\run(). sys\\OPERANDS_TEMPLATE is the supplied DATA fragment from Interpreter; its copy line is counted. Mode 0 supplies the prepared target and number. Each setter consumes exactly one right argument and returns the same reference; parentheses explicitly group the chain to the left.",
           "metrics": {
-            "characters": 285,
+            "characters": 280,
             "nonblank_lines": 19,
-            "utf8_bytes": 436,
-            "sha256": "36b082e5272e1b05d9f01c7c1e70366b20da7429a2277043bb60117ec051df9e"
+            "utf8_bytes": 431,
+            "sha256": "71d7f0c75898f13d56908d01d0494ce1c02ae8e137f015f97dec2c431f686e41"
           }
         },
         {
@@ -546,14 +546,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "TypeData:\n    int: damage 2\n\nFirst:\n    @: kind TypeData\n\nSecond:\n    @: kind TypeData\n\nOperations:\n    @: item\n    return: int\n    damage:\n        return: item\\kind\\damage\n    demo:\n        TypeData\\damage := 2\n        int: before damage(item := First)\n        TypeData\\damage := 3\n        return: before * 10 + damage(item := Second)\n",
+          "code": "TypeData:\n    int: damage 2\n\nFirst:\n    @: kind @TypeData\nSecond:\n    @: kind @TypeData\nOperations:\n    @: item\n    return: int\n    damage:\n        return: item\\kind\\damage\n    demo:\n        TypeData\\damage := 2\n        int: before damage(item := @First)\n        TypeData\\damage := 3\n        return: before * 10 + damage(item := @Second)\n",
           "notes_ru": "Вызов Operations\\demo(). TypeData — пользовательский доменный объект, не физический type code записи и не замена typeof.",
           "notes_en": "Call Operations\\demo(). TypeData is a domain object, not a physical record type code or replacement for typeof.",
           "metrics": {
-            "characters": 225,
+            "characters": 229,
             "nonblank_lines": 16,
-            "utf8_bytes": 336,
-            "sha256": "3970d32887b7692fbc4759071165fd4ad23d2b2e88186eb911637f769c4c4dd4"
+            "utf8_bytes": 338,
+            "sha256": "e8c92b240828106644b00f0c79984d9d0f3a2f6e3ae81df4927b8c27f14299e9"
           }
         },
         {
@@ -610,14 +610,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Host:\n    int: value 7\n    @: extension 0\n    @: addon\n    return: @\n    install:\n        node\\extension := addon\n        return: addon\n    query:\n        return: node\\extension\n\nReport:\n    @: target Host\n    return: int\n    render:\n        return: target\\value * 2\n\nDemo:\n    return: int\n    run:\n        Host\\install(addon := Report)\n        @: report Host\\query()\n        return: report\\render()\n",
+          "code": "Host:\n    int: value 7\n    @: extension 0\n    @: addon\n    return: @\n    install:\n        node\\extension := addon\n        return: addon\n    query:\n        return: node\\extension\n\nReport:\n    @: target @Host\n    return: int\n    render:\n        return: target\\value * 2\n\nDemo:\n    return: int\n    run:\n        Host\\install(addon := @Report)\n        @: report Host\\query()\n        return: report\\render()\n",
           "notes_ru": "Вызов Demo\\run(). Report хранит явную ссылку target; запись ссылки в Host не делает Host parent для Report\\render.",
           "notes_en": "Call Demo\\run(). Report has an explicit target reference; storing it in Host does not make Host the parent of Report\\render.",
           "metrics": {
-            "characters": 255,
+            "characters": 257,
             "nonblank_lines": 21,
-            "utf8_bytes": 400,
-            "sha256": "5cecfa56f9da2141d73d9dfb86508c96991a6a036f9dffe90cc249933b2de876"
+            "utf8_bytes": 402,
+            "sha256": "790ec229f476ae79460343bc90ae1dc88a43ebfb64c6f3e065d270b8906d1652"
           }
         },
         {

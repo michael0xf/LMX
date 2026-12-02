@@ -4,7 +4,7 @@
 
 Both forms use the same algorithms and real owner DATA. Complete family/role binding, adaptive capture and exact result projection are defined in [PUBLICATION_CONTRACT.md](PUBLICATION_CONTRACT.md). Runtime execution is **NOT_RUN**.
 
-Operand DATA order is `left`, optional `int: depth`, `right`, with ready `PASS_ARGS_AS_IS` and `PRIORITY`. Absent depth preserves the ordinary method contract. Explicit `.(expression)op` uses zero for maximum logical-axis traversal and positive d for d outer axes. Positive d above an Array rank is diagnosed. The selected base entry is called without re-entering automatic Array Map. Ordinary operations are elementwise; [*] is matmul and .(1)[*] gives row dot products. There is no .op shorthand or array-of-arrays primitive. Structure/[]@ and text participate through actual types. Whole/RAW/DATA/TYPE/PLACE profiles retain their consuming roles. PD01 is required production integration, not a passed runtime implementation. Settings are ordinary LMX structures. See [source tensor contracts](TENSOR_OPERATIONS_IMPLEMENTATION.md).
+Operator shapes are infix `left/depth/right`, prefix `depth/right`, and suffix `left/depth`; bilateral matching precedes unilateral matching. `right` is one argument, possibly a whole group. Grouping selects occurrences without execution; consumer roles determine value, place or unevaluated consumption. Every obtained nonoperator `lmx`, including computed results, expands through the common mechanism; explicit `@Struct` passes the structure whole. The only ready common property is `PRIORITY`. Optional depth, maximum zero in common Map, exact results and PD01 integration retain their documented contracts. Runtime execution is **NOT_RUN**.
 
 | Name | Ordinary form | Implementations and operand form |
 | --- | --- | --- |
@@ -118,7 +118,7 @@ Operand DATA order is `left`, optional `int: depth`, `right`, with ready `PASS_A
 | `times` | `times(left; right)` | **default** [`RxRepeatOperands\times`](src/regex/operands.lmx) → `RxRepeatOperands\times` (role-aware-translator) |
 | `atLeast` | `atLeast(left; right)` | **default** [`RxRepeatOperands\atLeast`](src/regex/operands.lmx) → `RxRepeatOperands\atLeast` (role-aware-translator) |
 | `atMost` | `atMost(left; right)` | **default** [`RxRepeatOperands\atMost`](src/regex/operands.lmx) → `RxRepeatOperands\atMost` (role-aware-translator) |
-| `optional` | `optional(left; right)` | **default** [`RxRepeatOperands\optional`](src/regex/operands.lmx) → `RxRepeatOperands\optional` (role-aware-translator) |
+| `optional` | `optional(left; right)` | **default** [`RxOptionalOperand\optional`](src/regex/operands.lmx) → `RxOptionalOperand\optional` (role-aware-translator) |
 | `findFirst` | `findFirst(items; accepts)` | **default** [`FxFindFirst\findFirst`](src/coreComparisonGroups.lmx) → `StandardOperands\findFirst` (asOperand) |
 | `allOf` | `allOf(predicates; contract=0)` | **default** [`FxAllOf\allOf`](src/coreComparisonGroups.lmx) → `StandardOperands\allOf` (asOperand) |
 | `equalFields` | `equalFields(first; second; same=0)` | **default** [`FxEqualFields\equalFields`](src/coreComparisonGroups.lmx) → `StandardOperands\equalFields` (asOperand) |
@@ -275,7 +275,7 @@ Operand DATA order is `left`, optional `int: depth`, `right`, with ready `PASS_A
 - **trace** — arbitrary signature, events retain typed args/result/void distinction. Roles: DECLARED_INPUT_ROLES.
 - **contract** — same signature, pre(args), post(args,result) or post(args) for void. Roles: DECLARED_INPUT_ROLES.
 - **composeData** — merge actual parent DATA with explicit data overlay. Roles: DECLARED_INPUT_ROLES.
-- **record** — prepared postfix capture; pointer to typed record, no value dereference. Roles: VALUE_WHOLE.
+- **record** — suffix value capture; pointer to typed record, no value dereference. Roles: VALUE_WHOLE.
 - **some** — Maybe present with any typed value record, including null. Roles: VALUE_WHOLE.
 - **none** — Maybe absence, distinct from present empty/null value. Roles: DECLARED_INPUT_ROLES.
 - **ok** — Result success carrying any typed value record. Roles: VALUE_WHOLE.

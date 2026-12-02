@@ -1,0 +1,58 @@
+{
+  "schema": "lmx-spec-revision-source-selection-v1",
+  "scope": "Exact surviving texts from the previous focused cohort, plus current LMX fences selected by explicit whole-document coverage or reviewed code hashes. A current block ordinal is a location, never an old fixture identity.",
+  "documents": [
+    {
+      "doc": "docs/spec/GENERIC_EQUALITY.md",
+      "blocks": "all",
+      "fixture_kind": "fragment",
+      "authority": [
+        "docs/spec/GENERIC_EQUALITY.md"
+      ],
+      "kinds_by_code_sha256": {
+        "983eb6f07cf706342c906bc686308f503fa61d164825b6b62f3433b0b5fd3258": "implementation_listing",
+        "b7cce20167ec9ee53c863f6d2c979ff9057df543bf24cd4f0dfa09ec8370934a": "implementation_listing"
+      }
+    },
+    {
+      "doc": "docs/spec/GENERIC_OPERATIONS.md",
+      "blocks": "all",
+      "fixture_kind": "fragment",
+      "authority": [
+        "docs/spec/GENERIC_OPERATIONS.md"
+      ],
+      "kinds_by_code_sha256": {
+        "3e30bf051cc9ffd1752b97f3f43d3eae07f694345362508e10623b3e3f0e30a7": "implementation_listing",
+        "e7735d3a4fe967d6a5aaab74747ca3b193c2fbcc840c8143a5d16b8fa12d4375": "implementation_listing",
+        "bb88b0af03e902ad15fc6dda6886b5283dd4fbe0c92ea6542b1e1925fdca7cd5": "implementation_listing",
+        "21be9eefdcabdd5a2514b5766089d12082b29db9543d531242f064a915e1ad4b": "implementation_listing",
+        "25cb1dcfd9a5240561f9abfb047b4785810e02b29ce082970d8f39bdc6558b63": "implementation_listing",
+        "8e3461f94db2b59870651d546197de4afcfe3ca2d9b621b5afc9084865cd11e9": "implementation_listing",
+        "04caa31f5bed2807406b704645fd95c65d579a1411abd09365f35c41ae11b7fd": "implementation_listing",
+        "f4cde100ebbff6112e4beaa22b5c55c1a29586def88d603171fe94b33610c86f": "implementation_listing",
+        "d2f01b9c923b52a4dd02eb73acd840ebf3be3ae026ce3a9e5027084889509bfa": "implementation_listing"
+      }
+    },
+    {
+      "doc": "docs/spec/MONADIC_OPERATIONS.md",
+      "blocks": "all",
+      "fixture_kind": "fragment",
+      "authority": [
+        "docs/spec/MONADIC_OPERATIONS.md"
+      ],
+      "kinds_by_code_sha256": {
+        "a041bdc502049b2e186d2290be34130117df4dbedad4c0250094ba9568f3ea18": "implementation_listing"
+      }
+    },
+    {
+      "doc": "docs/spec/TENSOR_EXPRESSIONS.md",
+      "code_sha256": [
+        "1e62861effdce1c53b818acfc2025c4008b964f516c6de807f7f76c92a517ddd"
+      ],
+      "fixture_kind": "implementation_listing",
+      "authority": [
+        "docs/spec/TENSOR_EXPRESSIONS.md#view-context"
+      ]
+    }
+  ]
+}

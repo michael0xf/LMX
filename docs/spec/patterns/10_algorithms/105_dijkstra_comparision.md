@@ -52,7 +52,7 @@ Dijkstra:
     return: @
     run:
         throws: copy(AlgorithmArray\make\throws) copy(FxApply\apply\throws) ReceiverIndex
-        @: state (copy(DijkstraState))
+        @: state (@: graph 0; int: n 0; @: distance 0; @: settled 0; int: best -1)
         state\graph := graph
         state\n := length(graph)
         state\distance := AlgorithmArray\make([]bigint; state\n; (-1 record))
@@ -131,11 +131,11 @@ DijkstraStep:
     return: int
     next:
         throws: copy(range\throws) copy(foldl\throws) copy(partial\throws) ReceiverIndex Stop
-        state\best := \foldl(range(0; state\n); (-1 record); partial(DijkstraPick\run; (state)))
+        state\best := \foldl(range(0; state\n); (-1 record); partial(@DijkstraPick\run; (state)))
         if: state\best = -1
             throw: Stop()
         state\settled[state\best] := 1
-        foldl(state\graph[state\best]; (0 record); partial(DijkstraRelax\run; (state)))
+        foldl(state\graph[state\best]; (0 record); partial(@DijkstraRelax\run; (state)))
         return: state\best
 
 DijkstraFunctional:
@@ -143,7 +143,7 @@ DijkstraFunctional:
     return: int
     run:
         throws: copy(collect\throws) copy(partial\throws)
-        collect(partial(DijkstraStep\next; (state)))
+        collect(partial(@DijkstraStep\next; (state)))
         return: 0
 ```
 
@@ -228,8 +228,8 @@ std::vector<std::int64_t> dijkstra(
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1556 | 80 |
-| LMX — функциональный | 1641 | 76 |
+| LMX — процедурный | 1586 | 80 |
+| LMX — функциональный | 1674 | 76 |
 | Python | <span style="color:#176233"><u>443</u></span> | 20 |
 | C++ | 753 | 25 |
 

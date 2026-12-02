@@ -24,8 +24,8 @@ Factory:
     return: @
     create:
         if: kind = 0
-            return: (copy(Small))
-        return: (copy(Large))
+            return: (merge(@Small; ()))
+        return: (merge(@Large; ()))
 
 Demo:
     return: int
@@ -83,7 +83,7 @@ def demo():
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 201 | 17 |
+| LMX | 211 | 17 |
 | Java | 155 | 5 |
 | Python | 141 | 7 |
 

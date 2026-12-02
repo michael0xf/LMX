@@ -2,7 +2,7 @@
 
 > **Historical notes · 27 November 2026.** The numeric `uninit:T` code is historical. The record now stores a TypeRef with no value payload. [Current references](README.md#standalone-status)
 
-**Status:** applied documentation requirement, reconciled with the accepted rules through 2026-11-30.
+**Status:** applied documentation requirement, reconciled with the accepted rules through 2026-12-01.
 The directory name Old_TZ does not make its surviving contracts optional. This revision states the current rule;
 it does not claim that a runtime or native/walker test has passed.
 See [assignment](../spec/LMX_semantics.en.md#assign-known),
@@ -25,8 +25,7 @@ The write target is determined by the ordinary binding contract:
 - A permitted direct binding of a free name to a caller local uses that actual place; a write changes it immediately.
   Dynamic writes require `dynamic` on the selected caller declaration. Own argument places still have no copy-back.
 - An explicit value assignment to an initialized graph field preserves its type and follows the applicable
-  const, immutable, ownership, and lifetime rules. Retargeting a physical Structure reference slot follows the
-  separate `Array<@>` element contract. A typed machine-storage dereference retains its own
+  const, immutable, ownership, and lifetime rules. Retargeting a physical storage slot through an explicit `[]@` view follows its raw-address element contract; an lmx element must still point to a valid arena value record. A typed machine-storage dereference retains its own
   ordinary storage-write contract.
 
 Thus a bare assignment to an outer name y does not create a field `M\y` in the method's source Structure.
@@ -41,13 +40,10 @@ it into that source record. Binding removes the need to spell out the correspond
 Reserved node remains lexical; it is not a synonym for a dynamically selected namespace or the current stream
 recipient. Explicit `@Structure` is a numeric address, not a request for a copied descriptor.
 
-Declarations and assignment remain distinct. A reached same-level CODE redeclaration uses the existing place:
-a new RHS is evaluated and admitted, while absence of a new RHS preserves its current value. A real nested
-declaration shadows with a distinct place. In DATA, repeated declarations remain separate occurrences selected
-by `S\[N]field`; a bare path is ambiguous when more than one occurrence matches.
+Declarations and assignment remain distinct. Two distinct same-named variable declarations at one level are errors in DATA and CODE, even with the same type or no RHS. Repeated execution of one source declaration, in a loop or later invocation, is not a duplicate declaration and retains its ordinary place/initializer behavior. A nested declaration shadows with a distinct place. Same-named ordinary Structures remain separate occurrences selected by `S\[N]field`; a bare path is ambiguous when more than one occurrence matches.
 
 The former argument-to-own-field promotion, load/cache/dirty publication, shared direct-access cache, and flush
 are withdrawn. Message publication and explicit graph mutations keep their own contracts. Import and DATA
-acceptance of copy/merge streams do not mutate the clean source graph. All three receivers always consume ordinary CODE arguments, including in DATA placement; this does not call bare references or anonymous Structures.
+acceptance of copy/merge streams do not mutate the clean source graph. All three receivers always consume ordinary CODE arguments, including in DATA placement; whole named sources use `@Struct`, anonymous groups retain their boundaries, and reached non-operator lmx values expand without calling the referenced Structure.
 [Current frame contract](../spec/LMX_semantics.en.md#call-frame-20261115),
 [field-stream requirements](LMX_Fable_TZ_Import_Copy_Merge_Field_Streams_2026-11-21.md).

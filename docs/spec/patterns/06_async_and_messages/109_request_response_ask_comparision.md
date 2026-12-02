@@ -63,7 +63,7 @@ AskServiceMessage:
     int: value
     return: @AskReply
     compute:
-        @AskReply: result (copy(AskReply))
+        @AskReply: result (i64: token 0; int: value 0)
         result\token := token
         result\value := value * 2
         return: result
@@ -178,7 +178,7 @@ LMX показывает post/answer и owner state; Go — тот же авто
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 900 | 52 |
+| LMX | 907 | 52 |
 | Go | 799 | 38 |
 | Erlang | 1024 | 33 |
 

@@ -55,8 +55,8 @@ pipeline:
         value := prepare(value)
         return: finish(value)
     demo:
-        int: first execute(4; increment; twice)
-        return: first + execute(4; increment; square)
+        int: first execute(4; @increment; @twice)
+        return: first + execute(4; @increment; @square)
 ```
 Внешний вызов: `pipeline\demo()`. Он не входит в подсчёт.
 

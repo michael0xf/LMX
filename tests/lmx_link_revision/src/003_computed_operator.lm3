@@ -1,0 +1,19 @@
+Ops:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY sys\priority("+")
+    return: int
+    add:
+        return: \left + \right
+Factory:
+    int: calls 0
+    return: lmx
+    produce:
+        node\calls += 1
+        return: @Ops\add
+Probe:
+    return: int
+    run:
+        int: value 2 Factory\produce() 3
+        return: value * 10 + Factory\calls

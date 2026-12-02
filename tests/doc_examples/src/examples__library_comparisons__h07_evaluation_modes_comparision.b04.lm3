@@ -1,0 +1,11 @@
+PreparedOps:
+    copy: sys\OPERANDS_TEMPLATE
+    return: int
+    twice:
+        return: \left + \left
+
+RawOps:
+    copy: sys\OPERANDS_TEMPLATE
+    return: int
+    twice:
+        return: sys\eval(left) + sys\eval(left)

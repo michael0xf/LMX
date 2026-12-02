@@ -18,7 +18,7 @@ BufferMake:
         []int: current [copy(cells)]
         []int: next []
         sys\resize(next; length(cells))
-        @: state (copy(Buffers))
+        @: state (copy(@Buffers))
         state\current := current
         state\next := next
         return: state

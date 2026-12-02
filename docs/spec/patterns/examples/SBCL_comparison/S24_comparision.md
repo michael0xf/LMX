@@ -44,7 +44,7 @@
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
 | LMX — процедурный | 435 | 828 | 39 |
-| LMX — функциональный | 576 | 1029 | 46 |
+| LMX — функциональный | 577 | 1030 | 46 |
 | Common Lisp / SBCL | 251 | 305 | 8 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -118,7 +118,7 @@ ProducerMessage:
     ---
     start:
         throws: copy(foldl\throws) copy(record\throws) copy(partial\throws)
-        foldl(items; (0 record); partial(Send\send; (worker)))
+        foldl(items; (0 record); partial(@Send\send; (worker)))
         post:
             ask:
                 worker\Finish\finish()
@@ -150,7 +150,7 @@ CollectorMessage:
         success := 1
 ```
 
-[Полный исходник](source/lmx/S24.lm3). 576 непробельных символов; 46 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S24.lm3). 577 непробельных символов; 46 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

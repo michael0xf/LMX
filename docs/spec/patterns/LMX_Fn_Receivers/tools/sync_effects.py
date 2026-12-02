@@ -32,7 +32,7 @@ AUDIT = ROOT / 'tests/effect_formatting_review.json'
 REGEN = ROOT / 'tests/effect_regeneration_review.json'
 HEADER = re.compile(rf'^( *)(?:independent:\s*)?({IDENT}):\s*$')
 DECL = re.compile(r'^( *)throws:\s*(.*?)\s*$')
-COPY = re.compile(rf'copy\(\s*({QUALIFIED})\s*\)|copy:\s*({QUALIFIED})')
+COPY = re.compile(rf'copy\(\s*@?({QUALIFIED})\s*\)|copy:\s*({QUALIFIED})')
 
 # These readable names identify exact conservative declarations, not categories
 # inferred from code. Unknown future sets remain inline until explicitly named.
@@ -200,7 +200,7 @@ class Source:
     def resolve(self, span, visiting=()):
         names = set()
         entries = []
-        token = re.compile(rf'copy\(\s*{QUALIFIED}\s*\)|copy:\s*{QUALIFIED}|{IDENT}')
+        token = re.compile(rf'copy\(\s*@?{QUALIFIED}\s*\)|copy:\s*{QUALIFIED}|{IDENT}')
         for line in self.entries(span):
             offset = 0
             for match in token.finditer(line):
@@ -259,7 +259,7 @@ def inline(names, indent=0):
 
 
 def reference(name, indent=0):
-    return ' ' * indent + f'throws: copy({BANK_ROOT}\\{name})\n'
+    return ' ' * indent + f'throws: copy(@{BANK_ROOT}\\{name})\n'
 
 
 def field(name, names):
@@ -322,7 +322,7 @@ def preserve(texts):
         if not key.startswith(BANK_ROOT + '\\') or len(spans) != 1:
             continue
         names = list(source.resolve(spans[0]))
-        uses = sum(len(re.findall(r'copy\(\s*' + re.escape(key) + r'\s*\)', text))
+        uses = sum(len(re.findall(r'copy\(\s*@?' + re.escape(key) + r'\s*\)', text))
                    for path, text in texts.items() if path != BANK)
         groups.append({'field': key.split('\\')[-1], 'names': names,
                        'uses': uses, 'format': 'as_authored'})

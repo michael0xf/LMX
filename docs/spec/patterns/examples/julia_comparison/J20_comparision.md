@@ -55,7 +55,7 @@
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
 | LMX процедурный | 569 | 907 | 25 |
-| LMX функциональный | 291 | 429 | 17 |
+| LMX функциональный | 292 | 430 | 17 |
 | Julia | <span style="color:#176233"><u>111</u></span> | 131 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -108,14 +108,14 @@ Example:
     return: @
     run:
         throws: copy(sort\throws) copy(slice\throws)
-        @: ordered sort(items; Order\compare)
+        @: ordered sort(items; @Order\compare)
         int: count length(ordered)
         if: capacity < count
             count := capacity
         return: slice(ordered; 0; count)
 ```
 
-[Полный исходник](source/lmx/J20.lm3). 291 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J20.lm3). 292 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

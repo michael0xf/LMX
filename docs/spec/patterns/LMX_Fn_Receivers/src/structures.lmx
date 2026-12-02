@@ -8,7 +8,7 @@ RxSelect:
     required: source indices
     return: @
     select:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         return: FxSeqSelect\select(source; indices)
 
 RxOmit:
@@ -17,7 +17,7 @@ RxOmit:
     required: source indices
     return: @
     omit:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         return: FxSeqOmit\omit(source; indices)
 
 RxReorder:
@@ -26,7 +26,7 @@ RxReorder:
     required: source permutation
     return: @
     reorder:
-        throws: copy(FxThrows\reorder)
+        throws: copy(@FxThrows\reorder)
         return: FxSeqReorder\reorder(source; permutation)
 
 RxProject:
@@ -35,7 +35,7 @@ RxProject:
     required: source indices
     return: @
     project:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         return: FxSeqProject\project(source; indices)
 
 # defaults(source; fallback): composition whose fallback defines the model.
@@ -80,7 +80,7 @@ RxDiff:
     []@: after
     return: @
     diff:
-        @: patch (copy(RxSlotPatch))
+        @: patch (int: oldSize 0; int: newSize 0; @: before 0; @: indices 0; @: values 0)
         @: old (copy(()))
         @: positions (copy(()))
         @: replacements (copy(()))
@@ -190,7 +190,7 @@ RxPatch:
 # sys\indexof находит ИДЕНТИЧНОСТЬ выбранного тела в его настоящем parent.
 # merge сохраняет позиции модели. Результат — именно скопированное тело из неё.
 # parent(result), а не собирающая группа, остаётся его фактическим DATA.
-# Пример: composeData(Addition\add; (int: y 5)) даёт callable с default y=5.
+# Пример: composeData(@Addition\add; (int: y 5)) даёт callable с default y=5.
 RxComposeData:
     @: code
     @: overlay
@@ -208,7 +208,7 @@ RxComposeData:
 # Это НЕ удаление входных позиций, НЕ обязательный захват и НЕ partial:
 # явный аргумент следующего вызова по обычным правилам может заменить default.
 # values подчиняется тому же домену, что overlay у composeData.
-# Пример: bindFields(Addition\add; (int: y 5)); затем f(1;y:=25) даёт 26.
+# Пример: bindFields(@Addition\add; (int: y 5)); затем f(1;y:=25) даёт 26.
 RxBindFields:
     @: operation
     @: bindings

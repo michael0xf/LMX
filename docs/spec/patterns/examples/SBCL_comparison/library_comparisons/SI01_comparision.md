@@ -19,7 +19,7 @@ FxMap:
     required: items transform
     return: @
     map:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -40,7 +40,7 @@ FxFilter:
     required: items accepts
     return: @
     filter:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: sourceItems items
         @: info FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -125,7 +125,7 @@ FxZipWith:
     required: first second combine
     return: @
     zipWith:
-        throws: copy(FxThrows\traversal)
+        throws: copy(@FxThrows\traversal)
         @: leftItems first
         @: rightItems second
         FxSeqInfo\get(leftItems)

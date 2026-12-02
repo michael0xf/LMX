@@ -39,19 +39,19 @@
 
 ```lmx
 MachineState:
-    @: current machine\closed
+    @: current @machine\closed
 
 machine:
     @: state
     return: int
     closed:
-        state\current := opened
+        state\current := @opened
         return: 0
     opened:
-        state\current := closed
+        state\current := @closed
         return: 1
     demo:
-        @: state (copy(MachineState))
+        @: state (@: current @machine\closed)
         int: result state\current(state)
         result += state\current(state)
         result += state\current(state)

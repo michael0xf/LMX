@@ -1,36 +1,15 @@
 # Composition follow-up: current decision index
 
-> **Editorial review · 1 December 2026.** Type and signature examples use the current spelling: the complete type before the colon, `Name :: DATA`, and an ordinary callable Structure with its actual `parent(C)`. Other decisions of this dated task are subject to the [current rules](README.md#standalone-status). Historical receipts do not validate edited sources.
+**Reconciled on 1 December 2026.** The author's final clarification separates shallow copy from deep merge, removes W/E call selection, and forbids distinct same-level variable redeclarations. Merge retains its graph-copying map. The previous text is retained in the baseline Git snapshot; it is not an implementation requirement for the current edition.
 
-**Status:** applied documentation requirements, reconciled through 2026-11-21.
-The prior follow-up questions are not reopened; this document states their surviving consequences under the
-[current composition rules](../spec/LMX_semantics.en.md#composition) and
-[copy/merge note](merge_documentation_corrections.en.md). It records no new runtime test result.
+Copy copies addresses held in storage slots into distinct receiving slots. It does not clone typed records or change target parents. Merge retains model-slot replacement within one operation; the receiving namespace is not an implicit model. Its resulting graph is deeply copied under the shared-map contract below. Independent mutable records can be built explicitly or produced by that admitted merge construction. Arena relocation under the independent/ownership protocol remains a separate operation.
 
-| Earlier finding | Current consequence |
-|---|---|
-| N01 — callable descriptions | A selected ordinary Structure C executes over its actual `parent(C)`. `call(A C)` supplies actuals A; it does not substitute DATA. Composing code and composing its input description are distinct operations, and merely storing a reference does not reparent C. |
-| N02 — working-state publication | Own activation places have no write-back. Load-dirty, the shared direct-access value cache, and flush are withdrawn. Transparent caller binding writes the caller's real cell immediately and must not be simulated by copy-out. |
-| N03 — same-name occurrences | DATA declarations remain separate occurrences selected by `S\[N]field`. A reached same-level CODE redeclaration updates the existing place; a real nested declaration shadows with a distinct place. Inside one merge, its own model-slot overlay is separate from ordinary DATA acceptance. |
-| N04 — editorial separation | Clear descriptions of source copying, native reuse, namespaces, and binding are required; an old paragraph count or repository build diary is not an acceptance condition. |
+Merge deeply copies the complete used graph, including required referenced values and lexical chains to a zero parent, with one common source-to-copy map across all its admitted sources. Shared targets remain shared within the result, cycles remain cycles, and ordinary references and parent links are redirected through that map. Mutable copied material has distinct storage. Required ancestors do not become extra visible fields. A collector has its own slots and does not become a copied method's DATA merely by receiving its reference. Qualified `independent: immutable` branches retain their original physical references under the existing preflight and lifetime rules; reusable native implementation references retain their terminal implementation role. This graph-copying contract belongs to merge, not copy.
 
-copy has one source and merge has at least two admitted sources, with ordinary CODE W/E selection.
-All three receivers `import`, `copy`, and `merge` consume CODE arguments in every placement; a DATA recipient does not change that argument role. Bare references and anonymous Structures remain values, while explicit source calls execute on consumption. Their results are field streams; explicitly group when one Structure is required.
-Neither operation receives the current target implicitly. Each operation preserves its own common copying map;
-accepting its stream does not mutate the source receiver or combine the maps of separate operations.
+Pass whole named sources with `@Source`. A reached nonoperator lmx, including a computed result, expands by the common sequence mechanism. Anonymous groups stay groups. Source count and result field count remain distinct; no alternative whole/expanded interpretation selects a target.
 
-A named name :: data requirement checks the number and ordered types of explicit inputs and its result, ignoring
-formal names, initializer values, and implementation-body trees. An ordinary structural model instead requires
-all its explicitly described fields and subtrees. Neither check binds arguments or changes `parent(C)`.
-Actual candidate defaults/required/throws remain in force.
+Distinct same-level variable declarations are errors. Same-named Structure definitions remain legal with explicit indexed selection. Repeated execution of one declaration and reuse of active DATA retain their established behavior.
 
-A free name uses a protected lexical private source, otherwise an eligible transparent caller place, otherwise
-the preserved own-copy fallback. Copying does not rewrite that order. Explicit node paths remain lexical.
-Reuse of a machine implementation does not establish identity of mutable callable occurrences.
+Acceptance must distinguish destination-slot replacement from shared-record mutation, preserve slot-name association, show unchanged parents after copy, verify corresponding copied parents and shared/cyclic graph topology after merge, and check explicit target resolution followed by ordered DATA filling. Host checks are not a runtime receipt.
 
-Qualified independent: immutable retention does not require const. This supersedes the older stricter
-independent: const: immutable-only condition while preserving qualification and lifetime checks.
-
-If a real contradiction remains after the current requirements are applied, record the conflicting current
-rules and a minimal distinguishing example. Do not restore a superseded rule or create a receiver-specific
-implementation branch merely to satisfy an old example.
+[Normative composition](../spec/LMX_semantics.en.md#composition) · [current revision](../spec/REVISION_2026-12-01_LMX.md) · [storage](../spec/ARRAY_STORAGE.en.md).

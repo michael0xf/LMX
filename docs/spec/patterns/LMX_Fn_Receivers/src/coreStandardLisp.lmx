@@ -30,7 +30,7 @@ FxKeyIndex:
     required: source key
     return: int
     find:
-        throws: copy(FxThrows\predicate) FxShape
+        throws: copy(@FxThrows\predicate) FxShape
         @: heldSource source
         int: heldStride stride
         int: size FxKeyShape\count(heldSource; heldStride)
@@ -65,7 +65,7 @@ FxAssoc:
     required: rows key 
     return: @
     assoc:
-        throws: copy(FxThrows\predicate) FxShape
+        throws: copy(@FxThrows\predicate) FxShape
         if: keyIndex < 0
             throw: ReceiverIndex()
         int: i FxKeyIndex\find(rows; key; same; field := keyIndex)
@@ -80,7 +80,7 @@ FxPairlis:
     required: keys values
     return: @
     pairlis:
-        throws: copy(FxThrows\sequence) FxShape
+        throws: copy(@FxThrows\sequence) FxShape
         int: count FxKeyShape\count(keys)
         if: FxKeyShape\count(values) != count
             throw: FxShape()
@@ -94,7 +94,7 @@ FxGetProperty:
     required: properties key 
     return: @
     getProperty:
-        throws: copy(FxThrows\predicate) FxShape
+        throws: copy(@FxThrows\predicate) FxShape
         int: i FxKeyIndex\find(properties; key; same; stride := 2)
         if: i < 0
             return: FxNone\none()
@@ -108,7 +108,7 @@ FxSetProperty:
     required: properties key value 
     return: @
     setProperty:
-        throws: copy(FxThrows\predicate) FxShape SequenceElement SequenceSize
+        throws: copy(@FxThrows\predicate) FxShape SequenceElement SequenceSize
         int: i FxKeyIndex\find(properties; key; same; stride := 2)
         if: i < 0
             int: end length(properties)
@@ -122,7 +122,7 @@ FxRemoveProperty:
     required: properties key 
     return: int
     removeProperty:
-        throws: copy(FxThrows\predicate) FxShape SequenceElement SequenceSize
+        throws: copy(@FxThrows\predicate) FxShape SequenceElement SequenceSize
         int: i FxKeyIndex\find(properties; key; same; stride := 2)
         if: i < 0
             return: 0
@@ -141,14 +141,14 @@ FxGetProperties:
     required: properties indicators 
     return: @
     getProperties:
-        throws: copy(FxThrows\predicate) FxShape
+        throws: copy(@FxThrows\predicate) FxShape
         int: size FxKeyShape\count(properties; 2)
         FxSeqInfo\get(indicators)
         int: i 0
         while: i < size
             @: key FxSeqRead\read(properties; i)
             if: FxKeyIndex\find(indicators; key; same) >= 0
-                @: match (copy(FxPropertyMatch))
+                @: match (@: key 0; @: value 0; int: index 0)
                 match\key := key
                 match\value := FxSeqRead\read(properties; i + 1)
                 match\index := i
@@ -168,7 +168,7 @@ FxSequenceDifference:
     required: first second count
     return: int
     find:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         @: heldFirst first
         @: heldSecond second
         int: heldFirstStart firstStart
@@ -203,7 +203,7 @@ FxMismatch:
     required: first second 
     return: @
     mismatch:
-        throws: copy(FxThrows\predicate) FxRecordArity
+        throws: copy(@FxThrows\predicate) FxRecordArity
         FxSeqInfo\get(first)
         FxSeqInfo\get(second)
         int: count length(first)
@@ -224,7 +224,7 @@ FxSearchSequence:
     required: items pattern
     return: @
     searchSequence:
-        throws: copy(FxThrows\predicate) FxRecordArity
+        throws: copy(@FxThrows\predicate) FxRecordArity
         FxSeqInfo\get(items)
         int: size length(items)
         if: start < 0 || start > size
@@ -242,7 +242,7 @@ FxSubstitute:
     required: items oldValue newValue 
     return: @
     substitute:
-        throws: copy(FxThrows\predicate) SequenceElement SequenceSize
+        throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
         @: heldItems items
         @: info FxSeqInfo\get(heldItems)
         int: count length(heldItems)
@@ -264,20 +264,20 @@ FxSubstitute:
 # This standard asOperand adapter explicitly chooses the common Array Map
 # profile. A custom operand may interpret its own depth actual differently;
 # generic operand transport does not route it through this adapter.
-# A callable becomes one ordinary prepared-value operand. The SAME instance
-# admits (op a b) and (a op b). Its ABI is left, depth, right; the ordinary
-# source callable receives only collected logical arguments, never depth.
-# Presence of depth is checked before reading slot 1. Explicit zero maps scalar
-# cells; absence delegates to the ordinary source contract. No dynamic autofill.
-# The own policy adds operandDepthSource for dependent result preparation.
-# FxKernel\operandDepthContext is the explicit PD01 integration boundary;
-# it selects the full result requirement and common Array context, not a loop.
-# FxWrap projects the resulting actual R/void; internal @ is record transport.
-# This source is NOT evidence that PD01 is implemented by the host kernel.
+# The adapter publishes a fixed shape from the source signature: unary/nullary
+# sources use prefix depth/right; sources with at least two inputs use infix
+# left/depth/right. Extra source inputs belong to ONE explicit right group.
+# The adapter's declared VALUE consumer decides to inspect that group. The
+# grouper itself never builds a variadic right vector or chooses another target.
+# FxKernel and PD01 remain required production integration, NOT_RUN here.
 FxOperandInputTypes:
     @: left
     int: depth
-    []@: right
+    @: right
+
+FxOperandState:
+    @: target 0
+    int: count 0
 
 FxOperandValueEngine:
     @: state
@@ -285,19 +285,42 @@ FxOperandValueEngine:
     required: state frame
     return: @
     run:
-        throws: copy(FxThrows\sequencefixture)
+        throws: copy(@FxThrows\sequencefixture)
         @: heldState state
         @: heldFrame frame
-        @: left
-        @: slot FxKernel\frameSlot(heldFrame; 0; demand := 0)
-        if: slot\supplied != 0
-            left := \FxFrameRead\read(heldFrame; 0)
-        @: right FxFrameRead\read(heldFrame; 2)
-        @: args RxLogicalArguments\collect(left := left; right := \right)
-        @: depthSlot FxKernel\frameSlot(heldFrame; 1; demand := 0)
+        int: depthIndex 0
+        int: rightIndex 1
+        if: heldState\count >= 2
+            depthIndex := 1
+            rightIndex := 2
+        @: right \FxFrameRead\read(heldFrame; rightIndex)
+        []@: args []
+        if: heldState\count < 2
+            if: heldState\count = 0
+                if: length(\right) != 0
+                    throw: FxArity()
+                ---
+            else:
+                sys\resize(args; 1)
+                args[0] := right
+            ---
+        else:
+            @: left \FxFrameRead\read(heldFrame; 0)
+            if: heldState\count = 2
+                args := RxLogicalArguments\collect(left := left; right := right)
+            else:
+                @: tail \right
+                sys\resize(args; length(tail) + 1)
+                args[0] := left
+                int: i 0
+                while: i < length(tail)
+                    args[i + 1] := tail[i]
+                    i += 1
+        ---
+        @: depthSlot FxKernel\frameSlot(heldFrame; depthIndex; demand := 0)
         if: depthSlot\supplied = 0
-            return: FxApply\apply(heldState; args)
-        int: depth \FxFrameRead\read(heldFrame; 1)
+            return: FxApply\apply(heldState\target; args)
+        int: depth \FxFrameRead\read(heldFrame; depthIndex)
         @: context FxKernel\operandDepthContext(heldFrame; args)
         return: FxArrayDepth\apply(context; depth; args)
 
@@ -307,24 +330,29 @@ FxAsOperand:
     required: operation priority
     return: @
     asOperand:
-        throws: copy(FxThrows\selection)
+        throws: copy(@FxThrows\selection)
         @: source FxKernel\signature(operation)
-        @: inputTypes (
-            FxKernel\normalizeType(FxOperandInputTypes[0]);
-            FxKernel\normalizeType(FxOperandInputTypes[1]);
-            FxKernel\normalizeType(FxOperandInputTypes[2])
-        )
+        int: count length(source\inputTypes)
+        []@: inputTypes [FxKernel\normalizeType(FxOperandInputTypes[1]) FxKernel\normalizeType(FxOperandInputTypes[2])]
+        @: labels ("depth"; "right")
+        if: count >= 2
+            inputTypes := [FxKernel\normalizeType(FxOperandInputTypes[0]) FxKernel\normalizeType(FxOperandInputTypes[1]) FxKernel\normalizeType(FxOperandInputTypes[2])]
+            labels := ("left"; "depth"; "right")
         @: noResult FxKernel\normalizeType(void)
-        @: inputs FxKernel\signatureData(inputTypes; noResult; ("left"; "depth"; "right"))
+        @: inputs FxKernel\signatureData(inputTypes; noResult; labels)
         @: output FxKernel\signatureData((); source\resultType; ())
-        []char: properties FxConcat\concat("const: int: PASS_ARGS_AS_IS 0\nconst: int: PRIORITY "; FxFormat\format(priority))
+        []char: properties FxConcat\concat("const: int: PRIORITY "; FxFormat\format(priority))
+        if: count >= 2
+            properties := FxConcat\concat(properties; "\nrequired: left right")
+        else:
+            properties := FxConcat\concat(properties; "\nrequired: right")
         @: readyProperties sys\fromLmx(properties)
         @: data (
             copy(inputs)
-            required: right
             copy(output)
             copy(readyProperties)
         )
         Operand :: data
-        @: policy merge(FxOwnPolicy\make(Operand); (@: operandDepthSource operation))
-        return: FxWrap\make(Operand; FxOperandValueEngine\run; operation; source\throws; policy)
+        @: state (@: target operation; int: count count)
+        @: policy merge(FxOwnPolicy\make(@Operand); (@: operandDepthSource operation))
+        return: FxWrap\make(@Operand; @FxOperandValueEngine\run; state; source\throws; policy)

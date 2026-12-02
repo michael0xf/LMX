@@ -21,4 +21,4 @@ UseCase:
     execute:
         return: output(decision := Policy\eligible(income; expense))
     demo:
-        return: execute(100; 60; Presenter\render)
+        return: execute(100; 60; @Presenter\render)

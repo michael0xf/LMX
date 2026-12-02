@@ -47,7 +47,7 @@ FxAllOf:
     required: predicates
     return: @
     allOf:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         @: values FxSeqRecords\make(source := predicates)
         @: selected contract
         @: integerType FxKernel\normalizeType(FxAllOfTypeToken\integer[0])
@@ -82,9 +82,9 @@ FxAllOf:
                 position += 1
             failures := FxFailures\union(failures; info\throws)
             i += 1
-        @: state (copy(FxAllOfState))
+        @: state (@: predicates 0)
         state\predicates := values
-        return: FxWrap\make(selected; FxAllOfEngine\run; state; failures; policy)
+        return: FxWrap\make(selected; @FxAllOfEngine\run; state; failures; policy)
 ```
 
 Точное текущее определение FxAllOfTypeToken, FxAllOfState, FxAllOfEngine, FxAllOf извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.
@@ -137,7 +137,7 @@ LMX явно строит сохраняемый граф и выбирает в
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 1583 | 65 |
+| LMX | 1580 | 65 |
 | Python | 83 | 4 |
 | C# | 176 | 8 |
 

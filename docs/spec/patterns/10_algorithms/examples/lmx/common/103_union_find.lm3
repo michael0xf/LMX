@@ -12,7 +12,7 @@ UnionFind:
     return: @
     run:
         throws: copy(AlgorithmArray\make\throws) copy(FxSeqAllocate\make\throws) copy(FxApply\apply\throws)
-        @: state (copy(DsuState))
+        @: state (int: n 0; @: pairs 0; @: parent 0; @: size 0; @: labels 0)
         state\n := n
         state\pairs := pairs
         state\parent := FxSeqAllocate\make([]int; n)

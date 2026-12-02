@@ -19,10 +19,10 @@ RxPrimitiveMake:
     @: payload 0
     return: @
     make:
-        @: config (copy(RxPrimitiveConfig))
+        @: config (@: probe 0; @: payload 0)
         config\probe := probe
         config\payload := payload
-        return: RxPatternFactory\make(RxPrimitiveOpen\open; config)
+        return: RxPatternFactory\make(@RxPrimitiveOpen\open; config)
 
 RxPrimitiveOpen:
     @: config
@@ -31,13 +31,13 @@ RxPrimitiveOpen:
     @: captures
     return: @
     open:
-        @: state (copy(RxPrimitiveState))
+        @: state (@: source 0; int: position 0; @: captures 0; @: probe 0; @: payload 0; int: finished 0)
         state\source := source
         state\position := position
         state\captures := captures
         state\probe := config\probe
         state\payload := config\payload
-        return: RxCursorFactory\make(RxPrimitiveStep\step; state)
+        return: RxCursorFactory\make(@RxPrimitiveStep\step; state)
 
 RxPrimitiveStep:
     @: state
@@ -58,7 +58,7 @@ RxLiteral:
     required: value
     return: @
     literal:
-        return: RxPrimitiveMake\make(RxLiteralProbe\probe; value)
+        return: RxPrimitiveMake\make(@RxLiteralProbe\probe; value)
 
 RxLiteralProbe:
     @: payload
@@ -67,7 +67,7 @@ RxLiteralProbe:
     @: captures
     return: int
     probe:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: heldPayload payload
         @: heldSource source
         int: heldPosition position
@@ -91,10 +91,10 @@ RxClassMake:
     required: values inverted
     return: @
     make:
-        @: config (copy(RxClassConfig))
+        @: config (@: values 0; int: inverted 0)
         config\values := values
         config\inverted := inverted
-        return: RxPrimitiveMake\make(RxClassProbe\probe; config)
+        return: RxPrimitiveMake\make(@RxClassProbe\probe; config)
 
 RxMembers:
     @: values
@@ -112,7 +112,7 @@ RxClassProbe:
     @: captures
     return: int
     probe:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: heldPayload payload
         @: heldSource source
         int: heldPosition position
@@ -139,11 +139,11 @@ RxWithin:
     required: first last
     return: @
     within:
-        @: payload (copy(RxWithinConfig))
+        @: payload (@: first 0; @: last 0; @: order 0)
         payload\first := first
         payload\last := last
         payload\order := order
-        return: RxPrimitiveMake\make(RxWithinProbe\probe; payload)
+        return: RxPrimitiveMake\make(@RxWithinProbe\probe; payload)
 
 RxWithinProbe:
     @RxWithinConfig: payload
@@ -152,7 +152,7 @@ RxWithinProbe:
     @: captures
     return: int
     probe:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: heldPayload payload
         @: heldSource source
         int: heldPosition position
@@ -177,9 +177,9 @@ RxSatisfy:
     required: predicate
     return: @
     satisfy:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         return: RxPrimitiveMake\make(
-            RxPredicateProbe\probe;
+            @RxPredicateProbe\probe;
             FxUnaryPredicate\check(predicate)
         )
 
@@ -190,7 +190,7 @@ RxPredicateProbe:
     @: captures
     return: int
     probe:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: heldPayload payload
         @: heldSource source
         int: heldPosition position
@@ -208,8 +208,8 @@ RxBoundaryOf:
     required: predicate
     return: @
     boundaryOf:
-        throws: copy(FxThrows\pattern)
-        return: RxPrimitiveMake\make(RxBoundaryProbe\probe; FxUnaryPredicate\check(predicate))
+        throws: copy(@FxThrows\pattern)
+        return: RxPrimitiveMake\make(@RxBoundaryProbe\probe; FxUnaryPredicate\check(predicate))
 
 RxBoundaryProbe:
     @: payload
@@ -218,7 +218,7 @@ RxBoundaryProbe:
     @: captures
     return: int
     probe:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: heldPayload payload
         @: heldSource source
         int: heldPosition position
@@ -241,10 +241,10 @@ RxSameAs:
     required: name
     return: @
     sameAs:
-        @: payload (copy(RxNameConfig))
+        @: payload ([]char: name "")
         sys\resize(payload\name; length(name))
         payload\name := name
-        return: RxPrimitiveMake\make(RxSameAsProbe\probe; payload)
+        return: RxPrimitiveMake\make(@RxSameAsProbe\probe; payload)
 
 RxSameAsProbe:
     @RxNameConfig: payload
@@ -253,7 +253,7 @@ RxSameAsProbe:
     @: captures
     return: int
     probe:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: found RxCaptureLatest\find(captures; payload\name)
         if: found\present = 0
             return: -1
@@ -428,7 +428,7 @@ RxElement:
     required: value
     return: @
     element:
-        return: RxPrimitiveMake\make(RxElementProbe\probe; value)
+        return: RxPrimitiveMake\make(@RxElementProbe\probe; value)
 
 RxElementProbe:
     @: payload
@@ -437,7 +437,7 @@ RxElementProbe:
     @: captures
     return: int
     probe:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: heldPayload payload
         @: heldSource source
         int: heldPosition position

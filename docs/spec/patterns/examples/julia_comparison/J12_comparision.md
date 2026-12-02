@@ -39,8 +39,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 407 | 785 | 24 |
-| LMX функциональный | 158 | 232 | 11 |
+| LMX процедурный | 409 | 792 | 24 |
+| LMX функциональный | 159 | 233 | 11 |
 | Julia | <span style="color:#176233"><u>90</u></span> | 109 | 5 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -65,7 +65,7 @@ Example:
                 while: j < length(out) && \out[j]\key != key
                     j += 1
                 if: j = length(out)
-                    @: group (copy(FxGroup))
+                    @: group (@: key 0; @: items 0)
                     group\key := (key record)
                     group\items := (copy(()))
                     FxSeqPush\append(out; group)
@@ -74,7 +74,7 @@ Example:
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J12.lm3). 407 непробельных символов; 24 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J12.lm3). 409 непробельных символов; 24 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -91,10 +91,10 @@ Example:
     return: @
     run:
         throws: copy(groupBy\throws) copy(unique\throws)
-        return: groupBy(unique(xs); Parity\key)
+        return: groupBy(unique(xs); @Parity\key)
 ```
 
-[Полный исходник](source/lmx/J12.lm3). 158 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J12.lm3). 159 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

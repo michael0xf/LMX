@@ -13,15 +13,15 @@ FxLegacyNullaryContract :: (return: double)
 FxFnEquivalenceExamples:
     return: int
     run:
-        throws: copy(FxThrows\capture)
+        throws: copy(@FxThrows\capture)
         @: empty (copy(()))
-        @: originalInfo FxKernel\signature(subject := FxMixedTarget\evaluate)
+        @: originalInfo FxKernel\signature(subject := @FxMixedTarget\evaluate)
         @: tokenContract FxToTypes\`->`(inputs := originalInfo\inputTypes; result := originalInfo\resultType)
         # Именованная сигнатура принимает callable с прежним именованным DATA.
         @tokenContract: acceptsNamed FxMixedTarget\evaluate
         sys\assert(acceptsNamed(p0 := 2; p1 := 1.5; p2 := "abc") = 6.0)
         # Именованная сигнатура принимает callable, созданный общим type builder.
-        @: generated FxPartial\partial(FxMixedTarget\evaluate; prefix := empty)
+        @: generated FxPartial\partial(@FxMixedTarget\evaluate; prefix := empty)
         @FxLegacyMixedContract: acceptsGenerated generated
         sys\assert(acceptsGenerated(amount := 2; factor := 1.5; suffix := "abc") = 6.0)
         # Оба описания передаются одному общему introspection/construction API.
@@ -32,20 +32,20 @@ FxFnEquivalenceExamples:
         @tokenContract: generatedForToken generated
         sys\assert(generatedForToken(p0 := 1; p1 := 2.0; p2 := "x") = 3.0)
         # void остаётся отсутствием return, не @0, int0 или пустой Structure.
-        @: procedureInfo FxKernel\signature(subject := FxProcedureTarget\run)
+        @: procedureInfo FxKernel\signature(subject := @FxProcedureTarget\run)
         @: procedureType FxToTypes\`->`(inputs := procedureInfo\inputTypes; result := procedureInfo\resultType)
         @procedureType: newAcceptsOldProcedure FxProcedureTarget\run
-        @: generatedProcedure FxPartial\partial(FxProcedureTarget\run; prefix := empty)
+        @: generatedProcedure FxPartial\partial(@FxProcedureTarget\run; prefix := empty)
         @FxLegacyProcedureContract: oldAcceptsNewProcedure generatedProcedure
         int: before FxGenericCounter\calls
         newAcceptsOldProcedure(p0 := 2; p1 := "x")
         oldAcceptsNewProcedure(amount := 3; suffix := "xy")
         sys\assert(FxGenericCounter\calls = before + 8)
         # Нулевая арность не подменяется одним фиктивным void-параметром.
-        @: nullaryInfo FxKernel\signature(subject := FxNullaryTarget\value)
+        @: nullaryInfo FxKernel\signature(subject := @FxNullaryTarget\value)
         @: nullaryType FxToTypes\`->`(inputs := empty; result := nullaryInfo\resultType)
         @nullaryType: typedNullary FxNullaryTarget\value
-        @: generatedNullary FxPartial\partial(FxNullaryTarget\value; prefix := empty)
+        @: generatedNullary FxPartial\partial(@FxNullaryTarget\value; prefix := empty)
         @FxLegacyNullaryContract: legacyNullary generatedNullary
         sys\assert(typedNullary() = 2.5)
         sys\assert(legacyNullary() = 2.5)

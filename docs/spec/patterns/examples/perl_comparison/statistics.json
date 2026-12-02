@@ -7,8 +7,8 @@
   "totals": {
     "client": {
       "LMX": {
-        "characters": 8819,
-        "nonwhitespace": 6280,
+        "characters": 8893,
+        "nonwhitespace": 6346,
         "nonblank_lines": 314
       },
       "Perl": {
@@ -19,9 +19,9 @@
     },
     "implementation": {
       "LMX": {
-        "characters": 28717,
-        "nonwhitespace": 18833,
-        "nonblank_lines": 883
+        "characters": 27901,
+        "nonwhitespace": 18324,
+        "nonblank_lines": 854
       },
       "Perl": {
         "characters": 13257,
@@ -31,19 +31,19 @@
     }
   },
   "style_totals": {
-    "procedural": 10965,
-    "functional": 6280,
+    "procedural": 10968,
+    "functional": 6346,
     "foreign": 3963
   },
   "shared_lmx": {
-    "characters": 48553,
-    "nonwhitespace": 31919,
-    "nonblank_lines": 1670
+    "characters": 50609,
+    "nonwhitespace": 33450,
+    "nonblank_lines": 1689
   },
   "unique_lmx_implementation": {
-    "characters": 77277,
-    "nonwhitespace": 50752,
-    "nonblank_lines": 2553
+    "characters": 78517,
+    "nonwhitespace": 51774,
+    "nonblank_lines": 2543
   },
   "rows": [
     {
@@ -51,8 +51,8 @@
       "id": "PI01",
       "title": "Общие последовательные коллекции",
       "language": "LMX",
-      "characters": 4922,
-      "nonwhitespace": 3099,
+      "characters": 4928,
+      "nonwhitespace": 3105,
       "nonblank_lines": 167
     },
     {
@@ -69,8 +69,8 @@
       "id": "PI02",
       "title": "Срез и изменение диапазона",
       "language": "LMX",
-      "characters": 5040,
-      "nonwhitespace": 3401,
+      "characters": 5046,
+      "nonwhitespace": 3407,
       "nonblank_lines": 138
     },
     {
@@ -87,8 +87,8 @@
       "id": "PI03",
       "title": "Стабильная сортировка и unique",
       "language": "LMX",
-      "characters": 3169,
-      "nonwhitespace": 1655,
+      "characters": 3170,
+      "nonwhitespace": 1656,
       "nonblank_lines": 91
     },
     {
@@ -105,8 +105,8 @@
       "id": "PI04",
       "title": "Группировка с произвольным ключом",
       "language": "LMX",
-      "characters": 1276,
-      "nonwhitespace": 737,
+      "characters": 1278,
+      "nonwhitespace": 739,
       "nonblank_lines": 42
     },
     {
@@ -141,8 +141,8 @@
       "id": "PI06",
       "title": "Полный синхронный bracket",
       "language": "LMX",
-      "characters": 562,
-      "nonwhitespace": 403,
+      "characters": 563,
+      "nonwhitespace": 404,
       "nonblank_lines": 18
     },
     {
@@ -159,9 +159,9 @@
       "id": "PI07",
       "title": "Построение шаблонов и операции над regex-движком",
       "language": "LMX",
-      "characters": 13642,
-      "nonwhitespace": 9467,
-      "nonblank_lines": 421
+      "characters": 12810,
+      "nonwhitespace": 8942,
+      "nonblank_lines": 392
     },
     {
       "scope": "implementation",
@@ -249,8 +249,8 @@
       "id": "P05",
       "title": "Короткое замыкание any и all",
       "language": "LMX",
-      "characters": 347,
-      "nonwhitespace": 254,
+      "characters": 349,
+      "nonwhitespace": 256,
       "nonblank_lines": 13
     },
     {
@@ -303,8 +303,8 @@
       "id": "P08",
       "title": "Ограниченный приоритетный пакет и суммарная ширина",
       "language": "LMX",
-      "characters": 489,
-      "nonwhitespace": 357,
+      "characters": 491,
+      "nonwhitespace": 359,
       "nonblank_lines": 19
     },
     {
@@ -339,8 +339,8 @@
       "id": "P10",
       "title": "Частотная таблица с порядком первых вхождений",
       "language": "LMX",
-      "characters": 259,
-      "nonwhitespace": 189,
+      "characters": 260,
+      "nonwhitespace": 190,
       "nonblank_lines": 11
     },
     {
@@ -357,8 +357,8 @@
       "id": "P11",
       "title": "Автовивификация групп записей",
       "language": "LMX",
-      "characters": 325,
-      "nonwhitespace": 225,
+      "characters": 327,
+      "nonwhitespace": 227,
       "nonblank_lines": 16
     },
     {
@@ -411,8 +411,8 @@
       "id": "P14",
       "title": "Проверка строки импорта и пустых полей",
       "language": "LMX",
-      "characters": 349,
-      "nonwhitespace": 255,
+      "characters": 350,
+      "nonwhitespace": 256,
       "nonblank_lines": 13
     },
     {
@@ -429,8 +429,8 @@
       "id": "P15",
       "title": "Отбор допустимых имён и число отклонений",
       "language": "LMX",
-      "characters": 443,
-      "nonwhitespace": 343,
+      "characters": 457,
+      "nonwhitespace": 356,
       "nonblank_lines": 13
     },
     {
@@ -447,8 +447,8 @@
       "id": "P16",
       "title": "Именованные группы с явным отсутствием",
       "language": "LMX",
-      "characters": 560,
-      "nonwhitespace": 442,
+      "characters": 573,
+      "nonwhitespace": 454,
       "nonblank_lines": 11
     },
     {
@@ -465,8 +465,8 @@
       "id": "P17",
       "title": "Слова журнала с порогом длины",
       "language": "LMX",
-      "characters": 590,
-      "nonwhitespace": 471,
+      "characters": 591,
+      "nonwhitespace": 472,
       "nonblank_lines": 15
     },
     {
@@ -483,8 +483,8 @@
       "id": "P18",
       "title": "Буквальная замена с отчётом о числе изменений",
       "language": "LMX",
-      "characters": 655,
-      "nonwhitespace": 494,
+      "characters": 672,
+      "nonwhitespace": 506,
       "nonblank_lines": 22
     },
     {
@@ -501,8 +501,8 @@
       "id": "P19",
       "title": "Вычисляемая замена с сохранением ширины",
       "language": "LMX",
-      "characters": 391,
-      "nonwhitespace": 304,
+      "characters": 392,
+      "nonwhitespace": 305,
       "nonblank_lines": 12
     },
     {
@@ -519,8 +519,8 @@
       "id": "P20",
       "title": "Исправление повторённого слова в списке строк",
       "language": "LMX",
-      "characters": 670,
-      "nonwhitespace": 526,
+      "characters": 684,
+      "nonwhitespace": 539,
       "nonblank_lines": 16
     },
     {
@@ -555,8 +555,8 @@
       "id": "P22",
       "title": "Независимые замыкания со своим счётчиком",
       "language": "LMX",
-      "characters": 436,
-      "nonwhitespace": 290,
+      "characters": 438,
+      "nonwhitespace": 292,
       "nonblank_lines": 16
     },
     {
@@ -573,8 +573,8 @@
       "id": "P23",
       "title": "Ленивый итератор, в котором ноль не означает конец",
       "language": "LMX",
-      "characters": 445,
-      "nonwhitespace": 247,
+      "characters": 446,
+      "nonwhitespace": 248,
       "nonblank_lines": 19
     },
     {
@@ -591,8 +591,8 @@
       "id": "P24",
       "title": "Освобождение ресурса при успехе и исключении",
       "language": "LMX",
-      "characters": 1144,
-      "nonwhitespace": 677,
+      "characters": 1147,
+      "nonwhitespace": 680,
       "nonblank_lines": 47
     },
     {
@@ -778,11 +778,11 @@
       "style": "functional",
       "contract_id": "P05",
       "source_file": "source/lmx/P05.lm3",
-      "characters": 254,
-      "characters_with_whitespace": 347,
+      "characters": 256,
+      "characters_with_whitespace": 349,
       "nonblank_lines": 13,
-      "utf8_bytes": 347,
-      "sha256": "37d85270c13a6c2c857e264af52a35d59e20ddfe09777c1fbb9ae294263291a2"
+      "utf8_bytes": 349,
+      "sha256": "2c35196dd7bf165e9d7c564e45ffc837c58282ce35ed441a7b545936867740ea"
     },
     {
       "id": "P05",
@@ -892,11 +892,11 @@
       "style": "functional",
       "contract_id": "P08",
       "source_file": "source/lmx/P08.lm3",
-      "characters": 357,
-      "characters_with_whitespace": 489,
+      "characters": 359,
+      "characters_with_whitespace": 491,
       "nonblank_lines": 19,
-      "utf8_bytes": 489,
-      "sha256": "eca371a8e5b269586d6a8d14a2cd33b9ddc1c7ccc016b5db29f984a2abd338e1"
+      "utf8_bytes": 491,
+      "sha256": "fffc6ef9f0df8222a9c450937a770fbd27470b8b1d0599a37b63e34339586b6b"
     },
     {
       "id": "P08",
@@ -968,11 +968,11 @@
       "style": "functional",
       "contract_id": "P10",
       "source_file": "source/lmx/P10.lm3",
-      "characters": 189,
-      "characters_with_whitespace": 259,
+      "characters": 190,
+      "characters_with_whitespace": 260,
       "nonblank_lines": 11,
-      "utf8_bytes": 259,
-      "sha256": "77b5d68e0dada4d4c625b42ff74e3827ea7017f0e28b5a3d35c7398fcf058cfb"
+      "utf8_bytes": 260,
+      "sha256": "472547838cf773e5f386bc4dceff5cec9559f501ca27481dff4b1ec8eb72f46c"
     },
     {
       "id": "P10",
@@ -1006,11 +1006,11 @@
       "style": "functional",
       "contract_id": "P11",
       "source_file": "source/lmx/P11.lm3",
-      "characters": 225,
-      "characters_with_whitespace": 325,
+      "characters": 227,
+      "characters_with_whitespace": 327,
       "nonblank_lines": 16,
-      "utf8_bytes": 325,
-      "sha256": "e47af7f0ede9344bf827d006e820a9caf1c02704d6d95250a91645be1353edab"
+      "utf8_bytes": 327,
+      "sha256": "64c7b7c73ee7e810e3a90db953d2854919fbc313bac0bed95e3770f8b4099ee6"
     },
     {
       "id": "P11",
@@ -1120,11 +1120,11 @@
       "style": "functional",
       "contract_id": "P14",
       "source_file": "source/lmx/P14.lm3",
-      "characters": 255,
-      "characters_with_whitespace": 349,
+      "characters": 256,
+      "characters_with_whitespace": 350,
       "nonblank_lines": 13,
-      "utf8_bytes": 349,
-      "sha256": "5cf03188ef797198d8c15750d7d3a39b4c1ecfc6a824710e86a8ddf7e7fac08d"
+      "utf8_bytes": 350,
+      "sha256": "575fa313fc7ca7d562533740a119d3b9c591a26be52cc588845cc5c79d2bf3af"
     },
     {
       "id": "P14",
@@ -1158,11 +1158,11 @@
       "style": "functional",
       "contract_id": "P15",
       "source_file": "source/lmx/P15.lm3",
-      "characters": 343,
-      "characters_with_whitespace": 443,
+      "characters": 356,
+      "characters_with_whitespace": 457,
       "nonblank_lines": 13,
-      "utf8_bytes": 443,
-      "sha256": "05e9ae1880141b7ece8033e94e5b726838c703c6d100a7cb9612d326f0172437"
+      "utf8_bytes": 457,
+      "sha256": "5ae91612e8d965131cfabba57723d894924fad3426275b4a5360470bc6f91058"
     },
     {
       "id": "P15",
@@ -1196,11 +1196,11 @@
       "style": "functional",
       "contract_id": "P16",
       "source_file": "source/lmx/P16.lm3",
-      "characters": 442,
-      "characters_with_whitespace": 560,
+      "characters": 454,
+      "characters_with_whitespace": 573,
       "nonblank_lines": 11,
-      "utf8_bytes": 560,
-      "sha256": "0444909b7ea0caedbc94063ef18749bc8e78a496ba6f6a6b9f6e73d4c94e450b"
+      "utf8_bytes": 573,
+      "sha256": "cb00b0319224ebcc82728b0e53d025b9558a3f1b18b8b50faef8272e8b71a440"
     },
     {
       "id": "P16",
@@ -1234,11 +1234,11 @@
       "style": "functional",
       "contract_id": "P17",
       "source_file": "source/lmx/P17.lm3",
-      "characters": 471,
-      "characters_with_whitespace": 590,
+      "characters": 472,
+      "characters_with_whitespace": 591,
       "nonblank_lines": 15,
-      "utf8_bytes": 590,
-      "sha256": "d0b0bb906d322a1fe867ba03ea7803fb020fedbae32d592d51dcb216ead33abe"
+      "utf8_bytes": 591,
+      "sha256": "2aa2e82505a853a53bf1c8225354e450f504de1d53a55892691730a47d789e1f"
     },
     {
       "id": "P17",
@@ -1272,11 +1272,11 @@
       "style": "functional",
       "contract_id": "P18",
       "source_file": "source/lmx/P18.lm3",
-      "characters": 494,
-      "characters_with_whitespace": 655,
+      "characters": 506,
+      "characters_with_whitespace": 672,
       "nonblank_lines": 22,
-      "utf8_bytes": 655,
-      "sha256": "eee303023deeba37c1ac5ad2702cbab186e2c82ee1998668fda27f85eca68706"
+      "utf8_bytes": 672,
+      "sha256": "7f3e736efa6c2222dd43a436df59bd1dde0fb94109de0f812c3ac3ec64649f5d"
     },
     {
       "id": "P18",
@@ -1310,11 +1310,11 @@
       "style": "functional",
       "contract_id": "P19",
       "source_file": "source/lmx/P19.lm3",
-      "characters": 304,
-      "characters_with_whitespace": 391,
+      "characters": 305,
+      "characters_with_whitespace": 392,
       "nonblank_lines": 12,
-      "utf8_bytes": 391,
-      "sha256": "c5744aba0c87688f1c3866ea01c5f50796330f1550e2979c74b1f2feabbc5883"
+      "utf8_bytes": 392,
+      "sha256": "61efe8a1d6c95803a352eefaaccbe3b6732a20f788c329a00107c9961323a5fe"
     },
     {
       "id": "P19",
@@ -1348,11 +1348,11 @@
       "style": "functional",
       "contract_id": "P20",
       "source_file": "source/lmx/P20.lm3",
-      "characters": 526,
-      "characters_with_whitespace": 670,
+      "characters": 539,
+      "characters_with_whitespace": 684,
       "nonblank_lines": 16,
-      "utf8_bytes": 670,
-      "sha256": "28cb0db83a90ec0214121ba9d51d66a96107de2a8aa5f6a4f89446f6b749c45f"
+      "utf8_bytes": 684,
+      "sha256": "247528f518de6c86b3be5b94a60af206f2b29749bb574e8f6c59d6110424f122"
     },
     {
       "id": "P20",
@@ -1411,11 +1411,11 @@
       "style": "procedural",
       "contract_id": "P22",
       "source_file": "source/lmx/procedural/P22.lm3",
-      "characters": 522,
-      "characters_with_whitespace": 777,
+      "characters": 524,
+      "characters_with_whitespace": 779,
       "nonblank_lines": 26,
-      "utf8_bytes": 777,
-      "sha256": "b904c6256f789118a5987b9b9a17f8c1310a2c5aff35b48dd4bb849057a6fa32"
+      "utf8_bytes": 779,
+      "sha256": "96cee144df6476494552a2982ea636bdc83b5a0fcffd09a7d87e4b3b541eba88"
     },
     {
       "id": "P22",
@@ -1424,11 +1424,11 @@
       "style": "functional",
       "contract_id": "P22",
       "source_file": "source/lmx/P22.lm3",
-      "characters": 290,
-      "characters_with_whitespace": 436,
+      "characters": 292,
+      "characters_with_whitespace": 438,
       "nonblank_lines": 16,
-      "utf8_bytes": 436,
-      "sha256": "515828c9b2cdc6a71355d03eecd7d55b46ae4a79ce86a68f905142d5e29db976"
+      "utf8_bytes": 438,
+      "sha256": "cd5d333b37ae4e76dcd540ec9210c762e65f609d1f9e69e0ec646e73922e48af"
     },
     {
       "id": "P22",
@@ -1449,11 +1449,11 @@
       "style": "procedural",
       "contract_id": "P23",
       "source_file": "source/lmx/procedural/P23.lm3",
-      "characters": 372,
-      "characters_with_whitespace": 655,
+      "characters": 373,
+      "characters_with_whitespace": 656,
       "nonblank_lines": 25,
-      "utf8_bytes": 655,
-      "sha256": "79eebb762bb25792f210f89ee3b69e634128c298c265ac88754dd07eceb0c6af"
+      "utf8_bytes": 656,
+      "sha256": "63d219458cbbe715b5e5c968298b1732b07aae26023bec54e14a7a24af100608"
     },
     {
       "id": "P23",
@@ -1462,11 +1462,11 @@
       "style": "functional",
       "contract_id": "P23",
       "source_file": "source/lmx/P23.lm3",
-      "characters": 247,
-      "characters_with_whitespace": 445,
+      "characters": 248,
+      "characters_with_whitespace": 446,
       "nonblank_lines": 19,
-      "utf8_bytes": 445,
-      "sha256": "e932e1569c6f8be907690eac43e77393ad573ba0ee8fa556fc44bb730ff72e52"
+      "utf8_bytes": 446,
+      "sha256": "a282225e37f5c13849d64100f930ec5b99829f85ab9fb6a6bbb280f783ddd477"
     },
     {
       "id": "P23",
@@ -1500,11 +1500,11 @@
       "style": "functional",
       "contract_id": "P24",
       "source_file": "source/lmx/P24.lm3",
-      "characters": 677,
-      "characters_with_whitespace": 1144,
+      "characters": 680,
+      "characters_with_whitespace": 1147,
       "nonblank_lines": 47,
-      "utf8_bytes": 1144,
-      "sha256": "c746d5e24c0cd9d7ce27aff02f6162b3f43c90d1e8220889acd51310b9066438"
+      "utf8_bytes": 1147,
+      "sha256": "4d8ed35ac53f151470f89f27bc946d93b249731645baef39056bf4b239e30845"
     },
     {
       "id": "P24",

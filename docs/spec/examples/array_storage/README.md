@@ -113,9 +113,11 @@ Structure. [Договор инициализации](../../ARRAY_STORAGE.ru.md
 
 ## Проверка
 
-[27 проверок модели](../../validation/array_storage_reference_report.json)
+[33 проверки модели](../../validation/array_storage_reference_report.json)
 охватывают плоское чтение, форму, порядок получения значений, тождество
-TypeRef и вложенность безымянных Structure. Модель получает готовые области.
+TypeRef и вложенность безымянных Structure, а также указатель `lmx`,
+направленную конвертацию и копирование хранимых адресов без размножения записей.
+Модель получает готовые области; production ABI она не проверяет.
 
 [Проверка Graph](../../validation/array_initializer_graph_20261127.json)
 подтвердила P0 и результат исполнителя в 32 пробах для 13 сценариев.
@@ -126,10 +128,11 @@ TypeRef и вложенность безымянных Structure. Модель �
 [cases.json](cases.json) содержит ожидания и результаты конкретных исходников.
 [doc_examples](doc_examples/README.md) связывает исходники с листингами ниже.
 
-Редакция примера 004 от 30 ноября 2026 года различает физический адресный
-слот Structure и значение именованного поля. Его P0, транслятор и runtime
-не запускались (**NOT_RUN**); прежние отчёты не подтверждают эту редакцию.
-[Текущая сверка исходников и Markdown](../../validation/array_storage_examples_20261130.json)
+Редакция примеров 004 и 009 от 1 декабря 2026 года различает `lmx`,
+массив `[]@` и передачу целой Structure через явный указатель. P0, транслятор
+и runtime для этой редакции не запускались (**NOT_RUN**); прежние отчёты
+не подтверждают изменённые исходники.
+[Текущая сверка исходников и Markdown](../../validation/array_storage_examples_20261201.json)
 фиксирует только согласованность файлов, без исполнения LMX.
 
 <!-- generated-source-blocks:start -->
@@ -180,7 +183,7 @@ Example:
 
 ### 004_ordinary_structure_paths.lm3
 
-Положительная форма: Именованный и индексный пути достигают одной вложенной Structure struct\struct2\field. indexed[1] получает адрес Replacement[0] без копирования; три числовых чтения second идут по именованным путям.
+Положительная форма: lmx named указывает на исходную вложенную Structure. []@ indexed заменяет адрес, хранимый в слоте second, адресом из replacement[0]; имя привязано к прежнему слоту, записи и их parent не копируются.
 
 ```lmx
 struct:
@@ -195,9 +198,10 @@ Replacement:
 Example:
     return: @
     run:
-        @: named struct\struct2\field
-        @: indexed struct[0]\[0]
-        indexed[1] := Replacement[0]
+        lmx: named @struct\struct2\field
+        []@: indexed @struct[0]\[0]
+        []@: replacement @Replacement
+        indexed[1] := replacement[0]
         return: (named\second struct\struct2\field\second indexed\second)
 ```
 
@@ -250,7 +254,7 @@ Example:
         Struct: (a b c) (a b d) (a b c d)
     return: @
     run:
-        return: (length(Square\Struct) length([0]Square\Struct) length([1]Square\Struct) length([2]Square\Struct) [2]Square\Struct\[3] [2]Round\Struct\[3])
+        return: (length(@Square\Struct) length(@[0]Square\Struct) length(@[1]Square\Struct) length(@[2]Square\Struct) [2]Square\Struct\[3] [2]Round\Struct\[3])
 ```
 
 ### 012_flatten_rank1.lm3

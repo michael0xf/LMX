@@ -1,0 +1,113 @@
+{
+  "revision": "2026-12-01-lmx-link",
+  "status": "semantic expectations; no LMX parser/runtime included or executed",
+  "cases": [
+    {
+      "id": "001_static_splice",
+      "source": "src/001_static_splice.lm3",
+      "expected": {
+        "entry": "Probe\\run()",
+        "result": 9,
+        "observation": "Bare nonoperator lmx expands to the one call actual array at its position."
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "002_computed_splice_once",
+      "source": "src/002_computed_splice_once.lm3",
+      "expected": {
+        "entry": "Probe\\run()",
+        "result": 91,
+        "observation": "Demanded computed lmx is expanded after production; producer executes once."
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "003_computed_operator",
+      "source": "src/003_computed_operator.lm3",
+      "expected": {
+        "entry": "Probe\\run()",
+        "result": 51,
+        "observation": "A computed operator lmx is classified by its template; no blanket pre-execution classification requirement."
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "004_explicit_whole_pointer",
+      "source": "src/004_explicit_whole_pointer.lm3",
+      "expected": {
+        "entry": "Probe\\run()",
+        "result": 2,
+        "observation": "Explicit @Parts stays one actual; pointer to array supports array operations."
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "005_duplicate_variable_rejected",
+      "source": "src/005_duplicate_variable_rejected.lm3",
+      "expected": {
+        "diagnostic": "duplicate variable declaration x at the same level",
+        "phase": "frame declaration analysis"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "006_same_named_structures",
+      "source": "src/006_same_named_structures.lm3",
+      "expected": {
+        "entry": "Probe\\run()",
+        "result": 2,
+        "observation": "Same-named structures remain; explicit index selects the second."
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "007_repeated_execution",
+      "source": "src/007_repeated_execution.lm3",
+      "expected": {
+        "entry": "Probe\\run()",
+        "result": 6,
+        "observation": "One source declaration can execute repeatedly; this is not duplicate declaration."
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "008_signature_variables",
+      "source": "src/008_signature_variables.lm3",
+      "expected": {
+        "signature_inputs": [
+          "int"
+        ],
+        "signature_result": "int",
+        "same_positional_requirements": [
+          "WithInitializer",
+          "Plain"
+        ],
+        "initializer_calls": 0,
+        "observation": "Frame variable requirements survive structural declaration representation; ordinary Extra structure contributes no input."
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "009_group_right",
+      "source": "src/009_group_right.lm3",
+      "expected": {
+        "entry": "Probe\\run()",
+        "result": 234,
+        "right_actual_count": 1,
+        "observation": "The right group is one actual; the consuming body indexes its contents."
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "010_unselected_computed_lmx",
+      "source": "src/010_unselected_computed_lmx.lm3",
+      "expected": {
+        "entry": "Probe\\run()",
+        "result": 0,
+        "observation": "Grouping does not execute an unselected producer to discover its future lmx role."
+      },
+      "runtime_status": "NOT_RUN"
+    }
+  ]
+}

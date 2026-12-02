@@ -19,8 +19,8 @@ Example:
     []int: items
     return: @
     run:
-        throws: copy(FxThrows\sequencefixture)
+        throws: copy(@FxThrows\sequencefixture)
         State\calls := 0
-        @: cached memoize(Square\run; Keys\same)
+        @: cached memoize(@Square\run; @Keys\same)
         @: result map(items; cached)
         return: (result; State\calls)

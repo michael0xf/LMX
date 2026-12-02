@@ -28,8 +28,8 @@ RetryMessage:
             delay(1 << (attempt - 1))
     ---
     run:
-        throws: copy(FxThrows\call) copy(partial\throws) FxArity FxPredicate FxRecordArity ReceiverIndex
-        return: retry(request; Http503\retryOn; 3; delay := partial(Wait\pause; (delay)))
+        throws: copy(@FxThrows\call) copy(partial\throws) FxArity FxPredicate FxRecordArity ReceiverIndex
+        return: retry(request; @Http503\retryOn; 3; delay := partial(@Wait\pause; (delay)))
 ```
 
 Общий retry принимает callback, предикат повторения, предел и необязательную задержку. Http503 задаёт только доменное условие status = 503; Wait переводит номер завершённой попытки в прежние интервалы 1, 2. Проход, сохранение фактического результата и остановка находятся в ядре. request/read/delay не выполняются при передаче ссылок. Синхронный provider вызывается в отдельном Message и не ждёт собственного mailbox. Это тот же профиль идемпотентного HTTP-чтения, не новая гарантия таймера или scheduler.
@@ -78,7 +78,7 @@ request(): int — одна завершённая синхронная HTTP п�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 260 | 13 |
+| LMX | 263 | 13 |
 | Go | 112 | 4 |
 | C# | 125 | 4 |
 

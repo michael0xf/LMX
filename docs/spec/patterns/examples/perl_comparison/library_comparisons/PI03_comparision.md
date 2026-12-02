@@ -12,7 +12,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 1655 | 3169 | 91 |
+| LMX | 1656 | 3170 | 91 |
 | Perl | <span style="color:#176233"><u>1174</u></span> | 1745 | 55 |
 
 ## LMX
@@ -86,7 +86,7 @@ FxUnique:
     required: items
     return: @
     unique:
-        throws: copy(FxThrows\predicate) SequenceElement SequenceSize
+        throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
         @: heldItems items
         @: info FxSeqInfo\get(heldItems)
         int: count length(heldItems)

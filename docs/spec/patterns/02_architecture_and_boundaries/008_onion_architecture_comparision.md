@@ -34,7 +34,7 @@ Application:
         save(order := order)
         return: order\total()
     demo:
-        return: submit(Order; Repository\save)
+        return: submit(@Order; @Repository\save)
 ```
 
 Вызов Application\demo(). Order не зависит от Repository; save(order:@) сохраняет ссылку в тестовом адаптере. Сокращение 23-Nov: The retained save callback receives the caller order by its declared same-name input.
@@ -96,7 +96,7 @@ func demo() int { return submit(&Order{3, 10}, &Memory{}) }
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 234 | 20 |
+| LMX | 236 | 20 |
 | Java | 363 | 13 |
 | Go | 308 | 8 |
 

@@ -22,7 +22,7 @@ FxSome:
     required: value
     return: @FxMaybe
     some:
-        @: result (copy(FxMaybe))
+        @: result (int: present 0; @: value 0)
         result\present := 1
         result\value := value
         return: result
@@ -30,7 +30,7 @@ FxSome:
 FxNone:
     return: @FxMaybe
     none:
-        return: (copy(FxMaybe))
+        return: (int: present 0; @: value 0)
 
 FxBind:
     @FxMaybe: input
@@ -38,7 +38,7 @@ FxBind:
     required: input next
     return: @FxMaybe
     bind:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         if: input\present = 0
             return: input
         @: record FxApply\apply(next; FxOne\make(input\value))
@@ -98,7 +98,7 @@ object MaybeValue {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — общая реализация | 404 | 28 |
+| LMX — общая реализация | 421 | 28 |
 | Haskell | 271 | 10 |
 | Scala | <span style="color:#176233"><u>265</u></span> | 12 |
 

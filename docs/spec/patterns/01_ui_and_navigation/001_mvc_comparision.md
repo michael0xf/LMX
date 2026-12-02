@@ -19,13 +19,13 @@ Model:
         node\count += 1
 
 View:
-    @: model Model
+    @: model @Model
     return: int
     render:
         return: model\count
 
 Controller:
-    @: model Model
+    @: model @Model
     click:
         model\increment()
 
@@ -106,7 +106,7 @@ static class Example {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 208 | 19 |
+| LMX | 210 | 19 |
 | TypeScript | 302 | 14 |
 | C# | 422 | 21 |
 

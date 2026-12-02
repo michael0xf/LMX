@@ -12,7 +12,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 3401 | 5040 | 138 |
+| LMX | 3407 | 5046 | 138 |
 | Perl | <span style="color:#176233"><u>1168</u></span> | 1532 | 50 |
 
 ## LMX
@@ -26,7 +26,7 @@ FxSeqIndices:
     required: source indices
     return: @
     check:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         FxSeqInfo\get(source)
         FxSeqInfo\get(indices)
         int: total length(source)
@@ -48,7 +48,7 @@ FxSeqSelection:
     required: source positions
     return: @
     copySelected:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         @: info FxSeqInfo\get(source)
         int: count length(positions)
         @: out FxSeqAllocate\make(info\arrayType; count)
@@ -65,7 +65,7 @@ FxSeqSelect:
     required: source indices
     return: @
     select:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         @: positions FxSeqIndices\check(source; indices)
         return: FxSeqSelection\copySelected(source; positions)
 
@@ -76,7 +76,7 @@ FxSeqSlice:
     required: source begin end
     return: @
     slice:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         int: count FxSeqBounds\count(source; begin; end)
         @: info FxSeqInfo\get(source)
         @: out FxSeqAllocate\make(info\arrayType; count)
@@ -95,7 +95,7 @@ FxSeqReplaceRange:
     required: target begin end values
     return: @
     replaceRange:
-        throws: copy(FxThrows\mutation)
+        throws: copy(@FxThrows\mutation)
         @: info FxSeqInfo\get(target)
         FxSeqInfo\get(values)
         int: removed FxSeqBounds\count(target; begin; end)
@@ -153,7 +153,7 @@ FxSeqSplice:
     required: target begin end values
     return: @
     splice:
-        throws: copy(FxThrows\mutation)
+        throws: copy(@FxThrows\mutation)
         # Snapshot the removed range before reserve, resize, or any target
         # write. Slice preserves the complete physical element profile and
         # copies outer slots only: referenced targets remain shared.

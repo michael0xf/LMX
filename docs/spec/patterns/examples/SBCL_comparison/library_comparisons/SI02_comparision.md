@@ -19,7 +19,7 @@ FxSeqAny:
     required: items accepts
     return: int
     any:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -41,7 +41,7 @@ FxSeqAll:
     required: items accepts
     return: int
     all:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
@@ -80,14 +80,12 @@ FxSeqIndex:
         return: FxNone\none()
 
 FxRecordOperands:
-    copy: FxPreparedOperands
+    @: left
+    int: depth
     const: int: PRIORITY sys\priority("+")
-    required: left right
+    required: left
     return: @
     record:
-        throws: FxRecordArity
-        if: length(right) != 0
-            throw: FxRecordArity()
         return: left
 
 FxMaybe:
@@ -99,7 +97,7 @@ FxSome:
     required: value
     return: @FxMaybe
     some:
-        @: result (copy(FxMaybe))
+        @: result (int: present 0; @: value 0)
         result\present := 1
         result\value := value
         return: result
@@ -107,7 +105,7 @@ FxSome:
 FxNone:
     return: @FxMaybe
     none:
-        return: (copy(FxMaybe))
+        return: (int: present 0; @: value 0)
 ```
 
 ## Common Lisp: отдельная реализация того же профиля

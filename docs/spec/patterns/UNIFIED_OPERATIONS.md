@@ -32,7 +32,7 @@ parser без предварительного поиска конца, зате
 | Фактический тип | `type(value)` или `value type` | Запрос канонической TypeRef действительного типа; не восстановление произвольной предметной модели |
 | Сигнатура | `` `->`(A; B) `` или `A -> B` | Полные TYPE-токены; последним передаётся результат |
 
-`allOf` получает целую группу через именованный actual `predicates`: её поля не превращаются в дополнительные позиционные аргументы. Группировщик Expression определяет дерево и поток текущего уровня, отдельная подготовка применения формирует один `left` и массив ссылок `right`. Повторного раскрытия готового вектора нет. Обычный выбор W/E остаётся правилом допуска callable; настоящий PLACE, RAW и исходный контекст сохраняются. [Общая архитектура](../EXPRESSION_GROUPING.md).
+`allOf(predicates := (@First @Second))` получает один явно собранный групповой actual. Имя predicates выбирает существующее место DATA; @ сохраняет методы целиком. Группировщик выбирает вхождения без исполнения; infix получает один left и один right, prefix/suffix — соответствующую одну сторону, с depth в объявленной позиции. Полученный lmx раскрывается общим механизмом, включая вычисленный результат, без повторения эффектов. [Общая архитектура](../EXPRESSION_GROUPING.md).
 
 ## Произвольные Arrays
 
@@ -43,7 +43,7 @@ GenericUnique:
     []: items
     return: @
     run:
-        throws: copy(FxThrows\predicate) SequenceElement SequenceSize
+        throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
         return: unique(items)
 
 SequencePattern:
@@ -52,7 +52,7 @@ SequencePattern:
     []: suffix
     return: @
     run:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         return: wholeMatch(arrayView(items); literal(prefix) then literal(suffix))
 ```
 

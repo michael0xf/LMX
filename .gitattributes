@@ -10,6 +10,8 @@ provenance/semantics-sources/** -text
 *.exe -text
 *.pdf -text
 *.png -text
+*.jpg -text
+*.jpeg -text
 *.webp -text
 *.jar -text
 *.xlsx -text

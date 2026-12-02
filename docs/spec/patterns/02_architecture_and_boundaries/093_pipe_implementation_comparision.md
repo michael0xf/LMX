@@ -23,7 +23,7 @@ FxPipe:
     required: value stages
     return: @
     pipe:
-        throws: copy(FxThrows\call) FxArity ReceiverIndex
+        throws: copy(@FxThrows\call) FxArity ReceiverIndex
         @: heldStages stages
         FxSeqInfo\get(heldStages)
         @: current value
@@ -89,7 +89,7 @@ func Apply(value int, stages ...func(int) int) int {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 389 | 19 |
+| LMX | 390 | 19 |
 | Java | 215 | 8 |
 | Go | 111 | 5 |
 

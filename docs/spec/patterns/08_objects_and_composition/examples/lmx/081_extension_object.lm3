@@ -10,7 +10,7 @@ Host:
         return: node\extension
 
 Report:
-    @: target Host
+    @: target @Host
     return: int
     render:
         return: target\value * 2
@@ -18,6 +18,6 @@ Report:
 Demo:
     return: int
     run:
-        Host\install(addon := Report)
+        Host\install(addon := @Report)
         @: report Host\query()
         return: report\render()

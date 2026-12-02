@@ -11,7 +11,7 @@ FxSeqReplaceRange:
     required: target begin end values
     return: @
     replaceRange:
-        throws: copy(FxThrows\mutation)
+        throws: copy(@FxThrows\mutation)
         @: info FxSeqInfo\get(target)
         FxSeqInfo\get(values)
         int: removed FxSeqBounds\count(target; begin; end)
@@ -69,7 +69,7 @@ FxSeqSplice:
     required: target begin end values
     return: @
     splice:
-        throws: copy(FxThrows\mutation)
+        throws: copy(@FxThrows\mutation)
         # Snapshot the removed range before reserve, resize, or any target
         # write. Slice preserves the complete physical element profile and
         # copies outer slots only: referenced targets remain shared.
@@ -86,7 +86,7 @@ FxSeqAppend:
     required: target values
     return: @
     append:
-        throws: copy(FxThrows\mutation)
+        throws: copy(@FxThrows\mutation)
         FxSeqInfo\get(target)
         int: end length(target)
         return: FxSeqReplaceRange\replaceRange(target; end; end; values)
@@ -98,7 +98,7 @@ FxSeqInsert:
     required: target position values
     return: @
     insert:
-        throws: copy(FxThrows\mutation)
+        throws: copy(@FxThrows\mutation)
         return: FxSeqReplaceRange\replaceRange(target; position; position; values)
 
 FxSeqDeleteAt:
@@ -108,6 +108,6 @@ FxSeqDeleteAt:
     required: target begin end
     return: @
     deleteAt:
-        throws: copy(FxThrows\mutation)
+        throws: copy(@FxThrows\mutation)
         @: empty FxSeqAllocate\make([]@; 0)
         return: FxSeqReplaceRange\replaceRange(target; begin; end; empty)

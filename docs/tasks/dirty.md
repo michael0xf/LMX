@@ -64,8 +64,7 @@ permitted binding can supply that frame value to another call without publishing
 Message publication and exposure of a construction result retain their own contracts; they are not local-frame
 write-back. Ordinary local values, GC, typed storage, copying maps, and admission remain necessary.
 Accepting import/copy/merge output in DATA is namespace work, not an implicit publication of computed fields
-into the clean source Structure. `import`, `copy`, and `merge` always consume CODE arguments, even in DATA placement: bare references and anonymous Structures remain values; explicit source calls execute when consumed. Import preserves original references and parents; copy/merge preserve their
-own operation's graph relationships.
+into the clean source Structure. `import`, `copy`, and `merge` always consume CODE arguments, even in DATA placement: whole named sources are passed as `@Struct`, anonymous groups retain their boundaries, and reached non-operator lmx values expand; explicit source calls execute when demanded. Import preserves original references and parents; copy preserves the original targets and parents, while merge deeply copies its used graph and redirects links and parents through one operation map.
 
 ## 4. Where checks belong
 
@@ -79,3 +78,6 @@ code nor tests. Translation returns L1 text and diagnostics, not a second author
 No speculative infrastructure, universal wrapper, hidden compiler, or permanent environment cache follows
 from removal of dirty state.
 Record actual native/interpreter and bridge results separately from these documentation requirements.
+
+
+**Copy/merge distinction, 1 December 2026.** Copy transfers the addresses held in source slots without cloning targets or changing parent. Merge retains deep graph copying with one shared map for references, cycles and lexical parents across its sources.

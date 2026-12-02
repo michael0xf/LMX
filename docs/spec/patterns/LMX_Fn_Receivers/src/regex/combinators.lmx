@@ -9,7 +9,7 @@ RxPartsPrepare:
     @: patterns
     return: @
     prepare:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: info FxSeqInfo\get(source := patterns)
         []@: parts []
         sys\resize(parts; length(patterns))
@@ -18,7 +18,7 @@ RxPartsPrepare:
             @: item FxSeqRead\read(patterns; i)
             parts[i] := RxNormalize\make(value := item)
             i += 1
-        @: config (copy(RxPartsConfig))
+        @: config (@: originalParts 0; []@: parts [])
         config\originalParts := patterns
         sys\resize(config\parts; length(parts))
         config\parts := parts
@@ -29,26 +29,26 @@ RxSequence:
     required: patterns
     return: @
     then:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: config RxPartsPrepare\prepare(patterns := patterns)
         if: length(config\parts) = 0
             return: emptyPattern
         if: length(config\parts) = 1
             return: config\parts[0]
-        return: RxPatternFactory\make(RxSequenceOpen\open; config)
+        return: RxPatternFactory\make(@RxSequenceOpen\open; config)
 
 RxChoice:
     @: patterns
     required: patterns
     return: @
     choice:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: config RxPartsPrepare\prepare(patterns := patterns)
         if: length(config\parts) = 0
             return: neverPattern
         if: length(config\parts) = 1
             return: config\parts[0]
-        return: RxPatternFactory\make(RxChoiceOpen\open; config)
+        return: RxPatternFactory\make(@RxChoiceOpen\open; config)
 
 RxSequenceState:
     @: source 0
@@ -73,7 +73,7 @@ RxSequenceFrameMake:
         int: heldIndex index
         @: heldCandidate candidate
         @: heldPrevious previous
-        @: frame (copy(RxSequenceFrame))
+        @: frame (@: previous 0; int: index 0; @: cursor 0)
         frame\previous := heldPrevious
         frame\index := heldIndex
         frame\cursor := RxOpen\open(heldParts[heldIndex]; heldSource; heldCandidate\position; heldCandidate\captures)
@@ -86,11 +86,11 @@ RxSequenceOpen:
     @: captures
     return: @
     open:
-        @: state (copy(RxSequenceState))
+        @: state (@: source 0; @: parts 0; @: top 0)
         state\source := source
         state\parts := config\parts
         state\top := RxSequenceFrameMake\make(source; config\parts; 0; RxCandidateMake\make(position; captures); 0)
-        return: RxCursorFactory\make(RxSequenceStep\step; state)
+        return: RxCursorFactory\make(@RxSequenceStep\step; state)
 
 RxSequenceStep:
     @: state
@@ -126,12 +126,12 @@ RxChoiceOpen:
     @: captures
     return: @
     open:
-        @: state (copy(RxChoiceState))
+        @: state (@: source 0; @: parts 0; int: position 0; @: captures 0; int: index 0; @: cursor 0)
         state\source := source
         state\parts := config\parts
         state\position := position
         state\captures := captures
-        return: RxCursorFactory\make(RxChoiceStep\step; state)
+        return: RxCursorFactory\make(@RxChoiceStep\step; state)
 
 RxChoiceStep:
     @: state
@@ -164,23 +164,23 @@ RxRepeated:
     required: pattern
     return: @
     repeated:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         if: minimum < 0
             throw: PatternArgument()
         if: order != extendFirst && order != stopFirst
             throw: PatternArgument()
-        @: config (copy(RxRepeatConfig))
+        @: config (@: pattern 0; int: minimum 0; int: bounded 0; int: maximum 0; int: order 0)
         config\pattern := RxNormalize\make(value := pattern)
         config\minimum := minimum
         config\order := order
         # A copied configuration keeps its role; identity is not its contract.
-        if: FxKernel\acceptsRequirement(candidate := maximum; requirement := RxUnbounded) = 0
+        if: FxKernel\acceptsRequirement(candidate := maximum; requirement := @RxUnbounded) = 0
             int: bound \maximum
             if: bound < minimum || bound < 0
                 throw: PatternArgument()
             config\bounded := 1
             config\maximum := bound
-        return: RxPatternFactory\make(RxRepeatOpen\open; config)
+        return: RxPatternFactory\make(@RxRepeatOpen\open; config)
 
 RxRepeatState:
     @: source 0
@@ -203,7 +203,7 @@ RxRepeatFrameMake:
     int: lastWasEmpty
     return: @
     make:
-        @: frame (copy(RxRepeatFrame))
+        @: frame (@: previous 0; @: candidate 0; int: count 0; int: lastWasEmpty 0; int: stopReturned 0; int: extendFinished 0; @: cursor 0)
         frame\previous := previous
         frame\candidate := candidate
         frame\count := count
@@ -217,11 +217,11 @@ RxRepeatOpen:
     @: captures
     return: @
     open:
-        @: state (copy(RxRepeatState))
+        @: state (@: source 0; @: config 0; @: top 0)
         state\source := source
         state\config := config
         state\top := RxRepeatFrameMake\make(0; RxCandidateMake\make(position; captures); 0; 0)
-        return: RxCursorFactory\make(RxRepeatStep\step; state)
+        return: RxCursorFactory\make(@RxRepeatStep\step; state)
 
 RxRepeatStep:
     @: state
@@ -267,10 +267,10 @@ RxAtomic:
     required: pattern
     return: @
     atomic:
-        throws: copy(FxThrows\pattern)
-        @: config (copy(RxUnaryConfig))
+        throws: copy(@FxThrows\pattern)
+        @: config (@: pattern 0)
         config\pattern := RxNormalize\make(value := pattern)
-        return: RxPatternFactory\make(RxAtomicOpen\open; config)
+        return: RxPatternFactory\make(@RxAtomicOpen\open; config)
 
 RxAtomicState:
     @: cursor 0
@@ -283,9 +283,9 @@ RxAtomicOpen:
     @: captures
     return: @
     open:
-        @: state (copy(RxAtomicState))
+        @: state (@: cursor 0; int: finished 0)
         state\cursor := RxOpen\open(config\pattern; source; position; captures)
-        return: RxCursorFactory\make(RxAtomicStep\step; state)
+        return: RxCursorFactory\make(@RxAtomicStep\step; state)
 
 RxAtomicStep:
     @: state
@@ -308,12 +308,12 @@ RxCapture:
     required: name pattern
     return: @
     capture:
-        throws: copy(FxThrows\pattern)
-        @: config (copy(RxCaptureConfig))
+        throws: copy(@FxThrows\pattern)
+        @: config ([]char: name ""; @: pattern 0)
         sys\resize(config\name; length(name))
         config\name := name
         config\pattern := RxNormalize\make(value := pattern)
-        return: RxPatternFactory\make(RxCaptureOpen\open; config)
+        return: RxPatternFactory\make(@RxCaptureOpen\open; config)
 
 RxCaptureState:
     []char: name ""
@@ -327,12 +327,12 @@ RxCaptureOpen:
     @: captures
     return: @
     open:
-        @: state (copy(RxCaptureState))
+        @: state ([]char: name ""; int: begin 0; @: cursor 0)
         sys\resize(state\name; length(config\name))
         state\name := config\name
         state\begin := position
         state\cursor := RxOpen\open(config\pattern; source; position; captures)
-        return: RxCursorFactory\make(RxCaptureStep\step; state)
+        return: RxCursorFactory\make(@RxCaptureStep\step; state)
 
 RxCaptureStep:
     @: state
@@ -393,45 +393,45 @@ RxAhead:
     required: pattern
     return: @
     ahead:
-        throws: copy(FxThrows\pattern)
-        @: config (copy(RxLookConfig))
+        throws: copy(@FxThrows\pattern)
+        @: config (@: pattern 0; int: backward 0; int: inverted 0)
         config\pattern := RxNormalize\make(value := pattern)
         config\backward := 0
         config\inverted := 0
-        return: RxPrimitiveMake\make(RxLookProbe\probe; config)
+        return: RxPrimitiveMake\make(@RxLookProbe\probe; config)
 
 RxNotAhead:
     @: pattern
     required: pattern
     return: @
     notAhead:
-        throws: copy(FxThrows\pattern)
-        @: config (copy(RxLookConfig))
+        throws: copy(@FxThrows\pattern)
+        @: config (@: pattern 0; int: backward 0; int: inverted 0)
         config\pattern := RxNormalize\make(value := pattern)
         config\backward := 0
         config\inverted := 1
-        return: RxPrimitiveMake\make(RxLookProbe\probe; config)
+        return: RxPrimitiveMake\make(@RxLookProbe\probe; config)
 
 RxBehind:
     @: pattern
     required: pattern
     return: @
     behind:
-        throws: copy(FxThrows\pattern)
-        @: config (copy(RxLookConfig))
+        throws: copy(@FxThrows\pattern)
+        @: config (@: pattern 0; int: backward 0; int: inverted 0)
         config\pattern := RxNormalize\make(value := pattern)
         config\backward := 1
         config\inverted := 0
-        return: RxPrimitiveMake\make(RxLookProbe\probe; config)
+        return: RxPrimitiveMake\make(@RxLookProbe\probe; config)
 
 RxNotBehind:
     @: pattern
     required: pattern
     return: @
     notBehind:
-        throws: copy(FxThrows\pattern)
-        @: config (copy(RxLookConfig))
+        throws: copy(@FxThrows\pattern)
+        @: config (@: pattern 0; int: backward 0; int: inverted 0)
         config\pattern := RxNormalize\make(value := pattern)
         config\backward := 1
         config\inverted := 1
-        return: RxPrimitiveMake\make(RxLookProbe\probe; config)
+        return: RxPrimitiveMake\make(@RxLookProbe\probe; config)

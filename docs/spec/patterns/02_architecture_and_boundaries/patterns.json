@@ -96,14 +96,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Adapters:\n    return: int\n    memory:\n        return: 10\n    alternate:\n        return: 12\n\nCore:\n    int: quantity\n    @: price\n    return: int\n    quote:\n        return: quantity * price()\n    demo:\n        return: quote(2; Adapters\\memory) + quote(2; Adapters\\alternate)\n",
+          "code": "Adapters:\n    return: int\n    memory:\n        return: 10\n    alternate:\n        return: 12\n\nCore:\n    int: quantity\n    @: price\n    return: int\n    quote:\n        return: quantity * price()\n    demo:\n        return: quote(2; @Adapters\\memory) + quote(2; @Adapters\\alternate)\n",
           "notes_ru": "Вызов Core\\demo(). price — явно supplied callable; ни глобального service locator, ни поиска реализации по имени нет.",
           "notes_en": "Call Core\\demo(). price is an explicitly supplied callable, not a global service locator or hidden name search.",
           "metrics": {
-            "characters": 181,
+            "characters": 183,
             "nonblank_lines": 14,
-            "utf8_bytes": 274,
-            "sha256": "ebba2b9c5532317e5cd4771feee68e47414904c202550ba3545229bc1f2a3a6c"
+            "utf8_bytes": 276,
+            "sha256": "6d5ac400aa6848154f2ab2e12dddb7ffb1a59ae248fb290538c290c20ab2f166"
           }
         },
         {
@@ -162,14 +162,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Policy:\n    int: income\n    int: expense\n    return: int\n    eligible:\n        return: income - expense >= 30\n\nPresenter:\n    int: decision\n    return: int\n    render:\n        if: decision != 0\n            return: 200\n        return: 422\n\nUseCase:\n    int: income\n    int: expense\n    @: output\n    return: int\n    execute:\n        return: output(decision := Policy\\eligible(income; expense))\n    demo:\n        return: execute(100; 60; Presenter\\render)\n",
+          "code": "Policy:\n    int: income\n    int: expense\n    return: int\n    eligible:\n        return: income - expense >= 30\n\nPresenter:\n    int: decision\n    return: int\n    render:\n        if: decision != 0\n            return: 200\n        return: 422\n\nUseCase:\n    int: income\n    int: expense\n    @: output\n    return: int\n    execute:\n        return: output(decision := Policy\\eligible(income; expense))\n    demo:\n        return: execute(100; 60; @Presenter\\render)\n",
           "notes_ru": "Вызов UseCase\\demo(). output(decision:int)→int — внешний порт отображения; бизнес-правило не читает HTTP-профиль или GUI. Сокращение 23-Nov: income/expense use ordinary autofill; the predicate still sees both actual values.",
           "notes_en": "Call UseCase\\demo(). output(decision:int)→int is an outer presentation port; the business rule does not read an HTTP profile or GUI.",
           "metrics": {
-            "characters": 300,
+            "characters": 301,
             "nonblank_lines": 22,
-            "utf8_bytes": 454,
-            "sha256": "710cd6d04052c4f7ffceab1d91e8f3135066d85c668b2f126029f9d22adb856c"
+            "utf8_bytes": 455,
+            "sha256": "995d8091e2064bd6aa9e5315bb3e11f362f04be30bf181f95e49f8e9c08e4942"
           }
         },
         {
@@ -228,14 +228,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Order:\n    int: quantity 3\n    int: price 10\n    return: int\n    total:\n        return: quantity * price\n\nRepository:\n    @: last 0\n    @: order\n    save:\n        node\\last := order\n\nApplication:\n    @: order\n    @: save\n    return: int\n    submit:\n        save(order := order)\n        return: order\\total()\n    demo:\n        return: submit(Order; Repository\\save)\n",
+          "code": "Order:\n    int: quantity 3\n    int: price 10\n    return: int\n    total:\n        return: quantity * price\n\nRepository:\n    @: last 0\n    @: order\n    save:\n        node\\last := order\n\nApplication:\n    @: order\n    @: save\n    return: int\n    submit:\n        save(order := order)\n        return: order\\total()\n    demo:\n        return: submit(@Order; @Repository\\save)\n",
           "notes_ru": "Вызов Application\\demo(). Order не зависит от Repository; save(order:@) сохраняет ссылку в тестовом адаптере. Сокращение 23-Nov: The retained save callback receives the caller order by its declared same-name input.",
           "notes_en": "Call Application\\demo(). Order has no repository dependency; the test adapter save(order:@) retains a reference.",
           "metrics": {
-            "characters": 234,
+            "characters": 236,
             "nonblank_lines": 20,
-            "utf8_bytes": 365,
-            "sha256": "90c338235424274aea2ddc4cd640b46f8f5a60e263e47bef8bc714dd2ee92360"
+            "utf8_bytes": 367,
+            "sha256": "70e493af175b46a4adf70c40d6c5d8d5efa84d2918494862d0e318caa64ff7c1"
           }
         },
         {
@@ -426,14 +426,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Filters:\n    int: value\n    return: int\n    normalize:\n        if: value < 0\n            return: -value\n        return: value\n    double:\n        return: value * 2\n    offset:\n        return: value + 1\n    pipeline:\n        throws: copy(FxThrows\\call) FxArity FxRecordArity ReceiverIndex\n        return: value pipe normalize double offset\n    demo:\n        throws: copy(FxThrows\\call) FxArity FxRecordArity ReceiverIndex\n        return: pipeline(-3)\n",
+          "code": "Filters:\n    int: value\n    return: int\n    normalize:\n        if: value < 0\n            return: -value\n        return: value\n    double:\n        return: value * 2\n    offset:\n        return: value + 1\n    pipeline:\n        throws: copy(@FxThrows\\call) FxArity FxRecordArity ReceiverIndex\n        return: value pipe (@normalize @double @offset)\n    demo:\n        throws: copy(@FxThrows\\call) FxArity FxRecordArity ReceiverIndex\n        return: pipeline(-3)\n",
           "notes_ru": "pipe применяет стадии к фактическому значению и сохраняет точный результат последней стадии; его операндная и обычная формы используют один алгоритм ядра. Стадии normalize/double/offset в данном доменном примере принимают int, но общий проход этим типом не ограничен. Каждая стадия вызывается один раз по порядку; неизвестные свободные имена сохраняют обычную динамическую связь. compose отдельно строит функцию. Подготовленный вход и полный договор ошибок отражены в throws.",
           "notes_en": "pipe applies stages to the actual typed value and preserves the final stage's result requirement. Its receiver and operand forms share the core algorithm. These three application stages use int, while the common traversal is generic. Each stage is reached once in order and dynamic binding is preserved. compose separately constructs a callable; the complete reached failures are declared.",
           "metrics": {
-            "characters": 302,
+            "characters": 309,
             "nonblank_lines": 17,
-            "utf8_bytes": 450,
-            "sha256": "845a57dcfc75a68d5643d7aa31b906a624f8aece6ccca4ccaf4314ce3ca35b23"
+            "utf8_bytes": 457,
+            "sha256": "accf547ccb25fd0af80257eddf352b6408ca87a5b34f97e1dd4b9d69ec653001"
           }
         },
         {
@@ -505,14 +505,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxPipe:\n    @: value\n    @: stages\n    required: value stages\n    return: @\n    pipe:\n        throws: copy(FxThrows\\call) FxArity ReceiverIndex\n        @: heldStages stages\n        FxSeqInfo\\get(heldStages)\n        @: current value\n        int: i 0\n        while: i < length(heldStages)\n            @: stage \\FxSeqRead\\read(heldStages; i)\n            @: shape FxKernel\\signature(stage)\n            if: length(shape\\inputTypes) != 1 || shape\\hasResult = 0\n                throw: FxArity()\n            current := FxApply\\apply(stage; FxOne\\make(current))\n            i += 1\n        return: current\n",
+          "code": "FxPipe:\n    @: value\n    @: stages\n    required: value stages\n    return: @\n    pipe:\n        throws: copy(@FxThrows\\call) FxArity ReceiverIndex\n        @: heldStages stages\n        FxSeqInfo\\get(heldStages)\n        @: current value\n        int: i 0\n        while: i < length(heldStages)\n            @: stage \\FxSeqRead\\read(heldStages; i)\n            @: shape FxKernel\\signature(stage)\n            if: length(shape\\inputTypes) != 1 || shape\\hasResult = 0\n                throw: FxArity()\n            current := FxApply\\apply(stage; FxOne\\make(current))\n            i += 1\n        return: current\n",
           "notes_ru": "Точное текущее определение FxPipe извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.",
           "notes_en": "The exact current FxPipe definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed.",
           "metrics": {
-            "characters": 389,
+            "characters": 390,
             "nonblank_lines": 19,
-            "utf8_bytes": 596,
-            "sha256": "bfec087883199d091bd633a7c63d6b198d05419997693ceaab727caa49464a31"
+            "utf8_bytes": 597,
+            "sha256": "1d06223a80e6e4d8dd5e6e8c16d07c2228e1f47283f3f54e5be327c4cd3bf7b1"
           }
         },
         {
@@ -593,14 +593,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Board:\n    int: raw 4\n    int: normalized 0\n    int: result 0\n\nExperts:\n    @: board Board\n    return: int\n    normalize:\n        if: board\\normalized = 0\n            board\\normalized := board\\raw + 1\n            return: 1\n        return: 0\n    derive:\n        if: board\\normalized != 0 && board\\result = 0\n            board\\result := board\\normalized * 2\n            return: 1\n        return: 0\n    demo:\n        board\\normalized := 0\n        board\\result := 0\n        int: changed 1\n        while: changed != 0\n            changed := derive() + normalize()\n        return: board\\result\n",
+          "code": "Board:\n    int: raw 4\n    int: normalized 0\n    int: result 0\n\nExperts:\n    @: board @Board\n    return: int\n    normalize:\n        if: board\\normalized = 0\n            board\\normalized := board\\raw + 1\n            return: 1\n        return: 0\n    derive:\n        if: board\\normalized != 0 && board\\result = 0\n            board\\result := board\\normalized * 2\n            return: 1\n        return: 0\n    demo:\n        board\\normalized := 0\n        board\\result := 0\n        int: changed 1\n        while: changed != 0\n            changed := derive() + normalize()\n        return: board\\result\n",
           "notes_ru": "Вызов Experts\\demo(). Доска и источники знаний живут в одном Message; общий граф меняет только его последовательный исполнитель.",
           "notes_en": "Call Experts\\demo(). The board and knowledge sources live in one Message; only its serial executor mutates the graph.",
           "metrics": {
-            "characters": 354,
+            "characters": 355,
             "nonblank_lines": 24,
-            "utf8_bytes": 588,
-            "sha256": "67bddc01b33f147f1033a5f3a7247213cf31b529fa6834492cefbf371f91b345"
+            "utf8_bytes": 589,
+            "sha256": "2fdedac6d68ec90362dc9801625fb259e1df7d58231d2fda859488d3c5938937"
           }
         },
         {
@@ -657,14 +657,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Plugins:\n    int: value\n    return: int\n    twice:\n        return: value * 2\n    thrice:\n        return: value * 3\n\nKernel:\n    @: extension Plugins\\twice\n    @: implementation\n    int: value\n    return: int\n    install:\n        node\\extension := implementation\n        return: 1\n    execute:\n        return: node\\extension(value := value)\n    demo:\n        install(implementation := Plugins\\twice)\n        int: first execute(value := 5)\n        install(implementation := Plugins\\thrice)\n        return: first + execute(value := 5)\n",
+          "code": "Plugins:\n    int: value\n    return: int\n    twice:\n        return: value * 2\n    thrice:\n        return: value * 3\n\nKernel:\n    @: extension @Plugins\\twice\n    @: implementation\n    int: value\n    return: int\n    install:\n        node\\extension := implementation\n        return: 1\n    execute:\n        return: node\\extension(value := value)\n    demo:\n        install(implementation := @Plugins\\twice)\n        int: first execute(value := 5)\n        install(implementation := @Plugins\\thrice)\n        return: first + execute(value := 5)\n",
           "notes_ru": "Вызов Kernel\\demo(). Изменяется ссылка extension на уже существующий метод. Это не редактирование исполняемого тела и не скрытая компиляция.",
           "notes_en": "Call Kernel\\demo(). extension changes to an existing method. This neither edits a method body nor triggers hidden compilation.",
           "metrics": {
-            "characters": 361,
+            "characters": 364,
             "nonblank_lines": 22,
-            "utf8_bytes": 532,
-            "sha256": "a869197c1ac32a32b91bdc23c1e2ac9e2e4b695da622c7fa9f7d5266203d766c"
+            "utf8_bytes": 535,
+            "sha256": "78b0452ae7fed23dbbd5f7f16b45b122199f7af5bce0247d4482131d801da623"
           }
         },
         {

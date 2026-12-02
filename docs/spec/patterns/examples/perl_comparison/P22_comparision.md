@@ -28,8 +28,8 @@ make_counter — определение предметного объекта п
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 522 | 777 | 26 |
-| LMX функциональный | 290 | 436 | 16 |
+| LMX процедурный | 524 | 779 | 26 |
+| LMX функциональный | 292 | 438 | 16 |
 | Perl | <span style="color:#176233"><u>224</u></span> | 288 | 12 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -54,8 +54,8 @@ Example:
     return: @
     run:
         throws: copy(FxSeqPush\append\throws) copy(record\throws)
-        @: first (merge(Counter; (int: value initial)))
-        @: second (merge(Counter; (int: value 100)))
+        @: first (merge(@Counter; (int: value initial)))
+        @: second (merge(@Counter; (int: value 100)))
         []@: out []
         int: value first\Add\add(1)
         FxSeqPush\append(out; (value record))
@@ -68,7 +68,7 @@ Example:
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/P22.lm3). 522 непробельных символов; 26 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P22.lm3). 524 непробельных символов; 26 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -87,12 +87,12 @@ Example:
     int: initial
     return: @
     run:
-        @: first (merge(Counter; (int: value initial)))
-        @: second (merge(Counter; (int: value 100)))
+        @: first (merge(@Counter; (int: value initial)))
+        @: second (merge(@Counter; (int: value 100)))
         return: (first\Add\add(1); first\Add\add(3); second\Add\add(2); first\Add\add(-2))
 ```
 
-[Полный исходник](source/lmx/P22.lm3). 290 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P22.lm3). 292 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

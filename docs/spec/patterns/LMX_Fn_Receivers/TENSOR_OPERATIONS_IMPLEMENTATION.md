@@ -92,7 +92,7 @@ PLACE/callable roles remain declared by the receiving operation.
 
 Input entries contain iterate and value. `$x` holds one actual whole for the
 current outer traversal and does not make it immutable. A length-one Array
-remains an Array. Structure/[]@ and text are admitted by actual types; stored
+remains an Array. graph view / []@ and text are admitted by actual types; stored
 record slots yield typed values, while real reference values remain references.
 No blind recursive pointer traversal or implicit field-name join occurs.
 

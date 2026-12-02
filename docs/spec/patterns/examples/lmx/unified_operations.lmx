@@ -2,7 +2,7 @@ GenericUnique:
     []: items
     return: @
     run:
-        throws: copy(FxThrows\predicate) SequenceElement SequenceSize
+        throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
         return: unique(items)
 
 SequencePattern:
@@ -11,5 +11,5 @@ SequencePattern:
     []: suffix
     return: @
     run:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         return: wholeMatch(arrayView(items); literal(prefix) then literal(suffix))

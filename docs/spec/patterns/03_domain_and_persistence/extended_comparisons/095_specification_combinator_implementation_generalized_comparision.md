@@ -43,7 +43,7 @@ FxAllOf:
     required: predicates
     return: @
     allOf:
-        throws: copy(FxThrows\adapter)
+        throws: copy(@FxThrows\adapter)
         @: values FxSeqRecords\make(source := predicates)
         @: selected contract
         @: integerType FxKernel\normalizeType(FxAllOfTypeToken\integer[0])
@@ -78,9 +78,9 @@ FxAllOf:
                 position += 1
             failures := FxFailures\union(failures; info\throws)
             i += 1
-        @: state (copy(FxAllOfState))
+        @: state (@: predicates 0)
         state\predicates := values
-        return: FxWrap\make(selected; FxAllOfEngine\run; state; failures; policy)
+        return: FxWrap\make(selected; @FxAllOfEngine\run; state; failures; policy)
 ```
 
 [Исходник](source/lmx/095_specification_combinator_implementation_generalized.lm3)

@@ -1,6 +1,6 @@
 # Iteration until Stop: usage and implementation are separate
 
-Edition: 2026-11-27. Client: [H09](../haskell_comparision/source/lmx/H09.lm3), [scenario](../../LMX_examples_and_analogies.ru.md#h09).
+Edition: 2026-12-01. Client: [H09](../haskell_comparision/source/lmx/H09.lm3), [scenario](../../LMX_examples_and_analogies.ru.md#h09).
 
 ## Contract
 
@@ -41,7 +41,7 @@ FxIterateUntilStop:
     @: iteration
     @: body
     iterateUntilStop:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         @: heldIteration iteration
         @: heldBody body
         while: 1
@@ -69,7 +69,7 @@ Complete canonical source files for the entry and its LMX dependencies:
 - [sequences.lmx](../../LMX_Fn_Receivers/src/sequences.lmx)
 - [sequences_core.lmx](../../LMX_Fn_Receivers/src/sequences_core.lmx)
 
-The reachable roots are: `FxThrows`, `FxSeqInfo`, `FxSeqRead`, `FxTry`, `FxApply`, `FxEqualityTypes`, `FxBooleanToken`, `FxPreparedOperands`, `FxRecordOperands`, `FxIndices`, `FxInputPolicy`, `FxSeqAllocate`, `FxSeqBounds`, `FxSeqSlice`, `FxSlice`, `FxSourcePolicy`, `FxFullPolicy`, `FxFrameAttempt`, `FxFrameApply`, `FxPredicateEngine`, `FxPredicateState`, `FxSeqSize`, `FxSeqConcat`, `FxConcat`, `FxSeqReverse`, `FxFormat`, `FxDecimal`, `FxLabels`, `FxSignatures`, `FxOwnPolicy`, `FxBuild`, `FxEngineState`, `FxFailureFilter`, `FxAppend`, `FxFailures`, `FxStageFailures`, `FxWrap`, `FxPredicate`, `FxSeqPredicate`, `FxTwo`, `FxValueSame`, `FxSequenceDifference`, `FxEqualFields`, `FxIterateUntilStop`.
+The reachable roots are: `FxThrows`, `FxSeqInfo`, `FxSeqRead`, `FxTry`, `FxApply`, `FxEqualityTypes`, `FxBooleanToken`, `FxRecordOperands`, `FxIndices`, `FxSeqAllocate`, `FxSeqBounds`, `FxSeqSlice`, `FxSlice`, `FxSourcePolicy`, `FxFullPolicy`, `FxFrameAttempt`, `FxFrameApply`, `FxPredicateEngine`, `FxSeqSize`, `FxSeqConcat`, `FxConcat`, `FxSeqReverse`, `FxFormat`, `FxDecimal`, `FxLabels`, `FxSignatures`, `FxOwnPolicy`, `FxBuild`, `FxFailureFilter`, `FxAppend`, `FxFailures`, `FxStageFailures`, `FxWrap`, `FxPredicate`, `FxSeqPredicate`, `FxTwo`, `FxValueSame`, `FxSequenceDifference`, `FxEqualFields`, `FxIterateUntilStop`.
 These shared definitions are kept once in the canonical source package rather than copied into every comparison. Their full bodies remain available by the links above and in [LMX_Receivers.lmx](../../LMX_Fn_Receivers/LMX_Receivers.lmx).
 
 The kernel-provider boundary is explicit in [KERNEL_REQUIREMENTS.md](../../LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md). The declaration/body bridge and ownership contract are detailed in [CORE_EXAMPLE_HELPERS.md](../../LMX_Fn_Receivers/CORE_EXAMPLE_HELPERS.md). A linked integration requirement is not a claim that its native implementation has already run.
@@ -108,8 +108,8 @@ whileJust next body = iterateUntilStop (convert <$> next) body
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
 | Primary complete Cycles helper | 75 | 11 | 193 |
-| Optional adapter entry | 343 | 16 | 541 |
-| Optional adapter and all reachable LMX roots | 13391 | 728 | 20543 |
+| Optional adapter entry | 344 | 16 | 542 |
+| Optional adapter and all reachable LMX roots | 13251 | 709 | 20316 |
 | Complete Haskell comparison module | 644 | 19 | 830 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

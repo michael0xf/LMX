@@ -1,0 +1,10 @@
+Parts: 2 7
+Sink:
+    @: value
+    return: int
+    size:
+        return: length(value)
+Probe:
+    return: int
+    run:
+        return: Sink\size(@Parts)

@@ -1,5 +1,5 @@
 # UNIVERSAL ARRAY ACCESS. These are common value/layout helpers, not a new
-# Sequence object. A Structure already is []@; dense []T keeps its real stride.
+# Sequence object. lmx exposes an existing graph through its permitted []@ view; dense []T keeps its real stride.
 # Only arrayInfo/arrayRead/arrayAdmit/arrayWrite are narrow kernel boundaries.
 # All sequence algorithms are ordinary LMX in this package.
 # No helper executes a selected graph field or applies callable W/E to it.
@@ -11,7 +11,7 @@ FxSeqInfo:
     required: source
     return: @
     get:
-        throws: copy(FxThrows\kernel)
+        throws: copy(@FxThrows\kernel)
         return: FxKernel\arrayInfo(source := source)
 
 FxSeqRead:
@@ -110,7 +110,7 @@ FxSeqPush:
     required: target value
     return: @
     append:
-        throws: copy(FxThrows\mutation)
+        throws: copy(@FxThrows\mutation)
         @: info FxSeqInfo\get(target)
         @: ready FxSeqAdmit\admit(target; value)
         int: oldSize length(target)
@@ -126,7 +126,7 @@ FxSeqRecords:
     required: source
     return: @
     make:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         FxSeqInfo\get(source)
         int: count length(source)
         @: out FxSeqAllocate\make([]@; count)

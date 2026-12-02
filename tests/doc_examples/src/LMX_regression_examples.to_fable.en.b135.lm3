@@ -1,0 +1,17 @@
+numeric_ops:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY sys\priority("+")
+    return: int
+    subtract:
+        return: \left - \right
+
+arithmetic:
+    return: int
+    precedence:
+        import: numeric_ops
+        return: 30 subtract 4 * 3
+    association:
+        import: numeric_ops
+        return: 30 subtract 4 subtract 3

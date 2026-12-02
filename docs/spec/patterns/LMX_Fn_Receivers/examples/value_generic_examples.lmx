@@ -5,21 +5,21 @@ FxTextLength:
     []char: value
     return: int
     measure:
-        throws: copy(FxThrows\lazyfixture)
+        throws: copy(@FxThrows\lazyfixture)
         return: length(value)
 
 FxDoubleStep:
     double: value
     return: double
     increase:
-        throws: copy(FxThrows\lazyfixture)
+        throws: copy(@FxThrows\lazyfixture)
         return: value + 0.5
 
 FxStringMaybe:
     []char: value
     return: @
     accept:
-        throws: copy(FxThrows\lazyfixture)
+        throws: copy(@FxThrows\lazyfixture)
         if: length(value) = 0
             return: FxNone\none()
         return: FxSome\some(value := (value FxRecordOperands\record))
@@ -37,21 +37,21 @@ FxValueGenericExamples:
             FxTypeToken
             ReceiverIndex
             SequenceSize
-        @: textSizes FxMap\map(items := ("a"; "abcd"); transform := FxTextLength\measure)
+        @: textSizes FxMap\map(items := ("a"; "abcd"); transform := @FxTextLength\measure)
         sys\assert(\textSizes[0] = 1 && \textSizes[1] = 4)
-        @: doubles FxMap\map(items := (1.5; 2.5); transform := FxDoubleStep\increase)
+        @: doubles FxMap\map(items := (1.5; 2.5); transform := @FxDoubleStep\increase)
         sys\assert(\doubles[0] = 2.0 && \doubles[1] = 3.0)
         @: maybe FxSome\some(value := ("abc" FxRecordOperands\record))
-        @: bound FxBind\bind(maybe; FxStringMaybe\accept)
+        @: bound FxBind\bind(maybe; @FxStringMaybe\accept)
         []char: text \bound\value
         sys\assert(bound\present = 1 && length(text) = 3)
-        @: absent FxBind\bind(FxNone\none(); FxStringMaybe\accept)
+        @: absent FxBind\bind(FxNone\none(); @FxStringMaybe\accept)
         sys\assert(absent\present = 0)
         @: terminal FxDone\done(value := ("answer" FxRecordOperands\record))
         @: terminalRecord FxTrampoline\trampoline(current := terminal)
         []char: terminalText \terminalRecord
         sys\assert(length(terminalText) = 6)
-        @: lazyValue FxLazy\lazy(operation := FxNullaryTarget\value)
+        @: lazyValue FxLazy\lazy(operation := @FxNullaryTarget\value)
         int: before FxGenericCounter\calls
         sys\assert(lazyValue() = 2.5)
         sys\assert(lazyValue() = 2.5)

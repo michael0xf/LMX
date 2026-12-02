@@ -30,7 +30,7 @@ AmbassadorMessage:
     return: @
     catalog:
         throws: FxIndex
-        return: retryPost(catalogWorker\run; AmbassadorPolicy\unavailable; 2; clock\elapsed; 0; 0; 1000; sink\complete)
+        return: retryPost(catalogWorker\run; @AmbassadorPolicy\unavailable; 2; clock\elapsed; 0; 0; 1000; sink\complete)
 ```
 [Исходник](source/lmx/045_ambassador_async.lm3)
 

@@ -15,7 +15,7 @@ Operands:
     copy: sys\OPERANDS_TEMPLATE
     return: int
     add:
-        return: \left + \right[0]
+        return: \left + \right
     Example:
         int: n
         return: int

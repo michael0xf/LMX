@@ -48,7 +48,7 @@ AskServiceMessage:
     int: value
     return: @AskReply
     compute:
-        @AskReply: result (copy(AskReply))
+        @AskReply: result (i64: token 0; int: value 0)
         result\token := token
         result\value := value * 2
         return: result

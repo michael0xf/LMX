@@ -2,11 +2,9 @@ TypeData:
     int: damage 2
 
 First:
-    @: kind TypeData
-
+    @: kind @TypeData
 Second:
-    @: kind TypeData
-
+    @: kind @TypeData
 Operations:
     @: item
     return: int
@@ -14,6 +12,6 @@ Operations:
         return: item\kind\damage
     demo:
         TypeData\damage := 2
-        int: before damage(item := First)
+        int: before damage(item := @First)
         TypeData\damage := 3
-        return: before * 10 + damage(item := Second)
+        return: before * 10 + damage(item := @Second)

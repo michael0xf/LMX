@@ -65,6 +65,6 @@ def prepare_operand_arguments(left, depth_source, right, obtain):
 
     The ordinary demand/role machinery owns all surrounding evaluation order.
     In particular this helper neither reads a PLACE as VALUE nor promotes
-    right[0] to an absent left. `right` retains the supplied Array identity.
+    a right value to an absent left. `right` is one argument and retains its identity; a suffix passes ABSENT instead of an empty Array.
     """
     return OperandArguments(left, resolve_depth(depth_source, obtain), right)

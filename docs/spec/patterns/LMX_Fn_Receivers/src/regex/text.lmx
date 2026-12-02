@@ -23,7 +23,7 @@ RxTextBuild:
     int: profile
     return: @
     make:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: info FxSeqInfo\get(source := source)
         if: info\elementBits != 8
             throw: PatternEncoding()
@@ -86,7 +86,7 @@ RxTextBuild:
         offsets[used] := byteAt
         sys\resize(units; used)
         sys\resize(offsets; used + 1)
-        @: out (copy(RxPreparedText))
+        @: out (@TextView: view 0; int: profile 0; []char: source ""; []int: units []; []int: byteOffsets [])
         out\profile := profile
         sys\resize(out\source; length(source))
         out\source := source
@@ -104,7 +104,7 @@ RxTextViewMake:
     return: @
     make:
         @: validated RxTextBuild\make(source := source; profile := profile)
-        @: out (copy(TextView))
+        @: out (@: prepare @RxTextPrepareSource\make; int: profile 0; []char: source "")
         sys\resize(out\source; length(source))
         out\source := source
         out\profile := profile
@@ -139,7 +139,7 @@ RxTextSlice:
     int: end
     return: []char
     copyText:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         if: begin < 0 || end < begin || end > length(source\units)
             throw: PatternPosition()
         return: \FxSeqSlice\slice(source\source; source\byteOffsets[begin]; source\byteOffsets[end])

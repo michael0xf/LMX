@@ -20,7 +20,7 @@ DefaultProbe:
     return: int
     run:
         int: y 100
-        @: fiveContext (merge(Addition; (int: y 5)))
+        @: fiveContext (merge(@Addition; (int: y 5)))
         @: add5 fiveContext\add
         int: first add5(1)
         int: second add5(1; y := 25)
@@ -45,7 +45,7 @@ DefaultProbe:
     return: int
     run:
         int: y 100
-        @: fiveContext (merge(Addition; (int: y 5)))
+        @: fiveContext (merge(@Addition; (int: y 5)))
         @: add5 fiveContext\add
         return: add5(1) * 1000000 + add5(1; y := 25) * 10000 + add5(1; y := 0) * 100 + add5(1)
 ```

@@ -1,0 +1,6 @@
+sys:
+    OPERANDS_TEMPLATE:
+        @: left
+        int: depth
+        @: right
+        const: int: PRIORITY priority("+")

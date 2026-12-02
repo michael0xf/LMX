@@ -50,7 +50,7 @@ EditPrepare:
     @: same
     return: @
     make:
-        @: state (copy(EditState))
+        @: state (@: left 0; @: right 0; @: same 0; @: previous 0; @: current 0; int: i 0)
         state\left := left
         state\right := right
         state\same := same
@@ -135,7 +135,7 @@ EditRow:
         state\i := i
         state\current := FxSeqAllocate\make([]int; length(state\right) + 1)
         state\current[0] := i
-        foldl(range(1; length(state\right) + 1); (i record); partial(EditWrite\cell; (state)))
+        foldl(range(1; length(state\right) + 1); (i record); partial(@EditWrite\cell; (state)))
         return: state\current
 
 EditDistance:
@@ -147,7 +147,7 @@ EditDistance:
         throws: copy(range\throws) copy(foldl\throws) copy(partial\throws) ReceiverIndex
         @: state EditPrepare\make(left; right; same)
         @: initial range(0; length(right) + 1)
-        @: previous \foldl(range(1; length(left) + 1); (initial record); partial(EditRow\build; (state)))
+        @: previous \foldl(range(1; length(left) + 1); (initial record); partial(@EditRow\build; (state)))
         return: previous[length(right)]
 ```
 
@@ -215,8 +215,8 @@ module.exports = {editDistance};
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1153 | 62 |
-| LMX — функциональный | 1478 | 70 |
+| LMX — процедурный | 1192 | 62 |
+| LMX — функциональный | 1519 | 70 |
 | Python | <span style="color:#176233"><u>296</u></span> | 11 |
 | JavaScript | 388 | 14 |
 

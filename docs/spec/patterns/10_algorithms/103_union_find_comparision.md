@@ -52,7 +52,7 @@ UnionFind:
     return: @
     run:
         throws: copy(AlgorithmArray\make\throws) copy(FxSeqAllocate\make\throws) copy(FxApply\apply\throws)
-        @: state (copy(DsuState))
+        @: state (int: n 0; @: pairs 0; @: parent 0; @: size 0; @: labels 0)
         state\n := n
         state\pairs := pairs
         state\parent := FxSeqAllocate\make([]int; n)
@@ -145,9 +145,9 @@ DsuFunctional:
     run:
         throws: copy(range\throws) copy(map\throws) copy(foldl\throws) copy(partial\throws)
         @: vertices range(0; state\n)
-        map(vertices; partial(DsuInitialize\run; (state)))
-        int: count \foldl(state\pairs; (state\n record); partial(DsuJoin\run; (state)))
-        map(vertices; partial(DsuEmit\run; (state)))
+        map(vertices; partial(@DsuInitialize\run; (state)))
+        int: count \foldl(state\pairs; (state\n record); partial(@DsuJoin\run; (state)))
+        map(vertices; partial(@DsuEmit\run; (state)))
         return: count
 ```
 
@@ -239,8 +239,8 @@ final class UnionFindExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1685 | 91 |
-| LMX — функциональный | 1635 | 82 |
+| LMX — процедурный | 1714 | 91 |
+| LMX — функциональный | 1667 | 82 |
 | C++ | <span style="color:#176233"><u>578</u></span> | 23 |
 | Java | 608 | 28 |
 

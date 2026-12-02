@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "status": "SOURCE_FORMAT_CHECK_PASS",
-  "generated_at_utc": "2026-12-01T17:10:17.956369+00:00",
+  "generated_at_utc": "2026-12-02T03:18:37.835505+00:00",
   "checker": "tools/check_type_declaration_sources.py",
   "scope": "Standalone LMX and Markdown LMX fences in spec and tasks; JSON mirrors use publication checks.",
-  "carriers_checked": 1798,
+  "carriers_checked": 1721,
   "issues": [],
   "author_positive_forms": [
     {
@@ -29,12 +29,12 @@
     },
     {
       "id": "T05",
-      "spelling": "[]Model: arr [Model Model]",
+      "spelling": "[]Model: arr [@Model @Model]",
       "source_format_issues": []
     },
     {
       "id": "T06",
-      "spelling": "[]Model: [Model Model]",
+      "spelling": "[]Model: [@Model @Model]",
       "source_format_issues": []
     },
     {
@@ -48,7 +48,7 @@
       "source_format_issues": []
     }
   ],
-  "checked_carrier_inventory_sha256": "a54b39c27f40403b3da0ee3baedbabc35a217841782e51e0d442e93df64c1236",
+  "checked_carrier_inventory_sha256": "a6be4f3f2da24f3721bd67cd127317df5bb06fa8b31765726965b530b659f8e3",
   "removed_controls": "The former negative fixture list was retired; several entries were current positive forms, and ambiguous universal-reference initializers cannot be classified by spelling alone.",
   "source_templates": "FxWrap source string and all publication mirrors use structural catch; generated source execution is NOT_RUN.",
   "parser_execution": "NOT_RUN",

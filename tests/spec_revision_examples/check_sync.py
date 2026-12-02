@@ -78,16 +78,72 @@ def check(root: Path) -> dict:
             mappings.append(mapping)
             if errors:
                 issues.append(mapping)
-    actual = {p.resolve() for p in (directory / 'src').iterdir() if p.is_file()}
+    actual = {p.resolve() for p in (directory / 'src').glob('*') if p.is_file()}
     if actual != listed:
         issues.append({'kind': 'source_inventory_mismatch', 'unlisted': sorted(str(p.relative_to(root)) for p in actual-listed),
                        'missing': sorted(str(p.relative_to(root)) for p in listed-actual)})
     if len(fixtures) != manifest['distinct_fixtures'] or len(mappings) != manifest['source_places']:
         issues.append({'kind': 'summary_count_mismatch'})
+    retired_count = 0
+    if manifest.get('schema') == 'lmx-spec-revision-example-mirrors-v2':
+        selection_path = root / manifest['source_selection']
+        if not selection_path.is_file() or sha(selection_path.read_bytes()) != manifest['source_selection_sha256']:
+            issues.append({'kind': 'source_selection_changed'})
+        for doc, expected in manifest['input_hashes'].items():
+            source = root / doc
+            actual_hash = sha(source.read_bytes()) if source.is_file() else None
+            if actual_hash != expected:
+                issues.append({'kind': 'input_document_changed', 'doc': doc})
+        snapshot = sha(json.dumps({'documents': manifest['input_hashes'],
+                                  'selection': manifest['source_selection_sha256']},
+                                 sort_keys=True, separators=(',', ':')).encode())
+        if snapshot != manifest['input_snapshot_sha256']:
+            issues.append({'kind': 'input_snapshot_digest_mismatch'})
+        historical_ids = {}
+        for entry in manifest['history_manifests']:
+            path = root / entry['path']
+            if not path.is_file() or sha(path.read_bytes()) != entry['sha256']:
+                issues.append({'kind': 'historical_manifest_missing_or_changed', 'path': entry['path']})
+                continue
+            old = json.loads(path.read_text(encoding='utf-8'))
+            for fixture in old['fixtures']:
+                ident, digest = fixture['id'], fixture['sha256']
+                if ident in historical_ids and historical_ids[ident] != digest:
+                    issues.append({'kind': 'historical_identity_reused', 'id': ident})
+                historical_ids[ident] = digest
+        retired_path = directory / 'retired_manifest.json'
+        if not retired_path.is_file():
+            issues.append({'kind': 'retired_manifest_missing'})
+        else:
+            retired = json.loads(retired_path.read_text(encoding='utf-8'))
+            retired_count = len(retired['fixtures'])
+            retired_files = set()
+            registered_hashes = {f['id']: f['sha256'] for f in fixtures}
+            for entry in retired['fixtures']:
+                fixture = entry['fixture']
+                ident = fixture['id']
+                if ident in registered_hashes:
+                    issues.append({'kind': 'duplicate_active_or_retired_id', 'id': ident})
+                registered_hashes[ident] = fixture['sha256']
+                path = root / fixture['source']
+                retired_files.add(path.resolve())
+                if not path.is_file() or sha(path.read_bytes()) != fixture['sha256']:
+                    issues.append({'kind': 'retired_fixture_missing_or_changed', 'id': ident})
+                if entry.get('provenance_status') != 'historical_not_current':
+                    issues.append({'kind': 'retired_provenance_not_historical', 'id': ident})
+            actual_retired = {p.resolve() for p in (directory / 'retired/src').glob('*') if p.is_file()}
+            if actual_retired != retired_files:
+                issues.append({'kind': 'retired_source_inventory_mismatch'})
+            if retired_count != manifest['retired_fixtures']:
+                issues.append({'kind': 'retired_summary_count_mismatch'})
+            for ident, digest in historical_ids.items():
+                if registered_hashes.get(ident) != digest:
+                    issues.append({'kind': 'historical_identity_lost_or_reused', 'id': ident})
     return {'schema': 'lmx-spec-revision-sync-check-v1', 'status': 'FAIL' if issues else 'PASS',
             'manifest_sha256': sha(manifest_path.read_bytes()), 'source_read_only': True,
             'summary': {'fixtures': len(fixtures), 'source_places': len(mappings),
-                        'fixture_kinds': dict(Counter(f['fixture_kind'] for f in fixtures)), 'issues': len(issues)},
+                        'fixture_kinds': dict(Counter(f['fixture_kind'] for f in fixtures)),
+                        'retired_fixtures': retired_count, 'issues': len(issues)},
             'mappings': mappings, 'issues': issues,
             'parser_execution': 'NOT_RUN', 'build_execution': 'NOT_RUN', 'runtime_execution': 'NOT_RUN'}
 

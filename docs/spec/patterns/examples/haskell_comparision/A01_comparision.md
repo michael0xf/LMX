@@ -21,9 +21,9 @@ Replacement:
 SlotProbe:
     return: int
     run:
-        @: same Slots
+        @: same @Slots
         same[1] := Replacement[0]
-        return: length(Slots) * 100 + Slots\z
+        return: length(@Slots) * 100 + Slots\z
 ```
 
 [Общий исходник](source/lmx/A01.lm3). Обе формы используют этот текст. 126 непробельных символов; 11 непустых строк. Все объявления и Throws включены.

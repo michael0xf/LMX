@@ -14,13 +14,13 @@
 
 **Кадры DATA и локальные поля CODE.** Метод — исполняемая Structure внутри DATA; лексических объявлений функций непосредственно в исполняемом CODE нет. Вызов переиспользует уже активный кадр своего точного DATA-владельца, в том числе при вызове соседнего метода того же уровня и при рекурсии; при отсутствии такого кадра создаётся новый. CODE-локали, управление и результат относятся к отдельному вызову. На каждом входе полностью выполняются передача аргументов, связывание и допуск: явный actual обновляет общее место, пропуск сохраняет готовое значение активного DATA без повторного default. Запись видна непосредственно, без восстановления или copy-back при возврате. Активные DATA сохраняются через любую глубину лексических потомков; неактивный промежуточный DATA не запускается ради обхода. Non-dynamic CODE-локаль не захватывается вызываемым; ссылка на CODE не сохраняет завершённый кадр. [Сохранение кадров DATA](../LMX_semantics.ru.md#retained-data-frame)
 
-`node\` выбирает лексическое хранимое поле, а не parent. Явные пути используются для состояния, которое должно пережить отдельный вызов. `copy` и `merge` копируют исходный граф по своим контрактам; чтение локального значения и копирование хранимого графа различаются. В примерах со снимками и продуктами нужные значения сначала записываются в копируемый граф.
+`node\` выбирает лексическое хранимое поле, а не parent. Явные пути используются для состояния, которое должно пережить отдельный вызов. `copy` переносит хранимые адреса без клонирования записей; `merge` глубоко копирует граф по общей карте; чтение локального значения и копирование хранимого графа различаются. В примерах со снимками и продуктами нужные значения сначала записываются в копируемый граф.
 
 Пустая строка закрывает весь корневой синтаксический блок. Вложенный `---` применяется только когда после закрытия вложенной структуры нужно продолжить внешнюю. Последний блок может закончиться на EOF.
 
 [Правила связывания](../LMX_semantics.en.md#binding-places) · [Импорт](../LMX_semantics.en.md#import-receiver) · [Границы блоков](../LMX_grammar.en.md#levels)
 
-**Копирование и потоки полей.** `import`, `copy` и `merge` в любом месте записи получают обычные аргументы в роли CODE. `copy` принимает один допущенный источник, `merge` — не меньше двух; оба выдают поток полей. Когда нужен один объект, поток явно собирается в группу: `(copy(Product))` или `(merge(Model Settings))`. Текущая принимающая структура не становится дополнительным источником `merge`. Ресиверы остаются в исходном графе, а их результаты обрабатываются в namespace. У обычных вызовов W/E-правила сохраняются и после группировки. Группировщик Expression строит по дереву левый участок и правый поток текущего уровня; для группы мест группировщик собирает ссылки в безымянную Structure для `left`. Адаптер передаёт один левый аргумент и массив правых ссылок в `right`. В `(a b) op (c d)` это даёт целую левую группу и два правых элемента; три соседние правые группы остаются тремя элементами. Прежнее условие anonymous LEFT и единственной anonymous RIGHT описывает следствие этого плана и ABI, а не дополнительный проход раскрытия. P0 сохраняет исходный граф. Готовое значение в принимающей роли VALUE/TYPE/DATA не становится CODE автоматически. В Expression атом-ссылка по графу на Structure передаёт один Array, если цель не удовлетворяет шаблону операнда. Трансляция отклоняет неоднозначные чтения до эффектов. Для остальных достигнутых Structure действует правило имени и фактического parent. Для группового случая исходный parent сохраняется и вызов не вводится. Группировщик получает граф без скобок. Для группового списка мест `(a b) := copy(Pair)` отдельная группа вокруг copy не нужна. [Копирование, композиция и группировка][S]
+Expression выбирает одно левое и одно правое вхождение для infix-оператора. Группы `(a b)` и `(c d)` в `(a b) op (c d)` остаются целыми; предметный оператор сам потребляет их элементы. Отдельного правила раскрытия единственной группы нет. Любой полученный неоператорный `lmx`, включая вычисленный результат, раскрывается с текущей позиции с возобновлением на первом элементе; безымянные группы не имеют типа `lmx`. Чтобы передать структуру или метод целиком, записывают `@Struct`. Группировка не исполняет невостребованные аргументы и не повторяет уже выполненные эффекты. Статический анализ продолжается после получения вычисленного `lmx`. DATA-поля целевого метода определены заранее; альтернативные чтения аргументов не выбирают другую функцию. [Общий алгоритм](../EXPRESSION_GROUPING.md).
 
 ## Сводная таблица
 
@@ -48,19 +48,19 @@
 
 ```lmx
 MachineState:
-    @: current machine\closed
+    @: current @machine\closed
 
 machine:
     @: state
     return: int
     closed:
-        state\current := opened
+        state\current := @opened
         return: 0
     opened:
-        state\current := closed
+        state\current := @closed
         return: 1
     demo:
-        @: state (copy(MachineState))
+        @: state (@: current @machine\closed)
         int: result state\current(state)
         result += state\current(state)
         result += state\current(state)
@@ -83,8 +83,8 @@ demo создаёт MachineState с current = closed. Первый вызов в
 ```lmx
 chain:
     int: value
-    @: first negative
-    @: second even
+    @: first @negative
+    @: second @even
     return: int
     negative:
         if: value < 0
@@ -103,7 +103,7 @@ chain:
         int: result dispatch(-2)
         result += dispatch(4)
         result += dispatch(3)
-        result += dispatch(-2; even; negative)
+        result += dispatch(-2; @even; @negative)
         return: result
 ```
 **Вызов:** `chain\demo()`. **Ожидаемый результат: 5.**
@@ -134,11 +134,11 @@ Pair:
     total:
         return: left\total() + right\total()
     demo:
-        @: a derive(Leaf; (int: value 2))
-        @: b derive(Leaf; (int: value 3))
-        @: c derive(Leaf; (int: value 5))
-        @: inner derive(Pair; (@: left b; @: right c))
-        @: tree derive(Pair; (@: left a; @: right inner))
+        @: a derive(@Leaf; (int: value 2))
+        @: b derive(@Leaf; (int: value 3))
+        @: c derive(@Leaf; (int: value 5))
+        @: inner derive(@Pair; (@: left b; @: right c))
+        @: tree derive(@Pair; (@: left a; @: right inner))
         return: tree\total()
 ```
 `derive(base; extension)` является операцией текущего ядра и возвращает тот же собранный результат merge. Основной вариант содержит 296 символов; [процедурный эквивалент в 301 символ](12_composite_comparison.md#небольшое-отличие-без-повторного-листинга) сохранён рядом.
@@ -170,11 +170,11 @@ Pair:
     total:
         return: left\total() + right\total()
     demo:
-        @: a (merge(Leaf; (int: value 2)))
-        @: b (merge(Leaf; (int: value 3)))
-        @: c (merge(Leaf; (int: value 5)))
-        @: inner (merge(Pair; (@: left b; @: right c)))
-        @: tree (merge(Pair; (@: left a; @: right inner)))
+        @: a (merge(@Leaf; (int: value 2)))
+        @: b (merge(@Leaf; (int: value 3)))
+        @: c (merge(@Leaf; (int: value 5)))
+        @: inner (merge(@Pair; (@: left b; @: right c)))
+        @: tree (merge(@Pair; (@: left a; @: right inner)))
         return: tree\total()
 ```
 ## 13. Proxy — контроль перед обращением к службе
@@ -192,10 +192,10 @@ requests:
             return: 0
         return: real(value)
     demo:
-        @: request proxy
+        @: request @proxy
         int: denied request(-3)
         int: allowed request(7)
-        request := real
+        request := @real
         return: denied + allowed + request(-3)
 ```
 **Вызов:** `requests\demo()`. **Ожидаемый результат: 8.**
@@ -257,7 +257,7 @@ Rectangle:
         set_height:
             node\height := value
         finish:
-            return: (copy(Rectangle))
+            return: (merge(@Rectangle; ()))
     ---
     demo:
         builder\set_width(3)
@@ -292,7 +292,7 @@ Point:
         return: x * 10 + y
     demo:
         throws: ReceiverParent
-        @: original bindFields(Point\score; (int: x 7))
+        @: original bindFields(@Point\score; (int: x 7))
         @: replica bindFields(original; (int: y 9))
         return: original() + replica()
 ```
@@ -319,10 +319,10 @@ Point:
     score:
         return: x * 10 + y
     demo:
-        @: original (copy(Point))
+        @: original (merge(@Point; ()))
         original := parent(original\score)
         original\x := 7
-        @: replica (copy(original))
+        @: replica (merge(original; ()))
         replica := parent(replica\score)
         replica\y := 9
         return: original\score() + replica\score()
@@ -346,7 +346,7 @@ Editor:
         @: snapshot
         return: Editor
         save:
-            return: (copy(Editor))
+            return: (merge(@Editor; ()))
         restore:
             node\state := snapshot\state
     ---
@@ -390,14 +390,14 @@ bridge:
         level += 1
         return: output(level)
     demo:
-        @: control basic
-        @: output radio
+        @: control @basic
+        @: output @radio
         int: total control(4; output)
-        output := speaker
+        output := @speaker
         total += control(4; output)
-        control := boost
+        control := @boost
         total += control(4; output)
-        output := radio
+        output := @radio
         return: total + control(4; output)
 ```
 **Вызов:** `bridge\demo()`. **Ожидаемый результат: 45.**

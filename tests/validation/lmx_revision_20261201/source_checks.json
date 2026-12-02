@@ -1,0 +1,1817 @@
+{
+  "schema": "lmx-final-source-checks-v1",
+  "status": "PASS",
+  "checked_at_utc": "2026-12-02T03:17:29.020901+00:00",
+  "repository": ".",
+  "repository_read_only": true,
+  "source_regeneration_performed": false,
+  "stage": "After final cutter corrections and final fixture synchronization",
+  "type_declarations": {
+    "status": "PASS",
+    "return_code": 0,
+    "checker": "docs/spec/tools/check_type_declaration_sources.py",
+    "checker_sha256": "4b085509bad859c211378d56ad89aa1a687b13a1b2259897429783cc2f315f7f",
+    "read_only_repository": true,
+    "report_output_redirected": "<revision-workspace>/editing/type_declaration_checks_read_only.json",
+    "carriers_checked": 1721,
+    "issues": [],
+    "existing_receipt_different_fields_except_timestamp": [
+      "checked_carrier_inventory_sha256"
+    ],
+    "parser_execution": "NOT_RUN",
+    "runtime_execution": "NOT_RUN"
+  },
+  "git_diff_check": {
+    "status": "PASS",
+    "return_code": 0,
+    "command": "git -c core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol diff --check",
+    "stdout": "",
+    "stderr": "",
+    "read_only": true,
+    "expected_crlf": "Publication CSV files preserve their baseline CRLF format; cr-at-eol permits the CR component of that existing line-ending convention. Other whitespace checks remain enabled.",
+    "csv_line_endings": [
+      {
+        "path": "docs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.csv",
+        "current_crlf_count": 9,
+        "current_bare_lf_count": 0,
+        "baseline_crlf_count": 9,
+        "baseline_bare_lf_count": 0
+      },
+      {
+        "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+        "current_crlf_count": 97,
+        "current_bare_lf_count": 0,
+        "baseline_crlf_count": 97,
+        "baseline_bare_lf_count": 0
+      },
+      {
+        "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+        "current_crlf_count": 25,
+        "current_bare_lf_count": 0,
+        "baseline_crlf_count": 25,
+        "baseline_bare_lf_count": 0
+      },
+      {
+        "path": "docs/spec/patterns/examples/STATISTICS.csv",
+        "current_crlf_count": 149,
+        "current_bare_lf_count": 0,
+        "baseline_crlf_count": 149,
+        "baseline_bare_lf_count": 0
+      },
+      {
+        "path": "docs/spec/patterns/examples/haskell_comparision/statistics.csv",
+        "current_crlf_count": 25,
+        "current_bare_lf_count": 0,
+        "baseline_crlf_count": 25,
+        "baseline_bare_lf_count": 0
+      },
+      {
+        "path": "docs/spec/patterns/examples/julia_comparison/statistics.csv",
+        "current_crlf_count": 90,
+        "current_bare_lf_count": 0,
+        "baseline_crlf_count": 90,
+        "baseline_bare_lf_count": 0
+      },
+      {
+        "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+        "current_crlf_count": 87,
+        "current_bare_lf_count": 0,
+        "baseline_crlf_count": 87,
+        "baseline_bare_lf_count": 0
+      }
+    ],
+    "all_seven_csv_baselines_are_pure_crlf": true
+  },
+  "git_diff_check_default": {
+    "status": "FAIL",
+    "return_code": 2,
+    "command": "git diff --check",
+    "stdout": "docs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.csv:2: trailing whitespace.\n+82,Monad,pattern,082_monad_comparision.md,191,182,,125,135,14,11,,5,5\ndocs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.csv:3: trailing whitespace.\n+91,Maybe container and bind implementation,implementation,091_maybe_container_and_bind_implementation_comparision.md,,,421,271,265,,,28,10,12\ndocs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.csv:4: trailing whitespace.\n+83,Trampoline,pattern,083_trampoline_comparision.md,82,349,,307,265,10,25,,10,8\ndocs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.csv:5: trailing whitespace.\n+92,Trampoline container and runner implementation,implementation,092_trampoline_container_and_runner_implementation_comparision.md,,,574,198,303,,,34,9,13\ndocs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.csv:6: trailing whitespace.\n+84,Execute Around,pattern,084_execute_around_comparision.md,748,626,,642,521,56,47,,21,27\ndocs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.csv:7: trailing whitespace.\n+98,Execute Around implementation,implementation,098_execute_around_implementation_comparision.md,,,404,390,836,,,18,11,36\ndocs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.csv:8: trailing whitespace.\n+85,Currying,pattern,085_currying_comparision.md,501,206,,131,169,31,13,,6,8\ndocs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.csv:9: trailing whitespace.\n+99,General partial-application implementation,implementation,099_integer_partial_application_implementation_comparision.md,,,482,699,263,,,17,17,7\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:3: trailing whitespace.\n+Интерфейс и навигация,Сценарий,7,1312,,,TypeScript,1802,C#,2219\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:4: trailing whitespace.\n+Архитектура и границы компонентов,Сценарий,10,2516,,,Java,2939,Go,2468\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:5: trailing whitespace.\n+Архитектура и границы компонентов,Клиент,1,309,,,Java,374,Go,246\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:6: trailing whitespace.\n+Архитектура и границы компонентов,Реализация,1,390,,,Java,215,Go,111\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:7: trailing whitespace.\n+Доменная модель и хранение данных,Клиент,3,1044,,,Python,542,C#,704\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:8: trailing whitespace.\n+Доменная модель и хранение данных,Реализация,3,2313,,,Python,419,C#,777\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:9: trailing whitespace.\n+Доменная модель и хранение данных,Сценарий,16,2795,,,Python,3137,C#,4577\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:10: trailing whitespace.\n+\"События, распределённое состояние и согласованность\",Сценарий,9,2417,,,Java,3422,Go,3328\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:12: trailing whitespace.\n+\"Облако, HTTP и отказоустойчивость\",Общий клиент,2,483,,,Go,289,C#,292\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:13: trailing whitespace.\n+\"Облако, HTTP и отказоустойчивость\",Реализация,1,747,,,Go,276,C#,420\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:14: trailing whitespace.\n+\"Асинхронность, исполнители и Message\",Сценарий,15,6438,,,Go,6651,Erlang,8010\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:16: trailing whitespace.\n+\"Объекты, зависимости и композиция\",Сценарий,10,2197,,,Java,2534,Python,2085\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:17: trailing whitespace.\n+Распространённые алгоритмы,Сценарии,2,,2114,2489,Python,625,C++,1081\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:18: trailing whitespace.\n+Распространённые алгоритмы,Сценарии,2,,2824,3220,Python,626,Java,870\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:19: trailing whitespace.\n+Распространённые алгоритмы,Сценарии,1,,1714,1667,C++,578,Java,608\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:20: trailing whitespace.\n+Распространённые алгоритмы,Сценарии,1,,1192,1519,Python,296,JavaScript,388\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:21: trailing whitespace.\n+Состояние и последовательные симуляции,Сценарии,1,,907,1152,C++,516,Go,478\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:22: trailing whitespace.\n+Состояние и последовательные симуляции,Сценарии,2,,1718,1841,C++,1268,JavaScript,939\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:26: trailing whitespace.\n+82,191,182,125,135\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:27: trailing whitespace.\n+83,82,349,307,265\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:28: trailing whitespace.\n+84,748,626,642,521\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:29: trailing whitespace.\n+85,501,206,131,169\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:30: trailing whitespace.\n+Итого,1522,1363,1205,1090\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:34: trailing whitespace.\n+91,421,271,265\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:35: trailing whitespace.\n+92,574,198,303\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:36: trailing whitespace.\n+98,404,390,836\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:37: trailing whitespace.\n+99,482,699,263\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:41: trailing whitespace.\n+H01,Replace and invoke a first-class callable,193,193,256,Полная пара\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:42: trailing whitespace.\n+H02,Named signature positions versus candidate names,246,216,332,Аналогия\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:43: trailing whitespace.\n+H03,Independent bound prefixes and residual callable admission,503,241,137,Полная пара\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:44: trailing whitespace.\n+H04,Overrideable copied default,266,206,162,Полная пара\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:45: trailing whitespace.\n+H05,Dynamic and lexical binding after a graph copy,269,257,362,Аналогия\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:47: trailing whitespace.\n+H07,Prepared value versus raw source occurrence,325,325,582,Аналогия\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:50: trailing whitespace.\n+R01,Merge an existing record and add a field,186,185,293,Аналогия\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:51: trailing whitespace.\n+R02,Copy a field stream into group assignment,96,96,192,Аналогия\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:52: trailing whitespace.\n+R03,Imported parent identity versus copied parent identity,231,231,568,Аналогия\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:54: trailing whitespace.\n+R06a,Graph copy preserving shared targets,196,196,909,Аналогия\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:55: trailing whitespace.\n+R06b,Graph copy preserving a cycle,146,146,911,Аналогия\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:56: trailing whitespace.\n+R07,User operand and preserved computation,156,156,217,Аналогия\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:58: trailing whitespace.\n+A01,Shared structural slots and replacement field identity,128,128,486,Аналогия\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:65: trailing whitespace.\n+Итого,,2586,2132,2794,\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:73: trailing whitespace.\n+H01,193,193,Одна минимальная форма,Сценарий наблюдает две записи и два чтения одной callable-ячейки. Эти эффекты обязательны в обоих стилях; прямой вызов выбранной функции уже является минимальной композицией.\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:74: trailing whitespace.\n+H02,246,216,Два алгоритмических подхода,Процедурный вариант сохраняет результаты двух вызовов явно; функциональный объединяет их арифметическим выражением. Позиционное принятие сигнатуры и именованные аргументы проверяются одинаково.\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:75: trailing whitespace.\n+H03,503,241,Два алгоритмических подхода,Процедурный вариант целиком показывает отдельные копии окружения и прямой вызов. Функциональный использует общий partial; сохранённый вход не становится доступным именованным аргументом остаточной функции.\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:76: trailing whitespace.\n+H04,266,206,Два алгоритмических подхода,\"Процедурный вариант сохраняет четыре наблюдения по шагам; функциональный непосредственно компонует их. Оба проверяют отсутствующий аргумент, явные25/0 и повторное значение по умолчанию.\"\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:77: trailing whitespace.\n+H05,269,257,Два алгоритмических подхода,\"Копирование графа и последующая запись в источник обязательны. Процедурный вариант сохраняет два чтения; функциональный объединяет их выражением, сохраняя динамический и лексический пути.\"\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:79: trailing whitespace.\n+H07,325,325,Одна минимальная форма,\"Это проверка prepared/raw ролей и повторного вычисления исходного occurrence. Замена сохраняемого узла на lambda или заранее вычисленное значение изменила бы договор, поэтому минимальная запись общая.\"\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:82: trailing whitespace.\n+R01,186,185,Два алгоритмических подхода,\"Процедурный вариант использует прямой merge полей, функциональный — канонический derive. Оба добавляют отсутствовавшее поле depth и сохраняют исходные структуры.\"\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:83: trailing whitespace.\n+R02,96,96,Одна минимальная форма,\"Групповое присваивание принимает поток полей `copy(Pair)` напрямую; внешняя группа вокруг `copy` для этого списка мест не нужна. В обоих стилях сохранены позиционные записи a=2 и b=7, чтение всех правых значений до первой записи и результат 27. Минимальная форма общая.\"\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:84: trailing whitespace.\n+R03,231,231,Одна минимальная форма,\"Обязательны import исходного владельца, copy графа и запись в владельца копии. Эти наблюдаемые операции одинаковы; искусственная функциональная обвязка не вводится.\"\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:86: trailing whitespace.\n+R06a,196,196,Одна минимальная форма,Оба стиля должны выполнить настоящий graph copy и проверить сохранённую общую цель после записи. Числовая имитация или сборка новой записи не эквивалентна этому договору.\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:87: trailing whitespace.\n+R06b,146,146,Одна минимальная форма,\"Оба стиля обязаны сохранить и проверить цикл графа. copy, запись через self и чтение исходника — минимальные необходимые операции.\"\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:88: trailing whitespace.\n+R07,156,156,Одна минимальная форма,\"Это упражнение самого пользовательского операнда в обычном Expression, а не только вычисления числа20. Общий шаблон и форма вызова обязательны в обоих стилях.\"\ndocs/spec/patterns/STATISTICS_2026-11-22.csv:90: trailing whitespace.\n+A01,128,128,Одна минимальная форма,Проверяется замена структурной позиции с изменением видимого имени поля и сохранением общего descriptor. Нужна настоящая запись в слот; обе формы минимально совпадают.\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:2: trailing whitespace.\n+julia,JI01,\"Упорядоченные обходы, предикаты и свёртки\",5356,Julia,2758,293,125,implementation_only\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:3: trailing whitespace.\n+julia,JI02,\"Границы, маски и устройство массивов\",3747,Julia,2529,188,114,implementation_only\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:4: trailing whitespace.\n+julia,JI03,Изменение диапазона с сохранением target,2365,Julia,1230,85,50,implementation_only\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:5: trailing whitespace.\n+julia,JI04,\"Сортировка, уникальность и группировка\",2395,Julia,1614,133,86,implementation_only\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:6: trailing whitespace.\n+perl,PI01,Общие последовательные коллекции,3105,Perl,1387,167,85,implementation_only\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:7: trailing whitespace.\n+perl,PI02,Срез и изменение диапазона,3407,Perl,1168,138,50,implementation_only\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:8: trailing whitespace.\n+perl,PI03,Стабильная сортировка и unique,1656,Perl,1174,91,55,implementation_only\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:9: trailing whitespace.\n+perl,PI04,Группировка с произвольным ключом,739,Perl,568,42,26,implementation_only\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:11: trailing whitespace.\n+perl,PI06,Полный синхронный bracket,404,Perl,454,18,23,implementation_only\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:12: trailing whitespace.\n+perl,PI07,Построение шаблонов и операции над regex-движком,8942,Perl,3999,392,168,implementation_only\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:13: trailing whitespace.\n+sbcl,SI01,\"Обходы, фильтрация и свёртка\",2537,Common Lisp (SBCL),1503,127,47,implementation_only\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:14: trailing whitespace.\n+sbcl,SI02,\"Короткие предикаты, первый индекс и запись значения\",1499,Common Lisp (SBCL),674,87,24,implementation_only\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:15: trailing whitespace.\n+sbcl,SI03,Устойчивая сортировка и первые уникальные элементы,1656,Common Lisp (SBCL),1218,91,43,implementation_only\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:16: trailing whitespace.\n+sbcl,SI04,Замена диапазона и сохранение target,1602,Common Lisp (SBCL),1262,57,38,implementation_only\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:17: trailing whitespace.\n+sbcl,SI05,Частичное применение произвольной конечной функции,482,Common Lisp (SBCL),454,17,13,implementation_only\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:18: trailing whitespace.\n+sbcl,SI06,Мемоизация с явным равенством полного ключа,1134,Common Lisp (SBCL),508,48,15,implementation_only\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:19: trailing whitespace.\n+haskell,H01,apply,2053,Haskell,79,165,3,implementation_only\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:20: trailing whitespace.\n+haskell,H03,partial,15501,Haskell,699,807,17,implementation_only\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:21: trailing whitespace.\n+haskell,H06,compose,13648,Haskell,389,727,15,implementation_only\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:22: trailing whitespace.\n+haskell,H07,\"lazy, once\",13929,Haskell,1309,740,35,implementation_only\ndocs/spec/patterns/examples/IMPLEMENTATIONS.csv:24: trailing whitespace.\n+haskell,V02,between,240,Haskell,315,14,6,implementation_only\ndocs/spec/patterns/examples/STATISTICS.csv:3: trailing whitespace.\n+Haskell,24,9,2586,2132,2794\ndocs/spec/patterns/examples/STATISTICS.csv:4: trailing whitespace.\n+Julia,27,27,10106,5203,2752\ndocs/spec/patterns/examples/STATISTICS.csv:5: trailing whitespace.\n+Perl,24,24,10968,6346,3963\ndocs/spec/patterns/examples/STATISTICS.csv:6: trailing whitespace.\n+Common Lisp (SBCL),24,23,6496,5759,4411\ndocs/spec/patterns/examples/STATISTICS.csv:10: trailing whitespace.\n+H01,Replace and invoke a first-class callable,193,193,256,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:11: trailing whitespace.\n+H02,Named signature positions versus candidate names,246,216,332,Аналогия\ndocs/spec/patterns/examples/STATISTICS.csv:12: trailing whitespace.\n+H03,Independent bound prefixes and residual callable admission,503,241,137,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:13: trailing whitespace.\n+H04,Overrideable copied default,266,206,162,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:14: trailing whitespace.\n+H05,Dynamic and lexical binding after a graph copy,269,257,362,Аналогия\ndocs/spec/patterns/examples/STATISTICS.csv:16: trailing whitespace.\n+H07,Prepared value versus raw source occurrence,325,325,582,Аналогия\ndocs/spec/patterns/examples/STATISTICS.csv:19: trailing whitespace.\n+R01,Merge an existing record and add a field,186,185,293,Аналогия\ndocs/spec/patterns/examples/STATISTICS.csv:20: trailing whitespace.\n+R02,Copy a field stream into group assignment,96,96,192,Аналогия\ndocs/spec/patterns/examples/STATISTICS.csv:21: trailing whitespace.\n+R03,Imported parent identity versus copied parent identity,231,231,568,Аналогия\ndocs/spec/patterns/examples/STATISTICS.csv:23: trailing whitespace.\n+R06a,Graph copy preserving shared targets,196,196,909,Аналогия\ndocs/spec/patterns/examples/STATISTICS.csv:24: trailing whitespace.\n+R06b,Graph copy preserving a cycle,146,146,911,Аналогия\ndocs/spec/patterns/examples/STATISTICS.csv:25: trailing whitespace.\n+R07,User operand and preserved computation,156,156,217,Аналогия\ndocs/spec/patterns/examples/STATISTICS.csv:27: trailing whitespace.\n+A01,Shared structural slots and replacement field identity,128,128,486,Аналогия\ndocs/spec/patterns/examples/STATISTICS.csv:34: trailing whitespace.\n+Итого,,2586,2132,2794,\ndocs/spec/patterns/examples/STATISTICS.csv:44: trailing whitespace.\n+J07,Последовательные списания и возвраты с нижней границей,131,228,95,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:45: trailing whitespace.\n+J08,История отрицательных остатков,225,208,90,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:46: trailing whitespace.\n+J09,Общий дефицит по сопоставленным позициям склада,153,235,121,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:48: trailing whitespace.\n+J11,Уникальные позиции вокруг событий,297,279,110,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:49: trailing whitespace.\n+J12,Группировка уникальных ID по разделам,409,159,90,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:50: trailing whitespace.\n+J13,Сигнал только после двух превышений подряд,112,270,94,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:51: trailing whitespace.\n+J14,Проверка заказа против доступных запасов,190,356,141,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:52: trailing whitespace.\n+J15,Первый найденный индекс без sentinel,147,190,90,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:56: trailing whitespace.\n+J19,Итоги каналов после вычитания фона,523,316,105,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:57: trailing whitespace.\n+J20,Ограниченная очередь по приоритету,569,292,111,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:61: trailing whitespace.\n+J24,Пары покупок в пределах бюджета,261,398,78,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:65: trailing whitespace.\n+Итого,,10106,5203,2752,\ndocs/spec/patterns/examples/STATISTICS.csv:73: trailing whitespace.\n+P05,Короткое замыкание any и all,194,256,123,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:76: trailing whitespace.\n+P08,Ограниченный приоритетный пакет и суммарная ширина,704,359,242,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:78: trailing whitespace.\n+P10,Частотная таблица с порядком первых вхождений,298,190,166,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:79: trailing whitespace.\n+P11,Автовивификация групп записей,430,227,218,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:82: trailing whitespace.\n+P14,Проверка строки импорта и пустых полей,402,256,170,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:83: trailing whitespace.\n+P15,Отбор допустимых имён и число отклонений,669,356,154,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:84: trailing whitespace.\n+P16,Именованные группы с явным отсутствием,549,454,144,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:85: trailing whitespace.\n+P17,Слова журнала с порогом длины,577,472,182,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:86: trailing whitespace.\n+P18,Буквальная замена с отчётом о числе изменений,488,506,155,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:87: trailing whitespace.\n+P19,Вычисляемая замена с сохранением ширины,390,305,88,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:88: trailing whitespace.\n+P20,Исправление повторённого слова в списке строк,724,539,153,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:90: trailing whitespace.\n+P22,Независимые замыкания со своим счётчиком,524,292,224,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:91: trailing whitespace.\n+P23,\"Ленивый итератор, в котором ноль не означает конец\",373,248,242,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:92: trailing whitespace.\n+P24,Освобождение ресурса при успехе и исключении,799,680,365,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:93: trailing whitespace.\n+Итого,,10968,6346,3963,\ndocs/spec/patterns/examples/STATISTICS.csv:97: trailing whitespace.\n+Julia / JI01,\"Упорядоченные обходы, предикаты и свёртки\",5356,2758\ndocs/spec/patterns/examples/STATISTICS.csv:98: trailing whitespace.\n+Julia / JI02,\"Границы, маски и устройство массивов\",3747,2529\ndocs/spec/patterns/examples/STATISTICS.csv:99: trailing whitespace.\n+Julia / JI03,Изменение диапазона с сохранением target,2365,1230\ndocs/spec/patterns/examples/STATISTICS.csv:100: trailing whitespace.\n+Julia / JI04,\"Сортировка, уникальность и группировка\",2395,1614\ndocs/spec/patterns/examples/STATISTICS.csv:101: trailing whitespace.\n+Perl / PI01,Общие последовательные коллекции,3105,1387\ndocs/spec/patterns/examples/STATISTICS.csv:102: trailing whitespace.\n+Perl / PI02,Срез и изменение диапазона,3407,1168\ndocs/spec/patterns/examples/STATISTICS.csv:103: trailing whitespace.\n+Perl / PI03,Стабильная сортировка и unique,1656,1174\ndocs/spec/patterns/examples/STATISTICS.csv:104: trailing whitespace.\n+Perl / PI04,Группировка с произвольным ключом,739,568\ndocs/spec/patterns/examples/STATISTICS.csv:106: trailing whitespace.\n+Perl / PI06,Полный синхронный bracket,404,454\ndocs/spec/patterns/examples/STATISTICS.csv:107: trailing whitespace.\n+Perl / PI07,Построение шаблонов и операции над regex-движком,8942,3999\ndocs/spec/patterns/examples/STATISTICS.csv:108: trailing whitespace.\n+Common Lisp (SBCL) / SI01,\"Обходы, фильтрация и свёртка\",2537,1503\ndocs/spec/patterns/examples/STATISTICS.csv:109: trailing whitespace.\n+Common Lisp (SBCL) / SI02,\"Короткие предикаты, первый индекс и запись значения\",1499,674\ndocs/spec/patterns/examples/STATISTICS.csv:110: trailing whitespace.\n+Common Lisp (SBCL) / SI03,Устойчивая сортировка и первые уникальные элементы,1656,1218\ndocs/spec/patterns/examples/STATISTICS.csv:111: trailing whitespace.\n+Common Lisp (SBCL) / SI04,Замена диапазона и сохранение target,1602,1262\ndocs/spec/patterns/examples/STATISTICS.csv:112: trailing whitespace.\n+Common Lisp (SBCL) / SI05,Частичное применение произвольной конечной функции,482,454\ndocs/spec/patterns/examples/STATISTICS.csv:113: trailing whitespace.\n+Common Lisp (SBCL) / SI06,Мемоизация с явным равенством полного ключа,1134,508\ndocs/spec/patterns/examples/STATISTICS.csv:114: trailing whitespace.\n+Haskell / H01,apply,2053,79\ndocs/spec/patterns/examples/STATISTICS.csv:115: trailing whitespace.\n+Haskell / H03,partial,15501,699\ndocs/spec/patterns/examples/STATISTICS.csv:116: trailing whitespace.\n+Haskell / H06,compose,13648,389\ndocs/spec/patterns/examples/STATISTICS.csv:117: trailing whitespace.\n+Haskell / H07,\"lazy, once\",13929,1309\ndocs/spec/patterns/examples/STATISTICS.csv:119: trailing whitespace.\n+Haskell / V02,between,240,315\ndocs/spec/patterns/examples/STATISTICS.csv:125: trailing whitespace.\n+S02,REMOVE-IF-NOT: допуск заявок и сводка отказов,318,295,165,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:141: trailing whitespace.\n+S18,CLOS: общий вызов для разных объектов,381,381,389,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:142: trailing whitespace.\n+S19,CLOS: изменяемый слот и сохранение полей,311,311,281,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:143: trailing whitespace.\n+S20,Макрос: вычислить форму ровно один раз,215,197,169,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:145: trailing whitespace.\n+S22,UNWIND-PROTECT: полный жизненный цикл,501,795,532,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:146: trailing whitespace.\n+S23,Мемоизация через HASH-TABLE,539,230,231,Полная пара\ndocs/spec/patterns/examples/STATISTICS.csv:147: trailing whitespace.\n+S24,SBCL: очередь сообщений и отдельный поток,435,577,251,Аналогия\ndocs/spec/patterns/examples/STATISTICS.csv:148: trailing whitespace.\n+Итого,,6496,5759,4411,\ndocs/spec/patterns/examples/haskell_comparision/statistics.csv:2: trailing whitespace.\n+H01,Replace and invoke a first-class callable,complete_pair,193,193,256,14,14,10\ndocs/spec/patterns/examples/haskell_comparision/statistics.csv:3: trailing whitespace.\n+H02,Named signature positions versus candidate names,related_analogy,246,216,332,14,12,10\ndocs/spec/patterns/examples/haskell_comparision/statistics.csv:4: trailing whitespace.\n+H03,Independent bound prefixes and residual callable admission,complete_pair,503,241,137,31,14,7\ndocs/spec/patterns/examples/haskell_comparision/statistics.csv:5: trailing whitespace.\n+H04,Overrideable copied default,complete_pair,266,206,162,17,13,5\ndocs/spec/patterns/examples/haskell_comparision/statistics.csv:6: trailing whitespace.\n+H05,Dynamic and lexical binding after a graph copy,related_analogy,269,257,362,19,17,14\ndocs/spec/patterns/examples/haskell_comparision/statistics.csv:8: trailing whitespace.\n+H07,Prepared value versus raw source occurrence,related_analogy,325,325,582,22,22,16\ndocs/spec/patterns/examples/haskell_comparision/statistics.csv:11: trailing whitespace.\n+R01,Merge an existing record and add a field,related_analogy,186,185,293,11,11,9\ndocs/spec/patterns/examples/haskell_comparision/statistics.csv:12: trailing whitespace.\n+R02,Copy a field stream into group assignment,related_analogy,96,96,192,10,10,8\ndocs/spec/patterns/examples/haskell_comparision/statistics.csv:13: trailing whitespace.\n+R03,Imported parent identity versus copied parent identity,related_analogy,231,231,568,15,15,19\ndocs/spec/patterns/examples/haskell_comparision/statistics.csv:15: trailing whitespace.\n+R06a,Graph copy preserving shared targets,related_analogy,196,196,909,11,11,31\ndocs/spec/patterns/examples/haskell_comparision/statistics.csv:16: trailing whitespace.\n+R06b,Graph copy preserving a cycle,related_analogy,146,146,911,10,10,31\ndocs/spec/patterns/examples/haskell_comparision/statistics.csv:17: trailing whitespace.\n+R07,User operand and preserved computation,related_analogy,156,156,217,12,12,10\ndocs/spec/patterns/examples/haskell_comparision/statistics.csv:19: trailing whitespace.\n+A01,Shared structural slots and replacement field identity,related_analogy,128,128,486,11,11,14\ndocs/spec/patterns/examples/julia_comparison/statistics.csv:21: trailing whitespace.\n+client,J07,Последовательные списания и возвраты с нижней границей,LMX функциональный,functional,228,350,16,350,75ba4ace554b244ac2d50740fd806917b48b1a86c13cb6379e56b03ade2964e4\ndocs/spec/patterns/examples/julia_comparison/statistics.csv:24: trailing whitespace.\n+client,J08,История отрицательных остатков,LMX функциональный,functional,208,289,12,289,a9f0440326539ec780026bd5ebfba777f4fece90d86aae29e53d3a99163ca1b7\ndocs/spec/patterns/examples/julia_comparison/statistics.csv:27: trailing whitespace.\n+client,J09,Общий дефицит по сопоставленным позициям склада,LMX функциональный,functional,235,356,16,356,2b17512aaf361184fb0c5eb1b794f14e94e0bbe5f3873b75441349d4e3ac8907\ndocs/spec/patterns/examples/julia_comparison/statistics.csv:33: trailing whitespace.\n+client,J11,Уникальные позиции вокруг событий,LMX функциональный,functional,279,387,16,387,bf2ca87cecb263be56040c20076a7e9d4cc10c172606b3c5972b02e37c0ed223\ndocs/spec/patterns/examples/julia_comparison/statistics.csv:35: trailing whitespace.\n+client,J12,Группировка уникальных ID по разделам,LMX процедурный,procedural,409,792,24,792,fafac85b722a7673a42e3d8ce612796437522ec3e074cfcd8e93294701c8c9a6\ndocs/spec/patterns/examples/julia_comparison/statistics.csv:36: trailing whitespace.\n+client,J12,Группировка уникальных ID по разделам,LMX функциональный,functional,159,233,11,233,0a113922f811f0146c0537af5056c7e0b05f70c1c792aa3df6b1cd831eaa060f\ndocs/spec/patterns/examples/julia_comparison/statistics.csv:39: trailing whitespace.\n+client,J13,Сигнал только после двух превышений подряд,LMX функциональный,functional,270,370,14,370,5b2851b365ae98113132c2efba77482fd61a7b65011b2263b6fce33d8fc1faf8\ndocs/spec/patterns/examples/julia_comparison/statistics.csv:42: trailing whitespace.\n+client,J14,Проверка заказа против доступных запасов,LMX функциональный,functional,356,480,16,480,d030a9a7173487d5da61eb1c5ae664fb8d9618b6a755698b360b7f149543dd65\ndocs/spec/patterns/examples/julia_comparison/statistics.csv:45: trailing whitespace.\n+client,J15,Первый найденный индекс без sentinel,LMX функциональный,functional,190,274,13,274,2e3ea534427debc042b4888d0cbcb31d41c15f937f17efdf17308d986f0c2864\ndocs/spec/patterns/examples/julia_comparison/statistics.csv:57: trailing whitespace.\n+client,J19,Итоги каналов после вычитания фона,LMX функциональный,functional,316,414,14,414,873f438b1d80c8195fbfb2c4f51729b5e98a0fbc5dbebc2c7460bcd468baf250\ndocs/spec/patterns/examples/julia_comparison/statistics.csv:60: trailing whitespace.\n+client,J20,Ограниченная очередь по приоритету,LMX функциональный,functional,292,430,17,430,0cd2b3d3b2c25b94a3a386e22b04e366bddbdccac924d10537a492367fd0ecf9\ndocs/spec/patterns/examples/julia_comparison/statistics.csv:72: trailing whitespace.\n+client,J24,Пары покупок в пределах бюджета,LMX функциональный,functional,398,549,22,549,01df33d53c9921f991df84a8ca8a120c5492bd4b456f2082e68bfac07277e806\ndocs/spec/patterns/examples/julia_comparison/statistics.csv:83: trailing whitespace.\n+implementation,JI01,\"Упорядоченные обходы, предикаты и свёртки\",LMX,shared,5356,8395,293,8395,314d3c1f2dccd7cd8bd958ac74efb5bf9a332cd9d1cea6ad59c36d6e6cf4c645\ndocs/spec/patterns/examples/julia_comparison/statistics.csv:85: trailing whitespace.\n+implementation,JI02,\"Границы, маски и устройство массивов\",LMX,shared,3747,6069,188,6069,c36272665745245779f3e39d97acf084921dee95080e2c5c50095cbab8f5e48d\ndocs/spec/patterns/examples/julia_comparison/statistics.csv:87: trailing whitespace.\n+implementation,JI03,Изменение диапазона с сохранением target,LMX,shared,2365,3455,85,3455,e4abba4a23f43f025900e94e814e09257f579c0dfa4e911f627075afddf84b99\ndocs/spec/patterns/examples/julia_comparison/statistics.csv:89: trailing whitespace.\n+implementation,JI04,\"Сортировка, уникальность и группировка\",LMX,shared,2395,4449,133,4449,6fd6116bfd23e15d9521dea06a3249837c1bb31996805b682b61ad9f181d450d\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:15: trailing whitespace.\n+client,P05,Короткое замыкание any и all,LMX функциональный,functional,256,349,13,349,2c35196dd7bf165e9d7c564e45ffc837c58282ce35ed441a7b545936867740ea\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:24: trailing whitespace.\n+client,P08,Ограниченный приоритетный пакет и суммарная ширина,LMX функциональный,functional,359,491,19,491,fffc6ef9f0df8222a9c450937a770fbd27470b8b1d0599a37b63e34339586b6b\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:30: trailing whitespace.\n+client,P10,Частотная таблица с порядком первых вхождений,LMX функциональный,functional,190,260,11,260,472547838cf773e5f386bc4dceff5cec9559f501ca27481dff4b1ec8eb72f46c\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:33: trailing whitespace.\n+client,P11,Автовивификация групп записей,LMX функциональный,functional,227,327,16,327,64c7b7c73ee7e810e3a90db953d2854919fbc313bac0bed95e3770f8b4099ee6\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:42: trailing whitespace.\n+client,P14,Проверка строки импорта и пустых полей,LMX функциональный,functional,256,350,13,350,575fa313fc7ca7d562533740a119d3b9c591a26be52cc588845cc5c79d2bf3af\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:45: trailing whitespace.\n+client,P15,Отбор допустимых имён и число отклонений,LMX функциональный,functional,356,457,13,457,5ae91612e8d965131cfabba57723d894924fad3426275b4a5360470bc6f91058\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:48: trailing whitespace.\n+client,P16,Именованные группы с явным отсутствием,LMX функциональный,functional,454,573,11,573,cb00b0319224ebcc82728b0e53d025b9558a3f1b18b8b50faef8272e8b71a440\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:51: trailing whitespace.\n+client,P17,Слова журнала с порогом длины,LMX функциональный,functional,472,591,15,591,2aa2e82505a853a53bf1c8225354e450f504de1d53a55892691730a47d789e1f\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:54: trailing whitespace.\n+client,P18,Буквальная замена с отчётом о числе изменений,LMX функциональный,functional,506,672,22,672,7f3e736efa6c2222dd43a436df59bd1dde0fb94109de0f812c3ac3ec64649f5d\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:57: trailing whitespace.\n+client,P19,Вычисляемая замена с сохранением ширины,LMX функциональный,functional,305,392,12,392,61efe8a1d6c95803a352eefaaccbe3b6732a20f788c329a00107c9961323a5fe\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:60: trailing whitespace.\n+client,P20,Исправление повторённого слова в списке строк,LMX функциональный,functional,539,684,16,684,247528f518de6c86b3be5b94a60af206f2b29749bb574e8f6c59d6110424f122\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:65: trailing whitespace.\n+client,P22,Независимые замыкания со своим счётчиком,LMX процедурный,procedural,524,779,26,779,96cee144df6476494552a2982ea636bdc83b5a0fcffd09a7d87e4b3b541eba88\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:66: trailing whitespace.\n+client,P22,Независимые замыкания со своим счётчиком,LMX функциональный,functional,292,438,16,438,cd5d333b37ae4e76dcd540ec9210c762e65f609d1f9e69e0ec646e73922e48af\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:68: trailing whitespace.\n+client,P23,\"Ленивый итератор, в котором ноль не означает конец\",LMX процедурный,procedural,373,656,25,656,63d219458cbbe715b5e5c968298b1732b07aae26023bec54e14a7a24af100608\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:69: trailing whitespace.\n+client,P23,\"Ленивый итератор, в котором ноль не означает конец\",LMX функциональный,functional,248,446,19,446,a282225e37f5c13849d64100f930ec5b99829f85ab9fb6a6bbb280f783ddd477\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:72: trailing whitespace.\n+client,P24,Освобождение ресурса при успехе и исключении,LMX функциональный,functional,680,1147,47,1147,4d8ed35ac53f151470f89f27bc946d93b249731645baef39056bf4b239e30845\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:74: trailing whitespace.\n+implementation,PI01,Общие последовательные коллекции,LMX,shared,3105,4928,167,4928,ebd86d302b4672fcd69c48ebea30ae827cbbce243f3026add7499dc2f4327e5c\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:76: trailing whitespace.\n+implementation,PI02,Срез и изменение диапазона,LMX,shared,3407,5046,138,5046,4580a85037618724e089e8b26dff7f1710abbfaf35519e4caeaf5e7f799cc245\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:78: trailing whitespace.\n+implementation,PI03,Стабильная сортировка и unique,LMX,shared,1656,3170,91,3170,0e1f86f0b34b6feef87186003a233d4a6537d69362a56b620b1113de9f166c46\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:80: trailing whitespace.\n+implementation,PI04,Группировка с произвольным ключом,LMX,shared,739,1278,42,1278,19a4cae0c4241c8359cc840120b30c3f6bd4cade2ff941b39e9c4a5d270eb713\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:84: trailing whitespace.\n+implementation,PI06,Полный синхронный bracket,LMX,shared,404,563,18,563,da47de8297b35ee33dacdc5b78131e96ec696d9966e49282bc0f2b17111756b9\ndocs/spec/patterns/examples/perl_comparison/statistics.csv:86: trailing whitespace.\n+implementation,PI07,Построение шаблонов и операции над regex-движком,LMX,shared,8942,12810,392,12810,1b4f4641df92c281f44fcaef9c0f619c9a2027efa39e02d87fc88a116f2c3450\n",
+    "stderr": "",
+    "read_only": true,
+    "classified_issues": {
+      "issues": 208,
+      "files": {
+        "docs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.csv": 8,
+        "docs/spec/patterns/STATISTICS_2026-11-22.csv": 54,
+        "docs/spec/patterns/examples/IMPLEMENTATIONS.csv": 21,
+        "docs/spec/patterns/examples/STATISTICS.csv": 74,
+        "docs/spec/patterns/examples/haskell_comparision/statistics.csv": 13,
+        "docs/spec/patterns/examples/julia_comparison/statistics.csv": 16,
+        "docs/spec/patterns/examples/perl_comparison/statistics.csv": 22
+      },
+      "all_crlf_trailing_whitespace": true,
+      "details": [
+        {
+          "path": "docs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.csv",
+          "line": 2,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.csv",
+          "line": 3,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.csv",
+          "line": 4,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.csv",
+          "line": 5,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.csv",
+          "line": 6,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.csv",
+          "line": 7,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.csv",
+          "line": 8,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.csv",
+          "line": 9,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 3,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 4,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 5,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 6,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 7,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 8,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 9,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 10,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 12,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 13,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 14,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 16,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 17,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 18,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 19,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 20,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 21,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 22,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 26,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 27,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 28,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 29,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 30,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 34,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 35,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 36,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 37,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 41,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 42,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 43,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 44,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 45,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 47,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 50,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 51,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 52,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 54,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 55,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 56,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 58,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 65,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 73,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 74,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 75,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 76,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 77,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 79,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 82,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 83,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 84,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 86,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 87,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 88,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/STATISTICS_2026-11-22.csv",
+          "line": 90,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 2,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 3,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 4,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 5,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 6,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 7,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 8,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 9,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 11,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 12,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 13,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 14,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 15,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 16,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 17,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 18,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 19,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 20,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 21,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 22,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/IMPLEMENTATIONS.csv",
+          "line": 24,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 3,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 4,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 5,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 6,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 10,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 11,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 12,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 13,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 14,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 16,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 19,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 20,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 21,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 23,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 24,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 25,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 27,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 34,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 44,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 45,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 46,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 48,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 49,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 50,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 51,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 52,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 56,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 57,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 61,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 65,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 73,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 76,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 78,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 79,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 82,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 83,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 84,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 85,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 86,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 87,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 88,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 90,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 91,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 92,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 93,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 97,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 98,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 99,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 100,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 101,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 102,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 103,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 104,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 106,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 107,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 108,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 109,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 110,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 111,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 112,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 113,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 114,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 115,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 116,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 117,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 119,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 125,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 141,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 142,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 143,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 145,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 146,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 147,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/STATISTICS.csv",
+          "line": 148,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/haskell_comparision/statistics.csv",
+          "line": 2,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/haskell_comparision/statistics.csv",
+          "line": 3,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/haskell_comparision/statistics.csv",
+          "line": 4,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/haskell_comparision/statistics.csv",
+          "line": 5,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/haskell_comparision/statistics.csv",
+          "line": 6,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/haskell_comparision/statistics.csv",
+          "line": 8,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/haskell_comparision/statistics.csv",
+          "line": 11,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/haskell_comparision/statistics.csv",
+          "line": 12,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/haskell_comparision/statistics.csv",
+          "line": 13,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/haskell_comparision/statistics.csv",
+          "line": 15,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/haskell_comparision/statistics.csv",
+          "line": 16,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/haskell_comparision/statistics.csv",
+          "line": 17,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/haskell_comparision/statistics.csv",
+          "line": 19,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/julia_comparison/statistics.csv",
+          "line": 21,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/julia_comparison/statistics.csv",
+          "line": 24,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/julia_comparison/statistics.csv",
+          "line": 27,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/julia_comparison/statistics.csv",
+          "line": 33,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/julia_comparison/statistics.csv",
+          "line": 35,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/julia_comparison/statistics.csv",
+          "line": 36,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/julia_comparison/statistics.csv",
+          "line": 39,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/julia_comparison/statistics.csv",
+          "line": 42,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/julia_comparison/statistics.csv",
+          "line": 45,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/julia_comparison/statistics.csv",
+          "line": 57,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/julia_comparison/statistics.csv",
+          "line": 60,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/julia_comparison/statistics.csv",
+          "line": 72,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/julia_comparison/statistics.csv",
+          "line": 83,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/julia_comparison/statistics.csv",
+          "line": 85,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/julia_comparison/statistics.csv",
+          "line": 87,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/julia_comparison/statistics.csv",
+          "line": 89,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 15,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 24,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 30,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 33,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 42,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 45,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 48,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 51,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 54,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 57,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 60,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 65,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 66,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 68,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 69,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 72,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 74,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 76,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 78,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 80,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 84,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        },
+        {
+          "path": "docs/spec/patterns/examples/perl_comparison/statistics.csv",
+          "line": 86,
+          "kind": "trailing whitespace",
+          "line_ending": "CRLF",
+          "spaces_before_line_ending": 0
+        }
+      ]
+    }
+  },
+  "json_parse": {
+    "status": "PASS",
+    "files_checked": 59,
+    "errors": [],
+    "inventory": [
+      {
+        "path": "docs/core_catalog/core/inventory.json",
+        "sha256": "11dbef332f6413565c07495bdf53ccfc6609e7ad862751f99457040bd24b38bd"
+      },
+      {
+        "path": "docs/core_catalog/core/summary.json",
+        "sha256": "aad7b3f7d6c0bfb155ffb20136e7ea21c4ea966061dfd7687d6fdf4813f07377"
+      },
+      {
+        "path": "docs/spec/examples/array_storage/cases.json",
+        "sha256": "f99f9fe57a8196aa16e615730ca18788458204052bb99af28ea64f78ac186d5f"
+      },
+      {
+        "path": "docs/spec/examples/lmx_expression_revision/cases.json",
+        "sha256": "3d080a452d9d7da094cfa3afed5635ddd9f9b9e38abdf1ee2cc9a9cc566950d7"
+      },
+      {
+        "path": "docs/spec/examples/operator_depth/cases.json",
+        "sha256": "f90f0f7ff1781415df49ab4683297a756a587c096bffae0979970dfaa9792e14"
+      },
+      {
+        "path": "docs/spec/patterns/01_ui_and_navigation/patterns.json",
+        "sha256": "79a00988a3854fafd34454b0391a89403b4f4b538a17a65042fccc2368094593"
+      },
+      {
+        "path": "docs/spec/patterns/02_architecture_and_boundaries/patterns.json",
+        "sha256": "80e1ab215319d0b8f3446731e877454d05d126f8750a8c77f57bda9f9e95f31a"
+      },
+      {
+        "path": "docs/spec/patterns/03_domain_and_persistence/patterns.json",
+        "sha256": "32f82f4e213d73db8a2a07dd948e2e2e2cc6168314b179393b06870f69f4b27f"
+      },
+      {
+        "path": "docs/spec/patterns/04_events_and_consistency/patterns.json",
+        "sha256": "d3810aa34b01fd0abd6709252e79a6c5150671f1043e564ccea7f79e0c903c76"
+      },
+      {
+        "path": "docs/spec/patterns/05_cloud_and_resilience/patterns.json",
+        "sha256": "a1ced8fbbfd9566617fec365d7bb13e0f58c8c36a17937db7f855cf24fa4cd74"
+      },
+      {
+        "path": "docs/spec/patterns/06_async_and_messages/patterns.json",
+        "sha256": "072fa9c05a1a1599a5a8f7075dac81eb68394e05f4b0d04d455e5a63a516d016"
+      },
+      {
+        "path": "docs/spec/patterns/08_objects_and_composition/patterns.json",
+        "sha256": "13a1cf9e17757e6c7d2e6ac91ef33eddaf3564b4cf097ab0ba6109938dab786f"
+      },
+      {
+        "path": "docs/spec/patterns/09_functional_computation/patterns.json",
+        "sha256": "edb079b0c95937c457609c86d84be68a52fe1cbdc6659a0ff73898d9e6445111"
+      },
+      {
+        "path": "docs/spec/patterns/10_algorithms/patterns.json",
+        "sha256": "2005041105615309f9a4bac50d77601695d489306bb3ab4cf0713ff7078616f0"
+      },
+      {
+        "path": "docs/spec/patterns/11_state_and_simulation_patterns/patterns.json",
+        "sha256": "f0d59a5674c3515c13325e6e110af101453f71675f48b82595105eef13bfa824"
+      },
+      {
+        "path": "docs/spec/patterns/LMX_Fn_Receivers/CANONICAL_MIGRATION.json",
+        "sha256": "625e7f47f14c9e716459727593dedd70cd48acc89b3c39a7562b0159c09c44e1"
+      },
+      {
+        "path": "docs/spec/patterns/LMX_Fn_Receivers/REGEX_EXPORTS.json",
+        "sha256": "1a36a7ad07f0e16c608f5563128fc2d328ae68764f1c0c05d9cc8b16a634ff20"
+      },
+      {
+        "path": "docs/spec/patterns/LMX_Fn_Receivers/catalog.json",
+        "sha256": "3410a126a3874e4d84fa9212d1c28d72c1307e7b66d8c232b17597539bf12d1c"
+      },
+      {
+        "path": "docs/spec/patterns/LMX_Fn_Receivers/operation_definitions.json",
+        "sha256": "0a5c08e9b21ba130e53fa86194f90dfdec3e6c570a16bdd73ec1636ad6b796af"
+      },
+      {
+        "path": "docs/spec/patterns/LMX_Fn_Receivers/tests/STATIC_REPORT.json",
+        "sha256": "ef4a59181d8981d436d3987e97a8d0e023d97e5a596ed7f29b8bc201b7e14f9d"
+      },
+      {
+        "path": "docs/spec/patterns/LMX_Fn_Receivers/tests/named_signature_migration.json",
+        "sha256": "0cce8c00c6289c23f0eb6f67027e69c3a30564a7f59411538c770433c238648b"
+      },
+      {
+        "path": "docs/spec/patterns/LMX_Fn_Receivers/tests/operand_group_boundaries.json",
+        "sha256": "9f50f68476409a6bff62fb80fe1f1cfc82851130d48dd6e2a136f0c11ab23fff"
+      },
+      {
+        "path": "docs/spec/patterns/LMX_Fn_Receivers/tests/signature_operand_shapes.json",
+        "sha256": "a3569ce5d1212a6c413fd1c362e4df3e02a28c91754123ed0c806d523c7ecfb6"
+      },
+      {
+        "path": "docs/spec/patterns/PUBLICATION_DATA.json",
+        "sha256": "304513f5a7cbfafbff645bdb50fee5ff23a139a6f757422d0905227ea03cb513"
+      },
+      {
+        "path": "docs/spec/patterns/examples/SBCL_comparison/SOURCE_INVENTORY.json",
+        "sha256": "ed2894a9441fbb433fac662cdeac4783388cc1134679e9b901623ae0ea8d2aa6"
+      },
+      {
+        "path": "docs/spec/patterns/examples/SBCL_comparison/examples.json",
+        "sha256": "59da8dc65db5b35821a447cc745cfa63bf22c649edfde6c3ace493cb1aaf4fae"
+      },
+      {
+        "path": "docs/spec/patterns/examples/SBCL_comparison/implementation_data.json",
+        "sha256": "a027402cdd263103a8ed9ab03bce425a79b9f136c0befb0b4e93e2b04b41b591"
+      },
+      {
+        "path": "docs/spec/patterns/examples/SBCL_comparison/statistics.json",
+        "sha256": "96cb8b5a3af2d083173a475fbad67337cddc5db55678328f0009cf0453ca63df"
+      },
+      {
+        "path": "docs/spec/patterns/examples/SBCL_comparison/variant_selection.json",
+        "sha256": "6f1044d9cac069470b30630c87d68b6b4fa6232386be510621daab2bd4a688bc"
+      },
+      {
+        "path": "docs/spec/patterns/examples/SOURCE_INVENTORY.json",
+        "sha256": "4a86b4dda8bfd8ef34128bba4a7f8385b914fcd723e15d9d790b447a11bb647c"
+      },
+      {
+        "path": "docs/spec/patterns/examples/STATISTICS.json",
+        "sha256": "044502d751746282883da240fa9afcabae79cd12e139aac26de8ea40bbcb88af"
+      },
+      {
+        "path": "docs/spec/patterns/examples/haskell_comparision/comparison_index.json",
+        "sha256": "21b45b5ddb60327d4ea5f56159d18bcd249f01a6162cc340318e00b855438589"
+      },
+      {
+        "path": "docs/spec/patterns/examples/haskell_comparision/statistics.json",
+        "sha256": "1f867fd414c14accc53883b27e9b5404b5044cf3b262e4a5b448a417b6912d8b"
+      },
+      {
+        "path": "docs/spec/patterns/examples/julia_comparison/examples.json",
+        "sha256": "71d100a6544deaae43e5ffcf39d104f82be4013906be17c2917f001693065217"
+      },
+      {
+        "path": "docs/spec/patterns/examples/julia_comparison/statistics.json",
+        "sha256": "27be86d08d4ca988ce2a200cf8a9f134a928aaa7d2dbe7837858dc3f998e83a1"
+      },
+      {
+        "path": "docs/spec/patterns/examples/julia_comparison/validation/implementation_dependencies.json",
+        "sha256": "fce3b8064c3987613d9aad23e99319b7658d1732e102356df89cc0984f917dae"
+      },
+      {
+        "path": "docs/spec/patterns/examples/julia_comparison/validation/julia_revision_20261201.json",
+        "sha256": "f12404626660dcf6aff2a39028c5ea2b5c2c36da351c91814a736b39034b09ec"
+      },
+      {
+        "path": "docs/spec/patterns/examples/julia_comparison/validation/source_checks.json",
+        "sha256": "e6c0d03c19b6430bd8037cf2ad63bfea117c3852fca9f561c07f5e109d8f3989"
+      },
+      {
+        "path": "docs/spec/patterns/examples/perl_comparison/examples.json",
+        "sha256": "c131200c2e02fe65ac144266b7796e14228fb1f92a2c97794dba5b1a44726fbf"
+      },
+      {
+        "path": "docs/spec/patterns/examples/perl_comparison/statistics.json",
+        "sha256": "84b06f3345c496d5dbc279c8ca9aee004d543d0b6f808c77448195a3686dd6e4"
+      },
+      {
+        "path": "docs/spec/patterns/examples/perl_comparison/validation/implementation_dependencies.json",
+        "sha256": "a25d3a30ad8ad023f0cbbf1a33ce1f237c795239b9ba71cf92326d3d93e18120"
+      },
+      {
+        "path": "docs/spec/patterns/examples/perl_comparison/validation/library_coverage.json",
+        "sha256": "f622acec2427feceddcd47568e8d9b8d3e2db00b8eb48ca2269638b47b5309d1"
+      },
+      {
+        "path": "docs/spec/patterns/examples/validation/receiver_library_counts.json",
+        "sha256": "c366b471abcaade40c7f405d94793d688254c88816c3fa85201de4d65c9b57e6"
+      },
+      {
+        "path": "docs/spec/patterns/examples/variants.json",
+        "sha256": "dc699591089a459f72a7aaf70e8643ed2122a54e63938e0881f6b5054d8d6bc5"
+      },
+      {
+        "path": "docs/spec/patterns/validation/pdf_generation_20261201_lmx_revision.json",
+        "sha256": "3ca3a149efa72b1fd48960399529efad7c125b5d477c6cf1b38286ea95eb020c"
+      },
+      {
+        "path": "docs/spec/patterns/validation/statistics_20261122.json",
+        "sha256": "b7f772cae011dd239596e93250a771fc21b0fbbbd94f0ebdeb54b7d04b2b0131"
+      },
+      {
+        "path": "docs/spec/patterns/validation/workbook_publication_20261201_lmx_revision.json",
+        "sha256": "8e844edcbf5592ecb41884d1e696c345c9f6f9dfa34c40de01b2e7802d4d23eb"
+      },
+      {
+        "path": "docs/spec/validation/array_storage_examples_20261201.json",
+        "sha256": "3bb066a9e2d275382ec4ca2dce8f4d7ebe8423ba583eaed4748c39dad8676392"
+      },
+      {
+        "path": "docs/spec/validation/array_storage_reference_report.json",
+        "sha256": "3b30e62387113a178800701787441daf6457c7d53d503d5dc8fd252a91c316d4"
+      },
+      {
+        "path": "docs/spec/validation/operator_depth_examples_20261201.json",
+        "sha256": "3a153f373517340c4a8a00ad311eb803c1385098a1e95c1ac8f3e924ed8d3417"
+      },
+      {
+        "path": "docs/spec/validation/type_declaration_checks.json",
+        "sha256": "df17d4d0ce00a8a459ecb20aa1b1ee1c7bd5d12ecc96e4a1e2f6b9a4ee577f46"
+      },
+      {
+        "path": "tests/doc_examples/history/merge_receipt_9188f749d67321c3.json",
+        "sha256": "9188f749d67321c355b10b60ad6e07c356f6a5691ed76111bd8a54bbf45730a8"
+      },
+      {
+        "path": "tests/doc_examples/merge_receipt.json",
+        "sha256": "703e01e68507f5dcde4c7edbff3dde6e41a131bcde4aa0c1b6014e419fb9cafe"
+      },
+      {
+        "path": "tests/lmx_link_revision/expectations.pending.json",
+        "sha256": "bf9459763d3a8c34317e0e4ba0c330bfee2366016391953d6f10e7685aea550f"
+      },
+      {
+        "path": "tests/spec_revision_examples/history/manifest_09fb6046cf83b804.json",
+        "sha256": "09fb6046cf83b804e932a477ce332584f0369b35acf0941b76bb289596c2f5c3"
+      },
+      {
+        "path": "tests/spec_revision_examples/manifest.json",
+        "sha256": "c35e53625452f4d591bccd4d8b4a387a01e7a33696065791962fbb74b880d685"
+      },
+      {
+        "path": "tests/spec_revision_examples/retired_manifest.json",
+        "sha256": "5f2ac72a82a0dfba809bc460106930bf3fb10f8a607768942b363d204db586dd"
+      },
+      {
+        "path": "tests/spec_revision_examples/source_selection.json",
+        "sha256": "4d08d0c55d20545f1d0b72da5274162e64495c2b7f96285d654f413df5b9a5bb"
+      },
+      {
+        "path": "tests/validation/example_test_sync_20261201.json",
+        "sha256": "c2de79b7bc6125b39dba17d86c2d53a6cc69c70de84ed480129967b2f9bb7b39"
+      }
+    ],
+    "read_only": true
+  },
+  "parser_execution": "NOT_RUN",
+  "build_execution": "NOT_RUN",
+  "runtime_execution": "NOT_RUN",
+  "post_check_action": {
+    "command": "python docs/spec/tools/check_type_declaration_sources.py",
+    "status": "SOURCE_FORMAT_CHECK_PASS",
+    "current_undated_receipt_refreshed": true,
+    "final_inventory_matches_read_only_check": true
+  }
+}

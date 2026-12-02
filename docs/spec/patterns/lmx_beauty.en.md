@@ -15,7 +15,7 @@ operands:
     copy: sys\OPERANDS_TEMPLATE
     return: int
     add:
-        return: \left + \right[0]
+        return: \left + \right
     example:
         int: n
         return: int
@@ -28,7 +28,7 @@ The external call is `operands\example\demo()` and is excluded from the count.
 
 The upper part shows the shared header through `copy`, the concrete `int` result, and the addition body. Below it are `(n add 3) add n` and two calls with different inputs. The nested `example` sees `add` lexically, so no additional import is needed.
 
-`return: \left + \right[0]` does look mechanical. It shows where the values come from: `left` refers to the left argument, `right` is the common array of references to right arguments, and `[0]` selects its first element. These names do not appear through a special parser branch: the method is preceded by an explicit `copy` of a known template.
+The actual DATA selects the operator: check bilateral `left`, `depth`, `right` before unilateral `depth`, `right` or `left`, `depth`. `right` is one argument, including a whole group. Grouping selects occurrences without execution; the operation consumes a value, place or unevaluated source under its own contract. `\left` and `\right` read demanded values; `sys\eval` explicitly evaluates a source occurrence. `PRIORITY` remains a ready property and the concrete operation owns its result declaration. [Current contract](../EXPRESSION_GROUPING.md).
 
 ### What the Template Contains
 
@@ -39,11 +39,11 @@ sys:
     OPERANDS_TEMPLATE:
         @: left
         int: depth
-        []@: right
-        const: int: PASS_ARGS_AS_IS 0
+        @: right
         const: int: PRIORITY priority("+")
 ```
-`PASS_ARGS_AS_IS 0` requests references to prepared values. `PRIORITY priority("+")` inside `sys` uses the precedence of built-in addition. The mandatory fields remain present in the operand’s effective DATA: ordinary `copy` supplies them through the namespace. The source graph retains the written `copy` record.
+
+The actual DATA selects the operator: check bilateral `left`, `depth`, `right` before unilateral `depth`, `right` or `left`, `depth`. `right` is one argument, including a whole group. Grouping selects occurrences without execution; the operation consumes a value, place or unevaluated source under its own contract. `\left` and `\right` read demanded values; `sys\eval` explicitly evaluates a source occurrence. `PRIORITY` remains a ready property and the concrete operation owns its result declaration. [Current contract](../EXPRESSION_GROUPING.md).
 
 The template has no `return`: the result belongs to the concrete operation, which declares `return: int` in `operands`. No result declaration is replaced by another. `example` separately describes its own methods’ result in its own DATA. [Operand contract](../LMX_semantics.en.md#operand-receiver) · [Field streams](../LMX_semantics.en.md#composition).
 
@@ -116,7 +116,7 @@ By the primary metric, LMX is **26 characters, or 14.05%, shorter**. Including i
 
 The complete `copy: sys\OPERANDS_TEMPLATE` line is counted in LMX. The separate definition of this supplied DATA fragment is shown for explanation and is excluded, just as internal standard-library implementations are excluded for the other languages. Showing it alongside the application explains the contract without making it code rewritten by every application.
 
-The size change comes from ordinary reuse of a description. `left`, `right`, `PASS_ARGS_AS_IS`, and `PRIORITY` remain part of the contract. They no longer need to be repeated in each example. The count measures this application and its use of the shared mechanism.
+The actual DATA selects the operator: check bilateral `left`, `depth`, `right` before unilateral `depth`, `right` or `left`, `depth`. `right` is one argument, including a whole group. Grouping selects occurrences without execution; the operation consumes a value, place or unevaluated source under its own contract. `\left` and `\right` read demanded values; `sys\eval` explicitly evaluates a source occurrence. `PRIORITY` remains a ready property and the concrete operation owns its result declaration. [Current contract](../EXPRESSION_GROUPING.md).
 
 ## Why the Other Versions Look Different Too
 
@@ -142,7 +142,7 @@ The shared expression mechanism handles parsing, argument preparation, and opera
 
 This fits the intent behind LMX: to derive different capabilities from a small number of shared mechanisms. In this example, an ordinary method, its DATA, name resolution, and the expression mechanism together provide a user-defined operand. To read an expression that uses this operand, it is enough to see the formula itself.
 
-The contract also provides for `PASS_ARGS_AS_IS 1`: this mode allows the operation to receive the original argument occurrences and explicitly evaluate them through `sys\eval`. The addition shown uses mode `0`. Both modes are described by the same mandatory field; precedence remains a separate property. Extending the capabilities in this way preserves the operation’s visible contract. [Rules for the two modes](../LMX_semantics.en.md#raw-operands).
+The actual DATA selects the operator: check bilateral `left`, `depth`, `right` before unilateral `depth`, `right` or `left`, `depth`. `right` is one argument, including a whole group. Grouping selects occurrences without execution; the operation consumes a value, place or unevaluated source under its own contract. `\left` and `\right` read demanded values; `sys\eval` explicitly evaluates a source occurrence. `PRIORITY` remains a ready property and the concrete operation owns its result declaration. [Current contract](../EXPRESSION_GROUPING.md).
 
 ## Brevity, Clarity, and Substance
 

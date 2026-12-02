@@ -4,7 +4,7 @@ FxPipe:
     required: value stages
     return: @
     pipe:
-        throws: copy(FxThrows\call) FxArity ReceiverIndex
+        throws: copy(@FxThrows\call) FxArity ReceiverIndex
         @: heldStages stages
         FxSeqInfo\get(heldStages)
         @: current value

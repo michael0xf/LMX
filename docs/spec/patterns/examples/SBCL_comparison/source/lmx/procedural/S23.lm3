@@ -25,7 +25,7 @@ Example:
     return: @
     run:
         throws: copy(sys\resize\throws) copy(Memo\get\throws)
-        @: state (copy(MemoState))
+        @: state ([]@: cache []; int: calls 0)
         []int: result []
         sys\resize(result; length(items))
         int: i 0

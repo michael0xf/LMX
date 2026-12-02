@@ -1,7 +1,7 @@
 # Ready Pattern values; none of these names invokes a nullary method.
 
 RxReadyEmptyPatternConfig:
-    @: probe RxEmptyProbe\probe
+    @: probe @RxEmptyProbe\probe
     @: payload 0
 
 RxReadyEmptyPattern:
@@ -12,12 +12,12 @@ RxReadyEmptyPattern:
         required: source position captures
         return: @
         open:
-            return: RxPrimitiveOpen\open(config := RxReadyEmptyPatternConfig; source := source; position := position; captures := captures)
+            return: RxPrimitiveOpen\open(config := @RxReadyEmptyPatternConfig; source := source; position := position; captures := captures)
 
 const: @: emptyPattern RxReadyEmptyPattern\Call\open
 
 RxReadyNeverPatternConfig:
-    @: probe RxNeverProbe\probe
+    @: probe @RxNeverProbe\probe
     @: payload 0
 
 RxReadyNeverPattern:
@@ -28,12 +28,12 @@ RxReadyNeverPattern:
         required: source position captures
         return: @
         open:
-            return: RxPrimitiveOpen\open(config := RxReadyNeverPatternConfig; source := source; position := position; captures := captures)
+            return: RxPrimitiveOpen\open(config := @RxReadyNeverPatternConfig; source := source; position := position; captures := captures)
 
 const: @: neverPattern RxReadyNeverPattern\Call\open
 
 RxReadyAnyElementConfig:
-    @: probe RxAnyProbe\probe
+    @: probe @RxAnyProbe\probe
     @: payload 0
 
 RxReadyAnyElement:
@@ -44,12 +44,12 @@ RxReadyAnyElement:
         required: source position captures
         return: @
         open:
-            return: RxPrimitiveOpen\open(config := RxReadyAnyElementConfig; source := source; position := position; captures := captures)
+            return: RxPrimitiveOpen\open(config := @RxReadyAnyElementConfig; source := source; position := position; captures := captures)
 
 const: @: anyElement RxReadyAnyElement\Call\open
 
 RxReadyLineCharConfig:
-    @: probe RxLineCharProbe\probe
+    @: probe @RxLineCharProbe\probe
     @: payload 0
 
 RxReadyLineChar:
@@ -60,12 +60,12 @@ RxReadyLineChar:
         required: source position captures
         return: @
         open:
-            return: RxPrimitiveOpen\open(config := RxReadyLineCharConfig; source := source; position := position; captures := captures)
+            return: RxPrimitiveOpen\open(config := @RxReadyLineCharConfig; source := source; position := position; captures := captures)
 
 const: @: lineChar RxReadyLineChar\Call\open
 
 RxReadyLineBreakConfig:
-    @: probe RxLineBreakProbe\probe
+    @: probe @RxLineBreakProbe\probe
     @: payload 0
 
 RxReadyLineBreak:
@@ -76,12 +76,12 @@ RxReadyLineBreak:
         required: source position captures
         return: @
         open:
-            return: RxPrimitiveOpen\open(config := RxReadyLineBreakConfig; source := source; position := position; captures := captures)
+            return: RxPrimitiveOpen\open(config := @RxReadyLineBreakConfig; source := source; position := position; captures := captures)
 
 const: @: lineBreak RxReadyLineBreak\Call\open
 
 RxReadyStartConfig:
-    @: probe RxStartProbe\probe
+    @: probe @RxStartProbe\probe
     @: payload 0
 
 RxReadyStart:
@@ -92,12 +92,12 @@ RxReadyStart:
         required: source position captures
         return: @
         open:
-            return: RxPrimitiveOpen\open(config := RxReadyStartConfig; source := source; position := position; captures := captures)
+            return: RxPrimitiveOpen\open(config := @RxReadyStartConfig; source := source; position := position; captures := captures)
 
 const: @: start RxReadyStart\Call\open
 
 RxReadyEndConfig:
-    @: probe RxEndProbe\probe
+    @: probe @RxEndProbe\probe
     @: payload 0
 
 RxReadyEnd:
@@ -108,12 +108,12 @@ RxReadyEnd:
         required: source position captures
         return: @
         open:
-            return: RxPrimitiveOpen\open(config := RxReadyEndConfig; source := source; position := position; captures := captures)
+            return: RxPrimitiveOpen\open(config := @RxReadyEndConfig; source := source; position := position; captures := captures)
 
 const: @: end RxReadyEnd\Call\open
 
 RxReadyLineStartConfig:
-    @: probe RxLineStartProbe\probe
+    @: probe @RxLineStartProbe\probe
     @: payload 0
 
 RxReadyLineStart:
@@ -124,12 +124,12 @@ RxReadyLineStart:
         required: source position captures
         return: @
         open:
-            return: RxPrimitiveOpen\open(config := RxReadyLineStartConfig; source := source; position := position; captures := captures)
+            return: RxPrimitiveOpen\open(config := @RxReadyLineStartConfig; source := source; position := position; captures := captures)
 
 const: @: lineStart RxReadyLineStart\Call\open
 
 RxReadyLineEndConfig:
-    @: probe RxLineEndProbe\probe
+    @: probe @RxLineEndProbe\probe
     @: payload 0
 
 RxReadyLineEnd:
@@ -140,14 +140,13 @@ RxReadyLineEnd:
         required: source position captures
         return: @
         open:
-            return: RxPrimitiveOpen\open(config := RxReadyLineEndConfig; source := source; position := position; captures := captures)
+            return: RxPrimitiveOpen\open(config := @RxReadyLineEndConfig; source := source; position := position; captures := captures)
 
 const: @: lineEnd RxReadyLineEnd\Call\open
 
 RxReadyAsciiDigitConfig:
-    @: probe RxPredicateProbe\probe
-    @: payload RxAsciiDigit\test
-
+    @: probe @RxPredicateProbe\probe
+    @: payload @RxAsciiDigit\test
 RxReadyAsciiDigit:
     Call:
         @RxPreparedSource: source
@@ -156,14 +155,13 @@ RxReadyAsciiDigit:
         required: source position captures
         return: @
         open:
-            return: RxPrimitiveOpen\open(config := RxReadyAsciiDigitConfig; source := source; position := position; captures := captures)
+            return: RxPrimitiveOpen\open(config := @RxReadyAsciiDigitConfig; source := source; position := position; captures := captures)
 
 const: @: asciiDigit RxReadyAsciiDigit\Call\open
 
 RxReadyAsciiLetterConfig:
-    @: probe RxPredicateProbe\probe
-    @: payload RxAsciiLetter\test
-
+    @: probe @RxPredicateProbe\probe
+    @: payload @RxAsciiLetter\test
 RxReadyAsciiLetter:
     Call:
         @RxPreparedSource: source
@@ -172,14 +170,13 @@ RxReadyAsciiLetter:
         required: source position captures
         return: @
         open:
-            return: RxPrimitiveOpen\open(config := RxReadyAsciiLetterConfig; source := source; position := position; captures := captures)
+            return: RxPrimitiveOpen\open(config := @RxReadyAsciiLetterConfig; source := source; position := position; captures := captures)
 
 const: @: asciiLetter RxReadyAsciiLetter\Call\open
 
 RxReadyAsciiWordConfig:
-    @: probe RxPredicateProbe\probe
-    @: payload RxAsciiWord\test
-
+    @: probe @RxPredicateProbe\probe
+    @: payload @RxAsciiWord\test
 RxReadyAsciiWord:
     Call:
         @RxPreparedSource: source
@@ -188,14 +185,13 @@ RxReadyAsciiWord:
         required: source position captures
         return: @
         open:
-            return: RxPrimitiveOpen\open(config := RxReadyAsciiWordConfig; source := source; position := position; captures := captures)
+            return: RxPrimitiveOpen\open(config := @RxReadyAsciiWordConfig; source := source; position := position; captures := captures)
 
 const: @: asciiWord RxReadyAsciiWord\Call\open
 
 RxReadyAsciiSpaceConfig:
-    @: probe RxPredicateProbe\probe
-    @: payload RxAsciiSpace\test
-
+    @: probe @RxPredicateProbe\probe
+    @: payload @RxAsciiSpace\test
 RxReadyAsciiSpace:
     Call:
         @RxPreparedSource: source
@@ -204,14 +200,13 @@ RxReadyAsciiSpace:
         required: source position captures
         return: @
         open:
-            return: RxPrimitiveOpen\open(config := RxReadyAsciiSpaceConfig; source := source; position := position; captures := captures)
+            return: RxPrimitiveOpen\open(config := @RxReadyAsciiSpaceConfig; source := source; position := position; captures := captures)
 
 const: @: asciiSpace RxReadyAsciiSpace\Call\open
 
 RxReadyWordBoundaryConfig:
-    @: probe RxBoundaryProbe\probe
-    @: payload RxAsciiWord\test
-
+    @: probe @RxBoundaryProbe\probe
+    @: payload @RxAsciiWord\test
 RxReadyWordBoundary:
     Call:
         @RxPreparedSource: source
@@ -220,6 +215,6 @@ RxReadyWordBoundary:
         required: source position captures
         return: @
         open:
-            return: RxPrimitiveOpen\open(config := RxReadyWordBoundaryConfig; source := source; position := position; captures := captures)
+            return: RxPrimitiveOpen\open(config := @RxReadyWordBoundaryConfig; source := source; position := position; captures := captures)
 
 const: @: wordBoundary RxReadyWordBoundary\Call\open

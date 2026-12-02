@@ -274,7 +274,7 @@
     },
     {
       "name": "optional",
-      "target": "RxRepeatOperands\\optional",
+      "target": "RxOptionalOperand\\optional",
       "role": "operand",
       "source": "src/regex/operands.lmx",
       "PASS_ARGS_AS_IS": 0,

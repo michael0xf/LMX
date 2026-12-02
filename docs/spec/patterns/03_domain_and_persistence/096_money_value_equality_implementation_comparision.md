@@ -25,7 +25,7 @@ FxEquals:
     required: first second
     return: int
     equals:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         @: heldFirst first
         @: heldSecond second
         @: heldProjection projection
@@ -94,7 +94,7 @@ Python использует базовый immutable tuple, запрещает i
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 318 | 16 |
+| LMX | 319 | 16 |
 | Python | 268 | 10 |
 | C# | 335 | 10 |
 

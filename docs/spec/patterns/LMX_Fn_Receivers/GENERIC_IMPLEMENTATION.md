@@ -2,9 +2,9 @@
 
 ## Generality
 
-The implementations derive finite input count and complete type requirements from the existing signature analyzer. They are not binary-int adapters. Inputs and results can be primitives, dense Arrays, Structure/[]@, callable models or void where admitted by the ordinary contract. There is no fixed arity table.
+The implementations derive finite input count and complete type requirements from the existing signature analyzer. They are not binary-int adapters. Inputs and results can be primitives, dense Arrays, graph view / []@, callable models or void where admitted by the ordinary contract. There is no fixed arity table.
 
-A Structure already is an array of references to value records. Algorithms use it directly, without an items wrapper. Dense Arrays use their real type and stride. A transport @ points to the actual typed record; it does not coerce every semantic type to @ or add a mandatory second box around a referenced Structure.
+An lmx pointer exposes an existing graph whose storage contains addresses of records. A direct []@ Array stores raw void pointers. Algorithms use it directly, without an items wrapper. Dense Arrays use their real type and stride. A transport @ points to the actual typed record; it does not coerce every semantic type to @ or add a mandatory second box around a referenced Structure.
 
 Prefix type constructors return canonical TypeRef references to complete normalized type descriptions. Normalization accepts these system descriptions directly and retains the established uninitialized declaration TYPE form without reading absent payload. An arbitrary initialized int is not a type-id or pointer. The TypeRef source interfaces and reflection fixtures use these references; production integration remains NOT_RUN. No second box or independent registry is introduced.
 

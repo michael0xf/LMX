@@ -1,0 +1,10 @@
+Owner:
+    return: int
+    choose:
+        return: 1
+    choose:
+        return: 2
+Probe:
+    return: int
+    run:
+        return: Owner\[1]choose()

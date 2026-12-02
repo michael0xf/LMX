@@ -30,14 +30,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Model:\n    int: count 5\n    increment:\n        node\\count += 1\n\nView:\n    @: model Model\n    return: int\n    render:\n        return: model\\count\n\nController:\n    @: model Model\n    click:\n        model\\increment()\n\nDemo:\n    return: int\n    run:\n        Model\\count := 5\n        Controller\\click()\n        return: View\\render()\n",
+          "code": "Model:\n    int: count 5\n    increment:\n        node\\count += 1\n\nView:\n    @: model @Model\n    return: int\n    render:\n        return: model\\count\n\nController:\n    @: model @Model\n    click:\n        model\\increment()\n\nDemo:\n    return: int\n    run:\n        Model\\count := 5\n        Controller\\click()\n        return: View\\render()\n",
           "notes_ru": "Вызов Demo\\run(). Состояние модели изменяется явным node\\count. Model, View и Controller принадлежат одному последовательному Message.",
           "notes_en": "Call Demo\\run(). Explicit node\\count changes model state. Model, View, and Controller belong to one serial Message.",
           "metrics": {
-            "characters": 208,
+            "characters": 210,
             "nonblank_lines": 19,
-            "utf8_bytes": 328,
-            "sha256": "125ef120139607a97fb6967c9d17d17ac6562e86642a0038adcd254ec39a1fb5"
+            "utf8_bytes": 330,
+            "sha256": "49423a49a4b747e336a80fd7c93d699e6314e892515afdfcdd02ca2aef125f43"
           }
         },
         {
@@ -94,14 +94,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Model:\n    int: count 5\n\nScreen:\n    int: shown 0\n    int: value\n    show:\n        node\\shown := value\n\nPresenter:\n    @: model Model\n    @: view Screen\n    int: delta\n    click:\n        model\\count += delta\n        view\\show(value := model\\count)\n\nDemo:\n    return: int\n    run:\n        Model\\count := 5\n        Presenter\\click(delta := 2)\n        return: Model\\count * 10 + Screen\\shown\n",
+          "code": "Model:\n    int: count 5\n\nScreen:\n    int: shown 0\n    int: value\n    show:\n        node\\shown := value\n\nPresenter:\n    @: model @Model\n    @: view @Screen\n    int: delta\n    click:\n        model\\count += delta\n        view\\show(value := model\\count)\n\nDemo:\n    return: int\n    run:\n        Model\\count := 5\n        Presenter\\click(delta := 2)\n        return: Model\\count * 10 + Screen\\shown\n",
           "notes_ru": "Вызов Demo\\run(). Screen не знает Model; все переходы координирует Presenter.",
           "notes_en": "Call Demo\\run(). Screen has no reference to Model; Presenter coordinates the changes.",
           "metrics": {
-            "characters": 252,
+            "characters": 254,
             "nonblank_lines": 20,
-            "utf8_bytes": 389,
-            "sha256": "7772255cdcf208ec00debc704c163c451beb003362d4b7ebd578fd2984dc7de8"
+            "utf8_bytes": 391,
+            "sha256": "e30be24ff64bcd2ccf769117c34a6ee8ead6a03e4373d6670e4093577ff725ca"
           }
         },
         {
@@ -158,14 +158,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Screen:\n    int: shown 0\n    int: value\n    show:\n        node\\shown := value\n\nViewModel:\n    int: count 0\n    int: value\n    @: changed Screen\\show\n    set:\n        node\\count := value\n        changed(value := node\\count * 2)\n\nDemo:\n    return: int\n    run:\n        ViewModel\\set(value := 6)\n        return: Screen\\shown\n",
+          "code": "Screen:\n    int: shown 0\n    int: value\n    show:\n        node\\shown := value\n\nViewModel:\n    int: count 0\n    int: value\n    @: changed @Screen\\show\n    set:\n        node\\count := value\n        changed(value := node\\count * 2)\n\nDemo:\n    return: int\n    run:\n        ViewModel\\set(value := 6)\n        return: Screen\\shown\n",
           "notes_ru": "Вызов Demo\\run(). changed — явно передаваемая связь, а не встроенное автоматическое наблюдение произвольного графа.",
           "notes_en": "Call Demo\\run(). changed is an explicit binding, not automatic observation of arbitrary graph mutations.",
           "metrics": {
-            "characters": 207,
+            "characters": 208,
             "nonblank_lines": 17,
-            "utf8_bytes": 322,
-            "sha256": "5d749bdbc791b0ad5162c7fae1a3bcc663de35707cb0e30105c80a18f3bcc408"
+            "utf8_bytes": 323,
+            "sha256": "18e76fb1f8fa28651705957b1d012dafd9ece1a560ba6f4eb4361f6a3037af36"
           }
         },
         {

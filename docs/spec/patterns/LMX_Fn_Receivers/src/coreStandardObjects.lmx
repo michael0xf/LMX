@@ -10,7 +10,7 @@ FxMapOption:
     required: input transform
     return: @
     mapOption:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         if: input\present = 0
             return: input
         @: value FxApply\apply(transform; FxOne\make(input\value))
@@ -22,7 +22,7 @@ FxFilterOption:
     required: input accepts
     return: @
     filterOption:
-        throws: copy(FxThrows\predicate)
+        throws: copy(@FxThrows\predicate)
         @: heldInput input
         if: heldInput\present = 0
             return: heldInput
@@ -49,7 +49,7 @@ FxOrElseGet:
     required: input fallback
     return: @
     orElseGet:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         if: input\present != 0
             return: input\value
         return: FxApply\apply(fallback; ())
@@ -62,7 +62,7 @@ FxOrElseOption:
     required: input fallback
     return: @
     orElseOption:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         if: input\present != 0
             return: input
         @: record FxApply\apply(fallback; ())
@@ -78,7 +78,7 @@ FxFoldOption:
     required: input whenEmpty whenPresent
     return: @
     foldOption:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         @: mapped FxMapOption\mapOption(input; whenPresent)
         return: FxOrElseGet\orElseGet(mapped; whenEmpty)
 
@@ -98,7 +98,7 @@ FxMapResult:
     required: input transform
     return: @
     mapResult:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         if: input\ok = 0
             return: input
         @: value FxApply\apply(transform; FxOne\make(input\value))
@@ -110,7 +110,7 @@ FxMapErr:
     required: input transform
     return: @
     mapErr:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         if: input\ok != 0
             return: input
         @: reason FxApply\apply(transform; FxOne\make(input\reason))
@@ -124,7 +124,7 @@ FxOrElseResult:
     required: input fallback
     return: @
     orElseResult:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         if: input\ok != 0
             return: input
         @: record FxApply\apply(fallback; FxOne\make(input\reason))
@@ -138,7 +138,7 @@ FxFoldResult:
     required: input onError onSuccess
     return: @
     foldResult:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         @: operation
         @: value
         if: input\ok != 0
@@ -159,7 +159,7 @@ FxAttemptResult:
     required: operation
     return: @
     attempt:
-        throws: copy(FxThrows\kernel) FxRecordArity
+        throws: copy(@FxThrows\kernel) FxRecordArity
         @: outcome FxTry\attempt(operation; args)
         if: outcome\ok != 0
             return: FxOk\ok(value := outcome\value)
@@ -174,7 +174,7 @@ FxTap:
     required: value action
     return: @
     tap:
-        throws: copy(FxThrows\call)
+        throws: copy(@FxThrows\call)
         @: heldValue value
         FxApply\apply(action; FxOne\make(heldValue))
         return: heldValue
@@ -189,10 +189,10 @@ FxFieldArguments:
     required: source label occurrence
 
 FxFindField:
-    copy(FxFieldArguments)
+    copy(@FxFieldArguments)
     return: @
     findField:
-        throws: copy(FxThrows\sequence) FxIndex
+        throws: copy(@FxThrows\sequence) FxIndex
         if: occurrence < 0
             throw: FxIndex()
         @: labels RxNames\names(source)
@@ -210,18 +210,18 @@ FxFindField:
         return: FxNone\none()
 
 FxHasField:
-    copy(FxFieldArguments)
+    copy(@FxFieldArguments)
     return: int
     hasField:
-        throws: copy(FxThrows\sequence) FxIndex
+        throws: copy(@FxThrows\sequence) FxIndex
         @FxMaybe: found FxFindField\findField(source; label; occurrence)
         return: found\present
 
 FxGetField:
-    copy(FxFieldArguments)
+    copy(@FxFieldArguments)
     return: @
     getField:
-        throws: copy(FxThrows\sequence) FxIndex
+        throws: copy(@FxThrows\sequence) FxIndex
         @FxMaybe: found FxFindField\findField(source; label; occurrence)
         if: found\present = 0
             throw: FxIndex()

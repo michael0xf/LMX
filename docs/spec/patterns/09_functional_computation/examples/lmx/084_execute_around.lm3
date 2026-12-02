@@ -37,10 +37,10 @@ Trace:
         int: mode
         return: int
         run:
-            throws: copy(FxThrows\sequence)
+            throws: copy(@FxThrows\sequence)
             Trace\mode := mode
             Trace\events := 0
-            int: value \bracket(Acquire\open; Release\close; Action\use)
+            int: value \bracket(@Acquire\open; @Release\close; @Action\use)
             return: value * 1000 + Trace\events
             catch:
                 @: error

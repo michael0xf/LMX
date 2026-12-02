@@ -6,7 +6,7 @@ RxSignature:
     @: operation
     return: @
     signature:
-        throws: copy(FxThrows\selection)
+        throws: copy(@FxThrows\selection)
         @: info FxKernel\signature(subject := operation)
         return: FxSignatures\make(inputs := info\inputTypes; result := info\resultType)
 
@@ -17,10 +17,11 @@ RxNames:
     @: source
     return: @
     names:
-        throws: copy(FxThrows\kernel)
+        throws: copy(@FxThrows\kernel)
         return: FxKernel\fieldNames(source := source)
 
-# Один общий copy сохраняет циклы, общие рёбра и parent-карту.
+# copy создаёт отдельные storage-слоты с теми же хранимыми адресами.
+# Цели ссылок и их parent сохраняются; переименование относится к новым слотам.
 # Переименовываются выбранные owning fields новой копии; исходник неизменён.
 # indices — обычная Structure int-записей; labels — строки/отсутствия имени.
 RxRename:

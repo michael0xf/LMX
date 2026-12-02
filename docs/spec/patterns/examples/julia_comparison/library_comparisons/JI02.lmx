@@ -47,7 +47,7 @@ FxSeqSlice:
     required: source begin end
     return: @
     slice:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         int: count FxSeqBounds\count(source; begin; end)
         @: info FxSeqInfo\get(source)
         @: out FxSeqAllocate\make(info\arrayType; count)
@@ -63,7 +63,7 @@ FxSeqReverse:
     required: source
     return: @
     reverse:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         @: info FxSeqInfo\get(source)
         int: count length(source)
         @: out FxSeqAllocate\make(info\arrayType; count)
@@ -113,7 +113,7 @@ FxSeqConcat:
     required: parts
     return: @
     concat:
-        throws: copy(FxThrows\sequence)
+        throws: copy(@FxThrows\sequence)
         FxSeqInfo\get(parts)
         int: count length(parts)
         @: arrayType []@

@@ -22,7 +22,7 @@ Screen:
 ViewModel:
     int: count 0
     int: value
-    @: changed Screen\show
+    @: changed @Screen\show
     set:
         node\count := value
         changed(value := node\count * 2)
@@ -104,7 +104,7 @@ LMX и TypeScript показывают одну связь уведомлени�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 207 | 17 |
+| LMX | 208 | 17 |
 | TypeScript | 268 | 16 |
 | C# | 463 | 20 |
 

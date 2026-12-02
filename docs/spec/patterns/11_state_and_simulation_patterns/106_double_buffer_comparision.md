@@ -45,7 +45,7 @@ BufferMake:
         []int: current [copy(cells)]
         []int: next []
         sys\resize(next; length(cells))
-        @: state (copy(Buffers))
+        @: state (copy(@Buffers))
         state\current := current
         state\next := next
         return: state
@@ -114,7 +114,7 @@ Generation:
     return: @
     advance:
         throws: copy(foldl\throws) copy(range\throws)
-        foldl(range(0; length(state\current)); state; Fill\cell)
+        foldl(range(0; length(state\current)); state; @Fill\cell)
         return: Publish\swap(state)
 
 Evolve:
@@ -124,7 +124,7 @@ Evolve:
     run:
         throws: copy(BufferMake\make\throws) copy(foldl\throws) copy(range\throws)
         @: initial BufferMake\make(cells; steps)
-        @: state foldl(range(0; steps); initial; Generation\advance)
+        @: state foldl(range(0; steps); initial; @Generation\advance)
         return: state\current
 ```
 
@@ -233,8 +233,8 @@ A binary ring evolves synchronously from two neighbours of the previous generati
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 906 | 58 |
-| LMX — функциональный | 1149 | 66 |
+| LMX — процедурный | 907 | 58 |
+| LMX — функциональный | 1152 | 66 |
 | C++ | 516 | 19 |
 | Go | <span style="color:#176233"><u>478</u></span> | 28 |
 

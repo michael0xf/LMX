@@ -12,7 +12,7 @@ Perl использует собственный regex engine для распо�
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 9467 | 13642 | 421 |
+| LMX | 8942 | 12810 | 392 |
 | Perl | <span style="color:#176233"><u>3999</u></span> | 5209 | 168 |
 
 ## LMX
@@ -26,7 +26,7 @@ RxTextViewMake:
     return: @
     make:
         @: validated RxTextBuild\make(source := source; profile := profile)
-        @: out (copy(TextView))
+        @: out (@: prepare @RxTextPrepareSource\make; int: profile 0; []char: source "")
         sys\resize(out\source; length(source))
         out\source := source
         out\profile := profile
@@ -57,17 +57,17 @@ RxLiteral:
     required: value
     return: @
     literal:
-        return: RxPrimitiveMake\make(RxLiteralProbe\probe; value)
+        return: RxPrimitiveMake\make(@RxLiteralProbe\probe; value)
 
 RxSameAs:
     []char: name
     required: name
     return: @
     sameAs:
-        @: payload (copy(RxNameConfig))
+        @: payload ([]char: name "")
         sys\resize(payload\name; length(name))
         payload\name := name
-        return: RxPrimitiveMake\make(RxSameAsProbe\probe; payload)
+        return: RxPrimitiveMake\make(@RxSameAsProbe\probe; payload)
 
 RxPartsConfig:
     @: originalParts 0
@@ -77,7 +77,7 @@ RxPartsPrepare:
     @: patterns
     return: @
     prepare:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: info FxSeqInfo\get(source := patterns)
         []@: parts []
         sys\resize(parts; length(patterns))
@@ -86,7 +86,7 @@ RxPartsPrepare:
             @: item FxSeqRead\read(patterns; i)
             parts[i] := RxNormalize\make(value := item)
             i += 1
-        @: config (copy(RxPartsConfig))
+        @: config (@: originalParts 0; []@: parts [])
         config\originalParts := patterns
         sys\resize(config\parts; length(parts))
         config\parts := parts
@@ -97,13 +97,13 @@ RxSequence:
     required: patterns
     return: @
     then:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: config RxPartsPrepare\prepare(patterns := patterns)
         if: length(config\parts) = 0
             return: emptyPattern
         if: length(config\parts) = 1
             return: config\parts[0]
-        return: RxPatternFactory\make(RxSequenceOpen\open; config)
+        return: RxPatternFactory\make(@RxSequenceOpen\open; config)
 
 RxRepeatConfig:
     @: pattern 0
@@ -120,23 +120,23 @@ RxRepeated:
     required: pattern
     return: @
     repeated:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         if: minimum < 0
             throw: PatternArgument()
         if: order != extendFirst && order != stopFirst
             throw: PatternArgument()
-        @: config (copy(RxRepeatConfig))
+        @: config (@: pattern 0; int: minimum 0; int: bounded 0; int: maximum 0; int: order 0)
         config\pattern := RxNormalize\make(value := pattern)
         config\minimum := minimum
         config\order := order
         # A copied configuration keeps its role; identity is not its contract.
-        if: FxKernel\acceptsRequirement(candidate := maximum; requirement := RxUnbounded) = 0
+        if: FxKernel\acceptsRequirement(candidate := maximum; requirement := @RxUnbounded) = 0
             int: bound \maximum
             if: bound < minimum || bound < 0
                 throw: PatternArgument()
             config\bounded := 1
             config\maximum := bound
-        return: RxPatternFactory\make(RxRepeatOpen\open; config)
+        return: RxPatternFactory\make(@RxRepeatOpen\open; config)
 
 RxCaptureConfig:
     []char: name ""
@@ -148,84 +148,53 @@ RxCapture:
     required: name pattern
     return: @
     capture:
-        throws: copy(FxThrows\pattern)
-        @: config (copy(RxCaptureConfig))
+        throws: copy(@FxThrows\pattern)
+        @: config ([]char: name ""; @: pattern 0)
         sys\resize(config\name; length(name))
         config\name := name
         config\pattern := RxNormalize\make(value := pattern)
-        return: RxPatternFactory\make(RxCaptureOpen\open; config)
+        return: RxPatternFactory\make(@RxCaptureOpen\open; config)
 
 RxLogicalArguments:
     @: left
-    []@: right
-    required: right
-    return: @
+    @: right
+    required: left right
+    return: []@
     collect:
-        int: extra 0
-        if: left != nil
-            extra := 1
-        []@: out []
-        sys\resize(out; length(right) + extra)
-        if: extra != 0
-            out[0] := left
-        int: i 0
-        while: i < length(right)
-            out[i + extra] := right[i]
-            i += 1
-        return: out
+        return: [left right]
 
 RxThenOperand:
     @: left
     int: depth
-    []@: right
-    required: right
-    const: int: PASS_ARGS_AS_IS 0
+    @: right
+    required: left right
     const: int: PRIORITY sys\priority("+")
     return: @
     then:
-        throws: copy(FxThrows\pattern)
-        @: args RxLogicalArguments\collect(left := left; right := right)
-        if: length(args) < 2
-            throw: PatternArgument()
-        return: RxSequence\then(patterns := args)
+        throws: copy(@FxThrows\pattern)
+        return: RxSequence\then(patterns := [left right])
 
 RxRepeatOperands:
     @: left
     int: depth
-    []@: right
-    required: right
-    const: int: PASS_ARGS_AS_IS 0
+    @: right
+    required: left right
     const: int: PRIORITY sys\priority("*")
     return: @
     times:
-        throws: copy(FxThrows\pattern)
-        @: args RxLogicalArguments\collect(left := left; right := right)
-        if: length(args) != 2
-            throw: PatternArgument()
-        int: count \args[1]
-        return: RxRepeated\repeated(pattern := args[0]; minimum := count; maximum := args[1])
+        throws: copy(@FxThrows\pattern)
+        int: count \right
+        return: RxRepeated\repeated(pattern := left; minimum := count; maximum := right)
     atLeast:
-        throws: copy(FxThrows\pattern)
-        @: args RxLogicalArguments\collect(left := left; right := right)
-        if: length(args) != 2
-            throw: PatternArgument()
-        int: count \args[1]
-        return: RxRepeated\repeated(pattern := args[0]; minimum := count)
+        throws: copy(@FxThrows\pattern)
+        int: count \right
+        return: RxRepeated\repeated(pattern := left; minimum := count)
     atMost:
-        throws: copy(FxThrows\pattern)
-        @: args RxLogicalArguments\collect(left := left; right := right)
-        if: length(args) != 2
-            throw: PatternArgument()
-        int: count \args[1]
+        throws: copy(@FxThrows\pattern)
+        int: count \right
         if: count < 0
             throw: PatternArgument()
-        return: RxRepeated\repeated(pattern := args[0]; maximum := args[1])
-    optional:
-        throws: copy(FxThrows\pattern)
-        @: args RxLogicalArguments\collect(left := left; right := right)
-        if: length(args) != 1
-            throw: PatternArgument()
-        return: RxRepeated\repeated(pattern := args[0]; maximum := 1)
+        return: RxRepeated\repeated(pattern := left; maximum := right)
 
 RxSelectAt:
     @RxPreparedSource: source
@@ -261,7 +230,7 @@ RxWholeMatch:
     required: source pattern
     return: @
     wholeMatch:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: prepared RxPrepareSource\make(source := source)
         @: ready RxNormalize\make(value := pattern)
         return: RxSelectAt\select(source := prepared; pattern := ready; position := 0; whole := 1)
@@ -278,7 +247,7 @@ RxFindStateMake:
     @Pattern: pattern
     return: @
     make:
-        @: out (copy(RxFindState))
+        @: out (@: source 0; @: pattern 0; int: position 0; int: nonEmpty 0; int: finished 0)
         out\source := source
         out\pattern := pattern
         return: out
@@ -333,12 +302,14 @@ RxEachMatch:
     required: source pattern
     return: @
     eachMatch:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: prepared RxPrepareSource\make(source := source)
         @: ready RxNormalize\make(value := pattern)
-        @: owner (copy(RxFindAllOwner))
+        # Construct the graph before installing this search state.
+        @: owner (merge(@RxFindAllOwner; ()))
+        owner := parent(parent(owner\Next\next))
         owner\state := RxFindStateMake\make(prepared; ready)
-        return: owner\Next\next
+        return: @owner\Next\next
 
 RxMatches:
     @: source
@@ -346,7 +317,7 @@ RxMatches:
     required: source pattern
     return: int
     matches:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: found RxWholeMatch\wholeMatch(source := source; pattern := pattern)
         return: found\present
 
@@ -389,7 +360,7 @@ RxReplace:
     required: source pattern replacement
     return: @
     replace:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: admittedReplacement replacement
         @: prepared RxPrepareSource\make(source := source)
         @: ready RxNormalize\make(value := pattern)
@@ -414,7 +385,7 @@ RxSplit:
     required: source pattern
     return: @
     split:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: prepared RxPrepareSource\make(source := source)
         @: ready RxNormalize\make(value := pattern)
         @: state RxFindStateMake\make(prepared; ready)
@@ -440,9 +411,9 @@ RxReplacementLiteral:
     required: value
     return: @
     accept:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         FxSeqInfo\get(value)
-        @: result (copy(RxReplacementInput))
+        @: result (@: literal 0; @: operation 0)
         result\literal := value
         return: result
 
@@ -451,11 +422,11 @@ RxReplacementCallable:
     required: operation
     return: @
     accept:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: shape FxKernel\signature(operation)
         if: length(shape\inputTypes) != 1 || shape\hasResult = 0
             throw: FxArity()
-        @: result (copy(RxReplacementInput))
+        @: result (@: literal 0; @: operation 0)
         result\operation := operation
         return: result
 
@@ -465,7 +436,7 @@ RxReplacementValue:
     required: replacement matched
     return: @
     make:
-        throws: copy(FxThrows\pattern)
+        throws: copy(@FxThrows\pattern)
         @: result replacement\literal
         if: replacement\operation != 0
             result := FxApply\apply(replacement\operation; FxOne\make(matched))

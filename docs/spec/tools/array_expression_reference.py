@@ -4,6 +4,8 @@
 Shapes/access maps here are explicit host service data, not new Lmx fields.
 No source scanner, graph transplant, dotted alias or streaming-fuse API exists.
 Production parsing, TYPE ABI, retention, C import and execution remain NOT_RUN.
+The host-value tag denotes opaque prepared Python values. It is not LMX @,
+[]@, or lmx and does not model their physical pointer-storage contracts.
 """
 from __future__ import annotations
 from copy import deepcopy
@@ -94,7 +96,7 @@ class Array:
     """
     storage: list
     shape: tuple | None
-    element_type: Any = '@'
+    element_type: Any = 'host-value'
     offset: int = 0
     strides: tuple | None = None
     dense: bool = True
@@ -205,7 +207,7 @@ class Array:
 def array_value(items, metrics=None):
     values = list(items)
     if metrics is not None: metrics.array_allocations += 1
-    return Array(values, (len(values),), '@', dense=False, type_axes=(None,))
+    return Array(values, (len(values),), 'host-value', dense=False, type_axes=(None,))
 
 
 @dataclass
@@ -218,7 +220,7 @@ class Metrics:
 @dataclass
 class ScalarProfile:
     methods: dict
-    result_type: Any = '@'
+    result_type: Any = 'host-value'
     admit: Callable = lambda value: True
     zero: Callable = lambda: 0
     one: Callable = lambda: 1
@@ -234,7 +236,7 @@ class ScalarProfile:
         return value
 
 
-def python_profile(result_type='@'):
+def python_profile(result_type='host-value'):
     methods = {'+': operator.add, '-': operator.sub, '*': operator.mul, '/': operator.truediv,
                '%': operator.mod, '**': operator.pow, '=': operator.eq, '!=': operator.ne,
                '<': operator.lt, '>': operator.gt, '<=': operator.le, '>=': operator.ge,

@@ -1,0 +1,4 @@
+OperandPair :: (@: first; @: second; return: int)
+SamePair :: (@: a; @: b; return: int)
+WithInitializer :: (int: x source\next(); return: int)
+PlainInput :: (int: y; return: int)

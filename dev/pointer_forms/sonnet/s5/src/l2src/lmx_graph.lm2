@@ -3689,6 +3689,10 @@ fn: lmx_graph_formal_name (c.LmxGraph@: g; c.Lmx@: lmx; size_t: index) char@
         inner := (cast: (c.Lmx@) value)
         if: lmx_graph_count(inner) = 0U
             return: lmx_graph_name_of(g, value)
+        # s5: a declaration RECORD (`@Model: value`, `@int: p`; class DECLARATION) is typed by its description, not named by a
+        # receiver: its name is its first field, the word (lmx_graph_declaration_parts reads it the same way).
+        if: lmx_graph_record_class(g, value) = c.LMX_TYPE_CTOR_DECLARATION
+            return: lmx_graph_word_text(g, lmx_graph_get_in(g, inner, 0U))
         if: lmx_graph_name_of(g, value) = 0
             return: 0
         if: lmx_graph_declaration_receiver(lmx_graph_name_of(g, value)) = 0

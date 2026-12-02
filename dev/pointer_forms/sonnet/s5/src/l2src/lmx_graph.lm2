@@ -2810,7 +2810,7 @@ fn: lmx_graph_print_declaration (c.LmxGraph@: g; c.LmxGraphPrint@: p; @: target)
 end: lmx_graph_print_declaration
 
 # The written form of a callable by the slot that declares it (lmx_graph_print_declaration): its declared name, after the path of the
-# block that holds the declaration unless that block is the printed root. 0, or 1.
+# block that holds the declaration unless that block is the printed root or the declaration is visible from the place of the pointer. 0, or 1.
 fn: lmx_graph_print_declared (c.LmxGraph@: g; c.LmxGraphPrint@: p; @: target; size_t: slot; @: from; c.FILE@: f) int
     @: holder void (cast: (@) p\holders[slot])
     size_t: at lmx_graph_print_find(p, holder)
@@ -2818,7 +2818,10 @@ fn: lmx_graph_print_declared (c.LmxGraph@: g; c.LmxGraphPrint@: p; @: target; si
     int: status 0
     if: name = 0
         return: 1
-    if: at = 0U || p\holders[at - 1U] = 0
+    # The declared name stands bare where the declaration is VISIBLE from the place of the pointer (by the rule of the path: a field of the
+    # Structure the pointer lies in or of one that encloses it, written no later) -- the nearest base visible from the pointer, not the printed
+    # root (construction_shape_runtime_guard: `held` and `opaque` are both declared in L2: `@: held opaque`, not `L2\opaque`).
+    if: at = 0U || p\holders[at - 1U] = 0 || lmx_graph_print_visible(p, (cast: (@) p\targets[slot]), from) != 0
         return: (cast: (int) (c.fputs(name, f) < 0))
     status := lmx_graph_print_path(g, holder, from, f, "", "", "")
     if: status != 0 || c.fputs("\\", f) < 0

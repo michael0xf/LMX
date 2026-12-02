@@ -7985,6 +7985,8 @@ fn: lmx_graph_eval_chain (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: chain; int@: ou
 fn: lmx_graph_eval_number (c.LmxGraph@: g; c.Lmx@: scope; @: raw; int@: out) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     c.Lmx@: expression 0
+    c.Lmx@: deref_description 0
+    @: deref_target void 0
     @: value void raw
     char@: word 0
     size_t: count 0U
@@ -8080,6 +8082,19 @@ fn: lmx_graph_eval_number (c.LmxGraph@: g; c.Lmx@: scope; @: raw; int@: out) int
         status := lmx_graph_eval_value(g, scope, c.lmx_graph_get_in(g, expression, 1U), @ value)
         if: status != 0
             return: status
+        # s5: a pointer LEAF (kind 10, payload an address) is read through the address it holds and its reference class (5: a pointer
+        # to a primitive, an Array or a pointer; 6: to a Structure or to anything; +3 without a value), where the old reference cell
+        # (kind 5) was read by its void pointer. The check asks for a pointer to an int whose referent is an int place, as before; a
+        # null or valueless pointer has no referent and answers 2 (graph_scalar_working: `\first` over the admitted `@number`
+        # answered 2 because the leaf's graph kind 10 was handed to the check as the pointer's kind).
+        if: c.lmx_graph_pointer_class(g, value) != 0
+            c.lmx_graph_pointer_read(g, value, @ deref_description, @ deref_target)
+            referent := c.lmx_graph_target_kind(g, deref_target)
+            status := c.lmx_check_data_read(c.lmx_graph_pointer_class(g, value), referent)
+            if: status != 0
+                return: status
+            return: c.lmx_graph_int_value(g, deref_target, out)
+        ---
         # A read through a pointer to data: the value read through and its referent are checked by the module of checks.
         # L1.3: the target is an int place by its canonical description -- an int leaf included.
         if: c.lmx_graph_kind(g, value) = 5

@@ -3758,7 +3758,14 @@ fn: lmx_graph_formal_model (c.LmxGraph@: g; c.Lmx@: declaration) char@
     c.LmxGraphState@: state lmx_graph_state()
     char@: head lmx_graph_name_of(g, (cast: (@) declaration))
     size_t: n lmx_graph_count(declaration)
-    if: state = 0 || head = 0
+    if: state = 0
+        return: 0
+    # s5: the carrier of `@Model: value` (type form 3: [TYPE record, "()", actuals]) is named by no receiver; the model it requires is the
+    # program name its TYPE record ends in (lmx_graph_pieces_base) -- graph_mutation's `take (@Point: p; ...)` answered 5 at the admission
+    # of its first formal because no model was read from it.
+    if: lmx_graph_type_form(g, (cast: (@) declaration)) = 3
+        return: lmx_graph_pieces_base(g, (cast: (c.Lmx@) lmx_graph_get_in(g, declaration, 0U)))
+    if: head = 0
         return: 0
     if: head = state\w_at
         if: n < 2U || n > 3U

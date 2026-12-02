@@ -2784,7 +2784,7 @@ end: lmx_graph_print_visible
 # namespace of the traversal while the graph keeps the declaration as written, a Frame `fn` (or `sub`) whose first field is the word
 # f. The callable itself is in no slot, so a pointer to it points at what that declaration declares and is written by the declared
 # name from the place of the declaration (DESIGN-LEAF-WRITER 11.5: a target in a slot is printed by its path; the inline form is for a
-# target outside all slots). The index of the slot plus one; 0 when target is no named callable or no printed slot declares it. A
+# target outside all slots). The position of the slot in the index (a table of cap entries, in hash order, not count) plus one; 0 when target is no named callable or no printed slot declares it. A
 # call record named f (`int: s f(3)`) is no declaration: only a Frame of the words fn and sub is taken.
 fn: lmx_graph_print_declaration (c.LmxGraph@: g; c.LmxGraphPrint@: p; @: target) size_t
     c.LmxGraphState@: state lmx_graph_state()
@@ -2795,7 +2795,7 @@ fn: lmx_graph_print_declaration (c.LmxGraph@: g; c.LmxGraphPrint@: p; @: target)
     size_t: i 0U
     if: state = 0 || name = 0 || p = 0 || lmx_graph_kind(g, target) != 4 || lmx_graph_method(g, (cast: (c.Lmx@) target)) = 0
         return: 0U
-    while: i < p\count
+    while: i < p\cap
         value := (cast: (@) p\targets[i])
         if: value != 0 && p\holders[i] != 0 && lmx_graph_kind(g, value) = 4
             head := lmx_graph_name_of(g, value)

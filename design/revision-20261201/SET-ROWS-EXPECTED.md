@@ -23,5 +23,6 @@ the runs only check the rows against their rules.
 | row | rule | old expectation | expectation by the rule |
 | --- | --- | --- | --- |
 | `c6_receiver_result` | 1 | the `int` overload of `f` chosen, `r` 2 | the call `f(length(Made))` over two `f` is refused |
+| `c6_no_effect_no_pair` | 1 | no signature admits the actual `tick()` (`f(@: s)`, `f(@: s; @: t)`): refusal 4, `seen` 0 | the call `f(tick())` over two `f` is refused as ambiguous before any actual is evaluated: `seen` 0, the refusal is the ambiguity's (answer 3 on the interpreter; measured on pf07j, dump equal, answer 3 against 4) |
 
 Rows found later are added here with their rule before the run that measures them.

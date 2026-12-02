@@ -28,10 +28,13 @@ Sonnet, 2 December 2026. Design: `design/revision-20261201/STEP1-REDECLARATION.m
 name that is a formal or a place already collected. It flattens the bodies of `if` and `else` into the function's one list of places, so it refuses a
 declaration of a nested block that shadows an outer one, and a local with the name of a formal. To meet the new rule:
 
-1. a body of `if`/`else` (and `while`) opens a new level: its own window of the list, compared with the places of that level only;
-2. the formals: the rule says "one lexical level" -- are the formals of a function the level of its CODE? **Question for Opus** (the book,
-   `#shadowing-levels`, names DATA and CODE as two levels; the arguments are neither). Until it is answered the check keeps refusing a local that has the
-   name of a formal, as it does today.
+1. a body of `if`/`else` (and `while`) opens a new level: its own window of the list, compared with the places of that level only; there is no
+   flattening of nested bodies into the function's list;
+2. the formals are the method's DATA places and CODE is a nested level of DATA (`D = parent(C)`, book `#retained-data-frame`; LMX_semantics.en.md:850
+   "Root DATA inputs are available to the selected CODE; ... True nested declarations shadow outer places"): a CODE local named like a formal SHADOWS
+   it. The refusal of a local with a formal's name goes out of `lm_compiler_graph_collect`; only two declarations in ONE Structure are refused
+   (Opus, 2 December 2026, the answer to the question of this README). The graph builder pass above already agrees: formals live in the
+   arguments Structure, a different level from the body.
 
 The check of the frontend is a second, independent place of the same rule (the translator reads source, the interpreter reads the graph built
 from it); the message of the translator keeps its own text.

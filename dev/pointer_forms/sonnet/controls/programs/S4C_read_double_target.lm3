@@ -1,0 +1,11 @@
+# S4C_read_double_target: the read through a pointer to a double is the double of the target
+# Form: e := \pd
+# Norm: LMX_semantics #pointer-assignment (the read through a pointer); LMX_grammar.en.md:846; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4c (Opus, 2 December)
+Case:
+    int: seen 0
+    run:
+        double: d 2.5
+        @double: pd @d
+        double: e 0.0
+        e := \pd
+        data\seen := 42

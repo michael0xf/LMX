@@ -1,0 +1,11 @@
+# S4C_read_int_stays: the read of an int target is as it was: 5
+# Form: k := \p
+# Norm: LMX_semantics #pointer-assignment (the read through a pointer); LMX_grammar.en.md:846; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4c (Opus, 2 December)
+Case:
+    int: seen 0
+    run:
+        int: i 5
+        @int: p @i
+        int: k 0
+        k := \p
+        data\seen := k + 37

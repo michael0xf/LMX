@@ -1,0 +1,10 @@
+# S4C_read_valueless_refused: a pointer without a value has no referent: refused
+# Form: k := \p, p without a value
+# Norm: LMX_semantics #pointer-assignment (the read through a pointer); LMX_grammar.en.md:846; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4c (Opus, 2 December)
+Case:
+    int: seen 0
+    run:
+        @int: p
+        int: k 0
+        k := \p
+        data\seen := 1

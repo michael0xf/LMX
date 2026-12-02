@@ -578,6 +578,27 @@ case("S4_num_double_no_pair_refused", "@: p; double: d 16.0; p := d", "refusal",
 case("S4_num_double_fraction_refused", "@: p; double: e 1.5; p := e", "refusal", [], ["@: p", "double: e 1.5", "p := e", REFUSED4], "refusal", "", STEP4,
      "1.5 is no exact address (and a double has no pair): refused 4, even for a bare @")
 
+# ---- Plan 29.12 step 4c: the read through a pointer is the read of the target of ANY TYPE (Opus, 2 December): `\p` is the target value with the TYPE of the target; a null or a valueless pointer has no
+# referent and is refused. `lmx_check_data_read` was the gate of the INT reader only (a pointer to an int whose referent is an int): the general rule is the read of the target, and what a consumer needs of
+# the value -- an int, a u8 -- is asked of it by the table, as for any other value. Written before the code.
+C4 = "LMX_semantics #pointer-assignment (the read through a pointer); LMX_grammar.en.md:846; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4c (Opus, 2 December)"
+case("S4C_read_int_stays", "k := " + BS + "p", "read", [], ["int: i 5", "@int: p @i", "int: k 0", "k := " + BS + "p", "data" + BS + "seen := k + 37"], "exit 0", "int: seen 42", C4,
+     "the read of an int target is as it was: 5")
+case("S4C_read_u8_target", "u8: k; k := " + BS + "pc", "read", [], ["u8: c 5", "@u8: pc @c", "u8: k 0", "k := " + BS + "pc", END4], "exit 0", "int: seen 42", C4,
+     "the read through a pointer to a u8 is the u8 of the target (TYPE u8): it fits a u8 place")
+case("S4C_read_u8_into_int_refused", "int: k; k := " + BS + "pc", "refusal", [], ["u8: c 5", "@u8: pc @c", "int: k 0", "k := " + BS + "pc", REFUSED4], "refusal", "", C4,
+     "the TYPE of the read is u8: an int place takes it by the table, which has no pair u8 -> int: refused (answer 11), no longer by the gate (answer 2)")
+case("S4C_read_double_target", "e := " + BS + "pd", "read", [], ["double: d 2.5", "@double: pd @d", "double: e 0.0", "e := " + BS + "pd", END4], "exit 0", "int: seen 42", C4,
+     "the read through a pointer to a double is the double of the target")
+case("S4C_read_pointer_target", "@int: q; q := " + BS + "pp", "read", [], ["int: i 5", "@int: p @i", "@@int: pp @p", "@int: q", "q := " + BS + "pp", "data" + BS + "seen := " + BS + "q + 37"],
+     "exit 0", "int: seen 42", C4, "`" + BS + "pp` of an `@@int` is an `@int`: the TYPE of the target")
+case("S4C_read_double_deref", "" + BS + "(" + BS + "pp)", "read", [], ["int: i 5", "@int: p @i", "@@int: pp @p", "data" + BS + "seen := " + BS + "(" + BS + "pp) + 37"], "exit 0", "int: seen 42", C4,
+     "`" + BS + "(" + BS + "pp)` is an int: the read of the read")
+case("S4C_read_null_refused", "k := " + BS + "p, p null", "refusal", [], ["int: i 5", "@int: p 0", "int: k 0", "k := " + BS + "p", REFUSED4], "refusal", "", C4,
+     "a null pointer has no referent: refused (an absent or null target supplies no place)")
+case("S4C_read_valueless_refused", "k := " + BS + "p, p without a value", "refusal", [], ["@int: p", "int: k 0", "k := " + BS + "p", REFUSED4], "refusal", "", C4,
+     "a pointer without a value has no referent: refused")
+
 names = [r[0] for r in ROWS]
 assert len(names) == len(set(names)), "two controls share a name"
 head = "program\tform\tcheck\texpected\texpected printed line after the run\trule"

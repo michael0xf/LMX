@@ -192,13 +192,13 @@
     },
     {
       "path": "LMX_semantics.en.md",
-      "bytes": 554210,
-      "sha256": "8c2f7454dc1374309030c56b8fa69f43e895ec7f0aa082da6dfcd9a1b5fba91a"
+      "bytes": 555677,
+      "sha256": "6f90eceb916c3e307adaabd0c217262760d60c0aaf347cc169b80327c6200ad9"
     },
     {
       "path": "LMX_semantics.ru.md",
-      "bytes": 936801,
-      "sha256": "99dc491e2f6649109dd002fe429e4789cf460e76861760ed8c61d1cf57d1a5ac"
+      "bytes": 939057,
+      "sha256": "8db1471f1bed0f14e598220f6c782bf88084a6e109d9584617cee4dd313e9947"
     },
     {
       "path": "LMX_semantics_guide.en.md",

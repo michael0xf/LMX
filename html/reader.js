@@ -4,6 +4,8 @@
   "use strict";
   const htmlDir = new URL(document.body.dataset.htmlDir, location.href);
   const site = new URL("../", htmlDir);
+  const patternsDir = new URL("docs/spec/patterns/", site);
+  let patternDocuments = new Set();
   const address = new URL(location.href);
   const page = document.body.dataset.page;
   const requested = address.searchParams.get("doc") || "";
@@ -11,6 +13,7 @@
   const entries = {
     introduction: ["index.html", "html/introduction", "Introduction", "Введение"],
     catalog: ["html/catalog.html", "html/catalog", "Catalog", "Каталог"],
+    patterns: ["html/patterns.html", "html/patterns", "Design pattern comparisons", "Сравнительные примеры шаблонов проектирования"],
     semantics: ["html/read.html", "docs/spec/LMX_semantics", "Semantics", "Семантика"],
     grammar: ["html/read.html", "docs/spec/LMX_grammar", "Grammar", "Грамматика"]
   };
@@ -67,11 +70,13 @@
     el.title = labels[i];
   });
   const languages = controls.querySelector(".language-switch");
+  let patternRequest = false;
+  try { patternRequest = new URL(requested, htmlDir).href.startsWith(patternsDir.href); } catch {}
   for (const code of ["ru", "en"]) {
     const link = document.createElement("a");
     const url = new URL(address);
     url.searchParams.set("lang", code);
-    if (!known && /\.(en|ru)\.md$/i.test(requested)) {
+    if (!known && !patternRequest && /\.(en|ru)\.md$/i.test(requested)) {
       url.searchParams.set("doc", requested.replace(/\.(en|ru)\.md$/i, "." + code + ".md"));
     }
     link.href = url;
@@ -102,6 +107,40 @@
   });
   md.renderer.rules.lmx_anchor = (tokens, i) => '<span id="md-' + tokens[i].content + '"></span>';
 
+  // Comparison tables mark their minimum with this exact numeric span.
+  // Recognize that notation without enabling arbitrary HTML in documents.
+  md.inline.ruler.before("html_inline", "lmx_minimum", (state, silent) => {
+    if (state.src[state.pos] !== "<") return false;
+    const match = /^<span style="color:#176233"><u>(\d+)<\/u><\/span>/.exec(state.src.slice(state.pos));
+    if (!match) return false;
+    if (!silent) {
+      const token = state.push("lmx_minimum", "span", 0);
+      token.content = match[1];
+    }
+    state.pos += match[0].length;
+    return true;
+  });
+  md.renderer.rules.lmx_minimum = (tokens, i) => '<span class="comparison-minimum">' + tokens[i].content + '</span>';
+
+  function patternPath(url) {
+    if (url.origin !== patternsDir.origin || !url.pathname.startsWith(patternsDir.pathname)) return null;
+    const path = url.pathname.slice(patternsDir.pathname.length).replace(/\.en\.md$/, ".md");
+    return patternDocuments.has(path) ? path : null;
+  }
+
+  function patternSource(path, language) {
+    return new URL(language === "en" ? path.replace(/\.md$/, ".en.md") : path, patternsDir);
+  }
+
+  function patternReaderUrl(path, language, hash = "") {
+    const source = patternSource(path, language);
+    const url = new URL("read.html", htmlDir);
+    url.searchParams.set("doc", "../docs/spec/patterns/" + source.pathname.slice(patternsDir.pathname.length));
+    url.searchParams.set("lang", language);
+    url.hash = hash;
+    return url;
+  }
+
   function linkUrl(href, source) {
     if (href.startsWith("#")) return href;
     const url = new URL(href, source);
@@ -115,6 +154,8 @@
         }
       }
     }
+    const pattern = patternPath(url);
+    if (pattern) return patternReaderUrl(pattern, lang, url.hash).href;
     if (url.href.startsWith(htmlDir.href) && /\.(md|txt)$/i.test(url.pathname)) {
       const dest = new URL("read.html", htmlDir);
       dest.searchParams.set("doc", url.pathname.slice(htmlDir.pathname.length));
@@ -217,10 +258,22 @@
 
   async function load() {
     if (!known && !requested) return filePicker();
-    const source = known
+    let source = known
       ? new URL(entries[key][1] + "." + lang + ".md", site)
       : new URL(requested, htmlDir);
-    if (!known && !source.href.startsWith(htmlDir.href)) throw new Error("Document outside html/");
+    if (key === "patterns" || source.href.startsWith(patternsDir.href)) {
+      const manifest = await fetch(new URL("patterns-documents.json", htmlDir), {cache: "no-cache"});
+      if (!manifest.ok) throw new Error("HTTP " + manifest.status);
+      patternDocuments = new Set(await manifest.json());
+    }
+    const pattern = patternPath(source);
+    if (pattern) {
+      source = patternSource(pattern, lang);
+      for (const link of languages.querySelectorAll("a")) {
+        link.href = patternReaderUrl(pattern, link.lang, address.hash);
+      }
+    }
+    if (!known && !source.href.startsWith(htmlDir.href) && !pattern) throw new Error("Document outside the published catalog");
     const response = await fetch(source, {cache: "no-cache"});
     if (!response.ok) throw new Error("HTTP " + response.status);
     if (!known) document.title = decodeURIComponent(source.pathname.split("/").pop()) + " · LMX";

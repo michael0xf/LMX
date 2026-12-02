@@ -55,7 +55,7 @@ FxPartial:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 480 | 17 | 651 |
+| LMX | 482 | 17 | 653 |
 | Common Lisp | 454 | 13 | 573 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.
@@ -66,7 +66,7 @@ FxPartial:
 
 ## Происхождение LMX
 
-- `FxPartial` — [patterns/LMX_Fn_Receivers/src/generic_functions.lmx](../../../LMX_Fn_Receivers/src/generic_functions.lmx), SHA-256 `01fac71cac4c6bba64f0350c5c949a5a4ce6e13444f6c66d1b6bb3817e50e883`.
+- `FxPartial` — [patterns/LMX_Fn_Receivers/src/generic_functions.lmx](../../../LMX_Fn_Receivers/src/generic_functions.lmx), SHA-256 `735aab8cb6888633ee818051a93452a9a71cb795bd05dcc20e52bc4a3461534e`.
 
 ## Первичные источники Common Lisp
 

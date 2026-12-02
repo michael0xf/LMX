@@ -157,7 +157,7 @@ KernelBridges:
         []char: target "FxKernel\\arrayInfo"
         []char: signature "(@: source; return: @)"
         []char: source "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine 129
+        int: sourceLine 132
         []char: status "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
         []char: cSymbol ""
         int: executed 0
@@ -167,7 +167,7 @@ KernelBridges:
         []char: target "FxKernel\\arrayRead"
         []char: signature "(@: source; int: index; return: @)"
         []char: source "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine 131
+        int: sourceLine 134
         []char: status "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
         []char: cSymbol ""
         int: executed 0
@@ -177,7 +177,7 @@ KernelBridges:
         []char: target "FxKernel\\arrayAdmit"
         []char: signature "(@: target; @: value; return: @)"
         []char: source "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine 133
+        int: sourceLine 136
         []char: status "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
         []char: cSymbol ""
         int: executed 0
@@ -187,7 +187,7 @@ KernelBridges:
         []char: target "FxKernel\\arrayWrite"
         []char: signature "(@: target; int: index; @: value)"
         []char: source "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine 135
+        int: sourceLine 138
         []char: status "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
         []char: cSymbol ""
         int: executed 0

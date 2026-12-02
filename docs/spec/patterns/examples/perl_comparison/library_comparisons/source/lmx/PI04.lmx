@@ -34,7 +34,8 @@ FxGroupBy:
                     break
                 j += 1
             if: group = 0
-                group := (copy(@FxGroup))
+                @: freshGroup (@: key 0; @: items 0)
+                group := freshGroup
                 group\key := key
                 group\items := FxSeqAllocate\make([]@; 0)
                 FxSeqPush\append(result; group)

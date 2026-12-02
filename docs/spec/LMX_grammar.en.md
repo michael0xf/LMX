@@ -820,7 +820,7 @@ An operator symbol is not an ordinary bare identifier. Compact unquoted `a+b*c` 
 
 Power retains its established asymmetric unary boundary: `-2 ** 2` is `-(2 ** 2)`, `2 ** -2` is `2 ** (-2)`, and `a ** b ** c` is `a ** (b ** c)`. Its RHS minimum is 131, not 132. Calls/index/field access bind first. Assignment still resolves its written PLACE once and obtains dependencies on demand. Grouping does not force eager execution: `0 && touch()` never calls touch.
 
-A reached nonoperator value of type lmx inserts its target's elements into the current sequence, then processing restarts from the first inserted element. A computed lmx follows exactly the same rule after it becomes available. P0 does not perform this operation and the source graph is not rewritten. `@Struct` passes a whole structural pointer in actuals. Anonymous groups are not lmx; neither ordinary Arrays nor arbitrary pointers acquire automatic expansion just because they support indexing.
+`lmx` is a distinct link type referring to the Array representing an LMX Structure. A reached nonoperator lmx-link inserts its target elements at that position and resumes from the first inserted element, including when obtained by computation. Bare `link` and `@link` are different written forms: `@link` lowers to an ordinary pointer to the target Structure with the same address value, not to the link cell or a double pointer. Ordinary pointer assignment therefore uses `p := @link`; bare lmx gains no pointer-RHS exemption. P0 preserves these forms without performing their runtime effects. Anonymous groups and ordinary pointer/Array values do not acquire lmx expansion from their representation. [Link lowering](LMX_semantics.en.md#lmx-link) and [pointer assignment](LMX_semantics.en.md#pointer-assignment).
 
 `sys\name` consumes the written identifier under its NAME contract; `sys\priority` obtains an available operator's ready priority. Neither query supplies missing operator fields or executes an implementation. See [operator contracts](LMX_semantics.en.md#operand-receiver) and [the shared grouping algorithm](EXPRESSION_ALGORITHM.md).
 
@@ -835,7 +835,7 @@ A reached nonoperator value of type lmx inserts its target's elements into the c
 
 Heads `@:`, `@@:`, `@@@:` and further depths use one parameterized ordinary receiver mechanism. Prefix type heads include `[]Model:`, `@Model:`, `[](R)Model:`, and `@(P)Model:`; in TYPE the group after `[]` is the rank or the array of axis sizes and after `@` the depth, never a description of the base. A following base is optional and does not determine this reading: `[](3)` is a complete void-array TYPE with three unspecified axes, whereas `[](3)int` also requires int elements ([§32](#dynamic-type-postfix)). Their complete written type descriptions are preserved. A type constructor returns a canonical TypeRef even without a following colon; the colon begins an ordinary declaration Frame with that resolved head.
 
-In `@: ptr myModel`, the `@` head declares a void pointer. In `@Model: ptr myModel`, the `@Model` head requires the target to satisfy `Model`. In both declarations `ptr` names the place and `myModel` in VALUE position supplies the target. The old three-argument requirement/candidate shorthand is withdrawn. `@int: p @value` has a TYPE head, a raw declaration NAME, and an address VALUE initializer. `F(@T; @x)` has two actuals separated by ordinary syntax. Neither future signatures nor trial execution determine those boundaries. In a completed declaration Frame, `@(name)` and `[](name)` have the NAME contracts of `@: name` and `[]: name`; the TYPE reading does not replace this compact declaration contract. In `@(N)Lib\T`, N supplies the depth and the following qualified name supplies the base.
+In `@: ptr @myModel`, the `@` head declares a void pointer. In `@Model: ptr @myModel`, the `@Model` head requires the target to satisfy `Model`. In both declarations `ptr` names the place and `@myModel` in VALUE position supplies the target pointer. Bare myModel is an lmx-link and is not implicitly the ordinary pointer. The old three-argument requirement/candidate shorthand is withdrawn. `@int: p @value` has a TYPE head, a raw declaration NAME, and an address VALUE initializer. `F(@T; @x)` has two actuals separated by ordinary syntax. Neither future signatures nor trial execution determine those boundaries. In a completed declaration Frame, `@(name)` and `[](name)` have the NAME contracts of `@: name` and `[]: name`; the TYPE reading does not replace this compact declaration contract. In `@(N)Lib\T`, N supplies the depth and the following qualified name supplies the base.
 
 A bounded group used as a head may occupy several physical lines; P0 retains the complete group, its source positions and internal boundaries. A group before `:` with no prefix, as in `(Model): p`, is structurally a Frame with a group head; a group after a type prefix is the count of the prefix, not the base of a head. This is a parsing statement, not a promise that every arbitrary group normalizes to an admissible receiver or type. Parentheses are not silently discarded.
 
@@ -1324,7 +1324,7 @@ and the [signature interchangeability rule](LMX_semantics.en.md#fn-forms-equival
 
 ## 29. Prefix types and Pattern operands
 
-The [unified contract](CORE_SEQUENCES_REGEX.en.md#types) supplies NAME/TYPE/VALUE roles after the common structural parse. Empty and nonempty square regions remain distinguishable in the graph, including spans and roundtrip. A leading square region in TYPE can give an extent; a square suffix on a VALUE is an index or slice. An occurrence step `\[N]name` consumes the written name with its occurrence number ([§33](#sized-array-postfix)). Prefix @ before a VALUE addresses it; prefix @ before a complete TYPE requirement constructs a reference type. The symbolic TYPE atom @ in []@ is accepted by the common normalizer. Type interning, array creation, and initializer execution do not occur in P0.
+The [unified contract](CORE_SEQUENCES_REGEX.en.md#types) supplies NAME/TYPE/VALUE roles after the common structural parse. Empty and nonempty square regions remain distinguishable in the graph, including spans and roundtrip. A leading square region in TYPE can give an extent; a square suffix on a VALUE is an index or slice. An occurrence step `\[N]name` consumes the written name with its occurrence number ([§33](#sized-array-postfix)). Prefix @ before an lmx-link yields the target Structure address as an ordinary pointer with the same value; for ordinary variables @ addresses their logical cells; prefix @ before a complete TYPE requirement constructs a reference type. The symbolic TYPE atom @ in []@ is accepted by the common normalizer. Type interning, array creation, and initializer execution do not occur in P0.
 
 `then`, `times`, `atLeast`, `atMost`, and `optional` are ordinary discovered Expression operands. Repetition has multiplication priority; then has addition priority; the existing | retains its priority and gains a Pattern branch. Arity is checked after grouping. Neither these words nor ordinary sequence receiver names create a new grammar or change the common structural grouping or the application adapter. All exact contracts and examples are in [the Expression and Pattern sections](CORE_SEQUENCES_REGEX.en.md#patterns).
 
@@ -1422,14 +1422,7 @@ The square helper owns only its current-level separators and closing `]`. On `{`
 
 ## 31. Flat Array rank and square VALUE constructors
 
-`[][][]int: arr` retains the complete head with three unspecified Array axes.
-It is the same type as `[](3)int`. P0 creates no row/layer objects; absence of an
-initializer remains uninit. Every Array uses parent/length/storage. Its canonical
-TypeRef describes the normalized left requirement, including declared rank and
-explicit extents only. Initializer rows never specialize that type. Capacity is
-independent: capacity=length needs no second descriptor, while a larger reserve
-uses only its optional capacity entry. No user or Lmx field is added.
-[Storage contract](ARRAY_STORAGE.en.md#side-metadata). At a receiving place `[]T` admits a more specific flat Array of T of any rank. [Type admission](ARRAY_STORAGE.en.md#array-admission).
+`[][][]int: arr` retains its complete head with three unspecified Array axes, the same TYPE as `[](3)int`. P0 preserves that source without creating row/layer objects or executing its initializer. Consuming the declaration constructs a real Array instance descriptor in value even without an initializer; uninit:Array does not exist. Full explicit axis lengths, including zero, select immediately allocated fixed storage with immutable size and no capacity. Any unspecified length selects dynamic storage, with reserve proportional to the specified axes and no numerical multiplier prescribed. Only dynamic capacity=length may omit its optional reserve entry. Every Array TYPE is interned on mention, including behind a pointer TYPE; pointer-only declaration creates no target instance. [Storage](ARRAY_STORAGE.en.md#side-metadata). Type admission remains separate from exact-shape copying assignment into an existing Array.
 
 Standalone `[items]` in VALUE position is an anonymous Array constructor.
 Typed declaration initializers use the same parse, with element admission
@@ -1539,8 +1532,7 @@ Here void does not mean the specific reference-array type `[]@`; an explicit
 [](3)int: intVolume
 ```
 
-Both declarations have no initializer and remain uninitialized. The count 3
-allocates no elements and supplies neither their values nor the axis sizes.
+Both declarations create dynamic instance descriptors despite having no initializer. The count 3 selects rank, without guessing axis extents or initializing primitive elements; the generic void form does not invent an element layout.
 
 In `[](sizes)T`, the same region may yield a nonempty one-dimensional Array of integer extents. Each element gives one exact axis size, from outermost to innermost. After `[]int: sizes [2 2 3 3]`, `[](sizes)T: customTypeArray` is equivalent to `[2][2][3][3]T: customTypeArray`. The consumer obtains the Array once and normalizes its extents to the shared TypeRef. The array of sizes may be written in place: `[]([2 3])Model` is `[2][3]Model`. Without an element base, `[]([2 3])` is the corresponding void-array TYPE with those two fixed sizes. The number of axes or their sizes are stored in the canonical type description. The general spelling is `[](axes)` with an optional element base such as `Model`: the axes are given by a number (axes without sizes) or by an array (axes with sizes). A more general type admits a less general one at assignment, and the types do not change; the reverse is not admitted. [Axis-size Array contract](TYPE_DECLARATION_FORMS.md#extent-vector-prefix).
 
@@ -1573,7 +1565,7 @@ Composition reads from the outermost constructor to the base: `[](R)@(P)int` has
 depth-P pointer element requirement; `@(P)[](R)int` has P pointer levels to an
 Array with R axes. Each written count expression is obtained once in consumption
 order. Pointers allocate no chain of objects; an Array declaration without an
-initializer stays uninitialized and chooses no extents.
+initializer still creates an instance descriptor and chooses no unspecified extents.
 
 [Complete contract](TYPE_DECLARATION_FORMS.md#dynamic-postfix),
 [storage](ARRAY_STORAGE.en.md#dynamic-postfix).
@@ -1612,8 +1604,10 @@ write `[2][3]int`. `[][]int` and `[](2)int` are the same normalized type, while
 `[2][3]int` and `[3][2]int` are different types even at the same total length.
 An ordinary newline within the bounded initializer is whitespace: it adds no
 row or declaration boundary. Omitting the name yields an anonymous initialized
-value of the same written requirement; an omitted initializer remains typed
-absence and allocates no elements.
+value of the same written requirement. An omitted initializer still creates the
+instance descriptor: incomplete sizes select dynamic storage; fully specified
+axis lengths allocate fixed storage immediately. Primitive elements need not
+thereby receive initialized values.
 
 A flat initializer is valid even when several axes remain unspecified:
 `[][]int: [1 2 3 4 5 6]` stores six elements without guessing `[2,3]` or `[3,2]`.
@@ -1640,7 +1634,7 @@ supplied element must satisfy it. `[2]Struct` means “Array of Struct with leng
 2”; the following `: [a b]` constructs an anonymous initialized value. With a
 NAME before the initializer, the same requirement declares that named place.
 No missing name or new user-visible type box is invented. Without an initializer,
-`[2]Struct: var` remains typed absence, without allocating two elements.
+`[2]Struct: var` immediately creates a fixed descriptor and storage for two elements, without capacity; the element values need not yet be initialized.
 
 ### Common parse and role handoff
 
@@ -1695,8 +1689,9 @@ reuse its TypeRef; initializer lengths/rows, variable names and reserve are not
 part of type identity. Known extents come from that description; a single missing
 extent can be derived from current length only when unique. There is no hidden
 per-instance shape entry, and the original initializer is not runtime metadata.
-At capacity=length no secondary Array descriptor exists; reserve needs only its
-optional capacity entry and never changes TYPE. Generic admission does not
+A fixed Array has no capacity. A dynamic Array may omit its separate reserve
+entry when capacity equals length; otherwise only that optional entry is needed.
+Reserve never changes TYPE. Generic admission does not
 retag a value or discard its full original requirement. Size-changing operations
 respect written bounds, and a cached type pair cannot prove a mutable value's
 current size. See [canonical types](ARRAY_STORAGE.en.md#array-profiles) and

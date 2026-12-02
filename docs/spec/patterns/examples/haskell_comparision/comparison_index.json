@@ -1055,7 +1055,7 @@
       },
       "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
       "style_relation": "same_minimal_form",
-      "style_note": "Групповое присваивание принимает поток полей `copy(Pair)` напрямую; внешняя группа вокруг `copy` для этого списка мест не нужна. В обоих стилях сохранены позиционные записи a=2 и b=7, чтение всех правых значений до первой записи и результат 27. Минимальная форма общая.",
+      "style_note": "`@Pair` передаёт структуру целиком; `copy` поверхностно переносит хранимые адреса её полей. Вычисленный lmx-link раскрывается внутри RHS-группы `(copy(@Pair))`. Обе формы совпадают: правые значения получены до записей a=2 и b=7; результат 27.",
       "lmx_runtime_execution": "NOT_RUN",
       "lmx_style_comparison": "haskell_comparision/R02_comparision.md",
       "lmx_operation_phase": "after_root_startup",

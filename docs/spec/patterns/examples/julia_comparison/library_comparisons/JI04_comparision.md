@@ -140,7 +140,8 @@ FxGroupBy:
                     break
                 j += 1
             if: group = 0
-                group := (copy(@FxGroup))
+                @: freshGroup (@: key 0; @: items 0)
+                group := freshGroup
                 group\key := key
                 group\items := FxSeqAllocate\make([]@; 0)
                 FxSeqPush\append(result; group)
@@ -245,7 +246,7 @@ end
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 2395 | 4449 | 133 |
+| LMX | 2418 | 4496 | 134 |
 | Julia | <span style="color:#176233"><u>1614</u></span> | 2610 | 86 |
 
 Общие зависимости считаются один раз; отдельные style-копии библиотечных тел не создаются. Runtime execution: NOT_RUN.

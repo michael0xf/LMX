@@ -307,6 +307,7 @@ FxOperandValueEngine:
         else:
             @: left \FxFrameRead\read(heldFrame; 0)
             if: heldState\count = 2
+                sys\resize(args; 2)
                 args := RxLogicalArguments\collect(left := left; right := right)
             else:
                 @: tail \right
@@ -335,17 +336,23 @@ FxAsOperand:
         int: count length(source\inputTypes)
         []@: inputTypes [FxKernel\normalizeType(FxOperandInputTypes[1]) FxKernel\normalizeType(FxOperandInputTypes[2])]
         @: labels ("depth"; "right")
+        @: infixLabels ("left"; "depth"; "right")
         if: count >= 2
+            sys\resize(inputTypes; 3)
             inputTypes := [FxKernel\normalizeType(FxOperandInputTypes[0]) FxKernel\normalizeType(FxOperandInputTypes[1]) FxKernel\normalizeType(FxOperandInputTypes[2])]
-            labels := ("left"; "depth"; "right")
+            labels := infixLabels
         @: noResult FxKernel\normalizeType(void)
         @: inputs FxKernel\signatureData(inputTypes; noResult; labels)
         @: output FxKernel\signatureData((); source\resultType; ())
-        []char: properties FxConcat\concat("const: int: PRIORITY "; FxFormat\format(priority))
+        []char: bilateralRequired "\nrequired: left right"
+        []char: unilateralRequired "\nrequired: right"
+        @[]char: requiredText @unilateralRequired
         if: count >= 2
-            properties := FxConcat\concat(properties; "\nrequired: left right")
-        else:
-            properties := FxConcat\concat(properties; "\nrequired: right")
+            requiredText := @bilateralRequired
+        []char: properties FxConcat\concat(
+            FxConcat\concat("const: int: PRIORITY "; FxFormat\format(priority));
+            \requiredText
+        )
         @: readyProperties sys\fromLmx(properties)
         @: data (
             copy(inputs)

@@ -207,7 +207,7 @@ FxZipWith:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 2534 | 127 | 3955 |
+| LMX | 2537 | 127 | 3958 |
 | Common Lisp | 1503 | 47 | 1912 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.
@@ -218,11 +218,11 @@ FxZipWith:
 
 ## Происхождение LMX
 
-- `FxMap` — [patterns/LMX_Fn_Receivers/src/collections.lmx](../../../LMX_Fn_Receivers/src/collections.lmx), SHA-256 `5346962740c011740240a35e5c83da98152b28152c927eb895028c0fe3ca3826`.
-- `FxFilter` — [patterns/LMX_Fn_Receivers/src/collections.lmx](../../../LMX_Fn_Receivers/src/collections.lmx), SHA-256 `fb70d62fc2381899c2655319a6d2d53c269a4d670da60d7c0c9dd24d4c7d17e5`.
+- `FxMap` — [patterns/LMX_Fn_Receivers/src/collections.lmx](../../../LMX_Fn_Receivers/src/collections.lmx), SHA-256 `523acaf87d8413337aaffb09004c0742adee4af1a11ac1f0e336d7b6b7ba9397`.
+- `FxFilter` — [patterns/LMX_Fn_Receivers/src/collections.lmx](../../../LMX_Fn_Receivers/src/collections.lmx), SHA-256 `c512ac2e9777e024bb7c34f29eae47445134fb849a3fec805a47f8e5807f0643`.
 - `FxSeqCompress` — [patterns/LMX_Fn_Receivers/src/sequences.lmx](../../../LMX_Fn_Receivers/src/sequences.lmx), SHA-256 `519258cab8aab1c86bcec20fbae54251e09e784790e13b88479e5f1d0538d315`.
 - `FxFold` — [patterns/LMX_Fn_Receivers/src/collections.lmx](../../../LMX_Fn_Receivers/src/collections.lmx), SHA-256 `e4f80877ac7c85cc036a60ccf51bbc7e9286afdf7d20ed068c0872e937786f6c`.
-- `FxZipWith` — [patterns/LMX_Fn_Receivers/src/collections.lmx](../../../LMX_Fn_Receivers/src/collections.lmx), SHA-256 `4defbfd52de823d38f8967e740ebaa4059fedc7cccaa7c61cff166b1e7c32c88`.
+- `FxZipWith` — [patterns/LMX_Fn_Receivers/src/collections.lmx](../../../LMX_Fn_Receivers/src/collections.lmx), SHA-256 `a75ca0234b4cf664b342c66479ea17579c86cf4b1a53f8539bfc1b8b41ec1eca`.
 
 ## Первичные источники Common Lisp
 

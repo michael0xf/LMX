@@ -27,7 +27,7 @@ envelope. User-declared failures retain their names and typed payloads. Internal
 empty `()` payload contract. Stage diagnostics, implicit execution failures and
 system termination are not fabricated as successful results.
 
-lmx points to a Structure; its permitted []@ view exposes stored addresses. A direct []@ Array itself contains raw void pointers.
+An lmx-link refers to a Structure Array. Bare links expand; @link supplies a whole ordinary pointer with the same target address value and a different TYPE/translation behavior. The target storage view as []@ exposes stored addresses. A direct []@ Array itself contains raw void pointers.
 Common narrow `FxKernel` metadata/call/Array hooks are still integration points
 of the uploaded source package. These algorithms add no new kernel hook.
 Reference lifetimes and ordinary admission remain in force.

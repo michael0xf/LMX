@@ -582,6 +582,38 @@
     },
     {
       "fixture": {
+        "fixture_kind": "fragment",
+        "ordinary_call": null,
+        "normative_observations": [],
+        "authority": [
+          "docs/spec/MONADIC_OPERATIONS.md"
+        ],
+        "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+        "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+        "parser_execution": "NOT_RUN",
+        "build_execution": "NOT_RUN",
+        "runtime_execution": "NOT_RUN",
+        "id": "MONADIC_OPERATIONS.s0a94c799c70d7933",
+        "sha256": "0a94c799c70d79330974bec60ae3fd5f837fbf6ce9c115203c5722cc8da55339",
+        "source": "tests/spec_revision_examples/retired/src/MONADIC_OPERATIONS.s0a94c799c70d7933.lm3",
+        "origins": [
+          {
+            "doc": "docs/spec/MONADIC_OPERATIONS.md",
+            "block": 2,
+            "line": 60,
+            "open_line": 59,
+            "close_line": 109,
+            "source_sha256": "fc6b82955753780b5fde2bf4f00fa2a4d55a6a63613039ccb7ca1f95d493b28d",
+            "normalized_code_sha256": "0a94c799c70d79330974bec60ae3fd5f837fbf6ce9c115203c5722cc8da55339"
+          }
+        ]
+      },
+      "retired_reason": "no_exact_current_occurrence_in_registered_documents",
+      "provenance_status": "historical_not_current",
+      "replacement_policy": "No replacement inferred from an old block ordinal."
+    },
+    {
+      "fixture": {
         "id": "TENSOR_EXPRESSIONS.b32",
         "source": "tests/spec_revision_examples/retired/src/TENSOR_EXPRESSIONS.b32.lm3",
         "sha256": "b9fd52c8d9f6f365c7565f970dd77e4c4a025321700a2a0b4b1735c032394b4d",

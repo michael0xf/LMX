@@ -1,7 +1,7 @@
 # LMX kernel implementation specification: graph, namespace, storage, and execution
 
 <a id="graph-records-and-execution"></a>
-Written receivers, operators, modifiers and expressions, including square-bracket contents, remain ordinary LMX graph Structures. They acquire their effects in the executing CODE/frame context under the selected receiver contract. Raw graph `\`/`[]` reads and writes use the ordinary Structure/Array rules without restrictions inferred merely from those semantic roles. Uninitialized and terminal primitive declarations instead refer directly to arena `{type value}` records; an uninitialized payload has zero bytes, not a numeric-zero value. All of that information remains reachable from the graph. [Representation and execution](LMX_semantics.en.md#pure-graph-and-execution).
+Written receivers, operators, modifiers and expressions, including square-bracket contents, remain ordinary LMX graph Structures. They acquire their effects in the executing CODE/frame context under the selected receiver contract. Raw graph `\`/`[]` reads and writes use the ordinary Structure/Array rules without restrictions inferred merely from those semantic roles. Uninitialized scalar/pointer places and terminal primitive declarations refer directly to arena `{type value}` records; an uninitialized payload has zero bytes, not numeric zero. An Array declaration always has its instance descriptor in value and is never such an uninitialized record. All of that information remains reachable from the graph. [Representation and execution](LMX_semantics.en.md#pure-graph-and-execution).
 
 <a id="interpreter-jit-stages"></a>
 ## Shared interpreter operations and the runtime SLJIT stage
@@ -85,7 +85,9 @@ mail, and scheduling remain the existing execution mechanisms, not additional pr
    do not move. A spelling has one process-local canonical string address; resolved identifiers
    compare those pointers. A native local may use ordinary machine storage and is not thereby a
    graph record.
-4. **Uninitialized means no payload.** `uninit:T` is only its TypeRef: `sizeof(value) = 0`.
+4. **Uninitialized scalar/pointer means no payload.** For a T admitting absence,
+   `uninit:T` is only its TypeRef: `sizeof(value) = 0`. Array is excluded: its
+   declaration creates an instance descriptor in value.
    It contains neither a reserved T cell nor an inner T record. Frame assignment changes the
    selected execution place without changing source; a write into the clean graph into such a record is
    impossible: there is no value place. Its receiving type remains T, and absence does not mean zero.
@@ -156,8 +158,8 @@ reference, Structure, Array and callable requirement. It replaces the former
 integer counter/index; the pointer contains no packed flags. `value` may contain
 the value itself (for primitives), an LMX header with a pointer to `storage`, or
 a pointer directly, depending on the `type` field of the `{type value}` record
-and the specific way the arena is organized. The payload has exactly the size
-of the described representation. Logical size is `sizeof(TypeRef) + payload_size(type)`.
+and the specific way the arena is organized. For Array, value contains its instance descriptor; a pointer-to-Array value
+contains a pointer instead. The payload has exactly its described size. Logical size is `sizeof(TypeRef) + payload_size(type)`.
 `uninit:T` contains only the TypeRef to its absence description, with zero payload
 and no future T cell or inner record reserved. The layout is not a C union.
 
@@ -271,62 +273,78 @@ the common requirement mechanism, while executable C remains an ordinary selecte
 Source roles are not inferred from a special code-memory region or from a resemblance of fields.
 An already published ordinary Structure cannot become immutable in place merely by relabeling it.
 
-### 2.3. Allocation and variable-sized storage
+### 2.3. Array allocation and element writes
 
-When the graph is known, emitted construction may size the needed records and backing blocks
-exactly and initialize them directly. Runtime construction obtains records from the same arena
-stream. A primitive declaration without a value contributes only its uninit:T TypeRef; construction
-does not reserve storage for a future T value. A write into the clean graph stores the value into the
-`{type value}` record of the selected field; into a record without a value it is impossible.
-Copying or parsing does not create an Array for every standalone primitive.
+An Array declaration immediately creates its instance `Lmx(parent/length/storage)`
+in `value`; `type` refers to the shared canonical Array TYPE description. There
+is no uninitialized Array. Primitive-element initialization is separate: allocation
+does not promise zero-filled elements. Every consumed Array TYPE is materialized
+or interned even when used only as the target of `@[]T` or another pointer TYPE.
+A pointer TYPE refers to its target description; a pointer-only declaration does
+not allocate a target Array instance and may retain ordinary uninitialized pointer
+state.
 
-An initialized Array always has primary Lmx(parent/length/storage), with unchanged
-payload size, alignment, identity and actual element stride. Its TypeRef denotes
-exactly the normalized LEFT used by construction. A rank or explicit size belongs
-to that shared description; initializer row boundaries, length and reserve do not
-refine it. `[]int` lengths 2 and 3 have the same type. A full shape such as
-`[2][0][3]int` remains available even at length zero; `[][]int` retains two unknown
-extents. Do not add a hidden per-object shape entry or recover initializer source
-at runtime. A rank-one missing extent comes from length; one missing nD extent can
-be derived from length and a positive known product when exact.
+If all axis lengths are specified, declaration immediately allocates fixed storage
+for their product, including a zero product. This fixed Array has no capacity and
+its length cannot change. If any axis length is unspecified, the Array is dynamic;
+reserve is proportional to the explicitly specified axes without a prescribed
+unknown-axis factor. Only dynamic Arrays have `sys\capacity`/`sys\reserve` and
+admitted resize. A dynamic instance may omit its extra reserve entry when capacity
+equals length, but it remains dynamic. Fixed Arrays do not obtain synthetic capacity
+from length. Rank/axis constraints belong to shared TYPE; reserve and access/lifetime
+context belong to the instance and do not create a reserve-specific TYPE.
 
-Capacity=length means **no secondary descriptor**, even for empty/nD values.
-Only capacity>length uses the existing optional association with a compact
-capacity-only record. `sys\capacity` reads that association when present and
-otherwise returns length; it allocates nothing. All type descriptions use this
-common access policy. No reserve-specific TypeRef, new Lmx field, hidden prefix
-or mandatory combined capacity/rank/extents descriptor is introduced.
+Array `:=` copies elements into the existing destination storage. Exact shape,
+element admission and the pre-write RHS snapshot remain required. Descriptor,
+parent, TypeRef, length and storage pointer remain the destination's. Resize is
+separate; passing the same Array by reference uses pointers. All ordinary pointer types support admitted target operations transparently.
+For assignment, obtain RHS once and use its type and the existing conversion/
+`satisfies` contract. A pointer RHS assigns the pointer itself under its pointer
+TYPE admission. A numeric RHS is an address candidate: bare `@` accepts every
+numeric address, and a typed pointer checks that address against its target
+requirement. Addresses are stable; the TypeRef immediately before the target
+value supplies the type used by `satisfies` and the conversion table. Zero is
+admitted by this same address contract and resets the pointer; it is not a
+separate assignment rule. Failed address admission does not fall back to writing
+the numeric value into the pointee. A nonpointer, nonnumeric Array RHS instead
+copies elements into the existing target Array storage. Never dereference a
+pointer RHS to find another assignment interpretation or obtain RHS twice.
+Repeated pointer depth preserves the full receiving requirement. An absent/null
+target cannot supply a write-through place. `lmx-link` has a distinct TYPE and
+translation contract; use explicit `@link` for the target address supplied to an
+ordinary pointer. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
 
-A TYPE consumer obtains complete dynamic size expressions once in source order.
-Explicit initializer rows validate rectangularity and written constraints before
-flattening. They do not specialize TypeRef. `[][]int: [1 2 3 4 5 6]` is valid
-with unknown extents; `[][3]int` derives 2 from six elements and rejects five.
-`[0][]int: []` is valid with an unknown second extent; `[2][0]int: []` is fully
-specified. Unknown shape becomes an error only at an operation needing unavailable
-information. Flat operations remain valid. No-initializer declarations allocate
-no Array payload. See [sized axes](ARRAY_STORAGE.en.md#sized-postfix).
+See [declaration](ARRAY_STORAGE.en.md#array-declaration),
+[fixed/dynamic](ARRAY_STORAGE.en.md#fixed-and-dynamic),
+[TYPE materialization](ARRAY_STORAGE.en.md#type-materialization) and
+[element assignment](ARRAY_STORAGE.en.md#mutation).
 
-Reserve and resize publish coherent length/storage and optional capacity while
-respecting fixed TYPE constraints. They do not change TypeRef merely because
-length/reserve changes. Reserve preserves length; when capacity equals length the
-auxiliary must be absent, and when storage is retained beyond length it is present.
-Raw header writes obey the same invariants. Existing effects/resource failures gain
-no general rollback. A length-dependent cached fact or native backing pointer still
-needs a valid proof/lifetime after mutation; the type reference remains unchanged.
+Equal normalized requirements share one TypeRef: `[][]int` equals `[](2)int`,
+while `[2][3]int` differs from `[3][2]int`. Initializer rows validate rectangularity
+and flatten in order; they do not specialize TYPE or persist hidden shape. TYPE
+plus length can determine one unknown extent by exact division by a positive
+known product. Multiple unknown extents remain unknown. Flat access remains
+available; only an operation needing missing dimensions diagnoses them.
 
-Compatibility is directed admission of complete descriptors, not pointer equality.
-Check only the guarantees required by the receiving descriptor. The flat formal `[]T` imposes no exact-rank check on the actual. Pass the original `[2][3]int` to `[]int` with its TypeRef, storage and linear length 6. In the reverse direction, six elements alone cannot establish the matrix shape. [Array admission](ARRAY_STORAGE.en.md#array-admission). Copy preserves the complete type and normal alias/copy behavior.
-Restoration interns that requirement in its destination context and relocates the
-references; reserve may be discarded without changing type. Same-context attach
-preserves identity/TypeRef and transfers an optional capacity association. Release
-removes any auxiliary before identity reuse. The TYPE description itself stays live
-for all dependent records and native bindings.
+Type admission is directed and does not retag an actual value. It is separate
+from copying elements into an existing Array, which additionally checks its
+prepared destination shape and keeps its destination TYPE. `[2][3]int` can satisfy
+the flat requirement `[]int`; six elements in `[]int` do not establish the reverse
+requirement. Pointer passing preserves the original object. Neither admission
+nor assignment replaces an Array header.
 
-`sys\descriptor(TypeRef)` returns that same canonical Structure; its ordinary
-Structure/Array-value overload returns the three primary-field addresses (§3.1.1).
-It does not expose or allocate a capacity record. See the [complete representation](L2_spec_en.md#array-capacity).
-This addition is **DOC_SPEC_ADDITION_ONLY**, production acceptance **NOT_RUN**;
-earlier model results do not validate the new TypeRef ABI.
+Copy preserves stored addresses in distinct graph slots without cloning their
+targets; merge retains its separate deep-copy/internal-reference/parent-map
+contract. Fresh construction and restoration create instances under the same
+fixed/dynamic rules. Restoration interns TYPEs and relocates references; same-
+context attach preserves identities. Only a dynamic instance transfers/releases
+an optional reserve association. Fixed storage never acquires capacity. Cached
+backing addresses still require valid ownership/lifetime after a permitted move.
+
+An L3 Array-element reference retains the descriptor and index, deriving the
+current element address from them. An L2 pointer remains a raw address. Neither
+representation adds per-element TYPE prefixes to dense storage. Production
+P0/translator/runtime acceptance of this revision remains **NOT_RUN**.
 
 ### 2.4. Collection
 
@@ -368,7 +386,7 @@ header start, preceded by the record's TypeRef. Structure storage holds `void *`
 addresses of arena-record values; Array<@> stores raw void pointers. Equal width
 does not establish bidirectional type compatibility. Numeric Array<T> stores T
 directly; a block of pointer slots cannot be reinterpreted as numeric storage
-merely by casting it. A `lmx` value separately stores a pointer to the existing
+merely by casting it. An `lmx` link separately stores the address of its existing target
 Structure, without allocating or copying its header.
 
 An L2 slot/element address is `void **`/`T *` and remains valid only while its backing storage is
@@ -378,19 +396,27 @@ reference holds the descriptor and index, never a stale storage pointer. The dis
 primitive-pointer type uses the common typed-reference/uninitialized foundation. Arbitrary finite
 pointer depth and Array rank do not require separate algorithms for each depth or rank.
 
-`lmx` is a pointer to an existing LMX Structure. Its value is one stored
-`Lmx *`, not another `parent/length/storage` descriptor. Assignment copies that
-pointer and keeps the receiving place's type. `[]lmx` stores an Array of those
-pointers; `[]@` stores raw void pointers, and `[]int` stores ints directly.
-Dense elements have no individual `{type value}` prefix. Structure storage
-holds addresses of the value parts of typed arena records. Its name table maps
-names to **slot addresses**, not to the record addresses held in the slots.
+`lmx` is the distinct **lmx-link** TYPE referring to the Array representing an
+existing LMX Structure. It is neither that Array value nor an ordinary pointer
+TYPE. In code, both the link and explicit `@link` have the same value: the address
+of the target Structure. Their TYPEs and translation rules differ. `@link` yields
+an ordinary pointer to that target, not the address of the link cell and not an
+extra pointer level. Ordinary `@p`, where p is an ordinary pointer variable,
+continues to address p's cell. A consumer that explicitly accepts a link value
+copies that reference without allocating another `parent/length/storage` header.
+This does not bypass lmx-link expansion in the ordinary actual-argument stream.
+`[]lmx` stores lmx-links; `[]@` stores raw void-pointer values and `[]int` stores
+ints directly. Dense elements have no individual `{type value}` prefix.
+Structure storage holds addresses of the value parts of typed arena records.
+Its name table maps names to **slot addresses**, not the addresses held there.
 
 The default conversion is directed: `lmx` can be admitted to `[]@`, but an
 arbitrary `[]@` does not implicitly narrow to `lmx`. The graph-address contract
 must be validated. An Array pointer can use ordinary Array access without an
 extra header allocation; indexability alone does not enable `lmx` expansion.
-Named writes change the admitted value of a typed place; raw `[]@` element
+Named Array writes copy admitted elements into existing storage; ordinary pointer writes
+use pointer/address admission or target-write behavior from the obtained RHS type,
+including numeric-address conversion under `satisfies`. Raw `[]@` element
 writes replace the stored address while preserving the slot's name. Dense int
 element writes store ints. [Storage contract](ARRAY_STORAGE.en.md#direct-storage).
 
@@ -405,7 +431,7 @@ synthetic self binding or empty Structure.
 
 Dereferencing a returned address writes S's actual field; assigning a field of the returned
 Structure changes that result's pointer. There is no proxy, copy-back, or duplicate descriptor.
-Writing length alone allocates nothing; coordinated resizing uses the existing sys operations.
+Writing length alone allocates nothing; coordinated resizing applies to dynamic Arrays. A fixed Array length cannot change, including through the returned raw address.
 The result has no native/capacity fields. The address of S.parent may numerically equal S, but a
 `Lmx **` access still addresses that field, not another standalone Lmx. Taking an address neither
 extends lifetime nor transfers ownership.
@@ -425,8 +451,8 @@ or a similar field layout. There is no integer-code lookup, cast of an arbitrary
 int to metadata, copy or per-object descriptor allocation. The common description
 contains the complete normalized LEFT, declared dimensions, actual storage rules
 and compatibility. It contains no instance reserve or initializer-inferred extents.
-`sys\capacity(obj)` reads the instance's optional capacity entry or returns its
-length when the entry is absent. Missing dimensions stay unknown unless TYPE plus
+For a dynamic Array, `sys\capacity(obj)` reads the optional reserve entry or returns
+length when it is absent. Fixed Arrays have no capacity. Missing dimensions stay unknown unless TYPE plus
 current length determines them.
 Saved TypeRefs remain valid and immutable; reserve/resize does not change them.
 The ordinary object overload and no-argument DATA default remain intact.
@@ -438,11 +464,15 @@ The ordinary object overload and no-argument DATA default remain intact.
 
 `parent(S)`, `length(S)`, and `sys\storage(S)` directly read the three fields. `sys\native(S)`
 queries the existing call tables for the ordinary descriptor of native variants, or zero when
-absent. `sys\capacity(S)` reads the optional capacity entry when present and otherwise returns length, without allocation or selecting a different TYPE. These queries execute no target
+absent. For dynamic Arrays, `sys\capacity(S)` reads the optional reserve entry
+or returns length when it is absent, without allocation or a different TYPE.
+Fixed Arrays have no capacity and this query does not apply to them. These queries execute no target
 code and create no auxiliary descriptor. Their zero-argument forms select current DATA by the
 ordinary contract; they do not give R0 artificial DATA.
 
-`sys\resize(S,n)` changes length and provides storage; `sys\reserve(S,n)` ensures reserve only.
+For dynamic Arrays, `sys\resize(S,n)` changes length and provides storage;
+`sys\reserve(S,n)` ensures reserve only. Fixed Arrays have immutable length and
+no reserve/capacity contract.
 Ordinary source paths `S\parent`, `S\length`, and `S\storage` select written fields;
 there are no pseudo-fields. Renaming a header's size/data to length/storage does not rename every
 unrelated technical structure. Call takes args/code, and `node` retains its lexical context.
@@ -1062,7 +1092,7 @@ exception. All other used mutable graph material is copied. Native reuse must
 still satisfy body/ABI compatibility; merge does not compile or register code,
 capture activation locals, extend stored stack lifetimes or duplicate external
 native resources. Each merge has its own map. This graph construction does not
-change ordinary lmx assignment, which still copies only the pointer value.
+change explicit link-value copying, which shares the existing target; the ordinary actual-argument stream still expands lmx-links.
 
 Within one merge, the first source fixes model order. Later compatible matching
 fields replace the admitted values of those model places, retaining their

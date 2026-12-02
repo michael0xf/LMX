@@ -1,6 +1,6 @@
 {
   "format": "lmx-full-dual-style-statistics-v1",
-  "edition": "2026-12-01",
+  "edition": "2026-12-02",
   "metric": "Full nonwhitespace Unicode source, all declarations, local helpers, comments and Throws included; LF normalized.",
   "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
   "ratio": "foreign / full LMX style; only complete pairs, with identical membership for both ratios; no cross-suite language ranking",
@@ -668,7 +668,7 @@
         "functional": null
       },
       "style_relation": "same_minimal_form",
-      "style_note": "Групповое присваивание принимает поток полей `copy(Pair)` напрямую; внешняя группа вокруг `copy` для этого списка мест не нужна. В обоих стилях сохранены позиционные записи a=2 и b=7, чтение всех правых значений до первой записи и результат 27. Минимальная форма общая.",
+      "style_note": "`@Pair` передаёт структуру целиком; `copy` поверхностно переносит хранимые адреса её полей. Вычисленный lmx-link раскрывается внутри RHS-группы `(copy(@Pair))`. Обе формы совпадают: правые значения получены до записей a=2 и b=7; результат 27.",
       "lmx": {
         "characters": 96,
         "characters_with_whitespace": 172,
@@ -1512,11 +1512,11 @@
         "partial"
       ],
       "lmx": {
-        "characters": 15501,
-        "characters_with_whitespace": 23396,
-        "nonblank_lines": 807,
-        "utf8_bytes": 23449,
-        "sha256": "d7dde5b082f44000ed733e307253d5f8e93d6a19244efaa90122d37dcad69d15"
+        "characters": 15732,
+        "characters_with_whitespace": 23688,
+        "nonblank_lines": 812,
+        "utf8_bytes": 23741,
+        "sha256": "6c379bf8557b5b4b6179031eaa38e22e593714307df4876b21f4493f3bb5db69"
       },
       "lmx_entry": {
         "characters": 482,
@@ -1558,11 +1558,11 @@
         "compose"
       ],
       "lmx": {
-        "characters": 13648,
-        "characters_with_whitespace": 20768,
-        "nonblank_lines": 727,
-        "utf8_bytes": 20821,
-        "sha256": "fe993a0105ed7b5ad7bf2222ae07af028f58ca9c1f938a7f832102943f1aa48c"
+        "characters": 13823,
+        "characters_with_whitespace": 21005,
+        "nonblank_lines": 732,
+        "utf8_bytes": 21058,
+        "sha256": "0cd58032e10c90b76abb54ff47123dacd6a11df458979e8e366839f16a3770b6"
       },
       "lmx_entry": {
         "characters": 454,
@@ -1605,11 +1605,11 @@
         "once"
       ],
       "lmx": {
-        "characters": 13929,
-        "characters_with_whitespace": 21196,
-        "nonblank_lines": 740,
-        "utf8_bytes": 21249,
-        "sha256": "e7b1c0a63a8ec604fab1acd399de618270f76dea41d18263dc324b0a3ce7f0c8"
+        "characters": 14104,
+        "characters_with_whitespace": 21433,
+        "nonblank_lines": 745,
+        "utf8_bytes": 21486,
+        "sha256": "88bbe51a23d309b3904ef516440aeb8af9540a65510fccd9831066f791af6fac"
       },
       "lmx_entry": {
         "characters": 1022,

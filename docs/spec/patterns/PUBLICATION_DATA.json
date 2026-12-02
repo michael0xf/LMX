@@ -1,5 +1,5 @@
 {
-  "edition": "2026-12-01",
+  "edition": "2026-12-02",
   "metric": "Full nonwhitespace Unicode source; all declarations and Throws included",
   "style_policy": "Для функциональных клиентских сценариев опубликованы оба варианта LMX: процедурный с явным алгоритмом и функциональный с общими операциями и композицией. Они сохраняют один наблюдаемый договор. Выбор единственного варианта по краткости не производится. Общие реализации библиотеки учитываются отдельно и не размножаются по стилям.",
   "winner_policy": "Green underline on every equal minimum among comparable full listings",
@@ -3251,11 +3251,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 1152,
-              "characters_with_whitespace": 1733,
+              "characters": 1160,
+              "characters_with_whitespace": 1746,
               "nonblank_lines": 66,
-              "utf8_bytes": 1733,
-              "sha256": "de81e6ba293d3bcbb0ce7288ec0486be314137a848ceca3ebba444220e3aa01c"
+              "utf8_bytes": 1746,
+              "sha256": "7d17d20096a73fe862df83907904ea4e2375ef8ff4b9358d105c8ba30fdb1312"
             },
             "C++": {
               "characters": 516,
@@ -3274,18 +3274,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 907,
-              "characters_with_whitespace": 1488,
+              "characters": 915,
+              "characters_with_whitespace": 1501,
               "nonblank_lines": 58,
-              "utf8_bytes": 1488,
-              "sha256": "ea6ed507707d6907319f882a37dfa3cb6c38e82fde3d8a1d5c5441c5109ea476"
+              "utf8_bytes": 1501,
+              "sha256": "cda610a13d730eeaee377108a697da9d27b4f4256fa1ca07f43b53d51df6d166"
             },
             "functional": {
-              "characters": 1152,
-              "characters_with_whitespace": 1733,
+              "characters": 1160,
+              "characters_with_whitespace": 1746,
               "nonblank_lines": 66,
-              "utf8_bytes": 1733,
-              "sha256": "de81e6ba293d3bcbb0ce7288ec0486be314137a848ceca3ebba444220e3aa01c"
+              "utf8_bytes": 1746,
+              "sha256": "7d17d20096a73fe862df83907904ea4e2375ef8ff4b9358d105c8ba30fdb1312"
             }
           },
           "languages": [
@@ -3298,11 +3298,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 747,
-              "characters_with_whitespace": 1135,
+              "characters": 774,
+              "characters_with_whitespace": 1173,
               "nonblank_lines": 47,
-              "utf8_bytes": 1135,
-              "sha256": "def93e5dacd9f4545984cf0546cafa57bdeee88bd62c957bfca59c251bcb4d2c"
+              "utf8_bytes": 1173,
+              "sha256": "157185463367fd0ea9d4cbb2867fd70626e6940259cbed04d6e696b1ade82faa"
             },
             "C++": {
               "characters": 555,
@@ -3321,18 +3321,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 804,
-              "characters_with_whitespace": 1275,
+              "characters": 831,
+              "characters_with_whitespace": 1313,
               "nonblank_lines": 53,
-              "utf8_bytes": 1275,
-              "sha256": "c93e5f06fd5a8d390925957c92217cfa2af6f39cfa0bba5e061129361bfd3f3e"
+              "utf8_bytes": 1313,
+              "sha256": "ca7d765ba47245a3e7aed835a2746d7f527db3c2dfbac46bf5db71857ed5043a"
             },
             "functional": {
-              "characters": 747,
-              "characters_with_whitespace": 1135,
+              "characters": 774,
+              "characters_with_whitespace": 1173,
               "nonblank_lines": 47,
-              "utf8_bytes": 1135,
-              "sha256": "def93e5dacd9f4545984cf0546cafa57bdeee88bd62c957bfca59c251bcb4d2c"
+              "utf8_bytes": 1173,
+              "sha256": "157185463367fd0ea9d4cbb2867fd70626e6940259cbed04d6e696b1ade82faa"
             }
           },
           "languages": [
@@ -3815,18 +3815,18 @@
       "title": "Double Buffer",
       "lmx_variants": {
         "procedural": {
-          "characters": 907,
-          "characters_with_whitespace": 1488,
+          "characters": 915,
+          "characters_with_whitespace": 1501,
           "nonblank_lines": 58,
-          "utf8_bytes": 1488,
-          "sha256": "ea6ed507707d6907319f882a37dfa3cb6c38e82fde3d8a1d5c5441c5109ea476"
+          "utf8_bytes": 1501,
+          "sha256": "cda610a13d730eeaee377108a697da9d27b4f4256fa1ca07f43b53d51df6d166"
         },
         "functional": {
-          "characters": 1152,
-          "characters_with_whitespace": 1733,
+          "characters": 1160,
+          "characters_with_whitespace": 1746,
           "nonblank_lines": 66,
-          "utf8_bytes": 1733,
-          "sha256": "de81e6ba293d3bcbb0ce7288ec0486be314137a848ceca3ebba444220e3aa01c"
+          "utf8_bytes": 1746,
+          "sha256": "7d17d20096a73fe862df83907904ea4e2375ef8ff4b9358d105c8ba30fdb1312"
         }
       },
       "foreign": {
@@ -3853,18 +3853,18 @@
       "title": "Dirty Flag",
       "lmx_variants": {
         "procedural": {
-          "characters": 804,
-          "characters_with_whitespace": 1275,
+          "characters": 831,
+          "characters_with_whitespace": 1313,
           "nonblank_lines": 53,
-          "utf8_bytes": 1275,
-          "sha256": "c93e5f06fd5a8d390925957c92217cfa2af6f39cfa0bba5e061129361bfd3f3e"
+          "utf8_bytes": 1313,
+          "sha256": "ca7d765ba47245a3e7aed835a2746d7f527db3c2dfbac46bf5db71857ed5043a"
         },
         "functional": {
-          "characters": 747,
-          "characters_with_whitespace": 1135,
+          "characters": 774,
+          "characters_with_whitespace": 1173,
           "nonblank_lines": 47,
-          "utf8_bytes": 1135,
-          "sha256": "def93e5dacd9f4545984cf0546cafa57bdeee88bd62c957bfca59c251bcb4d2c"
+          "utf8_bytes": 1173,
+          "sha256": "157185463367fd0ea9d4cbb2867fd70626e6940259cbed04d6e696b1ade82faa"
         }
       },
       "foreign": {
@@ -4262,7 +4262,7 @@
       },
       "comparison_status": "related_analogy",
       "style_relation": "same_minimal_form",
-      "style_note": "Групповое присваивание принимает поток полей `copy(Pair)` напрямую; внешняя группа вокруг `copy` для этого списка мест не нужна. В обоих стилях сохранены позиционные записи a=2 и b=7, чтение всех правых значений до первой записи и результат 27. Минимальная форма общая."
+      "style_note": "`@Pair` передаёт структуру целиком; `copy` поверхностно переносит хранимые адреса её полей. Вычисленный lmx-link раскрывается внутри RHS-группы `(copy(@Pair))`. Обе формы совпадают: правые значения получены до записей a=2 и b=7; результат 27."
     },
     {
       "suite": "haskell",
@@ -8524,7 +8524,7 @@
     {
       "stem": "11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns",
       "title": "Состояние и последовательные симуляции",
-      "edition": "2026-12-01",
+      "edition": "2026-12-02",
       "sheets": [
         {
           "name": "Сравнение",
@@ -8546,8 +8546,8 @@
                 [
                   "106",
                   "Double Buffer",
-                  907,
-                  1152,
+                  915,
+                  1160,
                   "C++",
                   516,
                   "Go",
@@ -8556,8 +8556,8 @@
                 [
                   "107",
                   "Dirty Flag",
-                  804,
-                  747,
+                  831,
+                  774,
                   "C++",
                   555,
                   "JavaScript",
@@ -9191,7 +9191,7 @@
     {
       "stem": "examples/STATISTICS",
       "title": "LMX: все примеры",
-      "edition": "2026-12-01",
+      "edition": "2026-12-02",
       "sheets": [
         {
           "name": "Обзор",
@@ -10206,13 +10206,13 @@
                 [
                   "Julia / JI03",
                   "Изменение диапазона с сохранением target",
-                  2365,
+                  2512,
                   1230
                 ],
                 [
                   "Julia / JI04",
                   "Сортировка, уникальность и группировка",
-                  2395,
+                  2418,
                   1614
                 ],
                 [
@@ -10224,7 +10224,7 @@
                 [
                   "Perl / PI02",
                   "Срез и изменение диапазона",
-                  3407,
+                  3554,
                   1168
                 ],
                 [
@@ -10236,7 +10236,7 @@
                 [
                   "Perl / PI04",
                   "Группировка с произвольным ключом",
-                  739,
+                  762,
                   568
                 ],
                 [
@@ -10278,7 +10278,7 @@
                 [
                   "Common Lisp (SBCL) / SI04",
                   "Замена диапазона и сохранение target",
-                  1602,
+                  1749,
                   1262
                 ],
                 [
@@ -10290,7 +10290,7 @@
                 [
                   "Common Lisp (SBCL) / SI06",
                   "Мемоизация с явным равенством полного ключа",
-                  1134,
+                  1152,
                   508
                 ],
                 [
@@ -10302,19 +10302,19 @@
                 [
                   "Haskell / H03",
                   "partial",
-                  15501,
+                  15732,
                   699
                 ],
                 [
                   "Haskell / H06",
                   "compose",
-                  13648,
+                  13823,
                   389
                 ],
                 [
                   "Haskell / H07",
                   "lazy, once",
-                  13929,
+                  14104,
                   1309
                 ],
                 [
@@ -10682,7 +10682,7 @@
     {
       "stem": "examples/haskell_comparision/LMX_Comparison_Haskell",
       "title": "LMX / Haskell",
-      "edition": "2026-12-01",
+      "edition": "2026-12-02",
       "sheets": [
         {
           "name": "Примеры",
@@ -10989,19 +10989,19 @@
                 [
                   "H03",
                   "partial",
-                  15501,
+                  15732,
                   699
                 ],
                 [
                   "H06",
                   "compose",
-                  13648,
+                  13823,
                   389
                 ],
                 [
                   "H07",
                   "lazy, once",
-                  13929,
+                  14104,
                   1309
                 ],
                 [
@@ -11055,7 +11055,7 @@
     {
       "stem": "examples/julia_comparison/LMX_Comparison_Julia",
       "title": "LMX / Julia",
-      "edition": "2026-12-01",
+      "edition": "2026-12-02",
       "sheets": [
         {
           "name": "Примеры",
@@ -11413,13 +11413,13 @@
                 [
                   "JI03",
                   "Изменение диапазона с сохранением target",
-                  2365,
+                  2512,
                   1230
                 ],
                 [
                   "JI04",
                   "Сортировка, уникальность и группировка",
-                  2395,
+                  2418,
                   1614
                 ]
               ],
@@ -11452,7 +11452,7 @@
     {
       "stem": "examples/perl_comparison/LMX_Comparison_Perl",
       "title": "LMX / Perl",
-      "edition": "2026-12-01",
+      "edition": "2026-12-02",
       "sheets": [
         {
           "name": "Примеры",
@@ -11774,7 +11774,7 @@
                 [
                   "PI02",
                   "Срез и изменение диапазона",
-                  3407,
+                  3554,
                   1168
                 ],
                 [
@@ -11786,7 +11786,7 @@
                 [
                   "PI04",
                   "Группировка с произвольным ключом",
-                  739,
+                  762,
                   568
                 ],
                 [
@@ -11840,7 +11840,7 @@
     {
       "stem": "examples/SBCL_comparison/LMX_Comparison_SBCL",
       "title": "LMX / Common Lisp (SBCL)",
-      "edition": "2026-12-01",
+      "edition": "2026-12-02",
       "sheets": [
         {
           "name": "Сравнения",
@@ -12173,7 +12173,7 @@
                 [
                   "SI04",
                   "Замена диапазона и сохранение target",
-                  1602,
+                  1749,
                   1262
                 ],
                 [
@@ -12185,7 +12185,7 @@
                 [
                   "SI06",
                   "Мемоизация с явным равенством полного ключа",
-                  1134,
+                  1152,
                   508
                 ]
               ],
@@ -12220,7 +12220,7 @@
     {
       "stem": "STATISTICS_2026-11-22",
       "title": "LMX: сводная статистика",
-      "edition": "2026-12-01",
+      "edition": "2026-12-02",
       "sheets": [
         {
           "name": "Группы",
@@ -12462,8 +12462,8 @@
                   "Сценарии",
                   1,
                   null,
-                  907,
-                  1152,
+                  915,
+                  1160,
                   "C++",
                   516,
                   "Go",
@@ -12474,8 +12474,8 @@
                   "Сценарии",
                   2,
                   null,
-                  1718,
-                  1841,
+                  1745,
+                  1868,
                   "C++",
                   1268,
                   "JavaScript",
@@ -13101,7 +13101,7 @@
                   96,
                   96,
                   "Одна минимальная форма",
-                  "Групповое присваивание принимает поток полей `copy(Pair)` напрямую; внешняя группа вокруг `copy` для этого списка мест не нужна. В обоих стилях сохранены позиционные записи a=2 и b=7, чтение всех правых значений до первой записи и результат 27. Минимальная форма общая."
+                  "`@Pair` передаёт структуру целиком; `copy` поверхностно переносит хранимые адреса её полей. Вычисленный lmx-link раскрывается внутри RHS-группы `(copy(@Pair))`. Обе формы совпадают: правые значения получены до записей a=2 и b=7; результат 27."
                 ],
                 [
                   "R03",

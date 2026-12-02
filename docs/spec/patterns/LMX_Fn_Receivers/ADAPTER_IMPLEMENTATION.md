@@ -50,7 +50,7 @@ The ordinary `FxInputPolicy` structure contains:
 
 `FxSourcePolicy\make` checks ranges, duplicates and total coverage in LMX. Public labels remain `p0…` for generated type shapes; explicit names map to positions before source selection. Autofill is permitted only by the real receiving candidate's dynamic declaration and uses its own names. An unmarked caller can supply the source. No policy is inferred from a signature merely because its type shape matches.
 
-Service dependencies are passed explicitly. Source inputs retain their actual receiving dynamic and required declarations. A new types-only interface has ordinary lexical uninitialized declarations; it receives no invented defaults or automatic dynamic/required marks. Caller fields need no modifier for reading/autofill; dynamic writes into a caller place require that field's `dynamic` declaration under the ordinary lexical write rules.
+Service dependencies are passed explicitly. Source inputs retain their actual receiving dynamic and required declarations. A new types-only interface uses the ordinary lexical declaration state of each type; it receives no invented defaults or automatic dynamic/required marks. Scalar and pointer places may be uninitialized. Array declarations already contain their instance descriptor and apply the declared fixed/dynamic storage contract. Later Array actuals copy elements into the existing selected storage after complete shape/length admission; pointer inputs carry an alias or a changing reference. Caller fields need no modifier for reading/autofill; dynamic writes into a caller place require that field's `dynamic` declaration under the ordinary lexical write rules.
 
 ## 2. The binding point and the real source namespace
 

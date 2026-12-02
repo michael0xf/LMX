@@ -315,7 +315,9 @@ FxFormat:
                 break
         ---
         if: negative != 0
-            out := \FxSeqConcat\concat((out; "-"))
+            int: at length(out)
+            sys\resize(out; FxSeqSize\sum(at; 1; info\maxLength))
+            out[at] := '-'
         return: \FxSeqReverse\reverse(out)
 
 FxParse:

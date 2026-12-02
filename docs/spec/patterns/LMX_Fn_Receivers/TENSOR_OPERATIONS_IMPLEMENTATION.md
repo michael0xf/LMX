@@ -180,8 +180,15 @@ uses `*`/`+`, min-plus uses `+`/`min`, Boolean product uses `&`/`|`, GF(2) uses
 
 The primary Array header remains parent/length/storage. Full TypeRef is a direct
 reference to the canonical type-description Structure. Rank and declared axis
-lengths belong to that type. Capacity is instance reserve, independent of shape;
-capacity=length requires no second reserve descriptor. Mutable access details do
+lengths belong to that type. Every Array declaration creates its instance
+descriptor immediately. Fully specified axes allocate fixed storage, whose length
+cannot change and which has no capacity. At least one unspecified axis gives a
+dynamic instance, with reserve proportional to the specified axes; only a dynamic
+instance can omit its separate reserve entry when capacity=length. A TYPE mention
+interns the shared type descriptor; a pointer TYPE does not create its target
+Array instance. Whole-Array assignment copies elements after complete shape/length
+admission and preserves descriptor, parent, TypeRef, length and storage pointer.
+Mutable access details do
 not mutate a canonical type or add a permanent user-data field to every Array.
 
 An ordinary context reachable through parent can supply source ownership,

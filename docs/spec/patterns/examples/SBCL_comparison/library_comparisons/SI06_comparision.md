@@ -57,7 +57,8 @@ FxMemo:
         @: state (@: operation 0; @: sameKey 0; @: entries 0)
         state\operation := operation
         state\sameKey := sameKey
-        state\entries := (copy(()))
+        @: emptyEntries ()
+        state\entries := emptyEntries
         @: contract FxSignatures\make(info\inputTypes; info\resultType)
         @: failures info\throws
         if: sameKey != 0
@@ -91,7 +92,7 @@ FxMemo:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 1116 | 48 | 1581 |
+| LMX | 1152 | 49 | 1641 |
 | Common Lisp | 508 | 15 | 680 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.
@@ -104,8 +105,8 @@ FxMemo:
 
 - `FxMemoEntry` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `a02ea4be4da7690ed48b6aeebca2fa34f7d189fe1f09a6faf72168429884773f`.
 - `FxMemoState` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `b3c19624a4ad39492e9235a8a5ef0b0664d18ab16eac71b83a37417c0a48f10e`.
-- `FxMemoEngine` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `a684bb0bf23c71f1a87edae6b3731577d9043b79a69f8769826ed39acdbabe1c`.
-- `FxMemo` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `6d452f8cb07839abb4953071d7f349a1499396cb3b5e8ed5740552e3a74ec7cb`.
+- `FxMemoEngine` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `9c3e9b690f6028362e3188247d9f5744efde97df8b692c01e70272d4c6d3381f`.
+- `FxMemo` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `54597b8866a488f77551655f33218c1b1be4ead8cc15b732a36a1ee2f8a8d0e1`.
 
 ## Первичные источники Common Lisp
 

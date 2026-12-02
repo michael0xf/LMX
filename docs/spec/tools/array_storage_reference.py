@@ -9,8 +9,165 @@ from typing import Any, Callable
 
 from array_expression_reference import (
     Array, RankDiagnostic, ShapeDiagnostic, array_value, row_major_strides, shape_from_type, array_type,
+    array_pointer_type, pointer_type, ArrayType, size_of, assign, ProfileError,
 )
 from ternary_slices_reference import SliceSpec, normalize_slice
+
+
+NO_INITIALIZER = object()
+UNWRITTEN_ELEMENT = object()
+UNINITIALIZED_POINTER = object()
+ADDRESS_REJECTED = object()
+
+
+@dataclass
+class ArrayRecord:
+    """The shared TYPE reference and the distinct descriptor in value."""
+    type: Any
+    value: Array
+
+
+@dataclass
+class ArrayPointerRecord:
+    """A pointer place; assignment dispatches once from the obtained RHS type.
+
+    The name is retained for Array declaration tests. The same bounded place
+    mechanism also handles a scalar target or another pointer place.
+    """
+    type: Any
+    value: Any = UNINITIALIZED_POINTER
+    address_resolver: Any = None
+
+    def read_pointer(self):
+        if self.value is UNINITIALIZED_POINTER:
+            raise ProfileError('pointer payload is uninitialized')
+        return PointerValue(self.type, self.value)
+
+    def address(self):
+        # Ordinary @p addresses the pointer place, adding a pointer level.
+        return PointerValue(pointer_type(self.type), self)
+
+    def assign_obtained(self, rhs):
+        if isinstance(rhs, LmxLink):
+            raise ProfileError('lmx-link is a distinct TYPE; use explicit @link for a pointer RHS')
+        if isinstance(rhs, ArrayPointerRecord):
+            rhs = rhs.read_pointer()  # Obtain its pointer value, not its pointee.
+        if isinstance(rhs, PointerValue):
+            if not pointer_admits(self.type, rhs.type):
+                raise ProfileError('RHS pointer does not satisfy the pointer TYPE')
+            self.value = rhs.target
+            return self
+        if type(rhs) in (int, float):
+            # Address conversion/admission, not scalar write-through or a
+            # separate assignment rule for zero. Failure does not try a target write.
+            self.value = admit_numeric_address(self.type, rhs, self.address_resolver)
+            return self
+        if self.value is UNINITIALIZED_POINTER or self.value is None:
+            raise ProfileError('write-through needs a live pointer target')
+        target = self.value
+        if isinstance(target, Array):
+            assign(target, rhs)
+        elif isinstance(target, GraphStructure):
+            target.assign_storage(rhs)
+        elif isinstance(target, ArrayPointerRecord):
+            target.assign_obtained(rhs)
+        elif isinstance(target, ArenaValue):
+            if isinstance(target.value, Array): assign(target.value, rhs)
+            else: target.value = rhs
+        else:
+            raise ProfileError('target write is outside this bounded model')
+        return self
+
+    def assign_from(self, obtain):
+        return self.assign_obtained(obtain())
+
+
+@dataclass(frozen=True)
+class PointerValue:
+    """A typed address; None represents the null admitted by the common address path."""
+    type: Any
+    target: Any
+
+
+@dataclass(frozen=True)
+class NumericAddress:
+    """Opaque host address candidate; this model never dereferences native memory."""
+    value: Any
+
+
+def admit_numeric_address(required, candidate, resolver):
+    """Bounded conversion-table/address-admission entry for numeric RHS.
+
+    The real requirement is checked from stable target address and preceding
+    TypeRef. The host resolver substitutes a test arena/type/conversion table,
+    not a process-memory probe. Zero is admitted here for every pointer TYPE.
+    """
+    if candidate == 0:
+        return None
+    if required.target is None:  # bare @: no target-type requirement
+        return NumericAddress(candidate)
+    if resolver is None:
+        raise ProfileError('typed numeric address admission needs the host resolver')
+    target = resolver(required, candidate)
+    if target is ADDRESS_REJECTED or target is None:
+        raise ProfileError('address does not satisfy the pointer target requirement')
+    return target
+
+
+def pointer_admits(required, actual):
+    if required is actual or required.target is None:
+        return True
+    left, right = required.target, actual.target
+    if not isinstance(left, ArrayType) or not isinstance(right, ArrayType):
+        return False
+    if left.element != right.element:
+        return False
+    if left.axes == (None,):
+        return True
+    return len(left.axes) == len(right.axes) and all(
+        wanted is None or wanted == supplied
+        for wanted, supplied in zip(left.axes, right.axes))
+
+
+def declare_array_pointer(element_type, axes):
+    return ArrayPointerRecord(array_pointer_type(element_type, axes))
+
+
+def declare_array(element_type, axes, *, values=NO_INITIALIZER,
+                  reserve_policy=None, admission=None):
+    """Bounded declaration model; no uninitialized Array representation.
+
+    Fixed declarations allocate all element positions immediately. Unwritten
+    positions are host markers, not a language zero-fill rule. For dynamic
+    declarations the host supplies any nontrivial reserve policy; its unknown-
+    axis factor is intentionally not chosen by this language reference model.
+    """
+    descriptor = array_type(element_type, axes)
+    if values is NO_INITIALIZER:
+        data = ([UNWRITTEN_ELEMENT] * size_of(descriptor.axes)
+                if descriptor.fixed else [])
+    else:
+        data = list(values)
+        if admission and not all(admission(value) for value in data):
+            raise ValueError('initializer element rejected')
+    shape = shape_from_type(descriptor.axes, len(data))
+    capacity = None
+    if not descriptor.fixed:
+        specified = tuple(n for n in descriptor.axes if n is not None)
+        scale = size_of(specified)
+        if reserve_policy is None:
+            if specified and values is NO_INITIALIZER:
+                raise NotImplementedError('supply a host reserve policy for the unspecified axes')
+            capacity = len(data)
+        else:
+            capacity = reserve_policy(scale, len(data))
+            if type(capacity) is not int or capacity < len(data):
+                raise ShapeDiagnostic('reserve must cover initialized elements')
+            if (scale == 0 and capacity != 0) or (scale and capacity % scale):
+                raise ShapeDiagnostic('reserve must respect the explicitly specified axes')
+    value = Array(data, shape, element_type, type_axes=descriptor.axes,
+                  length=len(data), capacity=capacity, admission=admission)
+    return ArrayRecord(descriptor, value)
 
 
 def scalar_offset(array: Array, indices, *, checked=True) -> int:
@@ -201,25 +358,67 @@ class GraphStructure:
     def named_record(self, name):
         return self.names[name].address
 
+    def assign_storage(self, rhs):
+        """Copy a separately selected raw Array value into existing graph slots."""
+        if not isinstance(rhs, VoidPointerArray):
+            raise TypeError('target Array assignment requires a raw pointer Array')
+        addresses = [slot.address for slot in rhs.storage]
+        if len(addresses) != self.length:
+            raise ShapeDiagnostic('Array assignment requires exact length')
+        if any(not isinstance(address, ArenaValue) for address in addresses):
+            raise TypeError('the LMX target requires addresses of arena values')
+        for slot, address in zip(self.storage, addresses):
+            slot.address = address
+
     def assign_named(self, name, value):
-        # The already admitted payload is assigned; the place's type remains.
-        self.named_record(name).value = value
+        # Array assignment writes existing elements; pointer/scalar assignment
+        # updates its ordinary payload. Neither path replaces a declared type.
+        record = self.named_record(name)
+        if isinstance(record.value, Array):
+            assign(record.value, value)
+        elif isinstance(record.value, LmxLink):
+            # This helper explicitly consumes a link value; it is not the
+            # actual-argument expansion mechanism or generic pointer dispatch.
+            record.value = record.value.copy_link_value(value)
+        elif isinstance(record.value, PointerValue):
+            place = ArrayPointerRecord(record.declared_type, record.value.target)
+            place.assign_obtained(value)
+            record.value = place.read_pointer()
+        else:
+            record.value = value
 
 
 @dataclass(frozen=True)
-class LmxPointer:
-    """An admitted pointer shares one existing descriptor, never copies it."""
+class LmxLink:
+    """Distinct lmx-link TYPE referring to an existing LMX Structure Array.
+
+    In code its value is the target address, as is the value of @link. Their
+    TYPEs and translation rules differ. This model does not parse actuals or
+    suppress link expansion; copy_link_value is an explicit link consumer.
+    """
     target: GraphStructure
+    type = 'lmx-link'
 
     def __post_init__(self):
         if not isinstance(self.target, GraphStructure):
-            raise TypeError('lmx requires an existing LMX Structure')
+            raise TypeError('lmx-link requires an existing LMX Structure Array')
         if any(not isinstance(slot.address, ArenaValue) for slot in self.target.storage):
             raise TypeError('Structure slots require addresses of arena values')
 
-    def assign_value(self):
-        # Object identity stands for the one stored machine pointer value.
-        return self
+    @property
+    def value(self):
+        return self.target
+
+    def copy_link_value(self, rhs=NO_INITIALIZER):
+        if rhs is NO_INITIALIZER:
+            return self
+        if isinstance(rhs, LmxLink):
+            return rhs
+        raise TypeError('this explicit consumer requires an lmx-link value')
+
+    def address(self):
+        # @link addresses the target Structure Array, never the link cell.
+        return PointerValue(pointer_type(array_type('@', (None,))), self.target)
 
     def as_void_array(self):
         # Host access adapter only; it shares storage and creates no Lmx header.

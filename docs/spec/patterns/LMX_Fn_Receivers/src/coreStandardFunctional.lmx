@@ -374,7 +374,8 @@ FxStdGroupAdjacent:
             if: starts != 0
                 if: i != 0
                     group\items := FxSeqSlice\slice(heldItems; begin; i)
-                group := (copy(@FxGroup))
+                @: freshGroup (@: key 0; @: items 0)
+                group := freshGroup
                 group\key := key
                 FxSeqPush\append(out; group)
                 begin := i

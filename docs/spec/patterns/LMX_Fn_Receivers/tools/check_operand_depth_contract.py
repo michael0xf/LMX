@@ -109,9 +109,10 @@ def main():
             axis.get('flat_matrix_shape_2x2', {}).get('depth 1 [*]') == 'corresponding row-vector dot products',
             'Positive d counts leading axes, zero is maximum; selected base does not implicitly remap')
     require('Structure participates and reference indexing stays ordinary',
-            'lmx points to an existing LMX structure' in axis.get('structure', '') and
+            'lmx-link references an existing LMX structure' in axis.get('structure', '')
+            and '@link is an ordinary pointer with the same target address' in axis.get('structure', '') and
             r'struct[i]\[j]' in axis.get('structure', ''),
-            'lmx pointer access and direct typed array payloads retain distinct roles')
+            'lmx-link, its target pointer and direct typed array payloads retain distinct roles')
     require('optional depth tested before demand',
             'depthSlot\\supplied = 0' in engine and
             engine.index('depthSlot\\supplied = 0') < engine.index('int: depth \\FxFrameRead\\read(heldFrame; depthIndex)') and

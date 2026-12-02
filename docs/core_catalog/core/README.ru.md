@@ -38,7 +38,7 @@
 | Путь | Семейство | Сигнатура | Исходное тело |
 |---|---|---|---|
 | `graph\types` | `default` | `types(source)` | [RxTypes\types](../../../docs/spec/patterns/LMX_Fn_Receivers/src/reflection.lmx), строка 24 |
-| `graph\names` | `default` | `names(source)` | [RxNames\names](../../../docs/spec/patterns/LMX_Fn_Receivers/src/reflection_bridges.lmx), строка 19 |
+| `graph\names` | `default` | `names(source)` | [RxNames\names](../../../docs/spec/patterns/LMX_Fn_Receivers/src/reflection_bridges.lmx), строка 20 |
 | `graph\signature` | `default` | `signature(operation)` | [RxSignature\signature](../../../docs/spec/patterns/LMX_Fn_Receivers/src/reflection_bridges.lmx), строка 8 |
 | `call\->` | `default` | ``->`(inputTypes...; resultType)` | [FxToTokens\`->`](../../../docs/spec/patterns/LMX_Fn_Receivers/src/fn_operand.lmx), строка 33 |
 | `call\curry` | `default` | `curry(operation)` | [FxLambda\lambda](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_functions.lmx), строка 345 |
@@ -59,10 +59,10 @@
 | `seq\bind` | `Array` | `bind(input; next)` | [FxListBind\bind](../../../docs/spec/patterns/LMX_Fn_Receivers/src/containers.lmx), строка 98 |
 | `seq\traverse` | `default` | `traverse(items; next)` | [FxTraverse\traverse](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 166 |
 | `call\memoize` | `default` | `memoize(operation; sameKey=0)` | [FxMemo\memo](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 120 |
-| `call\fix` | `default` | `fix(operation)` | [FxFix\fix](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 151 |
+| `call\fix` | `default` | `fix(operation)` | [FxFix\fix](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 152 |
 | `graph\select` | `default` | `select(source; indices)` | [RxSelect\select](../../../docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx), строка 10 |
 | `graph\omit` | `default` | `omit(source; indices)` | [RxOmit\omit](../../../docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx), строка 19 |
-| `graph\rename` | `default` | `rename(source; indices; labels)` | [RxRename\rename](../../../docs/spec/patterns/LMX_Fn_Receivers/src/reflection_bridges.lmx), строка 32 |
+| `graph\rename` | `default` | `rename(source; indices; labels)` | [RxRename\rename](../../../docs/spec/patterns/LMX_Fn_Receivers/src/reflection_bridges.lmx), строка 33 |
 | `graph\reorder` | `default` | `reorder(source; permutation)` | [RxReorder\reorder](../../../docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx), строка 28 |
 | `graph\project` | `default` | `project(source; indices)` | [RxProject\project](../../../docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx), строка 37 |
 | `graph\defaults` | `default` | `defaults(source; fallback)` | [RxDefaults\defaults](../../../docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx), строка 48 |
@@ -80,13 +80,13 @@
 | `call\retryCall` | `default` | `retryCall(operation; attempts; args=())` | [FxRetry\retryCall](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_wrappers.lmx), строка 113 |
 | `call\bracket` | `default` | `bracket(acquire; release; action; arguments=())` | [FxAround\around](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_wrappers.lmx), строка 152 |
 | `call\recover` | `default` | `recover(operation; handler)` | [FxRecover\recover](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_wrappers.lmx), строка 194 |
-| `call\adapter` | `default` | `adapter(operation; before; after; contract)` | [FxAdapter\adapter](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 198 |
+| `call\adapter` | `default` | `adapter(operation; before; after; contract)` | [FxAdapter\adapter](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 199 |
 | `call\permute` | `default` | `permute(operation; permutation)` | [FxPermute\permute](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 64 |
-| `call\overload` | `default` | `overload(candidates; accepts; contract)` | [FxOverload\overload](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 334 |
-| `call\predicate` | `default` | `predicate(operation)` | [FxPredicate\predicate](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 229 |
-| `call\guard` | `default` | `guard(operation; accepts)` | [FxGuard\guard](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 296 |
+| `call\overload` | `default` | `overload(candidates; accepts; contract)` | [FxOverload\overload](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 335 |
+| `call\predicate` | `default` | `predicate(operation)` | [FxPredicate\predicate](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 230 |
+| `call\guard` | `default` | `guard(operation; accepts)` | [FxGuard\guard](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 297 |
 | `call\trace` | `default` | `trace(operation; sink)` | [FxTrace\trace](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_wrappers.lmx), строка 256 |
-| `call\contract` | `default` | `contract(operation; pre; post)` | [FxContract\contract](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 275 |
+| `call\contract` | `default` | `contract(operation; pre; post)` | [FxContract\contract](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 276 |
 | `graph\composeData` | `default` | `composeData(code; overlay)` | [RxComposeData\composeData](../../../docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx), строка 198 |
 | `call\record` | `default` | `record(left; right=())` | [FxRecordOperands\record](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_functions.lmx), строка 52 |
 | `maybe\some` | `default` | `some(value)` | [FxSome\some](../../../docs/spec/patterns/LMX_Fn_Receivers/src/containers.lmx), строка 14 |
@@ -107,11 +107,11 @@
 | `seq\all` | `default` | `all(items; accepts)` | [FxSeqAll\all](../../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx), строка 189 |
 | `seq\index` | `default` | `index(items; accepts)` | [FxSeqIndex\index](../../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx), строка 211 |
 | `seq\count` | `default` | `count(items; accepts)` | [FxSeqCount\count](../../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx), строка 233 |
-| `seq\replaceRange` | `default` | `replaceRange(target; begin; end; values)` | [FxSeqReplaceRange\replaceRange](../../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx), строка 13 |
-| `seq\splice` | `default` | `splice(target; begin; end; values)` | [FxSeqSplice\splice](../../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx), строка 71 |
-| `seq\append` | `default` | `append(target; values)` | [FxSeqAppend\append](../../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx), строка 88 |
-| `seq\insert` | `default` | `insert(target; position; values)` | [FxSeqInsert\insert](../../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx), строка 100 |
-| `seq\deleteAt` | `default` | `deleteAt(target; begin; end)` | [FxSeqDeleteAt\deleteAt](../../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx), строка 110 |
+| `seq\replaceRange` | `default` | `replaceRange(target; begin; end; values)` | [FxSeqReplaceRange\replaceRange](../../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx), строка 14 |
+| `seq\splice` | `default` | `splice(target; begin; end; values)` | [FxSeqSplice\splice](../../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx), строка 77 |
+| `seq\append` | `default` | `append(target; values)` | [FxSeqAppend\append](../../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx), строка 94 |
+| `seq\insert` | `default` | `insert(target; position; values)` | [FxSeqInsert\insert](../../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx), строка 106 |
+| `seq\deleteAt` | `default` | `deleteAt(target; begin; end)` | [FxSeqDeleteAt\deleteAt](../../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx), строка 116 |
 | `pattern\literal` | `default` | `literal(value)` | [RxLiteral\literal](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/primitives.lmx), строка 60 |
 | `pattern\oneOf` | `default` | `oneOf(values)` | [RxMembers\oneOf](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/primitives.lmx), строка 103 |
 | `pattern\noneOf` | `default` | `noneOf(values)` | [RxMembers\noneOf](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/primitives.lmx), строка 105 |
@@ -154,7 +154,7 @@
 | `seq\findFirst` | `default` | `findFirst(items; accepts)` | [FxFindFirst\findFirst](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx), строка 10 |
 | `call\allOf` | `default` | `allOf(predicates; contract=0)` | [FxAllOf\allOf](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx), строка 85 |
 | `graph\equalFields` | `default` | `equalFields(first; second; same=0)` | [FxEqualFields\equalFields](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx), строка 37 |
-| `message\retryPost` | `default` | `retryPost(request; retryOn; attempts; delay; firstDelay; maxDelay; timeoutMs; complete)` | [FxRetryPost\retryPost](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx), строка 342 |
+| `message\retryPost` | `default` | `retryPost(request; retryOn; attempts; delay; firstDelay; maxDelay; timeoutMs; complete)` | [FxRetryPost\retryPost](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx), строка 343 |
 | `call\between` | `default` | `between(left; right)` | [FxBetween\between](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonExamples.lmx), строка 10 |
 | `call\iterateUntilStop` | `default` | `iterateUntilStop(iteration; body)` | [FxIterateUntilStop\iterateUntilStop](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonExamples.lmx), строка 26 |
 | `seq\sort` | `default` | `sort(items; compare)` | [FxSort\sort](../../../docs/spec/patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx), строка 16 |
@@ -181,19 +181,19 @@
 | `seq\mapAccumL` | `default` | `mapAccumL(items; seedRecord; step)` | [FxStdMapAccum\mapAccumL](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 339 |
 | `seq\mapAccumR` | `default` | `mapAccumR(items; seedRecord; step)` | [FxStdMapAccum\mapAccumR](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 342 |
 | `seq\groupAdjacent` | `default` | `groupAdjacent(items; keyOf=0; sameKey=0)` | [FxStdGroupAdjacent\groupAdjacent](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 354 |
-| `seq\replicate` | `default` | `replicate(valueRecord; count)` | [FxStdReplicate\replicate](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 392 |
-| `seq\cycle` | `default` | `cycle(items; count; rejectNegative=0)` | [FxStdCycle\cycle](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 410 |
+| `seq\replicate` | `default` | `replicate(valueRecord; count)` | [FxStdReplicate\replicate](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 393 |
+| `seq\cycle` | `default` | `cycle(items; count; rejectNegative=0)` | [FxStdCycle\cycle](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 411 |
 | `text\cycle` | `text` | `cycle(items; count; rejectNegative=0)` | [FxTextCycle\cycle](../../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx), строка 114 |
-| `seq\starmap` | `default` | `starmap(rows; operation)` | [FxStdStarMap\starmap](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 426 |
-| `seq\zipLongest` | `default` | `zipLongest(first; second; fillRecord)` | [FxStdZipLongest\zipLongest](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 447 |
-| `seq\collect` | `default` | `collect(next; limit=-1)` | [FxStdCollect\collect](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 475 |
-| `seq\includes` | `default` | `includes(items; valueRecord; same=0)` | [FxStdMembership\includes](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 501 |
-| `seq\adjoin` | `default` | `adjoin(items; valueRecord; same=0)` | [FxStdAdjoin\adjoin](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 511 |
-| `seq\union` | `default` | `union(first; second; same=0)` | [FxStdSets\union](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 545 |
-| `seq\intersection` | `default` | `intersection(first; second; same=0)` | [FxStdSets\intersection](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 548 |
-| `seq\difference` | `default` | `difference(first; second; same=0)` | [FxStdSets\difference](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 551 |
-| `seq\symmetricDifference` | `default` | `symmetricDifference(first; second; same=0)` | [FxStdSets\symmetricDifference](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 554 |
-| `seq\isSubset` | `default` | `isSubset(first; second; same=0)` | [FxStdSubset\isSubset](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 564 |
+| `seq\starmap` | `default` | `starmap(rows; operation)` | [FxStdStarMap\starmap](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 427 |
+| `seq\zipLongest` | `default` | `zipLongest(first; second; fillRecord)` | [FxStdZipLongest\zipLongest](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 448 |
+| `seq\collect` | `default` | `collect(next; limit=-1)` | [FxStdCollect\collect](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 476 |
+| `seq\includes` | `default` | `includes(items; valueRecord; same=0)` | [FxStdMembership\includes](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 502 |
+| `seq\adjoin` | `default` | `adjoin(items; valueRecord; same=0)` | [FxStdAdjoin\adjoin](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 512 |
+| `seq\union` | `default` | `union(first; second; same=0)` | [FxStdSets\union](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 546 |
+| `seq\intersection` | `default` | `intersection(first; second; same=0)` | [FxStdSets\intersection](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 549 |
+| `seq\difference` | `default` | `difference(first; second; same=0)` | [FxStdSets\difference](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 552 |
+| `seq\symmetricDifference` | `default` | `symmetricDifference(first; second; same=0)` | [FxStdSets\symmetricDifference](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 555 |
+| `seq\isSubset` | `default` | `isSubset(first; second; same=0)` | [FxStdSubset\isSubset](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx), строка 565 |
 | `maybe\mapOption` | `default` | `mapOption(input; transform)` | [FxMapOption\mapOption](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx), строка 12 |
 | `maybe\filterOption` | `default` | `filterOption(input; accepts)` | [FxFilterOption\filterOption](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx), строка 24 |
 | `maybe\orElse` | `default` | `orElse(input; fallback)` | [FxOrElse\orElse](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx), строка 41 |
@@ -216,7 +216,7 @@
 | `graph\setProperty` | `default` | `setProperty(properties; key; value; same=0)` | [FxSetProperty\setProperty](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx), строка 110 |
 | `graph\removeProperty` | `default` | `removeProperty(properties; key; same=0)` | [FxRemoveProperty\removeProperty](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx), строка 124 |
 | `graph\getProperties` | `default` | `getProperties(properties; indicators; same=0)` | [FxGetProperties\getProperties](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx), строка 143 |
-| `graph\asOperand` | `default` | `asOperand(operation; priority)` | [FxAsOperand\asOperand](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx), строка 332 |
+| `graph\asOperand` | `default` | `asOperand(operation; priority)` | [FxAsOperand\asOperand](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx), строка 333 |
 | `graph\mismatch` | `default` | `mismatch(first; second; same=0)` | [FxMismatch\mismatch](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx), строка 205 |
 | `graph\searchSequence` | `default` | `searchSequence(items; pattern; same=0; start=0)` | [FxSearchSequence\searchSequence](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx), строка 226 |
 | `graph\substitute` | `default` | `substitute(items; oldValue; newValue; same=0)` | [FxSubstitute\substitute](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx), строка 244 |
@@ -236,7 +236,7 @@
 | `text\translate` | `default` | `translate(text; from; to; same=0)` | [FxTranslate\translate](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx), строка 231 |
 | `text\format` | `default` | `format(value; base=10) / format(value; profile; arguments=())` | [FxFormat\format](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx), строка 297 |
 | `seq\format` | `profile` | `format(value; base=10) / format(value; profile; arguments=())` | [FxProfileFormat\format](../../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx), строка 53 |
-| `text\parse` | `default` | `parse(text; base=10) / parse(source; profile; arguments=())` | [FxParse\parse](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx), строка 325 |
+| `text\parse` | `default` | `parse(text; base=10) / parse(source; profile; arguments=())` | [FxParse\parse](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx), строка 327 |
 | `seq\parse` | `profile` | `parse(text; base=10) / parse(source; profile; arguments=())` | [FxProfileParse\parse](../../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx), строка 63 |
 | `text\removePrefix` | `default` | `removePrefix(text; affix; same=0)` | [FxRemovePrefix\remove](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx), строка 281 |
 | `text\removeSuffix` | `default` | `removeSuffix(text; affix; same=0)` | [FxRemoveSuffix\remove](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx), строка 287 |

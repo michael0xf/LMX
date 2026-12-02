@@ -78,25 +78,25 @@ FxRecordAdapter:
             FxLabels\labels(1)
         )
         @: state (@: record 0; @FxRecordConstructor: constructor 0)
-        state\record := FxRecordOperands\record
+        state\record := @FxRecordOperands\record
         @: resultType FxKernel\normalizeType(FxTypeTokens\reference[0])
         @: failures FxCaptureFailures\names()
-        []char: body
+        []char: plainBody "return: (p0 node\\state\\record)\n"
+        []char: constructorBody "return: node\\state\\constructor((p0 node\\state\\record))\n"
+        @[]char: body @plainBody
         if: constructor != 0
             state\constructor := constructor
             @: shape FxKernel\signature(constructor)
             resultType := shape\resultType
             failures := FxFailures\union(failures; shape\throws)
-            body := "return: node\\state\\constructor((p0 node\\state\\record))\n"
-        else:
-            body := "return: (p0 node\\state\\record)\n"
+            body := @constructorBody
         @: outputs FxKernel\signatureData((); resultType; ())
         Captured :: (
             copy(inputs)
             required: p0
             copy(outputs)
         )
-        return: FxBuild\make(Captured; body; state; failures)
+        return: FxBuild\make(Captured; \body; state; failures)
 
 FxCaptureOne:
     @: requirement

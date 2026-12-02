@@ -19,9 +19,9 @@
     },
     "implementation": {
       "LMX": {
-        "characters": 27901,
-        "nonwhitespace": 18324,
-        "nonblank_lines": 854
+        "characters": 28177,
+        "nonwhitespace": 18494,
+        "nonblank_lines": 860
       },
       "Perl": {
         "characters": 13257,
@@ -36,14 +36,14 @@
     "foreign": 3963
   },
   "shared_lmx": {
-    "characters": 50609,
-    "nonwhitespace": 33450,
-    "nonblank_lines": 1689
+    "characters": 50901,
+    "nonwhitespace": 33681,
+    "nonblank_lines": 1694
   },
   "unique_lmx_implementation": {
-    "characters": 78517,
-    "nonwhitespace": 51774,
-    "nonblank_lines": 2543
+    "characters": 79085,
+    "nonwhitespace": 52175,
+    "nonblank_lines": 2554
   },
   "rows": [
     {
@@ -69,9 +69,9 @@
       "id": "PI02",
       "title": "Срез и изменение диапазона",
       "language": "LMX",
-      "characters": 5046,
-      "nonwhitespace": 3407,
-      "nonblank_lines": 138
+      "characters": 5275,
+      "nonwhitespace": 3554,
+      "nonblank_lines": 143
     },
     {
       "scope": "implementation",
@@ -105,9 +105,9 @@
       "id": "PI04",
       "title": "Группировка с произвольным ключом",
       "language": "LMX",
-      "characters": 1278,
-      "nonwhitespace": 739,
-      "nonblank_lines": 42
+      "characters": 1325,
+      "nonwhitespace": 762,
+      "nonblank_lines": 43
     },
     {
       "scope": "implementation",

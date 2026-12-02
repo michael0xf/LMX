@@ -231,6 +231,31 @@ class TensorContracts(unittest.TestCase):
         assign(target, reverse, depth=1)
         self.assertEqual(target.values(), [3, 4, 1, 2])
 
+    def test_whole_array_assignment_copies_elements_without_rebinding(self):
+        parent = object()
+        target = Array([1, 2, 3, 4], (2, 2), 'int', parent=parent)
+        source = Array([5, 6, 7, 8], (2, 2), 'int')
+        alias = target
+        before = (id(target), id(target.storage), target.type_descriptor,
+                  target.parent, target.length, target.capacity)
+        self.assertIs(assign(target, source), target)
+        self.assertEqual(alias.values(), [5, 6, 7, 8])
+        self.assertEqual(before, (id(target), id(target.storage), target.type_descriptor,
+                                  target.parent, target.length, target.capacity))
+        source.storage[0] = 99
+        self.assertEqual(target.values(), [5, 6, 7, 8])
+
+    def test_fixed_has_no_capacity_but_equal_length_dynamic_remains_dynamic(self):
+        fixed = Array([1, 2], (2,), 'int')
+        dynamic = Array([1, 2], (2,), 'int', type_axes=(None,))
+        self.assertTrue(fixed.fixed)
+        self.assertIsNone(fixed.capacity)
+        with self.assertRaises(ShapeDiagnostic): fixed.capacity_value()
+        with self.assertRaises(ShapeDiagnostic): Array([1, 2], (2,), 'int', capacity=2)
+        self.assertFalse(dynamic.fixed)
+        self.assertEqual(dynamic.capacity_value(), 2)
+        self.assertIsNone(dynamic.capacity_entry)
+
     def test_admission_failure_does_not_write_prefix(self):
         target = Array([1, 2], (2,), admission=lambda x: x >= 0)
         with self.assertRaises(ProfileError): assign(target, Array([9, -1], (2,)))

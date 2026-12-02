@@ -22,7 +22,7 @@ current [root control case](#root-role-control) and
 **Current receiving-binding contract, 2026-11-29.** Dynamic binding has one meaning: for a visible receiving `dynamic` declaration, ordinary fields of the caller namespace override same-named lexical sources. The caller requires no modifier for reading or own-place filling; a direct dynamic write requires source `dynamic` and the ordinary lexical write conditions. Unmarked receivers remain lexical. The former `private` receiver is removed. Own filled places, external caller places and retained fallback keep their ordinary ownership; actuals/defaults/required checks retain their order. `dynamic: x` is a full computed-type declaration and dynamic permission in one form, with no separate non-dynamic computed-type counterpart. In actual DATA/parent it is a formal position, in CODE an own local; signature/reflection/partial preserve the position and source type computation. `dynamic: int: x` fixes int and permits the same lookup. This changes the current receiving rule; historical runtime receipts below are provenance, not a rerun or proof of the new behavior. Historical build labels using the word private identify those builds, not a current LMX modifier. [Common rule](LMX_semantics.en.md#dynamic-binding).
 
 <a id="binding-callables-20261119"></a>
-## Accepted model through 2026-12-01
+## Accepted model through 2026-12-02
 
 The author's decisions of 2026-11-21 have priority for zero-payload uninit, graph assignment, complete source, and the graph-plus-method-binary program model ([program representation](LMX_semantics.en.md#program-representation)).
 The field-stream correction makes all three receivers consume ordinary CODE arguments in every
@@ -72,19 +72,27 @@ The lexical node operation remains distinct from actual parent(C). Neither impor
 receiving copied fields redefines node as the destination. An old explicit data path cannot be
 mechanically renamed to node without checking the lexical source it should select.
 
-`lmx` is a pointer to an existing LMX Structure. Its value is one stored
-`Lmx *`, not another `parent/length/storage` descriptor. Assignment copies that
-pointer and keeps the receiving place's type. `[]lmx` stores an Array of those
-pointers; `[]@` stores raw void pointers, and `[]int` stores ints directly.
-Dense elements have no individual `{type value}` prefix. Structure storage
-holds addresses of the value parts of typed arena records. Its name table maps
-names to **slot addresses**, not to the record addresses held in the slots.
+`lmx` is the distinct **lmx-link** TYPE referring to the Array representing an
+existing LMX Structure. It is neither that Array value nor an ordinary pointer
+TYPE. In code, both the link and explicit `@link` have the same value: the address
+of the target Structure. Their TYPEs and translation rules differ. `@link` yields
+an ordinary pointer to that target, not the address of the link cell and not an
+extra pointer level. Ordinary `@p`, where p is an ordinary pointer variable,
+continues to address p's cell. A consumer that explicitly accepts a link value
+copies that reference without allocating another `parent/length/storage` header.
+This does not bypass lmx-link expansion in the ordinary actual-argument stream.
+`[]lmx` stores lmx-links; `[]@` stores raw void-pointer values and `[]int` stores
+ints directly. Dense elements have no individual `{type value}` prefix.
+Structure storage holds addresses of the value parts of typed arena records.
+Its name table maps names to **slot addresses**, not the addresses held there.
 
 The default conversion is directed: `lmx` can be admitted to `[]@`, but an
 arbitrary `[]@` does not implicitly narrow to `lmx`. The graph-address contract
 must be validated. An Array pointer can use ordinary Array access without an
 extra header allocation; indexability alone does not enable `lmx` expansion.
-Named writes change the admitted value of a typed place; raw `[]@` element
+Named Array writes copy admitted elements into existing storage; ordinary pointer writes
+use pointer/address admission or target-write behavior from the obtained RHS type,
+including numeric-address conversion under `satisfies`. Raw `[]@` element
 writes replace the stored address while preserving the slot's name. Dense int
 element writes store ints. [Storage contract](ARRAY_STORAGE.en.md#direct-storage).
 
@@ -104,13 +112,59 @@ binding, actual selection, common admission, expression evaluation, copying, nat
 and source serialization. Avoid adding branches keyed to the demonstration names iteration,
 item, body, add, or a particular primitive spelling.
 
+### Array declaration and writes, 2 December 2026
+
+An Array declaration immediately creates its instance `Lmx(parent/length/storage)`
+in `value`; `type` refers to the shared canonical Array TYPE description. There
+is no uninitialized Array. Primitive-element initialization is separate: allocation
+does not promise zero-filled elements. Every consumed Array TYPE is materialized
+or interned even when used only as the target of `@[]T` or another pointer TYPE.
+A pointer TYPE refers to its target description; a pointer-only declaration does
+not allocate a target Array instance and may retain ordinary uninitialized pointer
+state.
+
+If all axis lengths are specified, declaration immediately allocates fixed storage
+for their product, including a zero product. This fixed Array has no capacity and
+its length cannot change. If any axis length is unspecified, the Array is dynamic;
+reserve is proportional to the explicitly specified axes without a prescribed
+unknown-axis factor. Only dynamic Arrays have `sys\capacity`/`sys\reserve` and
+admitted resize. A dynamic instance may omit its extra reserve entry when capacity
+equals length, but it remains dynamic. Fixed Arrays do not obtain synthetic capacity
+from length. Rank/axis constraints belong to shared TYPE; reserve and access/lifetime
+context belong to the instance and do not create a reserve-specific TYPE.
+
+Array `:=` copies elements into the existing destination storage. Exact shape,
+element admission and the pre-write RHS snapshot remain required. Descriptor,
+parent, TypeRef, length and storage pointer remain the destination's. Resize is
+separate; passing the same Array by reference uses pointers. All ordinary pointer types support admitted target operations transparently.
+For assignment, obtain RHS once and use its type and the existing conversion/
+`satisfies` contract. A pointer RHS assigns the pointer itself under its pointer
+TYPE admission. A numeric RHS is an address candidate: bare `@` accepts every
+numeric address, and a typed pointer checks that address against its target
+requirement. Addresses are stable; the TypeRef immediately before the target
+value supplies the type used by `satisfies` and the conversion table. Zero is
+admitted by this same address contract and resets the pointer; it is not a
+separate assignment rule. Failed address admission does not fall back to writing
+the numeric value into the pointee. A nonpointer, nonnumeric Array RHS instead
+copies elements into the existing target Array storage. Never dereference a
+pointer RHS to find another assignment interpretation or obtain RHS twice.
+Repeated pointer depth preserves the full receiving requirement. An absent/null
+target cannot supply a write-through place. `lmx-link` has a distinct TYPE and
+translation contract; use explicit `@link` for the target address supplied to an
+ordinary pointer. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
+
+See [declaration](ARRAY_STORAGE.en.md#array-declaration),
+[fixed/dynamic](ARRAY_STORAGE.en.md#fixed-and-dynamic),
+[TYPE materialization](ARRAY_STORAGE.en.md#type-materialization) and
+[element assignment](ARRAY_STORAGE.en.md#mutation).
+
 <a id="l1-status"></a>
 ## 2. Generated L1 and machine boundaries
 
 Generated L1 preserves the accepted flat declaration order: name, requirement, and initial value.
 A type expression is distinct from declaring a named place. Language Arrays use the common flat
-Lmx descriptor and variable length; raw C storage belongs to an explicit C-door contract, not to
-a second fixed Array model. Exact scalar types, pointer depth, shape, signedness, and lifetime
+Lmx descriptor, with fixed/dynamic size behavior from the complete TYPE. Raw C
+storage belongs to its explicit C-door contract. Exact scalar types, pointer depth, shape, signedness, and lifetime
 remain target-machine concerns under L2, and a foreign pointer is not automatically a tagged
 graph record.
 
@@ -276,7 +330,7 @@ exception. All other used mutable graph material is copied. Native reuse must
 still satisfy body/ABI compatibility; merge does not compile or register code,
 capture activation locals, extend stored stack lifetimes or duplicate external
 native resources. Each merge has its own map. This graph construction does not
-change ordinary lmx assignment, which still copies only the pointer value.
+change explicit link-value copying, which shares the existing target; the ordinary actual-argument stream still expands lmx-links.
 
 Within one merge, the first source fixes model order. Later compatible matching
 fields replace the admitted values of those model places, retaining their
@@ -2015,3 +2069,12 @@ generators, checks or preserved procedural variants.
 ## Current integration obligations
 
 This edition applies only the uploaded documentation and its three root specifications. Current source implementations are an integration proposal, not evidence that the interpreter or native backend already supports them. P0 retains composed heads and every group; runtime type normalization/interning and the directed checked-type table use the same existing context across interpreter and native. Plain graph mutation and interpretation do not require compile/endturn. The source acceptance matrix records pending kernel executions separately from publication checks. See [the unified contract](CORE_SEQUENCES_REGEX.en.md#acceptance).
+
+Current Array integration must preserve the declaration/type/instance distinction,
+fixed storage without capacity, dynamic reserve, and element assignment without
+descriptor replacement. Ordinary pointer assignment uses address conversion and
+`satisfies` for numeric RHS, including zero; Array RHS keeps target-storage copying.
+The distinct lmx-link TYPE and explicit `@link` retain their translation contract.
+See the [storage rules](ARRAY_STORAGE.en.md#array-declaration) and the
+[design review](../../design/astra/STORAGE_AND_WRITES.md). Historical receipts above
+remain evidence for their recorded revisions, not acceptance of these additions.

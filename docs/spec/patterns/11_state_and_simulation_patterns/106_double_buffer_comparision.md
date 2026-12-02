@@ -45,9 +45,9 @@ BufferMake:
         []int: current [copy(cells)]
         []int: next []
         sys\resize(next; length(cells))
-        @: state (copy(@Buffers))
-        state\current := current
-        state\next := next
+        @: state (@: current 0; @: next 0)
+        state\current := @current
+        state\next := @next
         return: state
 
 Ring:
@@ -68,7 +68,7 @@ Publish:
     @Buffers: state
     return: @
     swap:
-        (state\current state\next) := state\next state\current
+        (state\current state\next) := (state\next state\current)
         return: state
 ```
 
@@ -233,8 +233,8 @@ A binary ring evolves synchronously from two neighbours of the previous generati
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 907 | 58 |
-| LMX — функциональный | 1152 | 66 |
+| LMX — процедурный | 915 | 58 |
+| LMX — функциональный | 1160 | 66 |
 | C++ | 516 | 19 |
 | Go | <span style="color:#176233"><u>478</u></span> | 28 |
 

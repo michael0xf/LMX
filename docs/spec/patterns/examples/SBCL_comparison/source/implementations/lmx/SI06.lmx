@@ -42,7 +42,8 @@ FxMemo:
         @: state (@: operation 0; @: sameKey 0; @: entries 0)
         state\operation := operation
         state\sameKey := sameKey
-        state\entries := (copy(()))
+        @: emptyEntries ()
+        state\entries := emptyEntries
         @: contract FxSignatures\make(info\inputTypes; info\resultType)
         @: failures info\throws
         if: sameKey != 0

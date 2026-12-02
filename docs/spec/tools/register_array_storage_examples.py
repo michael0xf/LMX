@@ -10,8 +10,8 @@ SPEC = Path(__file__).resolve().parents[1]
 DOCS = SPEC.parent
 EXAMPLES = SPEC / "examples/array_storage"
 CATALOG = EXAMPLES / "doc_examples"
-REVISION = "2026-12-01"
-REPORT = SPEC / "validation/array_storage_examples_20261201.json"
+REVISION = "2026-12-02"
+REPORT = SPEC / "validation/array_storage_examples_20261202.json"
 BEGIN = "<!-- generated-source-blocks:start -->"
 END = "<!-- generated-source-blocks:end -->"
 
@@ -75,8 +75,8 @@ def expected_files():
 Регистратор сверяет исходники и Markdown. Колонки p0/build/run сохраняют
 отдельно записанные исторические результаты Graph. Прочерк означает отсутствие прогона.
 У отрицательных примеров `answered 2` означает проверенную диагностику
-формы при построении графа. Изменённые 004 и 009 имеют P0/build/runtime NOT_RUN;
-исторические результаты не распространяются на его новую редакцию.
+формы при построении графа. Изменённые и новые исходники имеют отдельные P0/build/runtime NOT_RUN;
+исторические результаты не распространяются на их новую редакцию.
 
 Повторная синхронизация: `python spec/tools/register_array_storage_examples.py`
 из docs; проверка без записи — та же команда с `--check`.
@@ -93,11 +93,12 @@ def expected_files():
         "positive": len(cases["positive"]), "negative": len(cases["negative"]),
         "cases": receipts, "production_execution": "NOT_RUN",
         "recorded_case_evidence": production,
-        "execution_note": "This registration run does not execute production P0, the translator or LMX runtime. Per-case production statuses retain previously recorded evidence; revised cases 004 and 009 remain NOT_RUN.",
+        "execution_note": "This registration run does not execute production P0, the translator or LMX runtime. Per-case production statuses retain previously recorded evidence; revised and new cases remain NOT_RUN unless separately verified.",
         "historical_reports": [
             "validation/array_storage_examples_20261126.json",
             "validation/array_storage_examples_20261127.json",
             "validation/array_storage_examples_20261130.json",
+            "validation/array_storage_examples_20261201.json",
         ],
         "normalization": "LF and exactly one final LF; all other source bytes retained",
     }, ensure_ascii=False, indent=2) + "\n"

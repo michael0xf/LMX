@@ -144,8 +144,25 @@ def left_view(region):
 
 @dataclass(frozen=True)
 class LmxLink:
-    """A host stand-in for a value whose actual type is lmx."""
+    """Distinct lmx-link TYPE; value is the target Structure address."""
     target: Any
+
+
+@dataclass(frozen=True)
+class PointerValue:
+    """Host stand-in for an ordinary pointer, not the lmx-link TYPE."""
+    target: Any
+
+
+def address_of_link(link):
+    """Model @link lowering: same target value, different TYPE, no slot address.
+
+    This does not parse or add @call syntax, nor model general @variable.
+    The caller supplies the already obtained link; it is never reevaluated.
+    """
+    if not isinstance(link, LmxLink):
+        raise TypeError("address_of_link requires an lmx-link")
+    return PointerValue(link.target)
 
 
 @dataclass(frozen=True)

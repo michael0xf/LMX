@@ -73,11 +73,11 @@ client,P24,Освобождение ресурса при успехе и иск
 client,P24,Освобождение ресурса при успехе и исключении,Perl,foreign,365,521,18,521,15c07abce9af1e0a0d3137b3c5109405e2b1f5ff2f5e43b6ea34c6fd9e271327
 implementation,PI01,Общие последовательные коллекции,LMX,shared,3105,4928,167,4928,ebd86d302b4672fcd69c48ebea30ae827cbbce243f3026add7499dc2f4327e5c
 implementation,PI01,Общие последовательные коллекции,Perl,shared,1387,1937,85,1937,2cdb73ee39d5da97327beecdf4be8d8540ef8caed8955e653a11bfa6acad17d9
-implementation,PI02,Срез и изменение диапазона,LMX,shared,3407,5046,138,5046,4580a85037618724e089e8b26dff7f1710abbfaf35519e4caeaf5e7f799cc245
+implementation,PI02,Срез и изменение диапазона,LMX,shared,3554,5275,143,5275,34123781a2748b5ee57fd95f56b7bc0e1777c012aeb5ace307c96b0a1da1007b
 implementation,PI02,Срез и изменение диапазона,Perl,shared,1168,1532,50,1532,e235b4787c9f5f40323dc2db5295dfacbd468a3d90cf70abe493a052e5b48c53
 implementation,PI03,Стабильная сортировка и unique,LMX,shared,1656,3170,91,3170,0e1f86f0b34b6feef87186003a233d4a6537d69362a56b620b1113de9f166c46
 implementation,PI03,Стабильная сортировка и unique,Perl,shared,1174,1745,55,1745,739b7dbb19e3cb89f723fdbdc12e5eb4c60899f79aa000d7ccca01c669317937
-implementation,PI04,Группировка с произвольным ключом,LMX,shared,739,1278,42,1278,19a4cae0c4241c8359cc840120b30c3f6bd4cade2ff941b39e9c4a5d270eb713
+implementation,PI04,Группировка с произвольным ключом,LMX,shared,762,1325,43,1325,cbeae8b6bbe7da488f62565efd7bd64c9b60c9e742905682c2891989369ac5c1
 implementation,PI04,Группировка с произвольным ключом,Perl,shared,568,827,26,827,c795ce2952eee4bd7638209b2fda4c0b0754cf6ca4452c8f2e783c066ed6fb84
 implementation,PI05,Композиция записей и копирование data-графа,LMX,shared,71,106,6,106,4ed27df02fe433d37390af11adba8b6211a78882f8407bc15630ee82a3da4209
 implementation,PI05,Композиция записей и копирование data-графа,Perl,shared,1002,1370,44,1370,6054dc4848b78f150aea41928f188ed697294741d0a93929c7fc785d5b2509dc

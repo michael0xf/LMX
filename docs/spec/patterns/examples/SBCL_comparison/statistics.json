@@ -1,6 +1,6 @@
 {
   "suite": "sbcl",
-  "edition": "2026-12-01",
+  "edition": "2026-12-02",
   "method": "Full Unicode nonwhitespace source counts including every Throws. Both LMX styles are primary comparisons; lmx is only a functional compatibility mirror.",
   "counts": {
     "examples": 24,
@@ -68,10 +68,10 @@
   },
   "implementation_primary_totals": {
     "lmx": {
-      "characters_nonwhitespace": 8910,
-      "characters_all": 14157,
-      "nonblank_lines": 427,
-      "utf8_bytes": 14157
+      "characters_nonwhitespace": 9075,
+      "characters_all": 14415,
+      "nonblank_lines": 433,
+      "utf8_bytes": 14415
     },
     "foreign": {
       "characters_nonwhitespace": 5619,
@@ -1101,11 +1101,11 @@
       ],
       "dependency_role": "selected_clients",
       "lmx": {
-        "characters_nonwhitespace": 1602,
-        "characters_all": 2420,
-        "nonblank_lines": 57,
-        "utf8_bytes": 2420,
-        "sha256": "fe3a72a4144e51bb7d4c10883361be5806ecfda724da1690ab1a45481cd31640"
+        "characters_nonwhitespace": 1749,
+        "characters_all": 2649,
+        "nonblank_lines": 62,
+        "utf8_bytes": 2649,
+        "sha256": "c66fde25f93cd77230526719965d708d086eceabccba4184319a287b6ad7fd76"
       },
       "foreign": {
         "characters_nonwhitespace": 1262,
@@ -1145,11 +1145,11 @@
       ],
       "dependency_role": "functional_clients",
       "lmx": {
-        "characters_nonwhitespace": 1134,
-        "characters_all": 1612,
-        "nonblank_lines": 48,
-        "utf8_bytes": 1612,
-        "sha256": "cdca2f09657c8c824b6b4a3f9bdd3723ff4b667b1ecda24f4859ee48f2b9185a"
+        "characters_nonwhitespace": 1152,
+        "characters_all": 1641,
+        "nonblank_lines": 49,
+        "utf8_bytes": 1641,
+        "sha256": "5bb79f7b7d2c6f5a980180e7371a6a0ecd21493056a44531943e33db2121de8b"
       },
       "foreign": {
         "characters_nonwhitespace": 508,
@@ -1163,10 +1163,10 @@
   "alternatives": [],
   "dependency_closure": {
     "LMX": {
-      "characters_with_whitespace": 14195,
-      "characters_without_whitespace": 8940,
-      "nonblank_lines": 429,
-      "utf8_bytes": 14195
+      "characters_with_whitespace": 14415,
+      "characters_without_whitespace": 9075,
+      "nonblank_lines": 433,
+      "utf8_bytes": 14415
     },
     "Common Lisp": {
       "characters_with_whitespace": 7585,

@@ -1,28 +1,38 @@
 # Array expressions, operation depth and indexed operations
 
+**Array assignment and declaration, 2 December 2026.** An Array declaration creates its own instance descriptor in `value`; there is no `uninit:Array`. `A := B` copies admitted elements into A's existing `storage`. It preserves A's descriptor, `parent`, TypeRef, `length`, storage address and reserve; it neither aliases B nor silently resizes A. Shape/admission checks and the required RHS snapshot precede stores. An explicit allowed resize of a dynamic Array is a separate operation. References are passed as pointers.
+
+If every axis length is specified at creation, storage for the complete fixed extent is allocated immediately; the Array has no capacity and never changes size. A zero extent is still specified. Any unspecified axis makes the Array dynamic; its reserve is proportional to the explicitly specified axes under the allocation policy. Initializer length and `capacity == length` do not turn a dynamic Array into a fixed one. Creating an Array does not promise zero values for unspecified primitive elements.
+
+Every Array TYPE occurrence, including the target type in `@[]T`, obtains the shared canonical type descriptor. Constructing a typed pointer TYPE also obtains its canonical descriptor and retains the target TypeRef. The `type` field has an actual target; this is not deferred until an Array instance exists. A pointer declaration alone does not create that target instance. The shared TYPE descriptor and the instance descriptor in `value` are distinct. [Declaration](ARRAY_STORAGE.en.md#array-declaration) · [Fixed and dynamic](ARRAY_STORAGE.en.md#fixed-and-dynamic) · [TYPE materialization](ARRAY_STORAGE.en.md#type-materialization).
+
+`lmx` is the distinct **lmx-link** type: a reference to the existing Array that represents an LMX Structure, not that Array value or an ordinary pointer type. A bare Structure mention is such a link. `@link` yields an ordinary pointer directly to the target Structure, not the address of the link record and not a double pointer. The link and that pointer have the same `value` — the target Structure address — but different types and translation rules. A reached nonoperator lmx-link expands in expressions and actual sequences, including a computed link; `@link` passes the Structure whole. [lmx-link](LMX_semantics.en.md#lmx-link).
+
+Ordinary pointers transparently support target field access, indexing, calls and the applicable target-assignment operations. Assigning an address to a pointer uses the existing conversion table and `satisfies` on that address. A numeric RHS is an address candidate: zero passes the same check, bare `@` admits every numeric address, and `@int: p; p := 16384` checks address 16384 for `@int` rather than rejecting its numeric spelling or writing 16384 into the target int. Addresses are stable and the TypeRef before `value` supplies the addressed value’s type. A pointer-valued RHS retains its TYPE. Failed address admission does not trigger a second interpretation as target assignment. When the target-assignment contract consumes an Array value through a pointer to Array, it copies elements into the existing target storage without replacing the descriptor. Bare lmx-link follows its distinct expansion rule; `@link` supplies the target pointer. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
+
 This chapter is the Array-facing entry to the complete normative [tensor specification](TENSOR_EXPRESSIONS.md). Written operator bodies follow the [bracket subparser](BRACKET_SUBPARSER.en.md); ordinary expressions, names, roles and live graph traversal retain their common rules. These are documentation and implementation contracts, not a claim that production parsing or execution has passed.
 
 ## 1. Values, types and selection
 
-`lmx` is a pointer to an existing LMX Structure, whose storage holds addresses
+`lmx` is the lmx-link reference type targeting an existing LMX Structure. The target Array storage holds addresses
 of graph-record values. `[]@` is an ordinary Array of raw void pointers; `[]int`
-stores int values directly, and `[]lmx` stores Structure pointers. These contracts
+stores int values directly, and `[]lmx` stores lmx-link values. These contracts
 must not be conflated. Array operations use the actual admitted element type;
 a method that cannot consume an element diagnoses that application. Text remains
 an Array with its declared character element type.
 
 In an Expression or argument sequence, a nonoperator `lmx` is expanded at its
 current position and processing resumes at its first inserted occurrence.
-The rule applies equally to a computed `lmx` result. An ordinary Array or an
+The rule applies equally to a computed `lmx` result. Explicit `@link` instead supplies an ordinary pointer whose value is the same target Structure address; it does not expand or introduce another pointer level. An ordinary Array or an
 anonymous grouping region does not acquire this behavior merely from its graph
 representation. A whole Structure is passed explicitly as `@Struct`. Grouping
 selects occurrences without executing them; each operation obtains values,
 places or unevaluated expressions according to its own contract.
 
 The existing Array object retains `parent/length/storage`; a `lmx` value stores
-only a pointer to that object, with no duplicated header. TypeRef points directly to a canonical immutable type description. The complete normalized left declaration determines that type: `[2][3]int` retains shape `(2,3)`, whereas `[][]int` retains two unspecified extents. Initializer rows validate rectangularity and flatten data without silently specializing `[][]int`. An operation obtains dimensions from the actual type, uniquely derivable information and its available instance access context; missing required dimensions cause a diagnostic. Flat operations remain valid when they do not need those dimensions.
+the address of that object as a link value, with no duplicated header. TypeRef points directly to a canonical immutable type description. The complete normalized left declaration determines that type: `[2][3]int` retains shape `(2,3)`, whereas `[][]int` retains two unspecified extents. Initializer rows validate rectangularity and flatten data without silently specializing `[][]int`. An operation obtains dimensions from the actual type, uniquely derivable information and its available instance access context; missing required dimensions cause a diagnostic. Flat operations remain valid when they do not need those dimensions.
 
-The system parent provides the complete instance descriptor/context, including a View's source and access map when needed. It is constructed with ordinary Structure templates and deep merge; copy only transfers ready field addresses and shares their targets. No extra LMX header field or second type system is introduced. Equality of length and capacity removes the need for extra reserve information; it does not forbid a parent context needed for lifetime or access. [Storage](ARRAY_STORAGE.en.md) distinguishes type, capacity and instance context.
+The instance descriptor itself is in the Array's value. The system parent can provide the instance access/lifetime context, including a View's source and access map when needed. That context is constructed with ordinary Structure templates and deep merge; copy only transfers ready field addresses and shares their targets. No extra LMX header field or second type system is introduced. For a dynamic Array, equality of length and capacity removes the need for extra reserve information; a fixed Array has no capacity; it does not forbid a parent context needed for lifetime or access. [Storage](ARRAY_STORAGE.en.md) distinguishes type, capacity and instance context.
 
 Stored references and ordinary graph identity are preserved. `struct[i]\[j]` is ordinary indexed path traversal, not evidence of another flat axis. A Structure containing Arrays can be consumed by methods that accept those values, but a rectangular tensor extent is not inferred from arbitrary nested fields or the first element.
 

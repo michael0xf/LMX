@@ -1,100 +1,148 @@
-﻿suite,id,title,status,LMX_procedural_characters,LMX_functional_characters,foreign_language,foreign_characters,foreign_per_LMX_procedural,foreign_per_LMX_functional,LMX_procedural_nonblank_lines,LMX_functional_nonblank_lines,foreign_nonblank_lines,LMX_procedural_source,LMX_functional_source,style_relation
-haskell,H01,Replace and invoke a first-class callable,complete_pair,193,193,Haskell,256,1.3264248704663213,1.3264248704663213,14,14,10,haskell_comparision/source/lmx/H01.lm3,haskell_comparision/source/lmx/H01.lm3,same_minimal_form
-haskell,H02,Named signature positions versus candidate names,related_analogy,246,216,Haskell,332,,,14,12,10,haskell_comparision/source/lmx/procedural/H02.lm3,haskell_comparision/source/lmx/H02.lm3,distinct
-haskell,H03,Independent bound prefixes and residual callable admission,complete_pair,503,241,Haskell,137,0.27236580516898606,0.5684647302904564,31,14,7,haskell_comparision/source/lmx/procedural/H03.lm3,haskell_comparision/source/lmx/H03.lm3,distinct
-haskell,H04,Overrideable copied default,complete_pair,266,206,Haskell,162,0.6090225563909775,0.7864077669902912,17,13,5,haskell_comparision/source/lmx/procedural/H04.lm3,haskell_comparision/source/lmx/H04.lm3,distinct
-haskell,H05,Dynamic and lexical binding after a graph copy,related_analogy,269,257,Haskell,362,,,19,17,14,haskell_comparision/source/lmx/procedural/H05.lm3,haskell_comparision/source/lmx/H05.lm3,distinct
-haskell,H06,Order of two composed computations,complete_pair,223,167,Haskell,67,0.3004484304932735,0.40119760479041916,15,11,3,haskell_comparision/source/lmx/procedural/H06.lm3,haskell_comparision/source/lmx/H06.lm3,distinct
-haskell,H07,Prepared value versus raw source occurrence,related_analogy,325,325,Haskell,582,,,22,22,16,haskell_comparision/source/lmx/H07.lm3,haskell_comparision/source/lmx/H07.lm3,same_minimal_form
-haskell,H08,Owned formal copy versus caller place,related_analogy,134,134,Haskell,285,,,17,17,10,haskell_comparision/source/lmx/H08.lm3,haskell_comparision/source/lmx/H08.lm3,same_minimal_form
-haskell,H09,Finite iterator with a live declaration and body,related_analogy,287,287,Haskell,569,,,27,27,22,haskell_comparision/source/lmx/H09.lm3,haskell_comparision/source/lmx/H09.lm3,same_minimal_form
-haskell,R01,Merge an existing record and add a field,related_analogy,186,185,Haskell,293,,,11,11,9,haskell_comparision/source/lmx/procedural/R01.lm3,haskell_comparision/source/lmx/R01.lm3,distinct
-haskell,R02,Copy a field stream into group assignment,related_analogy,96,96,Haskell,192,,,10,10,8,haskell_comparision/source/lmx/R02.lm3,haskell_comparision/source/lmx/R02.lm3,same_minimal_form
-haskell,R03,Imported parent identity versus copied parent identity,related_analogy,231,231,Haskell,568,,,15,15,19,haskell_comparision/source/lmx/R03.lm3,haskell_comparision/source/lmx/R03.lm3,same_minimal_form
-haskell,R04,"Computed initializer, local write and repeated activation",related_analogy,383,383,Haskell,514,,,26,26,21,haskell_comparision/source/lmx/R04.lm3,haskell_comparision/source/lmx/R04.lm3,same_minimal_form
-haskell,R06a,Graph copy preserving shared targets,related_analogy,196,196,Haskell,909,,,11,11,31,haskell_comparision/source/lmx/R06a.lm3,haskell_comparision/source/lmx/R06a.lm3,same_minimal_form
-haskell,R06b,Graph copy preserving a cycle,related_analogy,146,146,Haskell,911,,,10,10,31,haskell_comparision/source/lmx/R06b.lm3,haskell_comparision/source/lmx/R06b.lm3,same_minimal_form
-haskell,R07,User operand and preserved computation,related_analogy,156,156,Haskell,217,,,12,12,10,haskell_comparision/source/lmx/R07.lm3,haskell_comparision/source/lmx/R07.lm3,same_minimal_form
-haskell,R09,Uninitialized payload and local versus graph write,related_analogy,189,189,Haskell,454,,,13,13,17,haskell_comparision/source/lmx/R09.lm3,haskell_comparision/source/lmx/R09.lm3,same_minimal_form
-haskell,A01,Shared structural slots and replacement field identity,related_analogy,128,128,Haskell,486,,,11,11,14,haskell_comparision/source/lmx/A01.lm3,haskell_comparision/source/lmx/A01.lm3,same_minimal_form
-haskell,V02,Whole ASCII ticket-code predicate,complete_pair,226,160,Haskell,146,0.6460176991150443,0.9125,19,6,7,haskell_comparision/source/lmx/procedural/V02.lm3,haskell_comparision/source/lmx/V02.lm3,distinct
-haskell,V03,Inject a read dependency and check interaction counts,complete_pair,327,317,Haskell,459,1.4036697247706422,1.4479495268138802,24,22,14,haskell_comparision/source/lmx/procedural/V03.lm3,haskell_comparision/source/lmx/V03.lm3,distinct
-haskell,V04,Distinguish a named failure from a numeric result,complete_pair,159,159,Haskell,257,1.6163522012578617,1.6163522012578617,16,16,9,haskell_comparision/source/lmx/V04.lm3,haskell_comparision/source/lmx/V04.lm3,same_minimal_form
-haskell,V05,Command/read integration check and fault modes,complete_pair,596,596,Haskell,885,1.4848993288590604,1.4848993288590604,39,39,31,haskell_comparision/source/lmx/V05.lm3,haskell_comparision/source/lmx/V05.lm3,same_minimal_form
-haskell,M01,Serial state updates at one Message owner,complete_pair,93,93,Haskell,425,4.56989247311828,4.56989247311828,9,9,14,haskell_comparision/source/lmx/M01.lm3,haskell_comparision/source/lmx/M01.lm3,same_minimal_form
-haskell,M05,Void Message procedure without a fabricated reply,related_analogy,49,49,Haskell,289,,,5,5,11,haskell_comparision/source/lmx/M05.lm3,haskell_comparision/source/lmx/M05.lm3,same_minimal_form
-julia,J01,Полуоткрытый диапазон с направлением,complete_pair,375,110,Julia,109,0.2906666666666667,0.990909090909091,20,8,3,julia_comparison/source/lmx/procedural/J01.lm3,julia_comparison/source/lmx/J01.lm3,distinct
-julia,J02,Копия среза,complete_pair,370,83,Julia,90,0.24324324324324326,1.0843373493975903,15,8,4,julia_comparison/source/lmx/procedural/J02.lm3,julia_comparison/source/lmx/J02.lm3,distinct
-julia,J03,Последние уникальные события из журнала,complete_pair,484,96,Julia,66,0.13636363636363635,0.6875,21,6,4,julia_comparison/source/lmx/procedural/J03.lm3,julia_comparison/source/lmx/J03.lm3,distinct
-julia,J04,Отбор по числовой маске,complete_pair,360,86,Julia,97,0.26944444444444443,1.127906976744186,16,7,4,julia_comparison/source/lmx/procedural/J04.lm3,julia_comparison/source/lmx/J04.lm3,distinct
-julia,J05,Энергия отклонений от опорного показания,complete_pair,133,107,Julia,66,0.49624060150375937,0.616822429906542,12,8,4,julia_comparison/source/lmx/procedural/J05.lm3,julia_comparison/source/lmx/J05.lm3,distinct
-julia,J06,Уникальные задания для нечётного раздела,complete_pair,243,110,Julia,59,0.24279835390946503,0.5363636363636364,17,6,4,julia_comparison/source/lmx/procedural/J06.lm3,julia_comparison/source/lmx/J06.lm3,distinct
-julia,J07,Последовательные списания и возвраты с нижней границей,complete_pair,131,228,Julia,95,0.7251908396946565,0.4166666666666667,13,16,4,julia_comparison/source/lmx/procedural/J07.lm3,julia_comparison/source/lmx/J07.lm3,distinct
-julia,J08,История отрицательных остатков,complete_pair,225,208,Julia,90,0.4,0.4326923076923077,17,12,4,julia_comparison/source/lmx/procedural/J08.lm3,julia_comparison/source/lmx/J08.lm3,distinct
-julia,J09,Общий дефицит по сопоставленным позициям склада,complete_pair,153,235,Julia,121,0.7908496732026143,0.5148936170212766,13,16,4,julia_comparison/source/lmx/procedural/J09.lm3,julia_comparison/source/lmx/J09.lm3,distinct
-julia,J10,Пороговый отбор калиброванных оценок,complete_pair,304,226,Julia,149,0.4901315789473684,0.6592920353982301,17,11,5,julia_comparison/source/lmx/procedural/J10.lm3,julia_comparison/source/lmx/J10.lm3,distinct
-julia,J11,Уникальные позиции вокруг событий,complete_pair,297,279,Julia,110,0.37037037037037035,0.3942652329749104,21,16,4,julia_comparison/source/lmx/procedural/J11.lm3,julia_comparison/source/lmx/J11.lm3,distinct
-julia,J12,Группировка уникальных ID по разделам,complete_pair,409,159,Julia,90,0.2200488997555012,0.5660377358490566,24,11,5,julia_comparison/source/lmx/procedural/J12.lm3,julia_comparison/source/lmx/J12.lm3,distinct
-julia,J13,Сигнал только после двух превышений подряд,complete_pair,112,270,Julia,94,0.8392857142857143,0.34814814814814815,11,14,4,julia_comparison/source/lmx/procedural/J13.lm3,julia_comparison/source/lmx/J13.lm3,distinct
-julia,J14,Проверка заказа против доступных запасов,complete_pair,190,356,Julia,141,0.7421052631578947,0.3960674157303371,13,16,4,julia_comparison/source/lmx/procedural/J14.lm3,julia_comparison/source/lmx/J14.lm3,distinct
-julia,J15,Первый найденный индекс без sentinel,complete_pair,147,190,Julia,90,0.6122448979591837,0.47368421052631576,12,13,4,julia_comparison/source/lmx/procedural/J15.lm3,julia_comparison/source/lmx/J15.lm3,distinct
-julia,J16,Доля годных измерений в промилле,complete_pair,186,178,Julia,103,0.553763440860215,0.5786516853932584,17,13,5,julia_comparison/source/lmx/procedural/J16.lm3,julia_comparison/source/lmx/J16.lm3,distinct
-julia,J17,Добавление пачки в ограниченный журнал,complete_pair,740,191,Julia,128,0.17297297297297298,0.6701570680628273,31,12,6,julia_comparison/source/lmx/procedural/J17.lm3,julia_comparison/source/lmx/J17.lm3,distinct
-julia,J18,Splice с возвратом удалённых элементов,complete_pair,1006,108,Julia,128,0.1272365805168986,1.1851851851851851,38,9,4,julia_comparison/source/lmx/procedural/J18.lm3,julia_comparison/source/lmx/J18.lm3,distinct
-julia,J19,Итоги каналов после вычитания фона,complete_pair,523,316,Julia,105,0.20076481835564053,0.3322784810126582,30,14,4,julia_comparison/source/lmx/procedural/J19.lm3,julia_comparison/source/lmx/J19.lm3,distinct
-julia,J20,Ограниченная очередь по приоритету,complete_pair,569,292,Julia,111,0.19507908611599298,0.3801369863013699,25,17,4,julia_comparison/source/lmx/procedural/J20.lm3,julia_comparison/source/lmx/J20.lm3,distinct
-julia,J21,Первые уникальные значения из пачек,complete_pair,870,104,Julia,83,0.09540229885057472,0.7980769230769231,44,6,4,julia_comparison/source/lmx/procedural/J21.lm3,julia_comparison/source/lmx/J21.lm3,distinct
-julia,J22,Последние четыре цифры нормализованного номера,complete_pair,315,155,Julia,72,0.22857142857142856,0.4645161290322581,19,7,4,julia_comparison/source/lmx/procedural/J22.lm3,julia_comparison/source/lmx/J22.lm3,distinct
-julia,J23,Обратный порядок операций из сохранённых пачек,complete_pair,730,102,Julia,82,0.11232876712328767,0.803921568627451,38,6,4,julia_comparison/source/lmx/procedural/J23.lm3,julia_comparison/source/lmx/J23.lm3,distinct
-julia,J24,Пары покупок в пределах бюджета,complete_pair,261,398,Julia,78,0.2988505747126437,0.19597989949748743,17,22,3,julia_comparison/source/lmx/procedural/J24.lm3,julia_comparison/source/lmx/J24.lm3,distinct
-julia,J25,Калибровка сигнала и отбор по порогу,complete_pair,330,212,Julia,93,0.2818181818181818,0.4386792452830189,20,10,4,julia_comparison/source/lmx/procedural/J25.lm3,julia_comparison/source/lmx/J25.lm3,distinct
-julia,J26,Хвостовое окно истории в выбранном направлении,complete_pair,402,201,Julia,172,0.42786069651741293,0.8557213930348259,25,11,5,julia_comparison/source/lmx/procedural/J26.lm3,julia_comparison/source/lmx/J26.lm3,distinct
-julia,J27,Сдвиг истории на месте и маска неизменившихся позиций,complete_pair,241,203,Julia,130,0.5394190871369294,0.6403940886699507,18,11,8,julia_comparison/source/lmx/procedural/J27.lm3,julia_comparison/source/lmx/J27.lm3,distinct
-perl,P01,Калибровка измерений и итог пакета,complete_pair,191,90,Perl,140,0.7329842931937173,1.5555555555555556,14,6,8,perl_comparison/source/lmx/procedural/P01.lm3,perl_comparison/source/lmx/P01.lm3,distinct
-perl,P02,Отбор допустимых размеров и суммарная нагрузка,complete_pair,237,143,Perl,145,0.6118143459915611,1.013986013986014,14,7,8,perl_comparison/source/lmx/procedural/P02.lm3,perl_comparison/source/lmx/P02.lm3,distinct
-perl,P03,Итоговый баланс и сигнал дефицита,complete_pair,126,100,Perl,145,1.1507936507936507,1.45,11,7,8,perl_comparison/source/lmx/procedural/P03.lm3,perl_comparison/source/lmx/P03.lm3,distinct
-perl,P04,Все промежуточные остатки счёта,complete_pair,251,127,Perl,129,0.5139442231075697,1.015748031496063,15,7,7,perl_comparison/source/lmx/procedural/P04.lm3,perl_comparison/source/lmx/P04.lm3,distinct
-perl,P05,Короткое замыкание any и all,complete_pair,194,256,Perl,123,0.634020618556701,0.48046875,19,13,7,perl_comparison/source/lmx/procedural/P05.lm3,perl_comparison/source/lmx/P05.lm3,distinct
-perl,P06,Перестановка экспортируемых полей вместе с метками,complete_pair,516,133,Perl,122,0.2364341085271318,0.9172932330827067,21,8,6,perl_comparison/source/lmx/procedural/P06.lm3,perl_comparison/source/lmx/P06.lm3,distinct
-perl,P07,Изменение массива с возвратом удалённых,complete_pair,1029,138,Perl,146,0.14188532555879493,1.0579710144927537,38,10,7,perl_comparison/source/lmx/procedural/P07.lm3,perl_comparison/source/lmx/P07.lm3,distinct
-perl,P08,Ограниченный приоритетный пакет и суммарная ширина,complete_pair,704,359,Perl,242,0.34375,0.6740947075208914,34,19,10,perl_comparison/source/lmx/procedural/P08.lm3,perl_comparison/source/lmx/P08.lm3,distinct
-perl,P09,Уникальные идентификаторы и число повторных поступлений,complete_pair,267,128,Perl,155,0.5805243445692884,1.2109375,15,7,8,perl_comparison/source/lmx/procedural/P09.lm3,perl_comparison/source/lmx/P09.lm3,distinct
-perl,P10,Частотная таблица с порядком первых вхождений,complete_pair,298,190,Perl,166,0.5570469798657718,0.8736842105263158,18,11,11,perl_comparison/source/lmx/procedural/P10.lm3,perl_comparison/source/lmx/P10.lm3,distinct
-perl,P11,Автовивификация групп записей,complete_pair,430,227,Perl,218,0.5069767441860465,0.960352422907489,22,16,12,perl_comparison/source/lmx/procedural/P11.lm3,perl_comparison/source/lmx/P11.lm3,distinct
-perl,P12,Настройки окна после наложения и рабочая площадь,complete_pair,110,110,Perl,140,1.2727272727272727,1.2727272727272727,7,7,7,perl_comparison/source/lmx/P12.lm3,perl_comparison/source/lmx/P12.lm3,same_minimal_form
-perl,P13,Пакетная загрузка с сохранением размеров пакетов,complete_pair,834,106,Perl,125,0.1498800959232614,1.179245283018868,41,6,8,perl_comparison/source/lmx/procedural/P13.lm3,perl_comparison/source/lmx/P13.lm3,distinct
-perl,P14,Проверка строки импорта и пустых полей,complete_pair,402,256,Perl,170,0.4228855721393035,0.6640625,25,13,7,perl_comparison/source/lmx/procedural/P14.lm3,perl_comparison/source/lmx/P14.lm3,distinct
-perl,P15,Отбор допустимых имён и число отклонений,complete_pair,669,356,Perl,154,0.23019431988041852,0.43258426966292135,32,13,7,perl_comparison/source/lmx/procedural/P15.lm3,perl_comparison/source/lmx/P15.lm3,distinct
-perl,P16,Именованные группы с явным отсутствием,complete_pair,549,454,Perl,144,0.26229508196721313,0.31718061674008813,33,11,7,perl_comparison/source/lmx/procedural/P16.lm3,perl_comparison/source/lmx/P16.lm3,distinct
-perl,P17,Слова журнала с порогом длины,complete_pair,577,472,Perl,182,0.31542461005199307,0.3855932203389831,32,15,8,perl_comparison/source/lmx/procedural/P17.lm3,perl_comparison/source/lmx/P17.lm3,distinct
-perl,P18,Буквальная замена с отчётом о числе изменений,complete_pair,488,506,Perl,155,0.3176229508196721,0.30632411067193677,31,22,8,perl_comparison/source/lmx/procedural/P18.lm3,perl_comparison/source/lmx/P18.lm3,distinct
-perl,P19,Вычисляемая замена с сохранением ширины,complete_pair,390,305,Perl,88,0.22564102564102564,0.28852459016393445,31,12,6,perl_comparison/source/lmx/procedural/P19.lm3,perl_comparison/source/lmx/P19.lm3,distinct
-perl,P20,Исправление повторённого слова в списке строк,complete_pair,724,539,Perl,153,0.21132596685082872,0.28385899814471244,40,16,7,perl_comparison/source/lmx/procedural/P20.lm3,perl_comparison/source/lmx/P20.lm3,distinct
-perl,P21,Обратная комплементарная последовательность ДНК,complete_pair,286,131,Perl,90,0.3146853146853147,0.6870229007633588,21,6,6,perl_comparison/source/lmx/procedural/P21.lm3,perl_comparison/source/lmx/P21.lm3,distinct
-perl,P22,Независимые замыкания со своим счётчиком,complete_pair,524,292,Perl,224,0.42748091603053434,0.7671232876712328,26,16,12,perl_comparison/source/lmx/procedural/P22.lm3,perl_comparison/source/lmx/P22.lm3,distinct
-perl,P23,"Ленивый итератор, в котором ноль не означает конец",complete_pair,373,248,Perl,242,0.6487935656836461,0.9758064516129032,25,19,16,perl_comparison/source/lmx/procedural/P23.lm3,perl_comparison/source/lmx/P23.lm3,distinct
-perl,P24,Освобождение ресурса при успехе и исключении,complete_pair,799,680,Perl,365,0.4568210262828536,0.5367647058823529,54,47,18,perl_comparison/source/lmx/procedural/P24.lm3,perl_comparison/source/lmx/P24.lm3,distinct
-sbcl,S01,MAPCAR: калибровка измерений и итог,complete_pair,260,122,Common Lisp (SBCL),143,0.55,1.1721311475409837,17,8,3,SBCL_comparison/source/lmx/procedural/S01.lm3,SBCL_comparison/source/lmx/S01.lm3,distinct
-sbcl,S02,REMOVE-IF-NOT: допуск заявок и сводка отказов,complete_pair,318,295,Common Lisp (SBCL),165,0.5188679245283019,0.559322033898305,20,14,4,SBCL_comparison/source/lmx/procedural/S02.lm3,SBCL_comparison/source/lmx/S02.lm3,distinct
-sbcl,S03,REDUCE: последовательное распределение бюджета,complete_pair,223,314,Common Lisp (SBCL),239,1.0717488789237668,0.7611464968152867,17,18,7,SBCL_comparison/source/lmx/procedural/S03.lm3,SBCL_comparison/source/lmx/S03.lm3,distinct
-sbcl,S04,MAPCAR по двум спискам: строки счёта и непарные позиции,complete_pair,347,224,Common Lisp (SBCL),188,0.5417867435158501,0.8392857142857143,19,9,5,SBCL_comparison/source/lmx/procedural/S04.lm3,SBCL_comparison/source/lmx/S04.lm3,distinct
-sbcl,S05,SOME и EVERY: короткое замыкание,complete_pair,218,272,Common Lisp (SBCL),211,0.9678899082568807,0.7757352941176471,16,19,5,SBCL_comparison/source/lmx/procedural/S05.lm3,SBCL_comparison/source/lmx/S05.lm3,distinct
-sbcl,S06,POSITION-IF: полезный префикс до первой ошибки,complete_pair,297,313,Common Lisp (SBCL),161,0.5420875420875421,0.5143769968051118,19,18,4,SBCL_comparison/source/lmx/procedural/S06.lm3,SBCL_comparison/source/lmx/S06.lm3,distinct
-sbcl,S07,STABLE-SORT: приоритетная очередь с квотой,complete_pair,376,256,Common Lisp (SBCL),183,0.4867021276595745,0.71484375,25,16,4,SBCL_comparison/source/lmx/procedural/S07.lm3,SBCL_comparison/source/lmx/S07.lm3,distinct
-sbcl,S08,REMOVE-DUPLICATES: подготовка очереди новых работ,complete_pair,506,236,Common Lisp (SBCL),234,0.4624505928853755,0.9915254237288136,31,9,5,SBCL_comparison/source/lmx/procedural/S08.lm3,SBCL_comparison/source/lmx/S08.lm3,distinct
-sbcl,S09,REPLACE: изменение остатков и отчёт о правке,complete_pair,347,237,Common Lisp (SBCL),207,0.5965417867435159,0.8734177215189873,22,11,4,SBCL_comparison/source/lmx/procedural/S09.lm3,SBCL_comparison/source/lmx/S09.lm3,distinct
-sbcl,S10,Замыкание add5,complete_pair,260,167,Common Lisp (SBCL),119,0.4576923076923077,0.7125748502994012,21,13,5,SBCL_comparison/source/lmx/procedural/S10.lm3,SBCL_comparison/source/lmx/S10.lm3,distinct
-sbcl,S11,APPLY: обороты и итоговый баланс,complete_pair,268,164,Common Lisp (SBCL),146,0.5447761194029851,0.8902439024390244,19,9,4,SBCL_comparison/source/lmx/procedural/S11.lm3,SBCL_comparison/source/lmx/S11.lm3,distinct
-sbcl,S12,Ключевые аргументы и значение по умолчанию,complete_pair,170,170,Common Lisp (SBCL),128,0.7529411764705882,0.7529411764705882,12,12,5,SBCL_comparison/source/lmx/S12.lm3,SBCL_comparison/source/lmx/S12.lm3,same_minimal_form
-sbcl,S13,Динамическая переменная SPECIAL,complete_pair,219,219,Common Lisp (SBCL),153,0.6986301369863014,0.6986301369863014,18,18,6,SBCL_comparison/source/lmx/S13.lm3,SBCL_comparison/source/lmx/S13.lm3,same_minimal_form
-sbcl,S14,LABELS: локальная рекурсия,complete_pair,146,146,Common Lisp (SBCL),71,0.4863013698630137,0.4863013698630137,14,14,4,SBCL_comparison/source/lmx/S14.lm3,SBCL_comparison/source/lmx/S14.lm3,same_minimal_form
-sbcl,S15,MULTIPLE-VALUE-BIND: план упаковки,complete_pair,199,163,Common Lisp (SBCL),166,0.8341708542713567,1.01840490797546,13,8,4,SBCL_comparison/source/lmx/procedural/S15.lm3,SBCL_comparison/source/lmx/S15.lm3,distinct
-sbcl,S16,DESTRUCTURING-BIND: вложенная форма,complete_pair,75,75,Common Lisp (SBCL),60,0.8,0.8,6,6,3,SBCL_comparison/source/lmx/S16.lm3,SBCL_comparison/source/lmx/S16.lm3,same_minimal_form
-sbcl,S17,LOOP: условное накопление,complete_pair,134,120,Common Lisp (SBCL),57,0.4253731343283582,0.475,12,7,2,SBCL_comparison/source/lmx/procedural/S17.lm3,SBCL_comparison/source/lmx/S17.lm3,distinct
-sbcl,S18,CLOS: общий вызов для разных объектов,complete_pair,381,381,Common Lisp (SBCL),389,1.020997375328084,1.020997375328084,25,25,13,SBCL_comparison/source/lmx/S18.lm3,SBCL_comparison/source/lmx/S18.lm3,same_minimal_form
-sbcl,S19,CLOS: изменяемый слот и сохранение полей,complete_pair,311,311,Common Lisp (SBCL),281,0.9035369774919614,0.9035369774919614,18,18,7,SBCL_comparison/source/lmx/S19.lm3,SBCL_comparison/source/lmx/S19.lm3,same_minimal_form
-sbcl,S20,Макрос: вычислить форму ровно один раз,complete_pair,215,197,Common Lisp (SBCL),169,0.786046511627907,0.8578680203045685,16,15,6,SBCL_comparison/source/lmx/procedural/S20.lm3,SBCL_comparison/source/lmx/S20.lm3,distinct
-sbcl,S21,Условие и HANDLER-CASE,complete_pair,186,352,Common Lisp (SBCL),178,0.956989247311828,0.5056818181818182,16,24,7,SBCL_comparison/source/lmx/procedural/S21.lm3,SBCL_comparison/source/lmx/S21.lm3,distinct
-sbcl,S22,UNWIND-PROTECT: полный жизненный цикл,complete_pair,501,795,Common Lisp (SBCL),532,1.06187624750499,0.6691823899371069,34,47,19,SBCL_comparison/source/lmx/procedural/S22.lm3,SBCL_comparison/source/lmx/S22.lm3,distinct
-sbcl,S23,Мемоизация через HASH-TABLE,complete_pair,539,230,Common Lisp (SBCL),231,0.42857142857142855,1.0043478260869565,33,16,8,SBCL_comparison/source/lmx/procedural/S23.lm3,SBCL_comparison/source/lmx/S23.lm3,distinct
-sbcl,S24,SBCL: очередь сообщений и отдельный поток,related_analogy,435,577,Common Lisp (SBCL),251,,,39,46,8,SBCL_comparison/source/lmx/procedural/S24.lm3,SBCL_comparison/source/lmx/S24.lm3,distinct
+﻿LMX: все примеры — Итоги полных пар
+Набор,Сценарии,Полные пары,LMX процедурный,LMX функциональный,Контроль
+Haskell,24,9,2586,2132,2794
+Julia,27,27,10106,5203,2752
+Perl,24,24,10968,6346,3963
+Common Lisp (SBCL),24,23,6496,5759,4411
+
+LMX / Haskell — Прикладные сценарии
+ID,Сценарий,LMX процедурный,LMX функциональный,Haskell,Граница
+H01,Replace and invoke a first-class callable,193,193,256,Полная пара
+H02,Named signature positions versus candidate names,246,216,332,Аналогия
+H03,Independent bound prefixes and residual callable admission,503,241,137,Полная пара
+H04,Overrideable copied default,266,206,162,Полная пара
+H05,Dynamic and lexical binding after a graph copy,269,257,362,Аналогия
+H06,Order of two composed computations,223,167,67,Полная пара
+H07,Prepared value versus raw source occurrence,325,325,582,Аналогия
+H08,Owned formal copy versus caller place,134,134,285,Аналогия
+H09,Finite iterator with a live declaration and body,287,287,569,Аналогия
+R01,Merge an existing record and add a field,186,185,293,Аналогия
+R02,Copy a field stream into group assignment,96,96,192,Аналогия
+R03,Imported parent identity versus copied parent identity,231,231,568,Аналогия
+R04,"Computed initializer, local write and repeated activation",383,383,514,Аналогия
+R06a,Graph copy preserving shared targets,196,196,909,Аналогия
+R06b,Graph copy preserving a cycle,146,146,911,Аналогия
+R07,User operand and preserved computation,156,156,217,Аналогия
+R09,Uninitialized payload and local versus graph write,189,189,454,Аналогия
+A01,Shared structural slots and replacement field identity,128,128,486,Аналогия
+V02,Whole ASCII ticket-code predicate,226,160,146,Полная пара
+V03,Inject a read dependency and check interaction counts,327,317,459,Полная пара
+V04,Distinguish a named failure from a numeric result,159,159,257,Полная пара
+V05,Command/read integration check and fault modes,596,596,885,Полная пара
+M01,Serial state updates at one Message owner,93,93,425,Полная пара
+M05,Void Message procedure without a fabricated reply,49,49,289,Аналогия
+Итого,,2586,2132,2794,
+
+LMX / Julia — Прикладные сценарии
+ID,Сценарий,LMX процедурный,LMX функциональный,Julia,Граница
+J01,Полуоткрытый диапазон с направлением,375,110,109,Полная пара
+J02,Копия среза,370,83,90,Полная пара
+J03,Последние уникальные события из журнала,484,96,66,Полная пара
+J04,Отбор по числовой маске,360,86,97,Полная пара
+J05,Энергия отклонений от опорного показания,133,107,66,Полная пара
+J06,Уникальные задания для нечётного раздела,243,110,59,Полная пара
+J07,Последовательные списания и возвраты с нижней границей,131,228,95,Полная пара
+J08,История отрицательных остатков,225,208,90,Полная пара
+J09,Общий дефицит по сопоставленным позициям склада,153,235,121,Полная пара
+J10,Пороговый отбор калиброванных оценок,304,226,149,Полная пара
+J11,Уникальные позиции вокруг событий,297,279,110,Полная пара
+J12,Группировка уникальных ID по разделам,409,159,90,Полная пара
+J13,Сигнал только после двух превышений подряд,112,270,94,Полная пара
+J14,Проверка заказа против доступных запасов,190,356,141,Полная пара
+J15,Первый найденный индекс без sentinel,147,190,90,Полная пара
+J16,Доля годных измерений в промилле,186,178,103,Полная пара
+J17,Добавление пачки в ограниченный журнал,740,191,128,Полная пара
+J18,Splice с возвратом удалённых элементов,1006,108,128,Полная пара
+J19,Итоги каналов после вычитания фона,523,316,105,Полная пара
+J20,Ограниченная очередь по приоритету,569,292,111,Полная пара
+J21,Первые уникальные значения из пачек,870,104,83,Полная пара
+J22,Последние четыре цифры нормализованного номера,315,155,72,Полная пара
+J23,Обратный порядок операций из сохранённых пачек,730,102,82,Полная пара
+J24,Пары покупок в пределах бюджета,261,398,78,Полная пара
+J25,Калибровка сигнала и отбор по порогу,330,212,93,Полная пара
+J26,Хвостовое окно истории в выбранном направлении,402,201,172,Полная пара
+J27,Сдвиг истории на месте и маска неизменившихся позиций,241,203,130,Полная пара
+Итого,,10106,5203,2752,
+
+LMX / Perl — Прикладные сценарии
+ID,Сценарий,LMX процедурный,LMX функциональный,Perl,Граница
+P01,Калибровка измерений и итог пакета,191,90,140,Полная пара
+P02,Отбор допустимых размеров и суммарная нагрузка,237,143,145,Полная пара
+P03,Итоговый баланс и сигнал дефицита,126,100,145,Полная пара
+P04,Все промежуточные остатки счёта,251,127,129,Полная пара
+P05,Короткое замыкание any и all,194,256,123,Полная пара
+P06,Перестановка экспортируемых полей вместе с метками,516,133,122,Полная пара
+P07,Изменение массива с возвратом удалённых,1029,138,146,Полная пара
+P08,Ограниченный приоритетный пакет и суммарная ширина,704,359,242,Полная пара
+P09,Уникальные идентификаторы и число повторных поступлений,267,128,155,Полная пара
+P10,Частотная таблица с порядком первых вхождений,298,190,166,Полная пара
+P11,Автовивификация групп записей,430,227,218,Полная пара
+P12,Настройки окна после наложения и рабочая площадь,110,110,140,Полная пара
+P13,Пакетная загрузка с сохранением размеров пакетов,834,106,125,Полная пара
+P14,Проверка строки импорта и пустых полей,402,256,170,Полная пара
+P15,Отбор допустимых имён и число отклонений,669,356,154,Полная пара
+P16,Именованные группы с явным отсутствием,549,454,144,Полная пара
+P17,Слова журнала с порогом длины,577,472,182,Полная пара
+P18,Буквальная замена с отчётом о числе изменений,488,506,155,Полная пара
+P19,Вычисляемая замена с сохранением ширины,390,305,88,Полная пара
+P20,Исправление повторённого слова в списке строк,724,539,153,Полная пара
+P21,Обратная комплементарная последовательность ДНК,286,131,90,Полная пара
+P22,Независимые замыкания со своим счётчиком,524,292,224,Полная пара
+P23,"Ленивый итератор, в котором ноль не означает конец",373,248,242,Полная пара
+P24,Освобождение ресурса при успехе и исключении,799,680,365,Полная пара
+Итого,,10968,6346,3963,
+
+Общие реализации — Общие реализации библиотеки
+Набор / ID,Операции,LMX — реализация,Контроль
+Julia / JI01,"Упорядоченные обходы, предикаты и свёртки",5356,2758
+Julia / JI02,"Границы, маски и устройство массивов",3747,2529
+Julia / JI03,Изменение диапазона с сохранением target,2512,1230
+Julia / JI04,"Сортировка, уникальность и группировка",2418,1614
+Perl / PI01,Общие последовательные коллекции,3105,1387
+Perl / PI02,Срез и изменение диапазона,3554,1168
+Perl / PI03,Стабильная сортировка и unique,1656,1174
+Perl / PI04,Группировка с произвольным ключом,762,568
+Perl / PI05,Композиция записей и копирование data-графа,71,1002
+Perl / PI06,Полный синхронный bracket,404,454
+Perl / PI07,Построение шаблонов и операции над regex-движком,8942,3999
+Common Lisp (SBCL) / SI01,"Обходы, фильтрация и свёртка",2537,1503
+Common Lisp (SBCL) / SI02,"Короткие предикаты, первый индекс и запись значения",1499,674
+Common Lisp (SBCL) / SI03,Устойчивая сортировка и первые уникальные элементы,1656,1218
+Common Lisp (SBCL) / SI04,Замена диапазона и сохранение target,1749,1262
+Common Lisp (SBCL) / SI05,Частичное применение произвольной конечной функции,482,454
+Common Lisp (SBCL) / SI06,Мемоизация с явным равенством полного ключа,1152,508
+Haskell / H01,apply,2053,79
+Haskell / H03,partial,15732,699
+Haskell / H06,compose,13823,389
+Haskell / H07,"lazy, once",14104,1309
+Haskell / H09,Cycles\iterate,75,644
+Haskell / V02,between,240,315
+Haskell / R01,derive / record composition,71,108
+
+LMX / Common Lisp (SBCL) — Прикладные сценарии
+ID,Сценарий,LMX процедурный,LMX функциональный,Common Lisp (SBCL),Граница
+S01,MAPCAR: калибровка измерений и итог,260,122,143,Полная пара
+S02,REMOVE-IF-NOT: допуск заявок и сводка отказов,318,295,165,Полная пара
+S03,REDUCE: последовательное распределение бюджета,223,314,239,Полная пара
+S04,MAPCAR по двум спискам: строки счёта и непарные позиции,347,224,188,Полная пара
+S05,SOME и EVERY: короткое замыкание,218,272,211,Полная пара
+S06,POSITION-IF: полезный префикс до первой ошибки,297,313,161,Полная пара
+S07,STABLE-SORT: приоритетная очередь с квотой,376,256,183,Полная пара
+S08,REMOVE-DUPLICATES: подготовка очереди новых работ,506,236,234,Полная пара
+S09,REPLACE: изменение остатков и отчёт о правке,347,237,207,Полная пара
+S10,Замыкание add5,260,167,119,Полная пара
+S11,APPLY: обороты и итоговый баланс,268,164,146,Полная пара
+S12,Ключевые аргументы и значение по умолчанию,170,170,128,Полная пара
+S13,Динамическая переменная SPECIAL,219,219,153,Полная пара
+S14,LABELS: локальная рекурсия,146,146,71,Полная пара
+S15,MULTIPLE-VALUE-BIND: план упаковки,199,163,166,Полная пара
+S16,DESTRUCTURING-BIND: вложенная форма,75,75,60,Полная пара
+S17,LOOP: условное накопление,134,120,57,Полная пара
+S18,CLOS: общий вызов для разных объектов,381,381,389,Полная пара
+S19,CLOS: изменяемый слот и сохранение полей,311,311,281,Полная пара
+S20,Макрос: вычислить форму ровно один раз,215,197,169,Полная пара
+S21,Условие и HANDLER-CASE,186,352,178,Полная пара
+S22,UNWIND-PROTECT: полный жизненный цикл,501,795,532,Полная пара
+S23,Мемоизация через HASH-TABLE,539,230,231,Полная пара
+S24,SBCL: очередь сообщений и отдельный поток,435,577,251,Аналогия
+Итого,,6496,5759,4411,

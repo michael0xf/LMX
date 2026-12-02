@@ -1,5 +1,7 @@
 # Conditional expressions and sequence slices
 
+Array assignment copies elements into the existing destination storage after preparation and admission; it preserves descriptor identity, parent, TypeRef, length, storage address and reserve. It does not resize or alias the RHS. Pointer address assignment uses the existing conversion table and satisfies on the address, including numeric RHS and zero; bare @ admits numeric addresses and a typed pointer checks the address for its target requirement. Array target assignment through a pointer follows the storage-copy contract. See [Array lifetime](ARRAY_STORAGE.en.md#array-declaration) and [typed pointer assignment](LMX_semantics.en.md#pointer-assignment).
+
 Revision 27 November 2026. This is the current conditional/slice contract of the common Expression grammar and [tensor specification](TENSOR_EXPRESSIONS.md). The [executable reference model](tools/ternary_slices_reference.py) checks normalization and consumption contracts separately from the production LMX parser, translator and runtime; those production executions remain **NOT_RUN**.
 
 <a id="conditional"></a>

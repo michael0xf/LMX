@@ -1,0 +1,4 @@
+[]int: destination [1 2 3]
+[3]int: source [8 13 21]
+@: savedType typeof(destination)
+destination := source

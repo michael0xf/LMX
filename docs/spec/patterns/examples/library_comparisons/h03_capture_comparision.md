@@ -97,7 +97,7 @@ capture binary first = \second -> binary first second
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
 | LMX entry definitions shown above | 482 | 17 | 653 |
-| All reachable LMX source roots, counted once | 15501 | 807 | 23449 |
+| All reachable LMX source roots, counted once | 15732 | 812 | 23741 |
 | Complete Haskell comparison module | 699 | 17 | 847 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

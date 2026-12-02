@@ -1,14 +1,15 @@
 {
-  "revision": "2026-12-01",
+  "revision": "2026-12-02",
   "status": "PASS",
-  "tests": 33,
+  "tests": 48,
   "failures": 0,
   "errors": 0,
-  "scope": "Flat/nD access, typed initializers, declared direct element storage, lmx pointer identity, directed conversion and stored-address copy; host only",
+  "scope": "Array declaration and TYPE materialization, fixed/dynamic capacity, element assignment preserving descriptors, flat/nD access, typed initializers, distinct lmx-links and explicit target addresses, stored-address copy; host only",
   "production_p0": "NOT_RUN",
   "production_translator": "NOT_RUN",
   "lmx_runtime": "NOT_RUN",
   "bounds": "Existing final scalar element check; no per-axis upper-bound restriction added",
   "metadata": "Canonical declared type is separate from validated access shape; unknown initializer extents are not retained",
-  "initializer_parser": "NOT_RUN; initializer Structures are already delimited in this model"
+  "initializer_parser": "NOT_RUN; initializer Structures are already delimited in this model",
+  "allocation_limits": "Prepared host lists model element positions, not arena bytes. Unknown-axis reserve factor is supplied by the fixture, not specified by the language model; unwritten elements are not zero-filled."
 }

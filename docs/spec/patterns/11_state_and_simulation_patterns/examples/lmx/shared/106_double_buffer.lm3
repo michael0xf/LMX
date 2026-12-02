@@ -18,9 +18,9 @@ BufferMake:
         []int: current [copy(cells)]
         []int: next []
         sys\resize(next; length(cells))
-        @: state (copy(@Buffers))
-        state\current := current
-        state\next := next
+        @: state (@: current 0; @: next 0)
+        state\current := @current
+        state\next := @next
         return: state
 
 Ring:
@@ -41,5 +41,5 @@ Publish:
     @Buffers: state
     return: @
     swap:
-        (state\current state\next) := state\next state\current
+        (state\current state\next) := (state\next state\current)
         return: state

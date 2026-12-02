@@ -297,3 +297,67 @@ fn: lmx_array_new_typed (c.LmxArena@: arena; c.Lmx@: parent; c.Lmx@: reference; 
         return: c.LMX_ARRAY_INVALID
     return: lmx_array_new_dense(arena, parent, element, reference, count, pool_profile, out)
 end: lmx_array_new_typed
+
+# The instance of an Array TYPE at its declaration, with no value written (plan 29.12 step 2; ARRAY_STORAGE.en.md#array-declaration): the
+# TypeRef as written decides. Every length of the rank given -- a written count, or a computed one the caller has composed in -- is a FIXED
+# Array: storage for the product at once, a zero length is a given length. A length not given makes it DYNAMIC: length 0, no storage. A void
+# element has no layout to size anything by (TYPE_DECLARATION_FORMS.md:193): a fixed void Array of a nonzero length is INVALID, a zero length
+# or a dynamic one is an empty instance. The physical stores of int, char and of nothing keep their constructors; every other element is the
+# described one (lmx_array_new_typed). 0 and the Array in out; LMX_ARRAY_NOMEM; LMX_ARRAY_INVALID for a TYPE that is no Array, a product that
+# overflows, or a void fixed Array of a nonzero length.
+fn: lmx_array_new_declared (c.LmxArena@: arena; c.Lmx@: parent; c.Lmx@: reference; c.Lmx@: pool_profile; c.LmxArray@@: out) int
+    int: ctor 0
+    size_t: rank 0U
+    size_t@: axes 0
+    c.Lmx@: element 0
+    size_t: count 1U
+    size_t: axis 0U
+    size_t: given 0U
+    int: fixed 1
+    size_t: flat_rank 0U
+    size_t: depth 0U
+    int: base c.LMX_TYPE_NONE
+    c.LmxArray@: array 0
+    if: out = 0
+        return: c.LMX_ARRAY_INVALID
+    out[0] := 0
+    if: arena = 0 || reference = 0 || c.lmx_types_level(arena, reference, @ ctor, @ rank, @ axes, @ element) = 0 || ctor != c.LMX_TYPE_CTOR_ARRAY || rank = 0U
+        return: c.LMX_ARRAY_INVALID
+    ---
+    while: axis < rank
+        if: axes = 0 || axes[axis] = (cast: (size_t) -1)
+            fixed := 0
+        else:
+            given := axes[axis]
+            if: given != 0U && count > (cast: (size_t) -1) / given
+                return: c.LMX_ARRAY_INVALID
+            ---
+            count := count * given
+        ---
+        axis := axis + 1U
+    ---
+    if: fixed = 0
+        count := 0U
+    ---
+    # The flat parts are int, char or nothing under no pointer: the physical store of the element, the reference its prefix.
+    if: c.lmx_types_reference_details(arena, (cast: (@) reference), 0, @ flat_rank, @ depth, @ base) != 0 && flat_rank != 0U && depth = 0U
+        if: base = c.LMX_TYPE_CHAR
+            array := c.lmx_array_new_chars_with_reference(arena, parent, reference, count)
+        ---
+        if: base = c.LMX_TYPE_INT
+            array := c.lmx_array_new_int_with_reference(arena, parent, reference, count)
+        ---
+        if: base = c.LMX_TYPE_NONE
+            if: count != 0U
+                return: c.LMX_ARRAY_INVALID
+            ---
+            array := c.lmx_array_new_int_with_reference(arena, parent, reference, 0U)
+        ---
+        if: array = 0
+            return: c.LMX_ARRAY_NOMEM
+        ---
+        out[0] := array
+        return: 0
+    ---
+    return: lmx_array_new_typed(arena, parent, reference, count, pool_profile, out)
+end: lmx_array_new_declared

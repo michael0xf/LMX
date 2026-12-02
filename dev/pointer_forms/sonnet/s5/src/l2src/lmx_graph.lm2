@@ -4426,10 +4426,12 @@ fn: lmx_graph_publish_typed (c.LmxGraph@: g; c.Lmx@: holder; size_t: index; c.Lm
         else:
             if: ctor != c.LMX_TYPE_CTOR_ARRAY || values != 1U
                 return: 1
-            made := (cast: (@) c.lmx_types_uninit_composed(arena, reference))
-            if: made = 0
+            # The declaration of an Array makes its instance (plan 29.12 step 2): fixed when every length is given, dynamic and empty otherwise.
+            c.LmxArray@: instance 0
+            status := c.lmx_array_new_declared(arena, holder, reference, 0, @ instance)
+            if: status != 0 || instance = 0
                 return: 3
-            ---
+            made := (cast: (@) instance)
         ---
     ---
     if: lmx_graph_publish(g, holder, index, made) != 0

@@ -2087,18 +2087,11 @@ fn: lmx_types_reference_details (c.LmxArena@: arena; @: value; size_t@@: axes; s
     return: found
 end: lmx_types_reference_details
 
-fn: lmx_types_uninit_array (c.LmxArena@: arena; c.Lmx@: type_ref) @
-    int: ctor 0
-    if: lmx_types_level(arena, type_ref, @ ctor, 0, 0, 0) = 0 || ctor != c.LMX_TYPE_CTOR_ARRAY
-        return: 0
-    ---
-    return: lmx_types_uninit_composed(arena, type_ref)
-end: lmx_types_uninit_array
-
-# A declared place of a composed or model requirement without a value: a record of its TypeRef.
+# A declared place of a pointer or model requirement without a value: a record of its TypeRef. An Array TYPE has no absence (plan 29.12 step 2;
+# ARRAY_STORAGE.en.md#array-declaration): its declaration makes the instance, lmx_array_new_declared, and this answers 0 for it.
 fn: lmx_types_uninit_composed (c.LmxArena@: arena; c.Lmx@: type_ref) @
     int: ctor 0
-    if: lmx_types_level(arena, type_ref, @ ctor, 0, 0, 0) = 0 || ctor = c.LMX_TYPE_CTOR_NONE
+    if: lmx_types_level(arena, type_ref, @ ctor, 0, 0, 0) = 0 || ctor = c.LMX_TYPE_CTOR_NONE || ctor = c.LMX_TYPE_CTOR_ARRAY
         return: 0
     ---
     @@: record void (cast: (@@) c.lmx_arena_pointer_cells_profiled(arena, c.LMX_TYPE_UNINIT_COMPOSED, 0, sizeof(@), c.lmx_arena_pointer_void_read, c.lmx_arena_pointer_void_write, 1U))

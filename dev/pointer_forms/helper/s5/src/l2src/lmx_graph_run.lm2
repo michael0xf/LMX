@@ -2304,6 +2304,14 @@ fn: lmx_graph_place_store_scalar (c.LmxGraph@: g; c.Lmx@: code; size_t: token; @
     # restorer inside). The source arrives as a cell: its walk value goes by the cell reader,
     # and the leaf writer answers the copy of the same canonical description or the implicit
     # throw convert.
+    # A frame place that holds an Array instance (kind 10 too) takes the elements of the source by the one Array operation, before the leaf store below (plan 29.12 step 3).
+    if: c.lmx_graph_dense_array(g, row\cell) != 0
+        status := c.lmx_graph_array_assign(g, row\cell, value)
+        if: status != 0
+            return: status
+        row\loaded := row\loaded | 1
+        return: 0
+    ---
     if: c.lmx_graph_kind(g, row\cell) = 10
         if: c.lmx_walk_value_cell(g\arena, value, @ walked) != c.LMX_WALK_OK
             return: 4

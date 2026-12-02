@@ -16,3 +16,19 @@ executors (code copies, controls, counters, inventories, OUTCOMES) stay under `d
 | Test migration | [test-migration](test-migration/) | Sonnet's plan |
 
 New designs go into the folder of their step; a new step gets a new folder and a row here.
+
+## The author's revision of 1 December (lmx, expressions, arguments, copy/merge)
+
+The map is `docs/spec/REVISION_2026-12-01_LMX.md`; the kernel work is plan item 29.11 (`next_core_tasks_v3.md`,
+`#revision-20261201`). Where a design here states a rule the revision replaces, the revision wins:
+- a repeated declaration of the same variable on one level is forbidden (it no longer uses the former place):
+  corrected in `pointer-forms/DESIGN-TYPE-CONSUMER.md`;
+- a written Structure is of type `lmx` (a pointer to an LMX Structure); `[]@` is an Array of void addresses:
+  corrected in `pointer-forms/DESIGN-TYPE-CONSUMER.md`;
+- `copy` copies the address stored in a slot; only `merge` deep-copies through the source-to-clone map:
+  corrected in `leaf-writer/DESIGN-LEAF-WRITER.md`;
+- actuals are one array; a bare nonoperator lmx expands from its position; a whole Structure is passed as `@Struct`;
+  the old expansion of a single Structure argument is removed. `structural-call/DESIGN-STRUCTURAL-CALL.md` and
+  `path-step/DESIGN-PATH-STEP.md` describe the old grouping and expansion of arguments; their argument rules are
+  replaced by REVISION §2 and §4 and are reconciled in item 29.11, step 5. The reviews beside the designs are records
+  of their time and are not edited.

@@ -140,8 +140,10 @@ How a TYPE lies, wherever it is written: with every count and size a number lite
 with a computed one, its written pieces as the Structures the source wrote (below).
 
 **A square group** (Fable review 11). A piece written in square brackets is a Structure record whose TypeRef is the one
-description of the kind "written in square brackets", name `[]`, canonical (field 3) the reference-array requirement
-`[]@`: it is a Structure, only written so. An empty `[]` is an empty record of it. A round group gets no mark, since
+description of the kind "written in square brackets", name `[]`, canonical (field 3) the requirement of a written
+Structure, `lmx` (the author's revision of 1 December, `docs/spec/REVISION_2026-12-01_LMX.md` §1: a Structure made from
+the source is of type `lmx`, a pointer to an LMX Structure; `[]@` is an Array of void addresses, and `lmx` is admitted
+into `[]@`, not the reverse). An empty `[]` is an empty record of it. A round group gets no mark, since
 every unmarked written Structure prints round. The one description is for a square group at any place; no second mark is
 added later. How the other square groups lie today:
 
@@ -212,11 +214,13 @@ model's name comes from the second table, Structure address to slot address.
 | `[](sizes)int: a` | computed head [`[]`, (`sizes`), `int`] (R1 or R2), `a` | `[](sizes)int: a` |
 
 "Obtained once": an explicit path reads a declaration record and executes nothing (the book, `#receiver-args-only`
-:722), so a TYPE with an expression is consumed only when execution reaches the declaration. A declaration reached again
-on the same level uses the former place (book `#declaration-visibility`), one written declaration in a loop included:
-its TYPE is consumed again, once per reach, and the composed TypeRef is checked against the type of the place; a
-repeated declaration that does not satisfy the former one is refused (the author, 30 November). The Structure of a
-computed TYPE in the graph is never replaced by the obtained TypeRef: execution does not change the source record.
+:722), so a TYPE with an expression is consumed only when execution reaches the declaration. One written declaration
+reached again (in a loop or a new call) is not a duplicate: it uses its place again, its TYPE is consumed again, once per
+reach, and the composed TypeRef is checked against the type of the place. Two DISTINCT declarations of the same variable
+name on one level are forbidden in DATA and CODE (the author's revision of 1 December, which replaces the rule of 30
+November about a repeated declaration on the former place; `docs/spec/kernel-implementation.ru.md#named-field-lookup`).
+The Structure of a computed TYPE in the graph is never replaced by the obtained TypeRef: execution does not change the
+source record.
 
 ## 6. Readers to review
 

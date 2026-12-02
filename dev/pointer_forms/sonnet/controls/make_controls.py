@@ -605,6 +605,15 @@ case("S4C_read_char_in_int_expression", "data" + BS + "seen := " + BS + "pc + 37
 case("S4C_read_u8_in_int_expression_refused", "data" + BS + "seen := " + BS + "pc + 37", "refusal", [], ["u8: c 5", "@u8: pc @c", "data" + BS + "seen := " + BS + "pc + 37", REFUSED4], "refusal", "", C4,
      "the table has no pair u8 -> int: the number route refuses like the value route (answer 11), where the gate refused with 2")
 
+# a4b: the two routes of the read through a pointer to a short (a row with a pair into int): the number route and the value route; and the declaration of a pointer to a char, which answers 3 on a4a and a4b
+# for every form (`@char: pc`, with no value either), where `@uchar`, `@schar`, `@short`, `@long`, `@u8` and `@double` declare.
+case("S4C_read_short_in_int_expression", "data" + BS + "seen := " + BS + "pc + 37", "read", [], ["short: c 5", "@short: pc @c", "data" + BS + "seen := " + BS + "pc + 37"], "exit 0", "int: seen 42", C4,
+     "the number route reads the target of a pointer to a short and receives it as an int by the pair short -> int: 5 + 37")
+case("S4C_read_short_into_int_local", "int: k; k := " + BS + "pc", "read", [], ["short: c 5", "@short: pc @c", "int: k 0", "k := " + BS + "pc", "data" + BS + "seen := k + 37"], "exit 0", "int: seen 42", C4,
+     "the value route: the same read received by an int place by the table")
+case("S4C_char_pointer_declared", "@char: pc", "accept", [], ["@char: pc"], "exit 0", "int: seen 0", C4,
+     "a pointer to a char is declared like a pointer to any other row of the table (a4a and a4b answer 3 for `@char: pc` with no value at all)")
+
 names = [r[0] for r in ROWS]
 assert len(names) == len(set(names)), "two controls share a name"
 head = "program\tform\tcheck\texpected\texpected printed line after the run\trule"

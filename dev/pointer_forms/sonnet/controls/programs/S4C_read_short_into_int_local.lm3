@@ -1,0 +1,11 @@
+# S4C_read_short_into_int_local: the value route: the same read received by an int place by the table
+# Form: int: k; k := \pc
+# Norm: LMX_semantics #pointer-assignment (the read through a pointer); LMX_grammar.en.md:846; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4c (Opus, 2 December)
+Case:
+    int: seen 0
+    run:
+        short: c 5
+        @short: pc @c
+        int: k 0
+        k := \pc
+        data\seen := k + 37

@@ -10149,8 +10149,13 @@ fn: lmx_graph_frame_leaf_value (c.LmxGraph@: g; c.LmxGraphWork@: row) int
     # does not answer it: an absence description resolves too, and the carried stamp then
     # compares at the absence level -- the leaf-formal admission refused the established
     # row's number against the row's own description (indirect_int). The absence itself is
-    # tested: a record that is absent carries no value's type.
-    if: prior\source_type != 0 && c.lmx_graph_value_description_in(g\arena, @ prior) != 0 && c.lmx_graph_leaf_absent((cast: (c.Lmx@) prior\source_type)) = 0
+    # tested: a record that is absent carries no value's type. The absence is asked of the RESOLVED description, not of the carried
+    # SOURCE itself: a SOURCE that is a row text or a c.X word is no Lmx (graph_call_values crashed here, reading the text as a
+    # header, when a value whose SOURCE is a c.X word arrived).
+    c.Lmx@: carried 0
+    if: prior\source_type != 0
+        carried := c.lmx_graph_value_description_in(g\arena, @ prior)
+    if: carried != 0 && c.lmx_graph_leaf_absent(carried) = 0
         current\source_type := prior\source_type
     ---
     if: prior\scalar_abi != 0

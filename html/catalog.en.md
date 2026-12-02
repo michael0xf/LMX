@@ -5,3 +5,7 @@
 [Semantics](../docs/spec/LMX_semantics.en.md) — how the language represents values, resolves names and evaluates expressions.
 
 [Grammar](../docs/spec/LMX_grammar.en.md) — how to write fields, literals, comments and nested structures.
+
+## Author’s page
+
+[Mikhail Kravchenko](https://michael0xf.github.io/lastcontact/michael0xf.html)

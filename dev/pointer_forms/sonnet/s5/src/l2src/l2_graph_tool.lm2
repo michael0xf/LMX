@@ -800,6 +800,16 @@ fn: lm_graph_emit_operand (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: ho
             return: 0
         if: count = 1U && c.lmx_graph_method(g, (cast: (c.Lmx@) c.lmx_graph_target(g, c.lmx_graph_resolve(g, scope, word)))) = 0
             return: lm_graph_emit_operand(g, f, scope, expression, 0U, temps, decl_names, decl_slots, decl_n, temp)
+        # The read `\x` as a VALUE (plan 29.12 step 4c): the target of a pointer, of any TYPE. The generated code asks the kernel's evaluator, as it does for a typeof and for a computed TYPE: the one
+        # reader of the interpreter, the operand obtained once.
+        if: count = 2U && word = state\w_deref
+            value := temps[0]
+            temps[0] := value + 1
+            c.fprintf(f, "        @: void l2_v%d 0\n        if: lmx_graph_eval_value(l2_g, lmx_call_code, lmx_graph_get_in(l2_g, ", value)
+            status := lm_graph_emit_address(g, f, scope, holder)
+            c.fprintf(f, ", %zuU), @ l2_v%d) != 0\n            %s\n", index, value, leave_failure)
+            temp[0] := value
+            return: status
         status := lm_graph_emit_number(g, f, scope, holder, index, temps, decl_names, decl_slots, decl_n, @ number)
         if: status != 0
             return: status
@@ -971,10 +981,9 @@ fn: lm_graph_emit_number (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: hol
                 return: status
             left := temps[0]
             temps[0] := temps[0] + 1
-            # s5: the operand of `\` is a pointer LEAF (the old int reference cell, kind 5, is gone): the read is the one entry of the graph
-            # module that reads a pointer leaf (lmx_graph_deref_leaf, the one entry of the interpreter's `\` too), then the number there by the
-            # existing int read of a value record.
-            c.fprintf(f, "        int: l2_t%d 0\n        @: void l2_h%d 0\n        if: lmx_graph_deref_leaf(l2_g, l2_v%d, @ l2_h%d) != 0\n            %s\n        if: lmx_graph_int_value(l2_g, l2_h%d, @ l2_t%d) != 0\n            %s\n", left, left, value, left, leave_failure, left, left, leave_failure)
+            # plan 29.12 step 4c: the read `\p` in an int context is the target read of any TYPE received as an int by the table -- the one entry of the interpreter's number route too
+            # (lmx_graph_deref_as_int): no pair into int is the refusal, a null or valueless pointer as it was.
+            c.fprintf(f, "        int: l2_t%d 0\n        if: lmx_graph_deref_as_int(l2_g, l2_v%d, @ l2_t%d) != 0\n            %s\n", left, value, left, leave_failure)
             temp[0] := left
             return: 0
         if: count = 1U

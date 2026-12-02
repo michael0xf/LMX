@@ -17,6 +17,11 @@ the runs only check the rows against their rules.
 3. **`copy` is shallow** (REVISION §1): the receiving slots hold the same stored addresses; a write through a shared
    target is visible through both. Where a row expected a deep copy from `copy`, the outcome changes; `merge` keeps the
    deep copy.
+4. **One actual sequence, no second reading** (REVISION §2 and §4; `LMX_semantics.en.md#declaration-selection`,
+   points 3 and 5: "An error does not try another target or another interpretation of the same actuals"). An
+   anonymous group is not lmx and is not expanded: it is one actual and fills the next DATA place. The old rule that
+   a single Structure argument is read both whole and opened, and that two admitted readings make the call ambiguous,
+   is removed.
 
 ## Rows
 
@@ -24,5 +29,6 @@ the runs only check the rows against their rules.
 | --- | --- | --- | --- |
 | `c6_receiver_result` | 1 | the `int` overload of `f` chosen, `r` 2 | the call `f(length(Made))` over two `f` is refused |
 | `c6_no_effect_no_pair` | 1 | no signature admits the actual `tick()` (`f(@: s)`, `f(@: s; @: t)`): refusal 4, `seen` 0 | the call `f(tick())` over two `f` is refused as ambiguous, in all three modes, before any actual is evaluated: `seen` 0. Measured on pf07j: the dump equals the .expected; the interpreter answers 3 (the ambiguity's answer) where the old row said 4; native and forced stop at that call (`R0 was stopped: its turn failed`), which is the same refusal -- only the interpreter's letter changes |
+| `receiving_whole_read` | 4, and rule 5 of `POINTER-LEAF-ROWS-EXPECTED.md` | the group is read whole and opened, both admitted: ambiguous, 3, `calls` 0 | the group `(const: (@: value Model); int: other 1)` is one actual and fills `value`; `other` is not supplied; `take` runs (`calls` 1) and `return: other` reads a place without a value: absence, answer 5. Entered after pf07n's run showed it (the rule was in force from the revision of 1 Dec; the row was not enumerated before) |
 
 Rows found later are added here with their rule before the run that measures them.

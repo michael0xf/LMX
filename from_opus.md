@@ -75,7 +75,8 @@ Opus, 2 декабря 2026, 18:30. Для следующей сессии Opus 
    `bind_place_code_autofill_kind`, `checks_reference_path_int_takes_structure`, `marks_ref_code_public` проходят).
    Любое другое движение — дефект, его разбирает Sonnet.
 2. `a4e` стартует сама (очередь). Когда `LW-BUILT`: сказать Sonnet «a4e built», прогнать контроли
-   `python -I -B dev/pointer_forms/sonnet/controls/run_controls.py <stage-a4e>/opus-a4e-graph02/graph_trans-prod.exe a4e`,
+   `python -I -B dev/pointer_forms/sonnet/controls/run_controls.py STAGE/opus-a4e-graph02/graph_trans-prod.exe a4e`
+   (STAGE = `build2/opus-lw/stage-a4e`),
    затем `compare_runs.sh a4d a4e` после набора. Ждать: `S4D_path_read_computed_refused` становится ok (PNX),
    `S5_merge_literal_pointer_int/_char` ok, самопроверки 19/0, в наборе движутся только 15 строк PNX по `ROWS.md`
    (`merge_held` 3→4, `own_initializer` 5→11, `known_data_deferred` ok→11, `merge_nested_part` ok→3, остальные —
@@ -143,7 +144,8 @@ Opus, 2 декабря 2026, 18:30. Для следующей сессии Opus 
 
 - Коммиты только своих путей по точному списку: `git -c user.name=opus commit -m "[opus] …" -- <пути>`, хвост с
   Co-Authored-By и Claude-Session. Не трогать чужие индексные записи и неотслеживаемые `docs/tasks/ffgg.txt`,
-  `steps/handoff/m11-step5b-inventory-appendix-20261111.md`, `steps/witnesses/used-scope-20261020/reference-producer117.patch`
+  `steps/handoff/m11-step5b-inventory-appendix-20261111.md`,
+  `steps/witnesses/used-scope-20261020/reference-producer117.patch`
   (последний не читать). Корень `C:/Nyasha_Planet/LMX/build` не читать и не листать.
 - Правка `docs/spec` — через `provenance/` и рендер, манифест, строка в `steps/docs-edits-log.md`, четыре проверки.
 - Ожидания не подгоняются под прогон: каждое меняется только правилом, записанным до сборки.

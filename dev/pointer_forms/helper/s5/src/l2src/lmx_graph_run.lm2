@@ -2166,8 +2166,12 @@ fn: lmx_graph_place_store_reference (c.LmxGraph@: g; c.Lmx@: code; size_t: token
     else:
         status := c.lmx_graph_pointer_store(g, cell, source, c.lmx_graph_reference_target(g, value))
     ---
+    # The row's Value names the address the leaf holds now (lmx_graph_work_load compares them on every load): the write moved it,
+    # so the row takes the walk of the leaf again (graph_call_frames' leaf store does the same). L08_later: `@: p`, `p := myModel`,
+    # then `p\x` answered 4 at work_load although the store itself had succeeded.
     if: status = 0 && row != 0
         row\loaded := row\loaded | 1
+        status := lmx_graph_frame_leaf_value(g, row)
     return: status
 end: lmx_graph_place_store_reference
 

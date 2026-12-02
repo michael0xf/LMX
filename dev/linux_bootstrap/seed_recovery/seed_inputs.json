@@ -1,0 +1,83 @@
+{
+  "revision": "722b30dce0a9c71027494dffa232bb2bbf60c8a8",
+  "scope": "historical initial machine producer; not current LMX acceptance",
+  "files": [
+    {
+      "git_path": "lm1/build/l1trans.lm1.c",
+      "destination": "seed/l1trans.lm1.c",
+      "git_blob": "ed1fed95c3b9c339f07b0b25d2c59ad8d8ae8ab2",
+      "size": 469590,
+      "sha256": "28c16bbd535466aedbee24b156fee4364e2001e645614ffd3fdd2eabbd0f6c5c"
+    },
+    {
+      "git_path": "lm1/build/l1src/p0.lm1.h",
+      "destination": "seed/l1src/p0.lm1.h",
+      "git_blob": "7dd87a78bcb780f219f7794c19e33186fa4d2d84",
+      "size": 7681,
+      "sha256": "28bb0fead7e7184dac9d8bf4eb2f228522ba3914a5a35ea2bc50f615e7944a5a"
+    },
+    {
+      "git_path": "dev/l2src_sandbox/l2trans.lm1",
+      "destination": "src/l2src/l2trans.lm1",
+      "git_blob": "33989b30cac360161e5b474366f489641d81dcc7",
+      "size": 3223421,
+      "sha256": "096491803bf898b06ef823c0c570a63f3e9ebacf70ccf54d777851c26363431d"
+    },
+    {
+      "git_path": "dev/l2src_sandbox/l2_libc.lm1",
+      "destination": "src/l2src/l2_libc.lm1",
+      "git_blob": "7586e4f31a9ef7e42c3a4a86e402615c98c512e2",
+      "size": 817,
+      "sha256": "b2c2c44c08d26246d2a941fc3d2faf7f3da73e70836eb7f5c3685d5a3fd8b164"
+    },
+    {
+      "git_path": "dev/l2src_sandbox/l2_application.h.lm1",
+      "destination": "src/l2src/l2_application.h.lm1",
+      "git_blob": "bd5ce455f564eb267a91f0801ba1fb1bd43fff55",
+      "size": 34310,
+      "sha256": "65bac52f96cb6e083845047e206837388bce9af19fe9700e94ad3394a09accc6"
+    },
+    {
+      "git_path": "dev/l2src_sandbox/l1src/parser.lm1",
+      "destination": "src/l1src/parser.lm1",
+      "git_blob": "afc63fdf0d33781a37fc6587d32f54448af51740",
+      "size": 235663,
+      "sha256": "f8a9b8e1c873b9fecd2c835d2fdef9496be905daa3c509365d1768fae4fdfeaf"
+    },
+    {
+      "git_path": "dev/l2src_sandbox/l1src/own.lm1",
+      "destination": "src/l1src/own.lm1",
+      "git_blob": "d2f2e9f7e76f492dafd87e18b1cca8e21e51a518",
+      "size": 7811,
+      "sha256": "af0a9d601ef9487e309905bbed37c035d0f977587979275ddccb4a385d0ae6e0"
+    },
+    {
+      "git_path": "dev/l2src_sandbox/l1src/parser_text.lm1",
+      "destination": "src/l1src/parser_text.lm1",
+      "git_blob": "7f7f6cefa937b07d5c1776ba89d18a56f42ef8b4",
+      "size": 2671,
+      "sha256": "b390506bfde347ba4c630fe8b4c9072004d1bbd062656a2683e1f4c2c3621f83"
+    },
+    {
+      "git_path": "dev/l2src_sandbox/l1src/libc_abi.lm1",
+      "destination": "src/l1src/libc_abi.lm1",
+      "git_blob": "cbe6fa10334361474d5ee6a0e94d75f4883abbe3",
+      "size": 4520,
+      "sha256": "83263d08f53033e5c19f72cd23ba14ff801f30edb850d01823882e005b17540a"
+    },
+    {
+      "git_path": "dev/l2src_sandbox/l1src/p0.h.lm1",
+      "destination": "src/l1src/p0.h.lm1",
+      "git_blob": "a63f0fea9363f3e5e571adef04684e844bf005ac",
+      "size": 7156,
+      "sha256": "3a57c8fc932c27eb04ca9c2b8405ed556b805538cab22bf0a9a90d4dcf4f5847"
+    }
+  ],
+  "source_patch": {
+    "path": "l2src/l2trans.lm1",
+    "reason": "portable explicit truth value of char* result",
+    "before_sha256": "096491803bf898b06ef823c0c570a63f3e9ebacf70ccf54d777851c26363431d",
+    "after_sha256": "4dba97dc5c6c1fdeaa7bc0c295d0be705498712cf9333d45132cd8d3f814b314",
+    "patch": "pointer_truth.patch"
+  }
+}

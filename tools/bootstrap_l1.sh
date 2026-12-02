@@ -18,6 +18,8 @@
 # SCOPE, said plainly so it is not mistaken for more: this builds the L1 (translator) bootstrap
 # only.  It is NOT the L2/kernel chain and NOT the manager (port) chain; those stay separate
 # steps.  Nothing here falls back to any other tree's paths.
+# The maintained L3/L2 Linux bundle and its generated C seed kit are described
+# in dev/linux_bootstrap/README.md; this older L1-only entry does not build them.
 #
 #   sh tools/bootstrap_l1.sh
 #   LM_CC=clang LM_THREAD_PROVIDER=auto sh tools/bootstrap_l1.sh

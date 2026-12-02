@@ -54,6 +54,14 @@ fn: file_copy (char@: from; char@: to) int
     return: r
 end: file_copy
 
+# A binary copied for later os_run/execv. Preserve the source's executable mode
+# on POSIX; byte-only source staging must not grant execution permissions.
+fn: file_copy_executable (char@: from; char@: to) int
+    if: file_copy(from, to) != 0
+        return: 1
+    return: os_copy_executable_mode(from, to)
+end: file_copy_executable
+
 # The text at s up to the first byte of stop (or its end) as a heap copy.
 fn: txt_until (char@: s; char@: stop) char@
     return: txt_ndup(s, (cast: (size_t) c.strcspn(s, stop)))

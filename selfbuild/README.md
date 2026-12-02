@@ -1,5 +1,12 @@
 # Maintained L3/L2 source package
 
+**Linux initial host:** [native bootstrap and C seed kit](../dev/linux_bootstrap/README.md).
+The Linux recipe uses `LM_CC`, then `CC`, then `gcc` from `PATH`, with POSIX
+feature definitions and pthread compilation/linking. A compiler setting is one
+executable path or name. Bundle executables retain their `.exe` names and are
+native ELF files on Linux. The bootstrap notes distinguish initial source
+recovery from the normal graph-route runtime and hosted compiler chain.
+
 **Mandatory build policy, 2026-11-18:** read [to_fable2_fast_build.md](../to_fable2_fast_build.md).
 The normal development and acceptance cycle rebuilds affected components and necessary dependents, reuses
 compatible artifacts and runs targeted checks. Whole G1/G2/fixedpoint and the full suite have separate triggers

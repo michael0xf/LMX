@@ -1,0 +1,8 @@
+# Historical recovery only: the original C99 pointer difference, with its signed result.
+# Both operands retain their source pointer type. The caller retains its original cast.
+include: "<stddef.h>"
+predef: "l1src/p0.h.lm1"
+
+fn: lmx_recovery_char_ptrdiff (const: @(char left); const: @(char right)) ptrdiff_t
+    return: left - right
+end: lmx_recovery_char_ptrdiff

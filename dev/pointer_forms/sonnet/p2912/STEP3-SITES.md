@@ -31,7 +31,7 @@ snapshot, `lmx_graph_work_snapshot` 304). Then the store:
 
 | how the place is addressed | where it refuses | line |
 | --- | --- | --- |
-| a frame place by name, an active frame (mode 0: `a := b` in a CODE body, a DATA field of the running method) | `lmx_graph_place_site` (2032) accepts it (`own_kind` 10 is allowed, 2043) -> `lmx_graph_place_store_scalar` (2270) -> row cell is no kind-10 leaf -> `lmx_graph_work_scalar_contract` (104; calls at 598, 2011, 2304: `lmx_graph_scalar_pool(row\cell) = 0` gives 4, 131) -> `lmx_graph_scalar_store_cell` (2241) -> `lmx_graph_scalar_store_place` (2247): `pool = 0` -> **4** (2261) | 2261 |
+| a frame place by name, an active frame (mode 0: `a := b` in a CODE body, a DATA field of the running method) | `lmx_graph_place_site` (2032) accepts it (`own_kind` 10 is allowed, 2044) -> `lmx_graph_place_store_scalar` (2270) -> row cell is no kind-10 leaf -> `lmx_graph_work_scalar_contract` (104; calls at 598, 2011, 2304: `lmx_graph_scalar_pool(row\cell) = 0` gives 4, 131) -> `lmx_graph_scalar_store_cell` (2241) -> `lmx_graph_scalar_store_place` (2247): `pool = 0` -> **4** (2261) | 2261 |
 | a known place by name in the clean graph (mode != 0, a root or DATA place outside a frame) | `lmx_graph_known_place` (2327): `actual` is 10, neither 1/5/6, no kind-10 leaf, no scalar pool -> **4** | 2341 |
 | a path `S\a := b`, `data\arr := b` | `lmx_graph_eval_assignment` itself: `place_type` (2382) answers kind 10 -> turned into 0 -> `graph_kind != 10 && scalar_pool = 0` -> **4** | 2820-2824 |
 | the native route of the same (generated code) | emits the same kernel calls, 3 below | |
@@ -39,7 +39,7 @@ snapshot, `lmx_graph_work_snapshot` 304). Then the store:
 
 So the three kernel functions that would need an Array arm are exactly the three stores the dispatch ends in: `lmx_graph_scalar_store_place` (2247), `lmx_graph_known_place` (2327, the refusal that
 stops a clean-graph place before any store) and the path case in `lmx_graph_eval_assignment` (2820), plus the frame-row store `lmx_graph_place_store_scalar` (2270) that keeps `row\cell` in step with
-the store (`row\cell := cell`, `row\value` rebuilt, 2316-2318): after an element copy the row's cell stays the destination's own record, which is the rule.
+the store (`row\cell := cell` at 2320, `row\value` rebuilt after it): after an element copy the row's cell stays the destination's own record, which is the rule.
 
 ### 2.2 Results on r1a (programs `s3_*.lm3`)
 
@@ -60,10 +60,10 @@ The answer 4 of every refusal row of mine (G2, G4, G5, G7, G11, V5, V7, V10) is 
 ## 3. The native emitter
 
 `lm_graph_emit_assignment_value` (`l2_graph_tool.lm2:1976`) and `lm_graph_emit_assignment` (2049) emit calls of the SAME kernel stores, chosen by the place kind (`fixed_kind`, `place_kind`):
-the kind-10 branch (1986-2008) emits `lmx_graph_store_path_scalar` (1999), `lmx_graph_place_store_scalar` (2003) or `lmx_graph_scalar_store_cell` (2005); the pointer branch
-`lmx_graph_path_reference_store` / `lmx_graph_store_path_reference` / `lmx_graph_place_store_reference` / `lmx_graph_store_reference` (2018-2029); the int branch the int stores. The checked-code
-refusal `l2_k != 1 && != 5 && != 6 && != 10` (2159-2160) lets an Array path through as kind 10. So a step that gives the three kernel stores an Array arm serves the native route with no emitter change; the
-emitter changes only where an Array RHS needs a different `emit_received_operand` contract (for the snapshot). `lm_graph_emit_assignment` also special-cases `nil` on the right (2096) and the index form (2102).
+the kind-10 branch (1986-2008) emits `lmx_graph_store_path_scalar` (2000), `lmx_graph_place_store_scalar` (2003) or `lmx_graph_scalar_store_cell` (2005-2007); the pointer branch
+`lmx_graph_path_reference_store` / `lmx_graph_store_path_reference` / `lmx_graph_place_store_reference` / `lmx_graph_store_reference` (2018-2028); the int branch the int stores. The checked-code
+refusal `l2_k != 1 && != 5 && != 6 && != 10` (2135) lets an Array path through as kind 10. So a step that gives the three kernel stores an Array arm serves the native route with no emitter change; the
+emitter changes only where an Array RHS needs a different `emit_received_operand` contract (for the snapshot). `lm_graph_emit_assignment` also special-cases `nil` on the right (2071) and the index form (2077).
 
 ## 4. A later Array actual into an existing DATA place (the retained frame)
 
@@ -72,9 +72,9 @@ The call machinery decides; nothing in it is Array-specific, except where a type
 | site | what it does with an Array |
 | --- | --- |
 | `lmx_graph_work_open_row` (1469) / `lmx_graph_work_open_marked` (1596) / `lmx_graph_work_open_data` (1830) | build the rows of a call's DATA; a supplied actual goes through `lmx_graph_work_snapshot_value` |
-| `lmx_graph_work_snapshot_value` (392) | copies the actual's Value into `row\value` and, for the non-scalar kinds, **materializes a cell and takes it as `row\cell`** (`row\cell := cell`, 449-451): the row rebinds to the actual's cell, no element copy (the rule for a first reception into a new DATA field; the later reception into an existing active DATA field is the step) |
+| `lmx_graph_work_snapshot_value` (392) | copies the actual's Value into `row\value` and, for the non-scalar kinds, **materializes a cell and takes it as `row\cell`** (`row\cell := cell`, 458): the row rebinds to the actual's cell, no element copy (the rule for a first reception into a new DATA field; the later reception into an existing active DATA field is the step) |
 | `lmx_graph_work_load` (521) | loads a row on demand; for a kind-10 declaration without a value calls `lmx_graph_array_place` (563 -> 7702): the instance of the formal is made here (since step 2 an instance, before it the record) |
-| `lmx_graph_admit_field` (5449) / `lmx_graph_admit_value` (5537) | admission of an actual by the formal: for a leaf formal the type pair is judged by `lmx_types_admits` (5570-5577: `ARRAY_STORAGE 2.2`, a void requirement admits any element); a typed Array record has no leaf description, so the pair is not judged here (`actual_description = 0 || formal_description = 0 -> 5`, 5565) |
+| `lmx_graph_admit_field` (5449) / `lmx_graph_admit_value` (5537) | admission of an actual by the formal: for a leaf formal the type pair is judged by `lmx_types_admits` (5572: `ARRAY_STORAGE 2.2`, a void requirement admits any element); a typed Array record has no leaf description, so the pair is not judged here (`actual_description = 0 || formal_description = 0 -> 5`, 5568) |
 | `lmx_graph_call_data` (9745) / `lmx_graph_call_explicit` (9827) / `lmx_graph_call_single_*` (7130, 7217, 7224) | the call entries that supply DATA; a given DATA is reused (`#retained-data-frame`); not traced further for an Array |
 
 What r1a answers (2.2): an Array actual into an Array formal -> 5, with or without reading it, before step 2. After step 2 (`a2a`) the formal is an instance and the answer is the next thing to measure.
@@ -95,7 +95,7 @@ What r1a answers (2.2): an Array actual into an Array formal -> 5, with or witho
 `lmx_graph_copy_owned.lm2:743-783` (the Structure copier copies an Array by base type: `ARRAY_OF_DENSE` 743, `_CHAR` 777, `_INT` 783) and `lmx_copy_dense_new` (2442, builds a NEW dense Array); `merge` / `copy`
 of Structures with Array fields (REVISION section 1: `copy` shares addresses, `merge` copies); `lmx_graph_publish_typed` (a new place); `lmx_graph_array_literal*` (construction). What an element copy can reuse:
 `lmx_graph_dense_array` (`lmx_graph.lm2:2059`), `lmx_graph_array_step` (2070, element size from the TypeRef), `lmx_graph_index_write_parts` / `lmx_graph_eval_index_write` (the element places), the
-leaf writer for kind-10 elements (`lmx_graph_leaf_store`), and `lmx_types_admits` (the pair judgement, `lmx_graph_run.lm2:5577`).
+leaf writer for kind-10 elements (`lmx_graph_leaf_store`), and `lmx_types_admits` (the pair judgement, `lmx_graph_run.lm2:5572`).
 
 ## 7. Rows and controls that assign one Array to another, with the current answer on r1a
 
@@ -118,8 +118,8 @@ In the author's material (not part of the 478-row set): `array_storage/021` and 
 (`destination := source`, a `[]int` of 3 from a `[3]int`; asserts descriptor, storage, TypeRef, length and capacity unchanged, `source[0] := 70` not visible), `003_declared_array_exists.lmx`
 (`fixed := initial`) and `008_shape_change_refused.lmx` (`[2]int ← [3]int` refused, nothing written). `001` also reads `sys\capacity`, `sys\storage` and `@destination` as an address, none of which r1a has.
 
-The 478-row set: the scans of STEP2-SET-ROWS.md found no program in `dev/test_migration`, `selfbuild/tests/graph` or `tests/l2/current` that writes an Array into an Array place (the one `.lm2` hit of the
-assignment scan is none; the `.lm3` files of the set hold no `x := y` between two declared Arrays). The set is therefore unaffected by the rule of step 3; the controls above are the rows.
+The 478-row set: the scans of STEP2-SET-ROWS.md found no program in `dev/test_migration`, `selfbuild/tests/graph` or `tests/l2/current` that writes an Array into an Array place (the assignment scan, `x := y` between two names declared as Arrays in one file,
+found no `.lm2` program and no `.lm3` file of the set; its `.lm3` hits are my controls and the author's examples above, its `.lmx` hits the pending revision tests). The set is therefore unaffected by the rule of step 3; the controls above are the rows.
 
 ## 8. For the design (not decided here)
 

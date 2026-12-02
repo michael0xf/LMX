@@ -599,6 +599,12 @@ case("S4C_read_null_refused", "k := " + BS + "p, p null", "refusal", [], ["int: 
 case("S4C_read_valueless_refused", "k := " + BS + "p, p without a value", "refusal", [], ["@int: p", "int: k 0", "k := " + BS + "p", REFUSED4], "refusal", "", C4,
      "a pointer without a value has no referent: refused")
 
+# The same read in an INT context (the number route, and its twin in the emitted code): the read is the target read, the int place receives it by the table (Opus, 2 December: routes built from one graph must not differ).
+case("S4C_read_char_in_int_expression", "data" + BS + "seen := " + BS + "pc + 37", "read", [], ["char: c 5", "@char: pc @c", "data" + BS + "seen := " + BS + "pc + 37"], "exit 0", "int: seen 42", C4,
+     "the number route reads the target of a pointer to a char and receives it as an int by the pair char -> int: 5 + 37")
+case("S4C_read_u8_in_int_expression_refused", "data" + BS + "seen := " + BS + "pc + 37", "refusal", [], ["u8: c 5", "@u8: pc @c", "data" + BS + "seen := " + BS + "pc + 37", REFUSED4], "refusal", "", C4,
+     "the table has no pair u8 -> int: the number route refuses like the value route (answer 11), where the gate refused with 2")
+
 names = [r[0] for r in ROWS]
 assert len(names) == len(set(names)), "two controls share a name"
 head = "program\tform\tcheck\texpected\texpected printed line after the run\trule"

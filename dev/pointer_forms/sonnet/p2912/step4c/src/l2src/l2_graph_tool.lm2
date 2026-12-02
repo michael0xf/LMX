@@ -981,10 +981,9 @@ fn: lm_graph_emit_number (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: hol
                 return: status
             left := temps[0]
             temps[0] := temps[0] + 1
-            # s5: the operand of `\` is a pointer LEAF (the old int reference cell, kind 5, is gone): the read is the one entry of the graph
-            # module that reads a pointer leaf (lmx_graph_deref_leaf, the one entry of the interpreter's `\` too), then the number there by the
-            # existing int read of a value record.
-            c.fprintf(f, "        int: l2_t%d 0\n        @: void l2_h%d 0\n        if: lmx_graph_deref_leaf(l2_g, l2_v%d, @ l2_h%d) != 0\n            %s\n        if: lmx_graph_int_value(l2_g, l2_h%d, @ l2_t%d) != 0\n            %s\n", left, left, value, left, leave_failure, left, left, leave_failure)
+            # plan 29.12 step 4c: the read `\p` in an int context is the target read of any TYPE received as an int by the table -- the one entry of the interpreter's number route too
+            # (lmx_graph_deref_as_int): no pair into int is the refusal, a null or valueless pointer as it was.
+            c.fprintf(f, "        int: l2_t%d 0\n        if: lmx_graph_deref_as_int(l2_g, l2_v%d, @ l2_t%d) != 0\n            %s\n", left, value, left, leave_failure)
             temp[0] := left
             return: 0
         if: count = 1U

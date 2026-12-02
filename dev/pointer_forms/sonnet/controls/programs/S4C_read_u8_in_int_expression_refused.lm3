@@ -1,0 +1,10 @@
+# S4C_read_u8_in_int_expression_refused: the table has no pair u8 -> int: the number route refuses like the value route (answer 11), where the gate refused with 2
+# Form: data\seen := \pc + 37
+# Norm: LMX_semantics #pointer-assignment (the read through a pointer); LMX_grammar.en.md:846; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4c (Opus, 2 December)
+Case:
+    int: seen 0
+    run:
+        u8: c 5
+        @u8: pc @c
+        data\seen := \pc + 37
+        data\seen := 1

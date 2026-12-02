@@ -65,3 +65,22 @@ controls `ARRAY-EXPECTED.md` section 5. Files: `step3/src/l2src/lmx_graph.lm2`, 
 | a write through a pointer to an Array | step 4 (the declaration `@[]int: p @a` answers 4 today) |
 
 Not tried before the build: what `supplied\ref` is for an Array actual (the arm of `work_open_row` stands on it being the Array record; if it is not, the old rebinding stays and `S3_retained_actual` shows it).
+
+# Step 4: the pointer assignment chooses its branch by the TYPE of the RHS (side copies in `step4/`, not in s5 yet)
+
+Design `design/revision-20261202/STEP4-POINTER-ASSIGN.md`; inventory [STEP4-SITES.md](STEP4-SITES.md); controls `controls/ARRAY-EXPECTED.md` section 6, set rows `controls/STEP4-SET-ROWS.md`. Files: `step4/src/l2src/lmx_graph.lm2`,
+`lmx_graph_run.lm2`, `l2_graph_tool.lm2` (the s5 sources at head `42a2166f6`), `step4/tools/build.lm2` (`lmx_graph` export list 153: `lmx_graph_ref_of`, `lmx_graph_pointer_assign`, `lmx_graph_pointer_leaf`).
+
+| piece | change |
+| --- | --- |
+| the operator `@x` | `lmx_graph_ref_of` (`lmx_graph.lm2`): the pointer leaf `@T` holding the address of the value, T from the value's own TypeRef -- the int row, the record's TypeRef (an Array), the description of a leaf (a pointer's own, a double's, an element of a described Array). `lmx_graph_ref_int` is its int guard (kept for the places that need exactly `@int`); `lmx_graph_eval_value` (`@x`) and the emitter (`l2_graph_tool.lm2`, the emitted operator) call `ref_of`. A Structure or callable still gets 0 (`lmx_graph_lmx_ref_of`, step 5) |
+| (a) a pointer RHS | `lmx_graph_pointer_admit_in`: when the RHS comes with a pointer TYPE (`source`), `lmx_types_admits(requirement, source)` decides and the address is not looked at (a bare `@` does not fit `@int`, `@int` fits `@`) |
+| (b) a numeric RHS | `lmx_graph_pointer_store_value`: the number must be of an integer row (a double is refused, it was read as the null address), non-negative, representable; then the address check by the requirement as before (0, a bare `@`, the TypeRef before the value, an unknown address = 4) |
+| (c) an Array RHS | `lmx_graph_pointer_assign` (`lmx_graph.lm2`): the Array the pointer targets takes it by `lmx_graph_array_assign`; a pointer without a value, a null pointer or a target that is no Array is 4; no rebinding |
+| the one operation | `lmx_graph_pointer_assign(g, place, value)`: Array -> (c); a pointer leaf or a number -> the walker value through `lmx_graph_pointer_store_value` (the first write into a pointer without a value by `lmx_graph_leaf_establish_in`); anything else (a Structure, an untyped reference, a pointer without a value) keeps `reference_target` admitted by the target (branch (d), unchanged) |
+| routes (`lmx_graph_run.lm2`) | frame by name: `lmx_graph_place_store_reference` calls the operation (the kind-6 declaration arm stays); known place: `lmx_graph_store_reference` -> `lmx_graph_pointer_assign_slot`; path: `lmx_graph_eval_assignment` sends a pointer leaf in a path to the reference branch (`kind := 5`), `lmx_graph_store_path_reference` -> `lmx_graph_pointer_assign_slot`, and `lmx_graph_store_path_scalar` has the same first arm for the emitted code; `lmx_graph_pointer_assign_slot` writes a pointer in place and REPLACES a pointer leaf of absence in its slot by a new leaf made WITH the value (`lmx_graph_leaf_with_value`, `lmx_graph_slot_leaf_store`) |
+| valued declaration | `lmx_graph_leaf_with_value` -> `pointer_store_value` -> the same admission, with no code of its own |
+
+Not done: the retained-DATA reception of a pointer actual (`lmx_graph_admit_value` / `lmx_graph_work_open_row` keep their admission by the target: the route has no probe yet and the design says the operation takes it; it needs a valid call
+form to be tried), the typed never-read declaration row (deferred kind 5 in `place_store_reference`: by rule 1, read after the build), a Structure target of `@x` (step 5), the conversion of a numeric row other than an integer one (i8 and the like are refused as FOREIGN values, not converted).
+Translated with a3c's frontend: `lmx_graph` 153 exports + header, `lmx_graph_run` 102, `l2_graph_tool` 3.

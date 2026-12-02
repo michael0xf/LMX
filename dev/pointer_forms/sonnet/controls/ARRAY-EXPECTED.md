@@ -16,6 +16,13 @@ type). A row that disagrees with the code is judged by this text, never fitted t
 | `V8d_write` | `a[1] := 4.5` | the write changes that element and the element keeps its double row; `int: seen 42` |
 | `V8e_neighbour` | `a[1] := 4.5` | the elements at 0 and 2 are unchanged; `int: seen 42` |
 
+| `V8f_write_print` | `a[1] := 4.5` | the declaration of `a` printed after the run shows `[1.5 4.5 3.5]`: the write changed that element only |
+| `V8g_int_write` | `a[1] := 7` on `[3]int` | the write stores the int in the element, read back by `a[1]`; `int: seen 42` |
+| `V8h_int_write_var` | `a[1] := k` | the value is an expression; the other elements are unchanged; `int: seen 42` |
+
+`V8c`, `V8d` and `V8e` compare a double element with a literal: the interpreter evaluates only int (the step L2 of the plan), so any comparison of
+a double leaf answers 4 (`double: d 2.5` / `if: d = 2.5` does too, array or not). They stay as written by the norm and wait for L2.
+
 No int Array is built first and converted afterwards (cc5782ef5): a literal goes into the element place by the row of the place.
 
 ## 2. The examples of `docs/spec/examples/array_storage` (normative values: `cases.json`, revision 2026-12-01)

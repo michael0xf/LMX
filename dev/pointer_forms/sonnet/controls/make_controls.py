@@ -348,6 +348,11 @@ raw("R7_two_structures", "Same: twice at the root", "accept",
     ["Same:", "    int: v 1", "Same:", "    int: v 2"] + OK, "exit 0", "int: seen 42", SHADOW,
     "same-named definitions of Structures are no variables: no refusal at the build")
 
+raw("R8_author_005_owner", "Owner: with int: x 1, int: x 2 (tests/lmx_link_revision/src/005_duplicate_variable_rejected.lm3)", "refusal",
+    ["Owner:", "    int: x 1", "    int: x 2"] + OK, "refusal", "",
+    SHADOW + "; the author's case 005_duplicate_variable_rejected: diagnostic 'duplicate variable declaration x at the same level'",
+    "the author's own case: two variables of one name in one Structure are refused (answer 2 at the build)")
+
 names = [r[0] for r in ROWS]
 assert len(names) == len(set(names)), "two controls share a name"
 head = "program\tform\tcheck\texpected\texpected printed line after the run\trule"

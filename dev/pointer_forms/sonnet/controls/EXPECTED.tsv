@@ -144,3 +144,4 @@ R5_shadow_data	int: seen 7 in CODE over the field seen of DATA	accept	exit 0	int
 R5_shadow_block	int: y 1 outside, int: y 2 in a block	accept	exit 0	int: seen 42	LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
 R6_loop_once	int: w 1 in the body of a while	accept	exit 0	int: seen 42	LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
 R7_two_structures	Same: twice at the root	accept	exit 0	int: seen 42	LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
+R8_author_005_owner	Owner: with int: x 1, int: x 2 (tests/lmx_link_revision/src/005_duplicate_variable_rejected.lm3)	refusal	refusal		LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1; the author's case 005_duplicate_variable_rejected: diagnostic 'duplicate variable declaration x at the same level'

@@ -1844,7 +1844,7 @@ fn: lmx_graph_pointer_admit_in (c.LmxArena@: arena; c.Lmx@: place; c.Lmx@: sourc
     if: want = 0
         return: 4
     if: c.lmx_l3_type(arena, target) = 10
-        if: lmx_graph_leaf_record(target, @ held, @ size) != 0
+        if: lmx_graph_leaf_record_in(arena, target, @ held, @ size) != 0
             return: 4
         under := c.lmx_types_absent_of(held)
         if: under != 0
@@ -1873,7 +1873,7 @@ fn: lmx_graph_pointer_read (c.LmxGraph@: g; @: leaf; c.Lmx@@: description; @@: t
     c.Lmx@: held 0
     c.Lmx@: under 0
     size_t: size 0U
-    if: g = 0 || description = 0 || target = 0 || lmx_graph_kind(g, leaf) != 10 || lmx_graph_leaf_record(leaf, @ held, @ size) != 0
+    if: g = 0 || description = 0 || target = 0 || lmx_graph_kind(g, leaf) != 10 || lmx_graph_leaf_record_in((cast: (c.LmxArena@) g\arena), leaf, @ held, @ size) != 0
         return: 4
     target[0] := 0
     if: lmx_graph_leaf_kind(held) = 2
@@ -1973,7 +1973,7 @@ fn: lmx_graph_is_nil (c.LmxGraph@: g; @: value) int
         return: 0
     int: kind lmx_graph_kind(g, value)
     if: kind = 10
-        return: (cast: (int) (lmx_graph_leaf_record(value, @ held, @ size) = 0 && c.lmx_types_absent_of(held) != 0))
+        return: (cast: (int) (lmx_graph_leaf_record_in((cast: (c.LmxArena@) g\arena), value, @ held, @ size) = 0 && c.lmx_types_absent_of(held) != 0))
     if: kind = 3 || kind = 8 || kind = 9
         return: 1
     return: (cast: (int) (c.lmx_range_type_of((cast: (c.LmxArena@) g\arena), value) = c.LMX_TYPE_UNINIT_COMPOSED))
@@ -1991,7 +1991,7 @@ fn: lmx_graph_pointer_class (c.LmxGraph@: g; @: value) int
     int: ctor 0
     int: absent 0
     int: form 6
-    if: g = 0 || lmx_graph_kind(g, value) != 10 || lmx_graph_leaf_record(value, @ held, @ size) != 0
+    if: g = 0 || lmx_graph_kind(g, value) != 10 || lmx_graph_leaf_record_in((cast: (c.LmxArena@) g\arena), value, @ held, @ size) != 0
         return: 0
     if: lmx_graph_leaf_kind(held) != 2
         under := c.lmx_types_absent_of(held)
@@ -2035,10 +2035,29 @@ fn: lmx_graph_leaf_record (@: value; c.Lmx@@: description; size_t@: size) int
     return: 0
 end: lmx_graph_leaf_record
 
+# The restorer of any LEAF ROW at value (ARRAY-ELEMENT-ROW): a record -- the description the TypeRef before it names (lmx_graph_leaf_record) --
+# or an element of a dense store of a described element, whose description is the element of its pool (the role DENSE, never a code). It
+# asks the pool of the address, which lmx_graph_kind did already for the caller that tested for a leaf. 0, or 4 when there is no row.
+fn: lmx_graph_leaf_record_in (c.LmxArena@: arena; @: value; c.Lmx@@: description; size_t@: size) int
+    c.LmxPool@: pool 0
+    int: bytes 0
+    if: arena = 0 || value = 0 || description = 0 || size = 0
+        return: 4
+    pool := (cast: (c.LmxPool@) c.lmx_range_cell_pool(arena, value))
+    if: pool != 0 && pool\kind = c.LMX_KIND_PRIMITIVE && pool\role = c.LMX_POOL_ROLE_DENSE && pool\element != 0
+        bytes := c.lmx_types_head_cell(pool\element, 1U)
+        if: bytes < 0
+            return: 4
+        description[0] := pool\element
+        size[0] := (cast: (size_t) bytes)
+        return: 0
+    return: lmx_graph_leaf_record(value, description, size)
+end: lmx_graph_leaf_record_in
+
 fn: lmx_graph_leaf_read (c.LmxGraph@: g; @: value; c.Lmx@@: description; size_t@: size) int
     if: g = 0
         return: 4
-    return: lmx_graph_leaf_record(value, description, size)
+    return: lmx_graph_leaf_record_in((cast: (c.LmxArena@) g\arena), value, description, size)
 end: lmx_graph_leaf_read
 
 # TRANSITIONAL -- step L2 removes it with the int cells of expression values (part 4; Fable 17.1): the walker's value
@@ -2193,7 +2212,7 @@ fn: lmx_graph_leaf_store_in (c.LmxArena@: arena; @: place; c.LmxWalkValue@: valu
     size_t: size 0U
     const: (c.LmxScalarABI@: abi 0)
     @: storage void 0
-    if: arena = 0 || value = 0 || lmx_graph_leaf_record(place, @ held, @ size) != 0
+    if: arena = 0 || value = 0 || lmx_graph_leaf_record_in(arena, place, @ held, @ size) != 0
         return: 4
     if: lmx_graph_leaf_absent(held) != 0 || value\present = 0
         return: 4
@@ -2231,7 +2250,7 @@ fn: lmx_graph_leaf_record_literal (c.LmxArena@: arena; @: place; c.LmxScalarLite
     @: made void 0
     const: (c.LmxScalarABI@: abi 0)
     int: status 0
-    if: literal = 0 || lmx_graph_leaf_record(place, @ held, @ size) != 0
+    if: literal = 0 || lmx_graph_leaf_record_in(arena, place, @ held, @ size) != 0
         return: 4
     if: lmx_graph_leaf_absent(held) != 0
         return: 4
@@ -2362,7 +2381,7 @@ fn: lmx_graph_leaf_open_value (c.LmxArena@: arena; @: place; c.Lmx@@: former) in
     c.LmxPool@: pool 0
     size_t: size 0U
     former[0] := 0
-    if: arena = 0 || lmx_graph_leaf_record(place, @ held, @ size) != 0
+    if: arena = 0 || lmx_graph_leaf_record_in(arena, place, @ held, @ size) != 0
         return: 4
     if: lmx_graph_leaf_absent(held) = 0
         return: 0
@@ -3562,6 +3581,13 @@ fn: lmx_graph_typeof (c.LmxGraph@: g; @: address) c.Lmx@
         return: 0
     c.LmxArena@: arena (cast: (c.LmxArena@) g\arena)
     c.Lmx@: reference c.lmx_types_record_reference(arena, address)
+    size_t: row_size 0U
+    # An element of a dense store has no TypeRef of its own: its description is the element of its pool (ARRAY-ELEMENT-ROW).
+    if: reference = 0 && lmx_graph_kind(g, address) = 10
+        if: lmx_graph_leaf_record_in(arena, address, @ reference, @ row_size) != 0
+            reference := 0
+        ---
+    ---
     if: reference != 0
         return: lmx_graph_leaf_canonical(reference)
     if: lmx_graph_kind(g, address) = 4

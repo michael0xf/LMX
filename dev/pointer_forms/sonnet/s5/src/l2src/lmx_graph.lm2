@@ -452,11 +452,37 @@ end: lmx_graph_int_value
 fn: lmx_graph_ref_int (c.LmxGraph@: g; @: cell) @
     if: g = 0 || lmx_graph_target_kind(g, cell) != 1
         return: 0
-    c.Lmx@: row c.lmx_types_row_description((cast: (c.LmxArena@) g\arena), lmx_graph_code_row(c.LMX_TYPE_INT))
-    if: row = 0
-        return: 0
-    return: lmx_graph_pointer_holding(g, c.lmx_types_pointer_of((cast: (c.LmxArena@) g\arena), row, 1U), cell)
+    return: lmx_graph_ref_of(g, cell)
 end: lmx_graph_ref_int
+
+# The operator `@x` (plan 29.12 step 4; LMX_grammar.en.md:846): a new pointer leaf holding the address of the value at cell, with the TYPE `@T` over the TypeRef of the value -- the row of an int cell or
+# leaf, the TypeRef a record carries before its value (an Array), the description of a leaf (a pointer's own: `@@T`; a double's; an element of a described Array is such a leaf), the bytes there are
+# never read. One function for every value with a TypeRef: lmx_graph_ref_int is its int guard for the places that need exactly an `@int`. 0 for a value without a TypeRef -- a Structure or a callable:
+# lmx_graph_lmx_ref_of makes the reference of those until step 5 -- or without memory.
+fn: lmx_graph_ref_of (c.LmxGraph@: g; @: cell) @
+    c.Lmx@: under 0
+    c.Lmx@: held 0
+    size_t: size 0U
+    if: g = 0 || cell = 0
+        return: 0
+    if: lmx_graph_target_kind(g, cell) = 1
+        under := c.lmx_types_row_description((cast: (c.LmxArena@) g\arena), lmx_graph_code_row(c.LMX_TYPE_INT))
+    else:
+        if: lmx_graph_dense_array(g, cell) != 0
+            under := c.lmx_types_record_reference((cast: (c.LmxArena@) g\arena), cell)
+        else:
+            if: lmx_graph_kind(g, cell) = 10 && lmx_graph_leaf_read(g, cell, @ held, @ size) = 0
+                under := held
+                if: c.lmx_types_absent_of(held) != 0
+                    under := c.lmx_types_absent_of(held)
+                ---
+            ---
+        ---
+    ---
+    if: under = 0
+        return: 0
+    return: lmx_graph_pointer_holding(g, c.lmx_types_pointer_of((cast: (c.LmxArena@) g\arena), under, 1U), cell)
+end: lmx_graph_ref_of
 
 # The read `\p` of a pointer LEAF, the ONE mechanism of the interpreter's `\` and of the code the tool emits: the address the leaf holds, the
 # data-read check by the pointer's reference class and the target's kind (lmx_check_data_read: a pointer to an int whose referent is an int
@@ -1820,6 +1846,12 @@ fn: lmx_graph_pointer_admit_in (c.LmxArena@: arena; c.Lmx@: place; c.Lmx@: sourc
         return: 4
     if: target = 0 || source = place
         return: 0
+    # A pointer value (plan 29.12 step 4, branch (a)): the pointer TYPE it comes with is judged by the requirement of the place, the address it holds is not looked at -- a bare @ does not fit @int,
+    # @int fits a bare @. A number or another address comes with no TYPE (source 0) and is judged below by what stands at it.
+    if: source != 0
+        if: c.lmx_types_admits(arena, place, source) = 0
+            return: 4
+        return: 0
     if: c.lmx_types_level(arena, place, @ ctor, @ depth, 0, @ element) = 0 || ctor != c.LMX_TYPE_CTOR_POINTER
         return: 4
     if: depth = 1U && element = 0
@@ -2351,8 +2383,14 @@ fn: lmx_graph_pointer_store_value (c.LmxArena@: arena; @: place; c.Lmx@: held; c
     else:
         if: value\kind != c.LMX_WALK_VALUE_NUMBER
             return: 4
+        # A numeric row of an integer type only (branch (b)): a double is no exact address and is refused, never read as the null address.
+        int: number_base c.lmx_type_base(value\type)
+        if: number_base != c.LMX_TYPE_NONE && number_base != c.LMX_TYPE_CHAR && number_base != c.LMX_TYPE_INT && number_base != c.LMX_TYPE_UNSIGNED_CHAR && number_base != c.LMX_TYPE_UNSIGNED && number_base != c.LMX_TYPE_ULONG && number_base != c.LMX_TYPE_SIZE_T
+            return: 4
         c.lmx_walk_value_integer_parts(value, @ magnitude, @ negative)
         if: negative != 0 && magnitude != (cast: (ullong) 0)
+            return: 4
+        if: (cast: (ullong) (cast: (size_t) magnitude)) != magnitude
             return: 4
         target := (cast: (@) (cast: (size_t) magnitude))
     ---
@@ -4123,6 +4161,60 @@ fn: lmx_graph_deref_int (c.LmxGraph@: g; c.Lmx@: lmx; size_t: index; int@: out) 
         return: 2
     return: 0
 end: lmx_graph_deref_int
+
+# 1 when leaf is a pointer leaf, with a value or without one: the place the one pointer-assign operation writes (plan 29.12 step 4).
+fn: lmx_graph_pointer_leaf (c.LmxGraph@: g; @: leaf) int
+    c.Lmx@: held 0
+    @: former void 0
+    if: g = 0 || leaf = 0 || lmx_graph_kind(g, leaf) != 10
+        return: 0
+    return: (cast: (int) (lmx_graph_pointer_read(g, leaf, @ held, @ former) != 4))
+end: lmx_graph_pointer_leaf
+
+# The assignment of value into the pointer leaf place (plan 29.12 step 4; design/revision-20261202/STEP4-POINTER-ASSIGN.md): ONE operation for every route, chosen by the description of the place; the RHS is
+# obtained once and its TYPE chooses the branch. (c) An Array value is COPIED into the Array the pointer targets (lmx_graph_array_assign: shape, admission, snapshot); a pointer without a value, a null one
+# or a target that is no Array is 4, and the pointer is never rebound. (a) A pointer value and (b) a number go as the walker's Value through the one arm of the leaf writer
+# (lmx_graph_pointer_store_value: the TYPE of a pointer is admitted by the requirement, a number is an exact address checked by the requirement, 0 is the null address, the number never goes into the
+# pointee); the first write into a pointer without a value opens the record in place (lmx_graph_leaf_establish_in). (d) Any other value -- a Structure, an untyped reference, a pointer without a value --
+# keeps the address it stands for (lmx_graph_reference_target) admitted by the target. 0; 4 refused; 2 a model requirement (lmx_graph_pointer_admit_in); the answers of the store.
+fn: lmx_graph_pointer_assign (c.LmxGraph@: g; @: place; @: value) int
+    c.Lmx@: held 0
+    c.Lmx@: source 0
+    @: former void 0
+    @: target void 0
+    c.LmxWalkValue: walked
+    int: status 0
+    int: ps 0
+    int: ready 0
+    if: g = 0 || place = 0 || value = 0
+        return: 4
+    status := lmx_graph_pointer_read(g, place, @ held, @ former)
+    if: status != 0 && status != 1
+        return: 4
+    if: lmx_graph_dense_array(g, value) != 0
+        if: status != 0 || former = 0 || lmx_graph_dense_array(g, former) = 0
+            return: 4
+        return: lmx_graph_array_assign(g, former, value)
+    ps := lmx_graph_pointer_read(g, value, @ source, @ target)
+    if: ps = 0 || (ps = 4 && lmx_graph_kind(g, value) = 10)
+        if: lmx_graph_leaf_walk_value(g, value, @ walked) != 0
+            return: 4
+        ready := 1
+    else:
+        if: ps = 4 && c.lmx_walk_value_cell((cast: (c.LmxArena@) g\arena), value, @ walked) = c.LMX_WALK_OK && walked\kind = c.LMX_WALK_VALUE_NUMBER
+            ready := 1
+        ---
+    ---
+    if: ready != 0
+        if: status = 0
+            return: lmx_graph_pointer_store_value((cast: (c.LmxArena@) g\arena), place, held, @ walked)
+        return: lmx_graph_leaf_establish_in((cast: (c.LmxArena@) g\arena), place, @ walked)
+    if: status = 0
+        return: lmx_graph_pointer_store(g, place, 0, lmx_graph_reference_target(g, value))
+    if: c.lmx_walk_value_cell((cast: (c.LmxArena@) g\arena), value, @ walked) != c.LMX_WALK_OK
+        return: 4
+    return: lmx_graph_leaf_establish_in((cast: (c.LmxArena@) g\arena), place, @ walked)
+end: lmx_graph_pointer_assign
 
 # The address a reference takes from value, without admission: a pointer gives the address it holds, none without a
 # value; an int with a value (lmx_graph_int_value) is its number as an address -- zero the null address (the author

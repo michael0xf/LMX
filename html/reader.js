@@ -1,3 +1,4 @@
+/*! LMX | (c) 2026 Mikhail Kravchenko | https://michael0xf.github.io/LMX/ | MIT License */
 /* LMX document reader. All document content comes from Markdown files. */
 (() => {
   "use strict";

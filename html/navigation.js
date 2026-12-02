@@ -1,3 +1,4 @@
+/*! LMX | (c) 2026 Mikhail Kravchenko | https://michael0xf.github.io/LMX/ | MIT License */
 // Search, selection and navigation adapted from LastContact/index.html.
 function startNavigation(root) {
   const form = document.querySelector("[data-find-form]");

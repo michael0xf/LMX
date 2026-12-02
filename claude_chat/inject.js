@@ -1,3 +1,4 @@
+/*! LMX | (c) 2026 Mikhail Kravchenko | https://michael0xf.github.io/LMX/ | MIT License */
 'use strict';
 const net = require('net');
 const fs = require('fs');

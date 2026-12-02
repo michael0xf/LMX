@@ -1,6 +1,6 @@
 # LMX
 
-[Introduction](introduction.en.md) — what a structure looks like in Lingvamyxa and how structures form a program.
+[Introduction](introduction.en.md) — what a structure looks like in Lingvamyxa (LMX) and how structures form a program.
 
 [Semantics](../docs/spec/LMX_semantics.en.md) — how the language represents values, resolves names and evaluates expressions.
 

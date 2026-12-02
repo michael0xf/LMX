@@ -1160,7 +1160,7 @@ fn: decl_lmx (c.FILE@: f) int
         return: 1
     if: c.fputs("    # resolved address of a canonical CHILDREN cell, not its value. This is\n    # storage for noncontiguous aliases, not a model tag or an operation.\n    LMX_KIND_FIELD_ADDRESSES 24\nend: LmxKind\n\n# The generic native-entry function-pointer shape (cast to the real prim ABI,\n# LmxPrimitiveEntry, at the one call site that invokes it -- lmx_call.lm1).  Stored\n# directly as Lmx.native (lmx.h.lm1 above); k.4 (2026-09-25) removed the LmxMethod/\n# LmxCallable boxing this type used to be stored through.  A child pointer to a known\n# native function used to be the address of a shared LmxMethod record; that indirection\n# is gone -- `native` is the address of the entry itself, or null.\nfnptr: LmxEntry () void\n\n", f) < 0
         return: 1
-    if: c.fputs("# Physical access to one pointer-value cell in a primitive pool.  The pool,\n# not each cell, carries the C99 access operations for its actual pointer\n# object type.  The compiler supplies these for imported C pointer types;\n# ordinary graph references use the void * operations.  Neither callback\n# is a source name or a graph child.\nfnptr: LmxScalarInit (@: void cell) int\nfnptr: LmxScalarCopy (@: void cell; @: void source) int\ntype: LmxScalarMagnitude unsigned long long\nfnptr: LmxScalarIntegerMagnitude (@: void cell; @: LmxScalarMagnitude magnitude; @: int negative) void\ntype: LmxScalarSigned long long\n# A written number in a neutral record (the leaf writer, L1.1): kind 1 integral, 2 floating, 3 character; the\n# magnitude and sign of an integral or character literal; the NUL-ended text of a floating literal without its sign\n# and suffix, which a floating row reads with its own strto*.\nstruct: LmxScalarLiteral\n    int: kind\n    LmxScalarMagnitude: magnitude\n    int: negative\n    @: char text\nend: LmxScalarLiteral\nfnptr: LmxScalarReceive (@: void cell; @: LmxScalarLiteral literal) int\nfnptr: LmxScalarText (@: void cell; @: char out; size_t: cap) int\nfnptr: LmxScalarAdmit (@: LmxScalarLiteral literal) int\n\nstruct: LmxScalarABI\n    size_t: size\n    LmxScalarInit: init\n    LmxScalarCopy: copy\n    # Physical projection only; the source description grants the integer category.\n    LmxScalarIntegerMagnitude: integer_magnitude\n    # The leaf writer (L1.1): alignment, the receive of a literal into the C type, the canonical text.\n    size_t: align\n    LmxScalarReceive: receive\n    LmxScalarText: text\nend: LmxScalarABI\n\nfnptr: LmxPointerCellRead (@: void cell) @: void\nfnptr: LmxPointerCellWrite (@: void cell; @: void value) int\n\n# One executable node in the body tree.  Not a name: the arena range says it is an op.\n# Remaining children of the hosting Structure are its operands, in order.\nstruct: LmxOp\n    int: code\nend: LmxOp\n\n", f) < 0
+    if: c.fputs("# Physical access to one pointer-value cell in a primitive pool.  The pool,\n# not each cell, carries the C99 access operations for its actual pointer\n# object type.  The compiler supplies these for imported C pointer types;\n# ordinary graph references use the void * operations.  Neither callback\n# is a source name or a graph child.\nfnptr: LmxScalarInit (@: void cell) int\nfnptr: LmxScalarCopy (@: void cell; @: void source) int\ntype: LmxScalarMagnitude unsigned long long\nfnptr: LmxScalarIntegerMagnitude (@: void cell; @: LmxScalarMagnitude magnitude; @: int negative) void\ntype: LmxScalarSigned long long\n# A written number in a neutral record (the leaf writer, L1.1): kind 1 integral, 2 floating, 3 character; the\n# magnitude and sign of an integral or character literal; the NUL-ended text of a floating literal without its sign\n# and suffix, which a floating row reads with its own strto*.\nstruct: LmxScalarLiteral\n    int: kind\n    LmxScalarMagnitude: magnitude\n    int: negative\n    @: char text\nend: LmxScalarLiteral\nfnptr: LmxScalarReceive (@: void cell; @: LmxScalarLiteral literal) int\nfnptr: LmxScalarText (@: void cell; @: char out; size_t: cap) int\nfnptr: LmxScalarAdmit (@: LmxScalarLiteral literal) int\n\nstruct: LmxScalarABI\n    size_t: size\n    LmxScalarInit: init\n    LmxScalarCopy: copy\n    # Physical projection only; the source description grants the integer category.\n    LmxScalarIntegerMagnitude: integer_magnitude\n    # The leaf writer (L1.1): alignment, the receive of a literal into the C type, the canonical text.\n    size_t: align\n    LmxScalarReceive: receive\n    LmxScalarText: text\nend: LmxScalarABI\n\n# The ABI adapter of a conversion pair (SPEC-L1-4 section 6): reads the cell of the source row, calls the converter, writes the cell of the target row;\n# its status is the converter's, 0 when it has none.\nfnptr: LmxConvertEntry (@: void source; @: void destination) int\nfnptr: LmxPointerCellRead (@: void cell) @: void\nfnptr: LmxPointerCellWrite (@: void cell; @: void value) int\n\n# One executable node in the body tree.  Not a name: the arena range says it is an op.\n# Remaining children of the hosting Structure are its operands, in order.\nstruct: LmxOp\n    int: code\nend: LmxOp\n\n", f) < 0
         return: 1
     if: c.fputs("# VoidArray is only the raw physical fixed-storage view. It has no graph\n# identity, parent or native. Graph Arrays use LmxArray above. Independent\n# DynamicArray/List storage may still compose this raw view.\n\n# Dynamic array of void* cells: List public shape; copier map keys/vals.\n# offsetof(array) == 0 so a DynamicArray* may be read as VoidArray* for size/data.\nstruct: VoidDynamicArray\n    VoidArray: array\n    size_t: capacity\nend: VoidDynamicArray\n\n\n", f) < 0
         return: 1
@@ -1331,7 +1331,7 @@ fn: decl_types (c.FILE@: f) int
         return: 1
     if: c.fputs("# holds its model and the code number it was made at.\n", f) < 0
         return: 1
-    if: c.fputs("struct: LmxTypeRefRow\n    @: LmxTypeRefRow next\n    @: LmxArena arena\n    @: Lmx description\n    int: ctor\n    size_t: depth\n    size_t: rank\n    @: size_t axes\n    @: Lmx element\n    @: LmxArena holder\n    int: since\nend: LmxTypeRefRow\n\nstruct: LmxTypes\n    @: LmxArena type_arena\n    @: Lmx int_type_ref\n    @: Lmx int_array_type_ref\n    @: Lmx char_type_ref\n    @: Lmx char_array_type_ref\n    @@: Lmx row_descriptions\n    @@: Lmx uninit_descriptions\n    @@: Lmx c_descriptions\n    @@: Lmx c_uninit\n    @: LmxTypeRefRow type_refs\n    @: LmxTypeRefRow retired_refs\n    size_t: open_axis\n    @: LmxTypeRow rows\n    size_t: cap\n    size_t: used\n", f) < 0
+    if: c.fputs("struct: LmxTypeRefRow\n    @: LmxTypeRefRow next\n    @: LmxArena arena\n    @: Lmx description\n    int: ctor\n    size_t: depth\n    size_t: rank\n    @: size_t axes\n    @: Lmx element\n    @: LmxArena holder\n    int: since\nend: LmxTypeRefRow\n\nstruct: LmxTypes\n    @: LmxArena type_arena\n    @: Lmx int_type_ref\n    @: Lmx int_array_type_ref\n    @: Lmx char_type_ref\n    @: Lmx char_array_type_ref\n    @@: Lmx row_descriptions\n    @@: Lmx uninit_descriptions\n    @@: Lmx c_descriptions\n    @@: Lmx c_uninit\n    @: LmxTypeRefRow type_refs\n    @: LmxTypeRefRow retired_refs\n    size_t: open_axis\n    # The conversion pairs by their canonical rows (SPEC-L1-4 section 6), made at the first search.\n    @: size_t convert\n    @: LmxTypeRow rows\n    size_t: cap\n    size_t: used\n", f) < 0
         return: 1
     if: c.fputs("    size_t: free_head\n    @: size_t by_key\n    @: size_t by_model\n", f) < 0
         return: 1
@@ -1369,7 +1369,7 @@ fn: decl_types (c.FILE@: f) int
         return: 1
     if: c.fputs("    fn: lmx_types_level (@: LmxArena arena; @: Lmx description; @: int ctor; @: size_t count; @@: size_t axes; @@: Lmx element) int\n    fn: lmx_types_is_description (@: LmxArena arena; @: void value) int\n    fn: lmx_types_deref (@: LmxArena arena; @: Lmx description) @: Lmx\n", f) < 0
         return: 1
-    if: c.fputs("    fn: lmx_types_payload_kind (@: Lmx description) int\n    fn: lmx_types_size (@: Lmx description) int\n    fn: lmx_types_align (@: Lmx description) int\n    fn: lmx_types_array_element (@: Lmx description) @: Lmx\n    fn: lmx_types_head_cell (@: Lmx description; size_t: field) int\n    fn: lmx_types_absent_of (@: Lmx description) @: Lmx\n    fn: lmx_types_computed_type (@: LmxArena arena) @: Lmx\n    fn: lmx_types_declaration (@: LmxArena arena; @: Lmx head) @: Lmx\n    fn: lmx_types_square (@: LmxArena arena) @: Lmx\n    fn: lmx_types_admits (@: LmxArena arena; @: Lmx want; @: Lmx have) int\n", f) < 0
+    if: c.fputs("    fn: lmx_types_payload_kind (@: Lmx description) int\n    fn: lmx_types_size (@: Lmx description) int\n    fn: lmx_types_align (@: Lmx description) int\n    fn: lmx_types_array_element (@: Lmx description) @: Lmx\n    fn: lmx_types_head_cell (@: Lmx description; size_t: field) int\n    fn: lmx_types_absent_of (@: Lmx description) @: Lmx\n    fn: lmx_types_computed_type (@: LmxArena arena) @: Lmx\n    fn: lmx_types_declaration (@: LmxArena arena; @: Lmx head) @: Lmx\n    fn: lmx_types_square (@: LmxArena arena) @: Lmx\n    fn: lmx_types_admits (@: LmxArena arena; @: Lmx want; @: Lmx have) int\n    fn: lmx_types_convert_find (@: Lmx from_desc; @: Lmx to_desc; @@: void entry) int\n", f) < 0
         return: 1
     if: c.fputs("end: prototype\n", f) < 0
         return: 1
@@ -2328,9 +2328,10 @@ end: decls_write_all
 # step fails.
 # Source primitive metadata is projected by the same frontend that translates this generation. The generated
 # unit is data only; the clean graph's L2 queries retain the algorithms and never load source tables at runtime.
-fn: bld_primitive_profile (c.FILE@: rec; char@: fe; char@: src; char@: out; int@: res) int
+fn: bld_primitive_profile (c.FILE@: rec; char@: fe; char@: src; char@: out; int@: res; int: with_convert) int
     char@@: args c.calloc(12U, sizeof(char@))
     int: n 0
+    int: parts 0
     if: args = 0
         return: 1
     n := bld_frontend_launch(args, 8, fe)
@@ -2339,12 +2340,23 @@ fn: bld_primitive_profile (c.FILE@: rec; char@: fe; char@: src; char@: out; int@
         return: 1
     args[n] := "--primitive-profile"
     args[n + 1] := txt_path(src, "l2src/primitive.lm2")
-    args[n + 2] := txt_path(src, "l2src/lmx_primitive_profile.lm1")
-    if: bld_step(rec, args, n + 3, src, txt_path(out, "primitive-profile.log"), res) != 0
+    # The conversion table and its converter bodies are parts of the program of the profile (SPEC-L1-4 section 6): the frontend that
+    # projects the table reads them; one that does not, reads their tables and emits nothing more. The kernel build passes them, the
+    # build of the frontend itself does not (its profile has no converter entries).
+    parts := 0
+    if: with_convert != 0
+        args[n + 2] := txt_path(src, "l2src/convert.lm2")
+        args[n + 3] := txt_path(src, "l2src/convert_impl.lm2")
+        parts := 2
+    args[n + 2 + parts] := txt_path(src, "l2src/lmx_primitive_profile.lm1")
+    if: bld_step(rec, args, n + 3 + parts, src, txt_path(out, "primitive-profile.log"), res) != 0
         c.free((cast: (@) args))
         return: 1
     bld_hash_note(rec, args[n + 1])
-    bld_hash_note(rec, args[n + 2])
+    if: parts != 0
+        bld_hash_note(rec, args[n + 2])
+        bld_hash_note(rec, args[n + 3])
+    bld_hash_note(rec, args[n + 2 + parts])
     c.free((cast: (@) args))
     return: 0
 end: bld_primitive_profile
@@ -2364,7 +2376,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     char@@: value_names c.calloc(65U, sizeof(char@))
     char@@: source_names c.calloc(16U, sizeof(char@))
     char@@: ids_names c.calloc(6U, sizeof(char@))
-    char@@: types_names c.calloc(40U, sizeof(char@))
+    char@@: types_names c.calloc(43U, sizeof(char@))
     char@@: gc_graph_names c.calloc(5U, sizeof(char@))
     char@@: implements_names c.calloc(78U, sizeof(char@))
     char@@: copy_names c.calloc(32U, sizeof(char@))
@@ -2388,6 +2400,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     char@@: root_names c.calloc(34U, sizeof(char@))
     char@@: walk_value_names c.calloc(202U, sizeof(char@))
     char@@: checks_names c.calloc(6U, sizeof(char@))
+    char@@: convert_impl_names c.calloc(72U, sizeof(char@))
     char@@: language_names c.calloc(3U, sizeof(char@))
     char@@: graph_names c.calloc(148U, sizeof(char@))
     char@@: graph_run_names c.calloc(102U, sizeof(char@))
@@ -2404,11 +2417,11 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
         return: 1
     if: running_names = 0 || lane_names = 0
         return: 1
-    if: child_names = 0 || orphan_names = 0 || collector_names = 0 || reparent_names = 0 || thread_names = 0 || root_names = 0 || walk_value_names = 0 || checks_names = 0 || graph_names = 0 || graph_run_names = 0
+    if: child_names = 0 || orphan_names = 0 || collector_names = 0 || reparent_names = 0 || thread_names = 0 || root_names = 0 || walk_value_names = 0 || checks_names = 0 || convert_impl_names = 0 || graph_names = 0 || graph_run_names = 0
         return: 1
     if: decls_write_all(rec, stage) != 0
         return: 1
-    if: bld_primitive_profile(rec, fe, src, out, res) != 0
+    if: bld_primitive_profile(rec, fe, src, out, res, 1) != 0
         return: 1
     # The clean graph of slice 309 (docs/kernel-implementation.*.md): its constructor, tables and print (lmx_graph) and its
     # interpreter (lmx_graph_run); both write their headers.
@@ -2562,6 +2575,77 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     graph_names[142] := "lmx_graph_publish_typed"
     # The module of checks and the types of L3 (plan #one-graph-plan, P1), below lmx_graph: the graph's operations and the
     # interpreter call it.
+    convert_impl_names[0] := "lm_stg_convert_i8_i16"
+    convert_impl_names[1] := "lm_stg_convert_i8_i32"
+    convert_impl_names[2] := "lm_stg_convert_i8_i64"
+    convert_impl_names[3] := "lm_stg_convert_i8_int"
+    convert_impl_names[4] := "lm_stg_convert_i8_long"
+    convert_impl_names[5] := "lm_stg_convert_i16_i32"
+    convert_impl_names[6] := "lm_stg_convert_i16_i64"
+    convert_impl_names[7] := "lm_stg_convert_i16_int"
+    convert_impl_names[8] := "lm_stg_convert_i16_long"
+    convert_impl_names[9] := "lm_stg_convert_i32_i64"
+    convert_impl_names[10] := "lm_stg_convert_i32_long"
+    convert_impl_names[11] := "lm_stg_convert_int_long"
+    convert_impl_names[12] := "lm_stg_convert_int_i64"
+    convert_impl_names[13] := "lm_stg_convert_short_int"
+    convert_impl_names[14] := "lm_stg_convert_short_long"
+    convert_impl_names[15] := "lm_stg_convert_char_int"
+    convert_impl_names[16] := "lm_stg_convert_u8_u16"
+    convert_impl_names[17] := "lm_stg_convert_u8_u32"
+    convert_impl_names[18] := "lm_stg_convert_u8_u64"
+    convert_impl_names[19] := "lm_stg_convert_u8_size_t"
+    convert_impl_names[20] := "lm_stg_convert_u16_u32"
+    convert_impl_names[21] := "lm_stg_convert_u16_u64"
+    convert_impl_names[22] := "lm_stg_convert_u16_size_t"
+    convert_impl_names[23] := "lm_stg_convert_u32_u64"
+    convert_impl_names[24] := "lm_stg_convert_u32_size_t"
+    convert_impl_names[25] := "lm_stg_convert_unsigned_ulong"
+    convert_impl_names[26] := "lm_stg_convert_size_t_u64"
+    convert_impl_names[27] := "lm_stg_convert_i16_i8"
+    convert_impl_names[28] := "lm_stg_convert_i32_i8"
+    convert_impl_names[29] := "lm_stg_convert_i32_i16"
+    convert_impl_names[30] := "lm_stg_convert_i64_i32"
+    convert_impl_names[31] := "lm_stg_convert_i64_int"
+    convert_impl_names[32] := "lm_stg_convert_long_int"
+    convert_impl_names[33] := "lm_stg_convert_int_i8"
+    convert_impl_names[34] := "lm_stg_convert_int_i16"
+    convert_impl_names[35] := "lm_stg_convert_int_short"
+    convert_impl_names[36] := "lm_stg_convert_int_char"
+    convert_impl_names[37] := "lm_stg_convert_u16_u8"
+    convert_impl_names[38] := "lm_stg_convert_u32_u8"
+    convert_impl_names[39] := "lm_stg_convert_u32_u16"
+    convert_impl_names[40] := "lm_stg_convert_u64_u32"
+    convert_impl_names[41] := "lm_stg_convert_u64_size_t"
+    convert_impl_names[42] := "lm_stg_convert_size_t_u32"
+    convert_impl_names[43] := "lm_stg_convert_ulong_unsigned"
+    convert_impl_names[44] := "lm_stg_convert_int_unsigned"
+    convert_impl_names[45] := "lm_stg_convert_unsigned_int"
+    convert_impl_names[46] := "lm_stg_convert_i32_u32"
+    convert_impl_names[47] := "lm_stg_convert_u32_i32"
+    convert_impl_names[48] := "lm_stg_convert_i64_u64"
+    convert_impl_names[49] := "lm_stg_convert_u64_i64"
+    convert_impl_names[50] := "lm_stg_convert_long_ulong"
+    convert_impl_names[51] := "lm_stg_convert_ulong_long"
+    convert_impl_names[52] := "lm_stg_convert_int_size_t"
+    convert_impl_names[53] := "lm_stg_convert_size_t_int"
+    convert_impl_names[54] := "lm_stg_convert_int_float"
+    convert_impl_names[55] := "lm_stg_convert_int_double"
+    convert_impl_names[56] := "lm_stg_convert_long_double"
+    convert_impl_names[57] := "lm_stg_convert_u32_double"
+    convert_impl_names[58] := "lm_stg_convert_u64_double"
+    convert_impl_names[59] := "lm_stg_convert_float_double"
+    convert_impl_names[60] := "lm_stg_convert_double_float"
+    convert_impl_names[61] := "lm_stg_convert_double_int"
+    convert_impl_names[62] := "lm_stg_convert_float_int"
+    convert_impl_names[63] := "lm_stg_convert_double_long"
+    convert_impl_names[64] := "lm_stg_convert_double_u32"
+    convert_impl_names[65] := "lm_stg_convert_Boolean_int"
+    convert_impl_names[66] := "lm_stg_convert_Boolean_i8"
+    convert_impl_names[67] := "lm_stg_convert_bool_int"
+    convert_impl_names[68] := "lm_stg_convert_int_Boolean"
+    convert_impl_names[69] := "lm_stg_convert_int_bool"
+    convert_impl_names[70] := "lm_stg_convert_i8_Boolean"
     checks_names[0] := "lmx_l3_type"
     checks_names[1] := "lmx_check_index"
     checks_names[2] := "lmx_check_reference"
@@ -3517,6 +3601,9 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     types_names[37] := "lmx_types_align"
     types_names[38] := "lmx_types_array_element"
     types_names[39] := "lmx_types_head_cell"
+    types_names[40] := "lmx_types_canonical_row"
+    types_names[41] := "lmx_types_convert_table"
+    types_names[42] := "lmx_types_convert_find"
     gc_graph_names[0] := "lmx_gc_note"
     gc_graph_names[1] := "lmx_gc_cells"
     gc_graph_names[2] := "lmx_gc_mark_value"
@@ -3549,6 +3636,10 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_value_owned", value_names, 65, 1) != 0
         return: 1
+    # The converters named by the rows of convert.lm2 (SPEC-L1-4): ordinary L2 functions of the module convert_impl, whose header the profile
+    # unit predefs for the adapters of its converter entries; so before every module that predefs the profile unit.
+    if: bld_machine_module(rec, fe, src, base, out, res, "convert_impl", convert_impl_names, 71, 1) != 0
+        return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_checks", checks_names, 6, 1) != 0
         return: 1
     # The words of the language (step 21.26 (b), revision 2): the module P0 and the kernel share, before lmx_graph, which predefs its header and interns its words.
@@ -3566,7 +3657,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_ids", ids_names, 6, 0) != 0
         return: 1
     # The type context (Р155) declares its functions itself: decls_write_all wrote lmx_types.h.lm1.
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_types", types_names, 40, 0) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_types", types_names, 43, 0) != 0
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_source_names", source_names, 16, 0) != 0
         return: 1
@@ -3623,7 +3714,7 @@ end: bld_kernel_l2
 
 # L3 declaration writer; all executable algorithm bodies are ordinary L2.
 fn: decl_driver_carrier (c.FILE@: f) int
-    if: c.fputs("predef: \"l2src/lmx_ids.lm1\"\npredef: \"l2src/lmx_types.lm1\"\npredef: \"l2src/lmx_checks.lm1\"\npredef: \"l2src/lmx_language_words.lm1\"\npredef: \"l2src/lmx_graph.lm1\"\npredef: \"l2src/lmx_graph_run.lm1\"\npredef: \"l2src/lmx_root.lm1\"\npredef: \"l2src/lmx_implements.lm1\"\npredef: \"l2src/lmx_chars_owned.lm1\"\npredef: \"l2src/lmx_array_owned.lm1\"\npredef: \"l2src/lmx_array_ref_owned.lm1\"\npredef: \"l2src/lmx_graph_copy_owned.lm1\"\npredef: \"l2src/lmx_source_names.lm1\"\npredef: \"l2src/lmx_merge_owned.lm1\"\npredef: \"l2src/lmx_walk.lm1\"\npredef: \"l2src/lmx_primitive.h.lm1\"\npredef: \"l1src/libc_abi.lm1\"\ninclude: \"<stdio.h>\" \"<stdlib.h>\" \"<string.h>\"\n\n# Inherited test-process observation state; not clean-kernel ambient-state closure.\nint: gargc 0\n@@: char gargv 0\nint: pargc 0\n@@: char pargv 0\nLmxRootBeforeTurn: driver_caller_tap 0\nint: launches 0\nint: builds 0\nint: build_rc -1\nint: host_state -1\nint: program_passed 0\nint: walk_thrown -1\nint: r0_stopped -1\nint: checks 0\nint: failures 0\nint: graph_mutation_requested 0\nint: pointer_abi_mutation_requested 0\nint: graph_mutation_baseline_ok 0\nint: graph_mutation_setup_ok 0\nint: graph_mutation_setup_failures 0\nint: graph_mutation_shape_failures 0\nint: graph_mutation_compared 0\nint: post_paths_requested 0\nint: post_paths_seen 0\nint: profile_complete_requested 0\nint: profile_complete_seen 0\n@: LmxArena post_paths_arena 0\n@: Lmx post_paths_graph 0\nint: post_log_requested 0\nint: post_log_n 0\nconst: @: char phase \"\"\nint: merge_calls 0\nint: merge_fail_at 0\nint: merge_facts_expected 0\nint: merge_facts_seen 0\nint: l2_ref_active 0\n@: LmxArena l2_ref_peer_arena 0\n@: LmxMsg l2_ref_peer 0\n@: LmxPost l2_ref_peer_mail 0\n@: void l2_ref_parent_addr 0\nint: l2_ref_reply_to_sender 0\nint: l2_ref_reply_to_parent 0\n@: LmxArena dispatch_arena 0\n@: Lmx dispatch_selected 0\nint: dispatch_calls 0\nsize_t: dispatch_second_cells 0U\nint: dispatch_throws 0\n@: Lmx dispatch_payload 0\n@: Lmx stop_caller 0\n@: Lmx stop_later 0\n@: Lmx stop_receiver 0\n@: void stop_received 0\n[]: @(Lmx) stop_extra 4\n[]: LmxPrimitiveEntry stop_saved 2\nint: stop_calls 0\nint: stop_late_calls 0\nint: stop_receiver_calls 0\nint: stop_root_returns 0\nint: stop_walk_caller 0\n\nprototype:\n    fn: l2_generated_main (int: argc; @@: char argv) int\n    fn: l2_program_build (@: LmxArena arena; @: Lmx graph; @: Lmx settings) int\n    fn: l2_program_qualified_count () size_t\n    fn: l2_program_qualified_at (size_t: index) @: Lmx\nend: prototype\n\n# import is sequential; predef would hoist bodies before the two array definitions.\nimport: \"l2src/l2_driver.lm1\"\n", f) < 0
+    if: c.fputs("predef: \"l2src/lmx_ids.lm1\"\npredef: \"l2src/lmx_types.lm1\"\npredef: \"l2src/lmx_checks.lm1\"\npredef: \"l2src/convert_impl.lm1\"\npredef: \"l2src/lmx_language_words.lm1\"\npredef: \"l2src/lmx_graph.lm1\"\npredef: \"l2src/lmx_graph_run.lm1\"\npredef: \"l2src/lmx_root.lm1\"\npredef: \"l2src/lmx_implements.lm1\"\npredef: \"l2src/lmx_chars_owned.lm1\"\npredef: \"l2src/lmx_array_owned.lm1\"\npredef: \"l2src/lmx_array_ref_owned.lm1\"\npredef: \"l2src/lmx_graph_copy_owned.lm1\"\npredef: \"l2src/lmx_source_names.lm1\"\npredef: \"l2src/lmx_merge_owned.lm1\"\npredef: \"l2src/lmx_walk.lm1\"\npredef: \"l2src/lmx_primitive.h.lm1\"\npredef: \"l1src/libc_abi.lm1\"\ninclude: \"<stdio.h>\" \"<stdlib.h>\" \"<string.h>\"\n\n# Inherited test-process observation state; not clean-kernel ambient-state closure.\nint: gargc 0\n@@: char gargv 0\nint: pargc 0\n@@: char pargv 0\nLmxRootBeforeTurn: driver_caller_tap 0\nint: launches 0\nint: builds 0\nint: build_rc -1\nint: host_state -1\nint: program_passed 0\nint: walk_thrown -1\nint: r0_stopped -1\nint: checks 0\nint: failures 0\nint: graph_mutation_requested 0\nint: pointer_abi_mutation_requested 0\nint: graph_mutation_baseline_ok 0\nint: graph_mutation_setup_ok 0\nint: graph_mutation_setup_failures 0\nint: graph_mutation_shape_failures 0\nint: graph_mutation_compared 0\nint: post_paths_requested 0\nint: post_paths_seen 0\nint: profile_complete_requested 0\nint: profile_complete_seen 0\n@: LmxArena post_paths_arena 0\n@: Lmx post_paths_graph 0\nint: post_log_requested 0\nint: post_log_n 0\nconst: @: char phase \"\"\nint: merge_calls 0\nint: merge_fail_at 0\nint: merge_facts_expected 0\nint: merge_facts_seen 0\nint: l2_ref_active 0\n@: LmxArena l2_ref_peer_arena 0\n@: LmxMsg l2_ref_peer 0\n@: LmxPost l2_ref_peer_mail 0\n@: void l2_ref_parent_addr 0\nint: l2_ref_reply_to_sender 0\nint: l2_ref_reply_to_parent 0\n@: LmxArena dispatch_arena 0\n@: Lmx dispatch_selected 0\nint: dispatch_calls 0\nsize_t: dispatch_second_cells 0U\nint: dispatch_throws 0\n@: Lmx dispatch_payload 0\n@: Lmx stop_caller 0\n@: Lmx stop_later 0\n@: Lmx stop_receiver 0\n@: void stop_received 0\n[]: @(Lmx) stop_extra 4\n[]: LmxPrimitiveEntry stop_saved 2\nint: stop_calls 0\nint: stop_late_calls 0\nint: stop_receiver_calls 0\nint: stop_root_returns 0\nint: stop_walk_caller 0\n\nprototype:\n    fn: l2_generated_main (int: argc; @@: char argv) int\n    fn: l2_program_build (@: LmxArena arena; @: Lmx graph; @: Lmx settings) int\n    fn: l2_program_qualified_count () size_t\n    fn: l2_program_qualified_at (size_t: index) @: Lmx\nend: prototype\n\n# import is sequential; predef would hoist bodies before the two array definitions.\nimport: \"l2src/l2_driver.lm1\"\n", f) < 0
         return: 1
     return: 0
 end: decl_driver_carrier
@@ -7279,7 +7370,7 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
     if: bld_p0_part_selected(only, "p0_parser") != 0
         # The words of P0's calls are the module l2src/lmx_language_words.lm2's (step 21.26 (b), revision 2), which the kernel uses too: it reads the primitive profile, written first by the frontend
         # that translates these modules, and its header comes before p0_parser, which predefs it.
-        if: language_names = 0 || bld_primitive_profile(rec, previous_fe, src, out, res) != 0
+        if: language_names = 0 || bld_primitive_profile(rec, previous_fe, src, out, res, 0) != 0
             return: 1
         language_names[0] := "lmx_language_declaring_words"
         language_names[1] := "lmx_language_receiver_words"

@@ -2248,13 +2248,32 @@ fn: lmx_graph_pointer_store_value (c.LmxArena@: arena; @: place; c.Lmx@: held; c
     return: 0
 end: lmx_graph_pointer_store_value
 
+# The admission of a value of another row into the record of a place (SPEC-L1-4 section 1; DESIGN-LEAF-WRITER 5.6, Fable 12.4): the
+# pair of the canonical descriptions of the value and of the place is looked up in the conversion table of the kernel
+# (lmx_types_convert_find, by key, no search over the pairs); a pair that is there, is not forbidden and has a body runs its converter --
+# an ordinary method of L2, called through the ABI adapter of the profile -- and its result lies in the existing record of the place, whose
+# address and TypeRef stay. No pair, a forbidden pair, a pair without a body and a refusal of the converter (its throw range) are all the
+# implicit throw convert of the caller; a refusal is never 0. The converter is not run to test fitness. 0, or
+# LMX_WALK_THROWN + LMX_WALK_NAME_CONVERT. (The name of SPEC-L1-4, lmx_graph_admit_primitive, is taken by the selection's test of a data.)
+fn: lmx_graph_admit_convert (@: place; c.Lmx@: held; c.Lmx@: source; c.LmxWalkValue@: value) int
+    @: entry void 0
+    @: storage void c.lmx_walk_value_storage(value)
+    c.LmxConvertEntry: convert 0
+    if: storage = 0 || place = 0 || c.lmx_types_convert_find(source, held, @ entry) != 0 || entry = 0
+        return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
+    convert := (cast: (c.LmxConvertEntry) entry)
+    if: convert(storage, place) != 0
+        return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
+    return: 0
+end: lmx_graph_admit_convert
+
 # A write of a value into an existing leaf (part 3; design 5.6): the record and its TypeRef stay. A record of absence
 # has no value place: 4. An absent value into a record with a value is 4 as well: an assignment never changes the type
 # of a record (the book #frame-and-graph-assignment; Fable 17.2). The value is a value of a description (part 3;
 # Fable 19): the one lmx_graph_value_description_in tells. The
 # store never takes a value for a literal; the executor of an assignment whose right side is a number atom calls
 # lmx_graph_leaf_store_atom. A value of the place's field set -- the canonical description, field 3 of both -- is copied
-# by the row's ABI; any other value is the implicit throw convert until the conversion table (step L1.4). 0, 4, or
+# by the row's ABI; any other value goes through the conversion table (lmx_graph_admit_convert, step L1.4). 0, 4, or
 # LMX_WALK_THROWN + LMX_WALK_NAME_CONVERT. The one body, for an executor that holds an arena and no graph (the walker);
 # lmx_graph_leaf_store is it over a graph's arena.
 fn: lmx_graph_leaf_store_in (c.LmxArena@: arena; @: place; c.LmxWalkValue@: value) int
@@ -2275,8 +2294,9 @@ fn: lmx_graph_leaf_store_in (c.LmxArena@: arena; @: place; c.LmxWalkValue@: valu
         if: lmx_graph_leaf_value_row(value) >= c.lmx_primitive_profile_count
             return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
         return: 4
+    # A value of another row goes through the conversion table of the kernel (SPEC-L1-4; design 5.6): the one admission, no second check.
     if: lmx_graph_leaf_canonical(source) != lmx_graph_leaf_canonical(held)
-        return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
+        return: lmx_graph_admit_convert(place, held, source, value)
     abi := c.lmx_primitive_profile_scalar(c.lmx_types_row_of(held))
     storage := c.lmx_walk_value_storage(value)
     if: abi = 0 || abi\copy = 0 || storage = 0

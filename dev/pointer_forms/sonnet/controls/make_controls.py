@@ -350,6 +350,15 @@ case("A7_pointer_absent", "@[]int: p", "absent", [], ["@[]int: p", "if: p = nil"
      "an Array pointer without a value is still absent: no instance of its target")
 raw("A8_nil_refused", "[]int: a nil", "refusal", ["[]int: a nil"] + OK_EARLY, "refusal", "", ARR + "; design STEP2 section 5",
     "an Array has no absent value: `T: name nil` of an Array TYPE is a build refusal (answer 2, 'an Array has no absent value')")
+# The void Array: the element description is VOID as written, never the universal pointer (TYPE_DECLARATION_FORMS.md:193; ARRAY_STORAGE.en.md:69-73: "the generic
+# void form does not invent an element layout, machine size or zero values. A void Array requirement is not `[]@`"). No layout to size it by: dynamic and empty.
+VOIDARR = ARR + "; TYPE_DECLARATION_FORMS.md:193 and ARRAY_STORAGE.en.md:69-73 (the void Array has no element layout; it is not []@)"
+case("A9_void_fixed_refused", "[3]: a", "refusal", [], ["[3]: a", "data" + BS + "seen := 42"], "refusal", "", VOIDARR,
+     "a FIXED void Array of a nonzero length would invent a layout: a build refusal (answer 2, 'an Array of void has no element layout')")
+case("A10_void_zero_fixed", "[0]: a", "instance", [], ["[0]: a", "data" + BS + "seen := length(a) + 42"], "exit 0", "int: seen 42", VOIDARR,
+     "a zero length is a given length and needs no layout: a fixed empty instance")
+case("A11_void_dynamic_empty", "[]: a", "instance", [], ["[]: a", "data" + BS + "seen := length(a) + 42"], "exit 0", "int: seen 42", VOIDARR,
+     "a dynamic void Array is an empty instance: length 0, no storage, reserve 0 (no layout to size it by)")
 
 # Plan 29.11, step 1 (design/revision-20261201/STEP1-REDECLARATION.md): two declarations of a variable of one name on one level are refused
 # at the graph build. The expectations are written from the book (#shadowing-levels) before the build; the accepting rows must pass for the

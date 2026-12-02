@@ -79,3 +79,5 @@ Design `design/revision-20261202/STEP2-ARRAY-INSTANCE.md`; sites `dev/pointer_fo
 | `A5_computed_fixed` | `int: n 4`, `[n]int: a`: fixed, length 4 |
 | `A7_pointer_absent` | `@[]int: p`: `p = nil` holds (a pointer keeps its typed absence) |
 | `A8_nil_refused` | `[]int: a nil`: refused at the build, answer 2 ("an Array has no absent value") |
+| `A9_void_fixed_refused` | `[3]: a`: a fixed Array of void would invent an element layout: refused at the build, answer 2 ("an Array of void has no element layout") |
+| `A10_void_zero_fixed`, `A11_void_dynamic_empty` | `[0]: a` a fixed empty instance; `[]: a` a dynamic empty instance (length 0, no storage, reserve 0). The element description is VOID as written, never the universal pointer (TYPE_DECLARATION_FORMS.md:193, ARRAY_STORAGE.en.md:69-73) |

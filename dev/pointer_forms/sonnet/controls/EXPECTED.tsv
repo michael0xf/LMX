@@ -144,6 +144,9 @@ A5_computed_fixed	[n]int: a with a computed n	instance	exit 0	int: seen 42	ARRAY
 A6_axes_without_lengths	[](2)int: a	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
 A7_pointer_absent	@[]int: p	absent	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2; a pointer keeps its typed absence
 A8_nil_refused	[]int: a nil	refusal	refusal		ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2; design STEP2 section 5
+A9_void_fixed_refused	[3]: a	refusal	refusal		ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2; TYPE_DECLARATION_FORMS.md:193 and ARRAY_STORAGE.en.md:69-73 (the void Array has no element layout; it is not []@)
+A10_void_zero_fixed	[0]: a	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2; TYPE_DECLARATION_FORMS.md:193 and ARRAY_STORAGE.en.md:69-73 (the void Array has no element layout; it is not []@)
+A11_void_dynamic_empty	[]: a	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2; TYPE_DECLARATION_FORMS.md:193 and ARRAY_STORAGE.en.md:69-73 (the void Array has no element layout; it is not []@)
 R1_root_two	int: x 1 / int: x 2 at the root	refusal	refusal		LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
 R1_root_one	int: x 1 at the root	accept	exit 0	int: seen 42	LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
 R2_data_two	int: x 1 / int: x 2 in DATA	refusal	refusal		LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1

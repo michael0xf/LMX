@@ -5490,6 +5490,32 @@ fn: lmx_graph_admit_value (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; size_t: i
         if: c.lmx_graph_leaf_absent(held_description) != 0
             held_description := c.lmx_types_absent_of(held_description)
         ---
+        # s5: a POINTER formal (a description whose payload kind is an address) admits a pointer value by its
+        # requirement -- the leaf is made WITH the value by the one graph-side entry (pointer_new + the address
+        # admitted by the description and the value's own description), and its walk goes to the frame. The
+        # leaf arm below compares row descriptions and answered 4 for every pointer actual (gdb on
+        # graph_scalar_working: lmx_graph_value_description_in of a reference value is 0); the pointer arm of
+        # item 10 further down served the old reference cells only.
+        if: c.lmx_graph_leaf_kind(held_description) = 2
+            @: made void 0
+            status := c.lmx_graph_leaf_with_value(g, held_description, out, @ made)
+            if: status != 0
+                return: status
+            status := c.lmx_graph_leaf_walk_value(g, made, out)
+            if: status != 0
+                return: status
+            out\model := actual\model
+            out\references := actual\references
+            out\referent := actual\referent
+            out\physical_profile := actual\physical_profile
+            if: actual\source_type != 0
+                out\source_type := actual\source_type
+            ---
+            if: actual\scalar_abi != 0
+                out\scalar_abi := actual\scalar_abi
+            ---
+            return: 0
+        ---
         # Fable 18/#binding-omitted-actual: the admission never writes the declaration leaf nor
         # the launch's data. The value is received into a new leaf of the formal's row, and the
         # walk of that leaf goes to the frame: the evaluator's NUMBER of the row, the row's

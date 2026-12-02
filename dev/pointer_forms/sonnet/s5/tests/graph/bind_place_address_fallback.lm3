@@ -1,0 +1,20 @@
+# @x addresses the selected place (#binding-caller-place, B05): for the former binding it is the own copy (R01, R02) -- the read
+# through it gives 9, the source keeps 5.
+(
+    Observed:
+        int: seen 0
+)
+fn: free () int
+    @int: p @x
+    x := 9
+    return: \p
+fn: relay () int
+    return: free()
+fn: caller () int
+    int: x 5
+    int: r relay()
+    return: x * 100 + r
+sub: main ()
+    @: shared node[0]
+    shared\Observed\seen := caller()
+main()

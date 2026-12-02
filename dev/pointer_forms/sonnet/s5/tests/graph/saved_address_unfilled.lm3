@@ -1,0 +1,3 @@
+# Taking the address requires no initial value. Do not inspect unpromised bytes.
+int: i
+@int: p @i

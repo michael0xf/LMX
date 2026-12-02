@@ -484,6 +484,76 @@ fn: lmx_graph_ref_of (c.LmxGraph@: g; @: cell) @
     return: lmx_graph_pointer_holding(g, c.lmx_types_pointer_of((cast: (c.LmxArena@) g\arena), under, 1U), cell)
 end: lmx_graph_ref_of
 
+# The read `\p` of a pointer LEAF as a VALUE (plan 29.12 step 4c; Opus, 2 December): the target of ANY TYPE -- the record at the address the leaf holds, with the TYPE of the target -- and nothing
+# else. A null pointer and a pointer without a value have no referent (2); an address the arena does not know is no place either (2). What a consumer needs of the value -- an int, a u8 -- is asked of it
+# by the table, as for any value. lmx_graph_deref_leaf below is the older read gated for the INT reader (kept, no caller now: its gate is a narrowing the rule removed). 0 and the target in out; 2; 4 for no leaf.
+fn: lmx_graph_deref_target (c.LmxGraph@: g; @: pointer; @@: out) int
+    c.Lmx@: description 0
+    @: target void 0
+    if: g = 0 || pointer = 0 || out = 0
+        return: 4
+    if: lmx_graph_pointer_class(g, pointer) != 0
+        if: lmx_graph_pointer_read(g, pointer, @ description, @ target) != 0
+            return: 2
+        ---
+    else:
+        # A pointer cell of the older kind 5 reads by the same entry; any other operand is no pointer (2).
+        if: lmx_graph_kind(g, pointer) != 5
+            return: 2
+        target := c.lmx_arena_pointer_void_read(pointer)
+    ---
+    if: target = 0 || c.lmx_range_classify(g\arena, target) = c.LMX_KIND_NONE
+        return: 2
+    out[0] := target
+    return: 0
+end: lmx_graph_deref_target
+
+# The int an int place receives of a value of ANY row (plan 29.12 step 4c; Opus, 2 December): an int cell is read as it is; any other row goes through the PAIR of the conversion table from its
+# row into int (SPEC-L1-4), exactly as the assignment of that value into an int leaf does (lmx_graph_leaf_store_in): no pair, a forbidden pair and a refusal of the converter are the implicit throw
+# convert, LMX_WALK_THROWN + LMX_WALK_NAME_CONVERT (11). 0 and the int in out; 2 for a value that cannot be read; 4 without memory.
+fn: lmx_graph_value_as_int (c.LmxGraph@: g; @: target; int@: out) int
+    c.LmxWalkValue: walked
+    c.Lmx@: source_row 0
+    c.Lmx@: int_row 0
+    @: entry void 0
+    @: storage void 0
+    int: converted 0
+    if: g = 0 || target = 0 || out = 0
+        return: 4
+    if: lmx_graph_target_kind(g, target) = 1
+        return: lmx_graph_int_value(g, target, out)
+    if: lmx_graph_kind(g, target) = 10
+        if: lmx_graph_leaf_walk_value(g, target, @ walked) != 0
+            return: 2
+        ---
+    else:
+        if: c.lmx_walk_value_cell((cast: (c.LmxArena@) g\arena), target, @ walked) != c.LMX_WALK_OK
+            return: 2
+    ---
+    source_row := lmx_graph_value_description_in((cast: (c.LmxArena@) g\arena), @ walked)
+    int_row := c.lmx_types_row_description((cast: (c.LmxArena@) g\arena), lmx_graph_code_row(c.LMX_TYPE_INT))
+    storage := c.lmx_walk_value_storage(@ walked)
+    if: source_row = 0 || int_row = 0 || storage = 0 || c.lmx_types_convert_find(source_row, int_row, @ entry) != 0 || entry = 0
+        return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
+    # The entry is bound where the local is declared (as lmx_graph_admit_convert does): the frontend lowers an assignment to a function-pointer local as a call.
+    c.LmxConvertEntry: int_converter (cast: (c.LmxConvertEntry) entry)
+    if: int_converter(storage, (cast: (@) (@ converted))) != 0
+        return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
+    out[0] := converted
+    return: 0
+end: lmx_graph_value_as_int
+
+# The read `\p` in an INT context, the one entry of the interpreter's number route and of the code the tool emits: the target of the pointer (lmx_graph_deref_target, of any TYPE) received as an int
+# by the table (lmx_graph_value_as_int). A null or valueless pointer and an operand that is no pointer answer 2 as they did; a row without a pair into int answers 11.
+fn: lmx_graph_deref_as_int (c.LmxGraph@: g; @: pointer; int@: out) int
+    @: target void 0
+    int: status 0
+    status := lmx_graph_deref_target(g, pointer, @ target)
+    if: status != 0
+        return: status
+    return: lmx_graph_value_as_int(g, target, out)
+end: lmx_graph_deref_as_int
+
 # The read `\p` of a pointer LEAF, the ONE mechanism of the interpreter's `\` and of the code the tool emits: the address the leaf holds, the
 # data-read check by the pointer's reference class and the target's kind (lmx_check_data_read: a pointer to an int whose referent is an int
 # place; a null or valueless pointer has no referent), and the target in out -- the value record there, whatever its row; the caller reads the
@@ -2366,7 +2436,7 @@ fn: lmx_graph_value_description_in (c.LmxArena@: arena; c.LmxWalkValue@: value) 
     return: c.lmx_types_c_description(arena, word)
 end: lmx_graph_value_description_in
 
-# The exact conversion of a numeric value of a row that is no integer one (a double) to an address (plan 29.12 step 4, rule 2b): the pair of the table from the row of the value to the row of an address,
+# The exact conversion of a numeric value of ANY row to an address (plan 29.12 step 4, rule 2b): the pair of the table from the row of the value to the row of an address,
 # size_t (lmx_types_convert_find), run by the ABI adapter of the pair (SPEC-L1-4 section 6) into a size_t. 0 and the address in out; 4 for no pair, a fraction, a negative or a value out of range.
 fn: lmx_graph_convert_to_address (c.LmxArena@: arena; c.LmxWalkValue@: value; ullong@: out) int
     @: entry void 0
@@ -2376,6 +2446,12 @@ fn: lmx_graph_convert_to_address (c.LmxArena@: arena; c.LmxWalkValue@: value; ul
     @: storage void c.lmx_walk_value_storage(value)
     if: arena = 0 || out = 0 || source_row = 0 || address_row = 0 || storage = 0
         return: 4
+    # A value of the row of an address (size_t) is the address itself: no pair is needed for the same row.
+    if: lmx_graph_leaf_canonical(source_row) = lmx_graph_leaf_canonical(address_row)
+        c.memcpy((cast: (@) (@ converted)), (cast: (const: @) storage), c.sizeof(c.size_t))
+        out[0] := (cast: (ullong) converted)
+        return: 0
+    ---
     if: c.lmx_types_convert_find(source_row, address_row, @ entry) != 0 || entry = 0
         return: 4
     # The entry is bound where the local is declared (as lmx_graph_admit_convert does): the frontend lowers an assignment to a function-pointer local as a call.
@@ -2401,24 +2477,13 @@ fn: lmx_graph_pointer_store_value (c.LmxArena@: arena; @: place; c.Lmx@: held; c
             source := 0
         ---
     else:
-        # A numeric row of an integer type (branch (b), rule 2b): the number converts EXACTLY to an address -- a NUMBER of the kernel's integer types and a FOREIGN value of any integer row of
-        # the profile (i8, u16, ...) by the row's own integer projection (lmx_walk_value_magnitude); a double is no exact address and is refused, never read as the null address.
-        if: value\kind = c.LMX_WALK_VALUE_FOREIGN
-            if: c.lmx_walk_value_magnitude(value, @ magnitude, @ negative) != c.LMX_WALK_OK
-                # Not an integer row (a double): the CONVERSION TABLE converts it exactly to the row of an address (size_t); a pair that is not there, a fraction and a value out
-                # of range are refused by the converter (SPEC-L1-4 section 6): the same exact conversion as the integer rows, never a refusal by row.
-                if: lmx_graph_convert_to_address(arena, value, @ magnitude) != 0
-                    return: 4
-                negative := 0
-            ---
-        else:
-            if: value\kind != c.LMX_WALK_VALUE_NUMBER
-                return: 4
-            int: number_base c.lmx_type_base(value\type)
-            if: number_base != c.LMX_TYPE_NONE && number_base != c.LMX_TYPE_CHAR && number_base != c.LMX_TYPE_INT && number_base != c.LMX_TYPE_UNSIGNED_CHAR && number_base != c.LMX_TYPE_UNSIGNED && number_base != c.LMX_TYPE_ULONG && number_base != c.LMX_TYPE_SIZE_T
-                return: 4
-            c.lmx_walk_value_integer_parts(value, @ magnitude, @ negative)
-        ---
+        # A numeric row (branch (b), rule 2b; Opus's rule of 2 December): ONE path for every row -- the number becomes an address through the PAIR of the conversion table from its row into size_t, exactly
+        # (lmx_graph_convert_to_address); no pair, a negative, an inexact or an out-of-range value is refused 4. The table is the author's data: a row without a pair is refused.
+        if: value\kind != c.LMX_WALK_VALUE_NUMBER && value\kind != c.LMX_WALK_VALUE_FOREIGN
+            return: 4
+        if: lmx_graph_convert_to_address(arena, value, @ magnitude) != 0
+            return: 4
+        negative := 0
         if: negative != 0 && magnitude != (cast: (ullong) 0)
             return: 4
         if: (cast: (ullong) (cast: (size_t) magnitude)) != magnitude

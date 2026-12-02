@@ -2970,8 +2970,10 @@ end: lmx_graph_dump_nil
 # `@int: p`; the head is the type's spelling (lmx_graph_dump_type_head), head_mark after it. A target in a slot of the
 # printed graph is written by its path (lmx_graph_print_path) -- a Structure bare, a primitive with `@` --; a Structure
 # outside every slot is written whole at the first pointer to it and by the dereference of that pointer's path after
-# it. A primitive in no slot means a physical write destroyed the graph (design 11.5; the author, 1 December): the
-# checked print reports it and answers 1, the native L2 print adds no check and writes the address. A print without an
+# it. A primitive in no slot is the program's own destruction of the graph (design 11.5; the author, 1 December): a physical
+# write that displaced its record from the slot, or a place of a frame that has ended (Opus ruling 2 Dec, q/pointer-to-
+# ended-frame-place-print-ruled): the checked print reports it, naming only what it observes, and answers 1; the native L2
+# print adds no check and writes the address. A print without an
 # index (one value alone) writes a target by its name: 1 when there is none.
 fn: lmx_graph_dump_pointer (c.LmxGraph@: g; @: value; c.FILE@: f; const: (char@: head_mark); c.Lmx@: pointer; int: present) int
     char@: name lmx_graph_name_of(g, value)
@@ -3027,10 +3029,11 @@ fn: lmx_graph_dump_pointer (c.LmxGraph@: g; @: value; c.FILE@: f; const: (char@:
         int: status 0
         if: lmx_graph_print_element(g, target, value, f, @ status) != 0
             return: status
-        # A live primitive that no slot of the printed graph holds: a physical write destroyed the graph.
+        # A live primitive that no slot of the printed graph holds: the program destroyed the graph (a physical write, or the
+        # end of the frame that held the place). The message states what the print observes, not a cause it cannot know.
         if: printing\unchecked != 0
             return: (cast: (int) (c.fprintf(f, "%zu", (cast: (size_t) target)) < 0))
-        c.fputs("graph: the print: a pointer's target lies in no slot -- a physical write destroyed the graph\n", c.stderr)
+        c.fputs("graph: the print: the pointer's target lies in no slot of the printed graph\n", c.stderr)
         return: 1
     ---
     held := lmx_graph_name_of(g, target)

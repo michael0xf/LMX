@@ -141,6 +141,66 @@
     return url;
   }
 
+  const searchDescriptions = {
+    "introduction": [
+      "Lingvamyxa (LMX) is a self-hosted actor language for live programming. Explore its graph-based data model, grammar and design pattern comparisons.",
+      "Lingvamyxa (LMX) — самоприменимый акторный язык для программирования в ходе исполнения. Введение в модель данных, грамматику языка и примеры реализации шаблонов."
+    ],
+    "catalog": [
+      "Documentation for Lingvamyxa (LMX): the language introduction, semantics, grammar and design pattern comparisons in English and Russian.",
+      "Документация Lingvamyxa (LMX) на русском и английском языках. Введение, семантика, грамматика и сравнение реализаций шаблонов проектирования."
+    ],
+    "patterns": [
+      "Compare implementations of 131 design patterns and algorithms in Lingvamyxa (LMX) and other languages, with code listings and comparison tables.",
+      "Сравнение 131 примера реализации шаблонов и алгоритмов на Lingvamyxa (LMX) и других языках. Исходные тексты, условия сравнения и таблицы размеров."
+    ],
+    "semantics": [
+      "The LMX language semantics: how structures represent data and code, how names are resolved and how expressions are evaluated.",
+      "Семантика LMX: представление данных и кода, поиск имён и правила вычисления выражений."
+    ],
+    "grammar": [
+      "The LMX grammar specification covers fields, literals, comments, expressions and the notation for nested structures.",
+      "Спецификация грамматики LMX: поля, литералы, комментарии, выражения и запись вложенных структур."
+    ]
+  };
+
+  function updateSearchMetadata(pattern) {
+    // A reader URL can serve either translation of many documents.
+    // Only advertise a document after its Markdown was loaded successfully.
+    if (!known && !pattern) {
+      document.querySelector('meta[name="robots"]').content = "noindex, follow";
+      return;
+    }
+    const base = new URL("./", document.querySelector('link[rel="sitemap"]').href);
+    for (const language of ["en", "ru"]) {
+      const route = pattern ? patternReaderUrl(pattern, language) : entryUrl(key, language);
+      const relative = key === "introduction"
+        ? (language === "en" ? "./" : "?lang=ru")
+        : route.href.slice(site.href.length);
+      const href = new URL(relative, base).href;
+      let alt = document.querySelector('link[rel="alternate"][hreflang="' + language + '"]');
+      if (!alt) {
+        alt = document.createElement("link");
+        alt.rel = "alternate";
+        alt.hreflang = language;
+        document.head.append(alt);
+      }
+      alt.href = href;
+      if (language === lang) {
+        const canonical = document.createElement("link");
+        canonical.rel = "canonical";
+        canonical.href = href;
+        document.head.append(canonical);
+      }
+    }
+    const heading = pattern ? section.querySelector("h1")?.textContent.trim() : title;
+    document.title = (heading || title) + " · Lingvamyxa (LMX)";
+    const description = pattern
+      ? t("Implementation and comparison in LMX: ", "Реализация и сравнение на LMX: ") + (heading || title)
+      : searchDescriptions[key][lang === "ru" ? 1 : 0];
+    document.querySelector('meta[name="description"]').content = description;
+  }
+
   function linkUrl(href, source) {
     if (href.startsWith("#")) return href;
     const url = new URL(href, source);
@@ -209,7 +269,7 @@
     }
   }
 
-  function show(text, source, modified, markdown = true) {
+  function show(text, source, modified, markdown = true, pattern = null) {
     if (markdown) {
       section.innerHTML = md.render(text);
       for (const link of section.querySelectorAll("a[href]")) link.href = linkUrl(link.getAttribute("href"), source);
@@ -225,6 +285,7 @@
       pre.textContent = text;
       section.replaceChildren(pre);
     }
+    updateSearchMetadata(pattern);
     numberRows();
     const date = new Date(modified || NaN);
     if (!Number.isNaN(date.getTime())) {
@@ -239,6 +300,7 @@
   }
 
   function filePicker(message) {
+    document.querySelector('meta[name="robots"]').content = "noindex, follow";
     section.textContent = "";
     section.setAttribute("aria-busy", "false");
     const label = document.createElement("label");
@@ -277,7 +339,7 @@
     const response = await fetch(source, {cache: "no-cache"});
     if (!response.ok) throw new Error("HTTP " + response.status);
     if (!known) document.title = decodeURIComponent(source.pathname.split("/").pop()) + " · LMX";
-    show(await response.text(), source, response.headers.get("last-modified"), /\.md$/i.test(source.pathname));
+    show(await response.text(), source, response.headers.get("last-modified"), /\.md$/i.test(source.pathname), pattern);
   }
   load().catch(error => filePicker(t("Could not load the document. Open a local file", "Не удалось загрузить документ. Откройте локальный файл") + " (" + error.message + ")"));
 })();

@@ -267,6 +267,23 @@ case("V7_refused", "b := a", "refusal", [],
 case("V8_double", "[2][2]double: a [2 0; 0 4]", "accept", [],
      ["[2][2]double: a [2 0; 0 4]", "data\\seen := length(a) + 38"], "exit 0", "int: seen 42", VOID,
      "the literals take the double element of the place, no int Array first")
+# ARRAY-ELEMENT-ROW (design/pointer-forms/ARRAY-ELEMENT-ROW.md): an Array of a described element that is neither int nor char. The
+# expectations are written from the norm before the build: ARRAY_STORAGE section 2.4 (an Array stores elements of its declared element
+# type directly), section 3 (`arr[k]` is one flat element index), TYPE_DECLARATION_FORMS #initializer-literals (a literal is written
+# straight into the place of the required type).
+ELEMENT = "ARRAY_STORAGE 2.4 and 3; TYPE_DECLARATION_FORMS #initializer-literals; ARRAY-ELEMENT-ROW"
+case("V8b_length", "[3]double: a [1.5 2.5 3.5]", "accept", [],
+     ["[3]double: a [1.5 2.5 3.5]", "data\\seen := length(a) + 39"], "exit 0", "int: seen 42", ELEMENT,
+     "a dense Array of doubles has the length of its literal")
+case("V8c_read", "a[1] = 2.5", "read", [],
+     ["[3]double: a [1.5 2.5 3.5]", "if: a[1] = 2.5", "    data\\seen := 42"], "exit 0", "int: seen 42", ELEMENT,
+     "the element at the flat index 1 holds the double written there")
+case("V8d_write", "a[1] := 4.5", "write", [],
+     ["[3]double: a [1.5 2.5 3.5]", "a[1] := 4.5", "if: a[1] = 4.5", "    data\\seen := 42"], "exit 0", "int: seen 42",
+     ELEMENT, "a write at an index changes that element, the element keeps its double row")
+case("V8e_neighbour", "a[1] := 4.5", "write", [],
+     ["[3]double: a [1.5 2.5 3.5]", "a[1] := 4.5", "if: a[0] = 1.5", "    if: a[2] = 3.5", "        data\\seen := 42"],
+     "exit 0", "int: seen 42", ELEMENT, "the write at index 1 leaves the elements at 0 and 2")
 case("V9_admits", "a := m", "admits", [], [MATRIX, "[](2): a", "a := m", "data\\seen := length(a) + 36"], "exit 0",
      "int: seen 42", VOID, "a void Array of two axes admits [2][3]int")
 case("V10_refused", "a := m", "refusal", [], [MATRIX, "[](3): a", "a := m", "data\\seen := 1"], "refusal", "", VOID,

@@ -2054,6 +2054,57 @@ fn: lmx_graph_leaf_record_in (c.LmxArena@: arena; @: value; c.Lmx@@: description
     return: lmx_graph_leaf_record(value, description, size)
 end: lmx_graph_leaf_record_in
 
+# 1 when the record at value is an Array of a dense store -- the fixed stores of int and char, and the described ones of
+# ARRAY-ELEMENT-ROW --: the codes name layouts, never an element type (lmx_graph_array_step tells the element).
+fn: lmx_graph_dense_array (c.LmxGraph@: g; @: value) int
+    int: code 0
+    if: g = 0 || value = 0
+        return: 0
+    code := c.lmx_range_type_of(g\arena, value)
+    return: (cast: (int) (code = c.LMX_TYPE_ARRAY_OF_INT || code = c.LMX_TYPE_ARRAY_OF_CHAR || code = c.LMX_TYPE_ARRAY_OF_DENSE))
+end: lmx_graph_dense_array
+
+# The description of the elements of the dense Array at value -- the element of the TypeRef before its record -- and the step
+# between two elements: the element's size rounded up to its alignment, at least one byte. An Array of int or of char made
+# without a TypeRef has no description (0 in element) and the step of its row. 0; 4 for a value that is no dense Array.
+fn: lmx_graph_array_step (c.LmxGraph@: g; @: value; c.Lmx@@: element; size_t@: stride) int
+    c.Lmx@: reference 0
+    c.Lmx@: found 0
+    int: bytes 0
+    int: align 0
+    size_t: unit 0U
+    if: g = 0 || element = 0 || stride = 0 || lmx_graph_dense_array(g, value) = 0
+        return: 4
+    element[0] := 0
+    reference := c.lmx_types_record_reference(g\arena, value)
+    found := 0
+    if: reference != 0
+        found := c.lmx_types_array_element(reference)
+    ---
+    if: found = 0
+        if: c.lmx_range_type_of(g\arena, value) = c.LMX_TYPE_ARRAY_OF_INT
+            stride[0] := c.sizeof(c.int)
+            return: 0
+        ---
+        if: c.lmx_range_type_of(g\arena, value) = c.LMX_TYPE_ARRAY_OF_CHAR
+            stride[0] := c.sizeof(c.char)
+            return: 0
+        ---
+        return: 4
+    ---
+    bytes := c.lmx_types_size(found)
+    align := c.lmx_types_align(found)
+    if: bytes < 0 || align < 1
+        return: 4
+    unit := (cast: (size_t) align)
+    stride[0] := ((cast: (size_t) bytes) + unit - 1U) / unit * unit
+    if: stride[0] = 0U
+        stride[0] := unit
+    ---
+    element[0] := found
+    return: 0
+end: lmx_graph_array_step
+
 fn: lmx_graph_leaf_read (c.LmxGraph@: g; @: value; c.Lmx@@: description; size_t@: size) int
     if: g = 0
         return: 4
@@ -2972,7 +3023,7 @@ fn: lmx_graph_print_indices (c.LmxGraph@: g; c.Lmx@: type_ref; size_t: flat; c.F
     return: 1
 end: lmx_graph_print_indices
 
-# When target is an element of a dense Array of int or char that a slot of the printed graph holds, write its address,
+# When target is an element of a dense Array that a slot of the printed graph holds, write its address,
 # `@(path[i])`: 1 and the outcome in status; 0 when it is no such element.
 fn: lmx_graph_print_element (c.LmxGraph@: g; @: target; @: from; c.FILE@: f; int@: status) int
     c.LmxGraphPrint@: p g\printing
@@ -2986,14 +3037,11 @@ fn: lmx_graph_print_element (c.LmxGraph@: g; @: target; @: from; c.FILE@: f; int
         i := i + 1U
         if: value = 0 || lmx_graph_kind(g, value) != 0 || c.lmx_types_record_reference(g\arena, value) = 0
             continue
-        int: items c.lmx_range_type_of(g\arena, value)
+        c.Lmx@: element_description 0
         stride := 0U
-        if: items = c.LMX_TYPE_ARRAY_OF_INT
-            stride := c.sizeof(c.int)
-        if: items = c.LMX_TYPE_ARRAY_OF_CHAR
-            stride := c.sizeof(c.char)
-        if: stride = 0U
+        if: lmx_graph_array_step(g, value, @ element_description, @ stride) != 0 || stride = 0U
             continue
+        ---
         c.LmxArray@: array (cast: (c.LmxArray@) value)
         c.VoidArray@: payload @ array\array
         size_t: low (cast: (size_t) payload\data)
@@ -4789,6 +4837,33 @@ fn: lmx_graph_dump_token (c.LmxGraph@: g; @: value; c.FILE@: f; @@: path) int
                 ---
                 c.fputc(']', f)
             ---
+            # The elements of a dense Array of a described element, each by its description's text (ARRAY-ELEMENT-ROW): a leaf row
+            # as a leaf prints in a token position, a flat Structure as a Structure.
+            if: c.lmx_range_type_of(g\arena, value) = c.LMX_TYPE_ARRAY_OF_DENSE
+                c.LmxArray@: dense (cast: (c.LmxArray@) value)
+                c.VoidArray@: dense_payload @ dense\array
+                c.fputs(" [", f)
+                while: i < dense_payload\size && status = 0
+                    if: i != 0U
+                        c.fputc(' ', f)
+                    ---
+                    @: element void c.lmx_array_cell_in(g\arena, dense, i)
+                    if: element = 0
+                        status := 1
+                    else:
+                        if: lmx_graph_kind(g, element) = 4
+                            status := lmx_graph_dump_token(g, element, f, path)
+                        else:
+                            status := lmx_graph_dump_leaf_as(g, element, f, "")
+                        ---
+                    ---
+                    i := i + 1U
+                ---
+                c.fputc(']', f)
+                if: status != 0
+                    return: 1
+                ---
+            ---
             c.fputc(')', f)
             return: 0
         ---
@@ -5590,8 +5665,9 @@ fn: lmx_graph_index_parts (c.LmxGraph@: g; @: value; ullong: magnitude; int: neg
     c.LmxPointerCellRead: read 0
     c.LmxPointerCellWrite: write 0
     int: status 0
-    # The element of a dense Array -- of int, and of char (the prerequisite П1 of the names, 2026-11-28): the cell of the backing.
-    if: out != 0 && (c.lmx_range_type_of(g\arena, value) = c.LMX_TYPE_ARRAY_OF_INT || c.lmx_range_type_of(g\arena, value) = c.LMX_TYPE_ARRAY_OF_CHAR)
+    # The element of a dense Array -- of int, of char (the prerequisite П1 of the names, 2026-11-28) or of a described element
+    # (ARRAY-ELEMENT-ROW): the cell of the backing, a row of the element's description.
+    if: out != 0 && lmx_graph_dense_array(g, value) != 0
         c.LmxArray@: array (cast: (c.LmxArray@) value)
         c.VoidArray@: payload @ array\array
         if: negative != 0 || magnitude >= (cast: (ullong) payload\size)
@@ -5689,13 +5765,12 @@ fn: lmx_graph_index_store (c.LmxGraph@: g; @: value; int: index; @: source) int
     return: lmx_graph_element_store((cast: (c.LmxArena@) g\arena), (cast: (@) (slots + index)), lmx_graph_reference_target(g, source))
 end: lmx_graph_index_store
 
-# `length(S)`: the number of the fields of the Structure value stands for, or of the elements of an Array of int or of
-# char (the prerequisite П1 of the names, Sol and Astra 2026-11-28). 0 and the number in out; 4 for a value that
+# `length(S)`: the number of the fields of the Structure value stands for, or of the elements of a dense Array (the
+# prerequisite П1 of the names, Sol and Astra 2026-11-28; ARRAY-ELEMENT-ROW). 0 and the number in out; 4 for a value that
 # stands for no Structure.
 fn: lmx_graph_length (c.LmxGraph@: g; @: value; int@: out) int
     @: base void lmx_graph_target(g, value)
-    int: items c.lmx_range_type_of(g\arena, base)
-    if: out != 0 && (items = c.LMX_TYPE_ARRAY_OF_INT || items = c.LMX_TYPE_ARRAY_OF_CHAR)
+    if: out != 0 && lmx_graph_dense_array(g, base) != 0
         c.LmxArray@: array (cast: (c.LmxArray@) base)
         c.VoidArray@: payload @ array\array
         if: payload\size > (cast: (size_t) c.INT_MAX)

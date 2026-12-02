@@ -145,6 +145,49 @@ transport type by `lmx_graph_pointer_transport`).
     `lmx_graph_dump_marked_unchecked` (struct field `unchecked`), which adds no slot check and writes the address. A
     consistent graph prints the same in both.
 
+13. ARRAY-ELEMENT-ROW (design/pointer-forms/ARRAY-ELEMENT-ROW.md; Sonnet, 2 December, promoted from the side folders of
+    Sonnet and haiku; every consumer is written against these names, none reads a code as an element type).
+    - Descriptions (`lmx_types`): `lmx_types_size / _align / _payload_kind (description) int` (fields 1, 2, 4 of the common
+      head, -1 for a value that is no description; under the table's gate), `lmx_types_head_cell (description, field) int`
+      (the same fields of a description the caller trusts -- a TypeRef, a pool's key -- without the gate), and
+      `lmx_types_array_element (array_description) @: Lmx` (the element as written).
+    - Allocation: `lmx_array_new_described (arena, element, count, profile, @ out)` -- the Array of `[]element` --,
+      `lmx_array_new_typed (arena, parent, reference, count, profile, @ out)` -- the whole TypeRef, `[2][2]double` --, and
+      their core `lmx_array_new_dense`. 0 and the Array in `out`; `LMX_ARRAY_NOMEM` 1; `LMX_ARRAY_INVALID` 2 (no arena or
+      out, a source view, an element that is no description, an alignment outside 1..16, a payload kind outside 1..3, a
+      kind 2 whose size is no pointer, a kind 3 whose size is no Lmx, a count that does not fit, a profile that is no
+      Structure). An element whose reference is `[..]int` or `[..]char` keeps the physical store; every other is stored by
+      the payload kind of its description: 1 the value's bytes (`lmx_arena_take_dense`, pool of `LMX_TYPE_DENSE`), 2 an
+      address (`lmx_arena_take_pointers`, a pointer pool of `LMX_TYPE_GRAPH_REF`), 3 a flat Lmx (`lmx_arena_take_flat`, a
+      STRUCT pool). All three pools are of the role `LMX_POOL_ROLE_DENSE` and carry `element` (the key description). The
+      record is of `LMX_TYPE_ARRAY_OF_DENSE`; DENSE and ARRAY_OF_DENSE are layout codes and no consumer reads them as an
+      element type. No description of payload kind 3 exists in `lmx_types` yet: that path is built, not reached.
+    - An element is a leaf row: `lmx_l3_type` (the s5 copy of `lmx_checks`) answers 10 for a cell of a pool of the role
+      DENSE and kind PRIMITIVE; its description is the element of its pool, not a TypeRef before it. The restorer of any
+      leaf row is `lmx_graph_leaf_record_in (arena, value, @ description, @ size)`; `lmx_graph_leaf_record` (the prefix
+      form) stays for a caller that has no arena. `lmx_graph_dense_array (g, value)` says a record is a dense Array (int,
+      char, described); `lmx_graph_array_step (g, value, @ element, @ stride)` gives the element description of its TypeRef
+      and the step (size rounded up to the alignment). Read by index is `lmx_graph_index_parts` (the element cell); the
+      write `a[i] := v` of the interpreter stores into the element by its row (a number atom through the leaf atom entry,
+      any other value through the scalar store) and is checked against the length. Overlay `lmx_arena_refs.lm2` (s5):
+      `lmx_graph_backing_cell_in` accepts a pool of the role DENSE keyed by an element for an Array of ARRAY_OF_DENSE.
+    - Construction of a literal: `lmx_graph_array_literal` sends a base that is neither int nor char to
+      `lmx_graph_array_literal_described` -- the shape is checked as for int and char, the Array is `lmx_array_new_typed`
+      of the reference as written, and each literal is received by the row of its element place
+      (`lmx_graph_leaf_store_atom`; ARRAY_STORAGE and cc5782ef5: no int Array is built first). An element that is no
+      bytes (payload kind other than 1) or a field that is no cell is refused as before (2 or -1).
+    - Print: the token form of a dense Array of a described element lists its elements by the text of their rows
+      (`lmx_graph_dump_leaf_as`); `lmx_graph_print_element` reads the step from the TypeRef.
+    - Collector: a dense pool keeps its `element` description; kind 1 is a bag of values; kinds 2 and 3 are traced as
+      pointer cells and as Structure records.
+    - Walker (haiku's side folder, promoted): `LmxWalkPlace` and `LmxWalkValue` carry `element`; a dense element place
+      takes its scalar ABI from its row (`lmx_walk_cell_abi`); `lmx_walk_leaf_description (arena, storage)` and
+      `lmx_walk_is_leaf` know the cells of a dense pool as leaf rows. Copy (haiku's side folder, gated to the dense
+      layout): `lmx_copy_dense_new` makes the destination of a dense Array from the TypeRef of the source,
+      `lmx_copy_element_fit` checks the source pool against the description (INVALID on a mismatch), the qualification
+      of the backing knows the pool of the role DENSE; payload kind 3 is UNSUPPORTED. The cells are copied by the code that
+      copies a pool by its kind: bytes (kind 1) by one block, addresses (kind 2) through the copy map.
+
 ## 4. Open for helper
 
 - Which walker value (kind, type, ref, source_type) a pointer leaf read should give so that your evaluator changes

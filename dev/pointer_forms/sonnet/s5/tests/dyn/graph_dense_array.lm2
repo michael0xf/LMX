@@ -1,0 +1,149 @@
+# The dense Array of a described element (design/pointer-forms/ARRAY-ELEMENT-ROW.md): the head of a description fixes what a cell
+# holds, the Array's TypeRef names the element, and an element is a leaf row whose description is the element of its pool.
+# Sonnet, 2 December 2026. The expectations are written from the design before the first run; a check that disagrees with the
+# code is judged by the design (a row is never fitted to the code): size, alignment and payload kind of double, char, int and the
+# universal pointer; the refusals INVALID of lmx_array_new_described; the step and the identity of the cells; the restorer of an
+# element; an element that is a pointer leaf and keeps its address through assign_reference; the collector keeps the storage of a
+# reachable Array of addresses and reclaims that of an unreachable Array of bytes.
+# No description of payload kind 3 (a flat Lmx) exists in lmx_types yet: the allocator path of that kind is not built by this check.
+predef: "l2src/l2_graph_build.lm1"
+predef: "l2src/lmx_graph.h.lm1"
+predef: "l2src/lmx_graph_run.h.lm1"
+predef: "l2src/lmx_array_owned.h.lm1"
+predef: "l2src/lmx_types.h.lm1"
+predef: "l2src/lmx_gc.h.lm1"
+predef: "l2src/lmx_pool.h.lm1"
+include: "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+# One row: the head of the description (lmx_types_size, _align, _payload_kind).
+fn: gda_head (@: description c.Lmx; int: size; int: align; int: kind) int
+    return: (cast: (int) (c.lmx_types_size(description) != size || c.lmx_types_align(description) != align || c.lmx_types_payload_kind(description) != kind))
+end: gda_head
+
+# The distance in bytes between the elements i and i + 1 of the Array, 0 when either is no cell.
+fn: gda_step (@: arena c.LmxArena; @: array c.LmxArray; size_t: i) size_t
+    @: first void c.lmx_array_cell_in(arena, array, i)
+    @: second void c.lmx_array_cell_in(arena, array, i + 1U)
+    if: first = 0 || second = 0
+        return: 0U
+    return: (cast: (size_t) second) - (cast: (size_t) first)
+end: gda_step
+
+fn: gda_check () int
+    c.LmxArena: arena
+    @: g c.LmxGraph 0
+    @: double_row c.Lmx 0
+    @: char_row c.Lmx 0
+    @: int_row c.Lmx 0
+    @: pointer_row c.Lmx 0
+    @: found c.Lmx 0
+    @: array_ref c.Lmx 0
+    @: doubles c.LmxArray 0
+    @: chars c.LmxArray 0
+    @: pointers c.LmxArray 0
+    @: leaf void 0
+    @: first_double void 0
+    @: first_pointer void 0
+    @: target void 0
+    @: structure c.Lmx 0
+    @: held c.Lmx 0
+    @: held_target void 0
+    size_t: open_axis (cast: (size_t) -1)
+    double: double_probe (cast: (double) 0)
+    size_t: stride 0U
+    size_t: size 0U
+    unsigned: gen 0U
+    c.memset((cast: (@: void) (@ arena)), 0, c.sizeof(c.LmxArena))
+    if: c.lmx_arena_open(@ arena) != 0
+        return: 201
+    g := c.lmx_graph_open(@ arena)
+    if: g = 0
+        return: 201
+    double_row := c.lmx_graph_row_description(g, c.lmx_graph_intern("double", 6U))
+    char_row := c.lmx_graph_row_description(g, c.lmx_graph_intern("char", 4U))
+    int_row := c.lmx_graph_row_description(g, c.lmx_graph_intern("int", 3U))
+    pointer_row := c.lmx_types_pointer_of(@ arena, 0, 1U)
+    if: double_row = 0 || char_row = 0 || int_row = 0 || pointer_row = 0
+        return: 202
+    # The head of a description: what stands after the TypeRef -- its size, its alignment, its payload kind (1 bytes, 2 an address).
+    if: gda_head(double_row, (cast: (int) c.sizeof(double_probe)), (cast: (int) c.sizeof(double_probe)), 1) != 0
+        return: 203
+    if: gda_head(char_row, 1, 1, 1) != 0
+        return: 204
+    if: gda_head(int_row, (cast: (int) c.sizeof(c.int)), (cast: (int) c.sizeof(c.int)), 1) != 0
+        return: 205
+    if: gda_head(pointer_row, (cast: (int) sizeof(@: void)), (cast: (int) sizeof(@: void)), 2) != 0
+        return: 206
+    # The refusals INVALID: no out, no element, an element that is no description (a leaf record), a count that does not fit in the
+    # bytes of the store, a profile that is no Structure of the arena.
+    target := c.lmx_arena_take_leaf(@ arena, int_row)
+    if: target = 0 || c.lmx_graph_leaf_store_int(g, target, 5) != 0
+        return: 207
+    if: c.lmx_array_new_described(@ arena, double_row, 3U, 0, 0) != c.LMX_ARRAY_INVALID
+        return: 208
+    if: c.lmx_array_new_described(@ arena, 0, 3U, 0, @ doubles) != c.LMX_ARRAY_INVALID
+        return: 209
+    if: c.lmx_array_new_described(@ arena, (cast: (@: c.Lmx) target), 3U, 0, @ doubles) != c.LMX_ARRAY_INVALID
+        return: 210
+    if: c.lmx_array_new_described(@ arena, double_row, (cast: (size_t) -1), 0, @ doubles) != c.LMX_ARRAY_INVALID
+        return: 211
+    if: c.lmx_array_new_described(@ arena, double_row, 3U, (cast: (@: c.Lmx) target), @ doubles) != c.LMX_ARRAY_INVALID
+        return: 212
+    if: doubles != 0
+        return: 213
+    # An Array of doubles: bytes of the described size, dense, no TypeRef before a cell; its TypeRef is `[]double`.
+    if: c.lmx_array_new_described(@ arena, double_row, 3U, 0, @ doubles) != 0 || doubles = 0
+        return: 214
+    array_ref := c.lmx_types_array_of(@ arena, double_row, @ open_axis, 1U)
+    if: array_ref = 0 || c.lmx_types_record_reference(@ arena, (cast: (@: void) doubles)) != array_ref || c.lmx_types_array_element(array_ref) != double_row
+        return: 215
+    if: c.lmx_graph_dense_array(g, (cast: (@: void) doubles)) = 0 || c.lmx_graph_array_step(g, (cast: (@: void) doubles), @ found, @ stride) != 0 || found != double_row || stride != c.sizeof(double_probe)
+        return: 216
+    if: gda_step(@ arena, doubles, 0U) != c.sizeof(double_probe) || gda_step(@ arena, doubles, 1U) != c.sizeof(double_probe)
+        return: 217
+    if: c.lmx_array_cell_in(@ arena, doubles, 3U) != 0
+        return: 218
+    # An element is a leaf row (kind 10) whose description is the element of its pool, size and all, and typeof answers it.
+    first_double := c.lmx_array_cell_in(@ arena, doubles, 1U)
+    if: first_double = 0 || c.lmx_graph_kind(g, first_double) != 10
+        return: 219
+    if: c.lmx_graph_leaf_read(g, first_double, @ found, @ size) != 0 || found != double_row || size != c.sizeof(double_probe)
+        return: 220
+    if: c.lmx_graph_typeof(g, first_double) != c.lmx_graph_leaf_canonical(double_row)
+        return: 221
+    # An Array of char is the physical store of char: its TypeRef is `[]char`, the elements are one byte apart.
+    if: c.lmx_array_new_described(@ arena, char_row, 4U, 0, @ chars) != 0 || chars = 0
+        return: 222
+    if: c.lmx_range_type_of(@ arena, (cast: (@: void) chars)) != c.LMX_TYPE_ARRAY_OF_CHAR || c.lmx_types_array_element(c.lmx_types_record_reference(@ arena, (cast: (@: void) chars))) != char_row
+        return: 223
+    if: gda_step(@ arena, chars, 0U) != 1U || c.lmx_graph_array_step(g, (cast: (@: void) chars), @ found, @ stride) != 0 || stride != 1U
+        return: 224
+    # An Array of addresses: a pointer pool keyed by the element, each element a pointer leaf of the element's description.
+    if: c.lmx_array_new_described(@ arena, pointer_row, 2U, 0, @ pointers) != 0 || pointers = 0
+        return: 225
+    if: c.lmx_range_type_of(@ arena, (cast: (@: void) pointers)) != c.LMX_TYPE_ARRAY_OF_DENSE || gda_step(@ arena, pointers, 0U) != sizeof(@: void)
+        return: 226
+    first_pointer := c.lmx_array_cell_in(@ arena, pointers, 0U)
+    if: first_pointer = 0 || c.lmx_graph_kind(g, first_pointer) != 10 || c.lmx_graph_pointer_read(g, first_pointer, @ held, @ held_target) != 0 || held_target != 0
+        return: 227
+    structure := c.lmx_graph_lmx(g, 0, 1U)
+    if: structure = 0 || c.lmx_graph_assign_reference(g, first_pointer, (cast: (@: void) structure)) != 0
+        return: 228
+    if: c.lmx_graph_pointer_read(g, first_pointer, @ held, @ held_target) != 0 || held_target != (cast: (@: void) structure) || held != pointer_row
+        return: 229
+    if: c.lmx_pointer_value_in(@ arena, first_pointer) != (cast: (@: void) structure)
+        return: 230
+    # The collector: the storage of a reachable Array of addresses stays with the address it holds; the unreachable bytes are reclaimed.
+    gen := c.lmx_arena_generation_next(@ arena)
+    if: c.lmx_gc_mark_value(@ arena, (cast: (@: void) pointers), gen, 0) != c.LMX_GC_OK || c.lmx_gc_mark_value(@ arena, (cast: (@: void) structure), gen, 0) != c.LMX_GC_OK
+        return: 231
+    if: c.lmx_gc_sweep(@ arena, gen) != c.LMX_GC_OK
+        return: 232
+    if: c.lmx_range_cell_pool(@ arena, first_pointer) = 0 || c.lmx_graph_pointer_read(g, first_pointer, @ held, @ held_target) != 0 || held_target != (cast: (@: void) structure)
+        return: 233
+    if: c.lmx_range_cell_pool(@ arena, first_double) != 0
+        return: 234
+    c.lmx_graph_close(g)
+    c.lmx_arena_release(@ arena)
+    return: 7
+end: gda_check

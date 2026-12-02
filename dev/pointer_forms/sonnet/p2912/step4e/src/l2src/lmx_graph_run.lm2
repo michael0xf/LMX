@@ -518,6 +518,24 @@ fn: lmx_graph_work_snapshot_selected (c.LmxGraph@: g; c.LmxGraphWork@: row; @: r
     return: lmx_graph_work_snapshot_value(g, row, held)
 end: lmx_graph_work_snapshot_selected
 
+# A written value that is COMPUTED (a call, an expression), not ready (a literal, a reference atom -- lmx_graph_holder_atom: a bare name or a path, `@` over either, a group around any of them; an Array
+# literal and every other group of fields are literals): the rule's own distinction (#path-reads-no-execution), no type branch. 1 or 0.
+fn: lmx_graph_computed_value (c.LmxGraph@: g; @: candidate) int
+    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+    @: inner void lmx_graph_ungroup(g, candidate)
+    @: operand void 0
+    if: state = 0 || inner = 0 || c.lmx_graph_kind(g, inner) != 4
+        return: 0
+    if: c.lmx_graph_name_of(g, inner) != 0
+        return: 1
+    if: c.lmx_graph_count((cast: (c.Lmx@) inner)) = 2U && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) inner), 0U)) = state\w_at
+        operand := lmx_graph_ungroup(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) inner), 1U))
+        return: (cast: (int) (lmx_graph_holder_atom(g, operand) = 0))
+    if: lmx_graph_holder_atom(g, inner) != 0
+        return: 0
+    return: lmx_graph_group_expression(g, 0, inner)
+end: lmx_graph_computed_value
+
 # The leaf of the head's description made WITH the written value (plan 29.12 step 4e): the value comes first, as a complete walker Value (the record read_received_value answers goes by the restorer of a leaf,
 # the cell reader of any other value), and the leaf is made with it by the one graph-side entry, never made absent and stored into (DESIGN-LEAF-WRITER 11.3). The one maker of the graph slot
 # (lmx_graph_slot_materialize) and of the frame row (lmx_graph_work_open_declaration). 0, or the answer of the walk and of the admission.
@@ -2701,6 +2719,10 @@ fn: lmx_graph_slot_materialize (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot) int
         return: 0
     if: c.lmx_graph_declaration_parts(g, raw, @ leaf, @ model, @ candidate, @ presence, @ known) = 0 || model = 0
         return: 4
+    # Only a record whose written value is READY is opened: a literal or a reference atom -- what the builder could have stored as a leaf, so the opening publishes nothing new. A record whose value is a call or an
+    # expression stays a record (a path executes nothing and publishes nothing: #path-reads-no-execution; the bare-name read of a call is the frame row's, lmx_graph_work_open_declaration). 0, nothing opened.
+    if: presence != 0 && candidate != 0 && lmx_graph_computed_value(g, candidate) != 0
+        return: 0
     if: presence = 0 || candidate = 0
         status := c.lmx_graph_leaf_write(g, model, 0, @ fresh)
         if: status != 0

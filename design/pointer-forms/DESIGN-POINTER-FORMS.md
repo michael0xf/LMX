@@ -1,5 +1,9 @@
 # The step "withdrawn pointer and array forms leave the project": design
 
+> **Редакция автора 2 декабря** (`docs/spec/REVISION_2026-12-02_ARRAYS.md`, обзор `design/astra/`). §2 A3 (Array без
+> значения ничего не выделяет) заменён: объявление Array сразу создаёт дескриптор экземпляра, все оси заданы — storage
+> сразу (Astra C01).
+
 Opus, 1 Dec 2026, FABLE-OPUS-POINTER-FORMS-20261201-01. The author's order, through Fable.
 
 Norm:

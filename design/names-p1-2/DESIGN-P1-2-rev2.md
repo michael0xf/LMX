@@ -1,5 +1,11 @@
 # П1.2, revision 2 — an Array of int or of char as the actual of a formal declared with an array type
 
+> **Редакция автора 2 декабря** (`docs/spec/REVISION_2026-12-02_ARRAYS.md`, обзор `design/astra/`). Договор
+> Array-аргумента (actual без копии, `row.cell = actual`, TYPE и тождество источника в формале) заменён: Array-формал
+> получает копию в своё storage, alias — только указательным формалом; Q1c (открытый `[]int` длины 3 в `[3]int`) не
+> переносится; `uninit_composed` для `[]char` снят; выбора одноимённых объявлений по типу actual нет. Проект
+> переписывается до реализации (пункт 29.12, шаг 6; Astra, CALLS_NAMES_AND_DATA 4.2).
+
 From: opus (lead of plan v3 since 2026-11-29). Revision of coder's `DESIGN-P1-2.md` (copy in git:
 `steps/handoff/coder-20261129/designs/`) after Fable's review `OPUS-FABLE-P1-2-DESIGN-20261129-01`
 (`design/names-p1-2/REVIEW-P1-2.md`). Every point of the review is taken. No code before Fable agrees

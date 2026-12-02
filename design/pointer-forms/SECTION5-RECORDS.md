@@ -1,5 +1,8 @@
 # Section 5: the physical records
 
+> **Редакция автора 2 декабря** (`docs/spec/REVISION_2026-12-02_ARRAYS.md`, обзор `design/astra/`). §2 A: основа TYPE
+> — слово или путь; группа после префикса — счётчик, не основа (ревью §12; Astra C09).
+
 Sonnet, 1 December 2026 (FABLE-OPUS-POINTER-FORMS-20261201-01). The design (`DESIGN-TYPE-CONSUMER.md` section 5, agreed
 in Fable 8) fixes the shape of the records; it does not fix how the kernel tells their kind or stores a typed address.
 Both change what `lmx_graph_run` (helper), `lmx_graph`, the builder, the graph tool, the arena and the collector

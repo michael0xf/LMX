@@ -35,6 +35,16 @@ supersedes conflicting rules in the earlier designs and reviews below:
 implementation and acceptance steps. The original design/review documents remain historical inputs;
 their own later corrections and the current author clarification take precedence over earlier paragraphs.
 
+Opus, 2 December: the kernel work is plan item 29.12 (`next_core_tasks_v3.md`, `#revision-20261202`), six steps
+(TYPE apart from the instance, the Array instance at declaration, Array assignment into the existing storage, pointer
+assignment by the RHS obtained, lmx-link, P1.2 rewritten). Astra's conflicts are marked where they stand: a note at
+the top of `pointer-forms/DESIGN-POINTER-FORMS.md`, `DESIGN-TYPE-CONSUMER.md`, `NIL-ITEM.md`, `DRAFT-POINTER-LEAF.md`,
+`SECTION5-RECORDS.md`, `path-step/DESIGN-PATH-STEP.md`, `physical-write/DESIGN-PHYSICAL-WRITE-2.md`,
+`names-p1-2/DESIGN-P1-2-rev2.md`, `structural-call/DESIGN-STRUCTURAL-CALL.md`, `dynamic-object/DESIGN-DYNAMIC-OBJECT.md`;
+corrected in the text of `leaf-writer/DESIGN-LEAF-WRITER.md` (11.1, 11.2, 11.3) and
+`pointer-forms/ARRAY-ELEMENT-ROW.md` (answer (c)). The designs written after Astra's base
+(`pointer-forms/S5-SWITCH-ACCEPTANCE.md`, `revision-20261201/STEP1-REDECLARATION.md`) agree with both revisions.
+
 ## The author's revision of 1 December (lmx, expressions, arguments, copy/merge)
 
 The map is `docs/spec/REVISION_2026-12-01_LMX.md`; the kernel work is plan item 29.11 (`next_core_tasks_v3.md`,

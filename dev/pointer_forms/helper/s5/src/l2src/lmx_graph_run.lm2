@@ -7737,6 +7737,18 @@ fn: lmx_graph_array_place (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: declaration; @@
             return: status
         ---
     ---
+    # An Array TYPE makes its instance at the reach of the declaration (plan 29.12 step 2): fixed when every length is given -- the counts the
+    # reach composed in included --, dynamic and empty otherwise. A pointer TYPE keeps the record of its absence.
+    int: ctor 0
+    if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), reference, @ ctor, 0, 0, 0) != 0 && ctor = c.LMX_TYPE_CTOR_ARRAY
+        c.LmxArray@: instance 0
+        status := c.lmx_array_new_declared((cast: (c.LmxArena@) g\arena), (cast: (c.Lmx@) declaration\parent), reference, 0, @ instance)
+        if: status = c.LMX_ARRAY_NOMEM
+            return: 1
+        if: status != 0 || instance = 0
+            return: 4
+        out[0] := (cast: (@) instance)
+        return: 0
     out[0] := c.lmx_types_uninit_composed(g\arena, reference)
     return: (cast: (int) (out[0] = 0))
 end: lmx_graph_array_place

@@ -1343,7 +1343,7 @@ fn: decl_types (c.FILE@: f) int
         return: 1
     if: c.fputs("    fn: lmx_types_context () @: LmxTypes\n    fn: lmx_types_reference (@: LmxArena arena; int: type) @: Lmx\n    fn: lmx_types_record_reference (@: LmxArena arena; @: void value) @: Lmx\n", f) < 0
         return: 1
-    if: c.fputs("    fn: lmx_types_composed_reference (@: LmxArena arena; size_t: depth; const: @(size_t axes); size_t: rank) @: Lmx\n    fn: lmx_types_reference_parts (@: LmxArena arena; @: void value; @@: size_t axes; @: size_t rank; @: size_t depth) int\n    fn: lmx_types_uninit_array (@: LmxArena arena; @: Lmx type_ref) @: void\n    fn: lmx_types_composed_base (@: LmxArena arena; int: base; size_t: depth; const: @(size_t axes); size_t: rank) @: Lmx\n    fn: lmx_types_reference_details (@: LmxArena arena; @: void value; @@: size_t axes; @: size_t rank; @: size_t depth; @: int base) int\n    fn: lmx_types_uninit_composed (@: LmxArena arena; @: Lmx type_ref) @: void\n", f) < 0
+    if: c.fputs("    fn: lmx_types_composed_reference (@: LmxArena arena; size_t: depth; const: @(size_t axes); size_t: rank) @: Lmx\n    fn: lmx_types_reference_parts (@: LmxArena arena; @: void value; @@: size_t axes; @: size_t rank; @: size_t depth) int\n    fn: lmx_types_composed_base (@: LmxArena arena; int: base; size_t: depth; const: @(size_t axes); size_t: rank) @: Lmx\n    fn: lmx_types_reference_details (@: LmxArena arena; @: void value; @@: size_t axes; @: size_t rank; @: size_t depth; @: int base) int\n    fn: lmx_types_uninit_composed (@: LmxArena arena; @: Lmx type_ref) @: void\n", f) < 0
         return: 1
     if: c.fputs("    fn: lmx_types_intern (int: ctor; int: operand) int\n", f) < 0
         return: 1
@@ -2371,7 +2371,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     char@@: chars_owned_names c.calloc(2U, sizeof(char@))
     char@@: array_ref_names c.calloc(4U, sizeof(char@))
     char@@: refs_names c.calloc(15U, sizeof(char@))
-    char@@: array_names c.calloc(12U, sizeof(char@))
+    char@@: array_names c.calloc(13U, sizeof(char@))
     char@@: scratch_names c.calloc(5U, sizeof(char@))
     char@@: value_names c.calloc(65U, sizeof(char@))
     char@@: source_names c.calloc(16U, sizeof(char@))
@@ -3469,6 +3469,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     array_names[9] := "lmx_array_new_described"
     array_names[10] := "lmx_array_new_dense"
     array_names[11] := "lmx_array_new_typed"
+    array_names[12] := "lmx_array_new_declared"
     scratch_names[0] := "lmx_scratch_open"
     scratch_names[1] := "lmx_scratch_take"
     scratch_names[2] := "lmx_scratch_mark"
@@ -3577,7 +3578,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     types_names[13] := "lmx_types_record_reference"
     types_names[14] := "lmx_types_composed_reference"
     types_names[15] := "lmx_types_reference_parts"
-    types_names[16] := "lmx_types_uninit_array"
+    types_names[16] := "lmx_types_convert_find"
     types_names[17] := "lmx_types_composed_base"
     types_names[18] := "lmx_types_reference_details"
     types_names[19] := "lmx_types_uninit_composed"
@@ -3603,7 +3604,6 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     types_names[39] := "lmx_types_head_cell"
     types_names[40] := "lmx_types_canonical_row"
     types_names[41] := "lmx_types_convert_table"
-    types_names[42] := "lmx_types_convert_find"
     gc_graph_names[0] := "lmx_gc_note"
     gc_graph_names[1] := "lmx_gc_cells"
     gc_graph_names[2] := "lmx_gc_mark_value"
@@ -3630,7 +3630,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_arena_refs", refs_names, 15, 1) != 0
         return: 1
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_array_owned", array_names, 12, 1) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_array_owned", array_names, 13, 1) != 0
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_scratch", scratch_names, 5, 0) != 0
         return: 1
@@ -3657,7 +3657,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_ids", ids_names, 6, 0) != 0
         return: 1
     # The type context (Р155) declares its functions itself: decls_write_all wrote lmx_types.h.lm1.
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_types", types_names, 43, 0) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_types", types_names, 42, 0) != 0
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_source_names", source_names, 16, 0) != 0
         return: 1

@@ -12,7 +12,7 @@ says so.
 | --- | --- | --- | --- |
 | `checks_pointer_takes_number` | `@: p A`, then `p := 5` | `Observed\seen 0` (the run stops at the assignment: answer 4, "only zero is the null address") | (b): a bare `@` accepts every numeric address and does not dereference it; the assignment succeeds and `shared\Observed\seen := 1` runs: **`int: seen 1`** |
 | `checks_reference_structure_takes_int` | `@: p A`, `int: x 5`, then `p := @x` | `Observed\seen 0` ("a reference to a Structure does not take the address of an int") | (a): the RHS is a pointer (`@int`), a bare `@` takes a pointer of any TYPE (rule 6, 11.3): **`int: seen 1`** |
-| `checks_reference_path_structure_takes_int` | `Observed` holds `@: p 0`; `shared\Observed\p := A[0]` (path) | `Observed\seen 0`, `@: p 0` | the same rule 6 by the path route: `A[0]` is the untyped reference to what the slot holds (the int leaf `v`), a bare `@` takes any address: **`int: seen 1`**. The RHS is an index read, not `@x`: Opus to confirm the row follows rule 6 like the two above |
+| `checks_reference_path_structure_takes_int` | `Observed` holds `@: p 0`; `shared\Observed\p := A[0]` (path) | `Observed\seen 0`, `@: p 0` | by rule 2(a) (Opus, 2 December): `A[0]` on a Structure reads slot 0 as an `@` reference (`LMX_grammar.en.md:846`), so the RHS TYPE is a pointer; the bare `@: p 0` admits any pointer TYPE (specific into general) and rebinds: **`int: seen 1`**. The witness header of the row ("refuses") records the old rule |
 
 The three rows are the only ones of the set whose golden says "a bare `@` refused an address or a pointer". The printed `Observed` block of each golden changes in the `seen` line only; the program text and the other
 lines stay. Native and forced follow the interpreter (the same kernel operation).
@@ -31,7 +31,7 @@ lines stay. Native and forced follow the interpreter (the same kernel operation)
 `checks_data_pointer_nulled` and `checks_data_pointer_null_read` (`@: q int @x` in the DATA of `main`, then `q := 0`) answer 4 today although `a2` (`@int: p @i` then `p := 0`, a local) passes. The only difference the
 code shows: `lmx_graph_place_store_reference` (`lmx_graph_run.lm2:2153`) makes the first leaf of a row whose cell is still a DECLARATION RECORD only for `lmx_graph_deferred_kind(cell) = 6` (`:2183`, `@: m two`); the typed form
 `@: q int @x` is deferred kind 5 and goes to `lmx_graph_pointer_store`, whose `pointer_read` refuses a record. By rule 1 (the operation is chosen by the DESCRIPTION of the place, a never-read declared pointer is a pointer
-place on every route) the golden (`seen 1`) holds after the step. Not verified by a trace (the row is in the old-L2 syntax of the set; the probes run `.lm3` Case programs).
+place on every route) the golden (`seen 1`) holds after the step. Marked "by rule 1, read after the build" (Opus, 2 December). Not verified by a trace (the row is in the old-L2 syntax of the set; the probes run `.lm3` Case programs).
 
 ## D. Pass today and must stay as they are
 

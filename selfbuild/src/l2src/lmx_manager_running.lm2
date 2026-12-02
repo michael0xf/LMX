@@ -1,9 +1,132 @@
-predef: "l2src/lmx_win32_api.h.lm1"
 predef: "l2src/lmx_manager.h.lm1"
 predef: "l2src/lmx_manager_running.h.lm1"
 predef: "l2src/lmx_implements.h.lm1"
 predef: "l2src/lmx_clock.h.lm1"
 predef: "l2src/lmx_turn.h.lm1"
+
+# POSIX lane ownership follows the published l2src/lmx_manager_running_posix.lm1.
+# The schedule and manager API below are shared. Only the native handle lives
+# in this selected branch; pthread_t remains in its heap record, never a void*.
+os:
+    win:
+        predef: "l2src/lmx_win32_api.h.lm1"
+        fn: lmx_manager_running_lane_pause () int
+            c.Sleep(1U)
+            return: 0
+        end: lmx_manager_running_lane_pause
+        fn: lmx_manager_running_lane_start (c.LmxSchedule@: slot) int
+            c.LmxThread@: t
+            if: slot = 0 || slot\owner = 0
+                return: c.LMX_MANAGER_INVALID
+            if: slot\lane != 0
+                return: c.LMX_MANAGER_OK
+            t := (cast: (c.LmxThread@) slot\owner)
+            if: c.lmx_thread_running(t) = 0
+                return: c.LMX_MANAGER_OK
+            slot\lane := c.CreateThread(0, 0, (cast: (c.LmxWin32ThreadStart) c.lmx_manager_running_body), (cast: (@) slot), 0, 0)
+            if: slot\lane = 0
+                return: c.LMX_MANAGER_INVALID
+            return: c.LMX_MANAGER_OK
+        end: lmx_manager_running_lane_start
+        fn: lmx_manager_running_lane_reap (c.LmxSchedule@: slot) int
+            if: slot = 0 || slot\lane = 0
+                return: c.LMX_MANAGER_OK
+            if: c.WaitForSingleObject(slot\lane, 0U) != c.WAIT_OBJECT_0
+                return: c.LMX_MANAGER_OK
+            c.CloseHandle(slot\lane)
+            slot\lane := 0
+            return: c.LMX_MANAGER_OK
+        end: lmx_manager_running_lane_reap
+        fn: lmx_manager_running_lane_join (c.LmxSchedule@: slot) int
+            if: slot\lane != 0
+                c.WaitForSingleObject(slot\lane, c.INFINITE)
+                c.CloseHandle(slot\lane)
+                slot\lane := 0
+            ---
+            return: c.LMX_MANAGER_OK
+        end: lmx_manager_running_lane_join
+    default:
+        predef: "l2src/lmx_posix_abi.h.lm1"
+        predef: "l1src/libc_abi.lm1"
+        fn: lmx_manager_running_lane_pause () int
+            c.LmxPosixTimeStorage: pause_storage
+            c.LmxPosixTimespec@: pause @ pause_storage\value
+            pause\tv_sec := 0
+            pause\tv_nsec := 1000000
+            c.nanosleep(pause, 0)
+            return: 0
+        end: lmx_manager_running_lane_pause
+        # This pthread callback has its real pointer result. The existing body
+        # still receives a schedule and returns ulong on both platforms.
+        fn: lmx_manager_running_posix_start (@: arg) @
+            c.LmxPosixLane@: lane (cast: (c.LmxPosixLane@) arg)
+            if: lane = 0
+                return: 0
+            lmx_manager_running_body(lane\slot)
+            c.pthread_mutex_lock(@ lane\mu)
+            lane\finished := 1
+            c.pthread_mutex_unlock(@ lane\mu)
+            return: 0
+        end: lmx_manager_running_posix_start
+        fn: lmx_manager_running_lane_start (c.LmxSchedule@: slot) int
+            c.LmxThread@: t
+            c.LmxPosixLane@: lane 0
+            if: slot = 0 || slot\owner = 0
+                return: c.LMX_MANAGER_INVALID
+            if: slot\lane != 0
+                return: c.LMX_MANAGER_OK
+            t := (cast: (c.LmxThread@) slot\owner)
+            if: c.lmx_thread_running(t) = 0
+                return: c.LMX_MANAGER_OK
+            lane := (cast: (c.LmxPosixLane@) c.calloc(1U, c.sizeof(c.LmxPosixLane)))
+            if: lane = 0
+                return: c.LMX_MANAGER_INVALID
+            if: c.pthread_mutex_init(@ lane\mu, 0) != 0
+                c.free((cast: (@) lane))
+                return: c.LMX_MANAGER_INVALID
+            ---
+            lane\finished := 0
+            lane\slot := (cast: (@) slot)
+            slot\lane := (cast: (@) lane)
+            if: c.pthread_create(@ lane\thread, 0, (cast: (c.LmxPosixStart) c.lmx_manager_running_posix_start), (cast: (@) lane)) != 0
+                slot\lane := 0
+                c.pthread_mutex_destroy(@ lane\mu)
+                c.free((cast: (@) lane))
+                return: c.LMX_MANAGER_INVALID
+            ---
+            return: c.LMX_MANAGER_OK
+        end: lmx_manager_running_lane_start
+        # A running lane is never waited on by reap. Its final flag is read
+        # under the same mutex; join then owns the record's last use.
+        fn: lmx_manager_running_lane_reap (c.LmxSchedule@: slot) int
+            c.LmxPosixLane@: lane 0
+            int: done 0
+            if: slot = 0 || slot\lane = 0
+                return: c.LMX_MANAGER_OK
+            lane := (cast: (c.LmxPosixLane@) slot\lane)
+            c.pthread_mutex_lock(@ lane\mu)
+            done := lane\finished
+            c.pthread_mutex_unlock(@ lane\mu)
+            if: done = 0
+                return: c.LMX_MANAGER_OK
+            c.pthread_join(lane\thread, 0)
+            c.pthread_mutex_destroy(@ lane\mu)
+            c.free((cast: (@) lane))
+            slot\lane := 0
+            return: c.LMX_MANAGER_OK
+        end: lmx_manager_running_lane_reap
+        fn: lmx_manager_running_lane_join (c.LmxSchedule@: slot) int
+            c.LmxPosixLane@: lane 0
+            if: slot\lane != 0
+                lane := (cast: (c.LmxPosixLane@) slot\lane)
+                c.pthread_join(lane\thread, 0)
+                c.pthread_mutex_destroy(@ lane\mu)
+                c.free((cast: (@) lane))
+                slot\lane := 0
+            ---
+            return: c.LMX_MANAGER_OK
+        end: lmx_manager_running_lane_join
+end: os
 
 # Same manager API and sole owner children Array as the stepped binding.
 # Each lane receives its own schedule record; no manager/module arena or graph.
@@ -18,7 +141,7 @@ fn: lmx_manager_running_body (@: arg) ulong
         lane_now := c.lmx_clock_ticks()
         c.lmx_thread_turn(t, 0, lane_now)
         c.lmx_schedule_tick(slot, lane_now)
-        c.Sleep(1U)
+        lmx_manager_running_lane_pause()
     ---
     c.lmx_thread_finish(t)
     return: 0U
@@ -62,29 +185,6 @@ fn: lmx_manager_running_remove (c.LmxManager@: m; c.LmxSchedule@: slot) int
 
 fn: lmx_manager_running_count (c.LmxManager@: m) size_t
     return: c.lmx_manager_count(m)
-
-fn: lmx_manager_running_lane_start (c.LmxSchedule@: slot) int
-    c.LmxThread@: t
-    if: slot = 0 || slot\owner = 0
-        return: c.LMX_MANAGER_INVALID
-    if: slot\lane != 0
-        return: c.LMX_MANAGER_OK
-    t := (cast: (c.LmxThread@) slot\owner)
-    if: c.lmx_thread_running(t) = 0
-        return: c.LMX_MANAGER_OK
-    slot\lane := c.CreateThread(0, 0, (cast: (c.LmxWin32ThreadStart) c.lmx_manager_running_body), (cast: (@) slot), 0, 0)
-    if: slot\lane = 0
-        return: c.LMX_MANAGER_INVALID
-    return: c.LMX_MANAGER_OK
-
-fn: lmx_manager_running_lane_reap (c.LmxSchedule@: slot) int
-    if: slot = 0 || slot\lane = 0
-        return: c.LMX_MANAGER_OK
-    if: c.WaitForSingleObject(slot\lane, 0U) != c.WAIT_OBJECT_0
-        return: c.LMX_MANAGER_OK
-    c.CloseHandle(slot\lane)
-    slot\lane := 0
-    return: c.LMX_MANAGER_OK
 
 fn: lmx_manager_running_step (c.LmxManager@: m; ulong: now) int
     c.LmxSchedule@: slot
@@ -136,11 +236,7 @@ fn: lmx_manager_running_close (c.LmxManager@: m) int
         if: child = 0
             return: c.LMX_MANAGER_INVALID
         slot := child\slot
-        if: slot\lane != 0
-            c.WaitForSingleObject(slot\lane, c.INFINITE)
-            c.CloseHandle(slot\lane)
-            slot\lane := 0
-        ---
+        lmx_manager_running_lane_join(slot)
         index := index + 1U
     ---
     m\cursor := 0U

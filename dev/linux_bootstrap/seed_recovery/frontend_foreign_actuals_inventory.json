@@ -1,0 +1,408 @@
+{
+  "format": "lmx-frontend-foreign-actuals-1",
+  "scope": "Nine reviewed same-type foreign member actuals, one historical seed hop only",
+  "offset_unit": "UTF-8 byte",
+  "reviewed_abi_sha256": {
+    "l1src/p0.h.lm1": "1751fd855c7fb70ab3753b1e82a645826708a5f169c675a9211be93f5a24ee09",
+    "l2src/l2_application.h.lm1": "fe06817b3188ed71f06d06812f2e37d93517d2db21db7b71643f6e730cb85b0a"
+  },
+  "modules": {
+    "l2_frontend_emit.lm2": {
+      "source": "selfbuild/src/l2src/l2_frontend_emit.lm2",
+      "source_sha256": "5993d9aa5593ffbfc3d305a61ba28651ae567a6dfd3f09cd668327d7b1d41f22",
+      "sites": [
+        {
+          "caller": "lm_compiler_collect_argument_structures",
+          "callee": "lm_compiler_argument_expression",
+          "argument": 2,
+          "actual": {
+            "offset": 405077,
+            "length": 11,
+            "line": 6621,
+            "column": 136,
+            "text": "site\\method"
+          },
+          "record_variable": "site",
+          "record_type": "L2ApplicationSite",
+          "record_pointer_depth": 1,
+          "record_declaration": {
+            "offset": 403942,
+            "length": 26,
+            "line": 6601,
+            "column": 5,
+            "text": "c.L2ApplicationSite@: site"
+          },
+          "formal_type": "int",
+          "formal_declaration": {
+            "offset": 402613,
+            "length": 7,
+            "line": 6575,
+            "column": 61,
+            "text": "int: mi"
+          },
+          "field_chain": [
+            {
+              "abi": "l2src/l2_application.h.lm1",
+              "record": "L2ApplicationSite",
+              "field": "method",
+              "declaration": "int: method"
+            }
+          ]
+        },
+        {
+          "caller": "lm_compiler_rw_stmt_content",
+          "callee": "lm_compiler_rw_reference_receive",
+          "argument": 2,
+          "actual": {
+            "offset": 806563,
+            "length": 27,
+            "line": 13448,
+            "column": 53,
+            "text": "declaration\\candidate_count"
+          },
+          "record_variable": "declaration",
+          "record_type": "L2Declaration",
+          "record_pointer_depth": 1,
+          "record_declaration": {
+            "offset": 767909,
+            "length": 29,
+            "line": 12869,
+            "column": 5,
+            "text": "c.L2Declaration@: declaration"
+          },
+          "formal_type": "int",
+          "formal_declaration": {
+            "offset": 543881,
+            "length": 6,
+            "line": 8963,
+            "column": 60,
+            "text": "int: n"
+          },
+          "field_chain": [
+            {
+              "abi": "l2src/l2_application.h.lm1",
+              "record": "L2Declaration",
+              "field": "candidate_count",
+              "declaration": "int: candidate_count"
+            }
+          ]
+        },
+        {
+          "caller": "lm_compiler_rw_split_data",
+          "callee": "lm_compiler_rw_ns_value",
+          "argument": 2,
+          "actual": {
+            "offset": 906155,
+            "length": 19,
+            "line": 15202,
+            "column": 110,
+            "text": "site\\data_target_ns"
+          },
+          "record_variable": "site",
+          "record_type": "L2CallBodySite",
+          "record_pointer_depth": 1,
+          "record_declaration": {
+            "offset": 905239,
+            "length": 23,
+            "line": 15185,
+            "column": 5,
+            "text": "c.L2CallBodySite@: site"
+          },
+          "formal_type": "int",
+          "formal_declaration": {
+            "offset": 521673,
+            "length": 8,
+            "line": 8620,
+            "column": 43,
+            "text": "int: req"
+          },
+          "field_chain": [
+            {
+              "abi": "l2src/l2_application.h.lm1",
+              "record": "L2CallBodySite",
+              "field": "data_target_ns",
+              "declaration": "int: data_target_ns"
+            }
+          ]
+        },
+        {
+          "caller": "lm_compiler_rw_split_data",
+          "callee": "lm_compiler_rw_own",
+          "argument": 2,
+          "actual": {
+            "offset": 906289,
+            "length": 12,
+            "line": 15206,
+            "column": 44,
+            "text": "site\\data_oi"
+          },
+          "record_variable": "site",
+          "record_type": "L2CallBodySite",
+          "record_pointer_depth": 1,
+          "record_declaration": {
+            "offset": 905239,
+            "length": 23,
+            "line": 15185,
+            "column": 5,
+            "text": "c.L2CallBodySite@: site"
+          },
+          "formal_type": "int",
+          "formal_declaration": {
+            "offset": 600805,
+            "length": 7,
+            "line": 9832,
+            "column": 38,
+            "text": "int: oi"
+          },
+          "field_chain": [
+            {
+              "abi": "l2src/l2_application.h.lm1",
+              "record": "L2CallBodySite",
+              "field": "data_oi",
+              "declaration": "int: data_oi"
+            }
+          ]
+        }
+      ]
+    },
+    "l2_frontend_lower.lm2": {
+      "source": "selfbuild/src/l2src/l2_frontend_lower.lm2",
+      "source_sha256": "e4450de3befd0a30de479744dd11c6caf38352fb78ce261b819b1089e160af3e",
+      "sites": [
+        {
+          "caller": "lm_compiler_emit_stmts_with_position",
+          "callee": "lm_compiler_eval_dyn_fields",
+          "argument": 2,
+          "actual": {
+            "offset": 1152044,
+            "length": 27,
+            "line": 20409,
+            "column": 218,
+            "text": "declaration\\candidate_count"
+          },
+          "record_variable": "declaration",
+          "record_type": "L2Declaration",
+          "record_pointer_depth": 1,
+          "record_declaration": {
+            "offset": 1067848,
+            "length": 29,
+            "line": 19198,
+            "column": 5,
+            "text": "c.L2Declaration@: declaration"
+          },
+          "formal_type": "int",
+          "formal_declaration": {
+            "offset": 550833,
+            "length": 6,
+            "line": 9907,
+            "column": 55,
+            "text": "int: n"
+          },
+          "field_chain": [
+            {
+              "abi": "l2src/l2_application.h.lm1",
+              "record": "L2Declaration",
+              "field": "candidate_count",
+              "declaration": "int: candidate_count"
+            }
+          ]
+        },
+        {
+          "caller": "lm_compiler_whole_merge_shape",
+          "callee": "lm_compiler_whole_schema_shape",
+          "argument": 1,
+          "actual": {
+            "offset": 1233622,
+            "length": 14,
+            "line": 21631,
+            "column": 48,
+            "text": "operand\\schema"
+          },
+          "record_variable": "operand",
+          "record_type": "L2ReferenceSource",
+          "record_pointer_depth": 0,
+          "record_declaration": {
+            "offset": 1231741,
+            "length": 28,
+            "line": 21581,
+            "column": 5,
+            "text": "c.L2ReferenceSource: operand"
+          },
+          "formal_type": "int",
+          "formal_declaration": {
+            "offset": 1228484,
+            "length": 11,
+            "line": 21523,
+            "column": 37,
+            "text": "int: schema"
+          },
+          "field_chain": [
+            {
+              "abi": "l2src/l2_application.h.lm1",
+              "record": "L2ReferenceSource",
+              "field": "schema",
+              "declaration": "int: schema"
+            }
+          ]
+        }
+      ]
+    },
+    "l2_frontend_resolve.lm2": {
+      "source": "selfbuild/src/l2src/l2_frontend_resolve.lm2",
+      "source_sha256": "a85d7b5ea5d23c3ef2a4b419c6ef1a6c85adfe380d4f9cbe30a20a1d2bb16909",
+      "sites": [
+        {
+          "caller": "lm_compiler_schema_two_heads",
+          "callee": "lm_compiler_root_heads",
+          "argument": 5,
+          "actual": {
+            "offset": 160591,
+            "length": 11,
+            "line": 3132,
+            "column": 149,
+            "text": "name\\length"
+          },
+          "record_variable": "name",
+          "record_type": "LmP0Text",
+          "record_pointer_depth": 1,
+          "record_declaration": {
+            "offset": 160068,
+            "length": 17,
+            "line": 3122,
+            "column": 56,
+            "text": "c.LmP0Text@: name"
+          },
+          "formal_type": "size_t",
+          "formal_declaration": {
+            "offset": 157635,
+            "length": 12,
+            "line": 3075,
+            "column": 105,
+            "text": "size_t: nlen"
+          },
+          "field_chain": [
+            {
+              "abi": "l1src/p0.h.lm1",
+              "record": "LmP0Text",
+              "field": "length",
+              "declaration": "size_t: length"
+            }
+          ]
+        },
+        {
+          "caller": "lm_compiler_node_head_select",
+          "callee": "lm_compiler_node_seg_resolve",
+          "argument": 4,
+          "actual": {
+            "offset": 166116,
+            "length": 25,
+            "line": 3246,
+            "column": 98,
+            "text": "head\\as\\frame\\head\\length"
+          },
+          "record_variable": "head",
+          "record_type": "LmP0Node",
+          "record_pointer_depth": 1,
+          "record_declaration": {
+            "offset": 164693,
+            "length": 17,
+            "line": 3209,
+            "column": 5,
+            "text": "c.LmP0Node@: head"
+          },
+          "formal_type": "size_t",
+          "formal_declaration": {
+            "offset": 131681,
+            "length": 11,
+            "line": 2559,
+            "column": 77,
+            "text": "size_t: len"
+          },
+          "field_chain": [
+            {
+              "abi": "l1src/p0.h.lm1",
+              "record": "LmP0Node",
+              "field": "as",
+              "declaration": "@: LmP0NodeAs as"
+            },
+            {
+              "abi": "l1src/p0.h.lm1",
+              "record": "LmP0NodeAs",
+              "field": "frame",
+              "declaration": "@: LmP0Frame frame"
+            },
+            {
+              "abi": "l1src/p0.h.lm1",
+              "record": "LmP0Frame",
+              "field": "head",
+              "declaration": "@: LmP0Text head"
+            },
+            {
+              "abi": "l1src/p0.h.lm1",
+              "record": "LmP0Text",
+              "field": "length",
+              "declaration": "size_t: length"
+            }
+          ]
+        }
+      ]
+    },
+    "l2_frontend_values.lm2": {
+      "source": "selfbuild/src/l2src/l2_frontend_values.lm2",
+      "source_sha256": "95fdb0af05d1ef6199b6f97fc5aefdf576ca2dc59d07a2c60effaf836f788035",
+      "sites": [
+        {
+          "caller": "lm_compiler_emit_unit_id_text",
+          "callee": "lm_compiler_emit_unit_id",
+          "argument": 2,
+          "actual": {
+            "offset": 158383,
+            "length": 8,
+            "line": 3519,
+            "column": 85,
+            "text": "t\\length"
+          },
+          "record_variable": "t",
+          "record_type": "LmP0Text",
+          "record_pointer_depth": 1,
+          "record_declaration": {
+            "offset": 158216,
+            "length": 14,
+            "line": 3516,
+            "column": 44,
+            "text": "c.LmP0Text@: t"
+          },
+          "formal_type": "size_t",
+          "formal_declaration": {
+            "offset": 157909,
+            "length": 10,
+            "line": 3508,
+            "column": 53,
+            "text": "size_t: nb"
+          },
+          "field_chain": [
+            {
+              "abi": "l1src/p0.h.lm1",
+              "record": "LmP0Text",
+              "field": "length",
+              "declaration": "size_t: length"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "census": {
+    "frontend_modules": 14,
+    "distinct_functions": 2848,
+    "direct_internal_numeric_member_actuals": 9,
+    "int_sites": 6,
+    "size_t_sites": 3,
+    "other_internal_expressions_excluded": {
+      "typed_pointer_dereferences": 7,
+      "nested_calls_or_arithmetic_over_nested_call": 4
+    },
+    "foreign_c_door_uncasted_arguments_excluded": 51,
+    "outer_casted_member_containing_arguments": 1144
+  }
+}

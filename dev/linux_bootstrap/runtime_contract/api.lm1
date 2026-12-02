@@ -1,0 +1,8 @@
+# A test aggregate of the actual generated modules of one runtime generation.
+# This file contains no implementation, OS substitute or application hook.
+# L1 predef of a body .lm1 emits that body's definitions before this unit.
+# Only a header .h.lm1 becomes a generated C #include; these are body modules.
+predef: "l2src/lmx_platform.lm1"
+predef: "l2src/lmx_clock.lm1"
+predef: "l2src/lmx_process_deadline.lm1"
+predef: "l2src/lmx_manager_running_lane.lm1"

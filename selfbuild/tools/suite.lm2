@@ -1405,7 +1405,7 @@ fn: generation_promote (char@: candidate; char@: out; char@: tag) int
     char@: working txt_path(out, "lmxtool.exe")
     if: exe = 0 || working = 0
         return: 1
-    if: file_copy(exe, working) != 0 || file_hash_same(exe, working) != 1
+    if: file_copy_executable(exe, working) != 0 || file_hash_same(exe, working) != 1
         return: tool_check(0, txt_cat(tag, ": working binary replacement"), working)
     if: file_copy(txt_path(candidate, "bundle.sha256"), txt_path(out, "working-bundle.sha256")) != 0
         return: tool_check(0, txt_cat(tag, ": working bundle selection"), candidate)
@@ -1562,7 +1562,7 @@ fn: bootstrap (char@: mode; char@: repo; char@: stage; char@: base; char@: previ
     if: whole != 0
         f := f + tool_check(file_hash_same(txt_path(one, "tool/lmxtool.lm1"), txt_path(two, "tool/lmxtool.lm1")) = 1, "bootstrap full: G2's L1 is G1's bytes", "")
         f := f + tool_check(file_hash_same(txt_path(one, "tool/lmxtool.c"), txt_path(two, "tool/lmxtool.c")) = 1, "bootstrap full: G2's C is G1's bytes", "")
-        f := f + tool_check(exe_same(g1, g2) = 1, "bootstrap full: G1 and G2 are one image apart from the link stamp", "")
+        f := f + tool_check(exe_same(g1, g2) = 1, "bootstrap full: G1 and G2 have the same image (PE link stamps ignored; ELF exact)", "")
     ---
     return: bootstrap_end(out, mode, f)
 end: bootstrap

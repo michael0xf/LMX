@@ -25,6 +25,8 @@
 #
 #   tools/run_self_build.sh
 #   OUT_DIR=/tmp/sb LM_CC=clang tools/run_self_build.sh
+# This is the older L1-only cycle. For the maintained L3/L2 Linux bundle and
+# its generated C seed kit, use dev/linux_bootstrap/README.md.
 set -u
 
 for arg in "$@"; do

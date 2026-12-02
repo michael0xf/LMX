@@ -44,6 +44,7 @@ src/l2src/lmx_manager_running.lm2
 src/l2src/lmx_manager_running_lane.lm2
 src/l2src/lmx_merge_owned.lm2
 src/l2src/lmx_orphan.lm2
+src/l2src/lmx_platform.lm2
 src/l2src/lmx_pool.lm2
 src/l2src/lmx_post.lm2
 src/l2src/lmx_process_deadline.lm2

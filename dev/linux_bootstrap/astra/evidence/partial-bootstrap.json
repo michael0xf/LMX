@@ -1,0 +1,488 @@
+{
+  "status": "INTERRUPTED_BY_USER_REQUEST",
+  "scope": "initial recovery frontend; not normal bootstrap or a full test suite",
+  "external_exec_session_exit_code": 130,
+  "original_outer_receipt_status": "RUNNING",
+  "original_receipts_rewritten": false,
+  "cleanup_receipt_available": false,
+  "stop_note": "The external execution session returned 130. Its outer/core receipts remained RUNNING and are incomplete, not successful results. The source trace stopped changing. No claim of orderly wrapper cleanup is made.",
+  "core_trace": {
+    "path": "build/linux_bootstrap_stage_01/recovery-logs/l2_frontend_core-wnrvztgz/translate.log",
+    "sha256": "b1907b4ce2c5388dcbcef6c4b851559c9c058e8f64bab296d30eaea72c223bd9",
+    "bytes": 698288
+  },
+  "core_trace_age_seconds_at_observation": 190.476,
+  "last_core_trace_lines": [
+    "SEED_TRACE emit.method.done index=65 methods=515 own=3980 ns=0",
+    "SEED_TRACE emit.method.begin index=66 methods=515 own=3980 ns=0",
+    "SEED_TRACE emit.method.done index=66 methods=515 own=3980 ns=0",
+    "SEED_TRACE emit.method.begin index=67 methods=515 own=3980 ns=0",
+    "SEED_TRACE emit.method.done index=67 methods=515 own=3980 ns=0",
+    "SEED_TRACE emit.method.begin index=68 methods=515 own=3980 ns=0",
+    "SEED_TRACE emit.method.done index=68 methods=515 own=3980 ns=0",
+    "SEED_TRACE emit.method.begin index=69 methods=515 own=3980 ns=0",
+    "SEED_TRACE emit.method.done index=69 methods=515 own=3980 ns=0",
+    "SEED_TRACE emit.method.begin index=70 methods=515 own=3980 ns=0",
+    "SEED_TRACE emit.method.done index=70 methods=515 own=3980 ns=0",
+    "SEED_TRACE emit.method.begin index=71 methods=515 own=3980 ns=0"
+  ],
+  "completed_modules": 19,
+  "total_selected_modules": 21,
+  "modules": [
+    {
+      "module": "p0_own",
+      "recorded_status": "SUCCEEDED",
+      "exit": 0,
+      "seconds": 0.081,
+      "receipt": {
+        "path": "build/linux_bootstrap_stage_01/recovery-logs/p0_own-xgjstbcg/receipt.json",
+        "sha256": "df661f0320ddeafecdebd4e12f683fdef9a65ddaca7f3b2c050d64fa80259f41",
+        "bytes": 58390
+      },
+      "outputs": [
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/p0_own.h.lm1",
+          "sha256": "0080ee9460fcfa0ce6170db5c76ebbb1dc3e95d5a28d1fa1987cef62fe443bf8",
+          "bytes": 2400
+        },
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/p0_own.lm1",
+          "sha256": "a53a0d137c57a352ade05b4675709db18db46f9a1fdd1146de64e2189bd9433f",
+          "bytes": 19572
+        }
+      ]
+    },
+    {
+      "module": "p0_text",
+      "recorded_status": "SUCCEEDED",
+      "exit": 0,
+      "seconds": 0.026,
+      "receipt": {
+        "path": "build/linux_bootstrap_stage_01/recovery-logs/p0_text-s487jk9d/receipt.json",
+        "sha256": "21c041ee059fe678a6fca7ea296476e057a394afcd12b20db0387a3fdb1244df",
+        "bytes": 38070
+      },
+      "outputs": [
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/p0_text.h.lm1",
+          "sha256": "2c7e257e04a9cf9a8aa8e611acdb4b1af4653fce5e66238f1dd1c2220bdb8362",
+          "bytes": 1393
+        },
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/p0_text.lm1",
+          "sha256": "f9190153b8697c67974c483ac9aef4ef511faed2d60ffc143095cc639152909e",
+          "bytes": 6841
+        }
+      ]
+    },
+    {
+      "module": "p0_scan",
+      "recorded_status": "SUCCEEDED",
+      "exit": 0,
+      "seconds": 0.117,
+      "receipt": {
+        "path": "build/linux_bootstrap_stage_01/recovery-logs/p0_scan-ieq11x2h/receipt.json",
+        "sha256": "81154a1d4087f82250cb16f061e6a14b65da510156893de76cb3516da89c4837",
+        "bytes": 49027
+      },
+      "outputs": [
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/p0_scan.h.lm1",
+          "sha256": "6231985c2ca0535037b460544106c1785414f1bb016dbf13dec1578c0c733f60",
+          "bytes": 1259
+        },
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/p0_scan.lm1",
+          "sha256": "d307133e57266143471f7dee0498e0d8b8aa57ac5f7d9c4cc4e0ffcb82ffaa6f",
+          "bytes": 46262
+        }
+      ]
+    },
+    {
+      "module": "l2_machine_types",
+      "recorded_status": "SUCCEEDED",
+      "exit": 0,
+      "seconds": 0.013,
+      "receipt": {
+        "path": "build/linux_bootstrap_stage_01/recovery-logs/l2_machine_types-4hcg_phc/receipt.json",
+        "sha256": "5fa2b41a81bd6a5555f20956c244b0c0cf87d45f1ed59bae28c273cd0492a833",
+        "bytes": 31965
+      },
+      "outputs": [
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_machine_types.h.lm1",
+          "sha256": "84fe67f89e5aab19fba1ad3ae683fddff31fd7ff1fa9fdec4e7886a2404f852a",
+          "bytes": 370
+        },
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_machine_types.lm1",
+          "sha256": "8266045884a62d477c12fc55ea9cf247204d4c45b257835508960f3d4d861da3",
+          "bytes": 852
+        }
+      ]
+    },
+    {
+      "module": "p0_parser",
+      "recorded_status": "SUCCEEDED",
+      "exit": 0,
+      "seconds": 124.563,
+      "receipt": {
+        "path": "build/linux_bootstrap_stage_01/recovery-logs/p0_parser-yxq45pxl/receipt.json",
+        "sha256": "38e4bfe1aee42f68edea1491ac7e94791ead5b009c39162def95cdf14420e418",
+        "bytes": 1026824
+      },
+      "outputs": [
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/p0_parser.h.lm1",
+          "sha256": "f022eb6eecdca28080eaa376637b6970ddaa5cb650d502ba5dca731d6a3f7979",
+          "bytes": 3546
+        },
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/p0_parser.lm1",
+          "sha256": "edeb9087ef8398bea169fa93ac99788de7c45d135b8a13e7e8a406b926242015",
+          "bytes": 1117603
+        }
+      ]
+    },
+    {
+      "module": "l2_copy_uses",
+      "recorded_status": "SUCCEEDED",
+      "exit": 0,
+      "seconds": 0.038,
+      "receipt": {
+        "path": "build/linux_bootstrap_stage_01/recovery-logs/l2_copy_uses-o46ok6v9/receipt.json",
+        "sha256": "401f03602297c40d0d51b5e8eb96700f79f63f6d4f45b8aadc35834fa069ea47",
+        "bytes": 48896
+      },
+      "outputs": [
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_copy_uses.h.lm1",
+          "sha256": "ccd305f6715f51bd505b37532c4e22416cb55293d1abd72902b3dc0b609dd446",
+          "bytes": 1230
+        },
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_copy_uses.lm1",
+          "sha256": "3a7c1b105114ccfad31a3e0eb2d30987e076289c1b3613ac9c4b90b3cbbcbd80",
+          "bytes": 33084
+        }
+      ]
+    },
+    {
+      "module": "l2_frontend_helpers",
+      "recorded_status": "SUCCEEDED",
+      "exit": 0,
+      "seconds": 18.015,
+      "receipt": {
+        "path": "build/linux_bootstrap_stage_01/recovery-logs/l2_frontend_helpers-5oh4gj9h/receipt.json",
+        "sha256": "0f2166b9f759e433db20289369fb6b99f7d543e762b2e2406532c78717ced7fd",
+        "bytes": 417111
+      },
+      "outputs": [
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_helpers.h.lm1",
+          "sha256": "1bd19bf1dee531172d2a862b460f531318e77a483106331cc188d095f5633782",
+          "bytes": 23148
+        },
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_helpers.lm1",
+          "sha256": "9f0454acab73b4cbe80748de0ca234d2937af59a5dd1ac8e6b4d10b9cb1af3e9",
+          "bytes": 380860
+        }
+      ]
+    },
+    {
+      "module": "l2_frontend_alloc",
+      "recorded_status": "SUCCEEDED",
+      "exit": 0,
+      "seconds": 0.439,
+      "receipt": {
+        "path": "build/linux_bootstrap_stage_01/recovery-logs/l2_frontend_alloc-dls_cnes/receipt.json",
+        "sha256": "4b6ccfcdb734eecc4af41c6bd2a2d35a56996d26fe44652b79d88f33350205de",
+        "bytes": 95887
+      },
+      "outputs": [
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_alloc.h.lm1",
+          "sha256": "51a7a0fbf5596237a49c09a4279ef418b071c10e4739461d1f3a19b92570258d",
+          "bytes": 2698
+        },
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_alloc.lm1",
+          "sha256": "5342dd853ae482b5e1581d7cb21b6fcd0d41dc6a7bbb3b0993346c0dbcef88f7",
+          "bytes": 48378
+        }
+      ]
+    },
+    {
+      "module": "l2_frontend_values",
+      "recorded_status": "SUCCEEDED",
+      "exit": 0,
+      "seconds": 23.417,
+      "receipt": {
+        "path": "build/linux_bootstrap_stage_01/recovery-logs/l2_frontend_values-l62rzans/receipt.json",
+        "sha256": "8484321b9694aa49d192ac837ee6a320acdab4e48b634ee15dedacca42117a02",
+        "bytes": 467162
+      },
+      "outputs": [
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_values.h.lm1",
+          "sha256": "c171241a850a51fa20d00b4732e5d2236bb3237dab51f4681d9bb74f8ccc8f5d",
+          "bytes": 18456
+        },
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_values.lm1",
+          "sha256": "9f15e1569caa5296c25dced839f2cad9e28c24c5673318e0a948aa4e01423956",
+          "bytes": 426951
+        }
+      ]
+    },
+    {
+      "module": "l2_frontend_views",
+      "recorded_status": "SUCCEEDED",
+      "exit": 0,
+      "seconds": 2.962,
+      "receipt": {
+        "path": "build/linux_bootstrap_stage_01/recovery-logs/l2_frontend_views-idwxppvw/receipt.json",
+        "sha256": "56b09d7313fe393597f1fbb034f2a9a7baa7bd56d17a99c65bfeb87740149ccb",
+        "bytes": 197750
+      },
+      "outputs": [
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_views.h.lm1",
+          "sha256": "bf022b09dbe48a2e422946a500d22a5a215a952ecbaa0dbc8b1586936c2e744a",
+          "bytes": 6911
+        },
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_views.lm1",
+          "sha256": "1d850f64c015c63f4e62fc67f6447689f8b7bb97783225856683887082aa9c67",
+          "bytes": 165092
+        }
+      ]
+    },
+    {
+      "module": "l2_frontend_context",
+      "recorded_status": "SUCCEEDED",
+      "exit": 0,
+      "seconds": 15.312,
+      "receipt": {
+        "path": "build/linux_bootstrap_stage_01/recovery-logs/l2_frontend_context-5p_su9za/receipt.json",
+        "sha256": "4582175967da483db2fb9044368f89a06f6e727ef20927b41cb9b31f278aba5a",
+        "bytes": 401903
+      },
+      "outputs": [
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_context.h.lm1",
+          "sha256": "c442cebaf27fdc887a2fd97456969bb0c34fef947a06c4a54394b21fdfebb35a",
+          "bytes": 9872
+        },
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_context.lm1",
+          "sha256": "965683f7f47c56af3e8bd6c9de409a100dc6ae595f577b1e22ed2892c1f8e26b",
+          "bytes": 389580
+        }
+      ]
+    },
+    {
+      "module": "l2_frontend_types",
+      "recorded_status": "SUCCEEDED",
+      "exit": 0,
+      "seconds": 14.074,
+      "receipt": {
+        "path": "build/linux_bootstrap_stage_01/recovery-logs/l2_frontend_types-tj_nmj2r/receipt.json",
+        "sha256": "72599adebd97d94a1f7569c8d66b4f233711bd072e8febc2f93e0327f9734682",
+        "bytes": 312876
+      },
+      "outputs": [
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_types.h.lm1",
+          "sha256": "3fb04f596111fc6076071b06e18393c1d820960adaf48dd64bfcc9f9001700b1",
+          "bytes": 5423
+        },
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_types.lm1",
+          "sha256": "0acd3c1df141ec9006a7bf884510c629cb1fa2d1acb515557bf5a965cf9b3f4a",
+          "bytes": 318712
+        }
+      ]
+    },
+    {
+      "module": "l2_frontend_coords",
+      "recorded_status": "SUCCEEDED",
+      "exit": 0,
+      "seconds": 16.963,
+      "receipt": {
+        "path": "build/linux_bootstrap_stage_01/recovery-logs/l2_frontend_coords-yw8dfcdy/receipt.json",
+        "sha256": "c9aeb43d85b3d2c961928ab98166fb6fae95e7e13c78ead66593f4a78c0c25c5",
+        "bytes": 303804
+      },
+      "outputs": [
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_coords.h.lm1",
+          "sha256": "7f0022dd0871dbe9985bd6ac455653b5f901eafd2066fabbf9eee35de0e702ff",
+          "bytes": 10075
+        },
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_coords.lm1",
+          "sha256": "e41857c246d1e55e75ef84d0926728ac331061de61cd300f6c0332ebb912a238",
+          "bytes": 311309
+        }
+      ]
+    },
+    {
+      "module": "l2_frontend_resolve",
+      "recorded_status": "SUCCEEDED",
+      "exit": 0,
+      "seconds": 114.363,
+      "receipt": {
+        "path": "build/linux_bootstrap_stage_01/recovery-logs/l2_frontend_resolve-ndyxj3lp/receipt.json",
+        "sha256": "19a2b94e51e8aefea2f356e8767bb5e678b2e1fa84f97bd1a8dd66e17e015362",
+        "bytes": 703161
+      },
+      "outputs": [
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_resolve.h.lm1",
+          "sha256": "1ed8f7cf5648f9594514d6b2168719b58ec96290147a2831a8791bd9c12b7102",
+          "bytes": 14881
+        },
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_resolve.lm1",
+          "sha256": "0b1b252ba9cdc6d4341a456a6782e5dc0830d02a10b5bdc3b3f6cb096af6ca18",
+          "bytes": 610532
+        }
+      ]
+    },
+    {
+      "module": "l2_frontend_intern",
+      "recorded_status": "SUCCEEDED",
+      "exit": 0,
+      "seconds": 13.227,
+      "receipt": {
+        "path": "build/linux_bootstrap_stage_01/recovery-logs/l2_frontend_intern-31ez87w_/receipt.json",
+        "sha256": "81bb7a7186378e527eab66c0640d35e62d52ccc77fdd03b7e00cbc3132f219fb",
+        "bytes": 167570
+      },
+      "outputs": [
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_intern.h.lm1",
+          "sha256": "acc84468eb2c520046a3c217e2e57e81c22c20fdd393bdc6cdfcae1a9501f989",
+          "bytes": 2572
+        },
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_intern.lm1",
+          "sha256": "a221a40edf7976057b16a80d5705ffdd3776de1e44edb42115767f7aa6e2dc75",
+          "bytes": 104985
+        }
+      ]
+    },
+    {
+      "module": "l2_frontend_useplan",
+      "recorded_status": "SUCCEEDED",
+      "exit": 0,
+      "seconds": 147.902,
+      "receipt": {
+        "path": "build/linux_bootstrap_stage_01/recovery-logs/l2_frontend_useplan-ttdpfrz0/receipt.json",
+        "sha256": "653497f52ee181d10782e5c7e40bbc1994b0ec58a2c9f09f45f4a0fa77824588",
+        "bytes": 645480
+      },
+      "outputs": [
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_useplan.h.lm1",
+          "sha256": "bca30fbcc435209b9121845be8a63b71dfc2a8795e387e190c0337c8936cc64c",
+          "bytes": 17937
+        },
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_useplan.lm1",
+          "sha256": "a5d4f65c9f4577d3a583958b83655a3c3482928a1d67f3420e42798c41db6711",
+          "bytes": 659157
+        }
+      ]
+    },
+    {
+      "module": "l2_frontend_lower",
+      "recorded_status": "SUCCEEDED",
+      "exit": 0,
+      "seconds": 2593.084,
+      "receipt": {
+        "path": "build/linux_bootstrap_stage_01/recovery-logs/l2_frontend_lower-s17fp0st/receipt.json",
+        "sha256": "4d9150cebbd1efd69f44747cbd678b4b2cd44a81945b362474cd82836e1dbf2f",
+        "bytes": 2452182
+      },
+      "outputs": [
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_lower.h.lm1",
+          "sha256": "34c97a6970a137f279fe79c9045d7e23266acbf69093722a775418c8e5fdbf08",
+          "bytes": 62525
+        },
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_frontend_lower.lm1",
+          "sha256": "b1439e8190646a116851e0d314d6e7faba820529d59af1f8fbeb93dba6b2d925",
+          "bytes": 3182751
+        }
+      ]
+    },
+    {
+      "module": "l2_receiving_source",
+      "recorded_status": "SUCCEEDED",
+      "exit": 0,
+      "seconds": 0.049,
+      "receipt": {
+        "path": "build/linux_bootstrap_stage_01/recovery-logs/l2_receiving_source-v4149vij/receipt.json",
+        "sha256": "d9fef03bab63cd6a6bdc27d0caecb04e4aca3b75a07af12c93c7cc6df0f26972",
+        "bytes": 51297
+      },
+      "outputs": [
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_receiving_source.h.lm1",
+          "sha256": "aa5a99181599d58a013614867d489e2562da94ef950ab479c5e79607afd8ba23",
+          "bytes": 498
+        },
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_receiving_source.lm1",
+          "sha256": "25c80e6b5346d5b73dabc6548f0d972b74f1a694e30d5c76d7bdf18be90febd3",
+          "bytes": 21513
+        }
+      ]
+    },
+    {
+      "module": "l2_consumer_uses",
+      "recorded_status": "SUCCEEDED",
+      "exit": 0,
+      "seconds": 0.162,
+      "receipt": {
+        "path": "build/linux_bootstrap_stage_01/recovery-logs/l2_consumer_uses-zeii2bq5/receipt.json",
+        "sha256": "ef22be4638ed70770355cbc8e9d33370b2ae191befdac335cd3af13d0c1099b0",
+        "bytes": 76918
+      },
+      "outputs": [
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_consumer_uses.h.lm1",
+          "sha256": "ddd73272d1192b5c72c36ee094855269b96479b1b3927a3dde34fc3a5b7507c2",
+          "bytes": 1214
+        },
+        {
+          "path": "build/linux_bootstrap_stage_01/src/l2src/l2_consumer_uses.lm1",
+          "sha256": "a61a424aa9c3b6c2fbec60e95f4e583ab040d65a220862dd6578db9d1876b91b",
+          "bytes": 52055
+        }
+      ]
+    },
+    {
+      "module": "l2_frontend_core",
+      "recorded_status": "RUNNING",
+      "exit": null,
+      "seconds": null,
+      "receipt": {
+        "path": "build/linux_bootstrap_stage_01/recovery-logs/l2_frontend_core-wnrvztgz/receipt.json",
+        "sha256": "756738aacfc78d0e6080864f708e9ce7fdc5e1181418c0464a76464320ee039c",
+        "bytes": 2388792
+      },
+      "status": "INTERRUPTED_BEFORE_COMPLETION_RECEIPT"
+    },
+    {
+      "module": "l2_frontend_emit",
+      "status": "NOT_STARTED"
+    }
+  ],
+  "final_source_package_contains_later_pointer_predicate_fix": true,
+  "future_builds": "DEFERRED_NOT_RUN; full G1/G2, full suites and production C kit were not executed"
+}

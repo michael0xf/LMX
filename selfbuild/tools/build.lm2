@@ -4,6 +4,24 @@
 # translation, the strict -O2 C compile with the driver hooks, and the link with a runtime object and the libc
 # object; every step a child process with its own log. A run is the driver's: `exe 0 entry N [walkroot 1]`.
 
+# LM_CC takes precedence over CC; empty values are unset. The default is supplied
+# by the existing host os branch. Overrides name one executable (a path may contain
+# spaces), not a command line or a shell fragment. Resolve before child chdir and
+# hashing. Like other recipe paths, the returned path is owned by the caller.
+# No tool-root DATA or new machine-global ABI is needed to retain this choice.
+fn: bld_cc () char@
+    char@: configured c.getenv("LM_CC")
+    char@: path 0
+    if: configured = 0 || configured[0] = (cast: (char) 0)
+        configured := c.getenv("CC")
+    if: configured = 0 || configured[0] = (cast: (char) 0)
+        configured := os_build_default_cc()
+    path := os_find_program(configured)
+    if: path = 0
+        c.fprintf(c.stderr, "BUILD compiler is not an executable: %s (LM_CC, then CC, then the host default)\n", configured)
+    return: path
+end: bld_cc
+
 # argv[0 .. n - 1] as one log line `$ a b c` (for the build record).
 fn: bld_note (c.FILE@: log; char@@: argv; int: n) int
     int: i 0
@@ -32,7 +50,15 @@ fn: bld_step_t (c.FILE@: rec; char@@: argv; int: n; char@: cwd; char@: log_path;
     char@: ins c.calloc((cast: (size_t) n) * 65U + 1U, 1U)
     int: i 1
     int: had 0
-    if: detail = 0 || before = 0 || after = 0 || ins = 0
+    if: argv = 0 || n < 1 || argv[0] = 0 || res = 0 || detail = 0 || before = 0 || after = 0 || ins = 0
+        if: res != 0
+            res[0] := 4
+            res[1] := 0
+        ---
+        c.free(detail)
+        c.free(before)
+        c.free(after)
+        c.free(ins)
         return: 1
     bld_note(rec, argv, n)
     had := (cast: (int) (os_sha256_file(argv[0], before) = 0))
@@ -145,7 +171,10 @@ end: argv_words
 fn: bld_cflags (char@@: a; int: n; char@: repo; char@: stage; char@: base; char@: opt; int: with_build2; int: hooks; int: observe_walk) int
     # The normal step log retains GCC's actual header-open trace, alongside
     # its existing source/tool/output hashes. No separate audit runner.
+    if: a = 0 || a[0] = 0
+        return: -1
     n := argv_words(a, n, 48, "-pipe -std=c99 -H")
+    n := argv_words(a, n, 48, os_build_cflags())
     n := argv_words(a, n, 48, opt)
     # The passive walker channel is an ordinary foreign compile-time constant,
     # defined for EVERY C unit; no late preprocessor branch lives in the body.
@@ -200,7 +229,7 @@ fn: bld_program_k (char@: repo; char@: stage; char@: base; char@: fe; char@: fla
         words := words + 1 + txt_count(flag, " ")
     a := c.calloc((cast: (size_t) words), sizeof(char@))
     char@: src txt_path(stage, "src")
-    char@: gcc "C:/Qt/Tools/mingw1310_64/bin/gcc.exe"
+    char@: gcc bld_cc()
     char@: l1trans bld_bundle_backend(fe)
     char@: p1 txt_path(src, "l2src/convert.lm2")
     char@: p2 txt_path(src, "l2src/primitive.lm2")
@@ -279,6 +308,9 @@ fn: bld_program_k (char@: repo; char@: stage; char@: base; char@: fe; char@: fla
             ep := ep + (cast: (size_t) c.strlen(a[n])) + 1U
             n := n + 1
         ---
+        n := argv_words(a, n, words - 3, os_build_link_flags())
+        if: n < 0
+            return: 4
         a[n] := "-Wl,--strip-debug"
         a[n + 1] := "-o"
         a[n + 2] := exe
@@ -617,7 +649,7 @@ fn: bld_child (char@: repo; char@: stage; char@: base; char@: fe; char@: prod; c
             if: rec != 0
                 tags[0] := "prod"
                 objs[0] := prod
-                x := bld_program(repo, stage, base, fe, 0, "-O2 -fstrict-aliasing", txt_path(tools, "lmxchild.lm2"), parts, out, "lmxchild", tags, objs, 1, "-lshell32", rec)
+                x := bld_program(repo, stage, base, fe, 0, "-O2 -fstrict-aliasing", txt_path(tools, "lmxchild.lm2"), parts, out, "lmxchild", tags, objs, 1, os_build_child_libs(), rec)
                 if: x = 0
                     bld_hash_note(rec, txt_path(out, "lmxchild-prod.exe"))
                 c.fclose(rec)
@@ -635,34 +667,93 @@ fn: bld_child (char@: repo; char@: stage; char@: base; char@: fe; char@: prod; c
     return: x
 end: bld_child
 
-# Whether two PE executables are one image apart from what the linker stamps per link: the COFF header's
-# TimeDateStamp (e_lfanew + 8) and the optional header's CheckSum (e_lfanew + 88), four bytes each: 1 yes,
-# 0 no, -1 when one cannot be read or the first is no PE image.
+# A bounded PE signature/optional-header check. Zero is not a valid PE offset.
+# Both images must validate before their time/checksum fields may be ignored.
+fn: exe_pe_offset (char@: data; size_t: image_length) size_t
+    size_t: pe 0U
+    unsigned: optional_size 0U
+    unsigned: magic 0U
+    if: data = 0 || image_length < 92U || sha_byte(data, 0U) != 77U || sha_byte(data, 1U) != 90U
+        return: 0U
+    pe := (cast: (size_t) (sha_byte(data, 60U) | (sha_byte(data, 61U) << 8) | (sha_byte(data, 62U) << 16) | (sha_byte(data, 63U) << 24)))
+    if: pe < 64U || pe > image_length - 92U
+        return: 0U
+    if: sha_byte(data, pe) != 80U || sha_byte(data, pe + 1U) != 69U || sha_byte(data, pe + 2U) != 0U || sha_byte(data, pe + 3U) != 0U
+        return: 0U
+    optional_size := sha_byte(data, pe + 20U) | (sha_byte(data, pe + 21U) << 8)
+    magic := sha_byte(data, pe + 24U) | (sha_byte(data, pe + 25U) << 8)
+    if: optional_size < 68U || (cast: (size_t) optional_size) > image_length - pe - 24U || (magic != 267U && magic != 523U)
+        return: 0U
+    return: pe
+end: exe_pe_offset
+
+# The ELF header of a 32/64-bit executable or PIE/shared image. Class and byte order
+# are read from the file, not from the machine running this comparison.
+fn: exe_elf_image (char@: data; size_t: image_length) int
+    size_t: header_size 0U
+    size_t: size_at 0U
+    unsigned: kind 0U
+    unsigned: version 0U
+    unsigned: declared_size 0U
+    if: data = 0 || image_length < 52U
+        return: 0
+    if: sha_byte(data, 0U) != 127U || sha_byte(data, 1U) != 69U || sha_byte(data, 2U) != 76U || sha_byte(data, 3U) != 70U || sha_byte(data, 6U) != 1U
+        return: 0
+    if: sha_byte(data, 4U) = 1U
+        header_size := 52U
+        size_at := 40U
+    if: sha_byte(data, 4U) = 2U
+        header_size := 64U
+        size_at := 52U
+    if: header_size = 0U || image_length < header_size
+        return: 0
+    if: sha_byte(data, 5U) = 1U
+        kind := sha_byte(data, 16U) | (sha_byte(data, 17U) << 8)
+        version := sha_byte(data, 20U) | (sha_byte(data, 21U) << 8) | (sha_byte(data, 22U) << 16) | (sha_byte(data, 23U) << 24)
+        declared_size := sha_byte(data, size_at) | (sha_byte(data, size_at + 1U) << 8)
+    if: sha_byte(data, 5U) = 2U
+        kind := (sha_byte(data, 16U) << 8) | sha_byte(data, 17U)
+        version := (sha_byte(data, 20U) << 24) | (sha_byte(data, 21U) << 16) | (sha_byte(data, 22U) << 8) | sha_byte(data, 23U)
+        declared_size := (sha_byte(data, size_at) << 8) | sha_byte(data, size_at + 1U)
+    return: (cast: (int) ((kind = 2U || kind = 3U) && version = 1U && (cast: (size_t) declared_size) = header_size))
+end: exe_elf_image
+
+# Image identity: PE ignores only its COFF TimeDateStamp and optional-header CheckSum;
+# ELF is byte-for-byte identity, including build IDs and all other file content.
+# 1 equal, 0 different, -1 unreadable, malformed or unsupported image format.
 fn: exe_same (char@: a; char@: b) int
     size_t@: na c.calloc(2U, c.sizeof(c.size_t))
     char@: da 0
     char@: db 0
-    size_t: pe 0U
+    size_t: pe_a 0U
+    size_t: pe_b 0U
     size_t: k 0U
     int: r -1
     if: na = 0
         return: -1
     da := file_read(a, na)
     db := file_read(b, na + 1U)
-    if: da != 0 && db != 0 && na[0] > 64U && sha_byte(da, 0U) = 77U && sha_byte(da, 1U) = 90U
-        pe := (cast: (size_t) (sha_byte(da, 60U) | (sha_byte(da, 61U) << 8) | (sha_byte(da, 62U) << 16) | (sha_byte(da, 63U) << 24)))
-        if: pe + 92U <= na[0] && sha_byte(da, pe) = 80U && sha_byte(da, pe + 1U) = 69U
+    if: da != 0 && db != 0
+        pe_a := exe_pe_offset(da, na[0])
+        pe_b := exe_pe_offset(db, na[1])
+        if: pe_a != 0U && pe_b != 0U
             r := 0
             if: na[0] = na[1]
                 while: k < 4U
-                    da[pe + 8U + k] := (cast: (char) 0)
-                    db[pe + 8U + k] := (cast: (char) 0)
-                    da[pe + 88U + k] := (cast: (char) 0)
-                    db[pe + 88U + k] := (cast: (char) 0)
+                    da[pe_a + 8U + k] := (cast: (char) 0)
+                    db[pe_b + 8U + k] := (cast: (char) 0)
+                    da[pe_a + 88U + k] := (cast: (char) 0)
+                    db[pe_b + 88U + k] := (cast: (char) 0)
                     k := k + 1U
                 ---
                 if: c.memcmp(da, db, na[0]) = 0
                     r := 1
+            ---
+        ---
+        if: exe_elf_image(da, na[0]) != 0 && exe_elf_image(db, na[1]) != 0
+            r := 0
+            if: na[0] = na[1] && c.memcmp(da, db, na[0]) = 0
+                r := 1
             ---
         ---
     ---
@@ -828,7 +919,7 @@ fn: bld_frontend_selected (char@: repo; char@: stage; char@: base; char@: previo
                 return: 2
             ---
         else:
-            if: file_copy(reused_backend, a[0]) != 0 || file_hash_same(reused_backend, a[0]) != 1
+            if: file_copy_executable(reused_backend, a[0]) != 0 || file_hash_same(reused_backend, a[0]) != 1
                 c.fclose(rec)
                 return: 2
             ---
@@ -853,7 +944,7 @@ fn: bld_frontend_selected (char@: repo; char@: stage; char@: base; char@: previo
     a[2] := cfile
     if: bld_step(rec, a, 3, src, txt_path(out, "L1.log"), res) != 0
         return: 4
-    a[0] := "C:/Qt/Tools/mingw1310_64/bin/gcc.exe"
+    a[0] := bld_cc()
     n := bld_cflags(a, 1, repo, stage, base, "-O2 -fno-strict-aliasing", 1, 0, 0)
     if: n < 0
         return: 5
@@ -1057,7 +1148,7 @@ fn: bld_libc (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: fe; c
     a[2] := cfile
     if: bld_step(rec, a, 3, src, txt_path(out, "l2_libc.L1.log"), res) != 0
         return: 1
-    a[0] := "C:/Qt/Tools/mingw1310_64/bin/gcc.exe"
+    a[0] := bld_cc()
     n := bld_cflags(a, 1, repo, stage, base, "-O2 -fstrict-aliasing", 0, 0, 0)
     if: n < 0
         return: 1
@@ -1959,7 +2050,7 @@ fn: decl_win32_api (c.FILE@: f) int
 end: decl_win32_api
 
 fn: decl_posix_abi (c.FILE@: f) int
-    if: c.fputs("include: \"<pthread.h>\" \"<time.h>\" \"<errno.h>\"\n\n# Names the POSIX bodies need and the shared headers must not grow.\n# Only those bodies predef this unit. The Windows body does not, so the L3\n# type budget on Windows stays the count from slice (a). foreign: emits no C;\n# the structs below are the heap records stored in the portable void* slots\n# (LmxProcessDeadline.event / LmxSchedule.lane). pthread_t is not a pointer,\n# so it lives in the record, not in the slot.\n\nforeign: pthread_mutex_t\nforeign: pthread_cond_t\nforeign: pthread_condattr_t\nforeign: pthread_t\n# The C type is `struct timespec`, not a typedef. The alias is the L1 name.\ntype: LmxPosixTimespec struct timespec\n\n# One manual-reset wait: the flag remembers a signal that arrived before the\n# waiter, which a bare condvar does not. The condvar clock is CLOCK_MONOTONIC.\nstruct: LmxPosixDeadline\n    pthread_mutex_t: mu\n    pthread_cond_t: cv\n    int: signaled\n    pthread_t: thread\nend: LmxPosixDeadline\n\n# One lane. `finished` is set by the lane as its last act. Reap reads it and\n# joins only when it is already set, so a still-running lane is not waited on.\n# `slot` is the schedule record the lane was started for.\nstruct: LmxPosixLane\n    pthread_mutex_t: mu\n    int: finished\n    pthread_t: thread\n    @: void slot\nend: LmxPosixLane\n\n# A selftest thread. `work` is LmxManagerWork stored as void so this header\n# does not predef the manager header. The lane body casts it back.\nstruct: LmxManagerThread\n    pthread_t: thread\n    pthread_mutex_t: mu\n    int: finished\n    @: void work\nend: LmxManagerThread\n\nfnptr: LmxPosixStart (@: void arg) @: void\n", f) < 0
+    if: c.fputs("include: \"<pthread.h>\" \"<time.h>\" \"<errno.h>\"\n\n# Names the POSIX bodies need and the shared headers must not grow.\n# Only those bodies predef this unit. The Windows body does not, so the L3\n# type budget on Windows stays the count from slice (a). foreign: emits no C;\n# the structs below are the heap records stored in the portable void* slots\n# (LmxProcessDeadline.event / LmxSchedule.lane). pthread_t is not a pointer,\n# so it lives in the record, not in the slot.\n\nforeign: pthread_mutex_t\nforeign: pthread_cond_t\nforeign: pthread_condattr_t\nforeign: pthread_t\n# The C type is `struct timespec`, not a typedef. The alias is the L1 name.\ntype: LmxPosixTimespec struct timespec\n\n# Private stack storage records for ordinary L2 C-value locals. The frontend\n# indexes struct declarations; raw foreign aliases alone do not declare a value layout.\n# These records wrap OS objects without changing the existing runtime records.\nstruct: LmxPosixTimeStorage\n    LmxPosixTimespec: value\nend: LmxPosixTimeStorage\n\nstruct: LmxPosixCondattrStorage\n    pthread_condattr_t: value\nend: LmxPosixCondattrStorage\n\n# One manual-reset wait: the flag remembers a signal that arrived before the\n# waiter, which a bare condvar does not. The condvar clock is CLOCK_MONOTONIC.\nstruct: LmxPosixDeadline\n    pthread_mutex_t: mu\n    pthread_cond_t: cv\n    int: signaled\n    pthread_t: thread\nend: LmxPosixDeadline\n\n# One lane. `finished` is set by the lane as its last act. Reap reads it and\n# joins only when it is already set, so a still-running lane is not waited on.\n# `slot` is the schedule record the lane was started for.\nstruct: LmxPosixLane\n    pthread_mutex_t: mu\n    int: finished\n    pthread_t: thread\n    @: void slot\nend: LmxPosixLane\n\n# A selftest thread. `work` is LmxManagerWork stored as void so this header\n# does not predef the manager header. The lane body casts it back.\nstruct: LmxManagerThread\n    pthread_t: thread\n    pthread_mutex_t: mu\n    int: finished\n    @: void work\nend: LmxManagerThread\n\nfnptr: LmxPosixStart (@: void arg) @: void\n", f) < 0
         return: 1
     return: 0
 end: decl_posix_abi
@@ -2353,6 +2444,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     char@@: merge_names c.calloc(25U, sizeof(char@))
     char@@: call_names c.calloc(30U, sizeof(char@))
     char@@: post_names c.calloc(23U, sizeof(char@))
+    char@@: platform_names c.calloc(4U, sizeof(char@))
     char@@: clock_names c.calloc(7U, sizeof(char@))
     char@@: deadline_names c.calloc(3U, sizeof(char@))
     char@@: schedule_names c.calloc(4U, sizeof(char@))
@@ -2378,7 +2470,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
         return: 1
     if: chars_names = 0 || chars_owned_names = 0 || array_ref_names = 0 || refs_names = 0 || array_names = 0 || scratch_names = 0 || value_names = 0 || source_names = 0 || ids_names = 0 || types_names = 0 || gc_graph_names = 0 || implements_names = 0 || copy_names = 0 || merge_names = 0 || call_names = 0 || post_names = 0
         return: 1
-    if: clock_names = 0 || deadline_names = 0 || schedule_names = 0
+    if: platform_names = 0 || clock_names = 0 || deadline_names = 0 || schedule_names = 0
         return: 1
     if: turn_names = 0 || settle_names = 0
         return: 1
@@ -2616,6 +2708,10 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     graph_run_names[95] := "lmx_graph_normalize_array_type"
     graph_run_names[96] := "lmx_graph_reach_array_place"
     graph_run_names[97] := "lmx_graph_array_literal"
+    platform_names[0] := "lmx_platform_clock_read"
+    platform_names[1] := "lmx_platform_deadline_arm"
+    platform_names[2] := "lmx_platform_deadline_disarm"
+    platform_names[3] := "lmx_platform_deadline_body"
     clock_names[0] := "lmx_clock_now"
     clock_names[1] := "lmx_clock_ticks"
     clock_names[2] := "lmx_clock_since"
@@ -3496,6 +3592,11 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_post", post_names, 23, 0) != 0
         return: 1
+    # Raw OS ABI and callbacks are ordinary machine methods. Their generated module
+    # declares its exports before the graph clock/deadline wrappers consume them.
+    # This keeps the existing clean-graph route for both public modules.
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_platform", platform_names, 4, 0) != 0
+        return: 1
     # The second module of the frontend's clean-graph input (route 331, slice 340): its door types, casts and calls.
     if: bld_machine_module_from(rec, fe, 1, src, base, out, res, "lmx_clock", clock_names, 7, 0) != 0
         return: 1
@@ -3537,7 +3638,7 @@ end: bld_kernel_l2
 
 # L3 declaration writer; all executable algorithm bodies are ordinary L2.
 fn: decl_driver_carrier (c.FILE@: f) int
-    if: c.fputs("predef: \"l2src/lmx_ids.lm1\"\npredef: \"l2src/lmx_types.lm1\"\npredef: \"l2src/lmx_checks.lm1\"\npredef: \"l2src/lmx_language_words.lm1\"\npredef: \"l2src/lmx_graph.lm1\"\npredef: \"l2src/lmx_graph_run.lm1\"\npredef: \"l2src/lmx_root.lm1\"\npredef: \"l2src/lmx_implements.lm1\"\npredef: \"l2src/lmx_chars_owned.lm1\"\npredef: \"l2src/lmx_array_owned.lm1\"\npredef: \"l2src/lmx_array_ref_owned.lm1\"\npredef: \"l2src/lmx_graph_copy_owned.lm1\"\npredef: \"l2src/lmx_source_names.lm1\"\npredef: \"l2src/lmx_merge_owned.lm1\"\npredef: \"l2src/lmx_walk.lm1\"\npredef: \"l2src/lmx_primitive.h.lm1\"\npredef: \"l1src/libc_abi.lm1\"\ninclude: \"<stdio.h>\" \"<stdlib.h>\" \"<string.h>\"\n\n# Inherited test-process observation state; not clean-kernel ambient-state closure.\nint: gargc 0\n@@: char gargv 0\nint: pargc 0\n@@: char pargv 0\nLmxRootBeforeTurn: driver_caller_tap 0\nint: launches 0\nint: builds 0\nint: build_rc -1\nint: host_state -1\nint: program_passed 0\nint: walk_thrown -1\nint: r0_stopped -1\nint: checks 0\nint: failures 0\nint: graph_mutation_requested 0\nint: pointer_abi_mutation_requested 0\nint: graph_mutation_baseline_ok 0\nint: graph_mutation_setup_ok 0\nint: graph_mutation_setup_failures 0\nint: graph_mutation_shape_failures 0\nint: graph_mutation_compared 0\nint: post_paths_requested 0\nint: post_paths_seen 0\nint: profile_complete_requested 0\nint: profile_complete_seen 0\n@: LmxArena post_paths_arena 0\n@: Lmx post_paths_graph 0\nint: post_log_requested 0\nint: post_log_n 0\nconst: @: char phase \"\"\nint: merge_calls 0\nint: merge_fail_at 0\nint: merge_facts_expected 0\nint: merge_facts_seen 0\nint: l2_ref_active 0\n@: LmxArena l2_ref_peer_arena 0\n@: LmxMsg l2_ref_peer 0\n@: LmxPost l2_ref_peer_mail 0\n@: void l2_ref_parent_addr 0\nint: l2_ref_reply_to_sender 0\nint: l2_ref_reply_to_parent 0\n@: LmxArena dispatch_arena 0\n@: Lmx dispatch_selected 0\nint: dispatch_calls 0\nsize_t: dispatch_second_cells 0U\nint: dispatch_throws 0\n@: Lmx dispatch_payload 0\n@: Lmx stop_caller 0\n@: Lmx stop_later 0\n@: Lmx stop_receiver 0\n@: void stop_received 0\n[]: @(Lmx) stop_extra 4\n[]: LmxPrimitiveEntry stop_saved 2\nint: stop_calls 0\nint: stop_late_calls 0\nint: stop_receiver_calls 0\nint: stop_root_returns 0\nint: stop_walk_caller 0\n\nprototype:\n    fn: l2_generated_main (int: argc; @@: char argv) int\n    fn: l2_program_build (@: LmxArena arena; @: Lmx graph; @: Lmx settings) int\n    fn: l2_program_qualified_count () size_t\n    fn: l2_program_qualified_at (size_t: index) @: Lmx\nend: prototype\n\n# import is sequential; predef would hoist bodies before the two array definitions.\nimport: \"l2src/l2_driver.lm1\"\n", f) < 0
+    if: c.fputs("predef: \"l2src/lmx_platform.lm1\"\npredef: \"l2src/lmx_ids.lm1\"\npredef: \"l2src/lmx_types.lm1\"\npredef: \"l2src/lmx_checks.lm1\"\npredef: \"l2src/lmx_language_words.lm1\"\npredef: \"l2src/lmx_graph.lm1\"\npredef: \"l2src/lmx_graph_run.lm1\"\npredef: \"l2src/lmx_root.lm1\"\npredef: \"l2src/lmx_implements.lm1\"\npredef: \"l2src/lmx_chars_owned.lm1\"\npredef: \"l2src/lmx_array_owned.lm1\"\npredef: \"l2src/lmx_array_ref_owned.lm1\"\npredef: \"l2src/lmx_graph_copy_owned.lm1\"\npredef: \"l2src/lmx_source_names.lm1\"\npredef: \"l2src/lmx_merge_owned.lm1\"\npredef: \"l2src/lmx_walk.lm1\"\npredef: \"l2src/lmx_primitive.h.lm1\"\npredef: \"l1src/libc_abi.lm1\"\ninclude: \"<stdio.h>\" \"<stdlib.h>\" \"<string.h>\"\n\n# Inherited test-process observation state; not clean-kernel ambient-state closure.\nint: gargc 0\n@@: char gargv 0\nint: pargc 0\n@@: char pargv 0\nLmxRootBeforeTurn: driver_caller_tap 0\nint: launches 0\nint: builds 0\nint: build_rc -1\nint: host_state -1\nint: program_passed 0\nint: walk_thrown -1\nint: r0_stopped -1\nint: checks 0\nint: failures 0\nint: graph_mutation_requested 0\nint: pointer_abi_mutation_requested 0\nint: graph_mutation_baseline_ok 0\nint: graph_mutation_setup_ok 0\nint: graph_mutation_setup_failures 0\nint: graph_mutation_shape_failures 0\nint: graph_mutation_compared 0\nint: post_paths_requested 0\nint: post_paths_seen 0\nint: profile_complete_requested 0\nint: profile_complete_seen 0\n@: LmxArena post_paths_arena 0\n@: Lmx post_paths_graph 0\nint: post_log_requested 0\nint: post_log_n 0\nconst: @: char phase \"\"\nint: merge_calls 0\nint: merge_fail_at 0\nint: merge_facts_expected 0\nint: merge_facts_seen 0\nint: l2_ref_active 0\n@: LmxArena l2_ref_peer_arena 0\n@: LmxMsg l2_ref_peer 0\n@: LmxPost l2_ref_peer_mail 0\n@: void l2_ref_parent_addr 0\nint: l2_ref_reply_to_sender 0\nint: l2_ref_reply_to_parent 0\n@: LmxArena dispatch_arena 0\n@: Lmx dispatch_selected 0\nint: dispatch_calls 0\nsize_t: dispatch_second_cells 0U\nint: dispatch_throws 0\n@: Lmx dispatch_payload 0\n@: Lmx stop_caller 0\n@: Lmx stop_later 0\n@: Lmx stop_receiver 0\n@: void stop_received 0\n[]: @(Lmx) stop_extra 4\n[]: LmxPrimitiveEntry stop_saved 2\nint: stop_calls 0\nint: stop_late_calls 0\nint: stop_receiver_calls 0\nint: stop_root_returns 0\nint: stop_walk_caller 0\n\nprototype:\n    fn: l2_generated_main (int: argc; @@: char argv) int\n    fn: l2_program_build (@: LmxArena arena; @: Lmx graph; @: Lmx settings) int\n    fn: l2_program_qualified_count () size_t\n    fn: l2_program_qualified_at (size_t: index) @: Lmx\nend: prototype\n\n# import is sequential; predef would hoist bodies before the two array definitions.\nimport: \"l2src/l2_driver.lm1\"\n", f) < 0
         return: 1
     return: 0
 end: decl_driver_carrier
@@ -3645,7 +3746,7 @@ fn: bld_runtime (char@: repo; char@: stage; char@: base; char@: fe; char@: label
     if: bld_step(rec, a, 3, src, txt_path(out, "DRIVER.log"), res) != 0
         return: 2
     while: k < 2
-        a[0] := "C:/Qt/Tools/mingw1310_64/bin/gcc.exe"
+        a[0] := bld_cc()
         n := bld_cflags(a, 1, repo, stage, base, "-O2 -fstrict-aliasing", 0, 0, k)
         if: n < 0
             return: 3
@@ -3830,7 +3931,7 @@ fn: bld_frontend_link (char@: repo; char@: stage; char@: base; char@: previous_f
         c.printf("FRONTEND-LINK program step %d kind %d exit %d\n", x, res[0], res[1])
         c.fclose(rec)
         return: 5
-    if: file_copy(txt_path(out, "l2trans-host.exe"), txt_path(out, "l2trans.exe")) != 0 || file_hash_same(txt_path(out, "l2trans-host.exe"), txt_path(out, "l2trans.exe")) != 1
+    if: file_copy_executable(txt_path(out, "l2trans-host.exe"), txt_path(out, "l2trans.exe")) != 0 || file_hash_same(txt_path(out, "l2trans-host.exe"), txt_path(out, "l2trans.exe")) != 1
         c.fclose(rec)
         return: 6
     launch := os_file_open(txt_path(out, "launch.txt"), "wb")
@@ -3946,7 +4047,7 @@ fn: bld_graph_check (char@: repo; char@: stage; char@: base; char@: fe; char@: r
     char@: backend bld_bundle_backend(fe)
     char@: libc_dir suite_dir_of(fe)
     char@: libc 0
-    char@: gcc "C:/Qt/Tools/mingw1310_64/bin/gcc.exe"
+    char@: gcc bld_cc()
     char@: mode 0
     char@: lm1 0
     char@: cfile 0
@@ -4065,10 +4166,15 @@ fn: bld_graph_check (char@: repo; char@: stage; char@: base; char@: fe; char@: r
             a[1] := obj
             a[2] := txt_path(rt, "driver.o")
             a[3] := libc
-            a[4] := "-Wl,--strip-debug"
-            a[5] := "-o"
-            a[6] := exe
-            ok := (cast: (int) (bld_step(rec, a, 7, dir, txt_path(dir, "LD.log"), res) = 0))
+            n := argv_words(a, 4, 67, os_build_link_flags())
+            if: n < 0
+                ok := 0
+            else:
+                a[n] := "-Wl,--strip-debug"
+                a[n + 1] := "-o"
+                a[n + 2] := exe
+                ok := (cast: (int) (bld_step(rec, a, n + 3, dir, txt_path(dir, "LD.log"), res) = 0))
+            ---
         ---
         if: ok != 0 && run_program != 0
             ok := (cast: (int) (bld_run(exe, run_exit, 0, dir, log, rec) = 0))
@@ -4102,7 +4208,7 @@ fn: bld_graph_program (char@: repo; char@: stage; char@: base; char@: fe; char@:
     char@: libc_dir suite_dir_of(fe)
     char@: libc 0
     char@: driver 0
-    char@: gcc "C:/Qt/Tools/mingw1310_64/bin/gcc.exe"
+    char@: gcc bld_cc()
     char@: src txt_path(stage, "src")
     char@: lm1 0
     char@: cfile 0
@@ -4182,11 +4288,16 @@ fn: bld_graph_program (char@: repo; char@: stage; char@: base; char@: fe; char@:
         a[1] := obj
         a[2] := driver
         a[3] := libc
-        a[4] := "-Wl,--strip-debug"
-        a[5] := "-o"
-        a[6] := exe
-        log := txt_path(out, "LD.log")
-        ok := (cast: (int) (bld_step(rec, a, 7, out, log, res) = 0))
+        n := argv_words(a, 4, 67, os_build_link_flags())
+        if: n < 0
+            ok := 0
+        else:
+            a[n] := "-Wl,--strip-debug"
+            a[n + 1] := "-o"
+            a[n + 2] := exe
+            log := txt_path(out, "LD.log")
+            ok := (cast: (int) (bld_step(rec, a, n + 3, out, log, res) = 0))
+        ---
     ---
     if: ok != 0
         phase := "output hashes"
@@ -4290,7 +4401,7 @@ fn: bld_self (char@: repo; char@: stage; char@: base; char@: fe; char@: rt; char
         ---
     ---
     if: x = 0
-        x := bld_program_k(repo, stage, base, fe, 0, "-O0", txt_path(tools, "lmxtool.lm2"), 0, out, "lmxtool", tags, objs, 1, "-lshell32,-lbcrypt", rec, res, lp, 3600000U)
+        x := bld_program_k(repo, stage, base, fe, 0, "-O0", txt_path(tools, "lmxtool.lm2"), 0, out, "lmxtool", tags, objs, 1, os_build_tool_libs(), rec, res, lp, 3600000U)
     ---
     c.free(a)
     c.free(res)
@@ -7296,6 +7407,7 @@ fn: bld_backend_selected (c.FILE@: rec; char@: stage; char@: base; char@: previo
     char@: cfile txt_path(out, "backend.c")
     char@: exe txt_path(out, "l1trans.exe")
     int: k 0
+    int: n 0
     if: src != 0
         scratch := txt_path(src, "l1src/l1_backend_scratch.h.lm1")
         state := txt_path(src, "l1src/l1_backend_state.lm1")
@@ -7544,7 +7656,7 @@ fn: bld_backend_selected (c.FILE@: rec; char@: stage; char@: base; char@: previo
     a[2] := cfile
     if: bld_step(rec, a, 3, src, txt_path(out, "backend.L1.log"), res) != 0
         return: 1
-    a[0] := "C:/Qt/Tools/mingw1310_64/bin/gcc.exe"
+    a[0] := bld_cc()
     a[1] := "-pipe"
     a[2] := "-std=c99"
     a[3] := "-O0"
@@ -7563,7 +7675,9 @@ fn: bld_backend_selected (c.FILE@: rec; char@: stage; char@: base; char@: previo
     a[16] := cfile
     a[17] := "-o"
     a[18] := exe
-    if: bld_step(rec, a, 19, src, txt_path(out, "backend.COMPILE.log"), res) != 0
+    n := argv_words(a, 19, 32, os_build_cflags())
+    n := argv_words(a, n, 32, os_build_link_flags())
+    if: n < 0 || bld_step(rec, a, n, src, txt_path(out, "backend.COMPILE.log"), res) != 0
         return: 1
     if: bld_hash_note(rec, source) != 0 || bld_hash_note(rec, cfile) != 0 || bld_hash_note(rec, exe) != 0
         return: 1

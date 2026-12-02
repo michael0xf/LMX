@@ -1,13 +1,13 @@
-predef: "l2src/lmx_win32_api.h.lm1"
 predef: "l2src/lmx_clock.h.lm1"
+predef: "l2src/lmx_platform.lm1"
 
 # The cycle owns the clock. Records receive readings from their caller.
 # Preserve the portable uint64_t ABI rather than routing a wide reading through ulong.
 fn: lmx_clock_now () c.uint64_t
-    return: (cast: (c.uint64_t) c.GetTickCount64())
+    return: (cast: (c.uint64_t) c.lmx_platform_clock_read())
 
 fn: lmx_clock_ticks () ulong
-    return: (cast: (ulong) c.GetTickCount64())
+    return: (cast: (ulong) c.lmx_platform_clock_read())
 
 fn: lmx_clock_elapsed (c.uint64_t: start; c.uint64_t: now) c.uint64_t
     if: now < start
@@ -16,11 +16,11 @@ fn: lmx_clock_elapsed (c.uint64_t: start; c.uint64_t: now) c.uint64_t
     return: now - start
 
 fn: lmx_clock_since (c.uint64_t: start) c.uint64_t
-    return: lmx_clock_elapsed(start, (cast: (c.uint64_t) c.GetTickCount64()))
+    return: lmx_clock_elapsed(start, (cast: (c.uint64_t) c.lmx_platform_clock_read()))
 
 # A stored deadline has the platform word width, read directly from the platform clock.
 fn: lmx_clock_word () size_t
-    return: (cast: (size_t) c.GetTickCount64())
+    return: (cast: (size_t) c.lmx_platform_clock_read())
 
 fn: lmx_clock_half () size_t
     size_t: zero 0U

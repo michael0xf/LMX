@@ -1,0 +1,15 @@
+# A native machine library for the relocated C kit check. All values are int;
+# there is no C door, predef, runtime ABI or conversion implementation input.
+fn: lmx_kit_smoke_add (int: left; int: right) int
+    return: left + right
+end: lmx_kit_smoke_add
+
+fn: lmx_kit_smoke_choose (int: left; int: right) int
+    int: answer left - right
+    if: left < right
+        answer := answer * 3
+    else:
+        answer := answer + 5
+    ---
+    return: answer
+end: lmx_kit_smoke_choose

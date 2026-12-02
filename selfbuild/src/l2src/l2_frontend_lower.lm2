@@ -100,7 +100,7 @@ end: lm_compiler_port_graph_field_child
 # Original: l2src/l2trans.lm1:0
 fn: lm_compiler_port_head_prepared_flat (const: (c.L2HeadExpression@: port_value)) int
     const: (c.L2Path@: port_view (cast: (const: c.L2Path@) (@ port_value\prepared)))
-    return: (cast: (int) (port_view\flat))
+    return: (cast: (int) (port_view\flat != 0))
 end: lm_compiler_port_head_prepared_flat
 
 # Original: l2src/l2trans.lm1:0
@@ -118,7 +118,7 @@ end: lm_compiler_port_array_path_run_count
 # Original: l2src/l2trans.lm1:0
 fn: lm_compiler_port_array_path_flat (const: (c.L2ArrayPlace@: port_value)) int
     const: (c.L2Path@: port_view (cast: (const: c.L2Path@) (@ port_value\path)))
-    return: (cast: (int) (port_view\flat))
+    return: (cast: (int) (port_view\flat != 0))
 end: lm_compiler_port_array_path_flat
 
 # Original: l2src/l2trans.lm1:0

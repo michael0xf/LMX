@@ -1,0 +1,6 @@
+CASE null pointer=0x0 head=0 array=0 presence=0
+CASE ordinary pointer=0x7ffceaf93170 head=1 array=1 presence=1
+MAPPED address=0x100000000 bytes=4096 flags=MAP_FIXED_NOREPLACE
+CASE low32zero pointer=0x100000000 head=1 array=1 presence=1
+UNMAPPED owned_page=1
+FIXED_POINTER_TRUTH_PASS

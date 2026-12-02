@@ -1,5 +1,7 @@
 # LMX
 
+In project prose, write the full language name as `Lingvamyxa (LMX)`. The short form `LMX` can stand alone.
+
 **Approve the general rule, then apply it to every case.** Use examples to derive a general rule during approval. Once approved, the rule governs the specification, implementation, and tests. Use later examples to check the rule. Do not change the rule or add a special case to match an example. If a test or implementation disagrees, record the applicable rule, the expected outcome, and the observed outcome. Explain any required grouping with the exact source and the boundary it establishes or the ambiguity it resolves. Reopen the rule with the author only if its requirements contradict each other and cannot be implemented together. Explain the conflicting requirements and use a minimal example to demonstrate the contradiction.
 
 **Merge incoming task packages by content.** Follow your personal instructions for delegation when inventorying a package, auditing the proposed merge, and checking the result. Compare each affected working file to the package base before editing. Preserve later changes and update the canonical sources for generated documentation. Keep task documents in `docs/tasks`; working documentation and plans link to the integrated contracts, never to their task copies.

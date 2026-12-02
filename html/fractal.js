@@ -1,3 +1,4 @@
+/*! LMX | (c) 2026 Mikhail Kravchenko | https://michael0xf.github.io/LMX/ | MIT License */
 // Mandelbrot background from the LastContact homepage.
 (() => {
   const canvas = document.querySelector("[data-fractal-background]");

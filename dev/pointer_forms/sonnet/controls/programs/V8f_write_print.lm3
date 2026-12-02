@@ -3,7 +3,7 @@
 # Norm: ARRAY_STORAGE 2.4 and 3; TYPE_DECLARATION_FORMS #initializer-literals; ARRAY-ELEMENT-ROW
 Case:
     int: seen 0
+    [3]double: a [1.5 2.5 3.5]
     run:
-        [3]double: a [1.5 2.5 3.5]
-        a[1] := 4.5
+        data\a[1] := 4.5
         data\seen := 42

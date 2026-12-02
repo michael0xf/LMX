@@ -66,3 +66,18 @@ including typed pointers». Фиксированный и динамически
   этим правилом, строки с головой указателя (C04, C12, C14, Q02) остаются.
 Строки набора, где печать или ответ меняется (Array без значения печатался отсутствием, чтение отвечало 5), Sonnet
 находит поиском по набору до сборки и записывает с правилом; ожидания по правилу записывает Opus.
+
+## Дополнения до сборки (Opus, 2 декабря)
+
+- **Array без типа элемента** (`[]: a`, `[](3): a`): норма — `TYPE_DECLARATION_FORMS.md:193`, `ARRAY_STORAGE.en.md:69-73`
+  («the generic void form does not invent an element layout, machine size or zero values. A void Array requirement is
+  not `[]@`»). Описание элемента — void (TYPE `[]` как написан), не универсальный указатель; экземпляр динамический
+  пустой: длина 0, storage нет, резерв 0. Фиксированный void Array ненулевой длины (`[3]: a`) без выдуманной раскладки
+  не строится: отказ построения 2 (`an Array of void has no element layout`); `[0]: a` — фиксированный пустой.
+- **Строки набора** (опись Sonnet `dev/pointer_forms/sonnet/p2912/STEP2-SET-ROWS.md`): у эталонов
+  `address_array_type_refs`, `array_axis_sizes`, `array_axis_expression`, `formal_declarations`, `receiving_names`
+  ответы не меняются; меняется печать объявлений Array без значения — вместо записи отсутствия (`$array-place:` и
+  объявления отсутствия) печатается экземпляр. Исход по правилу этого шага; эталоны выводятся заново при публикации.
+  `pointer_type_expression` (указатель с вычисленной глубиной) этим шагом не меняется.
+- Контроль Q01 (`[]@Lib\T`, Array указателей) входит в шаг: Array указателей — Array.
+

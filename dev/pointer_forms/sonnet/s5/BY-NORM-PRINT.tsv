@@ -54,3 +54,11 @@ selector_collision	ok	ans11	no	no
 selector_component	ok	ans11	no	no
 selector_lookahead	ok	ans11	no	no
 selector_overflow	ans3	ans3	yes	yes
+# ---- ADDED 1 Dec 2026, before the pf07i run (Opus ruling on the P3 family, DESIGN-LEAF-WRITER 11.5 / TYPE_DECLARATION_FORMS section 3) ----
+# The source of each of these three wrote the declaration `@: Name (...)` itself (`@: local ()`, `@: S (...)`, `@: held_args ()`): a void
+# pointer whose value is a group, the same rule as the rows above. The L1.3 builder printed the named Structure block; the s5 dump prints
+# the declaration inline. Entered with their answers as measured on pf07h (equal to lw13p's); each counts as by-norm only if its AFTER dump
+# differs from the .expected by that print alone.
+computed_body_groups	ok	ok	yes	yes
+selector_escaped	ok	ok	yes	yes
+receiver_name_refused	ans5	ans5	yes	yes

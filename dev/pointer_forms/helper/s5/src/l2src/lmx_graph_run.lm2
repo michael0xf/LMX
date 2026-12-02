@@ -6128,23 +6128,47 @@ fn: lmx_graph_block_declaration_record (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: ho
         if: status != 0
             return: status
         c.lmx_graph_place_declared(g, code, token, raw)
-        c.LmxActivation@: active (cast: (c.LmxActivation@) g\arena\activation)
-        if: active = 0 || active\code != code || active\frame = 0 || token < active\width
-            return: 4
-        c.LmxGraphFrame@: aframe (cast: (c.LmxGraphFrame@) active\frame)
-        c.LmxGraphWork@: drow lmx_graph_work_target(aframe\rows + token - active\width)
-        if: drow = 0
+    else:
+        if: mode != 2
             return: 3
-        leaf := drow\cell
-    if: mode = 2
         leaf := c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, holder, index))
+        if: leaf = 0
+            return: 3
     ---
-    if: leaf = 0
-        return: 3
+    # The value comes first, as a complete walker Value (the record read_received_value answers goes by the
+    # restorer of a leaf, or the cell reader of any other value); the leaf is then made WITH it by the one
+    # graph-side entry -- never made absent and stored into (DESIGN-LEAF-WRITER 11.3). The destination of the
+    # reach (mode 0) is the frame row, whose cell is still the declaration record: the new leaf of the head's
+    # description replaces it. A visible slot (mode 2) is already the graph's leaf and receives the value.
     status := lmx_graph_read_received_value(g, code, candidate, 0, @ value)
     if: status != 0
         return: status
-    return: c.lmx_graph_leaf_store(g, leaf, (cast: (c.LmxWalkValue@) @ value))
+    c.LmxWalkValue: walked
+    if: c.lmx_graph_kind(g, value) = 10
+        if: c.lmx_graph_leaf_walk_value(g, value, @ walked) != 0
+            return: 4
+        ---
+    else:
+        if: c.lmx_walk_value_cell(g\arena, value, @ walked) != c.LMX_WALK_OK
+            return: 4
+    ---
+    if: mode = 2
+        return: c.lmx_graph_leaf_store(g, leaf, @ walked)
+    c.LmxActivation@: active (cast: (c.LmxActivation@) g\arena\activation)
+    if: active = 0 || active\code != code || active\frame = 0 || token < active\width
+        return: 4
+    @: fresh void 0
+    status := c.lmx_graph_leaf_with_value(g, model, @ walked, @ fresh)
+    if: status != 0
+        return: status
+    # The evaluation may have grown the frame's rows, and grown rows move: the row is taken again by its token.
+    c.LmxGraphFrame@: aframe (cast: (c.LmxGraphFrame@) active\frame)
+    c.LmxGraphWork@: drow lmx_graph_work_target(aframe\rows + token - active\width)
+    if: drow = 0
+        return: 3
+    drow\cell := fresh
+    drow\expected_kind := c.lmx_graph_own_kind(g, fresh)
+    return: lmx_graph_frame_leaf_value(g, drow)
 end: lmx_graph_block_declaration_record
 
 fn: lmx_graph_block_declaration (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: holder; size_t: index; @: declared; int: mode) int
@@ -10062,10 +10086,12 @@ fn: lmx_graph_frame_leaf_store (c.LmxGraph@: g; c.LmxGraphWork@: row; c.LmxWalkV
         head_description := c.lmx_graph_row_description(g, c.lmx_graph_name_of(g, head))
         if: head_description = 0
             return: 4
-        fresh := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), head_description)
-        if: fresh = 0
+        # s5: the new leaf is made WITH the value by the one graph-side entry (a store into a
+        # record of absence is refused, DESIGN-LEAF-WRITER 11.3); the record route of a
+        # declaration shares it (lmx_graph_block_declaration_record).
+        status := c.lmx_graph_leaf_with_value(g, head_description, value, @ fresh)
+        if: status = 3
             return: 4
-        status := c.lmx_graph_leaf_store(g, fresh, value)
         if: status = 0
             row\cell := fresh
             row\expected_kind := c.lmx_graph_own_kind(g, fresh)

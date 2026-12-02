@@ -53,6 +53,10 @@ including typed pointers». Фиксированный и динамически
 `LMX_blog/q/current/model-requirement-without-value-20261202.md`. До ответа этот шаг модели не трогает: ветвь
 отсутствия сохраняется только для описаний модели, условие — вид описания, а не написание.
 
+Снято 2 декабря (вечер): ответ в книге, `#colon-declares` — в данных `Model: x` объявляет Structure `Model`
+с содержимым `x`, а не переменную типа модели; голова TYPE с моделью — только префиксная (`@Model:`, `[]Model:`).
+Вопрос — `LMX_blog/q/model-requirement-without-value-found-in-norm-20261202.md`.
+
 ## Контроли и самопроверки
 
 До сборки (Sonnet, `dev/pointer_forms/sonnet/controls`), ожидания по правилу выше:

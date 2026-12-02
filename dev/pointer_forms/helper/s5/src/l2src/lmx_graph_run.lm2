@@ -10189,6 +10189,8 @@ fn: lmx_graph_merge_check (c.LmxGraph@: g; @@: values; size_t: n; int@: chain) i
     @: owner void 0
     c.LmxWalkValue: saved_storage
     c.LmxWalkValue@: saved @ saved_storage
+    c.Lmx@: leaf_description 0
+    @: leaf_target void 0
     size_t: count 0U
     size_t: cap 0U
     size_t: at 0U
@@ -10227,6 +10229,15 @@ fn: lmx_graph_merge_check (c.LmxGraph@: g; @@: values; size_t: n; int@: chain) i
             if: pool\kind = c.LMX_KIND_PRIMITIVE
                 if: c.lmx_type_base((cast: (int) pool\type)) = c.LMX_TYPE_WORD
                     chain[0] := 1
+                # s5: a pointer LEAF (kind 10, payload an address) is a Value edge like the old reference
+                # cell: the Structure it points at is part of the used graph, so a written name inside
+                # it asks for the copied lexical chain (graph_mutation var-copy: the copy of the reached
+                # Structure kept parent 0 because the scan never left the leaf). A pointer without a value
+                # points at nothing.
+                if: status = 0 && c.lmx_graph_kind(g, current) = 10 && c.lmx_graph_pointer_class(g, current) != 0
+                    if: c.lmx_graph_pointer_read(g, current, @ leaf_description, @ leaf_target) = 0
+                        status := lmx_graph_merge_scan_owned(g, @ seen, @ count, @ cap, leaf_target)
+                    ---
                 context := c.lmx_value_cell_context(g\arena, current)
                 pointer := c.lmx_pointer_pool_in(g\arena, current)
                 if: pointer != 0

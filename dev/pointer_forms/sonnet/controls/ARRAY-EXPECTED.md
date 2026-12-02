@@ -64,3 +64,18 @@ The suite row to add to `full-suite.tsv` of the tree: `machine	dyn/graph_dense_a
 
 Payload kind 3 (a flat Lmx) has no description in `lmx_types` yet, so no row reaches that allocator path; it is built and
 refused by the size check of `lmx_array_new_dense` (`INVALID` when the description's size is no Lmx).
+
+## 4. Plan 29.12 step 2: the Array declaration creates its instance (written 2 December, before the build)
+
+Design `design/revision-20261202/STEP2-ARRAY-INSTANCE.md`; sites `dev/pointer_forms/sonnet/p2912/STEP2-SITES.md`; set rows `dev/pointer_forms/sonnet/p2912/STEP2-SET-ROWS.md`.
+
+| rows | expected |
+| --- | --- |
+| `T03`, `T04`, `C03`, `C05`-`C11`, `C13`, `D08`, `Q01`, `Z01` `_instance` (replace the `_absent` rows of an Array head) | `length(name)` is the product of the given lengths: 0 for a dynamic Array, `[2][5]int` 10, `[2]Model` 2, `[5]@` 5, `[0]int` 0 |
+| `C04`, `C12`, `C14`, `Q02` `_absent` | unchanged: the absence of a POINTER (`@[]int`, `@[]@int`, `@[]Model`, `@[]Lib\T`) |
+| `A1_dynamic_empty`, `A1_capacity_zero`, `A1_required`, `A1_typeof` | `[]int: a`: length 0, `sys\capacity(a)` 0, `required: a` satisfied, `typeof(a) = typeof([]int: b [1 2])` |
+| `A2_fixed_write_read`, `A2_fixed_length`, `A3_zero_fixed` | `[3]int: a`: length 3, `a[1] := 5` read back as 5 (no unwritten element is read); `[0]int: a` a fixed empty Array |
+| `A4_dynamic_reserve`, `A6_axes_without_lengths` | `[][3]int: a`: length 0, reserve a multiple of 3; `[](2)int: a`: dynamic, length 0 |
+| `A5_computed_fixed` | `int: n 4`, `[n]int: a`: fixed, length 4 |
+| `A7_pointer_absent` | `@[]int: p`: `p = nil` holds (a pointer keeps its typed absence) |
+| `A8_nil_refused` | `[]int: a nil`: refused at the build, answer 2 ("an Array has no absent value") |

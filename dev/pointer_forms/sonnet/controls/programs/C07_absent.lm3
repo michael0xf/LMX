@@ -1,9 +1,0 @@
-# C07_absent: no value, so it is nil
-# Form: [][3]int: plane
-# Norm: TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
-Case:
-    int: seen 0
-    run:
-        [][3]int: plane
-        if: plane = nil
-            data\seen := 42

@@ -6,9 +6,9 @@ T02_accept	@int: left	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 
 T02_absent	@int: left	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1; semantics :724 (nil by the absence state)
 T02_assign	@int: left	assign	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1; section 2 (address initializer)
 T03_accept	[]Model: arr	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1
-T03_absent	[]Model: arr	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1; semantics :724 (nil by the absence state)
+T03_instance	[]Model: arr	instance	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1; ARRAY_STORAGE #array-declaration (the declaration creates the instance, no uninit:Array)
 T04_accept	[]int: values	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1
-T04_absent	[]int: values	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1; semantics :724 (nil by the absence state)
+T04_instance	[]int: values	instance	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1; ARRAY_STORAGE #array-declaration (the declaration creates the instance, no uninit:Array)
 T05_accept	[]Model: arr [Model Model]	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1
 T05_identity	[]Model: arr [Model Model]	identity	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1 (both elements keep the reference identity of Model, no copy)
 T06_accept	[]Model: [Model Model]	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1
@@ -22,28 +22,28 @@ C01_absent	@@int: pp	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
 C02_accept	@@@int: ppp	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
 C02_absent	@@@int: ppp	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
 C03_accept	[]@int: pointers	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
-C03_absent	[]@int: pointers	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C03_instance	[]@int: pointers	instance	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; ARRAY_STORAGE #array-declaration (the declaration creates the instance, no uninit:Array)
 C04_accept	@[]int: arrayPtr	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
 C04_absent	@[]int: arrayPtr	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
 C04_address	@[]int: arrayPtr	initializer	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2 (an address initializer after the name)
 C05_accept	[][]int: plane	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
-C05_absent	[][]int: plane	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C05_instance	[][]int: plane	instance	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; ARRAY_STORAGE #array-declaration (the declaration creates the instance, no uninit:Array)
 C06_accept	[][][]int: arr	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
-C06_absent	[][][]int: arr	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C06_instance	[][][]int: arr	instance	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; ARRAY_STORAGE #array-declaration (the declaration creates the instance, no uninit:Array)
 C07_accept	[][3]int: plane	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
-C07_absent	[][3]int: plane	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C07_instance	[][3]int: plane	instance	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; ARRAY_STORAGE #array-declaration (the declaration creates the instance, no uninit:Array)
 C08_accept	[2][5]int: plane	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
-C08_absent	[2][5]int: plane	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C08_instance	[2][5]int: plane	instance	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; ARRAY_STORAGE #array-declaration (the declaration creates the instance, no uninit:Array)
 C09_accept	[2]Model: models	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
-C09_absent	[2]Model: models	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C09_instance	[2]Model: models	instance	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; ARRAY_STORAGE #array-declaration (the declaration creates the instance, no uninit:Array)
 C10_accept	[]@[]int: links	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
-C10_absent	[]@[]int: links	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C10_instance	[]@[]int: links	instance	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; ARRAY_STORAGE #array-declaration (the declaration creates the instance, no uninit:Array)
 C11_accept	[]@@int: chains	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
-C11_absent	[]@@int: chains	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C11_instance	[]@@int: chains	instance	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; ARRAY_STORAGE #array-declaration (the declaration creates the instance, no uninit:Array)
 C12_accept	@[]@int: pointerArrayPtr	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
 C12_absent	@[]@int: pointerArrayPtr	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
 C13_accept	[]@: refs	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
-C13_absent	[]@: refs	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C13_instance	[]@: refs	instance	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; ARRAY_STORAGE #array-declaration (the declaration creates the instance, no uninit:Array)
 C14_accept	@[]Model: modelsPtr	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
 C14_absent	@[]Model: modelsPtr	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
 C_order	@[]int: b	order	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2 (the leftmost prefix is outermost)
@@ -64,7 +64,7 @@ D06_same_type	[](2)@(3)int: pointers	same type	exit 0	int: seen 42	TYPE_DECLARAT
 D07_accept	@(3)[](2)int: arrayPtr	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
 D07_same_type	@(3)[](2)int: arrayPtr	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
 D08_accept	[5]@: voidarray	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
-D08_absent	[5]@: voidarray	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6; semantics :724 (nil by the absence state)
+D08_instance	[5]@: voidarray	instance	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6; ARRAY_STORAGE #array-declaration (the declaration creates the instance, no uninit:Array)
 D09_accept	[](2)@(3): arr	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
 D09_same_type	[](2)@(3): arr	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
 L08_accept	@: p	accept	exit 0	int: seen 42	L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791 (the first `@: p` declares an absent reference)
@@ -83,14 +83,14 @@ L06_accept	@@: storage	accept	exit 0	int: seen 42	L2 section 2.2 (L2_spec_ru.md:
 L06_absent	@@: storage	absent	exit 0	int: seen 42	L2 section 2.2 (L2_spec_ru.md:118-123); semantics :724 (nil by the absence state)
 L07_null	@@int: q 0	null	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1 (an explicit 0 initializer of a pointer is null)
 Q01_accept	[]@Lib\T: refs	accept	exit 0	int: seen 42	plan 29.9 (next_core_tasks_v3.md:1516-1518); TYPE_DECLARATION_FORMS section 2
-Q01_absent	[]@Lib\T: refs	absent	exit 0	int: seen 42	plan 29.9 (next_core_tasks_v3.md:1516-1518); TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+Q01_instance	[]@Lib\T: refs	instance	exit 0	int: seen 42	plan 29.9 (next_core_tasks_v3.md:1516-1518); TYPE_DECLARATION_FORMS section 2; ARRAY_STORAGE #array-declaration (the declaration creates the instance, no uninit:Array)
 Q01_same_type	[]@Lib\T: refs	same type	exit 0	int: seen 42	plan 29.9 (next_core_tasks_v3.md:1516-1518); TYPE_DECLARATION_FORMS section 2
 Q02_accept	@[]Lib\T: arrayPtr	accept	exit 0	int: seen 42	plan 29.9 (next_core_tasks_v3.md:1516-1518); TYPE_DECLARATION_FORMS section 2
 Q02_absent	@[]Lib\T: arrayPtr	absent	exit 0	int: seen 42	plan 29.9 (next_core_tasks_v3.md:1516-1518); TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
 Q02_same_type	@[]Lib\T: arrayPtr	same type	exit 0	int: seen 42	plan 29.9 (next_core_tasks_v3.md:1516-1518); TYPE_DECLARATION_FORMS section 2
 Q_order	@[]Lib\T: b	order	exit 0	int: seen 42	plan 29.9 (next_core_tasks_v3.md:1516-1518); TYPE_DECLARATION_FORMS section 2 (the leftmost prefix is outermost)
 Z01_accept	[0]int: z	accept	exit 0	int: seen 42	plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634) (an initializer is still required for a ready empty value)
-Z01_absent	[0]int: z	absent	exit 0	int: seen 42	plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634) (an initializer is still required for a ready empty value); semantics :724 (nil by the absence state)
+Z01_instance	[0]int: z	instance	exit 0	int: seen 42	plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634) (an initializer is still required for a ready empty value); ARRAY_STORAGE #array-declaration (the declaration creates the instance, no uninit:Array)
 Z01_same_type	[0]int: z	same type	exit 0	int: seen 42	plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634)
 Z01_open	[0]int: z	order	exit 0	int: seen 42	plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634) (an exact zero differs from an unspecified size)
 Z02_empty	[2][0]int: m []	empty	exit 0	int: seen 42	plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634) (a ready empty value of length 0)
@@ -132,6 +132,18 @@ V8g_int_write	a[1] := 7	write	exit 0	int: seen 42	ARRAY_STORAGE 2.4 and 3; TYPE_
 V8h_int_write_var	a[1] := k	write	exit 0	int: seen 42	ARRAY_STORAGE 2.4 and 3; TYPE_DECLARATION_FORMS #initializer-literals; ARRAY-ELEMENT-ROW
 V9_admits	a := m	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5)
 V10_refused	a := m	refusal	refusal		TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5)
+A1_dynamic_empty	[]int: a	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
+A1_capacity_zero	[]int: a, sys\capacity(a)	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
+A1_required	[]int: a, required: a	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
+A1_typeof	[]int: a, typeof(a)	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
+A2_fixed_write_read	[3]int: a, a[1] := 5	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
+A2_fixed_length	[3]int: a, length(a)	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
+A3_zero_fixed	[0]int: a	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
+A4_dynamic_reserve	[][3]int: a, sys\capacity(a)	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2; the reserve is the implementation's, a multiple of the product of the given lengths
+A5_computed_fixed	[n]int: a with a computed n	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
+A6_axes_without_lengths	[](2)int: a	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
+A7_pointer_absent	@[]int: p	absent	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2; a pointer keeps its typed absence
+A8_nil_refused	[]int: a nil	refusal	refusal		ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2; design STEP2 section 5
 R1_root_two	int: x 1 / int: x 2 at the root	refusal	refusal		LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
 R1_root_one	int: x 1 at the root	accept	exit 0	int: seen 42	LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
 R2_data_two	int: x 1 / int: x 2 in DATA	refusal	refusal		LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1

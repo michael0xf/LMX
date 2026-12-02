@@ -10,6 +10,7 @@ the code `run`, and the observation is a line of the printed graph after the run
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+BS = chr(92)
 ROWS = []
 MODEL = ["Model:", "    int: x 1"]
 
@@ -19,6 +20,13 @@ def case(name, form, check, data, code, expected, line, rule, purpose):
     text = ["# %s: %s" % (name, purpose), "# Form: %s" % form, "# Norm: %s" % rule, "Case:", "    int: seen 0"]
     text += ["    " + d for d in data]
     text += ["    run:"] + ["        " + c for c in code]
+    (HERE / "programs" / (name + ".lm3")).write_text("\n".join(text) + "\n", encoding="utf-8", newline="\n")
+    ROWS.append((name, form, check, expected, line, rule))
+
+
+def raw(name, form, check, lines, expected, line, rule, purpose):
+    """One program written as it stands: the lines of the file, a Case with `run` among them."""
+    text = ["# %s: %s" % (name, purpose), "# Form: %s" % form, "# Norm: %s" % rule] + lines
     (HERE / "programs" / (name + ".lm3")).write_text("\n".join(text) + "\n", encoding="utf-8", newline="\n")
     ROWS.append((name, form, check, expected, line, rule))
 
@@ -288,6 +296,46 @@ case("V9_admits", "a := m", "admits", [], [MATRIX, "[](2): a", "a := m", "data\\
      "int: seen 42", VOID, "a void Array of two axes admits [2][3]int")
 case("V10_refused", "a := m", "refusal", [], [MATRIX, "[](3): a", "a := m", "data\\seen := 1"], "refusal", "", VOID,
      "three axes do not admit two")
+
+# Plan 29.11, step 1 (design/revision-20261201/STEP1-REDECLARATION.md): two declarations of a variable of one name on one level are refused
+# at the graph build. The expectations are written from the book (#shadowing-levels) before the build; the accepting rows must pass for the
+# refusals to mean anything.
+SHADOW = "LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1"
+OK = ["Case:", "    int: seen 0", "    run:", "        data" + BS + "seen := 42"]
+raw("R1_root_two", "int: x 1 / int: x 2 at the root", "refusal",
+    ["int: x 1", "int: x 2"] + OK, "refusal", "", SHADOW, "two variables of one name at the root level are refused")
+raw("R1_root_one", "int: x 1 at the root", "accept",
+    ["int: x 1"] + OK, "exit 0", "int: seen 42", SHADOW, "one variable at the root is accepted")
+raw("R2_data_two", "int: x 1 / int: x 2 in DATA", "refusal",
+    ["Case:", "    int: seen 0", "    int: x 1", "    int: x 2", "    run:", "        data" + BS + "seen := 42"], "refusal", "", SHADOW,
+    "two variables of one name in DATA are refused")
+raw("R2_data_type_differs", "int: x 1 / char: x 65 in DATA", "refusal",
+    ["Case:", "    int: seen 0", "    int: x 1", "    char: x 65", "    run:", "        data" + BS + "seen := 42"], "refusal", "", SHADOW,
+    "the types do not matter: the second declaration of the name is refused")
+raw("R2_data_no_value", "int: x 1 / int: x in DATA", "refusal",
+    ["Case:", "    int: seen 0", "    int: x 1", "    int: x", "    run:", "        data" + BS + "seen := 42"], "refusal", "", SHADOW,
+    "a second declaration without a value is refused as well")
+raw("R3_code_two", "int: y 1 / int: y 2 in CODE", "refusal",
+    ["Case:", "    int: seen 0", "    run:", "        int: y 1", "        int: y 2", "        data" + BS + "seen := 42"], "refusal", "", SHADOW,
+    "two variables of one name in CODE are refused")
+raw("R3_code_computed", "int: y 1 / int: y data" + BS + "seen in CODE", "refusal",
+    ["Case:", "    int: seen 0", "    run:", "        int: y 1", "        int: y data" + BS + "seen", "        data" + BS + "seen := 42"], "refusal", "", SHADOW,
+    "a computed declaration and a literal one of one name are refused")
+raw("R4_block_two", "int: z 1 / int: z 2 in a block of if", "refusal",
+    ["Case:", "    int: seen 0", "    run:", "        if: 1", "            int: z 1", "            int: z 2", "        data" + BS + "seen := 42"], "refusal", "", SHADOW,
+    "two variables of one name in the block of an if are refused")
+raw("R5_shadow_data", "int: seen 7 in CODE over the field seen of DATA", "accept",
+    ["Case:", "    int: seen 0", "    int: x 5", "    run:", "        int: x 6", "        data" + BS + "seen := x + 36"], "exit 0", "int: seen 42", SHADOW,
+    "a declaration in CODE shadows the DATA field of its name (DATA and CODE are two levels)")
+raw("R5_shadow_block", "int: y 1 outside, int: y 2 in a block", "accept",
+    ["Case:", "    int: seen 0", "    run:", "        int: y 1", "        if: 1", "            int: y 2", "        data" + BS + "seen := y + 41"], "exit 0",
+    "int: seen 42", SHADOW, "a declaration of a nested level shadows the outer one; after the block y is the outer")
+raw("R6_loop_once", "int: w 1 in the body of a while", "accept",
+    ["Case:", "    int: seen 0", "    int: n 0", "    run:", "        while: n < 2", "            int: w 1", "            n := n + 1", "        data" + BS + "seen := 42"],
+    "exit 0", "int: seen 42", SHADOW, "one source declaration executed twice is no duplicate")
+raw("R7_two_structures", "Same: twice at the root", "accept",
+    ["Same:", "    int: v 1", "Same:", "    int: v 2"] + OK, "exit 0", "int: seen 42", SHADOW,
+    "same-named definitions of Structures are no variables: no refusal at the build")
 
 names = [r[0] for r in ROWS]
 assert len(names) == len(set(names)), "two controls share a name"

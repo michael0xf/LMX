@@ -1,0 +1,10 @@
+# R4_block_two: two variables of one name in the block of an if are refused
+# Form: int: z 1 / int: z 2 in a block of if
+# Norm: LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
+Case:
+    int: seen 0
+    run:
+        if: 1
+            int: z 1
+            int: z 2
+        data\seen := 42

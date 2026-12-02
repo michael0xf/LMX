@@ -1,0 +1,9 @@
+# R1_root_two: two variables of one name at the root level are refused
+# Form: int: x 1 / int: x 2 at the root
+# Norm: LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
+int: x 1
+int: x 2
+Case:
+    int: seen 0
+    run:
+        data\seen := 42

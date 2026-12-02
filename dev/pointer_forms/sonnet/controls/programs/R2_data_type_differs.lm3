@@ -1,0 +1,9 @@
+# R2_data_type_differs: the types do not matter: the second declaration of the name is refused
+# Form: int: x 1 / char: x 65 in DATA
+# Norm: LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
+Case:
+    int: seen 0
+    int: x 1
+    char: x 65
+    run:
+        data\seen := 42

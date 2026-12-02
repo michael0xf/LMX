@@ -1,0 +1,9 @@
+# R2_data_no_value: a second declaration without a value is refused as well
+# Form: int: x 1 / int: x in DATA
+# Norm: LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
+Case:
+    int: seen 0
+    int: x 1
+    int: x
+    run:
+        data\seen := 42

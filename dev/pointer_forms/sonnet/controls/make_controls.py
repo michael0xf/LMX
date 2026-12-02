@@ -548,6 +548,16 @@ case("S4_path_first_write_in_place", "@int: p; @@int: pp @p; data" + BS + "p := 
      ["data" + BS + "p := @i", "data" + BS + "seen := " + BS + "(" + BS + "(data" + BS + "pp)) + 37"], "exit 0", "int: seen 42", STEP4,
      "the same for a field of the graph: the record of an absent DATA pointer has the room of its value from the declaration, the first write through a path is in place")
 
+# Opus's ruling 2 after the a4a candidate: a numeric row other than int (i8, u16, ...) converts EXACTLY to the address (rule 2b), it is not refused as a FOREIGN value; the same address contract follows.
+case("S4_num_i8_bare_accepts", "@: p; i8: v 5; p := v", "assign", [], ["@: p", "i8: v 5", "p := v", END4], "exit 0", "int: seen 42", STEP4,
+     "an i8 is a numeric row: 5 converts exactly to the address 5, and a bare @ accepts any address")
+case("S4_num_u16_typed_refused", "@int: p @j; u16: n 7; p := n", "refusal", [], ["int: j 5", "@int: p @j", "u16: n 7", "p := n", REFUSED4], "refusal", "", STEP4,
+     "a u16 is a numeric row: 7 converts exactly, and the address 7 is unknown to the arena: refused 4 by the address check, not as a foreign value")
+case("S4_num_i8_negative_refused", "@: p; i8: v -1; p := v", "refusal", [], ["@: p", "i8: v -1", "p := v", REFUSED4], "refusal", "", STEP4,
+     "a negative i8 is no address: the exact conversion is refused 4 even for a bare @")
+case("S4_num_i8_zero", "@int: p @j; i8: z 0; p := z", "assign", [], ["int: j 5", "@int: p @j", "i8: z 0", "p := z", END4], "exit 0", "int: seen 42", STEP4,
+     "0 of any numeric row is the null address of a typed pointer")
+
 names = [r[0] for r in ROWS]
 assert len(names) == len(set(names)), "two controls share a name"
 head = "program\tform\tcheck\texpected\texpected printed line after the run\trule"

@@ -3518,15 +3518,6 @@ fn: lmx_graph_binding_source_read (c.LmxGraph@: g; c.Lmx@: owner; @: raw; int: p
     return: 0
 
 fn: lmx_graph_binding_read (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: prepare; @@: out) int
-    int: status 0
-    # A declaration record of the graph that no activation has opened (`@int: p @i`, `@@int: pp @p` in DATA) is opened by the ONE materialization whenever a read reaches it -- a path step, a name found
-    # by the lexical search, the target of an atom -- before the read, as the write route does (plan 29.12 step 4d; Opus, 2 December). A slot that holds no declaration record is left as it is (0).
-    if: prepare != 0
-        status := lmx_graph_slot_materialize(g, owner, slot)
-        if: status != 0
-            return: status
-        ---
-    ---
     return: lmx_graph_binding_source_read(g, owner, c.lmx_graph_get_in(g, owner, slot), prepare, out)
 
 # The non-constructing query shares the same selected field and source proof.
@@ -3556,6 +3547,12 @@ fn: lmx_graph_atom_target_context (c.LmxGraph@: g; c.Lmx@: holder; char@: word; 
         if: found = 1U
             owner_out[0] := current
             slot_out[0] := at
+            if: prepare != 0
+                status[0] := lmx_graph_slot_materialize(g, current, at)
+                if: status[0] != 0
+                    return: 0
+                ---
+            ---
             status[0] := lmx_graph_binding_read(g, current, at, prepare, @ value)
             if: status[0] != 0
                 return: 0
@@ -3624,6 +3621,11 @@ fn: lmx_graph_step (c.LmxGraph@: g; @: value; @: step; @@: out) int
     slot := lmx_graph_step_index(g, owner, step)
     if: slot >= c.lmx_graph_count(owner)
         return: 3
+    # A declaration record of the graph that no activation has opened (`@int: p @i`, `@@int: pp @p` in DATA) is opened by the ONE materialization when a PATH reaches it, before the read, as the write route does
+    # (plan 29.12 step 4d; Opus, 2 December). A name read from code (the lexical search) is a binding of its own at that read and publishes nothing into the graph (a4c self-test graph_private_binding 118).
+    status := lmx_graph_slot_materialize(g, owner, slot)
+    if: status != 0
+        return: status
     status := lmx_graph_binding_read(g, owner, slot, 1, @ field)
     if: status != 0
         return: status

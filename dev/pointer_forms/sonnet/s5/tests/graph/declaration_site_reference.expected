@@ -1,0 +1,23 @@
+A:
+    int: x 7
+end: A
+B:
+    int: x 9
+end: B
+fn: declaration (@int: p) int (
+    @int: p (@ (A \ x))
+)
+    @int: p (@ (B \ x))
+    return: (\ p)
+end: declaration
+fn: bare (@int: p) int (
+    @int: p (@ (A \ x))
+)
+    :=: p (@ (B \ x))
+    return: (\ p)
+end: bare
+int: declared_result (declaration (@ (A \ x)))
+int: declared_data (\ ((declaration \ data) \ p))
+int: bare_result (bare (@ (A \ x)))
+int: bare_data (\ ((bare \ data) \ p))
+int: caller (A \ x)

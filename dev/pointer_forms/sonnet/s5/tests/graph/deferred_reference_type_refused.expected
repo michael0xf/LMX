@@ -1,0 +1,13 @@
+Observed:
+    int: touches 1
+end: Observed
+fn: touch () int
+    :=: (Observed \ touches) ((Observed \ touches) + 1)
+    return: 0
+end: touch
+D:
+    int: p 0
+    int: seen 0
+    Code: (@int p (data [] (touch))) (:= seen 1)
+end: D
+Main: (int control (touch)) D\Code()

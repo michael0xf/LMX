@@ -486,7 +486,7 @@ end: lmx_graph_ref_of
 
 # The read `\p` of a pointer LEAF as a VALUE (plan 29.12 step 4c; Opus, 2 December): the target of ANY TYPE -- the record at the address the leaf holds, with the TYPE of the target -- and nothing
 # else. A null pointer and a pointer without a value have no referent (2); an address the arena does not know is no place either (2). What a consumer needs of the value -- an int, a u8 -- is asked of it
-# by the table, as for any value. lmx_graph_deref_leaf below is the older read gated for the INT reader (kept, no caller now: its gate is a narrowing the rule removed). 0 and the target in out; 2; 4 for no leaf.
+# by the table, as for any value. 0 and the target in out; 2; 4 for no leaf.
 fn: lmx_graph_deref_target (c.LmxGraph@: g; @: pointer; @@: out) int
     c.Lmx@: description 0
     @: target void 0
@@ -553,25 +553,6 @@ fn: lmx_graph_deref_as_int (c.LmxGraph@: g; @: pointer; int@: out) int
         return: status
     return: lmx_graph_value_as_int(g, target, out)
 end: lmx_graph_deref_as_int
-
-# The read `\p` of a pointer LEAF, the ONE mechanism of the interpreter's `\` and of the code the tool emits: the address the leaf holds, the
-# data-read check by the pointer's reference class and the target's kind (lmx_check_data_read: a pointer to an int whose referent is an int
-# place; a null or valueless pointer has no referent), and the target in out -- the value record there, whatever its row; the caller reads the
-# value as its operation needs (the number of an int: lmx_graph_int_value). 0; 2 for a leaf without an address or a refused read; 4 for no leaf.
-fn: lmx_graph_deref_leaf (c.LmxGraph@: g; @: pointer; @@: out) int
-    c.Lmx@: description 0
-    @: target void 0
-    int: status 0
-    if: g = 0 || pointer = 0 || out = 0
-        return: 4
-    if: lmx_graph_pointer_read(g, pointer, @ description, @ target) != 0
-        return: 2
-    status := c.lmx_check_data_read(lmx_graph_pointer_class(g, pointer), lmx_graph_target_kind(g, target))
-    if: status != 0
-        return: status
-    out[0] := target
-    return: 0
-end: lmx_graph_deref_leaf
 
 # An Lmx of count slots under parent (0: a root of the arena), its slots empty (§3.1). 0 without memory.
 fn: lmx_graph_lmx (c.LmxGraph@: g; c.Lmx@: parent; size_t: count) c.Lmx@

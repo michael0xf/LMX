@@ -614,6 +614,16 @@ case("S4C_read_short_into_int_local", "int: k; k := " + BS + "pc", "read", [], [
 case("S4C_char_pointer_declared", "@char: pc", "accept", [], ["@char: pc"], "exit 0", "int: seen 0", C4,
      "a pointer to a char is declared like a pointer to any other row of the table (a4a and a4b answer 3 for `@char: pc` with no value at all)")
 
+# ---- Plan 29.12 step 4d (Opus, 2 December): a declaration record of the graph is opened by the one materialization whenever any route reaches it -- a write (4b), a path read, a name found by the lexical
+# search. On a4b a path read of an unopened DATA pointer answers 5 (`lmx_graph_step`: a declaration place that is no deferred kind), with no write at all.
+case("S4D_path_read_declared_pointer", "data" + BS + "seen := " + BS + "(data" + BS + "p) + 37", "read", ["int: i 5", "@int: p @i"], ["data" + BS + "seen := " + BS + "(data" + BS + "p) + 37"], "exit 0", "int: seen 42", STEP4,
+     "a DATA pointer declared with its value is opened by the first path read (a4b: answer 5): the read through it is the int of the target")
+case("S4D_path_read_pointer_to_pointer", "data" + BS + "seen := " + BS + "(" + BS + "(data" + BS + "pp)) + 37", "read", ["int: i 5", "@int: p @i", "@@int: pp @(data" + BS + "p)"], ["data" + BS + "seen := " + BS + "(" + BS + "(data" + BS + "pp)) + 37"], "exit 0", "int: seen 42", STEP4,
+     "the record of pp is opened by the path read, and its value `@(data" + BS + "p)` opens p (written order: a record reaches only earlier records)")
+case("S4_path_first_write_in_place_by_path", "@(data\\p) taken before the first path write", "assign", ["int: i 5", "@int: p"],
+     ["@@int: early @(data" + BS + "p)", "data" + BS + "p := @(data" + BS + "i)", "data" + BS + "seen := " + BS + "(" + BS + "early) + 37"], "exit 0", "int: seen 42", STEP4,
+     "the address of the graph's p is taken by its path before its first write: the write is in place (the path step opens the record with the room of its value), so the read through the early pointer sees the value")
+
 names = [r[0] for r in ROWS]
 assert len(names) == len(set(names)), "two controls share a name"
 head = "program\tform\tcheck\texpected\texpected printed line after the run\trule"

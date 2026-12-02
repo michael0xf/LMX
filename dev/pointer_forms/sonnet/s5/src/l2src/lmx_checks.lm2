@@ -99,10 +99,3 @@ fn: lmx_check_place_writable (int: constant) int
         return: 4
     return: 0
 
-# A read through a pointer to data `\p` (the book #scope: a pointer to data is a wrapper): the value read through must be
-# a pointer to an int whose referent is an int cell -- a null pointer has none (R51 Q3: the answer of an unsuitable operand).
-# 0, or 2.
-fn: lmx_check_data_read (int: given; int: target) int
-    if: given != 5 || target != 1
-        return: 2
-    return: 0

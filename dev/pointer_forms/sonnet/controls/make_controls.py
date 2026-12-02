@@ -292,6 +292,17 @@ case("V8d_write", "a[1] := 4.5", "write", [],
 case("V8e_neighbour", "a[1] := 4.5", "write", [],
      ["[3]double: a [1.5 2.5 3.5]", "a[1] := 4.5", "if: a[0] = 1.5", "    if: a[2] = 3.5", "        data\\seen := 42"],
      "exit 0", "int: seen 42", ELEMENT, "the write at index 1 leaves the elements at 0 and 2")
+# Observed without an evaluator of doubles (the comparison of a double leaf is the step L2 of the plan: V8c..V8e wait for it): the declaration
+# statement of an Array of the graph shows its elements after the run, and an int Array has its element write and read.
+case("V8f_write_print", "a[1] := 4.5", "write", [],
+     ["[3]double: a [1.5 2.5 3.5]", "a[1] := 4.5", "data\\seen := 42"], "exit 0", "([3]double: a [1.5 4.5 3.5])", ELEMENT,
+     "the element at flat index 1 holds the double written there, the others are as declared")
+case("V8g_int_write", "a[1] := 7", "write", [],
+     ["[3]int: a [1 2 3]", "a[1] := 7", "data\\seen := a[1] + 35"], "exit 0", "int: seen 42", ELEMENT,
+     "a write at an index of an Array of int changes that element, read back by the index")
+case("V8h_int_write_var", "a[1] := k", "write", [],
+     ["[3]int: a [1 2 3]", "int: k 5", "a[1] := k", "data\\seen := a[1] + a[0] + a[2] + 33"], "exit 0", "int: seen 42", ELEMENT,
+     "the value written is an expression, the other elements are unchanged")
 case("V9_admits", "a := m", "admits", [], [MATRIX, "[](2): a", "a := m", "data\\seen := length(a) + 36"], "exit 0",
      "int: seen 42", VOID, "a void Array of two axes admits [2][3]int")
 case("V10_refused", "a := m", "refusal", [], [MATRIX, "[](3): a", "a := m", "data\\seen := 1"], "refusal", "", VOID,

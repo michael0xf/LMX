@@ -1,0 +1,10 @@
+# V8h_int_write_var: the value written is an expression, the other elements are unchanged
+# Form: a[1] := k
+# Norm: ARRAY_STORAGE 2.4 and 3; TYPE_DECLARATION_FORMS #initializer-literals; ARRAY-ELEMENT-ROW
+Case:
+    int: seen 0
+    run:
+        [3]int: a [1 2 3]
+        int: k 5
+        a[1] := k
+        data\seen := a[1] + a[0] + a[2] + 33

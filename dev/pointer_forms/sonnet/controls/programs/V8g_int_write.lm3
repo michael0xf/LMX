@@ -1,0 +1,9 @@
+# V8g_int_write: a write at an index of an Array of int changes that element, read back by the index
+# Form: a[1] := 7
+# Norm: ARRAY_STORAGE 2.4 and 3; TYPE_DECLARATION_FORMS #initializer-literals; ARRAY-ELEMENT-ROW
+Case:
+    int: seen 0
+    run:
+        [3]int: a [1 2 3]
+        a[1] := 7
+        data\seen := a[1] + 35

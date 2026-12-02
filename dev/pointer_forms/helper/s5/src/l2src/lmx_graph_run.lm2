@@ -2180,19 +2180,36 @@ fn: lmx_graph_place_store_reference (c.LmxGraph@: g; c.Lmx@: code; size_t: token
     # lmx_graph_leaf_open_value opens; a record of the graph itself is refused as before (4).
     if: row != 0 && c.lmx_graph_kind(g, cell) = 4 && lmx_graph_deferred_kind(g, cell) = 6
         # The row of a COMPUTED pointer declaration that nothing has read yet (`@: m two` in the data of a call): its cell is the
-        # declaration record, no leaf. The write takes a new universal pointer leaf holding the address and points the row at it, as
-        # the frame store of a computed int declaration takes a new leaf (checks_pointer_null_call: `m := 0` answered 4 at
-        # pointer_store because the cell was no pointer leaf). A null or any address is admitted by the universal place (11.3).
-        c.Lmx@: universal c.lmx_types_pointer_of((cast: (c.LmxArena@) g\arena), 0, 1U)
-        @: address void c.lmx_graph_reference_target(g, value)
+        # declaration record, no leaf. The write makes the row's leaf through the ONE graph-side entry, lmx_graph_leaf_with_value, of the
+        # head's description -- the universal `@` or a typed head alike; the description admits the address (11.3) -- and points the row
+        # at it (checks_pointer_null_call: `m := 0` answered 4 at pointer_store because the cell was no pointer leaf). The head without a
+        # description of its own is the universal pointer.
+        c.Lmx@: head_leaf 0
+        c.Lmx@: head_model 0
+        c.Lmx@: head_candidate 0
+        int: head_presence 0
+        int: head_known 0
         @: fresh void 0
-        if: universal = 0
+        c.lmx_graph_declaration_parts(g, cell, @ head_leaf, @ head_model, @ head_candidate, @ head_presence, @ head_known)
+        if: head_model = 0
+            head_model := c.lmx_types_pointer_of((cast: (c.LmxArena@) g\arena), 0, 1U)
+        if: head_model = 0
             return: 4
-        fresh := c.lmx_graph_pointer_holding(g, universal, address)
-        if: fresh = 0
+        if: c.lmx_graph_kind(g, value) = 10
+            if: c.lmx_graph_leaf_walk_value(g, value, @ walked) != 0
+                return: 4
+            ---
+        else:
+            if: c.lmx_walk_value_cell(g\arena, value, @ walked) != c.LMX_WALK_OK
+                return: 4
+        ---
+        status := c.lmx_graph_leaf_with_value(g, head_model, @ walked, @ fresh)
+        if: status = 3
             return: 4
-        row\cell := fresh
-        row\expected_kind := lmx_graph_own_kind(g, fresh)
+        if: status = 0
+            row\cell := fresh
+            row\expected_kind := lmx_graph_own_kind(g, fresh)
+        ---
     else:
         if: row != 0 && c.lmx_graph_pointer_read(g, cell, @ held, @ former) = 1
             if: c.lmx_graph_kind(g, value) = 10

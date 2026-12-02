@@ -1,0 +1,46 @@
+# DRAFT / REQUIRE_IMPLEMENTATION. Bind to the existing type/arena machinery.
+# This file does not add sys exports, a TYPE registry or a descriptor schema.
+# Load after the common BridgeLowerError declaration used by catalogue ports.
+
+ArrayAxisConstraint:
+    int: known 0
+    size_t: extent 0
+# known=0 means unspecified; extent is then not consumed. Zero with known=1 is
+# an exact empty axis. A mutable result must have its own records (merge, not copy).
+
+ArrayActualTypeAPI :: (@: source; return: @; throws: BridgeLowerError)
+ArrayTypeRankAPI :: (@: arrayType; return: size_t; throws: BridgeLowerError)
+ArrayTypeAxisAPI :: (@: arrayType; size_t: axis; return: @ArrayAxisConstraint; throws: BridgeLowerError)
+ArrayExtentAPI :: (@: source; size_t: axis; return: size_t; throws: BridgeLowerError)
+ArrayDenseStrideAPI :: (@: source; size_t: axis; return: size_t; throws: BridgeLowerError)
+
+ArrayDescriptorPort:
+    @ArrayActualTypeAPI: actualType
+    @ArrayTypeRankAPI: typeRank
+    @ArrayTypeAxisAPI: typeAxis
+    @ArrayExtentAPI: extent
+    @ArrayDenseStrideAPI: denseStride
+
+# source is an ordinary pointer to an admitted, live Array value. Pass @array,
+# or an existing pointer; neither @pointerVariable nor a bare lmx-link substitutes
+# for the target. Admission precedes any prefix load. Numeric/null address
+# admission to a pointer does not by itself admit an Array metadata read.
+# actualType returns the EXACT canonical TypeRef stored before the target value.
+# typeof(source) would describe the pointer; arrayInfo.arrayType is an
+# unconstrained linear result requirement. Neither substitutes for actualType.
+# The prefix is one TypeRef occupying LMX_POINTER_SIZE bytes, defined by the
+# platform as sizeof(TypeRef). No equality with sizeof(size_t) is required.
+# typeRank/typeAxis borrow the canonical description; no permanent axis vector
+# is copied into an Array/Tensor. Unknown axes remain unknown, even after init.
+# extent reads the live length and written constraints: a sole unknown is
+# derivable only when the known product is nonzero and length is divisible.
+# Multiple unknown axes or a known zero do not choose arbitrary missing extents.
+# Known axes can still be queried in a partially unresolved type.
+# denseStride is only for admitted owning, dense, last-axis-fastest storage.
+# View/transposed/reverse/broadcast access uses its existing shared context;
+# these functions never silently replace logical View geometry by backing axes.
+# Hold source/TYPE/owner lifetime and an ordinary no-resize read lease for the
+# entire multi-query operation; do not cache a derived extent after length changes.
+# Fail through existing BridgeLowerError with a meaningful reason (bad source,
+# bad axis, inconsistent length, unresolved geometry, or native overflow).
+# No initializer, converter or source expression executes again during queries.

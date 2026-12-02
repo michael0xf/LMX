@@ -87,7 +87,7 @@ C99Help_science_extra_liblsoda:
             required: request observeY0 observeT
             return: int
             check:
-                throws: BridgeLowerError copy(observeY0\throws) copy(observeT\throws)
+                throws: BridgeLowerError copy(@observeY0\throws) copy(@observeT\throws)
                 @C99Help_science_extra_liblsoda\Contracts\ObserveY0: savedY0 observeY0
                 @C99Help_science_extra_liblsoda\Contracts\ObserveT: savedT observeT
                 @BridgeData\CallRequest: activeRequest request

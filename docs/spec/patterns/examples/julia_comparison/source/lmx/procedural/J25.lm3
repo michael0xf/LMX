@@ -5,7 +5,7 @@ Example:
     @: limit
     return: @
     run:
-        throws: copy(FxSeqInfo\get\throws) copy(FxSeqAllocate\make\throws) copy(sys\resize\throws)
+        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@sys\resize\throws)
         @: info FxSeqInfo\get(xs)
         @: out FxSeqAllocate\make(info\arrayType; length(xs))
         int: used 0

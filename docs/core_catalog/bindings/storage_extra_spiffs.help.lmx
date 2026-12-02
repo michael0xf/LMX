@@ -87,7 +87,7 @@ C99Help_storage_extra_spiffs:
             required: request observeReturnValue observeBuf
             return: int
             check:
-                throws: BridgeLowerError copy(observeReturnValue\throws) copy(observeBuf\throws)
+                throws: BridgeLowerError copy(@observeReturnValue\throws) copy(@observeBuf\throws)
                 @C99Help_storage_extra_spiffs\Contracts\ObserveReturnValue: savedReturnValue observeReturnValue
                 @C99Help_storage_extra_spiffs\Contracts\ObserveBuf: savedBuf observeBuf
                 @BridgeData\CallRequest: activeRequest request

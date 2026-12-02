@@ -69,7 +69,7 @@ C99Help_base_sljit:
             required: request observeReturnValue
             return: int
             check:
-                throws: BridgeLowerError copy(observeReturnValue\throws)
+                throws: BridgeLowerError copy(@observeReturnValue\throws)
                 @C99Help_base_sljit\Contracts\ObserveReturnValue: savedReturnValue observeReturnValue
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_base_sljit\Examples\usage\run(request := activeRequest)

@@ -1,7 +1,7 @@
 InlineSingletonMismatch:
     return: @
     run:
-        throws: copy(`+`\throws)
+        throws: copy(@`+`\throws)
         @: arr0 [1 2]
         @: arr1 [10 20]
         @: arr2 [100 200]

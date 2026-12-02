@@ -1,22 +1,22 @@
 # События, распределённое состояние и согласованность
 
-Редакция 1 декабря 2026 года. Полные размеры листингов.
+Редакция 2 декабря 2026 года. Полные размеры листингов.
 
 ## События, распределённое состояние и согласованность
 
 ### Сравнения
 
-| ID | Паттерн | LMX | Java | Go | Граница |
-| ---: | --- | ---: | ---: | ---: | --- |
-| 011 | [CQRS](011_cqrs_comparision.md) | 257 / 19 | 395 / 16 | 347 / 12 | Протокол и порты |
-| 012 | [Event Sourcing](012_event_sourcing_comparision.md) | 248 / 18 | 372 / 17 | 366 / 13 | Протокол и порты |
-| 041 | [Saga](041_saga_comparision.md) | 301 / 26 | 452 / 18 | 359 / 14 | Протокол и порты |
-| 048 | [Transactional Outbox](048_transactional_outbox_comparision.md) | 392 / 22 | 563 / 21 | 588 / 23 | Протокол и порты |
-| 050 | [Materialized View](050_materialized_view_comparision.md) | 208 / 17 | 205 / 11 | 269 / 11 | Протокол и порты |
-| 051 | [Sharding](051_sharding_comparision.md) | 171 / 11 | 291 / 9 | 240 / 7 | Протокол и порты |
-| 055 | [Leader Election](055_leader_election_comparision.md) | 199 / 12 | 319 / 14 | 278 / 10 | Протокол и порты |
-| 057 | [Claim Check](057_claim_check_comparision.md) | 390 / 23 | 488 / 14 | 476 / 13 | Протокол и порты |
-| 086 | [Idempotent Consumer / Transactional Inbox](086_idempotent_consumer_inbox_comparision.md) | 251 / 14 | 337 / 14 | 405 / 17 | Протокол и порты |
+| ID | Сценарий | LMX | Java | Go | Слой |
+| --- | --- | --- | --- | --- | --- |
+| 011 | CQRS | <span style="color:#176233"><u>257</u></span> | 395 | 347 | Сценарий |
+| 012 | Event Sourcing | <span style="color:#176233"><u>248</u></span> | 372 | 366 | Сценарий |
+| 041 | Saga | <span style="color:#176233"><u>301</u></span> | 452 | 359 | Сценарий |
+| 048 | Transactional Outbox | <span style="color:#176233"><u>393</u></span> | 563 | 588 | Сценарий |
+| 050 | Materialized View | 208 | <span style="color:#176233"><u>205</u></span> | 269 | Сценарий |
+| 051 | Sharding | <span style="color:#176233"><u>171</u></span> | 291 | 240 | Сценарий |
+| 055 | Leader Election | <span style="color:#176233"><u>199</u></span> | 319 | 278 | Сценарий |
+| 057 | Claim Check | <span style="color:#176233"><u>390</u></span> | 488 | 476 | Сценарий |
+| 086 | Idempotent Consumer / Transactional Inbox | <span style="color:#176233"><u>252</u></span> | 337 | 405 | Сценарий |
 
 Java представляет явные интерфейсы сервисов и зрелую экосистему транзакционных приложений; Go — компактные сервисные обработчики и явную обработку ошибок. Сравниваются одинаковые протоколы и одинаковые внешние гарантии, а не разные по полноте фреймворки.
 

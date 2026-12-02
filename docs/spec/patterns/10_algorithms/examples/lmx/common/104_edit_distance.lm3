@@ -24,7 +24,7 @@ EditCell:
     int: j
     return: int
     value:
-        throws: copy(FxSeqRead\read\throws) copy(FxApply\apply\throws) copy(FxSeqPredicate\truth\throws) ReceiverIndex
+        throws: copy(@FxSeqRead\read\throws) copy(@FxApply\apply\throws) copy(@FxSeqPredicate\truth\throws) ReceiverIndex
         @: first FxSeqRead\read(state\left; state\i - 1)
         @: second FxSeqRead\read(state\right; j - 1)
         @: flag FxApply\apply(state\same; FxTwo\make(first; second))

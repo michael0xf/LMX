@@ -79,7 +79,7 @@ C99Help_text_paths_cwalk:
             required: request observeBuffer
             return: int
             check:
-                throws: BridgeLowerError copy(observeBuffer\throws)
+                throws: BridgeLowerError copy(@observeBuffer\throws)
                 @C99Help_text_paths_cwalk\Contracts\ObserveBuffer: savedBuffer observeBuffer
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_text_paths_cwalk\Examples\usage\run(request := activeRequest)

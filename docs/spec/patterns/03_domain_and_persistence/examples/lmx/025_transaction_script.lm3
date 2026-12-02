@@ -12,5 +12,5 @@ Transfer:
         db\write(fromId; a - amount)
         db\write(toId; b + amount)
     execute:
-        throws: copy(partial\throws)
+        throws: copy(@partial\throws)
         db\atomic(body := partial(@body; (db; fromId; toId; amount)))

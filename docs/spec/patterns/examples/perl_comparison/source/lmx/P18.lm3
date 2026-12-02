@@ -16,7 +16,7 @@ Example:
     []char: replacement
     return: @
     run:
-        throws: copy(byteText\throws) copy(replace\throws) copy(partial\throws)
+        throws: copy(@byteText\throws) copy(@replace\throws) copy(@partial\throws)
         @: state ([]char: replacement ""; int: changed 0)
         sys\resize(state\replacement; length(replacement))
         state\replacement := replacement

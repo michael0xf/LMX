@@ -13,7 +13,7 @@ MatrixExpression:
     @: e
     return: @
     run:
-        throws: copy(`[*]`\throws) copy(`+`\throws)
+        throws: copy(@`[*]`\throws) copy(@`+`\throws)
         return: a [*] b + e
 
 ElementwiseExpression:
@@ -22,7 +22,7 @@ ElementwiseExpression:
     @: e
     return: @
     run:
-        throws: copy(fuse\throws) copy(`*`\throws) copy(`+`\throws)
+        throws: copy(@fuse\throws) copy(@`*`\throws) copy(@`+`\throws)
         return: fuse(a * b + e)
 
 SameCoordinates:
@@ -30,5 +30,5 @@ SameCoordinates:
     @: right
     return: @
     run:
-        throws: copy(`=`\throws)
+        throws: copy(@`=`\throws)
         return: left = right

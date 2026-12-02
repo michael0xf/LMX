@@ -1,5 +1,7 @@
 # Ordinary LMX models. These are DATA, not new runtime categories.
-# An uninitialized payload is not @0, a void result, or successful execution.
+# An uninitialized scalar/pointer payload is not @0, a void result, or success.
+# Every Array declaration already creates its instance descriptor in value.
+# Fresh mutable builders deep-merge only the template, then install live pointers.
 # Providers must fill the fields promised by their declared result contracts.
 # Fields written by the builders below have an explicit initializer. These
 # allocation defaults do not stand for an observed outcome: the builders fill
@@ -52,7 +54,7 @@ LmxServerReceiptMake:
     required: ok payload
     return: @LmxServerReceipt
     make:
-        @: result (copy(LmxServerReceipt))
+        @: result (merge(@LmxServerReceipt; ()))
         result\ok := ok
         result\payload := payload
         return: result
@@ -63,7 +65,7 @@ LmxServerDecide:
     required: finished observation
     return: @LmxServerDecision
     make:
-        @: result (copy(LmxServerDecision))
+        @: result (merge(@LmxServerDecision; ()))
         result\finished := finished
         result\observation := observation
         return: result
@@ -75,7 +77,7 @@ LmxServerExchangeMake:
     required: kind payload previous
     return: @LmxServerExchange
     make:
-        @: result (copy(LmxServerExchange))
+        @: result (merge(@LmxServerExchange; ()))
         sys\resize(result\kind; length(kind))
         result\kind := kind
         result\payload := payload

@@ -1,6 +1,6 @@
 {
   "schema": "lmx-draft-examples-cases-v1",
-  "revision": "2026-12-01",
+  "revision": "2026-12-02",
   "status": "DRAFT_PENDING_PRODUCTION",
   "execution": {
     "production_p0": "NOT_RUN",
@@ -133,8 +133,8 @@
       "id": "runtime_table",
       "canonical": "docs/runtime_server/examples/01_table_and_tree.lmx",
       "mirror": "src/runtime_server/01_table_and_tree.lmx",
-      "sha256": "18ee54fb1589c1ddd2ce2ceb7d572275098ca7da83ad9f4712e3509f80435351",
-      "bytes": 1397,
+      "sha256": "9ea7c47505c626726fab207906ed844d11831bda9281b14e167d18ee0bb5d08d",
+      "bytes": 1399,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -171,7 +171,9 @@
           "required_inputs": [],
           "declared_return": "int"
         }
-      ]
+      ],
+      "incoming_sha256": "18ee54fb1589c1ddd2ce2ceb7d572275098ca7da83ad9f4712e3509f80435351",
+      "source_revision_id": "runtime_table.v5.9ea7c47505c6"
     },
     {
       "id": "runtime_ask",
@@ -356,8 +358,8 @@
       "id": "map_messages",
       "canonical": "docs/com.mtk.map/examples/message_case.lmx",
       "mirror": "src/com.mtk.map/examples/message_case.lmx",
-      "sha256": "1a777361bc9ea752d841f38bbd6115fee77a95adaaa09780645f0087a5157c99",
-      "bytes": 1566,
+      "sha256": "cf31b8e75bacdcc28aa07fa0040643d2d1f1b9941fa97327854e8945d173a91e",
+      "bytes": 1571,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -556,14 +558,16 @@
           ],
           "declared_return": "int"
         }
-      ]
+      ],
+      "incoming_sha256": "1a777361bc9ea752d841f38bbd6115fee77a95adaaa09780645f0087a5157c99",
+      "source_revision_id": "map_messages.v5.cf31b8e75bac"
     },
     {
       "id": "map_tags",
       "canonical": "docs/com.mtk.map/examples/tag_cases.lmx",
       "mirror": "src/com.mtk.map/examples/tag_cases.lmx",
-      "sha256": "902caaf59451f1a83472af7c9dc85f93ad7395333d1e2a425c7e93c3ceaa824f",
-      "bytes": 7996,
+      "sha256": "de1ee7af078714d044adbe32eb36ac50f35dc004d992d7874fb448fce0a34e45",
+      "bytes": 8011,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -658,14 +662,16 @@
           "required_inputs": [],
           "declared_return": "int"
         }
-      ]
+      ],
+      "incoming_sha256": "902caaf59451f1a83472af7c9dc85f93ad7395333d1e2a425c7e93c3ceaa824f",
+      "source_revision_id": "map_tags.v5.de1ee7af0787"
     },
     {
       "id": "p0_integration",
       "canonical": "docs/com.mtk.map/p0/example.lmx",
       "mirror": "src/com.mtk.map/p0/example.lmx",
-      "sha256": "0f1748c102794e895d1d6923646799e5a94861e4c4e5d723b13ea13bdbb15214",
-      "bytes": 7844,
+      "sha256": "3becaa80c6b260040ac72fe55b5355f6225aaf4f2460701724c50da389215514",
+      "bytes": 7937,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -854,14 +860,16 @@
           ],
           "declared_return": "@"
         }
-      ]
+      ],
+      "incoming_sha256": "0f1748c102794e895d1d6923646799e5a94861e4c4e5d723b13ea13bdbb15214",
+      "source_revision_id": "p0_integration.v5.3becaa80c6b2"
     },
     {
       "id": "p0_cases",
       "canonical": "docs/com.mtk.map/p0/cases.lmx",
       "mirror": "src/com.mtk.map/p0/cases.lmx",
-      "sha256": "0470eea134855268d0f203aa48d33230753af7ac2adb71996ed662e56d80e310",
-      "bytes": 3107,
+      "sha256": "3349e9ab2ff16f8fda3926513263db1295ea9341866a170716cb620604ab425b",
+      "bytes": 3137,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -965,14 +973,16 @@
           "required_inputs": [],
           "declared_return": "int"
         }
-      ]
+      ],
+      "incoming_sha256": "0470eea134855268d0f203aa48d33230753af7ac2adb71996ed662e56d80e310",
+      "source_revision_id": "p0_cases.v5.3349e9ab2ff1"
     },
     {
       "id": "c_sqrt_wrapper",
       "canonical": "docs/core_catalog/core/wrapper_examples.lm3",
       "mirror": "src/core_catalog/wrapper_examples.lm3",
-      "sha256": "4e2ad3a9167f7f966abd37cdfcdb460467b674ae66d449e26bafc13af43c123e",
-      "bytes": 873,
+      "sha256": "d417e31d9c87959f1cfc0ff71585f67348d7d282240a691a57eda02224321836",
+      "bytes": 874,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -1014,9 +1024,12 @@
         {
           "entry": "mathExample\\sqrt",
           "target": "mathExample\\sqrtContext\\sqrt",
-          "written_target": "sqrtContext\\sqrt"
+          "written_target": "@sqrtContext\\sqrt",
+          "address_of_named_code": true
         }
-      ]
+      ],
+      "incoming_sha256": "4e2ad3a9167f7f966abd37cdfcdb460467b674ae66d449e26bafc13af43c123e",
+      "source_revision_id": "c_sqrt_wrapper.v5.d417e31d9c87"
     }
   ],
   "cases": [

@@ -601,11 +601,14 @@ type requirement resolves to that shared description. The existing graph and
 ownership model supply its lifetime; no per-value type box is needed.
 
 For an initialized typed record whose first value byte has address p, the type
-reference cell lies at `byteAddress(p) - sizeof(TypeRef)`. Load that cell once
+reference cell lies at `byteAddress(p) - LMX_POINTER_SIZE`. Load that cell once
 to obtain the description address. This is an explanatory ABI formula, not a
 new LMX receiver. The C spelling may be `typedef const Lmx *TypeRef;`.
-The width follows the reference ABI; it is not fixed at four bytes or universally
-at sizeof(size_t). Keep the TypeRef immediately before the payload; alignment
+The platform-dependent pointer width is named LMX_POINTER_SIZE, in bytes.
+In the C projection it is defined as sizeof(TypeRef); B = LMX_POINTER_SIZE.
+It is independent of size_t, which is used for sizes and lengths. TypeRef remains
+one direct descriptor pointer, not an integer ID or a second field. Keep it
+immediately before the payload; alignment
 padding goes before the prefix or between records, so record size and stride
 must account for TypeRef width and payload alignment.
 
@@ -751,7 +754,7 @@ The author-approved prefix forms are `@Model: p`, `@int: left`, `[]Model: arr`, 
 
 Sized array requirements such as `[][3]int` and `[2][5]Struct` are also complete TYPE heads; anonymous and named initializers follow the same receiver contract ([sized axes](#sized-array-requirements)).
 
-Array and pointer constructors are prefixes in every TYPE position, including standalone type expressions. `[5]type` describes the Array type without declaring a name. `type[5]` reads a physical index, and `struct\[5]type` selects occurrence 5 of the field named `type`. In TYPE `@type` denotes the address type, while in VALUE the same spelling takes the address. The named declaration contract is `R: name [initializer]`, with the complete requirement supplied by the resolved head R. The head `type[n]: args` calls the ordinary target selected by indexing type at n. A sized declaration is written `[n]type: args` and an indexed write is `type[n] := value`. A raw NAME is consumed before lookup; the optional initializer follows the ordinary value/admission contract. `int: x`, `[]: pending`, `[]T: pending`, `@: p`, and `@T: p` preserve uninitialized absence when no value is supplied. The array receivers additionally accept their explicit anonymous square-group forms; this is their declared contract, not a P0 rewrite. In `@: ptr @myModel`, `@myModel` supplies the target of the void pointer `ptr`. The declaration `@Model: ptr @myModel` puts the `Model` requirement for that target in the head. The duplicate-variable prohibition, const/immutable writes, and DATA/CODE roles remain ordinary. An existing name cannot change how the receiver classifies a written declaration name.
+Array and pointer constructors are prefixes in every TYPE position, including standalone type expressions. `[5]type` describes the Array type without declaring a name. `type[5]` reads a physical index, and `struct\[5]type` selects occurrence 5 of the field named `type`. In TYPE `@type` denotes the address type, while in VALUE the same spelling takes the address. The named declaration contract is `R: name [initializer]`, with the complete requirement supplied by the resolved head R. The head `type[n]: args` calls the ordinary target selected by indexing type at n. A sized declaration is written `[n]type: args` and an indexed write is `type[n] := value`. A raw NAME is consumed before lookup; the optional initializer follows the ordinary value/admission contract. `int: x`, `@: p`, and `@T: p` preserve uninitialized absence when no value is supplied. By contrast, `[]: pending` and `[]T: pending` immediately construct an Array instance descriptor in value; they never produce uninit:Array. An unspecified extent makes this a dynamic Array, while complete fixed extents allocate element storage immediately without capacity. The array receivers additionally accept their explicit anonymous square-group forms; this is their declared contract, not a P0 rewrite. In `@: ptr @myModel`, `@myModel` supplies the target of the void pointer `ptr`. The declaration `@Model: ptr @myModel` puts the `Model` requirement for that target in the head. The duplicate-variable prohibition, const/immutable writes, and DATA/CODE roles remain ordinary. An existing name cannot change how the receiver classifies a written declaration name.
 
 A typed reference declaration is `@Model: ptr @Other`, and `@Model: ptr 0` initializes a null pointer of that requirement. The old `@: ptr Model Other` reading is withdrawn. `@: ptr Model: Other` contains a nested call in a CODE-reading position, not a special typed-candidate pair. Normal admission neither writes to Model nor invents an addressable temporary target. The candidate is evaluated once before the ordinary binding/write. An outer `ptr: ...` remains a DATA declaration of a Structure or a CODE call; it does not replace the reference receiver's own declared NAME role.
 

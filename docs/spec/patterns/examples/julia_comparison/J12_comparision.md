@@ -39,8 +39,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 409 | 792 | 24 |
-| LMX функциональный | 159 | 233 | 11 |
+| LMX процедурный | 415 | 821 | 25 |
+| LMX функциональный | 161 | 235 | 11 |
 | Julia | <span style="color:#176233"><u>90</u></span> | 109 | 5 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -52,7 +52,7 @@ Example:
     []int: xs
     return: @
     run:
-        throws: copy(FxSeqPush\append\throws) copy(record\throws)
+        throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
         []@: out []
         int: i 0
         while: i < length(xs)
@@ -67,14 +67,15 @@ Example:
                 if: j = length(out)
                     @: group (@: key 0; @: items 0)
                     group\key := (key record)
-                    group\items := (copy(()))
+                    @: items ()
+                    group\items := items
                     FxSeqPush\append(out; group)
                 FxSeqPush\append(out[j]\items; (xs[i] record))
             i += 1
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J12.lm3). 409 непробельных символов; 24 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J12.lm3). 415 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -90,11 +91,11 @@ Example:
     []int: xs
     return: @
     run:
-        throws: copy(groupBy\throws) copy(unique\throws)
+        throws: copy(@groupBy\throws) copy(@unique\throws)
         return: groupBy(unique(xs); @Parity\key)
 ```
 
-[Полный исходник](source/lmx/J12.lm3). 159 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J12.lm3). 161 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

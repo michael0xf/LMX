@@ -142,7 +142,7 @@
         {
           "name": "FxRecordOperands",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-          "file_sha256": "3967eb2234015fc78529179d9ee05b8b6e4184504b93d369575fce54e313888a",
+          "file_sha256": "aa147aceb9f8ba741c654c19c1b9eea5c7958fa1383f4f524269971b48ee9012",
           "sha256": "f248cd53fe26e119b8382d761b65f6e96f29392097573eadeb07185418218634"
         },
         {
@@ -357,7 +357,7 @@
         "https://www.lispworks.com/documentation/HyperSpec/Body/s_fn.htm"
       ],
       "dependency_role": "selected_clients",
-      "lmx": "FxPartial:\n    @: operation\n    @: prefix\n    return: @\n    partial:\n        throws: copy(@FxThrows\\capture)\n        @: target operation\n        @: info FxKernel\\signature(subject := target)\n        int: n length(info\\inputTypes)\n        int: k length(prefix)\n        if: k > n\n            throw: FxArity()\n        @: captured FxCapturePrefix\\capture(info\\inputTypes; prefix)\n        @: remaining FxSlice\\slice(info\\inputTypes; k; n - k)\n        @: contract FxSignatures\\make(remaining; info\\resultType)\n        @: policy FxPrefixPolicy\\make(target; captured)\n        return: FxWrap\\make(contract; @FxForwardEngine\\run; (copy(())); info\\throws; policy)\n",
+      "lmx": "FxPartial:\n    @: operation\n    @: prefix\n    return: @\n    partial:\n        throws: copy(@FxThrows\\capture)\n        @: target operation\n        @: info FxKernel\\signature(subject := target)\n        int: n length(info\\inputTypes)\n        int: k length(prefix)\n        if: k > n\n            throw: FxArity()\n        @: captured FxCapturePrefix\\capture(info\\inputTypes; prefix)\n        @: remaining FxSlice\\slice(info\\inputTypes; k; n - k)\n        @: contract FxSignatures\\make(remaining; info\\resultType)\n        @: policy FxPrefixPolicy\\make(target; captured)\n        @: emptyPayload ()\n        return: FxWrap\\make(contract; @FxForwardEngine\\run; emptyPayload; info\\throws; policy)\n",
       "foreign": "(in-package #:lmx-sbcl-reference)\n\n(defun partial-values (operation arity prefix)\n  (function-value operation)\n  (check-type arity (integer 0 *))\n  (sequence-value prefix)\n  (let* ((captured (coerce (snapshot prefix) 'list))\n         (remaining (- arity (length captured))))\n    (when (minusp remaining) (error \"Prefix exceeds positional arity\"))\n    (lambda (&rest actuals)\n      (unless (= (length actuals) remaining)\n        (error \"Expected ~D residual arguments, got ~D\"\n               remaining (length actuals)))\n      (apply operation (append captured actuals)))))\n",
       "source_files": {
         "lmx": "source/implementations/lmx/SI05.lmx",
@@ -367,8 +367,8 @@
         {
           "name": "FxPartial",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-          "file_sha256": "3967eb2234015fc78529179d9ee05b8b6e4184504b93d369575fce54e313888a",
-          "sha256": "735aab8cb6888633ee818051a93452a9a71cb795bd05dcc20e52bc4a3461534e"
+          "file_sha256": "aa147aceb9f8ba741c654c19c1b9eea5c7958fa1383f4f524269971b48ee9012",
+          "sha256": "06219f1c32ad86a0cdcf20af6bdaf4c3a01aa553dff94c1539e000c93ba8530f"
         }
       ],
       "shared_lmx_definitions": [
@@ -429,10 +429,10 @@
       },
       "metrics": {
         "LMX": {
-          "characters_with_whitespace": 653,
-          "characters_without_whitespace": 482,
-          "nonblank_lines": 17,
-          "utf8_bytes": 653
+          "characters_with_whitespace": 682,
+          "characters_without_whitespace": 500,
+          "nonblank_lines": 18,
+          "utf8_bytes": 682
         },
         "Common Lisp": {
           "characters_with_whitespace": 573,
@@ -579,10 +579,10 @@
   },
   "totals": {
     "LMX": {
-      "characters_with_whitespace": 14415,
-      "characters_without_whitespace": 9075,
-      "nonblank_lines": 433,
-      "utf8_bytes": 14415
+      "characters_with_whitespace": 14444,
+      "characters_without_whitespace": 9093,
+      "nonblank_lines": 434,
+      "utf8_bytes": 14444
     },
     "Common Lisp": {
       "characters_with_whitespace": 7585,

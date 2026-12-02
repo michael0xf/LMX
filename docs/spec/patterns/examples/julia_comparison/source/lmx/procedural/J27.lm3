@@ -3,7 +3,7 @@ Example:
     @: next
     return: @
     run:
-        throws: copy(sys\resize\throws)
+        throws: copy(@sys\resize\throws)
         int: n length(values)
         []int: same []
         sys\resize(same; n)

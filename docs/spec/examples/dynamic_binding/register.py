@@ -64,7 +64,7 @@ def expected_files():
         'Статус production P0/translator/runtime — NOT_RUN.\n\n'
         'Воспроизведение: `python3 -B docs/spec/examples/dynamic_binding/register.py`; '
         'проверка без записи — `--check`.\n')
-    outputs[HERE.parents[1] / 'validation/dynamic_binding_examples_20261130.json'] = encoded({
+    outputs[HERE.parents[1] / ('validation/dynamic_binding_examples_' + catalogue['revision'].replace('-', '') + '.json')] = encoded({
         'schema': 'lmx-binding-example-source-sync-v1', 'revision': catalogue['revision'],
         'status': 'SOURCE_MIRROR_SYNC', 'sources': sources,
         'source_count': len(sources), 'observation_count': len(catalogue['cases']),

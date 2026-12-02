@@ -27,7 +27,9 @@ parent/length/storage, без VoidArray, native, capacity и shape. Ссылка
 Array адресует заголовок; Structure/Array<@> хранит `void *`, Array<T> — плотные T.
 Каждая графовая запись, включая примитивы, содержит прямой TypeRef непосредственно
 перед payload. Это адрес канонической неизменяемой системной Structure полного
-нормализованного LEFT, не int-счётчик/индекс. Ширина — sizeof(TypeRef), padding
+нормализованного LEFT, не int-счётчик/индекс. Ширина B = LMX_POINTER_SIZE
+в байтах; в C LMX_POINTER_SIZE определяется как sizeof(TypeRef). Размер size_t
+с ней не связан: size_t служит для размеров/длин. Второго поля префикса нет. Padding
 перед префиксом обеспечивает выравнивание ссылки и payload. Допустимое scalar/pointer
 uninit имеет только TypeRef. У Array всегда есть дескриптор экземпляра в value. Плотные элементы и native-локали не получают отдельных префиксов.
 [Раскладка L2 и поясняющий C-код](L2_spec_ru.md#value-record).

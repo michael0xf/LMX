@@ -72,7 +72,7 @@ C99Help_media_dr_flac:
             required: request observeCurrentFrame
             return: int
             check:
-                throws: BridgeLowerError copy(observeCurrentFrame\throws)
+                throws: BridgeLowerError copy(@observeCurrentFrame\throws)
                 @C99Help_media_dr_flac\Contracts\ObserveCurrentFrame: savedCurrentFrame observeCurrentFrame
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_media_dr_flac\Examples\usage\run(request := activeRequest)

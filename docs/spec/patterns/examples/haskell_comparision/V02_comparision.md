@@ -39,7 +39,7 @@ TicketCode:
     []char: candidate
     return: int
     accepts:
-        throws: copy(matches\throws)
+        throws: copy(@matches\throws)
         return: matches(byteText(candidate); (within("A"; "Z") times 2) then "-" then (asciiDigit times 2))
 ```
 

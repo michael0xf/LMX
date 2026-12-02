@@ -39,8 +39,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 523 | 903 | 30 |
-| LMX функциональный | 316 | 414 | 14 |
+| LMX процедурный | 527 | 907 | 30 |
+| LMX функциональный | 321 | 419 | 14 |
 | Julia | <span style="color:#176233"><u>105</u></span> | 127 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -53,7 +53,7 @@ Example:
     int: baseline
     return: @
     run:
-        throws: copy(FxSeqRead\read\throws) copy(FxSeqInfo\get\throws) copy(sys\resize\throws) copy(record\throws) FxShape
+        throws: copy(@FxSeqRead\read\throws) copy(@FxSeqInfo\get\throws) copy(@sys\resize\throws) copy(@record\throws) FxShape
         []@: out []
         if: length(rows) = 0
             return: out
@@ -80,7 +80,7 @@ Example:
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J19.lm3). 523 непробельных символов; 30 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J19.lm3). 527 непробельных символов; 30 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -90,7 +90,7 @@ ChannelTotal:
     @: column
     return: int
     value:
-        throws: copy(sum\throws)
+        throws: copy(@sum\throws)
         return: \sum(column) - baseline * length(column)
 
 Example:
@@ -98,11 +98,11 @@ Example:
     int: baseline
     return: @
     run:
-        throws: copy(partial\throws) copy(transpose\throws) copy(map\throws) copy(ChannelTotal\value\throws)
+        throws: copy(@partial\throws) copy(@transpose\throws) copy(@map\throws) copy(@ChannelTotal\value\throws)
         return: map(transpose(rows); partial(@ChannelTotal\value; (baseline)))
 ```
 
-[Полный исходник](source/lmx/J19.lm3). 316 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J19.lm3). 321 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

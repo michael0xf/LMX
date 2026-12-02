@@ -551,10 +551,10 @@
     {
       "name": "FxPartial",
       "source": "../../LMX_Fn_Receivers/src/generic_functions.lmx",
-      "sha256": "735aab8cb6888633ee818051a93452a9a71cb795bd05dcc20e52bc4a3461534e",
-      "characters": 653,
-      "nonwhitespace": 482,
-      "nonblank_lines": 17
+      "sha256": "06219f1c32ad86a0cdcf20af6bdaf4c3a01aa553dff94c1539e000c93ba8530f",
+      "characters": 682,
+      "nonwhitespace": 500,
+      "nonblank_lines": 18
     },
     {
       "name": "FxPrefixPolicy",
@@ -1079,9 +1079,9 @@
     {
       "name": "RxCursorFactory",
       "source": "../../LMX_Fn_Receivers/src/regex/support.lmx",
-      "sha256": "3cdfade7128b0fa25893b99e88c5eb9c1d0b8329c0e9646bea345bfcbeb22923",
-      "characters": 255,
-      "nonwhitespace": 176,
+      "sha256": "8b5af03bcb32cc964cbcc82266e7ffe4df0a1f2984d981d54b49c593c9d9bb57",
+      "characters": 256,
+      "nonwhitespace": 177,
       "nonblank_lines": 10
     },
     {
@@ -1103,9 +1103,9 @@
     {
       "name": "RxEachMatch",
       "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-      "sha256": "9a1acefdb77ff2e4c8e73b2f58877059e1dd56928af5ab7fccd3230aafb0b80c",
-      "characters": 507,
-      "nonwhitespace": 378,
+      "sha256": "dc6ab4aed72fb7ae6c0490c50b432fa7cefe368041fee4c8f5cb7b20d24d56bf",
+      "characters": 508,
+      "nonwhitespace": 379,
       "nonblank_lines": 14
     },
     {
@@ -1255,9 +1255,9 @@
     {
       "name": "RxPatternFactory",
       "source": "../../LMX_Fn_Receivers/src/regex/support.lmx",
-      "sha256": "c4ba307231ce900972c5ec5b6c4b4c086b4404ec33c31f88af3d9d01d7dbe32a",
-      "characters": 260,
-      "nonwhitespace": 181,
+      "sha256": "5e038f8702f97ad46c37cc2f0c0baf3cbf3377fc10ee48d465184220250ad7b2",
+      "characters": 261,
+      "nonwhitespace": 182,
       "nonblank_lines": 10
     },
     {
@@ -1623,14 +1623,14 @@
   ],
   "unique_definitions": 165,
   "unique_lmx_total": {
-    "characters": 79085,
-    "nonwhitespace": 52175,
-    "nonblank_lines": 2554
+    "characters": 79117,
+    "nonwhitespace": 52196,
+    "nonblank_lines": 2555
   },
   "shared_not_in_primary": {
-    "characters": 50901,
-    "nonwhitespace": 33681,
-    "nonblank_lines": 1694
+    "characters": 50932,
+    "nonwhitespace": 33701,
+    "nonblank_lines": 1695
   },
   "unpaired_functions": [
     "collect",

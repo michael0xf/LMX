@@ -30,8 +30,8 @@ LongWord получает minimum явным аргументом, которы�
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 577 | 1022 | 32 |
-| LMX функциональный | 472 | 591 | 15 |
+| LMX процедурный | 580 | 1025 | 32 |
+| LMX функциональный | 480 | 599 | 15 |
 | Perl | <span style="color:#176233"><u>182</u></span> | 232 | 8 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -50,7 +50,7 @@ Example:
     int: minimum
     return: @
     run:
-        throws: copy(sys\resize\throws) copy(FxSeqPush\append\throws) copy(record\throws)
+        throws: copy(@sys\resize\throws) copy(@FxSeqPush\append\throws) copy(@record\throws)
         []@: out []
         int: skipped 0
         int: i 0
@@ -74,7 +74,7 @@ Example:
         return: (out; skipped)
 ```
 
-Канонические части полного исходника: [ascii.lm3](source/lmx/common/ascii.lm3), [P17.lm3](source/lmx/procedural/P17.lm3). 577 непробельных символов; 32 непустых строк. Все объявления и Throws включены.
+Канонические части полного исходника: [ascii.lm3](source/lmx/common/ascii.lm3), [P17.lm3](source/lmx/procedural/P17.lm3). 580 непробельных символов; 32 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -91,13 +91,13 @@ Example:
     int: minimum
     return: @
     run:
-        throws: copy(partial\throws) copy(byteText\throws) copy(atLeast\throws) copy(eachMatch\throws) copy(collect\throws) copy(map\throws) copy(matchedValue\throws) copy(filter\throws)
+        throws: copy(@partial\throws) copy(@byteText\throws) copy(@atLeast\throws) copy(@eachMatch\throws) copy(@collect\throws) copy(@map\throws) copy(@matchedValue\throws) copy(@filter\throws)
         @: words map(collect(eachMatch(byteText(text); (asciiLetter atLeast 1))); matchedValue)
         @: selected filter(words; partial(@LongWord\test; (minimum)))
         return: (selected; length(words) - length(selected))
 ```
 
-[Полный исходник](source/lmx/P17.lm3). 472 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P17.lm3). 480 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

@@ -37,31 +37,32 @@ Steps:
 Trampoline:
     int: n
     return: @
-    Throws: copy(partial\throws) FxCallFailure
+    Throws: copy(@partial\throws) FxCallFailure
     lib:
         int: x
         int: n
         @: next
         f:
-            throws: copy(Throws)
+            throws: copy(@Throws)
             if: n = 0
                 return: done(x)
             return: more(thunk := partial(next; (n - 1)))
+    ---
     evenStep:
-        throws: copy(Throws)
+        throws: copy(@Throws)
         return: lib\f(1; n; @oddStep)
     oddStep:
-        throws: copy(Throws)
+        throws: copy(@Throws)
         return: lib\f(0; n; @evenStep)
     Example:
         int: n
         return: int
         run:
-            throws: copy(Throws)
+            throws: copy(@Throws)
             return: \trampoline(evenStep(n))
 ```
 
-[Полный исходник](examples/lmx/083_trampoline.lm3). 349 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/083_trampoline.lm3). 357 непробельных символов; 26 непустых строк. Все объявления и Throws включены.
 
 
 ## Haskell
@@ -108,7 +109,7 @@ object TrampolineExample {
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
 | LMX — процедурный | <span style="color:#176233"><u>82</u></span> | 10 |
-| LMX — функциональный | 349 | 25 |
+| LMX — функциональный | 357 | 26 |
 | Haskell | 307 | 10 |
 | Scala | 265 | 8 |
 

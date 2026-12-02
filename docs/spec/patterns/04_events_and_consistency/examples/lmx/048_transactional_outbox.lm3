@@ -7,7 +7,7 @@ OutboxMessage:
         db\updateAccount(accountId; cents)
         db\insertOutbox(eventId; accountId; cents)
     execute:
-        throws: copy(partial\throws)
+        throws: copy(@partial\throws)
         db\atomic(body := partial(@write; (db; accountId; cents; eventId)))
 
 RelayMessage:

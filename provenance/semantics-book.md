@@ -966,10 +966,13 @@ A thin handle does not prove resource validity or authority; its wrapper contrac
 не требуется.
 
 Если p — адрес первого байта значения инициализированной типизированной записи,
-ячейка ссылки на тип находится по `byteAddress(p) - sizeof(TypeRef)`. Одно чтение
+ячейка ссылки на тип находится по `byteAddress(p) - LMX_POINTER_SIZE`. Одно чтение
 этой ячейки получает адрес описания. Это поясняющая формула ABI, не новый ресивер
 LMX. В C допустимо пояснение `typedef const Lmx *TypeRef;`. Ширина определяется
-ABI ссылки, а не постоянными четырьмя байтами и не обязательно sizeof(size_t).
+платформой и называется LMX_POINTER_SIZE в байтах. C-проекция определяет
+её как sizeof(TypeRef); B = LMX_POINTER_SIZE. Она не связывается с размером
+size_t: этот тип служит для размеров и длин. TypeRef остаётся одним прямым
+указателем на дескриптор, не числовым ID и не дополнительным полем.
 TypeRef находится непосредственно перед нагрузкой; выравнивающие промежутки
 располагаются перед префиксом либо между записями. Размер и шаг записи поэтому
 учитывают ширину TypeRef и выравнивание нагрузки.
@@ -1079,7 +1082,7 @@ Holder:
 
 Размерные требования массивов, например `[][3]int` и `[2][5]Struct`, также являются полными TYPE-головами; анонимные и именованные инициализаторы следуют одному договору ресивера ([размеры осей](#sized-array-requirements)).
 
-Все конструкторы массива и указателя в TYPE пишутся слева и действуют в самостоятельном выражении. `[5]type` обозначает тип массива без объявления имени; `type[5]` читает физический индекс, а `struct\[5]type` выбирает вхождение 5 поля с именем `type`. В TYPE `@type` обозначает тип адреса, а в VALUE та же форма берёт адрес. Именованный объявляющий контракт — `R: name [initializer]`, полное требование задаёт разрешённая голова R. Голова `type[n]: args` вызывает обычную цель, выбранную индексом n от type. Размерная декларация пишется `[n]type: args`, индексированная запись — `type[n] := value`. Сырое NAME потребляется до поиска; необязательный инициализатор следует обычному контракту значения и допуска. `int: x`, `[]: pending`, `[]T: pending`, `@: p` и `@T: p` без значения сохраняют неинициализированное отсутствие. Ресиверы массивов дополнительно принимают свои явные формы анонимной квадратной группы; это их объявленный контракт, а не переписывание P0. В `@: ptr @myModel` значение `@myModel` задаёт цель void-указателя `ptr`. Запись `@Model: ptr @myModel` задаёт для той же цели требование `Model` в голове объявления. Запрет дублирующих переменных, записи const/immutable и роли DATA/CODE остаются обычными. Существующее имя не может изменить то, как ресивер классифицирует записанное имя объявления.
+Все конструкторы массива и указателя в TYPE пишутся слева и действуют в самостоятельном выражении. `[5]type` обозначает тип массива без объявления имени; `type[5]` читает физический индекс, а `struct\[5]type` выбирает вхождение 5 поля с именем `type`. В TYPE `@type` обозначает тип адреса, а в VALUE та же форма берёт адрес. Именованный объявляющий контракт — `R: name [initializer]`, полное требование задаёт разрешённая голова R. Голова `type[n]: args` вызывает обычную цель, выбранную индексом n от type. Размерная декларация пишется `[n]type: args`, индексированная запись — `type[n] := value`. Сырое NAME потребляется до поиска; необязательный инициализатор следует обычному контракту значения и допуска. `int: x`, `@: p` и `@T: p` без значения сохраняют неинициализированное отсутствие. Напротив, `[]: pending` и `[]T: pending` сразу создают дескриптор экземпляра Array в value и никогда не дают uninit:Array. Неуказанная длина оси делает Array динамическим; полностью заданные длины сразу выделяют фиксированное storage без capacity. Ресиверы массивов дополнительно принимают свои явные формы анонимной квадратной группы; это их объявленный контракт, а не переписывание P0. В `@: ptr @myModel` значение `@myModel` задаёт цель void-указателя `ptr`. Запись `@Model: ptr @myModel` задаёт для той же цели требование `Model` в голове объявления. Запрет дублирующих переменных, записи const/immutable и роли DATA/CODE остаются обычными. Существующее имя не может изменить то, как ресивер классифицирует записанное имя объявления.
 
 Типизированное объявление ссылки — `@Model: ptr @Other`, а `@Model: ptr 0` инициализирует нулевой указатель этого требования. Прежнее чтение `@: ptr Model Other` снято. `@: ptr Model: Other` содержит вложенный вызов в позиции чтения CODE, а не особую пару «типизированный кандидат». Обычный допуск не пишет в Model и не придумывает адресуемую временную цель. Кандидат вычисляется один раз до обычного связывания или записи. Внешнее `ptr: ...` остаётся объявлением DATA Structure или вызовом CODE; оно не заменяет собственную объявленную роль NAME у ресивера ссылки.
 
@@ -1459,11 +1462,14 @@ type requirement resolves to that shared description. The existing graph and
 ownership model supply its lifetime; no per-value type box is needed.
 
 For an initialized typed record whose first value byte has address p, the type
-reference cell lies at `byteAddress(p) - sizeof(TypeRef)`. Load that cell once
+reference cell lies at `byteAddress(p) - LMX_POINTER_SIZE`. Load that cell once
 to obtain the description address. This is an explanatory ABI formula, not a
 new LMX receiver. The C spelling may be `typedef const Lmx *TypeRef;`.
-The width follows the reference ABI; it is not fixed at four bytes or universally
-at sizeof(size_t). Keep the TypeRef immediately before the payload; alignment
+The platform-dependent pointer width is named LMX_POINTER_SIZE, in bytes.
+In the C projection it is defined as sizeof(TypeRef); B = LMX_POINTER_SIZE.
+It is independent of size_t, which is used for sizes and lengths. TypeRef remains
+one direct descriptor pointer, not an integer ID or a second field. Keep it
+immediately before the payload; alignment
 padding goes before the prefix or between records, so record size and stride
 must account for TypeRef width and payload alignment.
 
@@ -1609,7 +1615,7 @@ The author-approved prefix forms are `@Model: p`, `@int: left`, `[]Model: arr`, 
 
 Sized array requirements such as `[][3]int` and `[2][5]Struct` are also complete TYPE heads; anonymous and named initializers follow the same receiver contract ([sized axes](#sized-array-requirements)).
 
-Array and pointer constructors are prefixes in every TYPE position, including standalone type expressions. `[5]type` describes the Array type without declaring a name. `type[5]` reads a physical index, and `struct\[5]type` selects occurrence 5 of the field named `type`. In TYPE `@type` denotes the address type, while in VALUE the same spelling takes the address. The named declaration contract is `R: name [initializer]`, with the complete requirement supplied by the resolved head R. The head `type[n]: args` calls the ordinary target selected by indexing type at n. A sized declaration is written `[n]type: args` and an indexed write is `type[n] := value`. A raw NAME is consumed before lookup; the optional initializer follows the ordinary value/admission contract. `int: x`, `[]: pending`, `[]T: pending`, `@: p`, and `@T: p` preserve uninitialized absence when no value is supplied. The array receivers additionally accept their explicit anonymous square-group forms; this is their declared contract, not a P0 rewrite. In `@: ptr @myModel`, `@myModel` supplies the target of the void pointer `ptr`. The declaration `@Model: ptr @myModel` puts the `Model` requirement for that target in the head. The duplicate-variable prohibition, const/immutable writes, and DATA/CODE roles remain ordinary. An existing name cannot change how the receiver classifies a written declaration name.
+Array and pointer constructors are prefixes in every TYPE position, including standalone type expressions. `[5]type` describes the Array type without declaring a name. `type[5]` reads a physical index, and `struct\[5]type` selects occurrence 5 of the field named `type`. In TYPE `@type` denotes the address type, while in VALUE the same spelling takes the address. The named declaration contract is `R: name [initializer]`, with the complete requirement supplied by the resolved head R. The head `type[n]: args` calls the ordinary target selected by indexing type at n. A sized declaration is written `[n]type: args` and an indexed write is `type[n] := value`. A raw NAME is consumed before lookup; the optional initializer follows the ordinary value/admission contract. `int: x`, `@: p`, and `@T: p` preserve uninitialized absence when no value is supplied. By contrast, `[]: pending` and `[]T: pending` immediately construct an Array instance descriptor in value; they never produce uninit:Array. An unspecified extent makes this a dynamic Array, while complete fixed extents allocate element storage immediately without capacity. The array receivers additionally accept their explicit anonymous square-group forms; this is their declared contract, not a P0 rewrite. In `@: ptr @myModel`, `@myModel` supplies the target of the void pointer `ptr`. The declaration `@Model: ptr @myModel` puts the `Model` requirement for that target in the head. The duplicate-variable prohibition, const/immutable writes, and DATA/CODE roles remain ordinary. An existing name cannot change how the receiver classifies a written declaration name.
 
 A typed reference declaration is `@Model: ptr @Other`, and `@Model: ptr 0` initializes a null pointer of that requirement. The old `@: ptr Model Other` reading is withdrawn. `@: ptr Model: Other` contains a nested call in a CODE-reading position, not a special typed-candidate pair. Normal admission neither writes to Model nor invents an addressable temporary target. The candidate is evaluated once before the ordinary binding/write. An outer `ptr: ...` remains a DATA declaration of a Structure or a CODE call; it does not replace the reference receiver's own declared NAME role.
 

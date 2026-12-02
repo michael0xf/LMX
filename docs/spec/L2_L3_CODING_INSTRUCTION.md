@@ -397,8 +397,11 @@ A copied method pointer uses its original parent/DATA. Independent mutable recor
 Read every graph record's type through its direct TypeRef: a reference to the
 canonical immutable system Structure of the complete normalized LEFT. It is not
 an int counter/index or a packed tag. The pointer prefix is immediately before
-initialized payload: byteAddress(p)-sizeof(TypeRef), loaded once to obtain the
-metadata address. Align both pointer and payload, padding before the prefix;
+initialized payload: byteAddress(p)-LMX_POINTER_SIZE, loaded once to obtain the
+metadata address. LMX_POINTER_SIZE is the platform-dependent pointer width
+in bytes, defined as sizeof(TypeRef) in the C projection. It has no required
+equality with sizeof(size_t); size_t is used for sizes/lengths. The one prefix
+slot stores the direct pointer, without a second field. Align both pointer and payload, padding before the prefix;
 uninit contains only TypeRef. Dense elements and arbitrary native locals have
 no individual record prefix. Ownership intervals never determine type.
 [L2 physical ABI](L2_spec_en.md#value-record). A complete type description adds

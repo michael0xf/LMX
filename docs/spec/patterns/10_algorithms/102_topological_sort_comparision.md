@@ -51,7 +51,7 @@ Topological:
     @: traverse
     return: @FxMaybe
     run:
-        throws: copy(AlgorithmArray\make\throws) copy(FxSeqAllocate\make\throws) copy(FxApply\apply\throws) FxRecordArity
+        throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) copy(@FxApply\apply\throws) FxRecordArity
         @: state (@: graph 0; int: n 0; @: degree 0; @: queue 0; int: head 0; int: tail 0)
         state\graph := graph
         state\n := length(graph)
@@ -106,7 +106,7 @@ TopoProcedural:
     @: state
     return: int
     run:
-        throws: copy(TopoCount\run\throws) copy(TopoEnqueue\run\throws) copy(TopoRemove\run\throws)
+        throws: copy(@TopoCount\run\throws) copy(@TopoEnqueue\run\throws) copy(@TopoRemove\run\throws)
         int: i 0
         while: i < state\n
             @: row state\graph[i]
@@ -140,14 +140,14 @@ TopoRow:
     @: row
     return: int
     count:
-        throws: copy(foldl\throws) copy(partial\throws)
+        throws: copy(@foldl\throws) copy(@partial\throws)
         return: \foldl(row; (0 record); partial(@TopoCount\run; (state)))
 
 TopoVisit:
     @: state
     return: int
     next:
-        throws: copy(foldl\throws) copy(partial\throws) Stop ReceiverIndex
+        throws: copy(@foldl\throws) copy(@partial\throws) Stop ReceiverIndex
         if: state\head = state\tail
             throw: Stop()
         int: vertex state\queue[state\head]
@@ -159,7 +159,7 @@ TopoFunctional:
     @: state
     return: int
     run:
-        throws: copy(map\throws) copy(range\throws) copy(collect\throws) copy(partial\throws)
+        throws: copy(@map\throws) copy(@range\throws) copy(@collect\throws) copy(@partial\throws)
         map(state\graph; partial(@TopoRow\count; (state)))
         map(range(0; state\n); partial(@TopoEnqueue\run; (state)))
         collect(partial(@TopoVisit\next; (state)))
@@ -235,8 +235,8 @@ final class TopologicalExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1571 | 88 |
-| LMX — функциональный | 1816 | 89 |
+| LMX — процедурный | 1579 | 88 |
+| LMX — функциональный | 1829 | 89 |
 | Python | <span style="color:#176233"><u>333</u></span> | 15 |
 | Java | 423 | 18 |
 

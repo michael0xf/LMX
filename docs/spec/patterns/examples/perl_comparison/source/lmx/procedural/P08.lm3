@@ -3,7 +3,7 @@ Example:
     int: limit
     return: @
     run:
-        throws: copy(sys\resize\throws) copy(FxSeqInfo\get\throws) copy(FxSeqAllocate\make\throws) copy(FxSeqRead\read\throws) copy(FxSeqStore\write\throws)
+        throws: copy(@sys\resize\throws) copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws)
         @: info FxSeqInfo\get(items)
         @: out FxSeqAllocate\make(info\arrayType; length(items))
         int: i 0

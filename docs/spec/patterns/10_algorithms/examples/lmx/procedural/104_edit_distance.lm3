@@ -4,7 +4,7 @@ EditDistance:
     @: same
     return: int
     run:
-        throws: copy(FxSeqAllocate\make\throws) copy(EditCell\value\throws)
+        throws: copy(@FxSeqAllocate\make\throws) copy(@EditCell\value\throws)
         @: state EditPrepare\make(left; right; same)
         int: m length(right)
         state\previous := FxSeqAllocate\make([]int; m + 1)

@@ -254,7 +254,7 @@ to `storage`, or a pointer directly, depending on the `type` field of the
 `{type value}` record and the specific way the arena is organized. For an Array, value contains the instance descriptor; a pointer-to-Array value
 contains a pointer instead. The payload occupies exactly its described storage. Elements and slots
 remain in the separate backing named by Lmx.storage. The logical record size is
-`sizeof(TypeRef) + payload_size(type)`; it is neither a largest-value reservation
+`LMX_POINTER_SIZE + payload_size(type)`; it is neither a largest-value reservation
 nor a C union. `uninit:T` contains only its TypeRef to the absence description:
 zero payload bytes and no reserved future T cell ([§3.1](#uninit-record-control)).
 
@@ -264,18 +264,22 @@ selects `S\x`, not `S\int\x`; this is the declaration's physical encoding, not
 deletion of its source ([semantics](LMX_semantics.en.md#primitive-declaration-is-the-element)).
 
 For a genuine initialized record, p points to its first payload byte. The prefix
-cell is at `byteAddress(p) - sizeof(TypeRef)`; loading that cell once yields the
+cell is at `byteAddress(p) - LMX_POINTER_SIZE`; loading that cell once yields the
 address of the system type Structure. The following is explanatory C/ABI notation,
 not an additional LMX type spelling:
 
 ```c
 typedef const Lmx *TypeRef;
+#define LMX_POINTER_SIZE (sizeof(TypeRef))
 TypeRef type = *(TypeRef const *)
-    ((unsigned char const *)p - sizeof(TypeRef));
+    ((unsigned char const *)p - LMX_POINTER_SIZE);
 ```
 
-Subtract the size of the actual stored pointer type, not a fixed four bytes.
-`sizeof(size_t)` is interchangeable only where the target ABI proves equal widths.
+B = LMX_POINTER_SIZE is the platform-dependent width of the stored TypeRef
+pointer, expressed in bytes. The C projection defines it as sizeof(TypeRef).
+Subtract B, not a fixed four bytes or sizeof(size_t). size_t remains the type
+for object sizes and lengths; no pointer-width equality is required. The single
+prefix remains a direct pointer, without another field or integer type-ID lookup.
 The prefix-cell address and the descriptor address loaded from it are different.
 A bare field expression is not guaranteed to be an address: `(@S\field)` explicitly
 addresses a ready graph place. Computed declaration paths, reference-variable

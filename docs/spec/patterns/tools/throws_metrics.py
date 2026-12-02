@@ -101,7 +101,7 @@ class _Document:
 
 
 def _arguments(mask, begin, end):
-    """Accept only a finite sequence of names or copy(single named bank)."""
+    """Accept a finite sequence of names or copy(@named_bank); never resolve a bare lmx as a whole source."""
     args, i = [], begin
     while i < end:
         while i < end and mask[i].isspace():
@@ -127,9 +127,9 @@ def _arguments(mask, begin, end):
             if depth or name != 'copy':
                 return None
             inside = mask[look + 1:stop - 1].strip()
-            if not re.fullmatch(_NAME, inside):
+            if not inside.startswith('@') or not re.fullmatch(_NAME, inside[1:]):
                 return None
-            args.append({'start': start, 'end': stop, 'copy': inside})
+            args.append({'start': start, 'end': stop, 'copy': inside[1:]})
             i = stop
         else:
             if look < end and mask[look] in ':([{':
@@ -310,14 +310,14 @@ def _self_test():
     cases = [
         ('direct', 'F:\n    throws: First Second Third\n', len('SecondThird')),
         ('single', 'F:\n    throws: ResourceFailure\n', 0),
-        ('copy', 'F:\n    throws: copy(Missing)\n', 0),
-        ('mixed', 'F:\n    throws: copy(Missing) Later\n', len('Later')),
-        ('bank', 'Throws:\n    Zeta\n    Alpha\n\nF:\n    throws: copy(Throws)\n', len('Alpha')),
+        ('copy', 'F:\n    throws: copy(@Missing)\n', 0),
+        ('mixed', 'F:\n    throws: copy(@Missing) Later\n', len('Later')),
+        ('bank', 'Throws:\n    Zeta\n    Alpha\n\nF:\n    throws: copy(@Throws)\n', len('Alpha')),
         ('strings', 'F:\n    []char: text "throws: A B"\n    # throws: A B\n', 0),
         ('comments', 'F:\n    throws: A B # throws: C D\n', 1),
         ('multiline', 'F:\n    throws:\n        Zeta\n        Alpha\n', len('Alpha')),
         ('opaque', 'F:\n    throws: choose(A; B)\n', 0),
-        ('reference_text', 'F:\n    throws: copy(FxThrows\\call) Other\n', len('Other')),
+        ('reference_text', 'F:\n    throws: copy(@FxThrows\\call) Other\n', len('Other')),
         ('order', 'Throws: Zeta Alpha Beta\n', len('AlphaBeta')),
         ('duplicate', 'F:\n    throws: Same Same\n', len('Same')),
     ]
@@ -333,8 +333,8 @@ def _self_test():
         root = Path(directory)
         source_dir = root / 'LMX_Fn_Receivers/src'
         source_dir.mkdir(parents=True)
-        (source_dir / 'banks.lmx').write_text('Bank:\n    base: Zeta Alpha\n    shared: copy(base) Beta\n')
-        result = measure_throws('F:\n    throws: copy(Bank\\shared)\n', root)
+        (source_dir / 'banks.lmx').write_text('Bank:\n    base: Zeta Alpha\n    shared: copy(@base) Beta\n')
+        result = measure_throws('F:\n    throws: copy(@Bank\\shared)\n', root)
         assert not result['unresolved'], result
         banks = {item['path']: item for item in result['referenced_definitions']}
         assert banks['Bank\\shared']['resolved_names'] == ['Zeta', 'Alpha', 'Beta'], banks

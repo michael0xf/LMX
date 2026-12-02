@@ -12,7 +12,7 @@ Perl использует собственный regex engine для распо�
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 8942 | 12810 | 392 |
+| LMX | 8943 | 12811 | 392 |
 | Perl | <span style="color:#176233"><u>3999</u></span> | 5209 | 168 |
 
 ## LMX
@@ -307,7 +307,7 @@ RxEachMatch:
         @: ready RxNormalize\make(value := pattern)
         # Construct the graph before installing this search state.
         @: owner (merge(@RxFindAllOwner; ()))
-        owner := parent(parent(owner\Next\next))
+        owner := parent(parent(@owner\Next\next))
         owner\state := RxFindStateMake\make(prepared; ready)
         return: @owner\Next\next
 

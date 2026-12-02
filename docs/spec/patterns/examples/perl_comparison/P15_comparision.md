@@ -37,8 +37,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 669 | 1025 | 32 |
-| LMX функциональный | 356 | 457 | 13 |
+| LMX процедурный | 673 | 1029 | 32 |
+| LMX функциональный | 361 | 462 | 13 |
 | Perl | <span style="color:#176233"><u>154</u></span> | 191 | 7 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -70,7 +70,7 @@ Example:
     @: items
     return: @
     run:
-        throws: copy(FxSeqInfo\get\throws) copy(FxSeqAllocate\make\throws) copy(FxSeqRead\read\throws) copy(FxSeqPush\append\throws)
+        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqPush\append\throws)
         @: info FxSeqInfo\get(items)
         @: out FxSeqAllocate\make(info\arrayType; 0)
         int: i 0
@@ -82,7 +82,7 @@ Example:
         return: (out; length(items) - length(out))
 ```
 
-Канонические части полного исходника: [ascii.lm3](source/lmx/common/ascii.lm3), [P15.lm3](source/lmx/procedural/P15.lm3). 669 непробельных символов; 32 непустых строк. Все объявления и Throws включены.
+Канонические части полного исходника: [ascii.lm3](source/lmx/common/ascii.lm3), [P15.lm3](source/lmx/procedural/P15.lm3). 673 непробельных символов; 32 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -91,19 +91,19 @@ Identifier:
     []char: text
     return: int
     test:
-        throws: copy(byteText\throws) copy(atLeast\throws) copy(RxThenOperand\then\throws) copy(matches\throws)
+        throws: copy(@byteText\throws) copy(@atLeast\throws) copy(@RxThenOperand\then\throws) copy(@matches\throws)
         return: matches(byteText(text); then(patterns := (asciiLetter (asciiWord atLeast 0))))
 
 Example:
     @: items
     return: @
     run:
-        throws: copy(filter\throws)
+        throws: copy(@filter\throws)
         @: accepted filter(items; @Identifier\test)
         return: (accepted; length(items) - length(accepted))
 ```
 
-[Полный исходник](source/lmx/P15.lm3). 356 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P15.lm3). 361 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

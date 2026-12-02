@@ -1,5 +1,5 @@
 # A bounded ordinary Message conversation, not another scheduler.
-# Copy an AgentJob in the agent's owning Message; retain that graph and parents
+# Deep-merge an AgentJob model in the agent's owning Message; retain that graph and parents
 # until all prepared post routes settle. A stack-only callback is not valid.
 # All writes below address the actual owning graph via node/parent(node).
 # Dependencies are explicit arguments or paths in the retained owner graph.
@@ -143,7 +143,7 @@ LmxServerAgentJob:
         required: kind payload
         emit:
             @: job parent(node)
-            @: event (copy(LmxServerEvent))
+            @: event (merge(@LmxServerEvent; ()))
             sys\resize(event\kind; length(kind))
             event\kind := kind
             event\payload := payload
@@ -186,13 +186,14 @@ LmxServerAgent:
     required: service model sink question roundLimit timeoutMs
     return: @LmxServerAgentJob
     ask:
-        @: job (copy(LmxServerAgentJob))
+        @: job (merge(@LmxServerAgentJob; ()))
         job\service := service
         job\model := model
         job\sink := sink
         job\remaining := roundLimit
         job\timeoutMs := timeoutMs
-        job\exchange := LmxServerExchangeMake\make(kind := "question"; payload := question; previous := (copy(())))
+        @: emptyHistory ()
+        job\exchange := LmxServerExchangeMake\make(kind := "question"; payload := question; previous := emptyHistory)
         job\Events\emit(kind := "started"; payload := job\exchange)
         job\dispatch()
         return: job

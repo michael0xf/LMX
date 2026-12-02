@@ -56,6 +56,8 @@ contracts are described in the Array specification; this source module does not
 claim to implement numerical backends for all of them. A public function should
 reuse the existing applicable implementation, not introduce a historical alias.
 
+Matrix backend preparation borrows declared axes from the actual source Array TYPE through the [shared descriptor receivers](../../../core_catalog/types/array_descriptors/README.ru.md). The `arrayInfo.arrayType` result-construction requirement is not that source TYPE. `Tensor.array` retains the source; optional `Tensor.access` supplies an admitted derived mapping, without duplicating declared shape per instance. [Narrow native extension drafts](../../../core_catalog/matrix/EXTENSIONS_DRAFT.ru.md) add Gram and symmetric spectral core links and specify diagonal-regularized least squares; they do not turn these provider contracts into completed whole numerical methods.
+
 ## Optional depth and actual values
 
 The common operand DATA order is left, depth, right. Neither left nor depth is
@@ -302,7 +304,7 @@ PreparedMatrixPower:
     int: exponent
     return: @
     run:
-        throws: copy(FxMatrixPower\power\throws)
+        throws: copy(@FxMatrixPower\power\throws)
         return: FxMatrixPower\power(context; matrix; exponent)
 ```
 

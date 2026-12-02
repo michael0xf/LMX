@@ -2,7 +2,7 @@ Example:
     @: batches
     return: @
     run:
-        throws: copy(FxSeqInfo\get\throws) copy(FxSeqAllocate\make\throws) copy(FxSeqRead\read\throws) copy(FxSeqStore\write\throws) copy(sys\resize\throws) copy(FxValueSame\test\throws) SequenceSize
+        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws) copy(@sys\resize\throws) copy(@FxValueSame\test\throws) SequenceSize
         FxSeqInfo\get(batches)
         int: kind []@
         int: uniform 1

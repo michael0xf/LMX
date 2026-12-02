@@ -7,7 +7,7 @@ P0MixShiftBoundary:
     required: position edit rightBias
     return: int
     shift:
-        throws: copy(P0MixThrows)
+        throws: copy(@P0MixThrows)
         if: position < edit\begin
             return: position
         if: position > edit\oldEnd
@@ -27,8 +27,8 @@ P0MixDirtyRange:
     required: changes baseRevision targetRevision
     return: @
     collect:
-        throws: copy(P0MixThrows)
-        @: result (copy(P0MixRange))
+        throws: copy(@P0MixThrows)
+        @: result (merge(@P0MixRange; ()))
         result\beforeRevision := baseRevision
         result\revision := baseRevision
         int: expected baseRevision
@@ -73,7 +73,7 @@ P0MixSelectCheckpoint:
     required: session before
     return: @
     select:
-        throws: copy(P0MixThrows)
+        throws: copy(@P0MixThrows)
         int: low 0
         int: high MapVector\size(session\checkpoints)
         while: low < high
@@ -100,8 +100,8 @@ P0MixCandidate:
     required: session
     return: @
     create:
-        throws: copy(P0MixThrows)
-        @: result (copy(P0MixSessionModel))
+        throws: copy(@P0MixThrows)
+        @: result (merge(@P0MixSessionModel; ()))
         result\document := session\document
         result\engine := session\engine
         result\engineContext := session\engineContext
@@ -126,7 +126,7 @@ P0MixAcknowledge:
     required: session revision
     return: int
     acknowledge:
-        throws: copy(P0MixThrows)
+        throws: copy(@P0MixThrows)
         if: session\document\txDepth != 0
             throw: P0MixFailure("owner recovery required before acknowledgement")
         if: revision < session\acknowledgedRevision || revision > session\parsedRevision
@@ -145,7 +145,7 @@ P0MixAbandon:
     required: candidate
     return: int
     discard:
-        throws: copy(P0MixThrows)
+        throws: copy(@P0MixThrows)
         int: i 0
         while: i < MapVector\size(candidate\bindings)
             @: binding MapVector\get(candidate\bindings; i)
@@ -177,7 +177,7 @@ P0MixDrain:
     required: session
     return: int
     complete:
-        throws: copy(P0MixThrows)
+        throws: copy(@P0MixThrows)
         if: session\pendingRejected != MapNil
             P0MixAbandon\discard(session\pendingRejected)
             session\pendingRejected := MapNil
@@ -200,7 +200,7 @@ P0MixRevisionChanges:
     required: changes after through
     return: @
     select:
-        throws: copy(P0MixThrows)
+        throws: copy(@P0MixThrows)
         @: result MapVector\create()
         int: i 0
         while: i < MapVector\size(changes)
@@ -222,7 +222,7 @@ P0MixApply:
     required: session
     return: @
     changed:
-        throws: copy(P0MixThrows)
+        throws: copy(@P0MixThrows)
         P0MixDrain\complete(session)
         int: target session\document\revision
         if: P0MixStatus\ready(session)
@@ -266,7 +266,8 @@ P0MixApply:
         if: prepared\sourceRevision != target || session\document\revision != target
             throw: P0MixFailure("stale parser result")
         if: prepared\syntaxValid = 0
-            session\lastDiagnostic := (copy(prepared\diagnostic))
+            @: diagnosticSnapshot (merge(prepared\diagnostic; ()))
+            session\lastDiagnostic := diagnosticSnapshot
             session\stale := 1
             session\observedRevision := target
             # Keep old parsedRevision and all edits. A later edit is rebased
@@ -306,7 +307,7 @@ P0MixChangedMessage:
     required: session documentId revision
     return: @
     changed:
-        throws: copy(P0MixThrows)
+        throws: copy(@P0MixThrows)
         if: documentId != session\document\id
             throw: P0MixFailure("wrong document notification")
         if: revision > session\document\revision

@@ -149,7 +149,11 @@ FxKernelArrayAdmitAPI :: (@: target; @: value; return: @)
 FxKernelArrayWriteAPI :: (@: target; int: index; @: value)
 
 # arrayInfo -> arrayType/elementType as canonical TypeRef references, plus
-# elementBits/dense/maxLength as int metadata. Full types preserve models and
+# elementBits/dense/maxLength as int metadata. arrayType is the normalized
+# unconstrained LINEAR result requirement built from the full element TypeRef;
+# it is not the source's actual TYPE, rank or axis constraints. Query those from
+# the shared descriptor through types/array_descriptors/README.ru.md instead.
+# Full types preserve models and
 # pointer levels; maxLength bounds the
 # actual index AND byte-size arithmetic, not currently available free memory.
 # arrayRead returns a direct stored []@ value or a stable dense-T record using
@@ -955,7 +959,8 @@ FxPartial:
         @: remaining FxSlice\slice(info\inputTypes; k; n - k)
         @: contract FxSignatures\make(remaining; info\resultType)
         @: policy FxPrefixPolicy\make(target; captured)
-        return: FxWrap\make(contract; @FxForwardEngine\run; (copy(())); info\throws; policy)
+        @: emptyPayload ()
+        return: FxWrap\make(contract; @FxForwardEngine\run; emptyPayload; info\throws; policy)
 
 FxCurryState:
     @: target 0
@@ -1001,14 +1006,14 @@ FxLambdaStages:
         @: failures info\throws
         if: k + 1 < n
             ownResult := FxKernel\normalizeType(token := FxTypeTokens\reference[0])
-            engine := FxLambdaMiddleEngine\run
+            engine := @FxLambdaMiddleEngine\run
             failures := FxFailures\union(failures; FxStageFailures\names())
         @: contract FxSignatures\make(ownInputs; ownResult)
         @: state (@: target 0; @: info 0; @: prefix 0; @: stageBuilder 0)
         state\target := operation
         state\info := info
         state\prefix := prefix
-        state\stageBuilder := FxLambdaStages\build
+        state\stageBuilder := @FxLambdaStages\build
         @: policy FxSourcePolicy\make(operation; FxIndices\make(k; count); FxIndices\make(0; k); prefix; FxIndices\make(k + count; n - k - count))
         return: FxWrap\make(contract; engine; state; failures; policy)
 
@@ -1022,7 +1027,8 @@ FxLambda:
     lambda:
         throws: copy(@FxThrows\adapter)
         @: info FxKernel\signature(subject := operation)
-        return: FxLambdaStages\build(operation; info; (copy(())))
+        @: emptyPrefix ()
+        return: FxLambdaStages\build(operation; info; emptyPrefix)
 
 FxFlip:
     @: operation
@@ -1686,7 +1692,11 @@ ArrayBinding:
 # All sequence algorithms are ordinary LMX in this package.
 # No helper executes a selected graph field or applies callable W/E to it.
 # arrayInfo returns ordinary metadata: arrayType, elementType, elementBits,
-# dense, maxLength. Types are canonical TypeRef references; maxLength bounds length AND byte size.
+# dense, maxLength. arrayType is the normalized unconstrained linear result
+# requirement using the full element TypeRef, not the source's actual TYPE,
+# rank or axes. Shared descriptor access is specified in
+# docs/core_catalog/types/array_descriptors/README.ru.md.
+# Types are canonical TypeRef references; maxLength bounds length AND byte size.
 
 FxSeqInfo:
     @: source
@@ -1910,7 +1920,7 @@ FxArrayBuild:
     required: context cell
     return: @
     build:
-        throws: copy(FxArrayResultTree\make\throws)
+        throws: copy(@FxArrayResultTree\make\throws)
         @: heldContext context
         @: heldCell cell
         @: out FxArrayResultTree\make(heldContext; heldContext\layout)
@@ -1947,7 +1957,7 @@ FxArrayElementCell:
     required: context index
     return: @
     at:
-        throws: copy(FxArrayInputsAt\at\throws)
+        throws: copy(@FxArrayInputsAt\at\throws)
         return: FxApply\apply(context\kernel; FxArrayInputsAt\at(context; index; reader := context\read))
 
 FxArrayElementwise:
@@ -1955,7 +1965,7 @@ FxArrayElementwise:
     required: context
     return: @
     apply:
-        throws: copy(FxArrayElementCell\at\throws)
+        throws: copy(@FxArrayElementCell\at\throws)
         if: context\singleResult != 0
             return: FxArrayElementCell\at(context; 0)
         return: FxArrayBuild\build(context; @FxArrayElementCell\at)
@@ -2058,7 +2068,7 @@ FxArrayIndexed:
     required: context
     return: @
     apply:
-        throws: copy(FxArrayIndexedCell\at\throws)
+        throws: copy(@FxArrayIndexedCell\at\throws)
         if: context\singleResult != 0
             return: FxArrayIndexedCell\at(context; 0)
         return: FxArrayBuild\build(context; @FxArrayIndexedCell\at)
@@ -2070,7 +2080,7 @@ FxArrayProduct:
     required: context
     return: @
     multiply:
-        throws: copy(FxArrayIndexed\apply\throws)
+        throws: copy(@FxArrayIndexed\apply\throws)
         return: FxArrayIndexed\apply(context)
 
 # Initializers are shared methods. context.cloneInitial creates independent
@@ -2164,7 +2174,7 @@ FxArrayAssignPrepared:
     required: context source
     return: @
     assign:
-        throws: copy(FxArraySnapshot\capture\throws)
+        throws: copy(@FxArraySnapshot\capture\throws)
         @: heldContext context
         @: heldSource source
         @: captured FxArraySnapshot\capture(heldSource)
@@ -2220,7 +2230,7 @@ FxMatrixPower:
     required: context matrix exponent
     return: @
     power:
-        throws: copy(FxApply\apply\throws)
+        throws: copy(@FxApply\apply\throws)
         @: heldContext context
         @: heldMatrix matrix
         int: heldExponent exponent
@@ -2793,7 +2803,7 @@ FxArrayFill:
     required: target value
     return: @
     fill:
-        throws: copy(FxSeqInfo\get\throws) copy(FxSeqStore\write\throws)
+        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqStore\write\throws)
         FxSeqInfo\get(target)
         int: i 0
         while: i < length(target)
@@ -2809,7 +2819,7 @@ FxLowerBound:
     required: items needle less
     return: int
     lowerBound:
-        throws: copy(FxSeqInfo\get\throws) copy(FxSeqRead\read\throws) copy(FxApply\apply\throws) copy(FxSeqPredicate\truth\throws)
+        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqRead\read\throws) copy(@FxApply\apply\throws) copy(@FxSeqPredicate\truth\throws)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: low 0
@@ -2836,7 +2846,7 @@ FxSeqLast:
     required: items count
     return: @
     last:
-        throws: copy(FxStdCut\drop\throws)
+        throws: copy(@FxStdCut\drop\throws)
         FxSeqInfo\get(items)
         if: count < 0
             throw: SequenceSize()
@@ -4482,7 +4492,7 @@ FxRetryPost:
             throw: FxIndex()
         # Deep merge constructs the real job owner before external refs.
         @: job (merge(@FxRetryPostJob; ()))
-        job := parent(job\dispatch)
+        job := parent(@job\dispatch)
         job\request := request
         job\retryOn := retryOn
         job\limit := attempts
@@ -4888,7 +4898,7 @@ RxPatternFactory:
     return: @
     make:
         @: owner (merge(@RxPatternOwner; ()))
-        owner := parent(parent(owner\Call\open))
+        owner := parent(parent(@owner\Call\open))
         owner\engine := engine
         owner\config := config
         return: @owner\Call\open
@@ -4912,7 +4922,7 @@ RxCursorFactory:
     return: @
     make:
         @: owner (merge(@RxCursorOwner; ()))
-        owner := parent(parent(owner\Next\next))
+        owner := parent(parent(@owner\Next\next))
         owner\engine := engine
         owner\state := state
         return: @owner\Next\next
@@ -6602,7 +6612,7 @@ RxEachMatch:
         @: ready RxNormalize\make(value := pattern)
         # Construct the graph before installing this search state.
         @: owner (merge(@RxFindAllOwner; ()))
-        owner := parent(parent(owner\Next\next))
+        owner := parent(parent(@owner\Next\next))
         owner\state := RxFindStateMake\make(prepared; ready)
         return: @owner\Next\next
 

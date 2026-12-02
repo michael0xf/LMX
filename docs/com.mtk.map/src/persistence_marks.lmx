@@ -34,7 +34,7 @@ MapSaveScope:
     int: end
     required: snapshot scope base end
     add:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: scope = MapNil
             return
         int: i 0
@@ -46,7 +46,7 @@ MapSaveScope:
         int: b MapCursor\position(scope\tail)
         if: a < base || b > end
             throw: MapFailure("snapshot crosses a child MIX scope")
-        @: row (copy(MapSavedScope))
+        @: row (merge(@MapSavedScope; ()))
         row\id := scope\id
         row\begin := a - base
         row\end := b - base
@@ -61,13 +61,13 @@ MapSaveAnchors:
     int: end
     required: document snapshot begin end
     save:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: i 0
         while: i < MapVector\size(document\entries)
             @: mark MapVector\get(document\entries; i)
             int: position MapCursor\position(mark\cursor)
             if: position >= begin && position <= end
-                @: row (copy(MapSavedAnchor))
+                @: row (merge(@MapSavedAnchor; ()))
                 row\id := mark\id
                 row\position := position - begin
                 row\role := mark\role
@@ -107,7 +107,7 @@ MapRestoreScopes:
     @: mapping
     required: document snapshot position mapping
     restore:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: i 0
         while: i < MapVector\size(snapshot\scopes)
             @: row MapVector\get(snapshot\scopes; i)
@@ -122,7 +122,7 @@ MapRestoreAnchors:
     @: mapping
     required: document snapshot position mapping
     restore:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: i 0
         while: i < MapVector\size(snapshot\anchors)
             @: row MapVector\get(snapshot\anchors; i)

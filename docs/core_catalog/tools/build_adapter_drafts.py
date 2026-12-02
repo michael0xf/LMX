@@ -509,7 +509,7 @@ BridgeDraftRequest:
         if: length(arguments) != expectedArity
             throw: BridgeLowerError(3; "Adapter argument count differs from its exact declaration")
         ---
-        @: result (copy(BridgeData\CallRequest))
+        @: result (merge(@BridgeData\CallRequest; ()))
         result\context := context
         sys\resize(result\arguments; length(arguments))
         result\arguments := arguments

@@ -68,7 +68,7 @@ Markdown и doc_examples не означает выполнение production p
 ScalarPlace:
     return: int
     run:
-        throws: copy(`:=`\throws) copy(`*`\throws) copy(`+`\throws)
+        throws: copy(@`:=`\throws) copy(@`*`\throws) copy(@`+`\throws)
         int: price 12
         int: quantity 3
         int: total price * quantity
@@ -88,12 +88,12 @@ selected начинает указывать на other. Ссылка original �
 ReferenceRebinding:
     return: @
     run:
-        throws: copy(`:=`\throws) ReceiverIndex
+        throws: copy(@`:=`\throws) ReceiverIndex
         []int: source [1 2 3]
         []int: other [7 8 9]
-        @: selected source
+        @: selected @source
         @: original selected
-        selected := other
+        selected := @other
         selected[0] := 70
         return: (original[0] source[0] other[0] selected[0])
 ```
@@ -110,10 +110,10 @@ ReferenceRebinding:
 ElementAssignmentIdentity:
     return: @
     run:
-        throws: copy(`:=`\throws) ReceiverIndex
+        throws: copy(@`:=`\throws) ReceiverIndex
         []int: values [1 2 3]
         []int: other [7 8 9]
-        @: alias values
+        @: alias @values
         values := other
         alias[1] := 80
         return: (values[0] values[1] alias[0] alias[1] other[1])
@@ -131,7 +131,7 @@ ElementAssignmentIdentity:
 PlaceRotation:
     return: @
     run:
-        throws: copy(`:=`\throws)
+        throws: copy(@`:=`\throws)
         int: a 1
         int: b 2
         int: c 3
@@ -151,7 +151,7 @@ PlaceRotation:
 ScalarFill:
     return: @
     run:
-        throws: copy(`.:`\throws) copy(slice\throws) copy(`:=`\throws) ReceiverIndex
+        throws: copy(@`.:`\throws) copy(@slice\throws) copy(@`:=`\throws) ReceiverIndex
         []int: values [3 4 5]
         values[:] .: [7]
         values[1] := 8
@@ -170,7 +170,7 @@ ScalarFill:
 CompoundUpdates:
     return: @
     run:
-        throws: copy(`+=`\throws)
+        throws: copy(@`+=`\throws)
         int: offset 10
         offset += 2
         []int: values [1 3 5]
@@ -190,7 +190,7 @@ CompoundUpdates:
 OverlapShift:
     return: @
     run:
-        throws: copy(slice\throws) copy(`.:`\throws)
+        throws: copy(@slice\throws) copy(@`.:`\throws)
         []int: values [0 1 2 3 4]
         values[1:] .: values[:-1]
         return: values
@@ -208,7 +208,7 @@ OverlapShift:
 ReversePlaces:
     return: @
     run:
-        throws: copy(slice\throws) copy(`.:`\throws)
+        throws: copy(@slice\throws) copy(@`.:`\throws)
         []int: values [1 2 3 4]
         values[::-1] .: values
         return: values
@@ -232,7 +232,7 @@ ValuesProducer:
 ReturnedArray:
     return: @
     run:
-        throws: copy(`:=`\throws)
+        throws: copy(@`:=`\throws)
         int: a 1
         int: b 2
         int: c 3
@@ -252,7 +252,7 @@ ReturnedArray:
 SiblingGroups:
     return: @
     run:
-        throws: copy(`:=`\throws) ReceiverIndex
+        throws: copy(@`:=`\throws) ReceiverIndex
         @: first
         @: second
         @: third
@@ -275,7 +275,7 @@ ConditionalAssignment:
     int: chooseFill
     return: @
     run:
-        throws: copy(`?:`\throws) copy(`:=`\throws)
+        throws: copy(@`?:`\throws) copy(@`:=`\throws)
         []int: values [1 2 3]
         []int: replacement [7 8 9]
         values := (chooseFill ? 5 : replacement)
@@ -299,7 +299,7 @@ FusedAssignment:
     dynamic: bias
     return: @
     run:
-        throws: copy(fuse\throws) copy(`*`\throws) copy(`+`\throws) copy(`:=`\throws)
+        throws: copy(@fuse\throws) copy(@`*`\throws) copy(@`+`\throws) copy(@`:=`\throws)
         values := fuse(values * scale + bias)
         return: values
 ```
@@ -316,7 +316,7 @@ FusedAssignment:
 ComparisonAndAssignment:
     return: @
     run:
-        throws: copy(`=`\throws) copy(`:=`\throws)
+        throws: copy(@`=`\throws) copy(@`:=`\throws)
         []int: left [1 2 3]
         []int: right [1 8 3]
         @: before left = right
@@ -337,7 +337,7 @@ ComparisonAndAssignment:
 NestedPlaces:
     return: @
     run:
-        throws: copy(`:=`\throws) ReceiverIndex
+        throws: copy(@`:=`\throws) ReceiverIndex
         []@: values [(1 2) (3 4)]
         @: first values[0]
         @: second values[1]
@@ -362,7 +362,7 @@ DynamicDepth:
     int: extra
     return: @
     run:
-        throws: copy(`*`\throws) copy(`-`\throws)
+        throws: copy(@`*`\throws) copy(@`-`\throws)
         [2][2]int: rows [1 2; 3 4]
         return: rows .(extra - 1)* 10
 ```
@@ -379,7 +379,7 @@ DynamicDepth:
 FlatRowPlaces:
     return: @
     run:
-        throws: copy(`:=`\throws) copy(`+=`\throws) copy(slice\throws) ReceiverIndex
+        throws: copy(@`:=`\throws) copy(@`+=`\throws) copy(@slice\throws) ReceiverIndex
         [2][2]int: values [1 2; 3 4]
         @: alias values
         [2][2]int: swapped [values[2] values[3]; values[0] values[1]]
@@ -400,7 +400,7 @@ FlatRowPlaces:
 FlatFusedPlaces:
     return: @
     run:
-        throws: copy(`:=`\throws) copy(fuse\throws) copy(`*`\throws) copy(`+`\throws)
+        throws: copy(@`:=`\throws) copy(@fuse\throws) copy(@`*`\throws) copy(@`+`\throws)
         [2][2]int: values [[1 2] [3 4]]
         @: alias values
         values := fuse(values * 2 + 1)
@@ -425,7 +425,7 @@ ShapeMismatch:
     int: useSingleton
     return: @
     run:
-        throws: copy(`?:`\throws) copy(`:=`\throws)
+        throws: copy(@`?:`\throws) copy(@`:=`\throws)
         []int: one [9]
         []int: two [7 8]
         values := (useSingleton ? one : two)
@@ -447,7 +447,7 @@ AdmissionBeforeWrites:
     []: values
     return: @
     run:
-        throws: copy(`:=`\throws)
+        throws: copy(@`:=`\throws)
         values := (10 "bad" 30)
         return: values
 ```
@@ -468,7 +468,7 @@ FuseContraction:
     []: factors
     return: @
     run:
-        throws: copy(fuse\throws) copy(`[*]`\throws) copy(`:=`\throws)
+        throws: copy(@fuse\throws) copy(@`[*]`\throws) copy(@`:=`\throws)
         values := fuse(values [*] factors)
         return: values
 ```
@@ -485,7 +485,7 @@ FuseContraction:
 FrameMismatch:
     return: @
     run:
-        throws: copy(`[*]`\throws)
+        throws: copy(@`[*]`\throws)
         [2][2]int: a [1 2; 3 4]
         [3][2]int: b [10 20; 30 40; 50 60]
         return: a .(1)[*] b
@@ -503,7 +503,7 @@ FrameMismatch:
 ExcessDepth:
     return: @
     run:
-        throws: copy(`+`\throws)
+        throws: copy(@`+`\throws)
         []int: values [1 2 3]
         return: values .(2)+ 1
 ```
@@ -520,7 +520,7 @@ ExcessDepth:
 BroadcastMismatch:
     return: @
     run:
-        throws: copy(slice\throws) copy(`.:`\throws)
+        throws: copy(@slice\throws) copy(@`.:`\throws)
         [2][2]int: values [1 2; 3 4]
         values[:] .: [7 8 9]
         return: values

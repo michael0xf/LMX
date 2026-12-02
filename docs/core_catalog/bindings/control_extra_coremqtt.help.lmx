@@ -68,7 +68,7 @@ C99Help_control_extra_coremqtt:
             required: request observeNextPacketId
             return: int
             check:
-                throws: BridgeLowerError copy(observeNextPacketId\throws)
+                throws: BridgeLowerError copy(@observeNextPacketId\throws)
                 @C99Help_control_extra_coremqtt\Contracts\ObserveNextPacketId: savedNextPacketId observeNextPacketId
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_control_extra_coremqtt\Examples\usage\run(request := activeRequest)

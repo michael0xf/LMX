@@ -62,7 +62,7 @@ BridgeSignatureCallbackBuild:
         throws: BridgeLowerError
         if: satisfies(target; targetSignature) = 0
             throw: BridgeLowerError(4; "Callback target does not satisfy its named LMX signature")
-        @: result (copy(BridgeSignatureAdapters\Callback))
+        @: result (merge(@BridgeSignatureAdapters\Callback; ()))
         result\target := target
         result\context := context
         result\owner := owner

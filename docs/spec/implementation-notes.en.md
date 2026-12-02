@@ -661,10 +661,14 @@ Witness 376 (original reference: `../steps/witnesses/m11-uninit-reference-202611
 The historical generator uses parent/native/embedded VoidArray: that is the former
 ABI. The current target header contains only parent/length/storage. A direct
 TypeRef immediately before payload addresses the immutable canonical description
-of the complete normalized constructing type. Length, reserve and initializer
+of the complete normalized constructing type. The one prefix slot occupies
+LMX_POINTER_SIZE bytes, defined as sizeof(TypeRef) in the C projection. This
+platform-dependent width is not tied to sizeof(size_t), and there is no extra
+size field before value. Length, reserve and initializer
 rows do not specialize that description. Written rank/extents belong to it;
 missing axes remain unspecified unless uniquely derivable from TYPE plus length.
-At capacity=length no secondary descriptor exists. Real reserve uses an optional
+For a dynamic Array, capacity=length may omit the reserve entry. Fixed Arrays
+have no capacity and cannot resize. Real dynamic reserve uses an optional
 capacity-only association, without changing TypeRef. Numeric Array stores T;
 ordinary Structure retains reference storage. Native descriptors remain in call
 tables. Allocation/resizing remains common, including Thread.children.
@@ -674,7 +678,8 @@ reached final-element rule. For ordinary Array/Structure, sys\descriptor returns
 three actual header addresses. For the canonical system TYPE object, the more
 specific contract returns that same type description, so
 `sys\descriptor(typeof(obj))` performs no integer-code lookup. sys\capacity
-checks the optional association, otherwise returns length, allocating nothing.
+checks a dynamic Array's optional association, otherwise returns its length,
+allocating nothing. It does not manufacture capacity for a fixed Array.
 The [TypeRef revision](TYPE_REFERENCES.md#type-reference) is the current normative
 contract; old witnesses below do not establish its implementation.
 

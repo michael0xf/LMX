@@ -159,7 +159,7 @@ integer counter/index; the pointer contains no packed flags. `value` may contain
 the value itself (for primitives), an LMX header with a pointer to `storage`, or
 a pointer directly, depending on the `type` field of the `{type value}` record
 and the specific way the arena is organized. For Array, value contains its instance descriptor; a pointer-to-Array value
-contains a pointer instead. The payload has exactly its described size. Logical size is `sizeof(TypeRef) + payload_size(type)`.
+contains a pointer instead. The payload has exactly its described size. Logical size is `LMX_POINTER_SIZE + payload_size(type)`.
 `uninit:T` contains only the TypeRef to its absence description, with zero payload
 and no future T cell or inner record reserved. The layout is not a C union.
 
@@ -192,17 +192,20 @@ declaration of any primitive type (`double: d 1.5`, `long: n 7`) lies as the sam
 (the author's order of 2026-11-30).
 
 For initialized payload address p, the prefix cell is at
-`byteAddress(p) - sizeof(TypeRef)`. One load obtains the descriptor address.
+`byteAddress(p) - LMX_POINTER_SIZE`. One load obtains the descriptor address.
 Illustrative C notation (not a new LMX type spelling):
 
 ```c
 typedef const Lmx *TypeRef;
+#define LMX_POINTER_SIZE (sizeof(TypeRef))
 TypeRef type = *(TypeRef const *)
-    ((unsigned char const *)p - sizeof(TypeRef));
+    ((unsigned char const *)p - LMX_POINTER_SIZE);
 ```
 
-The width is that of the actual stored pointer, not a constant four or universally
-`sizeof(size_t)`. Align p for its payload and TypeRef. Padding precedes the prefix,
+The pointer width B = LMX_POINTER_SIZE is platform-dependent, in bytes.
+Its C projection is sizeof(TypeRef), without a width constraint on size_t.
+The slot contains one direct TypeRef pointer; size_t is used for sizes/lengths
+and adds no field to this prefix. Align p for its payload and TypeRef. Padding precedes the prefix,
 between records; no padding separates TypeRef from payload. With eight-byte TypeRef,
 four-byte int and eight-byte double/reference, logical sizes are 12 for int and 16 for
 double/reference. When a 24-byte Lmx header is stored directly in `value`, the record
@@ -211,7 +214,7 @@ padding; uninit has only the eight-byte TypeRef in that example.
 
 | Address | Meaning |
 | --- | --- |
-| `byteAddress(p) - sizeof(TypeRef)` | Prefix cell storing a TypeRef |
+| `byteAddress(p) - LMX_POINTER_SIZE` | Prefix cell storing a TypeRef |
 | The TypeRef loaded from that cell | Canonical system Structure describing the complete type |
 | p | Initialized payload bytes; the primary Lmx when its header is stored directly |
 | `descriptor.storage` | Dense elements/slots outside the primary record |

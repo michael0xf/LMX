@@ -2,5 +2,5 @@ Example:
     @: batches
     return: @
     run:
-        throws: copy(concat\throws) copy(unique\throws)
+        throws: copy(@concat\throws) copy(@unique\throws)
         return: unique(concat(batches))

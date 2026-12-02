@@ -14,5 +14,5 @@ Example:
     []int: xs
     return: @
     run:
-        throws: copy(FxListBind\bind\throws) copy(filter\throws) copy(unique\throws)
+        throws: copy(@FxListBind\bind\throws) copy(@filter\throws) copy(@unique\throws)
         return: unique(filter(bind(xs; @Neighborhood\expand); @Nonnegative\accepts))

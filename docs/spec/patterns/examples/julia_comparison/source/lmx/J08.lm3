@@ -9,5 +9,5 @@ Example:
     int: seed
     return: @
     run:
-        throws: copy(scanl\throws) copy(record\throws) copy(filter\throws)
+        throws: copy(@scanl\throws) copy(@record\throws) copy(@filter\throws)
         return: filter(scanl(xs; (seed record); `+`); @Negative\accepts)

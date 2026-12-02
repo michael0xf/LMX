@@ -9,6 +9,6 @@ Example:
     []int: items
     return: @
     run:
-        throws: copy(partial\throws) copy(any\throws) copy(all\throws)
+        throws: copy(@partial\throws) copy(@any\throws) copy(@all\throws)
         int: negative any(items; partial(@Below\test; (0)))
         return: (negative; all(items; partial(@Below\test; (10))))

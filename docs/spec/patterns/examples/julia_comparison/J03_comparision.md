@@ -35,8 +35,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 484 | 745 | 21 |
-| LMX функциональный | 96 | 135 | 6 |
+| LMX процедурный | 490 | 751 | 21 |
+| LMX функциональный | 98 | 137 | 6 |
 | Julia | <span style="color:#176233"><u>66</u></span> | 81 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -48,7 +48,7 @@ Example:
     @: xs
     return: @
     run:
-        throws: copy(FxSeqInfo\get\throws) copy(FxSeqAllocate\make\throws) copy(FxSeqRead\read\throws) copy(FxSeqStore\write\throws) copy(FxValueSame\test\throws) copy(sys\resize\throws)
+        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws) copy(@FxValueSame\test\throws) copy(@sys\resize\throws)
         @: info FxSeqInfo\get(xs)
         @: out FxSeqAllocate\make(info\arrayType; length(xs))
         int: used 0
@@ -67,7 +67,7 @@ Example:
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J03.lm3). 484 непробельных символов; 21 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J03.lm3). 490 непробельных символов; 21 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -76,11 +76,11 @@ Example:
     @: xs
     return: @
     run:
-        throws: copy(reverse\throws) copy(unique\throws)
+        throws: copy(@reverse\throws) copy(@unique\throws)
         return: unique(reverse(xs))
 ```
 
-[Полный исходник](source/lmx/J03.lm3). 96 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J03.lm3). 98 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

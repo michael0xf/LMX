@@ -33,10 +33,10 @@ LmxServerExampleTotal:
 # Ordinary hierarchy and deliberate sharing: both paths select the same table.
 LmxServerExampleWorkspace:
     []char: name "orders-review"
-    @: orders LmxServerExampleOrders
+    @: orders @LmxServerExampleOrders
     review:
         []char: question "Check the order total and show the data used."
-        @: evidence LmxServerExampleOrders
+        @: evidence @LmxServerExampleOrders
     policy:
         int: maxModelRounds 4
         @: projection ("name"; "type"; "value")

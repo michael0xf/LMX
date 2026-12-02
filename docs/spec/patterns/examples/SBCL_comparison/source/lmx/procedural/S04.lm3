@@ -3,7 +3,7 @@ Example:
     []int: prices
     return: @
     run:
-        throws: copy(sys\resize\throws)
+        throws: copy(@sys\resize\throws)
         int: count length(quantities)
         if: length(prices) < count
             count := length(prices)

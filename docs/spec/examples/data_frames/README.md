@@ -287,7 +287,7 @@ Outer:
 
 ### 007_code_local_isolation: Локал CODE и явная передача
 
-Непомеченный локал CODE не захватывается вызываемым методом. Явная передача значения и ссылки на объект остаётся обычной.
+Непомеченный локал CODE не захватывается вызываемым методом. Явная передача значения и ссылки на объект остаётся обычной. Изменяемый объект создаётся через merge(@Object; ()), поэтому запись не изменяет модель Object.
 
 Наблюдение `Positive\run()`: ожидается [9, 9, 7]. Локал local=9 скопирован в собственный формал value; явно переданный объект изменён через state\value. Это не захват места local.
 
@@ -315,7 +315,7 @@ Positive:
     run:
         int: local 9
         int: received ReadArgument\read(local)
-        @: object (copy(Object))
+        @: object (merge(@Object; ()))
         WriteObject\write(object)
         return: (local received object\value)
 

@@ -95,7 +95,7 @@ C99Help_network_extra_cares:
             required: request observeAddressByte0 observeAddressByte1 observeAddressByte2 observeAddressByte3
             return: int
             check:
-                throws: BridgeLowerError copy(observeAddressByte0\throws) copy(observeAddressByte1\throws) copy(observeAddressByte2\throws) copy(observeAddressByte3\throws)
+                throws: BridgeLowerError copy(@observeAddressByte0\throws) copy(@observeAddressByte1\throws) copy(@observeAddressByte2\throws) copy(@observeAddressByte3\throws)
                 @C99Help_network_extra_cares\Contracts\ObserveAddressByte0: savedAddressByte0 observeAddressByte0
                 @C99Help_network_extra_cares\Contracts\ObserveAddressByte1: savedAddressByte1 observeAddressByte1
                 @C99Help_network_extra_cares\Contracts\ObserveAddressByte2: savedAddressByte2 observeAddressByte2

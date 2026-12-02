@@ -1,5 +1,7 @@
 # Lingvamyxa — current specification and examples
 
+**Archive v5 review — 2 December 2026:** [drafts, test migration, shared Array descriptors, matrix operations and verification scope](REVISION_2026-12-02_DRAFT_REVIEW_V5.md). The platform-dependent graph address-slot size is `LMX_POINTER_SIZE`, defined as `sizeof(TypeRef)` in the C projection; `size_t` remains the size/length type.
+
 **Current revision — 2 December 2026:** [Array storage assignment, declaration and fixed/dynamic lifetime, shared TYPE descriptions, transparent pointer assignment and the distinct lmx-link type](REVISION_2026-12-02_ARRAYS.md). In particular, @link returns the target Structure address, not a pointer to the link record. The [1 December revision](REVISION_2026-12-01_LMX.md) remains provenance for common expansion, the three operator shapes, DATA filling and shallow copy versus deep merge; its pointer terminology is superseded. Runtime receipts from earlier revisions remain historical.
 
 
@@ -53,7 +55,7 @@ and [current catalog](patterns/LMX_Fn_Receivers/CATALOG.md) describe one core.
 The [Common Lisp/SBCL comparison](patterns/examples/SBCL_comparison/README.md)
 is included in full. PDF/XLSX comparisons count each complete procedural and
 functional LMX source independently, including every written declaration and
-`copy(target\throws)` reference. Green cells mark the actual minimum full count
+`copy(@target\throws)` reference. Green cells mark the actual minimum full count
 in each comparable row. There is no statistical reduction of Throws.
 
 **Pointer and Array declarations.** `@: ptr @myModel` declares a void pointer directly to the Structure referenced by the lmx-link `myModel`. `@Model: ptr @myModel` declares `ptr` with that same target and requires it to satisfy `Model`. The explicit @ does not add a pointer level to a link.
@@ -76,9 +78,10 @@ The existing relationship of named signatures with call is preserved. Earlier re
 build receipts remain historical; the new source package requires its specified
 kernel integration before runtime acceptance.
 
-This is a self-contained documentation packet. Read and review the files as they
-are arranged in this archive; no repository documentation build, generated mirror,
-or absent journal is needed to follow its internal references.
+Read the specification and examples in this archive as delivered. Some references
+to the author's wider implementation repository are absent from the packet;
+the current review records inherited missing targets separately from new links.
+Those absent files do not override the working contracts in the supplied chapters.
 
 The primary documents hold the whole norm: every change requirement and every
 accepted supplement of the author is carried into them. Among the latest rules:

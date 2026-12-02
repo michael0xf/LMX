@@ -9,6 +9,6 @@ InboxMessage:
             db\addBalance(delta)
     ---
     receiveEvent:
-        throws: copy(partial\throws)
+        throws: copy(@partial\throws)
         db\atomic(body := partial(@apply; (db; broker; subscriber; eventId; delta)))
         broker\ack(eventId)

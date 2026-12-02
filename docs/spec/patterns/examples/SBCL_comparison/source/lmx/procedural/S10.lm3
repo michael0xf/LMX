@@ -1,18 +1,20 @@
-MakeAdder:
-    int: first
-    return: @
+AdderPrototype:
+    int: first 0
     Add:
         int: second
         return: int
         add:
             @: owner parent(node)
             return: owner\first + second
-    ---
+
+MakeAdder:
+    int: first
+    return: @
     make:
-        @: owner (copy(node))
-        owner := parent(owner\Add)
+        @: owner (merge(@AdderPrototype; ()))
+        owner := parent(@owner\Add)
         owner\first := first
-        return: owner\Add\add
+        return: @owner\Add\add
 
 Example:
     int: value

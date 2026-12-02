@@ -5,7 +5,7 @@ Example:
     []int: replacement
     return: @
     run:
-        throws: copy(sys\resize\throws)
+        throws: copy(@sys\resize\throws)
         []int: result []
         sys\resize(result; length(items))
         int: changed 0

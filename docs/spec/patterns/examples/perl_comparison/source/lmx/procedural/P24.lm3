@@ -19,14 +19,14 @@ Trace:
     Acquire:
         return: @
         open:
-            throws: copy(Trace\lib\code\throws)
+            throws: copy(@Trace\lib\code\throws)
             lib\code(1; 2)
         return: Resource
     Action:
         @: resource
         return: int
         use:
-            throws: copy(Trace\lib\code\throws)
+            throws: copy(@Trace\lib\code\throws)
             lib\code(2; 1)
         return: resource\value + resource\width
     Release:
@@ -38,7 +38,7 @@ Trace:
 Use:
     return: int
     run:
-        throws: copy(Trace\Acquire\open\throws) copy(Trace\Action\use\throws)
+        throws: copy(@Trace\Acquire\open\throws) copy(@Trace\Action\use\throws)
         @: resource Trace\Acquire\open()
         finally:
             Trace\Release\close(resource)
@@ -49,7 +49,7 @@ Example:
     int: mode
     return: @
     run:
-        throws: copy(Use\run\throws)
+        throws: copy(@Use\run\throws)
         Trace\mode := mode
         Trace\events := 0
         int: value Use\run()

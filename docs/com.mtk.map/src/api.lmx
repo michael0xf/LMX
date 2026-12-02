@@ -7,7 +7,7 @@ MapTextPrefix:
     required: text prefix
     return: int
     starts:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: length(prefix) > length(text)
             return: 0
         int: i 0
@@ -22,7 +22,7 @@ MapDecimalText:
     required: value
     return: []char
     format:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: value < 0
             throw: MapFailure("nonnegative decimal value")
         @: digits MapVector\create()
@@ -47,7 +47,7 @@ MapKeyIndex:
     required: key code
     return: int
     find:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: i 0
         while: i < length(key\text)
             if: key\text[i] = code
@@ -62,7 +62,7 @@ MapKeySlice:
     required: key begin end
     return: @
     subKey:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         return: MapKeys\intern(key\document; MapText\slice(key\text; begin; end))
 
 MapLinkText:
@@ -70,7 +70,7 @@ MapLinkText:
     required: link
     return: []char
     text:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         []char: result ""
         int: i 0
         while: i < MapVector\size(link\steps)
@@ -88,7 +88,7 @@ MapLinkDetect:
     required: document value
     return: @
     check:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         []char: sample ""
         if: sys\typeof(value) = sys\typeof(sample)
             if: length(value) > 1 && MapLinkPrefix\matches(value[0]) != 0 && MapLinkPrefix\matches(value[1]) = 0
@@ -105,7 +105,7 @@ MapAccessResolve:
     required: context
     return: @
     resolve:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: result MapNil
         if: link != MapNil
             result := MapLinks\resolve(context; link; create)
@@ -122,7 +122,7 @@ MapAccessProject:
     required: item
     return: @
     project:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: item = MapNil
             return: MapNil
         if: projection = 1
@@ -149,7 +149,7 @@ MapAccessEquals:
     required: item value
     return: int
     equal:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: item = MapNil
             return: value = MapNil
         return: MapValueSame\same(MapItem\value(item; create); value)
@@ -159,7 +159,7 @@ MapAccessKeys:
     required: item
     return: @
     keys:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: result MapVector\create()
         []char: text MapItem\string(item)
         int: begin 0
@@ -178,7 +178,7 @@ MapTagAddAttributes:
     required: tag entries
     return: @
     add:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapTree\begin(tag\document; 3)
         int: i 0
         while: i < MapVector\size(entries)
@@ -194,7 +194,7 @@ MapTagClearPrefix:
     required: tag prefix
     return: int
     clear:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapTree\begin(tag\document; 3)
         int: count 0
         int: i MapVector\size(tag\attributes)
@@ -214,7 +214,7 @@ MapTagClearNumbered:
     required: tag amount
     return: int
     clear:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: amount < 0
             throw: MapFailure("numbered attribute count")
         int: i 0
@@ -244,7 +244,7 @@ MapBoundaryQuery:
     required: document
     return: @
     ordered:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: items MapQuery\range(document; key; 0; MapTree\length(document))
         @: result MapVector\create()
         int: i 0
@@ -252,7 +252,7 @@ MapBoundaryQuery:
             @: item MapVector\get(items; i)
             int: role 0
             while: role < 2
-                @: boundary (copy(MapBoundaryModel))
+                @: boundary (merge(@MapBoundaryModel; ()))
                 boundary\item := item
                 boundary\cursor := item\cursor
                 if: role != 0
@@ -276,7 +276,7 @@ MapBoundaryUpper:
     required: item position
     return: @
     upper:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         return: MapQuery\range(item\document; item\key; position; position; relation := 3; exclude := item)
 
 MapBoundaryPrevious:
@@ -285,7 +285,7 @@ MapBoundaryPrevious:
     required: item position
     return: @
     previous:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: active MapBoundaryUpper\upper(item; position)
         if: MapVector\size(active) = 0
             return: MapNil
@@ -297,7 +297,7 @@ MapDictionaryNearest:
     required: dictionary value
     return: @
     nearest:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: code MapDictionary\code(dictionary; value)
         @: items dictionary\mentions
         @: higher MapNil
@@ -331,8 +331,8 @@ MapLogBuffer:
     []char: text
     return: @
     emit:
-        throws: copy(MapThrows)
-        @: entry (copy(MapLogEntry))
+        throws: copy(@MapThrows)
+        @: entry (merge(@MapLogEntry; ()))
         entry\level := level
         sys\resize(entry\text; length(text))
         entry\text := text
@@ -344,7 +344,7 @@ MapDebugItem:
     required: item
     return: []char
     text:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         return: sys\toLmx(MapSnapshotItem\save(item))
 
 MapDebugDocument:
@@ -353,27 +353,27 @@ MapDebugDocument:
     required: sink document
     return: @
     print:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         return: sink\emit(level := 0; text := sys\toLmx(MapSnapshot\export(document; end := MapTree\length(document))))
 
 MapAccess:
-    @: resolve MapAccessResolve\resolve
-    @: project MapAccessProject\project
-    @: equal MapAccessEquals\equal
-    @: keys MapAccessKeys\keys
-    @: linkText MapLinkText\text
-    @: checkLink MapLinkDetect\check
-    @: keyIndex MapKeyIndex\find
-    @: subKey MapKeySlice\subKey
-    @: addAttributes MapTagAddAttributes\add
-    @: clearPrefix MapTagClearPrefix\clear
-    @: clearNumbered MapTagClearNumbered\clear
-    @: boundaries MapBoundaryQuery\ordered
-    @: upper MapBoundaryUpper\upper
-    @: previous MapBoundaryPrevious\previous
-    @: nearestValue MapDictionaryNearest\nearest
-    @: debug MapDebugItem\text
-    @: print MapDebugDocument\print
+    @: resolve @MapAccessResolve\resolve
+    @: project @MapAccessProject\project
+    @: equal @MapAccessEquals\equal
+    @: keys @MapAccessKeys\keys
+    @: linkText @MapLinkText\text
+    @: checkLink @MapLinkDetect\check
+    @: keyIndex @MapKeyIndex\find
+    @: subKey @MapKeySlice\subKey
+    @: addAttributes @MapTagAddAttributes\add
+    @: clearPrefix @MapTagClearPrefix\clear
+    @: clearNumbered @MapTagClearNumbered\clear
+    @: boundaries @MapBoundaryQuery\ordered
+    @: upper @MapBoundaryUpper\upper
+    @: previous @MapBoundaryPrevious\previous
+    @: nearestValue @MapDictionaryNearest\nearest
+    @: debug @MapDebugItem\text
+    @: print @MapDebugDocument\print
 
 MapBoundaryMove:
     @: item
@@ -382,7 +382,7 @@ MapBoundaryMove:
     required: item position
     return: @
     move:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: tag item\tag
         int: begin MapCursor\position(tag\cursor)
         int: end MapCursor\position(tag\tail)
@@ -400,7 +400,7 @@ MapBoundaryStep:
     required: item direction
     return: int
     step:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: position MapCursor\position(item\cursor)
         if: tail != 0
             position := MapCursor\position(item\tail)
@@ -428,7 +428,7 @@ MapCursorFollow:
     required: cursor link
     return: @
     move:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: context MapScope\context(cursor)
         if: context = MapNil
             return: MapNil
@@ -449,8 +449,8 @@ MapRootCreate:
     required: name
     return: @
     create:
-        throws: copy(MapThrows)
-        @: result (copy(MapRootModel))
+        throws: copy(@MapThrows)
+        @: result (merge(@MapRootModel; ()))
         result\document := MapTree\create(pageCapacity)
         result\document\factory := calculatorFactory
         result\tag := MapTag\create(result\document; MapKeys\intern(result\document; "root"); 0; 0)
@@ -466,7 +466,7 @@ MapRootDictionary:
     required: root name
     return: @
     dictionary:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: key MapKeys\find(root\document; name)
         if: key = MapNil
             if: create = 0
@@ -483,7 +483,7 @@ MapLegacyAssign:
     required: item value
     return: @
     assign:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: valueKind >= 0
             return: MapItem\setValue(item; value; valueKind)
         @: link MapAccess\checkLink(item\document; value)

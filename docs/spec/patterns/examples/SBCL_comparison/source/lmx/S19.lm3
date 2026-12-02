@@ -12,7 +12,7 @@ Example:
     return: @
     run:
         @: rectangle (merge(@Rectangle; ()))
-        rectangle := parent(rectangle\area)
+        rectangle := parent(@rectangle\area)
         rectangle\width := width
         rectangle\height := height
         rectangle\width := newWidth

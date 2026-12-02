@@ -28,7 +28,10 @@ A Structure/Array reference points to that header; Structure and Array<@> use
 `void *` slots, while numeric Array<T> uses dense T. Every graph record, including
 primitives, stores a direct TypeRef immediately before its payload. TypeRef points
 to the canonical immutable system Structure of the complete normalized LEFT;
-it is not an int counter/index. Width is `sizeof(TypeRef)`, and padding precedes
+it is not an int counter/index. Width is B = LMX_POINTER_SIZE in bytes;
+the C projection defines LMX_POINTER_SIZE as sizeof(TypeRef). It is independent
+of size_t, which remains the type for sizes/lengths. There is no second prefix
+field. Padding precedes
 the prefix so both pointer and payload are aligned. Eligible scalar/pointer uninit has only TypeRef,
 no payload. An Array declaration always has its instance descriptor in value. Dense elements and native locals have no individual record prefix.
 [L2 physical layout and C illustration](L2_spec_en.md#value-record).

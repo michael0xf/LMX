@@ -5,5 +5,5 @@ Example:
     @: values
     return: @
     run:
-        throws: copy(splice\throws)
+        throws: copy(@splice\throws)
         return: splice(target; lo; hi; values)

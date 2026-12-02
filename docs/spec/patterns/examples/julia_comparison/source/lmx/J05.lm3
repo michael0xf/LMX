@@ -3,6 +3,6 @@ Example:
     int: baseline
     return: int
     run:
-        throws: copy(sum\throws)
+        throws: copy(@sum\throws)
         @: delta xs - baseline
         return: \sum(delta * delta)

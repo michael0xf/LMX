@@ -62,7 +62,7 @@ EditCell:
     int: j
     return: int
     value:
-        throws: copy(FxSeqRead\read\throws) copy(FxApply\apply\throws) copy(FxSeqPredicate\truth\throws) ReceiverIndex
+        throws: copy(@FxSeqRead\read\throws) copy(@FxApply\apply\throws) copy(@FxSeqPredicate\truth\throws) ReceiverIndex
         @: first FxSeqRead\read(state\left; state\i - 1)
         @: second FxSeqRead\read(state\right; j - 1)
         @: flag FxApply\apply(state\same; FxTwo\make(first; second))
@@ -88,7 +88,7 @@ EditDistance:
     @: same
     return: int
     run:
-        throws: copy(FxSeqAllocate\make\throws) copy(EditCell\value\throws)
+        throws: copy(@FxSeqAllocate\make\throws) copy(@EditCell\value\throws)
         @: state EditPrepare\make(left; right; same)
         int: m length(right)
         state\previous := FxSeqAllocate\make([]int; m + 1)
@@ -120,7 +120,7 @@ EditWrite:
     int: j
     return: int
     cell:
-        throws: copy(EditCell\value\throws)
+        throws: copy(@EditCell\value\throws)
         state\current[j] := EditCell\value(state; west; j)
         return: state\current[j]
 
@@ -130,7 +130,7 @@ EditRow:
     int: i
     return: @
     build:
-        throws: copy(FxSeqAllocate\make\throws) copy(range\throws) copy(foldl\throws) copy(partial\throws) ReceiverIndex
+        throws: copy(@FxSeqAllocate\make\throws) copy(@range\throws) copy(@foldl\throws) copy(@partial\throws) ReceiverIndex
         state\previous := previous
         state\i := i
         state\current := FxSeqAllocate\make([]int; length(state\right) + 1)
@@ -144,7 +144,7 @@ EditDistance:
     @: same
     return: int
     run:
-        throws: copy(range\throws) copy(foldl\throws) copy(partial\throws) ReceiverIndex
+        throws: copy(@range\throws) copy(@foldl\throws) copy(@partial\throws) ReceiverIndex
         @: state EditPrepare\make(left; right; same)
         @: initial range(0; length(right) + 1)
         @: previous \foldl(range(1; length(left) + 1); (initial record); partial(@EditRow\build; (state)))
@@ -215,8 +215,8 @@ module.exports = {editDistance};
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1192 | 62 |
-| LMX — функциональный | 1519 | 70 |
+| LMX — процедурный | 1197 | 62 |
+| LMX — функциональный | 1530 | 70 |
 | Python | <span style="color:#176233"><u>296</u></span> | 11 |
 | JavaScript | 388 | 14 |
 

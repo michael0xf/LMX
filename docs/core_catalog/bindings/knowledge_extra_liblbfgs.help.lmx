@@ -87,7 +87,7 @@ C99Help_knowledge_extra_liblbfgs:
             required: request observeObjective
             return: int
             check:
-                throws: BridgeLowerError copy(observeObjective\throws)
+                throws: BridgeLowerError copy(@observeObjective\throws)
                 @C99Help_knowledge_extra_liblbfgs\Contracts\ObserveObjective: savedObjective observeObjective
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_knowledge_extra_liblbfgs\Examples\usage\run(request := activeRequest)

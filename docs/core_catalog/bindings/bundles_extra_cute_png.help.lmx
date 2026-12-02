@@ -79,7 +79,7 @@ C99Help_bundles_extra_cute_png:
             required: request observeOutputBytes
             return: int
             check:
-                throws: BridgeLowerError copy(observeOutputBytes\throws)
+                throws: BridgeLowerError copy(@observeOutputBytes\throws)
                 @C99Help_bundles_extra_cute_png\Contracts\ObserveOutputBytes: savedOutputBytes observeOutputBytes
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_bundles_extra_cute_png\Examples\usage\run(request := activeRequest)

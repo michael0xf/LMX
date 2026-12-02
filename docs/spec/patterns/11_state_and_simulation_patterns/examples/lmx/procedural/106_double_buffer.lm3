@@ -3,7 +3,7 @@ Evolve:
     int: steps
     return: @
     run:
-        throws: copy(BufferMake\make\throws)
+        throws: copy(@BufferMake\make\throws)
         @: state BufferMake\make(cells; steps)
         int: tick 0
         while: tick < steps

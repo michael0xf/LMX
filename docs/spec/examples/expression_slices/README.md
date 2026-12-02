@@ -33,7 +33,7 @@
 AuthorSlices:
     return: @
     run:
-        throws: copy(slice\throws)
+        throws: copy(@slice\throws)
         []int: nums [0 1 2 3 4 5 6]
         return: (nums[::2]; nums[::-1]; nums[-3:]; nums[:-2]; nums[5:1:-1])
 ```
@@ -44,7 +44,7 @@ AuthorSlices:
 SliceOmission:
     return: @
     run:
-        throws: copy(slice\throws)
+        throws: copy(@slice\throws)
         []int: nums [0 1 2 3 4 5 6]
         return: (nums[::-1]; nums[:-1:-1]; nums[100:-100:-2])
 ```
@@ -61,7 +61,7 @@ Unselected:
 LazyConditional:
     return: int
     run:
-        throws: copy(Unselected\fail\throws)
+        throws: copy(@Unselected\fail\throws)
         return: 1 ? 42 : Unselected\fail()
 ```
 
@@ -77,7 +77,7 @@ Unselected:
 ConditionalReceiver:
     return: int
     run:
-        throws: copy(Unselected\fail\throws)
+        throws: copy(@Unselected\fail\throws)
         return: `?:`(0; Unselected\fail(); 42)
 ```
 
@@ -87,7 +87,7 @@ ConditionalReceiver:
 OverlapReverse:
     return: @
     run:
-        throws: copy(slice\throws) copy(`:=`\throws)
+        throws: copy(@slice\throws) copy(@`:=`\throws)
         []int: nums [0 1 2 3 4 5 6]
         nums[::-1] := nums
         return: nums
@@ -99,7 +99,7 @@ OverlapReverse:
 GroupRotation:
     return: @
     run:
-        throws: copy(`:=`\throws)
+        throws: copy(@`:=`\throws)
         int: a 1
         int: b 2
         int: c 3
@@ -137,7 +137,7 @@ ConditionalBound:
     int: flag
     return: @
     run:
-        throws: copy(slice\throws)
+        throws: copy(@slice\throws)
         []int: nums [0 1 2 3 4 5 6]
         return: nums[flag ? 1 : 2:6:2]
 ```
@@ -148,7 +148,7 @@ ConditionalBound:
 ZeroSliceStep:
     return: @
     run:
-        throws: copy(slice\throws)
+        throws: copy(@slice\throws)
         []int: nums [0 1 2]
         return: nums[::0]
 ```

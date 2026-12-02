@@ -1,12 +1,12 @@
 {
-  "revision": "2026-12-01",
+  "revision": "2026-12-02",
   "kind": "pending_production_parser_inputs",
   "production_parser": "NOT_RUN",
   "production_runtime": "NOT_RUN",
   "registered_in_current_expectations": false,
   "existing_suite": "tests/parser/current/expectations.json",
   "runtime_expectations": "tests/l2/dynamic_binding/expectations.pending.json",
-  "reason": "This snapshot has no production Graph/P0 executable or selfbuild parser sources. No guessed tree golden, exit-only green case, or new parser has been introduced.",
+  "reason": "The archive includes explicitly outdated selfbuild sources for reference. Their current Graph/P0 conformance is not established; no guessed tree golden, exit-only success or replacement parser is introduced.",
   "source_count": 10,
   "sources": [
     {
@@ -62,25 +62,31 @@
       "id": "array_expressions__002_fused_update",
       "source": "tests/parser/current/dynamic_binding/008_fused_update.lmx",
       "canonical_source": "docs/spec/examples/array_expressions/fused_update.lm3",
-      "sha256": "d1c522e94c6029e202f432e4380b853af9f03467f7a69e47436af4e0700056a2",
-      "bytes": 888
+      "sha256": "7429e8362953afef11f843a7da14e6fa0b59205505e4599e52a30a3590b35b43",
+      "bytes": 895,
+      "incoming_sha256": "d1c522e94c6029e202f432e4380b853af9f03467f7a69e47436af4e0700056a2",
+      "source_revision_id": "array_expressions__002_fused_update.v5.7429e8362953"
     },
     {
       "id": "assignment_forms__012_fused_assignment",
       "source": "tests/parser/current/dynamic_binding/009_fused_assignment.lmx",
       "canonical_source": "docs/spec/examples/assignment_forms/012_fused_assignment.lm3",
-      "sha256": "27092ec3eb60a4685ecc00c3cba436844dca6049cf2f7af7e1f84fb35b592396",
-      "bytes": 247
+      "sha256": "96b31d2e194b0a604411a45cf074b5102480acf21d56a202842d28969843db0e",
+      "bytes": 251,
+      "incoming_sha256": "27092ec3eb60a4685ecc00c3cba436844dca6049cf2f7af7e1f84fb35b592396",
+      "source_revision_id": "assignment_forms__012_fused_assignment.v5.96b31d2e194b"
     },
     {
       "id": "array_expressions__008_matrix_bridge_models",
       "source": "tests/parser/current/dynamic_binding/010_matrix_bridge_models.lmx",
       "canonical_source": "docs/spec/examples/array_expressions/matrix_bridge_models.lm3",
-      "sha256": "e743c6169fe25d60929d3ac71719836302c05f3b9f17a4002c791be53f962c6b",
-      "bytes": 2114,
+      "sha256": "8da52458fbd09eba474ca6efdfa8f79e2573f09626d1977c216de16d970ec619",
+      "bytes": 2581,
       "required_loaded_lmx_sources": [
         "docs/core_catalog/types/common_models.lmx"
-      ]
+      ],
+      "incoming_sha256": "e743c6169fe25d60929d3ac71719836302c05f3b9f17a4002c791be53f962c6b",
+      "source_revision_id": "array_expressions__008_matrix_bridge_models.v5.8da52458fbd0"
     }
   ],
   "required_checks": [
@@ -90,7 +96,7 @@
     "Replay accepted sources through the existing parser-bounds and parts facilities (whole, lines, bytes or chunk as appropriate); do not introduce a separate parser.",
     "For negative runtime cases, successful parsing is expected as a normative target. The specified ordinary refusal must occur at the semantic demand, not be replaced by a crash, timeout or arbitrary parser error."
   ],
-  "whole_corpus_grammar_call_data_migration": "NOT_PERFORMED",
+  "whole_corpus_grammar_call_data_migration": "See tests/l2/current/migration.json and tests/REVIEW_2026-12-02_DRAFTS.md; static review is not production parsing.",
   "source_role": "Mirrored DATA fragments for existing production parsing and ordinary invocation after normal R0 startup; not complete alternate launch programs",
   "legacy_scope_audit": "tests/LEGACY_CALL_DATA_AUDIT_2026-11-29.json"
 }

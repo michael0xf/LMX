@@ -80,7 +80,7 @@ C99Help_media_dr_mp3:
             required: request observeDetectedLayer
             return: int
             check:
-                throws: BridgeLowerError copy(observeDetectedLayer\throws)
+                throws: BridgeLowerError copy(@observeDetectedLayer\throws)
                 @C99Help_media_dr_mp3\Contracts\ObserveDetectedLayer: savedDetectedLayer observeDetectedLayer
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_media_dr_mp3\Examples\usage\run(request := activeRequest)

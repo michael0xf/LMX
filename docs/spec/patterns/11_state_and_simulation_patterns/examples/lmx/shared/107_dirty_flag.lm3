@@ -34,7 +34,7 @@ CacheRead:
     @CachedMaximum: state
     return: int
     get:
-        throws: copy(Maximum\calculate\throws)
+        throws: copy(@Maximum\calculate\throws)
         if: state\dirty != 0
             state\cached := Maximum\calculate(state\values)
             state\dirty := 0

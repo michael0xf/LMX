@@ -4,7 +4,7 @@
 MapStorageCases:
     return: int
     variableDepth:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: document MapTree\create(3)
         @: branch MapTree\newBranch(document; document\root; 1; 7)
         @: other MapTree\newBunch(document; branch; 5)
@@ -17,7 +17,7 @@ MapStorageCases:
             throw: MapFailure("branch hole")
         return: 1
     capacityOne:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: document MapTree\create(1)
         MapTree\insert(document; 0; (65 record))
         MapTree\insert(document; 0; (66 record))
@@ -31,7 +31,7 @@ MapStorageCases:
             throw: MapFailure("capacity-one order")
         return: 1
     anchorAffinity:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: document MapTree\create(2)
         MapTree\insert(document; 0; (65 record))
         @: left MapCursor\create(document; 0; 0)
@@ -46,7 +46,7 @@ MapStorageCases:
             throw: MapFailure("stable cursor identity")
         return: 1
     orderedBatch:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: document MapTree\create(3)
         int: i 0
         while: i < 6
@@ -70,7 +70,7 @@ MapStorageCases:
             throw: MapFailure("event acknowledgement")
         return: 1
     parserBookkeeping:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: document MapTree\create()
         int: previous document\revision
         MapTree\begin(document; 2)
@@ -80,7 +80,7 @@ MapStorageCases:
             throw: MapFailure("parser feedback loop")
         return: 1
     childDocument:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: document MapTree\create(2)
         int: i 0
         while: i < 6
@@ -100,7 +100,7 @@ MapStorageCases:
             throw: MapFailure("child erase")
         return: 1
     scalarCodecs:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: MapBytes\parseText("-2147483648") != (-2147483647 - 1)
             throw: MapFailure("minimum signed integer")
         @: codes MapVector\create()
@@ -118,7 +118,7 @@ MapStorageCases:
             throw: MapFailure("legacy escaped surrogate pair")
         return: 1
     byteSourceOwnership:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: document MapTree\create()
         document\p0Source := 1
         int: callerValue 65
@@ -135,5 +135,5 @@ MapStorageCases:
             throw: MapFailure("P0 replacement retained caller scalar")
         return: 1
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         return: variableDepth() + capacityOne() + anchorAffinity() + orderedBatch() + parserBookkeeping() + childDocument() + scalarCodecs() + byteSourceOwnership()

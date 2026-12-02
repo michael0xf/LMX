@@ -71,7 +71,7 @@ C99Help_numeric_extra_libfixmatrix:
             required: request observeReturnValue
             return: int
             check:
-                throws: BridgeLowerError copy(observeReturnValue\throws)
+                throws: BridgeLowerError copy(@observeReturnValue\throws)
                 @C99Help_numeric_extra_libfixmatrix\Contracts\ObserveReturnValue: savedReturnValue observeReturnValue
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_numeric_extra_libfixmatrix\Examples\usage\run(request := activeRequest)

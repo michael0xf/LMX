@@ -3,7 +3,7 @@ Frames:
     []int: deltas
     return: @
     run:
-        throws: copy(SimulationMake\make\throws) copy(sys\resize\throws)
+        throws: copy(@SimulationMake\make\throws) copy(@sys\resize\throws)
         @: state SimulationMake\make(step; deltas)
         []@: output []
         sys\resize(output; length(deltas))
@@ -12,6 +12,7 @@ Frames:
             state\lag += deltas[frame]
             while: state\lag >= step
                 Tick\update(state)
-            output[frame] := (copy(state))
+            @: snapshot (merge(state; ()))
+            output[frame] := snapshot
             frame += 1
         return: output

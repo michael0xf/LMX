@@ -1,6 +1,6 @@
 {
   "schema": "lmx-data-frame-pending-v1",
-  "revision": "2026-11-30",
+  "revision": "2026-12-02",
   "source_count": 12,
   "observation_count": 16,
   "parser_execution": "NOT_RUN",
@@ -198,8 +198,8 @@
       "id": "007_code_local_isolation",
       "source_role": "DATA_FRAGMENT",
       "canonical_source": "docs/spec/examples/data_frames/007_code_local_isolation.lm3",
-      "source_sha256": "07d5511f21735faa7834c7c830febab6a46712b28cdd435ef28af59a5c96b391",
-      "source_bytes": 547,
+      "source_sha256": "b2d29d038b8c510d2a6a738018633b6d23e53eb4cd9d4f8a5c7f329fe34688f9",
+      "source_bytes": 553,
       "parser_source": "tests/parser/current/data_frames/007_code_local_isolation.lmx",
       "runtime_source": "tests/l2/current/data_frames/src/007_code_local_isolation.lm3",
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__007_code_local_isolation.lm3",

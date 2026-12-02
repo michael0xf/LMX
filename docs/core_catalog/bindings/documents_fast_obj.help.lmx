@@ -76,7 +76,7 @@ C99Help_documents_fast_obj:
             required: request observeIsNull
             return: int
             check:
-                throws: BridgeLowerError copy(observeIsNull\throws)
+                throws: BridgeLowerError copy(@observeIsNull\throws)
                 @C99Help_documents_fast_obj\Contracts\ObserveIsNull: savedIsNull observeIsNull
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_documents_fast_obj\Examples\usage\run(request := activeRequest)

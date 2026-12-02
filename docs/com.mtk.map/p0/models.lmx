@@ -107,10 +107,10 @@ P0MixReceipt:
     int: ready 0
 
 # The core freezes/compares its own state; caller code does not synthesize it.
-P0MixInitialStateAPI :: (@: context; return: @; throws: copy(P0MixThrows))
-P0MixReadAPI :: (@: reader; int: offset; return: int; throws: copy(P0MixThrows))
-P0MixStateEqualAPI :: (@: context; @: left; @: right; return: int; throws: copy(P0MixThrows))
-P0MixAttachAPI :: (@: context; @: syntaxNode; @: binding; return: @; throws: copy(P0MixThrows))
+P0MixInitialStateAPI :: (@: context; return: @; throws: copy(@P0MixThrows))
+P0MixReadAPI :: (@: reader; int: offset; return: int; throws: copy(@P0MixThrows))
+P0MixStateEqualAPI :: (@: context; @: left; @: right; return: int; throws: copy(@P0MixThrows))
+P0MixAttachAPI :: (@: context; @: syntaxNode; @: binding; return: @; throws: copy(@P0MixThrows))
 
 # resume invokes the same parser as initial parsing. checkpoint supplies the
 # retained entry state. dirtyEnd is a minimum stopping point, not a forced EOF.
@@ -122,7 +122,7 @@ P0MixAttachAPI :: (@: context; @: syntaxNode; @: binding; return: @; throws: cop
 # binding is detached; only unretained native preparation may be freed early.
 # Initial loading has an explicitly reserved dirty.revision; ordinary updates
 # use the already committed revision. The read-set covers the bounded source.
-P0MixResumeAPI :: (@: context; @: session; @P0MixReadAPI: read; @: reader; @: checkpoint; @: dirty; return: @P0MixParseResult; throws: copy(P0MixThrows))
+P0MixResumeAPI :: (@: context; @: session; @P0MixReadAPI: read; @: reader; @: checkpoint; @: dirty; return: @P0MixParseResult; throws: copy(@P0MixThrows))
 
 # Publication is preflight + one owner-side graph splice. It checks revision,
 # old node identities and source read-set. All failure-prone preparation must
@@ -133,16 +133,16 @@ P0MixResumeAPI :: (@: context; @: session; @P0MixReadAPI: read; @: reader; @: ch
 # cleanup detaches annotations; publication cannot free it beneath those refs.
 # Invalid-result diagnostics are ordinary LMX scalar/string data. No pointer
 # into a candidate native arena may be placed in that diagnostic.
-P0MixPublishAPI :: (@: context; @: session; @P0MixParseResult: prepared; return: @; throws: copy(P0MixThrows))
+P0MixPublishAPI :: (@: context; @: session; @P0MixParseResult: prepared; return: @; throws: copy(@P0MixThrows))
 
 # Semantic edits in both metadata-only and mixed batches invalidate dependent
 # consumers. This is idempotent invalidation by document/revision/item identity,
 # not a user callback with repeatable external side effects.
 # Returns a real result, not a success stub. Failed calls can be retried.
-P0MixMetadataAPI :: (@: context; @: session; @: changes; return: @; throws: copy(P0MixThrows))
+P0MixMetadataAPI :: (@: context; @: session; @: changes; return: @; throws: copy(@P0MixThrows))
 # discard is idempotent for this prepared token. It runs only after associated
 # LMX annotations have been detached, never from under live binding pointers.
-P0MixDiscardAPI :: (@: context; @P0MixParseResult: prepared; return: int; throws: copy(P0MixThrows))
+P0MixDiscardAPI :: (@: context; @P0MixParseResult: prepared; return: int; throws: copy(@P0MixThrows))
 
 P0MixEngine:
     @P0MixInitialStateAPI: initialState

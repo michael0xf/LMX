@@ -2,7 +2,7 @@ Example:
     []int: items
     return: @
     run:
-        throws: copy(FxSeqPush\append\throws) copy(record\throws)
+        throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
         []int: out []
         int: total 0
         int: i 0

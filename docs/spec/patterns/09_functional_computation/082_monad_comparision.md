@@ -26,14 +26,14 @@ Example:
             return: some(x / 2)
         return: none()
     run:
-        throws: copy(half\throws)
+        throws: copy(@half\throws)
         @: result half(x)
         if: result\present = 0
             return: result
         return: half(\result\value)
 ```
 
-[Полный исходник](examples/lmx/procedural/082_monad.lm3). 191 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/procedural/082_monad.lm3). 192 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -47,11 +47,11 @@ Example:
             return: some(x / 2)
         return: none()
     run:
-        throws: FxRecordArity copy(FxMaybeBindOperand\bind\throws)
+        throws: FxRecordArity copy(@FxMaybeBindOperand\bind\throws)
         return: some(x) bind @half bind @half
 ```
 
-[Полный исходник](examples/lmx/082_monad.lm3). 182 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/082_monad.lm3). 183 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 
 ## Haskell
@@ -88,8 +88,8 @@ object MonadExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 191 | 14 |
-| LMX — функциональный | 182 | 11 |
+| LMX — процедурный | 192 | 14 |
+| LMX — функциональный | 183 | 11 |
 | Haskell | <span style="color:#176233"><u>125</u></span> | 5 |
 | Scala | 135 | 5 |
 

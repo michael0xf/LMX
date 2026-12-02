@@ -2,7 +2,7 @@ Example:
     []char: text
     return: []char
     run:
-        throws: copy(sys\resize\throws)
+        throws: copy(@sys\resize\throws)
         []char: from "ACGT"
         []char: to "TGCA"
         []char: out []

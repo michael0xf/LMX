@@ -36,8 +36,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 724 | 1242 | 40 |
-| LMX функциональный | 539 | 684 | 16 |
+| LMX процедурный | 728 | 1246 | 40 |
+| LMX функциональный | 547 | 692 | 16 |
 | Perl | <span style="color:#176233"><u>153</u></span> | 195 | 7 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -71,7 +71,7 @@ Example:
     @: lines
     return: @
     run:
-        throws: copy(FxSeqRead\read\throws) copy(sys\resize\throws) copy(FxSeqPush\append\throws) copy(record\throws)
+        throws: copy(@FxSeqRead\read\throws) copy(@sys\resize\throws) copy(@FxSeqPush\append\throws) copy(@record\throws)
         []@: out []
         int: i 0
         while: i < length(lines)
@@ -89,7 +89,7 @@ Example:
         return: (out; length(lines) - length(out))
 ```
 
-Канонические части полного исходника: [ascii.lm3](source/lmx/common/ascii.lm3), [P20.lm3](source/lmx/procedural/P20.lm3). 724 непробельных символов; 40 непустых строк. Все объявления и Throws включены.
+Канонические части полного исходника: [ascii.lm3](source/lmx/common/ascii.lm3), [P20.lm3](source/lmx/procedural/P20.lm3). 728 непробельных символов; 40 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -98,7 +98,7 @@ RepeatedWord:
     []char: text
     return: @FxMaybe
     parse:
-        throws: copy(byteText\throws) copy(atLeast\throws) copy(capture\throws) copy(sameAs\throws) copy(RxThenOperand\then\throws) copy(wholeMatch\throws) copy(captureValue\throws)
+        throws: copy(@byteText\throws) copy(@atLeast\throws) copy(@capture\throws) copy(@sameAs\throws) copy(@RxThenOperand\then\throws) copy(@wholeMatch\throws) copy(@captureValue\throws)
         @: parsed wholeMatch(byteText(text); then(patterns := (capture("word"; (asciiLetter atLeast 1)) " " sameAs("word"))))
         if: parsed\present = 0
             return: none()
@@ -108,12 +108,12 @@ Example:
     @: lines
     return: @
     run:
-        throws: copy(filterMap\throws)
+        throws: copy(@filterMap\throws)
         @: repaired filterMap(lines; @RepeatedWord\parse)
         return: (repaired; length(lines) - length(repaired))
 ```
 
-[Полный исходник](source/lmx/P20.lm3). 539 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P20.lm3). 547 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

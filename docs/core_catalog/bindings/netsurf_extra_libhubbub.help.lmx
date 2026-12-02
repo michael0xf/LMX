@@ -83,7 +83,7 @@ C99Help_netsurf_extra_libhubbub:
             required: request observeStatusOrdinal observeEofTokens observeTextIsLmx
             return: int
             check:
-                throws: BridgeLowerError copy(observeStatusOrdinal\throws) copy(observeEofTokens\throws) copy(observeTextIsLmx\throws)
+                throws: BridgeLowerError copy(@observeStatusOrdinal\throws) copy(@observeEofTokens\throws) copy(@observeTextIsLmx\throws)
                 @C99Help_netsurf_extra_libhubbub\Contracts\ObserveStatusOrdinal: savedStatusOrdinal observeStatusOrdinal
                 @C99Help_netsurf_extra_libhubbub\Contracts\ObserveEofTokens: savedEofTokens observeEofTokens
                 @C99Help_netsurf_extra_libhubbub\Contracts\ObserveTextIsLmx: savedTextIsLmx observeTextIsLmx

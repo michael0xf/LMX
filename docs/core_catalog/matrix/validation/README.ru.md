@@ -2,17 +2,33 @@
 
 Эта директория — **C99/Python инструмент проверки исходных библиотек**. Она не является реализацией LMX, примером синтаксиса LMX или заменой его парсера. LMX-подключение находится в соседних `ports.lmx`, `backend_profiles.lmx`, `calls.lmx`.
 
+## Текущая проверка встроенного third_party — 2026-12-02
+
+[run_review_20261202.py](run_review_20261202.py) компилирует **16 выбранных C translation units** текущего архива и исполняет **12 различающих случаев**. [Квитанция](review_20261202.json) сохраняет точные команды, compiler version, source hashes и результаты. Проверяются complex Gram против bilinear Gram, сужение double через `conjf`, symmetric tridiagonal factors, values-only ordering, pivoted diagonal-regularized least squares и ограничения NNabla BatchMatmul. Это selected-source build с реальными vendor/compat bodies; он не изменяет их и не запускает полный runtime NNabla или LMX.
+
+```sh
+python3 docs/core_catalog/matrix/validation/run_review_20261202.py \
+  --collection third_party/lmx_c99_compact \
+  --output /tmp/lmx-matrix-review-20261202
+```
+
+`pass=true` у контрпримера означает подтверждённое ограничение backend. Неподдержанные профили должны оставаться недопущенными до реализации необходимых проверок/подготовки; runner не объявляет их исправленными.
+
+## Историческая проверка — 2026-11-28
+
 `run_host_probe.py` проверяет SHA-256 рассмотренных vendor/build files по соседнему `validation_report.json`, создаёт generated views в отдельной output-директории, компилирует 28 выбранных C translation units и запускает 12 различающих случаев. Vendor остаётся только для чтения. Нужны Python 3, C99 compiler с указанными GCC/Clang-compatible flags, libm и `nm`; CMake не требуется.
+
+Этот runner требует именно старый зафиксированный source snapshot. Во встроенном third_party нового архива изменился acoustic CMake; ожидаемый отказ проверки старого hash не обходится переписыванием старой квитанции. Для текущего входа используется новый runner выше.
 
 Пример запуска проверочного инструмента из корня проекта:
 
 ```sh
-python3 doc/core_catalog/matrix/validation/run_host_probe.py \
+python3 docs/core_catalog/matrix/validation/run_host_probe.py \
   --collection third_party/lmx_c99_compact \
   --output /tmp/lmx-matrix-native-review
 ```
 
-Для дерева с именем `docs` вместо `doc` путь первого аргумента соответственно меняется. `--cc` выбирает один compiler executable; shell-фрагмент не принимается. Native stdout содержит как JSON-наблюдения, так и настоящие сообщения liquid; runner извлекает только JSON-строки.
+`--cc` выбирает один compiler executable; shell-фрагмент не принимается. Native stdout содержит как JSON-наблюдения, так и настоящие сообщения liquid; runner извлекает только JSON-строки.
 
 В output сохраняются точный argv-командный список, build/execute logs, `nm` output, SHA-256 проверочных исходников и каждой скомпилированной единицы, `report.json`. Флаги включают `-std=c99 -pedantic-errors -O0 -ffp-contract=off`. Generated acoustic/Mint views создают существующие scripts из архива; Utensil применяет ровно две замены из проверенного `UtensilView.cmake`. Liquid compile-time metadata помечает отдельный selected-source probe.
 

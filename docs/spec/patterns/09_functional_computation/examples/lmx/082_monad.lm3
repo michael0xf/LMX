@@ -7,5 +7,5 @@ Example:
             return: some(x / 2)
         return: none()
     run:
-        throws: FxRecordArity copy(FxMaybeBindOperand\bind\throws)
+        throws: FxRecordArity copy(@FxMaybeBindOperand\bind\throws)
         return: some(x) bind @half bind @half

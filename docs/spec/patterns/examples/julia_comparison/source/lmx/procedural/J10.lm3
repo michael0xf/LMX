@@ -4,7 +4,7 @@ Example:
     int: limit
     return: @
     run:
-        throws: copy(FxSeqPush\append\throws) copy(record\throws) SequenceSize
+        throws: copy(@FxSeqPush\append\throws) copy(@record\throws) SequenceSize
         if: length(left) != length(right)
             throw: SequenceSize()
         []int: out []

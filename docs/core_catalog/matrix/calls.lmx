@@ -5,12 +5,12 @@
 MatrixBackendCall:
     @MatrixBackendPort: port
     @: profile
-    []@: operands
+    @[]@: operands
     @: context
     required: port profile operands context
     return: @BridgeData\CallResult
     run:
-        throws: copy(MatrixBackendThrows)
+        throws: copy(@MatrixBackendThrows)
         @MatrixBackendPort: activePort port
         @MatrixPreparedCall: prepared activePort\prepare(profile := profile; operands := operands; context := context)
         @MatrixNativeCallAPI: selected prepared\call
@@ -38,3 +38,12 @@ MatrixNativePrepared:
     qrHouseholder:
         throws: BridgeLowerError
         return: C99Calls_numeric_extra_cminpack\capi_a50d792843e5bdbb(request := request)
+    complexFloatGramColumns:
+        throws: BridgeLowerError
+        return: C99Calls_acoustic_liquid_dsp\capi_72fb0d8a790e98cd(request := request)
+    symmetricTridiagonal:
+        throws: BridgeLowerError
+        return: C99Calls_base_klib\capi_151dd692a6911762(request := request)
+    tridiagonalEigen:
+        throws: BridgeLowerError
+        return: C99Calls_base_klib\capi_bb652c4c124466ac(request := request)

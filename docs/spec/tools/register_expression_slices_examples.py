@@ -69,7 +69,7 @@ def expected_files():
         places.extend([[ident, file_doc, "file", "-", 1],
                        [ident, md_doc, "block", block, first_line]])
         index.append([ident, "fragment", 2, "-", "-", "-", "не проверен",
-                      "2026-11-27", "Normative source; P0/translator/LMX runtime NOT_RUN"])
+                      "2026-12-02", "Normative source; P0/translator/LMX runtime NOT_RUN"])
         cases.append({"id": ident, "source": source.relative_to(DOCS).as_posix(),
                       "sha256": hashlib.sha256(code.encode()).hexdigest(),
                       "markdown": readme_path.relative_to(DOCS).as_posix(),
@@ -84,9 +84,9 @@ def expected_files():
     outputs[CATALOG / "places.tsv"] = table(["id", "doc", "kind", "block", "line"], places)
     outputs[CATALOG / "README.md"] = """# Дополнительная группа doc_examples: условные формы и срезы
 
-Это отдельная группа из 10 новых текстов редакции 26 ноября 2026. В поставленном
-архиве docs не было корневого doc_examples; прежние тексты и результаты из другой
-редакции сюда не перенесены. Эта группа подготовлена для слияния с общим каталогом.
+Это отдельная группа из 10 текстов, обновлённая по текущей редакции 2 декабря
+2026. Она сохраняет собственные pending-ожидания; результаты прежних байтов
+на изменённые исходники не переносятся.
 
 Формат соответствует прежнему каталогу: `src/<id>.lm3`, `index.tsv` и `places.tsv`.
 У текста два места: самостоятельный файл и полный блок README рядом с ним. Пути
@@ -100,10 +100,14 @@ PASS не являются результатом P0, трансляции ил�
 
 Повторная регистрация: `python spec/tools/register_expression_slices_examples.py`
 из docs; проверка без записи — та же команда с `--check`.
-Машиночитаемые ожидания и SHA-256: [отчёт](../../../validation/expression_slices_examples_20261127.json).
+Машиночитаемые ожидания и SHA-256: [текущий отчёт](../../../validation/expression_slices_examples_20261202_v5.json).
+[Прежняя сверка](../../../validation/expression_slices_examples_20261127.json)
+сохранена без изменения входных байтов.
 """
-    outputs[SPEC / "validation/expression_slices_examples_20261127.json"] = json.dumps(
-        {"revision": "2026-11-27", "status": "SOURCE_MD_SYNC_PASS",
+    outputs[SPEC / "validation/expression_slices_examples_20261202_v5.json"] = json.dumps(
+        {"revision": "2026-12-02", "status": "SOURCE_MD_SYNC_PASS",
+         "review_archive": "LMX-2-Dec-2026-5.tar.gz",
+         "historical_reports": ["validation/expression_slices_examples_20261127.json"],
          "scope": "Additive expression_slices cohort; no production execution",
          "examples": len(cases), "places": len(places),
          "normalization": "LF and exactly one final LF; all other bytes retained",

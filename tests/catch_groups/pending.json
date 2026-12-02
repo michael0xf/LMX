@@ -1,6 +1,6 @@
 {
   "schema": "lmx-catch-groups-pending-v1",
-  "revision": "2026-12-01",
+  "revision": "2026-12-02",
   "status": "CURRENT_PENDING",
   "scope": "Shared catch DATA; several named CODE handlers; ordinary direct/reference calls distinct from failure delivery.",
   "execution": {

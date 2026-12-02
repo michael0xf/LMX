@@ -76,7 +76,7 @@ C99Help_sqlite_vec_sqlite_vec:
             required: request observeVecDistanceL2SQLResult
             return: int
             check:
-                throws: BridgeLowerError copy(observeVecDistanceL2SQLResult\throws)
+                throws: BridgeLowerError copy(@observeVecDistanceL2SQLResult\throws)
                 @C99Help_sqlite_vec_sqlite_vec\Contracts\ObserveVecDistanceL2SQLResult: savedVecDistanceL2SQLResult observeVecDistanceL2SQLResult
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_sqlite_vec_sqlite_vec\Examples\usage\run(request := activeRequest)

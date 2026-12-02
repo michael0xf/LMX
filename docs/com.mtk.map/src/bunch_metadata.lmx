@@ -22,12 +22,12 @@ MapCutCapture:
     int: position
     required: plan item position
     capture:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: begin MapCursor\position(item\cursor)
         int: end MapCursor\position(item\tail)
         if: begin < position && end > position
             throw: MapFailure("cut crosses an annotated interval")
-        @: row (copy(MapCutRow))
+        @: row (merge(@MapCutRow; ()))
         row\item := item
         row\begin := begin
         row\end := end
@@ -40,7 +40,7 @@ MapTagCutPrepare:
     required: document position
     return: @
     prepare:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: position < 0 || position > MapTree\length(document) || document\txDepth != 0
             throw: MapFailure("metadata cut position")
         @: page document\first
@@ -51,7 +51,7 @@ MapTagCutPrepare:
                     throw: MapFailure("detach/rebuild P0 binding before cutting document ownership")
                 c += 1
             page := page\next
-        @: plan (copy(MapCutAdmission))
+        @: plan (merge(@MapCutAdmission; ()))
         plan\documentId := document\id
         plan\revision := document\revision
         plan\position := position
@@ -112,14 +112,14 @@ MapTagCutApply:
     required: document position
     return: @
     split:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: plan MapTagCutPrepare\prepare(document; position)
         # Capture scope coordinates before the raw cut changes the local bases.
         @: scopes MapVector\create()
         int: i 0
         while: i < MapVector\size(plan\scopes)
             @: scope MapVector\get(plan\scopes; i)
-            @: row (copy(MapCutRow))
+            @: row (merge(@MapCutRow; ()))
             row\item := scope
             row\begin := MapCursor\position(scope\head)
             row\end := MapCursor\position(scope\tail)
@@ -186,5 +186,5 @@ MapTagCutApply:
         return: target
 
 MapBunchMetadata:
-    @: prepare MapTagCutPrepare\prepare
-    @: split MapTagCutApply\split
+    @: prepare @MapTagCutPrepare\prepare
+    @: split @MapTagCutApply\split

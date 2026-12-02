@@ -82,7 +82,7 @@ C99Help_graphics_tjpgdec:
             required: request observeResultOrdinal
             return: int
             check:
-                throws: BridgeLowerError copy(observeResultOrdinal\throws)
+                throws: BridgeLowerError copy(@observeResultOrdinal\throws)
                 @C99Help_graphics_tjpgdec\Contracts\ObserveResultOrdinal: savedResultOrdinal observeResultOrdinal
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_graphics_tjpgdec\Examples\usage\run(request := activeRequest)

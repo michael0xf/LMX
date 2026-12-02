@@ -1,20 +1,26 @@
 # Ordinary DATA construction using core_catalog/types/common_models.lmx.
-# The copied object models have ready payloads; call formals stay uninitialized.
+# Deep merge constructs independent writable fields; copy would share them.
+# Array declarations are always initialized; only unspecified primitive formals
+# remain uninit:T. Tensor borrows the original Array and its shared TYPE.
 # Resize sets the destination length before exact-shape Array assignment.
 # No native admission, conversion or backend execution is claimed.
+# The supplied provider builds an admitted access context mapping axis j to
+# extent-1-j. It reuses the source TYPE, retains the source, validates bounds,
+# and returns an ordinary pointer. It is not a new sys export or a shape header.
+MatrixReverseAxisAccessAPI :: (@: array; size_t: axis; return: @; throws: BridgeLowerError)
+
 ReverseMatrixView:
+    @MatrixReverseAxisAccessAPI: reverseAxisAccess
+    required: reverseAxisAccess
     return: @
     make:
-        [6]double: values [1 2 3 4 5 6]
-        @: view (copy(BridgeData\Tensor))
-        view\array := values
-        sys\resize(view\shape; 2)
-        view\shape := ([]size_t: [2 3])
-        sys\resize(view\strides; 2)
-        view\strides := ([]i64: [3 (-1)])
-        view\offset := 2
-        sys\resize(view\layout; 7)
-        view\layout := "strided"
+        throws: BridgeLowerError
+        [2][3]double: values [1 2 3; 4 5 6]
+        @: view (merge(@BridgeData\Tensor; ()))
+        view\array := @values
+        view\access := reverseAxisAccess(array := @values; axis := 1)
+        # Logical rows are [3 2 1] and [6 5 4]. Shape (2,3) remains in TYPE;
+        # effective signed strides (3,-1), offset 2 belong to the access plan.
         return: view
 
 # Two contiguous planes: real=[1,2,3], imaginary=[10,20,30].
@@ -23,15 +29,10 @@ PlanarComplexVector:
     return: @
     make:
         [2][3]double: values [1 2 3; 10 20 30]
-        @: view (copy(BridgeData\Tensor))
-        view\array := values
-        sys\resize(view\shape; 2)
-        view\shape := ([]size_t: [2 3])
-        sys\resize(view\strides; 2)
-        view\strides := ([]i64: [3 1])
-        sys\resize(view\layout; 9)
-        view\layout := "row-major"
-        @: result (copy(BridgeData\ComplexBuffer))
+        @: view (merge(@BridgeData\Tensor; ()))
+        view\array := @values
+        # access=0 uses the source TYPE and its normal dense access plan.
+        @: result (merge(@BridgeData\ComplexBuffer; ()))
         result\components := view
         sys\resize(result\layout; 6)
         result\layout := "planar"
@@ -44,10 +45,10 @@ SparseMatrixData:
     return: @
     make:
         [3]double: values [10 20 30]
-        @: entries (copy(BridgeData\Buffer))
-        entries\array := values
+        @: entries (merge(@BridgeData\Buffer; ()))
+        entries\array := @values
         entries\count := 3
-        @: result (copy(BridgeData\SparseMatrix))
+        @: result (merge(@BridgeData\SparseMatrix; ()))
         sys\resize(result\format; 3)
         result\format := "csr"
         result\shape := ([2]size_t: [2 3])

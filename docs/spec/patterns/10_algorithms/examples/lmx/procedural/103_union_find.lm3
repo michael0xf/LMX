@@ -2,7 +2,7 @@ DsuProcedural:
     @: state
     return: int
     run:
-        throws: copy(DsuInitialize\run\throws) copy(DsuJoin\run\throws) copy(DsuEmit\run\throws)
+        throws: copy(@DsuInitialize\run\throws) copy(@DsuJoin\run\throws) copy(@DsuEmit\run\throws)
         int: vertex 0
         while: vertex < state\n
             DsuInitialize\run(state; vertex)

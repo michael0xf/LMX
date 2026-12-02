@@ -1,0 +1,158 @@
+{
+  "schema": "lmx-v5-tests-static-checks-v1",
+  "status": "STATIC_CHECKS_PASS",
+  "production_parser": "NOT_RUN",
+  "production_build": "NOT_RUN",
+  "production_runtime": "NOT_RUN",
+  "registrar_host_tests": {
+    "command": "python3 -B tests/spec_revision_examples/sync_from_sources_test.py",
+    "result": "7 tests; OK",
+    "scope": "Python provenance/identity synchronization unit tests, not LMX execution"
+  },
+  "results": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "l2",
+        "command": "python3 -B tests/l2/current/check_migration.py --output /workspace/scratch/440a6671cc93/review_20261202_v5/audits/tests_l2_mapping.json",
+        "chunk_id": "8bf7f8",
+        "wall_time_seconds": 0.000830497,
+        "exit_code": 0,
+        "original_token_count": 117,
+        "output": "{\"schema\": \"lmx-current-migration-static-check-v2\", \"status\": \"STATIC_MAPPING_PASS\", \"l2_original_sources\": 67, \"l2_current_sources\": 62, \"l2_removed_rule_cases\": 5, \"l2_blocked_current_abi_sources\": 15, \"parser_exact_unchanged_records\": 531, \"pending_mapping_records\": 267, \"pending_source_files\": 209, \"dynamic_mirror_sources\": 10, \"dynamic_l2_endpoints\": 4, \"issues\": [], \"parser_execution\": \"NOT_RUN\", \"build_execution\": \"NOT_RUN\", \"runtime_execution\": \"NOT_RUN\"}\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "draft",
+        "command": "python3 -B tests/draft_examples/check_sync.py --report /workspace/scratch/440a6671cc93/review_20261202_v5/audits/tests_draft_mirrors.json",
+        "chunk_id": "172fe8",
+        "wall_time_seconds": 0.000022834,
+        "exit_code": 0,
+        "original_token_count": 299,
+        "output": "{\n  \"schema\": \"lmx-draft-examples-static-sync-v1\",\n  \"status\": \"STATIC_SYNC_PASS\",\n  \"scope\": \"exact byte mirrors, explicit source set, literal DATA declarations/arity, aliases, authority links, and NOT_RUN markers only\",\n  \"execution\": {\n    \"production_p0\": \"NOT_RUN\",\n    \"type_effect_admission\": \"NOT_RUN\",\n    \"production_runtime\": \"NOT_RUN\",\n    \"native_gate_execution\": \"NOT_RUN\"\n  },\n  \"canonical_sources\": 8,\n  \"byte_mirrors\": 8,\n  \"written_callable_mappings\": 38,\n  \"alias_mappings\": 1,\n  \"pending_cases\": 43,\n  \"cases_per_source\": {\n    \"c_sqrt_wrapper\": 5,\n    \"map_messages\": 3,\n    \"map_tags\": 8,\n    \"p0_cases\": 5,\n    \"p0_integration\": 13,\n    \"runtime_ask\": 2,\n    \"runtime_messages\": 5,\n    \"runtime_table\": 2\n  },\n  \"errors\": [],\n  \"limitations\": [\n    \"The outline scanner is not P0 and does not decide LMX validity, TYPE, effects, ownership, or callback admission.\",\n    \"Declared arity counts written immediate DATA fields. It is not the number of mandatory actuals; defaults, retained context and required admission remain production-language work.\",\n    \"All expected observations are pending. No LMX/native test harness or passing production receipt is supplied.\"\n  ]\n}\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "catch",
+        "command": "python3 -B tests/catch_groups/check_sources.py --output /workspace/scratch/440a6671cc93/review_20261202_v5/audits/tests_catch_mirrors.json",
+        "chunk_id": "2ceb77",
+        "wall_time_seconds": 0.000032478,
+        "exit_code": 0,
+        "original_token_count": 104,
+        "output": "{\n  \"schema\": \"lmx-catch-groups-source-check-v1\",\n  \"scope\": \"Bytes, SHA-256 and literal anchors only; no LMX parser or executor\",\n  \"status\": \"PASS\",\n  \"execution\": {\n    \"production_parser\": \"NOT_RUN\",\n    \"type_effect_admission\": \"NOT_RUN\",\n    \"production_build\": \"NOT_RUN\",\n    \"production_runtime\": \"NOT_RUN\"\n  },\n  \"sources\": 2,\n  \"groups\": 2,\n  \"named_handlers\": 6,\n  \"pending_cases\": 9,\n  \"errors\": []\n}\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "data_frames",
+        "command": "python3 -B docs/spec/examples/data_frames/register.py --check",
+        "chunk_id": "41bd92",
+        "wall_time_seconds": 0.000021001,
+        "exit_code": 0,
+        "original_token_count": 32,
+        "output": "{\n  \"status\": \"SOURCE_SYNC_PASS\",\n  \"sources\": 12,\n  \"observations\": 16,\n  \"changed\": [],\n  \"production_execution\": \"NOT_RUN\"\n}\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "dynamic",
+        "command": "python3 -B docs/spec/examples/dynamic_binding/register.py --check",
+        "chunk_id": "e95f80",
+        "wall_time_seconds": 0.000025688,
+        "exit_code": 0,
+        "original_token_count": 23,
+        "output": "{\n  \"status\": \"SOURCE_SYNC_PASS\",\n  \"changed\": [],\n  \"production_execution\": \"NOT_RUN\"\n}\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "catalogue",
+        "command": "python3 -B tests/doc_examples/tools/author/audit_merged_catalogue.py . --output /workspace/scratch/440a6671cc93/review_20261202_v5/audits/tests_doc_catalogue.json",
+        "chunk_id": "895acc",
+        "wall_time_seconds": 0.204863375,
+        "exit_code": 0,
+        "original_token_count": 139,
+        "output": "{\n  \"index_texts\": 489,\n  \"src_files\": 489,\n  \"distinct_src_texts\": 489,\n  \"places\": 927,\n  \"listed_place_kinds\": {\n    \"block\": 569,\n    \"file\": 358\n  },\n  \"discovered_lmx_fenced_blocks\": 569,\n  \"markdown_files_scanned\": 425,\n  \"all_lmx_source_files_under_spec\": 655,\n  \"discovered_in_scope_source_files\": 358,\n  \"excluded_package_lmx_files\": 113,\n  \"verified_places\": 927,\n  \"bytewise_matches_after_normalization\": 927,\n  \"issue_count\": 0,\n  \"issue_kinds\": {}\n}\nReport: /workspace/scratch/440a6671cc93/review_20261202_v5/audits/tests_doc_catalogue.json\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "spec",
+        "command": "python3 -B tests/spec_revision_examples/check_sync.py --output /workspace/scratch/440a6671cc93/review_20261202_v5/audits/tests_spec_mirrors.json",
+        "chunk_id": "02ac38",
+        "wall_time_seconds": 0.014606124,
+        "exit_code": 0,
+        "original_token_count": 46,
+        "output": "{\"status\": \"PASS\", \"fixtures\": 30, \"source_places\": 36, \"fixture_kinds\": {\"fragment\": 22, \"implementation_listing\": 4, \"complete_example\": 4}, \"retired_fixtures\": 19, \"issues\": []}\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "array_expression",
+        "command": "python3 -B docs/spec/tools/register_array_expression_examples.py --check",
+        "chunk_id": "3ae82b",
+        "wall_time_seconds": 0.000019179,
+        "exit_code": 0,
+        "original_token_count": 18,
+        "output": "{\"status\": \"PASS\", \"production_execution\": \"NOT_RUN\", \"changed\": []}\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "array_storage",
+        "command": "python3 -B docs/spec/tools/register_array_storage_examples.py --check",
+        "chunk_id": "eda80d",
+        "wall_time_seconds": 0.000017536,
+        "exit_code": 0,
+        "original_token_count": 26,
+        "output": "{\"status\": \"PASS\", \"examples\": 23, \"locations\": 46, \"changed\": [], \"production_execution\": \"NOT_RUN\"}\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "assignment",
+        "command": "python3 -B docs/spec/tools/register_assignment_examples.py --check",
+        "chunk_id": "ded1c8",
+        "wall_time_seconds": 0.000020601,
+        "exit_code": 0,
+        "original_token_count": 18,
+        "output": "{\"status\": \"PASS\", \"production_execution\": \"NOT_RUN\", \"changed\": []}\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "slices",
+        "command": "python3 -B docs/spec/tools/register_expression_slices_examples.py --check",
+        "chunk_id": "0a553c",
+        "wall_time_seconds": 0.000025518,
+        "exit_code": 0,
+        "original_token_count": 26,
+        "output": "{\"status\": \"PASS\", \"examples\": 10, \"locations\": 20, \"production_execution\": \"NOT_RUN\", \"changed\": []}\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "operator_depth",
+        "command": "python3 -B docs/spec/tools/register_operator_depth_examples.py --check",
+        "chunk_id": "3f0276",
+        "wall_time_seconds": 0.00002665,
+        "exit_code": 0,
+        "original_token_count": 21,
+        "output": "{\"status\": \"PASS\", \"examples\": 5, \"changed\": [], \"production_execution\": \"NOT_RUN\"}\n"
+      }
+    }
+  ]
+}

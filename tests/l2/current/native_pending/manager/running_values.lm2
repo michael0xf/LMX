@@ -25,8 +25,8 @@ lane_body:
         @c.LmxMsg: message (cast: (@c.LmxMsg) c.lmx_thread_message(t))
         \value := \value + 1
         \id := (cast: (int) c.lmx_manager_running_thread_id())
-        message\success: 1
-        message\running: 0
+        message\success := 1
+        message\running := 0
         if: out != 0
             \out := dest
         return: 0
@@ -75,7 +75,7 @@ main:
             return: 3
         if: c.lmx_arena_ref_store(cg, 0U, (cast: (@) value)) != 0 || c.lmx_arena_ref_store(cg, 1U, (cast: (@) child)) != 0 || c.lmx_arena_ref_store(cg, 2U, (cast: (@) id)) != 0 || c.lmx_arena_ref_store(pg, 0U, (cast: (@) child)) != 0
             return: 4
-        cg\native: (cast: (c.LmxEntry) c.lane_body)
+        cg\native := (cast: (c.LmxEntry) c.lane_body)
         @c.LmxSchedule: slot (cast: (@c.LmxSchedule) child\slot)
         if: c.lmx_thread_child_add(parent, child, @ pa) != 0 || c.lmx_manager_running_init(@ manager) != 0 || c.lmx_manager_running_add(@ manager, slot) != 0 || c.lmx_schedule_wait(slot, c.lmx_clock_ticks()) != 0
             return: 5

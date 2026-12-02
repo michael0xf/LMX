@@ -23,8 +23,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 390 | 754 | 31 |
-| LMX функциональный | 305 | 392 | 12 |
+| LMX процедурный | 391 | 755 | 31 |
+| LMX функциональный | 310 | 397 | 12 |
 | Perl | <span style="color:#176233"><u>88</u></span> | 114 | 6 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -47,7 +47,7 @@ Example:
     []char: text
     return: []char
     run:
-        throws: copy(sys\resize\throws)
+        throws: copy(@sys\resize\throws)
         []char: out []
         sys\resize(out; length(text))
         int: i 0
@@ -67,7 +67,7 @@ Example:
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/P19.lm3). 390 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P19.lm3). 391 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -76,18 +76,18 @@ Mask:
     @Match: matched
     return: []char
     make:
-        throws: copy(FxTextCycle\cycle\throws)
+        throws: copy(@FxTextCycle\cycle\throws)
         return: cycle("*"; matched\end - matched\begin)
 
 Example:
     []char: text
     return: []char
     run:
-        throws: copy(byteText\throws) copy(atLeast\throws) copy(replace\throws) copy(Mask\make\throws)
+        throws: copy(@byteText\throws) copy(@atLeast\throws) copy(@replace\throws) copy(@Mask\make\throws)
         return: replace(byteText(text); (asciiDigit atLeast 1); @Mask\make)
 ```
 
-[Полный исходник](source/lmx/P19.lm3). 305 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P19.lm3). 310 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

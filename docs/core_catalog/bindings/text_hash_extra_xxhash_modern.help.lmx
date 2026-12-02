@@ -76,7 +76,7 @@ C99Help_text_hash_extra_xxhash_modern:
             required: request observeReturnValue
             return: int
             check:
-                throws: BridgeLowerError copy(observeReturnValue\throws)
+                throws: BridgeLowerError copy(@observeReturnValue\throws)
                 @C99Help_text_hash_extra_xxhash_modern\Contracts\ObserveReturnValue: savedReturnValue observeReturnValue
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_text_hash_extra_xxhash_modern\Examples\usage\run(request := activeRequest)

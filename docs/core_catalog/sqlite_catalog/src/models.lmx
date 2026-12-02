@@ -5,7 +5,7 @@
 
 SqlCatalogThrows:
     SqlCatalogFailure
-    copy(LmxServerPortThrows)
+    copy(@LmxServerPortThrows)
 
 SqlCatalogOptionalBytes:
     int: present 0
@@ -47,9 +47,9 @@ SqlCatalogReceipt:
     i64: facts 0
     size_t: graphBytes 0
 
-SqlCatalogBasisAPI :: (@LmxCatalogueCursor: cursor; return: @SqlCatalogBasis; throws: copy(SqlCatalogThrows))
-SqlCatalogVerifyAPI :: (@LmxCatalogueCursor: cursor; @SqlCatalogBasis: basis; return: int; throws: copy(SqlCatalogThrows))
-SqlCatalogFactProjectAPI :: (@LmxCatalogueFact: source; return: @LmxCatalogueFact; throws: copy(LmxServerPortThrows))
+SqlCatalogBasisAPI :: (@LmxCatalogueCursor: cursor; return: @SqlCatalogBasis; throws: copy(@SqlCatalogThrows))
+SqlCatalogVerifyAPI :: (@LmxCatalogueCursor: cursor; @SqlCatalogBasis: basis; return: int; throws: copy(@SqlCatalogThrows))
+SqlCatalogFactProjectAPI :: (@LmxCatalogueFact: source; return: @LmxCatalogueFact; throws: copy(@LmxServerPortThrows))
 
 # The first three slots reuse runtime_server's cursor signatures. nextFact
 # below is a REAL projection wrapper; same signature alone does not establish
@@ -62,10 +62,10 @@ SqlCatalogFactsPort:
     @SqlCatalogBasisAPI: basis 0
     @SqlCatalogVerifyAPI: verify 0
 
-SqlCatalogOpenAPI :: ([]char: file; []char: table; return: @BridgeData\Resource; throws: copy(SqlCatalogThrows))
-SqlCatalogBeginAPI :: (@BridgeData\Resource: session; []char: snapshot; @SqlCatalogBasis: basis; []char: graphLmx; throws: copy(SqlCatalogThrows))
-SqlCatalogFactAPI :: (@BridgeData\Resource: session; @LmxCatalogueFact: fact; throws: copy(SqlCatalogThrows))
-SqlCatalogCommitAPI :: (@BridgeData\Resource: session; throws: copy(SqlCatalogThrows))
+SqlCatalogOpenAPI :: ([]char: file; []char: table; return: @BridgeData\Resource; throws: copy(@SqlCatalogThrows))
+SqlCatalogBeginAPI :: (@BridgeData\Resource: session; []char: snapshot; @SqlCatalogBasis: basis; []char: graphLmx; throws: copy(@SqlCatalogThrows))
+SqlCatalogFactAPI :: (@BridgeData\Resource: session; @LmxCatalogueFact: fact; throws: copy(@SqlCatalogThrows))
+SqlCatalogCommitAPI :: (@BridgeData\Resource: session; throws: copy(@SqlCatalogThrows))
 SqlCatalogCleanupAPI :: (@BridgeData\Resource: session)
 
 SqlCatalogSqlPort:
@@ -83,10 +83,10 @@ SqlCatalogSqlPort:
 # release is idempotent/nonthrowing and disposes untransferred native ownership.
 # cleanup preserves the primary failure and records native cleanup diagnostics
 # on the managed Resource; it never silently discards a live connection.
-SqlCatalogLowerOpenAPI :: (int: operation; @: arguments; return: @; throws: copy(SqlCatalogThrows))
+SqlCatalogLowerOpenAPI :: (int: operation; @: arguments; return: @; throws: copy(@SqlCatalogThrows))
 SqlCatalogLowerCleanupOpenAPI :: (int: operation; @BridgeData\Resource: session; return: @)
-SqlCatalogLowerFinishAPI :: (@: frame; int: status; return: @; throws: copy(SqlCatalogThrows))
-SqlCatalogLowerCommitAPI :: (@: frame; int: status; throws: copy(SqlCatalogThrows))
+SqlCatalogLowerFinishAPI :: (@: frame; int: status; return: @; throws: copy(@SqlCatalogThrows))
+SqlCatalogLowerCommitAPI :: (@: frame; int: status; throws: copy(@SqlCatalogThrows))
 SqlCatalogLowerReleaseAPI :: (@: frame)
 SqlCatalogLowerCleanupAPI :: (@: frame; int: status)
 
@@ -125,13 +125,13 @@ SqlCatalogFactsBind:
     required: catalogue basis verify project
     return: @SqlCatalogFactsPort
     bind:
-        @: result (copy(SqlCatalogFactsPort))
-        @: projection (copy(SqlCatalogProjectFacts))
-        @: owner parent(projection\Next)
+        @: result (merge(@SqlCatalogFactsPort; ()))
+        @: projection (merge(@SqlCatalogProjectFacts; ()))
+        @: owner parent(@projection\Next)
         owner\source := catalogue\nextFact
         owner\project := project
         result\openFacts := catalogue\openFacts
-        result\nextFact := projection\Next\run
+        result\nextFact := @projection\Next\run
         result\closeFacts := catalogue\closeFacts
         result\basis := basis
         result\verify := verify
@@ -147,7 +147,7 @@ SqlCatalogProjectFacts:
         required: cursor
         return: @LmxCatalogueNext
         run:
-            throws: copy(LmxServerPortThrows)
+            throws: copy(@LmxServerPortThrows)
             @SqlCatalogFactProjectAPI: selectedProject project
             @LmxCatalogueNext: next source(cursor := cursor)
             if: next\hasValue = 0
@@ -167,6 +167,6 @@ SqlCatalogIdentityProject:
     required: source
     return: @LmxCatalogueFact
     project:
-        throws: copy(LmxServerPortThrows)
+        throws: copy(@LmxServerPortThrows)
         @SqlCatalogFactFields: fields source\fields
         return: source

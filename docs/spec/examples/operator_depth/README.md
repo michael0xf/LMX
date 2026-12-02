@@ -25,7 +25,7 @@ Production parser/translator/LMX runtime: **NOT_RUN**.
 Example:
     return: @
     run:
-        throws: copy(`+`\throws)
+        throws: copy(@`+`\throws)
         [2][2]int: rows [1 2; 3 4]
         return: rows + 10
 ```
@@ -38,7 +38,7 @@ Example:
 Example:
     return: @
     run:
-        throws: copy(`:=`\throws)
+        throws: copy(@`:=`\throws)
         int: a 1
         int: b 2
         int: c 3
@@ -94,7 +94,7 @@ Example:
 Example:
     return: @
     run:
-        throws: copy(`+`\throws)
+        throws: copy(@`+`\throws)
         [2][2]int: rows [1 2; 3 4]
         return: `+`(rows; 10; depth := 0)
 ```
@@ -114,7 +114,7 @@ DepthSource:
 Example:
     return: @
     run:
-        throws: copy(`+`\throws)
+        throws: copy(@`+`\throws)
         DepthSource\calls := 0
         int: conjunction 0 && (5 .(DepthSource\get())+ 6)
         int: disjunction 1 || (5 .(DepthSource\get())+ 6)

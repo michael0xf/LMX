@@ -13,5 +13,7 @@ docs отсутствовал; чужие тексты или старые PASS 
 
 Повторная регистрация: `python spec/tools/register_assignment_examples.py`
 из docs; проверка без записи: та же команда с `--check`.
-SHA-256, входы и ожидания: [машиночитаемый отчёт](../../../validation/assignment_forms_examples_20261127.json).
+SHA-256, входы и ожидания: [текущий отчёт](../../../validation/assignment_forms_examples_20261202_v5.json).
+[Прежняя сверка](../../../validation/assignment_forms_examples_20261127.json)
+сохраняет входные байты и не распространяется на новую редакцию.
 Совпадение текстов не является запуском production LMX.

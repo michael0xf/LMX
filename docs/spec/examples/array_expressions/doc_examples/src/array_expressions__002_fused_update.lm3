@@ -11,7 +11,7 @@ FusedUpdate:
     dynamic: bias
     return: @
     run:
-        throws: copy(fuse\throws) copy(`:=`\throws) copy(`*`\throws) copy(`+`\throws)
+        throws: copy(@fuse\throws) copy(@`:=`\throws) copy(@`*`\throws) copy(@`+`\throws)
         values := fuse(values * scale + bias)
         return: values
 
@@ -22,5 +22,5 @@ ConditionalFusion:
     dynamic: bias
     return: @
     run:
-        throws: copy(fuse\throws) copy(`*`\throws) copy(`+`\throws)
+        throws: copy(@fuse\throws) copy(@`*`\throws) copy(@`+`\throws)
         return: fuse(enabled ? values * scale : values + bias)

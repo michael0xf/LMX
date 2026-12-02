@@ -31,8 +31,8 @@ LMX Maybe.present/value сопоставляется с Julia nothing/Int. Вы�
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 147 | 264 | 12 |
-| LMX функциональный | 190 | 274 | 13 |
+| LMX процедурный | 149 | 266 | 12 |
+| LMX функциональный | 192 | 276 | 13 |
 | Julia | <span style="color:#176233"><u>90</u></span> | 117 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -45,7 +45,7 @@ Example:
     int: limit
     return: @
     run:
-        throws: copy(some\throws) copy(none\throws)
+        throws: copy(@some\throws) copy(@none\throws)
         int: i 0
         while: i < length(xs)
             if: xs[i] > limit
@@ -54,7 +54,7 @@ Example:
         return: none()
 ```
 
-[Полный исходник](source/lmx/procedural/J15.lm3). 147 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J15.lm3). 149 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -71,11 +71,11 @@ Example:
     int: limit
     return: @
     run:
-        throws: copy(partial\throws) copy(index\throws)
+        throws: copy(@partial\throws) copy(@index\throws)
         return: index(xs; partial(@Above\accepts; (limit)))
 ```
 
-[Полный исходник](source/lmx/J15.lm3). 190 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J15.lm3). 192 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

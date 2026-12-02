@@ -78,7 +78,7 @@ C99Help_netsurf_extra_libnsgif:
             required: request observeEntryCountUnchanged
             return: int
             check:
-                throws: BridgeLowerError copy(observeEntryCountUnchanged\throws)
+                throws: BridgeLowerError copy(@observeEntryCountUnchanged\throws)
                 @C99Help_netsurf_extra_libnsgif\Contracts\ObserveEntryCountUnchanged: savedEntryCountUnchanged observeEntryCountUnchanged
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_netsurf_extra_libnsgif\Examples\usage\run(request := activeRequest)

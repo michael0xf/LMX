@@ -15,5 +15,5 @@ Example:
     []int: costs
     return: @
     run:
-        throws: copy(foldl\throws)
+        throws: copy(@foldl\throws)
         return: (foldl costs (initial; 0; 0) Payment\accept)

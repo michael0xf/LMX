@@ -28,7 +28,7 @@ RetryMessage:
             delay(1 << (attempt - 1))
     ---
     run:
-        throws: copy(@FxThrows\call) copy(partial\throws) FxArity FxPredicate FxRecordArity ReceiverIndex
+        throws: copy(@FxThrows\call) copy(@partial\throws) FxArity FxPredicate FxRecordArity ReceiverIndex
         return: retry(request; @Http503\retryOn; 3; delay := partial(@Wait\pause; (delay)))
 ```
 
@@ -78,13 +78,13 @@ request(): int — одна завершённая синхронная HTTP п�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 263 | 13 |
+| LMX | 264 | 13 |
 | Go | 112 | 4 |
 | C# | 125 | 4 |
 
 Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
+Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
 
 ## English explanation
 

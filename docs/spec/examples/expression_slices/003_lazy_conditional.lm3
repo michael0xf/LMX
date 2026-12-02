@@ -7,5 +7,5 @@ Unselected:
 LazyConditional:
     return: int
     run:
-        throws: copy(Unselected\fail\throws)
+        throws: copy(@Unselected\fail\throws)
         return: 1 ? 42 : Unselected\fail()

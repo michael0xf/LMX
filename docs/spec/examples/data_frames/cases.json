@@ -1,6 +1,6 @@
 {
   "schema": "lmx-data-frame-cases-v1",
-  "revision": "2026-11-30",
+  "revision": "2026-12-02",
   "rules": [
     "docs/spec/LMX_semantics.ru.md#retained-data-frame",
     "docs/spec/LMX_semantics.en.md#retained-data-frame",
@@ -141,7 +141,7 @@
       "id": "007_code_local_isolation",
       "source": "007_code_local_isolation.lm3",
       "title_ru": "Локал CODE и явная передача",
-      "note_ru": "Непомеченный локал CODE не захватывается вызываемым методом. Явная передача значения и ссылки на объект остаётся обычной.",
+      "note_ru": "Непомеченный локал CODE не захватывается вызываемым методом. Явная передача значения и ссылки на объект остаётся обычной. Изменяемый объект создаётся через merge(@Object; ()), поэтому запись не изменяет модель Object.",
       "source_role": "DATA_FRAGMENT",
       "observations": [
         {

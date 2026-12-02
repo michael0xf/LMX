@@ -346,7 +346,7 @@ FxRetryPost:
             throw: FxIndex()
         # Deep merge constructs the real job owner before external refs.
         @: job (merge(@FxRetryPostJob; ()))
-        job := parent(job\dispatch)
+        job := parent(@job\dispatch)
         job\request := request
         job\retryOn := retryOn
         job\limit := attempts

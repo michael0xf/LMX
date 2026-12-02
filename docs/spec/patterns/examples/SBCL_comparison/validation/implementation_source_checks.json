@@ -69,7 +69,7 @@
       "id": "SI05",
       "language": "lmx",
       "file": "source/implementations/lmx/SI05.lmx",
-      "sha256": "735aab8cb6888633ee818051a93452a9a71cb795bd05dcc20e52bc4a3461534e",
+      "sha256": "06219f1c32ad86a0cdcf20af6bdaf4c3a01aa553dff94c1539e000c93ba8530f",
       "status": "PASS",
       "check": "source_json_markdown_equal"
     },

@@ -4,5 +4,5 @@ Example:
     int: step
     return: @
     run:
-        throws: copy(FxSeqRange\range\throws)
+        throws: copy(@FxSeqRange\range\throws)
         return: range(start; stop; step)

@@ -1,0 +1,16 @@
+CopyMergeModel:
+    int: value 7
+
+CopyAndMergeTargets:
+    return: int
+    run:
+        @: shallow (copy(@CopyMergeModel))
+        shallow\value := 9
+        if: CopyMergeModel\value != 9
+            return: 81
+        @: first (merge(@CopyMergeModel; ()))
+        @: second (merge(@CopyMergeModel; ()))
+        first\value := 11
+        if: CopyMergeModel\value != 9 || second\value != 9
+            return: 82
+        return: 7

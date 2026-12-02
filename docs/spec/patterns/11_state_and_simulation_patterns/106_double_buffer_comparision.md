@@ -34,7 +34,7 @@ BufferMake:
     int: steps
     return: @
     make:
-        throws: InvalidSteps InvalidCell copy(sys\resize\throws)
+        throws: InvalidSteps InvalidCell copy(@sys\resize\throws)
         if: steps < 0
             throw: InvalidSteps()
         int: i 0
@@ -82,7 +82,7 @@ Evolve:
     int: steps
     return: @
     run:
-        throws: copy(BufferMake\make\throws)
+        throws: copy(@BufferMake\make\throws)
         @: state BufferMake\make(cells; steps)
         int: tick 0
         while: tick < steps
@@ -113,7 +113,7 @@ Generation:
     int: tick
     return: @
     advance:
-        throws: copy(foldl\throws) copy(range\throws)
+        throws: copy(@foldl\throws) copy(@range\throws)
         foldl(range(0; length(state\current)); state; @Fill\cell)
         return: Publish\swap(state)
 
@@ -122,7 +122,7 @@ Evolve:
     int: steps
     return: @
     run:
-        throws: copy(BufferMake\make\throws) copy(foldl\throws) copy(range\throws)
+        throws: copy(@BufferMake\make\throws) copy(@foldl\throws) copy(@range\throws)
         @: initial BufferMake\make(cells; steps)
         @: state foldl(range(0; steps); initial; @Generation\advance)
         return: state\current
@@ -233,8 +233,8 @@ A binary ring evolves synchronously from two neighbours of the previous generati
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 915 | 58 |
-| LMX — функциональный | 1160 | 66 |
+| LMX — процедурный | 917 | 58 |
+| LMX — функциональный | 1166 | 66 |
 | C++ | 516 | 19 |
 | Go | <span style="color:#176233"><u>478</u></span> | 28 |
 

@@ -13,7 +13,7 @@ Example:
     []char: text
     return: []char
     run:
-        throws: copy(sys\resize\throws)
+        throws: copy(@sys\resize\throws)
         []char: out []
         sys\resize(out; length(text))
         int: i 0

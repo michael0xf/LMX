@@ -30,14 +30,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Repository:\n    []@: rows\n    int: id\n    return: @\n    Match:\n        int: id\n        @: row\n        return: int\n        accepts:\n            return: row\\id = id\n    ---\n    find:\n        throws: copy(@FxThrows\\predicate) copy(partial\\throws)\n        @: found findFirst(rows; partial(@Match\\accepts; (id)))\n        if: found\\present != 0\n            return: \\found\\value\n        @: missing 0\n        return: missing\n",
+          "code": "Repository:\n    []@: rows\n    int: id\n    return: @\n    Match:\n        int: id\n        @: row\n        return: int\n        accepts:\n            return: row\\id = id\n    ---\n    find:\n        throws: copy(@FxThrows\\predicate) copy(@partial\\throws)\n        @: found findFirst(rows; partial(@Match\\accepts; (id)))\n        if: found\\present != 0\n            return: \\found\\value\n        @: missing 0\n        return: missing\n",
           "notes_ru": "findFirst выполняет единственный общий поиск; локальный Match задаёт только доменное равенство id. id является явным первым входом Match; partial связывает его перед передачей unary-предиката в findFirst. Общий поиск не ограничен типом ключа. Maybe явно преобразуется в прежний договор клиента: исходная ссылка при успехе и нулевая ссылка при отсутствии. Тело обхода в клиенте не повторяется.",
           "notes_en": "findFirst performs the shared search; local Match supplies only the domain id predicate. Match declares id as its first input; partial binds that explicit prefix before supplying the unary predicate to findFirst. The generic search does not restrict the key type. The client explicitly converts Maybe to its established result: the original reference or a null reference, with no copied traversal.",
           "metrics": {
-            "characters": 257,
+            "characters": 258,
             "nonblank_lines": 18,
-            "utf8_bytes": 417,
-            "sha256": "8128e50bfd25b0ce1bb0e626eca2e1d899d1fc9fd46fc19a6b409c143735c313"
+            "utf8_bytes": 418,
+            "sha256": "6d1608c4e46b47b3bdbc02a0d885a483febe7c59c5498f5ee190ba2fa30bd150"
           }
         },
         {
@@ -703,14 +703,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Transfer:\n    @: db\n    int: fromId\n    int: toId\n    int: amount\n    body:\n        throws: Funds\n        int: a db\\readLocked(fromId)\n        int: b db\\readLocked(toId)\n        if: amount < 0 || fromId = toId || a < amount\n            throw: Funds()\n        db\\write(fromId; a - amount)\n        db\\write(toId; b + amount)\n    execute:\n        throws: copy(partial\\throws)\n        db\\atomic(body := partial(@body; (db; fromId; toId; amount)))\n",
+          "code": "Transfer:\n    @: db\n    int: fromId\n    int: toId\n    int: amount\n    body:\n        throws: Funds\n        int: a db\\readLocked(fromId)\n        int: b db\\readLocked(toId)\n        if: amount < 0 || fromId = toId || a < amount\n            throw: Funds()\n        db\\write(fromId; a - amount)\n        db\\write(toId; b + amount)\n    execute:\n        throws: copy(@partial\\throws)\n        db\\atomic(body := partial(@body; (db; fromId; toId; amount)))\n",
           "notes_ru": "db.atomic вызывает body синхронно; readLocked блокирует нужную строку до конца транзакции. В сценарии fromId < toId; для общего случая нужен единый порядок захвата. Все db-методы — порт адаптера. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.",
           "notes_en": "db.atomic runs body synchronously; readLocked holds each row lock to transaction end. This scenario uses fromId < toId; a general API needs consistent lock ordering. These are adapter methods. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.",
           "metrics": {
-            "characters": 293,
+            "characters": 294,
             "nonblank_lines": 16,
-            "utf8_bytes": 443,
-            "sha256": "79c3e6ec0ef8c3f97c6805dacd9bd4d6044aa092ee8a38cccced9a754319b8d7"
+            "utf8_bytes": 444,
+            "sha256": "fd2161f92575e9290db00be2edbb6184c56feb7d90b097901e23f41de41c5cef"
           }
         },
         {
@@ -831,14 +831,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Checkout:\n    @: db\n    @: repository\n    int: accountId\n    int: amount\n    body:\n        @: account repository\\load(accountId)\n        account\\debit(amount := amount)\n        repository\\save(account := account)\n    execute:\n        throws: copy(partial\\throws)\n        db\\atomic(body := partial(@body; (db; repository; accountId; amount)))\n",
+          "code": "Checkout:\n    @: db\n    @: repository\n    int: accountId\n    int: amount\n    body:\n        @: account repository\\load(accountId)\n        account\\debit(amount := amount)\n        repository\\save(account := account)\n    execute:\n        throws: copy(@partial\\throws)\n        db\\atomic(body := partial(@body; (db; repository; accountId; amount)))\n",
           "notes_ru": "db.atomic, repository.load/save и доменный account.debit заданы портами. load даёт свежую копию; поэтому неуспешный запрос не портит общий identity map. Для HTTP используются существующий профиль и Message intake перед сервисом. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.",
           "notes_en": "db.atomic, repository and account.debit are explicit ports. load returns a fresh copy. LMX HTTP uses its documented profile and Message intake before the service. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.",
           "metrics": {
-            "characters": 249,
+            "characters": 250,
             "nonblank_lines": 12,
-            "utf8_bytes": 342,
-            "sha256": "11ff7b23dd6282e7b3b0328930ec2a7eaeb3ba0733c78d809e33d35ea82beef6"
+            "utf8_bytes": 343,
+            "sha256": "15fbedd1e8528f0b034bab7d3dfe88dd7473ba400b2c99cd5820256e8393b987"
           }
         },
         {

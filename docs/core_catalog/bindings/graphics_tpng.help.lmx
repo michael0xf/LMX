@@ -91,7 +91,7 @@ C99Help_graphics_tpng:
             required: request observeIsNull observeWidth observeHeight
             return: int
             check:
-                throws: BridgeLowerError copy(observeIsNull\throws) copy(observeWidth\throws) copy(observeHeight\throws)
+                throws: BridgeLowerError copy(@observeIsNull\throws) copy(@observeWidth\throws) copy(@observeHeight\throws)
                 @C99Help_graphics_tpng\Contracts\ObserveIsNull: savedIsNull observeIsNull
                 @C99Help_graphics_tpng\Contracts\ObserveWidth: savedWidth observeWidth
                 @C99Help_graphics_tpng\Contracts\ObserveHeight: savedHeight observeHeight

@@ -1,5 +1,5 @@
 # Load after matrix/ports and matrix/calls.
-# All five MatrixNativePrepared methods have the same actual parent DATA.
+# All eight MatrixNativePrepared methods have the same actual parent DATA.
 C99MatrixSignatures:
     Run :: MatrixBackendCall
     Prepared :: MatrixNativePrepared

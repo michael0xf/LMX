@@ -33,8 +33,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 402 | 782 | 25 |
-| LMX функциональный | 256 | 350 | 13 |
+| LMX процедурный | 405 | 785 | 25 |
+| LMX функциональный | 259 | 353 | 13 |
 | Perl | <span style="color:#176233"><u>170</u></span> | 220 | 7 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -47,7 +47,7 @@ Example:
     int: columns
     return: @
     run:
-        throws: copy(sys\resize\throws) copy(FxSeqPush\append\throws) copy(record\throws)
+        throws: copy(@sys\resize\throws) copy(@FxSeqPush\append\throws) copy(@record\throws)
         []@: out []
         int: empty 0
         int: begin 0
@@ -69,7 +69,7 @@ Example:
             i += 1
 ```
 
-[Полный исходник](source/lmx/procedural/P14.lm3). 402 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P14.lm3). 405 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -85,12 +85,12 @@ Example:
     int: columns
     return: @
     run:
-        throws: copy(byteText\throws) copy(split\throws) copy(count\throws)
+        throws: copy(@byteText\throws) copy(@split\throws) copy(@count\throws)
         @: fields split(byteText(text); ",")
         return: (fields; length(fields) = columns; count(fields; @Empty\test))
 ```
 
-[Полный исходник](source/lmx/P14.lm3). 256 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P14.lm3). 259 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

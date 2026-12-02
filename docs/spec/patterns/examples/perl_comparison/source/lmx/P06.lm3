@@ -4,5 +4,5 @@ Example:
     []int: positions
     return: @
     run:
-        throws: copy(select\throws)
+        throws: copy(@select\throws)
         return: (select(items; positions); select(labels; positions))

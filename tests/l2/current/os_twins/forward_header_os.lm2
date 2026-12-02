@@ -9,7 +9,7 @@ OsTwin:
         int: v
         return: int
         run:
-            @TwiceSignature: action Twice\run
+            @TwiceSignature: action @Twice\run
             return: action(v) + 1
         end: run
     end: Early

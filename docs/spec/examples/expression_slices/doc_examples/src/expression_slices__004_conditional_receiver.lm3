@@ -7,5 +7,5 @@ Unselected:
 ConditionalReceiver:
     return: int
     run:
-        throws: copy(Unselected\fail\throws)
+        throws: copy(@Unselected\fail\throws)
         return: `?:`(0; Unselected\fail(); 42)

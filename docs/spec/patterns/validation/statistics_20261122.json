@@ -748,10 +748,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 257,
+              "characters": 258,
               "nonblank_lines": 18,
-              "utf8_bytes": 417,
-              "sha256": "8128e50bfd25b0ce1bb0e626eca2e1d899d1fc9fd46fc19a6b409c143735c313"
+              "utf8_bytes": 418,
+              "sha256": "6d1608c4e46b47b3bdbc02a0d885a483febe7c59c5498f5ee190ba2fa30bd150"
             },
             "Python": {
               "characters": 189,
@@ -1040,10 +1040,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 293,
+              "characters": 294,
               "nonblank_lines": 16,
-              "utf8_bytes": 443,
-              "sha256": "79c3e6ec0ef8c3f97c6805dacd9bd4d6044aa092ee8a38cccced9a754319b8d7"
+              "utf8_bytes": 444,
+              "sha256": "fd2161f92575e9290db00be2edbb6184c56feb7d90b097901e23f41de41c5cef"
             },
             "Python": {
               "characters": 222,
@@ -1098,10 +1098,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 249,
+              "characters": 250,
               "nonblank_lines": 12,
-              "utf8_bytes": 342,
-              "sha256": "11ff7b23dd6282e7b3b0328930ec2a7eaeb3ba0733c78d809e33d35ea82beef6"
+              "utf8_bytes": 343,
+              "sha256": "15fbedd1e8528f0b034bab7d3dfe88dd7473ba400b2c99cd5820256e8393b987"
             },
             "Python": {
               "characters": 150,
@@ -1390,9 +1390,9 @@
       "totals": {
         "scenario": {
           "LMX": {
-            "characters": 2795,
+            "characters": 2797,
             "nonblank_lines": 190,
-            "utf8_bytes": 4309
+            "utf8_bytes": 4311
           },
           "Python": {
             "characters": 3137,
@@ -1407,9 +1407,9 @@
         },
         "usage": {
           "LMX": {
-            "characters": 1044,
+            "characters": 1045,
             "nonblank_lines": 57,
-            "utf8_bytes": 1546
+            "utf8_bytes": 1547
           },
           "Python": {
             "characters": 542,
@@ -1568,10 +1568,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 392,
+              "characters": 393,
               "nonblank_lines": 22,
-              "utf8_bytes": 584,
-              "sha256": "12621be6bed7c958a9d8d4f359f265fcd1c90b26df03e3c4b2ae8b1417f9ca0a"
+              "utf8_bytes": 585,
+              "sha256": "da9049199924ca089c9634531e4b5f03b82589193fde836b4621a3ba0af53308"
             },
             "Java": {
               "characters": 563,
@@ -1713,10 +1713,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 251,
+              "characters": 252,
               "nonblank_lines": 14,
-              "utf8_bytes": 356,
-              "sha256": "702cf542421113bc82a3a827afd8eed1f2fa8b94a7a080db59bafee867d202cc"
+              "utf8_bytes": 357,
+              "sha256": "4c1bca722081124d90c1a13d7f263bd703c1cc9cc0100a05ecd0705b40094bff"
             },
             "Java": {
               "characters": 337,
@@ -1736,9 +1736,9 @@
       "totals": {
         "scenario": {
           "LMX": {
-            "characters": 2417,
+            "characters": 2419,
             "nonblank_lines": 162,
-            "utf8_bytes": 3874
+            "utf8_bytes": 3876
           },
           "Java": {
             "characters": 3422,
@@ -1858,10 +1858,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 263,
+              "characters": 264,
               "nonblank_lines": 13,
-              "utf8_bytes": 374,
-              "sha256": "0d2b67e47fc46756cd5a6299dbf20813c6c31a4f7a90ac2af21a83395fd6c4a8"
+              "utf8_bytes": 375,
+              "sha256": "a368b18343099d161f16d188fb881116f1e568470371b456f8b097a85e336aea"
             },
             "Go": {
               "characters": 112,
@@ -2268,9 +2268,9 @@
         },
         "shared_implementation_client": {
           "LMX": {
-            "characters": 483,
+            "characters": 484,
             "nonblank_lines": 21,
-            "utf8_bytes": 654
+            "utf8_bytes": 655
           },
           "Go": {
             "characters": 289,
@@ -3481,10 +3481,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 182,
+              "characters": 183,
               "nonblank_lines": 11,
-              "utf8_bytes": 280,
-              "sha256": "633d880f2faae8322cde70a8c696b1a44884eae52f7c007ec31dd07798de6bb1"
+              "utf8_bytes": 281,
+              "sha256": "c518ec0044ae66090842534434d64a3c0fdbfde9091a8cf3239972443c21f779"
             },
             "Haskell": {
               "characters": 125,
@@ -3505,11 +3505,11 @@
               "contract_id": "functional/082",
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 191,
-                "characters_with_whitespace": 321,
+                "characters": 192,
+                "characters_with_whitespace": 322,
                 "nonblank_lines": 14,
-                "utf8_bytes": 321,
-                "sha256": "6c7fb3432f7151d782da817357f06003ed6d4344af9db84689a69c67c1ed5754"
+                "utf8_bytes": 322,
+                "sha256": "723daec94dd5267075580c646c9e759ffe227e56c1d5d2d5bd2c05671e783d46"
               }
             },
             "functional": {
@@ -3517,11 +3517,11 @@
               "contract_id": "functional/082",
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 182,
-                "characters_with_whitespace": 280,
+                "characters": 183,
+                "characters_with_whitespace": 281,
                 "nonblank_lines": 11,
-                "utf8_bytes": 280,
-                "sha256": "633d880f2faae8322cde70a8c696b1a44884eae52f7c007ec31dd07798de6bb1"
+                "utf8_bytes": 281,
+                "sha256": "c518ec0044ae66090842534434d64a3c0fdbfde9091a8cf3239972443c21f779"
               }
             }
           },
@@ -3577,10 +3577,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 349,
-              "nonblank_lines": 25,
-              "utf8_bytes": 596,
-              "sha256": "017ba6211ba9746229f18ca96cc1f99fa62e4090e749ef769ad4670e679bdcad"
+              "characters": 357,
+              "nonblank_lines": 26,
+              "utf8_bytes": 609,
+              "sha256": "650bab7e9776524fc5f90420708c2a83af119fdd62702818e04bf48418f89bd3"
             },
             "Haskell": {
               "characters": 307,
@@ -3613,11 +3613,11 @@
               "contract_id": "functional/083",
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 349,
-                "characters_with_whitespace": 596,
-                "nonblank_lines": 25,
-                "utf8_bytes": 596,
-                "sha256": "017ba6211ba9746229f18ca96cc1f99fa62e4090e749ef769ad4670e679bdcad"
+                "characters": 357,
+                "characters_with_whitespace": 609,
+                "nonblank_lines": 26,
+                "utf8_bytes": 609,
+                "sha256": "650bab7e9776524fc5f90420708c2a83af119fdd62702818e04bf48418f89bd3"
               }
             }
           },
@@ -3767,10 +3767,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 206,
+              "characters": 207,
               "nonblank_lines": 13,
-              "utf8_bytes": 306,
-              "sha256": "1b2bbb978b9b3d46b88a10088a7104fd8e9a01819592e9ba79082881846d14c0"
+              "utf8_bytes": 307,
+              "sha256": "6527e737b89c6941be32c96b63d837f135bc7e188fc016e4d72fe69bf7d7fffb"
             },
             "Haskell": {
               "characters": 131,
@@ -3791,11 +3791,11 @@
               "contract_id": "functional/085",
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 501,
-                "characters_with_whitespace": 748,
+                "characters": 502,
+                "characters_with_whitespace": 749,
                 "nonblank_lines": 31,
-                "utf8_bytes": 748,
-                "sha256": "5a819ace4f533f0b0af842173b4a87de79343229a6655f9e1422ef3c4efdb928"
+                "utf8_bytes": 749,
+                "sha256": "7eaacb8a7d1f065ae5e9bf6ed1c9246da256aac955f40cde8fe466ce812ac99b"
               }
             },
             "functional": {
@@ -3803,11 +3803,11 @@
               "contract_id": "functional/085",
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 206,
-                "characters_with_whitespace": 306,
+                "characters": 207,
+                "characters_with_whitespace": 307,
                 "nonblank_lines": 13,
-                "utf8_bytes": 306,
-                "sha256": "1b2bbb978b9b3d46b88a10088a7104fd8e9a01819592e9ba79082881846d14c0"
+                "utf8_bytes": 307,
+                "sha256": "6527e737b89c6941be32c96b63d837f135bc7e188fc016e4d72fe69bf7d7fffb"
               }
             }
           },
@@ -3832,10 +3832,10 @@
           ],
           "metrics": {
             "LMX": {
-              "characters": 482,
-              "nonblank_lines": 17,
-              "utf8_bytes": 653,
-              "sha256": "735aab8cb6888633ee818051a93452a9a71cb795bd05dcc20e52bc4a3461534e"
+              "characters": 500,
+              "nonblank_lines": 18,
+              "utf8_bytes": 682,
+              "sha256": "06219f1c32ad86a0cdcf20af6bdaf4c3a01aa553dff94c1539e000c93ba8530f"
             },
             "Haskell": {
               "characters": 699,
@@ -3872,9 +3872,9 @@
         },
         "usage": {
           "LMX": {
-            "characters": 1363,
-            "nonblank_lines": 96,
-            "utf8_bytes": 2329
+            "characters": 1373,
+            "nonblank_lines": 97,
+            "utf8_bytes": 2344
           },
           "Haskell": {
             "characters": 1205,
@@ -3906,9 +3906,9 @@
         },
         "implementation": {
           "LMX": {
-            "characters": 1881,
-            "nonblank_lines": 97,
-            "utf8_bytes": 2729
+            "characters": 1899,
+            "nonblank_lines": 98,
+            "utf8_bytes": 2758
           },
           "Haskell": {
             "characters": 1558,
@@ -3942,14 +3942,14 @@
         },
         "usage": {
           "procedural": {
-            "characters": 1522,
+            "characters": 1524,
             "nonblank_lines": 111,
-            "utf8_bytes": 2596
+            "utf8_bytes": 2598
           },
           "functional": {
-            "characters": 1363,
-            "nonblank_lines": 96,
-            "utf8_bytes": 2329
+            "characters": 1373,
+            "nonblank_lines": 97,
+            "utf8_bytes": 2344
           }
         },
         "shared_implementation_client": {
@@ -3999,10 +3999,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 815,
+              "characters": 820,
               "nonblank_lines": 35,
-              "utf8_bytes": 1151,
-              "sha256": "25772154984dbd5db3dff35af1a01053b7808444aa63b94bd1cb33cc683b4bb7"
+              "utf8_bytes": 1156,
+              "sha256": "2c936c3f1c56dfa79cd7f87dd8f04a3bc14fea16236709ac6670a7a4ea420919"
             },
             "Python": {
               "characters": 182,
@@ -4038,11 +4038,11 @@
               "source_file_is_fragment": false,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 528,
-                "characters_with_whitespace": 823,
+                "characters": 532,
+                "characters_with_whitespace": 827,
                 "nonblank_lines": 26,
-                "utf8_bytes": 823,
-                "sha256": "b9ae4ea5f674cb8e32c10409a20cb0d778e1dc89e837ced68f24a0349c0401b9"
+                "utf8_bytes": 827,
+                "sha256": "db3569bc8ddd74fed2ce286c265dbf9ac56d08d26642389339e93583644b4dad"
               }
             },
             "functional": {
@@ -4058,18 +4058,18 @@
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/100_lower_bound.lm3",
               "entry_source_file": "examples/lmx/100_lower_bound.lm3",
-              "fragment_code": "LowerBoundStep:\n    @: items\n    @: needle\n    @: less\n    int: low\n    int: high\n    return: int\n    search:\n        throws: copy(FxSeqRead\\read\\throws) copy(FxApply\\apply\\throws) copy(FxSeqPredicate\\truth\\throws)\n        int: begin low\n        int: finish high\n        if: begin >= finish\n            return: begin\n        @: sourceItems items\n        @: searchKey needle\n        @: comparator less\n        int: middle begin + (finish - begin) / 2\n        @: item FxSeqRead\\read(sourceItems; middle)\n        @: flag FxApply\\apply(comparator; FxTwo\\make(item; searchKey))\n        if: FxSeqPredicate\\truth(flag) != 0\n            return: search(sourceItems; searchKey; comparator; middle + 1; finish)\n        return: search(sourceItems; searchKey; comparator; begin; middle)\n\nLowerBound:\n    @: items\n    @: needle\n    @: less\n    return: int\n    run:\n        throws: copy(FxSeqInfo\\get\\throws) copy(LowerBoundStep\\search\\throws)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        if: count = 0\n            return: 0\n        return: LowerBoundStep\\search(sourceItems; needle; less; 0; count)\n",
+              "fragment_code": "LowerBoundStep:\n    @: items\n    @: needle\n    @: less\n    int: low\n    int: high\n    return: int\n    search:\n        throws: copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws)\n        int: begin low\n        int: finish high\n        if: begin >= finish\n            return: begin\n        @: sourceItems items\n        @: searchKey needle\n        @: comparator less\n        int: middle begin + (finish - begin) / 2\n        @: item FxSeqRead\\read(sourceItems; middle)\n        @: flag FxApply\\apply(comparator; FxTwo\\make(item; searchKey))\n        if: FxSeqPredicate\\truth(flag) != 0\n            return: search(sourceItems; searchKey; comparator; middle + 1; finish)\n        return: search(sourceItems; searchKey; comparator; begin; middle)\n\nLowerBound:\n    @: items\n    @: needle\n    @: less\n    return: int\n    run:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@LowerBoundStep\\search\\throws)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        if: count = 0\n            return: 0\n        return: LowerBoundStep\\search(sourceItems; needle; less; 0; count)\n",
               "source_files": [
                 "examples/lmx/100_lower_bound.lm3"
               ],
               "source_file_is_fragment": false,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 815,
-                "characters_with_whitespace": 1151,
+                "characters": 820,
+                "characters_with_whitespace": 1156,
                 "nonblank_lines": 35,
-                "utf8_bytes": 1151,
-                "sha256": "25772154984dbd5db3dff35af1a01053b7808444aa63b94bd1cb33cc683b4bb7"
+                "utf8_bytes": 1156,
+                "sha256": "2c936c3f1c56dfa79cd7f87dd8f04a3bc14fea16236709ac6670a7a4ea420919"
               }
             }
           },
@@ -4091,10 +4091,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 1404,
+              "characters": 1413,
               "nonblank_lines": 65,
-              "utf8_bytes": 1976,
-              "sha256": "8de960d6d5f014d723e5d788131f20f54f1ce60ba1146d2466331359326714ad"
+              "utf8_bytes": 1985,
+              "sha256": "b6792b5ba93ddd77acc552b8ae60544f6d30cde07963853607edab61cf1e4112"
             },
             "Python": {
               "characters": 293,
@@ -4127,7 +4127,7 @@
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/procedural/101_breadth_first_search.lm3",
               "entry_source_file": "examples/lmx/procedural/101_breadth_first_search.lm3",
-              "fragment_code": "BfsProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(BfsDiscover\\run\\throws)\n        while: state\\head < state\\tail\n            int: vertex state\\queue[state\\head]\n            state\\head += 1\n            state\\nextDistance := state\\distance[vertex] + 1\n            @: row state\\graph[vertex]\n            int: i 0\n            while: i < length(row)\n                state\\tail := BfsDiscover\\run(state; state\\tail; row[i])\n                i += 1\n        ---\n        return: 0\n",
+              "fragment_code": "BfsProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@BfsDiscover\\run\\throws)\n        while: state\\head < state\\tail\n            int: vertex state\\queue[state\\head]\n            state\\head += 1\n            state\\nextDistance := state\\distance[vertex] + 1\n            @: row state\\graph[vertex]\n            int: i 0\n            while: i < length(row)\n                state\\tail := BfsDiscover\\run(state; state\\tail; row[i])\n                i += 1\n        ---\n        return: 0\n",
               "source_files": [
                 "examples/lmx/common/array.lm3",
                 "examples/lmx/common/101_breadth_first_search.lm3",
@@ -4136,11 +4136,11 @@
               "source_file_is_fragment": true,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 1253,
-                "characters_with_whitespace": 1850,
+                "characters": 1259,
+                "characters_with_whitespace": 1856,
                 "nonblank_lines": 62,
-                "utf8_bytes": 1850,
-                "sha256": "f9e6dff049a05131e6963d063237b7940af653ac769675b4df278f45f351e454"
+                "utf8_bytes": 1856,
+                "sha256": "f83a25b42ec120f76d944aeb49b11c7412afd1dc6de19c60431216d2ada44521"
               }
             },
             "functional": {
@@ -4160,7 +4160,7 @@
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/101_breadth_first_search.lm3",
               "entry_source_file": "examples/lmx/101_breadth_first_search.lm3",
-              "fragment_code": "BfsVisit:\n    @: state\n    return: int\n    next:\n        throws: copy(foldl\\throws) copy(partial\\throws) Stop ReceiverIndex\n        if: state\\head = state\\tail\n            throw: Stop()\n        int: vertex state\\queue[state\\head]\n        state\\head += 1\n        state\\nextDistance := state\\distance[vertex] + 1\n        state\\tail := \\foldl(state\\graph[vertex]; (state\\tail record); partial(@BfsDiscover\\run; (state)))\n        return: vertex\n\nBfsFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(collect\\throws) copy(partial\\throws)\n        collect(partial(@BfsVisit\\next; (state)))\n        return: 0\n",
+              "fragment_code": "BfsVisit:\n    @: state\n    return: int\n    next:\n        throws: copy(@foldl\\throws) copy(@partial\\throws) Stop ReceiverIndex\n        if: state\\head = state\\tail\n            throw: Stop()\n        int: vertex state\\queue[state\\head]\n        state\\head += 1\n        state\\nextDistance := state\\distance[vertex] + 1\n        state\\tail := \\foldl(state\\graph[vertex]; (state\\tail record); partial(@BfsDiscover\\run; (state)))\n        return: vertex\n\nBfsFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@collect\\throws) copy(@partial\\throws)\n        collect(partial(@BfsVisit\\next; (state)))\n        return: 0\n",
               "source_files": [
                 "examples/lmx/common/array.lm3",
                 "examples/lmx/common/101_breadth_first_search.lm3",
@@ -4169,11 +4169,11 @@
               "source_file_is_fragment": true,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 1404,
-                "characters_with_whitespace": 1976,
+                "characters": 1413,
+                "characters_with_whitespace": 1985,
                 "nonblank_lines": 65,
-                "utf8_bytes": 1976,
-                "sha256": "8de960d6d5f014d723e5d788131f20f54f1ce60ba1146d2466331359326714ad"
+                "utf8_bytes": 1985,
+                "sha256": "b6792b5ba93ddd77acc552b8ae60544f6d30cde07963853607edab61cf1e4112"
               }
             }
           },
@@ -4195,10 +4195,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 1816,
+              "characters": 1829,
               "nonblank_lines": 89,
-              "utf8_bytes": 2567,
-              "sha256": "f387fccbf0c784a18bf632f83d530ee46bdbe86b04d67653251661c507441f4c"
+              "utf8_bytes": 2580,
+              "sha256": "58b6219a98ad7cd6a097bbfa01c41f868d0cb129e28f7229d5a4180db3946bef"
             },
             "Python": {
               "characters": 333,
@@ -4231,7 +4231,7 @@
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/procedural/102_topological_sort.lm3",
               "entry_source_file": "examples/lmx/procedural/102_topological_sort.lm3",
-              "fragment_code": "TopoProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(TopoCount\\run\\throws) copy(TopoEnqueue\\run\\throws) copy(TopoRemove\\run\\throws)\n        int: i 0\n        while: i < state\\n\n            @: row state\\graph[i]\n            int: j 0\n            while: j < length(row)\n                TopoCount\\run(state; 0; row[j])\n                j += 1\n            i += 1\n        i := 0\n        while: i < state\\n\n            TopoEnqueue\\run(state; i)\n            i += 1\n        while: state\\head < state\\tail\n            @: row state\\graph[state\\queue[state\\head]]\n            state\\head += 1\n            int: j 0\n            while: j < length(row)\n                state\\tail := TopoRemove\\run(state; state\\tail; row[j])\n                j += 1\n        ---\n        return: 0\n",
+              "fragment_code": "TopoProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@TopoCount\\run\\throws) copy(@TopoEnqueue\\run\\throws) copy(@TopoRemove\\run\\throws)\n        int: i 0\n        while: i < state\\n\n            @: row state\\graph[i]\n            int: j 0\n            while: j < length(row)\n                TopoCount\\run(state; 0; row[j])\n                j += 1\n            i += 1\n        i := 0\n        while: i < state\\n\n            TopoEnqueue\\run(state; i)\n            i += 1\n        while: state\\head < state\\tail\n            @: row state\\graph[state\\queue[state\\head]]\n            state\\head += 1\n            int: j 0\n            while: j < length(row)\n                state\\tail := TopoRemove\\run(state; state\\tail; row[j])\n                j += 1\n        ---\n        return: 0\n",
               "source_files": [
                 "examples/lmx/common/array.lm3",
                 "examples/lmx/common/102_topological_sort.lm3",
@@ -4240,11 +4240,11 @@
               "source_file_is_fragment": true,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 1571,
-                "characters_with_whitespace": 2429,
+                "characters": 1579,
+                "characters_with_whitespace": 2437,
                 "nonblank_lines": 88,
-                "utf8_bytes": 2429,
-                "sha256": "7c19c6cc446f8fa0303b776ea2e8520097e4ac0700509b66114da2642b98bf88"
+                "utf8_bytes": 2437,
+                "sha256": "84ad64d205f242c8b6691bdf50668f7cc27e4fdfc41533dfb58c1b9f7e0d5405"
               }
             },
             "functional": {
@@ -4264,7 +4264,7 @@
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/102_topological_sort.lm3",
               "entry_source_file": "examples/lmx/102_topological_sort.lm3",
-              "fragment_code": "TopoRow:\n    @: state\n    @: row\n    return: int\n    count:\n        throws: copy(foldl\\throws) copy(partial\\throws)\n        return: \\foldl(row; (0 record); partial(@TopoCount\\run; (state)))\n\nTopoVisit:\n    @: state\n    return: int\n    next:\n        throws: copy(foldl\\throws) copy(partial\\throws) Stop ReceiverIndex\n        if: state\\head = state\\tail\n            throw: Stop()\n        int: vertex state\\queue[state\\head]\n        state\\head += 1\n        state\\tail := \\foldl(state\\graph[vertex]; (state\\tail record); partial(@TopoRemove\\run; (state)))\n        return: vertex\n\nTopoFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(map\\throws) copy(range\\throws) copy(collect\\throws) copy(partial\\throws)\n        map(state\\graph; partial(@TopoRow\\count; (state)))\n        map(range(0; state\\n); partial(@TopoEnqueue\\run; (state)))\n        collect(partial(@TopoVisit\\next; (state)))\n        return: 0\n",
+              "fragment_code": "TopoRow:\n    @: state\n    @: row\n    return: int\n    count:\n        throws: copy(@foldl\\throws) copy(@partial\\throws)\n        return: \\foldl(row; (0 record); partial(@TopoCount\\run; (state)))\n\nTopoVisit:\n    @: state\n    return: int\n    next:\n        throws: copy(@foldl\\throws) copy(@partial\\throws) Stop ReceiverIndex\n        if: state\\head = state\\tail\n            throw: Stop()\n        int: vertex state\\queue[state\\head]\n        state\\head += 1\n        state\\tail := \\foldl(state\\graph[vertex]; (state\\tail record); partial(@TopoRemove\\run; (state)))\n        return: vertex\n\nTopoFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@map\\throws) copy(@range\\throws) copy(@collect\\throws) copy(@partial\\throws)\n        map(state\\graph; partial(@TopoRow\\count; (state)))\n        map(range(0; state\\n); partial(@TopoEnqueue\\run; (state)))\n        collect(partial(@TopoVisit\\next; (state)))\n        return: 0\n",
               "source_files": [
                 "examples/lmx/common/array.lm3",
                 "examples/lmx/common/102_topological_sort.lm3",
@@ -4273,11 +4273,11 @@
               "source_file_is_fragment": true,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 1816,
-                "characters_with_whitespace": 2567,
+                "characters": 1829,
+                "characters_with_whitespace": 2580,
                 "nonblank_lines": 89,
-                "utf8_bytes": 2567,
-                "sha256": "f387fccbf0c784a18bf632f83d530ee46bdbe86b04d67653251661c507441f4c"
+                "utf8_bytes": 2580,
+                "sha256": "58b6219a98ad7cd6a097bbfa01c41f868d0cb129e28f7229d5a4180db3946bef"
               }
             }
           },
@@ -4299,10 +4299,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 1667,
+              "characters": 1678,
               "nonblank_lines": 82,
-              "utf8_bytes": 2361,
-              "sha256": "0d4d71dea4f24a19139e5056d68c779e3d9b6fe479c1daf29441670917faaa04"
+              "utf8_bytes": 2372,
+              "sha256": "3516a83c18c74908a6f49540c25a9c378398c6d040a7bf7af2dd8ae4e53384eb"
             },
             "C++": {
               "characters": 578,
@@ -4335,7 +4335,7 @@
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/procedural/103_union_find.lm3",
               "entry_source_file": "examples/lmx/procedural/103_union_find.lm3",
-              "fragment_code": "DsuProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(DsuInitialize\\run\\throws) copy(DsuJoin\\run\\throws) copy(DsuEmit\\run\\throws)\n        int: vertex 0\n        while: vertex < state\\n\n            DsuInitialize\\run(state; vertex)\n            vertex += 1\n        int: count state\\n\n        int: i 0\n        while: i < length(state\\pairs)\n            count := DsuJoin\\run(state; count; state\\pairs[i])\n            i += 1\n        vertex := 0\n        while: vertex < state\\n\n            DsuEmit\\run(state; vertex)\n            vertex += 1\n        return: count\n",
+              "fragment_code": "DsuProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@DsuInitialize\\run\\throws) copy(@DsuJoin\\run\\throws) copy(@DsuEmit\\run\\throws)\n        int: vertex 0\n        while: vertex < state\\n\n            DsuInitialize\\run(state; vertex)\n            vertex += 1\n        int: count state\\n\n        int: i 0\n        while: i < length(state\\pairs)\n            count := DsuJoin\\run(state; count; state\\pairs[i])\n            i += 1\n        vertex := 0\n        while: vertex < state\\n\n            DsuEmit\\run(state; vertex)\n            vertex += 1\n        return: count\n",
               "source_files": [
                 "examples/lmx/common/array.lm3",
                 "examples/lmx/common/103_union_find.lm3",
@@ -4344,11 +4344,11 @@
               "source_file_is_fragment": true,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 1714,
-                "characters_with_whitespace": 2528,
+                "characters": 1724,
+                "characters_with_whitespace": 2538,
                 "nonblank_lines": 91,
-                "utf8_bytes": 2528,
-                "sha256": "03109ad5f68966fd4b80dd054d7b585a0bd7508a8e40584dc2d1beb7e232872f"
+                "utf8_bytes": 2538,
+                "sha256": "4b35e42860d76f4440b35d092166064578179020dc5a3411bc35f90f83af035a"
               }
             },
             "functional": {
@@ -4368,7 +4368,7 @@
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/103_union_find.lm3",
               "entry_source_file": "examples/lmx/103_union_find.lm3",
-              "fragment_code": "DsuFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(range\\throws) copy(map\\throws) copy(foldl\\throws) copy(partial\\throws)\n        @: vertices range(0; state\\n)\n        map(vertices; partial(@DsuInitialize\\run; (state)))\n        int: count \\foldl(state\\pairs; (state\\n record); partial(@DsuJoin\\run; (state)))\n        map(vertices; partial(@DsuEmit\\run; (state)))\n        return: count\n",
+              "fragment_code": "DsuFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@range\\throws) copy(@map\\throws) copy(@foldl\\throws) copy(@partial\\throws)\n        @: vertices range(0; state\\n)\n        map(vertices; partial(@DsuInitialize\\run; (state)))\n        int: count \\foldl(state\\pairs; (state\\n record); partial(@DsuJoin\\run; (state)))\n        map(vertices; partial(@DsuEmit\\run; (state)))\n        return: count\n",
               "source_files": [
                 "examples/lmx/common/array.lm3",
                 "examples/lmx/common/103_union_find.lm3",
@@ -4377,11 +4377,11 @@
               "source_file_is_fragment": true,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 1667,
-                "characters_with_whitespace": 2361,
+                "characters": 1678,
+                "characters_with_whitespace": 2372,
                 "nonblank_lines": 82,
-                "utf8_bytes": 2361,
-                "sha256": "0d4d71dea4f24a19139e5056d68c779e3d9b6fe479c1daf29441670917faaa04"
+                "utf8_bytes": 2372,
+                "sha256": "3516a83c18c74908a6f49540c25a9c378398c6d040a7bf7af2dd8ae4e53384eb"
               }
             }
           },
@@ -4403,10 +4403,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 1519,
+              "characters": 1530,
               "nonblank_lines": 70,
-              "utf8_bytes": 2157,
-              "sha256": "55a431b413079b014988601b521a1466bd4f37c96d149beaf2f9e979c6ae6392"
+              "utf8_bytes": 2168,
+              "sha256": "3e90f68f92bd8adedf156c3bb82905e4a67ca8c07608bf1495e6a8ee301a472e"
             },
             "Python": {
               "characters": 296,
@@ -4438,7 +4438,7 @@
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/procedural/104_edit_distance.lm3",
               "entry_source_file": "examples/lmx/procedural/104_edit_distance.lm3",
-              "fragment_code": "EditDistance:\n    @: left\n    @: right\n    @: same\n    return: int\n    run:\n        throws: copy(FxSeqAllocate\\make\\throws) copy(EditCell\\value\\throws)\n        @: state EditPrepare\\make(left; right; same)\n        int: m length(right)\n        state\\previous := FxSeqAllocate\\make([]int; m + 1)\n        int: j 0\n        while: j <= m\n            state\\previous[j] := j\n            j += 1\n        state\\i := 1\n        while: state\\i <= length(left)\n            state\\current := FxSeqAllocate\\make([]int; m + 1)\n            state\\current[0] := state\\i\n            j := 1\n            while: j <= m\n                state\\current[j] := EditCell\\value(state; state\\current[j - 1]; j)\n                j += 1\n            state\\previous := state\\current\n            state\\i += 1\n        return: state\\previous[m]\n",
+              "fragment_code": "EditDistance:\n    @: left\n    @: right\n    @: same\n    return: int\n    run:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@EditCell\\value\\throws)\n        @: state EditPrepare\\make(left; right; same)\n        int: m length(right)\n        state\\previous := FxSeqAllocate\\make([]int; m + 1)\n        int: j 0\n        while: j <= m\n            state\\previous[j] := j\n            j += 1\n        state\\i := 1\n        while: state\\i <= length(left)\n            state\\current := FxSeqAllocate\\make([]int; m + 1)\n            state\\current[0] := state\\i\n            j := 1\n            while: j <= m\n                state\\current[j] := EditCell\\value(state; state\\current[j - 1]; j)\n                j += 1\n            state\\previous := state\\current\n            state\\i += 1\n        return: state\\previous[m]\n",
               "source_files": [
                 "examples/lmx/common/104_edit_distance.lm3",
                 "examples/lmx/procedural/104_edit_distance.lm3"
@@ -4446,11 +4446,11 @@
               "source_file_is_fragment": true,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 1192,
-                "characters_with_whitespace": 1851,
+                "characters": 1197,
+                "characters_with_whitespace": 1856,
                 "nonblank_lines": 62,
-                "utf8_bytes": 1851,
-                "sha256": "f3176fb1ab0dedf751e4c1b6b52643fc09312304c3e69183d489e3abce2c6377"
+                "utf8_bytes": 1856,
+                "sha256": "432f2f9a8cd08f4cff545b858cdbdd1e018ee3a67da006055f1042742c261350"
               }
             },
             "functional": {
@@ -4469,7 +4469,7 @@
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/104_edit_distance.lm3",
               "entry_source_file": "examples/lmx/104_edit_distance.lm3",
-              "fragment_code": "EditWrite:\n    @: state\n    int: west\n    int: j\n    return: int\n    cell:\n        throws: copy(EditCell\\value\\throws)\n        state\\current[j] := EditCell\\value(state; west; j)\n        return: state\\current[j]\n\nEditRow:\n    @: state\n    @: previous\n    int: i\n    return: @\n    build:\n        throws: copy(FxSeqAllocate\\make\\throws) copy(range\\throws) copy(foldl\\throws) copy(partial\\throws) ReceiverIndex\n        state\\previous := previous\n        state\\i := i\n        state\\current := FxSeqAllocate\\make([]int; length(state\\right) + 1)\n        state\\current[0] := i\n        foldl(range(1; length(state\\right) + 1); (i record); partial(@EditWrite\\cell; (state)))\n        return: state\\current\n\nEditDistance:\n    @: left\n    @: right\n    @: same\n    return: int\n    run:\n        throws: copy(range\\throws) copy(foldl\\throws) copy(partial\\throws) ReceiverIndex\n        @: state EditPrepare\\make(left; right; same)\n        @: initial range(0; length(right) + 1)\n        @: previous \\foldl(range(1; length(left) + 1); (initial record); partial(@EditRow\\build; (state)))\n        return: previous[length(right)]\n",
+              "fragment_code": "EditWrite:\n    @: state\n    int: west\n    int: j\n    return: int\n    cell:\n        throws: copy(@EditCell\\value\\throws)\n        state\\current[j] := EditCell\\value(state; west; j)\n        return: state\\current[j]\n\nEditRow:\n    @: state\n    @: previous\n    int: i\n    return: @\n    build:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex\n        state\\previous := previous\n        state\\i := i\n        state\\current := FxSeqAllocate\\make([]int; length(state\\right) + 1)\n        state\\current[0] := i\n        foldl(range(1; length(state\\right) + 1); (i record); partial(@EditWrite\\cell; (state)))\n        return: state\\current\n\nEditDistance:\n    @: left\n    @: right\n    @: same\n    return: int\n    run:\n        throws: copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex\n        @: state EditPrepare\\make(left; right; same)\n        @: initial range(0; length(right) + 1)\n        @: previous \\foldl(range(1; length(left) + 1); (initial record); partial(@EditRow\\build; (state)))\n        return: previous[length(right)]\n",
               "source_files": [
                 "examples/lmx/common/104_edit_distance.lm3",
                 "examples/lmx/104_edit_distance.lm3"
@@ -4477,11 +4477,11 @@
               "source_file_is_fragment": true,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 1519,
-                "characters_with_whitespace": 2157,
+                "characters": 1530,
+                "characters_with_whitespace": 2168,
                 "nonblank_lines": 70,
-                "utf8_bytes": 2157,
-                "sha256": "55a431b413079b014988601b521a1466bd4f37c96d149beaf2f9e979c6ae6392"
+                "utf8_bytes": 2168,
+                "sha256": "3e90f68f92bd8adedf156c3bb82905e4a67ca8c07608bf1495e6a8ee301a472e"
               }
             }
           },
@@ -4503,10 +4503,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 1674,
+              "characters": 1683,
               "nonblank_lines": 76,
-              "utf8_bytes": 2359,
-              "sha256": "31e79de7fb895c07da90e05fbef2abfffd1d6b2ae8bca540b35568066ce47158"
+              "utf8_bytes": 2368,
+              "sha256": "3abde63cabb5626f266e9058a8624601ef9378ded22b0232efe90c3a041a40ed"
             },
             "Python": {
               "characters": 443,
@@ -4539,7 +4539,7 @@
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/procedural/105_dijkstra.lm3",
               "entry_source_file": "examples/lmx/procedural/105_dijkstra.lm3",
-              "fragment_code": "DijkstraProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(DijkstraPick\\run\\throws) copy(DijkstraRelax\\run\\throws)\n        int: step 0\n        while: step < state\\n\n            state\\best := -1\n            int: vertex 0\n            while: vertex < state\\n\n                state\\best := DijkstraPick\\run(state; state\\best; vertex)\n                vertex += 1\n            if: state\\best = -1\n                return: 0\n            state\\settled[state\\best] := 1\n            @: row state\\graph[state\\best]\n            int: i 0\n            while: i < length(row)\n                DijkstraRelax\\run(state; 0; row[i])\n                i += 1\n            step += 1\n        return: 0\n",
+              "fragment_code": "DijkstraProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@DijkstraPick\\run\\throws) copy(@DijkstraRelax\\run\\throws)\n        int: step 0\n        while: step < state\\n\n            state\\best := -1\n            int: vertex 0\n            while: vertex < state\\n\n                state\\best := DijkstraPick\\run(state; state\\best; vertex)\n                vertex += 1\n            if: state\\best = -1\n                return: 0\n            state\\settled[state\\best] := 1\n            @: row state\\graph[state\\best]\n            int: i 0\n            while: i < length(row)\n                DijkstraRelax\\run(state; 0; row[i])\n                i += 1\n            step += 1\n        return: 0\n",
               "source_files": [
                 "examples/lmx/common/array.lm3",
                 "examples/lmx/common/105_dijkstra.lm3",
@@ -4548,11 +4548,11 @@
               "source_file_is_fragment": true,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 1586,
-                "characters_with_whitespace": 2409,
+                "characters": 1592,
+                "characters_with_whitespace": 2415,
                 "nonblank_lines": 80,
-                "utf8_bytes": 2409,
-                "sha256": "028500fe3b67d7f2e1533273e477b39764ee266492c0928cd780e7afd0ebaec2"
+                "utf8_bytes": 2415,
+                "sha256": "77d5c711633e71153c940dc176950965fefde664c86ba899d08618df14e3a222"
               }
             },
             "functional": {
@@ -4572,7 +4572,7 @@
               "runtime_status": "NOT_RUN",
               "source_file": "examples/lmx/105_dijkstra.lm3",
               "entry_source_file": "examples/lmx/105_dijkstra.lm3",
-              "fragment_code": "DijkstraStep:\n    @: state\n    return: int\n    next:\n        throws: copy(range\\throws) copy(foldl\\throws) copy(partial\\throws) ReceiverIndex Stop\n        state\\best := \\foldl(range(0; state\\n); (-1 record); partial(@DijkstraPick\\run; (state)))\n        if: state\\best = -1\n            throw: Stop()\n        state\\settled[state\\best] := 1\n        foldl(state\\graph[state\\best]; (0 record); partial(@DijkstraRelax\\run; (state)))\n        return: state\\best\n\nDijkstraFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(collect\\throws) copy(partial\\throws)\n        collect(partial(@DijkstraStep\\next; (state)))\n        return: 0\n",
+              "fragment_code": "DijkstraStep:\n    @: state\n    return: int\n    next:\n        throws: copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex Stop\n        state\\best := \\foldl(range(0; state\\n); (-1 record); partial(@DijkstraPick\\run; (state)))\n        if: state\\best = -1\n            throw: Stop()\n        state\\settled[state\\best] := 1\n        foldl(state\\graph[state\\best]; (0 record); partial(@DijkstraRelax\\run; (state)))\n        return: state\\best\n\nDijkstraFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@collect\\throws) copy(@partial\\throws)\n        collect(partial(@DijkstraStep\\next; (state)))\n        return: 0\n",
               "source_files": [
                 "examples/lmx/common/array.lm3",
                 "examples/lmx/common/105_dijkstra.lm3",
@@ -4581,11 +4581,11 @@
               "source_file_is_fragment": true,
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 1674,
-                "characters_with_whitespace": 2359,
+                "characters": 1683,
+                "characters_with_whitespace": 2368,
                 "nonblank_lines": 76,
-                "utf8_bytes": 2359,
-                "sha256": "31e79de7fb895c07da90e05fbef2abfffd1d6b2ae8bca540b35568066ce47158"
+                "utf8_bytes": 2368,
+                "sha256": "3abde63cabb5626f266e9058a8624601ef9378ded22b0232efe90c3a041a40ed"
               }
             }
           },
@@ -4601,9 +4601,9 @@
       "totals": {
         "scenario": {
           "LMX": {
-            "characters": 8895,
+            "characters": 8953,
             "nonblank_lines": 417,
-            "utf8_bytes": 12571
+            "utf8_bytes": 12629
           },
           "Python": {
             "characters": 1547,
@@ -4716,14 +4716,14 @@
       "lmx_style_totals": {
         "scenario": {
           "procedural": {
-            "characters": 7844,
+            "characters": 7883,
             "nonblank_lines": 409,
-            "utf8_bytes": 11890
+            "utf8_bytes": 11929
           },
           "functional": {
-            "characters": 8895,
+            "characters": 8953,
             "nonblank_lines": 417,
-            "utf8_bytes": 12571
+            "utf8_bytes": 12629
           }
         },
         "usage": {
@@ -4784,10 +4784,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 1160,
+              "characters": 1166,
               "nonblank_lines": 66,
-              "utf8_bytes": 1746,
-              "sha256": "7d17d20096a73fe862df83907904ea4e2375ef8ff4b9358d105c8ba30fdb1312"
+              "utf8_bytes": 1752,
+              "sha256": "52737943f65751a705473b155adebe556d7b5674641086f8023da7c5b4e5a8d1"
             },
             "C++": {
               "characters": 516,
@@ -4816,11 +4816,11 @@
               "parser_execution": "NOT_RUN",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "metrics": {
-                "characters": 915,
-                "characters_with_whitespace": 1501,
+                "characters": 917,
+                "characters_with_whitespace": 1503,
                 "nonblank_lines": 58,
-                "utf8_bytes": 1501,
-                "sha256": "cda610a13d730eeaee377108a697da9d27b4f4256fa1ca07f43b53d51df6d166"
+                "utf8_bytes": 1503,
+                "sha256": "d99f7557ad66826f31506417abc7db7896511de2c42d6c2ed48f95ad5bd7cdf2"
               }
             },
             "functional": {
@@ -4836,11 +4836,11 @@
               "parser_execution": "NOT_RUN",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "metrics": {
-                "characters": 1160,
-                "characters_with_whitespace": 1746,
+                "characters": 1166,
+                "characters_with_whitespace": 1752,
                 "nonblank_lines": 66,
-                "utf8_bytes": 1746,
-                "sha256": "7d17d20096a73fe862df83907904ea4e2375ef8ff4b9358d105c8ba30fdb1312"
+                "utf8_bytes": 1752,
+                "sha256": "52737943f65751a705473b155adebe556d7b5674641086f8023da7c5b4e5a8d1"
               }
             }
           },
@@ -4862,10 +4862,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 774,
+              "characters": 776,
               "nonblank_lines": 47,
-              "utf8_bytes": 1173,
-              "sha256": "157185463367fd0ea9d4cbb2867fd70626e6940259cbed04d6e696b1ade82faa"
+              "utf8_bytes": 1175,
+              "sha256": "fcd870ce286670036fa3614f405ff646d3d040dd586843bc55044b39e7ead1bf"
             },
             "C++": {
               "characters": 555,
@@ -4894,11 +4894,11 @@
               "parser_execution": "NOT_RUN",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "metrics": {
-                "characters": 831,
-                "characters_with_whitespace": 1313,
+                "characters": 832,
+                "characters_with_whitespace": 1314,
                 "nonblank_lines": 53,
-                "utf8_bytes": 1313,
-                "sha256": "ca7d765ba47245a3e7aed835a2746d7f527db3c2dfbac46bf5db71857ed5043a"
+                "utf8_bytes": 1314,
+                "sha256": "9c6ef00e93120789f7f5569bd9b62d437c39a1af36df0bff819aed0a7cb6d246"
               }
             },
             "functional": {
@@ -4914,11 +4914,11 @@
               "parser_execution": "NOT_RUN",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "metrics": {
-                "characters": 774,
-                "characters_with_whitespace": 1173,
+                "characters": 776,
+                "characters_with_whitespace": 1175,
                 "nonblank_lines": 47,
-                "utf8_bytes": 1173,
-                "sha256": "157185463367fd0ea9d4cbb2867fd70626e6940259cbed04d6e696b1ade82faa"
+                "utf8_bytes": 1175,
+                "sha256": "fcd870ce286670036fa3614f405ff646d3d040dd586843bc55044b39e7ead1bf"
               }
             }
           },
@@ -4940,10 +4940,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 1094,
+              "characters": 1106,
               "nonblank_lines": 61,
-              "utf8_bytes": 1644,
-              "sha256": "fa778181c8d27ebb32e26d498e13ded2981b2cf94f8dcb18e28314cc4aa0c7dd"
+              "utf8_bytes": 1658,
+              "sha256": "21ce3aa11cd0faae8e79c52e590970cf78aaeea56dcfe94a295321cbf67516f2"
             },
             "C++": {
               "characters": 713,
@@ -4972,11 +4972,11 @@
               "parser_execution": "NOT_RUN",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "metrics": {
-                "characters": 914,
-                "characters_with_whitespace": 1455,
-                "nonblank_lines": 53,
-                "utf8_bytes": 1455,
-                "sha256": "0ae0e833dab99228a3de514c3e4414ee09e77f8bdbbd01257b7d264f51ee367c"
+                "characters": 942,
+                "characters_with_whitespace": 1500,
+                "nonblank_lines": 54,
+                "utf8_bytes": 1500,
+                "sha256": "412fb442198f44e022338e57517ac0a18907e9ab66c3e5575ae325d854e579b4"
               }
             },
             "functional": {
@@ -4992,11 +4992,11 @@
               "parser_execution": "NOT_RUN",
               "metrics_status": "CURRENT_FULL_SOURCE",
               "metrics": {
-                "characters": 1094,
-                "characters_with_whitespace": 1644,
+                "characters": 1106,
+                "characters_with_whitespace": 1658,
                 "nonblank_lines": 61,
-                "utf8_bytes": 1644,
-                "sha256": "fa778181c8d27ebb32e26d498e13ded2981b2cf94f8dcb18e28314cc4aa0c7dd"
+                "utf8_bytes": 1658,
+                "sha256": "21ce3aa11cd0faae8e79c52e590970cf78aaeea56dcfe94a295321cbf67516f2"
               }
             }
           },
@@ -5012,9 +5012,9 @@
       "totals": {
         "scenario": {
           "LMX": {
-            "characters": 3028,
+            "characters": 3048,
             "nonblank_lines": 174,
-            "utf8_bytes": 4563
+            "utf8_bytes": 4585
           },
           "C++": {
             "characters": 1784,
@@ -5107,14 +5107,14 @@
       "lmx_style_totals": {
         "scenario": {
           "procedural": {
-            "characters": 2660,
-            "nonblank_lines": 164,
-            "utf8_bytes": 4269
+            "characters": 2691,
+            "nonblank_lines": 165,
+            "utf8_bytes": 4317
           },
           "functional": {
-            "characters": 3028,
+            "characters": 3048,
             "nonblank_lines": 174,
-            "utf8_bytes": 4563
+            "utf8_bytes": 4585
           }
         },
         "usage": {
@@ -5168,10 +5168,10 @@
       ],
       "fairness_note": "LMX вызывает компонент текущего ядра; контрольный язык использует реальную стандартную библиотеку, установленный пакет или собственный синтаксис. Самописные модули соседнего сравнения не импортируются.",
       "characters": {
-        "procedural": 191,
-        "functional": 182
+        "procedural": 192,
+        "functional": 183
       },
-      "selected_characters": 182,
+      "selected_characters": 183,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5266,9 +5266,9 @@
       "fairness_note": "LMX вызывает компонент текущего ядра; контрольный язык использует реальную стандартную библиотеку, установленный пакет или собственный синтаксис. Самописные модули соседнего сравнения не импортируются.",
       "characters": {
         "procedural": 82,
-        "functional": 349
+        "functional": 357
       },
-      "selected_characters": 349,
+      "selected_characters": 357,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5459,10 +5459,10 @@
       ],
       "fairness_note": "LMX вызывает компонент текущего ядра; контрольный язык использует реальную стандартную библиотеку, установленный пакет или собственный синтаксис. Самописные модули соседнего сравнения не импортируются.",
       "characters": {
-        "procedural": 501,
-        "functional": 206
+        "procedural": 502,
+        "functional": 207
       },
-      "selected_characters": 206,
+      "selected_characters": 207,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5510,9 +5510,9 @@
       ],
       "fairness_note": "Сравнивается полная реализация заявленного компонента; runtime и стандартные языковые примитивы не разворачиваются.",
       "characters": {
-        "core": 482
+        "core": 500
       },
-      "selected_characters": 482,
+      "selected_characters": 500,
       "primary_role": "published_control_under_declared_scope"
     },
     {
@@ -5556,10 +5556,10 @@
       ],
       "fairness_note": "",
       "characters": {
-        "procedural": 528,
-        "functional": 815
+        "procedural": 532,
+        "functional": 820
       },
-      "selected_characters": 815,
+      "selected_characters": 820,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5578,10 +5578,10 @@
       ],
       "fairness_note": "",
       "characters": {
-        "procedural": 1253,
-        "functional": 1404
+        "procedural": 1259,
+        "functional": 1413
       },
-      "selected_characters": 1404,
+      "selected_characters": 1413,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5600,10 +5600,10 @@
       ],
       "fairness_note": "",
       "characters": {
-        "procedural": 1571,
-        "functional": 1816
+        "procedural": 1579,
+        "functional": 1829
       },
-      "selected_characters": 1816,
+      "selected_characters": 1829,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5622,10 +5622,10 @@
       ],
       "fairness_note": "",
       "characters": {
-        "procedural": 1714,
-        "functional": 1667
+        "procedural": 1724,
+        "functional": 1678
       },
-      "selected_characters": 1667,
+      "selected_characters": 1678,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5644,10 +5644,10 @@
       ],
       "fairness_note": "",
       "characters": {
-        "procedural": 1192,
-        "functional": 1519
+        "procedural": 1197,
+        "functional": 1530
       },
-      "selected_characters": 1519,
+      "selected_characters": 1530,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5666,10 +5666,10 @@
       ],
       "fairness_note": "",
       "characters": {
-        "procedural": 1586,
-        "functional": 1674
+        "procedural": 1592,
+        "functional": 1683
       },
-      "selected_characters": 1674,
+      "selected_characters": 1683,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5688,10 +5688,10 @@
       ],
       "fairness_note": "",
       "characters": {
-        "procedural": 915,
-        "functional": 1160
+        "procedural": 917,
+        "functional": 1166
       },
-      "selected_characters": 1160,
+      "selected_characters": 1166,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5710,10 +5710,10 @@
       ],
       "fairness_note": "",
       "characters": {
-        "procedural": 831,
-        "functional": 774
+        "procedural": 832,
+        "functional": 776
       },
-      "selected_characters": 774,
+      "selected_characters": 776,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5732,10 +5732,10 @@
       ],
       "fairness_note": "",
       "characters": {
-        "procedural": 914,
-        "functional": 1094
+        "procedural": 942,
+        "functional": 1106
       },
-      "selected_characters": 1094,
+      "selected_characters": 1106,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5762,8 +5762,8 @@
       "costs": {
         "LMX": {
           "helper_once": 747,
-          "clients": 483,
-          "complete_component": 1230
+          "clients": 484,
+          "complete_component": 1231
         },
         "Go": {
           "helper_once": 276,
@@ -5780,9 +5780,9 @@
         {
           "usage_id": 39,
           "language": "LMX",
-          "client_characters": 263,
+          "client_characters": 264,
           "helper_characters": 747,
-          "complete_component_characters": 1010
+          "complete_component_characters": 1011
         },
         {
           "usage_id": 45,
@@ -5970,40 +5970,40 @@
     {
       "id": "H03",
       "source": "examples/haskell_comparision/source/lmx/H03.lm3",
-      "characters": 241,
+      "characters": 242,
       "nonblank_lines": 14,
-      "utf8_bytes": 353,
-      "sha256": "d19bc66d2fdf5dd8d04331fbc98e21aa95045dd7aa2b723947d5873b10a4b73f",
+      "utf8_bytes": 354,
+      "sha256": "93f059ae1bb5ecabc2dbe86204bbef8961305a6b5e700647f6d832c833767842",
       "procedural_archived": false,
       "lmx_variants": {
         "procedural": {
           "source_file": "haskell_comparision/source/lmx/procedural/H03.lm3",
           "contract_id": "root/H03",
           "runtime_execution": "NOT_RUN",
-          "source_sha256": "ae38b07daab4d98f010632be8f98aa2715033f417deec0b72d1b584715b47891",
+          "source_sha256": "88ce588b7a96c852007d805ca2301350523d88249075ab7f88896181244b1079",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true,
           "metrics": {
-            "characters": 503,
-            "characters_with_whitespace": 750,
+            "characters": 504,
+            "characters_with_whitespace": 751,
             "nonblank_lines": 31,
-            "utf8_bytes": 750,
-            "sha256": "ae38b07daab4d98f010632be8f98aa2715033f417deec0b72d1b584715b47891"
+            "utf8_bytes": 751,
+            "sha256": "88ce588b7a96c852007d805ca2301350523d88249075ab7f88896181244b1079"
           }
         },
         "functional": {
           "source_file": "haskell_comparision/source/lmx/H03.lm3",
           "contract_id": "root/H03",
           "runtime_execution": "NOT_RUN",
-          "source_sha256": "d19bc66d2fdf5dd8d04331fbc98e21aa95045dd7aa2b723947d5873b10a4b73f",
+          "source_sha256": "93f059ae1bb5ecabc2dbe86204bbef8961305a6b5e700647f6d832c833767842",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true,
           "metrics": {
-            "characters": 241,
-            "characters_with_whitespace": 353,
+            "characters": 242,
+            "characters_with_whitespace": 354,
             "nonblank_lines": 14,
-            "utf8_bytes": 353,
-            "sha256": "d19bc66d2fdf5dd8d04331fbc98e21aa95045dd7aa2b723947d5873b10a4b73f"
+            "utf8_bytes": 354,
+            "sha256": "93f059ae1bb5ecabc2dbe86204bbef8961305a6b5e700647f6d832c833767842"
           }
         }
       },
@@ -6498,40 +6498,40 @@
     {
       "id": "R03",
       "source": "examples/haskell_comparision/source/lmx/R03.lm3",
-      "characters": 231,
+      "characters": 232,
       "nonblank_lines": 15,
-      "utf8_bytes": 353,
-      "sha256": "28e4acf03eedb3643d767bf85efa9899021865e7449af6cf2beff835fbc79f5d",
+      "utf8_bytes": 354,
+      "sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43",
       "procedural_archived": false,
       "lmx_variants": {
         "procedural": {
           "source_file": "haskell_comparision/source/lmx/R03.lm3",
           "contract_id": "root/R03",
           "runtime_execution": "NOT_RUN",
-          "source_sha256": "28e4acf03eedb3643d767bf85efa9899021865e7449af6cf2beff835fbc79f5d",
+          "source_sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true,
           "metrics": {
-            "characters": 231,
-            "characters_with_whitespace": 353,
+            "characters": 232,
+            "characters_with_whitespace": 354,
             "nonblank_lines": 15,
-            "utf8_bytes": 353,
-            "sha256": "28e4acf03eedb3643d767bf85efa9899021865e7449af6cf2beff835fbc79f5d"
+            "utf8_bytes": 354,
+            "sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43"
           }
         },
         "functional": {
           "source_file": "haskell_comparision/source/lmx/R03.lm3",
           "contract_id": "root/R03",
           "runtime_execution": "NOT_RUN",
-          "source_sha256": "28e4acf03eedb3643d767bf85efa9899021865e7449af6cf2beff835fbc79f5d",
+          "source_sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true,
           "metrics": {
-            "characters": 231,
-            "characters_with_whitespace": 353,
+            "characters": 232,
+            "characters_with_whitespace": 354,
             "nonblank_lines": 15,
-            "utf8_bytes": 353,
-            "sha256": "28e4acf03eedb3643d767bf85efa9899021865e7449af6cf2beff835fbc79f5d"
+            "utf8_bytes": 354,
+            "sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43"
           }
         }
       },
@@ -6786,10 +6786,10 @@
     {
       "id": "V02",
       "source": "examples/haskell_comparision/source/lmx/V02.lm3",
-      "characters": 160,
+      "characters": 161,
       "nonblank_lines": 6,
-      "utf8_bytes": 208,
-      "sha256": "c04f46b3e81e1852a927ab5178843517ff23bb29231ce44e088eed349f820dbd",
+      "utf8_bytes": 209,
+      "sha256": "2274a8ea6cabdd4d69e8670c0e3d60d781346e702946db3c7ec37cecf0c4302c",
       "procedural_archived": false,
       "lmx_variants": {
         "procedural": {
@@ -6811,15 +6811,15 @@
           "source_file": "haskell_comparision/source/lmx/V02.lm3",
           "contract_id": "root/V02",
           "runtime_execution": "NOT_RUN",
-          "source_sha256": "c04f46b3e81e1852a927ab5178843517ff23bb29231ce44e088eed349f820dbd",
+          "source_sha256": "2274a8ea6cabdd4d69e8670c0e3d60d781346e702946db3c7ec37cecf0c4302c",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true,
           "metrics": {
-            "characters": 160,
-            "characters_with_whitespace": 208,
+            "characters": 161,
+            "characters_with_whitespace": 209,
             "nonblank_lines": 6,
-            "utf8_bytes": 208,
-            "sha256": "c04f46b3e81e1852a927ab5178843517ff23bb29231ce44e088eed349f820dbd"
+            "utf8_bytes": 209,
+            "sha256": "2274a8ea6cabdd4d69e8670c0e3d60d781346e702946db3c7ec37cecf0c4302c"
           }
         }
       },
@@ -7644,16 +7644,16 @@
           "LMX_Fn_Receivers/src/sequences_core.lmx"
         ],
         "lmx_entry": {
-          "characters": 482,
-          "nonblank_lines": 17,
-          "utf8_bytes": 653,
-          "sha256": "735aab8cb6888633ee818051a93452a9a71cb795bd05dcc20e52bc4a3461534e"
+          "characters": 500,
+          "nonblank_lines": 18,
+          "utf8_bytes": 682,
+          "sha256": "06219f1c32ad86a0cdcf20af6bdaf4c3a01aa553dff94c1539e000c93ba8530f"
         },
         "lmx": {
-          "characters": 15732,
-          "nonblank_lines": 812,
-          "utf8_bytes": 23741,
-          "sha256": "6c379bf8557b5b4b6179031eaa38e22e593714307df4876b21f4493f3bb5db69"
+          "characters": 15750,
+          "nonblank_lines": 813,
+          "utf8_bytes": 23770,
+          "sha256": "a4472b8f7dea3d8ad39ab54467bbd82820f736883c33a29bcfbf16b0b77193f1"
         },
         "haskell": {
           "characters": 699,
@@ -8764,9 +8764,9 @@
           "FxPartial"
         ],
         "primary": {
-          "characters": 482,
-          "lines": 17,
-          "utf8_bytes": 653
+          "characters": 500,
+          "lines": 18,
+          "utf8_bytes": 682
         },
         "shared_definitions": [
           "FxAppend",
@@ -9014,10 +9014,10 @@
           {
             "name": "FxPartial",
             "source": "src/generic_functions.lmx",
-            "characters": 482,
-            "lines": 17,
-            "utf8_bytes": 653,
-            "sha256": "735aab8cb6888633ee818051a93452a9a71cb795bd05dcc20e52bc4a3461534e"
+            "characters": 500,
+            "lines": 18,
+            "utf8_bytes": 682,
+            "sha256": "06219f1c32ad86a0cdcf20af6bdaf4c3a01aa553dff94c1539e000c93ba8530f"
           },
           {
             "name": "FxPredicate",
@@ -9240,9 +9240,9 @@
           "FxLambda"
         ],
         "primary": {
-          "characters": 1475,
-          "lines": 56,
-          "utf8_bytes": 2042
+          "characters": 1493,
+          "lines": 57,
+          "utf8_bytes": 2071
         },
         "shared_definitions": [
           "FxAppend",
@@ -9481,10 +9481,10 @@
           {
             "name": "FxLambda",
             "source": "src/generic_functions.lmx",
-            "characters": 163,
-            "lines": 7,
-            "utf8_bytes": 216,
-            "sha256": "b393f5a04a5cee19800793e4b2a2ab6fd2d1793163f4c6f4bce79edc1146494d"
+            "characters": 179,
+            "lines": 8,
+            "utf8_bytes": 243,
+            "sha256": "efc6c9e5ab155de7058652fe03b8da50cd852b15d1d7296546ad13cb15290897"
           },
           {
             "name": "FxLambdaMiddleEngine",
@@ -9497,10 +9497,10 @@
           {
             "name": "FxLambdaStages",
             "source": "src/generic_functions.lmx",
-            "characters": 851,
+            "characters": 853,
             "lines": 31,
-            "utf8_bytes": 1212,
-            "sha256": "f3a87584b154a7f2b1e3868897f3aa9aae2041c945392a1e0a42227e6a581cec"
+            "utf8_bytes": 1214,
+            "sha256": "428832eb5357ef5c9119130ed12a7f73ad682f4f6d9dc8e47f8fefc55a3111f6"
           },
           {
             "name": "FxOne",
@@ -9792,9 +9792,9 @@
       "FxWrap"
     ],
     "unique_required_total": {
-      "characters": 19441,
-      "lines": 996,
-      "utf8_bytes": 29084
+      "characters": 19477,
+      "lines": 998,
+      "utf8_bytes": 29142
     },
     "unique_shared_excluding_all_primary": {
       "characters": 16085,
@@ -11417,13 +11417,13 @@
   "receiver_library": {
     "public_receivers": 215,
     "assembled": {
-      "characters": 271241,
-      "nonblank_lines": 10771,
-      "utf8_bytes": 390291,
-      "sha256": "eb2f12cddaef1b3fb480af2f65d684fdceacc8252f8984b4c95a1cbea9d024ab"
+      "characters": 271742,
+      "nonblank_lines": 10781,
+      "utf8_bytes": 390884,
+      "sha256": "6588ab45117b3e2246e0fcfeebb284c3ba4cce7a5437ddf7573ece5542c35ef0"
     },
-    "assembled_file_utf8_bytes": 390292,
-    "assembled_file_sha256": "ce0d0f7066b1f3e929241cea425b0322eeb85a883daeef9493b3a8f80bc243b0",
+    "assembled_file_utf8_bytes": 390885,
+    "assembled_file_sha256": "8bb0bb61048788149dacb70a80965b1752d390d9f46dd270a12625e741ace982",
     "runtime_executed": false
   }
 }

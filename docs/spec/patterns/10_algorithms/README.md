@@ -32,7 +32,7 @@ AlgorithmArray:
     @: value
     return: @
     make:
-        throws: copy(FxSeqAllocate\make\throws) copy(FxArrayFill\fill\throws)
+        throws: copy(@FxSeqAllocate\make\throws) copy(@FxArrayFill\fill\throws)
         @: out FxSeqAllocate\make(arrayType; size)
         return: FxArrayFill\fill(out; value)
 ```

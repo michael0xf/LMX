@@ -72,7 +72,7 @@ C99Help_storage_extra_tinycbor:
             required: request observeBuffer02
             return: int
             check:
-                throws: BridgeLowerError copy(observeBuffer02\throws)
+                throws: BridgeLowerError copy(@observeBuffer02\throws)
                 @C99Help_storage_extra_tinycbor\Contracts\ObserveBuffer02: savedBuffer02 observeBuffer02
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_storage_extra_tinycbor\Examples\usage\run(request := activeRequest)

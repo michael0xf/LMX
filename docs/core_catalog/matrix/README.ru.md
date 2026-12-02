@@ -1,10 +1,12 @@
 # Матричные операции: существующие backends, точное подключение и альтернативы
 
-Редакция **2026-11-28**. Нормативная семантика — [TENSOR_EXPRESSIONS.md](../../spec/TENSOR_EXPRESSIONS.md), особенно §7.7, §7.41 и §11.5. Общие модели — [types/README.ru.md](../types/README.ru.md); единственный C bridge — [CATALOG_FORMAT.ru.md](../CATALOG_FORMAT.ru.md) и [BridgeLower](../bridge/lowering_contract.lmx).
+Редакция **2026-12-02**. Нормативная семантика — [TENSOR_EXPRESSIONS.md](../../spec/TENSOR_EXPRESSIONS.md), особенно §7.7, §7.41 и §11.5. Общие модели — [types/README.ru.md](../types/README.ru.md); единственный C bridge — [CATALOG_FORMAT.ru.md](../CATALOG_FORMAT.ru.md) и [BridgeLower](../bridge/lowering_contract.lmx).
 
 ## 1. Что подтверждено и что ещё нужно реализовать
 
-Архив документации содержит канонические C-каталоги и LMX-тела вызовов. Для этой проверки дополнительно восстановлен предоставленный пользователем **`third_party.tar.gz` от 26-Nov** с теми же 180 компонентами (SHA-256 `c73028f3aadacd6ed93d4537ca91f4d3a3159467468c89d6ba31e88daf077457`). Его vendor-дерево использовалось только для чтения. Перечень проверен по [catalog_summary.json](../catalog_summary.json), полному [индексу символов](../catalog_index.json.gz) и фактическому `third_party/lmx_c99_compact/SOURCES.json`. Существенные upstream-файлы прочитаны на **commit каталога** и сверены с локальными исходниками: различий в рассмотренных алгоритмах не найдено. Проверены также CMake-adapters/build views. Выполнен ограниченный native C probe (§7); это отдельно от ещё не выполненного LMX bridge.
+Текущий вход — `LMX-2-Dec-2026-5.tar.gz` (SHA-256 `917571c5751127684ef78a0dea92e34215054fc05fdbb21a5654ffa2bde83`). Его встроенный `third_party/lmx_c99_compact/SOURCES.json` содержит **181 компонент**, включая NNabla C Runtime. Vendor-дерево используется только для чтения. Проверены все 74 позиции матричного каталога, прежние 23 профиля и три новые узкие связи; [текущий обзор](../../spec/reviews/2026-12-02-drafts/MATRIX.md) и [черновики расширений](EXTENSIONS_DRAFT.ru.md) отделяют математический договор от наличия настоящего bridge.
+
+[Квитанция 2026-11-28](validation_report.json) относится к прежнему `third_party.tar.gz` от 26-Nov, 180 компонентам и 12 отдельным host-пробам. Она сохранена как историческая. Из 28 записанных там source/build hashes в новом входе совпадают 27; изменился `extensions/acoustic/CMakeLists.txt`, текущий файл прочитан отдельно. Эти старые результаты не переименованы в новые. Новые [12 native-проверок](validation/review_20261202.json) выполнены на текущих исходниках, включая ограничения NNabla и дополнительные ядра Gram/QR/eigen; это по-прежнему не production LMX execution.
 
 Различаются четыре состояния:
 
@@ -13,7 +15,7 @@
 | Библиотечный API | Конкретные `capi_*`, сигнатуры, pinned local/upstream sources; фактический CMake target/profile |
 | LMX-вызов C API | Конкретное тело в `bindings/*.lm3`: `BridgeLower\open`, один `c.lmx_bridge_*`, `finish`, `finally/release` |
 | Отображение математики на C | Здесь описаны допуски и добавлены LMX-связи; `prepare`, `finish`, pack/unpack и реальное связывание `BridgeLower` ещё требуются |
-| Native probe / весь путь `[op] → backend` | Ограниченные C-пробы **PASS, 12 случаев**, проверены 14 symbols в probe. Production parser, C-shim bridge и LMX runtime **NOT_RUN** |
+| Native probe / весь путь `[op] → backend` | Исторические 12 случаев отдельно; текущие **12/12 focused native checks**, 16 C units. Production parser, C-shim bridge и LMX runtime **NOT_RUN** |
 
 `UPSTREAM_REVIEWED_BRIDGE_UNBOUND` в [backend_profiles.lmx](backend_profiles.lmx) означает проверенный кандидат с незавершённым bridge. `LIMITED_BRIDGE_UNBOUND` дополнительно подчёркивает узкую область метода. Оба состояния **не означают** готовую реализацию общего оператора.
 
@@ -31,8 +33,9 @@
 | `LMX::mint` | `extensions/tensors/CMakeLists.txt`, `scripts/mint_view.py` | INTERFACE, reviewed generated header, `LMX_MINT_TENSORS_ONLY=1`; CPU tensor subset включает matmul, исключает model loader/runner и отдельный adaptive pooling helper |
 | `LMX::utensil` | tensors adapter, `cmake/UtensilView.cmake` | INTERFACE, generated header, **`LMX_UTENSIL_CPU_ONLY=1`**. Внешне связанные функции header включаются ровно в одну translation unit либо через отдельный declaration facade; это не пустая `.a` |
 | `LMX::klib` | `cmake/KLIB.cmake` | STATIC, в списке явно есть `keigen.c`; eigen не зависит от optional POSIX-категорий klib |
+| `LMX::nnabla_c_runtime` | `extensions/nnabla_c_runtime/CMakeLists.txt`, `cmake/NNablaView.cmake` | STATIC selected CPU runtime, namespaced build view; BatchMatmul/MatrixDiag реальны, BatchCholesky остаётся UNIMPLEMENTED stub |
 
-Следовательно, source catalogue шире некоторых выбранных build surfaces: Mint model API и Utensil Metal нельзя объявить подключёнными лишь по наличию upstream declarations. Сопоставление заголовка generated view, compile definitions и конкретной C entry сохраняется при генерации shim. Хеши прочитанных build files и исходников находятся в [validation_report.json](validation_report.json).
+Следовательно, source catalogue шире некоторых выбранных build surfaces: Mint model API и Utensil Metal нельзя объявить подключёнными лишь по наличию upstream declarations. Сопоставление заголовка generated view, compile definitions и конкретной C entry сохраняется при генерации shim. Исторические hashes находятся в [validation_report.json](validation_report.json), hashes текущих дополнительно проверенных sources/build profiles — в [новой квитанции](validation/review_20261202.json) и [полной описи проверки](../../spec/reviews/2026-12-02-drafts/MATRIX.json).
 
 ## 2. Выбор альтернатив внутри имеющегося набора
 
@@ -42,7 +45,7 @@
 |---|---|---|
 | Плотное `A [*] B`, rank-2 real | `liquid`: `matrixf_mul`/`matrix_mul`; для float также Mint `mt_matmul`, Utensil `ut_matmul` | `linmath`/`cglm` для фиксированных малых форм; libfixmatrix только явно выбранный Q16.16 |
 | Плотное комплексное произведение | `liquid`: `matrixcf_mul`/`matrixc_mul` | Проверяется actual complex ABI; float-пакеты не принимают complex через reinterpret-cast |
-| Пакетное произведение | Utensil: ровно `(B,M,K) × (B,K,N)` | Общий broadcast, rank-1 promotion и несколько batch-осей нормализует единый LMX-план, затем вызывает rank-2 kernels. Native Utensil не реализует весь auto-matmul |
+| Пакетное произведение | Utensil: ровно `(B,M,K) × (B,K,N)` | Rank-1 promotion и несколько точно совпадающих batch-осей нормализует единый LMX-план, затем вызывает rank-2 kernels. Отсутствующие и единичные batch-оси не растягиваются; native Utensil не реализует весь auto-matmul |
 | Транспонирование / adjoint | Общая геометрия LMX; materialized-кандидаты liquid, linmath, cglm | У liquid нетривиальное соответствие имён, см. §3.1; у linmath transpose нельзя выполнять in-place |
 | Sparse matvec / sparse matmul | `liquid smatrixf_vmul` / `smatrixf_mul` после конверсии CSR/CSC в native handle | Нет прямого CSR/CSC ABI. Native координаты `unsigned short`; sparse double/complex в этом API не подтверждены |
 | QR real, прямоугольная матрица | `cminpack qrfac` + преобразование компактных факторов; `qform` при необходимости явного Q | Профиль double, native `int`, column-major; не готовый многокомпонентный LMX-результат. libfixmatrix — малый Q16.16/full-column-rank. liquid QR — только square |
@@ -50,7 +53,10 @@
 | Квадратное `[\]`/`[/]`, real/complex | Возможен адаптер на существующих примитивах, но общий готовый корректно диагностирующий backend здесь не подтверждён | liquid `linsolve`/`inv` теряют внутренний status; libfixmatrix требует ранее вычисленных Q,R и явной fixed-point политики. Нельзя заменить solve на inverse без согласования |
 | Pivoted LU, надёжная общая determinant/inverse | **Пробел в проверенных интерфейсах** | liquid Crout/Doolittle возвращают `P=I`; это unpivoted LU. Малые graphics inverse не заменяют общий численный профиль |
 | Cholesky | liquid real/complex; libfixmatrix Q16.16 | Проверка полной symmetry/Hermitian/SPD, положительного диагонального фактора, status и невязки — часть адаптера. См. ограничения §3.1/§3.3 |
-| `eig` real symmetric | `klib ke_eigen_sd` | Только real `double`; разрушается рабочая A, явные eps/iterations. Это не complex Hermitian, general eig, generalized eig или Schur |
+| `eig`/`eigvals` real symmetric, tridiagonalization | `klib ke_core_strq` + `ke_core_sstq` с managed scratch; wrapper `ke_eigen_sd` ограничен unchecked malloc | Только real `double`; разрушается рабочая A, явные eps/iterations, отдельная сортировка. Это не complex Hermitian, general eig, generalized eig или Schur |
+| Явное `Aᴴ A` | `liquid matrixcf_transpose_mul` для complex float | Double family сужает сопрягаемый операнд через `conjf`; generic double Gram этим не допускается |
+| Diagonal-regularized least squares | `cminpack qrfac` + Qᵀ RHS + `qrsolv` | Только полный ранг `[A;D]` в предложенном профиле; d задаёт D, не D²; подробный договор в [черновике](EXTENSIONS_DRAFT.ru.md#3-диагонально-регуляризованный-least-squares-m023) |
+| NNabla BatchMatmul | Узкий float32 dense candidate после обязательной подготовки | Native `+=` требует reset output, transpose мутирует input, batch проверяется только по произведению; [ограничения](EXTENSIONS_DRAFT.ru.md#6-nnabla-в-новом-архиве-полезное-ядро-с-незакрытым-адаптером) |
 | Общие SVD/Schur/pinv/nullspace, matrix exp/log/sqrt | **Нет подтверждённого исполнителя полного договора** | Не объявлять поддержку через имя нейросетевого/ODE/scalar пакета. Нужен отдельный алгоритм или новая явно подключаемая библиотека |
 | Точные rational / arbitrary-precision матрицы | Общий LMX-обход с подходящим скалярным профилем уже описанных imath/libtommath/libbf/mpdecimal и др. | Это направление реализации, не имеющийся native GEMM/LU. Нельзя молча сужать к float/double |
 | Норма вектора / scalar math | `cminpack enorm`; существующие scalar providers | Euclidean vector norm не matrix operator 2-norm; Cephes complex scalar API не комплексный matrix solver |
@@ -86,6 +92,8 @@
 - [`matrix.qrdecomp.proto.c`](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/matrix/src/matrix.qrdecomp.proto.c): принимается только квадратная матрица; Gram–Schmidt, без рангового cutoff, нормировка через `float ek`/`sqrtf`. Это не rectangular/pivoted QR и не полный double-precision QR.
 - [`matrix.chol.proto.c`](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/matrix/src/matrix.chol.proto.c): используется нижний треугольник, полной проверки Hermitian нет; нулевой pivot не исключается строгой положительностью. Адаптер требует отдельной проверки входа и результата.
 - Несколько методов создают временные VLA на C stack. Проверка произведений размеров и предела scratch/stack обязательна; обычного ограничения размера выходного Array недостаточно.
+
+`matrix.cgsolve.proto.c` также не даёт готовый управляемый iterative solve: `_opts` игнорируется, native бюджет равен `4*n`, tolerance фиксирована `1e-6`, а исчерпание итераций не отличается возвратом от успеха. Проверка SPD/Hermitian, переполнения `4*n`, scratch и фактической невязки обязательна; double family наследует сужение через Gram `conjf`. Этот путь не добавлен как общий solver.
 
 До исправления/обхода этих ограничений `inv`, `linsolve`, `div`, общий pivoted `lu`, generic `det` **не включаются автоматически** в стандартный solver-профиль. Для `[/]` допускается решение транспонированной системы с явно согласованной ориентацией; заменять transpose на adjoint при complex нельзя.
 
@@ -142,6 +150,8 @@ Utensil: [каталог](../catalog/tensors_utensil.lmx), [тела](../binding
 
 `ke_eigen_sd(n,a,v,cal_ev,eps,max_iter)` принимает dense real symmetric `double`, row-major scratch `a`, отдельный vector собственных значений `v`. При `cal_ev` eigenvectors размещаются в a по столбцам; исходная A теряется. Требуются `n>0`, checked native `int`/`n*n`, symmetry/finite policy и неперекрывающиеся outputs. `0` означает завершение, `KE_EXCESS_ITER=-1` — незавершение, которое не публикуется как полный eig. Upstream default eps/iteration нельзя молча выдавать за выбранную точность LMX. Требуемые ordering, нормировка, residual и привязка eigenvectors к values проверяются адаптером. General complex/generalized eigenproblem, Hermitian complex и Schur этим API не покрыты; пустой случай решается до C-вызова.
 
+Текущая дополнительная проверка обнаружила ещё два обязательных ограничения: wrapper `ke_eigen_sd` не проверяет внутренний malloc, а завершающий native цикл не гарантирует полную сортировку значений (`[2,3,1]` может дать `[2,1,3]`). Предлагаемая композиция `ke_core_strq`/`ke_core_sstq` выделяет managed workspace заранее и отдельно сортирует результат. При `cal_ev=0` буфер q всё равно нужен: native sorting переставляет его столбцы. Подробнее — [M043/M051 draft](EXTENSIONS_DRAFT.ru.md#4-симметричная-трёхдиагональная-форма-ограниченная-m051).
+
 ## 4. Общий допуск backend: один путь от `[op]` до C
 
 Парсер и подпарсер `[]` уже сформировали обычный граф и один нормализованный индексный план. Этот слой не разбирает строку оператора повторно и не вводит отдельный механизм группировки.
@@ -150,7 +160,7 @@ Utensil: [каталог](../catalog/tensors_utensil.lmx), [тела](../binding
 
 1. **Математику.** Точный op/arity, сторона solve, transpose/adjoint, contraction/reducer, batch и выходной порядок. General semiring/custom scalar не перенаправляется в обычный float multiply.
 2. **Числовой профиль.** Actual dtype и accumulator type, преобразования, rounding, nonfinite/traps, exactness, reorder/FMA допуск. Строгий lexicographic/no-FMA договор из §7.7/§11.5 не доказан похожей формулой C: compiler flags, SIMD и внутренние редукции тоже проверяются. Без допуска сохраняется общий исполнитель или возвращается неподдерживаемый профиль.
-3. **Форму и адреса.** Общий `Tensor`, signed `strides`, offset, owner-relative reachable bounds; empty axes до адресации. Native packing не меняет shape/broadcast смысл. Преобразования используют `tensorLayout`, `tensorBackend`, `numericNarrow`, а по необходимости `fixedPoint`, `complexBackend`, `sparseMatrixBackend`.
+3. **Форму и адреса.** `Tensor.array` ссылается на исходный Array; объявленные оси/размеры переиспользуются из actual shared TYPE через [общие ресиверы](../types/array_descriptors/README.ru.md). `Tensor.access` содержит только явный производный контекст, когда он нужен. Signed `strides`, offset и owner-relative reachable bounds относятся к разрешённому access plan; empty axes проверяются до адресации. Постоянная копия shape в каждом Tensor не создаётся. Native packing не меняет shape/broadcast смысл. Преобразования используют `tensorLayout`, `tensorBackend`, `numericNarrow`, а по необходимости `fixedPoint`, `complexBackend`, `sparseMatrixBackend`.
 4. **Запись и lifetime.** Фактические права LMX refs, допустимый alias для конкретной entry, отдельный scratch при разрушительном C API, корректный native destructor. `layout`/`dtype` строки не являются доказательством. Sparse/complex не reinterpret-cast из обычных Structures.
 5. **Размеры ресурсов.** Все dimension/product/byte/leading-dimension/workspace вычисления с checked arithmetic; реальные пределы C int/unsigned/ushort, выравнивание, stack/scratch. Для foreign memory определяется owner, thread/device confinement и период удержания.
 6. **Результат.** Native status, flags, optional scalar diagnostics и postconditions читаются до публикации. Finite-only default приближённых solvers/factorizations/eig, symmetry/SPD, residual и convergence не выводятся из одного `return 0`. Review-required, unsupported и numerical failure остаются различимыми.
@@ -160,8 +170,8 @@ Utensil: [каталог](../catalog/tensors_utensil.lmx), [тела](../binding
 ## 5. Добавленные LMX-связи
 
 - [ports.lmx](ports.lmx): именованные сигнатуры и **незаполненные** typed slots `prepare`/`finish`. Они требуют настоящих реализаций; тела, возвращающего фиктивный успех, нет.
-- [backend_profiles.lmx](backend_profiles.lmx): обычные DATA-описания **23** узких профилей, каждый с реальной ссылкой на существующий `C99Calls_…\capi_…`, каталог и entry. Строки описывают контракт и не служат runtime-dispatch ключом.
-- [calls.lmx](calls.lmx): реальное LMX-тело `MatrixBackendCall\run` вызывает допущенный CODE и передаёт фактический результат на проверку. Также показаны конкретные named native calls для multiplication, transpose/adjoint, fixed-point и Householder QR.
+- [backend_profiles.lmx](backend_profiles.lmx): обычные DATA-описания **26** узких профилей, каждый с реальной ссылкой на существующий `C99Calls_…\capi_…`, каталог и entry. Строки описывают контракт и не служат runtime-dispatch ключом.
+- [calls.lmx](calls.lmx): реальное LMX-тело `MatrixBackendCall\run` вызывает допущенный CODE и передаёт фактический результат на проверку. Также показаны конкретные named native calls для multiplication, transpose/adjoint, fixed-point и Householder QR, а также Gram и core-этапов symmetric eigen.
 
 `prepare` возвращает обычный `MatrixPreparedCall`: уже выбранный CODE, managed `CallRequest`, profile/context. Native frame не удерживается между этапами. Единственный его владелец — существующий `BridgeLower`, чьё `finally/release` действует при любом выходе. `finish` сохраняет native failure и проверяет фактические outputs; нет второго native bridge и нет копирования каталога на каждый вызов.
 
@@ -183,7 +193,7 @@ Utensil: [каталог](../catalog/tensors_utensil.lmx), [тела](../binding
 
 Текущая проверка подтверждает существование выбранных canonical entries, согласование ссылок на LMX CODE, чтение pinned local/upstream contracts и результаты узкого native probe. **Production-LMX parsing, C-shim bridge и LMX numerical execution: NOT_RUN.** Изменения vendored C, подключение новой внешней зависимости и публикация runtime этой редакцией не выполнены.
 
-## 7. Что проверено на восстановленных исходниках
+## 7. Историческая проверка 2026-11-28
 
 [Машинный отчёт](validation_report.json) содержит provenance, точный compiler argv, source/build/harness SHA-256, ожидаемые и наблюдённые результаты. [Воспроизводимый runner и C99-проверки](validation/README.ru.md) выделены в проверочный инструмент; это не LMX implementation/example. Скомпилированы **28 выбранных C translation units**, затем связаны с libm в один host executable: `cc`, C99, `-pedantic-errors`, `-O0`, `-ffp-contract=off`. Использованы существующие acoustic/Mint generation scripts; для Utensil воспроизведены ровно две header-замены из его существующего CMake-view. Vendor-файлы не менялись.
 
@@ -204,3 +214,14 @@ Utensil: [каталог](../catalog/tensors_utensil.lmx), [тела](../binding
 Итого **12/12 проверок** подтвердили ожидаемое поведение или контрпример; это не «12 доказательств математической корректности библиотек». `nm` подтвердил 14 используемых definitions в собранном probe, включая static `mt_matmul`; это не проверка всех 54 тысяч записей каталога и не наличие готовой vendor `.a`.
 
 CMake executable в окружении не обнаружен: сборка штатных CMake-targets целиком **NOT_RUN**. Прямой selected-source build и его выполнение состоялись. Не запускались полный collection/CTest, GPU, external BLAS/LAPACK LP64/ILP64, production LMX parser/runtime и массовые stability/performance tests. Эти границы не снимаются успешными маленькими host-примерами.
+
+
+## 8. Текущая проверка 2026-12-02 и новые черновики
+
+Проверены форма, rank, result dtype, transpose/adjoint, whole/pointwise distinction, степени и solve, комплексная и сингулярная область, пустые формы, alias/lifetime, запись в существующее назначение и фактический статус каждого из 74 M-пунктов. Полная опись операций и профилей: [MATRIX.md](../../spec/reviews/2026-12-02-drafts/MATRIX.md) и [MATRIX.json](../../spec/reviews/2026-12-02-drafts/MATRIX.json).
+
+Исправлены явные ссылки `@` на CODE/catalog/entry и throws-структуры. Список operands в `MatrixPrepareAPI`/`MatrixBackendCall` передаётся как `@[]@`: `@actualOperands` или уже полученный указатель. Это удерживает существующий Array аргументов, не пытаясь присвоить переменную длину в пустой Array активного DATA. Пример построения Tensor использует глубокий `merge` для независимых mutable fields, указатель `@values` и общий TYPE; `copy` не объявлен глубокой копией.
+
+Добавлены три source-связи: complex-float Gram по столбцам, real symmetric tridiagonalization и core tridiagonal eigen. [Черновики](EXTENSIONS_DRAFT.ru.md) определяют их форму, результаты, численную область и возможную композицию, а также полный ограниченный договор diagonal-regularized least squares из уже имеющегося CMINPACK. Подтверждённые блокеры liquid/klib/NNabla не скрыты допуском по имени API.
+
+Новая [квитанция](validation/review_20261202.json) содержит **12/12** наблюдений на **16 C translation units**. Положительные случаи проверяют complex Gram, tridiagonal factors, сортировку адаптера, regularized LS с pivot и подготовленный NNabla matmul. Контрпримеры подтверждают double narrowing через `conjf`, неполный native eigen-ordering, NNabla accumulation, изменение входа и недостаточную проверку batch. Это узкие native probes, а не доказательство всей численной области и не LMX runtime. Исторические receipts и third_party сохранены без изменений.

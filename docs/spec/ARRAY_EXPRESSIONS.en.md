@@ -204,6 +204,8 @@ The strict indexed profile preserves reduction order, intermediate types, roundi
 
 The actual shared LMX [matrix-power body](patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx) handles the minimum signed exponent without taking its absolute value and preserves the specified multiplication order. [Backend admission](../core_catalog/matrix/README.ru.md) separately records native layout, rank, status and transpose/adjoint restrictions. Source code and declared contracts do not imply completed production execution.
 
+Matrix preparation reuses the source Array's actual shared TYPE through the [descriptor receiver drafts](../core_catalog/types/array_descriptors/README.ru.md); an ordinary pointer first resolves its target TYPE. `Tensor.array` holds that source and optional `Tensor.access` holds a derived mapping. Declared axes are not copied into a permanent per-Tensor shape header. [Narrow extension drafts](../core_catalog/matrix/EXTENSIONS_DRAFT.ru.md) describe complex-float Gram, diagonal-regularized least squares, real symmetric tridiagonalization and eigenvalues-only composition from the bundled APIs. They also record the actual NNabla kernel limitations. These are adapter contracts and source links, with production LMX execution still `NOT_RUN`.
+
 <a id="assignment"></a>
 ## 5. Assignment, slices and overlap
 

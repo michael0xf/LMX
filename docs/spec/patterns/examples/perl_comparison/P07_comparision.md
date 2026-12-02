@@ -47,8 +47,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 1029 | 1520 | 38 |
-| LMX функциональный | <span style="color:#176233"><u>138</u></span> | 209 | 10 |
+| LMX процедурный | 1037 | 1528 | 38 |
+| LMX функциональный | <span style="color:#176233"><u>139</u></span> | 210 | 10 |
 | Perl | 146 | 186 | 7 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -63,7 +63,7 @@ Example:
     @: values
     return: @
     run:
-        throws: copy(FxSeqInfo\get\throws) copy(FxSeqAllocate\make\throws) copy(FxSeqRead\read\throws) copy(FxSeqStore\write\throws) copy(FxSeqBounds\count\throws) copy(FxSeqSize\sum\throws) copy(FxKernel\arrayWrite\throws) copy(sys\resize\throws)
+        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws) copy(@FxSeqBounds\count\throws) copy(@FxSeqSize\sum\throws) copy(@FxKernel\arrayWrite\throws) copy(@sys\resize\throws)
         int: removedCount FxSeqBounds\count(items; begin; end)
         @: info FxSeqInfo\get(items)
         FxSeqInfo\get(values)
@@ -96,7 +96,7 @@ Example:
         return: (items; removed)
 ```
 
-[Полный исходник](source/lmx/procedural/P07.lm3). 1029 непробельных символов; 38 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P07.lm3). 1037 непробельных символов; 38 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -108,12 +108,12 @@ Example:
     @: values
     return: @
     run:
-        throws: copy(splice\throws)
+        throws: copy(@splice\throws)
         @: removed splice(items; begin; end; values)
         return: (items; removed)
 ```
 
-[Полный исходник](source/lmx/P07.lm3). 138 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P07.lm3). 139 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

@@ -1,0 +1,5 @@
+FixedCapacityRefused:
+    return: size_t
+    run:
+        [3]int: fixed [1 2 3]
+        return: sys\capacity(fixed)

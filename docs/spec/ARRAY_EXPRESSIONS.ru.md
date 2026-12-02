@@ -204,6 +204,8 @@ Frame перебираемых Array совпадают точно. Нулева
 
 Настоящее общее [LMX-тело матричной степени](patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx) обрабатывает минимальный знаковый показатель без получения его модуля и сохраняет заданный порядок умножений. [Допуск backend](../core_catalog/matrix/README.ru.md) отдельно фиксирует native layout, rank, status и ограничения transpose/adjoint. Наличие исходника и объявленного договора не означает выполненную production-приёмку.
 
+Подготовка матрицы переиспользует actual shared TYPE исходного Array через [черновики ресиверов дескрипторов](../core_catalog/types/array_descriptors/README.ru.md); для обычного указателя сначала получается TYPE его цели. `Tensor.array` удерживает источник, а необязательный `Tensor.access` — производное отображение. Объявленные оси не копируются в постоянный shape-заголовок каждого Tensor. [Узкие черновики расширений](../core_catalog/matrix/EXTENSIONS_DRAFT.ru.md) описывают complex-float Gram, diagonal-regularized least squares, real symmetric tridiagonalization и values-only eigen из вложенных API, а также фактические ограничения ядер NNabla. Это договоры адаптеров и source-связи; production LMX execution остаётся `NOT_RUN`.
+
 <a id="assignment"></a>
 ## 5. Присваивание, срезы и перекрытия
 

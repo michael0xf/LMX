@@ -260,7 +260,7 @@ def help_source(topic):
     lines.extend(['            return: int', '            check:'])
     if not direct or observer_entries:
         throws = ['BridgeLowerError'] if not direct else []
-        throws += [f'copy({x["formal"]}\\throws)' for x in observer_entries]
+        throws += [f'copy(@{x["formal"]}\\throws)' for x in observer_entries]
         lines.append('                throws: ' + ' '.join(throws))
     if fixture_expected:
         lines.append(f'                {fixture_expected["type"]}: wanted {fixture_expected["name"]}')

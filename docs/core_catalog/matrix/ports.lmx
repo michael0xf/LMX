@@ -14,15 +14,20 @@ MatrixPreparedCall:
     @: profile
     @: context
 
-MatrixPrepareAPI :: (@: profile; []@: operands; @: context; return: @MatrixPreparedCall; throws: copy(MatrixBackendThrows))
-MatrixFinishAPI :: (@MatrixPreparedCall: prepared; @BridgeData\CallResult: result; return: @BridgeData\CallResult; throws: copy(MatrixBackendThrows))
+# operands borrows one already constructed Array. Passing its pointer does not
+# copy a variable number of elements into a retained, initially empty DATA Array.
+# The caller passes @actualOperands, or an existing pointer with that target TYPE.
+MatrixPrepareAPI :: (@: profile; @[]@: operands; @: context; return: @MatrixPreparedCall; throws: copy(@MatrixBackendThrows))
+MatrixFinishAPI :: (@MatrixPreparedCall: prepared; @BridgeData\CallResult: result; return: @BridgeData\CallResult; throws: copy(@MatrixBackendThrows))
 
 MatrixBackendPort:
     @MatrixPrepareAPI: prepare
     @MatrixFinishAPI: finish
 
 # prepare: admit the concrete selected CODE, entry, native build and operation;
-# normalize the already parsed axis plan, validate types, shapes, signed bounds,
+# normalize the already parsed axis plan; reuse the operand Array's actual
+# shared TYPE for declared axes and the explicit View access context if needed;
+# validate resolved shapes and signed bounds without a second Array shape header,
 # status/ownership/alias/numeric policy and resource budgets; construct the exact
 # CallRequest argument order for that entry; do not allocate a native frame.
 # Reject unsupported profiles through the existing BridgeLowerError before

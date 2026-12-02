@@ -36,8 +36,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 267 | 447 | 15 |
-| LMX функциональный | <span style="color:#176233"><u>128</u></span> | 180 | 7 |
+| LMX процедурный | 269 | 449 | 15 |
+| LMX функциональный | <span style="color:#176233"><u>129</u></span> | 181 | 7 |
 | Perl | 155 | 191 | 8 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -49,7 +49,7 @@ Example:
     []int: items
     return: @
     run:
-        throws: copy(FxSeqPush\append\throws) copy(record\throws)
+        throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
         []int: out []
         int: i 0
         while: i < length(items)
@@ -62,7 +62,7 @@ Example:
         return: (out; length(items) - length(out))
 ```
 
-[Полный исходник](source/lmx/procedural/P09.lm3). 267 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P09.lm3). 269 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -71,12 +71,12 @@ Example:
     []int: items
     return: @
     run:
-        throws: copy(unique\throws)
+        throws: copy(@unique\throws)
         @: selected unique(items)
         return: (selected; length(items) - length(selected))
 ```
 
-[Полный исходник](source/lmx/P09.lm3). 128 непробельных символов; 7 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P09.lm3). 129 непробельных символов; 7 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

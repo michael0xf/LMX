@@ -45,7 +45,7 @@ status_fields:
         \status := failure
         if: c.lmx_arena_ref_store(graph, 0U, (cast: (@) counter)) != 0 || c.lmx_arena_ref_store(graph, 1U, (cast: (@) status)) != 0
             return: 1
-        graph\native: (cast: (c.LmxEntry) c.status_entry)
+        graph\native := (cast: (c.LmxEntry) c.status_entry)
         return: 0
 ---
 status_program:

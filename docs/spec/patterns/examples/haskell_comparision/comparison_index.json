@@ -231,7 +231,7 @@
       "source_ranges": [],
       "contract_notes": "Haskell использует обычное частичное применение. Для сравнения результата тройка (a,b,c) упаковывается как a*1000000+b*1000+c, то есть 6101006. В LMX сохранённый actual не становится свободным остаточным параметром; Haskell не предоставляет одноимённого фактического аргумента для его переопределения. Отдельная диагностика допуска не объявлена одинаковой.",
       "lmx_source": "haskell_comparision/source/lmx/H03.lm3",
-      "lmx_source_sha256": "d19bc66d2fdf5dd8d04331fbc98e21aa95045dd7aa2b723947d5873b10a4b73f",
+      "lmx_source_sha256": "93f059ae1bb5ecabc2dbe86204bbef8961305a6b5e700647f6d832c833767842",
       "pair_ratio_eligible": true,
       "execution_status": "NOT_RUN",
       "foreign_entry": "example",
@@ -261,34 +261,34 @@
       "foreign_listing_sha256": "aa35945a80c0442c4a8234e553a6258e21ac9da9a259fd76efee4656065797a4",
       "lmx_variants": {
         "procedural": {
-          "code": "CapturePrototype:\n    int: saved 0\n    @: binary 0\n    inputs:\n        int: second\n        return: int\n        apply:\n            return: node\\binary(node\\saved; second)\n\nCurry:\n    @: binary\n    int: first\n    return: @\n    capture:\n        @: instance (merge(@CapturePrototype; ()))\n        @: owner parent(instance\\inputs)\n        owner\\saved := first\n        owner\\binary := binary\n        return: @instance\\inputs\\apply\n\nAddition:\n    int: first\n    int: second\n    return: int\n    add:\n        return: first + second\n\nClosureProbe:\n    return: int\n    run:\n        @: add5 Curry\\capture(@Addition\\add; 5)\n        @: add100 Curry\\capture(@Addition\\add; 100)\n        int: saved 1000\n        return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)\n",
+          "code": "CapturePrototype:\n    int: saved 0\n    @: binary 0\n    inputs:\n        int: second\n        return: int\n        apply:\n            return: node\\binary(node\\saved; second)\n\nCurry:\n    @: binary\n    int: first\n    return: @\n    capture:\n        @: instance (merge(@CapturePrototype; ()))\n        @: owner parent(@instance\\inputs)\n        owner\\saved := first\n        owner\\binary := binary\n        return: @instance\\inputs\\apply\n\nAddition:\n    int: first\n    int: second\n    return: int\n    add:\n        return: first + second\n\nClosureProbe:\n    return: int\n    run:\n        @: add5 Curry\\capture(@Addition\\add; 5)\n        @: add100 Curry\\capture(@Addition\\add; 100)\n        int: saved 1000\n        return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)\n",
           "source_file": "haskell_comparision/source/lmx/procedural/H03.lm3",
           "contract_id": "root/H03",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 503,
-            "characters_with_whitespace": 750,
+            "characters": 504,
+            "characters_with_whitespace": 751,
             "nonblank_lines": 31,
-            "utf8_bytes": 750,
-            "sha256": "ae38b07daab4d98f010632be8f98aa2715033f417deec0b72d1b584715b47891"
+            "utf8_bytes": 751,
+            "sha256": "88ce588b7a96c852007d805ca2301350523d88249075ab7f88896181244b1079"
           },
-          "source_sha256": "ae38b07daab4d98f010632be8f98aa2715033f417deec0b72d1b584715b47891",
+          "source_sha256": "88ce588b7a96c852007d805ca2301350523d88249075ab7f88896181244b1079",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Addition:\n    int: first\n    int: second\n    return: int\n    add:\n        return: first + second\n\nClosureProbe:\n    return: int\n    run:\n        throws: copy(partial\\throws)\n        @: add5 partial(@Addition\\add; (5))\n        @: add100 partial(@Addition\\add; (100))\n        int: saved 1000\n        return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)\n",
+          "code": "Addition:\n    int: first\n    int: second\n    return: int\n    add:\n        return: first + second\n\nClosureProbe:\n    return: int\n    run:\n        throws: copy(@partial\\throws)\n        @: add5 partial(@Addition\\add; (5))\n        @: add100 partial(@Addition\\add; (100))\n        int: saved 1000\n        return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)\n",
           "source_file": "haskell_comparision/source/lmx/H03.lm3",
           "contract_id": "root/H03",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 241,
-            "characters_with_whitespace": 353,
+            "characters": 242,
+            "characters_with_whitespace": 354,
             "nonblank_lines": 14,
-            "utf8_bytes": 353,
-            "sha256": "d19bc66d2fdf5dd8d04331fbc98e21aa95045dd7aa2b723947d5873b10a4b73f"
+            "utf8_bytes": 354,
+            "sha256": "93f059ae1bb5ecabc2dbe86204bbef8961305a6b5e700647f6d832c833767842"
           },
-          "source_sha256": "d19bc66d2fdf5dd8d04331fbc98e21aa95045dd7aa2b723947d5873b10a4b73f",
+          "source_sha256": "93f059ae1bb5ecabc2dbe86204bbef8961305a6b5e700647f6d832c833767842",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -1102,39 +1102,39 @@
       "source_ranges": [],
       "contract_notes": "Provider хранит реальную ячейку владельца и closure для чтения. Импорт моделируется сохранением этого closure, copyProvider создаёт новую ячейку и новый closure; исходная ячейка остаётся 7. Это явно написанная модель owner/copy, а не реализация общего import, parent или группирующего контейнера LMX.",
       "lmx_source": "haskell_comparision/source/lmx/R03.lm3",
-      "lmx_source_sha256": "28e4acf03eedb3643d767bf85efa9899021865e7449af6cf2beff835fbc79f5d",
+      "lmx_source_sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43",
       "pair_ratio_eligible": false,
       "execution_status": "NOT_RUN",
       "lmx_variants": {
         "procedural": {
-          "code": "Provider:\n    int: value 7\n    return: int\n    read:\n        return: value\n\nImportProbe:\n    return: int\n    run:\n        import: Provider\n        int: value 99\n        int: original read()\n        @: copied (merge(@Provider; ()))\n        @: copiedOwner parent(copied\\read)\n        copiedOwner\\value := 12\n        return: original * 100 + copied\\read()\n",
+          "code": "Provider:\n    int: value 7\n    return: int\n    read:\n        return: value\n\nImportProbe:\n    return: int\n    run:\n        import: Provider\n        int: value 99\n        int: original read()\n        @: copied (merge(@Provider; ()))\n        @: copiedOwner parent(@copied\\read)\n        copiedOwner\\value := 12\n        return: original * 100 + copied\\read()\n",
           "source_file": "haskell_comparision/source/lmx/R03.lm3",
           "contract_id": "root/R03",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 231,
-            "characters_with_whitespace": 353,
+            "characters": 232,
+            "characters_with_whitespace": 354,
             "nonblank_lines": 15,
-            "utf8_bytes": 353,
-            "sha256": "28e4acf03eedb3643d767bf85efa9899021865e7449af6cf2beff835fbc79f5d"
+            "utf8_bytes": 354,
+            "sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43"
           },
-          "source_sha256": "28e4acf03eedb3643d767bf85efa9899021865e7449af6cf2beff835fbc79f5d",
+          "source_sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Provider:\n    int: value 7\n    return: int\n    read:\n        return: value\n\nImportProbe:\n    return: int\n    run:\n        import: Provider\n        int: value 99\n        int: original read()\n        @: copied (merge(@Provider; ()))\n        @: copiedOwner parent(copied\\read)\n        copiedOwner\\value := 12\n        return: original * 100 + copied\\read()\n",
+          "code": "Provider:\n    int: value 7\n    return: int\n    read:\n        return: value\n\nImportProbe:\n    return: int\n    run:\n        import: Provider\n        int: value 99\n        int: original read()\n        @: copied (merge(@Provider; ()))\n        @: copiedOwner parent(@copied\\read)\n        copiedOwner\\value := 12\n        return: original * 100 + copied\\read()\n",
           "source_file": "haskell_comparision/source/lmx/R03.lm3",
           "contract_id": "root/R03",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 231,
-            "characters_with_whitespace": 353,
+            "characters": 232,
+            "characters_with_whitespace": 354,
             "nonblank_lines": 15,
-            "utf8_bytes": 353,
-            "sha256": "28e4acf03eedb3643d767bf85efa9899021865e7449af6cf2beff835fbc79f5d"
+            "utf8_bytes": 354,
+            "sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43"
           },
-          "source_sha256": "28e4acf03eedb3643d767bf85efa9899021865e7449af6cf2beff835fbc79f5d",
+          "source_sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -1771,7 +1771,7 @@
       "source_ranges": [],
       "contract_notes": "Пятиэлементный pattern match задаёт точную длину; inRange проверяет ASCII-границы. Нет поиска подстроки, locale-зависимых классов или предварительной очистки входа. Bool нормализуется как False→0, True→1. Исходный процедурный LMX с проверенным разделителем --- сохранён без изменения.",
       "lmx_source": "haskell_comparision/source/lmx/V02.lm3",
-      "lmx_source_sha256": "c04f46b3e81e1852a927ab5178843517ff23bb29231ce44e088eed349f820dbd",
+      "lmx_source_sha256": "2274a8ea6cabdd4d69e8670c0e3d60d781346e702946db3c7ec37cecf0c4302c",
       "pair_ratio_eligible": true,
       "execution_status": "NOT_RUN",
       "foreign_entry": "accepts",
@@ -1829,18 +1829,18 @@
           "published_metrics_match_source_hash": false
         },
         "functional": {
-          "code": "TicketCode:\n    []char: candidate\n    return: int\n    accepts:\n        throws: copy(matches\\throws)\n        return: matches(byteText(candidate); (within(\"A\"; \"Z\") times 2) then \"-\" then (asciiDigit times 2))\n",
+          "code": "TicketCode:\n    []char: candidate\n    return: int\n    accepts:\n        throws: copy(@matches\\throws)\n        return: matches(byteText(candidate); (within(\"A\"; \"Z\") times 2) then \"-\" then (asciiDigit times 2))\n",
           "source_file": "haskell_comparision/source/lmx/V02.lm3",
           "contract_id": "root/V02",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 160,
-            "characters_with_whitespace": 208,
+            "characters": 161,
+            "characters_with_whitespace": 209,
             "nonblank_lines": 6,
-            "utf8_bytes": 208,
-            "sha256": "c04f46b3e81e1852a927ab5178843517ff23bb29231ce44e088eed349f820dbd"
+            "utf8_bytes": 209,
+            "sha256": "2274a8ea6cabdd4d69e8670c0e3d60d781346e702946db3c7ec37cecf0c4302c"
           },
-          "source_sha256": "c04f46b3e81e1852a927ab5178843517ff23bb29231ce44e088eed349f820dbd",
+          "source_sha256": "2274a8ea6cabdd4d69e8670c0e3d60d781346e702946db3c7ec37cecf0c4302c",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }

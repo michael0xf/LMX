@@ -64,7 +64,7 @@ FxArrayBuild:
     required: context cell
     return: @
     build:
-        throws: copy(FxArrayResultTree\make\throws)
+        throws: copy(@FxArrayResultTree\make\throws)
         @: heldContext context
         @: heldCell cell
         @: out FxArrayResultTree\make(heldContext; heldContext\layout)
@@ -101,7 +101,7 @@ FxArrayElementCell:
     required: context index
     return: @
     at:
-        throws: copy(FxArrayInputsAt\at\throws)
+        throws: copy(@FxArrayInputsAt\at\throws)
         return: FxApply\apply(context\kernel; FxArrayInputsAt\at(context; index; reader := context\read))
 
 FxArrayElementwise:
@@ -109,7 +109,7 @@ FxArrayElementwise:
     required: context
     return: @
     apply:
-        throws: copy(FxArrayElementCell\at\throws)
+        throws: copy(@FxArrayElementCell\at\throws)
         if: context\singleResult != 0
             return: FxArrayElementCell\at(context; 0)
         return: FxArrayBuild\build(context; @FxArrayElementCell\at)
@@ -212,7 +212,7 @@ FxArrayIndexed:
     required: context
     return: @
     apply:
-        throws: copy(FxArrayIndexedCell\at\throws)
+        throws: copy(@FxArrayIndexedCell\at\throws)
         if: context\singleResult != 0
             return: FxArrayIndexedCell\at(context; 0)
         return: FxArrayBuild\build(context; @FxArrayIndexedCell\at)
@@ -224,7 +224,7 @@ FxArrayProduct:
     required: context
     return: @
     multiply:
-        throws: copy(FxArrayIndexed\apply\throws)
+        throws: copy(@FxArrayIndexed\apply\throws)
         return: FxArrayIndexed\apply(context)
 
 # Initializers are shared methods. context.cloneInitial creates independent
@@ -318,7 +318,7 @@ FxArrayAssignPrepared:
     required: context source
     return: @
     assign:
-        throws: copy(FxArraySnapshot\capture\throws)
+        throws: copy(@FxArraySnapshot\capture\throws)
         @: heldContext context
         @: heldSource source
         @: captured FxArraySnapshot\capture(heldSource)
@@ -374,7 +374,7 @@ FxMatrixPower:
     required: context matrix exponent
     return: @
     power:
-        throws: copy(FxApply\apply\throws)
+        throws: copy(@FxApply\apply\throws)
         @: heldContext context
         @: heldMatrix matrix
         int: heldExponent exponent

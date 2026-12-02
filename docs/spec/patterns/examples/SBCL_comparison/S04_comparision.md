@@ -106,8 +106,8 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 347 | 553 | 19 |
-| LMX — функциональный | 224 | 302 | 9 |
+| LMX — процедурный | 348 | 554 | 19 |
+| LMX — функциональный | 226 | 304 | 9 |
 | Common Lisp / SBCL | 188 | 241 | 5 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -120,7 +120,7 @@ Example:
     []int: prices
     return: @
     run:
-        throws: copy(sys\resize\throws)
+        throws: copy(@sys\resize\throws)
         int: count length(quantities)
         if: length(prices) < count
             count := length(prices)
@@ -136,7 +136,7 @@ Example:
         return: (totals; total; length(quantities) - count; length(prices) - count)
 ```
 
-[Полный исходник](source/lmx/procedural/S04.lm3). 347 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S04.lm3). 348 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -146,13 +146,13 @@ Example:
     []int: prices
     return: @
     run:
-        throws: copy(zipWith\throws) copy(sum\throws)
+        throws: copy(@zipWith\throws) copy(@sum\throws)
         @: totals (zipWith quantities prices `*`)
         int: count length(totals)
         return: (totals; \(sum totals); length(quantities) - count; length(prices) - count)
 ```
 
-[Полный исходник](source/lmx/S04.lm3). 224 непробельных символов; 9 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S04.lm3). 226 непробельных символов; 9 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

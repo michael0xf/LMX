@@ -16,7 +16,8 @@
 Повторная синхронизация: `python spec/tools/register_array_storage_examples.py`
 из docs; проверка без записи — та же команда с `--check`.
 Текущие SHA-256 и согласованность исходников с Markdown:
-[сверка от 2026-12-02](../../../validation/array_storage_examples_20261202.json); это не прогон LMX.
+[сверка от 2026-12-02](../../../validation/array_storage_examples_20261202_v5.json); это не прогон LMX.
 Нормативные ожидания: [cases.json](../cases.json).
 [Исторический отчёт от 2026-11-27](../../../validation/array_storage_examples_20261127.json)
-сохранён без изменений.
+и [входной отчёт 2 декабря](../../../validation/array_storage_examples_20261202.json)
+сохранены без изменений. Текущая сверка архива v5 имеет отдельный путь.

@@ -4,7 +4,7 @@ Example:
     int: newestFirst
     return: @
     run:
-        throws: copy(FxSeqInfo\get\throws) copy(FxSeqAllocate\make\throws) ReceiverIndex
+        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) ReceiverIndex
         if: count < 0
             throw: ReceiverIndex()
         @: info FxSeqInfo\get(values)

@@ -51,7 +51,7 @@ UnionFind:
     @: traverse
     return: @
     run:
-        throws: copy(AlgorithmArray\make\throws) copy(FxSeqAllocate\make\throws) copy(FxApply\apply\throws)
+        throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) copy(@FxApply\apply\throws)
         @: state (int: n 0; @: pairs 0; @: parent 0; @: size 0; @: labels 0)
         state\n := n
         state\pairs := pairs
@@ -87,7 +87,7 @@ DsuJoin:
     @: pair
     return: int
     run:
-        throws: copy(DsuRoot\run\throws)
+        throws: copy(@DsuRoot\run\throws)
         int: a DsuRoot\run(state; pair[0])
         int: b DsuRoot\run(state; pair[1])
         if: a = b
@@ -103,7 +103,7 @@ DsuEmit:
     int: vertex
     return: int
     run:
-        throws: copy(DsuRoot\run\throws)
+        throws: copy(@DsuRoot\run\throws)
         state\labels[vertex] := DsuRoot\run(state; vertex)
         return: state\labels[vertex]
 ```
@@ -117,7 +117,7 @@ DsuProcedural:
     @: state
     return: int
     run:
-        throws: copy(DsuInitialize\run\throws) copy(DsuJoin\run\throws) copy(DsuEmit\run\throws)
+        throws: copy(@DsuInitialize\run\throws) copy(@DsuJoin\run\throws) copy(@DsuEmit\run\throws)
         int: vertex 0
         while: vertex < state\n
             DsuInitialize\run(state; vertex)
@@ -143,7 +143,7 @@ DsuFunctional:
     @: state
     return: int
     run:
-        throws: copy(range\throws) copy(map\throws) copy(foldl\throws) copy(partial\throws)
+        throws: copy(@range\throws) copy(@map\throws) copy(@foldl\throws) copy(@partial\throws)
         @: vertices range(0; state\n)
         map(vertices; partial(@DsuInitialize\run; (state)))
         int: count \foldl(state\pairs; (state\n record); partial(@DsuJoin\run; (state)))
@@ -239,8 +239,8 @@ final class UnionFindExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1714 | 91 |
-| LMX — функциональный | 1667 | 82 |
+| LMX — процедурный | 1724 | 91 |
+| LMX — функциональный | 1678 | 82 |
 | C++ | <span style="color:#176233"><u>578</u></span> | 23 |
 | Java | 608 | 28 |
 

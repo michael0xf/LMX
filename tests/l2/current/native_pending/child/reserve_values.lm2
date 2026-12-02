@@ -93,8 +93,8 @@ main:
         # turn establishes handoff_ready; retention must not reclaim before that.
         if: c.lmx_thread_enter(child) != 0
             return: 10
-        message\running: 0
-        message\success: 0
+        message\running := 0
+        message\success := 0
         if: c.lmx_thread_leave(child) != 0 || c.lmx_turn_end(child, 102U) != 0 || c.lmx_arena_ref_store(pg, 1U, 0) != 0
             return: 10
         unsigned: child_generation ca\generation

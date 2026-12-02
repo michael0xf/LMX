@@ -3,7 +3,7 @@ Example:
     int: minimum
     return: @
     run:
-        throws: copy(sys\resize\throws) copy(FxSeqPush\append\throws) copy(record\throws)
+        throws: copy(@sys\resize\throws) copy(@FxSeqPush\append\throws) copy(@record\throws)
         []@: out []
         int: skipped 0
         int: i 0

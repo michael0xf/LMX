@@ -8,9 +8,9 @@
 
 | ID | Сценарий | LMX процедурный | LMX функциональный | Язык 1 | Символы | Язык 2 | Символы |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 106 | Double Buffer | 915 | 1160 | C++ | 516 | Go | <span style="color:#176233"><u>478</u></span> |
-| 107 | Dirty Flag | 831 | 774 | C++ | 555 | JavaScript | <span style="color:#176233"><u>438</u></span> |
-| 108 | Fixed Timestep Game Loop | 914 | 1094 | C++ | 713 | JavaScript | <span style="color:#176233"><u>501</u></span> |
+| 106 | Double Buffer | 917 | 1166 | C++ | 516 | Go | <span style="color:#176233"><u>478</u></span> |
+| 107 | Dirty Flag | 832 | 776 | C++ | 555 | JavaScript | <span style="color:#176233"><u>438</u></span> |
+| 108 | Fixed Timestep Game Loop | 942 | 1106 | C++ | 713 | JavaScript | <span style="color:#176233"><u>501</u></span> |
 
 Пара подбирается для каждого механизма: C++/Go для буферов, C++/JavaScript для кэша и кадровой симуляции.
 

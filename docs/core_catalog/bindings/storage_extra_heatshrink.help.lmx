@@ -84,7 +84,7 @@ C99Help_storage_extra_heatshrink:
             required: request observeReturnValue observeLaterDrainedOutput observeDrainedFinishStatus
             return: int
             check:
-                throws: BridgeLowerError copy(observeReturnValue\throws) copy(observeLaterDrainedOutput\throws) copy(observeDrainedFinishStatus\throws)
+                throws: BridgeLowerError copy(@observeReturnValue\throws) copy(@observeLaterDrainedOutput\throws) copy(@observeDrainedFinishStatus\throws)
                 @C99Help_storage_extra_heatshrink\Contracts\ObserveReturnValue: savedReturnValue observeReturnValue
                 @C99Help_storage_extra_heatshrink\Contracts\ObserveLaterDrainedOutput: savedLaterDrainedOutput observeLaterDrainedOutput
                 @C99Help_storage_extra_heatshrink\Contracts\ObserveDrainedFinishStatus: savedDrainedFinishStatus observeDrainedFinishStatus

@@ -3,7 +3,7 @@ Example:
     int: limit
     return: @
     run:
-        throws: copy(sys\resize\throws)
+        throws: copy(@sys\resize\throws)
         []@: result []
         sys\resize(result; length(items))
         int: i 0

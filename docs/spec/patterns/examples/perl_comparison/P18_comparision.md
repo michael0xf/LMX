@@ -28,8 +28,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 488 | 952 | 31 |
-| LMX функциональный | 506 | 672 | 22 |
+| LMX процедурный | 490 | 954 | 31 |
+| LMX функциональный | 509 | 675 | 22 |
 | Perl | <span style="color:#176233"><u>155</u></span> | 200 | 8 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -43,7 +43,7 @@ Example:
     []char: replacement
     return: @
     run:
-        throws: copy(FxSeqPush\append\throws) copy(record\throws)
+        throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
         []char: out []
         int: changed 0
         int: i 0
@@ -70,7 +70,7 @@ Example:
             i += 1
 ```
 
-[Полный исходник](source/lmx/procedural/P18.lm3). 488 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P18.lm3). 490 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -93,7 +93,7 @@ Example:
     []char: replacement
     return: @
     run:
-        throws: copy(byteText\throws) copy(replace\throws) copy(partial\throws)
+        throws: copy(@byteText\throws) copy(@replace\throws) copy(@partial\throws)
         @: state ([]char: replacement ""; int: changed 0)
         sys\resize(state\replacement; length(replacement))
         state\replacement := replacement
@@ -101,7 +101,7 @@ Example:
         return: (out; state\changed)
 ```
 
-[Полный исходник](source/lmx/P18.lm3). 506 непробельных символов; 22 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P18.lm3). 509 непробельных символов; 22 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

@@ -1,7 +1,7 @@
 SiblingGroups:
     return: @
     run:
-        throws: copy(`:=`\throws) ReceiverIndex
+        throws: copy(@`:=`\throws) ReceiverIndex
         @: first
         @: second
         @: third

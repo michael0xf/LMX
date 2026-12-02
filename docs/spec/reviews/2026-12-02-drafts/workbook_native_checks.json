@@ -1,0 +1,482 @@
+{
+  "scope": "Values-only updates of supplied workbook templates; existing layout, fonts, formulas, and conditional-formatting retained",
+  "workbooks": [
+    {
+      "file": "03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.xlsx",
+      "native_template_checks": {
+        "sheet_names_order_ids_and_relationship_targets": true,
+        "styles": true,
+        "xl/worksheets/sheet1.xml": true
+      },
+      "commands": [
+        {
+          "tool": "check_formulas.py",
+          "exit_code": 1,
+          "log": "03_domain_and_persistence__LMX_Comparison_03_domain_and_persistence.check_formulas.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        },
+        {
+          "tool": "check_style.py",
+          "exit_code": 1,
+          "log": "03_domain_and_persistence__LMX_Comparison_03_domain_and_persistence.check_style.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        }
+      ],
+      "sheets": [
+        "Сравнение"
+      ],
+      "calculation_defaults": {
+        "calcMode": "autoNoTable",
+        "iterate": "1",
+        "iterateCount": "100",
+        "iterateDelta": "0.001"
+      },
+      "formula_cells": 0
+    },
+    {
+      "file": "04_events_and_consistency/LMX_Comparison_04_events_and_consistency.xlsx",
+      "native_template_checks": {
+        "sheet_names_order_ids_and_relationship_targets": true,
+        "styles": true,
+        "xl/worksheets/sheet1.xml": true
+      },
+      "commands": [
+        {
+          "tool": "check_formulas.py",
+          "exit_code": 1,
+          "log": "04_events_and_consistency__LMX_Comparison_04_events_and_consistency.check_formulas.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        },
+        {
+          "tool": "check_style.py",
+          "exit_code": 1,
+          "log": "04_events_and_consistency__LMX_Comparison_04_events_and_consistency.check_style.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        }
+      ],
+      "sheets": [
+        "Сравнение"
+      ],
+      "calculation_defaults": {
+        "calcMode": "autoNoTable",
+        "iterate": "1",
+        "iterateCount": "100",
+        "iterateDelta": "0.001"
+      },
+      "formula_cells": 0
+    },
+    {
+      "file": "05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.xlsx",
+      "native_template_checks": {
+        "sheet_names_order_ids_and_relationship_targets": true,
+        "styles": true,
+        "xl/worksheets/sheet1.xml": true
+      },
+      "commands": [
+        {
+          "tool": "check_formulas.py",
+          "exit_code": 1,
+          "log": "05_cloud_and_resilience__LMX_Comparison_05_cloud_and_resilience.check_formulas.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        },
+        {
+          "tool": "check_style.py",
+          "exit_code": 1,
+          "log": "05_cloud_and_resilience__LMX_Comparison_05_cloud_and_resilience.check_style.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        }
+      ],
+      "sheets": [
+        "Сравнение"
+      ],
+      "calculation_defaults": {
+        "calcMode": "autoNoTable",
+        "iterate": "1",
+        "iterateCount": "100",
+        "iterateDelta": "0.001"
+      },
+      "formula_cells": 0
+    },
+    {
+      "file": "09_functional_computation/LMX_Comparison_09_functional_computation.xlsx",
+      "native_template_checks": {
+        "sheet_names_order_ids_and_relationship_targets": true,
+        "styles": true,
+        "xl/worksheets/sheet1.xml": true
+      },
+      "commands": [
+        {
+          "tool": "check_formulas.py",
+          "exit_code": 1,
+          "log": "09_functional_computation__LMX_Comparison_09_functional_computation.check_formulas.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        },
+        {
+          "tool": "check_style.py",
+          "exit_code": 1,
+          "log": "09_functional_computation__LMX_Comparison_09_functional_computation.check_style.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        }
+      ],
+      "sheets": [
+        "Сравнение"
+      ],
+      "calculation_defaults": {
+        "calcMode": "autoNoTable",
+        "iterate": "1",
+        "iterateCount": "100",
+        "iterateDelta": "0.001"
+      },
+      "formula_cells": 4
+    },
+    {
+      "file": "10_algorithms/LMX_Comparison_10_algorithms.xlsx",
+      "native_template_checks": {
+        "sheet_names_order_ids_and_relationship_targets": true,
+        "styles": true,
+        "xl/worksheets/sheet1.xml": true
+      },
+      "commands": [
+        {
+          "tool": "check_formulas.py",
+          "exit_code": 1,
+          "log": "10_algorithms__LMX_Comparison_10_algorithms.check_formulas.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        },
+        {
+          "tool": "check_style.py",
+          "exit_code": 1,
+          "log": "10_algorithms__LMX_Comparison_10_algorithms.check_style.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        }
+      ],
+      "sheets": [
+        "Сравнение"
+      ],
+      "calculation_defaults": {
+        "calcMode": "autoNoTable",
+        "iterate": "1",
+        "iterateCount": "100",
+        "iterateDelta": "0.001"
+      },
+      "formula_cells": 0
+    },
+    {
+      "file": "11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.xlsx",
+      "native_template_checks": {
+        "sheet_names_order_ids_and_relationship_targets": true,
+        "styles": true,
+        "xl/worksheets/sheet1.xml": true
+      },
+      "commands": [
+        {
+          "tool": "check_formulas.py",
+          "exit_code": 1,
+          "log": "11_state_and_simulation_patterns__LMX_Comparison_11_state_and_simulation_patterns.check_formulas.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        },
+        {
+          "tool": "check_style.py",
+          "exit_code": 1,
+          "log": "11_state_and_simulation_patterns__LMX_Comparison_11_state_and_simulation_patterns.check_style.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        }
+      ],
+      "sheets": [
+        "Сравнение"
+      ],
+      "calculation_defaults": {
+        "calcMode": "autoNoTable",
+        "iterate": "1",
+        "iterateCount": "100",
+        "iterateDelta": "0.001"
+      },
+      "formula_cells": 0
+    },
+    {
+      "file": "examples/STATISTICS.xlsx",
+      "native_template_checks": {
+        "sheet_names_order_ids_and_relationship_targets": true,
+        "styles": true,
+        "xl/worksheets/sheet1.xml": true,
+        "xl/worksheets/sheet2.xml": true,
+        "xl/worksheets/sheet3.xml": true,
+        "xl/worksheets/sheet4.xml": true,
+        "xl/worksheets/sheet5.xml": true,
+        "xl/worksheets/sheet6.xml": true
+      },
+      "commands": [
+        {
+          "tool": "check_formulas.py",
+          "exit_code": 1,
+          "log": "examples__STATISTICS.check_formulas.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        },
+        {
+          "tool": "check_style.py",
+          "exit_code": 1,
+          "log": "examples__STATISTICS.check_style.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        }
+      ],
+      "sheets": [
+        "Обзор",
+        "Haskell",
+        "Julia",
+        "Perl",
+        "Реализации",
+        "SBCL"
+      ],
+      "calculation_defaults": {
+        "calcMode": "autoNoTable",
+        "iterate": "1",
+        "iterateCount": "100",
+        "iterateDelta": "0.001"
+      },
+      "formula_cells": 12
+    },
+    {
+      "file": "examples/haskell_comparision/LMX_Comparison_Haskell.xlsx",
+      "native_template_checks": {
+        "sheet_names_order_ids_and_relationship_targets": true,
+        "styles": true,
+        "xl/worksheets/sheet1.xml": true,
+        "xl/worksheets/sheet2.xml": true
+      },
+      "commands": [
+        {
+          "tool": "check_formulas.py",
+          "exit_code": 1,
+          "log": "examples__haskell_comparision__LMX_Comparison_Haskell.check_formulas.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        },
+        {
+          "tool": "check_style.py",
+          "exit_code": 1,
+          "log": "examples__haskell_comparision__LMX_Comparison_Haskell.check_style.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        }
+      ],
+      "sheets": [
+        "Примеры",
+        "Реализации"
+      ],
+      "calculation_defaults": {
+        "calcMode": "autoNoTable",
+        "iterate": "1",
+        "iterateCount": "100",
+        "iterateDelta": "0.001"
+      },
+      "formula_cells": 3
+    },
+    {
+      "file": "examples/julia_comparison/LMX_Comparison_Julia.xlsx",
+      "native_template_checks": {
+        "sheet_names_order_ids_and_relationship_targets": true,
+        "styles": true,
+        "xl/worksheets/sheet1.xml": true,
+        "xl/worksheets/sheet2.xml": true
+      },
+      "commands": [
+        {
+          "tool": "check_formulas.py",
+          "exit_code": 1,
+          "log": "examples__julia_comparison__LMX_Comparison_Julia.check_formulas.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        },
+        {
+          "tool": "check_style.py",
+          "exit_code": 1,
+          "log": "examples__julia_comparison__LMX_Comparison_Julia.check_style.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        }
+      ],
+      "sheets": [
+        "Примеры",
+        "Реализации"
+      ],
+      "calculation_defaults": {
+        "calcMode": "autoNoTable",
+        "iterate": "1",
+        "iterateCount": "100",
+        "iterateDelta": "0.001"
+      },
+      "formula_cells": 3
+    },
+    {
+      "file": "examples/perl_comparison/LMX_Comparison_Perl.xlsx",
+      "native_template_checks": {
+        "sheet_names_order_ids_and_relationship_targets": true,
+        "styles": true,
+        "xl/worksheets/sheet1.xml": true,
+        "xl/worksheets/sheet2.xml": true
+      },
+      "commands": [
+        {
+          "tool": "check_formulas.py",
+          "exit_code": 1,
+          "log": "examples__perl_comparison__LMX_Comparison_Perl.check_formulas.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        },
+        {
+          "tool": "check_style.py",
+          "exit_code": 1,
+          "log": "examples__perl_comparison__LMX_Comparison_Perl.check_style.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        }
+      ],
+      "sheets": [
+        "Примеры",
+        "Реализации"
+      ],
+      "calculation_defaults": {
+        "calcMode": "autoNoTable",
+        "iterate": "1",
+        "iterateCount": "100",
+        "iterateDelta": "0.001"
+      },
+      "formula_cells": 3
+    },
+    {
+      "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.xlsx",
+      "native_template_checks": {
+        "sheet_names_order_ids_and_relationship_targets": true,
+        "styles": true,
+        "xl/worksheets/sheet1.xml": true,
+        "xl/worksheets/sheet2.xml": true
+      },
+      "commands": [
+        {
+          "tool": "check_formulas.py",
+          "exit_code": 1,
+          "log": "examples__SBCL_comparison__LMX_Comparison_SBCL.check_formulas.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        },
+        {
+          "tool": "check_style.py",
+          "exit_code": 1,
+          "log": "examples__SBCL_comparison__LMX_Comparison_SBCL.check_style.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        }
+      ],
+      "sheets": [
+        "Сравнения",
+        "Реализации"
+      ],
+      "calculation_defaults": {
+        "calcMode": "autoNoTable",
+        "iterate": "1",
+        "iterateCount": "100",
+        "iterateDelta": "0.001"
+      },
+      "formula_cells": 3
+    },
+    {
+      "file": "STATISTICS_2026-11-22.xlsx",
+      "native_template_checks": {
+        "sheet_names_order_ids_and_relationship_targets": true,
+        "styles": true,
+        "xl/worksheets/sheet1.xml": true,
+        "xl/worksheets/sheet2.xml": true,
+        "xl/worksheets/sheet3.xml": true,
+        "xl/worksheets/sheet4.xml": true
+      },
+      "commands": [
+        {
+          "tool": "check_formulas.py",
+          "exit_code": 1,
+          "log": "STATISTICS_2026-11-22.check_formulas.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        },
+        {
+          "tool": "check_style.py",
+          "exit_code": 1,
+          "log": "STATISTICS_2026-11-22.check_style.py.log",
+          "baseline_exit_code": 1,
+          "same_findings_as_baseline": true,
+          "retained_template_exception": true
+        }
+      ],
+      "sheets": [
+        "Группы",
+        "Примеры",
+        "GoF",
+        "Варианты"
+      ],
+      "calculation_defaults": {
+        "calcMode": "autoNoTable",
+        "iterate": "1",
+        "iterateCount": "100",
+        "iterateDelta": "0.001"
+      },
+      "formula_cells": 7
+    }
+  ],
+  "mirrors": [
+    {
+      "source": "examples/STATISTICS.xlsx",
+      "target": "examples/LMX_Examples_Statistics_2026-11-23.xlsx",
+      "byte_identical": true
+    },
+    {
+      "source": "examples/STATISTICS.pdf",
+      "target": "examples/LMX_Examples_Statistics_2026-11-23.pdf",
+      "byte_identical": true
+    }
+  ],
+  "native_excel_execution": "NOT_RUN",
+  "native_template_status": "PASS",
+  "formula_status": "PASS_WITH_PRESERVED_TEMPLATE_EXCEPTIONS",
+  "style_checker_status": "PASS_WITH_PRESERVED_TEMPLATE_EXCEPTIONS",
+  "retained_template_notes": [
+    "The supplied native conditional-format rules use ISNUMBER; exact formulas and differential styles are unchanged.",
+    "The supplied workbook Normal/theme fonts are Carlito/Calibri/Calibri Light; visible table cells retain their existing Arial formatting.",
+    "Exporter relationship IDs may change; sheet names, order, numeric sheet IDs and resolved relationship targets are checked instead of arbitrary package relationship tokens."
+  ]
+}

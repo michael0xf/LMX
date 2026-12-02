@@ -356,21 +356,33 @@
       "source": "matrix_bridge_models.lm3",
       "title": "Общие bridge-модели: reverse view, complex и sparse",
       "negative": false,
-      "note": "Конкретные объекты копируют существующие BridgeData-модели с готовыми payload. Скалярные и ссылочные поля этих хранимых моделей инициализированы прямо в объявлениях; отдельные Storage-дубли не нужны. Перед присваиванием Array другой длины явно вызывается sys\\resize, фиксированная shape[2] уже имеет нужную длину. Настоящие формалы и отрицательные проверки отсутствия сохраняют uninit. Построение описаний не означает native admission или вызов backend.",
+      "note": "Независимые mutable fields создаются глубоким merge(@Model;()), а copy разделял бы цели полей. Tensor.array получает @values; объявленные shape/axes берутся из shared TYPE, Tensor.access=0 использует исходное размещение. Для ReverseMatrixView harness предоставляет настоящий admitted MatrixReverseAxisAccessAPI provider, удерживающий исходный Array и отражающий ось 1; это required dependency, не скрытый sys export. SparseMatrix.shape описывает собственную логическую CSR-геометрию, которую нельзя вывести из nnz. Resize применяется только к динамическим Array до отдельного storage-copy assignment; uninit:Array отсутствует. Native/LMX execution NOT_RUN.",
       "entries": [
         {
-          "call": "ReverseMatrixView\\make()",
+          "call": "ReverseMatrixView\\make(reverseAxisAccess := @ProvidedReverseAxis)",
           "expected": {
             "model": "BridgeData\\Tensor",
-            "shape": [
-              2,
-              3
+            "source_type": "[2][3]double",
+            "declared_shape_source": "shared actual Array TYPE",
+            "tensor_fields": [
+              "array",
+              "access"
             ],
-            "strides": [
-              3,
-              -1
-            ],
-            "offset": 2,
+            "resolved_access": {
+              "shape": [
+                2,
+                3
+              ],
+              "strides": [
+                3,
+                -1
+              ],
+              "offset": 2,
+              "reachable_range": [
+                0,
+                5
+              ]
+            },
             "logical_flat": [
               3,
               2,
@@ -379,12 +391,16 @@
               5,
               4
             ],
-            "reachable_range": [
-              0,
-              5
-            ],
             "native_admission": "REQUIRE_IMPLEMENTATION"
-          }
+          },
+          "requires": [
+            {
+              "name": "ProvidedReverseAxis",
+              "type": "MatrixReverseAxisAccessAPI",
+              "role": "harness-provided admitted ordinary CODE; retain source; derive TYPE extents; map axis j to extent-1-j; return ordinary access-context pointer",
+              "implementation": "REQUIRE_IMPLEMENTATION"
+            }
+          ]
         },
         {
           "call": "PlanarComplexVector\\make()",
@@ -408,7 +424,8 @@
               10,
               20,
               30
-            ]
+            ],
+            "component_shape_source": "shared [2][3]double Array TYPE; Tensor.access=0"
           }
         },
         {

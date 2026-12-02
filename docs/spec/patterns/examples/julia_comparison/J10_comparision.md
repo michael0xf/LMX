@@ -36,8 +36,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 304 | 487 | 17 |
-| LMX функциональный | 226 | 324 | 11 |
+| LMX процедурный | 306 | 489 | 17 |
+| LMX функциональный | 228 | 326 | 11 |
 | Julia | <span style="color:#176233"><u>149</u></span> | 183 | 5 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -51,7 +51,7 @@ Example:
     int: limit
     return: @
     run:
-        throws: copy(FxSeqPush\append\throws) copy(record\throws) SequenceSize
+        throws: copy(@FxSeqPush\append\throws) copy(@record\throws) SequenceSize
         if: length(left) != length(right)
             throw: SequenceSize()
         []int: out []
@@ -64,7 +64,7 @@ Example:
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J10.lm3). 304 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J10.lm3). 306 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -75,14 +75,14 @@ Example:
     int: limit
     return: @
     run:
-        throws: copy(compress\throws) copy(fuse\throws) SequenceSize
+        throws: copy(@compress\throws) copy(@fuse\throws) SequenceSize
         if: length(left) != length(right)
             throw: SequenceSize()
         @: scores fuse(2 * left + right * right)
         return: compress(scores; scores >= limit)
 ```
 
-[Полный исходник](source/lmx/J10.lm3). 226 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J10.lm3). 228 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

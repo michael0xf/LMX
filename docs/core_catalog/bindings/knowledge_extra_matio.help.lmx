@@ -75,7 +75,7 @@ C99Help_knowledge_extra_matio:
             required: request observeLinearIndex
             return: int
             check:
-                throws: BridgeLowerError copy(observeLinearIndex\throws)
+                throws: BridgeLowerError copy(@observeLinearIndex\throws)
                 @C99Help_knowledge_extra_matio\Contracts\ObserveLinearIndex: savedLinearIndex observeLinearIndex
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_knowledge_extra_matio\Examples\usage\run(request := activeRequest)

@@ -3,7 +3,7 @@ Example:
     int: seed
     return: @
     run:
-        throws: copy(FxSeqPush\append\throws) copy(record\throws)
+        throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
         []@: out []
         int: balance seed
         int: i 0

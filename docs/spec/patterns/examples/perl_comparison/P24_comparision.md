@@ -26,8 +26,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 799 | 1319 | 54 |
-| LMX функциональный | 680 | 1147 | 47 |
+| LMX процедурный | 804 | 1324 | 54 |
+| LMX функциональный | 683 | 1150 | 47 |
 | Perl | <span style="color:#176233"><u>365</u></span> | 521 | 18 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -56,14 +56,14 @@ Trace:
     Acquire:
         return: @
         open:
-            throws: copy(Trace\lib\code\throws)
+            throws: copy(@Trace\lib\code\throws)
             lib\code(1; 2)
         return: Resource
     Action:
         @: resource
         return: int
         use:
-            throws: copy(Trace\lib\code\throws)
+            throws: copy(@Trace\lib\code\throws)
             lib\code(2; 1)
         return: resource\value + resource\width
     Release:
@@ -75,7 +75,7 @@ Trace:
 Use:
     return: int
     run:
-        throws: copy(Trace\Acquire\open\throws) copy(Trace\Action\use\throws)
+        throws: copy(@Trace\Acquire\open\throws) copy(@Trace\Action\use\throws)
         @: resource Trace\Acquire\open()
         finally:
             Trace\Release\close(resource)
@@ -86,7 +86,7 @@ Example:
     int: mode
     return: @
     run:
-        throws: copy(Use\run\throws)
+        throws: copy(@Use\run\throws)
         Trace\mode := mode
         Trace\events := 0
         int: value Use\run()
@@ -96,7 +96,7 @@ Example:
                 return: (0; Trace\events)
 ```
 
-[Полный исходник](source/lmx/procedural/P24.lm3). 799 непробельных символов; 54 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P24.lm3). 804 непробельных символов; 54 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -122,14 +122,14 @@ Trace:
     Acquire:
         return: @
         open:
-            throws: copy(Trace\lib\code\throws)
+            throws: copy(@Trace\lib\code\throws)
             lib\code(1; 2)
         return: Resource
     Action:
         @: resource
         return: int
         use:
-            throws: copy(Trace\lib\code\throws)
+            throws: copy(@Trace\lib\code\throws)
             lib\code(2; 1)
         return: resource\value + resource\width
     Release:
@@ -141,7 +141,7 @@ Example:
     int: mode
     return: @
     run:
-        throws: copy(bracket\throws)
+        throws: copy(@bracket\throws)
         Trace\mode := mode
         Trace\events := 0
         int: value \bracket(@Trace\Acquire\open; @Trace\Release\close; @Trace\Action\use)
@@ -152,7 +152,7 @@ Example:
                 return: (0; Trace\events)
 ```
 
-[Полный исходник](source/lmx/P24.lm3). 680 непробельных символов; 47 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P24.lm3). 683 непробельных символов; 47 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

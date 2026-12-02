@@ -3,7 +3,7 @@ Example:
     int: columns
     return: @
     run:
-        throws: copy(sys\resize\throws) copy(FxSeqPush\append\throws) copy(record\throws)
+        throws: copy(@sys\resize\throws) copy(@FxSeqPush\append\throws) copy(@record\throws)
         []@: out []
         int: empty 0
         int: begin 0

@@ -11,7 +11,7 @@ Generation:
     int: tick
     return: @
     advance:
-        throws: copy(foldl\throws) copy(range\throws)
+        throws: copy(@foldl\throws) copy(@range\throws)
         foldl(range(0; length(state\current)); state; @Fill\cell)
         return: Publish\swap(state)
 
@@ -20,7 +20,7 @@ Evolve:
     int: steps
     return: @
     run:
-        throws: copy(BufferMake\make\throws) copy(foldl\throws) copy(range\throws)
+        throws: copy(@BufferMake\make\throws) copy(@foldl\throws) copy(@range\throws)
         @: initial BufferMake\make(cells; steps)
         @: state foldl(range(0; steps); initial; @Generation\advance)
         return: state\current

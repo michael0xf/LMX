@@ -2,6 +2,6 @@ Example:
     [2][2][2]int: arr
     return: @
     run:
-        throws: copy(`+`\throws)
+        throws: copy(@`+`\throws)
         @: shifted arr .(3)+ 10
         return: (length(arr) arr[5] shifted[5] shifted[1][0][1])

@@ -37,3 +37,31 @@ any more, so no branch can meet one. `lmx_graph_own_kind` already answers 10 for
   actual into such a place still works.
 - The native emission of the ELEMENTS of a described Array is not written (as before this step); the instance is built, the program writes the elements.
 - `sys\capacity` and a reserve for a dynamic Array: the kernel has none; the control `A4` expects a multiple of 3 and a capacity of the length (0) satisfies it.
+
+# Step 3: the Array assignment copies into the existing storage (side copies in `step3/`, not in s5 yet)
+
+Design `design/revision-20261202/STEP3-ARRAY-ASSIGN.md` (rule 2a corrected 2 December: the shape is the existing directed admission plus an equal element count); sites [STEP3-SITES.md](STEP3-SITES.md);
+controls `ARRAY-EXPECTED.md` section 5. Files: `step3/src/l2src/lmx_graph.lm2`, `step3/src/l2src/lmx_graph_run.lm2` (the s5 sources at head 39b6476ca plus the changes below), `step3/tools/build.lm2`
+(`lmx_graph` export list 150: `lmx_graph_array_shape`, `lmx_graph_array_assign`).
+
+## The operation (`lmx_graph.lm2`, after `lmx_graph_array_step`)
+
+- `lmx_graph_array_shape(g, destination, source)`: both are dense Arrays with a TypeRef; the shape is `lmx_types_array_of(source element, destination axes, destination rank)` -- the destination's axes
+  over the source's element -- judged by `lmx_types_admits` against the source's TypeRef (so `[]int` takes a flat `[2][3]int`; `[2][3]int` takes no `[3][2]int` and no `[][]int`); the source
+  holds exactly as many elements as the destination holds now. Nothing is written. 0 or 4.
+- `lmx_graph_array_assign(g, destination, source)`: the shape first; an empty destination is done. The same element description (`lmx_graph_array_same_element`: the canonical elements equal, or the same
+  physical store of int or char) is one `memmove` -- the snapshot of an overlapping source is the copy itself. Another element is received one by one by the leaf writer
+  (`lmx_graph_leaf_store`: the pair of the table or the throw convert) into a STAGING Array of the destination's own TypeRef, and only a completed staging is moved into the destination: a refused
+  element leaves no write. A destination of the physical store of int or char takes only its own element (those stores have no element row yet: the gap of V8g/V8h).
+  Descriptor, parent, TypeRef, length, storage and reserve are never touched; the source stays its own instance.
+
+## The routes (`lmx_graph_run.lm2`; one operation for all of them)
+
+| route | change |
+| --- | --- |
+| frame place by name; known place by name; the native emitter's `lmx_graph_place_store_scalar` / `lmx_graph_scalar_store_cell` calls | `lmx_graph_scalar_store_cell` starts with `if: dense_array(cell) -> lmx_graph_array_assign` |
+| path `S\a := b`, `data\arr := b` | `lmx_graph_store_path_scalar` starts with the same arm; `lmx_graph_known_place` and the path refusal in `lmx_graph_eval_assignment` no longer refuse a dense Array place (4) |
+| an Array actual into an existing DATA place | `lmx_graph_admit_value`: an Array formal admits an Array actual by `lmx_graph_array_shape`; `lmx_graph_work_open_row`: the row is taken as an unsupplied row (the place itself) and the elements of the actual are copied into it, instead of `row\cell := cell` of `lmx_graph_work_snapshot_value` |
+| a write through a pointer to an Array | step 4 (the declaration `@[]int: p @a` answers 4 today) |
+
+Not tried before the build: what `supplied\ref` is for an Array actual (the arm of `work_open_row` stands on it being the Array record; if it is not, the old rebinding stays and `S3_retained_actual` shows it).

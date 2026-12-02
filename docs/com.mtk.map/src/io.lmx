@@ -2,8 +2,8 @@
 # org.json parser and mtk.util file/thread service were external dependencies.
 # Legacy event consumers below are real LMX; a legacy decoder supplies events.
 
-MapFileReadAPI :: ([]char: path; return: []char; throws: copy(MapThrows))
-MapFileWriteAPI :: ([]char: path; []char: text; throws: copy(MapThrows))
+MapFileReadAPI :: ([]char: path; return: []char; throws: copy(@MapThrows))
+MapFileWriteAPI :: ([]char: path; []char: text; throws: copy(@MapThrows))
 
 MapFilePort:
     @MapFileReadAPI: readText
@@ -42,7 +42,7 @@ MapSnapshotValue:
     @: row
     required: item row
     save:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         row\valueKind := item\valueKind
         row\valuePresent := item\value != MapNil
         if: item\valueKind = 2
@@ -53,7 +53,7 @@ MapSnapshotValue:
             int: i 0
             while: i < MapVector\size(item\value\steps)
                 @: original MapVector\get(item\value\steps; i)
-                @: step (copy(MapSavedLinkStep))
+                @: step (merge(@MapSavedLinkStep; ()))
                 step\mode := original\mode
                 sys\resize(step\name; length(original\key\text))
                 step\name := original\key\text
@@ -69,8 +69,8 @@ MapSnapshotItem:
     required: item
     return: @
     save:
-        throws: copy(MapThrows)
-        @: row (copy(MapSavedItem))
+        throws: copy(@MapThrows)
+        @: row (merge(@MapSavedItem; ()))
         row\id := item\id
         row\ownerId := ownerId
         row\kind := item\kind
@@ -95,10 +95,10 @@ MapSnapshotExport:
     required: document end
     return: @
     export:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: begin < 0 || end < begin || end > MapTree\length(document)
             throw: MapFailure("snapshot range")
-        @: result (copy(MapSavedDocument))
+        @: result (merge(@MapSavedDocument; ()))
         result\revision := document\revision
         result\body := MapVector\create()
         result\items := MapVector\create()
@@ -138,7 +138,7 @@ MapSnapshotValidate:
     required: snapshot
     return: int
     validate:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: snapshot\format != 2
             throw: MapFailure("snapshot format")
         @: ids MapTable\create()
@@ -262,7 +262,7 @@ MapSnapshotImport:
     required: document position snapshot
     return: @
     import:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapSnapshotValidate\validate(snapshot; externalItems)
         if: position < 0 || position > MapTree\length(document)
             throw: MapFailure("snapshot destination")
@@ -315,12 +315,13 @@ MapSnapshotImport:
             if: row\valueKind = 2
                 value := MapTable\getInt(mapping; row\targetId)
             if: row\valueKind = 1
-                value := (copy(MapLinkModel))
+                @: restoredLink (merge(@MapLinkModel; ()))
+                value := restoredLink
                 value\steps := MapVector\create()
                 int: j 0
                 while: j < MapVector\size(row\value)
                     @: saved MapVector\get(row\value; j)
-                    @: step (copy(MapLinkStepModel))
+                    @: step (merge(@MapLinkStepModel; ()))
                     step\mode := saved\mode
                     step\key := MapKeys\intern(document; saved\name)
                     MapVector\push(value\steps; step)
@@ -337,7 +338,7 @@ MapIOWrite:
     []char: path
     required: files document path
     write:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: snapshot MapSnapshotExport\export(document; end := MapTree\length(document))
         files\writeText(path; sys\toLmx(snapshot))
 
@@ -349,7 +350,7 @@ MapIORead:
     required: files document path
     return: @
     read:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: snapshot sys\fromLmx(files\readText(path))
         return: MapSnapshotImport\import(document; position; snapshot)
 
@@ -365,8 +366,8 @@ MapLegacyReaderStart:
     required: document
     return: @
     start:
-        throws: copy(MapThrows)
-        @: reader (copy(MapLegacyReaderModel))
+        throws: copy(@MapThrows)
+        @: reader (merge(@MapLegacyReaderModel; ()))
         reader\document := document
         reader\cursor := MapCursor\create(document; position; 1)
         reader\opened := MapVector\create()
@@ -379,7 +380,7 @@ MapLegacyReaderBegin:
     required: reader name attributes
     return: @
     begin:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: position MapCursor\position(reader\cursor)
         @: tag MapTag\create(reader\document; MapKeys\intern(reader\document; name); position; position; beginBias := 0)
         if: reader\root = MapNil
@@ -398,7 +399,7 @@ MapLegacyReaderEnd:
     required: reader name
     return: @
     end:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: key MapKeys\intern(reader\document; name)
         int: i MapVector\size(reader\opened)
         while: i > 0
@@ -418,7 +419,7 @@ MapLegacyReaderText:
     required: reader text
     return: int
     text:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapTree\begin(reader\document; 1)
         int: i 0
         while: i < length(text)
@@ -432,29 +433,29 @@ MapLegacyReaderFinish:
     required: reader
     return: @
     finish:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapCursor\release(reader\cursor)
         if: MapVector\size(reader\opened) != 0
             throw: MapFailure("unclosed legacy tags")
         return: reader\root
 
 MapSnapshot:
-    @: export MapSnapshotExport\export
-    @: validate MapSnapshotValidate\validate
-    @: import MapSnapshotImport\import
+    @: export @MapSnapshotExport\export
+    @: validate @MapSnapshotValidate\validate
+    @: import @MapSnapshotImport\import
 
 MapIO:
-    @: write MapIOWrite\write
-    @: read MapIORead\read
+    @: write @MapIOWrite\write
+    @: read @MapIORead\read
 
 MapReader:
-    @: start MapLegacyReaderStart\start
-    @: begin MapLegacyReaderBegin\begin
-    @: end MapLegacyReaderEnd\end
-    @: text MapLegacyReaderText\text
-    @: finish MapLegacyReaderFinish\finish
-    @: properties MapLegacyProperties\read
-    @: rename MapLegacyRename\rename
+    @: start @MapLegacyReaderStart\start
+    @: begin @MapLegacyReaderBegin\begin
+    @: end @MapLegacyReaderEnd\end
+    @: text @MapLegacyReaderText\text
+    @: finish @MapLegacyReaderFinish\finish
+    @: properties @MapLegacyProperties\read
+    @: rename @MapLegacyRename\rename
 
 # Optional legacy property-line adapter. JSON syntax is admitted by one explicit
 # caller-supplied decode method; this module does not invent a second JSON/LMX parser.
@@ -466,7 +467,7 @@ MapLegacyProperties:
     required: reader text
     return: int
     read:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: tag reader\root
         if: MapVector\size(reader\opened) > 0
             tag := MapVector\get(reader\opened; MapVector\size(reader\opened) - 1)
@@ -517,7 +518,7 @@ MapLegacyRename:
     required: tag
     return: @
     rename:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: colon MapKeyIndex\find(tag\key; 58)
         if: colon > 0
             MapTag\rename(tag; MapKeySlice\subKey(tag\key; 0; colon))

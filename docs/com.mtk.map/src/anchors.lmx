@@ -66,10 +66,10 @@ MapAnchorCreate:
     required: document position role
     return: @
     create:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: role != 1 && role != 2 && role != 3
             throw: MapFailure("mark role")
-        @: mark (merge(MapItemModel; MapAnchorModel))
+        @: mark (merge(@MapItemModel; @MapAnchorModel))
         mark\id := MapTree\allocateId(document)
         mark\kind := 3
         mark\document := document
@@ -109,7 +109,7 @@ MapAnchorRemove:
     required: mark
     return: @
     remove:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: mark\deleted != 0
             return: mark
         @: document mark\document
@@ -136,14 +136,14 @@ MapMarkBucket:
     required: state key
     return: @
     get:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: i 0
         while: i < MapVector\size(state\buckets)
             @: bucket MapVector\get(state\buckets; i)
             if: bucket\key = key
                 return: bucket
             i += 1
-        @: bucket (copy(MapMarkBucketModel))
+        @: bucket (merge(@MapMarkBucketModel; ()))
         bucket\key := key
         MapVector\push(state\buckets; bucket)
         return: bucket
@@ -154,8 +154,8 @@ MapMarkOpen:
     required: state mark
     return: @
     open:
-        throws: copy(MapThrows)
-        @: active (copy(MapActiveMarkModel))
+        throws: copy(@MapThrows)
+        @: active (merge(@MapActiveMarkModel; ()))
         active\anchor := mark
         active\previous := state\latest
         if: state\latest != MapNil
@@ -177,7 +177,7 @@ MapMarkFindOpen:
     required: state mark
     return: @
     find:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: mark\explicitPairId != 0
             @: active state\latest
             while: active != MapNil
@@ -195,7 +195,7 @@ MapMarkUnlink:
     @: active
     required: state active
     unlink:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: active\previous != MapNil
             active\previous\next := active\next
         ---
@@ -220,7 +220,7 @@ MapMarkClose:
     required: state mark
     return: @
     close:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: active MapMarkFindOpen\find(state; mark)
         if: active = MapNil
             MapVector\push(state\unmatchedCloses; mark)
@@ -250,7 +250,7 @@ MapMarkOrder:
     required: marks document
     return: @
     ordered:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: result MapVector\create()
         int: i 0
         while: i < MapVector\size(marks)
@@ -277,8 +277,8 @@ MapMarkScan:
     required: document
     return: @
     scan:
-        throws: copy(MapThrows)
-        @: state (copy(MapMarkScanModel))
+        throws: copy(@MapThrows)
+        @: state (merge(@MapMarkScanModel; ()))
         state\document := document
         state\scope := scope
         state\revision := document\revision
@@ -336,6 +336,6 @@ MapMarkScan:
         return: state
 
 MapAnchors:
-    @: create MapAnchorCreate\create
-    @: remove MapAnchorRemove\remove
-    @: scan MapMarkScan\scan
+    @: create @MapAnchorCreate\create
+    @: remove @MapAnchorRemove\remove
+    @: scan @MapMarkScan\scan

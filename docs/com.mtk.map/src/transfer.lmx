@@ -28,10 +28,10 @@ MapTransferStart:
     required: owner source cursor
     return: int
     start:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: owner\healthy = 0 || owner\document\txDepth != 0 || cursor\document != owner\document
             throw: MapFailure("transfer destination owner")
-        @: pending (copy(MapTransferPending))
+        @: pending (merge(@MapTransferPending; ()))
         pending\id := MapTree\allocateId(owner\document)
         pending\baseRevision := owner\document\revision
         pending\cursor := MapCursor\cloneAt(cursor)
@@ -59,7 +59,7 @@ MapTransferAccept:
     required: owner envelope
     return: @
     accept:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: pending MapTable\getInt(owner\pendingTransfers; envelope\requestId)
         if: pending = MapNil
             throw: MapFailure("unknown or already completed transfer")
@@ -75,7 +75,7 @@ MapTransferAccept:
         MapSnapshot\validate(snapshot)
         int: position MapCursor\position(pending\cursor)
         MapSize\sum(MapTree\length(owner\document); MapVector\size(snapshot\body); owner\document\scope\limit)
-        @: receipt (copy(MapTransferReceipt))
+        @: receipt (merge(@MapTransferReceipt; ()))
         owner\healthy := 0
         @: mapping MapSnapshot\import(owner\document; position; snapshot)
         receipt\requestId := pending\id
@@ -103,7 +103,7 @@ MapTransferCancel:
     required: owner requestId
     return: int
     cancel:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: pending MapTable\getInt(owner\pendingTransfers; requestId)
         if: pending = MapNil
             return: 0
@@ -118,7 +118,7 @@ MapTransferExport:
     required: owner tagId requestId
     return: @
     export:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: owner\healthy = 0 || owner\document\txDepth != 0
             throw: MapFailure("transfer source owner")
         int: i 0
@@ -126,7 +126,7 @@ MapTransferExport:
             @: tag MapVector\get(owner\document\tags; i)
             if: tag\id = tagId
                 @: snapshot MapSnapshot\export(owner\document; MapCursor\position(tag\cursor); MapCursor\position(tag\tail))
-                @: envelope (copy(MapTransferEnvelope))
+                @: envelope (merge(@MapTransferEnvelope; ()))
                 envelope\requestId := requestId
                 envelope\rootId := tagId
                 []char: text sys\toLmx(snapshot)
@@ -144,8 +144,8 @@ MapFileMessage:
     int: requestId
     return: @
     readSnapshot:
-        throws: copy(MapThrows)
-        @: envelope (copy(MapTransferEnvelope))
+        throws: copy(@MapThrows)
+        @: envelope (merge(@MapTransferEnvelope; ()))
         envelope\requestId := requestId
         []char: text node\files\readText(path)
         sys\resize(envelope\text; length(text))
@@ -166,7 +166,7 @@ MapOwnerRegistry:
     @: address
     return: @
     get:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: i 0
         while: i < MapVector\size(node\entries)
             @: entry MapVector\get(node\entries; i)
@@ -175,13 +175,13 @@ MapOwnerRegistry:
             i += 1
         return: MapNil
     register:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: existing get(name := name)
         if: existing != MapNil
             if: existing != address
                 throw: MapFailure("owner name already registered")
             return: existing
-        @: entry (copy(MapOwnerAddressEntry))
+        @: entry (merge(@MapOwnerAddressEntry; ()))
         sys\resize(entry\name; length(name))
         entry\name := name
         entry\address := address
@@ -189,7 +189,7 @@ MapOwnerRegistry:
         return: address
 
 MapTransfer:
-    @: start MapTransferStart\start
-    @: accept MapTransferAccept\accept
-    @: cancel MapTransferCancel\cancel
-    @: export MapTransferExport\export
+    @: start @MapTransferStart\start
+    @: accept @MapTransferAccept\accept
+    @: cancel @MapTransferCancel\cancel
+    @: export @MapTransferExport\export

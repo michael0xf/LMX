@@ -8,7 +8,7 @@ MapCursorCreate:
     required: document position
     return: @
     create:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: location MapStorage\locate(document; position; 1)
         @: cursor MapCursor\prepare(document; location\leaf; location\slot; bias)
         MapStorage\moveAnchor(cursor; location\leaf; location\slot)
@@ -19,7 +19,7 @@ MapCursorCheck:
     required: cursor
     return: @
     check:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: cursor\released != 0 || cursor\registered = 0 || cursor\leaf = MapNil
             throw: MapFailure("released cursor")
         if: cursor\slot < 0 || cursor\slot > length(cursor\leaf\slots) || cursor\leaf\document != cursor\document
@@ -31,7 +31,7 @@ MapCursorPosition:
     required: cursor
     return: int
     position:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapCursor\check(cursor)
         int: position cursor\slot
         @: leaf cursor\leaf\prev
@@ -45,7 +45,7 @@ MapCursorAddress:
     required: cursor
     return: int
     address:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: cursor\released != 0 || cursor\leaf = MapNil
             return: -1
         return: MapCursor\position(cursor)
@@ -55,7 +55,7 @@ MapCursorPath:
     required: cursor
     return: @
     path:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapCursor\check(cursor)
         return: MapTree\path(cursor\leaf; cursor\slot)
 
@@ -65,7 +65,7 @@ MapCursorMove:
     required: cursor position
     return: @
     move:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapCursor\check(cursor)
         if: cursor\scope != MapNil
             if: position < MapCursor\position(cursor\scope\head) || position > MapCursor\position(cursor\scope\tail)
@@ -79,7 +79,7 @@ MapCursorRelease:
     required: cursor
     return: @
     release:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: cursor\released = 0
             if: cursor\leaf != MapNil
                 MapVector\removeValue(cursor\leaf\anchors; cursor)
@@ -93,7 +93,7 @@ MapCursorClone:
     required: cursor
     return: @
     clone:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         return: MapCursor\cloneAt(cursor)
 
 MapCursorRead:
@@ -101,7 +101,7 @@ MapCursorRead:
     required: cursor
     return: @
     read:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapCursor\check(cursor)
         if: cursor\scope != MapNil
             if: MapCursor\samePosition(cursor; cursor\scope\tail)
@@ -121,7 +121,7 @@ MapCursorPreviousValue:
     required: cursor
     return: @
     previousValue:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapCursor\check(cursor)
         if: cursor\scope != MapNil
             if: MapCursor\samePosition(cursor; cursor\scope\head)
@@ -143,7 +143,7 @@ MapCursorNext:
     required: cursor
     return: int
     next:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapCursor\check(cursor)
         if: cursor\scope != MapNil
             if: MapCursor\samePosition(cursor; cursor\scope\tail)
@@ -164,7 +164,7 @@ MapCursorPrev:
     required: cursor
     return: int
     prev:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapCursor\check(cursor)
         if: cursor\scope != MapNil
             if: MapCursor\samePosition(cursor; cursor\scope\head)
@@ -188,7 +188,7 @@ MapCursorCompare:
     required: left right
     return: int
     compare:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapCursor\check(left)
         MapCursor\check(right)
         if: left\document != right\document
@@ -208,7 +208,7 @@ MapCursorInside:
     required: cursor head tail
     return: int
     inside:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: cursor\document != head\document || cursor\document != tail\document
             return: 0
         return: MapCursor\compare(head; cursor) <= 0 && MapCursor\compare(cursor; tail) <= 0
@@ -219,7 +219,7 @@ MapCursorValuesUntil:
     required: cursor end
     return: @
     valuesUntil:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: cursor\document != end\document
             throw: MapFailure("cross-document cursor range")
         int: begin MapCursor\position(cursor)
@@ -234,7 +234,7 @@ MapCursorAddPrev:
     required: cursor value
     return: @
     addPrev:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: position MapCursor\position(cursor)
         @: cell MapTree\insert(cursor\document; position; value)
         MapCursor\move(cursor; position + 1)
@@ -246,7 +246,7 @@ MapCursorAddNext:
     required: cursor value
     return: @
     addNext:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: position MapCursor\position(cursor)
         @: cell MapTree\insert(cursor\document; position; value)
         MapCursor\move(cursor; position)
@@ -257,7 +257,7 @@ MapCursorRemoveNext:
     required: cursor
     return: @
     removeNext:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: position MapCursor\position(cursor)
         if: cursor\scope != MapNil
             if: position >= MapCursor\position(cursor\scope\tail)
@@ -274,7 +274,7 @@ MapCursorRemovePrev:
     required: cursor
     return: @
     removePrev:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: position MapCursor\position(cursor)
         if: cursor\scope != MapNil
             if: position <= MapCursor\position(cursor\scope\head)
@@ -293,7 +293,7 @@ MapCursorCollectAt:
     required: leaf slot result
     return: @
     collectAt:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: i 0
         while: i < length(leaf\anchors)
             @: anchor leaf\anchors[i]
@@ -311,7 +311,7 @@ MapCursorAnnotationsAt:
     required: cursor
     return: @
     annotationsAt:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapCursor\check(cursor)
         @: result MapVector\create()
         @: leaf cursor\leaf
@@ -342,7 +342,7 @@ MapSpanCreate:
     required: document begin end
     return: @
     create:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: begin < 0 || end < begin || end > document\count
             throw: MapFailure("child document range")
         @: start MapStorage\locate(document; begin; 1)
@@ -356,7 +356,7 @@ MapSpanBounds:
     required: span
     return: @
     bounds:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapCursor\check(span\head)
         MapCursor\check(span\tail)
         if: span\head\document != span\document || span\tail\document != span\document
@@ -370,7 +370,7 @@ MapSpanLength:
     required: span
     return: int
     length:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapSpan\bounds(span)
         return: MapCursor\position(span\tail) - MapCursor\position(span\head)
 
@@ -381,7 +381,7 @@ MapSpanParentPosition:
     required: span position
     return: int
     parentPosition:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: size MapSpan\length(span)
         if: position < 0 || position > size || (allowEnd = 0 && position = size)
             throw: MapFailure("child document position")
@@ -393,7 +393,7 @@ MapSpanItemAt:
     required: span position
     return: @
     itemAt:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         return: MapTree\itemAt(span\document; MapSpan\parentPosition(span; position))
 
 MapSpanCursor:
@@ -403,7 +403,7 @@ MapSpanCursor:
     required: span position
     return: @
     cursor:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: at MapSpan\parentPosition(span; position; 1)
         @: cursor MapCursor\create(span\document; at; bias)
         cursor\scope := span
@@ -415,7 +415,7 @@ MapSpanLocalPosition:
     required: span cursor
     return: int
     localPosition:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapSpan\bounds(span)
         if: cursor\document != span\document
             throw: MapFailure("foreign child cursor")
@@ -433,7 +433,7 @@ MapSpanInsert:
     required: span position value
     return: @
     insert:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: at MapSpan\parentPosition(span; position; 1)
         return: MapTree\insert(span\document; at; value)
 
@@ -444,7 +444,7 @@ MapSpanErase:
     required: span begin end
     return: int
     erase:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: first MapSpan\parentPosition(span; begin; 1)
         int: last MapSpan\parentPosition(span; end; 1)
         if: last < first
@@ -456,7 +456,7 @@ MapSpanSnapshot:
     required: span
     return: @
     snapshot:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapSpan\bounds(span)
         return: MapTree\snapshot(span\document; MapCursor\position(span\head); MapCursor\position(span\tail))
 
@@ -467,7 +467,7 @@ MapCursorCloneAt:
     required: cursor
     return: @
     cloneAt:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: result MapCursor\prepareAt(cursor; bias)
         MapStorage\moveAnchor(result; result\leaf; result\slot)
         return: result
@@ -478,7 +478,7 @@ MapCursorSamePosition:
     required: left right
     return: int
     samePosition:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapCursor\check(left)
         MapCursor\check(right)
         if: left\document != right\document
@@ -513,7 +513,7 @@ MapCursorRehome:
     required: cursor document position
     return: @
     rehome:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapCursor\check(cursor)
         if: cursor\document\scope != document\scope
             throw: MapFailure("rehome crosses owner scope")
@@ -531,7 +531,7 @@ MapCursorReplace:
     required: cursor value
     return: @
     replace:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapCursor\check(cursor)
         if: cursor\scope != MapNil
             if: MapCursor\samePosition(cursor; cursor\scope\tail)
@@ -540,33 +540,33 @@ MapCursorReplace:
         return: MapTree\setAt(cursor\document; MapCursor\position(cursor); value)
 
 MapCursor:
-    @: prepare MapCursorPrepare\prepare
-    @: prepareAt MapCursorPrepareAt\prepareAt
-    @: replace MapCursorReplace\replace
-    @: rehome MapCursorRehome\rehome
-    @: cloneAt MapCursorCloneAt\cloneAt
-    @: samePosition MapCursorSamePosition\samePosition
-    @: create MapCursorCreate\create
-    @: check MapCursorCheck\check
-    @: position MapCursorPosition\position
-    @: address MapCursorAddress\address
-    @: path MapCursorPath\path
-    @: move MapCursorMove\move
-    @: release MapCursorRelease\release
-    @: clone MapCursorClone\clone
-    @: read MapCursorRead\read
-    @: previousValue MapCursorPreviousValue\previousValue
-    @: next MapCursorNext\next
-    @: prev MapCursorPrev\prev
-    @: compare MapCursorCompare\compare
-    @: inside MapCursorInside\inside
-    @: valuesUntil MapCursorValuesUntil\valuesUntil
-    @: addPrev MapCursorAddPrev\addPrev
-    @: addNext MapCursorAddNext\addNext
-    @: removeNext MapCursorRemoveNext\removeNext
-    @: removePrev MapCursorRemovePrev\removePrev
-    @: collectAt MapCursorCollectAt\collectAt
-    @: annotationsAt MapCursorAnnotationsAt\annotationsAt
+    @: prepare @MapCursorPrepare\prepare
+    @: prepareAt @MapCursorPrepareAt\prepareAt
+    @: replace @MapCursorReplace\replace
+    @: rehome @MapCursorRehome\rehome
+    @: cloneAt @MapCursorCloneAt\cloneAt
+    @: samePosition @MapCursorSamePosition\samePosition
+    @: create @MapCursorCreate\create
+    @: check @MapCursorCheck\check
+    @: position @MapCursorPosition\position
+    @: address @MapCursorAddress\address
+    @: path @MapCursorPath\path
+    @: move @MapCursorMove\move
+    @: release @MapCursorRelease\release
+    @: clone @MapCursorClone\clone
+    @: read @MapCursorRead\read
+    @: previousValue @MapCursorPreviousValue\previousValue
+    @: next @MapCursorNext\next
+    @: prev @MapCursorPrev\prev
+    @: compare @MapCursorCompare\compare
+    @: inside @MapCursorInside\inside
+    @: valuesUntil @MapCursorValuesUntil\valuesUntil
+    @: addPrev @MapCursorAddPrev\addPrev
+    @: addNext @MapCursorAddNext\addNext
+    @: removeNext @MapCursorRemoveNext\removeNext
+    @: removePrev @MapCursorRemovePrev\removePrev
+    @: collectAt @MapCursorCollectAt\collectAt
+    @: annotationsAt @MapCursorAnnotationsAt\annotationsAt
 
 
 # The caller already proved the pair's order while consuming one source stream.
@@ -577,7 +577,7 @@ MapSpanCreateAt:
     required: headCursor tailCursor
     return: @
     createAt:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapCursor\check(headCursor)
         MapCursor\check(tailCursor)
         if: headCursor\document != tailCursor\document
@@ -587,18 +587,18 @@ MapSpanCreateAt:
         return: MapSpan\publish(headCursor\document; head; tail)
 
 MapSpan:
-    @: publish MapSpanPublish\publish
-    @: createAt MapSpanCreateAt\createAt
-    @: create MapSpanCreate\create
-    @: bounds MapSpanBounds\bounds
-    @: length MapSpanLength\length
-    @: parentPosition MapSpanParentPosition\parentPosition
-    @: itemAt MapSpanItemAt\itemAt
-    @: cursor MapSpanCursor\cursor
-    @: localPosition MapSpanLocalPosition\localPosition
-    @: insert MapSpanInsert\insert
-    @: erase MapSpanErase\erase
-    @: snapshot MapSpanSnapshot\snapshot
+    @: publish @MapSpanPublish\publish
+    @: createAt @MapSpanCreateAt\createAt
+    @: create @MapSpanCreate\create
+    @: bounds @MapSpanBounds\bounds
+    @: length @MapSpanLength\length
+    @: parentPosition @MapSpanParentPosition\parentPosition
+    @: itemAt @MapSpanItemAt\itemAt
+    @: cursor @MapSpanCursor\cursor
+    @: localPosition @MapSpanLocalPosition\localPosition
+    @: insert @MapSpanInsert\insert
+    @: erase @MapSpanErase\erase
+    @: snapshot @MapSpanSnapshot\snapshot
 
 
 # Preparation owns only local, unregistered records. If a later allocation
@@ -611,12 +611,12 @@ MapCursorPrepare:
     required: document leaf slot
     return: @
     prepare:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: bias != 0 && bias != 1
             throw: MapFailure("cursor affinity")
         if: leaf\document != document || slot < 0 || slot > length(leaf\slots)
             throw: MapFailure("cursor placement")
-        @: cursor (copy(MapCursorModel))
+        @: cursor (merge(@MapCursorModel; ()))
         cursor\id := MapTree\allocateId(document)
         cursor\document := document
         cursor\leaf := leaf
@@ -631,7 +631,7 @@ MapCursorPrepareAt:
     required: cursor
     return: @
     prepareAt:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapCursor\check(cursor)
         if: bias < 0
             bias := cursor\bias
@@ -647,10 +647,10 @@ MapSpanPublish:
     required: document head tail
     return: @
     publish:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: head\registered != 0 || tail\registered != 0 || head\document != document || tail\document != document
             throw: MapFailure("child publication requires prepared anchors")
-        @: span (copy(MapSpanModel))
+        @: span (merge(@MapSpanModel; ()))
         span\id := MapTree\allocateId(document)
         span\document := document
         span\head := head

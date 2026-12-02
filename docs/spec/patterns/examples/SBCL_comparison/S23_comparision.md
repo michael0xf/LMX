@@ -64,8 +64,8 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 539 | 866 | 33 |
-| LMX — функциональный | 230 | 346 | 16 |
+| LMX — процедурный | 542 | 869 | 33 |
+| LMX — функциональный | 232 | 348 | 16 |
 | Common Lisp / SBCL | 231 | 353 | 8 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -82,7 +82,7 @@ Memo:
     int: value
     return: int
     get:
-        throws: copy(sys\resize\throws)
+        throws: copy(@sys\resize\throws)
         int: i 0
         while: i < length(state\cache)
             @: row state\cache[i]
@@ -99,7 +99,7 @@ Example:
     []int: items
     return: @
     run:
-        throws: copy(sys\resize\throws) copy(Memo\get\throws)
+        throws: copy(@sys\resize\throws) copy(@Memo\get\throws)
         @: state ([]@: cache []; int: calls 0)
         []int: result []
         sys\resize(result; length(items))
@@ -110,7 +110,7 @@ Example:
         return: (result; state\calls)
 ```
 
-[Полный исходник](source/lmx/procedural/S23.lm3). 539 непробельных символов; 33 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S23.lm3). 542 непробельных символов; 33 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -129,13 +129,13 @@ Example:
     []int: items
     return: @
     run:
-        throws: copy(memoize\throws) copy(map\throws)
+        throws: copy(@memoize\throws) copy(@map\throws)
         State\calls := 0
         @: result (map items (memoize Square\run))
         return: (result; State\calls)
 ```
 
-[Полный исходник](source/lmx/S23.lm3). 230 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S23.lm3). 232 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

@@ -103,7 +103,7 @@ C99Help_control_extra_fixkalman:
             required: request observeAliasesStateVector observeMatrixRows observeMatrixColumns observeMatrixErrors observeFirstRawFixedValue observeSecondRawFixedValue
             return: int
             check:
-                throws: BridgeLowerError copy(observeAliasesStateVector\throws) copy(observeMatrixRows\throws) copy(observeMatrixColumns\throws) copy(observeMatrixErrors\throws) copy(observeFirstRawFixedValue\throws) copy(observeSecondRawFixedValue\throws)
+                throws: BridgeLowerError copy(@observeAliasesStateVector\throws) copy(@observeMatrixRows\throws) copy(@observeMatrixColumns\throws) copy(@observeMatrixErrors\throws) copy(@observeFirstRawFixedValue\throws) copy(@observeSecondRawFixedValue\throws)
                 @C99Help_control_extra_fixkalman\Contracts\ObserveAliasesStateVector: savedAliasesStateVector observeAliasesStateVector
                 @C99Help_control_extra_fixkalman\Contracts\ObserveMatrixRows: savedMatrixRows observeMatrixRows
                 @C99Help_control_extra_fixkalman\Contracts\ObserveMatrixColumns: savedMatrixColumns observeMatrixColumns

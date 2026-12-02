@@ -14,4 +14,5 @@ FxPartial:
         @: remaining FxSlice\slice(info\inputTypes; k; n - k)
         @: contract FxSignatures\make(remaining; info\resultType)
         @: policy FxPrefixPolicy\make(target; captured)
-        return: FxWrap\make(contract; @FxForwardEngine\run; (copy(())); info\throws; policy)
+        @: emptyPayload ()
+        return: FxWrap\make(contract; @FxForwardEngine\run; emptyPayload; info\throws; policy)

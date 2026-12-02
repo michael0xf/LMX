@@ -30,8 +30,8 @@ Julia-диапазон включает достижимую правую гра
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 375 | 606 | 20 |
-| LMX функциональный | 110 | 162 | 8 |
+| LMX процедурный | 377 | 608 | 20 |
+| LMX функциональный | 111 | 163 | 8 |
 | Julia | <span style="color:#176233"><u>109</u></span> | 162 | 3 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -45,7 +45,7 @@ Example:
     int: step
     return: @
     run:
-        throws: copy(FxSeqInfo\get\throws) copy(sys\resize\throws) SequenceStep SequenceSize
+        throws: copy(@FxSeqInfo\get\throws) copy(@sys\resize\throws) SequenceStep SequenceSize
         if: step = 0
             throw: SequenceStep()
         []int: out []
@@ -61,7 +61,7 @@ Example:
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J01.lm3). 375 непробельных символов; 20 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J01.lm3). 377 непробельных символов; 20 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -72,11 +72,11 @@ Example:
     int: step
     return: @
     run:
-        throws: copy(FxSeqRange\range\throws)
+        throws: copy(@FxSeqRange\range\throws)
         return: range(start; stop; step)
 ```
 
-[Полный исходник](source/lmx/J01.lm3). 110 непробельных символов; 8 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J01.lm3). 111 непробельных символов; 8 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

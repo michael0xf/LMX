@@ -49,7 +49,7 @@ Numbers:
 Example:
     return: @
     run:
-        throws: copy(asOperand\throws)
+        throws: copy(@asOperand\throws)
         @: myOp asOperand(@Numbers\add; sys\priority("+"))
         return: ((myOp 1 2 3 4 5); (1 myOp 2 3 4 5))
 ```

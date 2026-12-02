@@ -90,7 +90,7 @@ C99Help_text_hash_extra_libdivsufsort:
             required: request observeLeft
             return: int
             check:
-                throws: BridgeLowerError copy(observeLeft\throws)
+                throws: BridgeLowerError copy(@observeLeft\throws)
                 @C99Help_text_hash_extra_libdivsufsort\Contracts\ObserveLeft: savedLeft observeLeft
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_text_hash_extra_libdivsufsort\Examples\usage\run(request := activeRequest)

@@ -90,7 +90,7 @@ C99Help_netsurf_extra_libwapcaplet:
             required: request observeStatusOrdinal observeByteLength observeBytesAreLmx
             return: int
             check:
-                throws: BridgeLowerError copy(observeStatusOrdinal\throws) copy(observeByteLength\throws) copy(observeBytesAreLmx\throws)
+                throws: BridgeLowerError copy(@observeStatusOrdinal\throws) copy(@observeByteLength\throws) copy(@observeBytesAreLmx\throws)
                 @C99Help_netsurf_extra_libwapcaplet\Contracts\ObserveStatusOrdinal: savedStatusOrdinal observeStatusOrdinal
                 @C99Help_netsurf_extra_libwapcaplet\Contracts\ObserveByteLength: savedByteLength observeByteLength
                 @C99Help_netsurf_extra_libwapcaplet\Contracts\ObserveBytesAreLmx: savedBytesAreLmx observeBytesAreLmx

@@ -3,7 +3,7 @@ Example:
     []int: completed
     return: @
     run:
-        throws: copy(unique\throws) copy(difference\throws)
+        throws: copy(@unique\throws) copy(@difference\throws)
         @: distinct (unique items)
         @: pending (difference distinct completed)
         return: (pending; length(items) - length(distinct); length(distinct) - length(pending))

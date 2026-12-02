@@ -11,7 +11,7 @@ DOCS = SPEC.parent
 EXAMPLES = SPEC / "examples/array_storage"
 CATALOG = EXAMPLES / "doc_examples"
 REVISION = "2026-12-02"
-REPORT = SPEC / "validation/array_storage_examples_20261202.json"
+REPORT = SPEC / "validation/array_storage_examples_20261202_v5.json"
 BEGIN = "<!-- generated-source-blocks:start -->"
 END = "<!-- generated-source-blocks:end -->"
 
@@ -84,10 +84,12 @@ def expected_files():
 [сверка от {REVISION}](../../../validation/{REPORT.name}); это не прогон LMX.
 Нормативные ожидания: [cases.json](../cases.json).
 [Исторический отчёт от 2026-11-27](../../../validation/array_storage_examples_20261127.json)
-сохранён без изменений.
+и [входной отчёт 2 декабря](../../../validation/array_storage_examples_20261202.json)
+сохранены без изменений. Текущая сверка архива v5 имеет отдельный путь.
 """
     outputs[REPORT] = json.dumps({
         "revision": REVISION, "status": "SOURCE_MD_SYNC_PASS",
+        "review_archive": "LMX-2-Dec-2026-5.tar.gz",
         "scope": "Current Array-storage source and Markdown synchronization; historical per-case evidence retained separately",
         "examples": len(receipts), "places": len(places),
         "positive": len(cases["positive"]), "negative": len(cases["negative"]),
@@ -99,6 +101,7 @@ def expected_files():
             "validation/array_storage_examples_20261127.json",
             "validation/array_storage_examples_20261130.json",
             "validation/array_storage_examples_20261201.json",
+            "validation/array_storage_examples_20261202.json",
         ],
         "normalization": "LF and exactly one final LF; all other source bytes retained",
     }, ensure_ascii=False, indent=2) + "\n"

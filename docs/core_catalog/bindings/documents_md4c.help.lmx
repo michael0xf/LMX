@@ -100,7 +100,7 @@ C99Help_documents_md4c:
             required: request observeEventCount observeHeadingLevel observeHeadingText observeBalancedHeadingEvents
             return: int
             check:
-                throws: BridgeLowerError copy(observeEventCount\throws) copy(observeHeadingLevel\throws) copy(observeHeadingText\throws) copy(observeBalancedHeadingEvents\throws)
+                throws: BridgeLowerError copy(@observeEventCount\throws) copy(@observeHeadingLevel\throws) copy(@observeHeadingText\throws) copy(@observeBalancedHeadingEvents\throws)
                 @C99Help_documents_md4c\Contracts\ObserveEventCount: savedEventCount observeEventCount
                 @C99Help_documents_md4c\Contracts\ObserveHeadingLevel: savedHeadingLevel observeHeadingLevel
                 @C99Help_documents_md4c\Contracts\ObserveHeadingText: savedHeadingText observeHeadingText

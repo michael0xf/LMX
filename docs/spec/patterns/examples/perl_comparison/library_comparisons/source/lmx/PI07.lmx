@@ -285,7 +285,7 @@ RxEachMatch:
         @: ready RxNormalize\make(value := pattern)
         # Construct the graph before installing this search state.
         @: owner (merge(@RxFindAllOwner; ()))
-        owner := parent(parent(owner\Next\next))
+        owner := parent(parent(@owner\Next\next))
         owner\state := RxFindStateMake\make(prepared; ready)
         return: @owner\Next\next
 

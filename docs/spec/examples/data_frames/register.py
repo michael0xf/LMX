@@ -53,7 +53,7 @@ def expected_files(docs_only=False):
             [ident, (HERE / "README.md").relative_to(ROOT).as_posix(), "block", block, line],
         ]
         places.extend(locations)
-        rows.append([ident, "fragment", 2, "-", "-", "-", "не проверен", "2026-11-30", "Production NOT_RUN; " + case["source_role"]])
+        rows.append([ident, "fragment", 2, "-", "-", "-", "не проверен", catalogue["revision"], "Production NOT_RUN; " + case["source_role"]])
         sources.append({
             "id": case["id"], "source_role": case["source_role"],
             "canonical_source": source.relative_to(ROOT).as_posix(),
@@ -80,7 +80,7 @@ def expected_files(docs_only=False):
         "`python docs/spec/examples/data_frames/register.py --docs-only` из LMX; проверка без записи — `--check`. "
         "Без `--docs-only` регистратор также готовит копии и pending-описания в tests.\n")
     common = {
-        "schema": "lmx-data-frame-pending-v1", "revision": "2026-11-30",
+        "schema": "lmx-data-frame-pending-v1", "revision": catalogue["revision"],
         "source_count": len(sources), "observation_count": observations,
         "parser_execution": "NOT_RUN", "build_execution": "NOT_RUN", "runtime_execution": "NOT_RUN",
         "execution_rule": catalogue["execution_rule"], "rules": catalogue["rules"],
@@ -110,8 +110,8 @@ def expected_files(docs_only=False):
         "DATA fragments вызываются после обычного R0/setup; 010 — настоящий "
         "R0 CODE с DATA=0, 009 — чистый граф без искусственного entrypoint. "
         "Проверка копий: python docs/spec/examples/data_frames/register.py --check.\n")
-    outputs[ROOT / "tests/validation/data_frame_source_sync_20261130.json"] = encoded({
-        "schema": "lmx-data-frame-source-sync-v1", "revision": "2026-11-30",
+    outputs[ROOT / ("tests/validation/data_frame_source_sync_" + catalogue["revision"].replace("-", "") + ".json")] = encoded({
+        "schema": "lmx-data-frame-source-sync-v1", "revision": catalogue["revision"],
         "status": "SOURCE_MIRROR_SYNC", "source_count": len(sources), "markdown_places": len(places),
         "observation_count": observations, "sources": sources,
         "parser_execution": "NOT_RUN", "build_execution": "NOT_RUN", "runtime_execution": "NOT_RUN",

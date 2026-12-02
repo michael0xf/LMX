@@ -44,8 +44,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 740 | 1102 | 31 |
-| LMX функциональный | 191 | 293 | 12 |
+| LMX процедурный | 746 | 1108 | 31 |
+| LMX функциональный | 193 | 295 | 12 |
 | Julia | <span style="color:#176233"><u>128</u></span> | 163 | 6 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -59,7 +59,7 @@ Example:
     int: capacity
     return: @
     run:
-        throws: copy(FxSeqInfo\get\throws) copy(FxSeqSize\sum\throws) copy(FxSeqAdmit\admit\throws) copy(FxSeqRead\read\throws) copy(FxKernel\arrayWrite\throws) copy(sys\resize\throws)
+        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqSize\sum\throws) copy(@FxSeqAdmit\admit\throws) copy(@FxSeqRead\read\throws) copy(@FxKernel\arrayWrite\throws) copy(@sys\resize\throws)
         @: info FxSeqInfo\get(target)
         FxSeqInfo\get(values)
         int: oldSize length(target)
@@ -86,7 +86,7 @@ Example:
         return: target
 ```
 
-[Полный исходник](source/lmx/procedural/J17.lm3). 740 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J17.lm3). 746 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -97,7 +97,7 @@ Example:
     int: capacity
     return: @
     run:
-        throws: copy(append\throws) copy(splice\throws)
+        throws: copy(@append\throws) copy(@splice\throws)
         append(target; values)
         int: drop length(target) - capacity
         if: drop > 0
@@ -105,7 +105,7 @@ Example:
         return: target
 ```
 
-[Полный исходник](source/lmx/J17.lm3). 191 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J17.lm3). 193 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

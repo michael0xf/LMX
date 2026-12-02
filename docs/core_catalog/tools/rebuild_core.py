@@ -300,8 +300,8 @@ def main():
             publication.append('        '+ident(name)+':')
             for variant in variants:
                 publication.append('            '+ident(variant['family'])+':')
-                publication.append('                @: call '+variant['target'])
-                publication.append('                @: operand '+variant['operandTarget'])
+                publication.append('                @: call @'+variant['target'])
+                publication.append('                @: operand '+('' if variant['operandRoute']=='asOperand' else '@')+variant['operandTarget'])
                 publication.append('            ---')
             publication.append('        ---')
         publication.append('    ---')

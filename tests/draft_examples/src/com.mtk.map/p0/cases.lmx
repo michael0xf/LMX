@@ -10,12 +10,12 @@ P0MixFixtureChange:
     required: changes beforeRevision begin oldEnd newEnd
     return: @
     add:
-        throws: copy(P0MixThrows)
-        @: event (copy(MapChangeModel))
+        throws: copy(@P0MixThrows)
+        @: event (merge(@MapChangeModel; ()))
         event\beforeRevision := beforeRevision
         event\revision := beforeRevision + 1
         event\edits := MapVector\create()
-        @: edit (copy(MapEditModel))
+        @: edit (merge(@MapEditModel; ()))
         edit\kind := kind
         edit\begin := begin
         edit\oldEnd := oldEnd
@@ -27,7 +27,7 @@ P0MixFixtureChange:
 P0MixCases:
     return: int
     rebasedInsertions:
-        throws: copy(P0MixThrows)
+        throws: copy(@P0MixThrows)
         @: changes MapVector\create()
         P0MixFixtureChange\add(changes; 0; 8; 8; 12)
         P0MixFixtureChange\add(changes; 1; 0; 0; 2)
@@ -36,7 +36,7 @@ P0MixCases:
             throw: P0MixFailure("dirty range mixed two coordinate systems")
         return: 1
     deletionThenInsertion:
-        throws: copy(P0MixThrows)
+        throws: copy(@P0MixThrows)
         @: changes MapVector\create()
         P0MixFixtureChange\add(changes; 0; 4; 8; 4)
         P0MixFixtureChange\add(changes; 1; 1; 1; 4)
@@ -45,7 +45,7 @@ P0MixCases:
             throw: P0MixFailure("deleted boundary was not rebased")
         return: 1
     metadataOnly:
-        throws: copy(P0MixThrows)
+        throws: copy(@P0MixThrows)
         @: changes MapVector\create()
         P0MixFixtureChange\add(changes; 0; 3; 3; 3; kind := 2)
         @: dirty P0MixDirtyRange\collect(changes; 0; 1)
@@ -53,8 +53,8 @@ P0MixCases:
             throw: P0MixFailure("metadata invented a source splice")
         return: 1
     validCheckpointBeforeInvalidTail:
-        throws: copy(P0MixThrows)
-        @: session (copy(P0MixSessionModel))
+        throws: copy(@P0MixThrows)
+        @: session (merge(@P0MixSessionModel; ()))
         session\document := MapTree\create(3)
         session\checkpoints := MapVector\create()
         int: i 0
@@ -63,7 +63,7 @@ P0MixCases:
             i += 1
         i := 0
         while: i < 7
-            @: checkpoint (copy(P0MixCheckpoint))
+            @: checkpoint (merge(@P0MixCheckpoint; ()))
             checkpoint\cursor := MapCursor\create(session\document; i; 0)
             checkpoint\valid := i < 3
             checkpoint\rootBoundary := i = 0
@@ -74,5 +74,5 @@ P0MixCases:
             throw: P0MixFailure("invalid midpoint hid the preceding live checkpoint")
         return: 1
     run:
-        throws: copy(P0MixThrows)
+        throws: copy(@P0MixThrows)
         return: P0MixCases\rebasedInsertions() + P0MixCases\deletionThenInsertion() + P0MixCases\metadataOnly() + P0MixCases\validCheckpointBeforeInvalidTail()

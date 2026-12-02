@@ -169,7 +169,12 @@ def check(project: Path, bundle: Path):
             matches = [v for v in declarations if v["name"] == field]
             require(len(matches) == 1 and matches[0]["initializer"] == alias["written_target"],
                     "alias declaration changed: " + alias["entry"])
-            require(parent + "\\" + alias["written_target"] == alias["target"],
+            written_target = alias["written_target"]
+            if alias.get("address_of_named_code"):
+                require(written_target.startswith("@"),
+                        "named CODE pointer alias must take its target address: " + alias["entry"])
+                written_target = written_target[1:]
+            require(parent + "\\" + written_target == alias["target"],
                     "alias target path does not match the written relative path")
             require(alias["target"] in signatures, "alias has no callable mapping")
             if alias["target"] in signatures:

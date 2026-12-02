@@ -46,7 +46,7 @@ LmxCatalogueProblemMake:
     required: reason limit detail
     return: @LmxCatalogueProblem
     make:
-        @: problem (copy(LmxCatalogueProblem))
+        @: problem (merge(@LmxCatalogueProblem; ()))
         sys\resize(problem\reason; length(reason))
         problem\reason := reason
         problem\limit := limit
@@ -81,8 +81,8 @@ LmxCatalogueProblemMake:
 # of non-dynamic CODE locals. A returned CODE reference retains no exited frame.
 # Raw graph traversal observes modifiers/operators/bracket contents as ordinary
 # data and follows primitive/uninit links to arena records; it executes none.
-LmxCatalogueOpenFactsAPI :: (@: scope; @: observation; return: @LmxCatalogueCursor; throws: copy(LmxServerPortThrows))
-LmxCatalogueNextFactAPI :: (@LmxCatalogueCursor: cursor; return: @LmxCatalogueNext; throws: copy(LmxServerPortThrows))
+LmxCatalogueOpenFactsAPI :: (@: scope; @: observation; return: @LmxCatalogueCursor; throws: copy(@LmxServerPortThrows))
+LmxCatalogueNextFactAPI :: (@LmxCatalogueCursor: cursor; return: @LmxCatalogueNext; throws: copy(@LmxServerPortThrows))
 LmxCatalogueCloseFactsAPI :: (@LmxCatalogueCursor: cursor)
 
 # A batch is staged and invisible as the active projection. append accepts one
@@ -94,17 +94,17 @@ LmxCatalogueCloseFactsAPI :: (@LmxCatalogueCursor: cursor)
 # A ready Stage takes ownership of its prepared batch. Its retained metadata
 # and diagnostics must survive closeFacts/discard of the other work resources.
 # closeFacts/discard have no declared recoverable exits in this port contract.
-LmxCatalogueBeginAPI :: (@: scope; @: basis; return: @; throws: copy(LmxServerPortThrows))
-LmxCatalogueAppendAPI :: (@: batch; @LmxCatalogueFact: fact; throws: copy(LmxServerPortThrows))
-LmxCatalogueFinishPreparedAPI :: (@: batch; return: @LmxServerStage; throws: copy(LmxServerPortThrows))
+LmxCatalogueBeginAPI :: (@: scope; @: basis; return: @; throws: copy(@LmxServerPortThrows))
+LmxCatalogueAppendAPI :: (@: batch; @LmxCatalogueFact: fact; throws: copy(@LmxServerPortThrows))
+LmxCatalogueFinishPreparedAPI :: (@: batch; return: @LmxServerStage; throws: copy(@LmxServerPortThrows))
 LmxCatalogueDiscardAPI :: (@: batch)
 
 # Registers a pending publication at the owner's real successful boundary.
 # The immediate Receipt is pending, not published (ok=0 plus explicit pending
 # payload). status reports the actual boundary outcome. No code after endturn
 # is used. SQLite commit does not roll back graph/native/external effects.
-LmxCatalogueStagePublicationAPI :: (@: scope; @LmxServerStage: stage; return: @LmxServerReceipt; throws: copy(LmxServerPortThrows))
-LmxCatalogueStatusAPI :: (@: scope; return: @LmxServerReceipt; throws: copy(LmxServerPortThrows))
+LmxCatalogueStagePublicationAPI :: (@: scope; @LmxServerStage: stage; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
+LmxCatalogueStatusAPI :: (@: scope; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
 
 # query is text to search, not SQL. A typed null cursor starts the first page.
 # Every page carries publication/coverage/evidence and explicit continuation.
@@ -118,10 +118,10 @@ LmxCatalogueStatusAPI :: (@: scope; return: @LmxServerReceipt; throws: copy(LmxS
 # Query limits must be positive and within the configured admitted bounds.
 # callers returns incoming call relations. dependencies returns outgoing
 # relations; reverse impact/reachability is a separate query, not a synonym.
-LmxCatalogueSearchAPI :: (@: scope; []char: query; int: limit; @: cursor; return: @LmxServerReceipt; throws: copy(LmxServerPortThrows))
-LmxCatalogueDescribeAPI :: (@: scope; @LmxCatalogueItemRef: item; return: @LmxServerReceipt; throws: copy(LmxServerPortThrows))
-LmxCatalogueCallersAPI :: (@: scope; @LmxCatalogueItemRef: item; int: limit; @: cursor; return: @LmxServerReceipt; throws: copy(LmxServerPortThrows))
-LmxCatalogueDependenciesAPI :: (@: scope; @LmxCatalogueItemRef: item; int: limit; @: cursor; return: @LmxServerReceipt; throws: copy(LmxServerPortThrows))
+LmxCatalogueSearchAPI :: (@: scope; []char: query; int: limit; @: cursor; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
+LmxCatalogueDescribeAPI :: (@: scope; @LmxCatalogueItemRef: item; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
+LmxCatalogueCallersAPI :: (@: scope; @LmxCatalogueItemRef: item; int: limit; @: cursor; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
+LmxCatalogueDependenciesAPI :: (@: scope; @LmxCatalogueItemRef: item; int: limit; @: cursor; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
 
 LmxCataloguePort:
     @LmxCatalogueOpenFactsAPI: openFacts
@@ -149,7 +149,7 @@ LmxCatalogueDrain:
     required: port scope cursor maxFacts
     return: @LmxServerStage
     collect:
-        throws: copy(LmxServerPortThrows)
+        throws: copy(@LmxServerPortThrows)
         @: batch port\begin(scope := scope; basis := cursor\basis)
         int: transferred 0
         finally:
@@ -182,7 +182,7 @@ LmxCataloguePrepare:
     required: port scope observation maxFacts
     return: @LmxServerStage
     prepare:
-        throws: copy(LmxServerPortThrows)
+        throws: copy(@LmxServerPortThrows)
         if: maxFacts < 0
             throw: LmxServerPortFailure(LmxCatalogueProblemMake\make(reason := "invalid-fact-budget"; limit := maxFacts; detail := observation))
         @LmxCatalogueCursor: cursor port\openFacts(scope := scope; observation := observation)
@@ -197,7 +197,7 @@ LmxCatalogueQueuePublication:
     required: port scope stage
     return: @LmxServerReceipt
     queue:
-        throws: copy(LmxServerPortThrows)
+        throws: copy(@LmxServerPortThrows)
         if: stage\ready = 0
             return: stage\payload
         if: stage\ready = 1
@@ -213,7 +213,7 @@ LmxCatalogueSearch:
     required: port scope query limit
     return: @LmxServerReceipt
     search:
-        throws: copy(LmxServerPortThrows)
+        throws: copy(@LmxServerPortThrows)
         return: port\search(scope := scope; query := query; limit := limit; cursor := cursor)
 
 LmxCatalogueDescribe:
@@ -223,7 +223,7 @@ LmxCatalogueDescribe:
     required: port scope item
     return: @LmxServerReceipt
     describe:
-        throws: copy(LmxServerPortThrows)
+        throws: copy(@LmxServerPortThrows)
         return: port\describe(scope := scope; item := item)
 
 LmxCatalogueCallers:
@@ -235,7 +235,7 @@ LmxCatalogueCallers:
     required: port scope item limit
     return: @LmxServerReceipt
     callers:
-        throws: copy(LmxServerPortThrows)
+        throws: copy(@LmxServerPortThrows)
         return: port\callers(scope := scope; item := item; limit := limit; cursor := cursor)
 
 LmxCatalogueDependencies:
@@ -247,7 +247,7 @@ LmxCatalogueDependencies:
     required: port scope item limit
     return: @LmxServerReceipt
     dependencies:
-        throws: copy(LmxServerPortThrows)
+        throws: copy(@LmxServerPortThrows)
         return: port\dependencies(scope := scope; item := item; limit := limit; cursor := cursor)
 
 LmxCatalogueStatus:
@@ -256,5 +256,5 @@ LmxCatalogueStatus:
     required: port scope
     return: @LmxServerReceipt
     status:
-        throws: copy(LmxServerPortThrows)
+        throws: copy(@LmxServerPortThrows)
         return: port\status(scope := scope)

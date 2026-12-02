@@ -409,7 +409,12 @@ not replace an instance descriptor. Queries do not recursively dereference arbit
 pointers. [General admission](LMX_semantics.en.md#admission).
 
 For an actual graph payload at address p, one pointer-width load from
-`p - sizeof(TypeRef)` obtains its TYPE description. Dense Array elements have no
+`p - LMX_POINTER_SIZE` obtains its TYPE description. `LMX_POINTER_SIZE` is the
+platform-dependent graph address-slot size in bytes, defined as `sizeof(TypeRef)`
+in the C projection. The field stores one TypeRef pointer, not an additional size
+or integer type code. `size_t` remains the size/length type; equality of its own
+width with `LMX_POINTER_SIZE` is not required.
+Dense Array elements have no
 individual prefix. The zero-payload uninitialized-record rule applies to eligible
 scalar/pointer places, not to an Array declaration, whose `value` already contains
 its instance descriptor. [Typed-record ABI](L2_spec_en.md#value-record).
@@ -466,6 +471,14 @@ descriptor even for compact multidimensional values. A TYPE description's own
 ordinary graph representation is not a disguised per-Array shape allocation.
 Production P0/translator/runtime acceptance of this documentation change is
 **NOT_RUN**; earlier integer-code/profile receipts do not validate the new ABI.
+
+The [descriptor receiver draft](../core_catalog/types/array_descriptors/README.ru.md)
+provides narrow actual-target-TypeRef, rank, written-axis, derived-extent and
+dense-stride contracts, with a C99 reference algorithm. Declared axes are reused
+from the canonical TYPE; only an explicit View context adds transformed access
+geometry. `FxKernel.arrayInfo.arrayType` remains a normalized linear-result
+requirement and must not be used as the input Array's actual rank/shape.
+The draft does not add implemented `sys` exports.
 
 <a id="direct-storage"></a>
 ### 2.4. Declared element storage, `lmx`, and pointer slots

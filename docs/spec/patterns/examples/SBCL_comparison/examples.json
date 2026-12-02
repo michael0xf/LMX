@@ -127,16 +127,16 @@
       "style_note": "Процедурная форма выполняет один цикл и одновременно накапливает итог. Функциональная строит откалиброванный массив элементным Expression и затем вычисляет сумму общего потока.",
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    []int: items\n    int: gain\n    int: offset\n    return: @\n    run:\n        throws: copy(sys\\resize\\throws)\n        []int: calibrated []\n        sys\\resize(calibrated; length(items))\n        int: total 0\n        int: i 0\n        while: i < length(items)\n            int: value items[i] * gain + offset\n            calibrated[i] := value\n            total += value\n            i += 1\n        return: (calibrated; total)\n",
+          "code": "Example:\n    []int: items\n    int: gain\n    int: offset\n    return: @\n    run:\n        throws: copy(@sys\\resize\\throws)\n        []int: calibrated []\n        sys\\resize(calibrated; length(items))\n        int: total 0\n        int: i 0\n        while: i < length(items)\n            int: value items[i] * gain + offset\n            calibrated[i] := value\n            total += value\n            i += 1\n        return: (calibrated; total)\n",
           "source_file": "source/lmx/procedural/S01.lm3",
           "contract_id": "S01",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 260,
-            "characters_with_whitespace": 430,
+            "characters": 261,
+            "characters_with_whitespace": 431,
             "nonblank_lines": 17,
-            "utf8_bytes": 430,
-            "sha256": "3e6f47b4292a656fe39ef6c50dad7b9ec9e18b6d92467bf77f1d3b871a77ff07"
+            "utf8_bytes": 431,
+            "sha256": "91644cdbe4987fc72b08e289375888ce508b7f59c675d688934910b13b5a5ba3"
           },
           "core_functions": [],
           "metrics_status": "current",
@@ -188,11 +188,11 @@
           "sha256": "2c9fc7f0162c85ab582cde9b661cd4c9be44db81aa9e734a457a29fbdd20eaa7"
         },
         "lmx_procedural": {
-          "characters_nonwhitespace": 260,
-          "characters_all": 430,
+          "characters_nonwhitespace": 261,
+          "characters_all": 431,
           "nonblank_lines": 17,
-          "utf8_bytes": 430,
-          "sha256": "3e6f47b4292a656fe39ef6c50dad7b9ec9e18b6d92467bf77f1d3b871a77ff07"
+          "utf8_bytes": 431,
+          "sha256": "91644cdbe4987fc72b08e289375888ce508b7f59c675d688934910b13b5a5ba3"
         },
         "lmx_functional": {
           "characters_nonwhitespace": 122,
@@ -322,7 +322,7 @@
       },
       "notes_ru": "Eligible\\accepts получает limit явным первым аргументом; partial фиксирует этот аргумент перед filter, который передаёт value. Результат сообщает и принятые заявки, и сумму, и число отказов.",
       "alternatives": [],
-      "lmx": "Eligible:\n    int: limit\n    int: value\n    return: int\n    accepts:\n        return: value > 0 && value <= limit\n\nExample:\n    []int: items\n    int: limit\n    return: @\n    run:\n        throws: copy(partial\\throws) copy(filter\\throws) copy(sum\\throws)\n        @: accepted (filter items partial(@Eligible\\accepts; (limit)))\n        return: (accepted; \\(sum accepted); length(items) - length(accepted))\n",
+      "lmx": "Eligible:\n    int: limit\n    int: value\n    return: int\n    accepts:\n        return: value > 0 && value <= limit\n\nExample:\n    []int: items\n    int: limit\n    return: @\n    run:\n        throws: copy(@partial\\throws) copy(@filter\\throws) copy(@sum\\throws)\n        @: accepted (filter items partial(@Eligible\\accepts; (limit)))\n        return: (accepted; \\(sum accepted); length(items) - length(accepted))\n",
       "foreign": "(defun example (items limit)\n  (let ((accepted (remove-if-not (lambda (x) (<= 1 x limit)) items)))\n    (list accepted (reduce #'+ accepted :initial-value 0)\n          (- (length items) (length accepted)))))\n",
       "implementation_links": {
         "filter": [
@@ -336,32 +336,32 @@
       "style_note": "Процедурный проход явно отбирает, сохраняет и суммирует. Функциональный объединяет filter и sum, сохраняя порядок и повторные подходящие заявки.",
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    []int: items\n    int: limit\n    return: @\n    run:\n        throws: copy(sys\\resize\\throws)\n        []int: accepted []\n        sys\\resize(accepted; length(items))\n        int: used 0\n        int: total 0\n        int: i 0\n        while: i < length(items)\n            int: value items[i]\n            if: value > 0 && value <= limit\n                accepted[used] := value\n                used += 1\n                total += value\n            i += 1\n        sys\\resize(accepted; used)\n        return: (accepted; total; length(items) - used)\n",
+          "code": "Example:\n    []int: items\n    int: limit\n    return: @\n    run:\n        throws: copy(@sys\\resize\\throws)\n        []int: accepted []\n        sys\\resize(accepted; length(items))\n        int: used 0\n        int: total 0\n        int: i 0\n        while: i < length(items)\n            int: value items[i]\n            if: value > 0 && value <= limit\n                accepted[used] := value\n                used += 1\n                total += value\n            i += 1\n        sys\\resize(accepted; used)\n        return: (accepted; total; length(items) - used)\n",
           "source_file": "source/lmx/procedural/S02.lm3",
           "contract_id": "S02",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 318,
-            "characters_with_whitespace": 549,
+            "characters": 319,
+            "characters_with_whitespace": 550,
             "nonblank_lines": 20,
-            "utf8_bytes": 549,
-            "sha256": "fe3a7e437c37379b46daa9caea0871399066133ca97698fa28fc4101445458c2"
+            "utf8_bytes": 550,
+            "sha256": "79cb6ce101c657d63d9f421662dbe8592a6571613e6ceb0dec261be9a7d77d8f"
           },
           "core_functions": [],
           "metrics_status": "current",
           "parser_execution": "NOT_RUN"
         },
         "functional": {
-          "code": "Eligible:\n    int: limit\n    int: value\n    return: int\n    accepts:\n        return: value > 0 && value <= limit\n\nExample:\n    []int: items\n    int: limit\n    return: @\n    run:\n        throws: copy(partial\\throws) copy(filter\\throws) copy(sum\\throws)\n        @: accepted (filter items partial(@Eligible\\accepts; (limit)))\n        return: (accepted; \\(sum accepted); length(items) - length(accepted))\n",
+          "code": "Eligible:\n    int: limit\n    int: value\n    return: int\n    accepts:\n        return: value > 0 && value <= limit\n\nExample:\n    []int: items\n    int: limit\n    return: @\n    run:\n        throws: copy(@partial\\throws) copy(@filter\\throws) copy(@sum\\throws)\n        @: accepted (filter items partial(@Eligible\\accepts; (limit)))\n        return: (accepted; \\(sum accepted); length(items) - length(accepted))\n",
           "source_file": "source/lmx/S02.lm3",
           "contract_id": "S02",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 295,
-            "characters_with_whitespace": 401,
+            "characters": 298,
+            "characters_with_whitespace": 404,
             "nonblank_lines": 14,
-            "utf8_bytes": 401,
-            "sha256": "1028e2142101541e633054663f336d4c5fb26791512e3605b27730bbddb1d21b"
+            "utf8_bytes": 404,
+            "sha256": "676511d2104d7848e1a3daaa92142cc87836e3b2e9391ab4d4848670e9dde8c4"
           },
           "core_functions": [
             "filter",
@@ -391,11 +391,11 @@
       "foreign_runtime_execution": "NOT_RUN",
       "counts": {
         "lmx": {
-          "characters_nonwhitespace": 295,
-          "characters_all": 401,
+          "characters_nonwhitespace": 298,
+          "characters_all": 404,
           "nonblank_lines": 14,
-          "utf8_bytes": 401,
-          "sha256": "1028e2142101541e633054663f336d4c5fb26791512e3605b27730bbddb1d21b"
+          "utf8_bytes": 404,
+          "sha256": "676511d2104d7848e1a3daaa92142cc87836e3b2e9391ab4d4848670e9dde8c4"
         },
         "foreign": {
           "characters_nonwhitespace": 165,
@@ -405,18 +405,18 @@
           "sha256": "4a1e5797b0eb43cb4080f8622defdf20adc3cce35e77fdd6e639e546cf5adc10"
         },
         "lmx_procedural": {
-          "characters_nonwhitespace": 318,
-          "characters_all": 549,
+          "characters_nonwhitespace": 319,
+          "characters_all": 550,
           "nonblank_lines": 20,
-          "utf8_bytes": 549,
-          "sha256": "fe3a7e437c37379b46daa9caea0871399066133ca97698fa28fc4101445458c2"
+          "utf8_bytes": 550,
+          "sha256": "79cb6ce101c657d63d9f421662dbe8592a6571613e6ceb0dec261be9a7d77d8f"
         },
         "lmx_functional": {
-          "characters_nonwhitespace": 295,
-          "characters_all": 401,
+          "characters_nonwhitespace": 298,
+          "characters_all": 404,
           "nonblank_lines": 14,
-          "utf8_bytes": 401,
-          "sha256": "1028e2142101541e633054663f336d4c5fb26791512e3605b27730bbddb1d21b"
+          "utf8_bytes": 404,
+          "sha256": "676511d2104d7848e1a3daaa92142cc87836e3b2e9391ab4d4848670e9dde8c4"
         }
       }
     },
@@ -541,7 +541,7 @@
       },
       "notes_ru": "Состояние свёртки — настоящая структура из остатка и двух счётчиков. Порядок заявок влияет на оплату; предварительная сумма не заменяет алгоритм. После отклонённой заявки обработка продолжается. Seed содержит три элемента и передаётся как одна структура.",
       "alternatives": [],
-      "lmx": "Payment:\n    @: state\n    int: cost\n    return: @\n    accept:\n        int: remaining \\state[0]\n        int: accepted \\state[1]\n        int: rejected \\state[2]\n        if: cost <= remaining\n            return: (remaining - cost; accepted + 1; rejected)\n        return: (remaining; accepted; rejected + 1)\n\nExample:\n    int: initial\n    []int: costs\n    return: @\n    run:\n        throws: copy(foldl\\throws)\n        return: (foldl costs (initial; 0; 0) Payment\\accept)\n",
+      "lmx": "Payment:\n    @: state\n    int: cost\n    return: @\n    accept:\n        int: remaining \\state[0]\n        int: accepted \\state[1]\n        int: rejected \\state[2]\n        if: cost <= remaining\n            return: (remaining - cost; accepted + 1; rejected)\n        return: (remaining; accepted; rejected + 1)\n\nExample:\n    int: initial\n    []int: costs\n    return: @\n    run:\n        throws: copy(@foldl\\throws)\n        return: (foldl costs (initial; 0; 0) Payment\\accept)\n",
       "foreign": "(defun example (initial costs)\n  (reduce (lambda (state cost)\n            (destructuring-bind (remaining accepted rejected) state\n              (if (<= cost remaining)\n                  (list (- remaining cost) (1+ accepted) rejected)\n                  (list remaining accepted (1+ rejected)))))\n          costs :initial-value (list initial 0 0)))\n",
       "implementation_links": {
         "foldl": [
@@ -567,16 +567,16 @@
           "parser_execution": "NOT_RUN"
         },
         "functional": {
-          "code": "Payment:\n    @: state\n    int: cost\n    return: @\n    accept:\n        int: remaining \\state[0]\n        int: accepted \\state[1]\n        int: rejected \\state[2]\n        if: cost <= remaining\n            return: (remaining - cost; accepted + 1; rejected)\n        return: (remaining; accepted; rejected + 1)\n\nExample:\n    int: initial\n    []int: costs\n    return: @\n    run:\n        throws: copy(foldl\\throws)\n        return: (foldl costs (initial; 0; 0) Payment\\accept)\n",
+          "code": "Payment:\n    @: state\n    int: cost\n    return: @\n    accept:\n        int: remaining \\state[0]\n        int: accepted \\state[1]\n        int: rejected \\state[2]\n        if: cost <= remaining\n            return: (remaining - cost; accepted + 1; rejected)\n        return: (remaining; accepted; rejected + 1)\n\nExample:\n    int: initial\n    []int: costs\n    return: @\n    run:\n        throws: copy(@foldl\\throws)\n        return: (foldl costs (initial; 0; 0) Payment\\accept)\n",
           "source_file": "source/lmx/S03.lm3",
           "contract_id": "S03",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 314,
-            "characters_with_whitespace": 467,
+            "characters": 315,
+            "characters_with_whitespace": 468,
             "nonblank_lines": 18,
-            "utf8_bytes": 467,
-            "sha256": "1a690e5c4968cdf5a55657f699dd3c96e6a114ec55181f7785cf7c7fcb86ef5e"
+            "utf8_bytes": 468,
+            "sha256": "9245acfd0a5d0e7d34dabb679745ad062b6f55ed61a08d6fbf416902c8925c47"
           },
           "core_functions": [
             "foldl"
@@ -602,11 +602,11 @@
       "foreign_runtime_execution": "NOT_RUN",
       "counts": {
         "lmx": {
-          "characters_nonwhitespace": 314,
-          "characters_all": 467,
+          "characters_nonwhitespace": 315,
+          "characters_all": 468,
           "nonblank_lines": 18,
-          "utf8_bytes": 467,
-          "sha256": "1a690e5c4968cdf5a55657f699dd3c96e6a114ec55181f7785cf7c7fcb86ef5e"
+          "utf8_bytes": 468,
+          "sha256": "9245acfd0a5d0e7d34dabb679745ad062b6f55ed61a08d6fbf416902c8925c47"
         },
         "foreign": {
           "characters_nonwhitespace": 239,
@@ -623,11 +623,11 @@
           "sha256": "137561e8f6470a71548cff3a901c77b68d5c4caf02bdd4963f33e90c9bba8fff"
         },
         "lmx_functional": {
-          "characters_nonwhitespace": 314,
-          "characters_all": 467,
+          "characters_nonwhitespace": 315,
+          "characters_all": 468,
           "nonblank_lines": 18,
-          "utf8_bytes": 467,
-          "sha256": "1a690e5c4968cdf5a55657f699dd3c96e6a114ec55181f7785cf7c7fcb86ef5e"
+          "utf8_bytes": 468,
+          "sha256": "9245acfd0a5d0e7d34dabb679745ad062b6f55ed61a08d6fbf416902c8925c47"
         }
       }
     },
@@ -774,7 +774,7 @@
       },
       "notes_ru": "Короткий список больше не приводит к незаметной потере хвоста: результат явно содержит число непарных позиций. zipWith сохраняет тот же контракт остановки, что многосписочный MAPCAR. Обобщённый sum читает записи из возвращённой последовательности.",
       "alternatives": [],
-      "lmx": "Example:\n    []int: quantities\n    []int: prices\n    return: @\n    run:\n        throws: copy(zipWith\\throws) copy(sum\\throws)\n        @: totals (zipWith quantities prices `*`)\n        int: count length(totals)\n        return: (totals; \\(sum totals); length(quantities) - count; length(prices) - count)\n",
+      "lmx": "Example:\n    []int: quantities\n    []int: prices\n    return: @\n    run:\n        throws: copy(@zipWith\\throws) copy(@sum\\throws)\n        @: totals (zipWith quantities prices `*`)\n        int: count length(totals)\n        return: (totals; \\(sum totals); length(quantities) - count; length(prices) - count)\n",
       "foreign": "(defun example (quantities prices)\n  (let* ((totals (mapcar #'* quantities prices))\n         (count (length totals)))\n    (list totals (reduce #'+ totals :initial-value 0)\n          (- (length quantities) count) (- (length prices) count))))\n",
       "implementation_links": {
         "zipWith": [
@@ -785,32 +785,32 @@
       "style_note": "Оба стиля возвращают строки счёта и сверку длины входов; процедурный вычисляет общий итог в том же цикле, функциональный применяет zipWith и sum.",
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    []int: quantities\n    []int: prices\n    return: @\n    run:\n        throws: copy(sys\\resize\\throws)\n        int: count length(quantities)\n        if: length(prices) < count\n            count := length(prices)\n        []int: totals []\n        sys\\resize(totals; count)\n        int: total 0\n        int: i 0\n        while: i < count\n            int: value quantities[i] * prices[i]\n            totals[i] := value\n            total += value\n            i += 1\n        return: (totals; total; length(quantities) - count; length(prices) - count)\n",
+          "code": "Example:\n    []int: quantities\n    []int: prices\n    return: @\n    run:\n        throws: copy(@sys\\resize\\throws)\n        int: count length(quantities)\n        if: length(prices) < count\n            count := length(prices)\n        []int: totals []\n        sys\\resize(totals; count)\n        int: total 0\n        int: i 0\n        while: i < count\n            int: value quantities[i] * prices[i]\n            totals[i] := value\n            total += value\n            i += 1\n        return: (totals; total; length(quantities) - count; length(prices) - count)\n",
           "source_file": "source/lmx/procedural/S04.lm3",
           "contract_id": "S04",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 347,
-            "characters_with_whitespace": 553,
+            "characters": 348,
+            "characters_with_whitespace": 554,
             "nonblank_lines": 19,
-            "utf8_bytes": 553,
-            "sha256": "c55f446f82624f985a276d296a1380c5e1c414d0282e8ec13ac04de107bdc554"
+            "utf8_bytes": 554,
+            "sha256": "0e05bef6f6115e200669a0dc598f90b4ade2302ec536583554597fa6fe529677"
           },
           "core_functions": [],
           "metrics_status": "current",
           "parser_execution": "NOT_RUN"
         },
         "functional": {
-          "code": "Example:\n    []int: quantities\n    []int: prices\n    return: @\n    run:\n        throws: copy(zipWith\\throws) copy(sum\\throws)\n        @: totals (zipWith quantities prices `*`)\n        int: count length(totals)\n        return: (totals; \\(sum totals); length(quantities) - count; length(prices) - count)\n",
+          "code": "Example:\n    []int: quantities\n    []int: prices\n    return: @\n    run:\n        throws: copy(@zipWith\\throws) copy(@sum\\throws)\n        @: totals (zipWith quantities prices `*`)\n        int: count length(totals)\n        return: (totals; \\(sum totals); length(quantities) - count; length(prices) - count)\n",
           "source_file": "source/lmx/S04.lm3",
           "contract_id": "S04",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 224,
-            "characters_with_whitespace": 302,
+            "characters": 226,
+            "characters_with_whitespace": 304,
             "nonblank_lines": 9,
-            "utf8_bytes": 302,
-            "sha256": "eab3fb5ab09b11a63eb15812adc477dd618ee65559ddbd01fc556a6ee90c5afc"
+            "utf8_bytes": 304,
+            "sha256": "4f177f1d9dcad284025133c8826acb07d70e69e65843cc0f8217fe43ef3fc7a9"
           },
           "core_functions": [
             "zipWith",
@@ -838,11 +838,11 @@
       "foreign_runtime_execution": "NOT_RUN",
       "counts": {
         "lmx": {
-          "characters_nonwhitespace": 224,
-          "characters_all": 302,
+          "characters_nonwhitespace": 226,
+          "characters_all": 304,
           "nonblank_lines": 9,
-          "utf8_bytes": 302,
-          "sha256": "eab3fb5ab09b11a63eb15812adc477dd618ee65559ddbd01fc556a6ee90c5afc"
+          "utf8_bytes": 304,
+          "sha256": "4f177f1d9dcad284025133c8826acb07d70e69e65843cc0f8217fe43ef3fc7a9"
         },
         "foreign": {
           "characters_nonwhitespace": 188,
@@ -852,18 +852,18 @@
           "sha256": "f069ae3e344bcc9b78767f15195c85ec510ff131a33908bf96a591724019ca5f"
         },
         "lmx_procedural": {
-          "characters_nonwhitespace": 347,
-          "characters_all": 553,
+          "characters_nonwhitespace": 348,
+          "characters_all": 554,
           "nonblank_lines": 19,
-          "utf8_bytes": 553,
-          "sha256": "c55f446f82624f985a276d296a1380c5e1c414d0282e8ec13ac04de107bdc554"
+          "utf8_bytes": 554,
+          "sha256": "0e05bef6f6115e200669a0dc598f90b4ade2302ec536583554597fa6fe529677"
         },
         "lmx_functional": {
-          "characters_nonwhitespace": 224,
-          "characters_all": 302,
+          "characters_nonwhitespace": 226,
+          "characters_all": 304,
           "nonblank_lines": 9,
-          "utf8_bytes": 302,
-          "sha256": "eab3fb5ab09b11a63eb15812adc477dd618ee65559ddbd01fc556a6ee90c5afc"
+          "utf8_bytes": 304,
+          "sha256": "4f177f1d9dcad284025133c8826acb07d70e69e65843cc0f8217fe43ef3fc7a9"
         }
       }
     },
@@ -965,15 +965,15 @@
       },
       "notes_ru": "SOME вообще возвращает первое истинное значение предиката; здесь результат намеренно нормализован в 0/1 для общего контракта.\n\nОдин Query описывает оба коротких прохода. copy выдаёт поля каждого результата в общий результат; промежуточные a/b не нужны. Количество вычислений предиката и независимость проходов сохранены.",
       "alternatives": [],
-      "lmx": "Probe:\n    int: calls 0\n    Test:\n        int: value\n        return: int\n        run:\n            Probe\\calls += 1\n            return: value > 0\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(any\\throws) copy(all\\throws)\n        Probe\\calls := 0\n        int: a (any items Probe\\Test\\run)\n        int: ac Probe\\calls\n        Probe\\calls := 0\n        int: b (all items Probe\\Test\\run)\n        return: (a; ac; b; Probe\\calls)\n",
+      "lmx": "Probe:\n    int: calls 0\n    Test:\n        int: value\n        return: int\n        run:\n            Probe\\calls += 1\n            return: value > 0\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(@any\\throws) copy(@all\\throws)\n        Probe\\calls := 0\n        int: a (any items Probe\\Test\\run)\n        int: ac Probe\\calls\n        Probe\\calls := 0\n        int: b (all items Probe\\Test\\run)\n        return: (a; ac; b; Probe\\calls)\n",
       "foreign": "(defun example (items)\n  (let ((some-calls 0) (every-calls 0))\n    (let ((any (some (lambda (x) (incf some-calls) (plusp x)) items))\n          (all (every (lambda (x) (incf every-calls) (plusp x)) items)))\n      (list (if any 1 0) some-calls (if all 1 0) every-calls))))\n",
       "counts": {
         "lmx": {
-          "characters_nonwhitespace": 272,
-          "characters_all": 447,
+          "characters_nonwhitespace": 274,
+          "characters_all": 449,
           "nonblank_lines": 19,
-          "utf8_bytes": 447,
-          "sha256": "464bab98cfdc047c85227c4c0500e1e3783c0cf3a0610a5d73d67eaaaa2bb561"
+          "utf8_bytes": 449,
+          "sha256": "2cc5f5585da2eb0dadb0702f21d73168183b3ad1fa1d2a3af96351b91e667f9a"
         },
         "foreign": {
           "characters_nonwhitespace": 211,
@@ -990,11 +990,11 @@
           "sha256": "abf9dd4421829db765736dd0627fe427c3f737c3d028bbd4c0f622a797276cfe"
         },
         "lmx_functional": {
-          "characters_nonwhitespace": 272,
-          "characters_all": 447,
+          "characters_nonwhitespace": 274,
+          "characters_all": 449,
           "nonblank_lines": 19,
-          "utf8_bytes": 447,
-          "sha256": "464bab98cfdc047c85227c4c0500e1e3783c0cf3a0610a5d73d67eaaaa2bb561"
+          "utf8_bytes": 449,
+          "sha256": "2cc5f5585da2eb0dadb0702f21d73168183b3ad1fa1d2a3af96351b91e667f9a"
         }
       },
       "implementation_links": {
@@ -1024,16 +1024,16 @@
           "parser_execution": "NOT_RUN"
         },
         "functional": {
-          "code": "Probe:\n    int: calls 0\n    Test:\n        int: value\n        return: int\n        run:\n            Probe\\calls += 1\n            return: value > 0\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(any\\throws) copy(all\\throws)\n        Probe\\calls := 0\n        int: a (any items Probe\\Test\\run)\n        int: ac Probe\\calls\n        Probe\\calls := 0\n        int: b (all items Probe\\Test\\run)\n        return: (a; ac; b; Probe\\calls)\n",
+          "code": "Probe:\n    int: calls 0\n    Test:\n        int: value\n        return: int\n        run:\n            Probe\\calls += 1\n            return: value > 0\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(@any\\throws) copy(@all\\throws)\n        Probe\\calls := 0\n        int: a (any items Probe\\Test\\run)\n        int: ac Probe\\calls\n        Probe\\calls := 0\n        int: b (all items Probe\\Test\\run)\n        return: (a; ac; b; Probe\\calls)\n",
           "source_file": "source/lmx/S05.lm3",
           "contract_id": "S05",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 272,
-            "characters_with_whitespace": 447,
+            "characters": 274,
+            "characters_with_whitespace": 449,
             "nonblank_lines": 19,
-            "utf8_bytes": 447,
-            "sha256": "464bab98cfdc047c85227c4c0500e1e3783c0cf3a0610a5d73d67eaaaa2bb561"
+            "utf8_bytes": 449,
+            "sha256": "2cc5f5585da2eb0dadb0702f21d73168183b3ad1fa1d2a3af96351b91e667f9a"
           },
           "core_functions": [
             "any",
@@ -1173,7 +1173,7 @@
       },
       "notes_ru": "LMX сохраняет различие отсутствующего результата index и найденной позиции 0. Lisp NIL нормализуется только для диагностического badIndex. Порядок остановки и возвращаемый префикс делают поиск частью обработки входного потока.",
       "alternatives": [],
-      "lmx": "Negative:\n    int: value\n    return: int\n    accepts:\n        return: value < 0\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(index\\throws) copy(take\\throws) copy(sum\\throws)\n        @: found (index items Negative\\accepts)\n        int: bad -1\n        int: count length(items)\n        if: found\\present != 0\n            bad := \\found\\value\n            count := bad\n        @: accepted (take items count)\n        return: (accepted; \\(sum accepted); bad)\n",
+      "lmx": "Negative:\n    int: value\n    return: int\n    accepts:\n        return: value < 0\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(@index\\throws) copy(@take\\throws) copy(@sum\\throws)\n        @: found (index items Negative\\accepts)\n        int: bad -1\n        int: count length(items)\n        if: found\\present != 0\n            bad := \\found\\value\n            count := bad\n        @: accepted (take items count)\n        return: (accepted; \\(sum accepted); bad)\n",
       "foreign": "(defun example (items)\n  (let* ((bad (position-if #'minusp items))\n         (accepted (subseq items 0 (or bad (length items)))))\n    (list accepted (reduce #'+ accepted :initial-value 0) (or bad -1))))\n",
       "implementation_links": {
         "index": [
@@ -1185,32 +1185,32 @@
       "style_note": "Процедурная форма останавливает один цикл; функциональная находит границу через index, выделяет take и суммирует выбранную часть.",
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    []int: items\n    return: @\n    run:\n        throws: copy(sys\\resize\\throws)\n        []int: accepted []\n        sys\\resize(accepted; length(items))\n        int: total 0\n        int: used 0\n        int: bad -1\n        while: used < length(items)\n            if: items[used] < 0\n                bad := used\n                break\n            accepted[used] := items[used]\n            total += items[used]\n            used += 1\n        sys\\resize(accepted; used)\n        return: (accepted; total; bad)\n",
+          "code": "Example:\n    []int: items\n    return: @\n    run:\n        throws: copy(@sys\\resize\\throws)\n        []int: accepted []\n        sys\\resize(accepted; length(items))\n        int: total 0\n        int: used 0\n        int: bad -1\n        while: used < length(items)\n            if: items[used] < 0\n                bad := used\n                break\n            accepted[used] := items[used]\n            total += items[used]\n            used += 1\n        sys\\resize(accepted; used)\n        return: (accepted; total; bad)\n",
           "source_file": "source/lmx/procedural/S06.lm3",
           "contract_id": "S06",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 297,
-            "characters_with_whitespace": 510,
+            "characters": 298,
+            "characters_with_whitespace": 511,
             "nonblank_lines": 19,
-            "utf8_bytes": 510,
-            "sha256": "94216e8b64af05ec0821854c981a256defb0dc2bc1a5b32758fe7dc21c8193eb"
+            "utf8_bytes": 511,
+            "sha256": "d091a667e42d0726181c6fc89ea7ef93b267c407b39c0f2df4a9dfd7e3a0204f"
           },
           "core_functions": [],
           "metrics_status": "current",
           "parser_execution": "NOT_RUN"
         },
         "functional": {
-          "code": "Negative:\n    int: value\n    return: int\n    accepts:\n        return: value < 0\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(index\\throws) copy(take\\throws) copy(sum\\throws)\n        @: found (index items Negative\\accepts)\n        int: bad -1\n        int: count length(items)\n        if: found\\present != 0\n            bad := \\found\\value\n            count := bad\n        @: accepted (take items count)\n        return: (accepted; \\(sum accepted); bad)\n",
+          "code": "Negative:\n    int: value\n    return: int\n    accepts:\n        return: value < 0\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(@index\\throws) copy(@take\\throws) copy(@sum\\throws)\n        @: found (index items Negative\\accepts)\n        int: bad -1\n        int: count length(items)\n        if: found\\present != 0\n            bad := \\found\\value\n            count := bad\n        @: accepted (take items count)\n        return: (accepted; \\(sum accepted); bad)\n",
           "source_file": "source/lmx/S06.lm3",
           "contract_id": "S06",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 313,
-            "characters_with_whitespace": 477,
+            "characters": 316,
+            "characters_with_whitespace": 480,
             "nonblank_lines": 18,
-            "utf8_bytes": 477,
-            "sha256": "16eb2d064c3d7d3512b7a0aa98af5aa236d9f91b1a9008ff2f5cfaf2a2b3b812"
+            "utf8_bytes": 480,
+            "sha256": "2dbcfd718a950dc48d7908946fe4d224271996a1decc64c18499165e73861d1f"
           },
           "core_functions": [
             "index",
@@ -1240,11 +1240,11 @@
       "foreign_runtime_execution": "NOT_RUN",
       "counts": {
         "lmx": {
-          "characters_nonwhitespace": 313,
-          "characters_all": 477,
+          "characters_nonwhitespace": 316,
+          "characters_all": 480,
           "nonblank_lines": 18,
-          "utf8_bytes": 477,
-          "sha256": "16eb2d064c3d7d3512b7a0aa98af5aa236d9f91b1a9008ff2f5cfaf2a2b3b812"
+          "utf8_bytes": 480,
+          "sha256": "2dbcfd718a950dc48d7908946fe4d224271996a1decc64c18499165e73861d1f"
         },
         "foreign": {
           "characters_nonwhitespace": 161,
@@ -1254,18 +1254,18 @@
           "sha256": "ba99e35b2f7cd030898ef4c8887f4190a80f59158947a4e4c2e3398e0ad52286"
         },
         "lmx_procedural": {
-          "characters_nonwhitespace": 297,
-          "characters_all": 510,
+          "characters_nonwhitespace": 298,
+          "characters_all": 511,
           "nonblank_lines": 19,
-          "utf8_bytes": 510,
-          "sha256": "94216e8b64af05ec0821854c981a256defb0dc2bc1a5b32758fe7dc21c8193eb"
+          "utf8_bytes": 511,
+          "sha256": "d091a667e42d0726181c6fc89ea7ef93b267c407b39c0f2df4a9dfd7e3a0204f"
         },
         "lmx_functional": {
-          "characters_nonwhitespace": 313,
-          "characters_all": 477,
+          "characters_nonwhitespace": 316,
+          "characters_all": 480,
           "nonblank_lines": 18,
-          "utf8_bytes": 477,
-          "sha256": "16eb2d064c3d7d3512b7a0aa98af5aa236d9f91b1a9008ff2f5cfaf2a2b3b812"
+          "utf8_bytes": 480,
+          "sha256": "2dbcfd718a950dc48d7908946fe4d224271996a1decc64c18499165e73861d1f"
         }
       }
     },
@@ -1461,7 +1461,7 @@
       },
       "notes_ru": "STABLE-SORT может менять переданный список, поэтому Lisp сортирует copy-list. LMX sort сохраняет вход и идентичность записей; take задаёт квоту без изменения порядка равных ключей. Метки позволяют видеть, какие именно задачи отложены.",
       "alternatives": [],
-      "lmx": "Order:\n    @: first\n    @: second\n    return: int\n    compare:\n        int: a \\first[0]\n        int: b \\second[0]\n        return: (a > b) - (a < b)\n\nExample:\n    @: items\n    int: limit\n    return: @\n    run:\n        throws: copy(sort\\throws) copy(take\\throws)\n        @: selected (take (sort items Order\\compare) limit)\n        return: (selected; length(items) - length(selected))\n",
+      "lmx": "Order:\n    @: first\n    @: second\n    return: int\n    compare:\n        int: a \\first[0]\n        int: b \\second[0]\n        return: (a > b) - (a < b)\n\nExample:\n    @: items\n    int: limit\n    return: @\n    run:\n        throws: copy(@sort\\throws) copy(@take\\throws)\n        @: selected (take (sort items Order\\compare) limit)\n        return: (selected; length(items) - length(selected))\n",
       "foreign": "(defun example (items limit)\n  (let* ((ordered (stable-sort (copy-list items) #'< :key #'first))\n         (selected (subseq ordered 0 (min limit (length ordered)))))\n    (list selected (- (length items) (length selected)))))\n",
       "implementation_links": {
         "sort": [
@@ -1472,32 +1472,32 @@
       "style_note": "Процедурный вариант раскрывает стабильную сортировку вставками и ограничение длины; функциональный соединяет стабильный sort и take. Оба сохраняют ссылки на исходные пары.",
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    @: items\n    int: limit\n    return: @\n    run:\n        throws: copy(sys\\resize\\throws)\n        []@: result []\n        sys\\resize(result; length(items))\n        int: i 0\n        while: i < length(items)\n            @: current items[i]\n            int: j i\n            while: j > 0\n                @: previous result[j - 1]\n                if: \\previous[0] <= \\current[0]\n                    break\n                result[j] := previous\n                j -= 1\n            result[j] := current\n            i += 1\n        int: count length(result)\n        if: limit < count\n            count := limit\n        sys\\resize(result; count)\n        return: (result; length(items) - count)\n",
+          "code": "Example:\n    @: items\n    int: limit\n    return: @\n    run:\n        throws: copy(@sys\\resize\\throws)\n        []@: result []\n        sys\\resize(result; length(items))\n        int: i 0\n        while: i < length(items)\n            @: current items[i]\n            int: j i\n            while: j > 0\n                @: previous result[j - 1]\n                if: \\previous[0] <= \\current[0]\n                    break\n                result[j] := previous\n                j -= 1\n            result[j] := current\n            i += 1\n        int: count length(result)\n        if: limit < count\n            count := limit\n        sys\\resize(result; count)\n        return: (result; length(items) - count)\n",
           "source_file": "source/lmx/procedural/S07.lm3",
           "contract_id": "S07",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 376,
-            "characters_with_whitespace": 691,
+            "characters": 377,
+            "characters_with_whitespace": 692,
             "nonblank_lines": 25,
-            "utf8_bytes": 691,
-            "sha256": "e0afcf15e50671a48c2236e8265b21fd019a2e70df3de52b0157e88e15d8d622"
+            "utf8_bytes": 692,
+            "sha256": "f6ba09ca31c988785a7eb85d843156f881d8ed0a50b37183537e420a00f25ba1"
           },
           "core_functions": [],
           "metrics_status": "current",
           "parser_execution": "NOT_RUN"
         },
         "functional": {
-          "code": "Order:\n    @: first\n    @: second\n    return: int\n    compare:\n        int: a \\first[0]\n        int: b \\second[0]\n        return: (a > b) - (a < b)\n\nExample:\n    @: items\n    int: limit\n    return: @\n    run:\n        throws: copy(sort\\throws) copy(take\\throws)\n        @: selected (take (sort items Order\\compare) limit)\n        return: (selected; length(items) - length(selected))\n",
+          "code": "Order:\n    @: first\n    @: second\n    return: int\n    compare:\n        int: a \\first[0]\n        int: b \\second[0]\n        return: (a > b) - (a < b)\n\nExample:\n    @: items\n    int: limit\n    return: @\n    run:\n        throws: copy(@sort\\throws) copy(@take\\throws)\n        @: selected (take (sort items Order\\compare) limit)\n        return: (selected; length(items) - length(selected))\n",
           "source_file": "source/lmx/S07.lm3",
           "contract_id": "S07",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 256,
-            "characters_with_whitespace": 382,
+            "characters": 258,
+            "characters_with_whitespace": 384,
             "nonblank_lines": 16,
-            "utf8_bytes": 382,
-            "sha256": "40ac3708632e8ad88664017e6b0fd095ce422ceeac294067f4d66aac76b00b9e"
+            "utf8_bytes": 384,
+            "sha256": "7ed1b7f2faa8413d3b504ba53bddc79e78a8fc8b11a4b50757b26fca4ac9110c"
           },
           "core_functions": [
             "sort",
@@ -1525,11 +1525,11 @@
       "foreign_runtime_execution": "NOT_RUN",
       "counts": {
         "lmx": {
-          "characters_nonwhitespace": 256,
-          "characters_all": 382,
+          "characters_nonwhitespace": 258,
+          "characters_all": 384,
           "nonblank_lines": 16,
-          "utf8_bytes": 382,
-          "sha256": "40ac3708632e8ad88664017e6b0fd095ce422ceeac294067f4d66aac76b00b9e"
+          "utf8_bytes": 384,
+          "sha256": "7ed1b7f2faa8413d3b504ba53bddc79e78a8fc8b11a4b50757b26fca4ac9110c"
         },
         "foreign": {
           "characters_nonwhitespace": 183,
@@ -1539,18 +1539,18 @@
           "sha256": "b69fe3e95e5da1228e3b81859a8150d87bde0dcad1f35267c4734e358d9e66b2"
         },
         "lmx_procedural": {
-          "characters_nonwhitespace": 376,
-          "characters_all": 691,
+          "characters_nonwhitespace": 377,
+          "characters_all": 692,
           "nonblank_lines": 25,
-          "utf8_bytes": 691,
-          "sha256": "e0afcf15e50671a48c2236e8265b21fd019a2e70df3de52b0157e88e15d8d622"
+          "utf8_bytes": 692,
+          "sha256": "f6ba09ca31c988785a7eb85d843156f881d8ed0a50b37183537e420a00f25ba1"
         },
         "lmx_functional": {
-          "characters_nonwhitespace": 256,
-          "characters_all": 382,
+          "characters_nonwhitespace": 258,
+          "characters_all": 384,
           "nonblank_lines": 16,
-          "utf8_bytes": 382,
-          "sha256": "40ac3708632e8ad88664017e6b0fd095ce422ceeac294067f4d66aac76b00b9e"
+          "utf8_bytes": 384,
+          "sha256": "7ed1b7f2faa8413d3b504ba53bddc79e78a8fc8b11a4b50757b26fca4ac9110c"
         }
       }
     },
@@ -1690,7 +1690,7 @@
       },
       "notes_ru": "LMX difference уже сохраняет порядок первых появлений; unique перед ним нужен здесь ещё и для отдельного счётчика дублей. Common Lisp set-difference не используется как замена, потому что выбранный договор требует определённый порядок pending. REMOVE-DUPLICATES получает :from-end t, чтобы сохранить первые появления.",
       "alternatives": [],
-      "lmx": "Example:\n    []int: items\n    []int: completed\n    return: @\n    run:\n        throws: copy(unique\\throws) copy(difference\\throws)\n        @: distinct (unique items)\n        @: pending (difference distinct completed)\n        return: (pending; length(items) - length(distinct); length(distinct) - length(pending))\n",
+      "lmx": "Example:\n    []int: items\n    []int: completed\n    return: @\n    run:\n        throws: copy(@unique\\throws) copy(@difference\\throws)\n        @: distinct (unique items)\n        @: pending (difference distinct completed)\n        return: (pending; length(items) - length(distinct); length(distinct) - length(pending))\n",
       "foreign": "(defun example (items completed)\n  (let* ((distinct (remove-duplicates items :from-end t :test #'=))\n         (pending (remove-if (lambda (x) (member x completed :test #'=)) distinct)))\n    (list pending (- (length items) (length distinct))\n          (- (length distinct) (length pending)))))\n",
       "implementation_links": {
         "unique": [
@@ -1701,32 +1701,32 @@
       "style_note": "Процедурный код явно ведёт seen и проверяет completed. Функциональный использует обобщённые unique и difference, а не вводит новый int-only уникализатор.",
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    []int: items\n    []int: completed\n    return: @\n    run:\n        throws: copy(sys\\resize\\throws)\n        []int: seen []\n        []int: pending []\n        sys\\resize(seen; length(items))\n        sys\\resize(pending; length(items))\n        int: distinct 0\n        int: used 0\n        int: i 0\n        while: i < length(items)\n            int: value items[i]\n            int: j 0\n            while: j < distinct && seen[j] != value\n                j += 1\n            if: j = distinct\n                seen[distinct] := value\n                distinct += 1\n                j := 0\n                while: j < length(completed) && completed[j] != value\n                    j += 1\n                if: j = length(completed)\n                    pending[used] := value\n                    used += 1\n                ---\n            i += 1\n        sys\\resize(pending; used)\n        return: (pending; length(items) - distinct; distinct - used)\n",
+          "code": "Example:\n    []int: items\n    []int: completed\n    return: @\n    run:\n        throws: copy(@sys\\resize\\throws)\n        []int: seen []\n        []int: pending []\n        sys\\resize(seen; length(items))\n        sys\\resize(pending; length(items))\n        int: distinct 0\n        int: used 0\n        int: i 0\n        while: i < length(items)\n            int: value items[i]\n            int: j 0\n            while: j < distinct && seen[j] != value\n                j += 1\n            if: j = distinct\n                seen[distinct] := value\n                distinct += 1\n                j := 0\n                while: j < length(completed) && completed[j] != value\n                    j += 1\n                if: j = length(completed)\n                    pending[used] := value\n                    used += 1\n                ---\n            i += 1\n        sys\\resize(pending; used)\n        return: (pending; length(items) - distinct; distinct - used)\n",
           "source_file": "source/lmx/procedural/S08.lm3",
           "contract_id": "S08",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 506,
-            "characters_with_whitespace": 940,
+            "characters": 507,
+            "characters_with_whitespace": 941,
             "nonblank_lines": 31,
-            "utf8_bytes": 940,
-            "sha256": "e1f13faeb39975db9df8d73752fdc0487b9d94ab27b9b00e907326689347e831"
+            "utf8_bytes": 941,
+            "sha256": "6e299195e2d33ee7ab51dd11b8d26c0b552441061da7873f945a447792f3bf98"
           },
           "core_functions": [],
           "metrics_status": "current",
           "parser_execution": "NOT_RUN"
         },
         "functional": {
-          "code": "Example:\n    []int: items\n    []int: completed\n    return: @\n    run:\n        throws: copy(unique\\throws) copy(difference\\throws)\n        @: distinct (unique items)\n        @: pending (difference distinct completed)\n        return: (pending; length(items) - length(distinct); length(distinct) - length(pending))\n",
+          "code": "Example:\n    []int: items\n    []int: completed\n    return: @\n    run:\n        throws: copy(@unique\\throws) copy(@difference\\throws)\n        @: distinct (unique items)\n        @: pending (difference distinct completed)\n        return: (pending; length(items) - length(distinct); length(distinct) - length(pending))\n",
           "source_file": "source/lmx/S08.lm3",
           "contract_id": "S08",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 236,
-            "characters_with_whitespace": 312,
+            "characters": 238,
+            "characters_with_whitespace": 314,
             "nonblank_lines": 9,
-            "utf8_bytes": 312,
-            "sha256": "899e6af144059527edbed8c71b18de24245e886b3e53dd3f7f354b5a2f58f6fe"
+            "utf8_bytes": 314,
+            "sha256": "67f5dee93613404d63c78644865a8c980c1847ad05626039b951130f4bf2dd2a"
           },
           "core_functions": [
             "unique",
@@ -1754,11 +1754,11 @@
       "foreign_runtime_execution": "NOT_RUN",
       "counts": {
         "lmx": {
-          "characters_nonwhitespace": 236,
-          "characters_all": 312,
+          "characters_nonwhitespace": 238,
+          "characters_all": 314,
           "nonblank_lines": 9,
-          "utf8_bytes": 312,
-          "sha256": "899e6af144059527edbed8c71b18de24245e886b3e53dd3f7f354b5a2f58f6fe"
+          "utf8_bytes": 314,
+          "sha256": "67f5dee93613404d63c78644865a8c980c1847ad05626039b951130f4bf2dd2a"
         },
         "foreign": {
           "characters_nonwhitespace": 234,
@@ -1768,18 +1768,18 @@
           "sha256": "834104f44ea4047c99aeb17d8e062064f0f369db2d773def0ea6e0dac0816c3e"
         },
         "lmx_procedural": {
-          "characters_nonwhitespace": 506,
-          "characters_all": 940,
+          "characters_nonwhitespace": 507,
+          "characters_all": 941,
           "nonblank_lines": 31,
-          "utf8_bytes": 940,
-          "sha256": "e1f13faeb39975db9df8d73752fdc0487b9d94ab27b9b00e907326689347e831"
+          "utf8_bytes": 941,
+          "sha256": "6e299195e2d33ee7ab51dd11b8d26c0b552441061da7873f945a447792f3bf98"
         },
         "lmx_functional": {
-          "characters_nonwhitespace": 236,
-          "characters_all": 312,
+          "characters_nonwhitespace": 238,
+          "characters_all": 314,
           "nonblank_lines": 9,
-          "utf8_bytes": 312,
-          "sha256": "899e6af144059527edbed8c71b18de24245e886b3e53dd3f7f354b5a2f58f6fe"
+          "utf8_bytes": 314,
+          "sha256": "67f5dee93613404d63c78644865a8c980c1847ad05626039b951130f4bf2dd2a"
         }
       }
     },
@@ -1926,7 +1926,7 @@
       },
       "notes_ru": "Одинаковая длина replacement и диапазона сохраняет прежнюю согласованную границу REPLACE/replaceRange. Изменения считаются по значениям: запись прежнего значения не увеличивает changedCount. Сравнение и вычитание равнодлинных dense Array в LMX элементные; сумма получает их результаты явно.",
       "alternatives": [],
-      "lmx": "Example:\n    []int: items\n    int: start\n    int: end\n    []int: replacement\n    return: @\n    run:\n        throws: copy(replaceRange\\throws) copy(sum\\throws)\n        []int: result [copy(items)]\n        replaceRange(result; start; end; replacement)\n        return: (result; \\(sum (result != items)); \\(sum (result - items)))\n",
+      "lmx": "Example:\n    []int: items\n    int: start\n    int: end\n    []int: replacement\n    return: @\n    run:\n        throws: copy(@replaceRange\\throws) copy(@sum\\throws)\n        []int: result [copy(items)]\n        replaceRange(result; start; end; replacement)\n        return: (result; \\(sum (result != items)); \\(sum (result - items)))\n",
       "foreign": "(defun example (items start end replacement)\n  (let ((updated (replace (copy-list items) replacement :start1 start :end1 end)))\n    (list updated (count nil (mapcar #'= updated items))\n          (reduce #'+ (mapcar #'- updated items) :initial-value 0))))\n",
       "implementation_links": {
         "replaceRange": [
@@ -1937,32 +1937,32 @@
       "style_note": "Процедурный цикл одновременно создаёт копию и отчёт. Функциональный вариант применяет replaceRange к независимой копии и строит сводку элементными выражениями и sum.",
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    []int: items\n    int: start\n    int: end\n    []int: replacement\n    return: @\n    run:\n        throws: copy(sys\\resize\\throws)\n        []int: result []\n        sys\\resize(result; length(items))\n        int: changed 0\n        int: delta 0\n        int: i 0\n        while: i < length(items)\n            int: value items[i]\n            if: i >= start && i < end\n                value := replacement[i - start]\n            result[i] := value\n            changed += (value != items[i])\n            delta += value - items[i]\n            i += 1\n        return: (result; changed; delta)\n",
+          "code": "Example:\n    []int: items\n    int: start\n    int: end\n    []int: replacement\n    return: @\n    run:\n        throws: copy(@sys\\resize\\throws)\n        []int: result []\n        sys\\resize(result; length(items))\n        int: changed 0\n        int: delta 0\n        int: i 0\n        while: i < length(items)\n            int: value items[i]\n            if: i >= start && i < end\n                value := replacement[i - start]\n            result[i] := value\n            changed += (value != items[i])\n            delta += value - items[i]\n            i += 1\n        return: (result; changed; delta)\n",
           "source_file": "source/lmx/procedural/S09.lm3",
           "contract_id": "S09",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 347,
-            "characters_with_whitespace": 591,
+            "characters": 348,
+            "characters_with_whitespace": 592,
             "nonblank_lines": 22,
-            "utf8_bytes": 591,
-            "sha256": "1f28dce6b1ac21d3fdc7595ecccdb4b28a5df6689112fe46e9e63b55d58d4f1c"
+            "utf8_bytes": 592,
+            "sha256": "a1519898df35f7da41d343c8be771dcefc8a3b5e955baee8c00dde3ea6b53396"
           },
           "core_functions": [],
           "metrics_status": "current",
           "parser_execution": "NOT_RUN"
         },
         "functional": {
-          "code": "Example:\n    []int: items\n    int: start\n    int: end\n    []int: replacement\n    return: @\n    run:\n        throws: copy(replaceRange\\throws) copy(sum\\throws)\n        []int: result [copy(items)]\n        replaceRange(result; start; end; replacement)\n        return: (result; \\(sum (result != items)); \\(sum (result - items)))\n",
+          "code": "Example:\n    []int: items\n    int: start\n    int: end\n    []int: replacement\n    return: @\n    run:\n        throws: copy(@replaceRange\\throws) copy(@sum\\throws)\n        []int: result [copy(items)]\n        replaceRange(result; start; end; replacement)\n        return: (result; \\(sum (result != items)); \\(sum (result - items)))\n",
           "source_file": "source/lmx/S09.lm3",
           "contract_id": "S09",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 237,
-            "characters_with_whitespace": 325,
+            "characters": 239,
+            "characters_with_whitespace": 327,
             "nonblank_lines": 11,
-            "utf8_bytes": 325,
-            "sha256": "1a064e27e7089b1f63e7b94823d716bd4612af33cffe8a582119b47ffe3ce41d"
+            "utf8_bytes": 327,
+            "sha256": "b2c525a821061d34ce58cbd217133c4c4216a24c274464b11c2c1816866de91b"
           },
           "core_functions": [
             "replaceRange",
@@ -1990,11 +1990,11 @@
       "foreign_runtime_execution": "NOT_RUN",
       "counts": {
         "lmx": {
-          "characters_nonwhitespace": 237,
-          "characters_all": 325,
+          "characters_nonwhitespace": 239,
+          "characters_all": 327,
           "nonblank_lines": 11,
-          "utf8_bytes": 325,
-          "sha256": "1a064e27e7089b1f63e7b94823d716bd4612af33cffe8a582119b47ffe3ce41d"
+          "utf8_bytes": 327,
+          "sha256": "b2c525a821061d34ce58cbd217133c4c4216a24c274464b11c2c1816866de91b"
         },
         "foreign": {
           "characters_nonwhitespace": 207,
@@ -2004,18 +2004,18 @@
           "sha256": "914976c44a934189bb103a27ba060bd767ad609bb2e4afac513e934f650e4e6b"
         },
         "lmx_procedural": {
-          "characters_nonwhitespace": 347,
-          "characters_all": 591,
+          "characters_nonwhitespace": 348,
+          "characters_all": 592,
           "nonblank_lines": 22,
-          "utf8_bytes": 591,
-          "sha256": "1f28dce6b1ac21d3fdc7595ecccdb4b28a5df6689112fe46e9e63b55d58d4f1c"
+          "utf8_bytes": 592,
+          "sha256": "a1519898df35f7da41d343c8be771dcefc8a3b5e955baee8c00dde3ea6b53396"
         },
         "lmx_functional": {
-          "characters_nonwhitespace": 237,
-          "characters_all": 325,
+          "characters_nonwhitespace": 239,
+          "characters_all": 327,
           "nonblank_lines": 11,
-          "utf8_bytes": 325,
-          "sha256": "1a064e27e7089b1f63e7b94823d716bd4612af33cffe8a582119b47ffe3ce41d"
+          "utf8_bytes": 327,
+          "sha256": "b2c525a821061d34ce58cbd217133c4c4216a24c274464b11c2c1816866de91b"
         }
       }
     },
@@ -2097,15 +2097,15 @@
           "expected": "captured prefix retained"
         }
       ],
-      "lmx": "Addition:\n    int: first\n    int: second\n    return: int\n    add:\n        return: first + second\n\nExample:\n    int: value\n    return: int\n    run:\n        throws: copy(partial\\throws)\n        @: add5 (partial Addition\\add (5))\n        return: add5(value)\n",
+      "lmx": "Addition:\n    int: first\n    int: second\n    return: int\n    add:\n        return: first + second\n\nExample:\n    int: value\n    return: int\n    run:\n        throws: copy(@partial\\throws)\n        @: add5 (partial Addition\\add (5))\n        return: add5(value)\n",
       "foreign": "(defun make-adder (first)\n  (lambda (second) (+ first second)))\n\n(defun example (value)\n  (let ((add5 (make-adder 5)))\n    (funcall add5 value)))\n",
       "counts": {
         "lmx": {
-          "characters_nonwhitespace": 167,
-          "characters_all": 255,
+          "characters_nonwhitespace": 168,
+          "characters_all": 256,
           "nonblank_lines": 13,
-          "utf8_bytes": 255,
-          "sha256": "0014b53a7626b18e197ee4b0eff29cf3730d874f514990c4440e2b3c206ff547"
+          "utf8_bytes": 256,
+          "sha256": "6986709962ba9c75b1576cdc2fd6265940261dbf561740ffb8facb09781cbec7"
         },
         "foreign": {
           "characters_nonwhitespace": 119,
@@ -2115,18 +2115,18 @@
           "sha256": "81e4419ccfe896ffdc448439f2ec3d5e845192d25a831e91d53941e9f09eb0d2"
         },
         "lmx_procedural": {
-          "characters_nonwhitespace": 260,
-          "characters_all": 431,
-          "nonblank_lines": 21,
-          "utf8_bytes": 431,
-          "sha256": "c6b1e32435e02709c9095c12c0539ff567ffd114a72d054acdad955b1f908772"
+          "characters_nonwhitespace": 299,
+          "characters_all": 475,
+          "nonblank_lines": 22,
+          "utf8_bytes": 475,
+          "sha256": "a28f450322076e2dce753a84b6ae76ef54573295d7bd5cfd90cf0bb90e78fb28"
         },
         "lmx_functional": {
-          "characters_nonwhitespace": 167,
-          "characters_all": 255,
+          "characters_nonwhitespace": 168,
+          "characters_all": 256,
           "nonblank_lines": 13,
-          "utf8_bytes": 255,
-          "sha256": "0014b53a7626b18e197ee4b0eff29cf3730d874f514990c4440e2b3c206ff547"
+          "utf8_bytes": 256,
+          "sha256": "6986709962ba9c75b1576cdc2fd6265940261dbf561740ffb8facb09781cbec7"
         }
       },
       "implementation_links": {
@@ -2137,32 +2137,32 @@
       "style_note": "Обе записи сохраняют полный договор; процедурная раскрывает прикладной обход, функциональная использует общие операции/Expression без копии ядрового алгоритма.",
       "lmx_variants": {
         "procedural": {
-          "code": "MakeAdder:\n    int: first\n    return: @\n    Add:\n        int: second\n        return: int\n        add:\n            @: owner parent(node)\n            return: owner\\first + second\n    ---\n    make:\n        @: owner (copy(node))\n        owner := parent(owner\\Add)\n        owner\\first := first\n        return: owner\\Add\\add\n\nExample:\n    int: value\n    return: int\n    run:\n        @: add5 MakeAdder\\make(5)\n        return: add5(value)\n",
+          "code": "AdderPrototype:\n    int: first 0\n    Add:\n        int: second\n        return: int\n        add:\n            @: owner parent(node)\n            return: owner\\first + second\n\nMakeAdder:\n    int: first\n    return: @\n    make:\n        @: owner (merge(@AdderPrototype; ()))\n        owner := parent(@owner\\Add)\n        owner\\first := first\n        return: @owner\\Add\\add\n\nExample:\n    int: value\n    return: int\n    run:\n        @: add5 MakeAdder\\make(5)\n        return: add5(value)\n",
           "source_file": "source/lmx/procedural/S10.lm3",
           "contract_id": "S10",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 260,
-            "characters_with_whitespace": 431,
-            "nonblank_lines": 21,
-            "utf8_bytes": 431,
-            "sha256": "c6b1e32435e02709c9095c12c0539ff567ffd114a72d054acdad955b1f908772"
+            "characters": 299,
+            "characters_with_whitespace": 475,
+            "nonblank_lines": 22,
+            "utf8_bytes": 475,
+            "sha256": "a28f450322076e2dce753a84b6ae76ef54573295d7bd5cfd90cf0bb90e78fb28"
           },
           "core_functions": [],
           "metrics_status": "current",
           "parser_execution": "NOT_RUN"
         },
         "functional": {
-          "code": "Addition:\n    int: first\n    int: second\n    return: int\n    add:\n        return: first + second\n\nExample:\n    int: value\n    return: int\n    run:\n        throws: copy(partial\\throws)\n        @: add5 (partial Addition\\add (5))\n        return: add5(value)\n",
+          "code": "Addition:\n    int: first\n    int: second\n    return: int\n    add:\n        return: first + second\n\nExample:\n    int: value\n    return: int\n    run:\n        throws: copy(@partial\\throws)\n        @: add5 (partial Addition\\add (5))\n        return: add5(value)\n",
           "source_file": "source/lmx/S10.lm3",
           "contract_id": "S10",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 167,
-            "characters_with_whitespace": 255,
+            "characters": 168,
+            "characters_with_whitespace": 256,
             "nonblank_lines": 13,
-            "utf8_bytes": 255,
-            "sha256": "0014b53a7626b18e197ee4b0eff29cf3730d874f514990c4440e2b3c206ff547"
+            "utf8_bytes": 256,
+            "sha256": "6986709962ba9c75b1576cdc2fd6265940261dbf561740ffb8facb09781cbec7"
           },
           "core_functions": [
             "partial"
@@ -3202,15 +3202,15 @@
       },
       "notes_ru": "compress сначала выбирает нечётные числа; затем общий Expression складывает квадраты выбранных значений. Чётные элементы не возводятся в квадрат. Сохраняется общий расчёт LOOP без имитации его синтаксического DSL.",
       "alternatives": [],
-      "lmx": "Example:\n    []int: items\n    return: int\n    run:\n        throws: copy(compress\\throws)\n        []int: odd compress(items; items % 2 != 0)\n        return: (+ 0 copy(odd * odd))\n",
+      "lmx": "Example:\n    []int: items\n    return: int\n    run:\n        throws: copy(@compress\\throws)\n        []int: odd compress(items; items % 2 != 0)\n        return: (+ 0 copy(odd * odd))\n",
       "foreign": "(defun example (items)\n  (loop for x in items when (oddp x) sum (* x x)))\n",
       "counts": {
         "lmx": {
-          "characters_nonwhitespace": 120,
-          "characters_all": 178,
+          "characters_nonwhitespace": 121,
+          "characters_all": 179,
           "nonblank_lines": 7,
-          "utf8_bytes": 178,
-          "sha256": "243b84a3d9b67e6e7ac3c45fe570f4c6951f29ed47f6fd41845711f2aeafe686"
+          "utf8_bytes": 179,
+          "sha256": "76d5bbdef43924103b4cc15feee2e7bf96ef40baa48ea93fe598cea36bfea0e6"
         },
         "foreign": {
           "characters_nonwhitespace": 57,
@@ -3227,11 +3227,11 @@
           "sha256": "9016bb4dae126e44394d4d6f700954d2ff9cd072d191057982ce8e78d9c90a5f"
         },
         "lmx_functional": {
-          "characters_nonwhitespace": 120,
-          "characters_all": 178,
+          "characters_nonwhitespace": 121,
+          "characters_all": 179,
           "nonblank_lines": 7,
-          "utf8_bytes": 178,
-          "sha256": "243b84a3d9b67e6e7ac3c45fe570f4c6951f29ed47f6fd41845711f2aeafe686"
+          "utf8_bytes": 179,
+          "sha256": "76d5bbdef43924103b4cc15feee2e7bf96ef40baa48ea93fe598cea36bfea0e6"
         }
       },
       "implementation_links": {
@@ -3258,16 +3258,16 @@
           "parser_execution": "NOT_RUN"
         },
         "functional": {
-          "code": "Example:\n    []int: items\n    return: int\n    run:\n        throws: copy(compress\\throws)\n        []int: odd compress(items; items % 2 != 0)\n        return: (+ 0 copy(odd * odd))\n",
+          "code": "Example:\n    []int: items\n    return: int\n    run:\n        throws: copy(@compress\\throws)\n        []int: odd compress(items; items % 2 != 0)\n        return: (+ 0 copy(odd * odd))\n",
           "source_file": "source/lmx/S17.lm3",
           "contract_id": "S17",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 120,
-            "characters_with_whitespace": 178,
+            "characters": 121,
+            "characters_with_whitespace": 179,
             "nonblank_lines": 7,
-            "utf8_bytes": 178,
-            "sha256": "243b84a3d9b67e6e7ac3c45fe570f4c6951f29ed47f6fd41845711f2aeafe686"
+            "utf8_bytes": 179,
+            "sha256": "76d5bbdef43924103b4cc15feee2e7bf96ef40baa48ea93fe598cea36bfea0e6"
           },
           "core_functions": [
             "compress"
@@ -3362,15 +3362,15 @@
       },
       "notes_ru": "LMX может прикрепить area к владельцу объекта и использовать собственный вызов; принудительная имитация таблицы методов CLOS не нужна.\n\nМетод area находится у фактического владельца каждого объекта; LMX не подделывает классы/таблицы CLOS. parent после собирающей группы copy выбирает реальный DATA владельца скопированного кода. Все поля и оба метода присутствуют в листинге.",
       "alternatives": [],
-      "lmx": "Rectangle:\n    int: width 0\n    int: height 0\n    return: int\n    area:\n        return: width * height\n\nSquare:\n    int: side 0\n    return: int\n    area:\n        return: side * side\n\nExample:\n    int: width\n    int: height\n    int: side\n    return: @\n    run:\n        @: rectangle (merge(@Rectangle; ()))\n        rectangle := parent(rectangle\\area)\n        @: square (merge(@Square; ()))\n        square := parent(square\\area)\n        rectangle\\width := width\n        rectangle\\height := height\n        square\\side := side\n        return: (rectangle\\area(); square\\area())\n",
+      "lmx": "Rectangle:\n    int: width 0\n    int: height 0\n    return: int\n    area:\n        return: width * height\n\nSquare:\n    int: side 0\n    return: int\n    area:\n        return: side * side\n\nExample:\n    int: width\n    int: height\n    int: side\n    return: @\n    run:\n        @: rectangle (merge(@Rectangle; ()))\n        rectangle := parent(@rectangle\\area)\n        @: square (merge(@Square; ()))\n        square := parent(@square\\area)\n        rectangle\\width := width\n        rectangle\\height := height\n        square\\side := side\n        return: (rectangle\\area(); square\\area())\n",
       "foreign": "(defclass rectangle ()\n  ((width :initarg :width :reader width)\n   (height :initarg :height :reader height)))\n\n(defclass square ()\n  ((side :initarg :side :reader side)))\n\n(defmethod area ((shape rectangle))\n  (* (width shape) (height shape)))\n\n(defmethod area ((shape square))\n  (* (side shape) (side shape)))\n\n(defun example (width height side)\n  (mapcar #'area\n          (list (make-instance 'rectangle :width width :height height)\n                (make-instance 'square :side side))))\n",
       "counts": {
         "lmx": {
-          "characters_nonwhitespace": 381,
-          "characters_all": 572,
+          "characters_nonwhitespace": 383,
+          "characters_all": 574,
           "nonblank_lines": 25,
-          "utf8_bytes": 572,
-          "sha256": "36126f1770e829bde34e144b566bc8d50e6cd45095e241538103c58d5af24fe2"
+          "utf8_bytes": 574,
+          "sha256": "b0ce75b41476d3043e6abec22c29f394c0b51f3bce2b08520032dfb4631419fb"
         },
         "foreign": {
           "characters_nonwhitespace": 389,
@@ -3380,50 +3380,50 @@
           "sha256": "e106c995104fd841f35bb11ebaa5746abcf0be0180d14673a8fda3e77f6b785b"
         },
         "lmx_procedural": {
-          "characters_nonwhitespace": 381,
-          "characters_all": 572,
+          "characters_nonwhitespace": 383,
+          "characters_all": 574,
           "nonblank_lines": 25,
-          "utf8_bytes": 572,
-          "sha256": "36126f1770e829bde34e144b566bc8d50e6cd45095e241538103c58d5af24fe2"
+          "utf8_bytes": 574,
+          "sha256": "b0ce75b41476d3043e6abec22c29f394c0b51f3bce2b08520032dfb4631419fb"
         },
         "lmx_functional": {
-          "characters_nonwhitespace": 381,
-          "characters_all": 572,
+          "characters_nonwhitespace": 383,
+          "characters_all": 574,
           "nonblank_lines": 25,
-          "utf8_bytes": 572,
-          "sha256": "36126f1770e829bde34e144b566bc8d50e6cd45095e241538103c58d5af24fe2"
+          "utf8_bytes": 574,
+          "sha256": "b0ce75b41476d3043e6abec22c29f394c0b51f3bce2b08520032dfb4631419fb"
         }
       },
       "implementation_links": {},
       "style_note": "Объекты с полями и реальными methods создаются и вызываются полностью. Функциональная свёртка по двум заранее известным объектам добавила бы обход, не сокращая object/dispatch договор; обе формы оставлены минимальными.",
       "lmx_variants": {
         "procedural": {
-          "code": "Rectangle:\n    int: width 0\n    int: height 0\n    return: int\n    area:\n        return: width * height\n\nSquare:\n    int: side 0\n    return: int\n    area:\n        return: side * side\n\nExample:\n    int: width\n    int: height\n    int: side\n    return: @\n    run:\n        @: rectangle (merge(@Rectangle; ()))\n        rectangle := parent(rectangle\\area)\n        @: square (merge(@Square; ()))\n        square := parent(square\\area)\n        rectangle\\width := width\n        rectangle\\height := height\n        square\\side := side\n        return: (rectangle\\area(); square\\area())\n",
+          "code": "Rectangle:\n    int: width 0\n    int: height 0\n    return: int\n    area:\n        return: width * height\n\nSquare:\n    int: side 0\n    return: int\n    area:\n        return: side * side\n\nExample:\n    int: width\n    int: height\n    int: side\n    return: @\n    run:\n        @: rectangle (merge(@Rectangle; ()))\n        rectangle := parent(@rectangle\\area)\n        @: square (merge(@Square; ()))\n        square := parent(@square\\area)\n        rectangle\\width := width\n        rectangle\\height := height\n        square\\side := side\n        return: (rectangle\\area(); square\\area())\n",
           "source_file": "source/lmx/S18.lm3",
           "contract_id": "S18",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 381,
-            "characters_with_whitespace": 572,
+            "characters": 383,
+            "characters_with_whitespace": 574,
             "nonblank_lines": 25,
-            "utf8_bytes": 572,
-            "sha256": "36126f1770e829bde34e144b566bc8d50e6cd45095e241538103c58d5af24fe2"
+            "utf8_bytes": 574,
+            "sha256": "b0ce75b41476d3043e6abec22c29f394c0b51f3bce2b08520032dfb4631419fb"
           },
           "core_functions": [],
           "metrics_status": "current",
           "parser_execution": "NOT_RUN"
         },
         "functional": {
-          "code": "Rectangle:\n    int: width 0\n    int: height 0\n    return: int\n    area:\n        return: width * height\n\nSquare:\n    int: side 0\n    return: int\n    area:\n        return: side * side\n\nExample:\n    int: width\n    int: height\n    int: side\n    return: @\n    run:\n        @: rectangle (merge(@Rectangle; ()))\n        rectangle := parent(rectangle\\area)\n        @: square (merge(@Square; ()))\n        square := parent(square\\area)\n        rectangle\\width := width\n        rectangle\\height := height\n        square\\side := side\n        return: (rectangle\\area(); square\\area())\n",
+          "code": "Rectangle:\n    int: width 0\n    int: height 0\n    return: int\n    area:\n        return: width * height\n\nSquare:\n    int: side 0\n    return: int\n    area:\n        return: side * side\n\nExample:\n    int: width\n    int: height\n    int: side\n    return: @\n    run:\n        @: rectangle (merge(@Rectangle; ()))\n        rectangle := parent(@rectangle\\area)\n        @: square (merge(@Square; ()))\n        square := parent(@square\\area)\n        rectangle\\width := width\n        rectangle\\height := height\n        square\\side := side\n        return: (rectangle\\area(); square\\area())\n",
           "source_file": "source/lmx/S18.lm3",
           "contract_id": "S18",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 381,
-            "characters_with_whitespace": 572,
+            "characters": 383,
+            "characters_with_whitespace": 574,
             "nonblank_lines": 25,
-            "utf8_bytes": 572,
-            "sha256": "36126f1770e829bde34e144b566bc8d50e6cd45095e241538103c58d5af24fe2"
+            "utf8_bytes": 574,
+            "sha256": "b0ce75b41476d3043e6abec22c29f394c0b51f3bce2b08520032dfb4631419fb"
           },
           "core_functions": [],
           "metrics_status": "current",
@@ -3516,15 +3516,15 @@
       },
       "notes_ru": "Прямой путь LMX выполняет штатное чтение/присваивание поля; отдельный accessor не нужен для данного контракта. Исходные width,height создаются, затем меняется только width, height остаётся в результате и расчёте.",
       "alternatives": [],
-      "lmx": "Rectangle:\n    int: width 0\n    int: height 0\n    return: int\n    area:\n        return: width * height\n\nExample:\n    int: width\n    int: height\n    int: newWidth\n    return: @\n    run:\n        @: rectangle (merge(@Rectangle; ()))\n        rectangle := parent(rectangle\\area)\n        rectangle\\width := width\n        rectangle\\height := height\n        rectangle\\width := newWidth\n        return: (rectangle\\width; rectangle\\height; rectangle\\area())\n",
+      "lmx": "Rectangle:\n    int: width 0\n    int: height 0\n    return: int\n    area:\n        return: width * height\n\nExample:\n    int: width\n    int: height\n    int: newWidth\n    return: @\n    run:\n        @: rectangle (merge(@Rectangle; ()))\n        rectangle := parent(@rectangle\\area)\n        rectangle\\width := width\n        rectangle\\height := height\n        rectangle\\width := newWidth\n        return: (rectangle\\width; rectangle\\height; rectangle\\area())\n",
       "foreign": "(defclass rectangle ()\n  ((width :initarg :width :accessor width)\n   (height :initarg :height :accessor height)))\n\n(defun example (width height new-width)\n  (let ((shape (make-instance 'rectangle :width width :height height)))\n    (setf (width shape) new-width)\n    (list (width shape) (height shape) (* (width shape) (height shape)))))\n",
       "counts": {
         "lmx": {
-          "characters_nonwhitespace": 311,
-          "characters_all": 448,
+          "characters_nonwhitespace": 312,
+          "characters_all": 449,
           "nonblank_lines": 18,
-          "utf8_bytes": 448,
-          "sha256": "fa7a066bf9f6f99da741d2a699e044d1a2907910a1b2718a7366d810fb3e4414"
+          "utf8_bytes": 449,
+          "sha256": "962a81e74a6b5d2ef67100e6a2b90879cb7aeab097a95a7555c7abd1be22ff61"
         },
         "foreign": {
           "characters_nonwhitespace": 281,
@@ -3534,50 +3534,50 @@
           "sha256": "7f7c0763bdd6aaf1dd261c92a4ef96371d9582be6a3ed5a63e43d52fbd5ceb04"
         },
         "lmx_procedural": {
-          "characters_nonwhitespace": 311,
-          "characters_all": 448,
+          "characters_nonwhitespace": 312,
+          "characters_all": 449,
           "nonblank_lines": 18,
-          "utf8_bytes": 448,
-          "sha256": "fa7a066bf9f6f99da741d2a699e044d1a2907910a1b2718a7366d810fb3e4414"
+          "utf8_bytes": 449,
+          "sha256": "962a81e74a6b5d2ef67100e6a2b90879cb7aeab097a95a7555c7abd1be22ff61"
         },
         "lmx_functional": {
-          "characters_nonwhitespace": 311,
-          "characters_all": 448,
+          "characters_nonwhitespace": 312,
+          "characters_all": 449,
           "nonblank_lines": 18,
-          "utf8_bytes": 448,
-          "sha256": "fa7a066bf9f6f99da741d2a699e044d1a2907910a1b2718a7366d810fb3e4414"
+          "utf8_bytes": 449,
+          "sha256": "962a81e74a6b5d2ef67100e6a2b90879cb7aeab097a95a7555c7abd1be22ff61"
         }
       },
       "implementation_links": {},
       "style_note": "Обновление настоящего width в скопированном владельце и чтение height/area входят в договор. Последовательность этих stateful операций уже минимальна, поэтому обе формы совпадают.",
       "lmx_variants": {
         "procedural": {
-          "code": "Rectangle:\n    int: width 0\n    int: height 0\n    return: int\n    area:\n        return: width * height\n\nExample:\n    int: width\n    int: height\n    int: newWidth\n    return: @\n    run:\n        @: rectangle (merge(@Rectangle; ()))\n        rectangle := parent(rectangle\\area)\n        rectangle\\width := width\n        rectangle\\height := height\n        rectangle\\width := newWidth\n        return: (rectangle\\width; rectangle\\height; rectangle\\area())\n",
+          "code": "Rectangle:\n    int: width 0\n    int: height 0\n    return: int\n    area:\n        return: width * height\n\nExample:\n    int: width\n    int: height\n    int: newWidth\n    return: @\n    run:\n        @: rectangle (merge(@Rectangle; ()))\n        rectangle := parent(@rectangle\\area)\n        rectangle\\width := width\n        rectangle\\height := height\n        rectangle\\width := newWidth\n        return: (rectangle\\width; rectangle\\height; rectangle\\area())\n",
           "source_file": "source/lmx/S19.lm3",
           "contract_id": "S19",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 311,
-            "characters_with_whitespace": 448,
+            "characters": 312,
+            "characters_with_whitespace": 449,
             "nonblank_lines": 18,
-            "utf8_bytes": 448,
-            "sha256": "fa7a066bf9f6f99da741d2a699e044d1a2907910a1b2718a7366d810fb3e4414"
+            "utf8_bytes": 449,
+            "sha256": "962a81e74a6b5d2ef67100e6a2b90879cb7aeab097a95a7555c7abd1be22ff61"
           },
           "core_functions": [],
           "metrics_status": "current",
           "parser_execution": "NOT_RUN"
         },
         "functional": {
-          "code": "Rectangle:\n    int: width 0\n    int: height 0\n    return: int\n    area:\n        return: width * height\n\nExample:\n    int: width\n    int: height\n    int: newWidth\n    return: @\n    run:\n        @: rectangle (merge(@Rectangle; ()))\n        rectangle := parent(rectangle\\area)\n        rectangle\\width := width\n        rectangle\\height := height\n        rectangle\\width := newWidth\n        return: (rectangle\\width; rectangle\\height; rectangle\\area())\n",
+          "code": "Rectangle:\n    int: width 0\n    int: height 0\n    return: int\n    area:\n        return: width * height\n\nExample:\n    int: width\n    int: height\n    int: newWidth\n    return: @\n    run:\n        @: rectangle (merge(@Rectangle; ()))\n        rectangle := parent(@rectangle\\area)\n        rectangle\\width := width\n        rectangle\\height := height\n        rectangle\\width := newWidth\n        return: (rectangle\\width; rectangle\\height; rectangle\\area())\n",
           "source_file": "source/lmx/S19.lm3",
           "contract_id": "S19",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 311,
-            "characters_with_whitespace": 448,
+            "characters": 312,
+            "characters_with_whitespace": 449,
             "nonblank_lines": 18,
-            "utf8_bytes": 448,
-            "sha256": "fa7a066bf9f6f99da741d2a699e044d1a2907910a1b2718a7366d810fb3e4414"
+            "utf8_bytes": 449,
+            "sha256": "962a81e74a6b5d2ef67100e6a2b90879cb7aeab097a95a7555c7abd1be22ff61"
           },
           "core_functions": [],
           "metrics_status": "current",
@@ -3791,15 +3791,15 @@
       },
       "notes_ru": "Перехватывается один явно объявленный типизированный выход. Нет catch-all и нет притязания на возобновляемые condition/restart Common Lisp.",
       "alternatives": [],
-      "lmx": "Checked:\n    int: value\n    return: int\n    checked:\n        throws: InputFailure\n        if: value < 0\n            throw: InputFailure()\n        return: value * 2\n\nResultValue:\n    int: value\n    return: int\n    use:\n        return: value\n\nFailureValue:\n    @: reason\n    return: int\n    use:\n        return: 99\n\nExample:\n    int: value\n    return: int\n    run:\n        throws: copy(attempt\\throws) copy(foldResult\\throws)\n        return: \\(foldResult (attempt Checked\\checked (value)) FailureValue\\use ResultValue\\use)\n",
+      "lmx": "Checked:\n    int: value\n    return: int\n    checked:\n        throws: InputFailure\n        if: value < 0\n            throw: InputFailure()\n        return: value * 2\n\nResultValue:\n    int: value\n    return: int\n    use:\n        return: value\n\nFailureValue:\n    @: reason\n    return: int\n    use:\n        return: 99\n\nExample:\n    int: value\n    return: int\n    run:\n        throws: copy(@attempt\\throws) copy(@foldResult\\throws)\n        return: \\(foldResult (attempt Checked\\checked (value)) FailureValue\\use ResultValue\\use)\n",
       "foreign": "(define-condition input-failure (error) ())\n\n(defun checked (value)\n  (when (minusp value) (error 'input-failure))\n  (* value 2))\n\n(defun example (value)\n  (handler-case (checked value)\n    (input-failure () 99)))\n",
       "counts": {
         "lmx": {
-          "characters_nonwhitespace": 352,
-          "characters_all": 521,
+          "characters_nonwhitespace": 354,
+          "characters_all": 523,
           "nonblank_lines": 24,
-          "utf8_bytes": 521,
-          "sha256": "320193555e1bfea3c2a66a4422c22a2b8d604605fa8d7d220ebd398260ef1cd0"
+          "utf8_bytes": 523,
+          "sha256": "2fb9a784ac761884854ee479f734fecde9d845c74e9a9d32ea21668f141881ef"
         },
         "foreign": {
           "characters_nonwhitespace": 178,
@@ -3816,11 +3816,11 @@
           "sha256": "f77ae64faca171fc393a6fe1a6feeda497a894e131e4f6e206615eb7ff49fcca"
         },
         "lmx_functional": {
-          "characters_nonwhitespace": 352,
-          "characters_all": 521,
+          "characters_nonwhitespace": 354,
+          "characters_all": 523,
           "nonblank_lines": 24,
-          "utf8_bytes": 521,
-          "sha256": "320193555e1bfea3c2a66a4422c22a2b8d604605fa8d7d220ebd398260ef1cd0"
+          "utf8_bytes": 523,
+          "sha256": "2fb9a784ac761884854ee479f734fecde9d845c74e9a9d32ea21668f141881ef"
         }
       },
       "implementation_links": {
@@ -3846,16 +3846,16 @@
           "parser_execution": "NOT_RUN"
         },
         "functional": {
-          "code": "Checked:\n    int: value\n    return: int\n    checked:\n        throws: InputFailure\n        if: value < 0\n            throw: InputFailure()\n        return: value * 2\n\nResultValue:\n    int: value\n    return: int\n    use:\n        return: value\n\nFailureValue:\n    @: reason\n    return: int\n    use:\n        return: 99\n\nExample:\n    int: value\n    return: int\n    run:\n        throws: copy(attempt\\throws) copy(foldResult\\throws)\n        return: \\(foldResult (attempt Checked\\checked (value)) FailureValue\\use ResultValue\\use)\n",
+          "code": "Checked:\n    int: value\n    return: int\n    checked:\n        throws: InputFailure\n        if: value < 0\n            throw: InputFailure()\n        return: value * 2\n\nResultValue:\n    int: value\n    return: int\n    use:\n        return: value\n\nFailureValue:\n    @: reason\n    return: int\n    use:\n        return: 99\n\nExample:\n    int: value\n    return: int\n    run:\n        throws: copy(@attempt\\throws) copy(@foldResult\\throws)\n        return: \\(foldResult (attempt Checked\\checked (value)) FailureValue\\use ResultValue\\use)\n",
           "source_file": "source/lmx/S21.lm3",
           "contract_id": "S21",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 352,
-            "characters_with_whitespace": 521,
+            "characters": 354,
+            "characters_with_whitespace": 523,
             "nonblank_lines": 24,
-            "utf8_bytes": 521,
-            "sha256": "320193555e1bfea3c2a66a4422c22a2b8d604605fa8d7d220ebd398260ef1cd0"
+            "utf8_bytes": 523,
+            "sha256": "2fb9a784ac761884854ee479f734fecde9d845c74e9a9d32ea21668f141881ef"
           },
           "core_functions": [
             "attempt",
@@ -3964,15 +3964,15 @@
       },
       "notes_ru": "Acquire предшествует установлению cleanup: сбой получения не вызывает release. Сохранены оба поля ресурса, порядок событий и приоритет ошибки release над ошибкой action. Процедурный Work\\use получает mode явно; функциональная форма явно фиксирует mode через partial в acquire/action/release. Event хранит trace и конкретный ResourceFailure. Синхронный bracket не подменяется Message.",
       "alternatives": [],
-      "lmx": "Resource:\n    int: value 42\n    int: width 8\n\nEvent:\n    int: phase\n    int: failed\n    int: events 0\n    int: failure 0\n    run:\n        throws: ResourceFailure\n        node\\events := node\\events * 10 + phase\n        if: failed\n            node\\failure := phase\n            throw: ResourceFailure(phase)\n\nAcquire:\n    int: mode\n    return: @\n    open:\n        throws: copy(Event\\run\\throws)\n        Event\\run(1; mode = 2)\n        return: Resource\n\nAction:\n    int: mode\n    @: resource\n    return: int\n    use:\n        throws: copy(Event\\run\\throws)\n        Event\\run(2; mode = 1 || mode = 4)\n        return: resource\\value + resource\\width\n\nRelease:\n    int: mode\n    @: resource\n    close:\n        throws: copy(Event\\run\\throws)\n        Event\\run(3; mode = 3 || mode = 4)\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(bracket\\throws) copy(partial\\throws)\n        Event\\events := 0\n        int: result \\bracket(partial(@Acquire\\open; (mode)); partial(@Release\\close; (mode)); partial(@Action\\use; (mode)))\n        return: (result; Event\\events)\n        catch:\n            @: outcome\n            FxCallFailure:\n                return: (-Event\\failure; Event\\events)\n",
+      "lmx": "Resource:\n    int: value 42\n    int: width 8\n\nEvent:\n    int: phase\n    int: failed\n    int: events 0\n    int: failure 0\n    run:\n        throws: ResourceFailure\n        node\\events := node\\events * 10 + phase\n        if: failed\n            node\\failure := phase\n            throw: ResourceFailure(phase)\n\nAcquire:\n    int: mode\n    return: @\n    open:\n        throws: copy(@Event\\run\\throws)\n        Event\\run(1; mode = 2)\n        return: Resource\n\nAction:\n    int: mode\n    @: resource\n    return: int\n    use:\n        throws: copy(@Event\\run\\throws)\n        Event\\run(2; mode = 1 || mode = 4)\n        return: resource\\value + resource\\width\n\nRelease:\n    int: mode\n    @: resource\n    close:\n        throws: copy(@Event\\run\\throws)\n        Event\\run(3; mode = 3 || mode = 4)\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(@bracket\\throws) copy(@partial\\throws)\n        Event\\events := 0\n        int: result \\bracket(partial(@Acquire\\open; (mode)); partial(@Release\\close; (mode)); partial(@Action\\use; (mode)))\n        return: (result; Event\\events)\n        catch:\n            @: outcome\n            FxCallFailure:\n                return: (-Event\\failure; Event\\events)\n",
       "foreign": "(define-condition resource-failure (error)\n  ((phase :initarg :phase :reader failure-phase)))\n\n(defstruct resource (value 42) (width 8))\n\n(defun example (mode)\n  (let ((trace 0))\n    (flet ((event (phase fail)\n             (setf trace (+ (* trace 10) phase))\n             (when fail (error 'resource-failure :phase phase))))\n      (let ((result\n              (handler-case\n                  (let ((resource (progn (event 1 (= mode 2))\n                                         (make-resource))))\n                    (unwind-protect\n                         (progn (event 2 (member mode '(1 4)))\n                                (+ (resource-value resource)\n                                   (resource-width resource)))\n                      (event 3 (member mode '(3 4)))))\n                (resource-failure (failure) (- (failure-phase failure))))))\n        (list result trace)))))\n",
       "counts": {
         "lmx": {
-          "characters_nonwhitespace": 795,
-          "characters_all": 1189,
+          "characters_nonwhitespace": 800,
+          "characters_all": 1194,
           "nonblank_lines": 47,
-          "utf8_bytes": 1189,
-          "sha256": "f660397e1551be4cf28a5488ed0615953bcf2a52ee350db0687a37e81deb4305"
+          "utf8_bytes": 1194,
+          "sha256": "53676173c3b0fe0cccc33ae76fe87451577b124b7582b25b1019a6c6e5785e0b"
         },
         "foreign": {
           "characters_nonwhitespace": 532,
@@ -3989,11 +3989,11 @@
           "sha256": "ede9d0a5d553ee57534b2a1b34eedc3c317ff43ef6a561e280d373602db82886"
         },
         "lmx_functional": {
-          "characters_nonwhitespace": 795,
-          "characters_all": 1189,
+          "characters_nonwhitespace": 800,
+          "characters_all": 1194,
           "nonblank_lines": 47,
-          "utf8_bytes": 1189,
-          "sha256": "f660397e1551be4cf28a5488ed0615953bcf2a52ee350db0687a37e81deb4305"
+          "utf8_bytes": 1194,
+          "sha256": "53676173c3b0fe0cccc33ae76fe87451577b124b7582b25b1019a6c6e5785e0b"
         }
       },
       "implementation_links": {
@@ -4021,16 +4021,16 @@
           "parser_execution": "NOT_RUN"
         },
         "functional": {
-          "code": "Resource:\n    int: value 42\n    int: width 8\n\nEvent:\n    int: phase\n    int: failed\n    int: events 0\n    int: failure 0\n    run:\n        throws: ResourceFailure\n        node\\events := node\\events * 10 + phase\n        if: failed\n            node\\failure := phase\n            throw: ResourceFailure(phase)\n\nAcquire:\n    int: mode\n    return: @\n    open:\n        throws: copy(Event\\run\\throws)\n        Event\\run(1; mode = 2)\n        return: Resource\n\nAction:\n    int: mode\n    @: resource\n    return: int\n    use:\n        throws: copy(Event\\run\\throws)\n        Event\\run(2; mode = 1 || mode = 4)\n        return: resource\\value + resource\\width\n\nRelease:\n    int: mode\n    @: resource\n    close:\n        throws: copy(Event\\run\\throws)\n        Event\\run(3; mode = 3 || mode = 4)\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(bracket\\throws) copy(partial\\throws)\n        Event\\events := 0\n        int: result \\bracket(partial(@Acquire\\open; (mode)); partial(@Release\\close; (mode)); partial(@Action\\use; (mode)))\n        return: (result; Event\\events)\n        catch:\n            @: outcome\n            FxCallFailure:\n                return: (-Event\\failure; Event\\events)\n",
+          "code": "Resource:\n    int: value 42\n    int: width 8\n\nEvent:\n    int: phase\n    int: failed\n    int: events 0\n    int: failure 0\n    run:\n        throws: ResourceFailure\n        node\\events := node\\events * 10 + phase\n        if: failed\n            node\\failure := phase\n            throw: ResourceFailure(phase)\n\nAcquire:\n    int: mode\n    return: @\n    open:\n        throws: copy(@Event\\run\\throws)\n        Event\\run(1; mode = 2)\n        return: Resource\n\nAction:\n    int: mode\n    @: resource\n    return: int\n    use:\n        throws: copy(@Event\\run\\throws)\n        Event\\run(2; mode = 1 || mode = 4)\n        return: resource\\value + resource\\width\n\nRelease:\n    int: mode\n    @: resource\n    close:\n        throws: copy(@Event\\run\\throws)\n        Event\\run(3; mode = 3 || mode = 4)\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(@bracket\\throws) copy(@partial\\throws)\n        Event\\events := 0\n        int: result \\bracket(partial(@Acquire\\open; (mode)); partial(@Release\\close; (mode)); partial(@Action\\use; (mode)))\n        return: (result; Event\\events)\n        catch:\n            @: outcome\n            FxCallFailure:\n                return: (-Event\\failure; Event\\events)\n",
           "source_file": "source/lmx/S22.lm3",
           "contract_id": "S22",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 795,
-            "characters_with_whitespace": 1189,
+            "characters": 800,
+            "characters_with_whitespace": 1194,
             "nonblank_lines": 47,
-            "utf8_bytes": 1189,
-            "sha256": "f660397e1551be4cf28a5488ed0615953bcf2a52ee350db0687a37e81deb4305"
+            "utf8_bytes": 1194,
+            "sha256": "53676173c3b0fe0cccc33ae76fe87451577b124b7582b25b1019a6c6e5785e0b"
           },
           "core_functions": [
             "bracket",
@@ -4152,15 +4152,15 @@
       },
       "notes_ru": "В стандартном Common Lisp нет функции MEMOIZE: сравнение содержит прикладную реализацию через HASH-TABLE. Процедурный LMX хранит cache и calls в явно переданной MemoState, отдельной для каждого запуска; строки кеша — структуры (key; value), нулевое значение не означает промах. Функциональная форма сохраняет готовую операцию memoize; оба полных исходника учитываются отдельно. Линейный поиск процедурной формы не объявляется хеш-таблицей.",
       "alternatives": [],
-      "lmx": "State:\n    int: calls 0\n\nSquare:\n    int: value\n    return: int\n    run:\n        State\\calls += 1\n        return: value * value\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(memoize\\throws) copy(map\\throws)\n        State\\calls := 0\n        @: result (map items (memoize Square\\run))\n        return: (result; State\\calls)\n",
+      "lmx": "State:\n    int: calls 0\n\nSquare:\n    int: value\n    return: int\n    run:\n        State\\calls += 1\n        return: value * value\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(@memoize\\throws) copy(@map\\throws)\n        State\\calls := 0\n        @: result (map items (memoize Square\\run))\n        return: (result; State\\calls)\n",
       "foreign": "(defun example (items)\n  (let ((cache (make-hash-table :test #'eql)) (calls 0))\n    (flet ((square (x)\n             (multiple-value-bind (value present) (gethash x cache)\n               (if present value\n                   (progn (incf calls)\n                          (setf (gethash x cache) (* x x)))))))\n      (list (mapcar #'square items) calls))))\n",
       "counts": {
         "lmx": {
-          "characters_nonwhitespace": 230,
-          "characters_all": 346,
+          "characters_nonwhitespace": 232,
+          "characters_all": 348,
           "nonblank_lines": 16,
-          "utf8_bytes": 346,
-          "sha256": "1169e8e1efdfaaae4b2a3ab531d45512b26d29438d3a42c8843236220f436ed8"
+          "utf8_bytes": 348,
+          "sha256": "25dcba5db31523361d52598834d530656ae84074672f3da0b776f0eea19b7a6d"
         },
         "foreign": {
           "characters_nonwhitespace": 231,
@@ -4170,18 +4170,18 @@
           "sha256": "9c41bb2782bfd49cc244e0b1199c5e3c0420ebb0281a0c696ac8e8b05ceec858"
         },
         "lmx_procedural": {
-          "characters_nonwhitespace": 539,
-          "characters_all": 866,
+          "characters_nonwhitespace": 542,
+          "characters_all": 869,
           "nonblank_lines": 33,
-          "utf8_bytes": 866,
-          "sha256": "765b11d2624e93d0448a5793fdf8b616f95e3ca9c9a6be5092fecae14c1550dc"
+          "utf8_bytes": 869,
+          "sha256": "bcf68835041e8f7b6c695f8b00c84c0892d092ab0de091969f4f3e917e973b95"
         },
         "lmx_functional": {
-          "characters_nonwhitespace": 230,
-          "characters_all": 346,
+          "characters_nonwhitespace": 232,
+          "characters_all": 348,
           "nonblank_lines": 16,
-          "utf8_bytes": 346,
-          "sha256": "1169e8e1efdfaaae4b2a3ab531d45512b26d29438d3a42c8843236220f436ed8"
+          "utf8_bytes": 348,
+          "sha256": "25dcba5db31523361d52598834d530656ae84074672f3da0b776f0eea19b7a6d"
         }
       },
       "implementation_links": {
@@ -4195,32 +4195,32 @@
       "style_note": "Обе записи сохраняют полный договор; процедурная раскрывает прикладной обход, функциональная использует общие операции/Expression без копии ядрового алгоритма.",
       "lmx_variants": {
         "procedural": {
-          "code": "MemoState:\n    []@: cache []\n    int: calls 0\n\nMemo:\n    @: state\n    int: value\n    return: int\n    get:\n        throws: copy(sys\\resize\\throws)\n        int: i 0\n        while: i < length(state\\cache)\n            @: row state\\cache[i]\n            if: \\row[0] = value\n                return: \\row[1]\n            i += 1\n        int: square value * value\n        state\\calls += 1\n        sys\\resize(state\\cache; i + 1)\n        state\\cache[i] := (value; square)\n        return: square\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(sys\\resize\\throws) copy(Memo\\get\\throws)\n        @: state ([]@: cache []; int: calls 0)\n        []int: result []\n        sys\\resize(result; length(items))\n        int: i 0\n        while: i < length(items)\n            result[i] := Memo\\get(state; items[i])\n            i += 1\n        return: (result; state\\calls)\n",
+          "code": "MemoState:\n    []@: cache []\n    int: calls 0\n\nMemo:\n    @: state\n    int: value\n    return: int\n    get:\n        throws: copy(@sys\\resize\\throws)\n        int: i 0\n        while: i < length(state\\cache)\n            @: row state\\cache[i]\n            if: \\row[0] = value\n                return: \\row[1]\n            i += 1\n        int: square value * value\n        state\\calls += 1\n        sys\\resize(state\\cache; i + 1)\n        state\\cache[i] := (value; square)\n        return: square\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(@sys\\resize\\throws) copy(@Memo\\get\\throws)\n        @: state ([]@: cache []; int: calls 0)\n        []int: result []\n        sys\\resize(result; length(items))\n        int: i 0\n        while: i < length(items)\n            result[i] := Memo\\get(state; items[i])\n            i += 1\n        return: (result; state\\calls)\n",
           "source_file": "source/lmx/procedural/S23.lm3",
           "contract_id": "S23",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 539,
-            "characters_with_whitespace": 866,
+            "characters": 542,
+            "characters_with_whitespace": 869,
             "nonblank_lines": 33,
-            "utf8_bytes": 866,
-            "sha256": "765b11d2624e93d0448a5793fdf8b616f95e3ca9c9a6be5092fecae14c1550dc"
+            "utf8_bytes": 869,
+            "sha256": "bcf68835041e8f7b6c695f8b00c84c0892d092ab0de091969f4f3e917e973b95"
           },
           "core_functions": [],
           "metrics_status": "current",
           "parser_execution": "NOT_RUN"
         },
         "functional": {
-          "code": "State:\n    int: calls 0\n\nSquare:\n    int: value\n    return: int\n    run:\n        State\\calls += 1\n        return: value * value\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(memoize\\throws) copy(map\\throws)\n        State\\calls := 0\n        @: result (map items (memoize Square\\run))\n        return: (result; State\\calls)\n",
+          "code": "State:\n    int: calls 0\n\nSquare:\n    int: value\n    return: int\n    run:\n        State\\calls += 1\n        return: value * value\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(@memoize\\throws) copy(@map\\throws)\n        State\\calls := 0\n        @: result (map items (memoize Square\\run))\n        return: (result; State\\calls)\n",
           "source_file": "source/lmx/S23.lm3",
           "contract_id": "S23",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 230,
-            "characters_with_whitespace": 346,
+            "characters": 232,
+            "characters_with_whitespace": 348,
             "nonblank_lines": 16,
-            "utf8_bytes": 346,
-            "sha256": "1169e8e1efdfaaae4b2a3ab531d45512b26d29438d3a42c8843236220f436ed8"
+            "utf8_bytes": 348,
+            "sha256": "25dcba5db31523361d52598834d530656ae84074672f3da0b776f0eea19b7a6d"
           },
           "core_functions": [
             "memoize",
@@ -4317,15 +4317,15 @@
       },
       "notes_ru": "В первичный исходник включены producer и worker. Симметричный хостовый bootstrap вынесен в source/common-lisp/S24_host.lisp; он создаёт mailbox/thread и ждёт завершения. Это действующие API SBCL, а не модель в одном потоке.\n\nMessage имеют отдельные арены; host заранее передаёт адреса worker и collector и данные items. Адресованные методы приведены полностью: WorkerMessage/Add/add, WorkerMessage/Finish/finish, CollectorMessage/accept. post не считается синхронным join. Producer сохраняется до обработки его pending reply, worker заканчивается только после finish, collector — после результата. Полный L3 bootstrap и parser fixture post в текущем пакете отсутствуют, поэтому пример исключён из суммарных отношений размеров. Send получает worker явным захваченным префиксом partial; foldl передаёт оставшиеся state и value. Это не динамическая передача поля worker.",
       "alternatives": [],
-      "lmx": "ProducerMessage:\n    []int: items\n    @: worker\n    @: collector\n    Send:\n        @: worker\n        int: state\n        int: value\n        return: int\n        send:\n            post:\n                ask:\n                    worker\\Add\\add(value := value)\n            ---\n            return: state\n    ---\n    start:\n        throws: copy(foldl\\throws) copy(record\\throws) copy(partial\\throws)\n        foldl(items; (0 record); partial(@Send\\send; (worker)))\n        post:\n            ask:\n                worker\\Finish\\finish()\n            answer:\n                collector\\accept\n\nWorkerMessage:\n    int: total 0\n    Add:\n        int: value\n        add:\n            @: owner parent(node)\n            owner\\total += value\n    ---\n    Finish:\n        return: int\n        finish:\n            @: owner parent(node)\n            success := 1\n            return: owner\\total\n\nCollectorMessage:\n    int: value\n    int: result 0\n    int: completed 0\n    accept:\n        node\\result := value\n        node\\completed := 1\n        success := 1\n",
+      "lmx": "ProducerMessage:\n    []int: items\n    @: worker\n    @: collector\n    Send:\n        @: worker\n        int: state\n        int: value\n        return: int\n        send:\n            post:\n                ask:\n                    worker\\Add\\add(value := value)\n            ---\n            return: state\n    ---\n    start:\n        throws: copy(@foldl\\throws) copy(@record\\throws) copy(@partial\\throws)\n        foldl(items; (0 record); partial(@Send\\send; (worker)))\n        post:\n            ask:\n                worker\\Finish\\finish()\n            answer:\n                collector\\accept\n\nWorkerMessage:\n    int: total 0\n    Add:\n        int: value\n        add:\n            @: owner parent(node)\n            owner\\total += value\n    ---\n    Finish:\n        return: int\n        finish:\n            @: owner parent(node)\n            success := 1\n            return: owner\\total\n\nCollectorMessage:\n    int: value\n    int: result 0\n    int: completed 0\n    accept:\n        node\\result := value\n        node\\completed := 1\n        success := 1\n",
       "foreign": "(require :sb-concurrency)\n\n(defun worker (inbox)\n  (loop for message = (sb-concurrency:receive-message inbox)\n        until (eq message :stop)\n        sum message))\n\n(defun produce (inbox items)\n  (dolist (item items) (sb-concurrency:send-message inbox item))\n  (sb-concurrency:send-message inbox :stop))\n",
       "counts": {
         "lmx": {
-          "characters_nonwhitespace": 577,
-          "characters_all": 1030,
+          "characters_nonwhitespace": 580,
+          "characters_all": 1033,
           "nonblank_lines": 46,
-          "utf8_bytes": 1030,
-          "sha256": "d60514c38e03181cde474c23c47d4ba6dd344c74170fd687d9c0bf5e9a77e86e"
+          "utf8_bytes": 1033,
+          "sha256": "2b2e0e8e230aeee254cda742d948c026b6147b87458160ac0b9ea162a2b4297b"
         },
         "foreign": {
           "characters_nonwhitespace": 251,
@@ -4342,11 +4342,11 @@
           "sha256": "48987844bc8227348e33de2c544c90365fb55d26433dc28faa52d92a2e4e87f6"
         },
         "lmx_functional": {
-          "characters_nonwhitespace": 577,
-          "characters_all": 1030,
+          "characters_nonwhitespace": 580,
+          "characters_all": 1033,
           "nonblank_lines": 46,
-          "utf8_bytes": 1030,
-          "sha256": "d60514c38e03181cde474c23c47d4ba6dd344c74170fd687d9c0bf5e9a77e86e"
+          "utf8_bytes": 1033,
+          "sha256": "2b2e0e8e230aeee254cda742d948c026b6147b87458160ac0b9ea162a2b4297b"
         }
       },
       "implementation_links": {
@@ -4379,16 +4379,16 @@
           "parser_execution": "NOT_RUN"
         },
         "functional": {
-          "code": "ProducerMessage:\n    []int: items\n    @: worker\n    @: collector\n    Send:\n        @: worker\n        int: state\n        int: value\n        return: int\n        send:\n            post:\n                ask:\n                    worker\\Add\\add(value := value)\n            ---\n            return: state\n    ---\n    start:\n        throws: copy(foldl\\throws) copy(record\\throws) copy(partial\\throws)\n        foldl(items; (0 record); partial(@Send\\send; (worker)))\n        post:\n            ask:\n                worker\\Finish\\finish()\n            answer:\n                collector\\accept\n\nWorkerMessage:\n    int: total 0\n    Add:\n        int: value\n        add:\n            @: owner parent(node)\n            owner\\total += value\n    ---\n    Finish:\n        return: int\n        finish:\n            @: owner parent(node)\n            success := 1\n            return: owner\\total\n\nCollectorMessage:\n    int: value\n    int: result 0\n    int: completed 0\n    accept:\n        node\\result := value\n        node\\completed := 1\n        success := 1\n",
+          "code": "ProducerMessage:\n    []int: items\n    @: worker\n    @: collector\n    Send:\n        @: worker\n        int: state\n        int: value\n        return: int\n        send:\n            post:\n                ask:\n                    worker\\Add\\add(value := value)\n            ---\n            return: state\n    ---\n    start:\n        throws: copy(@foldl\\throws) copy(@record\\throws) copy(@partial\\throws)\n        foldl(items; (0 record); partial(@Send\\send; (worker)))\n        post:\n            ask:\n                worker\\Finish\\finish()\n            answer:\n                collector\\accept\n\nWorkerMessage:\n    int: total 0\n    Add:\n        int: value\n        add:\n            @: owner parent(node)\n            owner\\total += value\n    ---\n    Finish:\n        return: int\n        finish:\n            @: owner parent(node)\n            success := 1\n            return: owner\\total\n\nCollectorMessage:\n    int: value\n    int: result 0\n    int: completed 0\n    accept:\n        node\\result := value\n        node\\completed := 1\n        success := 1\n",
           "source_file": "source/lmx/S24.lm3",
           "contract_id": "S24",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 577,
-            "characters_with_whitespace": 1030,
+            "characters": 580,
+            "characters_with_whitespace": 1033,
             "nonblank_lines": 46,
-            "utf8_bytes": 1030,
-            "sha256": "d60514c38e03181cde474c23c47d4ba6dd344c74170fd687d9c0bf5e9a77e86e"
+            "utf8_bytes": 1033,
+            "sha256": "2b2e0e8e230aeee254cda742d948c026b6147b87458160ac0b9ea162a2b4297b"
           },
           "core_functions": [
             "foldl",

@@ -1,0 +1,52 @@
+# DRAFT ordinary receivers over ports.lmx. Production P0/translator/runtime:
+# NOT_RUN. Providers must be supplied; there are no success stubs or sys exports.
+
+ArrayActualType:
+    @ArrayDescriptorPort: port
+    @: source
+    required: port source
+    return: @
+    get:
+        throws: BridgeLowerError
+        return: port\actualType(source := source)
+
+ArrayRank:
+    @ArrayDescriptorPort: port
+    @: source
+    required: port source
+    return: size_t
+    get:
+        throws: BridgeLowerError
+        @: actual port\actualType(source := source)
+        return: port\typeRank(arrayType := actual)
+
+ArrayAxis:
+    @ArrayDescriptorPort: port
+    @: source
+    size_t: axis
+    required: port source axis
+    return: @ArrayAxisConstraint
+    get:
+        throws: BridgeLowerError
+        @: actual port\actualType(source := source)
+        return: port\typeAxis(arrayType := actual; axis := axis)
+
+ArrayExtent:
+    @ArrayDescriptorPort: port
+    @: source
+    size_t: axis
+    required: port source axis
+    return: size_t
+    get:
+        throws: BridgeLowerError
+        return: port\extent(source := source; axis := axis)
+
+ArrayDenseStride:
+    @ArrayDescriptorPort: port
+    @: source
+    size_t: axis
+    required: port source axis
+    return: size_t
+    get:
+        throws: BridgeLowerError
+        return: port\denseStride(source := source; axis := axis)

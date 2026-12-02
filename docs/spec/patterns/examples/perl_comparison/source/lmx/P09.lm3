@@ -2,6 +2,6 @@ Example:
     []int: items
     return: @
     run:
-        throws: copy(unique\throws)
+        throws: copy(@unique\throws)
         @: selected unique(items)
         return: (selected; length(items) - length(selected))

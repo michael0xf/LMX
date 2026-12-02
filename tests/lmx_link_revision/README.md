@@ -1,9 +1,9 @@
 # LMX link and argument revision — pending acceptance cases
 
-These sources encode the final 1 December rules. They are acceptance expectations,
+These sources encode the link/argument rules, reviewed against the 2 December revision. They are acceptance expectations,
 not execution receipts. Run each source in a fresh independent fixture. The
-archive contains documentation and examples; it does not supply a working LMX
-compiler/interpreter to execute these tests here.
+archive includes an outdated `selfbuild` implementation for reference; it does
+not establish a current compiler/interpreter for these acceptance cases.
 
 The ten cases cover static and computed nonoperator `lmx` expansion, a computed
 operator link, explicit whole-pointer passing, duplicate-variable rejection,

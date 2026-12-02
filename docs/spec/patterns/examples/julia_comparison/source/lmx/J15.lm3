@@ -10,5 +10,5 @@ Example:
     int: limit
     return: @
     run:
-        throws: copy(partial\throws) copy(index\throws)
+        throws: copy(@partial\throws) copy(@index\throws)
         return: index(xs; partial(@Above\accepts; (limit)))

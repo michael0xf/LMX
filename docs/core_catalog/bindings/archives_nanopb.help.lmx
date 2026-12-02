@@ -79,7 +79,7 @@ C99Help_archives_nanopb:
             required: request observeOutputBytes observeBytesWritten
             return: int
             check:
-                throws: BridgeLowerError copy(observeOutputBytes\throws) copy(observeBytesWritten\throws)
+                throws: BridgeLowerError copy(@observeOutputBytes\throws) copy(@observeBytesWritten\throws)
                 @C99Help_archives_nanopb\Contracts\ObserveOutputBytes: savedOutputBytes observeOutputBytes
                 @C99Help_archives_nanopb\Contracts\ObserveBytesWritten: savedBytesWritten observeBytesWritten
                 @BridgeData\CallRequest: activeRequest request

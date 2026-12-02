@@ -143,8 +143,8 @@ lane_body:
         @c.LmxMsg: message (cast: (@c.LmxMsg) c.lmx_thread_message(t))
         \value := \value + 1
         \id := (cast: (int) c.lmx_manager_running_thread_id())
-        message\success: 1
-        message\running: 0
+        message\success := 1
+        message\running := 0
         if: out != 0
             \out := dest
         return: 0
@@ -195,7 +195,7 @@ thread_values:
             return: 3
         if: c.lmx_arena_ref_store(cg, 0U, (cast: (@) value)) != 0 || c.lmx_arena_ref_store(cg, 1U, (cast: (@) child)) != 0 || c.lmx_arena_ref_store(cg, 2U, (cast: (@) id)) != 0 || c.lmx_arena_ref_store(cg, 3U, (cast: (@) binding)) != 0 || c.lmx_arena_ref_store(pg, 0U, (cast: (@) child)) != 0
             return: 4
-        cg\native: (cast: (c.LmxEntry) c.lane_body)
+        cg\native := (cast: (c.LmxEntry) c.lane_body)
         @c.LmxSchedule: slot (cast: (@c.LmxSchedule) child\slot)
         if: c.lmx_thread_child_add(parent, child, @ pa) != 0 || c.lmx_manager_running_init(@ manager) != 0 || c.lmx_manager_running_add(@ manager, slot) != 0 || c.lmx_schedule_wait(slot, c.lmx_clock_ticks()) != 0
             return: 5
@@ -408,8 +408,8 @@ walker_boundary_values:
         c.memset((cast: (@) (@ activation)), 0, c.sizeof(c.LmxWalkFrame))
         if: c.lmx_arena_open(@ arena) != 0
             return: 1
-        activation\arena: @ arena
-        activation\context: @ context
+        activation\arena := @ arena
+        activation\context := @ context
         @c.Lmx: graph (cast: (@c.Lmx) c.lmx_node_new_owned(@ arena))
         @c.Lmx: callable (cast: (@c.Lmx) c.lmx_walk_plain(@ arena, graph, 1U))
         @c.Lmx: header (cast: (@c.Lmx) c.lmx_walk_plain(@ arena, callable, 2U))
@@ -479,8 +479,8 @@ physical_negative_values:
         @int: scalar (cast: (@int) c.lmx_scalar_new_physical_profiled(@ arena, immutable_int, 0))
         @c.LmxArray: numbers (cast: (@c.LmxArray) c.lmx_array_new_child_profiled(graph, immutable_array, 2U, @ arena, 0))
         @list: c.lmx_list_new_sized_profiled(immutable_list, 5U, @ arena, 0)
-        @pointer_a: c.lmx_pointer_new_typed_profiled(immutable_pointer, @ arena, 0, sizeof(@int), c.probe_read, c.probe_write)
-        @pointer_b: c.lmx_pointer_new_typed_profiled(immutable_pointer, @ arena, 0, sizeof(@int), c.probe_read, c.probe_write)
+        @: pointer_a c.lmx_pointer_new_typed_profiled(immutable_pointer, @ arena, 0, sizeof(@int), c.probe_read, c.probe_write)
+        @: pointer_b c.lmx_pointer_new_typed_profiled(immutable_pointer, @ arena, 0, sizeof(@int), c.probe_read, c.probe_write)
         if: graph = 0 || scalar = 0 || numbers = 0 || list = 0 || pointer_a = 0 || pointer_b = 0
             return: 2
         if: c.lmx_arena_refs_open_owned(@ arena, graph, 6U) != 0
@@ -529,7 +529,7 @@ physical_negative_values:
             failed := failed + 1
         if: c.lmx_list_len(list) != 5U || c.lmx_list_cap(list) != old_capacity || c.lmx_list_data(list) != (cast: (@) list_cells) || c.lmx_list_value(list, 0U) != (cast: (@) graph) || c.lmx_list_value(list, 1U) != list || removed != (cast: (@) graph)
             failed := failed + 1
-        @mutable_list: c.lmx_list_new_owned(c.LMX_TYPE_ARRAY_OF_LMX, @ arena)
+        @: mutable_list c.lmx_list_new_owned(c.LMX_TYPE_ARRAY_OF_LMX, @ arena)
         if: mutable_list = 0
             return: 8
         size_t: initial_capacity c.lmx_list_cap(mutable_list)

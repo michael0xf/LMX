@@ -83,7 +83,7 @@ C99Help_media_jo_mp1:
             required: request observeOutputSamples
             return: int
             check:
-                throws: BridgeLowerError copy(observeOutputSamples\throws)
+                throws: BridgeLowerError copy(@observeOutputSamples\throws)
                 @C99Help_media_jo_mp1\Contracts\ObserveOutputSamples: savedOutputSamples observeOutputSamples
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_media_jo_mp1\Examples\usage\run(request := activeRequest)

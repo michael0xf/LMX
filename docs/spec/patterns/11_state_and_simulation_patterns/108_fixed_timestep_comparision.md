@@ -50,7 +50,7 @@ SimulationMake:
                 throw: TimeOverflow()
             total += elapsed
             i += 1
-        @: state (copy(@SimulationState))
+        @: state (merge(@SimulationState; ()))
         state\step := step
         return: state
 
@@ -75,7 +75,7 @@ Frames:
     []int: deltas
     return: @
     run:
-        throws: copy(SimulationMake\make\throws) copy(sys\resize\throws)
+        throws: copy(@SimulationMake\make\throws) copy(@sys\resize\throws)
         @: state SimulationMake\make(step; deltas)
         []@: output []
         sys\resize(output; length(deltas))
@@ -84,7 +84,8 @@ Frames:
             state\lag += deltas[frame]
             while: state\lag >= step
                 Tick\update(state)
-            output[frame] := (copy(state))
+            @: snapshot (merge(state; ()))
+            output[frame] := snapshot
             frame += 1
         return: output
 ```
@@ -106,8 +107,8 @@ Frame:
     int: elapsed
     return: @
     advance:
-        throws: copy(foldl\throws) copy(range\throws)
-        @: next (copy(state))
+        throws: copy(@foldl\throws) copy(@range\throws)
+        @: next (merge(state; ()))
         next\lag += elapsed
         foldl(range(0; next\lag / next\step); next; @TickFold\advance)
         return: FxStdPair\make(next; next)
@@ -117,7 +118,7 @@ Frames:
     []int: deltas
     return: @
     run:
-        throws: copy(SimulationMake\make\throws) copy(mapAccumL\throws)
+        throws: copy(@SimulationMake\make\throws) copy(@mapAccumL\throws)
         @: initial SimulationMake\make(step; deltas)
         @: result mapAccumL(deltas; initial; @Frame\advance)
         return: result\second
@@ -228,8 +229,8 @@ A finite delta stream feeds a fixed-step accumulator. Each whole step performs a
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 914 | 53 |
-| LMX — функциональный | 1094 | 61 |
+| LMX — процедурный | 942 | 54 |
+| LMX — функциональный | 1106 | 61 |
 | C++ | 713 | 28 |
 | JavaScript | <span style="color:#176233"><u>501</u></span> | 20 |
 

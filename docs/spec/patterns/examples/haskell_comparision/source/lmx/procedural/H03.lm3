@@ -13,7 +13,7 @@ Curry:
     return: @
     capture:
         @: instance (merge(@CapturePrototype; ()))
-        @: owner parent(instance\inputs)
+        @: owner parent(@instance\inputs)
         owner\saved := first
         owner\binary := binary
         return: @instance\inputs\apply

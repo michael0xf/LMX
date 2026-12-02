@@ -101,7 +101,7 @@ C99Help_embeddings_static_embeddings:
             required: request observeStatusOrdinal observeFirstMean observeSecondMean
             return: int
             check:
-                throws: BridgeLowerError copy(observeStatusOrdinal\throws) copy(observeFirstMean\throws) copy(observeSecondMean\throws)
+                throws: BridgeLowerError copy(@observeStatusOrdinal\throws) copy(@observeFirstMean\throws) copy(@observeSecondMean\throws)
                 @C99Help_embeddings_static_embeddings\Contracts\ObserveStatusOrdinal: savedStatusOrdinal observeStatusOrdinal
                 @C99Help_embeddings_static_embeddings\Contracts\ObserveFirstMean: savedFirstMean observeFirstMean
                 @C99Help_embeddings_static_embeddings\Contracts\ObserveSecondMean: savedSecondMean observeSecondMean

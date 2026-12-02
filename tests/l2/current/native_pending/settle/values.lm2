@@ -66,7 +66,7 @@ main:
         @c.LmxManagerApi: api (cast: (@c.LmxManagerApi) c.lmx_manager_api(@ manager))
         c.LmxManagerCount: count_fn 0
         @c.LmxManagerCount: count_cell @ count_fn
-        \count_cell: (cast: (c.LmxManagerCount) api\count)
+        \count_cell := (cast: (c.LmxManagerCount) api\count)
         size_t: reported count_fn(@ manager)
         if: reported != 1U || c.lmx_service_count(@ service) != 2U || c.lmx_service_find(@ service, (cast: (@) child)) != (cast: (@) child)
             failed := failed + 1
@@ -78,9 +78,9 @@ main:
         if: live_count != 1 || cm\running != 1 || cm\handoff_ready != 0
             failed := failed + 1
         # No lane was started: the serialized owner supplies the completed flags.
-        cm\running: 0
-        cm\success: 0
-        cm\handoff_ready: 1
+        cm\running := 0
+        cm\success := 0
+        cm\handoff_ready := 1
         if: c.lmx_settle_children(parent, @ pa, @ service, @ manager, 2U) != 0
             failed := failed + 1
         int: after_count (cast: (int) c.lmx_thread_child_count(parent))
@@ -104,8 +104,8 @@ main:
         c.printf("SETTLE live=%d after=%d parent-kind=%d child-kind=%d\n", live_count, after_count, parent_kind, child_kind)
         c.printf("SETTLE value=%d expected=%d\n", actual, argc + 41 + argc)
         c.printf("SERVICE callback-count=%zu after=%zu routes=%zu\n", reported, after_reported, routes)
-        pm\running: 0
-        pm\handoff_ready: 1
+        pm\running := 0
+        pm\handoff_ready := 1
         if: c.lmx_service_unregister(@ service, parent) != 0 || c.lmx_service_release(@ service) != 0 || c.lmx_thread_mail_close(@ pa, parent) != 0 || c.lmx_arena_release(@ ca) != 0 || c.lmx_arena_release(@ pa) != 0
             failed := failed + 1
         c.printf("SETTLE failed=%d\n", failed)

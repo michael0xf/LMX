@@ -138,7 +138,11 @@ FxKernelArrayAdmitAPI :: (@: target; @: value; return: @)
 FxKernelArrayWriteAPI :: (@: target; int: index; @: value)
 
 # arrayInfo -> arrayType/elementType as canonical TypeRef references, plus
-# elementBits/dense/maxLength as int metadata. Full types preserve models and
+# elementBits/dense/maxLength as int metadata. arrayType is the normalized
+# unconstrained LINEAR result requirement built from the full element TypeRef;
+# it is not the source's actual TYPE, rank or axis constraints. Query those from
+# the shared descriptor through types/array_descriptors/README.ru.md instead.
+# Full types preserve models and
 # pointer levels; maxLength bounds the
 # actual index AND byte-size arithmetic, not currently available free memory.
 # arrayRead returns a direct stored []@ value or a stable dense-T record using

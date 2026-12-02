@@ -60,7 +60,9 @@ Production p0/build/run — `-`, класс `не проверен`, Graph — N
 Пути places относительно каталога, содержащего docs. Нормализация — LF и один
 завершающий LF; другие байты сохраняются. Повторная генерация из docs:
 `python spec/tools/register_array_expression_examples.py`; проверка — `--check`.
-[SHA-256 и ожидания](../../../validation/array_expression_examples_20261130.json).
+[Текущие SHA-256 и ожидания](../../../validation/array_expression_examples_20261202_v5.json).
+[Прежняя сверка](../../../validation/array_expression_examples_20261130.json)
+сохранена с исходными байтами и не относится к изменённым источникам.
 """
     outputs[EXAMPLES / "negative/README.md"] = """# Отдельная диагностика inline singleton
 
@@ -69,8 +71,10 @@ Production p0/build/run — `-`, класс `не проверен`, Graph — N
 диагностика транслятора либо интерпретатора, без нового catchable exception.
 Полный текст и ожидание — в [общем README](../README.md). Production NOT_RUN.
 """
-    outputs[SPEC / "validation/array_expression_examples_20261130.json"] = json.dumps({
+    outputs[SPEC / "validation/array_expression_examples_20261202_v5.json"] = json.dumps({
         "revision": metadata["revision"], "status": "SOURCE_MD_SYNC_PASS",
+        "review_archive": "LMX-2-Dec-2026-5.tar.gz",
+        "historical_reports": ["validation/array_expression_examples_20261130.json"],
         "scope": "Additive Array-expression examples; no production execution",
         "examples": len(cases), "places": len(places), "cases": reports,
     }, ensure_ascii=False, indent=2) + "\n"

@@ -4,7 +4,7 @@ Example:
     int: offset
     return: @
     run:
-        throws: copy(sys\resize\throws)
+        throws: copy(@sys\resize\throws)
         []int: calibrated []
         sys\resize(calibrated; length(items))
         int: total 0

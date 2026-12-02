@@ -1,0 +1,9 @@
+NumericAddressData:
+    int: initial 17
+
+NumericAddressAdmission:
+    return: int
+    run:
+        @int: selected @NumericAddressData\initial
+        selected := 16384
+        return: \selected

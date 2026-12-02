@@ -90,7 +90,7 @@ C99Help_netsurf_extra_libnsbmp:
             required: request observeIsNonNull observeSelectedWidth observeSelectedHeight
             return: int
             check:
-                throws: BridgeLowerError copy(observeIsNonNull\throws) copy(observeSelectedWidth\throws) copy(observeSelectedHeight\throws)
+                throws: BridgeLowerError copy(@observeIsNonNull\throws) copy(@observeSelectedWidth\throws) copy(@observeSelectedHeight\throws)
                 @C99Help_netsurf_extra_libnsbmp\Contracts\ObserveIsNonNull: savedIsNonNull observeIsNonNull
                 @C99Help_netsurf_extra_libnsbmp\Contracts\ObserveSelectedWidth: savedSelectedWidth observeSelectedWidth
                 @C99Help_netsurf_extra_libnsbmp\Contracts\ObserveSelectedHeight: savedSelectedHeight observeSelectedHeight

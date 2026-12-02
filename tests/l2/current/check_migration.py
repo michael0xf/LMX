@@ -40,6 +40,17 @@ def check(root):
             verify(row['current'], row['current_sha256'], 'current_l2_hash')
             if row.get('source_role') not in ('DATA_FRAGMENT', 'R0_CODE', 'P0_GRAPH_INPUT', 'PURE_GRAPH'):
                 issues.append({'kind': 'missing_source_role', 'path': row['current']})
+            if '/native_pending/' in row['current']:
+                if row.get('migration_status') != 'BLOCKED_CURRENT_ABI' or row.get('current_language_conformance') != 'NOT_ESTABLISHED':
+                    issues.append({'kind': 'native_reference_promoted_without_rebase', 'path': row['current']})
+                if not row.get('abi_rebase_requirement'):
+                    issues.append({'kind': 'missing_native_rebase_reason', 'path': row['current']})
+            review = row.get('revision_2026_12_02')
+            if review:
+                verify(review['incoming_source'], review['incoming_sha256'], 'incoming_pending_history_hash')
+                expected_id = 'l2-20261202-' + row['current_sha256'][:16]
+                if row.get('source_revision_id') != expected_id:
+                    issues.append({'kind': 'revised_source_identity', 'path': row['current']})
         elif not row.get('blocker') and not row.get('limitations'):
             issues.append({'kind': 'unexplained_removed_rule', 'path': name})
         if row.get('removed_historical_source') and (root / row['removed_historical_source']).exists():
@@ -109,6 +120,7 @@ def check(root):
             'status': 'STATIC_MAPPING_FAIL' if issues else 'STATIC_MAPPING_PASS',
             'l2_original_sources': len(originals), 'l2_current_sources': len(selected),
             'l2_removed_rule_cases': len(originals)-len(selected),
+            'l2_blocked_current_abi_sources': sum(row.get('migration_status') == 'BLOCKED_CURRENT_ABI' for row in migration['cases']),
             'parser_exact_unchanged_records': len(exact), 'pending_mapping_records': records,
             'pending_source_files': len(pending_sources),
             'dynamic_mirror_sources': len(dynamic['sources']), 'dynamic_l2_endpoints': len(dynamic_l2), 'issues': issues,

@@ -1,0 +1,362 @@
+{
+  "scope": [
+    "docs",
+    "design",
+    "tests"
+  ],
+  "baseline_root": "/workspace/scratch/440a6671cc93/review_20261202_v5/baseline/LMX",
+  "work_root": "/workspace/scratch/440a6671cc93/review_20261202_v5/work/LMX",
+  "parser": {
+    "package": "marked",
+    "module": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/marked/lib/marked.esm.js",
+    "grammar": "GFM tokenization; code fences and inline code excluded",
+    "headings": "GitHub-style Unicode slugs, duplicate suffixes, explicit HTML id/name anchors; directory fragments resolve README.md when present",
+    "self_test": "PASS"
+  },
+  "limits": {
+    "max_source_bytes": 67108864,
+    "max_single_file_bytes": 8388608,
+    "source_tree_mutation": false
+  },
+  "baseline": {
+    "source_files": 826,
+    "source_bytes": 13773971,
+    "links": 13321,
+    "external_links": 899,
+    "local_links": 12422,
+    "existing_files": 12284,
+    "existing_directories": 34,
+    "anchors_checked": 3244,
+    "parsed_targets": 828,
+    "archival_source_files": 4,
+    "snapshot_sha256": "d1703b88bcd7da1c30567613c82a978f1469a26ce5cfe6872a7095b36afcc6c3",
+    "broken_links": 104,
+    "reasons": {
+      "missing_target": 104
+    }
+  },
+  "work": {
+    "source_files": 836,
+    "source_bytes": 13936740,
+    "links": 13376,
+    "external_links": 900,
+    "local_links": 12476,
+    "existing_files": 12340,
+    "existing_directories": 34,
+    "anchors_checked": 3252,
+    "parsed_targets": 838,
+    "archival_source_files": 5,
+    "snapshot_sha256": "e753bbe2848681a6967b77d14be03f8f2062c9228b540967aea82e11a85b1cea",
+    "broken_links": 102,
+    "reasons": {
+      "missing_target": 102
+    }
+  },
+  "new_broken_links": [],
+  "new_active_broken_links": [],
+  "resolved_baseline_broken_links": [
+    {
+      "source": "tests/l2/dynamic_binding/README.md",
+      "line": 51,
+      "href": "../history/call_data_revision_2026-11-30/lib/lib_m.lm2",
+      "target": "tests/l2/history/call_data_revision_2026-11-30/lib/lib_m.lm2",
+      "fragment": "",
+      "syntax": "link",
+      "label": "lib_m_bump(Model: m)",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "tests/l2/dynamic_binding/README.md",
+      "line": 52,
+      "href": "../history/call_data_revision_2026-11-30/lib/lib_owner.lm2",
+      "target": "tests/l2/history/call_data_revision_2026-11-30/lib/lib_owner.lm2",
+      "fragment": "",
+      "syntax": "link",
+      "label": "lib_owner::try_m",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    }
+  ],
+  "pending_links": [],
+  "unverified_summary": {},
+  "new_unverified_links": [],
+  "existing_broken_sample": [
+    {
+      "source": "docs/runtime_server/ACCEPTANCE.md",
+      "line": 6,
+      "href": "../../next_core_tasks_v3.md#runtime-agent-api-20261127",
+      "target": "next_core_tasks_v3.md",
+      "fragment": "runtime-agent-api-20261127",
+      "syntax": "link",
+      "label": "Полный план",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/runtime_server/CATALOGUE.md",
+      "line": 97,
+      "href": "../../next_core_tasks_v3.md#explicit-compilation-plan",
+      "target": "next_core_tasks_v3.md",
+      "fragment": "explicit-compilation-plan",
+      "syntax": "link",
+      "label": "Пункт явной компиляции",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/runtime_server/MCP.md",
+      "line": 70,
+      "href": "../../tools/lmx_dev/USAGE.md",
+      "target": "tools/lmx_dev/USAGE.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "Руководство",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/runtime_server/MCP.md",
+      "line": 70,
+      "href": "../../tools/lmx_dev/native/README.md",
+      "target": "tools/lmx_dev/native/README.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "Реализация L2",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/runtime_server/MCP.md",
+      "line": 78,
+      "href": "../../tools/lmx_dev/native/README.md",
+      "target": "tools/lmx_dev/native/README.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "Текущая реализация",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/runtime_server/MCP.md",
+      "line": 78,
+      "href": "../../tools/lmx_dev/mcp.json",
+      "target": "tools/lmx_dev/mcp.json",
+      "fragment": "",
+      "syntax": "link",
+      "label": "Конфигурация MCP",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/runtime_server/README.md",
+      "line": 6,
+      "href": "../../next_core_tasks_v3.md#runtime-agent-api-20261127",
+      "target": "next_core_tasks_v3.md",
+      "fragment": "runtime-agent-api-20261127",
+      "syntax": "link",
+      "label": "Очередь и критерии выхода",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/runtime_server/README.md",
+      "line": 13,
+      "href": "../../LMX_blog/2026-11-27-runtime-graph-api.md",
+      "target": "LMX_blog/2026-11-27-runtime-graph-api.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "Формулировка автора",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/runtime_server/README.md",
+      "line": 18,
+      "href": "../../tools/lmx_dev/USAGE.md",
+      "target": "tools/lmx_dev/USAGE.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "Действующий сервис",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/spec/L2_spec_en.md",
+      "line": 1065,
+      "href": "../../include_languages/python/API.md",
+      "target": "include_languages/python/API.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "Session management",
+      "source_class": "historical_notice",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/spec/L2_spec_ru.md",
+      "line": 1056,
+      "href": "../../include_languages/python/API.md",
+      "target": "include_languages/python/API.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "Управление сессией",
+      "source_class": "historical_notice",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/spec/LMX_grammar.en.md",
+      "line": 870,
+      "href": "../../include_languages/python/API.md",
+      "target": "include_languages/python/API.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "Boundary contract",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/spec/LMX_grammar.ru.md",
+      "line": 870,
+      "href": "../../include_languages/python/API.md",
+      "target": "include_languages/python/API.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "Контракт границы",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/spec/LMX_semantics.en.md",
+      "line": 92,
+      "href": "../../include_languages/python/API.md",
+      "target": "include_languages/python/API.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "Direct access contract",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/spec/LMX_semantics.en.md",
+      "line": 94,
+      "href": "../../include_languages/README.md",
+      "target": "include_languages/README.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "Profiles, API, and implementation status",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/spec/LMX_semantics.ru.md",
+      "line": 92,
+      "href": "../../include_languages/python/API.md",
+      "target": "include_languages/python/API.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "Договор прямого обращения",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/spec/LMX_semantics.ru.md",
+      "line": 94,
+      "href": "../../include_languages/README.md",
+      "target": "include_languages/README.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "Профили, API и статусы реализации",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/spec/README.md",
+      "line": 18,
+      "href": "../../include_languages/README.md",
+      "target": "include_languages/README.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "Platform profiles and Python",
+      "source_class": "historical_notice",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/tasks/README.md",
+      "line": 9,
+      "href": "../../next_core_tasks_v3.md#task-coverage-20261126",
+      "target": "next_core_tasks_v3.md",
+      "fragment": "task-coverage-20261126",
+      "syntax": "link",
+      "label": "плане v3",
+      "source_class": "historical_notice",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/tasks/README.md",
+      "line": 23,
+      "href": "24-Nov-2026/STATUS.md",
+      "target": "docs/tasks/24-Nov-2026/STATUS.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "Статус",
+      "source_class": "historical_notice",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/tasks/README.md",
+      "line": 23,
+      "href": "../../next_core_tasks_v3.md#docs-20261124",
+      "target": "next_core_tasks_v3.md",
+      "fragment": "docs-20261124",
+      "syntax": "link",
+      "label": "28",
+      "source_class": "historical_notice",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/tasks/README.md",
+      "line": 23,
+      "href": "../../next_core_tasks_v3.md#expression-reference-array",
+      "target": "next_core_tasks_v3.md",
+      "fragment": "expression-reference-array",
+      "syntax": "link",
+      "label": "29.8.4",
+      "source_class": "historical_notice",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/tasks/README.md",
+      "line": 24,
+      "href": "25-Nov-2026/STATUS.md",
+      "target": "docs/tasks/25-Nov-2026/STATUS.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "Статус",
+      "source_class": "historical_notice",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/tasks/README.md",
+      "line": 24,
+      "href": "../../next_core_tasks_v3.md#docs-20261124",
+      "target": "next_core_tasks_v3.md",
+      "fragment": "docs-20261124",
+      "syntax": "link",
+      "label": "28.7–28.8",
+      "source_class": "historical_notice",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/tasks/README.md",
+      "line": 25,
+      "href": "25-Nov-2026-2/STATUS.md",
+      "target": "docs/tasks/25-Nov-2026-2/STATUS.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "Статус",
+      "source_class": "historical_notice",
+      "reason": "missing_target"
+    }
+  ],
+  "runtime_acceptance": "NOT_RUN; this script checks documents only"
+}

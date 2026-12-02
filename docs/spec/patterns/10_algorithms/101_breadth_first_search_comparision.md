@@ -52,7 +52,7 @@ BreadthFirst:
     @: traverse
     return: @
     run:
-        throws: copy(AlgorithmArray\make\throws) copy(FxSeqAllocate\make\throws) copy(FxApply\apply\throws) ReceiverIndex
+        throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) copy(@FxApply\apply\throws) ReceiverIndex
         int: n length(graph)
         @: state (@: graph 0; @: distance 0; @: queue 0; int: head 0; int: tail 1; int: nextDistance 0)
         state\graph := graph
@@ -88,7 +88,7 @@ BfsProcedural:
     @: state
     return: int
     run:
-        throws: copy(BfsDiscover\run\throws)
+        throws: copy(@BfsDiscover\run\throws)
         while: state\head < state\tail
             int: vertex state\queue[state\head]
             state\head += 1
@@ -111,7 +111,7 @@ BfsVisit:
     @: state
     return: int
     next:
-        throws: copy(foldl\throws) copy(partial\throws) Stop ReceiverIndex
+        throws: copy(@foldl\throws) copy(@partial\throws) Stop ReceiverIndex
         if: state\head = state\tail
             throw: Stop()
         int: vertex state\queue[state\head]
@@ -124,7 +124,7 @@ BfsFunctional:
     @: state
     return: int
     run:
-        throws: copy(collect\throws) copy(partial\throws)
+        throws: copy(@collect\throws) copy(@partial\throws)
         collect(partial(@BfsVisit\next; (state)))
         return: 0
 ```
@@ -202,8 +202,8 @@ final class BreadthFirstExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1253 | 62 |
-| LMX — функциональный | 1404 | 65 |
+| LMX — процедурный | 1259 | 62 |
+| LMX — функциональный | 1413 | 65 |
 | Python | <span style="color:#176233"><u>293</u></span> | 15 |
 | Java | 447 | 22 |
 

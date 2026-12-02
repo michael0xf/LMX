@@ -2,8 +2,9 @@
 # Они не регистрируют новые физические типы и не исполняются при чтении.
 # Проверки и профили: README.ru.md и converters.lmx в этой директории.
 # []char остаётся точной LMX-строкой без завершающего NUL.
-# Все незаданные поля намеренно uninit:T, а не выдуманные нули.
-# У копируемых объектов поля для последующей записи уже инициализированы.
+# Незаданные scalar/pointer поля остаются uninit:T, а не выдуманными нулями.
+# Любое объявление Array уже создаёт descriptor в value; uninit:Array нет.
+# Для свежих изменяемых объектов merge клонирует граф модели; copy делит записи.
 # Это не defaults формальных параметров; нулевая ссылка не допускает ресурс.
 #
 BridgeData:
@@ -19,10 +20,12 @@ BridgeData:
 #
     Tensor:
         @: array 0
-        []size_t: shape []
-        []i64: strides []
-        size_t: offset 0
-        []char: layout ""
+        @: access 0
+# array points to the actual Array; its shared TYPE owns declared rank/axes.
+# access=0 selects the Array's own admitted access, including system parent.
+# A nonzero access points to an admitted shared View/native mapping context.
+# It is not a second copy of the Array TYPE, shape or allocation descriptor.
+# Resolved shape/strides/offset are queries of that context, not Tensor fields.
 #
     SparseMatrix:
         []char: format ""

@@ -33,9 +33,9 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 251 | 397 | 15 |
-| LMX функциональный | <span style="color:#176233"><u>127</u></span> | 175 | 7 |
-| Perl | 129 | 162 | 7 |
+| LMX процедурный | 253 | 399 | 15 |
+| LMX функциональный | <span style="color:#176233"><u>129</u></span> | 177 | 7 |
+| Perl | <span style="color:#176233"><u>129</u></span> | 162 | 7 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
 
@@ -47,7 +47,7 @@ Example:
     int: initial
     return: @
     run:
-        throws: copy(FxSeqPush\append\throws) copy(record\throws)
+        throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
         []@: out []
         int: total initial
         FxSeqPush\append(out; (total record))
@@ -59,7 +59,7 @@ Example:
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/P04.lm3). 251 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P04.lm3). 253 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -69,11 +69,11 @@ Example:
     int: initial
     return: @
     run:
-        throws: copy(scanl\throws) copy(record\throws)
+        throws: copy(@scanl\throws) copy(@record\throws)
         return: scanl(deltas; (initial record); `+`)
 ```
 
-[Полный исходник](source/lmx/P04.lm3). 127 непробельных символов; 7 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P04.lm3). 129 непробельных символов; 7 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

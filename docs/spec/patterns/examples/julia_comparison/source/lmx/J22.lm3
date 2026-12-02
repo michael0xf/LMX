@@ -2,6 +2,6 @@ Example:
     []char: text
     return: []char
     run:
-        throws: copy(compress\throws) copy(last\throws)
+        throws: copy(@compress\throws) copy(@last\throws)
         []char: digits \compress(text; (text >= '0') * (text <= '9'))
         return: \last(digits; 4)

@@ -23,7 +23,7 @@ def main():
         check(bool(code) and hashlib.sha256(code.encode()).hexdigest()==entry['sha256'] and sum(not c.isspace() for c in code)==entry['characters'],'definition inventory and exact metadata '+entry['definition'])
     check(not metadata['new_kernel_primitives'],'no new kernel primitives')
     check(not cases['runtime_executed'] and len(cases['cases'])==50 and all(c['status']=='NOT_RUN' for c in cases['cases']),'50 prepared cases with honest runtime status')
-    check(source.count('while:')==1 and source.count('copy(FxFieldArguments)')==3,'one field scan and copied common inputs')
+    check(source.count('while:')==1 and source.count('copy(@FxFieldArguments)')==3,'one field scan and copied common inputs')
     check(source.index('candidate != nil')<source.index('FxEqualFields\\equalFields(candidate; label)'),'nil observed before string payload comparison')
     check('@FxMaybe: result \\record' not in source and '@FxResult: result \\record' not in source,'no unconditional container dereference')
     fold=definitions['FxFoldResult']

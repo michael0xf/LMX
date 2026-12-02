@@ -1,0 +1,209 @@
+{
+  "schema": "lmx-operator-depth-source-sync-v2",
+  "revision": "2026-12-02",
+  "status": "SOURCE_MD_SYNC_PASS",
+  "scope": "Current depth cohort; old dated receipts remain historical",
+  "parser_execution": "NOT_RUN",
+  "build_execution": "NOT_RUN",
+  "runtime_execution": "NOT_RUN",
+  "examples": 5,
+  "places": 10,
+  "cases": [
+    {
+      "id": "operator_depth__001_nested_values",
+      "expected": {
+        "value": [
+          [
+            11,
+            12
+          ],
+          [
+            13,
+            14
+          ]
+        ],
+        "shape_preserved": true
+      },
+      "note_ru": "Плоский Array формы 2×2; depth=0 выбирает скалярные ячейки, сохраняет форму и допускает исходный скаляр 10.",
+      "source": "spec/examples/operator_depth/001_nested_values.lm3",
+      "entry_point": "Example\\run",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN",
+      "sha256": "74b1ef1d549ccfd017c772c93dd13b58b914a280eddc3cdfba558d2e89fea2f4",
+      "markdown": "spec/examples/operator_depth/README.md",
+      "block": 1,
+      "line": 25,
+      "source_markdown_sync": "PASS"
+    },
+    {
+      "id": "operator_depth__002_assignment_levels",
+      "expected": {
+        "value": [
+          9,
+          3,
+          1
+        ]
+      },
+      "note_ru": "Обычный := сохраняет RHS перестановки до записи; последующее присваивание скалярному a меняет одно место.",
+      "source": "spec/examples/operator_depth/002_assignment_levels.lm3",
+      "entry_point": "Example\\run",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN",
+      "sha256": "73800356277668d71023b870f414d54e1a8c7731d1e24b97930d5c1cca891f55",
+      "markdown": "spec/examples/operator_depth/README.md",
+      "block": 2,
+      "line": 38,
+      "source_markdown_sync": "PASS"
+    },
+    {
+      "id": "operator_depth__003_custom_dynamic_depth",
+      "expected": {
+        "value": [
+          10,
+          10,
+          10,
+          1
+        ]
+      },
+      "note_ru": "Раздельные infix left/depth/right и prefix depth/right; один right, явное выражение depth получается один раз.",
+      "source": "spec/examples/operator_depth/003_custom_dynamic_depth.lm3",
+      "entry_point": "Example\\run",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN",
+      "sha256": "db544373b2076eb359ecfe4252ce8dd28bfde0dfc50c5eb2f31a2dd5f0e01a30",
+      "markdown": "spec/examples/operator_depth/README.md",
+      "block": 3,
+      "line": 55,
+      "source_markdown_sync": "PASS"
+    },
+    {
+      "id": "operator_depth__004_receiver_depth",
+      "expected": {
+        "value": [
+          [
+            11,
+            12
+          ],
+          [
+            13,
+            14
+          ]
+        ]
+      },
+      "note_ru": "Ресивер + получает именованный depth=0; точное имя не содержит декораций.",
+      "source": "spec/examples/operator_depth/004_receiver_depth.lm3",
+      "entry_point": "Example\\run",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN",
+      "sha256": "7f276dba413c718466d65804728e727644f0c02fc498d05dd76ec682818fbabe",
+      "markdown": "spec/examples/operator_depth/README.md",
+      "block": 4,
+      "line": 94,
+      "source_markdown_sync": "PASS"
+    },
+    {
+      "id": "operator_depth__005_lazy_depth",
+      "expected": {
+        "value": [
+          0,
+          1,
+          42,
+          0
+        ]
+      },
+      "note_ru": "Невостребованные ветви не получают выражение depth и не вызывают эффектов.",
+      "source": "spec/examples/operator_depth/005_lazy_depth.lm3",
+      "entry_point": "Example\\run",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN",
+      "sha256": "fe579137e2e10319c7ff187057eb4a4e6653d406bc525851cdb604711537fe5a",
+      "markdown": "spec/examples/operator_depth/README.md",
+      "block": 5,
+      "line": 107,
+      "source_markdown_sync": "PASS"
+    }
+  ],
+  "negative_cases": [
+    {
+      "id": "negative_depth",
+      "source": "return: 1 .(-1)+ 2",
+      "outcome": "TRANSLATOR_DIAGNOSTIC",
+      "reason": "Known negative depth rejected by the standard Map profile of +; custom methods retain their own contract; not an LMX throw",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "noninteger_depth",
+      "source": "return: 1 .(1.5)+ 2",
+      "outcome": "TRANSLATOR_DIAGNOSTIC",
+      "reason": "Known non-int depth; no implicit conversion",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "multiple_depth_values",
+      "source": "return: 1 .((1 2))+ 3",
+      "outcome": "TRANSLATOR_OR_INTERPRETER_DIAGNOSTIC",
+      "reason": "A group of two values is not one int; no selecting first element",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "empty_depth",
+      "source": "return: 1 .()+ 2",
+      "outcome": "TRANSLATOR_DIAGNOSTIC",
+      "reason": "Missing expression is not default depth",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "dynamic_negative_depth",
+      "source": "return: first .(nextDepth())+ second",
+      "given": "nextDepth returns -1 when the operation is demanded",
+      "outcome": "INTERPRETER_DIAGNOSTIC",
+      "reason": "Obtain once; the standard Map profile of + diagnoses negative depth before its base body; no new throws member",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "repeated_dots",
+      "source": "return: 1 ..+ 2",
+      "outcome": "NOT_A_BUILTIN_DEPTH_FORM",
+      "reason": "There is no depth=2 shorthand; use .(2)+",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "exact_dotted_name",
+      "source": "return: `.+`(1; 2)",
+      "given": "No ordinary declaration of literal name .+",
+      "outcome": "ORDINARY_NAME_LOOKUP_DIAGNOSTIC",
+      "reason": "Exact name stays opaque and is not a builtin alias",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "exact_explicit_depth_name",
+      "source": "return: `.(2)+`(rows; 10)",
+      "given": "No ordinary declaration of literal name .(2)+",
+      "outcome": "ORDINARY_NAME_LOOKUP_DIAGNOSTIC",
+      "reason": "No depth expression is extracted from the identifier",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    }
+  ],
+  "invalid_depth": "Translator/interpreter diagnostic, not an LMX throw"
+}

@@ -115,7 +115,9 @@ docs отсутствовал; чужие тексты или старые PASS 
 
 Повторная регистрация: `python spec/tools/register_assignment_examples.py`
 из docs; проверка без записи: та же команда с `--check`.
-SHA-256, входы и ожидания: [машиночитаемый отчёт](../../../validation/assignment_forms_examples_20261127.json).
+SHA-256, входы и ожидания: [текущий отчёт](../../../validation/assignment_forms_examples_20261202_v5.json).
+[Прежняя сверка](../../../validation/assignment_forms_examples_20261127.json)
+сохраняет входные байты и не распространяется на новую редакцию.
 Совпадение текстов не является запуском production LMX.
 """
     outputs[EXAMPLES / "negative/README.md"] = """# Отдельные ожидаемые отказы и диагностика
@@ -131,8 +133,10 @@ Production parser/translator/runtime: **NOT_RUN**. Структурные оши
         f"- [{Path(case['source']).name}]({Path(case['source']).name}): {case['title']}.\n"
         for case in cases if case["negative"]
     )
-    outputs[SPEC / "validation/assignment_forms_examples_20261127.json"] = json.dumps({
+    outputs[SPEC / "validation/assignment_forms_examples_20261202_v5.json"] = json.dumps({
         "revision": metadata["revision"], "status": "SOURCE_MD_SYNC_PASS",
+        "review_archive": "LMX-2-Dec-2026-5.tar.gz",
+        "historical_reports": ["validation/assignment_forms_examples_20261127.json"],
         "scope": "Additive assignment_forms cohort; no production execution",
         "examples": len(cases), "positive_examples": positives, "negative_fixtures": negatives,
         "places": len(places), "normalization": "LF and one final LF; all other bytes retained",

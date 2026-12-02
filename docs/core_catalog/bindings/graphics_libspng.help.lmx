@@ -75,7 +75,7 @@ C99Help_graphics_libspng:
             required: request observeDecodedBytes
             return: int
             check:
-                throws: BridgeLowerError copy(observeDecodedBytes\throws)
+                throws: BridgeLowerError copy(@observeDecodedBytes\throws)
                 @C99Help_graphics_libspng\Contracts\ObserveDecodedBytes: savedDecodedBytes observeDecodedBytes
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_graphics_libspng\Examples\usage\run(request := activeRequest)

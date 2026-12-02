@@ -3,7 +3,7 @@ SelectFields:
     []int: positions
     return: @
     run:
-        throws: copy(FxSeqInfo\get\throws) copy(FxSeqAllocate\make\throws) copy(FxSeqRead\read\throws) copy(FxSeqStore\write\throws)
+        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws)
         @: info FxSeqInfo\get(items)
         @: out FxSeqAllocate\make(info\arrayType; length(positions))
         int: i 0
@@ -18,5 +18,5 @@ Example:
     []int: positions
     return: @
     run:
-        throws: copy(SelectFields\run\throws)
+        throws: copy(@SelectFields\run\throws)
         return: (SelectFields\run(items; positions); SelectFields\run(labels; positions))

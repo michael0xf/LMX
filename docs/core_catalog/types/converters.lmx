@@ -19,11 +19,11 @@ BridgeConverters:
         []char: ownership "new temporary allocation; release exactly once after C call"
         []char: checks "embedded NUL rejected; length+1 overflow; encoding contract is separate"
     tensorLayout:
-        []char: from "BridgeData\\Tensor with signed i64 element strides"
+        []char: from "BridgeData\\Tensor: actual shared Array TYPE plus admitted access context with signed i64 element strides"
         []char: to "admitted logical shape and checked reachable element range"
         []char: nativeSymbol "signed-view admission and checked affine-range adapter"
         []char: status "REQUIRE_IMPLEMENTATION"
-        []char: ownership "metadata only; retain actual source view and owner; no new access rights"
+        []char: ownership "borrow canonical type axes and shared access context; retain actual source view and owner; no persistent per-Tensor shape copy or new access rights"
         []char: checks "nonzero shape/stride rank; empty axes before products; nonempty shape product; min and max reachable offsets; source-view region before owner bounds; byte extent; actual TypeRef; native width; no signed overflow or abs(MIN)"
     nonnegativeTensorExtent:
         []char: from "nonnegative size_t shape/strides and offset, already admitted to a flat Array"
@@ -117,12 +117,12 @@ BridgeConverters:
         []char: ownership "by value"
         []char: checks "range; sign; precision; rounding; nonfinite policy; no implicit promotion"
     tensorBackend:
-        []char: from "BridgeData\\Tensor plus selected numeric and call profile"
+        []char: from "BridgeData\\Tensor array/access references plus selected numeric and call profile"
         []char: to "cglm / linmath / liquid-dsp dense / KissFFT / PFFFT / libfixmatrix / Mint / Utensil / KANN / NNoM / embeddings"
         []char: nativeSymbol "per-backend typed pack / unpack adapter"
         []char: status "REQUIRE_IMPLEMENTATION"
         []char: ownership "borrow only an admitted compatible view; otherwise explicit owned scratch; output commit after successful unpack"
-        []char: checks "actual dtype; rank/shape; signed strides and offset; row/column order; alignment; transpose versus adjoint; dimensions/leading dimensions/products fit each native parameter; input/output aliasing; retention; numeric precision and quantization; reverse/broadcast views packed or explicitly rejected"
+        []char: checks "actual target TypeRef (not pointer typeof or normalized arrayInfo result type); borrowed declared axes plus length or admitted View geometry; signed strides and offset; row/column order; alignment; transpose versus adjoint; dimensions/leading dimensions/products fit each native parameter; input/output aliasing; retention; numeric precision and quantization; reverse/broadcast views packed or explicitly rejected"
     complexBackend:
         []char: from "BridgeData\\Complex or ComplexBuffer plus selected scalar profile"
         []char: to "exact native split/interleaved complex representation"

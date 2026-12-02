@@ -10,7 +10,7 @@ Repository:
             return: row\id = id
     ---
     find:
-        throws: copy(@FxThrows\predicate) copy(partial\throws)
+        throws: copy(@FxThrows\predicate) copy(@partial\throws)
         @: found findFirst(rows; partial(@Match\accepts; (id)))
         if: found\present != 0
             return: \found\value

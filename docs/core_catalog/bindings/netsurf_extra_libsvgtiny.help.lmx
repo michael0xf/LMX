@@ -107,7 +107,7 @@ C99Help_netsurf_extra_libsvgtiny:
             required: request observeStatusOrdinal observeShapeCount observeDiagramWidth observeDiagramHeight
             return: int
             check:
-                throws: BridgeLowerError copy(observeStatusOrdinal\throws) copy(observeShapeCount\throws) copy(observeDiagramWidth\throws) copy(observeDiagramHeight\throws)
+                throws: BridgeLowerError copy(@observeStatusOrdinal\throws) copy(@observeShapeCount\throws) copy(@observeDiagramWidth\throws) copy(@observeDiagramHeight\throws)
                 @C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveStatusOrdinal: savedStatusOrdinal observeStatusOrdinal
                 @C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveShapeCount: savedShapeCount observeShapeCount
                 @C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveDiagramWidth: savedDiagramWidth observeDiagramWidth

@@ -93,8 +93,8 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 506 | 940 | 31 |
-| LMX — функциональный | 236 | 312 | 9 |
+| LMX — процедурный | 507 | 941 | 31 |
+| LMX — функциональный | 238 | 314 | 9 |
 | Common Lisp / SBCL | 234 | 293 | 5 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -107,7 +107,7 @@ Example:
     []int: completed
     return: @
     run:
-        throws: copy(sys\resize\throws)
+        throws: copy(@sys\resize\throws)
         []int: seen []
         []int: pending []
         sys\resize(seen; length(items))
@@ -135,7 +135,7 @@ Example:
         return: (pending; length(items) - distinct; distinct - used)
 ```
 
-[Полный исходник](source/lmx/procedural/S08.lm3). 506 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S08.lm3). 507 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -145,13 +145,13 @@ Example:
     []int: completed
     return: @
     run:
-        throws: copy(unique\throws) copy(difference\throws)
+        throws: copy(@unique\throws) copy(@difference\throws)
         @: distinct (unique items)
         @: pending (difference distinct completed)
         return: (pending; length(items) - length(distinct); length(distinct) - length(pending))
 ```
 
-[Полный исходник](source/lmx/S08.lm3). 236 непробельных символов; 9 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S08.lm3). 238 непробельных символов; 9 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

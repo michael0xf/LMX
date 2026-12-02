@@ -61,7 +61,7 @@ CacheRead:
     @CachedMaximum: state
     return: int
     get:
-        throws: copy(Maximum\calculate\throws)
+        throws: copy(@Maximum\calculate\throws)
         if: state\dirty != 0
             state\cached := Maximum\calculate(state\values)
             state\dirty := 0
@@ -99,7 +99,7 @@ Maximum:
     []int: values
     return: int
     calculate:
-        throws: copy(maximum\throws)
+        throws: copy(@maximum\throws)
         if: length(values) = 0
             return: 0
         return: \maximum(values)
@@ -216,8 +216,8 @@ A cached maximum is invalidated by reset and every successful indexed write, inc
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 831 | 53 |
-| LMX — функциональный | 774 | 47 |
+| LMX — процедурный | 832 | 53 |
+| LMX — функциональный | 776 | 47 |
 | C++ | 555 | 28 |
 | JavaScript | <span style="color:#176233"><u>438</u></span> | 26 |
 

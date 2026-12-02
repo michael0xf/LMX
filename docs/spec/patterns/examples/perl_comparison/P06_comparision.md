@@ -48,8 +48,8 @@ items и labels — две последовательности одинаков
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 516 | 694 | 21 |
-| LMX функциональный | 133 | 186 | 8 |
+| LMX процедурный | 521 | 699 | 21 |
+| LMX функциональный | 134 | 187 | 8 |
 | Perl | <span style="color:#176233"><u>122</u></span> | 147 | 6 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -62,7 +62,7 @@ SelectFields:
     []int: positions
     return: @
     run:
-        throws: copy(FxSeqInfo\get\throws) copy(FxSeqAllocate\make\throws) copy(FxSeqRead\read\throws) copy(FxSeqStore\write\throws)
+        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws)
         @: info FxSeqInfo\get(items)
         @: out FxSeqAllocate\make(info\arrayType; length(positions))
         int: i 0
@@ -77,11 +77,11 @@ Example:
     []int: positions
     return: @
     run:
-        throws: copy(SelectFields\run\throws)
+        throws: copy(@SelectFields\run\throws)
         return: (SelectFields\run(items; positions); SelectFields\run(labels; positions))
 ```
 
-[Полный исходник](source/lmx/procedural/P06.lm3). 516 непробельных символов; 21 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P06.lm3). 521 непробельных символов; 21 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -92,11 +92,11 @@ Example:
     []int: positions
     return: @
     run:
-        throws: copy(select\throws)
+        throws: copy(@select\throws)
         return: (select(items; positions); select(labels; positions))
 ```
 
-[Полный исходник](source/lmx/P06.lm3). 133 непробельных символов; 8 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P06.lm3). 134 непробельных символов; 8 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

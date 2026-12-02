@@ -7,7 +7,7 @@ MapValueSame:
     required: left right
     return: int
     same:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: left = right
             return: 1
         if: left = MapNil || right = MapNil || sys\typeof(left) != sys\typeof(right)
@@ -26,12 +26,12 @@ MapDictionaryValueQuery:
     @: dictionary
     @: tag
     @: value
-    @: equal MapValueSame\same
+    @: equal @MapValueSame\same
     int: followLinks 1
     required: dictionary tag value
     return: @
     select:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: result MapVector\create()
         @: candidates MapQuery\range(tag\document; dictionary\key; MapCursor\position(tag\cursor); MapCursor\position(tag\tail))
         int: i 0
@@ -51,7 +51,7 @@ MapDictionarySetIndex:
     required: dictionary enabled
     return: @
     set:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         dictionary\indexed := enabled != 0
         MapVector\clear(dictionary\values)
         if: enabled != 0
@@ -70,7 +70,7 @@ MapDictionaryRefresh:
     required: item
     return: @
     refresh:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: dictionary item\key\dictionary
         int: index MapVector\indexOf(dictionary\values; item)
         if: index >= 0
@@ -87,7 +87,7 @@ MapDictionarySuffix:
     required: dictionary tag
     return: int
     suffix:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: index MapVector\indexOf(dictionary\suffixes; tag)
         if: remove != 0
             if: index >= 0
@@ -108,7 +108,7 @@ MapDictionaryBoundary:
     required: dictionary document position
     return: @
     find:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: candidates MapQuery\range(document; dictionary\key; 0; MapTree\length(document))
         @: result MapNil
         int: i 0
@@ -132,7 +132,7 @@ MapDictionarySetFactory:
     required: dictionary factory
     return: @
     set:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         dictionary\constructor := factory
         dictionary\calculator := MapNil
         return: dictionary
@@ -144,7 +144,7 @@ MapDictionaryCalculator:
     required: dictionary
     return: @
     get:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: replace != 0
             dictionary\calculator := replacement
         if: dictionary\calculator = MapNil && dictionary\constructor != MapNil
@@ -157,7 +157,7 @@ MapSelectVisit:
     required: values selector
     return: int
     visit:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         selector\init(count := MapVector\size(values))
         int: i 0
         while: i < MapVector\size(values)
@@ -174,19 +174,19 @@ MapSelectBufferModel:
     @: item
     return: int
     init:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         node\items := MapVector\create()
         return: 1
     clear:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapVector\clear(node\items)
         return: 1
     addElement:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapVector\push(node\items; item)
         return: 1
     end:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         return: MapVector\size(node\items)
 
 MapDictionaryCode:
@@ -195,7 +195,7 @@ MapDictionaryCode:
     required: dictionary value
     return: int
     code:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: number 0
         if: sys\typeof(value) = sys\typeof(@number)
             return: \value
@@ -224,7 +224,7 @@ MapDictionaryCodeRange:
     required: dictionary firstCode lastCode
     return: @
     select:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: document dictionary\key\document
         int: begin 0
         int: end MapTree\length(document)
@@ -242,7 +242,7 @@ MapDictionaryCodeRange:
             int: code MapDictionaryCode\code(dictionary; item\value)
             if: code < firstCode || code > lastCode
                 continue
-            @: entry (copy(MapCodeItem))
+            @: entry (merge(@MapCodeItem; ()))
             entry\code := code
             entry\item := item
             int: at 0
@@ -257,13 +257,13 @@ MapDictionaryCodeRange:
         return: result
 
 MapDictionary:
-    @: values MapDictionaryValueQuery\select
-    @: setIndexed MapDictionarySetIndex\set
-    @: refresh MapDictionaryRefresh\refresh
-    @: suffix MapDictionarySuffix\suffix
-    @: boundary MapDictionaryBoundary\find
-    @: setFactory MapDictionarySetFactory\set
-    @: calculator MapDictionaryCalculator\get
-    @: visit MapSelectVisit\visit
-    @: code MapDictionaryCode\code
-    @: codeRange MapDictionaryCodeRange\select
+    @: values @MapDictionaryValueQuery\select
+    @: setIndexed @MapDictionarySetIndex\set
+    @: refresh @MapDictionaryRefresh\refresh
+    @: suffix @MapDictionarySuffix\suffix
+    @: boundary @MapDictionaryBoundary\find
+    @: setFactory @MapDictionarySetFactory\set
+    @: calculator @MapDictionaryCalculator\get
+    @: visit @MapSelectVisit\visit
+    @: code @MapDictionaryCode\code
+    @: codeRange @MapDictionaryCodeRange\select

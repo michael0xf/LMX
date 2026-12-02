@@ -98,8 +98,8 @@ try_m:
     return: int
     run:
         @LibM: m1 lib_m_new()
-        p: merge: Point
-        q: merge: Leaf
+        @: p (merge(@Point; ()))
+        @: q (merge(@Leaf; ()))
         p\next := q
         int: r m1\lib_m_bump(p)
         return: (r * 10000 + p\y * 100 + p\x * 10 + p\pad) * 100 + q\w
@@ -109,7 +109,7 @@ try_n:
     run:
         int: r 0
         @LibM: m2 lib_m_new()
-        q: merge: Thin
+        @: q (merge(@Thin; ()))
         r := m2\lib_m_bump(q)
         catch:
             satisfies:
@@ -122,8 +122,8 @@ try_k:
     run:
         int: r 0
         @LibM: m4 lib_m_new()
-        f: merge: Far
-        g: merge: Bare
+        @: f (merge(@Far; ()))
+        @: g (merge(@Bare; ()))
         f\next := g
         r := m4\lib_m_bump(f)
         catch:
@@ -137,7 +137,7 @@ try_f:
     run:
         int: r 0
         @LibM: m3 lib_m_new()
-        r := m3\lib_m_take(seven\run) * 10 + plus1\run(seven\run)
+        r := m3\lib_m_take(@seven\run) * 10 + plus1\run(@seven\run)
         catch:
             satisfies:
                 r := 25

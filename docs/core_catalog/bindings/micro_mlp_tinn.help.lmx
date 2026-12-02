@@ -79,7 +79,7 @@ C99Help_micro_mlp_tinn:
             required: request observePrediction
             return: int
             check:
-                throws: BridgeLowerError copy(observePrediction\throws)
+                throws: BridgeLowerError copy(@observePrediction\throws)
                 @C99Help_micro_mlp_tinn\Contracts\ObservePrediction: savedPrediction observePrediction
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_micro_mlp_tinn\Examples\usage\run(request := activeRequest)

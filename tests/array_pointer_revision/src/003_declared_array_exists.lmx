@@ -1,0 +1,19 @@
+DeclaredArrayExists:
+    return: int
+    run:
+        [3]int: fixed
+        []int: dynamic
+        [0]int: empty
+        [3]int: initial [11 12 13]
+        @: fixedAddress @fixed
+        @: dynamicAddress @dynamic
+        @: emptyAddress @empty
+        @: dynamicType typeof(dynamic)
+        if: fixedAddress = 0 || dynamicAddress = 0 || emptyAddress = 0
+            return: 81
+        if: length(fixed) != 3 || length(empty) != 0 || dynamicType = 0
+            return: 82
+        fixed := initial
+        if: @fixed != fixedAddress || fixed[0] != 11 || fixed[2] != 13
+            return: 83
+        return: 7

@@ -17,12 +17,12 @@ MapTagCreate:
     required: document key begin end
     return: @
     create:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: begin < 0 || end < begin || end > MapTree\length(document)
             throw: MapFailure("tag range")
         if: key\document != document
             throw: MapFailure("foreign key")
-        @: tag (merge(MapItemModel; MapTagModel))
+        @: tag (merge(@MapItemModel; @MapTagModel))
         tag\id := MapTree\allocateId(document)
         tag\kind := 1
         tag\document := document
@@ -65,7 +65,7 @@ MapTagAttribute:
     required: tag key
     return: @
     get:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: tag\deleted != 0
             return: MapNil
         if: tag\key = key
@@ -87,7 +87,7 @@ MapTagSetAttribute:
     required: tag key value
     return: @
     set:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: item MapTagAttribute\get(tag; key)
         if: item != MapNil
             return: MapItem\setValue(item; value; origin := origin)
@@ -106,7 +106,7 @@ MapTagResize:
     required: tag begin end
     return: @
     resize:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: document tag\document
         if: tag\deleted != 0 || begin < 0 || end < begin || end > MapTree\length(document)
             throw: MapFailure("tag resize")
@@ -155,7 +155,7 @@ MapTagRename:
     required: tag key
     return: @
     rename:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: tag\deleted != 0 || key\document != tag\document
             throw: MapFailure("tag rename")
         if: key = tag\key
@@ -178,7 +178,7 @@ MapTagClearAttributes:
     required: tag
     return: @
     clear:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapTree\begin(tag\document; origin)
         while: MapVector\size(tag\attributes) > 0
             MapItem\remove(MapVector\get(tag\attributes; MapVector\size(tag\attributes) - 1); origin)
@@ -191,7 +191,7 @@ MapTagRemove:
     required: tag
     return: @
     remove:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: tag\deleted != 0
             return: tag
         if: origin != 2 && (tag\cursor\parserNode != MapNil || tag\tail\parserNode != MapNil)
@@ -238,7 +238,7 @@ MapQueryRange:
     required: document begin end
     return: @
     select:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: candidates document\tags
         if: key != MapNil
             candidates := key\dictionary\mentions
@@ -280,7 +280,7 @@ MapTagAt:
     required: document position
     return: @
     at:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: candidates MapQueryRange\select(document; key; position; position; relation := 3; exclude := exclude)
         @: best MapNil
         int: i 0
@@ -304,7 +304,7 @@ MapTagBody:
     required: tag
     return: @
     values:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: result MapVector\create()
         int: i MapCursor\position(tag\cursor)
         int: end MapCursor\position(tag\tail)
@@ -320,7 +320,7 @@ MapTagClearBody:
     required: tag
     return: @
     clear:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: document tag\document
         if: document\p0Source != 0
             throw: MapFailure("P0 source body edits use the owner source-splice API")
@@ -363,7 +363,7 @@ MapTagWholeDelete:
     required: tag
     return: @
     remove:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: tag\document\p0Source != 0
             throw: MapFailure("P0 source deletion uses the owner source-splice API")
         MapTree\begin(tag\document; 1)
@@ -380,7 +380,7 @@ MapTagMove:
     required: tag position
     return: @
     move:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: width MapCursor\position(tag\tail) - MapCursor\position(tag\cursor)
         return: MapTagResize\resize(tag; position; MapSize\sum(position; width); origin)
 
@@ -400,7 +400,7 @@ MapTagClone:
     required: tag destination position
     return: @
     clone:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: source tag\document
         int: begin MapCursor\position(tag\cursor)
         int: end MapCursor\position(tag\tail)
@@ -447,7 +447,7 @@ MapLookup:
     required: item key
     return: @
     find:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: tag item\tag
         @: document item\document
         int: position MapCursor\position(item\cursor)
@@ -516,7 +516,7 @@ MapLinkResolve:
     required: item link
     return: @
     resolve:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: activeLink link
         if: seen = MapNil
             seen := MapVector\create()
@@ -540,7 +540,7 @@ MapTagNormalize:
     required: document
     return: int
     normalize:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: changed 0
         int: i 0
         while: i < MapVector\size(document\tags)
@@ -565,27 +565,27 @@ MapTagNormalize:
         return: changed
 
 MapLinks:
-    @: parse MapLinkParse\parse
-    @: resolve MapLinkResolve\resolve
-    @: clone MapLinkRebind\clone
+    @: parse @MapLinkParse\parse
+    @: resolve @MapLinkResolve\resolve
+    @: clone @MapLinkRebind\clone
 
 MapQuery:
-    @: range MapQueryRange\select
-    @: lookup MapLookup\find
+    @: range @MapQueryRange\select
+    @: lookup @MapLookup\find
 
 MapTag:
-    @: create MapTagCreate\create
-    @: createAt MapTagCreate\create
-    @: getAttribute MapTagAttribute\get
-    @: setAttribute MapTagSetAttribute\set
-    @: resize MapTagResize\resize
-    @: rename MapTagRename\rename
-    @: clearAttributes MapTagClearAttributes\clear
-    @: remove MapTagRemove\remove
-    @: at MapTagAt\at
-    @: values MapTagBody\values
-    @: clearBody MapTagClearBody\clear
-    @: wholeDelete MapTagWholeDelete\remove
-    @: move MapTagMove\move
-    @: cloneTo MapTagClone\clone
-    @: normalize MapTagNormalize\normalize
+    @: create @MapTagCreate\create
+    @: createAt @MapTagCreate\create
+    @: getAttribute @MapTagAttribute\get
+    @: setAttribute @MapTagSetAttribute\set
+    @: resize @MapTagResize\resize
+    @: rename @MapTagRename\rename
+    @: clearAttributes @MapTagClearAttributes\clear
+    @: remove @MapTagRemove\remove
+    @: at @MapTagAt\at
+    @: values @MapTagBody\values
+    @: clearBody @MapTagClearBody\clear
+    @: wholeDelete @MapTagWholeDelete\remove
+    @: move @MapTagMove\move
+    @: cloneTo @MapTagClone\clone
+    @: normalize @MapTagNormalize\normalize

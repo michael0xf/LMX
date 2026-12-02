@@ -13,6 +13,6 @@ p0/build/run стоят `-`, класс — «не проверен»; стро�
 
 Повторная синхронизация: `python spec/tools/register_operator_depth_examples.py`
 из docs; проверка без записи — та же команда с `--check`.
-SHA-256 и ожидаемые наблюдения: [текущая сверка](../../../validation/operator_depth_examples_20261201.json).
+SHA-256 и ожидаемые наблюдения: [текущая сверка](../../../validation/operator_depth_examples_20261202.json).
 Отчёты от 26 и 27 ноября остаются историческими; новые исходники не получают
 из них parser/build/runtime-результатов.

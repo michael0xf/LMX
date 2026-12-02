@@ -6,7 +6,7 @@
 DirectSignatureExample:
     return: int
     run:
-        @C99Signatures_base_sobol\Facades\lmx_sobol_i4_bit_hi1: highest C99Direct_capi_e2f2b23ce8df5e52\invoke
+        @C99Signatures_base_sobol\Facades\lmx_sobol_i4_bit_hi1: highest @C99Direct_capi_e2f2b23ce8df5e52\invoke
         return: highest(n := 7)
 
 # A typed native facade returns the managed CallResult, not the C double.
@@ -18,7 +18,7 @@ TypedSignatureExample:
     return: @BridgeData\CallResult
     run:
         throws: BridgeLowerError
-        @C99Signatures_genann_genann\Facades\genann_act_linear: linear C99Typed_capi_44616543c9845426\invoke
+        @C99Signatures_genann_genann\Facades\genann_act_linear: linear @C99Typed_capi_44616543c9845426\invoke
         return: linear(context := context; arg_ann := ann; arg_a := value)
 
 # Ordinary synchronous LMX callback implementation: the linear activation
@@ -38,7 +38,7 @@ CallbackSignatureExample:
     required: ann value
     return: double
     run:
-        @C99Signatures_genann_genann\Callbacks\genann_actfun: activation LinearActivation\apply
+        @C99Signatures_genann_genann\Callbacks\genann_actfun: activation @LinearActivation\apply
         return: activation(arg_ann := ann; arg_a := value)
 
 # One shared DATA describes five prepared matrix calls. Choosing a callable
@@ -49,7 +49,7 @@ PreparedSignatureExample:
     return: @BridgeData\CallResult
     run:
         throws: BridgeLowerError
-        @C99MatrixSignatures\Prepared: multiply MatrixNativePrepared\liquidFloatMul
+        @C99MatrixSignatures\Prepared: multiply @MatrixNativePrepared\liquidFloatMul
         return: multiply(request := request)
 
 # Construct the actual adapter record for the ordinary callback above.
@@ -64,7 +64,7 @@ CallbackAdapterExample:
     return: @BridgeSignatureAdapters\Callback
     make:
         throws: BridgeLowerError
-        return: C99CallbackAdapter_capi_c92d533d3deca5f1\make(target := LinearActivation\apply; nativeSignature := nativeSignature; context := context; owner := owner; lifetime := lifetime)
+        return: C99CallbackAdapter_capi_c92d533d3deca5f1\make(target := @LinearActivation\apply; nativeSignature := nativeSignature; context := context; owner := owner; lifetime := lifetime)
 
 # A normalized target receives a per-activation argument frame and returns
 # its first converted argument. Select a native profile whose result admits
@@ -77,7 +77,7 @@ EchoCallbackFrame:
         throws: BridgeLowerError
         if: length(call\arguments) = 0
             throw: BridgeLowerError(5; "Echo callback needs one converted argument")
-        @: result (copy(BridgeData\CallResult))
+        @: result (merge(@BridgeData\CallResult; ()))
         result\ok := 1
         result\value := call\arguments[0]
         return: result
@@ -93,4 +93,4 @@ NormalizedCallbackAdapterExample:
     return: @BridgeSignatureAdapters\Callback
     make:
         throws: BridgeLowerError
-        return: BridgeSignatureFrameCallbackBuild\make(target := EchoCallbackFrame\echo; nativeSignature := nativeSignature; sourceContract := sourceContract; sourceId := sourceId; context := context; owner := owner; lifetime := lifetime)
+        return: BridgeSignatureFrameCallbackBuild\make(target := @EchoCallbackFrame\echo; nativeSignature := nativeSignature; sourceContract := sourceContract; sourceId := sourceId; context := context; owner := owner; lifetime := lifetime)

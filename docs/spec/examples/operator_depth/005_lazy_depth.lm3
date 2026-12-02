@@ -8,7 +8,7 @@ DepthSource:
 Example:
     return: @
     run:
-        throws: copy(`+`\throws)
+        throws: copy(@`+`\throws)
         DepthSource\calls := 0
         int: conjunction 0 && (5 .(DepthSource\get())+ 6)
         int: disjunction 1 || (5 .(DepthSource\get())+ 6)

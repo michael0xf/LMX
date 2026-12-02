@@ -764,9 +764,9 @@
         "FxPartial"
       ],
       "primary": {
-        "characters": 482,
-        "lines": 17,
-        "utf8_bytes": 653
+        "characters": 500,
+        "lines": 18,
+        "utf8_bytes": 682
       },
       "shared_definitions": [
         "FxAppend",
@@ -1014,10 +1014,10 @@
         {
           "name": "FxPartial",
           "source": "src/generic_functions.lmx",
-          "characters": 482,
-          "lines": 17,
-          "utf8_bytes": 653,
-          "sha256": "735aab8cb6888633ee818051a93452a9a71cb795bd05dcc20e52bc4a3461534e"
+          "characters": 500,
+          "lines": 18,
+          "utf8_bytes": 682,
+          "sha256": "06219f1c32ad86a0cdcf20af6bdaf4c3a01aa553dff94c1539e000c93ba8530f"
         },
         {
           "name": "FxPredicate",
@@ -1240,9 +1240,9 @@
         "FxLambda"
       ],
       "primary": {
-        "characters": 1475,
-        "lines": 56,
-        "utf8_bytes": 2042
+        "characters": 1493,
+        "lines": 57,
+        "utf8_bytes": 2071
       },
       "shared_definitions": [
         "FxAppend",
@@ -1481,10 +1481,10 @@
         {
           "name": "FxLambda",
           "source": "src/generic_functions.lmx",
-          "characters": 163,
-          "lines": 7,
-          "utf8_bytes": 216,
-          "sha256": "b393f5a04a5cee19800793e4b2a2ab6fd2d1793163f4c6f4bce79edc1146494d"
+          "characters": 179,
+          "lines": 8,
+          "utf8_bytes": 243,
+          "sha256": "efc6c9e5ab155de7058652fe03b8da50cd852b15d1d7296546ad13cb15290897"
         },
         {
           "name": "FxLambdaMiddleEngine",
@@ -1497,10 +1497,10 @@
         {
           "name": "FxLambdaStages",
           "source": "src/generic_functions.lmx",
-          "characters": 851,
+          "characters": 853,
           "lines": 31,
-          "utf8_bytes": 1212,
-          "sha256": "f3a87584b154a7f2b1e3868897f3aa9aae2041c945392a1e0a42227e6a581cec"
+          "utf8_bytes": 1214,
+          "sha256": "428832eb5357ef5c9119130ed12a7f73ad682f4f6d9dc8e47f8fefc55a3111f6"
         },
         {
           "name": "FxOne",
@@ -1792,9 +1792,9 @@
     "FxWrap"
   ],
   "unique_required_total": {
-    "characters": 19441,
-    "lines": 996,
-    "utf8_bytes": 29084
+    "characters": 19477,
+    "lines": 998,
+    "utf8_bytes": 29142
   },
   "unique_shared_excluding_all_primary": {
     "characters": 16085,

@@ -1,0 +1,1375 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "scope": "All 74 matrix catalogue operations, all 23 prior and 3 new profiles, 9 concrete library/build surfaces; not an audit of every vendor function",
+  "input_archive": "LMX-2-Dec-2026-5.tar.gz",
+  "input_sha256": "917571c5751127684ef78a0dea92e34215054fc05fdbb21a5654ffa2bde83",
+  "baseline_commit": "c747b413a442adddd8c4ade8a835ed56d560fa34",
+  "authority": [
+    "docs/spec/LMX_grammar.ru.md",
+    "docs/spec/LMX_semantics.ru.md",
+    "docs/spec/REVISION_2026-12-02_ARRAYS.md",
+    "visible author clarifications"
+  ],
+  "axes_source": "Actual shared Array TYPE plus explicitly admitted access context; no per-instance duplicate shape header",
+  "reviewed_dimensions": [
+    "syntax/whole reference vs lmx-link",
+    "shape/rank and output dtype",
+    "matrix vs pointwise",
+    "transpose vs adjoint",
+    "batch and vector rules",
+    "integer powers including MIN_INT",
+    "solve/inverse/factor reuse",
+    "complex/singular/rank-deficient domain",
+    "empty dimensions",
+    "alias/ownership",
+    "destination storage-copy invariants",
+    "numeric order/threshold/status",
+    "actual catalogue/build/binding vs implementation"
+  ],
+  "inventory_counts": {
+    "matrix_operations": 74,
+    "backend_profiles_before": 23,
+    "backend_profiles_after": 26,
+    "native_facade_methods": 8,
+    "source_components": 181,
+    "reviewed_library_surfaces": 9
+  },
+  "operations": [
+    {
+      "id": "M001",
+      "name": "`[+]`",
+      "action": "Сложение матриц",
+      "contract": "Совпадающие формы; внутри то же сложение элементов",
+      "catalogue_status": "S",
+      "review": "Exact shapes and admitted scalar dtype; no kI coercion; fresh result; destination assignment remains separate storage copy.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M002",
+      "name": "`[-]`, два аргумента",
+      "action": "Разность матриц",
+      "contract": "Совпадающие формы",
+      "catalogue_status": "S",
+      "review": "Exact shapes and admitted scalar dtype; no kI coercion; fresh result; destination assignment remains separate storage copy.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M003",
+      "name": "`[-]`, один аргумент",
+      "action": "Противоположная матрица",
+      "contract": "Форма сохраняется",
+      "catalogue_status": "S",
+      "review": "Exact shapes and admitted scalar dtype; no kI coercion; fresh result; destination assignment remains separate storage copy.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M004",
+      "name": "`[*]`",
+      "action": "Матричное, векторное, пакетное произведение",
+      "contract": "Договор auto-осей; не поэлементное `*`",
+      "catalogue_status": "S",
+      "review": "Rank-1 promotion/removal is explicit; exact batch-shape equality; scalar multiplication has no hidden conjugation. Existing dense/sparse kernels require layout, numeric-order and alias admission.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M005",
+      "name": "`[/]`",
+      "action": "Правое решение `X B = A`",
+      "contract": "Базовый профиль: квадратная невырожденная B",
+      "catalogue_status": "S",
+      "review": "Square nonsingular solve; correct left/right equations, vector orientation and output dtype. Rectangular/singular inputs do not silently become leastSquares/pinv. Empty RHS does not waive nonsingularity.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M006",
+      "name": "`[\\]`",
+      "action": "Левое решение `A X = B`",
+      "contract": "Базовый профиль: квадратная невырожденная A",
+      "catalogue_status": "S",
+      "review": "Square nonsingular solve; correct left/right equations, vector orientation and output dtype. Rectangular/singular inputs do not silently become leastSquares/pinv. Empty RHS does not waive nonsingularity.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M007",
+      "name": "`[**]`",
+      "action": "Целая степень матрицы",
+      "contract": "Квадратная A; отрицательная степень требует обратимости",
+      "catalogue_status": "S",
+      "review": "One integer binary-power body; q/2 truncates toward zero; no abs(MIN_INT). Negative exponent uses one solve; 0/1 special contracts preserve freshness and input demand.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M008",
+      "name": "`[=]`",
+      "action": "Полное равенство",
+      "contract": "Одно логическое значение; форма — часть равенства",
+      "catalogue_status": "S",
+      "review": "One Boolean whole-result; shape participates; comparison follows scalar equality including NaN. No pointer-identity shortcut; inequality is the admitted equality negation.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M009",
+      "name": "`[!=]`",
+      "action": "Полное неравенство",
+      "contract": "Логическое отрицание принятого whole-равенства",
+      "catalogue_status": "S",
+      "review": "One Boolean whole-result; shape participates; comparison follows scalar equality including NaN. No pointer-identity shortcut; inequality is the admitted equality negation.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M010",
+      "name": "`inv`",
+      "action": "Обратная матрица",
+      "contract": "Не выбирать вместо прямого solve автоматически",
+      "catalogue_status": "S",
+      "review": "Square nonsingular solve; correct left/right equations, vector orientation and output dtype. Rectangular/singular inputs do not silently become leastSquares/pinv. Empty RHS does not waive nonsingularity.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M011",
+      "name": "`transpose`",
+      "action": "Транспонирование без сопряжения",
+      "contract": "Перестановка осей матрицы",
+      "catalogue_status": "S",
+      "review": "Transpose and adjoint are distinct for complex; fresh value vs explicit View kept separate; liquid hermitian/trans names are reversed relative to LMX meaning.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M012",
+      "name": "`adjoint`",
+      "action": "Сопряжённое транспонирование",
+      "contract": "Для complex отличается от transpose",
+      "catalogue_status": "S",
+      "review": "Transpose and adjoint are distinct for complex; fresh value vs explicit View kept separate; liquid hermitian/trans names are reversed relative to LMX meaning.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M013",
+      "name": "`det`",
+      "action": "Определитель",
+      "contract": "Квадратная матрица",
+      "catalogue_status": "S",
+      "review": "Square-only determinant, permutation parity and singular/empty conventions; slogdet phase/log-magnitude avoids prior determinant product. Unpivoted liquid LU is not a generic backend.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M014",
+      "name": "`trace`",
+      "action": "След",
+      "contract": "Сумма диагонали; общий индексный договор `[+ 0:1]`",
+      "catalogue_status": "S",
+      "review": "Square trace, ordered diagonal sum without conjugation; empty trace zero.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M015",
+      "name": "`rank`",
+      "action": "Алгебраический или численный ранг",
+      "contract": "Допуск обязателен для выбранного приближённого профиля",
+      "catalogue_status": "S",
+      "review": "SVD threshold checked in declared comparison type; effective A_tau made explicit; nullspace needs full right directions for wide A, possible ragged batch result. Full native SVD backend absent.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M016",
+      "name": "`norm`",
+      "action": "Векторная/матричная норма",
+      "contract": "Тип нормы явно выбран; операторная 2-норма не равна Frobenius",
+      "catalogue_status": "S, векторный P",
+      "review": "Frobenius, induced 1/inf/2 and nuclear norms distinct; vector enorm is not matrix spectral norm. Empty convention explicit; spectral variants need unprovided SVD machinery.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M017",
+      "name": "`cond`",
+      "action": "Число обусловленности",
+      "contract": "Норма и численный профиль заданы",
+      "catalogue_status": "S",
+      "review": "2-condition uses untruncated singular values, not pinv cutoff; k=0 undefined; square 1/inf profile states invertibility.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M018",
+      "name": "`pinv`",
+      "action": "Псевдообратная",
+      "contract": "Допуск, отсечение сингулярных значений",
+      "catalogue_status": "S",
+      "review": "SVD threshold checked in declared comparison type; effective A_tau made explicit; nullspace needs full right directions for wide A, possible ragged batch result. Full native SVD backend absent.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M019",
+      "name": "`nullspace`",
+      "action": "Базис ядра",
+      "contract": "Число столбцов результата зависит от ранга",
+      "catalogue_status": "S",
+      "review": "SVD threshold checked in declared comparison type; effective A_tau made explicit; nullspace needs full right directions for wide A, possible ragged batch result. Full native SVD backend absent.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M020",
+      "name": "`orth`",
+      "action": "Ортонормированный базис образа",
+      "contract": "Выбор допуска и формы результата",
+      "catalogue_status": "P",
+      "review": "Proposal only: orthonormal image basis needs rank tolerance, output width and numeric domain; no full bundled adapter claimed.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M021",
+      "name": "`leastSquares`",
+      "action": "Решение наименьших квадратов",
+      "contract": "Прямоугольные системы; невязка и ранг по договору",
+      "catalogue_status": "S",
+      "review": "Minimum-norm leastSquares contract, vector/multiple RHS, A_tau caveat and zero equations/variables are explicit. CMINPACK QR alone does not satisfy general rank-deficient minimum norm.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M022",
+      "name": "`leastSquares` с весами",
+      "action": "Взвешенные наименьшие квадраты",
+      "contract": "Весовой оператор/метрика — явный аргумент",
+      "catalogue_status": "P",
+      "review": "Proposal only: weight operator/metric or constraint class must be explicit; no automatic reuse of unrelated optimization APIs.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M023",
+      "name": "`leastSquares` с регуляризацией",
+      "action": "Ridge/Tikhonov-профиль",
+      "contract": "Параметр/оператор штрафа; [узкий diagonal draft](../core_catalog/matrix/EXTENSIONS_DRAFT.ru.md)",
+      "catalogue_status": "P",
+      "review": "Added narrow diagonal regularization draft using existing pivoted qrfac/qform/qrsolv. d is D not D^2, original variable order, full rank of [A;D], owned scratch and separate empty handling.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M024",
+      "name": "`leastSquares` с ограничениями",
+      "action": "Ограниченная линейная задача",
+      "contract": "Явные равенства/иной объявленный класс ограничений",
+      "catalogue_status": "P",
+      "review": "Proposal only: weight operator/metric or constraint class must be explicit; no automatic reuse of unrelated optimization APIs.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M025",
+      "name": "`[\\]`/`[/]` для структурированной матрицы",
+      "action": "Треугольное, диагональное, полосатое, SPD-решение",
+      "contract": "Специализация того же уравнения, не новый синоним `solve`",
+      "catalogue_status": "P",
+      "review": "Structured solve retains its equation and explicit lower/upper, unit diagonal, T/H and factor admission; no generic unchecked graphics inverse fallback.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M026",
+      "name": "`slogdet`",
+      "action": "Знак/фаза определителя и логарифм модуля",
+      "contract": "`sign/logAbsDet`, singular и `0×0`; [§7.42](#matrix-slogdet-contract)",
+      "catalogue_status": "S",
+      "review": "Square-only determinant, permutation parity and singular/empty conventions; slogdet phase/log-magnitude avoids prior determinant product. Unpivoted liquid LU is not a generic backend.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M027",
+      "name": "`adjugate`",
+      "action": "Присоединённая матрица",
+      "contract": "Не путать с adjoint; точный/численный договор отдельно",
+      "catalogue_status": "P",
+      "review": "Proposal only; adjugate is not adjoint, permanent not determinant; cross starts with dimension three. No new general implementation inferred.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M028",
+      "name": "`permanent`",
+      "action": "Перманент",
+      "contract": "Самостоятельный дорогой алгоритм; не обычная матричная свёртка",
+      "catalogue_status": "P",
+      "review": "Proposal only; adjugate is not adjoint, permanent not determinant; cross starts with dimension three. No new general implementation inferred.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M029",
+      "name": "`cross`",
+      "action": "Векторное произведение",
+      "contract": "Базовый профиль — векторы размерности 3",
+      "catalogue_status": "P",
+      "review": "Proposal only; adjugate is not adjoint, permanent not determinant; cross starts with dimension three. No new general implementation inferred.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M030",
+      "name": "`kron`",
+      "action": "Кронекерово произведение",
+      "contract": "Переиспользует общий план составных осей",
+      "catalogue_status": "S",
+      "review": "Kronecker shape products checked; uses existing composite-axis mapping, no hidden leading-axis broadcast.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M031",
+      "name": "`[*]` с явным сопряжением входа",
+      "action": "Эрмитово внутреннее произведение",
+      "contract": "Не менять скрыто обычное скалярное `*`",
+      "catalogue_status": "S/P",
+      "review": "Conjugation explicit. Added complex-float A^H A candidate; native double Gram conjf narrowing blocks family-wide promotion. Bilinear A^T A remains distinct.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M032",
+      "name": "Внешнее произведение `[* ()]`",
+      "action": "Все попарные произведения",
+      "contract": "Для векторов форм `(m)` и `(n)` результат `(m,n)`",
+      "catalogue_status": "S",
+      "review": "Outer product has no contraction and creates (m,n); no invented reduction accumulator.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M033",
+      "name": "`lu`",
+      "action": "LU-разложение",
+      "contract": "Перестановки, pivoting, компактное хранение",
+      "catalogue_status": "S",
+      "review": "A[p,:]=LU, reduced factor dimensions and final permutation defined. Singular factorization may succeed but ordinary solve must reject unusable factors. liquid P=I cannot implement general pivoted LU.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M034",
+      "name": "`qr`",
+      "action": "QR-разложение",
+      "contract": "Полный/сокращённый Q; pivoted-профиль",
+      "catalogue_status": "S",
+      "review": "Reduced/full rectangular Q/R, column permutation and conjugate orthogonality explicit. CMINPACK compact reflectors/rdiag/ipvt must be converted; liquid square QR and fixed-point full-rank domains limited.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M035",
+      "name": "`lq`",
+      "action": "LQ-разложение",
+      "contract": "Форма факторов и применение Q",
+      "catalogue_status": "P",
+      "review": "Proposal only; LQ/RQ/QL require declared factor order and shapes, possible composition through admitted QR not an already connected backend.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M036",
+      "name": "`rq`",
+      "action": "RQ-разложение",
+      "contract": "Порядок факторов",
+      "catalogue_status": "P",
+      "review": "Proposal only; LQ/RQ/QL require declared factor order and shapes, possible composition through admitted QR not an already connected backend.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M037",
+      "name": "`ql`",
+      "action": "QL-разложение",
+      "contract": "Порядок факторов",
+      "catalogue_status": "P",
+      "review": "Proposal only; LQ/RQ/QL require declared factor order and shapes, possible composition through admitted QR not an already connected backend.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M038",
+      "name": "`cholesky`",
+      "action": "Разложение положительно определённой матрицы",
+      "contract": "Нижний/верхний фактор; проверка предпосылок",
+      "catalogue_status": "S",
+      "review": "Full Hermitian/SPD check, positive real diagonal, lower/upper conventions and 0x0 defined. Native lower-triangle-only and zero/negative pivots do not prove admissibility.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M039",
+      "name": "`ldlt`",
+      "action": "Симметричное/эрмитово LDL-разложение",
+      "contract": "Блочная D и перестановки для неопределённого случая",
+      "catalogue_status": "P",
+      "review": "Proposal only: indefinite LDL needs block diagonal and permutation contract; no checked bundled backend identified.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M040",
+      "name": "`eig`",
+      "action": "Собственные значения и векторы",
+      "contract": "Базовый договор правых векторов; левые требуют явного профиля; real/complex-результат",
+      "catalogue_status": "S",
+      "review": "AV=V diag(lambda), right eigenvectors, possible complex output for real nonsymmetric A; defective eig does not imply V inverse. klib only real symmetric subset.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M041",
+      "name": "`eig` для симметричного/эрмитова типа",
+      "action": "Специализированная спектральная задача",
+      "contract": "Упорядочение, выбор части спектра",
+      "catalogue_status": "P",
+      "review": "Added real-symmetric values-only core composition draft; explicit ordering, iterations, accuracy, empty case and managed workspace. q still required with cal_ev=0; native sorting counterexample recorded.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M042",
+      "name": "`eig(A; B)`",
+      "action": "Обобщённая задача `A v = λ B v`",
+      "contract": "Возможные бесконечные значения и парное представление",
+      "catalogue_status": "P",
+      "review": "Generalized spectral/SVD/Schur proposals retain separate multi-factor/pair contracts; klib symmetric eig does not implement them.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M043",
+      "name": "`eigvals`",
+      "action": "Только собственные значения",
+      "contract": "Отдельный результат; [real-symmetric draft](../core_catalog/matrix/EXTENSIONS_DRAFT.ru.md), native scratch всё равно нужен",
+      "catalogue_status": "P",
+      "review": "Added real-symmetric values-only core composition draft; explicit ordering, iterations, accuracy, empty case and managed workspace. q still required with cal_ev=0; native sorting counterexample recorded.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M044",
+      "name": "`svd`",
+      "action": "Сингулярное разложение",
+      "contract": "Полное/сокращённое, ориентация V или adjoint(V)",
+      "catalogue_status": "S",
+      "review": "SVD reduced/full dimensions, nonnegative descending singular values and V^H orientation specified; values-only is a distinct proposal, no confirmed full bundled SVD executor.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M045",
+      "name": "`svdvals`",
+      "action": "Только сингулярные значения",
+      "contract": "Не создавать ненужные U/V",
+      "catalogue_status": "P",
+      "review": "SVD reduced/full dimensions, nonnegative descending singular values and V^H orientation specified; values-only is a distinct proposal, no confirmed full bundled SVD executor.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M046",
+      "name": "`svd(A; B)`",
+      "action": "Обобщённое сингулярное разложение",
+      "contract": "Отдельный договор нескольких факторов",
+      "catalogue_status": "P",
+      "review": "Generalized spectral/SVD/Schur proposals retain separate multi-factor/pair contracts; klib symmetric eig does not implement them.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M047",
+      "name": "`schur`",
+      "action": "Разложение Шура",
+      "contract": "Real quasi-triangular или complex triangular",
+      "catalogue_status": "S",
+      "review": "Schur unitary similarity and real quasi-triangular vs complex triangular results explicit; not an eig alias; backend absent.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M048",
+      "name": "`schur(A; B)`",
+      "action": "Обобщённое разложение Шура, алгоритм QZ",
+      "contract": "Пары факторов и преобразований",
+      "catalogue_status": "P",
+      "review": "Generalized spectral/SVD/Schur proposals retain separate multi-factor/pair contracts; klib symmetric eig does not implement them.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M049",
+      "name": "`hessenberg`",
+      "action": "Приведение к форме Хессенберга",
+      "contract": "Хранение/применение преобразования",
+      "catalogue_status": "P",
+      "review": "Hessenberg/bidiagonalization proposals require transformation factors; no generic backend inferred from symmetric tridiagonal core.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M050",
+      "name": "`bidiagonalize`",
+      "action": "Приведение к двухдиагональному виду",
+      "contract": "Левые/правые преобразования",
+      "catalogue_status": "P",
+      "review": "Hessenberg/bidiagonalization proposals require transformation factors; no generic backend inferred from symmetric tridiagonal core.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M051",
+      "name": "`tridiagonalize`",
+      "action": "Приведение симметричной/эрмитовой матрицы",
+      "contract": "Диагонали и преобразование; [real-symmetric draft](../core_catalog/matrix/EXTENSIONS_DRAFT.ru.md)",
+      "catalogue_status": "P",
+      "review": "Added real-symmetric double A=Q T Q^T draft using ke_core_strq, with e length n-1, internal c length n, finite/orthogonality/residual checks and no implicit input mutation.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M052",
+      "name": "`polar`",
+      "action": "Полярное разложение матрицы",
+      "contract": "Левая/правая форма, прямоугольный случай",
+      "catalogue_status": "P",
+      "review": "Proposal only: polar side/rectangular contract and balance scale/permutation outputs remain unimplemented.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M053",
+      "name": "`balance`",
+      "action": "Балансировка спектральной задачи",
+      "contract": "Масштабы и перестановки должны возвращаться",
+      "catalogue_status": "P",
+      "review": "Proposal only: polar side/rectangular contract and balance scale/permutation outputs remain unimplemented.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M054",
+      "name": "Обновление/понижение `cholesky`",
+      "action": "Изменение фактора после изменения исходной матрицы",
+      "contract": "Явный VALUE/PLACE-профиль, проверка определённости",
+      "catalogue_status": "P",
+      "review": "Update/downdate proposals require explicit VALUE/PLACE effects and invalidation of old factor evidence, not a pure scalar Map.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M055",
+      "name": "Обновление `qr`/`lu`",
+      "action": "Обновление факторизации",
+      "contract": "Не маскировать разрушение фактора чистым Map",
+      "catalogue_status": "P",
+      "review": "Update/downdate proposals require explicit VALUE/PLACE effects and invalidation of old factor evidence, not a pure scalar Map.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M056",
+      "name": "Итерационные `eig`/`svd`",
+      "action": "Часть спектра большого оператора",
+      "contract": "Точность, остановка, начальное состояние, воспроизводимость",
+      "catalogue_status": "P",
+      "review": "Iterative spectral proposal needs tolerance, stopping and reproducibility; liquid cgsolve is a different system solver with fixed options/status limits, not eig/SVD.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M057",
+      "name": "`exp`",
+      "action": "Матричная экспонента",
+      "contract": "Не поэлементный exp",
+      "catalogue_status": "S",
+      "review": "Matrix analytic series define the function, not a required literal algorithm; zero matrix exp/cos give I, sin gives zero; empty case and finite numeric profile explicit. Scalar NNabla exp is not matrix exp.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M058",
+      "name": "`log`",
+      "action": "Матричный логарифм",
+      "contract": "Выбор ветви, допустимый спектр",
+      "catalogue_status": "S",
+      "review": "Principal logarithm requires nonsingular input and spectral branch restriction; log(I)=0. Scalar log kernels cannot implement it.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M059",
+      "name": "`sqrt`",
+      "action": "Матричный квадратный корень",
+      "contract": "Выбор корня/ветви, существование",
+      "catalogue_status": "S",
+      "review": "Principal and Hermitian PSD square-root profiles separated; existence and real/complex output considered; Cholesky factor is not a matrix square root.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M060",
+      "name": "`sin`, `cos`",
+      "action": "Матричные тригонометрические функции",
+      "contract": "Общая реализация может переиспользовать вычисления",
+      "catalogue_status": "S",
+      "review": "Matrix analytic series define the function, not a required literal algorithm; zero matrix exp/cos give I, sin gives zero; empty case and finite numeric profile explicit. Scalar NNabla exp is not matrix exp.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M061",
+      "name": "`tan`, `cot`",
+      "action": "Матричные тригонометрические отношения",
+      "contract": "Нужна обратимость соответствующего знаменателя",
+      "catalogue_status": "P",
+      "review": "Proposal only: matrix function branches, spectra, solve domains, derivative/action profiles require explicit algorithms; no scalar math or neural-network name implies support.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M062",
+      "name": "`sinh`, `cosh`, `tanh`",
+      "action": "Матричные гиперболические функции",
+      "contract": "Численный договор и возможное solve",
+      "catalogue_status": "P",
+      "review": "Proposal only: matrix function branches, spectra, solve domains, derivative/action profiles require explicit algorithms; no scalar math or neural-network name implies support.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M063",
+      "name": "`asin`, `acos`, `atan`",
+      "action": "Обратные матричные тригонометрические",
+      "contract": "Ветви и спектральные ограничения",
+      "catalogue_status": "P",
+      "review": "Proposal only: matrix function branches, spectra, solve domains, derivative/action profiles require explicit algorithms; no scalar math or neural-network name implies support.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M064",
+      "name": "`[**]` с нецелым показателем",
+      "action": "Дробная/комплексная степень",
+      "contract": "Новая явно опубликованная перегрузка, не расширение молча",
+      "catalogue_status": "P",
+      "review": "Proposal only: matrix function branches, spectra, solve domains, derivative/action profiles require explicit algorithms; no scalar math or neural-network name implies support.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M065",
+      "name": "`sign`",
+      "action": "Матричная sign-функция",
+      "contract": "Спектр, разделение полуплоскостей",
+      "catalogue_status": "P",
+      "review": "Proposal only: matrix function branches, spectra, solve domains, derivative/action profiles require explicit algorithms; no scalar math or neural-network name implies support.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M066",
+      "name": "`frechet`",
+      "action": "Производная матричной функции в направлении",
+      "contract": "Принимает функцию и направление",
+      "catalogue_status": "P",
+      "review": "Proposal only: matrix function branches, spectra, solve domains, derivative/action profiles require explicit algorithms; no scalar math or neural-network name implies support.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M067",
+      "name": "Применение `exp(A)` к вектору",
+      "action": "Действие функции без полного результата exp(A)",
+      "contract": "Специализированный профиль, а не обязательная материализация",
+      "catalogue_status": "P",
+      "review": "Proposal only: matrix function branches, spectra, solve domains, derivative/action profiles require explicit algorithms; no scalar math or neural-network name implies support.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M068",
+      "name": "`sylvester`",
+      "action": "Решение `A X + X B = C`",
+      "contract": "Условия существования/единственности",
+      "catalogue_status": "P",
+      "review": "Proposal only: Sylvester/Lyapunov/Riccati existence, sign/discrete convention and stabilizing solution remain separate; no verified local executor.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M069",
+      "name": "`lyapunov`",
+      "action": "Решение уравнения Ляпунова",
+      "contract": "Непрерывный/дискретный профиль и знак C явно заданы",
+      "catalogue_status": "P",
+      "review": "Proposal only: Sylvester/Lyapunov/Riccati existence, sign/discrete convention and stabilizing solution remain separate; no verified local executor.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M070",
+      "name": "`riccati`",
+      "action": "Алгебраическое уравнение Риккати",
+      "contract": "Выбор стабилизирующего решения и предпосылки",
+      "catalogue_status": "P",
+      "review": "Proposal only: Sylvester/Lyapunov/Riccati existence, sign/discrete convention and stabilizing solution remain separate; no verified local executor.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M071",
+      "name": "`commutator`",
+      "action": "`A B − B A`",
+      "contract": "Композиция уже существующих произведений",
+      "catalogue_status": "P",
+      "review": "Proposal compositions reuse admitted products/solve with declared evaluation/coefficient order and poles; no second low-level backend or implicit completeness claim.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M072",
+      "name": "`anticommutator`",
+      "action": "`A B + B A`",
+      "contract": "Композиция, без второго низкоуровневого алгоритма",
+      "catalogue_status": "P",
+      "review": "Proposal compositions reuse admitted products/solve with declared evaluation/coefficient order and poles; no second low-level backend or implicit completeness claim.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M073",
+      "name": "Оценка матричного полинома",
+      "action": "Полином от A",
+      "contract": "Порядок коэффициентов, схема вычисления",
+      "catalogue_status": "P",
+      "review": "Proposal compositions reuse admitted products/solve with declared evaluation/coefficient order and poles; no second low-level backend or implicit completeness claim.",
+      "production_lmx": "NOT_RUN"
+    },
+    {
+      "id": "M074",
+      "name": "Оценка рациональной матричной функции",
+      "action": "Полиномы и решение",
+      "contract": "Полюса и обратимость",
+      "catalogue_status": "P",
+      "review": "Proposal compositions reuse admitted products/solve with declared evaluation/coefficient order and poles; no second low-level backend or implicit completeness claim.",
+      "production_lmx": "NOT_RUN"
+    }
+  ],
+  "profiles": [
+    {
+      "name": "liquidFloatMul",
+      "component": "acoustic_liquid_dsp",
+      "entry": "capi_87521c170ed40a54",
+      "native": "matrixf_mul",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M004 dense matrix product",
+      "limits": "float; rank2; contiguous row-major; disjoint output",
+      "converters": "tensorLayout tensorBackend numericNarrow",
+      "status": "UPSTREAM_REVIEWED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "liquidDoubleMul",
+      "component": "acoustic_liquid_dsp",
+      "entry": "capi_f7da86d9a23845db",
+      "native": "matrix_mul",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M004 dense matrix product",
+      "limits": "double; rank2; contiguous row-major; disjoint output",
+      "converters": "tensorLayout tensorBackend numericNarrow",
+      "status": "UPSTREAM_REVIEWED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "liquidComplexFloatMul",
+      "component": "acoustic_liquid_dsp",
+      "entry": "capi_edcdcde08c9ff7da",
+      "native": "matrixcf_mul",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M004 bilinear complex matrix product; no implicit conjugation",
+      "limits": "float complex; rank2; row-major; complex ABI conversion; disjoint output",
+      "converters": "tensorLayout tensorBackend complexBackend numericNarrow",
+      "status": "UPSTREAM_REVIEWED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "liquidComplexDoubleMul",
+      "component": "acoustic_liquid_dsp",
+      "entry": "capi_67d2368662684c08",
+      "native": "matrixc_mul",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M004 bilinear complex matrix product; no implicit conjugation",
+      "limits": "double complex; rank2; row-major; complex ABI conversion; disjoint output",
+      "converters": "tensorLayout tensorBackend complexBackend numericNarrow",
+      "status": "UPSTREAM_REVIEWED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "liquidComplexFloatTranspose",
+      "component": "acoustic_liquid_dsp",
+      "entry": "capi_d8dd7fe3c46e2d91",
+      "native": "matrixcf_hermitian",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M011 transpose WITHOUT conjugation; pinned upstream naming differs",
+      "limits": "float complex; rank2; row-major; mutable native scratch; shape swaps",
+      "converters": "tensorLayout tensorBackend complexBackend",
+      "status": "UPSTREAM_REVIEWED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "liquidComplexFloatAdjoint",
+      "component": "acoustic_liquid_dsp",
+      "entry": "capi_e7fb3578f2bf1f43",
+      "native": "matrixcf_trans",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M012 conjugate transpose; pinned upstream naming differs",
+      "limits": "float complex; rank2; row-major; mutable native scratch; shape swaps",
+      "converters": "tensorLayout tensorBackend complexBackend",
+      "status": "UPSTREAM_REVIEWED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "linmathMul4",
+      "component": "base_linmath",
+      "entry": "capi_7597625fb04e8871",
+      "native": "mat4x4_mul",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M004 fixed matrix product",
+      "limits": "float; 4x4; column-major; exact alias accepted by native temp",
+      "converters": "tensorLayout tensorBackend numericNarrow",
+      "status": "UPSTREAM_REVIEWED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "linmathTranspose4",
+      "component": "base_linmath",
+      "entry": "capi_8468552a2a3fa44b",
+      "native": "mat4x4_transpose",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M011 fixed transpose",
+      "limits": "float; 4x4; column-major; source and destination disjoint",
+      "converters": "tensorLayout tensorBackend",
+      "status": "UPSTREAM_REVIEWED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "cglmMul4",
+      "component": "extras_cglm",
+      "entry": "capi_a4cc7e27221a3f88",
+      "native": "glm_mat4_mul",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M004 fixed matrix product",
+      "limits": "float; 4x4; column-major; build-specific alignment and SIMD profile",
+      "converters": "tensorLayout tensorBackend numericNarrow",
+      "status": "UPSTREAM_REVIEWED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "fixedMul",
+      "component": "numeric_extra_libfixmatrix",
+      "entry": "capi_6cf9b89544559a6a",
+      "native": "mf16_mul",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M004 bounded fixed-point matrix product",
+      "limits": "Q16.16; rank2; mf16 padded row-major; inspect errors",
+      "converters": "tensorLayout tensorBackend fixedPoint",
+      "status": "UPSTREAM_REVIEWED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "fixedQr",
+      "component": "numeric_extra_libfixmatrix",
+      "entry": "capi_430c6b6cd34a0b11",
+      "native": "mf16_qr_decomposition",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M034 bounded full-column-rank economy QR",
+      "limits": "Q16.16; m>=n>0; explicit reorthogonalize; inspect BOTH Q/R errors",
+      "converters": "tensorLayout tensorBackend fixedPoint",
+      "status": "LIMITED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "fixedSolveQr",
+      "component": "numeric_extra_libfixmatrix",
+      "entry": "capi_3ad3cbe1f15c479f",
+      "native": "mf16_solve",
+      "catalogue_and_binding_resolve": true,
+      "operation": "Solve using existing Q,R,B; not raw A,B",
+      "limits": "Q16.16; QR contract; multiple RHS; output must not alias R",
+      "converters": "tensorLayout tensorBackend fixedPoint",
+      "status": "LIMITED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "fixedCholesky",
+      "component": "numeric_extra_libfixmatrix",
+      "entry": "capi_eeddb47ff9c38534",
+      "native": "mf16_cholesky",
+      "catalogue_and_binding_resolve": true,
+      "operation": "cholesky bounded fixed-point candidate",
+      "limits": "Q16.16; square; validate symmetry/SPD and diagonal; inspect errors",
+      "converters": "tensorLayout tensorBackend fixedPoint",
+      "status": "LIMITED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "mintMatmul2",
+      "component": "tensors_mint",
+      "entry": "capi_0a4443a4477ca02f",
+      "native": "mt_matmul",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M004 rank2 dense product only",
+      "limits": "verified mt_float=float build; row-major; native output mt_tensor_free",
+      "converters": "tensorLayout tensorBackend numericNarrow resource",
+      "status": "LIMITED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "utensilMatmul2",
+      "component": "tensors_utensil",
+      "entry": "capi_e277d14a04d4b4e4",
+      "native": "ut_matmul",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M004 rank2 dense product",
+      "limits": "float; row-major; explicit CPU/device policy; ut_free ownership",
+      "converters": "tensorLayout tensorBackend numericNarrow resource",
+      "status": "LIMITED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "utensilMatmul3",
+      "component": "tensors_utensil",
+      "entry": "capi_e277d14a04d4b4e4",
+      "native": "ut_matmul",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M004 equal-batch rank3 product; no broadcasting",
+      "limits": "float; [B,M,K] and [B,K,N]; contiguous; int products checked; ut_free",
+      "converters": "tensorLayout tensorBackend numericNarrow resource",
+      "status": "LIMITED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "cminpackQr",
+      "component": "numeric_extra_cminpack",
+      "entry": "capi_a50d792843e5bdbb",
+      "native": "qrfac",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M034 compact Householder QR with optional column pivoting",
+      "limits": "catalogued double profile; column-major lda>=m; native int; 1-based ipvt",
+      "converters": "tensorLayout tensorBackend numericNarrow",
+      "status": "LIMITED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "cminpackQform",
+      "component": "numeric_extra_cminpack",
+      "entry": "capi_c2c36b97ffc4f9f5",
+      "native": "qform",
+      "catalogue_and_binding_resolve": true,
+      "operation": "Form Q from MINPACK Householder representation",
+      "limits": "catalogued double; column-major; ldq and storage for requested full Q",
+      "converters": "tensorLayout tensorBackend numericNarrow",
+      "status": "LIMITED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "cminpackQrSolve",
+      "component": "numeric_extra_cminpack",
+      "entry": "capi_1c4b0c1a60bf29d9",
+      "native": "qrsolv",
+      "catalogue_and_binding_resolve": true,
+      "operation": "Least squares with diagonal regularizer using R,P,Qtb",
+      "limits": "catalogued double; n>0; not general A,B solve; modifies lower R",
+      "converters": "tensorLayout tensorBackend numericNarrow",
+      "status": "LIMITED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "cminpackEuclideanNorm",
+      "component": "numeric_extra_cminpack",
+      "entry": "capi_a3b86c2a6774e584",
+      "native": "enorm",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M016 vector Euclidean norm; not matrix spectral norm",
+      "limits": "catalogued double; contiguous vector; native int count",
+      "converters": "tensorLayout tensorBackend numericNarrow",
+      "status": "UPSTREAM_REVIEWED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "liquidSparseFloatMul",
+      "component": "acoustic_liquid_dsp",
+      "entry": "capi_5beb434ac33243f9",
+      "native": "smatrixf_mul",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M004 sparse float matrix product candidate",
+      "limits": "opaque native handles; ushort coordinate range; fresh output; no CSR cast",
+      "converters": "sparseMatrixBackend numericNarrow resource",
+      "status": "LIMITED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "liquidSparseFloatMatvec",
+      "component": "acoustic_liquid_dsp",
+      "entry": "capi_4e5f89fc45fc3e7f",
+      "native": "smatrixf_vmul",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M004 sparse float matrix-vector product candidate",
+      "limits": "opaque matrix; dense contiguous float vectors; disjoint output",
+      "converters": "sparseMatrixBackend tensorLayout tensorBackend resource",
+      "status": "LIMITED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "klibSymmetricEigen",
+      "component": "base_klib",
+      "entry": "capi_dfbe229775c63c57",
+      "native": "ke_eigen_sd",
+      "catalogue_and_binding_resolve": true,
+      "operation": "eig real symmetric candidate; not general complex eig",
+      "limits": "double; square n>0; row-major scratch; eps with 1+eps>1; positive iteration limit; unchecked internal malloc blocks managed-failure guarantee; sort outputs explicitly",
+      "converters": "tensorLayout tensorBackend numericNarrow",
+      "status": "LIMITED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "liquidComplexFloatGramColumns",
+      "component": "acoustic_liquid_dsp",
+      "entry": "capi_72fb0d8a790e98cd",
+      "native": "matrixcf_transpose_mul",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M004/M012/M031 explicit A^H A; complex float; not bilinear A^T A",
+      "limits": "rank 2 m-by-n; n-by-n output disjoint from input; checked unsigned dimensions; conjugation in float only; empty shapes before native call",
+      "converters": "tensorLayout tensorBackend complexBackend numericNarrow",
+      "status": "LIMITED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "klibSymmetricTridiagonal",
+      "component": "base_klib",
+      "entry": "capi_151dd692a6911762",
+      "native": "ke_core_strq",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M051 real symmetric A=Q T Q^T; ordinary managed factor result",
+      "limits": "double n>0; checked int n*n; destructive row-major scratch; n-element diagonal and subdiagonal scratch with terminal zero; void return requires finite/residual validation",
+      "converters": "tensorLayout tensorBackend numericNarrow",
+      "status": "LIMITED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "klibTridiagonalEigen",
+      "component": "base_klib",
+      "entry": "capi_bb652c4c124466ac",
+      "native": "ke_core_sstq",
+      "catalogue_and_binding_resolve": true,
+      "operation": "M041/M043 symmetric eigenvalues from prepared tridiagonal factors; cal_ev explicitly 0 or 1",
+      "limits": "double n>0; owned diagonal/subdiagonal and n*n Q scratch even when cal_ev=0; explicit eps and iteration limit; inspect convergence; stable sort values and paired vectors before publication",
+      "converters": "tensorLayout tensorBackend numericNarrow",
+      "status": "LIMITED_BRIDGE_UNBOUND",
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "components": [
+    {
+      "id": "base:klib",
+      "paths": [
+        "vendor/klib"
+      ],
+      "version": "snapshot 97a0fcb790b4",
+      "commit": "97a0fcb790b43b9e5da8994f4671021fec036f19"
+    },
+    {
+      "id": "base:linmath",
+      "paths": [
+        "vendor/linmath"
+      ],
+      "version": "snapshot 2022-06-19",
+      "commit": "3eef82841046507e16a0f6194a61cee2eadd34b3"
+    },
+    {
+      "id": "extras:cglm",
+      "paths": [
+        "vendor/cglm"
+      ],
+      "version": "v0.9.7",
+      "commit": "888aca08d5bdf38e873ec23d6cac42d7f23a669c"
+    },
+    {
+      "id": "acoustic:liquid_dsp",
+      "paths": [
+        "vendor/liquid_dsp"
+      ],
+      "version": "1.8.3",
+      "commit": "10041f70cebbe3b97887e75bb41e48b73dda1b23"
+    },
+    {
+      "id": "tensors:utensil",
+      "paths": [
+        "vendor/utensil"
+      ],
+      "version": "pinned upstream snapshot 2026-07-13",
+      "commit": "e6e77dd4eef2c5e9df336c2aa629096dc3ffa143"
+    },
+    {
+      "id": "tensors:mint",
+      "paths": [
+        "vendor/mint"
+      ],
+      "version": "pinned upstream snapshot 2025-07-19",
+      "commit": "8002e1adf8cfbe3b1886b8b69b924a768e3a9705"
+    },
+    {
+      "id": "numeric_extra:libfixmatrix",
+      "paths": [
+        "vendor/libfixmatrix"
+      ],
+      "version": "snapshot a8d583e4fe1f",
+      "commit": "a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b"
+    },
+    {
+      "id": "numeric_extra:cminpack",
+      "paths": [
+        "vendor/cminpack"
+      ],
+      "version": "1.3.15 / 49a7ea4e6edf",
+      "commit": "49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c"
+    },
+    {
+      "id": "nnabla_c_runtime:nnabla_c_runtime",
+      "paths": [
+        "vendor/nnabla_c_runtime"
+      ],
+      "version": "v1.38.0 (release tag); shipped NNabla header 1.34.0.dev1; C runtime 1.2.0.dev1_c1; NNB 2–3; compiled API level 44",
+      "commit": "8ca090d0ca3e1bf36beec897bde83872ff8f438d"
+    }
+  ],
+  "source_sha256": {
+    "third_party/lmx_c99_compact/vendor/liquid_dsp/src/matrix/src/matrix.math.proto.c": "753d5a0af8a6e5cd0a519633b6b85954879e222622fb8615f011be96d5fc3dca",
+    "third_party/lmx_c99_compact/vendor/liquid_dsp/src/matrix/src/matrix.inv.proto.c": "1cd53f5fefe8bc74e6acf52b0cfbf2e5fd780c01a699ad09675d555196b943f7",
+    "third_party/lmx_c99_compact/vendor/liquid_dsp/src/matrix/src/matrix.linsolve.proto.c": "2db1459402a59a51e88ec4041e02269b5b3dcccad1e03348e6c8a6bf54530e2e",
+    "third_party/lmx_c99_compact/vendor/liquid_dsp/src/matrix/src/matrix.ludecomp.proto.c": "49cd320dd31c2abf9b73d5da3319708bd319b39f86277ea85619352fdcaca8ee",
+    "third_party/lmx_c99_compact/vendor/liquid_dsp/src/matrix/src/matrix.qrdecomp.proto.c": "e426537c484d846fb577eafb31d07b04792341a715a518e7aa1c53d2796934c4",
+    "third_party/lmx_c99_compact/vendor/liquid_dsp/src/matrix/src/matrix.chol.proto.c": "1a2a609a903b5c92f9cac748acdecda25e4528b7c75550de9646eb0de0963ab0",
+    "third_party/lmx_c99_compact/vendor/liquid_dsp/src/matrix/src/smatrix.proto.c": "ec70dcd6b788ade286dec6ea8f511058d68f90ad406b6573f860948c6b1a2a23",
+    "third_party/lmx_c99_compact/vendor/libfixmatrix/fixmatrix.h": "fdfdad34905069127c04c31a3ad3e7a7a9bf854b907a7fb0105f9a08e886b28c",
+    "third_party/lmx_c99_compact/vendor/libfixmatrix/fixmatrix.c": "16e0a484abc43f5ca5e10b1d00b7d0fb33e29bfe0936e8675cfecdcf1443337d",
+    "third_party/lmx_c99_compact/vendor/linmath/linmath.h": "e5ea6c6da3d78d4afa40d987770331837b98247ed5799b11a5e09e9abe84f311",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/mat4.h": "a11818fea2a514b28cbec198325168465fadb7a1c44eed632cb593602fa79d27",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/types.h": "6f8e360932e843c6fe1cf8e0f655d5d6d91db4f1e94bc7ad4b0fd8db7c05387f",
+    "third_party/lmx_c99_compact/vendor/mint/mint.h": "ce0fdf95e53673fd42cc62bdb85b4b0b232f1eb5df254857a87bd3bd0f09a3b2",
+    "third_party/lmx_c99_compact/vendor/utensil/utensil.h": "d0bdb947da401033d0861839332c22831ffab142cc5ab5caf0e887b8af9ea742",
+    "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h": "fadc504ef46d7f5793aab2d2818eab6e2ef2083adc6bc202deb0c9ec0536ae97",
+    "third_party/lmx_c99_compact/vendor/cminpack/src/qrfac.c": "741c8c5b9c341764be3fd3a47defbc6f2634740803051071012260b65f3cf3dd",
+    "third_party/lmx_c99_compact/vendor/cminpack/src/qrsolv.c": "72d2819a77c172070d4905b84bcb1f21aac6b9ae0d5138bf7bc343a84fe5dd4b",
+    "third_party/lmx_c99_compact/vendor/klib/keigen.h": "ee27f5519eac3da165b53a2cec9ca349f75669d4c7533973533e5d00aafe9472",
+    "third_party/lmx_c99_compact/vendor/klib/keigen.c": "70400b13af7ebc08b4d19a88002ba4b513f1662cd22e8cfbedbdd353a287894b",
+    "third_party/lmx_c99_compact/cmake/Scientific.cmake": "0481c9d9bb6c76f5af8a74be045ee2c1c8c1099495ce696f9f1fdbc94d940c24",
+    "third_party/lmx_c99_compact/cmake/KLIB.cmake": "a524431d7ea18b16a61ec29d5c2f956ef008417637cc2c436bd13d61dcd1c1b8",
+    "third_party/lmx_c99_compact/extensions/acoustic/CMakeLists.txt": "85c641a80b0bcebe3e108cccded288578b4b8c54de930162ee0d996bef7b0b79",
+    "third_party/lmx_c99_compact/extensions/acoustic/cmake/build_views.py": "193e9f18fbecdfe67246db203cd0d96190bca529f2619e3f0258cc6a0cdfa6ef",
+    "third_party/lmx_c99_compact/extensions/tensors/CMakeLists.txt": "40863e42951c040312d0fe2fc196dbcd9cba863956a377e9750e70faeb757bab",
+    "third_party/lmx_c99_compact/extensions/tensors/cmake/UtensilView.cmake": "fed8351627c2a89443d8fb62fdfd3da9ecd15d8d550cf3f56e900b8a4ebfa38e",
+    "third_party/lmx_c99_compact/extensions/tensors/scripts/mint_view.py": "514ec4f03bf18704eb6f735e3f7286af4eaeb3f8d4869154f3e195e882086eec",
+    "third_party/lmx_c99_compact/extensions/numeric_extra/CMakeLists.txt": "f943160569fce7981eaea4a57da30339d37943a6d63e7d556a4a98297636d9f4",
+    "third_party/lmx_c99_compact/extensions/extras/CMakeLists.txt": "2fdb8537e66e879d39051b92442bcd9e8d2e8a22c8525890242dad756dd7cfa3",
+    "third_party/lmx_c99_compact/vendor/liquid_dsp/src/matrix/src/matrix.cgsolve.proto.c": "d600b2ee676c278677cd4a1e9cd89cb298f2bf4947c15ef38dbd78b69694389b",
+    "third_party/lmx_c99_compact/vendor/cminpack/src/qform.c": "1d4587472a67a816a5544f23da90e48384fce65b6683fe9d9be005f75efbe754",
+    "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/src/functions/implements/math/batch_matmul.c": "672bba7dc92a260eabc06514440b9012b3ed224c046c6901296965dede046576",
+    "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/src/functions/implements/array/matrix_diag.c": "3d553760aa4b9c4cfd043010246e3eda56b35dc8f199473f9912061644a35f72",
+    "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/src/functions/implements/array/matrix_diag_part.c": "412f22ba5181e2748b9b3f097a03a511d74452b5df2fcd149bd2713b5b3d1f34",
+    "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/src/functions/implements/unimplemented.c": "8407baa6f86d191030573dc56c451b6c04d3d80da9a507a6de71baeab2dffe79",
+    "third_party/lmx_c99_compact/extensions/nnabla_c_runtime/CMakeLists.txt": "25e89645def3e5d2ea0ff4683dd3e2fe8548cef3d863dcd5f0ecf38303f11059",
+    "third_party/lmx_c99_compact/extensions/nnabla_c_runtime/cmake/NNablaView.cmake": "1bac1cb237534ead32c62c4e7b8fb5c018493d4958fa86f6f06b46e79c3e7929",
+    "third_party/lmx_c99_compact/extensions/nnabla_c_runtime/api_profile.json": "2d9723485fd0cb5feb477e70be3156d4154319d02316a6ef291faeee6d93d4f1",
+    "third_party/lmx_c99_compact/extensions/nnabla_c_runtime/compat/src/functions/utilities/accessor.c": "720070253463acef96598c4e975b7351b44c4a69acf58cac1a6c0b0f68775711",
+    "third_party/lmx_c99_compact/extensions/nnabla_c_runtime/compat/src/functions/utilities/shape.c": "aa58d35b2ff81bbbb11c3ed4f06022adbc6186fb8f274d1567e1bf85bb8e5d29",
+    "third_party/lmx_c99_compact/SOURCES.json": "5bf3ee3e7348d620e9492e73bb61923a266782a019d95e9bba15ce8df85361b5"
+  },
+  "historical_hash_comparison": [
+    {
+      "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/src/matrix/src/matrix.math.proto.c",
+      "old_sha256": "753d5a0af8a6e5cd0a519633b6b85954879e222622fb8615f011be96d5fc3dca",
+      "current_sha256": "753d5a0af8a6e5cd0a519633b6b85954879e222622fb8615f011be96d5fc3dca",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/src/matrix/src/matrix.inv.proto.c",
+      "old_sha256": "1cd53f5fefe8bc74e6acf52b0cfbf2e5fd780c01a699ad09675d555196b943f7",
+      "current_sha256": "1cd53f5fefe8bc74e6acf52b0cfbf2e5fd780c01a699ad09675d555196b943f7",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/src/matrix/src/matrix.linsolve.proto.c",
+      "old_sha256": "2db1459402a59a51e88ec4041e02269b5b3dcccad1e03348e6c8a6bf54530e2e",
+      "current_sha256": "2db1459402a59a51e88ec4041e02269b5b3dcccad1e03348e6c8a6bf54530e2e",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/src/matrix/src/matrix.ludecomp.proto.c",
+      "old_sha256": "49cd320dd31c2abf9b73d5da3319708bd319b39f86277ea85619352fdcaca8ee",
+      "current_sha256": "49cd320dd31c2abf9b73d5da3319708bd319b39f86277ea85619352fdcaca8ee",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/src/matrix/src/matrix.qrdecomp.proto.c",
+      "old_sha256": "e426537c484d846fb577eafb31d07b04792341a715a518e7aa1c53d2796934c4",
+      "current_sha256": "e426537c484d846fb577eafb31d07b04792341a715a518e7aa1c53d2796934c4",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/src/matrix/src/matrix.chol.proto.c",
+      "old_sha256": "1a2a609a903b5c92f9cac748acdecda25e4528b7c75550de9646eb0de0963ab0",
+      "current_sha256": "1a2a609a903b5c92f9cac748acdecda25e4528b7c75550de9646eb0de0963ab0",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/src/matrix/src/smatrix.proto.c",
+      "old_sha256": "ec70dcd6b788ade286dec6ea8f511058d68f90ad406b6573f860948c6b1a2a23",
+      "current_sha256": "ec70dcd6b788ade286dec6ea8f511058d68f90ad406b6573f860948c6b1a2a23",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/vendor/libfixmatrix/fixmatrix.h",
+      "old_sha256": "fdfdad34905069127c04c31a3ad3e7a7a9bf854b907a7fb0105f9a08e886b28c",
+      "current_sha256": "fdfdad34905069127c04c31a3ad3e7a7a9bf854b907a7fb0105f9a08e886b28c",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/vendor/libfixmatrix/fixmatrix.c",
+      "old_sha256": "16e0a484abc43f5ca5e10b1d00b7d0fb33e29bfe0936e8675cfecdcf1443337d",
+      "current_sha256": "16e0a484abc43f5ca5e10b1d00b7d0fb33e29bfe0936e8675cfecdcf1443337d",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/vendor/linmath/linmath.h",
+      "old_sha256": "e5ea6c6da3d78d4afa40d987770331837b98247ed5799b11a5e09e9abe84f311",
+      "current_sha256": "e5ea6c6da3d78d4afa40d987770331837b98247ed5799b11a5e09e9abe84f311",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/vendor/cglm/include/cglm/mat4.h",
+      "old_sha256": "a11818fea2a514b28cbec198325168465fadb7a1c44eed632cb593602fa79d27",
+      "current_sha256": "a11818fea2a514b28cbec198325168465fadb7a1c44eed632cb593602fa79d27",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/vendor/cglm/include/cglm/types.h",
+      "old_sha256": "6f8e360932e843c6fe1cf8e0f655d5d6d91db4f1e94bc7ad4b0fd8db7c05387f",
+      "current_sha256": "6f8e360932e843c6fe1cf8e0f655d5d6d91db4f1e94bc7ad4b0fd8db7c05387f",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/vendor/mint/mint.h",
+      "old_sha256": "ce0fdf95e53673fd42cc62bdb85b4b0b232f1eb5df254857a87bd3bd0f09a3b2",
+      "current_sha256": "ce0fdf95e53673fd42cc62bdb85b4b0b232f1eb5df254857a87bd3bd0f09a3b2",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/vendor/utensil/utensil.h",
+      "old_sha256": "d0bdb947da401033d0861839332c22831ffab142cc5ab5caf0e887b8af9ea742",
+      "current_sha256": "d0bdb947da401033d0861839332c22831ffab142cc5ab5caf0e887b8af9ea742",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h",
+      "old_sha256": "fadc504ef46d7f5793aab2d2818eab6e2ef2083adc6bc202deb0c9ec0536ae97",
+      "current_sha256": "fadc504ef46d7f5793aab2d2818eab6e2ef2083adc6bc202deb0c9ec0536ae97",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/vendor/cminpack/src/qrfac.c",
+      "old_sha256": "741c8c5b9c341764be3fd3a47defbc6f2634740803051071012260b65f3cf3dd",
+      "current_sha256": "741c8c5b9c341764be3fd3a47defbc6f2634740803051071012260b65f3cf3dd",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/vendor/cminpack/src/qrsolv.c",
+      "old_sha256": "72d2819a77c172070d4905b84bcb1f21aac6b9ae0d5138bf7bc343a84fe5dd4b",
+      "current_sha256": "72d2819a77c172070d4905b84bcb1f21aac6b9ae0d5138bf7bc343a84fe5dd4b",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/vendor/klib/keigen.h",
+      "old_sha256": "ee27f5519eac3da165b53a2cec9ca349f75669d4c7533973533e5d00aafe9472",
+      "current_sha256": "ee27f5519eac3da165b53a2cec9ca349f75669d4c7533973533e5d00aafe9472",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/vendor/klib/keigen.c",
+      "old_sha256": "70400b13af7ebc08b4d19a88002ba4b513f1662cd22e8cfbedbdd353a287894b",
+      "current_sha256": "70400b13af7ebc08b4d19a88002ba4b513f1662cd22e8cfbedbdd353a287894b",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/cmake/Scientific.cmake",
+      "old_sha256": "0481c9d9bb6c76f5af8a74be045ee2c1c8c1099495ce696f9f1fdbc94d940c24",
+      "current_sha256": "0481c9d9bb6c76f5af8a74be045ee2c1c8c1099495ce696f9f1fdbc94d940c24",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/cmake/KLIB.cmake",
+      "old_sha256": "a524431d7ea18b16a61ec29d5c2f956ef008417637cc2c436bd13d61dcd1c1b8",
+      "current_sha256": "a524431d7ea18b16a61ec29d5c2f956ef008417637cc2c436bd13d61dcd1c1b8",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/extensions/acoustic/CMakeLists.txt",
+      "old_sha256": "c4493a8e68b1a139cb61f9ed6d5c85eda05dae30b8cd5ae13064e625db98cfe4",
+      "current_sha256": "85c641a80b0bcebe3e108cccded288578b4b8c54de930162ee0d996bef7b0b79",
+      "equal": false
+    },
+    {
+      "path": "third_party/lmx_c99_compact/extensions/acoustic/cmake/build_views.py",
+      "old_sha256": "193e9f18fbecdfe67246db203cd0d96190bca529f2619e3f0258cc6a0cdfa6ef",
+      "current_sha256": "193e9f18fbecdfe67246db203cd0d96190bca529f2619e3f0258cc6a0cdfa6ef",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/extensions/tensors/CMakeLists.txt",
+      "old_sha256": "40863e42951c040312d0fe2fc196dbcd9cba863956a377e9750e70faeb757bab",
+      "current_sha256": "40863e42951c040312d0fe2fc196dbcd9cba863956a377e9750e70faeb757bab",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/extensions/tensors/cmake/UtensilView.cmake",
+      "old_sha256": "fed8351627c2a89443d8fb62fdfd3da9ecd15d8d550cf3f56e900b8a4ebfa38e",
+      "current_sha256": "fed8351627c2a89443d8fb62fdfd3da9ecd15d8d550cf3f56e900b8a4ebfa38e",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/extensions/tensors/scripts/mint_view.py",
+      "old_sha256": "514ec4f03bf18704eb6f735e3f7286af4eaeb3f8d4869154f3e195e882086eec",
+      "current_sha256": "514ec4f03bf18704eb6f735e3f7286af4eaeb3f8d4869154f3e195e882086eec",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/extensions/numeric_extra/CMakeLists.txt",
+      "old_sha256": "f943160569fce7981eaea4a57da30339d37943a6d63e7d556a4a98297636d9f4",
+      "current_sha256": "f943160569fce7981eaea4a57da30339d37943a6d63e7d556a4a98297636d9f4",
+      "equal": true
+    },
+    {
+      "path": "third_party/lmx_c99_compact/extensions/extras/CMakeLists.txt",
+      "old_sha256": "2fdb8537e66e879d39051b92442bcd9e8d2e8a22c8525890242dad756dd7cfa3",
+      "current_sha256": "2fdb8537e66e879d39051b92442bcd9e8d2e8a22c8525890242dad756dd7cfa3",
+      "equal": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "MX01",
+      "kind": "fixed",
+      "summary": "69 bare Structure/CODE profile initializers now use explicit @; operational throws copy explicit target addresses."
+    },
+    {
+      "id": "MX02",
+      "kind": "fixed",
+      "summary": "Variable operand list passed as @[]@, preserving retained DATA and array storage-copy semantics."
+    },
+    {
+      "id": "MX03",
+      "kind": "fixed",
+      "summary": "Mutable bridge example models use deep merge, explicit @values; Tensor reuses source TYPE and optional access context."
+    },
+    {
+      "id": "MX04",
+      "kind": "fixed",
+      "summary": "Batch broadcast claim removed; actual matrix batch shapes must match exactly."
+    },
+    {
+      "id": "MX05",
+      "kind": "fixed",
+      "summary": "Fully specified runtime-sized Array example is fixed-size, no capacity; dynamicMatrix renamed."
+    },
+    {
+      "id": "MX06",
+      "kind": "added_draft",
+      "summary": "Three real native links and detailed Gram, diagonal regularization, real symmetric tridiagonal/eigvals contracts; no new grammar and no ready bridge claim."
+    },
+    {
+      "id": "MX07",
+      "kind": "confirmed_backend_limit",
+      "summary": "Liquid double Gram uses conjf, reducing operand precision; CG ignores opts and does not report exhaustion separately."
+    },
+    {
+      "id": "MX08",
+      "kind": "confirmed_backend_limit",
+      "summary": "Klib wrapper unchecked malloc/default substitution, incomplete native ordering and q use in values-only mode documented; core composition proposed."
+    },
+    {
+      "id": "MX09",
+      "kind": "confirmed_backend_limit",
+      "summary": "NNabla accumulates output, destructively transposes inputs, compares only batch products; Cholesky is an explicit stub."
+    },
+    {
+      "id": "MX10",
+      "kind": "status_corrected",
+      "summary": "Current archive contains 181 components; 2026-11-28 receipt remains historical; 27/28 old source hashes match, acoustic CMake changed."
+    }
+  ],
+  "validation": {
+    "profile_catalogue_and_binding_resolution": "PASS",
+    "native_cases": 12,
+    "native_expected_observations": "12/12",
+    "native_translation_units": 16,
+    "native_receipt": "docs/core_catalog/matrix/validation/review_20261202.json",
+    "production_lmx": "NOT_RUN",
+    "full_collection_cmake": "NOT_RUN; cmake unavailable",
+    "vendor_modification": "none by matrix review"
+  },
+  "not_claimed": [
+    "complete numerical stability",
+    "production LMX syntax/runtime acceptance",
+    "ready prepare/finish/C-shim bridge",
+    "general SVD/Schur/pinv/nullspace or analytic matrix backend",
+    "automatic native dispatch"
+  ]
+}

@@ -5,7 +5,7 @@ FxLowerBound:
     required: items needle less
     return: int
     lowerBound:
-        throws: copy(FxSeqInfo\get\throws) copy(FxSeqRead\read\throws) copy(FxApply\apply\throws) copy(FxSeqPredicate\truth\throws)
+        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqRead\read\throws) copy(@FxApply\apply\throws) copy(@FxSeqPredicate\truth\throws)
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: low 0

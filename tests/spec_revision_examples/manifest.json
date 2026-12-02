@@ -1,13 +1,17 @@
 {
   "schema": "lmx-spec-revision-example-mirrors-v2",
-  "revision": "2026-12-02",
+  "revision": "2026-12-01",
   "scope": "Exact surviving texts from the previous focused cohort, plus current LMX fences selected by explicit whole-document coverage or reviewed code hashes. This revision additionally registers changed Array-storage, main-semantics and TYPE-declaration snippets; separately catalogued example cohorts remain separate. A current block ordinal is a location, never an old fixture identity.",
   "identity_policy": "Exact normalized code bytes; old block numbers never identify a new text.",
-  "baseline_manifest_sha256": "c35e53625452f4d591bccd4d8b4a387a01e7a33696065791962fbb74b880d685",
+  "baseline_manifest_sha256": "29d979a8f99a63869c7f2fbce5b91ad57065e5a775b138488f15216ebd5490d5",
   "history_manifests": [
     {
       "path": "tests/spec_revision_examples/history/manifest_09fb6046cf83b804.json",
       "sha256": "09fb6046cf83b804e932a477ce332584f0369b35acf0941b76bb289596c2f5c3"
+    },
+    {
+      "path": "tests/spec_revision_examples/history/manifest_29d979a8f99a6386.json",
+      "sha256": "29d979a8f99a63869c7f2fbce5b91ad57065e5a775b138488f15216ebd5490d5"
     },
     {
       "path": "tests/spec_revision_examples/history/manifest_c35e53625452f4d5.json",
@@ -16,19 +20,19 @@
   ],
   "source_selection": "tests/spec_revision_examples/source_selection.json",
   "source_selection_sha256": "f16a9cf0cc68b69c02d8b40d7f6603f1f1e36cb86eb5b7318eec7f842e2fd660",
-  "input_snapshot_sha256": "257ef0fe22f086deb0a88f0c497d963a22a38fd54c978cd0411d147d1e5a830d",
+  "input_snapshot_sha256": "296b7fbe4d558b9932a051f22c8a84a80aedf3996ca104ce428b27bcb867a7e9",
   "input_hashes": {
-    "docs/spec/ARRAY_STORAGE.en.md": "6b7c26423d6cb36a13232c888bb95bad952bd57de9232cb84367697ccb221a95",
-    "docs/spec/ARRAY_STORAGE.ru.md": "b0aa1d1f1b862f53724ac2ec552e84d401f265b36ca8058735b0fd8a7bb79505",
+    "docs/spec/ARRAY_STORAGE.en.md": "227ea637b46556411d1dd9b1bf16a9b579199a0caa08cc78ba03cc5cf40b8ba5",
+    "docs/spec/ARRAY_STORAGE.ru.md": "ab341d347376dc7e5a73fa589d16c39de9ef18d479db8a822dc9d04a0188d3c0",
     "docs/spec/CORE.md": "8de7f9b21829889ec6d3d142c16743caa19b3284f1ed73deb2a7020a0331828f",
     "docs/spec/GENERIC_EQUALITY.md": "413e7b8db5555f80bf47dd2acd6f33d1205c10fa247e10188d6950390282b403",
     "docs/spec/GENERIC_OPERATIONS.md": "443844ac369577bc9a35ec5cbe4def1961b96bfdba0d0adc402c98c3c093fbc8",
-    "docs/spec/L2_L3_CODING_INSTRUCTION.md": "110a7b8f3929a8056cbcae81337391c95bc0e14f1acf7d4121b2ed0e0128479d",
+    "docs/spec/L2_L3_CODING_INSTRUCTION.md": "d9a6f63bca886a4d96fcc5197be9ef8abc859eb98baf20f458ff23ead219e5c9",
     "docs/spec/LMX_dynamic_binding_revision_2026-11-29.md": "03f89e8fa990392e31d65f1353b7491ca2fcde4d10a719e868098e78cb9f34c8",
-    "docs/spec/LMX_semantics.en.md": "08c6609ac6e8814cf63ec253eb684f097f1eaaa9a8c8d0fd416d7a747580072e",
-    "docs/spec/LMX_semantics.ru.md": "c7de0e7bb0e0eba63d84f818591c5d04b41922c9bd552e607a89ac0d0b8a5052",
+    "docs/spec/LMX_semantics.en.md": "8c2f7454dc1374309030c56b8fa69f43e895ec7f0aa082da6dfcd9a1b5fba91a",
+    "docs/spec/LMX_semantics.ru.md": "99dc491e2f6649109dd002fe429e4789cf460e76861760ed8c61d1cf57d1a5ac",
     "docs/spec/MONADIC_OPERATIONS.md": "9028d6253a27bf71d2e9250903cfd9938b1e6429e85fdf823328844ef1b50772",
-    "docs/spec/TENSOR_EXPRESSIONS.md": "7771fb60f439eec3b30d9fb95789ec4dabeda2f9e5201e0fa03d4b153ff8457e",
+    "docs/spec/TENSOR_EXPRESSIONS.md": "f1b91f3503afb56d45f33146b909649e453d92e3cab3e46ec552ff645c24ee4b",
     "docs/spec/TYPE_DECLARATION_FORMS.md": "21af2bdc1e7b629815f96f5a680ad46b4a4a1dcb1f9462277228944f2c7b309b"
   },
   "normalization": "Existing audit_merged_catalogue.fenced_blocks: CRLF/CR to LF, exactly one final LF; all other bytes retained.",
@@ -63,7 +67,7 @@
           "line": 392,
           "open_line": 391,
           "close_line": 396,
-          "source_sha256": "6b7c26423d6cb36a13232c888bb95bad952bd57de9232cb84367697ccb221a95",
+          "source_sha256": "227ea637b46556411d1dd9b1bf16a9b579199a0caa08cc78ba03cc5cf40b8ba5",
           "normalized_code_sha256": "e18d39f55766b0884c6020666d6b0333ce902f3c4c4a09e4668203fde218016e"
         },
         {
@@ -72,7 +76,7 @@
           "line": 391,
           "open_line": 390,
           "close_line": 395,
-          "source_sha256": "b0aa1d1f1b862f53724ac2ec552e84d401f265b36ca8058735b0fd8a7bb79505",
+          "source_sha256": "ab341d347376dc7e5a73fa589d16c39de9ef18d479db8a822dc9d04a0188d3c0",
           "normalized_code_sha256": "e18d39f55766b0884c6020666d6b0333ce902f3c4c4a09e4668203fde218016e"
         }
       ]
@@ -549,7 +553,7 @@
           "line": 246,
           "open_line": 245,
           "close_line": 247,
-          "source_sha256": "110a7b8f3929a8056cbcae81337391c95bc0e14f1acf7d4121b2ed0e0128479d",
+          "source_sha256": "d9a6f63bca886a4d96fcc5197be9ef8abc859eb98baf20f458ff23ead219e5c9",
           "normalized_code_sha256": "32a3d3e181982a0a348ed86623a0f365c1c5554ea4375110c5d8d0eb6484e4f3"
         }
       ],
@@ -609,19 +613,19 @@
         {
           "doc": "docs/spec/LMX_semantics.en.md",
           "block": 13,
-          "line": 1760,
-          "open_line": 1759,
-          "close_line": 1769,
-          "source_sha256": "08c6609ac6e8814cf63ec253eb684f097f1eaaa9a8c8d0fd416d7a747580072e",
+          "line": 1763,
+          "open_line": 1762,
+          "close_line": 1772,
+          "source_sha256": "8c2f7454dc1374309030c56b8fa69f43e895ec7f0aa082da6dfcd9a1b5fba91a",
           "normalized_code_sha256": "0b4b8f315043ecaff567344862329324ed39d6c7eaedb53832ad0fa3fe577c3b"
         },
         {
           "doc": "docs/spec/LMX_semantics.ru.md",
           "block": 13,
-          "line": 1676,
-          "open_line": 1675,
-          "close_line": 1685,
-          "source_sha256": "c7de0e7bb0e0eba63d84f818591c5d04b41922c9bd552e607a89ac0d0b8a5052",
+          "line": 1679,
+          "open_line": 1678,
+          "close_line": 1688,
+          "source_sha256": "99dc491e2f6649109dd002fe429e4789cf460e76861760ed8c61d1cf57d1a5ac",
           "normalized_code_sha256": "0b4b8f315043ecaff567344862329324ed39d6c7eaedb53832ad0fa3fe577c3b"
         }
       ],
@@ -655,19 +659,19 @@
         {
           "doc": "docs/spec/LMX_semantics.en.md",
           "block": 14,
-          "line": 1779,
-          "open_line": 1778,
-          "close_line": 1789,
-          "source_sha256": "08c6609ac6e8814cf63ec253eb684f097f1eaaa9a8c8d0fd416d7a747580072e",
+          "line": 1782,
+          "open_line": 1781,
+          "close_line": 1792,
+          "source_sha256": "8c2f7454dc1374309030c56b8fa69f43e895ec7f0aa082da6dfcd9a1b5fba91a",
           "normalized_code_sha256": "eca668d24b959b6cfc23f47b075c2c4d858d0e705245a8f7877c5b2d974160bf"
         },
         {
           "doc": "docs/spec/LMX_semantics.ru.md",
           "block": 14,
-          "line": 1695,
-          "open_line": 1694,
-          "close_line": 1705,
-          "source_sha256": "c7de0e7bb0e0eba63d84f818591c5d04b41922c9bd552e607a89ac0d0b8a5052",
+          "line": 1698,
+          "open_line": 1697,
+          "close_line": 1708,
+          "source_sha256": "99dc491e2f6649109dd002fe429e4789cf460e76861760ed8c61d1cf57d1a5ac",
           "normalized_code_sha256": "eca668d24b959b6cfc23f47b075c2c4d858d0e705245a8f7877c5b2d974160bf"
         }
       ],
@@ -701,19 +705,19 @@
         {
           "doc": "docs/spec/LMX_semantics.en.md",
           "block": 15,
-          "line": 1834,
-          "open_line": 1833,
-          "close_line": 1849,
-          "source_sha256": "08c6609ac6e8814cf63ec253eb684f097f1eaaa9a8c8d0fd416d7a747580072e",
+          "line": 1837,
+          "open_line": 1836,
+          "close_line": 1852,
+          "source_sha256": "8c2f7454dc1374309030c56b8fa69f43e895ec7f0aa082da6dfcd9a1b5fba91a",
           "normalized_code_sha256": "2b973be1f906bfbf22f8b29e0ddfec6464568f86cbd54b4fdc049ef8e1e876e5"
         },
         {
           "doc": "docs/spec/LMX_semantics.ru.md",
           "block": 15,
-          "line": 1750,
-          "open_line": 1749,
-          "close_line": 1765,
-          "source_sha256": "c7de0e7bb0e0eba63d84f818591c5d04b41922c9bd552e607a89ac0d0b8a5052",
+          "line": 1753,
+          "open_line": 1752,
+          "close_line": 1768,
+          "source_sha256": "99dc491e2f6649109dd002fe429e4789cf460e76861760ed8c61d1cf57d1a5ac",
           "normalized_code_sha256": "2b973be1f906bfbf22f8b29e0ddfec6464568f86cbd54b4fdc049ef8e1e876e5"
         }
       ],
@@ -757,19 +761,19 @@
         {
           "doc": "docs/spec/LMX_semantics.en.md",
           "block": 21,
-          "line": 2452,
-          "open_line": 2451,
-          "close_line": 2455,
-          "source_sha256": "08c6609ac6e8814cf63ec253eb684f097f1eaaa9a8c8d0fd416d7a747580072e",
+          "line": 2455,
+          "open_line": 2454,
+          "close_line": 2458,
+          "source_sha256": "8c2f7454dc1374309030c56b8fa69f43e895ec7f0aa082da6dfcd9a1b5fba91a",
           "normalized_code_sha256": "1f9806b88e4f78e505ad85ee06a81a3053f7cce3ebd9466a2c152a5e9a3f2f3c"
         },
         {
           "doc": "docs/spec/LMX_semantics.ru.md",
           "block": 21,
-          "line": 2362,
-          "open_line": 2361,
-          "close_line": 2365,
-          "source_sha256": "c7de0e7bb0e0eba63d84f818591c5d04b41922c9bd552e607a89ac0d0b8a5052",
+          "line": 2365,
+          "open_line": 2364,
+          "close_line": 2368,
+          "source_sha256": "99dc491e2f6649109dd002fe429e4789cf460e76861760ed8c61d1cf57d1a5ac",
           "normalized_code_sha256": "1f9806b88e4f78e505ad85ee06a81a3053f7cce3ebd9466a2c152a5e9a3f2f3c"
         }
       ]
@@ -883,10 +887,10 @@
         {
           "doc": "docs/spec/TENSOR_EXPRESSIONS.md",
           "block": 32,
-          "line": 1551,
-          "open_line": 1550,
-          "close_line": 1586,
-          "source_sha256": "7771fb60f439eec3b30d9fb95789ec4dabeda2f9e5201e0fa03d4b153ff8457e",
+          "line": 1558,
+          "open_line": 1557,
+          "close_line": 1593,
+          "source_sha256": "f1b91f3503afb56d45f33146b909649e453d92e3cab3e46ec552ff645c24ee4b",
           "normalized_code_sha256": "1e62861effdce1c53b818acfc2025c4008b964f516c6de807f7f76c92a517ddd"
         }
       ]

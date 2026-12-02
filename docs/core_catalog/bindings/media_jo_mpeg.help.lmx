@@ -106,7 +106,7 @@ C99Help_media_jo_mpeg:
             required: request observeSequenceStartCode observeHeaderWidth observeHeaderHeight observeFrameRateByte
             return: int
             check:
-                throws: BridgeLowerError copy(observeSequenceStartCode\throws) copy(observeHeaderWidth\throws) copy(observeHeaderHeight\throws) copy(observeFrameRateByte\throws)
+                throws: BridgeLowerError copy(@observeSequenceStartCode\throws) copy(@observeHeaderWidth\throws) copy(@observeHeaderHeight\throws) copy(@observeFrameRateByte\throws)
                 @C99Help_media_jo_mpeg\Contracts\ObserveSequenceStartCode: savedSequenceStartCode observeSequenceStartCode
                 @C99Help_media_jo_mpeg\Contracts\ObserveHeaderWidth: savedHeaderWidth observeHeaderWidth
                 @C99Help_media_jo_mpeg\Contracts\ObserveHeaderHeight: savedHeaderHeight observeHeaderHeight

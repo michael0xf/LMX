@@ -11,7 +11,7 @@ Dijkstra:
     @: traverse
     return: @
     run:
-        throws: copy(AlgorithmArray\make\throws) copy(FxApply\apply\throws) ReceiverIndex
+        throws: copy(@AlgorithmArray\make\throws) copy(@FxApply\apply\throws) ReceiverIndex
         @: state (@: graph 0; int: n 0; @: distance 0; @: settled 0; int: best -1)
         state\graph := graph
         state\n := length(graph)

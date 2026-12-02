@@ -5,10 +5,10 @@
 | 091 | 421 | 8621 | 9042 |
 | 092 | 574 | 8007 | 8581 |
 | 098 | 404 | 3848 | 4252 |
-| 099 | 482 | 15250 | 15732 |
-| 085 | 1475 | 14748 | 16223 |
+| 099 | 500 | 15250 | 15750 |
+| 085 | 1493 | 14748 | 16241 |
 
-Все уникальные необходимые определения: **19441** символов / **996** непустых строк. Между компонентами зависимости пересекаются: их нельзя повторно суммировать как разные реализации.
+Все уникальные необходимые определения: **19477** символов / **998** непустых строк. Между компонентами зависимости пересекаются: их нельзя повторно суммировать как разные реализации.
 
 ## Публичная публикация
 
@@ -126,7 +126,7 @@
 - `FxLabels` — [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx), 233 символов / 14 строк.
 - `FxOne` — [src/generic_runtime.lmx](../LMX_Fn_Receivers/src/generic_runtime.lmx), 81 символов / 8 строк.
 - `FxOwnPolicy` — [src/adapter_frames.lmx](../LMX_Fn_Receivers/src/adapter_frames.lmx), 478 символов / 16 строк.
-- `FxPartial` — [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx), 482 символов / 17 строк.
+- `FxPartial` — [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx), 500 символов / 18 строк.
 - `FxPredicate` — [src/generic_combinators.lmx](../LMX_Fn_Receivers/src/generic_combinators.lmx), 377 символов / 11 строк.
 - `FxPredicateEngine` — [src/generic_combinators.lmx](../LMX_Fn_Receivers/src/generic_combinators.lmx), 168 символов / 9 строк.
 - `FxPrefixPolicy` — [src/adapter_frames.lmx](../LMX_Fn_Receivers/src/adapter_frames.lmx), 283 символов / 12 строк.
@@ -176,9 +176,9 @@
 - `FxFullPolicy` — [src/adapter_frames.lmx](../LMX_Fn_Receivers/src/adapter_frames.lmx), 216 символов / 8 строк.
 - `FxIndices` — [src/adapter_frames.lmx](../LMX_Fn_Receivers/src/adapter_frames.lmx), 200 символов / 15 строк.
 - `FxLabels` — [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx), 233 символов / 14 строк.
-- `FxLambda` — [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx), 163 символов / 7 строк.
+- `FxLambda` — [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx), 179 символов / 8 строк.
 - `FxLambdaMiddleEngine` — [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx), 408 символов / 13 строк.
-- `FxLambdaStages` — [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx), 851 символов / 31 строк.
+- `FxLambdaStages` — [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx), 853 символов / 31 строк.
 - `FxOne` — [src/generic_runtime.lmx](../LMX_Fn_Receivers/src/generic_runtime.lmx), 81 символов / 8 строк.
 - `FxOwnPolicy` — [src/adapter_frames.lmx](../LMX_Fn_Receivers/src/adapter_frames.lmx), 478 символов / 16 строк.
 - `FxPredicate` — [src/generic_combinators.lmx](../LMX_Fn_Receivers/src/generic_combinators.lmx), 377 символов / 11 строк.

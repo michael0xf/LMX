@@ -66,19 +66,23 @@
       "compiler": "NOT_RUN",
       "runtime": "NOT_RUN",
       "current": "tests/l2/current/native_pending/call/status_transport.lm2",
-      "migration_status": "CURRENT_SOURCE_PENDING_DEPENDENCY",
+      "migration_status": "BLOCKED_CURRENT_ABI",
       "missing_dependencies": [
         {
           "path": "l2src/lmx_root.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         },
         {
           "path": "l2src/lmx_walk.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         }
       ],
       "preserved_intent": "Original conditions, comparison constants, data models, resource cleanup and return codes remain in the structural source. This preserves a test scenario; the missing native ABI is not declared implemented.",
-      "current_sha256": "46ed6a449c0079c32b903d5f62489e47c37aad525747a348472a8d0e5a50c6ea",
+      "current_sha256": "6db5fa140b5dae3d32d732e3f7b6677d4e59ba11675c0cfe5d8cf232a63b3d9b",
       "source_role": "DATA_FRAGMENT",
       "required_native_exports": [
         {
@@ -104,7 +108,19 @@
       "ordinary_call": null,
       "execution_rule": "Load as graph data and call the explicitly selected CODE with its ordinary DATA arguments only after its listed native/library/export dependencies have been supplied. No implicit child dispatch or fabricated R0 driver.",
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/call/status_transport.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "source_revision_id": "l2-20261202-6db5fa140b5dae3d",
+      "revision_2026_12_02": {
+        "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/call/status_transport.lm2",
+        "incoming_sha256": "46ed6a449c0079c32b903d5f62489e47c37aad525747a348472a8d0e5a50c6ea",
+        "reason": "Spell the intended legacy C field write as assignment. A current implementation must replace this old ABI installation with the native table contract."
+      },
+      "current_language_conformance": "NOT_ESTABLISHED",
+      "reference_status": "Legacy C-door/library integration scenario; not a current normative acceptance test.",
+      "abi_rebase_requirement": "The archive now includes selfbuild as an outdated reference. Its presence does not establish current TYPE pointers, Array descriptors, native call tables, export names or R0 delivery. Rebase this scenario against the current contracts and obtain new actual observations before promotion.",
+      "reviewed_abi_blockers": [
+        "Writes the legacy foreign c.Lmx.native field. Current language Lmx has parent/length/storage and native entries in call tables."
+      ]
     },
     {
       "original": "tests/l2/cdoor/c_call_one_actual.lm2",
@@ -173,19 +189,23 @@
       "compiler": "NOT_RUN",
       "runtime": "NOT_RUN",
       "current": "tests/l2/current/native_pending/child/reserve_values.lm2",
-      "migration_status": "CURRENT_SOURCE_PENDING_DEPENDENCY",
+      "migration_status": "BLOCKED_CURRENT_ABI",
       "missing_dependencies": [
         {
           "path": "l2src/lmx_root.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         },
         {
           "path": "l2src/lmx_walk.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         }
       ],
       "preserved_intent": "Original conditions, comparison constants, data models, resource cleanup and return codes remain in the structural source. This preserves a test scenario; the missing native ABI is not declared implemented.",
-      "current_sha256": "e8dbae4214771112f0f6ae51f9571b9e6b412bc209d7246ab25f627e060b64fb",
+      "current_sha256": "2032aa566c40a6b4f0d417acf85a4c9ad7957f03339d6a99c390e6e583718112",
       "source_role": "DATA_FRAGMENT",
       "required_native_exports": [
         {
@@ -207,7 +227,17 @@
       "ordinary_call": null,
       "execution_rule": "Load as graph data and call the explicitly selected CODE with its ordinary DATA arguments only after its listed native/library/export dependencies have been supplied. No implicit child dispatch or fabricated R0 driver.",
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/child/reserve_values.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "source_revision_id": "l2-20261202-2032aa566c40a6b4",
+      "revision_2026_12_02": {
+        "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/child/reserve_values.lm2",
+        "incoming_sha256": "e8dbae4214771112f0f6ae51f9571b9e6b412bc209d7246ab25f627e060b64fb",
+        "reason": "Spell intended foreign record flag writes as assignment; allocator/private-prefix ABI is still pending."
+      },
+      "current_language_conformance": "NOT_ESTABLISHED",
+      "reference_status": "Legacy C-door/library integration scenario; not a current normative acceptance test.",
+      "abi_rebase_requirement": "The archive now includes selfbuild as an outdated reference. Its presence does not establish current TYPE pointers, Array descriptors, native call tables, export names or R0 delivery. Rebase this scenario against the current contracts and obtain new actual observations before promotion.",
+      "reviewed_abi_blockers": []
     },
     {
       "original": "tests/l2/lib/lib_a.lm2",
@@ -216,15 +246,23 @@
       "compiler": "NOT_RUN",
       "runtime": "NOT_RUN",
       "current": "tests/l2/current/native_pending/lib/lib_a.lm2",
-      "migration_status": "CURRENT_SOURCE_PENDING_DEPENDENCY",
+      "migration_status": "BLOCKED_CURRENT_ABI",
       "missing_dependencies": [
         {
           "path": "tools/l2/lmxtool.lm2",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [
+            "selfbuild/tools/lmxtool.lm2"
+          ],
+          "reference_is_current_dependency": false
         },
         {
           "path": "tools/l2/suite.lm2",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [
+            "selfbuild/tools/suite.lm2"
+          ],
+          "reference_is_current_dependency": false
         }
       ],
       "preserved_intent": "Original conditions, comparison constants, data models, resource cleanup and return codes remain in the structural source. This preserves a test scenario; the missing native ABI is not declared implemented.",
@@ -242,7 +280,13 @@
       "ordinary_call": null,
       "execution_rule": "Load as graph data and call the explicitly selected CODE with its ordinary DATA arguments only after its listed native/library/export dependencies have been supplied. No implicit child dispatch or fabricated R0 driver.",
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/lib/lib_a.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "current_language_conformance": "NOT_ESTABLISHED",
+      "reference_status": "Legacy C-door/library integration scenario; not a current normative acceptance test.",
+      "abi_rebase_requirement": "The archive now includes selfbuild as an outdated reference. Its presence does not establish current TYPE pointers, Array descriptors, native call tables, export names or R0 delivery. Rebase this scenario against the current contracts and obtain new actual observations before promotion.",
+      "reviewed_abi_blockers": [
+        "Separate library construction/export and cross-module admission have not been mapped to the current runtime."
+      ]
     },
     {
       "original": "tests/l2/lib/lib_b.lm2",
@@ -251,15 +295,23 @@
       "compiler": "NOT_RUN",
       "runtime": "NOT_RUN",
       "current": "tests/l2/current/native_pending/lib/lib_b.lm2",
-      "migration_status": "CURRENT_SOURCE_PENDING_DEPENDENCY",
+      "migration_status": "BLOCKED_CURRENT_ABI",
       "missing_dependencies": [
         {
           "path": "tools/l2/lmxtool.lm2",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [
+            "selfbuild/tools/lmxtool.lm2"
+          ],
+          "reference_is_current_dependency": false
         },
         {
           "path": "tools/l2/suite.lm2",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [
+            "selfbuild/tools/suite.lm2"
+          ],
+          "reference_is_current_dependency": false
         }
       ],
       "preserved_intent": "Original conditions, comparison constants, data models, resource cleanup and return codes remain in the structural source. This preserves a test scenario; the missing native ABI is not declared implemented.",
@@ -277,7 +329,13 @@
       "ordinary_call": null,
       "execution_rule": "Load as graph data and call the explicitly selected CODE with its ordinary DATA arguments only after its listed native/library/export dependencies have been supplied. No implicit child dispatch or fabricated R0 driver.",
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/lib/lib_b.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "current_language_conformance": "NOT_ESTABLISHED",
+      "reference_status": "Legacy C-door/library integration scenario; not a current normative acceptance test.",
+      "abi_rebase_requirement": "The archive now includes selfbuild as an outdated reference. Its presence does not establish current TYPE pointers, Array descriptors, native call tables, export names or R0 delivery. Rebase this scenario against the current contracts and obtain new actual observations before promotion.",
+      "reviewed_abi_blockers": [
+        "Separate library construction/export and cross-module admission have not been mapped to the current runtime."
+      ]
     },
     {
       "original": "tests/l2/lib/lib_c.lm2",
@@ -286,15 +344,23 @@
       "compiler": "NOT_RUN",
       "runtime": "NOT_RUN",
       "current": "tests/l2/current/native_pending/lib/lib_c.lm2",
-      "migration_status": "CURRENT_SOURCE_PENDING_DEPENDENCY",
+      "migration_status": "BLOCKED_CURRENT_ABI",
       "missing_dependencies": [
         {
           "path": "tools/l2/lmxtool.lm2",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [
+            "selfbuild/tools/lmxtool.lm2"
+          ],
+          "reference_is_current_dependency": false
         },
         {
           "path": "tools/l2/suite.lm2",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [
+            "selfbuild/tools/suite.lm2"
+          ],
+          "reference_is_current_dependency": false
         }
       ],
       "preserved_intent": "Original conditions, comparison constants, data models, resource cleanup and return codes remain in the structural source. This preserves a test scenario; the missing native ABI is not declared implemented.",
@@ -312,7 +378,13 @@
       "ordinary_call": null,
       "execution_rule": "Load as graph data and call the explicitly selected CODE with its ordinary DATA arguments only after its listed native/library/export dependencies have been supplied. No implicit child dispatch or fabricated R0 driver.",
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/lib/lib_c.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "current_language_conformance": "NOT_ESTABLISHED",
+      "reference_status": "Legacy C-door/library integration scenario; not a current normative acceptance test.",
+      "abi_rebase_requirement": "The archive now includes selfbuild as an outdated reference. Its presence does not establish current TYPE pointers, Array descriptors, native call tables, export names or R0 delivery. Rebase this scenario against the current contracts and obtain new actual observations before promotion.",
+      "reviewed_abi_blockers": [
+        "Separate library construction/export and cross-module admission have not been mapped to the current runtime."
+      ]
     },
     {
       "original": "tests/l2/lib/lib_m.lm2",
@@ -321,15 +393,23 @@
       "compiler": "NOT_RUN",
       "runtime": "NOT_RUN",
       "current": "tests/l2/current/native_pending/lib/lib_m.lm2",
-      "migration_status": "CURRENT_SOURCE_PENDING_DEPENDENCY",
+      "migration_status": "BLOCKED_CURRENT_ABI",
       "missing_dependencies": [
         {
           "path": "tools/l2/lmxtool.lm2",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [
+            "selfbuild/tools/lmxtool.lm2"
+          ],
+          "reference_is_current_dependency": false
         },
         {
           "path": "tools/l2/suite.lm2",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [
+            "selfbuild/tools/suite.lm2"
+          ],
+          "reference_is_current_dependency": false
         }
       ],
       "preserved_intent": "Original conditions, comparison constants, data models, resource cleanup and return codes remain in the structural source. This preserves a test scenario; the missing native ABI is not declared implemented.",
@@ -351,7 +431,13 @@
       "ordinary_call": null,
       "execution_rule": "Load as graph data and call the explicitly selected CODE with its ordinary DATA arguments only after its listed native/library/export dependencies have been supplied. No implicit child dispatch or fabricated R0 driver.",
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/lib/lib_m.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "current_language_conformance": "NOT_ESTABLISHED",
+      "reference_status": "Legacy C-door/library integration scenario; not a current normative acceptance test.",
+      "abi_rebase_requirement": "The archive now includes selfbuild as an outdated reference. Its presence does not establish current TYPE pointers, Array descriptors, native call tables, export names or R0 delivery. Rebase this scenario against the current contracts and obtain new actual observations before promotion.",
+      "reviewed_abi_blockers": [
+        "Separate library construction/export and cross-module admission have not been mapped to the current runtime."
+      ]
     },
     {
       "original": "tests/l2/lib/lib_owner.lm2",
@@ -360,19 +446,27 @@
       "compiler": "NOT_RUN",
       "runtime": "NOT_RUN",
       "current": "tests/l2/current/native_pending/lib/lib_owner.lm2",
-      "migration_status": "CURRENT_SOURCE_PENDING_DEPENDENCY",
+      "migration_status": "BLOCKED_CURRENT_ABI",
       "missing_dependencies": [
         {
           "path": "tools/l2/lmxtool.lm2",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [
+            "selfbuild/tools/lmxtool.lm2"
+          ],
+          "reference_is_current_dependency": false
         },
         {
           "path": "tools/l2/suite.lm2",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [
+            "selfbuild/tools/suite.lm2"
+          ],
+          "reference_is_current_dependency": false
         }
       ],
       "preserved_intent": "Original conditions, comparison constants, data models, resource cleanup and return codes remain in the structural source. This preserves a test scenario; the missing native ABI is not declared implemented.",
-      "current_sha256": "7813361c371f656dfcc3786c0ca58621eed72d37d704c445d1e04dbdb5a3d4e1",
+      "current_sha256": "70fb7880368177219fbd42df6613f821ec2e50ba72b55becde83cac22755b2bd",
       "source_role": "DATA_FRAGMENT",
       "required_native_exports": [
         {
@@ -414,7 +508,20 @@
       "ordinary_call": null,
       "execution_rule": "Load as graph data and call the explicitly selected CODE with its ordinary DATA arguments only after its listed native/library/export dependencies have been supplied. No implicit child dispatch or fabricated R0 driver.",
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/lib/lib_owner.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "source_revision_id": "l2-20261202-70fb788036817721",
+      "revision_2026_12_02": {
+        "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/lib/lib_owner.lm2",
+        "incoming_sha256": "7813361c371f656dfcc3786c0ca58621eed72d37d704c445d1e04dbdb5a3d4e1",
+        "reason": "Remove single-source merge and old declaration spelling, supply whole callable addresses. The separate-library ABI remains blocked; no current runtime behavior is inferred."
+      },
+      "current_language_conformance": "NOT_ESTABLISHED",
+      "reference_status": "Legacy C-door/library integration scenario; not a current normative acceptance test.",
+      "abi_rebase_requirement": "The archive now includes selfbuild as an outdated reference. Its presence does not establish current TYPE pointers, Array descriptors, native call tables, export names or R0 delivery. Rebase this scenario against the current contracts and obtain new actual observations before promotion.",
+      "reviewed_abi_blockers": [
+        "Retains a legacy top-level exit harness; a current ordinary R0/setup and source-role selection must be supplied before execution.",
+        "Separate library construction/export and cross-module admission have not been mapped to the current runtime."
+      ]
     },
     {
       "original": "tests/l2/lib/qualified_pointer_owner.lm2",
@@ -423,23 +530,31 @@
       "compiler": "NOT_RUN",
       "runtime": "NOT_RUN",
       "current": "tests/l2/current/native_pending/lib/qualified_pointer_owner.lm2",
-      "migration_status": "CURRENT_SOURCE_PENDING_DEPENDENCY",
+      "migration_status": "BLOCKED_CURRENT_ABI",
       "missing_dependencies": [
         {
           "path": "l2src/lmx_call.h.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         },
         {
           "path": "l2src/lmx_arena.h.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         },
         {
           "path": "tools/l2/lmxtool.lm2",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [
+            "selfbuild/tools/lmxtool.lm2"
+          ],
+          "reference_is_current_dependency": false
         }
       ],
       "preserved_intent": "Original conditions, comparison constants, data models, resource cleanup and return codes remain in the structural source. This preserves a test scenario; the missing native ABI is not declared implemented.",
-      "current_sha256": "56494a6c35d86ef4419e924641e04dbb2935f1d8dc61a9ce9c9b3d885cfe373a",
+      "current_sha256": "3eb77434320317f2faf3f857aef23e25d8e4fe05d3d24ab48079d24e1aa07cb7",
       "source_role": "DATA_FRAGMENT",
       "required_native_exports": [
         {
@@ -453,7 +568,20 @@
       "ordinary_call": null,
       "execution_rule": "Load as graph data and call the explicitly selected CODE with its ordinary DATA arguments only after its listed native/library/export dependencies have been supplied. No implicit child dispatch or fabricated R0 driver.",
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/lib/qualified_pointer_owner.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "source_revision_id": "l2-20261202-3eb77434320317f2",
+      "revision_2026_12_02": {
+        "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/lib/qualified_pointer_owner.lm2",
+        "incoming_sha256": "56494a6c35d86ef4419e924641e04dbb2935f1d8dc61a9ce9c9b3d885cfe373a",
+        "reason": "Use current pointer declaration and a two-source deep merge; preserve the intended qualified write refusal. Native arena/export ABI still requires rebasing."
+      },
+      "current_language_conformance": "NOT_ESTABLISHED",
+      "reference_status": "Legacy C-door/library integration scenario; not a current normative acceptance test.",
+      "abi_rebase_requirement": "The archive now includes selfbuild as an outdated reference. Its presence does not establish current TYPE pointers, Array descriptors, native call tables, export names or R0 delivery. Rebase this scenario against the current contracts and obtain new actual observations before promotion.",
+      "reviewed_abi_blockers": [
+        "Retains a legacy top-level exit harness; a current ordinary R0/setup and source-role selection must be supplied before execution.",
+        "Separate library construction/export and cross-module admission have not been mapped to the current runtime."
+      ]
     },
     {
       "original": "tests/l2/lib/qualified_pointer_provider.lm2",
@@ -487,15 +615,19 @@
       "compiler": "NOT_RUN",
       "runtime": "NOT_RUN",
       "current": "tests/l2/current/native_pending/mail/post_transport.lm2",
-      "migration_status": "CURRENT_SOURCE_PENDING_DEPENDENCY",
+      "migration_status": "BLOCKED_CURRENT_ABI",
       "missing_dependencies": [
         {
           "path": "l2src/lmx_root.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         },
         {
           "path": "l2src/lmx_walk.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         }
       ],
       "preserved_intent": "Original conditions, comparison constants, data models, resource cleanup and return codes remain in the structural source. This preserves a test scenario; the missing native ABI is not declared implemented.",
@@ -517,7 +649,11 @@
       "ordinary_call": null,
       "execution_rule": "Load as graph data and call the explicitly selected CODE with its ordinary DATA arguments only after its listed native/library/export dependencies have been supplied. No implicit child dispatch or fabricated R0 driver.",
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/mail/post_transport.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "current_language_conformance": "NOT_ESTABLISHED",
+      "reference_status": "Legacy C-door/library integration scenario; not a current normative acceptance test.",
+      "abi_rebase_requirement": "The archive now includes selfbuild as an outdated reference. Its presence does not establish current TYPE pointers, Array descriptors, native call tables, export names or R0 delivery. Rebase this scenario against the current contracts and obtain new actual observations before promotion.",
+      "reviewed_abi_blockers": []
     },
     {
       "original": "tests/l2/manager/running_values.lm2",
@@ -526,23 +662,29 @@
       "compiler": "NOT_RUN",
       "runtime": "NOT_RUN",
       "current": "tests/l2/current/native_pending/manager/running_values.lm2",
-      "migration_status": "CURRENT_SOURCE_PENDING_DEPENDENCY",
+      "migration_status": "BLOCKED_CURRENT_ABI",
       "missing_dependencies": [
         {
           "path": "l2src/lmx_manager_running.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         },
         {
           "path": "l2src/lmx_process_deadline.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         },
         {
           "path": "l2src/lmx_walk.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         }
       ],
       "preserved_intent": "Original conditions, comparison constants, data models, resource cleanup and return codes remain in the structural source. This preserves a test scenario; the missing native ABI is not declared implemented.",
-      "current_sha256": "12c5737b046eda3ca884069391647af7270bbb3da0f59e8711d85f293973b73e",
+      "current_sha256": "973088966307e4e8d7ae1c11961acb162523cf4e3b034e6ea9297ad81b96bbf9",
       "source_role": "DATA_FRAGMENT",
       "required_native_exports": [
         {
@@ -564,7 +706,19 @@
       "ordinary_call": null,
       "execution_rule": "Load as graph data and call the explicitly selected CODE with its ordinary DATA arguments only after its listed native/library/export dependencies have been supplied. No implicit child dispatch or fabricated R0 driver.",
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/manager/running_values.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "source_revision_id": "l2-20261202-973088966307e4e8",
+      "revision_2026_12_02": {
+        "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/manager/running_values.lm2",
+        "incoming_sha256": "12c5737b046eda3ca884069391647af7270bbb3da0f59e8711d85f293973b73e",
+        "reason": "Correct intended C record writes while explicitly retaining the obsolete native-entry layout as an ABI blocker."
+      },
+      "current_language_conformance": "NOT_ESTABLISHED",
+      "reference_status": "Legacy C-door/library integration scenario; not a current normative acceptance test.",
+      "abi_rebase_requirement": "The archive now includes selfbuild as an outdated reference. Its presence does not establish current TYPE pointers, Array descriptors, native call tables, export names or R0 delivery. Rebase this scenario against the current contracts and obtain new actual observations before promotion.",
+      "reviewed_abi_blockers": [
+        "Writes the legacy foreign c.Lmx.native field. Current language Lmx has parent/length/storage and native entries in call tables."
+      ]
     },
     {
       "original": "tests/l2/native_closure_values.lm2",
@@ -573,27 +727,35 @@
       "compiler": "NOT_RUN",
       "runtime": "NOT_RUN",
       "current": "tests/l2/current/native_pending/native_closure_values.lm2",
-      "migration_status": "CURRENT_SOURCE_PENDING_DEPENDENCY",
+      "migration_status": "BLOCKED_CURRENT_ABI",
       "missing_dependencies": [
         {
           "path": "l2src/lmx_root.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         },
         {
           "path": "l2src/lmx_walk.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         },
         {
           "path": "l2src/lmx_manager_running.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         },
         {
           "path": "l2src/lmx_process_deadline.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         }
       ],
       "preserved_intent": "Original conditions, comparison constants, data models, resource cleanup and return codes remain in the structural source. This preserves a test scenario; the missing native ABI is not declared implemented.",
-      "current_sha256": "c6daa6077c698fa4342c0082c5d044b3546510bf2cbf966d66aa76b296d847f9",
+      "current_sha256": "fc863ed0d3c1cbddd47b2369966169f1477e190ce3916a9691c3f7339da881be",
       "source_role": "DATA_FRAGMENT",
       "required_native_exports": [
         {
@@ -655,7 +817,20 @@
       "ordinary_call": null,
       "execution_rule": "Load as graph data and call the explicitly selected CODE with its ordinary DATA arguments only after its listed native/library/export dependencies have been supplied. No implicit child dispatch or fabricated R0 driver.",
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/native_closure_values.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "source_revision_id": "l2-20261202-fc863ed0d3c1cbdd",
+      "revision_2026_12_02": {
+        "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/native_closure_values.lm2",
+        "incoming_sha256": "c6daa6077c698fa4342c0082c5d044b3546510bf2cbf966d66aa76b296d847f9",
+        "reason": "Correct explicit pointer declarations and intended C-field stores. Integer TYPE codes, legacy native fields and all C-door layouts remain ABI reference debt, not the current TypeRef contract."
+      },
+      "current_language_conformance": "NOT_ESTABLISHED",
+      "reference_status": "Legacy C-door/library integration scenario; not a current normative acceptance test.",
+      "abi_rebase_requirement": "The archive now includes selfbuild as an outdated reference. Its presence does not establish current TYPE pointers, Array descriptors, native call tables, export names or R0 delivery. Rebase this scenario against the current contracts and obtain new actual observations before promotion.",
+      "reviewed_abi_blockers": [
+        "Integer LMX_TYPE_* families and numeric qualifier encoding are the old foreign ABI, not addresses of canonical current TYPE descriptors.",
+        "Writes the legacy foreign c.Lmx.native field. Current language Lmx has parent/length/storage and native entries in call tables."
+      ]
     },
     {
       "original": "tests/l2/rr2/unit_rr2_qualified_merge_callable.lm2",
@@ -664,7 +839,7 @@
       "compiler": "NOT_RUN",
       "runtime": "NOT_RUN",
       "current": "tests/l2/current/rr2/unit_rr2_qualified_merge_callable.lm2",
-      "current_sha256": "61d394817b937588270a7ff28fdb60c5e54a6e24eea33a62ba669d5f263bb923",
+      "current_sha256": "ac21a4c52ad7a1832e3c7b44da22fe236f0f71ad5fad1e37cc9bc52071f6aa6d",
       "source_role": "DATA_FRAGMENT",
       "migration_status": "CURRENT_SOURCE_PENDING",
       "ordinary_call": "Check\\run()",
@@ -676,7 +851,13 @@
       ],
       "expected_return": 7,
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/rr2/unit_rr2_qualified_merge_callable.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "source_revision_id": "l2-20261202-ac21a4c52ad7a183",
+      "revision_2026_12_02": {
+        "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/rr2/unit_rr2_qualified_merge_callable.lm2",
+        "incoming_sha256": "61d394817b937588270a7ff28fdb60c5e54a6e24eea33a62ba669d5f263bb923",
+        "reason": "Pass named source Structures explicitly to copy/merge. copy remains shallow; this case does not promise isolation of Wide."
+      }
     },
     {
       "original": "tests/l2/rr2/unit_rr2_qualified_merge_immutable.lm2",
@@ -685,7 +866,7 @@
       "compiler": "NOT_RUN",
       "runtime": "NOT_RUN",
       "current": "tests/l2/current/rr2/unit_rr2_qualified_merge_immutable.lm2",
-      "current_sha256": "a10bcd24a2cddc8551d17b78052500133f71518312f5f70443986d455438f05e",
+      "current_sha256": "11b7be30c091684764fa31de89e0f965aed6fef2ebcda32a13f737a7a0740d64",
       "source_role": "DATA_FRAGMENT",
       "migration_status": "CURRENT_SOURCE_PENDING",
       "ordinary_call": "Check\\run()",
@@ -696,7 +877,13 @@
       ],
       "expected_return": 7,
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/rr2/unit_rr2_qualified_merge_immutable.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "source_revision_id": "l2-20261202-11b7be30c0916847",
+      "revision_2026_12_02": {
+        "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/rr2/unit_rr2_qualified_merge_immutable.lm2",
+        "incoming_sha256": "a10bcd24a2cddc8551d17b78052500133f71518312f5f70443986d455438f05e",
+        "reason": "Address named models explicitly. The ordinary pointer b stays bare, and the compatible field overlay inside merge remains legal."
+      }
     },
     {
       "original": "tests/l2/rr2/unit_rr2_qualified_merge_root.lm2",
@@ -724,23 +911,29 @@
       "compiler": "NOT_RUN",
       "runtime": "NOT_RUN",
       "current": "tests/l2/current/native_pending/settle/values.lm2",
-      "migration_status": "CURRENT_SOURCE_PENDING_DEPENDENCY",
+      "migration_status": "BLOCKED_CURRENT_ABI",
       "missing_dependencies": [
         {
           "path": "l2src/lmx_settle.h.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         },
         {
           "path": "l2src/lmx_turn.h.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         },
         {
           "path": "l2src/lmx_arena_refs.h.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         }
       ],
       "preserved_intent": "Original conditions, comparison constants, data models, resource cleanup and return codes remain in the structural source. This preserves a test scenario; the missing native ABI is not declared implemented.",
-      "current_sha256": "ce614f25438032d0cc78c24b1d10102ae03fcf03254bd41d311a1dc34fd89ac5",
+      "current_sha256": "10f840a21f6252f9cda175d2cdd2931802f9f45655b11ab3020127279b40c7e4",
       "source_role": "DATA_FRAGMENT",
       "required_native_exports": [
         {
@@ -758,7 +951,17 @@
       "ordinary_call": null,
       "execution_rule": "Load as graph data and call the explicitly selected CODE with its ordinary DATA arguments only after its listed native/library/export dependencies have been supplied. No implicit child dispatch or fabricated R0 driver.",
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/settle/values.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "source_revision_id": "l2-20261202-10f840a21f6252f9",
+      "revision_2026_12_02": {
+        "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/settle/values.lm2",
+        "incoming_sha256": "ce614f25438032d0cc78c24b1d10102ae03fcf03254bd41d311a1dc34fd89ac5",
+        "reason": "Correct intended pointer-target/foreign-record writes. Native settle/ownership layouts and host delivery remain blocked."
+      },
+      "current_language_conformance": "NOT_ESTABLISHED",
+      "reference_status": "Legacy C-door/library integration scenario; not a current normative acceptance test.",
+      "abi_rebase_requirement": "The archive now includes selfbuild as an outdated reference. Its presence does not establish current TYPE pointers, Array descriptors, native call tables, export names or R0 delivery. Rebase this scenario against the current contracts and obtain new actual observations before promotion.",
+      "reviewed_abi_blockers": []
     },
     {
       "original": "tests/l2/sha/sha256_million.lm2",
@@ -767,11 +970,15 @@
       "compiler": "NOT_RUN",
       "runtime": "NOT_RUN",
       "current": "tests/l2/current/native_pending/sha/sha256_million.lm2",
-      "migration_status": "CURRENT_SOURCE_PENDING_DEPENDENCY",
+      "migration_status": "BLOCKED_CURRENT_ABI",
       "missing_dependencies": [
         {
           "path": "tools/l2/sha256.lm2",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [
+            "selfbuild/tools/sha256.lm2"
+          ],
+          "reference_is_current_dependency": false
         }
       ],
       "preserved_intent": "Original conditions, comparison constants, data models, resource cleanup and return codes remain in the structural source. This preserves a test scenario; the missing native ABI is not declared implemented.",
@@ -789,7 +996,13 @@
       "ordinary_call": null,
       "execution_rule": "Load as graph data and call the explicitly selected CODE with its ordinary DATA arguments only after its listed native/library/export dependencies have been supplied. No implicit child dispatch or fabricated R0 driver.",
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/sha/sha256_million.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "current_language_conformance": "NOT_ESTABLISHED",
+      "reference_status": "Legacy C-door/library integration scenario; not a current normative acceptance test.",
+      "abi_rebase_requirement": "The archive now includes selfbuild as an outdated reference. Its presence does not establish current TYPE pointers, Array descriptors, native call tables, export names or R0 delivery. Rebase this scenario against the current contracts and obtain new actual observations before promotion.",
+      "reviewed_abi_blockers": [
+        "Retains a legacy top-level exit harness; a current ordinary R0/setup and source-role selection must be supplied before execution."
+      ]
     },
     {
       "original": "tests/l2/sha/sha256_vectors.lm2",
@@ -798,11 +1011,15 @@
       "compiler": "NOT_RUN",
       "runtime": "NOT_RUN",
       "current": "tests/l2/current/native_pending/sha/sha256_vectors.lm2",
-      "migration_status": "CURRENT_SOURCE_PENDING_DEPENDENCY",
+      "migration_status": "BLOCKED_CURRENT_ABI",
       "missing_dependencies": [
         {
           "path": "tools/l2/sha256.lm2",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [
+            "selfbuild/tools/sha256.lm2"
+          ],
+          "reference_is_current_dependency": false
         }
       ],
       "preserved_intent": "Original conditions, comparison constants, data models, resource cleanup and return codes remain in the structural source. This preserves a test scenario; the missing native ABI is not declared implemented.",
@@ -824,7 +1041,13 @@
       "ordinary_call": null,
       "execution_rule": "Load as graph data and call the explicitly selected CODE with its ordinary DATA arguments only after its listed native/library/export dependencies have been supplied. No implicit child dispatch or fabricated R0 driver.",
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/sha/sha256_vectors.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "current_language_conformance": "NOT_ESTABLISHED",
+      "reference_status": "Legacy C-door/library integration scenario; not a current normative acceptance test.",
+      "abi_rebase_requirement": "The archive now includes selfbuild as an outdated reference. Its presence does not establish current TYPE pointers, Array descriptors, native call tables, export names or R0 delivery. Rebase this scenario against the current contracts and obtain new actual observations before promotion.",
+      "reviewed_abi_blockers": [
+        "Retains a legacy top-level exit harness; a current ordinary R0/setup and source-role selection must be supplied before execution."
+      ]
     },
     {
       "original": "tests/l2/suite/entry_large.lm2",
@@ -869,23 +1092,31 @@
       "compiler": "NOT_RUN",
       "runtime": "NOT_RUN",
       "current": "tests/l2/current/native_pending/timing/values.lm2",
-      "migration_status": "CURRENT_SOURCE_PENDING_DEPENDENCY",
+      "migration_status": "BLOCKED_CURRENT_ABI",
       "missing_dependencies": [
         {
           "path": "l2src/lmx_clock.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         },
         {
           "path": "l2src/lmx_schedule.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         },
         {
           "path": "l2src/lmx_process_deadline.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         },
         {
           "path": "l1src/libc_abi.lm1",
-          "present_in_snapshot": false
+          "present_in_snapshot": false,
+          "outdated_selfbuild_references": [],
+          "reference_is_current_dependency": false
         }
       ],
       "preserved_intent": "Original conditions, comparison constants, data models, resource cleanup and return codes remain in the structural source. This preserves a test scenario; the missing native ABI is not declared implemented.",
@@ -903,8 +1134,13 @@
       "ordinary_call": null,
       "execution_rule": "Load as graph data and call the explicitly selected CODE with its ordinary DATA arguments only after its listed native/library/export dependencies have been supplied. No implicit child dispatch or fabricated R0 driver.",
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/timing/values.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "current_language_conformance": "NOT_ESTABLISHED",
+      "reference_status": "Legacy C-door/library integration scenario; not a current normative acceptance test.",
+      "abi_rebase_requirement": "The archive now includes selfbuild as an outdated reference. Its presence does not establish current TYPE pointers, Array descriptors, native call tables, export names or R0 delivery. Rebase this scenario against the current contracts and obtain new actual observations before promotion.",
+      "reviewed_abi_blockers": []
     }
   ],
-  "revision": "2026-12-01"
+  "revision": "2026-12-02",
+  "review_authority": "docs/spec/REVISION_2026-12-02_ARRAYS.md; tests/REVIEW_2026-12-02_DRAFTS.md"
 }

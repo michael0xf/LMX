@@ -1,4 +1,4 @@
-# Parser test selection — 2026-12-01
+# Parser test selection — reviewed 2026-12-02
 
 `current/expectations.json` retains 531 exact historical P0 records for unchanged inputs. These are expected observations, not a new passing run. Changed inputs and removed lowering rules were taken out of that exact-output selection; no new stdout tree or diagnostic was guessed.
 
@@ -14,6 +14,8 @@ Only `::` declares signatures; implementations are named CODE structures with ac
 
 Obsolete source versions, old lowering trees and their companion receipts have been removed, including historical/imported carriers. [The cleanup map](../syntax_cleanup_2026-12-01/changes.json) records hashes, concrete counterparts and removed-rule reasons. Remaining imported sources and previous-profile goldens are historical inputs, not current semantic authority. Do not restore an obsolete golden to conceal an implementation mismatch.
 
-The integration repository's existing graph tool may consume the unchanged exact selection with `parser-suite`. This archive contains documentation and tests; referenced external `selfbuild`, runner tools and `provenance` files are not included. Its source manifests must be updated from the cleanup map when integrating this edition. Pending cases enter an exact-output suite only after the real P0 has been observed and its output reviewed.
+The integration repository's graph tool may consume the unchanged exact selection with `parser-suite`. This archive now includes `selfbuild` as an explicitly outdated implementation reference. Its parser, source manifests and native ABI are not current semantic authority; an observed result from that implementation cannot silently redefine these expectations. Source lists must be reconciled with the cleanup map before integration. Pending cases enter an exact-output suite only after a current production P0 has been observed and its full output reviewed.
+
+The 531 records refer to 474 distinct input files (469 current and five explicitly selected imported inputs) and include deliberate rejection cases and multiple modes for one input. A graph-only fixture can also contain an expression such as `copy(Pair)` without being a positive runtime example: P0 records its graph, while expansion/admission are checked later. Their exact incoming bytes and goldens are retained. [The December review](../REVIEW_2026-12-02_DRAFTS.md) separates this evidence from pending source mirrors and native ABI debt.
 
 Production parser, compiler and runtime for changed sources: **NOT_RUN**. Static source/hash synchronization does not change that status.

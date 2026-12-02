@@ -81,7 +81,7 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 260 | 430 | 17 |
+| LMX — процедурный | 261 | 431 | 17 |
 | LMX — функциональный | 122 | 180 | 8 |
 | Common Lisp / SBCL | 143 | 172 | 3 |
 
@@ -96,7 +96,7 @@ Example:
     int: offset
     return: @
     run:
-        throws: copy(sys\resize\throws)
+        throws: copy(@sys\resize\throws)
         []int: calibrated []
         sys\resize(calibrated; length(items))
         int: total 0
@@ -109,7 +109,7 @@ Example:
         return: (calibrated; total)
 ```
 
-[Полный исходник](source/lmx/procedural/S01.lm3). 260 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S01.lm3). 261 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 

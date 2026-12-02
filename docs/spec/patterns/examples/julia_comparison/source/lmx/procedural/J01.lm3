@@ -4,7 +4,7 @@ Example:
     int: step
     return: @
     run:
-        throws: copy(FxSeqInfo\get\throws) copy(sys\resize\throws) SequenceStep SequenceSize
+        throws: copy(@FxSeqInfo\get\throws) copy(@sys\resize\throws) SequenceStep SequenceSize
         if: step = 0
             throw: SequenceStep()
         []int: out []

@@ -33,8 +33,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 225 | 411 | 17 |
-| LMX функциональный | 208 | 289 | 12 |
+| LMX процедурный | 227 | 413 | 17 |
+| LMX функциональный | 211 | 292 | 12 |
 | Julia | <span style="color:#176233"><u>90</u></span> | 110 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -47,7 +47,7 @@ Example:
     int: seed
     return: @
     run:
-        throws: copy(FxSeqPush\append\throws) copy(record\throws)
+        throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
         []@: out []
         int: balance seed
         int: i 0
@@ -61,7 +61,7 @@ Example:
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J08.lm3). 225 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J08.lm3). 227 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -77,11 +77,11 @@ Example:
     int: seed
     return: @
     run:
-        throws: copy(scanl\throws) copy(record\throws) copy(filter\throws)
+        throws: copy(@scanl\throws) copy(@record\throws) copy(@filter\throws)
         return: filter(scanl(xs; (seed record); `+`); @Negative\accepts)
 ```
 
-[Полный исходник](source/lmx/J08.lm3). 208 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J08.lm3). 211 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

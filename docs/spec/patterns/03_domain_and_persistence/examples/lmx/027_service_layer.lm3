@@ -8,5 +8,5 @@ Checkout:
         account\debit(amount := amount)
         repository\save(account := account)
     execute:
-        throws: copy(partial\throws)
+        throws: copy(@partial\throws)
         db\atomic(body := partial(@body; (db; repository; accountId; amount)))

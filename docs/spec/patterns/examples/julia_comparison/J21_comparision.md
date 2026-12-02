@@ -43,8 +43,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 870 | 1491 | 44 |
-| LMX функциональный | 104 | 143 | 6 |
+| LMX процедурный | 876 | 1497 | 44 |
+| LMX функциональный | 106 | 145 | 6 |
 | Julia | <span style="color:#176233"><u>83</u></span> | 98 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -56,7 +56,7 @@ Example:
     @: batches
     return: @
     run:
-        throws: copy(FxSeqInfo\get\throws) copy(FxSeqAllocate\make\throws) copy(FxSeqRead\read\throws) copy(FxSeqStore\write\throws) copy(sys\resize\throws) copy(FxValueSame\test\throws) SequenceSize
+        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws) copy(@sys\resize\throws) copy(@FxValueSame\test\throws) SequenceSize
         FxSeqInfo\get(batches)
         int: kind []@
         int: uniform 1
@@ -98,7 +98,7 @@ Example:
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J21.lm3). 870 непробельных символов; 44 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J21.lm3). 876 непробельных символов; 44 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -107,11 +107,11 @@ Example:
     @: batches
     return: @
     run:
-        throws: copy(concat\throws) copy(unique\throws)
+        throws: copy(@concat\throws) copy(@unique\throws)
         return: unique(concat(batches))
 ```
 
-[Полный исходник](source/lmx/J21.lm3). 104 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J21.lm3). 106 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

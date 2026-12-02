@@ -10,7 +10,7 @@ LmxServerNativeCommand:
     required: service document
     return: []char
     exchange:
-        throws: copy(LmxServerPortThrows)
+        throws: copy(@LmxServerPortThrows)
         @LmxServerReceipt: receipt service\submitText(source := document)
         @LmxServerRuntimePort: runtime service\runtime
         return: runtime\present(receipt := receipt)
@@ -22,7 +22,7 @@ LmxServerMcpCommand:
     required: service protocol request
     return: @
     exchange:
-        throws: copy(LmxServerPortThrows)
+        throws: copy(@LmxServerPortThrows)
         []char: document protocol\decodeCommand(request := request)
         @LmxServerReceipt: receipt service\submitText(source := document)
         return: protocol\encodeReceipt(request := request; receipt := receipt)
@@ -37,7 +37,7 @@ LmxServerNativeFrame:
     @: connection
     required: service transport connection
     exchange:
-        throws: copy(LmxServerPortThrows)
+        throws: copy(@LmxServerPortThrows)
         []char: document transport\readDocument(connection := connection)
         []char: response LmxServerNativeCommand\exchange(service := service; document := document)
         transport\writeDocument(connection := connection; document := response)

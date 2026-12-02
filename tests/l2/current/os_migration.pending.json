@@ -44,7 +44,7 @@
       "migration_status": "BLOCKED_SPEC",
       "blocker": "The historical test treats every branch name except win/default as invalid. The current platform-selection contract does not establish that closed enumeration, and supported platforms include Linux. Keep its source identity and removed-rule reason; do not invent a current refusal for a linux branch.",
       "limitations": [
-        "No current refusal or executable replacement is asserted. The original is preserved byte-for-byte as historical evidence."
+        "No current refusal or executable replacement is asserted. The original hash and provenance are preserved; its obsolete source body was removed by the prior cleanup."
       ],
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_branch_head_refused.lm2",
       "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
@@ -64,7 +64,7 @@
       "migration_status": "BLOCKED_SPEC",
       "blocker": "The historical compiler rejected repeated win branches. The current specification states target selection and common DATA occurrence rules, but does not define this repeated-selector outcome sufficiently to claim the historical refusal.",
       "limitations": [
-        "No current refusal or executable replacement is asserted. The original is preserved byte-for-byte as historical evidence."
+        "No current refusal or executable replacement is asserted. The original hash and provenance are preserved; its obsolete source body was removed by the prior cleanup."
       ],
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_branch_twice_refused.lm2",
       "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
@@ -73,7 +73,7 @@
       "original": "tests/l2/os/os_callable_result.lm2",
       "original_sha256": "5956982f32a427e4085356bc8441104ded3fbb29a6b8cf8e52d11d8278a7ce46",
       "current": "tests/l2/current/os/os_callable_result.lm2",
-      "current_sha256": "f2c2f12cca90bc5511da4390b01768d086191a5b17a8a8fa8694abc7e943ba60",
+      "current_sha256": "af69f139303692e31c068fc9d48ae1ae6993f99fcb6bb2ce9b294ee7e63fc91b",
       "source_role": "DATA_FRAGMENT",
       "receiving_profile": "L2",
       "execution_rule": "Admit this DATA fragment under the L2 receiving profile during normal R0/setup, then issue the ordinary call OsCase\\run(); do not infer a host entrypoint or substitute DATA.",
@@ -83,14 +83,18 @@
       "runtime": "NOT_RUN",
       "migration_status": "CURRENT_SOURCE_PENDING",
       "preserved_intent": "os_callable_result",
-      "limitations": [
-        "The obsolete function declared inside executable CODE is replaced by an explicit copied DATA product. parent(product\\Apply) selects the copied lexical owner, not the separate grouping container produced by copy; its offset is written explicitly before returning the method reference. No ended factory frame is retained."
-      ],
+      "limitations": [],
       "expected_return": {
         "all": 7
       },
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_callable_result.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "source_revision_id": "l2-20261202-af69f139303692e3",
+      "revision_2026_12_02": {
+        "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_callable_result.lm2",
+        "incoming_sha256": "f2c2f12cca90bc5511da4390b01768d086191a5b17a8a8fa8694abc7e943ba60",
+        "reason": "Deep merge clones callable DATA; whole link arguments/returned methods use @. Two factory results (offset 5 and 9) must remain independent when called after both constructions; no captured factory DATA or shallow target sharing."
+      }
     },
     {
       "original": "tests/l2/os/os_duplicate_refused.lm2",
@@ -105,9 +109,9 @@
       "compiler": "NOT_RUN",
       "runtime": "NOT_RUN",
       "migration_status": "BLOCKED_SPEC",
-      "blocker": "The historical compiler rejected duplicate method definitions. Current DATA retains repeated physical declarations as distinct occurrences; the old blanket duplicate-definition refusal is not a current language rule.",
+      "blocker": "The old blanket duplicate-name restriction cannot be imported as a current refusal. Same-named Structures are separate indexed occurrences; duplicate variable declarations at one level remain forbidden. The deleted old source does not provide a current duplicate-variable probe.",
       "limitations": [
-        "No current refusal or executable replacement is asserted. The original is preserved byte-for-byte as historical evidence."
+        "No current refusal or executable replacement is asserted. The original hash and provenance are preserved; its obsolete source body was removed by the prior cleanup."
       ],
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_duplicate_refused.lm2",
       "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
@@ -116,7 +120,7 @@
       "original": "tests/l2/os/os_implements.lm2",
       "original_sha256": "710de9931428d446ad0b734bf272ff022b6b378fc5a1362b2ead1830f3a8e678",
       "current": "tests/l2/current/os/os_implements.lm2",
-      "current_sha256": "1a2f31e2c502029dced3ec941550904b8c28f7e619100d96cf64f69ba57adf8d",
+      "current_sha256": "d2f678d7c7ce81261aa69887b4ebdb9d1015c3c3674b5d8ce2d3f8e6c6ed867b",
       "source_role": "DATA_FRAGMENT",
       "receiving_profile": "L2",
       "execution_rule": "Admit this DATA fragment under the L2 receiving profile during normal R0/setup, then issue the ordinary call OsCase\\run(); do not infer a host entrypoint or substitute DATA.",
@@ -133,13 +137,19 @@
         "all": 7
       },
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_implements.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "source_revision_id": "l2-20261202-d2f678d7c7ce8126",
+      "revision_2026_12_02": {
+        "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_implements.lm2",
+        "incoming_sha256": "1a2f31e2c502029dced3ec941550904b8c28f7e619100d96cf64f69ba57adf8d",
+        "reason": "Pass the whole candidate address. In the negative fixture the missing B field remains the intended admission refusal, not an unrelated bare-link argument failure."
+      }
     },
     {
       "original": "tests/l2/os/os_implements_refused.lm2",
       "original_sha256": "d8385b3564b531fac8dd80ce7788c69f0ee439eba626c31c590877e801776f2b",
       "current": "tests/l2/current/os/os_implements_refused.lm2",
-      "current_sha256": "1973c4f511818f6cbf45d58228a6bec19f99d44344700acebe7891a73e97221c",
+      "current_sha256": "94b48e2ac3e038b2ae0b593d2f90518acf29298ddbbf5b4139996e6819cec20c",
       "source_role": "DATA_FRAGMENT",
       "receiving_profile": "L2",
       "execution_rule": "Admit this DATA fragment under the L2 receiving profile during normal R0/setup, then issue the ordinary call OsCase\\run(); do not infer a host entrypoint or substitute DATA.",
@@ -160,7 +170,13 @@
         }
       },
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_implements_refused.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "source_revision_id": "l2-20261202-94b48e2ac3e038b2",
+      "revision_2026_12_02": {
+        "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_implements_refused.lm2",
+        "incoming_sha256": "1973c4f511818f6cbf45d58228a6bec19f99d44344700acebe7891a73e97221c",
+        "reason": "Pass the whole candidate address. In the negative fixture the missing B field remains the intended admission refusal, not an unrelated bare-link argument failure."
+      }
     },
     {
       "original": "tests/l2/os/os_item_refused.lm2",
@@ -177,7 +193,7 @@
       "migration_status": "BLOCKED_SPEC",
       "blocker": "The historical compiler admitted only methods/include/define/predef inside os. The current os contract selects ordinary contents through the common L2 pipeline; the old restriction against an ordinary typed DATA declaration is unsupported.",
       "limitations": [
-        "No current refusal or executable replacement is asserted. The original is preserved byte-for-byte as historical evidence."
+        "No current refusal or executable replacement is asserted. The original hash and provenance are preserved; its obsolete source body was removed by the prior cleanup."
       ],
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_item_refused.lm2",
       "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
@@ -186,7 +202,7 @@
       "original": "tests/l2/os/os_requirements.lm2",
       "original_sha256": "b532b3d5aca845adb4024d2f42f367270d8efecc4f7f7cbe08256521adc41dae",
       "current": "tests/l2/current/os/os_requirements.lm2",
-      "current_sha256": "51f00a290fc38b38fc01e2f2b283ad518ab4bdcfd40bd9a406731279375e6d12",
+      "current_sha256": "d572843be4c71649490b7465a30111ee429915435e031a25858603afea370743",
       "source_role": "DATA_FRAGMENT",
       "receiving_profile": "L2",
       "execution_rule": "Admit this DATA fragment under the L2 receiving profile during normal R0/setup, then issue the ordinary call OsCase\\run(); do not infer a host entrypoint or substitute DATA.",
@@ -203,7 +219,13 @@
         "all": 7
       },
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_requirements.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "source_revision_id": "l2-20261202-d572843be4c71649",
+      "revision_2026_12_02": {
+        "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_requirements.lm2",
+        "incoming_sha256": "51f00a290fc38b38fc01e2f2b283ad518ab4bdcfd40bd9a406731279375e6d12",
+        "reason": "Pass the Box and callable as whole pointer values, not expanding lmx-links."
+      }
     },
     {
       "original": "tests/l2/os/os_second_block_refused.lm2",
@@ -220,7 +242,7 @@
       "migration_status": "BLOCKED_SPEC",
       "blocker": "The historical test records that multiple os blocks were not yet supported. That implementation limitation is not a current normative refusal; the current text does not define a unique negative observation for the proposed fixture.",
       "limitations": [
-        "No current refusal or executable replacement is asserted. The original is preserved byte-for-byte as historical evidence."
+        "No current refusal or executable replacement is asserted. The original hash and provenance are preserved; its obsolete source body was removed by the prior cleanup."
       ],
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_second_block_refused.lm2",
       "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
@@ -398,7 +420,7 @@
       "original": "tests/l2/os/os_walk_values.lm2",
       "original_sha256": "29f62fd6775c852ac276f8886aa1812d30a16487dade963a4c190abf29c5eecb",
       "current": "tests/l2/current/os/os_walk_values.lm2",
-      "current_sha256": "d30019998797f70b1d8fdc005cf1fc338b1d5814c1ddc95794cdefe86b78acb2",
+      "current_sha256": "345a6d2c1b1079cddb2312e8b30d49488742c55d74aada73ddf909ebd8edef5d",
       "source_role": "DATA_FRAGMENT",
       "receiving_profile": "L2",
       "execution_rule": "Admit this DATA fragment under the L2 receiving profile during normal R0/setup, then issue the ordinary call OsCase\\run(); do not infer a host entrypoint or substitute DATA.",
@@ -416,13 +438,19 @@
         "default": 8
       },
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_walk_values.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "source_revision_id": "l2-20261202-345a6d2c1b1079cd",
+      "revision_2026_12_02": {
+        "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_walk_values.lm2",
+        "incoming_sha256": "d30019998797f70b1d8fdc005cf1fc338b1d5814c1ddc95794cdefe86b78acb2",
+        "reason": "Pass the actual graph State by address; preserve the deliberately wrong win branch in the _const control."
+      }
     },
     {
       "original": "tests/l2/os/os_walk_values_const.lm2",
       "original_sha256": "9426af907eaf4590e245ce9ac44ef151eabac4bc3748de18536da6dfbfa1d4dd",
       "current": "tests/l2/current/os/os_walk_values_const.lm2",
-      "current_sha256": "4c64f2ab8904a58f8192531e5adffdc2628e10c497ba681f29b6fad25674750f",
+      "current_sha256": "d510987261be661c0fac89bf637af74cc56bd01d6298a4e936f5e9db5b9adb18",
       "source_role": "DATA_FRAGMENT",
       "receiving_profile": "L2",
       "execution_rule": "Admit this DATA fragment under the L2 receiving profile during normal R0/setup, then issue the ordinary call OsCase\\run(); do not infer a host entrypoint or substitute DATA.",
@@ -440,8 +468,15 @@
         "default": 8
       },
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_walk_values_const.lm2",
-      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX",
+      "source_revision_id": "l2-20261202-d510987261be661c",
+      "revision_2026_12_02": {
+        "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_walk_values_const.lm2",
+        "incoming_sha256": "4c64f2ab8904a58f8192531e5adffdc2628e10c497ba681f29b6fad25674750f",
+        "reason": "Pass the actual graph State by address; preserve the deliberately wrong win branch in the _const control."
+      }
     }
   ],
-  "revision": "2026-12-01"
+  "revision": "2026-12-02",
+  "review_authority": "docs/spec/REVISION_2026-12-02_ARRAYS.md; tests/REVIEW_2026-12-02_DRAFTS.md"
 }

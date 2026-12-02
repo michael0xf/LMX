@@ -4,7 +4,7 @@ Example:
     int: capacity
     return: @
     run:
-        throws: copy(append\throws) copy(splice\throws)
+        throws: copy(@append\throws) copy(@splice\throws)
         append(target; values)
         int: drop length(target) - capacity
         if: drop > 0

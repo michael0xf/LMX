@@ -68,7 +68,7 @@ C99Help_bundles_extra_cute_spritebatch:
             required: request observeCallbackInvocations
             return: int
             check:
-                throws: BridgeLowerError copy(observeCallbackInvocations\throws)
+                throws: BridgeLowerError copy(@observeCallbackInvocations\throws)
                 @C99Help_bundles_extra_cute_spritebatch\Contracts\ObserveCallbackInvocations: savedCallbackInvocations observeCallbackInvocations
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_bundles_extra_cute_spritebatch\Examples\usage\run(request := activeRequest)

@@ -23,8 +23,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 315 | 553 | 19 |
-| LMX функциональный | 155 | 213 | 7 |
+| LMX процедурный | 318 | 556 | 19 |
+| LMX функциональный | 157 | 215 | 7 |
 | Julia | <span style="color:#176233"><u>72</u></span> | 95 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -36,7 +36,7 @@ Example:
     []char: text
     return: []char
     run:
-        throws: copy(FxSeqPush\append\throws) copy(record\throws) copy(sys\resize\throws)
+        throws: copy(@FxSeqPush\append\throws) copy(@record\throws) copy(@sys\resize\throws)
         []char: out []
         int: i 0
         while: i < length(text)
@@ -53,7 +53,7 @@ Example:
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J22.lm3). 315 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J22.lm3). 318 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -62,12 +62,12 @@ Example:
     []char: text
     return: []char
     run:
-        throws: copy(compress\throws) copy(last\throws)
+        throws: copy(@compress\throws) copy(@last\throws)
         []char: digits \compress(text; (text >= '0') * (text <= '9'))
         return: \last(digits; 4)
 ```
 
-[Полный исходник](source/lmx/J22.lm3). 155 непробельных символов; 7 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J22.lm3). 157 непробельных символов; 7 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

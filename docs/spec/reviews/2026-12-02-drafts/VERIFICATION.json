@@ -1,0 +1,211 @@
+{
+  "schema": "lmx-v5-final-verification",
+  "revision": "2026-12-02",
+  "revision_name": "Draft alignment, shared Array metadata, matrix profiles and LMX_POINTER_SIZE",
+  "authoritative_input": "LMX-2-Dec-2026-5.tar.gz",
+  "authoritative_input_sha256": "917571c5751127684ef78a0dea92e34215054fc05fdbb21a5654ffa2bde83",
+  "baseline_git_commit": "c747b413a442adddd8c4ade8a835ed56d560fa34",
+  "status": "DOCS_STATIC_HOST_AND_SCOPED_NATIVE_PASS_WITH_BASELINE_FINDINGS",
+  "pointer_size_rule": "LMX_POINTER_SIZE in bytes = sizeof(TypeRef); no equality requirement with sizeof(size_t)",
+  "scope": "Documentation and example semantics review, current test source alignment, descriptor receiver drafts and C reference, bounded native matrix probes, source mirrors and publications. Not a production language implementation.",
+  "checks": {
+    "docs_inventory": {
+      "baseline_docs_files": 3875,
+      "text_files_scanned": 3714,
+      "lmx_source_carriers_scanned": 1805,
+      "roles": {
+        "historical_foreign_reference": 97,
+        "current_document_or_marked_historical_section": 530,
+        "maintained_lmx_source_or_example": 611,
+        "evidence_or_check_harness_reviewed_by_status": 529,
+        "current_metadata_or_recorded_snapshot": 111,
+        "foreign_api_catalogue_metadata": 544,
+        "generated_or_integration_contract": 688,
+        "host_tool_or_foreign_comparison": 535,
+        "publication_or_package_asset": 97,
+        "derived_source_mirror": 111,
+        "task_history_with_current_index": 22
+      }
+    },
+    "tests_inventory": {
+      "initial_files": 2548,
+      "initial_sources": 1948,
+      "final_files": 2776,
+      "final_sources": 2156,
+      "exact_p0": {
+        "records": 531,
+        "source_files": 474,
+        "current_source_files": 469,
+        "imported_source_files": 5,
+        "positive_expected_records": 428,
+        "negative_expected_records": 103,
+        "new_execution": "NOT_RUN"
+      },
+      "new_acceptance": {
+        "sources": 9,
+        "observations": 10,
+        "status": "NOT_RUN",
+        "address_environment_observations": 2
+      },
+      "issues": []
+    },
+    "test_static_gates": 12,
+    "registrar_host_tests": {
+      "command": "python3 -B tests/spec_revision_examples/sync_from_sources_test.py",
+      "result": "7 tests; OK",
+      "scope": "Python provenance/identity synchronization unit tests, not LMX execution"
+    },
+    "descriptor_reference": {
+      "status": "PASS",
+      "groups": 17
+    },
+    "matrix": {
+      "operations": 74,
+      "profiles": 26,
+      "library_surfaces": 9,
+      "native_observations": 12,
+      "c_translation_units": 16
+    },
+    "assembled_core": {
+      "source_parts": 52,
+      "source_lines": 11510,
+      "public_receivers": 215,
+      "prepared_assertions_not_executed": 222,
+      "errors": []
+    },
+    "publication": {
+      "status": "PASS_WITH_BASELINE_FINDINGS",
+      "updated_xlsx": 13,
+      "updated_pdf": 13,
+      "new_errors": [],
+      "inherited_unchanged_receipt_findings": 4,
+      "visual_status": "PASS_VISUAL",
+      "unique_pdf_pages_reviewed": 26,
+      "unique_worksheets_reviewed": 24
+    },
+    "source_metadata": {
+      "mode": "SOURCE_METADATA_SYNC_NOT_P0_NOT_RUNTIME",
+      "write": false,
+      "counts": {
+        "core_records_refreshed": 0,
+        "selfbuild_signature_files_preserved": 1,
+        "listing_json_files_inspected": 22
+      },
+      "changed_files": 0,
+      "files": [],
+      "warnings": [],
+      "embedded_cleanup": [],
+      "preserved": [
+        "selfbuild_index.lmx",
+        "unavailable source records",
+        "historical before/after/rejected source evidence",
+        "LMX implementation and example source bodies",
+        "foreign-language source and listings",
+        "PDF/XLSX exports"
+      ],
+      "next_steps": [
+        "Run the current publication generators after JSON synchronization",
+        "Run static checks; this script does not claim production P0/runtime execution",
+        "Refresh manifests after all final exports and reports"
+      ]
+    },
+    "immutable_trees": {
+      "status": "PASS",
+      "scope": "Every file in immutable reference and vendor trees, compared by bytes and executable mode against current uploaded archive",
+      "trees": [
+        {
+          "tree": "selfbuild",
+          "files": 1939,
+          "bytes": 12137746,
+          "content_manifest_sha256": "61e4ea0dde8dcb5ec55ac8b96425efde28bd1edc77bd2e4cdd53666ff43e1758",
+          "changed_or_missing": []
+        },
+        {
+          "tree": "third_party",
+          "files": 13648,
+          "bytes": 254821872,
+          "content_manifest_sha256": "d32a6cb6c7aed1eb29c196ccda44f5cec1606199982d99a3f354df0bf7efdded",
+          "changed_or_missing": []
+        },
+        {
+          "tree": "docs/c99_archive",
+          "files": 30,
+          "bytes": 5604701,
+          "content_manifest_sha256": "069c747efbde6bd2d87205561fce726c6df242cc1054b8588237c61e30c5aa07",
+          "changed_or_missing": []
+        }
+      ]
+    },
+    "links": {
+      "scope": "docs, design and tests Markdown",
+      "source_files": 836,
+      "details": "markdown_links.json",
+      "new_broken_links": 0,
+      "new_active_broken_links": 0,
+      "new_unverified_links": 0
+    },
+    "git_whitespace": {
+      "status": "PASS",
+      "crlf_csv_preserved": true,
+      "command": "git -c core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol diff --check"
+    }
+  },
+  "preservation": {
+    "protected_test_files": 1430,
+    "unchanged_test_files": 1430,
+    "historical_doc_receipts": 44,
+    "unchanged_doc_receipts": 44
+  },
+  "production_p0": "NOT_RUN",
+  "production_translator": "NOT_RUN",
+  "lmx_runtime": "NOT_RUN",
+  "full_cmake_build": "NOT_RUN",
+  "native_excel_execution": "NOT_RUN",
+  "patch_delivery": "Standard binary/full-index format-patch; fresh input replay and complete byte/mode comparison are recorded in the external delivery README.",
+  "evidence": {
+    "DOCS_DRAFTS.json": {
+      "path": "docs/spec/reviews/2026-12-02-drafts/DOCS_DRAFTS.json",
+      "sha256": "94f7ac02c2e06f3c8093fa5e65263d954ec74ad5bf2aaf7687842c16caa63e4f"
+    },
+    "MATRIX.json": {
+      "path": "docs/spec/reviews/2026-12-02-drafts/MATRIX.json",
+      "sha256": "d0d8aba099d1a906d73e213ead599f673d1dc39fe113c4d29d83eace1319c065"
+    },
+    "array_descriptors.json": {
+      "path": "docs/spec/reviews/2026-12-02-drafts/array_descriptors.json",
+      "sha256": "4984de3ba0f8031d13095287aae574970c5a67d2a088050ebdadce49e626b25f"
+    },
+    "immutable_trees.json": {
+      "path": "docs/spec/reviews/2026-12-02-drafts/immutable_trees.json",
+      "sha256": "53a053ae03aedd4b97f66015c0293d6206fed1fca8f3bcb3aa38e6beac9967a2"
+    },
+    "markdown_links.json": {
+      "path": "docs/spec/reviews/2026-12-02-drafts/markdown_links.json",
+      "sha256": "212722f035e9a75a3268b7f01d8b3013b750bf3e4b672c439ddd9aa9fce11e78"
+    },
+    "metadata_final_check.json": {
+      "path": "docs/spec/reviews/2026-12-02-drafts/metadata_final_check.json",
+      "sha256": "8eea9dd9b2637eeaae55c75b31a32efc78e4cdc74977c938c3fa3ce641125ce4"
+    },
+    "publication_baseline_relative.json": {
+      "path": "docs/spec/reviews/2026-12-02-drafts/publication_baseline_relative.json",
+      "sha256": "cf527fe598e1cc33993ecde74bb8d14bf2fd069ff9a692fe4601ede69a15764b"
+    },
+    "publication_visual_review.json": {
+      "path": "docs/spec/reviews/2026-12-02-drafts/publication_visual_review.json",
+      "sha256": "c9b4688baa5d9ebc1d87c1300448f4940f08f2c7c7a88505a3c3bd696b038a3c"
+    },
+    "tests_alignment_audit.json": {
+      "path": "docs/spec/reviews/2026-12-02-drafts/tests_alignment_audit.json",
+      "sha256": "c4f243f90189727cd13cad982624962db02ba464715d09a5cb3203a64cc62613"
+    },
+    "tests_static_final_checks.json": {
+      "path": "docs/spec/reviews/2026-12-02-drafts/tests_static_final_checks.json",
+      "sha256": "e76476ca954b5f5e3234318ae5dbc85ae6e6af8f0843caf967d5d55b9e7f97bd"
+    },
+    "workbook_native_checks.json": {
+      "path": "docs/spec/reviews/2026-12-02-drafts/workbook_native_checks.json",
+      "sha256": "883611fbd59cf0e5140d04b2707b97edc2d6cc5c75b5f52d5bf5e95a4285965f"
+    }
+  }
+}

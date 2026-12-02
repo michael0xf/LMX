@@ -29,7 +29,8 @@ FxPartial:
         @: remaining FxSlice\slice(info\inputTypes; k; n - k)
         @: contract FxSignatures\make(remaining; info\resultType)
         @: policy FxPrefixPolicy\make(target; captured)
-        return: FxWrap\make(contract; @FxForwardEngine\run; (copy(())); info\throws; policy)
+        @: emptyPayload ()
+        return: FxWrap\make(contract; @FxForwardEngine\run; emptyPayload; info\throws; policy)
 ```
 
 [Исходник](examples/lmx/099_integer_partial_application_implementation.lm3)
@@ -88,7 +89,7 @@ object Partial {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — общая реализация | 482 | 17 |
+| LMX — общая реализация | 500 | 18 |
 | Haskell | 699 | 17 |
 | Scala | <span style="color:#176233"><u>263</u></span> | 7 |
 

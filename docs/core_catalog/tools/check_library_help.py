@@ -251,7 +251,7 @@ def run(project):
                     typ = observation['result_type']
                     require(typ in PRIMITIVES or typ == '[]u8', cid, 'observer has an opaque result type')
                     require(f'Observe{token} :: (@BridgeData\\CallResult: outcome; return: {typ})' in text, cid, 'observer signature missing')
-                    require(f'copy({formal}\\throws)' in check and f'{typ}: {actual} {local}(outcome := outcome)' in check, cid, 'typed observer invocation/throws propagation missing')
+                    require(f'copy(@{formal}\\throws)' in check and f'{typ}: {actual} {local}(outcome := outcome)' in check, cid, 'typed observer invocation/throws propagation missing')
                     require(0 <= check.find(local + ' ' + formal) < check.find(example_path + '('), cid, 'observer is not snapshotted before native call')
                     comparison(check, actual, observation, cid)
                 counts['direct' if direct else 'prepared'] += 1

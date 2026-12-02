@@ -1,0 +1,407 @@
+{
+  "schema": "lmx-source-mirror-review-lineage-v1",
+  "archive": "LMX-2-Dec-2026-5.tar.gz",
+  "archive_sha256": "917571c5751127684ef78a0dea92e29e34215054fc05fdbb21a5654ffa2bde83",
+  "scope": "Exact incoming pending metadata and changed standalone mirror sources. Not current source selection or execution evidence.",
+  "records": [
+    {
+      "incoming_path": "tests/draft_examples/cases.json",
+      "saved_path": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/cases.json",
+      "sha256": "07a701f2d006c3c049dc1bbdd40509cb64810affea38076a696879e98fede90a",
+      "bytes": 78153,
+      "current_sha256": "919714a70b6e0b8cdf977fabaa42f87a01a5bdfcaf1e68f033dc4f27bf1fc9de"
+    },
+    {
+      "incoming_path": "tests/parser/current/dynamic_binding/pending.json",
+      "saved_path": "tests/history/source_mirrors_2026-12-02_v5/parser/current/dynamic_binding/pending.json",
+      "sha256": "822e517b5ec6ef543b8e7b071b76aa2cea6bb95752bd25b2baa3e82261ec6362",
+      "bytes": 5308,
+      "current_sha256": "00f4474f260c220d5f05a40db01de52dd838922a8d8ad861212f919a5f0ef150"
+    },
+    {
+      "incoming_path": "tests/l2/dynamic_binding/expectations.pending.json",
+      "saved_path": "tests/history/source_mirrors_2026-12-02_v5/l2/dynamic_binding/expectations.pending.json",
+      "sha256": "1fd477f46b244b1cde284b1a8a8003ca9df1042d8bfbe9fa2e44dc67565d5917",
+      "bytes": 35549,
+      "current_sha256": "30cccfd91e8d9975da7ca69cbba1a39e20f6f3d87ee4212d68a33c26d08514d3"
+    },
+    {
+      "incoming_path": "tests/catch_groups/pending.json",
+      "saved_path": "tests/history/source_mirrors_2026-12-02_v5/catch_groups/pending.json",
+      "sha256": "4635454a6b1746bbfc9db00324fa5cb02224bdfc8cf0dfea37d50bddefb9e1b6",
+      "bytes": 11628,
+      "current_sha256": "82e4f0359c20a63dc4933ca3b8ccbe3d86ff8fa5f894841f623bb53e7be69419"
+    },
+    {
+      "incoming_path": "tests/parser/current/data_frames/pending.json",
+      "saved_path": "tests/history/source_mirrors_2026-12-02_v5/parser/current/data_frames/pending.json",
+      "sha256": "3fea4dcade590d2a16240a9f8874912ae9680803b032292f01c5e21777f4c7bd",
+      "bytes": 20544,
+      "current_sha256": "9267c6d69cf955d22d967dd1a25e160eac8c1ab1fa833810b43680b5bae478d4"
+    },
+    {
+      "incoming_path": "tests/l2/current/data_frames/expectations.pending.json",
+      "saved_path": "tests/history/source_mirrors_2026-12-02_v5/l2/current/data_frames/expectations.pending.json",
+      "sha256": "27b3b308cd70a43ff70064d1c489cf80f549c9bcb8718b33f548efa2b5076c38",
+      "bytes": 20387,
+      "current_sha256": "583ef97546768c412b9b25d036dbde8742bc24012c077a5405a8d1123a9a0d9c"
+    },
+    {
+      "incoming_path": "tests/parser/current/data_frames/007_code_local_isolation.lmx",
+      "saved_path": "tests/history/source_mirrors_2026-12-02_v5/parser/current/data_frames/007_code_local_isolation.lmx",
+      "sha256": "07d5511f21735faa7834c7c830febab6a46712b28cdd435ef28af59a5c96b391",
+      "bytes": 547,
+      "current_sha256": "b2d29d038b8c510d2a6a738018633b6d23e53eb4cd9d4f8a5c7f329fe34688f9"
+    },
+    {
+      "incoming_path": "tests/l2/current/data_frames/src/007_code_local_isolation.lm3",
+      "saved_path": "tests/history/source_mirrors_2026-12-02_v5/l2/current/data_frames/src/007_code_local_isolation.lm3",
+      "sha256": "07d5511f21735faa7834c7c830febab6a46712b28cdd435ef28af59a5c96b391",
+      "bytes": 547,
+      "current_sha256": "b2d29d038b8c510d2a6a738018633b6d23e53eb4cd9d4f8a5c7f329fe34688f9"
+    },
+    {
+      "incoming_path": "tests/draft_examples/src/runtime_server/01_table_and_tree.lmx",
+      "saved_path": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/runtime_server/01_table_and_tree.lmx",
+      "sha256": "18ee54fb1589c1ddd2ce2ceb7d572275098ca7da83ad9f4712e3509f80435351",
+      "bytes": 1397,
+      "current_sha256": "9ea7c47505c626726fab207906ed844d11831bda9281b14e167d18ee0bb5d08d"
+    },
+    {
+      "incoming_path": "tests/draft_examples/src/com.mtk.map/examples/message_case.lmx",
+      "saved_path": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/com.mtk.map/examples/message_case.lmx",
+      "sha256": "1a777361bc9ea752d841f38bbd6115fee77a95adaaa09780645f0087a5157c99",
+      "bytes": 1566,
+      "current_sha256": "cf31b8e75bacdcc28aa07fa0040643d2d1f1b9941fa97327854e8945d173a91e"
+    },
+    {
+      "incoming_path": "tests/draft_examples/src/com.mtk.map/examples/tag_cases.lmx",
+      "saved_path": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/com.mtk.map/examples/tag_cases.lmx",
+      "sha256": "902caaf59451f1a83472af7c9dc85f93ad7395333d1e2a425c7e93c3ceaa824f",
+      "bytes": 7996,
+      "current_sha256": "de1ee7af078714d044adbe32eb36ac50f35dc004d992d7874fb448fce0a34e45"
+    },
+    {
+      "incoming_path": "tests/draft_examples/src/com.mtk.map/p0/example.lmx",
+      "saved_path": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/com.mtk.map/p0/example.lmx",
+      "sha256": "0f1748c102794e895d1d6923646799e5a94861e4c4e5d723b13ea13bdbb15214",
+      "bytes": 7844,
+      "current_sha256": "3becaa80c6b260040ac72fe55b5355f6225aaf4f2460701724c50da389215514"
+    },
+    {
+      "incoming_path": "tests/draft_examples/src/com.mtk.map/p0/cases.lmx",
+      "saved_path": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/com.mtk.map/p0/cases.lmx",
+      "sha256": "0470eea134855268d0f203aa48d33230753af7ac2adb71996ed662e56d80e310",
+      "bytes": 3107,
+      "current_sha256": "3349e9ab2ff16f8fda3926513263db1295ea9341866a170716cb620604ab425b"
+    },
+    {
+      "incoming_path": "tests/draft_examples/src/core_catalog/wrapper_examples.lm3",
+      "saved_path": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/core_catalog/wrapper_examples.lm3",
+      "sha256": "4e2ad3a9167f7f966abd37cdfcdb460467b674ae66d449e26bafc13af43c123e",
+      "bytes": 873,
+      "current_sha256": "d417e31d9c87959f1cfc0ff71585f67348d7d282240a691a57eda02224321836"
+    },
+    {
+      "incoming_path": "tests/parser/current/dynamic_binding/008_fused_update.lmx",
+      "saved_path": "tests/history/source_mirrors_2026-12-02_v5/parser/current/dynamic_binding/008_fused_update.lmx",
+      "sha256": "d1c522e94c6029e202f432e4380b853af9f03467f7a69e47436af4e0700056a2",
+      "bytes": 888,
+      "current_sha256": "7429e8362953afef11f843a7da14e6fa0b59205505e4599e52a30a3590b35b43"
+    },
+    {
+      "incoming_path": "tests/parser/current/dynamic_binding/009_fused_assignment.lmx",
+      "saved_path": "tests/history/source_mirrors_2026-12-02_v5/parser/current/dynamic_binding/009_fused_assignment.lmx",
+      "sha256": "27092ec3eb60a4685ecc00c3cba436844dca6049cf2f7af7e1f84fb35b592396",
+      "bytes": 247,
+      "current_sha256": "96b31d2e194b0a604411a45cf074b5102480acf21d56a202842d28969843db0e"
+    },
+    {
+      "incoming_path": "tests/parser/current/dynamic_binding/010_matrix_bridge_models.lmx",
+      "saved_path": "tests/history/source_mirrors_2026-12-02_v5/parser/current/dynamic_binding/010_matrix_bridge_models.lmx",
+      "sha256": "e743c6169fe25d60929d3ac71719836302c05f3b9f17a4002c791be53f962c6b",
+      "bytes": 2114,
+      "current_sha256": "8da52458fbd09eba474ca6efdfa8f79e2573f09626d1977c216de16d970ec619"
+    }
+  ],
+  "changed_written_data_mappings": [],
+  "revised_normative_observations": [
+    {
+      "id": "array_expressions__002_fused_update__1",
+      "previous": {
+        "entrypoint": "FusedUpdate\\run([1 2 3]; 2; 1)",
+        "expected": {
+          "value": [
+            3,
+            5,
+            7
+          ]
+        },
+        "note": "Во всех трёх вызовах scale=2 и bias=1 передаются явными аргументами. fuse создаёт свежий результат без промежуточных Arrays внутри Scalar/Map плана; затем обычный := проверяет весь RHS до записи. При отказе построения результата назначение не меняется. ConditionalFusion получает только выбранную ветвь. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.",
+        "requires": null
+      },
+      "current": {
+        "entrypoint": "FusedUpdate\\run([1 2 3]; 2; 1)",
+        "expected": [
+          3,
+          5,
+          7
+        ],
+        "note": "Во всех трёх вызовах scale=2 и bias=1 передаются явными аргументами. fuse создаёт свежий результат без промежуточных Arrays внутри Scalar/Map плана; затем обычный := проверяет весь RHS до записи. При отказе построения результата назначение не меняется. ConditionalFusion получает только выбранную ветвь. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.",
+        "requires": null
+      }
+    },
+    {
+      "id": "array_expressions__002_fused_update__2",
+      "previous": {
+        "entrypoint": "ConditionalFusion\\run([1 2 3]; 1; 2; 1)",
+        "expected": {
+          "value": [
+            2,
+            4,
+            6
+          ]
+        },
+        "note": "Во всех трёх вызовах scale=2 и bias=1 передаются явными аргументами. fuse создаёт свежий результат без промежуточных Arrays внутри Scalar/Map плана; затем обычный := проверяет весь RHS до записи. При отказе построения результата назначение не меняется. ConditionalFusion получает только выбранную ветвь. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.",
+        "requires": null
+      },
+      "current": {
+        "entrypoint": "ConditionalFusion\\run([1 2 3]; 1; 2; 1)",
+        "expected": [
+          2,
+          4,
+          6
+        ],
+        "note": "Во всех трёх вызовах scale=2 и bias=1 передаются явными аргументами. fuse создаёт свежий результат без промежуточных Arrays внутри Scalar/Map плана; затем обычный := проверяет весь RHS до записи. При отказе построения результата назначение не меняется. ConditionalFusion получает только выбранную ветвь. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.",
+        "requires": null
+      }
+    },
+    {
+      "id": "array_expressions__002_fused_update__3",
+      "previous": {
+        "entrypoint": "ConditionalFusion\\run([1 2 3]; 0; 2; 1)",
+        "expected": {
+          "value": [
+            2,
+            3,
+            4
+          ]
+        },
+        "note": "Во всех трёх вызовах scale=2 и bias=1 передаются явными аргументами. fuse создаёт свежий результат без промежуточных Arrays внутри Scalar/Map плана; затем обычный := проверяет весь RHS до записи. При отказе построения результата назначение не меняется. ConditionalFusion получает только выбранную ветвь. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.",
+        "requires": null
+      },
+      "current": {
+        "entrypoint": "ConditionalFusion\\run([1 2 3]; 0; 2; 1)",
+        "expected": [
+          2,
+          3,
+          4
+        ],
+        "note": "Во всех трёх вызовах scale=2 и bias=1 передаются явными аргументами. fuse создаёт свежий результат без промежуточных Arrays внутри Scalar/Map плана; затем обычный := проверяет весь RHS до записи. При отказе построения результата назначение не меняется. ConditionalFusion получает только выбранную ветвь. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.",
+        "requires": null
+      }
+    },
+    {
+      "id": "array_expressions__008_matrix_bridge_models__1",
+      "previous": {
+        "entrypoint": "ReverseMatrixView\\make()",
+        "expected": {
+          "model": "BridgeData\\Tensor",
+          "shape": [
+            2,
+            3
+          ],
+          "strides": [
+            3,
+            -1
+          ],
+          "offset": 2,
+          "logical_flat": [
+            3,
+            2,
+            1,
+            6,
+            5,
+            4
+          ],
+          "reachable_range": [
+            0,
+            5
+          ],
+          "native_admission": "REQUIRE_IMPLEMENTATION"
+        },
+        "note": "Обычные Structures из ../../../core_catalog/types/common_models.lmx описывают данные; сами конструкторы не выполняют native admission или pack. Tensor.strides имеет signed i64 element units. ComplexBuffer planar удаляет ведущую ось компонентов длины2; SparseMatrix CSR имеет zero-based indices и explicit nnz. Адаптер проверяет source-view bounds, actual type, owner, native widths, aliasing и duplicate policy. Нет hidden handles/TypeRef или нового парсера. Production runtime NOT_RUN.",
+        "requires": null
+      },
+      "current": {
+        "entrypoint": "ReverseMatrixView\\make(reverseAxisAccess := @ProvidedReverseAxis)",
+        "expected": {
+          "model": "BridgeData\\Tensor",
+          "source_type": "[2][3]double",
+          "declared_shape_source": "shared actual Array TYPE",
+          "tensor_fields": [
+            "array",
+            "access"
+          ],
+          "resolved_access": {
+            "shape": [
+              2,
+              3
+            ],
+            "strides": [
+              3,
+              -1
+            ],
+            "offset": 2,
+            "reachable_range": [
+              0,
+              5
+            ]
+          },
+          "logical_flat": [
+            3,
+            2,
+            1,
+            6,
+            5,
+            4
+          ],
+          "native_admission": "REQUIRE_IMPLEMENTATION"
+        },
+        "note": "Независимые mutable fields создаются глубоким merge(@Model;()), а copy разделял бы цели полей. Tensor.array получает @values; объявленные shape/axes берутся из shared TYPE, Tensor.access=0 использует исходное размещение. Для ReverseMatrixView harness предоставляет настоящий admitted MatrixReverseAxisAccessAPI provider, удерживающий исходный Array и отражающий ось 1; это required dependency, не скрытый sys export. SparseMatrix.shape описывает собственную логическую CSR-геометрию, которую нельзя вывести из nnz. Resize применяется только к динамическим Array до отдельного storage-copy assignment; uninit:Array отсутствует. Native/LMX execution NOT_RUN.",
+        "requires": [
+          {
+            "name": "ProvidedReverseAxis",
+            "type": "MatrixReverseAxisAccessAPI",
+            "role": "harness-provided admitted ordinary CODE; retain source; derive TYPE extents; map axis j to extent-1-j; return ordinary access-context pointer",
+            "implementation": "REQUIRE_IMPLEMENTATION"
+          }
+        ]
+      }
+    },
+    {
+      "id": "array_expressions__008_matrix_bridge_models__2",
+      "previous": {
+        "entrypoint": "PlanarComplexVector\\make()",
+        "expected": {
+          "model": "BridgeData\\ComplexBuffer",
+          "layout": "planar",
+          "profile": "double",
+          "component_shape": [
+            2,
+            3
+          ],
+          "logical_shape": [
+            3
+          ],
+          "real": [
+            1,
+            2,
+            3
+          ],
+          "imaginary": [
+            10,
+            20,
+            30
+          ]
+        },
+        "note": "Обычные Structures из ../../../core_catalog/types/common_models.lmx описывают данные; сами конструкторы не выполняют native admission или pack. Tensor.strides имеет signed i64 element units. ComplexBuffer planar удаляет ведущую ось компонентов длины2; SparseMatrix CSR имеет zero-based indices и explicit nnz. Адаптер проверяет source-view bounds, actual type, owner, native widths, aliasing и duplicate policy. Нет hidden handles/TypeRef или нового парсера. Production runtime NOT_RUN.",
+        "requires": null
+      },
+      "current": {
+        "entrypoint": "PlanarComplexVector\\make()",
+        "expected": {
+          "model": "BridgeData\\ComplexBuffer",
+          "layout": "planar",
+          "profile": "double",
+          "component_shape": [
+            2,
+            3
+          ],
+          "logical_shape": [
+            3
+          ],
+          "real": [
+            1,
+            2,
+            3
+          ],
+          "imaginary": [
+            10,
+            20,
+            30
+          ],
+          "component_shape_source": "shared [2][3]double Array TYPE; Tensor.access=0"
+        },
+        "note": "Независимые mutable fields создаются глубоким merge(@Model;()), а copy разделял бы цели полей. Tensor.array получает @values; объявленные shape/axes берутся из shared TYPE, Tensor.access=0 использует исходное размещение. Для ReverseMatrixView harness предоставляет настоящий admitted MatrixReverseAxisAccessAPI provider, удерживающий исходный Array и отражающий ось 1; это required dependency, не скрытый sys export. SparseMatrix.shape описывает собственную логическую CSR-геометрию, которую нельзя вывести из nnz. Resize применяется только к динамическим Array до отдельного storage-copy assignment; uninit:Array отсутствует. Native/LMX execution NOT_RUN.",
+        "requires": null
+      }
+    },
+    {
+      "id": "array_expressions__008_matrix_bridge_models__3",
+      "previous": {
+        "entrypoint": "SparseMatrixData\\make()",
+        "expected": {
+          "model": "BridgeData\\SparseMatrix",
+          "format": "csr",
+          "shape": [
+            2,
+            3
+          ],
+          "nnz": 3,
+          "values": [
+            10,
+            20,
+            30
+          ],
+          "indices": [
+            0,
+            2,
+            1
+          ],
+          "pointers": [
+            0,
+            2,
+            3
+          ],
+          "dense_allocation": false
+        },
+        "note": "Обычные Structures из ../../../core_catalog/types/common_models.lmx описывают данные; сами конструкторы не выполняют native admission или pack. Tensor.strides имеет signed i64 element units. ComplexBuffer planar удаляет ведущую ось компонентов длины2; SparseMatrix CSR имеет zero-based indices и explicit nnz. Адаптер проверяет source-view bounds, actual type, owner, native widths, aliasing и duplicate policy. Нет hidden handles/TypeRef или нового парсера. Production runtime NOT_RUN.",
+        "requires": null
+      },
+      "current": {
+        "entrypoint": "SparseMatrixData\\make()",
+        "expected": {
+          "model": "BridgeData\\SparseMatrix",
+          "format": "csr",
+          "shape": [
+            2,
+            3
+          ],
+          "nnz": 3,
+          "values": [
+            10,
+            20,
+            30
+          ],
+          "indices": [
+            0,
+            2,
+            1
+          ],
+          "pointers": [
+            0,
+            2,
+            3
+          ],
+          "dense_allocation": false
+        },
+        "note": "Независимые mutable fields создаются глубоким merge(@Model;()), а copy разделял бы цели полей. Tensor.array получает @values; объявленные shape/axes берутся из shared TYPE, Tensor.access=0 использует исходное размещение. Для ReverseMatrixView harness предоставляет настоящий admitted MatrixReverseAxisAccessAPI provider, удерживающий исходный Array и отражающий ось 1; это required dependency, не скрытый sys export. SparseMatrix.shape описывает собственную логическую CSR-геометрию, которую нельзя вывести из nnz. Resize применяется только к динамическим Array до отдельного storage-copy assignment; uninit:Array отсутствует. Native/LMX execution NOT_RUN.",
+        "requires": null
+      }
+    }
+  ],
+  "parser_execution": "NOT_RUN",
+  "build_execution": "NOT_RUN",
+  "runtime_execution": "NOT_RUN"
+}

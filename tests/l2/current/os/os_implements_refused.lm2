@@ -31,5 +31,5 @@ OsCase:
         end: default
     end: os
     run:
-        return: Take\run(A)
+        return: Take\run(@A)
 end: OsCase

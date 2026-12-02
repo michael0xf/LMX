@@ -2,6 +2,6 @@ Example:
     []int: items
     return: @
     run:
-        throws: copy(compress\throws)
+        throws: copy(@compress\throws)
         @: accepted compress(items; (items >= 0) * (items % 2 = 0))
         return: (accepted; (+ 0 copy(accepted)))

@@ -12,7 +12,7 @@ Example:
     []int: items
     return: @
     run:
-        throws: copy(memoize\throws) copy(map\throws)
+        throws: copy(@memoize\throws) copy(@map\throws)
         State\calls := 0
         @: result (map items (memoize Square\run))
         return: (result; State\calls)

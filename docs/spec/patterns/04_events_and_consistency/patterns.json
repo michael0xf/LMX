@@ -230,14 +230,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "OutboxMessage:\n    @: db\n    int: accountId\n    int: cents\n    int: eventId\n    write:\n        db\\updateAccount(accountId; cents)\n        db\\insertOutbox(eventId; accountId; cents)\n    execute:\n        throws: copy(partial\\throws)\n        db\\atomic(body := partial(@write; (db; accountId; cents; eventId)))\n\nRelayMessage:\n    @: db\n    @: transport\n    relay:\n        @: batch node\\db\\pending()\n        int: i 0\n        while: i < length(batch)\n            @: event batch[i]\n            node\\transport\\publish(event := event)\n            node\\db\\markSent(event\\id)\n            i += 1\n",
+          "code": "OutboxMessage:\n    @: db\n    int: accountId\n    int: cents\n    int: eventId\n    write:\n        db\\updateAccount(accountId; cents)\n        db\\insertOutbox(eventId; accountId; cents)\n    execute:\n        throws: copy(@partial\\throws)\n        db\\atomic(body := partial(@write; (db; accountId; cents; eventId)))\n\nRelayMessage:\n    @: db\n    @: transport\n    relay:\n        @: batch node\\db\\pending()\n        int: i 0\n        while: i < length(batch)\n            @: event batch[i]\n            node\\transport\\publish(event := event)\n            node\\db\\markSent(event\\id)\n            i += 1\n",
           "notes_ru": "OutboxMessage и RelayMessage — отдельные владельцы. db.atomic(write) синхронно вызывает write; бизнес-строка и outbox находятся в одной транзакционной БД. transport.publish — адаптер к Message/post либо HTTP-профилю; его успешный возврат означает оговорённое подтверждение брокера, а не исполнение потребителем. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.",
           "notes_en": "OutboxMessage and RelayMessage are separate owners. db.atomic invokes write synchronously; both rows share a transaction. The transport port uses Message/post or HTTP; successful publish means the chosen broker acknowledgement, not consumer execution. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.",
           "metrics": {
-            "characters": 392,
+            "characters": 393,
             "nonblank_lines": 22,
-            "utf8_bytes": 584,
-            "sha256": "12621be6bed7c958a9d8d4f359f265fcd1c90b26df03e3c4b2ae8b1417f9ca0a"
+            "utf8_bytes": 585,
+            "sha256": "da9049199924ca089c9634531e4b5f03b82589193fde836b4621a3ba0af53308"
           }
         },
         {
@@ -568,14 +568,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "InboxMessage:\n    @: db\n    @: broker\n    int: subscriber\n    int: eventId\n    int: delta\n    apply:\n        if: db\\tryInsert(subscriber; eventId)\n            db\\addBalance(delta)\n    ---\n    receiveEvent:\n        throws: copy(partial\\throws)\n        db\\atomic(body := partial(@apply; (db; broker; subscriber; eventId; delta)))\n        broker\\ack(eventId)\n",
+          "code": "InboxMessage:\n    @: db\n    @: broker\n    int: subscriber\n    int: eventId\n    int: delta\n    apply:\n        if: db\\tryInsert(subscriber; eventId)\n            db\\addBalance(delta)\n    ---\n    receiveEvent:\n        throws: copy(@partial\\throws)\n        db\\atomic(body := partial(@apply; (db; broker; subscriber; eventId; delta)))\n        broker\\ack(eventId)\n",
           "notes_ru": "InboxMessage — единственный владелец обработчика, но дедупликация хранится в БД. tryInsert(subscriber,event) использует unique key и возвращает false при уже committed записи; изменение баланса и вставка входят в один db.atomic. ack — явный broker-порт после commit. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.",
           "notes_en": "InboxMessage owns the handler, while deduplication lives in the database. tryInsert uses a unique key and reports a committed duplicate; marker and balance update share db.atomic. Broker ACK happens after commit. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.",
           "metrics": {
-            "characters": 251,
+            "characters": 252,
             "nonblank_lines": 14,
-            "utf8_bytes": 356,
-            "sha256": "702cf542421113bc82a3a827afd8eed1f2fa8b94a7a080db59bafee867d202cc"
+            "utf8_bytes": 357,
+            "sha256": "4c1bca722081124d90c1a13d7f263bd703c1cc9cc0100a05ecd0705b40094bff"
           }
         },
         {

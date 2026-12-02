@@ -78,7 +78,7 @@ C99Help_graphics_qoi:
             required: request observeIsNull
             return: int
             check:
-                throws: BridgeLowerError copy(observeIsNull\throws)
+                throws: BridgeLowerError copy(@observeIsNull\throws)
                 @C99Help_graphics_qoi\Contracts\ObserveIsNull: savedIsNull observeIsNull
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_graphics_qoi\Examples\usage\run(request := activeRequest)

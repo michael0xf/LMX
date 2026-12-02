@@ -71,7 +71,7 @@ C99Help_core_helpers_ryu:
             required: request observeOutputBytes
             return: int
             check:
-                throws: BridgeLowerError copy(observeOutputBytes\throws)
+                throws: BridgeLowerError copy(@observeOutputBytes\throws)
                 @C99Help_core_helpers_ryu\Contracts\ObserveOutputBytes: savedOutputBytes observeOutputBytes
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_core_helpers_ryu\Examples\usage\run(request := activeRequest)

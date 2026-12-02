@@ -7,7 +7,7 @@ Example:
             return: some(x / 2)
         return: none()
     run:
-        throws: copy(half\throws)
+        throws: copy(@half\throws)
         @: result half(x)
         if: result\present = 0
             return: result

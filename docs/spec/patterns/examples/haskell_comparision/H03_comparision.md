@@ -60,7 +60,7 @@ Addition:
 ClosureProbe:
     return: int
     run:
-        throws: copy(partial\throws)
+        throws: copy(@partial\throws)
         @: add5 partial(@Addition\add; (5))
         @: add100 partial(@Addition\add; (100))
         int: saved 1000

@@ -55,7 +55,7 @@ BridgeAbi:
         []char: callingConvention
 #
     Callback:
-        copy(BridgeData\Callback)
+        copy(@BridgeData\Callback)
         @BridgeAbi\Signature: signature
 #
     VaList:
@@ -101,7 +101,7 @@ BridgeAbiIntegerMake:
         throws: BridgeAbiError
         if: BridgeAbiIntegerText\valid(text) = 0
             throw: BridgeAbiError(1; "Expected canonical decimal integer")
-        @: value (copy(BridgeAbi\Integer))
+        @: value (merge(@BridgeAbi\Integer; ()))
         sys\resize(value\decimal; length(text))
         value\decimal := text
         return: value

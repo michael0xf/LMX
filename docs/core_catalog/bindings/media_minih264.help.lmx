@@ -80,7 +80,7 @@ C99Help_media_minih264:
             required: request observePersistentSizeUnchanged observeScratchSizeUnchanged
             return: int
             check:
-                throws: BridgeLowerError copy(observePersistentSizeUnchanged\throws) copy(observeScratchSizeUnchanged\throws)
+                throws: BridgeLowerError copy(@observePersistentSizeUnchanged\throws) copy(@observeScratchSizeUnchanged\throws)
                 @C99Help_media_minih264\Contracts\ObservePersistentSizeUnchanged: savedPersistentSizeUnchanged observePersistentSizeUnchanged
                 @C99Help_media_minih264\Contracts\ObserveScratchSizeUnchanged: savedScratchSizeUnchanged observeScratchSizeUnchanged
                 @BridgeData\CallRequest: activeRequest request

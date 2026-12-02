@@ -94,7 +94,7 @@ C99Help_storage_extra_fatfs:
             required: request observeReturnValue observeBr observeBuff03
             return: int
             check:
-                throws: BridgeLowerError copy(observeReturnValue\throws) copy(observeBr\throws) copy(observeBuff03\throws)
+                throws: BridgeLowerError copy(@observeReturnValue\throws) copy(@observeBr\throws) copy(@observeBuff03\throws)
                 @C99Help_storage_extra_fatfs\Contracts\ObserveReturnValue: savedReturnValue observeReturnValue
                 @C99Help_storage_extra_fatfs\Contracts\ObserveBr: savedBr observeBr
                 @C99Help_storage_extra_fatfs\Contracts\ObserveBuff03: savedBuff03 observeBuff03

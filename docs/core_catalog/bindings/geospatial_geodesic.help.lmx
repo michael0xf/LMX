@@ -112,7 +112,7 @@ C99Help_geospatial_geodesic:
             required: request observeArcDegrees observeDistanceMeters
             return: int
             check:
-                throws: BridgeLowerError copy(observeArcDegrees\throws) copy(observeDistanceMeters\throws)
+                throws: BridgeLowerError copy(@observeArcDegrees\throws) copy(@observeDistanceMeters\throws)
                 @C99Help_geospatial_geodesic\Contracts\ObserveArcDegrees: savedArcDegrees observeArcDegrees
                 @C99Help_geospatial_geodesic\Contracts\ObserveDistanceMeters: savedDistanceMeters observeDistanceMeters
                 @BridgeData\CallRequest: activeRequest request

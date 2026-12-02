@@ -8,7 +8,7 @@ Example:
     []int: items
     return: @
     run:
-        throws: copy(index\throws) copy(take\throws) copy(sum\throws)
+        throws: copy(@index\throws) copy(@take\throws) copy(@sum\throws)
         @: found (index items Negative\accepts)
         int: bad -1
         int: count length(items)

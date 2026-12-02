@@ -91,7 +91,7 @@ C99Help_graphics_msf_gif:
             required: request observeHeaderBytes observeHeaderWidth observeHeaderHeight
             return: int
             check:
-                throws: BridgeLowerError copy(observeHeaderBytes\throws) copy(observeHeaderWidth\throws) copy(observeHeaderHeight\throws)
+                throws: BridgeLowerError copy(@observeHeaderBytes\throws) copy(@observeHeaderWidth\throws) copy(@observeHeaderHeight\throws)
                 @C99Help_graphics_msf_gif\Contracts\ObserveHeaderBytes: savedHeaderBytes observeHeaderBytes
                 @C99Help_graphics_msf_gif\Contracts\ObserveHeaderWidth: savedHeaderWidth observeHeaderWidth
                 @C99Help_graphics_msf_gif\Contracts\ObserveHeaderHeight: savedHeaderHeight observeHeaderHeight

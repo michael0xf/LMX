@@ -3,7 +3,7 @@ Example:
     int: baseline
     return: @
     run:
-        throws: copy(FxSeqRead\read\throws) copy(FxSeqInfo\get\throws) copy(sys\resize\throws) copy(record\throws) FxShape
+        throws: copy(@FxSeqRead\read\throws) copy(@FxSeqInfo\get\throws) copy(@sys\resize\throws) copy(@record\throws) FxShape
         []@: out []
         if: length(rows) = 0
             return: out

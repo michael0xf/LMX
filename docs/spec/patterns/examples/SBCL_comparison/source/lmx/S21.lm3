@@ -23,5 +23,5 @@ Example:
     int: value
     return: int
     run:
-        throws: copy(attempt\throws) copy(foldResult\throws)
+        throws: copy(@attempt\throws) copy(@foldResult\throws)
         return: \(foldResult (attempt Checked\checked (value)) FailureValue\use ResultValue\use)

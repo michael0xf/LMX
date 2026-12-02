@@ -7,14 +7,14 @@ MapScopeContext:
     required: cursor
     return: @
     context:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: position MapCursor\position(cursor)
         @: tag MapTag\at(cursor\document; position)
         if: tag = MapNil
             if: create = 0
                 return: MapNil
             tag := MapTag\create(cursor\document; MapKeys\intern(cursor\document; "document"); 0; MapTree\length(cursor\document))
-        @: item (copy(MapItemModel))
+        @: item (merge(@MapItemModel; ()))
         item\document := cursor\document
         item\cursor := cursor
         item\tail := cursor
@@ -30,7 +30,7 @@ MapScopeFind:
     required: cursor name
     return: @
     find:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: context MapScopeContext\context(cursor; create)
         if: context = MapNil
             return: MapNil
@@ -44,7 +44,7 @@ MapScopeRead:
     required: cursor name
     return: @
     read:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: item MapScopeFind\find(cursor; name; mode; create)
         if: item = MapNil
             return: MapNil
@@ -58,7 +58,7 @@ MapScopeInteger:
     required: cursor name
     return: int
     read:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: item MapScopeFind\find(cursor; name; mode; create)
         if: item = MapNil
             return: 0
@@ -72,7 +72,7 @@ MapScopeString:
     required: cursor name
     return: []char
     read:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: item MapScopeFind\find(cursor; name; mode; create)
         if: item = MapNil
             return: ""
@@ -86,7 +86,7 @@ MapScopeProject:
     required: cursor name accept
     return: @
     project:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: value MapScopeRead\read(cursor; name; create := create)
         if: value = MapNil
             return: MapNil
@@ -101,7 +101,7 @@ MapScopeWrite:
     required: cursor name value
     return: @
     write:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: mode 36
         if: local != 0
             mode := 37
@@ -118,7 +118,7 @@ MapScopeLink:
     required: cursor text
     return: @
     resolve:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: item MapScopeContext\context(cursor; create)
         if: item = MapNil
             return: MapNil
@@ -131,7 +131,7 @@ MapScopeProperties:
     required: cursor names
     return: @
     collect:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: result MapTable\create()
         int: i 0
         while: i < MapVector\size(names)
@@ -148,7 +148,7 @@ MapScopeRun:
     required: cursor name
     return: int
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: item MapScopeFind\find(cursor; name)
         if: item = MapNil
             return: 0
@@ -161,7 +161,7 @@ MapItemInside:
     required: item tag
     return: int
     inside:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: item = tag || item\document != tag\document
             return: 0
         int: a MapCursor\position(item\cursor)
@@ -178,7 +178,7 @@ MapTagCopyAttributes:
     required: source target
     return: @
     copyTo:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: source\document != target\document
             if: source\valueKind = 2
                 throw: MapFailure("cross-document attributes need snapshot mapping")
@@ -215,7 +215,7 @@ MapTagText:
     required: tag
     return: []char
     text:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: bytes MapBytes\allocate()
         int: begin MapCursor\position(tag\cursor)
         int: end MapCursor\position(tag\tail)
@@ -230,16 +230,16 @@ MapTagText:
         return: MapBytes\toText(bytes)
 
 MapScope:
-    @: context MapScopeContext\context
-    @: find MapScopeFind\find
-    @: read MapScopeRead\read
-    @: integer MapScopeInteger\read
-    @: string MapScopeString\read
-    @: project MapScopeProject\project
-    @: write MapScopeWrite\write
-    @: link MapScopeLink\resolve
-    @: properties MapScopeProperties\collect
-    @: run MapScopeRun\run
-    @: inside MapItemInside\inside
-    @: copyAttributes MapTagCopyAttributes\copyTo
-    @: text MapTagText\text
+    @: context @MapScopeContext\context
+    @: find @MapScopeFind\find
+    @: read @MapScopeRead\read
+    @: integer @MapScopeInteger\read
+    @: string @MapScopeString\read
+    @: project @MapScopeProject\project
+    @: write @MapScopeWrite\write
+    @: link @MapScopeLink\resolve
+    @: properties @MapScopeProperties\collect
+    @: run @MapScopeRun\run
+    @: inside @MapItemInside\inside
+    @: copyAttributes @MapTagCopyAttributes\copyTo
+    @: text @MapTagText\text

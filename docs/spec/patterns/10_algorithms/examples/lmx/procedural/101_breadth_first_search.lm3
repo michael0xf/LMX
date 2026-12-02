@@ -2,7 +2,7 @@ BfsProcedural:
     @: state
     return: int
     run:
-        throws: copy(BfsDiscover\run\throws)
+        throws: copy(@BfsDiscover\run\throws)
         while: state\head < state\tail
             int: vertex state\queue[state\head]
             state\head += 1

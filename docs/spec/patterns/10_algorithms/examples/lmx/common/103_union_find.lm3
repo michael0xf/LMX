@@ -11,7 +11,7 @@ UnionFind:
     @: traverse
     return: @
     run:
-        throws: copy(AlgorithmArray\make\throws) copy(FxSeqAllocate\make\throws) copy(FxApply\apply\throws)
+        throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) copy(@FxApply\apply\throws)
         @: state (int: n 0; @: pairs 0; @: parent 0; @: size 0; @: labels 0)
         state\n := n
         state\pairs := pairs
@@ -47,7 +47,7 @@ DsuJoin:
     @: pair
     return: int
     run:
-        throws: copy(DsuRoot\run\throws)
+        throws: copy(@DsuRoot\run\throws)
         int: a DsuRoot\run(state; pair[0])
         int: b DsuRoot\run(state; pair[1])
         if: a = b
@@ -63,6 +63,6 @@ DsuEmit:
     int: vertex
     return: int
     run:
-        throws: copy(DsuRoot\run\throws)
+        throws: copy(@DsuRoot\run\throws)
         state\labels[vertex] := DsuRoot\run(state; vertex)
         return: state\labels[vertex]

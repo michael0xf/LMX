@@ -1,5 +1,5 @@
 {
-  "revision": "2026-11-30",
+  "revision": "2026-12-02",
   "parser_execution": "NOT_RUN",
   "production_execution": "NOT_RUN",
   "computed_type_contract": "dynamic:x is a complete declaration; a formal in actual DATA/parent, own local in CODE; no separate non-dynamic computed-type declaration",

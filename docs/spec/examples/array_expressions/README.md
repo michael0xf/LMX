@@ -34,7 +34,7 @@ MatrixExpression:
     @: e
     return: @
     run:
-        throws: copy(`[*]`\throws) copy(`+`\throws)
+        throws: copy(@`[*]`\throws) copy(@`+`\throws)
         return: a [*] b + e
 
 ElementwiseExpression:
@@ -43,7 +43,7 @@ ElementwiseExpression:
     @: e
     return: @
     run:
-        throws: copy(fuse\throws) copy(`*`\throws) copy(`+`\throws)
+        throws: copy(@fuse\throws) copy(@`*`\throws) copy(@`+`\throws)
         return: fuse(a * b + e)
 
 SameCoordinates:
@@ -51,7 +51,7 @@ SameCoordinates:
     @: right
     return: @
     run:
-        throws: copy(`=`\throws)
+        throws: copy(@`=`\throws)
         return: left = right
 ```
 
@@ -79,7 +79,7 @@ FusedUpdate:
     dynamic: bias
     return: @
     run:
-        throws: copy(fuse\throws) copy(`:=`\throws) copy(`*`\throws) copy(`+`\throws)
+        throws: copy(@fuse\throws) copy(@`:=`\throws) copy(@`*`\throws) copy(@`+`\throws)
         values := fuse(values * scale + bias)
         return: values
 
@@ -90,7 +90,7 @@ ConditionalFusion:
     dynamic: bias
     return: @
     run:
-        throws: copy(fuse\throws) copy(`*`\throws) copy(`+`\throws)
+        throws: copy(@fuse\throws) copy(@`*`\throws) copy(@`+`\throws)
         return: fuse(enabled ? values * scale : values + bias)
 ```
 
@@ -111,7 +111,7 @@ ConditionalFusion:
 Rotation:
     return: @
     run:
-        throws: copy(`:=`\throws)
+        throws: copy(@`:=`\throws)
         int: a 1
         int: b 2
         int: c 3
@@ -132,7 +132,7 @@ Array формы 2×2 задан левым TYPE. [*] даёт матрично�
 FlatDepth:
     return: @
     run:
-        throws: copy(`[*]`\throws) copy(`*`\throws)
+        throws: copy(@`[*]`\throws) copy(@`*`\throws)
         [2][2]int: a [1 2; 3 4]
         [2][2]int: b [[5 6] [7 8]]
         return: (a [*] b; a .(1)[*] b; a * b)
@@ -140,7 +140,7 @@ FlatDepth:
 FlatDepthFusion:
     return: @
     run:
-        throws: copy(fuse\throws) copy(`*`\throws) copy(`+`\throws)
+        throws: copy(@fuse\throws) copy(@`*`\throws) copy(@`+`\throws)
         [2][2]int: a [1 2; 3 4]
         [2][2]int: b [[5 6] [7 8]]
         return: fuse(a * b + 1)
@@ -159,7 +159,7 @@ InlineChain сохраняет скалярный a+b и порядок цепо
 InlineChain:
     return: @
     run:
-        throws: copy(`+`\throws)
+        throws: copy(@`+`\throws)
         int: a 1
         int: b 2
         int: d 4
@@ -168,7 +168,7 @@ InlineChain:
 InlineMatrixChain:
     return: @
     run:
-        throws: copy(`[+]`\throws)
+        throws: copy(@`[+]`\throws)
         [1][2]int: arr0 [1 2]
         [1][2]int: arr1 [10 20]
         return: arr0 [+] arr1 [+] ([1][2]int: [100 200])
@@ -186,7 +186,7 @@ InlineMatrixChain:
 InlineSingletonMismatch:
     return: @
     run:
-        throws: copy(`+`\throws)
+        throws: copy(@`+`\throws)
         @: arr0 [1 2]
         @: arr1 [10 20]
         @: arr2 [100 200]
@@ -211,7 +211,7 @@ InlineSingletonMismatch:
 MatrixPowerValues:
     return: @
     run:
-        throws: copy(`[**]`\throws)
+        throws: copy(@`[**]`\throws)
         [2][2]int: a [2 1; 0 3]
         return: (a [**] 0; a [**] 1; a [**] 2; a [**] 3; a [**] 5)
 
@@ -220,7 +220,7 @@ MatrixPowerValues:
 NegativeMatrixPowers:
     return: @
     run:
-        throws: copy(`[**]`\throws)
+        throws: copy(@`[**]`\throws)
         [2][2]double: a [2 0; 0 4]
         return: (a [**] (-1); a [**] (-3))
 
@@ -230,7 +230,7 @@ MinimumIntegerMatrixPower:
     int: exponent
     return: @
     run:
-        throws: copy(`[**]`\throws)
+        throws: copy(@`[**]`\throws)
         [2][2]double: a [1 0; 0 1]
         return: a [**] exponent
 
@@ -238,7 +238,7 @@ MinimumIntegerMatrixPower:
 EmptyMatrixPower:
     return: @
     run:
-        throws: copy(`[**]`\throws)
+        throws: copy(@`[**]`\throws)
         [0][0]double: a []
         return: (a [**] 0; a [**] 1; a [**] (-1))
 ```
@@ -247,30 +247,36 @@ EmptyMatrixPower:
 
 [Полный исходник](matrix_bridge_models.lm3).
 
-Конкретные объекты копируют существующие BridgeData-модели с готовыми payload. Скалярные и ссылочные поля этих хранимых моделей инициализированы прямо в объявлениях; отдельные Storage-дубли не нужны. Перед присваиванием Array другой длины явно вызывается sys\resize, фиксированная shape[2] уже имеет нужную длину. Настоящие формалы и отрицательные проверки отсутствия сохраняют uninit. Построение описаний не означает native admission или вызов backend.
+Независимые mutable fields создаются глубоким merge(@Model;()), а copy разделял бы цели полей. Tensor.array получает @values; объявленные shape/axes берутся из shared TYPE, Tensor.access=0 использует исходное размещение. Для ReverseMatrixView harness предоставляет настоящий admitted MatrixReverseAxisAccessAPI provider, удерживающий исходный Array и отражающий ось 1; это required dependency, не скрытый sys export. SparseMatrix.shape описывает собственную логическую CSR-геометрию, которую нельзя вывести из nnz. Resize применяется только к динамическим Array до отдельного storage-copy assignment; uninit:Array отсутствует. Native/LMX execution NOT_RUN.
 
-- `ReverseMatrixView\make()`: {"model": "BridgeData\\Tensor", "shape": [2, 3], "strides": [3, -1], "offset": 2, "logical_flat": [3, 2, 1, 6, 5, 4], "reachable_range": [0, 5], "native_admission": "REQUIRE_IMPLEMENTATION"}.
-- `PlanarComplexVector\make()`: {"model": "BridgeData\\ComplexBuffer", "layout": "planar", "profile": "double", "component_shape": [2, 3], "logical_shape": [3], "real": [1, 2, 3], "imaginary": [10, 20, 30]}.
+- `ReverseMatrixView\make(reverseAxisAccess := @ProvidedReverseAxis)`: {"model": "BridgeData\\Tensor", "source_type": "[2][3]double", "declared_shape_source": "shared actual Array TYPE", "tensor_fields": ["array", "access"], "resolved_access": {"shape": [2, 3], "strides": [3, -1], "offset": 2, "reachable_range": [0, 5]}, "logical_flat": [3, 2, 1, 6, 5, 4], "native_admission": "REQUIRE_IMPLEMENTATION"}.
+- `PlanarComplexVector\make()`: {"model": "BridgeData\\ComplexBuffer", "layout": "planar", "profile": "double", "component_shape": [2, 3], "logical_shape": [3], "real": [1, 2, 3], "imaginary": [10, 20, 30], "component_shape_source": "shared [2][3]double Array TYPE; Tensor.access=0"}.
 - `SparseMatrixData\make()`: {"model": "BridgeData\\SparseMatrix", "format": "csr", "shape": [2, 3], "nnz": 3, "values": [10, 20, 30], "indices": [0, 2, 1], "pointers": [0, 2, 3], "dense_allocation": false}.
 
 ```lmx
 # Ordinary DATA construction using core_catalog/types/common_models.lmx.
-# The copied object models have ready payloads; call formals stay uninitialized.
+# Deep merge constructs independent writable fields; copy would share them.
+# Array declarations are always initialized; only unspecified primitive formals
+# remain uninit:T. Tensor borrows the original Array and its shared TYPE.
 # Resize sets the destination length before exact-shape Array assignment.
 # No native admission, conversion or backend execution is claimed.
+# The supplied provider builds an admitted access context mapping axis j to
+# extent-1-j. It reuses the source TYPE, retains the source, validates bounds,
+# and returns an ordinary pointer. It is not a new sys export or a shape header.
+MatrixReverseAxisAccessAPI :: (@: array; size_t: axis; return: @; throws: BridgeLowerError)
+
 ReverseMatrixView:
+    @MatrixReverseAxisAccessAPI: reverseAxisAccess
+    required: reverseAxisAccess
     return: @
     make:
-        [6]double: values [1 2 3 4 5 6]
-        @: view (copy(BridgeData\Tensor))
-        view\array := values
-        sys\resize(view\shape; 2)
-        view\shape := ([]size_t: [2 3])
-        sys\resize(view\strides; 2)
-        view\strides := ([]i64: [3 (-1)])
-        view\offset := 2
-        sys\resize(view\layout; 7)
-        view\layout := "strided"
+        throws: BridgeLowerError
+        [2][3]double: values [1 2 3; 4 5 6]
+        @: view (merge(@BridgeData\Tensor; ()))
+        view\array := @values
+        view\access := reverseAxisAccess(array := @values; axis := 1)
+        # Logical rows are [3 2 1] and [6 5 4]. Shape (2,3) remains in TYPE;
+        # effective signed strides (3,-1), offset 2 belong to the access plan.
         return: view
 
 # Two contiguous planes: real=[1,2,3], imaginary=[10,20,30].
@@ -279,15 +285,10 @@ PlanarComplexVector:
     return: @
     make:
         [2][3]double: values [1 2 3; 10 20 30]
-        @: view (copy(BridgeData\Tensor))
-        view\array := values
-        sys\resize(view\shape; 2)
-        view\shape := ([]size_t: [2 3])
-        sys\resize(view\strides; 2)
-        view\strides := ([]i64: [3 1])
-        sys\resize(view\layout; 9)
-        view\layout := "row-major"
-        @: result (copy(BridgeData\ComplexBuffer))
+        @: view (merge(@BridgeData\Tensor; ()))
+        view\array := @values
+        # access=0 uses the source TYPE and its normal dense access plan.
+        @: result (merge(@BridgeData\ComplexBuffer; ()))
         result\components := view
         sys\resize(result\layout; 6)
         result\layout := "planar"
@@ -300,10 +301,10 @@ SparseMatrixData:
     return: @
     make:
         [3]double: values [10 20 30]
-        @: entries (copy(BridgeData\Buffer))
-        entries\array := values
+        @: entries (merge(@BridgeData\Buffer; ()))
+        entries\array := @values
         entries\count := 3
-        @: result (copy(BridgeData\SparseMatrix))
+        @: result (merge(@BridgeData\SparseMatrix; ()))
         sys\resize(result\format; 3)
         result\format := "csr"
         result\shape := ([2]size_t: [2 3])

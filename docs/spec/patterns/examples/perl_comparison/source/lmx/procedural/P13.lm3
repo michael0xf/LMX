@@ -2,7 +2,7 @@ Example:
     @: rows
     return: @
     run:
-        throws: copy(record\throws) copy(FxSeqInfo\get\throws) copy(FxSeqAllocate\make\throws) copy(FxSeqRead\read\throws) copy(FxSeqStore\write\throws) copy(sys\resize\throws) SequenceSize
+        throws: copy(@record\throws) copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws) copy(@sys\resize\throws) SequenceSize
         FxSeqInfo\get(rows)
         int: kind []@
         int: uniform 1

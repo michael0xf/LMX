@@ -6,7 +6,7 @@ MapExampleDocument:
     required: amount
     return: @
     create:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: document MapTree\create(3)
         MapTree\begin(document; 1)
         int: i 0
@@ -19,7 +19,7 @@ MapExampleDocument:
 MapTagCases:
     return: int
     overlapsAndValues:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: document MapExampleDocument\create(12)
         @: color MapKeys\intern(document; "color")
         @: red MapTag\create(document; color; 1; 7; "red")
@@ -39,7 +39,7 @@ MapTagCases:
             throw: MapFailure("renamed value stayed in old index")
         return: 1
     crossingAnchors:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: document MapExampleDocument\create(12)
         @: color MapKeys\intern(document; "color")
         @: red MapKeys\intern(document; "red")
@@ -58,7 +58,7 @@ MapTagCases:
             throw: MapFailure("derived scan changed source revision")
         return: 1
     latestValueAndUnnamedClose:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: document MapExampleDocument\create(9)
         @: red MapKeys\intern(document; "red")
         @: a MapAnchors\create(document; 1; 1; headKey := MapKeys\intern(document; "style"); closeKey := red)
@@ -70,7 +70,7 @@ MapTagCases:
             throw: MapFailure("closing value ignores head and unnamed close uses latest active")
         return: 1
     isolatedChildAndSnapshot:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: document MapExampleDocument\create(12)
         @: child MapSpan\create(document; 3; 9)
         @: red MapKeys\intern(document; "red")
@@ -97,7 +97,7 @@ MapTagCases:
             throw: MapFailure("snapshot retained foreign document")
         return: 1
     collapsedHalfOpenSpan:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: document MapExampleDocument\create(6)
         @: tag MapTag\create(document; MapKeys\intern(document; "p0"); 2; 4; beginBias := 1; endBias := 0)
         @: begin tag\cursor
@@ -111,7 +111,7 @@ MapTagCases:
             throw: MapFailure("collapsed interval inverted or lost endpoint identity")
         return: 1
     sameDocumentClone:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: document MapExampleDocument\create(9)
         @: target MapTag\create(document; MapKeys\intern(document; "target"); 0; 1)
         @: source MapTag\create(document; MapKeys\intern(document; "source"); 2; 5)
@@ -123,9 +123,9 @@ MapTagCases:
             throw: MapFailure("same-document clone external Item reference")
         return: 1
     nativeP0Omitted:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: document MapExampleDocument\create(12)
-        @: native (copy(MapExampleNativeNode))
+        @: native (merge(@MapExampleNativeNode; ()))
         native\context := document
         @: source MapTag\create(document; MapKeys\intern(document; "p0.source"); 0; 12; native)
         source\cursor\parserNode := native
@@ -145,7 +145,7 @@ MapTagCases:
             throw: MapFailure("snapshot restored frozen native P0 state")
         return: 1
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         return: overlapsAndValues() + crossingAnchors() + latestValueAndUnnamedClose() + isolatedChildAndSnapshot() + collapsedHalfOpenSpan() + sameDocumentClone() + nativeP0Omitted()
 
 MapExampleNativeNode:

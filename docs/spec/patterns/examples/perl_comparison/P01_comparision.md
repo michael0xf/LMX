@@ -34,7 +34,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 191 | 332 | 14 |
+| LMX процедурный | 192 | 333 | 14 |
 | LMX функциональный | <span style="color:#176233"><u>90</u></span> | 134 | 6 |
 | Perl | 140 | 180 | 8 |
 
@@ -47,7 +47,7 @@ Example:
     []int: items
     return: @
     run:
-        throws: copy(sys\resize\throws)
+        throws: copy(@sys\resize\throws)
         []int: out []
         sys\resize(out; length(items))
         int: total 0
@@ -59,7 +59,7 @@ Example:
         return: (out; total)
 ```
 
-[Полный исходник](source/lmx/procedural/P01.lm3). 191 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P01.lm3). 192 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 

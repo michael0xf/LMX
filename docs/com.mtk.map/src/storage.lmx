@@ -7,7 +7,7 @@ MapTreeAllocateId:
     required: document
     return: int
     allocateId:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: scope document\scope
         if: scope\nextId <= 0 || scope\nextId >= scope\limit
             throw: MapFailure("stable id exhausted")
@@ -21,10 +21,10 @@ MapStorageDocument:
     required: scope pageCapacity
     return: @
     document:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: pageCapacity < 1 || pageCapacity > scope\limit
             throw: MapFailure("page capacity")
-        @: document (copy(MapDocumentModel))
+        @: document (merge(@MapDocumentModel; ()))
         document\scope := scope
         document\id := MapTree\allocateId(document)
         document\root := scope\root
@@ -45,10 +45,10 @@ MapStorageNewNode:
     required: document kind capacity
     return: @
     newNode:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: capacity < 1 || capacity > document\scope\limit || kind < 0 || kind > 1
             throw: MapFailure("node shape")
-        @: page (copy(MapNodeModel))
+        @: page (merge(@MapNodeModel; ()))
         page\id := MapTree\allocateId(document)
         page\document := document
         page\kind := kind
@@ -62,10 +62,10 @@ MapTreeCreate:
     int: limit 2147483647
     return: @
     create:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: limit < 3 || pageCapacity < 1 || pageCapacity > limit
             throw: MapFailure("document capacity")
-        @: scope (copy(MapScopeModel))
+        @: scope (merge(@MapScopeModel; ()))
         scope\limit := limit
         scope\documents := MapVector\create()
         @: document MapStorage\document(scope; pageCapacity)
@@ -87,7 +87,7 @@ MapTreeLength:
     required: document
     return: int
     length:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         return: document\count
 
 MapStorageRenumber:
@@ -96,7 +96,7 @@ MapStorageRenumber:
     required: page
     return: @
     renumber:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: i begin
         while: i < length(page\slots)
             @: entry page\slots[i]
@@ -115,7 +115,7 @@ MapStorageEnsureParent:
     required: page
     return: @
     ensureParent:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: page\parent != MapNil
             return: page\parent
         @: document page\document
@@ -140,7 +140,7 @@ MapStorageInsertChild:
     required: parent at child
     return: @
     insertChild:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: targetParent parent
         int: targetAt at
         @: targetChild child
@@ -169,7 +169,7 @@ MapStorageUnlinkNode:
     required: page
     return: @
     unlinkNode:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: removed page
         @: parent page\parent
         if: parent = MapNil
@@ -190,7 +190,7 @@ MapTreeNewBranch:
     required: document parent at
     return: @
     newBranch:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: document\scope != parent\document\scope || parent\kind != 0
             throw: MapFailure("foreign branch")
         @: branch MapStorage\newNode(document; 0; capacity)
@@ -204,7 +204,7 @@ MapTreeNewBunch:
     required: document vertex
     return: @
     newBunch:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: document\scope != vertex\document\scope
             throw: MapFailure("foreign bunch vertex")
         @: parent vertex
@@ -226,7 +226,7 @@ MapTreeSetLength:
     required: page capacity
     return: @
     setLength:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: capacity < 1 || capacity < length(page\slots) || capacity > page\document\scope\limit
             throw: MapFailure("occupied page exceeds capacity")
         page\capacity := capacity
@@ -237,7 +237,7 @@ MapTreeLevel:
     required: page
     return: int
     level:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: result 0
         @: current page\parent
         while: current != MapNil
@@ -251,7 +251,7 @@ MapTreePath:
     required: page slot
     return: @
     path:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: slot < 0 || slot > page\capacity
             throw: MapFailure("path slot")
         @: result MapVector\create()
@@ -269,7 +269,7 @@ MapTreePackedAddress:
     required: page slot
     return: int
     packedAddress:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: slot < 0 || slot >= page\capacity || slot > limit
             throw: MapFailure("packed slot")
         int: address slot
@@ -295,11 +295,11 @@ MapStorageLocate:
     required: document position
     return: @
     locate:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: position < 0 || position > document\count || (allowEnd = 0 && position = document\count)
             throw: MapFailure("document position")
         if: allowEnd != 0 && position = document\count
-            @: last (copy(MapLocationModel))
+            @: last (merge(@MapLocationModel; ()))
             last\leaf := document\last
             last\slot := length(document\last\slots)
             return: last
@@ -308,7 +308,7 @@ MapStorageLocate:
         while: leaf != MapNil
             int: size length(leaf\slots)
             if: remaining < size || (allowEnd != 0 && remaining = size)
-                @: location (copy(MapLocationModel))
+                @: location (merge(@MapLocationModel; ()))
                 location\leaf := leaf
                 location\slot := remaining
                 return: location
@@ -322,7 +322,7 @@ MapTreeItemAt:
     required: document position
     return: @
     itemAt:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: location MapStorage\locate(document; position)
         return: location\leaf\slots[location\slot]\value
 
@@ -333,7 +333,7 @@ MapStorageMoveAnchor:
     required: cursor leaf slot
     return: @
     moveAnchor:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: cursor\registered != 0 && cursor\leaf = leaf
             cursor\slot := slot
             return: cursor
@@ -353,7 +353,7 @@ MapStorageSplitLeaf:
     required: leaf at
     return: @
     splitLeaf:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: leaf\kind != 1 || at < 0 || at > length(leaf\slots)
             throw: MapFailure("leaf split")
         @: sibling MapStorage\newNode(leaf\document; 1; leaf\capacity)
@@ -385,7 +385,7 @@ MapStorageBoundary:
     required: left right
     return: @
     boundary:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: left = MapNil || right = MapNil || left\next != right
             return: right
         int: i 0
@@ -403,7 +403,7 @@ MapStorageDropEmpty:
     required: leaf
     return: @
     dropEmpty:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: length(leaf\slots) != 0
             return: leaf
         @: document leaf\document
@@ -439,7 +439,7 @@ MapTreeBegin:
     required: document
     return: @
     begin:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: origin < 1 || origin > 3
             throw: MapFailure("change origin")
         if: document\txDepth = 0
@@ -457,7 +457,7 @@ MapStorageBeginMutation:
     required: document
     return: @
     beginMutation:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: document\txDepth > 0 && document\txOrigin = 2
             throw: MapFailure("parser-derived turn cannot edit source")
         return: MapTree\begin(document)
@@ -474,10 +474,10 @@ MapStorageRecord:
     required: document kind begin oldEnd newEnd removed inserted
     return: @
     record:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: document\txDepth <= 0
             throw: MapFailure("edit outside owner batch")
-        @: edit (copy(MapEditModel))
+        @: edit (merge(@MapEditModel; ()))
         edit\sequence := length(document\pending)
         edit\kind := kind
         edit\begin := begin
@@ -494,7 +494,7 @@ MapTreeCommit:
     required: document
     return: @
     commit:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: document\txDepth <= 0
             throw: MapFailure("unmatched commit")
         document\txDepth -= 1
@@ -503,7 +503,7 @@ MapTreeCommit:
         if: document\txOrigin = 2 || length(document\pending) = 0
             document\pending := MapVector\create()
             return: MapNil
-        @: event (copy(MapChangeModel))
+        @: event (merge(@MapChangeModel; ()))
         event\documentId := document\id
         event\beforeRevision := document\txBeforeRevision
         event\revision := document\revision + 1
@@ -532,7 +532,7 @@ MapTreeTouch:
     required: document begin end
     return: @
     touch:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: begin < 0 || end < begin || end > document\count || kind < 2 || kind > 3
             throw: MapFailure("metadata range")
         MapTree\begin(document; 3)
@@ -544,7 +544,7 @@ MapTreeTakeChanges:
     required: document
     return: @
     takeChanges:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         return: MapVector\copy(document\events)
 
 MapTreeAcknowledge:
@@ -553,7 +553,7 @@ MapTreeAcknowledge:
     required: document revision
     return: int
     acknowledge:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: revision < 0 || revision > document\revision
             throw: MapFailure("acknowledgement revision")
         int: amount 0
@@ -571,11 +571,11 @@ MapTreeInsert:
     required: document position value
     return: @
     insert:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: newLength MapSize\sum(document\count; 1; document\scope\limit)
         @: location MapStorage\locate(document; position; 1)
         @: admitted MapStorage\admitValue(document; value)
-        @: cell (copy(MapCellModel))
+        @: cell (merge(@MapCellModel; ()))
         cell\id := MapTree\allocateId(document)
         cell\value := admitted
         MapStorage\beginMutation(document)
@@ -612,7 +612,7 @@ MapStorageEraseOne:
     required: document position
     return: @
     eraseOne:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: location MapStorage\locate(document; position)
         @: leaf location\leaf
         int: slot location\slot
@@ -637,7 +637,7 @@ MapTreeErase:
     required: document begin end
     return: int
     erase:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: begin < 0 || end < begin || end > document\count
             throw: MapFailure("erase source range")
         if: begin = end
@@ -661,7 +661,7 @@ MapTreeReplace:
     required: document begin end values
     return: int
     replace:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: begin < 0 || end < begin || end > document\count
             throw: MapFailure("replace source range")
         int: finalLength MapSize\sum(document\count - (end - begin); length(values); document\scope\limit)
@@ -682,7 +682,7 @@ MapTreeSnapshot:
     required: document
     return: @
     snapshot:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: end < 0
             end := document\count
         if: begin < 0 || end < begin || end > document\count
@@ -709,7 +709,7 @@ MapTreeSameBunch:
     required: left right
     return: int
     sameBunch:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: left = MapNil || right = MapNil
             return: 0
         @: a left
@@ -727,7 +727,7 @@ MapTreeSplitBunch:
     required: document position
     return: @
     splitBunch:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: position < 0 || position > document\count || document\txDepth != 0
             throw: MapFailure("bunch split position or active batch")
         if: length(document\tags) > 0 || length(document\entries) > 0
@@ -771,7 +771,7 @@ MapTreeEnsureSlot:
     int: index
     return: @
     ensureSlot:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: page\kind != 0 || index < 0 || index >= page\capacity
             throw: MapFailure("branch hole position")
         MapVector\ensureSlot(page\slots; index)
@@ -789,7 +789,7 @@ MapTreeSetAt:
     required: document position value
     return: @
     setAt:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: document\txDepth != 0 || (origin != 1 && origin != 3)
             throw: MapFailure("standalone source replacement required")
         if: document\revision >= document\scope\limit
@@ -801,7 +801,7 @@ MapTreeSetAt:
         @: inserted MapVector\create()
         MapVector\push(removed; cell\value)
         MapVector\push(inserted; admitted)
-        @: edit (copy(MapEditModel))
+        @: edit (merge(@MapEditModel; ()))
         edit\begin := position
         edit\oldEnd := position + 1
         edit\newEnd := position + 1
@@ -809,7 +809,7 @@ MapTreeSetAt:
         edit\inserted := inserted
         @: edits MapVector\create()
         MapVector\push(edits; edit)
-        @: event (copy(MapChangeModel))
+        @: event (merge(@MapChangeModel; ()))
         event\documentId := document\id
         event\beforeRevision := document\revision
         event\revision := document\revision + 1
@@ -830,47 +830,47 @@ MapTreeSetAt:
         return: event
 
 MapTree:
-    @: setAt MapTreeSetAt\setAt
-    @: ensureSlot MapTreeEnsureSlot\ensureSlot
-    @: allocateId MapTreeAllocateId\allocateId
-    @: create MapTreeCreate\create
-    @: length MapTreeLength\length
-    @: newBranch MapTreeNewBranch\newBranch
-    @: newBunch MapTreeNewBunch\newBunch
-    @: setLength MapTreeSetLength\setLength
-    @: level MapTreeLevel\level
-    @: path MapTreePath\path
-    @: packedAddress MapTreePackedAddress\packedAddress
-    @: itemAt MapTreeItemAt\itemAt
-    @: begin MapTreeBegin\begin
-    @: commit MapTreeCommit\commit
-    @: touch MapTreeTouch\touch
-    @: takeChanges MapTreeTakeChanges\takeChanges
-    @: acknowledge MapTreeAcknowledge\acknowledge
-    @: insert MapTreeInsert\insert
-    @: erase MapTreeErase\erase
-    @: replace MapTreeReplace\replace
-    @: snapshot MapTreeSnapshot\snapshot
-    @: sameBunch MapTreeSameBunch\sameBunch
-    @: splitBunch MapTreeSplitBunch\splitBunch
+    @: setAt @MapTreeSetAt\setAt
+    @: ensureSlot @MapTreeEnsureSlot\ensureSlot
+    @: allocateId @MapTreeAllocateId\allocateId
+    @: create @MapTreeCreate\create
+    @: length @MapTreeLength\length
+    @: newBranch @MapTreeNewBranch\newBranch
+    @: newBunch @MapTreeNewBunch\newBunch
+    @: setLength @MapTreeSetLength\setLength
+    @: level @MapTreeLevel\level
+    @: path @MapTreePath\path
+    @: packedAddress @MapTreePackedAddress\packedAddress
+    @: itemAt @MapTreeItemAt\itemAt
+    @: begin @MapTreeBegin\begin
+    @: commit @MapTreeCommit\commit
+    @: touch @MapTreeTouch\touch
+    @: takeChanges @MapTreeTakeChanges\takeChanges
+    @: acknowledge @MapTreeAcknowledge\acknowledge
+    @: insert @MapTreeInsert\insert
+    @: erase @MapTreeErase\erase
+    @: replace @MapTreeReplace\replace
+    @: snapshot @MapTreeSnapshot\snapshot
+    @: sameBunch @MapTreeSameBunch\sameBunch
+    @: splitBunch @MapTreeSplitBunch\splitBunch
 
 MapStorage:
-    @: admitValue MapStorageAdmitValue\admitValue
-    @: admitValues MapStorageAdmitValues\admitValues
-    @: document MapStorageDocument\document
-    @: newNode MapStorageNewNode\newNode
-    @: renumber MapStorageRenumber\renumber
-    @: ensureParent MapStorageEnsureParent\ensureParent
-    @: insertChild MapStorageInsertChild\insertChild
-    @: unlinkNode MapStorageUnlinkNode\unlinkNode
-    @: locate MapStorageLocate\locate
-    @: moveAnchor MapStorageMoveAnchor\moveAnchor
-    @: splitLeaf MapStorageSplitLeaf\splitLeaf
-    @: boundary MapStorageBoundary\boundary
-    @: dropEmpty MapStorageDropEmpty\dropEmpty
-    @: beginMutation MapStorageBeginMutation\beginMutation
-    @: record MapStorageRecord\record
-    @: eraseOne MapStorageEraseOne\eraseOne
+    @: admitValue @MapStorageAdmitValue\admitValue
+    @: admitValues @MapStorageAdmitValues\admitValues
+    @: document @MapStorageDocument\document
+    @: newNode @MapStorageNewNode\newNode
+    @: renumber @MapStorageRenumber\renumber
+    @: ensureParent @MapStorageEnsureParent\ensureParent
+    @: insertChild @MapStorageInsertChild\insertChild
+    @: unlinkNode @MapStorageUnlinkNode\unlinkNode
+    @: locate @MapStorageLocate\locate
+    @: moveAnchor @MapStorageMoveAnchor\moveAnchor
+    @: splitLeaf @MapStorageSplitLeaf\splitLeaf
+    @: boundary @MapStorageBoundary\boundary
+    @: dropEmpty @MapStorageDropEmpty\dropEmpty
+    @: beginMutation @MapStorageBeginMutation\beginMutation
+    @: record @MapStorageRecord\record
+    @: eraseOne @MapStorageEraseOne\eraseOne
 
 # P0 source admission is shared by every source mutation path. Generic MIX
 # values remain references; byte-source documents retain a fresh int record.
@@ -881,7 +881,7 @@ MapStorageAdmitValue:
     required: document value
     return: @
     admitValue:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: document\p0Source = 0
             return: value
         int: sample 0
@@ -898,7 +898,7 @@ MapStorageAdmitValues:
     required: document values
     return: @
     admitValues:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: admitted MapVector\create()
         MapVector\reserve(admitted; length(values))
         int: i 0

@@ -114,16 +114,16 @@
         "LMX_Fn_Receivers/src/sequences_core.lmx"
       ],
       "lmx_entry": {
-        "characters": 482,
-        "nonblank_lines": 17,
-        "utf8_bytes": 653,
-        "sha256": "735aab8cb6888633ee818051a93452a9a71cb795bd05dcc20e52bc4a3461534e"
+        "characters": 500,
+        "nonblank_lines": 18,
+        "utf8_bytes": 682,
+        "sha256": "06219f1c32ad86a0cdcf20af6bdaf4c3a01aa553dff94c1539e000c93ba8530f"
       },
       "lmx": {
-        "characters": 15732,
-        "nonblank_lines": 812,
-        "utf8_bytes": 23741,
-        "sha256": "6c379bf8557b5b4b6179031eaa38e22e593714307df4876b21f4493f3bb5db69"
+        "characters": 15750,
+        "nonblank_lines": 813,
+        "utf8_bytes": 23770,
+        "sha256": "a4472b8f7dea3d8ad39ab54467bbd82820f736883c33a29bcfbf16b0b77193f1"
       },
       "haskell": {
         "characters": 699,

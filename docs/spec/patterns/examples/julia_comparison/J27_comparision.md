@@ -42,8 +42,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 241 | 437 | 18 |
-| LMX функциональный | 203 | 301 | 11 |
+| LMX процедурный | 242 | 438 | 18 |
+| LMX функциональный | 207 | 305 | 11 |
 | Julia | <span style="color:#176233"><u>130</u></span> | 181 | 8 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -56,7 +56,7 @@ Example:
     @: next
     return: @
     run:
-        throws: copy(sys\resize\throws)
+        throws: copy(@sys\resize\throws)
         int: n length(values)
         []int: same []
         sys\resize(same; n)
@@ -71,7 +71,7 @@ Example:
         return: same
 ```
 
-[Полный исходник](source/lmx/procedural/J27.lm3). 241 непробельных символов; 18 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J27.lm3). 242 непробельных символов; 18 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -81,7 +81,7 @@ Example:
     @: next
     return: @
     run:
-        throws: copy(slice\throws) copy(`.:`\throws) copy(`:=`\throws) copy(`=`\throws)
+        throws: copy(@slice\throws) copy(@`.:`\throws) copy(@`:=`\throws) copy(@`=`\throws)
         @: before values[:]
         values[1:] .: values[:-1]
         if: length(values) > 0
@@ -89,7 +89,7 @@ Example:
         return: values = before
 ```
 
-[Полный исходник](source/lmx/J27.lm3). 203 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J27.lm3). 207 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

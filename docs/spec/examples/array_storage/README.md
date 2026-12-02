@@ -175,7 +175,7 @@ Example:
     [2][2][2]int: arr
     return: @
     run:
-        throws: copy(slice\throws)
+        throws: copy(@slice\throws)
         @: selected arr[1:7:2]
         return: (length(arr) arr[5] arr[1][0][1] length(selected) selected[2])
 ```
@@ -241,7 +241,7 @@ Example:
     [2][2][2]int: arr
     return: @
     run:
-        throws: copy(`+`\throws)
+        throws: copy(@`+`\throws)
         @: shifted arr .(3)+ 10
         return: (length(arr) arr[5] shifted[5] shifted[1][0][1])
 ```

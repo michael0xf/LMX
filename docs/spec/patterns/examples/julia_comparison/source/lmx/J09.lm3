@@ -13,5 +13,5 @@ Example:
     []int: right
     return: int
     run:
-        throws: copy(zipWith\throws) copy(sum\throws)
+        throws: copy(@zipWith\throws) copy(@sum\throws)
         return: \sum(zipWith(left; right; @Shortage\value))

@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-01",
+  "revision": "2026-12-02",
   "kind": "pending_semantic_expectations_not_runner_configuration",
   "production_parser": "NOT_RUN",
   "production_translator": "NOT_RUN",
@@ -123,7 +123,9 @@
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "result_kind": "value"
+      "result_kind": "value",
+      "source_sha256": "cd08d3fa7ced73740d3d88ddc0dece96c5f0521a453958886cf012953af3e3b6",
+      "observation_revision_id": "dynamic_binding__001_typed_own.v5.cd08d3fa7ced"
     },
     {
       "id": "dynamic_binding__002_computed_formal_01",
@@ -140,7 +142,9 @@
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "result_kind": "value"
+      "result_kind": "value",
+      "source_sha256": "f223dd06f2ed612cbb027c09eb4b320c215921c03bf01440ecc74d01834a1c5f",
+      "observation_revision_id": "dynamic_binding__002_computed_formal_01.v5.f223dd06f2ed"
     },
     {
       "id": "dynamic_binding__002_computed_formal_02",
@@ -157,7 +161,9 @@
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "result_kind": "value"
+      "result_kind": "value",
+      "source_sha256": "f223dd06f2ed612cbb027c09eb4b320c215921c03bf01440ecc74d01834a1c5f",
+      "observation_revision_id": "dynamic_binding__002_computed_formal_02.v5.f223dd06f2ed"
     },
     {
       "id": "dynamic_binding__003_computed_local",
@@ -174,7 +180,9 @@
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "result_kind": "value"
+      "result_kind": "value",
+      "source_sha256": "976200d6f07d59767211610c939a19c01e49d5cfe817a310db40c05d516fe40a",
+      "observation_revision_id": "dynamic_binding__003_computed_local.v5.976200d6f07d"
     },
     {
       "id": "dynamic_binding__004_external_place",
@@ -191,7 +199,9 @@
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "result_kind": "value"
+      "result_kind": "value",
+      "source_sha256": "8f4ca826220251d758d1f30c31dfa486b0be9c56f9f124de40b55a14a6d9e691",
+      "observation_revision_id": "dynamic_binding__004_external_place.v5.8f4ca8262202"
     },
     {
       "id": "dynamic_binding__005_lexical_and_default_01",
@@ -208,7 +218,9 @@
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "result_kind": "value"
+      "result_kind": "value",
+      "source_sha256": "26b31fa7a799dd67fcf182926e71e3b017f014ac0b7ea1a11ba54d84c24a7e43",
+      "observation_revision_id": "dynamic_binding__005_lexical_and_default_01.v5.26b31fa7a799"
     },
     {
       "id": "dynamic_binding__005_lexical_and_default_02",
@@ -225,7 +237,9 @@
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "result_kind": "value"
+      "result_kind": "value",
+      "source_sha256": "26b31fa7a799dd67fcf182926e71e3b017f014ac0b7ea1a11ba54d84c24a7e43",
+      "observation_revision_id": "dynamic_binding__005_lexical_and_default_02.v5.26b31fa7a799"
     },
     {
       "id": "dynamic_binding__005_lexical_and_default_03",
@@ -242,7 +256,9 @@
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "result_kind": "value"
+      "result_kind": "value",
+      "source_sha256": "26b31fa7a799dd67fcf182926e71e3b017f014ac0b7ea1a11ba54d84c24a7e43",
+      "observation_revision_id": "dynamic_binding__005_lexical_and_default_03.v5.26b31fa7a799"
     },
     {
       "id": "dynamic_binding__006_unmarked_missing",
@@ -259,7 +275,9 @@
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "result_kind": "ordinary_refusal"
+      "result_kind": "ordinary_refusal",
+      "source_sha256": "f71f4a50cbf70c754fdce2dcf0c728ad56d311c158ffc0ef5f51d35a7ffba5cd",
+      "observation_revision_id": "dynamic_binding__006_unmarked_missing.v5.f71f4a50cbf7"
     },
     {
       "id": "dynamic_binding__007_source_write_permission_01",
@@ -276,7 +294,9 @@
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "result_kind": "value"
+      "result_kind": "value",
+      "source_sha256": "13e1bbc496e56ba7ca4abd18bf772ee2d4638f8e3ef9e7e74327be5cfe8e7a03",
+      "observation_revision_id": "dynamic_binding__007_source_write_permission_01.v5.13e1bbc496e5"
     },
     {
       "id": "dynamic_binding__007_source_write_permission_02",
@@ -293,7 +313,9 @@
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "result_kind": "ordinary_refusal"
+      "result_kind": "ordinary_refusal",
+      "source_sha256": "13e1bbc496e56ba7ca4abd18bf772ee2d4638f8e3ef9e7e74327be5cfe8e7a03",
+      "observation_revision_id": "dynamic_binding__007_source_write_permission_02.v5.13e1bbc496e5"
     },
     {
       "id": "array_expressions__002_fused_update__1",
@@ -301,18 +323,18 @@
       "source": "tests/parser/current/dynamic_binding/008_fused_update.lmx",
       "canonical_expectations": "docs/spec/examples/array_expressions/cases.json",
       "entrypoint": "FusedUpdate\\run([1 2 3]; 2; 1)",
-      "expected": {
-        "value": [
-          3,
-          5,
-          7
-        ]
-      },
+      "expected": [
+        3,
+        5,
+        7
+      ],
       "negative": false,
       "result_kind": "value",
       "note": "Во всех трёх вызовах scale=2 и bias=1 передаются явными аргументами. fuse создаёт свежий результат без промежуточных Arrays внутри Scalar/Map плана; затем обычный := проверяет весь RHS до записи. При отказе построения результата назначение не меняется. ConditionalFusion получает только выбранную ветвь. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.",
       "production_parser": "NOT_RUN",
-      "production_runtime": "NOT_RUN"
+      "production_runtime": "NOT_RUN",
+      "source_sha256": "7429e8362953afef11f843a7da14e6fa0b59205505e4599e52a30a3590b35b43",
+      "observation_revision_id": "array_expressions__002_fused_update__1.v5.7429e8362953"
     },
     {
       "id": "array_expressions__002_fused_update__2",
@@ -320,18 +342,18 @@
       "source": "tests/parser/current/dynamic_binding/008_fused_update.lmx",
       "canonical_expectations": "docs/spec/examples/array_expressions/cases.json",
       "entrypoint": "ConditionalFusion\\run([1 2 3]; 1; 2; 1)",
-      "expected": {
-        "value": [
-          2,
-          4,
-          6
-        ]
-      },
+      "expected": [
+        2,
+        4,
+        6
+      ],
       "negative": false,
       "result_kind": "value",
       "note": "Во всех трёх вызовах scale=2 и bias=1 передаются явными аргументами. fuse создаёт свежий результат без промежуточных Arrays внутри Scalar/Map плана; затем обычный := проверяет весь RHS до записи. При отказе построения результата назначение не меняется. ConditionalFusion получает только выбранную ветвь. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.",
       "production_parser": "NOT_RUN",
-      "production_runtime": "NOT_RUN"
+      "production_runtime": "NOT_RUN",
+      "source_sha256": "7429e8362953afef11f843a7da14e6fa0b59205505e4599e52a30a3590b35b43",
+      "observation_revision_id": "array_expressions__002_fused_update__2.v5.7429e8362953"
     },
     {
       "id": "array_expressions__002_fused_update__3",
@@ -339,18 +361,18 @@
       "source": "tests/parser/current/dynamic_binding/008_fused_update.lmx",
       "canonical_expectations": "docs/spec/examples/array_expressions/cases.json",
       "entrypoint": "ConditionalFusion\\run([1 2 3]; 0; 2; 1)",
-      "expected": {
-        "value": [
-          2,
-          3,
-          4
-        ]
-      },
+      "expected": [
+        2,
+        3,
+        4
+      ],
       "negative": false,
       "result_kind": "value",
       "note": "Во всех трёх вызовах scale=2 и bias=1 передаются явными аргументами. fuse создаёт свежий результат без промежуточных Arrays внутри Scalar/Map плана; затем обычный := проверяет весь RHS до записи. При отказе построения результата назначение не меняется. ConditionalFusion получает только выбранную ветвь. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.",
       "production_parser": "NOT_RUN",
-      "production_runtime": "NOT_RUN"
+      "production_runtime": "NOT_RUN",
+      "source_sha256": "7429e8362953afef11f843a7da14e6fa0b59205505e4599e52a30a3590b35b43",
+      "observation_revision_id": "array_expressions__002_fused_update__3.v5.7429e8362953"
     },
     {
       "id": "assignment_forms__012_fused_assignment",
@@ -384,25 +406,39 @@
       "canonical_expectations": "docs/spec/examples/assignment_forms/cases.json",
       "result_kind": "value",
       "production_parser": "NOT_RUN",
-      "production_runtime": "NOT_RUN"
+      "production_runtime": "NOT_RUN",
+      "source_sha256": "96b31d2e194b0a604411a45cf074b5102480acf21d56a202842d28969843db0e",
+      "observation_revision_id": "assignment_forms__012_fused_assignment.v5.96b31d2e194b"
     },
     {
       "id": "array_expressions__008_matrix_bridge_models__1",
       "canonical_source": "docs/spec/examples/array_expressions/matrix_bridge_models.lm3",
       "source": "tests/parser/current/dynamic_binding/010_matrix_bridge_models.lmx",
       "canonical_expectations": "docs/spec/examples/array_expressions/cases.json",
-      "entrypoint": "ReverseMatrixView\\make()",
+      "entrypoint": "ReverseMatrixView\\make(reverseAxisAccess := @ProvidedReverseAxis)",
       "expected": {
         "model": "BridgeData\\Tensor",
-        "shape": [
-          2,
-          3
+        "source_type": "[2][3]double",
+        "declared_shape_source": "shared actual Array TYPE",
+        "tensor_fields": [
+          "array",
+          "access"
         ],
-        "strides": [
-          3,
-          -1
-        ],
-        "offset": 2,
+        "resolved_access": {
+          "shape": [
+            2,
+            3
+          ],
+          "strides": [
+            3,
+            -1
+          ],
+          "offset": 2,
+          "reachable_range": [
+            0,
+            5
+          ]
+        },
         "logical_flat": [
           3,
           2,
@@ -411,20 +447,26 @@
           5,
           4
         ],
-        "reachable_range": [
-          0,
-          5
-        ],
         "native_admission": "REQUIRE_IMPLEMENTATION"
       },
       "negative": false,
       "result_kind": "structure_value",
-      "note": "Обычные Structures из ../../../core_catalog/types/common_models.lmx описывают данные; сами конструкторы не выполняют native admission или pack. Tensor.strides имеет signed i64 element units. ComplexBuffer planar удаляет ведущую ось компонентов длины2; SparseMatrix CSR имеет zero-based indices и explicit nnz. Адаптер проверяет source-view bounds, actual type, owner, native widths, aliasing и duplicate policy. Нет hidden handles/TypeRef или нового парсера. Production runtime NOT_RUN.",
+      "note": "Независимые mutable fields создаются глубоким merge(@Model;()), а copy разделял бы цели полей. Tensor.array получает @values; объявленные shape/axes берутся из shared TYPE, Tensor.access=0 использует исходное размещение. Для ReverseMatrixView harness предоставляет настоящий admitted MatrixReverseAxisAccessAPI provider, удерживающий исходный Array и отражающий ось 1; это required dependency, не скрытый sys export. SparseMatrix.shape описывает собственную логическую CSR-геометрию, которую нельзя вывести из nnz. Resize применяется только к динамическим Array до отдельного storage-copy assignment; uninit:Array отсутствует. Native/LMX execution NOT_RUN.",
       "required_loaded_lmx_sources": [
         "docs/core_catalog/types/common_models.lmx"
       ],
       "production_parser": "NOT_RUN",
-      "production_runtime": "NOT_RUN"
+      "production_runtime": "NOT_RUN",
+      "requires": [
+        {
+          "name": "ProvidedReverseAxis",
+          "type": "MatrixReverseAxisAccessAPI",
+          "role": "harness-provided admitted ordinary CODE; retain source; derive TYPE extents; map axis j to extent-1-j; return ordinary access-context pointer",
+          "implementation": "REQUIRE_IMPLEMENTATION"
+        }
+      ],
+      "source_sha256": "8da52458fbd09eba474ca6efdfa8f79e2573f09626d1977c216de16d970ec619",
+      "observation_revision_id": "array_expressions__008_matrix_bridge_models__1.v5.8da52458fbd0"
     },
     {
       "id": "array_expressions__008_matrix_bridge_models__2",
@@ -452,16 +494,19 @@
           10,
           20,
           30
-        ]
+        ],
+        "component_shape_source": "shared [2][3]double Array TYPE; Tensor.access=0"
       },
       "negative": false,
       "result_kind": "structure_value",
-      "note": "Обычные Structures из ../../../core_catalog/types/common_models.lmx описывают данные; сами конструкторы не выполняют native admission или pack. Tensor.strides имеет signed i64 element units. ComplexBuffer planar удаляет ведущую ось компонентов длины2; SparseMatrix CSR имеет zero-based indices и explicit nnz. Адаптер проверяет source-view bounds, actual type, owner, native widths, aliasing и duplicate policy. Нет hidden handles/TypeRef или нового парсера. Production runtime NOT_RUN.",
+      "note": "Независимые mutable fields создаются глубоким merge(@Model;()), а copy разделял бы цели полей. Tensor.array получает @values; объявленные shape/axes берутся из shared TYPE, Tensor.access=0 использует исходное размещение. Для ReverseMatrixView harness предоставляет настоящий admitted MatrixReverseAxisAccessAPI provider, удерживающий исходный Array и отражающий ось 1; это required dependency, не скрытый sys export. SparseMatrix.shape описывает собственную логическую CSR-геометрию, которую нельзя вывести из nnz. Resize применяется только к динамическим Array до отдельного storage-copy assignment; uninit:Array отсутствует. Native/LMX execution NOT_RUN.",
       "required_loaded_lmx_sources": [
         "docs/core_catalog/types/common_models.lmx"
       ],
       "production_parser": "NOT_RUN",
-      "production_runtime": "NOT_RUN"
+      "production_runtime": "NOT_RUN",
+      "source_sha256": "8da52458fbd09eba474ca6efdfa8f79e2573f09626d1977c216de16d970ec619",
+      "observation_revision_id": "array_expressions__008_matrix_bridge_models__2.v5.8da52458fbd0"
     },
     {
       "id": "array_expressions__008_matrix_bridge_models__3",
@@ -496,12 +541,14 @@
       },
       "negative": false,
       "result_kind": "structure_value",
-      "note": "Обычные Structures из ../../../core_catalog/types/common_models.lmx описывают данные; сами конструкторы не выполняют native admission или pack. Tensor.strides имеет signed i64 element units. ComplexBuffer planar удаляет ведущую ось компонентов длины2; SparseMatrix CSR имеет zero-based indices и explicit nnz. Адаптер проверяет source-view bounds, actual type, owner, native widths, aliasing и duplicate policy. Нет hidden handles/TypeRef или нового парсера. Production runtime NOT_RUN.",
+      "note": "Независимые mutable fields создаются глубоким merge(@Model;()), а copy разделял бы цели полей. Tensor.array получает @values; объявленные shape/axes берутся из shared TYPE, Tensor.access=0 использует исходное размещение. Для ReverseMatrixView harness предоставляет настоящий admitted MatrixReverseAxisAccessAPI provider, удерживающий исходный Array и отражающий ось 1; это required dependency, не скрытый sys export. SparseMatrix.shape описывает собственную логическую CSR-геометрию, которую нельзя вывести из nnz. Resize применяется только к динамическим Array до отдельного storage-copy assignment; uninit:Array отсутствует. Native/LMX execution NOT_RUN.",
       "required_loaded_lmx_sources": [
         "docs/core_catalog/types/common_models.lmx"
       ],
       "production_parser": "NOT_RUN",
-      "production_runtime": "NOT_RUN"
+      "production_runtime": "NOT_RUN",
+      "source_sha256": "8da52458fbd09eba474ca6efdfa8f79e2573f09626d1977c216de16d970ec619",
+      "observation_revision_id": "array_expressions__008_matrix_bridge_models__3.v5.8da52458fbd0"
     }
   ],
   "revised_l2_fixtures": [
@@ -518,7 +565,7 @@
       ],
       "invariant": "Own last remains local; both results are also written through explicit State actual. The caller observes the same result by State\\last.",
       "production_runtime": "NOT_RUN",
-      "sha256": "d30019998797f70b1d8fdc005cf1fc338b1d5814c1ddc95794cdefe86b78acb2",
+      "sha256": "345a6d2c1b1079cddb2312e8b30d49488742c55d74aada73ddf909ebd8edef5d",
       "source_format": "STRUCTURAL_DATA_CODE",
       "change_scope": "Current structural DATA/CODE source with explicit State transport and the existing branch-specific pending observations.",
       "current_language_norm_compliance": "SOURCE_MIGRATED_PRODUCTION_NOT_RUN",
@@ -533,7 +580,9 @@
         "removed_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_walk_values.lm2",
         "original_sha256": "29f62fd6775c852ac276f8886aa1812d30a16487dade963a4c190abf29c5eecb",
         "note": "Provenance only; this removed file is not a selectable source endpoint and its old execution receipts are not transferred."
-      }
+      },
+      "source_revision_id": "l2-20261202-345a6d2c1b1079cd",
+      "source_review_2026_12_02": "Pass the actual graph State by address; preserve the deliberately wrong win branch in the _const control."
     },
     {
       "source": "tests/l2/current/os/os_walk_values_const.lm2",
@@ -548,7 +597,7 @@
       ],
       "invariant": "Intentional constant result survives the state rewrite: win second call=47 fails the nonconstant-result check; it is not repaired into a positive test.",
       "production_runtime": "NOT_RUN",
-      "sha256": "4c64f2ab8904a58f8192531e5adffdc2628e10c497ba681f29b6fad25674750f",
+      "sha256": "d510987261be661c0fac89bf637af74cc56bd01d6298a4e936f5e9db5b9adb18",
       "source_format": "STRUCTURAL_DATA_CODE",
       "change_scope": "Current structural DATA/CODE source with explicit State transport and the existing branch-specific pending observations.",
       "current_language_norm_compliance": "SOURCE_MIGRATED_PRODUCTION_NOT_RUN",
@@ -563,7 +612,9 @@
         "removed_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_walk_values_const.lm2",
         "original_sha256": "9426af907eaf4590e245ce9ac44ef151eabac4bc3748de18536da6dfbfa1d4dd",
         "note": "Provenance only; this removed file is not a selectable source endpoint and its old execution receipts are not transferred."
-      }
+      },
+      "source_revision_id": "l2-20261202-d510987261be661c",
+      "source_review_2026_12_02": "Pass the actual graph State by address; preserve the deliberately wrong win branch in the _const control."
     },
     {
       "source": "tests/l2/current/os_twins/root_path_read_os.lm2",
@@ -578,7 +629,7 @@
       ],
       "invariant": "Selected os method writes the explicitly passed State; the root reads State\\last.",
       "production_runtime": "NOT_RUN",
-      "sha256": "e43f8bf99d61961081ea807be55c7a2071e8f7ba2991d921e21eddbb6faaa483",
+      "sha256": "e06503d53365ef94af9b810c4e046e920849ed65a61d9564be3aa158bb2828bd",
       "source_format": "STRUCTURAL_DATA_CODE",
       "change_scope": "Current structural DATA/CODE source with explicit State transport and the existing branch-specific pending observations.",
       "current_language_norm_compliance": "SOURCE_MIGRATED_PRODUCTION_NOT_RUN",
@@ -593,7 +644,9 @@
         "removed_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_path_read_os.lm2",
         "original_sha256": "8ceb5dc7a1bcc31b78d7ac090d45ea03c8b1383c51b4adee2691ec376ab7c63e",
         "note": "Provenance only; this removed file is not a selectable source endpoint and its old execution receipts are not transferred."
-      }
+      },
+      "source_revision_id": "l2-20261202-e06503d53365ef94",
+      "source_review_2026_12_02": "Pass the whole State while preserving explicit writes and retained DATA behavior."
     },
     {
       "source": "tests/l2/current/os_twins/root_path_read_unit.lm2",
@@ -607,7 +660,7 @@
       ],
       "invariant": "Unit twin has the same explicit state contract; there is no automatic callee-local publication.",
       "production_runtime": "NOT_RUN",
-      "sha256": "c0c2f58c0c17f95567e371abb87fe3a1d038296c4013acedbd9206b56404c51e",
+      "sha256": "bf7f8468c05adc65977a535f84112034b5cf18b2832c2dc06e8185de80135acb",
       "source_format": "STRUCTURAL_DATA_CODE",
       "change_scope": "Current structural DATA/CODE source with explicit State transport and the existing branch-specific pending observations.",
       "current_language_norm_compliance": "SOURCE_MIGRATED_PRODUCTION_NOT_RUN",
@@ -622,20 +675,22 @@
         "removed_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_path_read_unit.lm2",
         "original_sha256": "dbd9fec62388108756664f2cb71fa11439754dc895c9b5f63fd9851396da9fb5",
         "note": "Provenance only; this removed file is not a selectable source endpoint and its old execution receipts are not transferred."
-      }
+      },
+      "source_revision_id": "l2-20261202-bf7f8468c05adc65",
+      "source_review_2026_12_02": "Pass the whole State while preserving explicit writes and retained DATA behavior."
     }
   ],
   "old_expectations_status": "Preserved TSV expected result 7 remains a win-target expectation for the os twins/smoke rows, not a universal branch result. Pending branch-specific expectations above expose default=8. The constant control win=82 must remain a controlled failure of the original positive witness.",
   "explicit_state_admission_authority": {
-    "existing_l2_callee": "tests/l2/lib/lib_m.lm2::lib_m_bump(Model: m)",
-    "existing_l2_caller": "tests/l2/lib/lib_owner.lm2::try_m",
+    "existing_l2_callee": "tests/l2/current/native_pending/lib/lib_m.lm2::lib_m_bump\\run",
+    "existing_l2_caller": "tests/l2/current/native_pending/lib/lib_owner.lm2::try_m\\run",
     "existing_expected_encoding": 142421910,
     "observed_field_in_expected_contract": "caller p.y becomes 42 after m.y writes; Structure identity is retained",
-    "current_norm": "docs/spec/LMX_semantics.en.md#dynamic: ordinary passing copies mutable primitive values and Structure/Array references",
+    "current_norm": "docs/spec/LMX_semantics.en.md#retained-data-frame and docs/spec/REVISION_2026-12-02_ARRAYS.md: explicit @State supplies the existing Structure address; assigning Array into an existing DATA place copies its elements into unchanged destination storage. Passing the original Array by reference uses a pointer.",
     "new_execution": "NOT_RUN",
-    "scope_limit": "The old Model:m witness establishes expected reference identity only within its legacy ABI format. It does not validate old fn headers or Model:m as current public declaration syntax."
+    "scope_limit": "The old library scenario records intended reference identity under a legacy ABI and remains BLOCKED_CURRENT_ABI. It is not evidence of current Model:m syntax, Array assignment, TYPE representation or a successful run."
   },
-  "whole_corpus_grammar_call_data_migration": "NOT_PERFORMED",
+  "whole_corpus_grammar_call_data_migration": "See tests/l2/current/migration.json and tests/REVIEW_2026-12-02_DRAFTS.md; source review is separate from production execution.",
   "legacy_scope_audit": "tests/LEGACY_CALL_DATA_AUDIT_2026-11-29.json",
   "followup_2026_11_30": {
     "current_migration": "tests/l2/current/migration.json",

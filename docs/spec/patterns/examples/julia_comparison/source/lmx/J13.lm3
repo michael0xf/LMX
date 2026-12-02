@@ -11,5 +11,5 @@ Example:
     int: limit
     return: int
     run:
-        throws: copy(partial\throws) copy(FxSeqRange\range\throws) copy(any\throws)
+        throws: copy(@partial\throws) copy(@FxSeqRange\range\throws) copy(@any\throws)
         return: any(range(1; length(xs); 1); partial(@Consecutive\accepts; (xs; limit)))

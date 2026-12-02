@@ -44,8 +44,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 261 | 457 | 17 |
-| LMX функциональный | 398 | 549 | 22 |
+| LMX процедурный | 263 | 459 | 17 |
+| LMX функциональный | 404 | 555 | 22 |
 | Julia | <span style="color:#176233"><u>78</u></span> | 103 | 3 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -59,7 +59,7 @@ Example:
     int: budget
     return: @
     run:
-        throws: copy(FxSeqPush\append\throws) copy(record\throws)
+        throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
         []@: out []
         int: i 0
         while: i < length(left)
@@ -72,7 +72,7 @@ Example:
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J24.lm3). 261 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J24.lm3). 263 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -90,7 +90,7 @@ Row:
     int: x
     return: @
     expand:
-        throws: copy(map\throws) copy(compress\throws) copy(partial\throws)
+        throws: copy(@map\throws) copy(@compress\throws) copy(@partial\throws)
         return: map(compress(right; x + right <= budget); partial(@Pair\make; (x)))
 
 Example:
@@ -99,11 +99,11 @@ Example:
     int: budget
     return: @
     run:
-        throws: copy(FxListBind\bind\throws) copy(Row\expand\throws) copy(partial\throws)
+        throws: copy(@FxListBind\bind\throws) copy(@Row\expand\throws) copy(@partial\throws)
         return: bind(left; partial(@Row\expand; (right; budget)))
 ```
 
-[Полный исходник](source/lmx/J24.lm3). 398 непробельных символов; 22 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J24.lm3). 404 непробельных символов; 22 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

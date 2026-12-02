@@ -1,0 +1,15 @@
+LinkAddressTarget:
+    int: value 7
+
+LinkTargetAddress:
+    return: int
+    run:
+        lmx: selected @LinkAddressTarget
+        @: whole @LinkAddressTarget
+        @: fromLink @selected
+        if: fromLink != whole
+            return: 81
+        fromLink\value := 9
+        if: LinkAddressTarget\value != 9
+            return: 82
+        return: 7

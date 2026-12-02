@@ -31,7 +31,8 @@ FxPartial:
         @: remaining FxSlice\slice(info\inputTypes; k; n - k)
         @: contract FxSignatures\make(remaining; info\resultType)
         @: policy FxPrefixPolicy\make(target; captured)
-        return: FxWrap\make(contract; @FxForwardEngine\run; (copy(())); info\throws; policy)
+        @: emptyPayload ()
+        return: FxWrap\make(contract; @FxForwardEngine\run; emptyPayload; info\throws; policy)
 ```
 
 Complete canonical source files for the entry and its LMX dependencies:
@@ -96,8 +97,8 @@ capture binary first = \second -> binary first second
 
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
-| LMX entry definitions shown above | 482 | 17 | 653 |
-| All reachable LMX source roots, counted once | 15732 | 812 | 23741 |
+| LMX entry definitions shown above | 500 | 18 | 682 |
+| All reachable LMX source roots, counted once | 15750 | 813 | 23770 |
 | Complete Haskell comparison module | 699 | 17 | 847 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

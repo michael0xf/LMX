@@ -1,0 +1,70 @@
+# Current DATA/CODE counterpart, 2026-11-30. P0/compiler/runtime: NOT_RUN.
+# DATA fragment for the L2 receiving profile; admit it during ordinary R0 setup.
+# OsCase\run() is a later ordinary call, not a selected host entrypoint.
+# The selected os branch retains its real source parent; no source-graph flattening.
+OsCase:
+    return: int
+    State:
+        int: last 0
+    end: State
+    os:
+        win:
+            Twice:
+                int: x
+                return: int
+                run:
+                    int: doubled x + x
+                    return: doubled
+                end: run
+            end: Twice
+            Mix:
+                int: a
+                int: b
+                @State: state
+                return: int
+                run:
+                    int: last 0
+                    int: twice Twice\run(a)
+                    last := twice + b * 10
+                    last := last + 1
+                    state\last := last
+                    return: last
+                end: run
+            end: Mix
+        end: win
+        default:
+            Mix:
+                int: a
+                int: b
+                @State: state
+                return: int
+                run:
+                    int: last 0
+                    int: twice Twice\run(a)
+                    last := twice + 10 * b
+                    last := last + 2
+                    state\last := last
+                    return: last
+                end: run
+            end: Mix
+            Twice:
+                int: x
+                return: int
+                run:
+                    int: doubled 2 * x
+                    return: doubled
+                end: run
+            end: Twice
+        end: default
+    end: os
+    run:
+        State\last := 0
+        int: first Mix\run(3; 4; State)
+        int: seen State\last
+        int: second Mix\run(5; 1; State)
+        if: seen != first
+            return: 81
+        if: second != first - 26
+            return: 82
+        return: first - 40
+end: OsCase

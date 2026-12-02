@@ -7,7 +7,7 @@ Memo:
     int: value
     return: int
     get:
-        throws: copy(sys\resize\throws)
+        throws: copy(@sys\resize\throws)
         int: i 0
         while: i < length(state\cache)
             @: row state\cache[i]
@@ -24,7 +24,7 @@ Example:
     []int: items
     return: @
     run:
-        throws: copy(sys\resize\throws) copy(Memo\get\throws)
+        throws: copy(@sys\resize\throws) copy(@Memo\get\throws)
         @: state ([]@: cache []; int: calls 0)
         []int: result []
         sys\resize(result; length(items))

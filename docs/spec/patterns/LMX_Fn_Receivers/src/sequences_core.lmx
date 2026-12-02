@@ -4,7 +4,11 @@
 # All sequence algorithms are ordinary LMX in this package.
 # No helper executes a selected graph field or applies callable W/E to it.
 # arrayInfo returns ordinary metadata: arrayType, elementType, elementBits,
-# dense, maxLength. Types are canonical TypeRef references; maxLength bounds length AND byte size.
+# dense, maxLength. arrayType is the normalized unconstrained linear result
+# requirement using the full element TypeRef, not the source's actual TYPE,
+# rank or axes. Shared descriptor access is specified in
+# docs/core_catalog/types/array_descriptors/README.ru.md.
+# Types are canonical TypeRef references; maxLength bounds length AND byte size.
 
 FxSeqInfo:
     @: source

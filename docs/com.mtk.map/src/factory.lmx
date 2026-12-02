@@ -7,7 +7,7 @@ MapFactoryInvoke:
     required: item
     return: int
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: target MapItem\terminal(item)
         if: target = MapNil
             return: 0
@@ -26,7 +26,7 @@ MapFactoryArgument:
     required: item name
     return: @
     get:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: key MapKeys\intern(item\document; name)
         @: found MapQuery\lookup(item; key; 36; create)
         if: found = MapNil
@@ -38,7 +38,7 @@ MapFactoryCopy:
     required: item
     return: @
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: source MapFactoryArgument\get(item; "from")
         @: target MapFactoryArgument\get(item; "to")
         if: source = MapNil
@@ -54,7 +54,7 @@ MapFactoryIf:
     required: item
     return: int
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: selector MapFactoryArgument\get(item; "switch")
         if: selector = MapNil
             return: 0
@@ -72,7 +72,7 @@ MapFactoryAttribute:
     required: item action
     return: @
     apply:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: target MapFactoryArgument\get(item; "target")
         @: named MapFactoryArgument\get(item; "name")
         if: target = MapNil || named = MapNil
@@ -100,7 +100,7 @@ MapFactoryAdd:
     required: item
     return: @
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         return: MapFactoryAttribute\apply(item; 0)
 
 MapFactorySet:
@@ -108,7 +108,7 @@ MapFactorySet:
     required: item
     return: @
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         return: MapFactoryAttribute\apply(item; 1)
 
 MapFactoryRemove:
@@ -116,7 +116,7 @@ MapFactoryRemove:
     required: item
     return: @
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         return: MapFactoryAttribute\apply(item; 2)
 
 MapFactoryDelete:
@@ -124,7 +124,7 @@ MapFactoryDelete:
     required: item
     return: @
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         return: MapFactoryAttribute\apply(item; 3)
 
 MapFactoryNext:
@@ -132,7 +132,7 @@ MapFactoryNext:
     required: item
     return: int
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: next MapFactoryArgument\get(item; "next"; 1)
         if: next = MapNil
             return: 0
@@ -143,7 +143,7 @@ MapFactoryCall:
     required: item
     return: int
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: target MapFactoryArgument\get(item; "target")
         @: named MapFactoryArgument\get(item; "name")
         if: target = MapNil || named = MapNil
@@ -158,7 +158,7 @@ MapFactoryChildren:
     required: item keys
     return: int
     apply:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: targets MapVector\create()
         int: i 0
         while: i < MapVector\size(keys)
@@ -198,7 +198,7 @@ MapFactoryBody:
     required: item
     return: int
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: recipe MapTag\getAttribute(item\tag; MapKeys\intern(item\document; "recipe"))
         if: recipe != MapNil
             return: MapRecipeRun\run(item; MapItem\value(recipe))
@@ -226,7 +226,7 @@ MapFactoryBind:
     required: document name operation
     return: @
     bind:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: key MapKeys\intern(document; name)
         key\dictionary\calculator := operation
         return: key
@@ -236,7 +236,7 @@ MapFactoryInstall:
     required: document
     return: @
     install:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         MapFactoryBind\bind(document; "copy"; MapFactoryCopy\run)
         MapFactoryBind\bind(document; "If"; MapFactoryIf\run)
         MapFactoryBind\bind(document; "add"; MapFactoryAdd\run)
@@ -274,7 +274,7 @@ MapObjectTransfer:
     required: binding item
     return: int
     transfer:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: count 0
         int: i 0
         while: i < MapVector\size(binding\fields)
@@ -295,16 +295,16 @@ MapObjectTransfer:
         return: count
 
 MapFactory:
-    @: install MapFactoryInstall\install
-    @: bind MapFactoryBind\bind
-    @: run MapFactoryInvoke\run
-    @: argument MapFactoryArgument\get
-    @: children MapFactoryChildren\apply
-    @: transferObject MapObjectTransfer\transfer
-    @: recipe MapRecipeRun\run
-    @: step MapRecipeApply\apply
-    @: setAndRun MapFactorySetRun\run
-    @: method MapFactoryMethod\get
+    @: install @MapFactoryInstall\install
+    @: bind @MapFactoryBind\bind
+    @: run @MapFactoryInvoke\run
+    @: argument @MapFactoryArgument\get
+    @: children @MapFactoryChildren\apply
+    @: transferObject @MapObjectTransfer\transfer
+    @: recipe @MapRecipeRun\run
+    @: step @MapRecipeApply\apply
+    @: setAndRun @MapFactorySetRun\run
+    @: method @MapFactoryMethod\get
 
 # Native LMX recipes replace Java instanceof/reflection over mixed body cells.
 # The decoder/application constructs these DATA records; no code is eval'ed.
@@ -321,7 +321,7 @@ MapRecipeApply:
     required: context step
     return: int
     apply:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: step\kind = 1
             return: MapFactory\run(step\item)
         if: step\kind = 2
@@ -345,7 +345,7 @@ MapRecipeRun:
     required: item steps
     return: int
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         int: i 0
         int: count 0
         @: plan MapVector\copy(steps)
@@ -361,7 +361,7 @@ MapFactoryBulk:
     required: item
     return: int
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: names MapFactory\argument(item; "names")
         if: names = MapNil
             throw: MapFailure("bulk operation needs comma-separated names DATA")
@@ -378,7 +378,7 @@ MapFactoryRemoveAll:
     required: item
     return: int
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         return: MapFactoryBulk\run(item; 0; 1)
 
 MapFactoryRemoveChildren:
@@ -386,7 +386,7 @@ MapFactoryRemoveChildren:
     required: item
     return: int
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         return: MapFactoryBulk\run(item; 0; 0)
 
 MapFactoryClearChildren:
@@ -394,7 +394,7 @@ MapFactoryClearChildren:
     required: item
     return: int
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         return: MapFactoryBulk\run(item; 1; 0)
 
 MapFactoryClearAll:
@@ -402,7 +402,7 @@ MapFactoryClearAll:
     required: item
     return: int
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         return: MapFactoryBulk\run(item; 1; 1)
 
 MapFactoryClearBodies:
@@ -410,7 +410,7 @@ MapFactoryClearBodies:
     required: item
     return: int
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: argument MapFactory\argument(item; "links")
         if: argument = MapNil
             return: 0
@@ -438,7 +438,7 @@ MapFactorySetRun:
     required: item link name value
     return: int
     run:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: target MapLinks\resolve(item; link; create := 1)
         if: target = MapNil
             return: 0
@@ -450,7 +450,7 @@ MapFactoryMethod:
     required: item
     return: @
     get:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         if: item\kind = 1
             @: named MapTag\getAttribute(item; MapKeys\intern(item\document; "method"))
             if: named != MapNil

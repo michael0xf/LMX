@@ -470,11 +470,11 @@
     {
       "name": "FxPartial",
       "source": "../../LMX_Fn_Receivers/src/generic_functions.lmx",
-      "sha256": "735aab8cb6888633ee818051a93452a9a71cb795bd05dcc20e52bc4a3461534e",
-      "characters_with_whitespace": 653,
-      "characters_without_whitespace": 482,
-      "nonblank_lines": 17,
-      "utf8_bytes": 653
+      "sha256": "06219f1c32ad86a0cdcf20af6bdaf4c3a01aa553dff94c1539e000c93ba8530f",
+      "characters_with_whitespace": 682,
+      "characters_without_whitespace": 500,
+      "nonblank_lines": 18,
+      "utf8_bytes": 682
     },
     {
       "name": "FxPrefixPolicy",
@@ -650,11 +650,11 @@
     {
       "name": "FxSeqLast",
       "source": "../../LMX_Fn_Receivers/src/last.lmx",
-      "sha256": "e92feaa407b878c7384df427ff0a9a33f26e73f897182edb2776df59f16a8254",
-      "characters_with_whitespace": 277,
-      "characters_without_whitespace": 188,
+      "sha256": "7b0e50b39ef855d67546e13cf1f672431d37ff1146672807eff8ae7d37ff45fe",
+      "characters_with_whitespace": 278,
+      "characters_without_whitespace": 189,
       "nonblank_lines": 11,
-      "utf8_bytes": 277
+      "utf8_bytes": 278
     },
     {
       "name": "FxSeqPredicate",
@@ -938,16 +938,16 @@
   ],
   "unique_definitions": 82,
   "unique_lmx_total": {
-    "characters_with_whitespace": 46067,
-    "characters_without_whitespace": 29674,
-    "nonblank_lines": 1526,
-    "utf8_bytes": 46120
+    "characters_with_whitespace": 46097,
+    "characters_without_whitespace": 29693,
+    "nonblank_lines": 1527,
+    "utf8_bytes": 46150
   },
   "shared_not_in_primary": {
-    "characters_with_whitespace": 23419,
-    "characters_without_whitespace": 15641,
-    "nonblank_lines": 821,
-    "utf8_bytes": 23472
+    "characters_with_whitespace": 23449,
+    "characters_without_whitespace": 15660,
+    "nonblank_lines": 822,
+    "utf8_bytes": 23502
   },
   "runtime_implementation_measured": false,
   "note_ru": "Тела алгоритмов и общие тела сохранены полностью; FxKernel и sys являются существующими интеграционными границами, не выдуманной реализацией нулевого размера."

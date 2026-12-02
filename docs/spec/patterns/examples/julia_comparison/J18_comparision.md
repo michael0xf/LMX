@@ -47,8 +47,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 1006 | 1496 | 38 |
-| LMX функциональный | <span style="color:#176233"><u>108</u></span> | 167 | 9 |
+| LMX процедурный | 1014 | 1504 | 38 |
+| LMX функциональный | <span style="color:#176233"><u>109</u></span> | 168 | 9 |
 | Julia | 128 | 157 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -63,7 +63,7 @@ Example:
     @: values
     return: @
     run:
-        throws: copy(FxSeqInfo\get\throws) copy(FxSeqAllocate\make\throws) copy(FxSeqRead\read\throws) copy(FxSeqStore\write\throws) copy(FxSeqBounds\count\throws) copy(FxSeqSize\sum\throws) copy(FxKernel\arrayWrite\throws) copy(sys\resize\throws)
+        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws) copy(@FxSeqBounds\count\throws) copy(@FxSeqSize\sum\throws) copy(@FxKernel\arrayWrite\throws) copy(@sys\resize\throws)
         int: removedCount FxSeqBounds\count(target; lo; hi)
         @: info FxSeqInfo\get(target)
         FxSeqInfo\get(values)
@@ -96,7 +96,7 @@ Example:
         return: removed
 ```
 
-[Полный исходник](source/lmx/procedural/J18.lm3). 1006 непробельных символов; 38 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J18.lm3). 1014 непробельных символов; 38 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -108,11 +108,11 @@ Example:
     @: values
     return: @
     run:
-        throws: copy(splice\throws)
+        throws: copy(@splice\throws)
         return: splice(target; lo; hi; values)
 ```
 
-[Полный исходник](source/lmx/J18.lm3). 108 непробельных символов; 9 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J18.lm3). 109 непробельных символов; 9 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

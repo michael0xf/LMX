@@ -12,7 +12,7 @@ SqlCatalogDrain:
     required: facts sql cursor session maximumFacts
     return: i64
     drain:
-        throws: copy(SqlCatalogThrows)
+        throws: copy(@SqlCatalogThrows)
         @SqlCatalogFactsPort: activeFacts facts
         @SqlCatalogSqlPort: activeSql sql
         @LmxCatalogueCursor: activeCursor cursor
@@ -43,7 +43,7 @@ SqlCatalogCapture:
     required: facts sql scope graph file table snapshot maximumFacts maximumGraphBytes
     return: @SqlCatalogReceipt
     capture:
-        throws: copy(SqlCatalogThrows)
+        throws: copy(@SqlCatalogThrows)
         # Provider calls may re-enter DATA. This activation keeps the selected
         # providers, inputs and cleanup identities in its own CODE frame.
         @SqlCatalogFactsPort: activeFacts facts
@@ -79,7 +79,7 @@ SqlCatalogCapture:
         i64: count SqlCatalogDrain\drain(facts := activeFacts; sql := activeSql; cursor := cursor; session := session; maximumFacts := factLimit)
         if: activeFacts\verify(cursor := cursor; basis := basis) != 1
             throw: SqlCatalogFailure("graph changed while cataloguing")
-        @: result (copy(SqlCatalogReceipt))
+        @: result (merge(@SqlCatalogReceipt; ()))
         sys\resize(result\snapshot; length(selectedSnapshot))
         result\snapshot := selectedSnapshot
         sys\resize(result\table; length(selectedTable))
@@ -102,6 +102,6 @@ SqlCatalogFromText:
     required: facts sql source file table snapshot maximumFacts maximumGraphBytes
     return: @SqlCatalogReceipt
     capture:
-        throws: copy(SqlCatalogThrows)
+        throws: copy(@SqlCatalogThrows)
         @: graph sys\fromLmx(source)
         return: SqlCatalogCapture\capture(facts := facts; sql := sql; scope := graph; graph := graph; file := file; table := table; snapshot := snapshot; maximumFacts := maximumFacts; maximumGraphBytes := maximumGraphBytes)

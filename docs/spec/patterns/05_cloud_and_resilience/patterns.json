@@ -96,14 +96,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "RetryMessage:\n    @: request\n    @: delay\n    return: int\n    Wait:\n        @: delay\n        int: attempt\n        pause:\n            delay(1 << (attempt - 1))\n    ---\n    run:\n        throws: copy(@FxThrows\\call) copy(partial\\throws) FxArity FxPredicate FxRecordArity ReceiverIndex\n        return: retry(request; @Http503\\retryOn; 3; delay := partial(@Wait\\pause; (delay)))\n",
+          "code": "RetryMessage:\n    @: request\n    @: delay\n    return: int\n    Wait:\n        @: delay\n        int: attempt\n        pause:\n            delay(1 << (attempt - 1))\n    ---\n    run:\n        throws: copy(@FxThrows\\call) copy(@partial\\throws) FxArity FxPredicate FxRecordArity ReceiverIndex\n        return: retry(request; @Http503\\retryOn; 3; delay := partial(@Wait\\pause; (delay)))\n",
           "notes_ru": "Общий retry принимает callback, предикат повторения, предел и необязательную задержку. Http503 задаёт только доменное условие status = 503; Wait переводит номер завершённой попытки в прежние интервалы 1, 2. Проход, сохранение фактического результата и остановка находятся в ядре. request/read/delay не выполняются при передаче ссылок. Синхронный provider вызывается в отдельном Message и не ждёт собственного mailbox. Это тот же профиль идемпотентного HTTP-чтения, не новая гарантия таймера или scheduler.",
           "notes_en": "Generic retry takes an operation, a retry predicate, a limit and an optional delay. Http503 supplies only status = 503; Wait maps the completed attempt number to the original delays 1 and 2. Traversal, exact result handling and termination belong to the core. Passing callbacks does not execute them. The synchronous provider operates in a separate Message without waiting on its own mailbox; the HTTP idempotent-read boundary is unchanged.",
           "metrics": {
-            "characters": 263,
+            "characters": 264,
             "nonblank_lines": 13,
-            "utf8_bytes": 374,
-            "sha256": "0d2b67e47fc46756cd5a6299dbf20813c6c31a4f7a90ac2af21a83395fd6c4a8"
+            "utf8_bytes": 375,
+            "sha256": "a368b18343099d161f16d188fb881116f1e568470371b456f8b097a85e336aea"
           }
         },
         {

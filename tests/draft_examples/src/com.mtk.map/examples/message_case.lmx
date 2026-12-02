@@ -9,7 +9,7 @@ MapMessageExample:
     []char: snapshotText ""
     int: completed 0
     submit:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         required: owner request
         post:
             ask:
@@ -18,12 +18,12 @@ MapMessageExample:
                 accepted
     ---
     accepted:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         required: receipt
         node\receipt := receipt
         node\completed := 1
     readSnapshot:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         required: owner
         post:
             ask:
@@ -32,7 +32,7 @@ MapMessageExample:
                 snapshotReceived
     ---
     snapshotReceived:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         required: receipt
         []char: text sys\toLmx(receipt)
         sys\resize(node\snapshotText; length(text))
@@ -47,7 +47,7 @@ MapLoadExample:
     required: owner fileOwner path
     return: int
     start:
-        throws: copy(MapThrows)
+        throws: copy(@MapThrows)
         @: cursor MapCursor\create(owner\document; MapTree\length(owner\document))
         int: requestId MapTransfer\start(owner; fileOwner; cursor; path := path)
         MapCursor\release(cursor)

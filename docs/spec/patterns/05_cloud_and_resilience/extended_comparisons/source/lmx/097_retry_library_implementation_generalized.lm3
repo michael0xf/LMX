@@ -5,7 +5,8 @@ FxRetryEmptyFailure:
         @: outcome (int: ok 0; @: value 0; []char: failure ""; @: payload 0)
         sys\resize(outcome\failure; length(name))
         outcome\failure := name
-        outcome\payload := (copy(()))
+        @: emptyPayload ()
+        outcome\payload := emptyPayload
         return: outcome
 
 FxRetryPostResult:
@@ -198,7 +199,7 @@ FxRetryPost:
             throw: FxIndex()
         # Deep merge constructs the real job owner before external refs.
         @: job (merge(@FxRetryPostJob; ()))
-        job := parent(job\dispatch)
+        job := parent(@job\dispatch)
         job\request := request
         job\retryOn := retryOn
         job\limit := attempts

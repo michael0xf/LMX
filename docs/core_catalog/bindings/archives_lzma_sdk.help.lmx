@@ -74,7 +74,7 @@ C99Help_archives_lzma_sdk:
             required: request observeReturnValue
             return: int
             check:
-                throws: BridgeLowerError copy(observeReturnValue\throws)
+                throws: BridgeLowerError copy(@observeReturnValue\throws)
                 @C99Help_archives_lzma_sdk\Contracts\ObserveReturnValue: savedReturnValue observeReturnValue
                 @BridgeData\CallRequest: activeRequest request
                 @BridgeData\CallResult: outcome C99Help_archives_lzma_sdk\Examples\usage\run(request := activeRequest)

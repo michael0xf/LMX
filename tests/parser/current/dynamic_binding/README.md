@@ -6,10 +6,11 @@
 `array_expressions/matrix_bridge_models.lm3`. Соответствие путей и SHA-256
 зафиксировано в [pending.json](pending.json).
 
-Статус production P0 и runtime: **NOT_RUN**. В текущем снимке нет production
-Graph/P0 executable и `selfbuild/src`, поэтому для новых байтов не созданы
-вымышленные `.tree` или `.out`. Эти десять файлов пока **не зарегистрированы**
-в `current/expectations.json`; его прежние 697 entries и их голдены сохранены.
+Статус production P0 и runtime: **NOT_RUN**. В снимке есть устаревший
+`selfbuild`, предоставленный для справки; соответствие его Graph/P0 текущей
+норме не установлено. Для новых байтов `.tree` и `.out` не придумываются.
+Эти десять файлов пока **не зарегистрированы** в `current/expectations.json`;
+его 531 неизменённая точная запись и её goldens сохранены.
 Список pending не подаётся существующему runner вместо его штатной схемы.
 
 Для включения в текущий `parser-suite` сначала снять фактические деревья

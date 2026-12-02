@@ -7,7 +7,7 @@ BufferMake:
     int: steps
     return: @
     make:
-        throws: InvalidSteps InvalidCell copy(sys\resize\throws)
+        throws: InvalidSteps InvalidCell copy(@sys\resize\throws)
         if: steps < 0
             throw: InvalidSteps()
         int: i 0

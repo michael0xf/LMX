@@ -146,7 +146,13 @@ def main():
                     and (stamp := re.search(r"20\d{6}", path.name))
                     and stamp[0] < "20261127"
                 )
-                if relative == "ARCHIVE_MANIFEST.json" or historical_receipt:
+                # A dated review inventory (reviews/<date>-*/…json) lists the
+                # files and links it reviewed; it is an inventory, not a source.
+                review_inventory = (
+                    path.suffix == ".json" and "reviews" in path.parts
+                    and re.search(r"20\d\d-\d\d-\d\d", "/".join(path.parts))
+                )
+                if relative == "ARCHIVE_MANIFEST.json" or historical_receipt or review_inventory:
                     counts["historical_or_inventory_reference_records"] += 1
                 else:
                     issue("external_assignment_reference", relative, links)

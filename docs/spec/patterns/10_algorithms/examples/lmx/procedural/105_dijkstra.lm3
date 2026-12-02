@@ -2,7 +2,7 @@ DijkstraProcedural:
     @: state
     return: int
     run:
-        throws: copy(DijkstraPick\run\throws) copy(DijkstraRelax\run\throws)
+        throws: copy(@DijkstraPick\run\throws) copy(@DijkstraRelax\run\throws)
         int: step 0
         while: step < state\n
             state\best := -1

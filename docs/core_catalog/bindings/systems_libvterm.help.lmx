@@ -83,7 +83,7 @@ C99Help_systems_libvterm:
             required: request observeCursorRow observeCursorCol
             return: int
             check:
-                throws: BridgeLowerError copy(observeCursorRow\throws) copy(observeCursorCol\throws)
+                throws: BridgeLowerError copy(@observeCursorRow\throws) copy(@observeCursorCol\throws)
                 @C99Help_systems_libvterm\Contracts\ObserveCursorRow: savedCursorRow observeCursorRow
                 @C99Help_systems_libvterm\Contracts\ObserveCursorCol: savedCursorCol observeCursorCol
                 @BridgeData\CallRequest: activeRequest request

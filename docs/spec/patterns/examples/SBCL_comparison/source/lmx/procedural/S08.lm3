@@ -3,7 +3,7 @@ Example:
     []int: completed
     return: @
     run:
-        throws: copy(sys\resize\throws)
+        throws: copy(@sys\resize\throws)
         []int: seen []
         []int: pending []
         sys\resize(seen; length(items))

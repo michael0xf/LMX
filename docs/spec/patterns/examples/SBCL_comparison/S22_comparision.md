@@ -63,7 +63,7 @@
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
 | LMX — процедурный | 501 | 807 | 34 |
-| LMX — функциональный | 795 | 1189 | 47 |
+| LMX — функциональный | 800 | 1194 | 47 |
 | Common Lisp / SBCL | 532 | 881 | 19 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -135,7 +135,7 @@ Acquire:
     int: mode
     return: @
     open:
-        throws: copy(Event\run\throws)
+        throws: copy(@Event\run\throws)
         Event\run(1; mode = 2)
         return: Resource
 
@@ -144,7 +144,7 @@ Action:
     @: resource
     return: int
     use:
-        throws: copy(Event\run\throws)
+        throws: copy(@Event\run\throws)
         Event\run(2; mode = 1 || mode = 4)
         return: resource\value + resource\width
 
@@ -152,14 +152,14 @@ Release:
     int: mode
     @: resource
     close:
-        throws: copy(Event\run\throws)
+        throws: copy(@Event\run\throws)
         Event\run(3; mode = 3 || mode = 4)
 
 Example:
     int: mode
     return: @
     run:
-        throws: copy(bracket\throws) copy(partial\throws)
+        throws: copy(@bracket\throws) copy(@partial\throws)
         Event\events := 0
         int: result \bracket(partial(@Acquire\open; (mode)); partial(@Release\close; (mode)); partial(@Action\use; (mode)))
         return: (result; Event\events)
@@ -169,7 +169,7 @@ Example:
                 return: (-Event\failure; Event\events)
 ```
 
-[Полный исходник](source/lmx/S22.lm3). 795 непробельных символов; 47 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S22.lm3). 800 непробельных символов; 47 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

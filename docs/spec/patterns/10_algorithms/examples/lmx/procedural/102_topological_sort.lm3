@@ -2,7 +2,7 @@ TopoProcedural:
     @: state
     return: int
     run:
-        throws: copy(TopoCount\run\throws) copy(TopoEnqueue\run\throws) copy(TopoRemove\run\throws)
+        throws: copy(@TopoCount\run\throws) copy(@TopoEnqueue\run\throws) copy(@TopoRemove\run\throws)
         int: i 0
         while: i < state\n
             @: row state\graph[i]

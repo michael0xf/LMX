@@ -10,7 +10,7 @@ P0MixNoticeReceiver:
         required: text
         return: @MapNoticeAck
         changed:
-            throws: copy(P0MixThrows)
+            throws: copy(@P0MixThrows)
             @: receiver parent(node)
             @: session receiver\State\session
             @: notice sys\fromLmx(text)
@@ -19,7 +19,7 @@ P0MixNoticeReceiver:
             if: notice\revision > session\document\revision
                 throw: P0MixFailure("P0 notice from a future revision")
             P0MixApply\changed(session)
-            @: receipt (copy(MapNoticeAck))
+            @: receipt (merge(@MapNoticeAck; ()))
             receipt\subscriberId := notice\subscriberId
             receipt\revision := session\parsedRevision
             # One receive may consume newer committed edits as well. Never
@@ -34,12 +34,12 @@ P0MixSubscribe:
     required: session documentOwner
     return: @
     subscribe:
-        throws: copy(P0MixThrows)
+        throws: copy(@P0MixThrows)
         if: session\document != documentOwner\document || session\subscriptionId != 0
             throw: P0MixFailure("P0 subscription owner or duplicate subscription")
         if: P0MixStatus\ready(session) = 0
             throw: P0MixFailure("subscribe after an accepted current bootstrap")
-        @: receiver (copy(P0MixNoticeReceiver))
+        @: receiver (merge(@P0MixNoticeReceiver; ()))
         receiver\State\session := session
         @: subscriber MapOwnerSubscribe\subscribe(documentOwner; receiver\Endpoint; session\parsedRevision)
         session\journalExclusive := 0

@@ -108,7 +108,7 @@ C99Help_media_jo_gif:
             required: request observeWidth observeHeaderBytes observeHeight observeTrailer
             return: int
             check:
-                throws: BridgeLowerError copy(observeWidth\throws) copy(observeHeaderBytes\throws) copy(observeHeight\throws) copy(observeTrailer\throws)
+                throws: BridgeLowerError copy(@observeWidth\throws) copy(@observeHeaderBytes\throws) copy(@observeHeight\throws) copy(@observeTrailer\throws)
                 @C99Help_media_jo_gif\Contracts\ObserveWidth: savedWidth observeWidth
                 @C99Help_media_jo_gif\Contracts\ObserveHeaderBytes: savedHeaderBytes observeHeaderBytes
                 @C99Help_media_jo_gif\Contracts\ObserveHeight: savedHeight observeHeight

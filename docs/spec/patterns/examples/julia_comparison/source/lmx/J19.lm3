@@ -3,7 +3,7 @@ ChannelTotal:
     @: column
     return: int
     value:
-        throws: copy(sum\throws)
+        throws: copy(@sum\throws)
         return: \sum(column) - baseline * length(column)
 
 Example:
@@ -11,5 +11,5 @@ Example:
     int: baseline
     return: @
     run:
-        throws: copy(partial\throws) copy(transpose\throws) copy(map\throws) copy(ChannelTotal\value\throws)
+        throws: copy(@partial\throws) copy(@transpose\throws) copy(@map\throws) copy(@ChannelTotal\value\throws)
         return: map(transpose(rows); partial(@ChannelTotal\value; (baseline)))

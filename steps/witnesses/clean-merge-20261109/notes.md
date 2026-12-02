@@ -10,7 +10,7 @@ Codex ([records/pins/codex-325-merge-review.txt](records/pins/codex-325-merge-re
 лексический родитель действительно не нужен. Два ответа автора 2026-11-08, переданные Codex
 ([records/pins/codex-author-merge-call-no-intercept.txt](records/pins/codex-author-merge-call-no-intercept.txt),
 [records/pins/codex-author-merge-functions-signature.txt](records/pins/codex-author-merge-functions-signature.txt)),
-дословно — в [журнале](../../../LMX_blog/2026-11-08.md): голова-функция вызывается один раз, поле модели вызов не
+дословно — в [журнале](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-08.md): голова-функция вызывается один раз, поле модели вызов не
 перехватывает; `merge(f1, f2)` — по общим правилам структур (f2 без body меняет сигнатуру f1).
 
 ## Норма

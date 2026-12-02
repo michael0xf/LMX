@@ -29,7 +29,7 @@ the expectation is not fitted to it.
 - An unused computed initializer of the data is not executed at entry; a fixture that relied on its effect
   reads the field once.
 - `call(D s)` where the fixture meant the body of `s` over `D` becomes `call(D s\code)`
-  ([a callable is just a Structure](../../../LMX_blog/2026-11-16.md#callable-is-structure)); the kernel gets no
+  ([a callable is just a Structure](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-16.md#callable-is-structure)); the kernel gets no
   rule for it. `f\args` becomes `f\data`: a callable has no part `args`.
 - A fixture whose only purpose is a cancelled behaviour keeps its text and pins the new answer; nine pinned
   answers change, each with its anchor (`pins-changed.tsv`). One fixture gets a value that follows from the

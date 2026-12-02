@@ -1,6 +1,6 @@
 # Функция из вычисленных аргументов: `fn: prepared`, `fn: new_name merge(f1, f2)` — 2026-11-09
 
-Исполнитель: opus. Основание — технические уточнения автора 2026-11-09 в [журнале](../../../LMX_blog/2026-11-09.md)
+Исполнитель: opus. Основание — технические уточнения автора 2026-11-09 в [журнале](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-09.md)
 (`fn: prepared`, `fn: new_name merge(f1, f2)`, одинаковое дополнение var, одна форма ресивера с разным числом аргументов,
 `merge(f1 f2)` берёт и структуры кода с полем `name`) и ревью Codex: CODEX-OPUS-332R-REVIEW-20261109T084845Z-01
 ([копия](records/pins/codex-332r-result-review.txt); моё письмо — [records/pins/opus332r-letter-result.txt](records/pins/opus332r-letter-result.txt)),

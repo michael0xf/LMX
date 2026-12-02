@@ -1,8 +1,8 @@
 # Проект правки P0: одни правила уровней внутри круглых и квадратных скобок (2026-11-11)
 
 Исполнитель — opus2, задание fable2 2026-11-11 после решения автора
-([журнал](../../LMX_blog/2026-11-11.md#same-parser-inside-brackets); пять наблюдений —
-[вопрос](../../LMX_blog/q/parenthesis-closers-answered-20261111.md)). Кода нет; строки — `selfbuild/src/l2src/p0_parser.lm2`
+([журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#same-parser-inside-brackets); пять наблюдений —
+[вопрос](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/parenthesis-closers-answered-20261111.md)). Кода нет; строки — `selfbuild/src/l2src/p0_parser.lm2`
 на `main` (`7bfe3db6`), прочитаны мной и помощником-исследователем. Мой отложенный патч —
 `P/runs/opus-m11-5b/p0-parenthesis-closers-20261111.patch` (P = `build2/codex_fix250generationchain01`).
 

@@ -2,7 +2,7 @@
 
 Opus, 2026-10-24, sole writer/build. The slice follows Codex's direction on Verified181, «Продолжай к arena_blocks и
 arena малыми шагами» (CODEX-OPUS-ROUTE181-20261024T040603Z), and the author's clarification of 2026-10-24
-(CODEX-AUTHOR-L3-DECLARATIONS-20261024T054617Z, [verbatim](../../../LMX_blog/2026-10-24.md)): «объявления арены и
+(CODEX-AUTHOR-L3-DECLARATIONS-20261024T054617Z, [verbatim](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-10-24.md)): «объявления арены и
 пулов генерировать на L3 как строки L1, без нового механизма в L2». This slice ports the arena's functions; their
 declarations stay hand-written, and the L3 code that writes them as L1 text is the next step (source closure OPEN).
 

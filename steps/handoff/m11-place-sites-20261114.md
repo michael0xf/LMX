@@ -217,7 +217,7 @@ namespace. Но `build_place:601` не материализует такие ref
 [Книга](../../provenance/semantics-book.md), строка815, требует сохранять известную
 допущенную Structure-кандидат ссылки при построении вне method data, даже без вызова
 содержащего тела. Это задача общего construction/admission в текущем namespace.
-[R12/R14](../../LMX_blog/q/fable-self-answers-20261110.md) отдельно запрещают исполнять
+[R12/R14](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md) отдельно запрещают исполнять
 computed initializer просто из-за потребления supplied DATA; собственная method data
 имеет свой контракт входа. Их нельзя смешивать.
 

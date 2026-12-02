@@ -3,8 +3,8 @@
 Составил чат «opus2» (Opus 5.5) 2026-11-11 по заданию чата «fable2» (часть Б задания 1). Это чтение кода и измерения;
 код и фикстуры не менялись. Норма: книга — [объявление формой с двоеточием](../../docs/spec/LMX_semantics.ru.md#colon-declares)
 и [видимость](../../docs/spec/LMX_semantics.ru.md#declaration-visibility); журнал —
-[упоминание не раскрывается](../../LMX_blog/2026-11-11.md#known-name-not-expanded); ответы исполнителя Р1–Р3
-([файл](../../LMX_blog/q/fable-self-answers-20261110.md)); план — [M11, подшаг 5а](../../next_core_tasks_v3.md#m11).
+[упоминание не раскрывается](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#known-name-not-expanded); ответы исполнителя Р1–Р3
+([файл](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md)); план — [M11, подшаг 5а](../../next_core_tasks_v3.md#m11).
 
 **Строки.** Номера даны по HEAD `e78b1067`. Код там — срез 353 с прежними именами: `w_var`/`w_body`,
 `lmx_graph_method_var`/`_body`, `lmx_graph_fn_var`. После шага 4 это `w_data`/`w_code`, `lmx_graph_method_data`/`_code`,

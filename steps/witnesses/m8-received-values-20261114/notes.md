@@ -16,14 +16,14 @@ fixedpoint13 и повтор тех же проверок штатным G2 пр
   [грамматика §18](../../../docs/spec/LMX_grammar.ru.md#empty-colon): P0 сохраняет
   единственную анонимную Structure. Значение группы выбирает контракт получателя,
   а не известность головы её первого поля. Пустая группа — присутствующее значение.
-- [Р17](../../../LMX_blog/q/fable-self-answers-20261110.md), пункты 1–3, и
+- [Р17](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md), пункты 1–3, и
   [книга :955](../../../provenance/semantics-book.md): написанная Structure на месте
   значения остаётся данными; standalone-группа ничего не вызывает. Кодом её поля
   становятся при явном выборе тела соответствующим consumer.
 - [Контракт `@`, книга :538 и :593](../../../provenance/semantics-book.md):
   `@: held value` связывает ссылку на полученное Structure-value. Правило о чтении
   внешнего списка аргументов как кода не запускает поля вложенной группы.
-- [Р12](../../../LMX_blog/q/fable-self-answers-20261110.md) и
+- [Р12](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md) и
   [книга :1093](../../../provenance/semantics-book.md): вычисляемое объявление обычных
   данных сохраняет initializer до исполнения соответствующего кода. Ссылка на
   `(int: p touch())`, `length` или `typeof` всей этой Structure не вызывает touch.

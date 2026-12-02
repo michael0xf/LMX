@@ -1,7 +1,7 @@
 # Срез 304 — операнд `merge` «часть вызываемого» `f\args`: args вызываемого как Structure его формалов
 
 fable_pc, 2026-11-07/08. Остаток поручения автора о `merge` (CODEX-OPUS-AUTHOR-FINISH-ASSIGN-MERGE-NATIVE-WALKER-20261107-01;
-пример автора `test(merge(test\args; (a: int: 5)))`, [журнал](../../../LMX_blog/2026-11-07.md)) после среза 303, в его
+пример автора `test(merge(test\args; (a: int: 5)))`, [журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-07.md)) после среза 303, в его
 независимой части: операнд `merge`, записанный частью `args` вызываемого (MERGE-OPERAND-FORMS, [реестр](../../defects.md)).
 Норма — [книга](../../../docs/spec/LMX_semantics.ru.md#whole-arguments) (`mytest\args` — часть `args` вызываемого: формал `c` с
 записанным умолчанием 3 и обязательный `a`; результат `merge` — Structure с `c` = 3 и `a` = 5; `merge` строит новое
@@ -13,7 +13,7 @@ fable_pc, 2026-11-07/08. Остаток поручения автора о `merg
 новой ветви `lmx_call_bind_actuals`, ни соответствующего понижения. Удержание снято 2026-11-08 ответом автора о двух
 методах (CODEX-FABLE-AUTHOR-STRUCTURE-AMBIGUITY-RESOLVED-20261108044825Z-01,
 [копия](records/pins/CODEX-FABLE-AUTHOR-STRUCTURE-AMBIGUITY-RESOLVED-20261108044825Z-01.txt); выдержка дословно в
-[журнале](../../../LMX_blog/2026-11-08.md)): два подходящих метода — отказ по неоднозначности, один — обычное
+[журнале](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-08.md)): два подходящих метода — отказ по неоднозначности, один — обычное
 сопоставление; уточнение автора того же дня (CODEX-FABLE-AUTHOR-IMPLEMENTS-MATCH-20261108T052418Z-01,
 [копия](records/pins/CODEX-FABLE-AUTHOR-IMPLEMENTS-MATCH-20261108T052418Z-01.txt)): применимость метода с формалом `d: S`
 устанавливается при трансляции первой частью `implements`; реализация — срез после CALL-ENTRY-ADMISSION-ORDER.

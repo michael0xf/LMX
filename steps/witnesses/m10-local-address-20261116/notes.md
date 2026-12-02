@@ -13,7 +13,7 @@ Two remnants that slices 412 and 413 recorded:
   instead of the place the bare name reads and writes
   ([the book, unary `@`](../../../docs/spec/LMX_semantics.ru.md#method-reference-assignment));
 - the cancelled refusal of an input without a value
-  ([the author, 2026-11-16](../../../LMX_blog/2026-11-16.md#optional-inputs-required)) still stood in the
+  ([the author, 2026-11-16](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-16.md#optional-inputs-required)) still stood in the
   frontend's static call and whole-argument form and in three places of the walker.
 
 ## What changed
@@ -57,7 +57,7 @@ Fixtures:
   stayed red after the migration and keep the text of the base.
 - The new values of `free_pointer_paths` were derived from the fixture's text and the norm before the run.
 - The rules of the migration are recorded as R37 in
-  [the answers of the executor](../../../LMX_blog/q/fable-self-answers-20261110.md). One of them, given
+  [the answers of the executor](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md). One of them, given
   without a check against the book, was wrong and is withdrawn there: the name of a Structure does not
   stand to the left of `:=`.
 

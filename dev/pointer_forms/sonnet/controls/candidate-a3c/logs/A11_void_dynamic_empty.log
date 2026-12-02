@@ -1,0 +1,14 @@
+C:/Nyasha_Planet/LMX/build2/lmx_dev/native/lmx-dev.exe --root C:/Nyasha_Planet/LMX sandbox-build --cwd C:/Nyasha_Planet/LMX/build2/sonnet-ptr/a3c -- C:/Nyasha_Planet/LMX/build2/opus-lw/stage-a3c/opus-a3c-graph02/graph_trans-prod.exe 0 entry 0 -- run C:/Nyasha_Planet/LMX/dev/pointer_forms/sonnet/controls/programs/A11_void_dynamic_empty.lm3 1 Case\run
+GRAPH-BEFORE-BEGIN
+Case:
+    int: seen 0
+    run: ([]: a []) (:= (data \ seen) ((length a) + 42))
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Case:
+    int: seen 42
+    run: ([]: a []) (:= (data \ seen) ((length a) + 42))
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

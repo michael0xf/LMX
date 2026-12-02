@@ -1,0 +1,10 @@
+# S4D_holder_computed_reads_graph: the computed declaration of the graph reads i in the holder's scope: the graph's i is 5, the working copy 9 is the activation's (a4b answers 46). A ruling to confirm: this moves a computed place read by path after a code assignment
+# Form: int: j (i + 1), read by path after i := 9
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    int: i 5
+    int: j (i + 1)
+    run:
+        i := 9
+        data\seen := data\j + 36

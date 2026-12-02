@@ -624,6 +624,15 @@ case("S4_path_first_write_in_place_by_path", "@(data\\p) taken before the first 
      ["@@int: early @(data" + BS + "p)", "data" + BS + "p := @(data" + BS + "i)", "data" + BS + "seen := " + BS + "(" + BS + "early) + 37"], "exit 0", "int: seen 42", STEP4,
      "the address of the graph's p is taken by its path before its first write: the write is in place (the path step opens the record with the room of its value), so the read through the early pointer sees the value")
 
+# ---- Plan 29.12 step 4d, the holder's scope (Opus, 2 December): every name in a graph record's written value resolves in the scope of the Structure that HOLDS the record, never through the running activation's
+# rows (the working copies of its CODE). Written before the switch in lmx_graph_select_binding; on a4b both answer by the rows (run 5; seen 46).
+case("S4D_holder_nested_group", "@@int: pp @(p), p opened by the path read of pp", "assign", ["int: i 5", "@int: p", "@@int: pp @(p)"],
+     ["data" + BS + "p := @(data" + BS + "i)", "data" + BS + "seen := " + BS + "(" + BS + "(data" + BS + "pp)) + 37"], "exit 0", "int: seen 42", STEP4,
+     "the name p inside the group `(p)` of a graph record's value is the holder's p (the graph's), not the working copy of the activation: the path write and the read through data" + BS + "pp meet in one place")
+case("S4D_holder_computed_reads_graph", "int: j (i + 1), read by path after i := 9", "read", ["int: i 5", "int: j (i + 1)"],
+     ["i := 9", "data" + BS + "seen := data" + BS + "j + 36"], "exit 0", "int: seen 42", STEP4,
+     "the computed declaration of the graph reads i in the holder's scope: the graph's i is 5, the working copy 9 is the activation's (a4b answers 46). A ruling to confirm: this moves a computed place read by path after a code assignment")
+
 names = [r[0] for r in ROWS]
 assert len(names) == len(set(names)), "two controls share a name"
 head = "program\tform\tcheck\texpected\texpected printed line after the run\trule"

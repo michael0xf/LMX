@@ -1,7 +1,6 @@
 Observed:
     int: value 0
-Args:
-    7
+@: Args (7)
 D:
     int: x
     use:

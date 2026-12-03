@@ -2486,12 +2486,11 @@ fn: lm_graph_emit_block (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: code; c.Lmx@: body;
         # Computed receiver arguments run at this line through the same binder
         # as the interpreter. Its actual holder owns the construction binding.
         if: head = state\w_fn || head = state\w_sub
-            if: c.lmx_graph_fn_written(g, statement) = 0
-                c.fputs("        if: lmx_graph_fn_apply(l2_g, ", f)
-                status := lm_graph_emit_address(g, f, code, body)
-                if: status != 0
-                    return: status
-                c.fprintf(f, ", %zuU) != 0\n            %s\n", i, leave_failure)
+            c.fputs("        if: lmx_graph_fn_apply(l2_g, ", f)
+            status := lm_graph_emit_address(g, f, code, body)
+            if: status != 0
+                return: status
+            c.fprintf(f, ", %zuU) != 0\n            %s\n", i, leave_failure)
             i := i + 1U
             continue
         if: head = state\w_fm

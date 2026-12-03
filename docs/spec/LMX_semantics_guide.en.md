@@ -479,7 +479,7 @@ In the version with const, consuming a result inside Call has these outcomes, as
 | `D\const\Inner()` | The path finds the same Inner; result admission fails for the same missing result description. |
 | A pointer call to that Inner, or `call(@D\const\Inner)` | The target still has const as its parent; consuming a result fails. |
 
-A direct result-consuming call from R0 follows the same rule. Two pointers to one Inner address use the same DATA, however they acquired the address. The two-argument call supplies actuals without substituting another parent. Neither finding a name nor storing its pointer elsewhere changes the target's parent.
+The same outcomes apply to a result consumed in R0. In `call(args code)` the arguments fill inputs declared in `parent(code)`.
 
 A Structure declaration already binds its name permanently in the frame. When an explicit `D\const\Inner` path accesses the graph, frame modifiers do not apply. Each step selects a physical field, and writes obey the selected slot's ordinary type and storage rules. [DATA declarations and physical paths](LMX_semantics.en.md#data-root-declaration-execution).
 

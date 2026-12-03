@@ -441,12 +441,6 @@ def merge(root: Path, baseline: Path, path_map, revision):
     for identifier, item in known.items():
         if identifier not in baseline_texts and item['row']['p0'] == 'NOT_RUN':
             item['row']['p0'] = '-'
-        if identifier not in baseline_texts:
-            note = item['row']['note']
-            if note.startswith('добавлено или изменено редакцией '):
-                item['row']['note'] = re.sub(
-                    r'^добавлено или изменено редакцией \d{4}-\d{2}-\d{2};',
-                    f'добавлено или изменено редакцией {revision};', note)
     by_hash = {}
     for identifier, item in sorted(known.items()):
         digest = sha(item['data'])

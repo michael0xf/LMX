@@ -8,8 +8,8 @@ Sonnet, 29 ноября 2026. Поручения Codex `LMX-NOV29-BINDING-TEST-M
 
 ## Опись
 
-Опись строит [inventory.py](inventory.py) по ревизии из [revision.txt](revision.txt).
-Файлы: [files.tsv](files.tsv) (по строке на файл) и [summary.tsv](summary.tsv)
+Опись строит [inventory.py](../../dev/test_migration/sonnet/inventory.py) по ревизии из [revision.txt](../../dev/test_migration/sonnet/revision.txt).
+Файлы: [files.tsv](../../dev/test_migration/sonnet/files.tsv) (по строке на файл) и [summary.tsv](../../dev/test_migration/sonnet/summary.tsv)
 (по каталогам). Прогонов и сборок не было.
 
 | Исполнитель | Файлов | Исходников `.lm2/.lm3/.lmx` | Кандидатов на правку | Из них в штатных списках |
@@ -44,7 +44,7 @@ Sonnet, 29 ноября 2026. Поручения Codex `LMX-NOV29-BINDING-TEST-M
 Задания: [Helper](../../dev/test_migration/sonnet/TASK-HELPER.md), [Haiku](../../dev/test_migration/sonnet/TASK-HAIKU.md).
 
 Из моих 58 кандидатов 54 имеют одноимённый вариант в `tests/l2`: пары в
-[pairs.tsv](pairs.tsv). Обе копии каждой пары переводит Haiku одним итоговым
+[pairs.tsv](../../dev/test_migration/sonnet/pairs.tsv). Обе копии каждой пары переводит Haiku одним итоговым
 текстом. У меня остаются три машинных модуля `selfbuild/tests/cdoor/`,
 `selfbuild/tests/os/unit_os_prologue.lm2`, списки и приёмка.
 

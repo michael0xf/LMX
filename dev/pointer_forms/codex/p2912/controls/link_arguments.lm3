@@ -1,0 +1,16 @@
+Parts: 2 7
+Observed:
+    int: seen 0
+Sink:
+    int: a
+    int: b
+    int: c
+    int: d
+    digits:
+        Observed\seen := a * 1000 + b * 100 + c * 10 + d
+    end: digits
+Case:
+    direct:
+        Sink\digits(1; 2; 7; 4)
+    middle:
+        Sink\digits(1; Parts; 4)

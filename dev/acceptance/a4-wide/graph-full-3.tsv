@@ -109,7 +109,7 @@ marks_independent_supplied	graph	tests/graph/marks_independent_supplied.lm3	0 1 
 marks_private_supplied	graph	tests/graph/marks_private_supplied.lm3	0 1 0	
 marks_required_code	graph	tests/graph/marks_required_code.lm3	0 1 0	
 merge_arguments	graph	tests/graph/merge_arguments.lm3	0 1 0	
-merge_nested_part	graph	tests/graph/merge_nested_part.lm3	0 1 0	
+merge_nested_part	graph	tests/graph/merge_nested_part.lm3	1 1 3	
 named_arguments	graph	tests/graph/named_arguments.lm3	0 1 0	
 node_inner_read	graph	tests/graph/node_inner_read.lm3	0 1 0	
 node_structure_given	graph	tests/graph/node_structure_given.lm3	0 1 0	

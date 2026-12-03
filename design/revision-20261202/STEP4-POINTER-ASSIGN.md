@@ -84,7 +84,8 @@ Opus подтверждает.
   движутся ровно по описи `dev/pointer_forms/sonnet/pnx/ROWS.md` (`merge_held` 3→4, `own_initializer` 5→11,
   `known_data_deferred` →11, `merge_nested_part` ok→3, `merge_reference` →3, `received_field_read_refused` —
   исполняется до конца, `calls 0`); переведённые программы — по вердиктам `MIGRATION-POINTER-FORM.md`.
-Открыто: у `checks_data_read_not_reference` эталон и заголовок уже по правилу 4c (`seen 5`), но ожидаемый код выхода
-в списке набора `dev/acceptance/a4-wide/graph-full-1.tsv` (и `row-provenance.tsv`) ещё старый (`2`) — поправить
-список тем же правилом; приём указателя-актуала в удержанное DATA; строки с текстом вне нормы — фаза B.
+Повторный прогон по правилу 4c закрепил `checks_data_read_not_reference` как `0 1 0`. Строка с `seen 5`
+проходит в интерпретаторе и обоих нативных режимах. Удержанное DATA остаётся открытым. При вложенной передаче
+указателя внешний метод после возврата видит 7 вместо 9. Строки с текстом вне нормы остаются в фазе B.
+[Наблюдения и контроли](../../dev/pointer_forms/codex/p2912/STEP4-FOLLOWUP.md)
 

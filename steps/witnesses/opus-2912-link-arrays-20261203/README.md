@@ -105,3 +105,7 @@ python -I -B "$p/replay_step5.py" raw-array "$work/raw-array"
 label="raw-array-$(date +%Y%m%d-%H%M%S)"
 bash dev/leaf_writer/opus/l1/lw_build.sh "$label" "$work/raw-array/tree" a4e
 ```
+
+## Перевод 20 программ набора
+
+Для 16 программ изменена запись формала, ещё для четырёх указана цель адреса. На `c5dir2` официальный `graph-check` сравнил результат и все байты графа у каждого из 20 переведённых входов. Совпали 19 программ во всех трёх режимах. У `declarg_outer_name_literal_length` во всех режимах получено 5 при ожидаемом 6. Прямой запуск прежнего исходника также дал 5. [До и после перевода](migration-20-probes.tsv) · [60 результатов официального прогона](migration-20-modes.tsv)

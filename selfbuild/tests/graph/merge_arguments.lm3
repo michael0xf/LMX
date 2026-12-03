@@ -3,7 +3,7 @@
 fn: mytest (int: c 3; int: a) int
     return: c * 10 + a
 fn: wrap (int: x) int
-    return: mytest(merge(mytest\args; (int: a x)))
+    return: mytest(merge(mytest\args, (int: a x)))
 sub: main () (
     AV:
         int: a 8
@@ -17,14 +17,14 @@ sub: main () (
     int: kept 0
     int: after 0
 )
-    r := mytest(merge(mytest\args; (int: a 5)))
-    both := mytest(merge(mytest\args; (int: c 4; int: a 6)))
-    nested := mytest(merge(merge(mytest\args; (int: c 2)); (int: a 7)))
-    named := mytest(merge(mytest\args; AV))
-    model := mytest(merge(AV; (int: c 1)))
+    r := mytest(merge(mytest\args, (int: a 5)))
+    both := mytest(merge(mytest\args, (int: c 4; int: a 6)))
+    nested := mytest(merge(merge(mytest\args, (int: c 2)), (int: a 7)))
+    named := mytest(merge(mytest\args, AV))
+    model := mytest(merge(AV, (int: c 1)))
     body := wrap(9)
-    appended := merge(AV; (int: z 9))\z
-    kept := merge(AV; (int: a 2))\a + AV\a
+    appended := merge(AV, (int: z 9))\z
+    kept := merge(AV, (int: a 2))\a + AV\a
     after := mytest(a := 1)
 main()
 int: r main\data\r

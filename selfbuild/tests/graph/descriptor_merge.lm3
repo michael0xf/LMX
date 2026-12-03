@@ -9,7 +9,7 @@ fn: f1 (int: a; int: b 2) int
 fn: f2 (int: b 7) int
 int: descriptor_parts length(f2)
 sub: main () (
-    @: R merge(f1; f2)
+    @: R merge(f1, f2)
     fn: g R
     int: r1 0
     int: r2 0

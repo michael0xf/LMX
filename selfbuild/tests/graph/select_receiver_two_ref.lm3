@@ -12,5 +12,5 @@ sub: main () (
     B(int: b 2)
 )
     @: shared node[0]
-    shared\Observed\seen := f(merge(A; B); 3)
+    shared\Observed\seen := f(merge(A, B), 3)
 main()

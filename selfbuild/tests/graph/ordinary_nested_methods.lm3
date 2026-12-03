@@ -54,9 +54,9 @@ fn: touch () int
         data\count := data\count + 1
         return: data\count
 )
-call(D; C)
+call(D, C)
 int: from_data D\out
-call(D; C)
+call(D, C)
 int: from_data_again D\out
 int: data_count D\leaf\data\count
 int: code_count C\code_leaf\data\count

@@ -4,7 +4,7 @@
 # nothing is opened --; the path `S\f` is reached when the record runs and is ambiguous: 3. The label is written
 # immediately before it: `Log\before` 1, `Log\after` 0.
 @: Log (int: before 0; int: after 0)
-@: D (S(f(int: v 11); f(int: v 12)); C(@: p S\f))
+@: D (S(f(int: v 11), f(int: v 12)); C(@: p S\f))
 Log\before := 1
 call(code := D\C)
 Log\after := 1

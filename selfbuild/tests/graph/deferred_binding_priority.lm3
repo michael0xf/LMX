@@ -31,7 +31,7 @@ fn: local_method () int (
     x := 12
     written_result := sink(x)
 )
-call(D; Code)
+call(D, Code)
 int: from_formal D\formal_result
 int: from_own D\own_result
 int: from_method D\method_result

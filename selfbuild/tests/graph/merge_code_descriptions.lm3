@@ -27,7 +27,7 @@ sub: main () (
 )
     r1 := h(1)
     r2 := two(2)
-    r3 := h(1; 7)
+    r3 := h(1, 7)
 main()
 int: r1 main\data\r1
 int: r2 main\data\r2

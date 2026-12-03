@@ -27,7 +27,7 @@ sub: main () (
             int: calls 0
         code: (data\calls := data\calls + 1; int: last a; return: last * 3 + k)
     fn: prepared
-    fn: unread merge(prepared; (int: tick bump()))
+    fn: unread merge(prepared, (int: tick bump()))
     int: r1 0
     int: r2 0
 )

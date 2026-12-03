@@ -16,12 +16,12 @@ sub: main () (
     int: second_s 0
 )
     call(Self)
-    call(data; Self)
+    call(data, Self)
     first_i := \(data\ip)
     first_s := data\p\v
     Self\ip := @j
     Self\p := B
-    call(data; Self)
+    call(data, Self)
     second_i := \(data\ip)
     second_s := data\p\v
 main()

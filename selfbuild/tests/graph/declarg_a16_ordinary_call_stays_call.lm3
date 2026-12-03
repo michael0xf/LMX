@@ -12,5 +12,5 @@ fn: h (int: x 3; int: y 6) int
     return: x * 10 + y
 sub: main ()
     @: shared node[0]
-    shared\Observed\seen := h(producer(); 4)
+    shared\Observed\seen := h(producer(), 4)
 main()

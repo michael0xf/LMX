@@ -7,5 +7,5 @@ sub: main () (
     A()
     int: dest 0
 )
-    dest := merge(A; tap())
+    dest := merge(A, tap())
 main()

@@ -16,6 +16,6 @@ fn: bar () int
     shared\Observed\seen := shared\Observed\seen + 10
     return: 2
 
-sub: main (D(); C(foo(); bar()))
+sub: main (D(); C(foo(), bar()))
     C(D)
 main()

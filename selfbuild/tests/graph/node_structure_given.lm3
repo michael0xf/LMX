@@ -10,7 +10,7 @@ sub: main () (
     Bump:
         node\hits := hits + 1
 )
-    call(D; Bump)
+    call(D, Bump)
 main()
 int: seen main\data\hits
 int: kept main\data\D\hits

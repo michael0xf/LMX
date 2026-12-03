@@ -14,8 +14,8 @@ fn: f2 (int: a; int: b) int
 fn: g merge(f1, f2)
 k := 5
 int: r1 f1(1)
-int: r2 g(1; 2)
-int: r3 g(3; 4)
+int: r2 g(1, 2)
+int: r3 g(3, 4)
 int: c1 f1\data\calls
 int: c2 g\data\calls
 int: s1 f1\data\seen

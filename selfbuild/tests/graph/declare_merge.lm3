@@ -16,8 +16,8 @@ sub: main () (
         R: A B
     S: S
     S: S
-    @: R merge(A; B)
-    @: R merge(B; A)
+    @: R merge(A, B)
+    @: R merge(B, A)
 ) ()
 main()
 int: first main\data\[0]R\y

@@ -8,6 +8,6 @@ sub: main () (
         int: f 1
     int: r 0
 )
-    r := merge(M; f: 3)\f
+    r := merge(M, f: 3)\f
 main()
 int: r main\data\r

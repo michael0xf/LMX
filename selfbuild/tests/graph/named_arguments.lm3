@@ -32,7 +32,7 @@ int: colon_call tst(a: 5)
 int: calls a\data\calls
 int: defaulted tst()
 int: reordered tst(a:=1; c:=2)
-int: mixed tst(6; a:=1)
+int: mixed tst(6, a:=1)
 fn: inside () int
     return: tst(a := 8)
 int: no_dynamic_label inside()

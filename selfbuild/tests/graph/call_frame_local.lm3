@@ -69,14 +69,14 @@ sub: main () (
     shared\Observed\local_source := local\data\x
     shared\Observed\snapshot_result := snapshot()
     shared\Observed\snapshot_source := snapshot\data\x
-    shared\Observed\supplied := fncall(A; f\data; int; f\code)
-    shared\Observed\lazy := fncall(f\data; int; f\code)
-    shared\Observed\own := fncall(int; Self)
-    shared\Observed\separate := fncall(D; int; Add)
-    shared\Observed\explicit := fncall(A; D; int; Add)
+    shared\Observed\supplied := fncall(A, f\data, int, f\code)
+    shared\Observed\lazy := fncall(f\data, int, f\code)
+    shared\Observed\own := fncall(int, Self)
+    shared\Observed\separate := fncall(D, int, Add)
+    shared\Observed\explicit := fncall(A, D, int, Add)
     call(Step)
-    call(D; Step)
-    call(A; D; Step)
+    call(D, Step)
+    call(A, D, Step)
     shared\Observed\count := shared\Counter\calls
     shared\Observed\original := D\a
 end: main

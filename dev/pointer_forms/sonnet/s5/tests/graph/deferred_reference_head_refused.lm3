@@ -13,4 +13,4 @@ fn: touch () int
     p()
     before := 2
 )
-call(D; Code)
+call(D, Code)

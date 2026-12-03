@@ -32,7 +32,7 @@ fn: outer () int (
     return: r * 10 + bump\data\n + k * 100
 int: first outer()
 int: second outer()
-int: by_path fncall(int; outer\data\triple)
+int: by_path fncall(int, outer\data\triple)
 call(outer\data\bump)
 int: calls outer\data\triple\data\calls
 int: bumps outer\data\bump\data\n

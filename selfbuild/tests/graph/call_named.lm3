@@ -25,7 +25,7 @@ sub: main () (
 call(data := main\data\Vars; code := main\data\Bump)
 call(code := main\data\Bump; data := main\data\Vars)
 int: named fncall(data := main\data\Vars; return := int; code := main\data\Read)
-int: mixed fncall(main\data\Vars; code := main\data\Read; return := int)
+int: mixed fncall(main\data\Vars, code := main\data\Read; return := int)
 int: with_args fncall(args := main\data\Args; data := main\data\Vars; return := int; code := main\data\Add)
 main()
 int: in_method main\data\in_method

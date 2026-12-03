@@ -5,8 +5,8 @@ sub: main () (
         int: a 1
     N:
         int: a 5
-    @: R merge(M; N; (@int: p @N\a))
-    @: S merge(M; (@int: p @N\a); N)
+    @: R merge(M, N, (@int: p @N\a))
+    @: S merge(M, (@int: p @N\a), N)
     int: m_a 0
     int: n_a 0
 )

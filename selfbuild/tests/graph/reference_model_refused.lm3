@@ -6,6 +6,6 @@ sub: main () (
     B(int: v 2)
     @: x A
 )
-    call(data; F)
+    call(data, F)
 main()
 int: seen main\data\x\v

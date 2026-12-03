@@ -15,7 +15,7 @@ sub: main () (
     int: seen 0
 )
     call(Self)
-    call(D; Worker)
+    call(D, Worker)
     seen := Self\x
 main()
 int: seen main\data\seen

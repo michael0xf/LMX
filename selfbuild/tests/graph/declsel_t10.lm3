@@ -12,5 +12,5 @@ sub: main (M(int: x 0); S(int: x 7))
         return: v\x
     fn: f (int: a; required: int: b) int
         return: a * 10 + b
-    shared\Observed\seen := f(3; 4)
+    shared\Observed\seen := f(3, 4)
 main()

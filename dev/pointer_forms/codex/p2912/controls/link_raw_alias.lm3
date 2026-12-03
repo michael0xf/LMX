@@ -1,0 +1,27 @@
+Model:
+    int: x 7
+Other:
+    int: x 3
+Empty:
+Observed:
+    int: seen 0
+    int: made 0
+Factory:
+    return: lmx
+    produce:
+        Observed\made := Observed\made + 1
+        return: @Model
+    end: produce
+
+Case:
+    run:
+        lmx: source @Model
+        []@: dest [@(Other\x)]
+        @: old
+        old := dest[0]
+        dest := source
+        @: now
+        now := dest[0]
+        Other\x := 9
+        Model\x := 8
+        Observed\seen := (\now) * 10 + (\old)

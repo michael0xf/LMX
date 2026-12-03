@@ -517,14 +517,14 @@ An **Expression** is a Structure consumed as an expression. Its evaluation belon
 
 Methods are ordinary Structures declared in DATA. Let `C` be the selected executable Structure. Its actual parent, `parent(C)`, serves as DATA: it describes the input variables and result. A reference or path used to find `C` preserves that parent.
 
-`call(C)` calls `C` without a separate argument Structure. In `call(A C)`, Structure `A` contains the actual arguments; `C()` and `C(args)` express the corresponding calls by name. Error handlers in `catch` use the same organization: shared DATA and nested named CODE bodies whose actual parent is that DATA. The [semantics of calls](LMX_semantics.en.md#call-receivers) and [handlers](LMX_semantics.en.md#catch-common-model) explains execution.
+`call(@C)` calls `C` without a separate argument Structure. In `call(@A @C)`, Structure `A` contains the actual arguments; `C()` and `C(args)` express the corresponding calls by name. Error handlers in `catch` use the same organization: shared DATA and nested named CODE bodies whose actual parent is that DATA. The [semantics of calls](LMX_semantics.en.md#call-receivers) and [handlers](LMX_semantics.en.md#catch-common-model) explains execution.
 
 P0 preserves CODE nesting and bare names as parts of the source graph. Using these Structures in CODE/Expression follows ordinary method resolution and the [actual-parent guard](LMX_semantics.en.md#expression-structure-parent-guard).
 
 <a id="no-inference"></a>
 #### 3.1.1 Write every argument boundary
 
-Whitespace separates fields; it does not infer a call from a method's arity. Let `A` and `C` be existing Structures. In `b: merge A C`, the body contains three neighboring atoms, `merge`, `A`, and `C`. To give `merge` a body, write `merge(A C)`, `merge: A C`, or a vertical Frame. Likewise, `print: getTypedValue values[i]` does not invent a nested `getTypedValue(values[i])`.
+Whitespace separates fields; it does not infer a call from a method's arity. Let `A` and `C` be existing Structures. In `b: merge A C`, the body contains three neighboring atoms, `merge`, `A`, and `C`. To give `merge` a body and pass the whole Structures, write `merge(@A @C)`, `merge: @A @C`, or a vertical Frame. Likewise, `print: getTypedValue values[i]` does not invent a nested `getTypedValue(values[i])`.
 
 The rule is the same for every head: source notation determines nesting. For example, `args: int(v, j)` and `args: (int: v j)` explicitly place the `int` Frame inside `args`. In this declaration, `v` is the variable name and `j` its initializer.
 
@@ -552,7 +552,7 @@ Struct:
 
 Here `A`–`E` denote existing Structures. Each `merge` receives two sources, while `copy` receives one. Each call keeps its own body.
 
-A group around a call is also retained: `f(copy(A))` directly contains the `copy` call, `f((copy(A)))` contains a group with that call, and `f(arg0 := (copy(A)))` supplies the group to the named input `arg0`. Explicit calls inside groups are evaluated as demanded by the receiving method.
+A group around a call is also retained: `f(copy(@A))` directly contains the `copy` call, `f((copy(@A)))` contains a group with that call, and `f(arg0 := (copy(@A)))` supplies the group to the named input `arg0`. Explicit calls inside groups are evaluated as demanded by the receiving method.
 
 #### 3.1.2 Declarations supplied as data
 

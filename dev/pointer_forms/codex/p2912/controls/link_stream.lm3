@@ -1,0 +1,57 @@
+Parts: 2 7
+Nested: Parts 4
+Empty:
+Observed:
+    int: seen 0
+    int: order 0
+    int: calls 0
+Factory:
+    return: lmx
+    pair:
+        Observed\calls := Observed\calls + 1
+        Observed\order := Observed\order * 10 + 2
+        return: @Parts
+    end: pair
+
+Mark:
+    int: value
+    return: int
+    first:
+        Observed\order := Observed\order * 10 + 1
+        return: value
+    last:
+        Observed\order := Observed\order * 10 + 3
+        return: value
+    end: last
+
+Sink:
+    int: a
+    int: b
+    int: c
+    int: d
+    take:
+        Observed\seen := a * 1000 + b * 100 + c * 10 + d
+    end: take
+
+Case:
+    plain:
+        Sink\take(1; 2; 7; 4)
+    middle:
+        Sink\take(1; Parts; 4)
+    computed:
+        Sink\take(1; Factory\pair(); 4)
+    ordered:
+        Sink\take(Mark\first(1); Factory\pair(); Mark\last(4))
+    nested:
+        Sink\take(1; Nested)
+    empty:
+        Sink\take(1; Empty; 2; 7; 4)
+    twice:
+        Sink\take(Factory\pair(); Factory\pair())
+    named:
+        Sink\take(a := 1; Parts; d := 4)
+    skipped:
+        if: 0
+            Sink\take(Mark\first(1); Factory\pair(); Mark\last(4))
+        ---
+        Observed\seen := 1

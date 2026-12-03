@@ -119,8 +119,8 @@ DEREF_PLACES = {
 }
 
 
-def set_observation(graph, name, value, *, indent=4, initial=0):
-    field = " " * indent + f"int: {name} "
+def set_observation(graph, name, value, *, indent=4, initial=0, type_name="int"):
+    field = " " * indent + f"{type_name}: {name} "
     changed, count = re.subn("^" + re.escape(field + str(initial)) + "$", field + str(value), graph, flags=re.M)
     if count != 1:
         raise ValueError(f"expected one initial {name} field")

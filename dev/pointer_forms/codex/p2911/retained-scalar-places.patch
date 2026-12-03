@@ -1,0 +1,179 @@
+--- a/src/l2src/lmx_graph_run.lm2
++++ b/src/l2src/lmx_graph_run.lm2
+@@ -1993,6 +1993,77 @@
+     return
+ end: lmx_graph_retain_place
+-
++
++# The physical scalar row for an established leaf or a pending scalar initializer.
++# Looking up the requirement leaves the written default deferred.
++fn: lmx_graph_retained_scalar_type (c.LmxGraph@: g; @: raw) c.Lmx@
++    c.Lmx@: held 0
++    c.Lmx@: leaf 0
++    c.Lmx@: candidate 0
++    int: presence 0
++    int: known 0
++    size_t: width 0U
++    raw := c.lmx_graph_binding_leaf(g, raw)
++    if: c.lmx_graph_leaf_read(g, raw, @ held, @ width) = 0
++        if: c.lmx_graph_leaf_absent(held) != 0
++            held := c.lmx_types_absent_of(held)
++        ---
++    else:
++        if: c.lmx_graph_record_class(g, raw) = c.LMX_TYPE_CTOR_DECLARATION
++            c.lmx_graph_declaration_parts(g, raw, @ leaf, @ held, @ candidate, @ presence, @ known)
++        else:
++            if: lmx_graph_deferred_kind(g, raw) = 1
++                held := c.lmx_graph_row_description(g, c.lmx_graph_name_of(g, raw))
++            ---
++        ---
++    if: held != 0 && c.lmx_types_payload_kind(held) = 1 && c.lmx_primitive_profile_scalar(c.lmx_types_row_of(held)) != 0
++        return: held
++    return: 0
++end: lmx_graph_retained_scalar_type
++
++# The supplied leaf already contains the admitted scalar, including the distinction
++# between zero and absence. The row ABI transfers that value at the owner's existing
++# address; a deferred default has no physical frame address to preserve yet.
++fn: lmx_graph_retained_scalar_copy (c.LmxGraph@: g; c.LmxGraphWork@: owner; c.LmxGraphWork@: row; c.Lmx@: wanted; int: install) int
++    c.Lmx@: given 0
++    c.Lmx@: held 0
++    size_t: source_size 0U
++    size_t: target_size 0U
++    c.LmxPool@: pool 0
++    const: (c.LmxScalarABI@: abi c.lmx_primitive_profile_scalar(c.lmx_types_row_of(wanted)))
++    if: abi = 0 || abi\copy = 0 || c.lmx_graph_leaf_read(g, row\cell, @ given, @ source_size) != 0
++        return: 4
++    if: lmx_graph_retained_scalar_type(g, (cast: (@) owner\cell)) != wanted
++        return: 4
++    if: given != wanted && (c.lmx_graph_leaf_absent(given) = 0 || c.lmx_types_absent_of(given) != wanted)
++        return: 4
++    if: given = wanted && source_size != abi\size
++        return: 4
++    if: c.lmx_graph_leaf_read(g, owner\cell, @ held, @ target_size) = 0
++        pool := c.lmx_range_cell_pool(g\arena, owner\cell)
++        if: pool = 0 || pool\kind != c.LMX_KIND_PRIMITIVE || pool\type != c.LMX_TYPE_LEAF || pool\type_ref != (cast: (@) wanted)
++            return: 4
++        if: held = wanted && target_size != abi\size
++            return: 4
++        if: install != 0
++            if: given = wanted && abi\copy(owner\cell, row\cell) != 0
++                return: 4
++            c.Lmx@@: prefix (cast: (c.Lmx@@) ((cast: (char@) owner\cell) - sizeof(@)))
++            prefix[0] := given
++        ---
++    else:
++        if: install != 0
++            owner\cell := (cast: (@) row\cell)
++        ---
++    if: install != 0
++        c.LmxWalkValue@: value (cast: (c.LmxWalkValue@) (@ owner\value))
++        c.memcpy((cast: (@) value), (cast: (const: @) (@ row\value)), c.sizeof(c.LmxWalkValue))
++        if: value\ref = row\cell
++            value\ref := (cast: (@) owner\cell)
++        owner\expected_kind := row\expected_kind
++        owner\loaded := (owner\loaded & -2) | (row\loaded & 1)
++    return: 0
++end: lmx_graph_retained_scalar_copy
++
+ # A supplied pointer has already passed ordinary admission into a temporary frame leaf. Transfer that state to
+ # the owning frame leaf at its original value address. Both records must represent the same pointer TypeRef.
+ # The pool check ensures that even the absent destination owns room for a pointer. Nothing computes or allocates
+@@ -2052,7 +2123,7 @@
+-
++
+ # Complete all admissions and physical destination checks before installing the first update. Bit 128 is local
+ # to the pair of passes on a newly opened frame. It is cleared as the prepared row becomes a transparent view.
+-fn: lmx_graph_retained_pointers (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.LmxGraphFrame@: outer; int: install) int
++fn: lmx_graph_retained_values (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.LmxGraphFrame@: outer; int: install) int
+     c.LmxGraphWork@: row 0
+     c.LmxGraphWork@: owner 0
+     size_t: i 0U
+@@ -2067,7 +2138,12 @@
+             owner := lmx_graph_work_target(outer\rows + at)
+             if: owner = 0
+                 return: 4
+-            status := lmx_graph_retained_pointer_copy(g, owner, row, install)
++            c.Lmx@: scalar lmx_graph_retained_scalar_type(g, (cast: (@) row\cell))
++            if: scalar != 0
++                status := lmx_graph_retained_scalar_copy(g, owner, row, scalar, install)
++            else:
++                status := lmx_graph_retained_pointer_copy(g, owner, row, install)
++            ---
+             if: status != 0
+                 return: status
+             if: install != 0
+@@ -2076,7 +2152,7 @@
+             ---
+         i := i + 1U
+     return: 0
+-end: lmx_graph_retained_pointers
++end: lmx_graph_retained_values
+-
++
+ # One working row of the data of a call: raw is the declaration the field index of data stands for -- the field read through
+ # lmx_graph_binding_leaf, or one of the declarations given to its modifiers. The row keeps the field as written as the record
+@@ -2145,7 +2221,11 @@
+     size_t: retained_at 0U
+     c.LmxGraphWork@: owner 0
+     c.Lmx@: pointer_type lmx_graph_formal_pointer_type(g, raw)
+-    if: retained != 0 && pointer_type != 0
++    c.Lmx@: scalar_type 0
++    c.LmxWalkValue: supplied_ref
++    if: retained != 0 && pointer_type = 0
++        scalar_type := lmx_graph_retained_scalar_type(g, raw)
++    if: retained != 0 && (pointer_type != 0 || scalar_type != 0)
+         retained_at := lmx_graph_retained_index(retained, row, frame\count)
+         if: retained_at < retained\count
+             owner := lmx_graph_work_target(retained\rows + retained_at)
+@@ -2170,12 +2250,28 @@
+         ---
+     ---
+     if: owner != 0
+-        if: (row\loaded & 32) = 0 && c.lmx_graph_is_nil(g, owner\cell) = 0
++        if: (row\loaded & 32) = 0 && (scalar_type != 0 || c.lmx_graph_is_nil(g, owner\cell) = 0)
+             lmx_graph_retain_place(row, retained, retained_at)
+             frame\count := frame\count + 1U
+             return: 0
+         ---
+         row\loaded := row\loaded | 128
++        if: scalar_type != 0
++            if: supplied = 0 && (row\loaded & 32) != 0
++                status := lmx_graph_store_source(g, raw, @ supplied_ref)
++                if: status != 0
++                    return: status
++                supplied := @ supplied_ref
++            ---
++            if: supplied != 0 && (supplied\present = 0 || c.lmx_graph_kind(g, raw) != 10)
++                # Reuse ordinary scalar formal admission below, suppressing the old
++                # initializer before it can execute or supply a value for an explicit absence.
++                status := c.lmx_graph_leaf_write(g, scalar_type, 0, @ raw)
++                if: status != 0
++                    return: status
++                ---
++            ---
++        ---
+     ---
+     if: pointer_type != 0 && supplied != 0
+         # Supply suppresses a written default, including a computed one. Build the row's own prepared pointer
+@@ -2217,7 +2313,7 @@
+     # formal answers absence (5) until a write establishes it (Fable 21). A required formal
+     # is not given a value: the refusal is the required marker's, before any effect.
+     if: (row\loaded & 32) != 0 && supplied != 0 && supplied\present = 0
+-        if: lmx_graph_formal_required(g, data, index) != 0
++        if: lmx_graph_formal_required(g, data, ordinal) != 0
+             return: 5
+         status := lmx_graph_work_snapshot(g, row, raw)
+         if: status = 0
+@@ -2524,9 +2620,9 @@
+         ---
+     ---
+     if: status = 0 && retained != 0
+-        status := lmx_graph_retained_pointers(g, frame, retained, 0)
++        status := lmx_graph_retained_values(g, frame, retained, 0)
+         if: status = 0
+-            status := lmx_graph_retained_pointers(g, frame, retained, 1)
++            status := lmx_graph_retained_values(g, frame, retained, 1)
+         ---
+     ---
+     # No pass over the body here (the author 2026-11-18, journal section 19): a free name is resolved when a consumer needs it as a place (lmx_graph_input_take) or reads it.

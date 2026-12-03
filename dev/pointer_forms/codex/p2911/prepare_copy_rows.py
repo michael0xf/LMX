@@ -1,6 +1,6 @@
 """Prepare 29.11.2 graph rows before executing the first copy candidate.
 
-    python -I -B dev/pointer_forms/codex/p2911/prepare_copy_rows.py [--namespace | --data-arguments | --sources | --nested-sources | --graph-sources | --merge-targets | --parent | --lifetime | --data-result | --explicit-call | --retained | --book-retained] GRAPH NEW_DIRECTORY
+    python -I -B dev/pointer_forms/codex/p2911/prepare_copy_rows.py [--scalar-places | --namespace | --data-arguments | --sources | --nested-sources | --graph-sources | --merge-targets | --parent | --lifetime | --data-result | --explicit-call | --retained | --book-retained] GRAPH NEW_DIRECTORY
 """
 import json
 from pathlib import Path
@@ -85,6 +85,14 @@ SUITES = {
         ("separate", 0, 3, 38, 2),
         ("pointer_control", 0, 3, 799, 0),
         ("pointer", 0, 3, 799, 1),
+    )),
+    "--scalar-places": ("retained_scalar_places", "seed", 5, "retained_scalar_", (
+        ("address", 0, 5, 799, 0),
+        ("deferred", 0, 5, 555, 1),
+        ("supplied", 0, 5, 88, 0),
+        ("separate", 0, 5, 85, 1),
+        ("wide_control", 0, 5, 0, 0),
+        ("wide", 0, 5, 0, 0),
     )),
     "--explicit-call": ("copy_explicit_call", "x", 3, "copy_explicit_", (
         ("control", 0, 3, 4, 0),
@@ -178,6 +186,10 @@ def prepare(graph, destination, suite="receiver"):
         expected = rows["set_observation"](before, field, item, initial=start)
         expected = rows["set_observation"](expected, "seen", seen)
         expected = rows["set_observation"](expected, "calls", calls)
+        if suite == "--scalar-places" and entry in ("wide_control", "wide"):
+            expected = rows["set_observation"](expected, "child_value", 3000000000, type_name="size_t")
+            if entry == "wide":
+                expected = rows["set_observation"](expected, "outer_value", 3000000000, type_name="size_t")
         pin = f"1 1 {code}" if code else "0 1 0"
         entries.append((prefix + entry, "Case\\" + entry, pin, source, expected))
     rows["write_fixtures"](destination, entries)

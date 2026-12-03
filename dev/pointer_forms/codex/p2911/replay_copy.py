@@ -27,8 +27,11 @@ LAYOUT = ("shallow-receiver.patch", "composition-demand.patch", "group-place-pri
 SOURCES = (*LAYOUT, "composition-sources.patch")
 DATA = (*SOURCES, "received-data.patch")
 CALLS = (*DATA, "nested-source-and-call.patch")
+MERGE_NAMES = (*CALLS, "merge-lexical-names.patch")
 CHECKPOINTS = {
-    "merge-names": ((*CALLS, "merge-lexical-names.patch"),
+    "retained-scalars": ((*MERGE_NAMES, "retained-scalar-places.patch"),
+                         "841573d1aa4ec13b12d56ccb766b46b5f2b287cb2a96203ab0cd37c94ff99082"),
+    "merge-names": (MERGE_NAMES,
                     "73b8db45a6413862d1da72cd3e80f09b66fc75ebdaae7d995ca8a126a1e2a619"),
     "calls": (CALLS,
               "dff6c45769f4ef419c57df30f228551ee2ab0b80b5e7dcdb192299de8a1dc6b4"),

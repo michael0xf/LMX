@@ -196,26 +196,6 @@ fn: lm_graph_build_detach (c.LmxGraph@: g; c.Lmx@: record) int
     return: status
 end: lm_graph_build_detach
 
-# Precedence belongs to the builder. Consumers see a binary Lmx [left, operator-word, right], never a token stream.
-fn: lm_graph_build_power (char@: word) int
-    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
-    if: word = state\w_deref
-        return: 8
-    if: word = state\w_star || word = state\w_slash || word = state\w_percent
-        return: 6
-    if: word = state\w_plus || word = state\w_minus
-        return: 5
-    if: word = state\w_lt || word = state\w_le || word = state\w_gt || word = state\w_ge
-        return: 4
-    if: word = state\w_eq || word = state\w_ne
-        return: 3
-    if: word = state\w_and
-        return: 2
-    if: word = state\w_or
-        return: 1
-    return: 0
-end: lm_graph_build_power
-
 # Is the atom spelled bytes the single byte b (`[` 91, `]` 93), or, with b = 0, a decimal number? 1 or 0.
 fn: lm_graph_build_atom_bytes (const: (char@: bytes); size_t: size; int: b) int
     size_t: i 0U
@@ -321,7 +301,13 @@ fn: lm_graph_build_expression (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Field@@: cur
     # The atoms P0 makes of the brackets of an attached index `base[index]` (grammar §22).
     char@: index_open c.lmx_graph_intern("[", 1U)
     char@: index_close c.lmx_graph_intern("]", 1U)
-    int: power 0
+    int: priority 0
+    int: infix 0
+    int: unary 0
+    int: lazy 0
+    int: argument 0
+    int: rhs_min 0
+    char@: compound 0
     int: status 0
     if: item = 0 || out = 0
         return: 2
@@ -335,7 +321,7 @@ fn: lm_graph_build_expression (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Field@@: cur
     if: word != 0 && (word = state\w_plus || word = state\w_minus || word = state\w_deref || word = state\w_at || word = state\w_not)
         if: boundary[0] != 0
             return: 2
-        status := lm_graph_build_expression(g, scope, cursor, 7, boundary, described, @ right)
+        status := lm_graph_build_expression(g, scope, cursor, 130, boundary, described, @ right)
         if: status != 0
             return: status
         expression := c.lmx_graph_lmx(g, 0, 2U)
@@ -347,6 +333,15 @@ fn: lm_graph_build_expression (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Field@@: cur
         status := lm_graph_build_node(g, 0, scope, nd, described, @ left)
         if: status != 0
             return: status
+        ---
+        # P0 has closed this short Frame and selected its next sibling. A new line
+        # at the same or an outer column starts another occurrence in this body.
+        if: nd\kind = c.LM_P0_NODE_FRAME && cursor[0] != 0
+            c.LmP0Frame@: complete lm_graph_p0_frame(nd)
+            c.LmP0Node@: following lm_graph_p0_value(cursor[0])
+            if: (complete\flags & c.LM_P0_FRAME_COLON) != 0U && following\span\line > nd\span\line && following\span\column <= nd\span\column
+                boundary[0] := 1
+            ---
         ---
     ---
     while: cursor[0] != 0 && boundary[0] = 0
@@ -360,7 +355,7 @@ fn: lm_graph_build_expression (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Field@@: cur
         # index and the atom `]`. It binds as a path step does (grammar §22: the chain of fields and indices binds
         # tighter than a prefix operator); the expression is [base, [], index], its index one whole expression.
         if: word = index_open
-            if: 8 < least
+            if: 150 < least
                 break
             if: (nd\flags & c.LM_P0_NODE_SEPARATOR_AFTER) != 0U
                 return: 2
@@ -386,7 +381,7 @@ fn: lm_graph_build_expression (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Field@@: cur
             left := (cast: (@) expression)
             continue
         # The occurrence step is a structural unit after the path operator, not an encoded name.
-        if: word = state\w_deref && 8 >= least
+        if: word = state\w_deref && 150 >= least
             status := lm_graph_build_occurrence(g, item, cursor, boundary, @ right)
             if: status != 0
                 return: status
@@ -399,17 +394,39 @@ fn: lm_graph_build_expression (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Field@@: cur
                 continue
             ---
         ---
-        power := lm_graph_build_power(word)
-        if: power = 0 || power < least
-            break
+        # A write receives the place immediately to its left. Complete an attached path
+        # or prefix place first. The RHS can itself contain an assignment.
+        compound := c.lmx_expr_compound_base(word)
+        if: compound != 0
+            if: least >= 130
+                break
+            rhs_min := 1
+        else:
+            if: word = state\w_deref
+                priority := 150
+                infix := 1
+            else:
+                c.lmx_expr_row(word, @ priority, @ infix, @ unary, @ lazy, @ argument)
+            ---
+            if: infix = 0 || priority < least
+                break
+            rhs_min := priority + 1
+            if: word = c.lmx_graph_intern("**", 2U)
+                rhs_min := priority
+        ---
         if: (nd\flags & c.LM_P0_NODE_SEPARATOR_AFTER) != 0U
             return: 2
         cursor[0] := lm_graph_next_active(lm_graph_p0_next(item))
-        status := lm_graph_build_expression(g, scope, cursor, power + 1, boundary, described, @ right)
+        status := lm_graph_build_expression(g, scope, cursor, rhs_min, boundary, described, @ right)
         if: status != 0
             return: status
         expression := c.lmx_graph_lmx(g, 0, 3U)
         operator := c.lmx_graph_word(g, lm_graph_p0_data(token), lm_graph_p0_length(token))
+        if: compound != 0
+            @: place void left
+            left := operator
+            operator := place
+        ---
         if: expression = 0 || operator = 0 || lm_graph_build_put(g, expression, 0U, left) != 0 || lm_graph_build_put(g, expression, 1U, operator) != 0 || lm_graph_build_put(g, expression, 2U, right) != 0
             return: 1
         left := (cast: (@) expression)
@@ -529,6 +546,15 @@ fn: lm_graph_build_sequence (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.Lm
         count := count + 1U
     if: source != 0
         cursor := lm_graph_next_active(lm_graph_p0_first(source))
+    # Keep the square records in a written result TYPE. The same return record is
+    # available in DATA and CODE; its consumer selects the role at execution.
+    int: result_pieces 0
+    if: head = state\w_return && cursor != 0 && lm_graph_count_active(source) >= 2U
+        c.LmP0Node@: first lm_graph_p0_value(cursor)
+        if: first\kind = c.LM_P0_NODE_STRUCTURE && (first\flags & c.LM_P0_NODE_SQUARE) != 0U
+            result_pieces := lm_graph_pieces_chain(source)
+        ---
+    ---
     # The written name of a declaration is its first argument, not the left operand of its initializer.
     if: cursor != 0 && (head = state\w_int || head = state\w_at || declared != 0)
         status := lm_graph_build_node(g, 0, scope, lm_graph_p0_value(cursor), described, @ items[count])
@@ -543,6 +569,18 @@ fn: lm_graph_build_sequence (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.Lm
         here := described
         if: head = c.lmx_graph_intern("cast", 4U) && count = 0U
             here := 1
+        if: result_pieces != 0
+            c.LmP0Node@: piece lm_graph_p0_value(cursor)
+            if: piece\kind = c.LM_P0_NODE_STRUCTURE && (piece\flags & c.LM_P0_NODE_SQUARE) != 0U
+                status := lm_graph_build_square(g, scope, piece, @ items[count])
+            else:
+                status := lm_graph_build_node(g, 0, scope, piece, described, @ items[count])
+            ---
+            cursor := lm_graph_next_active(lm_graph_p0_next(cursor))
+            if: status = 0
+                count := count + 1U
+            continue
+        ---
         if: body_part != 0 && lm_graph_return_tail(tail) != 0U && lm_graph_last_structure(cursor) != 0
             absorbed := 1
             status := lm_graph_build_sequence(g, 0, scope, lm_graph_p0_structure(lm_graph_p0_value(cursor)), 0, 0, tail, described, 0, @ items[count])
@@ -552,6 +590,20 @@ fn: lm_graph_build_sequence (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.Lm
         if: status = 0
             count := count + 1U
         ---
+    ---
+    # The compact address operator has one operand. Several normalized fields
+    # inside its parentheses form one anonymous Structure at that position.
+    if: status = 0 && lead != 0 && c.lmx_graph_word_text(g, lead) = state\w_at && count > 2U
+        c.Lmx@: group c.lmx_graph_lmx(g, 0, count - 1U)
+        size_t: element 1U
+        if: group = 0
+            status := 1
+        while: status = 0 && element < count
+            status := lm_graph_build_put(g, group, element - 1U, items[element])
+            element := element + 1U
+        ---
+        items[1U] := (cast: (@) group)
+        count := 2U
     ---
     if: status = 0 && callable != 0 && absorbed = 0 && lm_graph_return_tail(tail) != 0U
         status := lm_graph_build_return_body(g, tail, described, @ items[count])
@@ -652,13 +704,13 @@ fn: lm_graph_build_indexed (c.LmxGraph@: g; const: (char@: bytes); size_t: text_
     return: status
 end: lm_graph_build_indexed
 
-# A written selector -- `name` or `owner\field...` -- as the graph's value: a word, or the nested path [owner, \, field]
+# A written selector (name, path, index or prefix dereference) as the graph's value: a word, or the nested path [owner, \, field]
 # (the same Lmx every path expression has, §3.3). Compound selectors reuse P0 and the one expression builder;
 # a separate splitter cannot discard exact-identifier boundaries. 0 and out, 1 without memory, 2 for invalid text.
 fn: lm_graph_build_selector (c.LmxGraph@: g; const: (char@: bytes); size_t: text_size; @@: out) int
     @: left void 0
     out[0] := 0
-    if: lm_graph_path_text(bytes, text_size) != 0 || lm_graph_index_text(bytes, text_size) != 0 || c.memchr((cast: (const: @) bytes), 96, text_size) != 0
+    if: (text_size > 1U && bytes[0] = 92) || lm_graph_path_text(bytes, text_size) != 0 || lm_graph_index_text(bytes, text_size) != 0 || c.memchr((cast: (const: @) bytes), 96, text_size) != 0
         return: lm_graph_build_indexed(g, bytes, text_size, out)
     if: text_size = 0U
         return: 2
@@ -690,9 +742,9 @@ end: lm_graph_path_text
 # A parser assignment flag becomes an ordinary Lmx operator and its operands. No parser flag survives.
 # The written selector is split here, once; consumers use the same nested field expression as every other path.
 # The operand is the body written after `:=`, read by the one model of a Frame (§3.3) as the body of a Frame given by
-# its head is: a single value -- a word, an unnamed int, an Lmx or a formed Frame -- is the operand itself.
-# Any other body -- no field, several, or a named primitive place -- is the Structure of its fields as written
-# (an unnamed Lmx), so that `args := (int: a)` gives the same Structure as `args: (int: a)`. An assignment written
+# its head is: a single value or declaration is the operand itself. A declaration represented
+# by a physical leaf is one form, just as its deferred representation is. An explicit group remains
+# the enclosing Structure, so `args := (int: a)` supplies the group containing the declaration. An assignment written
 # there, `code := (total := total + d)`, is such a Frame -- a statement, no value: the operand is the body of that one
 # statement. A consumer that evaluates the operand reads a Structure of one field as that field (lmx_graph_eval_value,
 # lm_graph_emit_operand): a Frame applying a callable or merge stays that application.
@@ -718,7 +770,7 @@ fn: lm_graph_build_assignment (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.
     if: state != 0 && c.lmx_graph_count((cast: (c.Lmx@) rhs)) = 1U
         single := c.lmx_graph_get_in(g, (cast: (c.Lmx@) rhs), 0U)
         kind := c.lmx_graph_kind(g, single)
-        if: kind = 2 || kind = 4 || (kind = 1 && c.lmx_graph_name_of(g, single) = 0)
+        if: kind = 1 || kind = 2 || kind = 4 || (kind = 10 && c.lmx_graph_name_of(g, single) != 0)
             operand := single
         ---
         if: kind = 4 && c.lmx_graph_name_of(g, single) = 0 && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) single), 0U)) = state\w_assign
@@ -1501,8 +1553,8 @@ fn: lm_graph_build_typed_composition (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: sc
     c.LmP0Node@: root (cast: (c.LmP0Node@) c.lm_p0_document_root(parsed))
     int: rejected 0
     c.Lmx@: reference lm_graph_build_type_reference(g, scope, lm_graph_p0_structure(root), @ rejected)
-    c.lm_p0_document_destroy(parsed)
     if: reference = 0
+        c.lm_p0_document_destroy(parsed)
         return: rejected
     ---
     c.LmP0Field@: field lm_graph_next_active(lm_graph_p0_first(lm_graph_p0_body(frame)))
@@ -1518,6 +1570,18 @@ fn: lm_graph_build_typed_composition (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: sc
                 item := lm_graph_p0_value(field)
             ---
         ---
+    ---
+    # A square literal of links or ordinary pointers reads its elements in the activation reaching the declaration.
+    # Keep its written TYPE and operands on the existing computed declaration route.
+    int: element_ctor 0
+    if: item != 0 && (item\flags & c.LM_P0_NODE_SQUARE) != 0U && c.lmx_types_level((cast: (c.LmxArena@) g\arena), c.lmx_types_array_element(reference), @ element_ctor, 0, 0, 0) != 0 && (element_ctor = c.LMX_TYPE_CTOR_LINK || element_ctor = c.LMX_TYPE_CTOR_POINTER)
+        @: recipe void 0
+        rejected := lm_graph_computed_type(g, scope, lm_graph_p0_structure(root), @ recipe)
+        reference := (cast: (c.Lmx@) recipe)
+    ---
+    c.lm_p0_document_destroy(parsed)
+    if: rejected != 0
+        return: rejected
     ---
     # A declaration with a head the build does not compose: the application of the record of its pieces to the written
     # name and values -- the carrier publish replaces for a program-name base with a ready or no value.

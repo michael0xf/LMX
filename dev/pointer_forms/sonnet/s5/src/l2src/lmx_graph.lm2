@@ -456,25 +456,45 @@ fn: lmx_graph_ref_int (c.LmxGraph@: g; @: cell) @
 end: lmx_graph_ref_int
 
 # The operator `@x` (plan 29.12 step 4; LMX_grammar.en.md:846): a new pointer leaf holding the address of the value at cell, with the TYPE `@T` over the TypeRef of the value -- the row of an int cell or
-# leaf, the TypeRef a record carries before its value (an Array), the description of a leaf (a pointer's own: `@@T`; a double's; an element of a described Array is such a leaf), the bytes there are
-# never read. One function for every value with a TypeRef: lmx_graph_ref_int is its int guard for the places that need exactly an `@int`. 0 for a value without a TypeRef -- a Structure or a callable:
-# lmx_graph_lmx_ref_of makes the reference of those until step 5 -- or without memory.
+# leaf, a record TypeRef (an Array), or the model of a Structure. The ordinary pointer stores the target's
+# address once. A pointer leaf is itself a place when addressed, preserving its pointer depth.
 fn: lmx_graph_ref_of (c.LmxGraph@: g; @: cell) @
     c.Lmx@: under 0
     c.Lmx@: held 0
     size_t: size 0U
     if: g = 0 || cell = 0
         return: 0
+    # A materialized lmx value stores the target address. Reading this exact row preserves its model and parent.
+    # An ordinary pointer variable continues to address its own logical cell below.
+    if: c.lmx_range_type_of(g\arena, cell) = c.LMX_TYPE_LMX
+        cell := c.lmx_walk_graph_value_ref((cast: (c.LmxArena@) g\arena), cell)
+        if: lmx_graph_kind(g, cell) != 4 || lmx_graph_dense_array(g, cell) != 0
+            return: 0
+    ---
+    if: lmx_graph_kind(g, cell) = 10 && lmx_graph_leaf_read(g, cell, @ held, @ size) = 0
+        if: lmx_graph_link_type((cast: (c.LmxArena@) g\arena), held) != 0
+            @@: link void (cast: (@@) cell)
+            cell := link[0]
+        else:
+            if: lmx_graph_link_type((cast: (c.LmxArena@) g\arena), c.lmx_types_absent_of(held)) != 0
+                return: 0
+            ---
+        ---
+    ---
     if: lmx_graph_target_kind(g, cell) = 1
         under := c.lmx_types_row_description((cast: (c.LmxArena@) g\arena), lmx_graph_code_row(c.LMX_TYPE_INT))
     else:
         if: lmx_graph_dense_array(g, cell) != 0
             under := c.lmx_types_record_reference((cast: (c.LmxArena@) g\arena), cell)
         else:
-            if: lmx_graph_kind(g, cell) = 10 && lmx_graph_leaf_read(g, cell, @ held, @ size) = 0
-                under := held
-                if: c.lmx_types_absent_of(held) != 0
-                    under := c.lmx_types_absent_of(held)
+            if: lmx_graph_kind(g, cell) = 4
+                under := c.lmx_types_model_description((cast: (c.LmxArena@) g\arena), (cast: (c.Lmx@) cell))
+            else:
+                if: lmx_graph_kind(g, cell) = 10 && lmx_graph_leaf_read(g, cell, @ held, @ size) = 0
+                    under := held
+                    if: c.lmx_types_absent_of(held) != 0
+                        under := c.lmx_types_absent_of(held)
+                    ---
                 ---
             ---
         ---
@@ -497,8 +517,10 @@ fn: lmx_graph_deref_target (c.LmxGraph@: g; @: pointer; @@: out) int
             return: 2
         ---
     else:
-        # A pointer cell of the older kind 5 reads by the same entry; any other operand is no pointer (2).
-        if: lmx_graph_kind(g, pointer) != 5
+        # Both the int reference and the untyped reference returned by a Structure
+        # index store the selected address in a registered pointer cell.
+        int: kind lmx_graph_kind(g, pointer)
+        if: kind != 5 && kind != 7
             return: 2
         target := c.lmx_arena_pointer_void_read(pointer)
     ---
@@ -1657,6 +1679,8 @@ fn: lmx_graph_row_description (c.LmxGraph@: g; char@: word) c.Lmx@
     size_t: i 0U
     if: g = 0 || word = 0 || state = 0 || count > state\receivers_count
         return: 0
+    if: word = lmx_graph_intern("lmx", 3U)
+        return: c.lmx_types_link((cast: (c.LmxArena@) g\arena))
     first := state\receivers_count - count
     while: i < count
         if: state\receivers[first + i] = word && cells[i] != 0
@@ -1712,6 +1736,42 @@ fn: lmx_graph_leaf_kind (c.Lmx@: description) int
         return: 0 - 1
     return: c.lmx_types_head_cell(description, 4U)
 end: lmx_graph_leaf_kind
+
+# A link shares the address layout of a pointer but owns a different canonical TypeRef.
+fn: lmx_graph_link_type (c.LmxArena@: arena; c.Lmx@: description) int
+    int: ctor 0
+    if: lmx_graph_leaf_kind(description) != 2
+        return: 0
+    return: (cast: (int) (c.lmx_types_level(arena, description, @ ctor, 0, 0, 0) != 0 && ctor = c.LMX_TYPE_CTOR_LINK))
+end: lmx_graph_link_type
+
+# Admission for a declared link and for a link result. Only the existing Structure head is retained.
+fn: lmx_graph_receive_link (c.LmxArena@: arena; c.LmxWalkValue@: value; c.LmxWalkValue@: out) int
+    int: ctor 0
+    size_t: depth 0U
+    c.Lmx@: element 0
+    c.Lmx@: target_type 0
+    if: arena = 0 || out = 0 || value = 0 || value\present = 0 || value\kind != c.LMX_WALK_VALUE_REFERENCE || value\ref = 0
+        return: 4
+    if: c.lmx_range_classify(arena, value\ref) != c.LMX_KIND_STRUCT
+        return: 4
+    target_type := c.lmx_types_record_reference(arena, value\ref)
+    if: target_type != 0 && c.lmx_types_level(arena, target_type, @ ctor, 0, 0, 0) != 0 && (ctor = c.LMX_TYPE_CTOR_ARRAY || ctor = c.LMX_TYPE_CTOR_SQUARE)
+        return: 4
+    if: c.lmx_type_base(value\type) != c.LMX_TYPE_LMX
+        if: value\source_type = 0 || c.lmx_types_level(arena, (cast: (c.Lmx@) value\source_type), @ ctor, @ depth, 0, @ element) = 0 || ctor != c.LMX_TYPE_CTOR_POINTER || depth != 1U || element = 0
+            return: 4
+        if: c.lmx_types_level(arena, element, @ ctor, 0, 0, 0) = 0 || ctor != c.LMX_TYPE_CTOR_MODEL
+            return: 4
+        ---
+    ---
+    c.Lmx@: declared c.lmx_types_link(arena)
+    if: declared = 0 || c.lmx_walk_value_receive_graph(arena, value, out) != c.LMX_WALK_OK
+        return: 4
+    out\source_type := (cast: (@) declared)
+    out\scalar_abi := 0
+    return: 0
+end: lmx_graph_receive_link
 
 # 1 when description types a leaf without a value: its payload kind is nothing -- a description of absence, or a row
 # without access operations.
@@ -1777,6 +1837,8 @@ fn: lmx_graph_leaf_write (c.LmxGraph@: g; c.Lmx@: description; c.LmxScalarLitera
         out[0] := record
         return: 0
     if: lmx_graph_leaf_kind(description) = 2
+        if: lmx_graph_link_type((cast: (c.LmxArena@) g\arena), description) != 0
+            return: 2
         # an address literal: the address the number writes, admitted by the place's requirement
         @: target void 0
         status := lmx_graph_literal_address(literal, @ target)
@@ -1828,6 +1890,17 @@ fn: lmx_graph_leaf_with_value (c.LmxGraph@: g; c.Lmx@: description; c.LmxWalkVal
         return: 4
     kind := lmx_graph_leaf_kind(description)
     if: kind = 2
+        if: lmx_graph_link_type((cast: (c.LmxArena@) g\arena), description) != 0
+            c.LmxWalkValue: link
+            status := lmx_graph_receive_link((cast: (c.LmxArena@) g\arena), value, @ link)
+            if: status != 0
+                return: status
+            @@: slot void (cast: (@@) c.lmx_arena_take_leaf(g\arena, description))
+            if: slot = 0
+                return: 3
+            slot[0] := link\ref
+            out[0] := (cast: (@) slot)
+            return: 0
         status := lmx_graph_pointer_new(g, description, 0, @ record)
         if: status != 0
             return: status
@@ -1959,13 +2032,13 @@ fn: lmx_graph_pointer_read (c.LmxGraph@: g; @: leaf; c.Lmx@@: description; @@: t
     if: g = 0 || description = 0 || target = 0 || lmx_graph_kind(g, leaf) != 10 || lmx_graph_leaf_record_in((cast: (c.LmxArena@) g\arena), leaf, @ held, @ size) != 0
         return: 4
     target[0] := 0
-    if: lmx_graph_leaf_kind(held) = 2
+    if: lmx_graph_leaf_kind(held) = 2 && lmx_graph_link_type((cast: (c.LmxArena@) g\arena), held) = 0
         @@: cell void (cast: (@@) leaf)
         description[0] := held
         target[0] := cell[0]
         return: 0
     under := c.lmx_types_absent_of(held)
-    if: under != 0 && lmx_graph_leaf_kind(under) = 2
+    if: under != 0 && lmx_graph_leaf_kind(under) = 2 && lmx_graph_link_type((cast: (c.LmxArena@) g\arena), under) = 0
         description[0] := held
         return: 1
     return: 4
@@ -2000,7 +2073,7 @@ end: lmx_graph_pointer_store
 # 2 a model requirement (make it with the null address, admit the target and set it); 3 without memory or for another
 # description.
 fn: lmx_graph_pointer_new (c.LmxGraph@: g; c.Lmx@: description; @: target; @@: out) int
-    if: g = 0 || out = 0 || lmx_graph_leaf_kind(description) != 2
+    if: g = 0 || out = 0 || lmx_graph_leaf_kind(description) != 2 || lmx_graph_link_type((cast: (c.LmxArena@) g\arena), description) != 0
         return: 3
     out[0] := 0
     int: status lmx_graph_pointer_admit(g, description, 0, target)
@@ -2083,6 +2156,8 @@ fn: lmx_graph_pointer_class (c.LmxGraph@: g; @: value) int
         held := under
         absent := 3
     ---
+    if: lmx_graph_link_type((cast: (c.LmxArena@) g\arena), held) != 0
+        return: 0
     if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), held, @ ctor, @ depth, 0, @ element) != 0 && element != 0
         if: depth > 1U || (c.lmx_types_level((cast: (c.LmxArena@) g\arena), element, @ ctor, 0, 0, 0) != 0 && ctor != c.LMX_TYPE_CTOR_MODEL)
             form := 5
@@ -2244,6 +2319,50 @@ fn: lmx_graph_array_element_value (c.LmxGraph@: g; @: cell; c.LmxWalkValue@: out
     return: 0
 end: lmx_graph_array_element_value
 
+# Copy the addresses held in a linked Structure into an existing raw Array. The source may
+# use FIELD_ADDRESSES, so each stored address is read through the physical slot accessor.
+# A refused shape or slot leaves the destination intact. An admission-only call writes no slots.
+fn: lmx_graph_array_from_link (c.LmxGraph@: g; @: destination; c.LmxWalkValue@: value; int: copy) int
+    c.LmxArena@: arena (cast: (c.LmxArena@) g\arena)
+    c.LmxWalkValue: checked
+    c.Lmx@: source 0
+    c.LmxArray@: dest (cast: (c.LmxArray@) destination)
+    c.VoidArray@: storage @ dest\array
+    @@: snapshot void 0
+    @: cell void 0
+    c.LmxPointerCellRead: read 0
+    c.LmxPointerCellWrite: write 0
+    size_t: count 0U
+    size_t: i 0U
+    int: status 0
+    if: value = 0 || c.lmx_type_base(value\type) != c.LMX_TYPE_LMX || lmx_graph_dense_array(g, destination) = 0
+        return: 4
+    if: lmx_graph_receive_link(arena, value, @ checked) != 0 || c.lmx_types_admits(arena, c.lmx_types_record_reference(arena, destination), (cast: (c.Lmx@) checked\source_type)) = 0
+        return: 4
+    source := (cast: (c.Lmx@) checked\ref)
+    count := lmx_graph_count(source)
+    if: count != storage\size || count > (cast: (size_t) -1) / sizeof(@)
+        return: 4
+    if: count = 0U || copy = 0
+        return: 0
+    snapshot := (cast: (@@) c.malloc(count * sizeof(@)))
+    if: snapshot = 0
+        return: 1
+    while: i < count && status = 0
+        cell := c.lmx_graph_cell_in(arena, source, i)
+        if: cell = 0 || c.lmx_value_cell_access(arena, cell, @ read, @ write) != 0 || read = 0
+            status := 4
+        else:
+            snapshot[i] := read(cell)
+        ---
+        i := i + 1U
+    ---
+    if: status = 0
+        c.memcpy(storage\data, (cast: (const: @) snapshot), count * sizeof(@))
+    c.free((cast: (@) snapshot))
+    return: status
+end: lmx_graph_array_from_link
+
 # An Array assignment (plan 29.12 step 3): `destination := source` of two Arrays copies the elements of the source into the existing storage of the destination; its descriptor, parent, TypeRef,
 # length, storage pointer and reserve stay and the source stays its own instance. Everything that can refuse is judged BEFORE the first write: the shape (lmx_graph_array_shape) and the element.
 # The same element description is a copy of the bytes (memmove: the snapshot of an overlapping source is the copy itself); another description is received element by element by the leaf writer
@@ -2269,7 +2388,21 @@ fn: lmx_graph_array_assign (c.LmxGraph@: g; @: destination; @: source) int
     size_t: count 0U
     size_t: i 0U
     int: same 0
-    int: status lmx_graph_array_shape(g, destination, source)
+    int: status 0
+    if: lmx_graph_dense_array(g, source) = 0
+        # Only a link place, a materialized link result or a named Structure supplies the storage contract.
+        if: lmx_graph_kind(g, source) = 10
+            status := lmx_graph_leaf_walk_value(g, source, @ value)
+        else:
+            if: c.lmx_range_type_of(arena, source) != c.LMX_TYPE_LMX && (lmx_graph_kind(g, source) != 4 || lmx_graph_name_of(g, source) = 0)
+                return: 4
+            status := c.lmx_walk_value_cell(arena, source, @ value)
+        ---
+        if: status != 0
+            return: 4
+        return: lmx_graph_array_from_link(g, destination, @ value, 1)
+    ---
+    status := lmx_graph_array_shape(g, destination, source)
     if: status != 0
         return: status
     count := dest_data\size
@@ -2332,7 +2465,10 @@ fn: lmx_graph_leaf_walk_value (c.LmxGraph@: g; @: value; c.LmxWalkValue@: out) i
         @@: cell void (cast: (@@) value)
         out\present := 1
         out\kind := c.LMX_WALK_VALUE_REFERENCE
-        out\type := lmx_graph_pointer_transport(g, description, cell[0])
+        if: lmx_graph_link_type((cast: (c.LmxArena@) g\arena), description) != 0
+            out\type := c.LMX_TYPE_LMX
+        else:
+            out\type := lmx_graph_pointer_transport(g, description, cell[0])
         out\ref := cell[0]
         out\source_type := (cast: (@) description)
         return: 0
@@ -2518,6 +2654,14 @@ fn: lmx_graph_leaf_store_in (c.LmxArena@: arena; @: place; c.LmxWalkValue@: valu
     if: lmx_graph_leaf_absent(held) != 0 || value\present = 0
         return: 4
     if: lmx_graph_leaf_kind(held) = 2
+        if: lmx_graph_link_type(arena, held) != 0
+            c.LmxWalkValue: link
+            int: status lmx_graph_receive_link(arena, value, @ link)
+            if: status != 0
+                return: status
+            @@: slot void (cast: (@@) place)
+            slot[0] := link\ref
+            return: 0
         return: lmx_graph_pointer_store_value(arena, place, held, value)
     source := lmx_graph_value_description_in(arena, value)
     if: source = 0
@@ -2557,6 +2701,8 @@ fn: lmx_graph_leaf_record_literal (c.LmxArena@: arena; @: place; c.LmxScalarLite
     if: lmx_graph_leaf_absent(held) != 0
         return: 4
     if: lmx_graph_leaf_kind(held) = 2
+        if: lmx_graph_link_type(arena, held) != 0
+            return: 4
         @: target void 0
         status := lmx_graph_literal_address(literal, @ target)
         if: status != 0
@@ -3136,11 +3282,13 @@ fn: lmx_graph_print_declared (c.LmxGraph@: g; c.LmxGraphPrint@: p; @: target; si
     # Structure the pointer lies in or of one that encloses it, written no later) -- the nearest base visible from the pointer, not the printed
     # root (construction_shape_runtime_guard: `held` and `opaque` are both declared in L2: `@: held opaque`, not `L2\opaque`).
     if: at = 0U || p\holders[at - 1U] = 0 || lmx_graph_print_visible(p, (cast: (@) p\targets[slot]), from) != 0
-        return: (cast: (int) (c.fputs(name, f) < 0))
+        return: (cast: (int) (c.fprintf(f, "@%s", name) < 0))
+    if: c.fputs("@(", f) < 0
+        return: 1
     status := lmx_graph_print_path(g, holder, from, f, "", "", "")
     if: status != 0 || c.fputs("\\", f) < 0
         return: 1
-    return: (cast: (int) (c.fputs(name, f) < 0))
+    return: (cast: (int) (c.fprintf(f, "%s)", name) < 0))
 end: lmx_graph_print_declared
 
 # One segment of a path, the value walked in its holder: its name, after `\` when joined, or its index `[N]`. 0, or 1.
@@ -3327,7 +3475,7 @@ end: lmx_graph_dump_nil
 
 # The pointer leaf value of the pointer description pointer (DESIGN-LEAF-WRITER 11.5): `@int: p 0`, without a value
 # `@int: p`; the head is the type's spelling (lmx_graph_dump_type_head), head_mark after it. A target in a slot of the
-# printed graph is written by its path (lmx_graph_print_path) -- a Structure bare, a primitive with `@` --; a Structure
+# printed graph is written by its address (lmx_graph_print_path), including a named Structure. A Structure
 # outside every slot is written whole at the first pointer to it and by the dereference of that pointer's path after
 # it. A primitive in no slot is the program's own destruction of the graph (design 11.5; the author, 1 December): a physical
 # write that displaced its record from the slot, or a place of a frame that has ended (Opus ruling 2 Dec, q/pointer-to-
@@ -3364,15 +3512,13 @@ fn: lmx_graph_dump_pointer (c.LmxGraph@: g; @: value; c.FILE@: f; const: (char@:
             # at the first pointer to it, as a Structure outside every slot, and by that pointer after
             held := lmx_graph_name_of(g, target)
             if: held != 0
-                return: (cast: (int) (c.fputs(held, f) < 0))
+                return: (cast: (int) (c.fprintf(f, "@%s", held) < 0))
             @: former void (cast: (@) printing\whole)
             if: former != 0
                 return: lmx_graph_print_path(g, former, value, f, "\\", "\\(", ")")
             printing\whole := value
             return: lmx_graph_dump_token(g, target, f, 0)
         ---
-        if: lmx_graph_kind(g, target) = 4
-            return: lmx_graph_print_path(g, target, value, f, "", "", "")
         return: lmx_graph_print_path(g, target, value, f, "@", "@(", ")")
     ---
     if: printing != 0 && lmx_graph_kind(g, target) = 4
@@ -3398,8 +3544,6 @@ fn: lmx_graph_dump_pointer (c.LmxGraph@: g; @: value; c.FILE@: f; const: (char@:
     held := lmx_graph_name_of(g, target)
     if: held = 0
         return: 1
-    if: lmx_graph_kind(g, target) = 4
-        return: (cast: (int) (c.fputs(held, f) < 0))
     return: (cast: (int) (c.fprintf(f, "@%s", held) < 0))
 end: lmx_graph_dump_pointer
 
@@ -5944,6 +6088,15 @@ fn: lmx_graph_ref (c.LmxGraph@: g; @: address) @
 end: lmx_graph_ref
 
 # Is left the index the builder makes of an attached `base[index]`: the unnamed expression [base, [], index]? 1 or 0.
+# A unary dereference selects a place when it is the left operand of assignment.
+fn: lmx_graph_deref_form (c.LmxGraph@: g; @: left) int
+    c.LmxGraphState@: state lmx_graph_state()
+    c.Lmx@: expression (cast: (c.Lmx@) left)
+    if: state = 0 || lmx_graph_kind(g, left) != 4 || lmx_graph_name_of(g, left) != 0 || lmx_graph_count(expression) != 2U
+        return: 0
+    return: (cast: (int) (lmx_graph_word_text(g, lmx_graph_get_in(g, expression, 0U)) = state\w_deref))
+end: lmx_graph_deref_form
+
 fn: lmx_graph_index_form (c.LmxGraph@: g; @: left) int
     c.LmxGraphState@: state lmx_graph_state()
     c.Lmx@: expression (cast: (c.Lmx@) left)
@@ -5951,6 +6104,99 @@ fn: lmx_graph_index_form (c.LmxGraph@: g; @: left) int
         return: 0
     return: (cast: (int) (lmx_graph_word_text(g, lmx_graph_get_in(g, expression, 1U)) = state\w_index))
 end: lmx_graph_index_form
+
+# The owners of adjacent [] suffixes in source order. An explicit group or path step ends the chain.
+# Each owner retains its own index expression at 2. The first owner retains the source at 0.
+fn: lmx_graph_coordinate_owners (c.LmxGraph@: g; c.Lmx@: outer; size_t@: count) c.Lmx@@
+    c.Lmx@: cursor outer
+    c.Lmx@@: owners 0
+    size_t: n 0U
+    while: lmx_graph_index_form(g, (cast: (@) cursor)) != 0
+        n := n + 1U
+        cursor := (cast: (c.Lmx@) lmx_graph_get_in(g, cursor, 0U))
+    ---
+    if: n < 2U || n > (cast: (size_t) -1) / sizeof(@)
+        return: 0
+    owners := (cast: (c.Lmx@@) c.calloc(n, sizeof(@)))
+    if: owners = 0
+        return: 0
+    count[0] := n
+    cursor := outer
+    while: n != 0U
+        n := n - 1U
+        owners[n] := cursor
+        cursor := (cast: (c.Lmx@) lmx_graph_get_in(g, cursor, 0U))
+    ---
+    return: owners
+end: lmx_graph_coordinate_owners
+
+# One missing dimension can be recovered from the current length. Initializer rows are gone.
+fn: lmx_graph_coordinate_extent (size_t@: axes; size_t: rank; size_t: axis; size_t: element_count; size_t@: out) int
+    size_t: product 1U
+    size_t: i 0U
+    if: axes[axis] != (cast: (size_t) -1)
+        out[0] := axes[axis]
+        return: 0
+    ---
+    while: i < rank
+        if: i != axis
+            if: axes[i] = (cast: (size_t) -1) || axes[i] = 0U
+                return: 4
+            if: product > (cast: (size_t) -1) / axes[i]
+                return: 7
+            product := product * axes[i]
+        ---
+        i := i + 1U
+    ---
+    if: element_count % product != 0U
+        return: 4
+    out[0] := element_count / product
+    return: 0
+end: lmx_graph_coordinate_extent
+
+# Fold complete signed coordinates in row-major order without narrowing or testing an individual
+# coordinate against its axis. The existing index receiver checks the final element.
+fn: lmx_graph_coordinate_offset (c.LmxGraph@: g; @: base; size_t: count; ullong@: values; int@: signs; ullong@: out; int@: negative) int
+    c.LmxArena@: arena (cast: (c.LmxArena@) g\arena)
+    c.LmxArray@: array (cast: (c.LmxArray@) base)
+    c.VoidArray@: data @ array\array
+    size_t@: axes 0
+    size_t: rank 0U
+    size_t: axis 1U
+    size_t: extent 0U
+    ullong: part 0U
+    ullong: offset values[0U]
+    int: sign signs[0U]
+    int: ctor 0
+    int: status 0
+    if: lmx_graph_dense_array(g, base) = 0 || c.lmx_types_level(arena, c.lmx_types_record_reference(arena, base), @ ctor, @ rank, @ axes, 0) = 0 || ctor != c.LMX_TYPE_CTOR_ARRAY || rank != count || axes = 0
+        return: 4
+    while: axis < rank
+        status := lmx_graph_coordinate_extent(axes, rank, axis, data\size, @ extent)
+        if: status != 0
+            return: status
+        if: extent != 0U && offset > ((cast: (ullong) -1) / (cast: (ullong) extent))
+            return: 7
+        offset := offset * (cast: (ullong) extent)
+        part := values[axis]
+        if: signs[axis] = sign
+            if: offset > ((cast: (ullong) -1) - part)
+                return: 7
+            offset := offset + part
+        else:
+            if: part > offset
+                offset := part - offset
+                sign := signs[axis]
+            else:
+                offset := offset - part
+            ---
+        ---
+        axis := axis + 1U
+    ---
+    out[0] := offset
+    negative[0] := (cast: (int) (offset != 0U && sign != 0))
+    return: 0
+end: lmx_graph_coordinate_offset
 
 fn: lmx_graph_index_node (c.LmxGraph@: g; @: value) c.Lmx@
     c.Lmx@: current 0
@@ -6129,6 +6375,22 @@ end: lmx_graph_lmx_ref_of
 # A tree node is a block of size_t words: [0] kind (0 a field, 1 an operation); a field: [1] its index, [3] its holder (an Lmx address); an operation: [1] the word of its operator (an
 # address), [2] the number of arguments, [3] the mode (0 fold from the left, 1 unary, 2 lazy: && and ||), [4 + i] the argument i (a node).
 
+# The canonical spelling of the operation of a compound write, or zero. Quoted names and
+# comparison signs keep their ordinary meanings. The source graph retains the complete word.
+fn: lmx_expr_compound_base (char@: word) char@
+    if: word = 0 || word[0] = 0
+        return: 0
+    char: first word[0]
+    if: word[1] = '=' && word[2] = 0
+        if: first = '+' || first = '-' || first = '*' || first = '/' || first = '%' || first = '&' || first = '^' || first = '|'
+            return: lmx_graph_intern(word, 1U)
+        ---
+    ---
+    if: (first = '<' || first = '>' || first = '*') && word[1] = first && word[2] = '=' && word[3] = 0
+        return: lmx_graph_intern(word, 2U)
+    return: 0
+end: lmx_expr_compound_base
+
 # The builtin row of word: its priority (the scale of the PLAN, R2: multiples of 10), the roles infix, unary and lazy, and the priority of the
 # argument of its unary form. 1 for an operator word; 0 for any other word (the out values are then 0).
 fn: lmx_expr_row (char@: word; int@: priority; int@: infix; int@: unary; int@: lazy; int@: argument) int
@@ -6140,6 +6402,10 @@ fn: lmx_expr_row (char@: word; int@: priority; int@: infix; int@: unary; int@: l
     argument[0] := 0
     if: state = 0 || word = 0
         return: 0
+    if: word = lmx_graph_intern("**", 2U)
+        priority[0] := 131
+        infix[0] := 1
+        return: 1
     if: word = state\w_or
         priority[0] := 20
         infix[0] := 1
@@ -6195,7 +6461,13 @@ fn: lmx_expr_word_at (c.LmxGraph@: g; size_t@: fl; size_t: p) char@
     return: lmx_graph_word_text(g, lmx_expr_get(g, fl, p))
 
 # 1 when field p of the list is an infix operator word, 0 for anything else.
-fn: lmx_expr_infix_at (c.LmxGraph@: g; size_t@: fl; size_t: p) int
+fn: lmx_expr_infix_at (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; size_t: p) int
+    if: roles != 0
+        c.LmxGraphExprRole@: role roles + p
+        if: role\target != 0
+            return: role\sides & 1
+        ---
+    ---
     return: lmx_expr_infix_word(lmx_expr_word_at(g, fl, p))
 
 # 1 when raw is an unnamed Lmx that the interpreter and the translator read as an operation, on the shapes they read today (step a1; the chains and the short forms of the book join with
@@ -6220,7 +6492,7 @@ fn: lmx_expr_free (size_t@: tn) int
     size_t: i 0U
     if: tn = 0
         return: 0
-    while: tn[0] = 1U && i < tn[2]
+    while: i < tn[2]
         lmx_expr_free((cast: (size_t@) tn[4U + i]))
         i := i + 1U
     c.free((cast: (@) tn))
@@ -6229,7 +6501,7 @@ fn: lmx_expr_free (size_t@: tn) int
 # A node: a field (kind 0, index a, holder in mode) or an operation with the arguments args[0 .. count) (kind 1, the word a, the mode as in the header). The arguments pass to the node;
 # 0 without memory.
 fn: lmx_expr_node (size_t: kind; size_t: a; size_t: mode; size_t@: args; size_t: count) size_t@
-    size_t@: tn (cast: (size_t@) c.calloc(4U + count, sizeof(size_t)))
+    size_t@: tn (cast: (size_t@) c.calloc(4U + count + 2U * (cast: (size_t) (kind = 0U)), sizeof(size_t)))
     size_t: i 0U
     if: tn = 0
         return: 0
@@ -6237,7 +6509,7 @@ fn: lmx_expr_node (size_t: kind; size_t: a; size_t: mode; size_t@: args; size_t:
     tn[1] := a
     tn[2] := count
     tn[3] := mode
-    while: i < count
+    while: args != 0 && i < count
         tn[4U + i] := args[i]
         i := i + 1U
     return: tn
@@ -6252,11 +6524,11 @@ sub: lmx_expr_drop (size_t@: args; size_t: count)
     return
 
 # Operands that follow without an operator between them are more arguments of the same receiver: (1 + 2 3 4) is (1 + 2 + 3 + 4). Read them at the priority minp into args after count.
-fn: lmx_expr_more (c.LmxGraph@: g; size_t@: fl; size_t@: pos; int: minp; size_t@: args; size_t@: count) int
+fn: lmx_expr_more (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; size_t@: pos; llong: minp; size_t@: args; size_t@: count) int
     size_t@: child 0
     int: status 0
-    while: pos[0] < fl[0] && lmx_expr_infix_at(g, fl, pos[0]) = 0
-        status := lmx_expr_climb(g, fl, pos, minp, @ child)
+    while: pos[0] < fl[0] && lmx_expr_infix_at(g, fl, roles, pos[0]) = 0
+        status := lmx_expr_climb(g, fl, roles, pos, minp, @ child)
         if: status != 0
             return: status
         args[count[0]] := (cast: (size_t) child)
@@ -6265,35 +6537,75 @@ fn: lmx_expr_more (c.LmxGraph@: g; size_t@: fl; size_t@: pos; int: minp; size_t@
 
 # The unary form of an operator word (its word is already passed): one argument of the priority argument; a + or - whose argument is followed by an operand is a receiver with many
 # arguments instead: (+ 1 2 3 4). args, count and mode are the caller's.
-fn: lmx_expr_unary_form (c.LmxGraph@: g; size_t@: fl; size_t@: pos; int: infix; int: minp; int: argument; size_t@: args; size_t@: count; size_t@: mode) int
+fn: lmx_expr_unary_form (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; size_t@: pos; int: infix; llong: minp; int: argument; size_t@: args; size_t@: count; size_t@: mode) int
     size_t@: child 0
-    int: status lmx_expr_climb(g, fl, pos, argument, @ child)
+    int: status lmx_expr_climb(g, fl, roles, pos, (cast: (llong) argument), @ child)
     if: status != 0
         return: status
     args[0] := (cast: (size_t) child)
     count[0] := 1U
     mode[0] := 1U
-    if: infix != 0 && pos[0] < fl[0] && lmx_expr_infix_at(g, fl, pos[0]) = 0
+    if: infix != 0 && pos[0] < fl[0] && lmx_expr_infix_at(g, fl, roles, pos[0]) = 0
         mode[0] := 0U
-        return: lmx_expr_more(g, fl, pos, minp, args, count)
+        return: lmx_expr_more(g, fl, roles, pos, minp, args, count)
     return: 0
 
 # The head of a receiver with arguments, (* 2 2): the arguments follow the word, at least two.
-fn: lmx_expr_head_form (c.LmxGraph@: g; size_t@: fl; size_t@: pos; int: minp; size_t@: args; size_t@: count) int
+fn: lmx_expr_head_form (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; size_t@: pos; llong: minp; size_t@: args; size_t@: count) int
     size_t@: child 0
-    int: status lmx_expr_climb(g, fl, pos, minp, @ child)
+    int: status lmx_expr_climb(g, fl, roles, pos, minp, @ child)
     if: status != 0
         return: status
     args[0] := (cast: (size_t) child)
     count[0] := 1U
-    status := lmx_expr_more(g, fl, pos, minp, args, count)
+    status := lmx_expr_more(g, fl, roles, pos, minp, args, count)
     if: status = 0 && count[0] < 2U
         return: 2
     return: status
 
+# Consume the selected role with exactly its declared sides. The two children keep
+# their holder/index origins; the caller decides how to consume each one.
+fn: lmx_expr_selected (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; size_t@: pos; c.LmxGraphExprRole@: role; size_t@: left; size_t@@: out) int
+    size_t@: right 0
+    size_t@: tn 0
+    size_t: count 0U
+    llong: limit (cast: (llong) role\priority)
+    int: status 0
+    out[0] := 0
+    pos[0] := pos[0] + 1U
+    if: (role\sides & 1) != 0
+        count := 1U
+        limit := limit + 1
+    ---
+    if: (role\sides & 2) != 0
+        if: pos[0] >= fl[0]
+            lmx_expr_free(left)
+            return: 2
+        ---
+        status := lmx_expr_climb(g, fl, roles, pos, limit, @ right)
+        if: status != 0
+            lmx_expr_free(left)
+            return: status
+        ---
+        count := count + 1U
+    ---
+    tn := lmx_expr_node(2U, (cast: (size_t) role\target), (cast: (size_t) role\sides), 0, count)
+    if: tn = 0
+        lmx_expr_free(left)
+        lmx_expr_free(right)
+        return: 4
+    ---
+    if: left != 0
+        tn[4U] := (cast: (size_t) left)
+    if: right != 0
+        tn[3U + count] := (cast: (size_t) right)
+    out[0] := tn
+    return: 0
+end: lmx_expr_selected
+
 # An operand: a field that is no operator word, or an operator word in the operand position (the unary form, or the head of a receiver with arguments). The tree in out; pos moves past what
 # was read. 0, 2 (the fields do not read as an expression), 4 (no memory).
-fn: lmx_expr_operand (c.LmxGraph@: g; size_t@: fl; size_t@: pos; size_t@@: out) int
+fn: lmx_expr_operand (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; size_t@: pos; size_t@@: out) int
     char@: word lmx_expr_word_at(g, fl, pos[0])
     size_t@: args 0
     size_t@: tn 0
@@ -6305,13 +6617,26 @@ fn: lmx_expr_operand (c.LmxGraph@: g; size_t@: fl; size_t@: pos; size_t@@: out) 
     int: unary 0
     int: lazy 0
     int: argument 0
-    int: minp 0
+    llong: minp 0
     int: status 0
     out[0] := 0
+    if: roles != 0
+        c.LmxGraphExprRole@: role roles + at
+        if: role\target != 0
+            if: role\sides != 2
+                return: 2
+            return: lmx_expr_selected(g, fl, roles, pos, role, 0, out)
+        ---
+    ---
     if: lmx_expr_row(word, @ priority, @ infix, @ unary, @ lazy, @ argument) = 0
         tn := lmx_expr_node(0U, fl[2U + 2U * at], fl[1U + 2U * at], 0, 0U)
         if: tn = 0
             return: 4
+        if: roles != 0
+            c.LmxGraphExprRole@: source roles + at
+            tn[4U] := (cast: (size_t) source\origin)
+            tn[5U] := (cast: (size_t) source\deferred)
+        ---
         pos[0] := at + 1U
         out[0] := tn
         return: 0
@@ -6320,12 +6645,12 @@ fn: lmx_expr_operand (c.LmxGraph@: g; size_t@: fl; size_t@: pos; size_t@@: out) 
     args := (cast: (size_t@) c.calloc(fl[0] + 1U, sizeof(size_t)))
     if: args = 0
         return: 4
-    minp := priority + 1
+    minp := (cast: (llong) priority) + 1
     pos[0] := at + 1U
     if: unary != 0
-        status := lmx_expr_unary_form(g, fl, pos, infix, minp, argument, args, @ count, @ mode)
+        status := lmx_expr_unary_form(g, fl, roles, pos, infix, minp, argument, args, @ count, @ mode)
     if: unary = 0
-        status := lmx_expr_head_form(g, fl, pos, minp, args, @ count)
+        status := lmx_expr_head_form(g, fl, roles, pos, minp, args, @ count)
     if: status != 0
         lmx_expr_drop(args, count)
         return: status
@@ -6339,7 +6664,7 @@ fn: lmx_expr_operand (c.LmxGraph@: g; size_t@: fl; size_t@: pos; size_t@@: out) 
 
 # The infix operator word just passed, with the tree left on its left: the right operand (read above the priority of the operator) and the operands that
 # follow it without an operator. left passes to the node (it is freed when the node is not made). The node in out. 0, 2, 4.
-fn: lmx_expr_infix (c.LmxGraph@: g; size_t@: fl; size_t@: pos; size_t@: left; char@: word; int: lazy; int: upper; size_t@@: out) int
+fn: lmx_expr_infix (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; size_t@: pos; size_t@: left; char@: word; int: lazy; llong: upper; size_t@@: out) int
     size_t@: right 0
     size_t@: args (cast: (size_t@) c.calloc(fl[0] + 1U, sizeof(size_t)))
     size_t@: tn 0
@@ -6354,11 +6679,11 @@ fn: lmx_expr_infix (c.LmxGraph@: g; size_t@: fl; size_t@: pos; size_t@: left; ch
     if: pos[0] >= fl[0]
         lmx_expr_drop(args, count)
         return: 2
-    status := lmx_expr_climb(g, fl, pos, upper, @ right)
+    status := lmx_expr_climb(g, fl, roles, pos, upper, @ right)
     if: status = 0
         args[1] := (cast: (size_t) right)
         count := 2U
-        status := lmx_expr_more(g, fl, pos, upper, args, @ count)
+        status := lmx_expr_more(g, fl, roles, pos, upper, args, @ count)
     if: status != 0
         lmx_expr_drop(args, count)
         return: status
@@ -6373,7 +6698,7 @@ fn: lmx_expr_infix (c.LmxGraph@: g; size_t@: fl; size_t@: pos; size_t@: left; ch
     return: 0
 
 # Precedence climbing over the fields of chain from pos: an operand, then infix operators of the priority minp and above, each with its arguments (lmx_expr_infix). The tree in out. 0, 2, 4.
-fn: lmx_expr_climb (c.LmxGraph@: g; size_t@: fl; size_t@: pos; int: minp; size_t@@: out) int
+fn: lmx_expr_climb (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; size_t@: pos; llong: minp; size_t@@: out) int
     size_t@: left 0
     char@: word 0
     int: priority 0
@@ -6381,17 +6706,31 @@ fn: lmx_expr_climb (c.LmxGraph@: g; size_t@: fl; size_t@: pos; int: minp; size_t
     int: unary 0
     int: lazy 0
     int: argument 0
-    int: upper 0
-    int: status lmx_expr_operand(g, fl, pos, @ left)
+    llong: upper 0
+    int: status lmx_expr_operand(g, fl, roles, pos, @ left)
     if: status != 0
         return: status
     while: pos[0] < fl[0]
+        if: roles != 0
+            c.LmxGraphExprRole@: role roles + pos[0]
+            if: role\target != 0
+                if: (role\sides & 1) = 0 || role\priority < minp
+                    break
+                ---
+                status := lmx_expr_selected(g, fl, roles, pos, role, left, @ left)
+                if: status != 0
+                    return: status
+                continue
+            ---
+        ---
         word := lmx_expr_word_at(g, fl, pos[0])
         if: lmx_expr_row(word, @ priority, @ infix, @ unary, @ lazy, @ argument) = 0 || infix = 0 || priority < minp
             break
         pos[0] := pos[0] + 1U
-        upper := priority + 1
-        status := lmx_expr_infix(g, fl, pos, left, word, lazy, upper, @ left)
+        upper := (cast: (llong) priority) + 1
+        if: word = lmx_graph_intern("**", 2U)
+            upper := (cast: (llong) priority)
+        status := lmx_expr_infix(g, fl, roles, pos, left, word, lazy, upper, @ left)
         if: status != 0
             return: status
     ---
@@ -6414,15 +6753,24 @@ fn: lmx_expr_gather (c.LmxGraph@: g; c.Lmx@: chain; size_t@@: out) int
     out[0] := fl
     return: 0
 
+# Read one complete unit of an occurrence stream. The caller retains the
+# unread suffix, so two adjacent ordinary arguments keep their positions.
+fn: lmx_expr_unit_ready (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; size_t@: pos; size_t@@: out) int
+    out[0] := 0
+    if: g = 0 || fl = 0 || pos[0] >= fl[0]
+        return: 2
+    return: lmx_expr_climb(g, fl, roles, pos, (cast: (llong) (0 - 2147483647)) - 1, out)
+end: lmx_expr_unit_ready
+
 # The tree of the expression the fields of the list fl are, or 2 when they do not read as one (operands without an operator between them, an operator without its operand).
-fn: lmx_expr_tree_of (c.LmxGraph@: g; size_t@: fl; size_t@@: out) int
+fn: lmx_expr_tree_ready (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; size_t@@: out) int
     size_t@: tree 0
     size_t: pos 0U
     int: status 0
     out[0] := 0
     if: g = 0 || fl = 0 || fl[0] = 0U
         return: 2
-    status := lmx_expr_climb(g, fl, @ pos, 0, @ tree)
+    status := lmx_expr_unit_ready(g, fl, roles, @ pos, @ tree)
     if: status != 0
         return: status
     if: pos != fl[0]
@@ -6441,7 +6789,7 @@ fn: lmx_expr_tree (c.LmxGraph@: g; c.Lmx@: chain; size_t@@: out) int
     status := lmx_expr_gather(g, chain, @ fl)
     if: status != 0
         return: status
-    status := lmx_expr_tree_of(g, fl, out)
+    status := lmx_expr_tree_ready(g, fl, 0, out)
     c.free((cast: (@) fl))
     return: status
 
@@ -6470,12 +6818,77 @@ fn: lmx_expr_truth (c.LmxWalkValue@: value; int@: out) int
     out[0] := (cast: (int) (number != 0))
     return: 0
 
+# An integer power uses the selected type's multiplication. Exponentiation by squaring
+# preserves the width of both operands and performs no unused final square.
+fn: lmx_expr_integer_power (c.LmxWalkValue@: left; c.LmxWalkValue@: right; c.LmxWalkValue@: out) int
+    c.LmxWalkValue: one
+    c.LmxWalkValue: zero
+    c.LmxWalkValue: product
+    c.LmxWalkValue: factor
+    c.LmxWalkValue: next
+    ullong: magnitude 0U
+    ullong: exponent 0U
+    int: negative 0
+    int: sign 0
+    int: status c.lmx_walk_value_magnitude(right, @ exponent, @ negative)
+    if: status != c.LMX_WALK_OK
+        return: 4
+    if: negative != 0
+        if: c.lmx_walk_value_magnitude(left, @ magnitude, @ sign) != c.LMX_WALK_OK
+            return: 4
+        if: magnitude != (cast: (ullong) 1)
+            return: 6
+        exponent := exponent & (cast: (ullong) 1)
+    ---
+    if: c.lmx_walk_value_lit(@ one, (cast: (ullong) 1), 0, 0) != c.LMX_WALK_OK
+        return: 4
+    status := c.lmx_walk_value_bin(c.LMX_WALK_OP_SUB, left, left, @ zero)
+    if: status = c.LMX_WALK_OK
+        status := c.lmx_walk_value_bin(c.LMX_WALK_OP_ADD, @ zero, @ one, @ product)
+    ---
+    c.memcpy((cast: (@) (@ factor)), (cast: (const: @) left), c.sizeof(c.LmxWalkValue))
+    while: status = c.LMX_WALK_OK && exponent != (cast: (ullong) 0)
+        if: (exponent & (cast: (ullong) 1)) != (cast: (ullong) 0)
+            status := c.lmx_walk_value_bin(c.LMX_WALK_OP_MUL, @ product, @ factor, @ next)
+            if: status = c.LMX_WALK_OK
+                c.memcpy((cast: (@) (@ product)), (cast: (const: @) (@ next)), c.sizeof(c.LmxWalkValue))
+            ---
+        ---
+        exponent := exponent >> 1
+        if: status = c.LMX_WALK_OK && exponent != (cast: (ullong) 0)
+            status := c.lmx_walk_value_bin(c.LMX_WALK_OP_MUL, @ factor, @ factor, @ next)
+            if: status = c.LMX_WALK_OK
+                c.memcpy((cast: (@) (@ factor)), (cast: (const: @) (@ next)), c.sizeof(c.LmxWalkValue))
+            ---
+        ---
+    ---
+    if: status = c.LMX_WALK_THROWN + c.LMX_WALK_NAME_INTERPRETER
+        return: 6
+    if: status != c.LMX_WALK_OK
+        return: 4
+    c.memcpy((cast: (@) out), (cast: (const: @) (@ product)), c.sizeof(c.LmxWalkValue))
+    return: 0
+end: lmx_expr_integer_power
+
 # The operation on two ints, the semantics of the interpreter before the common step: the machine int of C; a division or a remainder by zero answers 6.
 fn: lmx_expr_apply_int (char@: word; int: left; int: right; int@: out) int
     c.LmxGraphState@: state lmx_graph_state()
     out[0] := 0
     if: state = 0
         return: 2
+    if: word = lmx_graph_intern("**", 2U)
+        c.LmxWalkValue: base
+        c.LmxWalkValue: exponent
+        c.LmxWalkValue: result
+        int: status lmx_expr_make_int(left, @ base)
+        if: status = 0
+            status := lmx_expr_make_int(right, @ exponent)
+        if: status = 0
+            status := lmx_expr_integer_power(@ base, @ exponent, @ result)
+        if: status != 0
+            return: status
+        return: lmx_expr_int_of(@ result, out)
+    ---
     if: word = state\w_plus
         out[0] := left + right
     if: word = state\w_minus
@@ -6504,13 +6917,57 @@ fn: lmx_expr_apply_int (char@: word; int: left; int: right; int@: out) int
         out[0] := (cast: (int) (left >= right))
     return: 0
 
-# The operation on two typed values: today the one branch int by int; any other pair answers 4, as the interpreter answers a non-int operand today. Types join as rows of this function
-# (step e3), the walk of the tree does not change. out may be left or right.
+# Resolve an ordinary arithmetic word to the typed operation shared with the walker.
+fn: lmx_expr_numeric_opcode (char@: word) int
+    c.LmxGraphState@: state lmx_graph_state()
+    if: word = 0 || state = 0
+        return: 0
+    if: word = state\w_plus
+        return: c.LMX_WALK_OP_ADD
+    if: word = state\w_minus
+        return: c.LMX_WALK_OP_SUB
+    if: word = state\w_star
+        return: c.LMX_WALK_OP_MUL
+    if: word = state\w_slash
+        return: c.LMX_WALK_OP_DIV
+    if: word = state\w_percent
+        return: c.LMX_WALK_OP_MOD
+    if: word[0] = '&' && word[1] = 0
+        return: c.LMX_WALK_OP_BAND
+    if: word[0] = '|' && word[1] = 0
+        return: c.LMX_WALK_OP_BOR
+    if: word[0] = '^' && word[1] = 0
+        return: c.LMX_WALK_OP_BXOR
+    if: word[0] = '<' && word[1] = '<' && word[2] = 0
+        return: c.LMX_WALK_OP_SHL
+    if: word[0] = '>' && word[1] = '>' && word[2] = 0
+        return: c.LMX_WALK_OP_SHR
+    return: 0
+end: lmx_expr_numeric_opcode
+
+# Apply the operation to complete numeric values. The caller may reuse an input for out.
 fn: lmx_expr_apply (char@: word; c.LmxWalkValue@: left; c.LmxWalkValue@: right; c.LmxWalkValue@: out) int
+    int: opcode lmx_expr_numeric_opcode(word)
+    c.LmxWalkValue: result
+    int: status 0
     int: a 0
     int: b 0
     int: r 0
-    int: status lmx_expr_int_of(left, @ a)
+    if: word = lmx_graph_intern("**", 2U)
+        return: lmx_expr_integer_power(left, right, out)
+    if: opcode != 0
+        status := c.lmx_walk_value_bin(opcode, left, right, @ result)
+        if: status = c.LMX_WALK_THROWN + c.LMX_WALK_NAME_INTERPRETER
+            return: 6
+        if: status != c.LMX_WALK_OK
+            return: 4
+        c.memcpy((cast: (@) out), (cast: (const: @) (@ result)), c.sizeof(c.LmxWalkValue))
+        return: 0
+    ---
+    c.LmxGraphState@: state lmx_graph_state()
+    if: state = 0 || (word != state\w_eq && word != state\w_ne && word != state\w_lt && word != state\w_le && word != state\w_gt && word != state\w_ge)
+        return: 2
+    status := lmx_expr_int_of(left, @ a)
     if: status != 0
         return: status
     status := lmx_expr_int_of(right, @ b)

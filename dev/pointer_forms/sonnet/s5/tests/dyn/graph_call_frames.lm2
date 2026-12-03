@@ -102,7 +102,7 @@ fn: cf_frames_check () int
     file := c.fopen("graph_call_frames_code.lm3", "ab")
     if: file = 0
         return: 122
-    if: c.fputs("\nfn: cf_description () int (int: cf_pending bump())\n    int: cf_five 5\n    data[0][1] := @cf_five\n    return: cf_pending\nend: cf_description\n", file) < 0 || c.fclose(file) != 0
+    if: c.fputs("\nfn: cf_description () int (int: cf_pending bump())\n    int: cf_five 5\n    @: saved_entry data[0]\n    saved_entry[1] := @cf_five\n    return: cf_pending\nend: cf_description\n", file) < 0 || c.fclose(file) != 0
         return: 122
     file := c.fopen("graph_call_frames_code.lm3", "ab")
     if: file = 0

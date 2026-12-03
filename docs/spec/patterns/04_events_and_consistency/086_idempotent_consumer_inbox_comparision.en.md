@@ -29,7 +29,7 @@ InboxMessage:
         broker\ack(eventId)
 ```
 
-InboxMessage is the sole owner of the handler, but deduplication is stored in the database. tryInsert(subscriber,event) uses a unique key and returns false for an already committed record; the balance change and insertion belong to a single db.atomic. ack is an explicit broker port used after commit. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` preserves the entire structure or method; a named actual selects an already defined DATA location and does not change the `lmx` expansion rule.
+InboxMessage is the sole owner of the handler, but deduplication is stored in the database. tryInsert(subscriber,event) uses a unique key and returns false for an already committed record; the balance change and insertion belong to a single db.atomic. ack is an explicit broker port used after commit. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.
 
 [Standalone listing](examples/lmx/086_idempotent_consumer_inbox.lm3)
 
@@ -84,7 +84,7 @@ Added item 86. The invariant is limited to a single transactional database; an i
 
 ## LMX walkthrough
 
-InboxMessage is the sole owner of the handler, but deduplication is stored in the database. tryInsert(subscriber,event) uses a unique key and returns false for an already committed record; the balance change and insertion belong to a single db.atomic. ack is an explicit broker port used after commit. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` preserves the entire structure or method; a named actual selects an already defined DATA location and does not change the `lmx` expansion rule.
+InboxMessage is the sole owner of the handler, but deduplication is stored in the database. tryInsert(subscriber,event) uses a unique key and returns false for an already committed record; the balance change and insertion belong to a single db.atomic. ack is an explicit broker port used after commit. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.
 
 ## Comparison
 
@@ -110,7 +110,7 @@ Suppress repeated business effects using a durable delivery identity.
 
 **Expected observation.** Balance ends at 105 with one inbox row (7,51). Both successful deliveries may ACK. A failed transaction leaves neither marker nor effect and sends no ACK.
 
-**LMX.** InboxMessage owns the handler, while deduplication lives in the database. tryInsert uses a unique key and reports a committed duplicate; marker and balance update share db.atomic. Broker ACK happens after commit. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.
+**LMX.** InboxMessage owns the handler, while deduplication lives in the database. tryInsert uses a unique key and reports a committed duplicate; marker and balance update share db.atomic. Broker ACK happens after commit. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` supplies the address of a structure or method; a named actual selects an existing DATA place and follows its consumption contract.
 
 **Comparison.** Every implementation commits the durable marker and business effect together. An in-memory set protects only its lifetime and is not a transactional inbox across restarts.
 
@@ -118,7 +118,7 @@ Suppress repeated business effects using a durable delivery identity.
 
 ### Dependencies and execution boundaries
 
-- **LMX:** InboxMessage owns the handler, while deduplication lives in the database. tryInsert uses a unique key and reports a committed duplicate; marker and balance update share db.atomic. Broker ACK happens after commit. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.
+- **LMX:** InboxMessage owns the handler, while deduplication lives in the database. tryInsert uses a unique key and reports a committed duplicate; marker and balance update share db.atomic. Broker ACK happens after commit. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` supplies the address of a structure or method; a named actual selects an existing DATA place and follows its consumption contract.
 - **Java:** Added pattern 86. The guarantee covers one database transaction; external payments are not automatically exactly-once. Key retention, conflicting duplicate payloads, poison messages and retries need explicit policy.
 - **Go:** Added pattern 86. The guarantee covers one database transaction; external payments are not automatically exactly-once. Key retention, conflicting duplicate payloads, poison messages and retries need explicit policy.
 

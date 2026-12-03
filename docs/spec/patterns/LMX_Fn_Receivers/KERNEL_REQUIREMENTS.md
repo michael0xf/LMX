@@ -35,7 +35,7 @@ P0 retains graph structure and diagnostic provenance. The common Expression grou
 
 Each operator receives only the sides in its selected form. In `(a b c) := (a c b)`, left and right are each one group; the assignment consumer reads right members before writing the selected places. Three nested right groups require one explicit enclosing group. `RxLogicalArguments` is an ordinary binary collector; only a receiver whose own contract accepts a group traverses that group's members. There is no universal right vector or sole-group opening pass.
 
-Every obtained nonoperator lmx expands at the current position, including a demanded computed result. Processing resumes with its first inserted member without replaying completed effects. Static analysis continues once a computed lmx becomes available; the grouper does not force an undemanded producer. Anonymous groups are not lmx. Explicit @Struct supplies a structure or method whole. Value, TYPE, DATA, PLACE and RAW consumption retain their own contracts and original contexts.
+An array, including a computed result, retains its group boundary inside an expression. `1 + 2 + S + 4` groups as `1 + 2 + (contents of S) + 4`; adjacent expressions produce separate elements of their containing LMX group. Every group is itself a structure and an array. The grouper may reduce nested single-atom groups without replaying effects or forcing an undemanded producer. Explicit `@Struct` supplies the address of a structure or method. Value, TYPE, DATA, PLACE and RAW consumption retain their own contracts and original contexts.
 
 Ordinary actual binding fills already established DATA places. Neither alternative actual readings nor a trial execution select another target. These are required production integration behaviours; the documentation host model is not a production runtime.
 
@@ -85,7 +85,7 @@ one exists; otherwise create a DATA frame. Sibling methods with the same DATA
 and recursive calls share its formal places. CODE locals, control, cleanup and
 result remain separate for every entry.
 
-Every entry performs the full actual-evaluation/lmx-expansion/binding/admission/required
+Every entry performs the full actual-evaluation/grouping/binding/admission/required
 mechanism. Explicit actuals update shared DATA places in the namespace/frame,
 not the raw source graph; omissions preserve ready
 retained values without replaying defaults. Uninitialized or not-yet-received
@@ -246,7 +246,7 @@ No target/default runs at construction. No generated text is reparsed per call. 
 
 Perform an ordinary call from a **ready finite sequence of actual values**. The sequence may be graph view / []@ or a dense Array; typed access uses the actual element type/stride. []@ is read directly; a dense native argument can use its normal ABI without a mandatory record allocation. The bridge does not reinterpret dense backing as pointers or create an extra items container.
 
-The number of actuals may be smaller than the full formal count. The actual candidate's defaults, required/dynamic and ordinary binding rules govern remaining positions. A ready Structure element is exactly one actual; lmx expansion and source expression evaluation are not repeated by this internal transport.
+The number of actuals may be smaller than the full formal count. The actual candidate's defaults, required/dynamic and ordinary binding rules govern remaining positions. A ready Structure element is exactly one actual; expression grouping and source evaluation are not repeated by this internal transport.
 
 Return `FxOutcome {ok,value,failure,payload}`. Success contains a stable record of the true R. A procedure produces explicit void with no payload. A Structure/Array/callable result is referenced directly as its real typed value, without an obligatory extra @ wrapper.
 

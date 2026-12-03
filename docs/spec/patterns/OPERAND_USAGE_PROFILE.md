@@ -47,19 +47,19 @@ sys:
 
 Для `(a b) op (c d)` оператор получает одну левую и одну правую группу.
 Когда внутри группы больше нет операторов, группа передаётся целиком, а тело
-операции решает, как обращаться с её элементами. Нет особого раскрытия
-единственной группы, единственного аргумента или единственного правого
-контейнера. Несколько параметров предметного алгоритма оформляются явной
+операции решает, как обращаться с её элементами. Вложенные одноатомные группы
+группировщик может свести к атому; это не превращает многозначную правую группу
+в произвольное число аргументов оператора. Несколько параметров алгоритма оформляются явной
 группой, например `x between (lo hi)`. Это один правый аргумент.
 `linear` применяет тот же договор слева направо без таблицы приоритетов.
 
-`lmx` — отдельный тип lmx-link на Array существующей LMX-структуры. Любой полученный
-`lmx`, в том числе результат вызова, проверяется как возможный оператор;
-неоператорный `lmx` раскрывается по элементам с текущей позиции, и обработка
-продолжается с первого вставленного элемента. Статически известная часть
-анализируется заранее; вычисленный `lmx` обрабатывается после его получения,
-без повторного исполнения производителя. Безымянная группа не имеет типа
-`lmx`. Индексируемость обычного указателя не включает это раскрытие.
+`lmx` — ссылка на существующую LMX-структуру, которая одновременно является
+массивом. Если ссылка обозначает оператор, применяется его объявленная форма.
+Если это данные, их граница сохраняется: `10 * S` при `S: 2 + 3` означает
+`10 * (2 + 3)`. Вычисленный результат подчиняется той же группировке без
+повторного вызова производителя. При `S1: 3` и `S2: 5` запись
+`1 + 2 + S1 S2 + 4` содержит два Expression и даёт LMX-группу `(6 9)`.
+Любая группа — структура и массив LMX; это относится и к безымянной группе.
 
 Для передачи структуры или метода целиком используйте явный указатель
 `@Struct` или `@Owner\method`. Для lmx-link форма `@link` даёт адрес целевой
@@ -74,7 +74,7 @@ sys:
 ## Передача аргументов и сигнатуры
 
 Вызов получает один массив фактических аргументов, сформированный общим
-механизмом выражений и раскрытия `lmx`. Целевой метод уже выбран; альтернативные
+механизмом группировки выражений и контрактами принимающих полей. Целевой метод уже выбран; альтернативные
 прочтения аргументов не выбирают другую одноимённую структуру. Такие структуры
 адресуются явно по индексу. Аргументы заполняют заранее определённые места DATA
 в записанном порядке. Именованная передача в текущую позицию остаётся
@@ -130,10 +130,12 @@ Message-протоколы сохраняют явные `post`, корреля�
 The three operator headers are `left/depth/right`, `depth/right`, and
 `left/depth`. There is one right actual, including when it is a whole group.
 Grouping selects occurrences; the selected operation consumes values, places
-or unevaluated forms. Every obtained nonoperator `lmx` link expands at the
-current position, including computed results. Anonymous groups and ordinary
-raw pointers do not acquire this rule. Explicit `@Struct` passes a structure
-whole. `@link` has the link target address, not the address of a link cell;
+or unevaluated forms. Each array keeps its group boundary inside an expression,
+including a computed result. Thus `10 * S`, with `S` containing `2 + 3`, groups
+as `10 * (2 + 3)`. With `S1: 3` and `S2: 5`, `1 + 2 + S1 S2 + 4` contains
+two Expressions and produces the LMX group `(6 9)`. Every group is itself LMX:
+both a structure and an array. Nested single-atom groups may reduce to that atom. Explicit `@Struct` passes a structure
+by address. `@link` has the link target address, not the address of a link cell;
 the same address value has a different TYPE/translation behavior from bare lmx.
 Argument binding fills established DATA slots; it does not select an
 overload by alternative expression readings. Duplicate same-level variables

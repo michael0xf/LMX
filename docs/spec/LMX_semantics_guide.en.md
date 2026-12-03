@@ -13,7 +13,7 @@ Example results are required behavior, not claims of implementation tests.
 
 Pointers transparently support their target operations. Pointer assignment uses the existing conversion table and `satisfies`: an ordinary pointer RHS supplies its address, and a numeric RHS is an address candidate. For `@int: p`, `p := 16384` checks address 16384 against @int, not the int source value or pointee contents. Bare @ accepts numeric addresses; 0 passes ordinary address admission, so `p := 0` remains valid without a special assignment rule. Failure is not retried as pointee assignment. An Array RHS through a pointer-to-Array copies into existing target storage; to write a scalar target explicitly, use its dereferenced place. RHS is obtained once. [Full contract](LMX_semantics.en.md#pointer-assignment).
 
-`lmx` is a distinct link type referring to the Array representing an LMX Structure. The link value is the target Structure's address, without a copied `parent/length/storage` header or extra indirection. `lmx: link @Model` is validated link initialization. `[]lmx` stores link values, `[]@` raw void-pointer addresses, and `[]int` ints. Bare or computed lmx-link expands in ordinary Expression/actual processing; `@link` is an ordinary pointer with the same address value and different TYPE/translation. It addresses the target, not the link cell. Ordinary `@p` on a pointer variable still addresses that variable's cell. Pointer assignment uses `p := @link`. The directed lmx-to-`[]@` storage admission does not equate their types. [Link contract](LMX_semantics.en.md#lmx-link).
+`lmx` is a distinct link type referring to the Array representing an LMX Structure. The link value is the target Structure's address, without a copied `parent/length/storage` header or extra indirection. `lmx: link @Model` is validated link initialization. `[]lmx` stores link values, `[]@` raw void-pointer addresses, and `[]int` ints. Bare or computed lmx-link retains its own group in Expression/actual processing; `@link` is an ordinary pointer with the same address value and different TYPE/translation. It addresses the target, not the link cell. Ordinary `@p` on a pointer variable still addresses that variable's cell. Pointer assignment uses `p := @link`. The directed lmx-to-`[]@` storage admission does not equate their types. [Link contract](LMX_semantics.en.md#lmx-link).
 
 <a id="data-receiver-execution"></a>
 ## Preparation does not execute the program
@@ -422,8 +422,8 @@ already holding a target address is passed by its stored value, without another
 resolved form. No whole/expanded candidate search selects a declaration.
 
 Prepare C's ordered DATA places, then fill them with the one actual sequence.
-Common processing expands every reached nonoperator lmx, including a computed
-result, at its current position; anonymous groups remain groups. A demanded
+Common grouping preserves each Expression and each data link within its own
+region, including a computed result. Atomic wrappers simplify; empty and multi-field groups remain. A demanded
 argument executes once under the consumer's value/place/raw contract.
 The call does not execute unused defaults. Active DATA is reused under its
 established rule; CODE state remains local to each call.
@@ -630,9 +630,9 @@ an explicit ordinary call returns to its call site.
 <a id="whole-arguments"></a>
 ### One actual sequence and preserved groups
 
-A call supplies no actuals or one ordered Array of actual occurrences. The common expression mechanism reduces operators and expands nonoperator lmx links at their current position, including computed lmx results. It restarts at the first inserted element. Passing a Structure whole uses `@Struct`. An anonymous group and an ordinary Array remain single occurrences unless the selected consuming operation explicitly reads their contents.
+A call supplies no actuals or one ordered Array of actual occurrences. The common grouper first establishes Expression boundaries, then processes each expression within its own boundary. A link to data S retains S as a group; a computed result likewise retains its occurrence. The resulting actuals are mapped to the known DATA places. TYPE, DATA, WHOLE and source contracts preserve the whole value they require. Use `@Struct` to pass the Structure address.
 
-`f(a b)` has two written occurrences; `f((a b))` has one group. `f()` has no actuals; `f(())` has one empty group. There is no alternate whole/expanded reading and no automatic removal of sole groups. An explicit outer assignment selects a formal and obtains its RHS once under the typed assignment contract. Ordinary pointer RHS values are not lmx-links and do not expand; bare/computed lmx-links still expand, while @link supplies the ordinary pointer; numeric RHS values are admitted as addresses, while an Array RHS through a pointer-to-Array copies into its target storage. `f(arg := @S)` explicitly passes S as one pointer. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
+`f(a b)` has two written occurrences; `f((a b))` has one group. `f()` has no actuals; `f(())` has one empty group. The grouper simplifies singleton atomic groups: `f((1), (2))` supplies two arguments, 1 and 2. Empty and multi-field groups remain single occurrences; alternative readings are not tried to select the target. An explicit outer assignment selects a formal and obtains its RHS once under the typed assignment contract. Ordinary pointer RHS values retain their TYPE; bare/computed lmx-links retain their own group, while @link supplies the ordinary pointer; numeric RHS values are admitted as addresses, while an Array RHS through a pointer-to-Array copies into its target storage. `f(arg := @S)` explicitly passes S as one pointer. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
 
 <a id="two-kinds-of-receivers"></a>
 ### Argument roles belong to methods
@@ -644,7 +644,7 @@ A call supplies no actuals or one ordered Array of actual occurrences. The commo
 | `copy`, `merge`, `import` | Their ordinary source-argument contracts; pass a whole named source with `@Source` |
 | Retained declaration or associated body | Preserve the written form and the established execution context |
 
-There is no special argument algorithm based on method placement or number of written Structures. `copy` requires one source, `merge` at least two, and `import` at least one under their established contracts. Their output fields or constructed lmx results enter the same surrounding consumer mechanism; a result that is lmx is not exempt from expansion because it was computed.
+There is no special argument algorithm based on method placement or number of written Structures. `copy` requires one source, `merge` at least two, and `import` at least one under their established contracts. Their output fields or constructed lmx results enter the same surrounding consumer mechanism; a computed result retains its own group boundary.
 
 An anonymous group used as a standalone CODE statement still executes in place under its consumer, without creating a callable activation. At a value, DATA or retained-body position that position's contract determines consumption.
 
@@ -666,9 +666,9 @@ A signature-constrained pointer maps its public labels to the known target posit
 | Source/condition | Required behavior |
 | --- | --- |
 | Two same-named Structures with compatible inputs | Explicit occurrence index; no selection by arity or input types |
-| `f(S)` where S is nonoperator lmx | Expand S here, process its elements and fill the one known frame |
+| `f(S)` where S is data | Group S within its own boundary and supply one actual under the selected place contract |
 | `f(@S)` | One whole structural pointer |
-| `f((a b))` | One group, without sole-group unwrapping |
+| `f((a b))` | One multi-field group; its fields do not become outer actuals |
 | `f(makeLmx())` | Producer runs once; process its lmx result before continuing |
 | `f(a := 1; b := 2)` in a,b order | Named supply also advances positional order |
 | `f(b := 2; 1)` for a,b inputs | Positional supply after an out-of-position name is rejected |
@@ -965,7 +965,7 @@ Initially each pair of corresponding slots holds the same address. `destinationS
 <a id="stream-grouping"></a>
 ### Groups and sources
 
-Ordinary groups retain their written boundaries. `f((a b))` has one group, while `f(a b)` has two occurrences. A nonoperator lmx link expands wherever reached, including a computed result; no sole-group exception or alternate reading applies. Use `@Destination` to pass the existing Structure as one pointer. A raw `[]@` is not implicitly narrowed to lmx.
+Ordinary groups retain their written boundaries. `f((a b))` has one group, while `f(a b)` has two occurrences. A data lmx link, including a computed result, retains one grouped occurrence. Singleton atomic wrappers are simplified; a multi-field group does not become several outer actuals. Use `@Destination` to pass the existing Structure as one pointer. A raw `[]@` is not implicitly narrowed to lmx.
 
 <a id="import-selection"></a>
 ### Names and import
@@ -1025,8 +1025,8 @@ extends stored stack-address lifetime or compiles code. A grouping container
 has distinct outer slots; it does not perform another deep copy or become node.
 [Deep merge contract](LMX_semantics.en.md#merge-graph-copy).
 
-A factory result declared lmx still enters common caller-side expansion after
-acquisition. A whole structural/callable pointer follows its declared pointer
+A factory result declared lmx retains its own group during caller-side
+processing after acquisition. A whole structural/callable pointer follows its declared pointer
 and receiving contract; `@pointerVariable` addresses that variable's cell and
 is not a way to read its stored target.
 
@@ -1073,12 +1073,7 @@ the profile selected by the Table's consumer, not a universal hidden registry.
 
 ### Groups and operator inputs
 
-The common grouper selects source occurrences without executing them. A reached
-lmx is tested against the bilateral operator template first, then unilateral
-ones. A nonoperator lmx expands at its current position and processing resumes
-from the first inserted element. This also applies after obtaining a computed
-lmx. Anonymous groups are not lmx, and no `(a b c)[0]` rule follows from their
-physical graph representation.
+The grouper selects source occurrences without executing them and establishes Expression boundaries. A binary operator binds one left and one right side; a unary operator binds its declared side. A data link S retains its group: with `S: 2 + 3`, `10 * S` corresponds to `10 * (2 + 3)` and yields 50. In `1 + 2 + S1 S2 + 4`, the space between S1 and S2 separates two Expressions: `1 + 2 + S1` and `S2 + 4`. Here S1 and S2 are data, not operators. Their evaluated results form an LMX group with two elements: with `S1: 3` and `S2: 5`, the result is `(6 9)`. Each result occupies one position, including a result that is itself an Array. Nested atomic parentheses simplify: `(((1)))` corresponds to `1`. Empty and multi-field groups are retained. Every group is an LMX Structure and Array; parentheses delimit its contents. Grouping does not change source nodes.
 
 An infix receives left/depth/right, a prefix depth/right and a suffix left/depth.
 Right is one argument, which may be a group or Array. `(a b c) := (a c b)`
@@ -1095,7 +1090,7 @@ statically; a computed lmx continues the same mechanism after acquisition.
 
 **Shared implementation requirement, 2026-11-27.** The target has one main LMX parser containing the square subparser, which calls that same main parser for every expression and `{...}` region and resumes at its returned position. After parsing, every Expression consumer calls one shared implementation of semantic grouping. Duplicate parsers, independent binding algorithms and their tables are removed; independent scale adapters do not satisfy this requirement. Backend emission and actual preparation consume the common grouping result. [Architecture contract](EXPRESSION_ALGORITHM.md#single-parser-and-grouper).
 
-The common expression mechanism uses C-like relative priorities, with right-associative assignment at the lowest level. Standard power has `sys\priority("**") = 131`, the least integer strictly above multiplication level `110` and the prefix-sign argument threshold `130`: `max(110, 130) + 1`. Its derived RHS minimum is `131`, which includes an equal-level power; increasing a level alone would not establish right associativity. The [full derivation](EXPRESSION_ALGORITHM.md#power-priority) uses the existing common binding policy, without adding a public field to the operand template.
+LMX precedence is a superset of C precedence: every operation corresponding to a C operation has identical relative precedence and associativity. LMX `:=` corresponds to C assignment `=`, and LMX `=` to C equality `==`. Additional operations extend the scale; assignment remains right-associative. Standard power has `sys\priority("**") = 131`, the least integer strictly above multiplication level `110` and the prefix-sign argument threshold `130`: `max(110, 130) + 1`. Its derived RHS minimum is `131`, which includes an equal-level power; increasing a level alone would not establish right associativity. The [full derivation](EXPRESSION_ALGORITHM.md#power-priority) uses the existing common binding policy, without adding a public field to the operand template.
 
 | Expression | Grouping | Result for admitted integers |
 | --- | --- | ---: |
@@ -1175,7 +1170,7 @@ Producer:
         return: @Parts
 ```
 
-In an ordinary actual sequence, bare Parts is an lmx link: if it is not an operator, its elements are inserted at that position and processing resumes from the first inserted element. The same happens to the declared lmx result of `Producer\make()`, after make has been called once. A whole pointer is passed as `@Parts`. Neither an anonymous group `(2 3)` nor an ordinary `[]int` has the automatic lmx rule. The pointer-to-Array access rule is separate.
+In an ordinary actual sequence, bare Parts is an lmx link to data: it retains its own two-field group. The declared lmx result of `Producer\make()` likewise retains that group after make is called once. The receiving contract determines field consumption; the field count does not become the outer argument count. Pass a whole pointer as `@Parts`. Typed Arrays retain their requirements, and pointers support target operations with a separate assignment contract.
 
 Known material may be analyzed statically; a computed lmx continues the same mechanism after acquisition. No preliminary sweep runs producers or defaults only to settle every future role. Source graph links and lexical parents stay unchanged.
 
@@ -1287,7 +1282,7 @@ Exact identifiers name the same operations without inspecting their contents:
 
 ```lmx
 a + b
-`+`(a; b)
+`+`(a, b)
 
 items[next()]++
 `var++`(items[next()])
@@ -1316,4 +1311,4 @@ The Pattern is assembled by ordinary operands. The text is literal, the view exp
 
 The common depth transport accepts a signed integer and preserves absence. A custom method may interpret it as another setting and need no Map. Zero-as-maximum, nonnegative depth and the d<=Array-rank check belong to the selected standard Array traversal profile; they are not universal syntax or transport restrictions.
 
-[Traversal depth](OPERATOR_DEPTH.en.md) is the optional middle input left/depth/right. Plain Map and explicit depth=0 select maximum depth. Positive N traverses N outer logical axes and invokes the selected base handler without automatic remapping. rank remains the number of Array axes. Absent depth is retained for whole-profile selection. `:=` is pointwise assignment; `.:` broadcasts into a slice. [Full contract](TENSOR_EXPRESSIONS.md), [bracket subparser](BRACKET_SUBPARSER.en.md).
+[Traversal depth](OPERATOR_DEPTH.en.md) is the optional middle input left/depth/right. Plain Map and explicit depth=0 select maximum depth. Positive N traverses N outer logical axes and invokes the selected base handler without automatic remapping. rank remains the number of Array axes. Absent depth is retained for whole-profile selection. `:=` is pointwise assignment; `.:` is slice assignment with broadcasting: RHS axes align on the right to the fixed destination shape and have matching extents or extent 1. [Full contract](TENSOR_EXPRESSIONS.md), [bracket subparser](BRACKET_SUBPARSER.en.md).

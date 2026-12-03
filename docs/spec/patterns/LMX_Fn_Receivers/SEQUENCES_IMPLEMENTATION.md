@@ -23,13 +23,13 @@ requirement to call `records` before an operation is introduced.
 
 The algorithms share one element-access path, one representation-preserving
 allocation path, and ordinary callback transport. A selected Structure is one
-prepared actual. Reading it neither executes it nor repeats lmx expansion.
+prepared actual. Reading it neither executes it nor repeats expression grouping.
 Callbacks receive one explicit actual in map/filter/queries and two in
 foldl/scanl/zipWith. Their own additional defaults, uninitialized inputs,
 required/dynamic policies, full requirements, results, and declared exits
 remain those of the selected callable.
 
-Expression selects one left and one right occurrence for an infix operator. In `(a b) op (c d)` both anonymous groups remain whole; the operation decides how to consume their members. There is no sole-group opening rule. Every obtained nonoperator `lmx`, including a computed result, expands at the current position and processing resumes with its first member. Anonymous groups are not `lmx`; explicit `@Struct` passes a structure or method whole. Grouping does not execute undemanded arguments or replay completed effects. Static analysis continues when a computed `lmx` becomes available. The target DATA slots are already established; alternative argument readings do not choose another function. [Common algorithm](../../EXPRESSION_GROUPING.md).
+A binary operator binds one left and one right occurrence. In `(a b) op (c d)`, each side remains a separate group that the method consumes according to its contract. An array `S` retains its boundary inside an expression: `1 + 2 + S + 4` groups as `1 + 2 + (contents of S) + 4`. With `S1: 3` and `S2: 5`, `1 + 2 + S1 S2 + 4` contains two Expressions and produces the LMX group `(6 9)`. Every group is itself LMX: both a structure and an array. The grouper can reduce nested groups containing one atom to that atom, as in `(((1)))` and `1`. Grouping does not execute undemanded arguments or replay effects; the consumer determines whether to read a value, a place or an unevaluated form. The target method's DATA is established before argument binding. [Common algorithm](../../EXPRESSION_GROUPING.md).
 
 `index` is the sequence search receiver. It returns the existing Maybe.
 It is distinct from Regex `find(source; pattern)`, whose result is a Match;

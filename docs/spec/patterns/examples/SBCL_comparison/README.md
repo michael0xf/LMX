@@ -16,7 +16,7 @@
 - [Реализации общих операций](library_comparisons/README.md) — шесть отдельных пар с исходниками и зависимостями.
 - [Порядок передачи Fable](FABLE_INTEGRATION.md) — размещение директории, исходная редакция и проверка границ изменений.
 - [Контракт Message fixture](MESSAGE_FIXTURE.md) — проверка существующих `Message`/`post`, без введения вымышленного `spawn`.
-- [Аудит Expression всех 24 сценариев](EXPRESSION_REVIEW.md) и один полный пример настройки одного `myOp` для `(myOp 1 2 3 4 5)` и `(1 myOp 2 3 4 5)`.
+- [Аудит Expression всех 24 сценариев](EXPRESSION_REVIEW.md) и полный пример настройки бинарного оператора `left myOp right`.
 - [Аудит всех 978 COMMON-LISP символов](COMMON_LISP_COVERAGE.md), [поимённая таблица](COMMON_LISP_SYMBOLS.md) и [Контракт общих операций](STANDARD_LISP_AND_EXPRESSION.md).
 
 Каждый `S01_comparision.md` … `S24_comparision.md` содержит договор, область входов, ожидаемые результаты, три полных листинга (LMX процедурный, LMX функциональный, Common Lisp), существенные ограничения и ссылки на первичную документацию Common Lisp/SBCL. Написание `comparision` сохранено для единообразия с соседними наборами.

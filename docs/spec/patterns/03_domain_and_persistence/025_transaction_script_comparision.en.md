@@ -31,7 +31,7 @@ Transfer:
         db\atomic(body := partial(@body; (db; fromId; toId; amount)))
 ```
 
-db.atomic calls body synchronously; readLocked locks the required row until the transaction ends. In the scenario, fromId < toId; the general case requires a consistent acquisition order. All db methods form an adapter port. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` preserves the entire structure or method; a named actual selects an already defined DATA location and does not change the `lmx` expansion rule.
+db.atomic calls body synchronously; readLocked locks the required row until the transaction ends. In the scenario, fromId < toId; the general case requires a consistent acquisition order. All db methods form an adapter port. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.
 
 [Standalone listing](examples/lmx/025_transaction_script.lm3)
 
@@ -79,7 +79,7 @@ The same atomicity and locking contract is specified for all variants. Exception
 
 ## LMX walkthrough
 
-db.atomic calls body synchronously; readLocked locks the required row until the transaction ends. In the scenario, fromId < toId; the general case requires a consistent acquisition order. All db methods form an adapter port. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` preserves the entire structure or method; a named actual selects an already defined DATA location and does not change the `lmx` expansion rule.
+db.atomic calls body synchronously; readLocked locks the required row until the transaction ends. In the scenario, fromId < toId; the general case requires a consistent acquisition order. All db methods form an adapter port. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.
 
 ## Comparison
 
@@ -105,7 +105,7 @@ One procedure handles one application request.
 
 **Expected observation.** The first request atomically produces 70 and 50; the second raises Funds and changes neither balance.
 
-**LMX.** db.atomic runs body synchronously; readLocked holds each row lock to transaction end. This scenario uses fromId < toId; a general API needs consistent lock ordering. These are adapter methods. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.
+**LMX.** db.atomic runs body synchronously; readLocked holds each row lock to transaction end. This scenario uses fromId < toId; a general API needs consistent lock ordering. These are adapter methods. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` supplies the address of a structure or method; a named actual selects an existing DATA place and follows its consumption contract.
 
 **Comparison.** Each language places the request rule and database sequence in one procedure; a rich domain object hierarchy is unnecessary.
 
@@ -113,7 +113,7 @@ One procedure handles one application request.
 
 ### Dependencies and execution boundaries
 
-- **LMX:** db.atomic runs body synchronously; readLocked holds each row lock to transaction end. This scenario uses fromId < toId; a general API needs consistent lock ordering. These are adapter methods. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.
+- **LMX:** db.atomic runs body synchronously; readLocked holds each row lock to transaction end. This scenario uses fromId < toId; a general API needs consistent lock ordering. These are adapter methods. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` supplies the address of a structure or method; a named actual selects an existing DATA place and follows its consumption contract.
 - **Python:** All versions use the same atomicity and locking contract. Rollback covers database changes, not arbitrary external effects.
 - **C#:** All versions use the same atomicity and locking contract. Rollback covers database changes, not arbitrary external effects.
 

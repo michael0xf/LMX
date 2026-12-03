@@ -364,15 +364,19 @@ or `PASS_ARGS_AS_IS` field. `PRIORITY` remains the ordinary ready metadata for
 priority grouping. The `linear` receiver processes from left to right without
 priorities; the old infix/postfix expression receivers are removed.
 
-Grouping selects original argument occurrences without executing them. Each
-operation consumes values, places or unevaluated expressions under its declared
-contract. Source context and once-per-evaluation results stay attached to those
-occurrences. Do not eagerly run unused inputs or replay a completed producer.
-For statically known material, preparation remains static. When computation
-returns `lmx`, common processing resumes with that value: an operator consumes
-its selected arguments; a nonoperator inserts its elements at that position and
-resumes from the first inserted element. Anonymous groups are not type `lmx`.
-A whole Structure argument uses explicit `@Struct`.
+Grouping selects source occurrences without executing them. Each operation
+consumes values, places or unevaluated expressions under its contract. A data
+link S retains its own group: with `S: 2 + 3`, `10 * S` means
+`10 * (2 + 3)` and yields 50. In `1 + 2 + S1 S2 + 4`, the space between
+S1 and S2 separates two Expressions when S1 and S2 are data, not operators.
+With `S1: 3` and `S2: 5`, their results form the LMX group `(6 9)`.
+Each result occupies one position, even when it is itself an Array.
+Every group is an LMX Structure and Array. The grouper simplifies atomic
+wrappers as `(((1)))` → `1`, preserving empty and multi-field groups and the
+source graph. Known material is analyzed without execution; a computed result
+retains its occurrence. Unused inputs are not evaluated and completed
+producers are not replayed. Pass a whole Structure address as `@Struct`;
+TYPE, DATA, WHOLE and source contracts are retained.
 
 The method keeps its declared result type. Addressable scalar results use the
 existing typed storage bridge where required; dense elements/native locals do

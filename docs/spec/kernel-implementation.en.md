@@ -570,11 +570,15 @@ distinguished through the common structural form and consuming role, not a priva
 
 **Numeric power clarification, 2026-11-27:** `sys\priority("**") = 131`, with derived RHS minimum `131`; the common grouper admits equal-level power on the right. This value is `max(110, 130) + 1`, strictly above multiplication and the prefix-sign argument threshold. `2 ** 3 ** 2` is `512`, `2 * 3 ** 2` is `18`, and `2 ** 3 * 4` is `32`; existing unary asymmetry and low assignment priority are retained. [Derivation and implementation status](EXPRESSION_ALGORITHM.md#power-priority).
 
-After P0, common expression analysis determines grouping, priorities, and value dependencies in
-the namespace. Supported operators follow C relative precedence/associativity; `**` groups to the
-right and has the accepted asymmetric relation to unary operations. Assignment has low priority
-and associates right. When a consumer needs the result of an embedded assignment, the assignment
-executes with its full grouped RHS before the consumer, without being given higher priority.
+After P0, common expression analysis determines grouping, priorities and value
+dependencies in the namespace. LMX precedence is a superset of C precedence:
+all corresponding C operations have identical relative precedence and associativity.
+LMX `:=` corresponds to C assignment `=`, and LMX `=` to C equality `==`.
+The additional power operation `**` groups to the right and retains its directed
+relation to unary operations. Assignment has low priority and associates right.
+When a consumer needs the result of an embedded assignment, the assignment
+executes with its full grouped RHS before the consumer without gaining a higher
+priority.
 
 `f(10 * v := 2 + 3)` therefore writes 5 to the receiving call's v and supplies one positional
 actual 50. `f(1 + (v := 2) + 3)` writes 2 and supplies one actual 6. A standalone named actual
@@ -608,15 +612,19 @@ or `PASS_ARGS_AS_IS` field. `PRIORITY` remains the ordinary ready metadata for
 priority grouping. The `linear` receiver processes from left to right without
 priorities; the old infix/postfix expression receivers are removed.
 
-Grouping selects original argument occurrences without executing them. Each
-operation consumes values, places or unevaluated expressions under its declared
-contract. Source context and once-per-evaluation results stay attached to those
-occurrences. Do not eagerly run unused inputs or replay a completed producer.
-For statically known material, preparation remains static. When computation
-returns `lmx`, common processing resumes with that value: an operator consumes
-its selected arguments; a nonoperator inserts its elements at that position and
-resumes from the first inserted element. Anonymous groups are not type `lmx`.
-A whole Structure argument uses explicit `@Struct`.
+Grouping selects source occurrences without executing them. Each operation
+consumes values, places or unevaluated expressions under its contract. A data
+link S retains its own group: with `S: 2 + 3`, `10 * S` means
+`10 * (2 + 3)` and yields 50. In `1 + 2 + S1 S2 + 4`, the space between
+S1 and S2 separates two Expressions when S1 and S2 are data, not operators.
+With `S1: 3` and `S2: 5`, their results form the LMX group `(6 9)`.
+Each result occupies one position, even when it is itself an Array.
+Every group is an LMX Structure and Array. The grouper simplifies atomic
+wrappers as `(((1)))` → `1`, preserving empty and multi-field groups and the
+source graph. Known material is analyzed without execution; a computed result
+retains its occurrence. Unused inputs are not evaluated and completed
+producers are not replayed. Pass a whole Structure address as `@Struct`;
+TYPE, DATA, WHOLE and source contracts are retained.
 
 The method keeps its declared result type. Addressable scalar results use the
 existing typed storage bridge where required; dense elements/native locals do
@@ -655,12 +663,13 @@ retains a link to ExistingCode and its original parent; copying that link does
 not clone or reparent the method. `node` retains its actual lexical source.
 
 The frame already contains the DATA variable places in declaration order before
-actuals fill them. Arguments are one sequence, absent or of a resulting length.
-A nonoperator `lmx`, including a computed result, inserts its elements at the
-current position and resumes from the first inserted occurrence. An operator
-consumes its selected side occurrences. An anonymous group is not `lmx`; no
-sole-argument, sole-Structure or sole-parenthesis opening rule remains.
-Explicit `@Struct` passes a whole Structure pointer.
+actuals fill them. The common grouper first identifies separate Expressions,
+then processes each group within its own region. A data link and a computed
+result retain their occurrence. Every group is an LMX Structure and Array;
+atomic wrappers simplify, while empty and multi-field groups are retained.
+The resulting actuals fill the known DATA places in the established order.
+An operator consumes exactly its declared sides; types, WHOLE and source
+contracts are unchanged. Explicit `@Struct` passes the whole Structure address.
 
 A standalone `name := value` maps to that named DATA place. If it is the current
 position it also advances the positional counter; otherwise it disables further
@@ -1304,7 +1313,7 @@ only checks actually run. Historical receipts do not prove this edition's behavi
 | Declaration arguments | DATA form retained without execution; positional supply regardless of internal-name coincidence; outer named supply; ordinary admission; repeated root execution; body using the established item and its live source-context total |
 | Import/copy/merge | Ordinary CODE arguments everywhere, admitted arities, constant-root import, stream/group distinction, no implicit destination source, distinct copy slots sharing originals; deep merge map preserving copied graph relationships |
 | Operands | Bilateral-before-unilateral discovery; infix/prefix/suffix inputs; one right; consumer-defined value/place/raw demand; no hidden call on dereference |
-| Expression effects | Demand dependencies, low-priority assignment, C-relative precedence and asymmetric power, short-circuit skipping, one effect per occurrence/evaluation |
+| Expression effects | Demand dependencies, low-priority assignment, identical precedence for C counterparts and asymmetric power, short-circuit skipping, one effect per occurrence/evaluation |
 | Native and lifetime | All four native/walker crossings preserve selected places and types; correct typed-result storage; no raw-stack name search or lifetime extension |
 | Codec and explicit compilation | Round-trip source forms and graph identity; process-local rebinding; no automatic native invalidation; compile/endturn and cleanup boundary |
 
@@ -1370,10 +1379,10 @@ current named-signature/call relationship. All other operations must accept eith
 description, including storage, argument transport, admission and adapters.
 
 Publish the constructor only as the symbolic name `->`, with quoted receiver
-and path spellings such as `` `->`(A; B) `` and `` FxToTokens\`->` ``. Retain
+and path spellings such as `` `->`(tokens := (A B)) `` and `` FxToTokens\`->` ``. Retain
 its existing ready `sys\priority("+")`; the named declaration `::` has ready
 `sys\priority(":=")`. Common expression grouping therefore supplies one
-constructor result in `f :: int -> int int`. Obtaining that descriptor does not
+constructor result in `f :: int -> (int int)`. Obtaining that descriptor does not
 execute the described inputs or body. Do not keep the former constructor name
 `to` as an export or forwarding method, or turn this flat TYPE sequence into an
 implicitly curried signature.

@@ -11,7 +11,7 @@ The common modifier `.(expression)op` supplies **depth**, not cell rank. A posit
 | `A .(0)+ B` | Explicit maximum depth |
 | `A .(1)op B` | Traverse one outer axis, pass the remaining cells to op's base handler |
 | `A .(d)op B` | Obtain one nonnegative integer from the ordinary expression d |
-| `.(d)method(A; B)` | The same prefix modifier before the method designator |
+| `.(d)method(A, B)` | The same prefix modifier before the method designator |
 | `A [*] B` | The whole/indexed product contract, without an external modifier |
 
 There are no general `.op`, `..op` or `...op` abbreviations. `.:` is a dedicated slice-broadcast assignment, not depth-one `:=`; `.(d):` is not an assignment alias. Suffix `method.(d)(...)` is not introduced.
@@ -36,7 +36,7 @@ This is the infix DATA transport fragment, not a complete operand template. A pr
 
 An explicitly written depth expression is obtained once when demanded in its source context. The method can independently use dynamic data to choose its own default. For ordinary arithmetic the default is maximum elementwise traversal. For a whole `[op]`, reducer or DATA/TYPE/RAW consumer, absence retains that receiver's default. **Absence and explicit zero therefore remain distinct:** `A [*] B` receives whole matrices; `A .(0)[*] B` selects scalar cells and needs an actual base-product contract admitting them, otherwise it diagnoses the application.
 
-The templates retain the constant PRIORITY; PASS_ARGS_AS_IS is removed. Matching checks the bilateral template before the unilateral templates. Grouping chooses occurrences without executing them; the selected method requests values, places or unevaluated material according to its contract. A computed lmx result resumes the same operator-check/splice mechanism after it is obtained, without premature demand or repeated effects. A binary method is not silently reinterpreted as prefix when left is missing.
+The templates retain the constant PRIORITY. Matching checks the bilateral template before the unilateral templates of separate unary operations. Grouping selects occurrences without executing them; the chosen method requests values, places or unevaluated material under its contract. A computed reference to data retains the Array's group boundary and source context when grouping resumes. A binary application has one left and one right.
 
 ```lmx
 DepthProbe:
@@ -59,8 +59,8 @@ The service actual is 2. Original scalars have no missing Array axes to diagnose
 ## 3. Receiver form and exact names
 
 ```lmx
-@: values `*`(A; B; depth := 0)
-@: rowProducts `[*]`(A; B; depth := 1)
+@: values `*`(A, B, depth := 0)
+@: rowProducts `[*]`(A, B, depth := 1)
 ```
 
 The receiver uses the key of the actual declared method and the same named depth actual. In the listing the keys include their enclosing backticks. Bare operations `*` and `[*]` have their own keys. References that depended on the old equality migrate under the [name contract](LMX_semantics.en.md#field-name-keys). The second example supplies corresponding rows for rank-two A and B. This is its declared logical-argument interface, not a positional call to the three-field operand transport. A custom method exposing that transport directly names left/depth/right.
@@ -103,7 +103,7 @@ Frames of iterated Arrays match exactly. Their cell shapes can differ if the han
 
 An empty frame tuple means one call. A zero frame extent means no calls. Result requirements and empty assembly are declared rather than guessed by a trial invocation. Required dimensions come from the actual type and valid instance access context. Forgotten initializer rows are not recovered. Cells refer to the same flat backing with temporary parent context; escape requires retained context or materialization.
 
-An Array reached through an explicit pointer participates according to its actual element type. Dense []int stores int directly; []@ stores raw void-pointer values. A graph Structure is reached by the distinct lmx-link type; @link yields an ordinary pointer with the same target Structure address and no extra indirection; expression processing expands nonoperator lmx before ordinary argument consumption. Passing @Struct preserves one whole structural argument. Pointer links do not invent tensor axes, and struct[i]\[j] keeps its graph-path meaning.
+An Array reached through an explicit pointer participates according to its actual element type. Dense []int stores int directly; []@ stores raw void-pointer values. An lmx link addresses an existing LMX Array; @link yields an ordinary pointer with the same target address and no extra indirection. In an Expression, a reference to data retains a separate group. @Struct explicitly passes one whole structural address. Links do not invent tensor axes, and struct[i]\[j] keeps its graph-path meaning.
 
 <a id="assignment"></a>
 ## 5. Special roles and writes

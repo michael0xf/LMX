@@ -80,7 +80,7 @@ External call: demo(); all classes and functions shown are included in the measu
 
 ## LMX analysis
 
-withCount and withPrice are ordinary methods with a shared DATA header obtained through copy: sys\OPERANDS_TEMPLATE. \left receives a reference to Options, and \right[0] receives the setting value. Returning target links two actual operand applications into a chain; this is neither special setter syntax nor a hidden configuration library.
+withCount and withPrice are ordinary methods with a shared DATA header obtained through copy: sys\OPERANDS_TEMPLATE. \left receives a reference to Options, and \right receives the setting value. Returning target links two actual operand applications into a chain; this is neither special setter syntax nor a hidden configuration library.
 
 ## Comparison
 
@@ -106,7 +106,7 @@ API operations return a context so the interaction can continue fluently.
 
 **Expected observation.** 21; both setters return the original object.
 
-**LMX.** withCount and withPrice are ordinary methods whose shared DATA header comes from copy: sys\OPERANDS_TEMPLATE. \left obtains the Options reference and \right[0] the setting value. Returning target connects two actual operator applications; no special setter syntax or hidden settings library is introduced.
+**LMX.** withCount and withPrice are ordinary methods whose shared DATA header comes from copy: sys\OPERANDS_TEMPLATE. \left obtains the Options reference and \right the setting value. Returning target connects two actual operator applications; no special setter syntax or hidden settings library is introduced.
 
 **Comparison.** LMX now shows the fluent chain directly in an expression; Java and Python use method chaining. All three mutate and return the same object rather than create independent configuration values. The common operand header is accounted for by the copy line.
 

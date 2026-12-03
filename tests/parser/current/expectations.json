@@ -1815,6 +1815,13 @@
     "stdout_file": "tests/parser/current/semicolon_anonymous_segments.tree"
   },
   {
+    "path": "tests/parser/current/semicolon_call_groups.lmx",
+    "flags": true,
+    "exit": 0,
+    "authority": "The same semicolon-delimited segments in compact frames, ordinary brackets and blocks; comma and space preserve explicit group boundaries",
+    "stdout_file": "tests/parser/current/semicolon_call_groups.tree"
+  },
+  {
     "path": "tests/parser/current/semicolon_short_tail.lmx",
     "flags": true,
     "exit": 0,

@@ -2,6 +2,8 @@
 
     python -I -B prepare_graph_rows.py BASELINE_RESULTS_DIR NEW_DIR FAMILY
     python -I -B prepare_graph_rows.py --typed-links GRAPH_C5INT4 GRAPH_C5LOCAL5 NEW_DIR
+    python -I -B prepare_graph_rows.py --raw-addresses GRAPH_C5FORM1 GRAPH_C5ARR1 NEW_DIR
+    python -I -B prepare_graph_rows.py --stream GRAPH_C5LOCAL5 NEW_DIR
 
 The unexecuted GRAPH-BEFORE supplies the declarations. Each program writes the global seen
 observation. Result and model controls increment calls on entry to the producer or receiving method.
@@ -48,6 +50,21 @@ FORMAL_CASES = {
     "named": ("ok", 7, 1, 0), "ordinary": ("run-4", 0, 0, 0),
     "fallback": ("ok", 7, 0, 0), "default_supplied": ("ok", 7, 0, 0),
     "default_computed": ("ok", 7, 0, 1), "default_replaced": ("ok", 7, 0, 0),
+}
+
+
+RAW_ARRAY_CASES = {
+    "open_zero": ("ok", 37, 0), "literal": ("ok", 7, 0), "copy": ("ok", 7, 0),
+    "from_call": ("ok", 7, 1), "from_name": ("ok", 7, 0), "preserve": ("ok", 89, 0),
+    "view": ("ok", 7, 0), "wrong_count": ("run-4", 0, 0), "wrong_element": ("run-4", 0, 0),
+    "raw_pointer": ("run-4", 0, 0), "reverse": ("run-4", 0, 0), "wrong_input": ("run-4", 0, 0),
+    "missing_address": ("run-4", 0, 0),
+}
+
+STREAM_CASES = {
+    "plain": (1274, 0, 0), "middle": (1274, 0, 0), "computed": (1274, 2, 1),
+    "ordered": (1274, 123, 1), "nested": (1274, 0, 0), "empty": (1274, 0, 0),
+    "twice": (2727, 22, 2), "named": (1274, 0, 0), "skipped": (1, 0, 0),
 }
 
 
@@ -110,16 +127,75 @@ def write_fixtures(out, entries):
     print(f"{len(entries)} graph-check fixtures in {out}")
 
 
-def array_programs():
+def split_programs(source, cases):
     # One rejected declaration at build time must not hide another case.
-    text = (CONTROLS / "link_array.lm3").read_text(encoding="utf-8")
+    text = (CONTROLS / source).read_text(encoding="utf-8")
     prefix, body = text.split("\nCase:\n")
     methods = list(re.finditer(r"^    ([a-z_]+):\n", body, re.M))
-    if [method[1] for method in methods] != list(ARRAY_CASES):
-        raise ValueError("array cases and expectations differ")
+    if [method[1] for method in methods] != list(cases):
+        raise ValueError(f"{source}: method names differ from expectations")
     for i, method in enumerate(methods):
         end = methods[i + 1].start() if i + 1 < len(methods) else len(body)
         yield method[1], (prefix + "\nCase:\n" + body[method.start():end]).encode("utf-8")
+
+
+def unexecuted_graph(run_graph, tool, work, stem, data):
+    source = work / (stem + ".lm3")
+    source.write_bytes(data)
+    log, phase, _ = run_graph(tool, work, "check", source, "")
+    (work / (stem + ".log")).write_bytes(log.encode("utf-8"))
+    before = re.search(r"^GRAPH-BEFORE-BEGIN\n(.*?)^GRAPH-BEFORE-END$", log, re.M | re.S)
+    if phase != "ok" or before is None:
+        raise ValueError(f"{stem}: baseline graph check returned {phase}")
+    return before[1]
+
+
+def prepare_stream(tool, out):
+    run_graph = runpy.run_path(str(CONTROLS.parent / "probes.py"))["run_graph"]
+    work = out / "baseline"
+    work.mkdir(parents=True)
+    data = (CONTROLS / "link_stream.lm3").read_bytes()
+    before = unexecuted_graph(run_graph, tool, work, "link_stream", data)
+    entries = []
+    for name, values in STREAM_CASES.items():
+        expected = before
+        for field, value in zip(("seen", "order", "calls"), values, strict=True):
+            expected = set_observation(expected, field, value)
+        entries.append(("link_stream_" + name, "Case\\" + name, "0 1 0", data, expected))
+    write_fixtures(out, entries)
+
+
+def prepare_raw_arrays(formal, array, out):
+    run_graph = runpy.run_path(str(CONTROLS.parent / "probes.py"))["run_graph"]
+    work = out / "baseline"
+    work.mkdir(parents=True)
+    entries = []
+    for name, program in split_programs("link_raw_array.lm3", RAW_ARRAY_CASES):
+        stem = "link_raw_" + name
+        # Each formerly rejected declaration gets its own process. Keep the original entry "run".
+        data = program.replace(("\nCase:\n    " + name + ":\n").encode(), b"\nCase:\n    run:\n")
+        literal = b"[]@: dest ["
+        if literal in data:
+            if data.count(literal) != 1:
+                raise ValueError(f"{stem}: ambiguous declaration")
+            witness = data.replace(literal, b"[]lmx: dest [")
+            printed = unexecuted_graph(run_graph, array, work, stem, witness)
+            if printed.count("[]lmx") != 1:
+                raise ValueError(f"{stem}: missing printed type")
+            expected = printed.replace("[]lmx", "[]@")
+        else:
+            expected = unexecuted_graph(run_graph, formal, work, stem, data)
+        phase, seen, made = RAW_ARRAY_CASES[name]
+        expected = set_observation(set_observation(expected, "seen", seen), "made", made)
+        if name == "preserve":
+            for old, new in ((7, 8), (3, 9)):
+                field = f"    int: x {old}\n"
+                if expected.count(field) != 1:
+                    raise ValueError(f"{stem}: missing pointed-to field")
+                expected = expected.replace(field, f"    int: x {new}\n")
+        pin = "0 1 0" if phase == "ok" else "1 1 " + phase.removeprefix("run-")
+        entries.append((stem, "Case\\run", pin, data, expected))
+    write_fixtures(out, entries)
 
 
 def prepare_typed_links(early, local, out):
@@ -132,20 +208,13 @@ def prepare_typed_links(early, local, out):
     # Array descriptor and typed DATA formals. Only the unexecuted graph supplies the layout.
     programs = [
         ("link_array", name, data, local if name in {"fixed", "empty", "set"} else early, ARRAY_CASES[name])
-        for name, data in array_programs()
+        for name, data in split_programs("link_array.lm3", ARRAY_CASES)
     ]
     formal = (CONTROLS / "link_formal.lm3").read_bytes()
     programs.extend(("link_formal", name, formal, local, expected) for name, expected in FORMAL_CASES.items())
     for family, name, data, graph, (phase, *values) in programs:
         stem = family + "_" + name
-        source = work / (stem + ".lm3")
-        source.write_bytes(data)
-        log, actual, _ = run_graph(graph, work, "check", source, "")
-        (work / (stem + ".log")).write_bytes(log.encode("utf-8"))
-        before = re.search(r"^GRAPH-BEFORE-BEGIN\n(.*?)^GRAPH-BEFORE-END$", log, re.M | re.S)
-        if actual != "ok" or before is None:
-            raise ValueError(f"{stem}: baseline graph check returned {actual}")
-        expected = before[1]
+        expected = unexecuted_graph(run_graph, graph, work, stem, data)
         fields = ("seen", "calls", "made") if family == "link_formal" else ("seen", "calls")
         for field, value in zip(fields, values, strict=True):
             expected = set_observation(expected, field, value)
@@ -162,6 +231,10 @@ def prepare_typed_links(early, local, out):
 if __name__ == "__main__":
     if len(sys.argv) == 5 and sys.argv[1] == "--typed-links":
         prepare_typed_links(*(Path(value).resolve() for value in sys.argv[2:]))
+    elif len(sys.argv) == 5 and sys.argv[1] == "--raw-addresses":
+        prepare_raw_arrays(*(Path(value).resolve() for value in sys.argv[2:]))
+    elif len(sys.argv) == 4 and sys.argv[1] == "--stream":
+        prepare_stream(*(Path(value).resolve() for value in sys.argv[2:]))
     elif len(sys.argv) == 4 and sys.argv[3] in FAMILIES:
         prepare(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3])
     else:

@@ -711,8 +711,7 @@ name `a`. Neither transfer runs `next()` or `producer()`.
 
 Executing the accepted declaration form extends the root namespace of the receiving execution.
 The first reached execution establishes its typed place; later executions update that same place
-as execution of that one original declaration and reevaluate its RHS. A second
-same-named variable declaration at that level is forbidden. The binding holding the
+as execution of that one original declaration and reevaluate its RHS. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE. The binding holding the
 accepted form is not replaced by the value it produced. In the iteration example, `body()` reads
 and writes the established `item` directly; entering the body or reading `item` does not call
 `numbers\next()` again. The body retains its physical parent in the original argument Structure,
@@ -737,8 +736,7 @@ In CODE a declaring receiver introduces a local name when reached. A branch-loca
 
 <a id="shadowing-levels"></a>
 A variable declaration in a genuinely nested scope creates its own place and
-shadows an outer name. Two distinct same-named variable declarations at one
-level are forbidden. Reaching one original declaration again in a loop or a
+shadows an outer name. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE. Reaching one original declaration again in a loop or a
 later call follows that declaration's ordinary initialization/update contract;
 it is not a second source declaration. On leaving the inner scope the outer
 place and its binding policy remain. A future local declaration does not mask
@@ -882,9 +880,7 @@ Import exposes eligible root constant declarations by reference and retains
 their original owners. Ordinary Structure definitions and constant signature
 names are eligible; mutable variables are not. An import nested in another
 consumer supplies only that consumer. Copy and merge do not inherit import's
-const filter. Independent streams keep ordinary declaration rules: duplicate
-same-level variables are rejected, while same-named Structures remain explicitly
-indexed.
+const filter. The pure graph retains all repeated Structures and literals. For same-named fields, `struct\[index]field` accepts any expression returning `size_t`. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE.
 
 Copy transfers **the addresses held in source storage slots** to destination
 slots. It neither copies the addresses of the slots nor clones their typed
@@ -920,8 +916,7 @@ change explicit link-value copying, which shares the existing target; the ordina
 
 Within one merge, the first source fixes model order. Later compatible matching
 fields replace the admitted values of those model places, retaining their
-types; new fields append. This is that merge's overlay contract, not permission
-to redeclare a same-level variable in surrounding DATA. The receiving namespace
+types; new fields append. This overlay belongs to the merge operation. The enclosing graph may contain repeated fields. The receiving namespace
 is not an implicit model/source. The output field stream and any explicit
 collector keep the ordinary receiving contracts; a result of type `lmx`
 continues common processing after it is obtained. Neither grouping nor a named
@@ -950,7 +945,7 @@ does not replace a current reception's field map or value-dependent, range, life
 
 Admission follows the same stages as [L3 §7](LMX_semantics.en.md#admission):
 
-- Clean-graph construction checks statically known interfaces without executing candidate bodies,
+- When compiling a call, the translator checks its statically known interfaces without executing candidate bodies,
   computed initializers or `test`.
 - The setters and operations on `dynamic: x` use common checking code in interpreted L2 and L3 and in native L3. Native L2 calls the `sys` method core without automatic checks. In native L3 an outstanding requirement on a use of `dynamic: x` is checked against the actual type before the operation. An explicitly written `satisfies`
   remains an ordinary reached operation.
@@ -966,8 +961,7 @@ consumption: `u16(256)` into `u8` can fail its range check. A primitive write do
 extra automatic `satisfies` call or rerun all user tests merely because it changes a value.
 
 A variable declaration in a genuinely nested scope creates its own place and
-shadows an outer name. Two distinct same-named variable declarations at one
-level are forbidden. Reaching one original declaration again in a loop or a
+shadows an outer name. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE. Reaching one original declaration again in a loop or a
 later call follows that declaration's ordinary initialization/update contract;
 it is not a second source declaration. On leaving the inner scope the outer
 place and its binding policy remain. A future local declaration does not mask
@@ -1040,7 +1034,7 @@ has no arbitrary numerical cap. An ordinary Structure call used as an expression
 value described by `return` in its actual parent DATA; neither fncall nor separate substituted
 DATA is required. Structural declaration names themselves are not mutable reference variables.
 
-`@: ptr @method` declares a new pointer place initialized with the address of the known method Structure. `ptr(args)` invokes its stored target; `ptr := @otherMethod` updates that pointer place under its existing type requirement. A second same-level declaration of ptr is an error. A value already held in a pointer variable is passed as that value, without adding another address operator. Unary `@ptr` separately obtains the reference cell's numeric address; it does not return its stored method reference or change ptr's declared reference type. Numeric address use and dereferencing follow the selected level's machine-address contract. The detailed rules of these forms are in [L3](LMX_semantics.en.md#ordinary-var) and [method-reference assignment](LMX_semantics.en.md#method-reference-assignment); the special name `data` is removed ([what is removed](LMX_semantics.en.md#removed-builtins)).
+`@: ptr @method` declares a new pointer place initialized with the address of the known method Structure. `ptr(args)` invokes its stored target; `ptr := @otherMethod` updates that pointer place under its existing type requirement. Executing a second declaration of ptr at that level in CODE is an error. A value already held in a pointer variable is passed as that value, without adding another address operator. Unary `@ptr` separately obtains the reference cell's numeric address; it does not return its stored method reference or change ptr's declared reference type. Numeric address use and dereferencing follow the selected level's machine-address contract. The detailed rules of these forms are in [L3](LMX_semantics.en.md#ordinary-var) and [method-reference assignment](LMX_semantics.en.md#method-reference-assignment); the special name `data` is removed ([what is removed](LMX_semantics.en.md#removed-builtins)).
 
 For a namespace variable, unary `@x` addresses the selected logical place: the current call's real local cell or, for the transparent caller place, the caller's real place ([§11](#binding-caller-place)); taking the address is not a write and does not extend lifetime. For computed input `int: x next()`, `@x` obtains its value and the address of its ordinary local int cell. When `D\x` selects a ready source-graph place, `(@D\x)` retains that place's own address. When the data retains computed declaration `int: field getValue()`, `(@D\int)` addresses the record of the declaration, the Structure `int`, and getValue() is not executed: the selected record is not executed (the author's decision of 2026-11-17). A write into the clean graph changes the value of a field declared with a value; into the Structure of a computed declaration and into a record without a value it is impossible. No automatic transfer connects the local place and the graph. [Common rule](LMX_semantics.en.md#computed-field-address).
 

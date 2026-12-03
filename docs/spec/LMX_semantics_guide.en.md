@@ -79,7 +79,7 @@ The flat formal `[]int: a` admits a `[2][3]int` matrix, and `length(a)` is 6. Se
 
 | Stage or execution path | What happens |
 |---|---|
-| Graph construction, known candidate | Applicable interface requirements are checked without executing the candidate body, initializers, or `test`. |
+| Compiling a call with a statically known candidate | Applicable interface requirements are checked without executing the candidate body, initializers, or `test`. |
 | Build/test phase, interpreted on the graph being accepted, after the clean graph and L1/C and before machine compilation | Checks reached through the ordinary build/test method contracts execute; their checkers may call candidates. This is not recursive discovery of every nested DATA test. |
 | Reached interpreted call | The interpreter invokes standard `satisfies` for admission, including the checks required at that receiving site. Concrete field maps and value-dependent admission facts remain scoped to their operation/reception. |
 | Prepared native call | An established match is reused within its scope. For `dynamic: x`, native L3 checks a use's type requirement if it depends on the received value. For both transfers and operations on `dynamic: x`, the interpreter at both levels and native L3 use the same checked `sys` method wrapper with `satisfies` and `throws`. Native L2 calls the method core without that wrapper and uses the value's actual tag. Required actual-value conversion checks retain their contract. |
@@ -245,7 +245,7 @@ receiving size requirement. See [canonical types](ARRAY_STORAGE.en.md#array-prof
 
 These are documentation examples; production parser/translator/runtime acceptance is **NOT_RUN**.
 
-A declaration establishes a new place. Two distinct variable declarations at one lexical level are forbidden, whether or not the second supplies a candidate. Use `:=` to update an existing place. Reexecution of one source declaration in a loop/call remains ordinary execution. Same-named ordinary Structure definitions remain distinct indexed occurrences. A form with the place in an outer head, such as `x: int: 5`, does not declare int x: in DATA it declares an ordinary Structure x, and in CODE it calls x. [Declarations](LMX_semantics.en.md#receiver-args-only).
+A declaration establishes a new place. When CODE executes two distinct variable declarations with the same name at one level, the second is rejected whether or not it supplies a candidate. Use `:=` to update an existing place. Reexecution of one source declaration in a loop/call remains ordinary execution. Same-named ordinary Structure definitions remain distinct indexed occurrences. A form with the place in an outer head, such as `x: int: 5`, does not declare int x: in DATA it declares an ordinary Structure x, and in CODE it calls x. [Declarations](LMX_semantics.en.md#receiver-args-only).
 
 For `int: x` without a value, the graph leaf is only the TypeRef of `uninit:int`:
 `sizeof(value) = 0`. There is no hidden int cell, inner int record, or reserved
@@ -391,7 +391,7 @@ See [admission](LMX_semantics.en.md#admission) and [named signatures](#fn-signat
 <a id="method-pointer"></a>
 ## A method name and a pointer to it
 
-`myFunc()` calls the selected method. `@: ptr @myFunc` declares a whole method pointer; `ptr()` calls it. Assign another compatible target with `ptr := @otherFunc`. A second same-level `@: ptr ...` is a duplicate declaration error. A bare myFunc is an lmx link and follows common expression processing; explicit `@myFunc` passes it whole. For an ordinary pointer variable, `@ptr` instead addresses its selected logical cell and must not be substituted for reading an already stored pointer. `(@...)` creates no hidden lifetime extension.
+`myFunc()` calls the selected method. `@: ptr @myFunc` declares a whole method pointer; `ptr()` calls it. Assign another compatible target with `ptr := @otherFunc`. Executing a second distinct `@: ptr ...` at that level in CODE raises a duplicate-declaration error. A bare myFunc is an lmx link and follows common expression processing; explicit `@myFunc` passes it whole. For an ordinary pointer variable, `@ptr` instead addresses its selected logical cell and must not be substituted for reading an already stored pointer. `(@...)` creates no hidden lifetime extension.
 
 <a id="native-structures"></a>
 ## Native and interpreter frames
@@ -482,6 +482,35 @@ In the version with const, consuming a result inside Call has these outcomes, as
 The same outcomes apply to a result consumed in R0. In `call(args code)` the arguments fill inputs declared in `parent(code)`.
 
 A Structure declaration already binds its name permanently in the frame. When an explicit `D\const\Inner` path accesses the graph, frame modifiers do not apply. Each step selects a physical field, and writes obey the selected slot's ordinary type and storage rules. [DATA declarations and physical paths](LMX_semantics.en.md#data-root-declaration-execution).
+
+<a id="graph-field-occurrences"></a>
+### Repeated graph occurrences and call validation
+
+```lmx
+@: S (
+    int: field 10
+    7
+    int: field 20
+    7
+)
+size_t: i 1
+int: selected S\[i]field
+```
+
+`S` retains both `field` records and both `7` literals. `S\[0]field` gives 10, and `S\[i]field` gives 20 when `i = 1`. In `S\[choose()]field` any call to `choose()` returning `size_t` is valid as the index. The grammar builds the graph and the direct path reads the selected record. If these two variable declarations appear at one level in executing CODE, the second is an error.
+
+```lmx
+@: D (
+    return: int
+    int: v 1
+    int: v 2
+    Run(return: v)
+)
+int: result D\Run()
+```
+
+Here `parent(Run) = D`. The call `D\Run()` fails to compile because its DATA declares the variable `v` twice at one level. Changing the call to `D\Run(v := 5)` gives the same error before the argument is bound or the body runs. Without the call the two fields are accessible through `D\[0]v` and `D\[1]v`. A different method that does not use `D` can compile with both records present. [Declaration levels](LMX_semantics.en.md#shadowing-levels)
+
 
 <a id="root-entry"></a>
 R0 is a procedural entry without DATA and without user arguments. It receives no artificial D = C binding,
@@ -684,7 +713,7 @@ Source lookup does not merge namespaces or modify the lexical graph. Explicit pa
 <a id="shadowing-levels"></a>
 ### Declaration levels and repeated execution
 
-Two distinct declarations of the same variable name at one lexical level are forbidden, in DATA and CODE, even if their types agree or the later declaration omits an initializer. Assignment to an existing place uses `:=` or another admitted assignment operation. The former last-declaration-wins and same-level redeclaration-as-write rules are removed.
+When CODE executes a second distinct declaration of the same variable name at the same level, it raises an error even if the types agree or the initializer is omitted. Assignment to an existing place uses `:=` or another admitted assignment operation. The former last-declaration-wins and same-level redeclaration-as-write rules are removed.
 
 An own declaration in a nested lexical level creates its own place and shadows the visible outer declaration. Sequential visibility remains: before that declaration is reached, lookup uses already visible bindings. After leaving that nested level the outer place is visible again. A future declaration is not hoisted into an earlier use.
 
@@ -734,7 +763,7 @@ the branch. Previously written code does not resolve a bare name to a later decl
 or cycle is built only by direct hops from an accessible base over fields/slots, e.g. `S\[n]x`; the ordinary
 clean-graph construction collects them. At entry the runtime fills only the arguments and executes CODE; a headed
 record (`K: ...`) in CODE is a call.
-Reexecuting the same original `int: x bump()` performs its required computation. A second source declaration of x at that level is rejected in DATA and CODE. Same-named ordinary Structure definitions remain separate occurrences selected with `S\[n]name`.
+Reexecuting the same original `int: x bump()` performs its required computation. When CODE executes a second distinct declaration of x at that level, it raises an error. Same-named ordinary Structure definitions remain separate occurrences selected with `S\[n]name`.
 
 Bare x and `@x` select the place established by binding: an own place for an ordinary actual, autofill, or preserved
 fallback without an active lexical owner, the retained place of an active outer DATA owner, or the caller's real place for transparent dynamic binding. Own selected values/descriptions remain independent
@@ -941,7 +970,7 @@ Ordinary groups retain their written boundaries. `f((a b))` has one group, while
 <a id="import-selection"></a>
 ### Names and import
 
-Imported declarations retain original targets and parents. Ordinary Structure definitions remain constant and may be same-named, with explicit occurrence indexing. A second variable declaration of the same name at the same level is rejected, including when introduced through import or a received field sequence. This is separate from replacing a model slot within one merge.
+Imported declarations retain original targets and parents. Ordinary Structure definitions remain constant and may be same-named, with explicit occurrence indexing. CODE applies the same rule to declarations it executes from import or a received sequence. The pure graph retains every written occurrence, including repeated Structures and literals. This is separate from replacing a model slot within one merge.
 
 <a id="copy-relations"></a>
 ### Sharing is not independent state

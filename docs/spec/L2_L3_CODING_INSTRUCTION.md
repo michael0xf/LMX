@@ -170,7 +170,7 @@ Frame; it is not an alternative spelling of the typed declaration's candidate.
 does not become assignable merely because an expression appears after its colon.
 The name of a declared Structure is bound permanently with or without `const:`. Use a declared reference variable to rebind a reference in the frame. To write into the clean graph, select the field by an explicit path and assign the value: `S\x := v` gives the field the value and keeps its declared type. A bare `x := v` is a write of a frame variable and is not published to the graph. `slots[n] := p`, with `slots` explicitly viewed as `[]@`, stores the raw address held in a storage slot under the array rules of the execution mode. Use as an lmx element requires an address of a valid arena value record; writing an arbitrary or null address into a raw view does not establish that validity. The assignment stores a value and does not change the type of the place; the translator, the interpreter and native L3 track it by `satisfies`, native L2 does not do this automatically, and such a store checks no modifiers. A store by index is the physical write by the array rules: the value is assigned into the cell as is. `S\x := (k)` is a write into the clean graph, not into an array cell, so its right side is an expression and the value of `k` is stored. [Graph assignment](LMX_semantics.en.md#graph-fragment-assignment).
 
-Distinct same-named variable declarations at one level are forbidden in DATA and CODE. Reaching the same source declaration again in a loop or a later call is not a second declaration; its ordinary initialization and place rules still apply. Same-named ordinary Structures remain separate occurrences and require explicit indexed selection.
+Compiling or executing a call checks declarations in its DATA and CODE. Two distinct declarations of the same variable name at one level are an error. The pure graph retains both occurrences. Reaching the same source declaration again in a loop or a later call is not a second declaration; its ordinary initialization and place rules still apply. Same-named ordinary Structures remain separate occurrences and require explicit indexed selection.
 
 `S\[N]field` selects a same-name DATA occurrence. `a[i][j]` and `a[i]\[j]`
 have their distinct rectangular-index and reference-following meanings. Do not
@@ -298,7 +298,7 @@ When the accepted declaration is executed, its root declaration logically
 supplements the executing code's root namespace. Physical source parents are not
 rewritten; no fields are inserted into source code. Each reached invocation of the retained declaration executes
 it again. The first creates the receiving local, and later executions update
-the same place under repeated execution of that one source form. Distinct same-level variable declarations remain forbidden.
+the same place under repeated execution of that one source form. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE.
 
 The associated body uses that receiving place. Entering the body must not
 construct another independent item or evaluate the iterator initializer again.
@@ -346,7 +346,7 @@ A reference atom inside DATA, such as `A: B` before the declaration of B, does n
 R0 has no DATA: its declarations are CODE and appear as execution reaches them.
 
 A nested declaration shadows the outer same-name declaration and may have a
-different type. A distinct same-level variable declaration is an error. Repeated execution of one source declaration follows its existing place rules. Leaving the nested
+different type. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE. Repeated execution of one source declaration follows its existing place rules. Leaving the nested
 scope restores the earlier visible binding and its write and receiving-binding properties.
 
 Before an own declaration begins, a use can resolve by the ordinary outer path.
@@ -386,7 +386,7 @@ Copy takes one source, merge at least two, import at least one. Their ordinary s
 
 Copy creates receiving slots containing the addresses held in source slots. It does not copy the slot addresses, clone `{type value}` records, traverse/clone target graphs, or change parent. A destination-slot replacement leaves the source slot unchanged; a write to the shared record remains shared. Names stay associated with receiving-slot addresses.
 
-Merge's model overlay occurs within that one operation; the destination is not an implicit model. Same-level variable declarations must remain unique after reception. Same-named ordinary Structures remain explicitly indexed. Import retains its root-constant filter and original identities/parents.
+Merge's model overlay occurs within that one operation; the destination is not an implicit model. The pure graph retains all repeated Structures and literals. For same-named fields, `struct\[index]field` accepts any expression returning `size_t`. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE. Same-named ordinary Structures remain explicitly indexed. Import retains its root-constant filter and original identities/parents.
 
 Merge deeply copies the complete used graph, including required referenced values and lexical chains to a zero parent, with one common source-to-copy map across all its admitted sources. Shared targets remain shared within the result, cycles remain cycles, and ordinary references and parent links are redirected through that map. Mutable copied material has distinct storage. Required ancestors do not become extra visible fields. A collector has its own slots and does not become a copied method's DATA merely by receiving its reference. Qualified `independent: immutable` branches retain their original physical references under the existing preflight and lifetime rules; reusable native implementation references retain their terminal implementation role. This graph-copying contract belongs to merge, not copy.
 

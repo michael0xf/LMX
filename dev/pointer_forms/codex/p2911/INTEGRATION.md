@@ -11,7 +11,7 @@
 <a id="selected-scope"></a>
 ## Частная проверка области вызова
 
-Для воспроизведения `scscope7` примените к `s5i03` три патча по порядку: [области объявлений](selected-levels.patch), [вызовы и вхождения](selected-call-occurrences.patch), [источники вызова и самопроверка private](selected-call-sources.patch). SHA-256 итогового манифеста — `55e4cc622826d805d7c248259ba516d75d572ae874325bd0a32f08fafd5bbd17`. Команды выполняются из корня LMX в Git Bash.
+Для воспроизведения `scscope8` примените к `s5i03` три патча по порядку: [области объявлений](selected-levels.patch), [вызовы и вхождения](selected-call-occurrences.patch), [источники вызова и самопроверка private](selected-call-sources.patch). SHA-256 итогового манифеста — `dea0f70deb9a0c091021f563b311f32fc4f67b9a76422e6b6e2ee25c050035ca`. Команды выполняются из корня LMX в Git Bash.
 
 ```bash
 set -eu
@@ -35,6 +35,8 @@ bash dev/leaf_writer/opus/l1/lw_selftests.sh "$label" s5i03
 `python -I -B dev/pointer_forms/codex/p2911/check_scope.py GRAPH NEW_DIR` проверяет один и тот же исходник при построении, вызове и выдаче L1. `GRAPH` — полный путь к `graph_trans-prod.exe`. При ошибке компиляции проверяются имя переменной и отсутствие выходного файла. В [контроле соседней `D:`](selected_sibling.lm3) три входа делят один граф. Для каждого входа сохраняются отдельный журнал и результат трансляции. [Результаты](../../../../steps/witnesses/opus-2911-shallow-copy-20261203/selected-sibling.tsv)
 
 `python -I -B dev/pointer_forms/codex/p2911/check_call_sources.py GRAPH NEW_DIR` проверяет [вызов из индекса](selected_index_call.lm3) и [перепривязку указателя](selected_rebind.lm2). В протоколе указаны фаза, имя повторной переменной, состояние поля и наличие L1. [Поимённые результаты](../../../../steps/witnesses/opus-2911-shallow-copy-20261203/call-source-phases.tsv)
+
+С флагом `--chain` та же команда проверяет вызов через `Relay` и два физических присваивания перед ним. `D[2] := Good[2]` заменяет вторую запись `v` полем `w`. `D[3] := Good[3]` помещает в слот `D` метод `Good\Run`, который читает `v` из `Good`. [Программа](selected_call_chain.lm3) · [Результаты](../../../../steps/witnesses/opus-2911-shallow-copy-20261203/selected-call-chain.tsv)
 
 `python -I -B dev/pointer_forms/codex/p2911/prepare_occurrence_rows.py GRAPH NEW_DIR` готовит восемь строк для `graph-check`. Ожидания задают конечное значение поля, число вызовов индекса и код отказа при неверном типе или выходе за границу. [Исходник](occurrence_expr.lm3) · [Результаты интерпретации, native и forced](../../../../steps/witnesses/opus-2911-shallow-copy-20261203/occurrence-expression-modes.tsv)
 

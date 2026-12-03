@@ -1,9 +1,9 @@
-entry	pin	interp	native	forced	after_hash_prefix
-Case\read_at	0 1 0	ok	ok	ok	74ce5949bcdfb1cb
-Case\write_at	0 1 0	ok	ok	ok	982fd08b49383f07
-Case\choose_body	0 1 0	ok	ok	ok	74ce5949bcdfb1cb
-Case\effect_once	0 1 0	ok	ok	ok	77da660b60e3f0e7
-Case\nested_index	0 1 0	ok	ok	ok	74ce5949bcdfb1cb
-Case\skipped	0 1 0	ok	ok	ok	983a78cae3cc5d1d
-Case\outside	1 1 3	ans3	stop	stop	983a78cae3cc5d1d
-Case\wrong_type	1 1 4	ans4	stop	stop	983a78cae3cc5d1d
+entry	pin	interp	native	forced	after_hash_prefix	scscope8_interp_native_forced
+Case\read_at	0 1 0	ok	ok	ok	74ce5949bcdfb1cb	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:74ce5949bcdfb1cb native:74ce5949bcdfb1cb forced:74ce5949bcdfb1cb
+Case\write_at	0 1 0	ok	ok	ok	982fd08b49383f07	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:982fd08b49383f07 native:982fd08b49383f07 forced:982fd08b49383f07
+Case\choose_body	0 1 0	ok	ok	ok	74ce5949bcdfb1cb	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:74ce5949bcdfb1cb native:74ce5949bcdfb1cb forced:74ce5949bcdfb1cb
+Case\effect_once	0 1 0	ok	ok	ok	77da660b60e3f0e7	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:77da660b60e3f0e7 native:77da660b60e3f0e7 forced:77da660b60e3f0e7
+Case\nested_index	0 1 0	ok	ok	ok	74ce5949bcdfb1cb	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:74ce5949bcdfb1cb native:74ce5949bcdfb1cb forced:74ce5949bcdfb1cb
+Case\skipped	0 1 0	ok	ok	ok	983a78cae3cc5d1d	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:983a78cae3cc5d1d native:983a78cae3cc5d1d forced:983a78cae3cc5d1d
+Case\outside	1 1 3	ans3	stop	stop	983a78cae3cc5d1d	exit 0 | interp=PASS native=PASS forced=PASS | interp:ans3 native:stop forced:stop | interp:983a78cae3cc5d1d native:983a78cae3cc5d1d forced:983a78cae3cc5d1d
+Case\wrong_type	1 1 4	ans4	stop	stop	983a78cae3cc5d1d	exit 0 | interp=PASS native=PASS forced=PASS | interp:ans4 native:stop forced:stop | interp:983a78cae3cc5d1d native:983a78cae3cc5d1d forced:983a78cae3cc5d1d

@@ -1,6 +1,7 @@
 """Exercise a selected call in a field index and after a pointer assignment.
 
     python -I -B check_call_sources.py GRAPH NEW_DIRECTORY
+    python -I -B check_call_sources.py --chain GRAPH NEW_DIRECTORY
 """
 import argparse
 import csv
@@ -41,22 +42,34 @@ def cases(inputs):
             yield name, source, "", value, "@: Observed ((int seen {}))"
 
 
+def chain_cases():
+    source = Path(__file__).with_name("selected_call_chain.lm3")
+    for method, value in (("bad", None), ("good", 7), ("keep", 42),
+                          ("replace_field", 1), ("replace_method", 7)):
+        yield method, source, "Use\\" + method, value, "int: seen {}"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("graph", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--chain", action="store_true", help="test calls through Relay, including graph writes before the call")
     args = parser.parse_args()
     graph = args.graph.resolve(strict=True)
     directory = args.output.resolve()
     directory.mkdir(parents=True, exist_ok=False)
-    inputs = directory / "inputs"
-    inputs.mkdir()
+    if args.chain:
+        selected = chain_cases()
+    else:
+        inputs = directory / "inputs"
+        inputs.mkdir()
+        selected = cases(inputs)
     passed = total = 0
     with (directory / "results.tsv").open("w", encoding="utf-8", newline="") as output:
         rows = csv.writer(output, delimiter="\t", lineterminator="\n")
         rows.writerow(["case", "entry", "operation", "source_sha256", "expected_phase", "actual_phase",
                        "duplicate", "expected_field", "field_observed", "has_L1", "verdict"])
-        for name, source, entry, value, field in cases(inputs):
+        for name, source, entry, value, field in selected:
             digest = hashlib.sha256(source.read_bytes()).hexdigest()
             logs = directory / name
             logs.mkdir()

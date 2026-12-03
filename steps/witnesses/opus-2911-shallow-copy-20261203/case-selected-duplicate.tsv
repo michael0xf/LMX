@@ -1,0 +1,8 @@
+entry	operation	phase	duplicate	seen	L1
+	check	ok		int: seen 0	0
+Case\keep	run	ok		int: seen 42	0
+Case\keep	native	ok			1
+Case\keep	forced	ok			1
+Case\select	run	run-2	v	int: seen 0	0
+Case\select	native	emit-2	v		0
+Case\select	forced	emit-2	v		0

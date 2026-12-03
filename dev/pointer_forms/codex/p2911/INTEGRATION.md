@@ -11,26 +11,30 @@
 <a id="selected-scope"></a>
 ## Частная проверка области вызова
 
-Из корня LMX в Git Bash примените [первый](selected-levels.patch) и [второй](selected-call-occurrences.patch) патчи к пяти входам `s5i03`. Контрольный SHA-256 полученного манифеста — `a3a21fbbcd6b42283bb5c68acf8c1a4ccdb6c0d0579b4f51b0ebac1c0360cd43`.
+Для воспроизведения `scscope7` примените к `s5i03` три патча по порядку: [области объявлений](selected-levels.patch), [вызовы и вхождения](selected-call-occurrences.patch), [источники вызова и самопроверка private](selected-call-sources.patch). SHA-256 итогового манифеста — `55e4cc622826d805d7c248259ba516d75d572ae874325bd0a32f08fafd5bbd17`. Команды выполняются из корня LMX в Git Bash.
 
 ```bash
 set -eu
 base=build2/opus-lw/head-s5i03/tree
 job=$(mktemp -d build2/scope-replay-XXXXXX)
 kit=dev/pointer_forms/codex/p2911
-mkdir -p "$job/overlay/src/l2src" "$job/overlay/tools"
-for file in src/l2src/{l2_graph_build,l2_graph_tool,lmx_graph,lmx_graph_run}.lm2 tools/build.lm2; do
+mkdir -p "$job/overlay/src/l2src" "$job/overlay/tools" "$job/overlay/tests/dyn"
+for file in src/l2src/{l2_graph_build,l2_graph_tool,lmx_graph,lmx_graph_run}.lm2 tools/build.lm2 tests/dyn/graph_private_binding.lm2; do
   cp "$base/$file" "$job/overlay/$file"
 done
 git apply --directory="$job/overlay" "$kit/selected-levels.patch"
 git apply --directory="$job/overlay" "$kit/selected-call-occurrences.patch"
+git apply --directory="$job/overlay" "$kit/selected-call-sources.patch"
 python -I -B dev/leaf_writer/opus/l1/overlay_tree.py "$PWD" "$base" "$job/tree" "$job/overlay"
 sha256sum "$job/tree/inputs.sha256"
 label="${job##*/}"
 bash dev/leaf_writer/opus/l1/lw_build.sh "$label" "$PWD/$job/tree" s5i03
+bash dev/leaf_writer/opus/l1/lw_selftests.sh "$label" s5i03
 ```
 
 `python -I -B dev/pointer_forms/codex/p2911/check_scope.py GRAPH NEW_DIR` проверяет один и тот же исходник при построении, вызове и выдаче L1. `GRAPH` — полный путь к `graph_trans-prod.exe`. При ошибке компиляции проверяются имя переменной и отсутствие выходного файла. В [контроле соседней `D:`](selected_sibling.lm3) три входа делят один граф. Для каждого входа сохраняются отдельный журнал и результат трансляции. [Результаты](../../../../steps/witnesses/opus-2911-shallow-copy-20261203/selected-sibling.tsv)
+
+`python -I -B dev/pointer_forms/codex/p2911/check_call_sources.py GRAPH NEW_DIR` проверяет [вызов из индекса](selected_index_call.lm3) и [перепривязку указателя](selected_rebind.lm2). В протоколе указаны фаза, имя повторной переменной, состояние поля и наличие L1. [Поимённые результаты](../../../../steps/witnesses/opus-2911-shallow-copy-20261203/call-source-phases.tsv)
 
 `python -I -B dev/pointer_forms/codex/p2911/prepare_occurrence_rows.py GRAPH NEW_DIR` готовит восемь строк для `graph-check`. Ожидания задают конечное значение поля, число вызовов индекса и код отказа при неверном типе или выходе за границу. [Исходник](occurrence_expr.lm3) · [Результаты интерпретации, native и forced](../../../../steps/witnesses/opus-2911-shallow-copy-20261203/occurrence-expression-modes.tsv)
 

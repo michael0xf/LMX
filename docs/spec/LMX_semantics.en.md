@@ -199,16 +199,16 @@ Array value assignment preserves the destination descriptor, parent, TypeRef, le
 ### Auxiliary sys methods
 
 Helper operations are grouped under `sys\` and called through ordinary paths. Member names do not
-become globally reserved words. The group contains `sys\check(S)` (static checks on names and requirements
-in the calls of the supplied `S`), `sys\checkL3(S)` (whether the body belongs to level L3: the L2 operations in it), `sys\translate(S)`,
-`sys\compile(S)`, `sys\endturn()`, and `sys\native`, `sys\storage`, `sys\descriptor`,
+become globally reserved words. The group contains `sys\check(@S)` (static checks on names and requirements
+in the calls of the supplied `S`), `sys\checkL3(@S)` (whether the body belongs to level L3: the L2 operations in it), `sys\translate(@S)`,
+`sys\compile(@S)`, `sys\endturn()`, and `sys\native`, `sys\storage`, `sys\descriptor`,
 `sys\capacity`, `sys\resize`, `sys\reserve`, `sys\typeof`, `sys\toLmx`, `sys\fromLmx`, `sys\assert`,
 `sys\indexof`, `sys\changeParent`, `sys\name`, `sys\priority`, and `sys\eval`. The group also contains both setters and the operation methods for [a `dynamic: x` declaration with no written type](#dynamic-binding).
 `length` stays globally available by the author's decision; `parent` remains ordinary structural navigation.
 Lmx header fields are parent/length/storage; neither native nor capacity is in the header.
 
 Checks return diagnostics and use the working builder's code. They execute neither the inspected program,
-initializers, nor user test. `sys\translate(S)` lowers a Structure to **L1 text**, returning an ordinary
+initializers, nor user test. `sys\translate(@S)` lowers a Structure to **L1 text**, returning an ordinary
 Structure with `l1` and `errors`; on errors there is no completed L1 result. This is not LMX output:
 `sys\toLmx` serializes current graph state and `sys\fromLmx` parses LMX. Translate neither installs native
 nor executes S; it performs necessary checks through shared code without a required separate check call.
@@ -217,7 +217,7 @@ without another builder, universal wrappers, or extra states.
 These are normative method contracts, not a runtime availability report.
 
 Compilation is the entire explicitly requested chain: clean-graph construction and checking, lowering to L1
-and C, machine compilation, and registration of resulting entries. `sys\compile(S)` applies it to selected
+and C, machine compilation, and registration of resulting entries. `sys\compile(@S)` applies it to selected
 root S and returns the result and diagnostics through the common mechanism; failure installs no new native.
 It does not launch S's application entry or run automatically on a write. After clean-graph construction and L1/C generation, the separate required build-test phase interprets the graph being accepted and may execute checking expressions and the candidate calls they explicitly make; machine compilation follows only if the tests passed ([test phases](#admission)). It is not an initializer pass.
 `sys\translate` still returns only L1 and executes neither the application nor these build tests.
@@ -242,7 +242,7 @@ elements. Reuse existing addressing; no reverse-index table or per-write mainten
 <a id="system-change-parent"></a>
 #### Changing the parent and moving a Structure
 
-`sys\changeParent(Struct, Parent)` stores `Parent` into the `parent` header field of the Structure `Struct`. Nothing else changes: the elements of the former and of the new parent stay as they were, and there is no copy. From then on the DATA of an executable `Struct` is its new `parent(Struct)`. `Parent` may be `0`. Copy retains existing targets and parents. Merge constructs new records and initializes their corresponding parent links through its shared map, without mutating the source parents.
+`sys\changeParent(@Struct, @Parent)` stores `Parent` into the `parent` header field of the Structure `Struct`. Nothing else changes: the elements of the former and of the new parent stay as they were, and there is no copy. From then on the DATA of an executable `Struct` is its new `parent(@Struct)`. `sys\changeParent(@Struct, 0)` clears the parent link. Copy retains existing targets and parents. Merge constructs new records and initializes their corresponding parent links through its shared map, without mutating the source parents.
 
 The `moveField` method moves an existing Structure to a selected element of the destination parent. It stores the Structure's address in that element, changes its `parent`, and empties its former slot. Its name and the indexes of other elements remain unchanged. The operation combines an element store, `sys\changeParent`, and an occurrence lookup in the former parent. The destination index is checked at the current execution level. Checked modes refuse a move into the Structure itself or a descendant; native L2 does not add this check automatically. Moving an already named Structure needs no new name-table entry.
 
@@ -252,7 +252,7 @@ The name and the native descriptor belong to the address of the Structure and st
 <a id="parent-receiver"></a>
 ### Methods parent, length, sys\native, sys\storage
 
-These ordinary non-declaring methods accept one Structure S, including an Array, or operate without an argument:
+In the table, `S` is an array value or an existing reference to a Structure, and `D` is the DATA of the current call. For a named Structure `Tree`, pass `@Tree`, as in `parent(@Tree)`.
 
 | Call | Result | Without an argument |
 | --- | --- | --- |
@@ -296,6 +296,7 @@ a TypeRef. A user Structure that resembles a type description is not silently
 promoted to this branch.
 
 ```lmx
+[]int: obj [1 2 3]
 @: savedType sys\typeof(obj)
 @: valueFields sys\descriptor(obj)
 @: typeInfo sys\descriptor(savedType)
@@ -303,7 +304,7 @@ promoted to this branch.
 @: primitiveTypeInfo sys\descriptor(int)
 ```
 
-Here obj is an ordinary Array/Structure. `savedType` already refers to its type
+Here `obj` is a typed array value. `savedType` already refers to its type
 description; `typeInfo` retains that identity. The description exposes primitive
 or element storage, rank and the axis constraints written in the normalized
 TYPE and compatibility relationships.
@@ -498,7 +499,7 @@ Where the admission contract requires analytical checks, it executes the receivi
 <a id="test-receiver-contract"></a>
 #### The `test:` method
 
-When executed inside a Structure, `test: op checkIncrement` associates receiving place `op` with ordinary checking expression `checkIncrement`. Both names resolve as method arguments, not implicit calls. The name `test` is reserved; an ordinary user method may be called `mytest`. The association belongs to Consumer, not the candidate; multiple `test:` forms require multiple checks. A nested Consumer's checks are not automatically promoted to its outer Consumer.
+When executed inside a Structure, `test: op @checkIncrement` associates receiving place `op` with the checker Structure `checkIncrement` at the supplied address. The name `test` is reserved; an ordinary user method may be called `mytest`. The association belongs to Consumer, not the candidate; multiple `test:` forms require multiple checks. A nested Consumer's checks are not automatically promoted to its outer Consumer.
 
 A `test` form follows the general [rules for execution through methods](#data-root-declaration-execution). The DATA namespace pass interprets root declarations and, when reached or required, consumes explicitly specified `import`, `copy` and `merge` using their standard CODE source arguments. It is not an arbitrary DATA-body execution pass: a `test:` form among the data does not run merely by being present. An executing method may reach code supplied to it, and that code may reach `test`. There is no separate pass that finds and executes `test` in nested data (the author's clarification).
 
@@ -1379,7 +1380,7 @@ Library and comparison listings can be DATA fragments describing ordinary callab
 | R006 | Interpret or execute prepared native code for these cases | Preserve the same root/Thread, local-place, call, exit and message contracts; no alternate Main launch is introduced. |
 
 <a id="root-reference-boundary"></a>
-**Obtaining the root reference.** If an accessible Structure `child` is an immediate structural child of the root, `parent(child)` returns that root under the ordinary parent contract. A reference obtained this way can address its fields and physical slots. This is conditional on that actual parent relationship; it does not construct a child or declare one merely by writing a CODE call. `node` still starts above the selected method, so R0 with no lexical parent has no `node` target. `parent()` and `sys\descriptor()` default to DATA and therefore provide no implicit R0 self-reference. `code` is the ordinary parameter of `call`, not a newly reserved root name. The current norm defines no universal source spelling for R0 itself, and none is needed (the author's decision of 23 November 2026, [A3](FABLE_CLARIFICATIONS.md#a3)): R0 has no parent, like every Structure whose `parent` is null ([null parent](#null-parent)), so a test of R0 is written for R0 without a parent, and a scenario that depends on a parent is run by an ordinary call from R0 to a child Structure or method that has one. There is no `Main` entry, no `root()`, `data` or new `self` for an unsuitable old test and no additional mechanism; existing reference-based access needs no new operation.
+**Obtaining the root reference.** If `child` holds a reference to an immediate child of the root, `parent(child)` returns that root under the ordinary parent contract. A reference obtained this way can address its fields and physical slots. This is conditional on that actual parent relationship; it does not construct a child or declare one merely by writing a CODE call. `node` still starts above the selected method, so R0 with no lexical parent has no `node` target. `parent()` and `sys\descriptor()` default to DATA and therefore provide no implicit R0 self-reference. `code` is the ordinary parameter of `call`, not a newly reserved root name. The current norm defines no universal source spelling for R0 itself, and none is needed (the author's decision of 23 November 2026, [A3](FABLE_CLARIFICATIONS.md#a3)): R0 has no parent, like every Structure whose `parent` is null ([null parent](#null-parent)), so a test of R0 is written for R0 without a parent, and a scenario that depends on a parent is run by an ordinary call from R0 to a child Structure or method that has one. There is no `Main` entry, no `root()`, `data` or new `self` for an unsuitable old test and no additional mechanism; existing reference-based access needs no new operation.
 
 <a id="removed-builtins"></a>
 #### What is withdrawn by the norm of 2026-11-19
@@ -1396,7 +1397,7 @@ Historical migration note: in current `call(@D @C)`, D is the actual-argument St
 This is a semantic extraction from declarations, not a filter that keeps only terminal graph leaves. `int: x f()` is a nonterminal Structure in the graph but declares an int frame variable, so it contributes one int input. Its initializer is not executed. A field `Helper: ...` defining an ordinary Structure contributes none. Modifiers and complete Array/pointer requirements retain their declaration contracts. `return` describes the result, not another input. Without a result the signature is procedural.
 
 <a id="signature-description-consumption"></a>
-The same common DATA reader accepts a written declaration list or a reference to such a description. It does not execute defaults, scan a callable body for extra inputs, or recursively promote nested ordinary Structures to formals. `::` does not call `sys\eval` on its DATA. A ready signature description preserves its existing positional contract; description metadata is not reinterpreted as extra input declarations.
+On the right of `::` the common DATA reader accepts a signature description. `SumSignature :: @SumData` supplies the address of the named template. A declaration group supplies DATA directly. In `f :: int -> (int int)` the primitive types `int` and the operator `->` are written without `@`. It does not execute defaults, scan a callable body for extra inputs, or recursively promote nested ordinary Structures to formals. `::` does not call `sys\eval` on its DATA. A ready signature description preserves its existing positional contract; description metadata is not reinterpreted as extra input declarations.
 
 ```lmx
 SumSignature :: (int: a; int: b; return: int)
@@ -1451,7 +1452,7 @@ Priorities:
     lookup:
         return: sys\priority(name)
 
-PrioritySignature :: PrioritiesTemplate
+PrioritySignature :: @PrioritiesTemplate
 @PrioritiesTemplate: priorities_data @Priorities
 @PrioritySignature: priority_fn @Priorities\lookup
 ```
@@ -1634,7 +1635,7 @@ These are the criteria of agreement of the normative text and of the future chec
 
 Any Structure `C` is compiled by the common body and frame mechanism. A call does not require `C` to be named or an artificial `fn` declaration; the data is `parent(C)` ([structural call](#call-receivers)). Entries and C signatures derive from actual calls rather than the complete input model. Different argument sets give different signatures; this does not justify a speculative version registry or universal adapter.
 
-`sys\native(C)` obtains the native descriptor from the table `{Structure address → descriptor}` without executing it. Writes are not tracked for native and do not clear entries; explicit compilation performs updates. Known native calls go directly to known C functions; dynamic calls select a suitable table variant. Locals are not published and explicit writes change the graph. [Complete contract](#explicit-compilation).
+`sys\native(@C)` obtains the native descriptor from the table `{Structure address → descriptor}` without executing it. Writes are not tracked for native and do not clear entries; explicit compilation performs updates. Known native calls go directly to known C functions; dynamic calls select a suitable table variant. Locals are not published and explicit writes change the graph. [Complete contract](#explicit-compilation).
 
 <a id="whole-arguments"></a>
 ### One actual sequence and preserved groups
@@ -1702,7 +1703,7 @@ A returned reference preserves its exact target identity. Constructing a result,
 | C03 | Two `C` occurrences with different parents and a common native implementation | Each uses its own actual data |
 | C04 | The reference `ExistingCode` is placed inside `NewContainer` | The parent of `ExistingCode` is not changed by itself |
 | C05 | R0 is started without arguments | There is no data and no artificial `D = C`; an ordinary procedural execution |
-| C06 | `SumSignature :: SumData` with `return` in `SumData` and `StepSignature :: StepData` without `return` | The created signature names stand to the left of `::`; the same declaration describes functions and procedures, with no implementation is created |
+| C06 | `SumSignature :: @SumData` with `return` in `SumData` and `StepSignature :: @StepData` without `return` | The created signature names stand to the left of `::`; the same declaration describes functions and procedures, without creating an implementation |
 | C07 | `@SumSignature: sumPtr @SumContext\sum` and a later assignment of an admissible callable reference | The requirement is resolved by the name `SumSignature` declared by the left identifier of `SumSignature :: DATA` and checks the callable with its parent, not the fields inside the code |
 | C08 | All cases of the target/DATA-fill table | Results follow the one resolved target and known input order; hidden inputs do not choose a different target |
 | C09 | A whole Structure supplied as `@S` | One pointer value is supplied under its type contract |
@@ -2085,11 +2086,11 @@ Boundaries. Load-dirty, `flush`, publication of local frames and copying back at
 <a id="explicit-compilation"></a>
 ### Explicit compilation, native, and endturn
 
-Compilation of an explicitly selected root proceeds in this order. The clean graph is constructed from sources and checked without program calls, but only when sources are given: an already built runtime or clean graph is used as it is. L1 and from it C are generated. The separate required build-test phase then runs the `test` methods in interpretation mode on the graph being accepted; the tests use their ordinary method and call contracts, and the application entry is not launched merely to compile it. Only if the tests pass does machine compilation follow, with registration of the entry in the `call` tables. Changes made at run time are accepted at `endturn`: `sys\compile(S)` prepares the update and `sys\endturn` brings it in (the author's clarification of 23 November 2026). `sys\compile(S)` invokes this shared chain; `sys\translate(S)` stops at L1 text. If a test fails, machine compilation is not reached and no new native entry is installed; the diagnostics are kept in the ordinary way, with no promise about the state of the generated L1 and C text.
+Compilation of an explicitly selected root proceeds in this order. The clean graph is constructed from sources and checked without program calls, but only when sources are given: an already built runtime or clean graph is used as it is. L1 and from it C are generated. The separate required build-test phase then runs the `test` methods in interpretation mode on the graph being accepted; the tests use their ordinary method and call contracts, and the application entry is not launched merely to compile it. Only if the tests pass does machine compilation follow, with registration of the entry in the `call` tables. Changes made at run time are accepted at `endturn`: `sys\compile(@S)` prepares the update and `sys\endturn` brings it in (the author's clarification of 23 November 2026). `sys\compile(@S)` invokes this shared chain; `sys\translate(@S)` stops at L1 text. If a test fails, machine compilation is not reached and no new native entry is installed; the diagnostics are kept in the ordinary way, with no promise about the state of the generated L1 and C text.
 
-This chain through L1 and C99 with an external C compiler is the ahead-of-time (AOT, build) path. At run time the planned runtime backend, the separate SLJIT module (a plan: the module is not built yet), takes the graph being accepted through the common graph and its own lowering, in this order: clean graph, preparation of the backend, interpreted tests, machine compilation and registration, acceptance at `endturn`. That path requires neither C text nor an external C compiler, so the AOT chain is not the only way to a native entry; L1 or C paths appear in the native descriptor only when the path produces such artifacts. Choosing the runtime backend does not cancel `sys\translate(S)`, which keeps its explicit contract: L1 text and diagnostics.
+This chain through L1 and C99 with an external C compiler is the ahead-of-time (AOT, build) path. At run time the planned runtime backend, the separate SLJIT module (a plan: the module is not built yet), takes the graph being accepted through the common graph and its own lowering, in this order: clean graph, preparation of the backend, interpreted tests, machine compilation and registration, acceptance at `endturn`. That path requires neither C text nor an external C compiler, so the AOT chain is not the only way to a native entry; L1 or C paths appear in the native descriptor only when the path produces such artifacts. Choosing the runtime backend does not cancel `sys\translate(@S)`, which keeps its explicit contract: L1 text and diagnostics.
 
-Native is an explicit descriptor: an ordinary Structure containing machine-entry variants and signatures, binary-module/entry references, and available L1/C source paths. Descriptors are found through a service table of the arena with rows `{Structure address → native implementation descriptor}`, shared by methods and ordinary executable Structures. It is built like the name table `{address → name}`. Both tables are LMX data and part of the graph: there is no service data outside LMX. `sys\native(S)` reads that table by the address of S without running S. The compiler adds nothing to the compiled Structure (the author's clarification of 2026-11-30). The Lmx header has parent/length/storage.
+Native is an explicit descriptor: an ordinary Structure containing machine-entry variants and signatures, binary-module/entry references, and available L1/C source paths. Descriptors are found through a service table of the arena with rows `{Structure address → native implementation descriptor}`, shared by methods and ordinary executable Structures. It is built like the name table `{address → name}`. Both tables are LMX data and part of the graph: there is no service data outside LMX. `sys\native(@S)` reads that table by the address of S without running S. The compiler adds nothing to the compiled Structure (the author's clarification of 2026-11-30). The Lmx header has parent/length/storage.
 
 Translation and signature-description creation do not supplement the source graph. Source forms remain as written, and service/native descriptors stay in their tables. Dynamic calls select suitable variants for the actual target and call; otherwise an admissible body uses the walker. Compilation and registration are explicit, not hidden consequences of call entry, copying or graph edits.
 
@@ -2732,7 +2733,7 @@ Library:
     PrioritiesTemplate:
         []char: name
         return: int
-    PrioritySignature :: PrioritiesTemplate
+    PrioritySignature :: @PrioritiesTemplate
     Priorities:
         []char: name
         return: int
@@ -2758,7 +2759,7 @@ Repeated ordinary Structure names remain indexed occurrences; a call checks its 
 
 `sys\toLmx` emits the entire current clean graph of any Structure or L3Thread. Its LMX text retains every written method, Expressions including the contents of square brackets, canonical names, comments, and grouping boundaries. During `toLmx` output, P0 places any `{#MIX}` marks at their [anchors](../com.mtk.map/p0/README.md) under the [Mix anchoring rules](LMX_grammar.en.md#mix). With no marks, output is complete once the graph is printed. Reading the text again preserves the full meaning of the graph, including the contents of literals and comments and the attachments of written Mix marks. Spaces and line breaks used solely for formatting may differ. A field stream in the namespace preserves the original `import`, `copy`, and `merge` records in the graph. Terminal primitive declarations are reconstructed from type, value and name. Formatting inserts blank lines only at intended full document-root boundaries so reparsing retains structure. An explicitly overwritten construct is emitted in its current form; neither history nor native reconstructs earlier source. Local execution does not publish its frame or replace the initializer in source data. This serialization differs from `sys\translate`, which returns L1 text for subsequent compilation and lowering errors.
 
-The argument of `sys\toLmx(S)` selects the saved Structure. For an L3 Thread it also saves all tables of that Thread's arena, including call tables and native descriptors. The arena owns these tables; they are not fields of R0, and R0 is not the only eligible Thread. External arena tables are not silently attached to an arbitrary S. Preserve order and empty positions, shared references, cycles, names, and typed values: this is a reconstructable current graph, not merely source-like output. The clean graph holds no hidden data: all data lie in the `void *` storage of its Structures and are mapped by `toLmx` in an elementary way, while `length` and `parent` are derived from the text it forms (the author's decision of 2026-11-17). The table of names is restored by `fromLmx` from the text; it and the other tables of the kernel are data of the kernel itself, which builds itself and is written in L2 and L3 -- that is, the same Structures of the clean graph, not hidden data beside it. All program material, these tables included, lies in the clean LMX graph. The separate binary contains the compiled methods, including R0 and the interpreter; R0 accesses its graph through a local pointer. Portable C is generated for those method implementations along L3/L2 -> L1 -> C and does not supply a hidden static-data mirror of the graph. The translator is written in L2 and L3, and the L1 inserts are removed in the end too.
+The argument of `sys\toLmx(@S)` selects the saved Structure. For an L3 Thread it also saves all tables of that Thread's arena, including call tables and native descriptors. The arena owns these tables; they are not fields of R0, and R0 is not the only eligible Thread. External arena tables are not silently attached to an arbitrary S. Preserve order and empty positions, shared references, cycles, names, and typed values: this is a reconstructable current graph, not merely source-like output. The clean graph holds no hidden data: all data lie in the `void *` storage of its Structures and are mapped by `toLmx` in an elementary way, while `length` and `parent` are derived from the text it forms (the author's decision of 2026-11-17). The table of names is restored by `fromLmx` from the text; it and the other tables of the kernel are data of the kernel itself, which builds itself and is written in L2 and L3 -- that is, the same Structures of the clean graph, not hidden data beside it. All program material, these tables included, lies in the clean LMX graph. The separate binary contains the compiled methods, including R0 and the interpreter; R0 accesses its graph through a local pointer. Portable C is generated for those method implementations along L3/L2 -> L1 -> C and does not supply a hidden static-data mirror of the graph. The translator is written in L2 and L3, and the L1 inserts are removed in the end too.
 
 <a id="from-lmx-contract"></a>
 ### Building a clean graph from text
@@ -3486,7 +3487,7 @@ For a nullary signature use `` `->`(tokens := (R)) `` or a DATA description
 `Nullary :: (return: R)`. The explicit helper
 `` FxToTypes\`->`(inputs := inputTypes, result := resultType) `` accepts its
 separate input sequence and result under the same builder contract.
-`Name :: DATA` declares a named signature; `signature(C)` reflects a callable.
+`Name :: DATA` declares a named signature; `signature(@C)` reflects a callable.
 `type(x)` instead returns that captured value's canonical TypeRef through
 `sys\typeof`; an Array retains its normalized full requirement. `x type` uses
 the same consumer. Directed compatibility is distinct from TypeRef identity.

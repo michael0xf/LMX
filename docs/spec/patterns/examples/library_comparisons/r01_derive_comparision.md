@@ -5,7 +5,7 @@
 ## Client and one-line equivalent
 
 The complete scenario lives in [R01.lm3](../haskell_comparision/source/lmx/R01.lm3). It uses direct core
-`derive(RecordModel; RecordPatch)`. The spelling `(merge(RecordModel; RecordPatch))`
+`derive(@RecordModel; @RecordPatch)`. The spelling `(merge(@RecordModel; @RecordPatch))`
 uses the same composition; no second full client listing is needed.
 
 ## Complete LMX implementation

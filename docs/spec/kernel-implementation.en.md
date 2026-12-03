@@ -465,6 +465,7 @@ The ordinary object overload and no-argument DATA default remain intact.
 <a id="header-receivers"></a>
 ### 3.1.2. Header and service queries
 
+Here `S` is a variable holding a pointer to a Structure or an Array value accepted by the query. For a named Structure `Tree`, write `parent(@Tree)`.
 `parent(S)`, `length(S)`, and `sys\storage(S)` directly read the three fields. `sys\native(S)`
 queries the existing call tables for the ordinary descriptor of native variants, or zero when
 absent. For dynamic Arrays, `sys\capacity(S)` reads the optional reserve entry
@@ -481,7 +482,7 @@ there are no pseudo-fields. Renaming a header's size/data to length/storage does
 unrelated technical structure. Call takes args/code, and `node` retains its lexical context.
 
 <a id="change-parent"></a>
-`sys\changeParent(Struct, Parent)` stores `Parent` into the `parent` header field of `Struct` and
+`sys\changeParent(@Struct, @Parent)` stores `Parent` into the `parent` header field of `Struct` and
 changes nothing else. Merge initializes parents of copied Structures through its common map; copy retains original targets and parents.
 `moveField` moves a Structure in the lexical tree: it stores its address
 into the element `Parent[index]`, changes `parent` and empties the element of the former parent.
@@ -889,7 +890,7 @@ hidden service element before them (the author's clarifications of 2026-11-30).
 <a id="native-table"></a>
 Native descriptors live in a table of the same kind: its row is
 `{Structure address → native implementation descriptor}`. Explicit compilation enters the row and adds
-nothing to the compiled Structure; `sys\native(S)` reads the row by the address of S ([§7](#native)).
+nothing to the compiled Structure; `sys\native(@S)` reads the row by the address of S ([§7](#native)).
 
 <a id="no-service-structures"></a>
 There is no service data outside Lmx data: the clean Lmx graph holds any data, including service data
@@ -1124,9 +1125,9 @@ transfers have no role. Keep common references, typed storage, and GC for indepe
 do not replace invalidation with dirty journals, version tracking, endturn hashing, or hidden
 compilation. An arbitrarily broken graph has no automatic repair guarantee.
 
-On the ahead-of-time (AOT) path, `sys\compile(S)` explicitly checks/builds the clean graph (from sources only when they are given; an already built runtime or clean graph is used as it is), translates through L1 and C, performs its required build/test phase in interpretation mode on the graph being accepted, and only after the tests pass compiles and links and registers successful variants in the existing call tables. The run-time path of the SLJIT module is described below. The check phase can execute checkers and their candidate
+On the ahead-of-time (AOT) path, `sys\compile(@S)` explicitly checks/builds the clean graph (from sources only when they are given; an already built runtime or clean graph is used as it is), translates through L1 and C, performs its required build/test phase in interpretation mode on the graph being accepted, and only after the tests pass compiles and links and registers successful variants in the existing call tables. The run-time path of the SLJIT module is described below. The check phase can execute checkers and their candidate
 calls through ordinary receiving contracts, without launching S's application entry or scanning
-all nested DATA for tests. Failure installs no new entry. `sys\translate(S)` returns L1 text and
+all nested DATA for tests. Failure installs no new entry. `sys\translate(@S)` returns L1 text and
 diagnostics, not LMX or installed native; it and `sys\check`/`sys\checkL3` do not execute application
 code or `test`. Reuse common working builder components for the requested operation; no second
 infrastructure is required to maintain hypothetical future execution.
@@ -1145,7 +1146,7 @@ Acceptance boundary: general semantics (the author's clarifications of 23 Novemb
 Tests and copying. A `test` is interpreted by the general rules on the graph being accepted. Copying parts of the graph is a basic operation of the language: when a test needs separate mutable graph state, the programmer constructs it explicitly, including through deep merge. Shallow copy alone retains shared targets. The system makes no mandatory candidate copy, snapshot, transaction, rollback or forced isolation. A failed test leaves machine compilation undone and installs no new native entry; it does not undo the effects of the code already executed, and it adds no new tracking or automatic retry.
 
 <a id="runtime-backend"></a>
-AOT and run-time paths. The chain above (clean graph, L1/C, interpreted tests, machine compilation) is the ahead-of-time (AOT) path. At run time the planned runtime backend is the separate SLJIT module, not the translator (a plan: the module is not built yet). It takes the graph being accepted through the common graph and its own lowering in this order: clean graph, preparation of the backend, interpreted tests, machine compilation and registration, acceptance of the changes at `endturn`. This path requires neither C text nor an external C compiler, so the AOT chain is not the only path to a native entry. L1/C paths appear in the native descriptor only if the path produces such artifacts, and `sys\translate(S)` keeps its explicit contract.
+AOT and run-time paths. The chain above (clean graph, L1/C, interpreted tests, machine compilation) is the ahead-of-time (AOT) path. At run time the planned runtime backend is the separate SLJIT module, not the translator (a plan: the module is not built yet). It takes the graph being accepted through the common graph and its own lowering in this order: clean graph, preparation of the backend, interpreted tests, machine compilation and registration, acceptance of the changes at `endturn`. This path requires neither C text nor an external C compiler, so the AOT chain is not the only path to a native entry. L1/C paths appear in the native descriptor only if the path produces such artifacts, and `sys\translate(@S)` keeps its explicit contract.
 
 Platforms and gates. The AOT targets are C99 (Windows, Ubuntu, macOS) and, from the generated C99, MIR, WASM linear memory and the RISC-V ISA. The backends JVM classfile, .NET CIL, WASM GC and Lua 5.4 are cancelled and are not requirements. The libraries of `third_party/` are the dependency list of the kernel build; the list is an inventory of dependencies and does not by itself prove that each library is integrated and working. L2 and L3 share a direct gate to Python. The common P0 delimits the `py.*` target as it does `c.*`. The selected Python session resolves names and attributes. Ordinary LMX receivers `installPython` and `openPython` manage installation and session creation. The `c.*` doors and the `include` abilities of L2 remain as its low-level interface and part of the C99 build; they are not another language, and L3 differs from L2 only by the absence of `c.*`.
 
@@ -1166,7 +1167,7 @@ binary-module/entry identifiers, and L1/C source paths. It is found through an a
 `{Structure address → native implementation descriptor}`, built like the name table
 `{address → name}` ([§5.1](#native-table)). Explicit compilation enters a row of that table and adds
 nothing to the source Structure or catch: neither the Lmx header nor the elements of the Structure
-hold a record of the implementation. `sys\native(S)` reads the table by the address of S.
+hold a record of the implementation. `sys\native(@S)` reads the table by the address of S.
 A named signature requirement creates no implementation
 entry. Machine addresses are bindings of the current process, not portable saved addresses.
 
@@ -1205,7 +1206,7 @@ Maintained sources remain L2/L3 with generated L1/C; there is no permanent alter
 <a id="codec"></a>
 ## 8. Graph serialization and restoration
 
-`sys\toLmx(S)` saves S's current graph: field order, null slots, shared links, cycles, names,
+`sys\toLmx(@S)` saves S's current graph: field order, null slots, shared links, cycles, names,
 parent relationships, typed contents/absence, written receiver records, and written groups.
 A terminal primitive record serializes as its ordinary declaration. Computed receiver results
 are not silently substituted for the source record, and earlier source is not reconstructed after

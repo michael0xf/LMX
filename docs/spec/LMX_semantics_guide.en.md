@@ -258,12 +258,12 @@ distinction applies to other types admitting absence, including pointers. Array 
 <a id="header-receivers"></a>
 ## Header and service tables
 
-Lmx's flat header contains parent/length/storage. `parent(S)`, `length(S)`, and `sys\storage(S)`
+Lmx's flat header contains parent/length/storage. Here `S` is an array value or an existing reference to a Structure. `parent(S)`, `length(S)`, and `sys\storage(S)`
 load these fields directly. `sys\native(S)` returns the native descriptor of variants from the table
 `{Structure address → descriptor}`,
 or 0; for a dynamic Array `sys\capacity(S)` returns length when no reserve entry exists, or reads that entry. Fixed Arrays have no capacity and this query is inapplicable. All five no-argument forms
 select the data of the current call; code requires an explicit argument. Reading neither compiles nor invokes native.
-`sys\changeParent(Struct, Parent)` changes the `parent` field. The `moveField` method moves an already named Structure in the lexical tree, preserving its name; no new name-table entry is needed ([norm](LMX_semantics.en.md#system-change-parent)).
+`sys\changeParent(@Struct, @Parent)` changes the `parent` field. The `moveField` method moves an already named Structure in the lexical tree, preserving its name; no new name-table entry is needed ([norm](LMX_semantics.en.md#system-change-parent)).
 
 A system method obtains a name from a known address. The reverse direction requires a search: names may repeat, and the graph catalogue prepared during compilation records their occurrences in the database. The store `struct[5] := @newField` only changes the selected element; use `sys\changeParent` for a parent-only change or `moveField` for the complete move. [Names and field moves](LMX_semantics.en.md#field-name-keys).
 
@@ -329,6 +329,7 @@ a TypeRef. A user Structure that resembles a type description is not silently
 promoted to this branch.
 
 ```lmx
+[]int: obj [1 2 3]
 @: savedType sys\typeof(obj)
 @: valueFields sys\descriptor(obj)
 @: typeInfo sys\descriptor(savedType)
@@ -336,7 +337,7 @@ promoted to this branch.
 @: primitiveTypeInfo sys\descriptor(int)
 ```
 
-Here obj is an ordinary Array/Structure. `savedType` already refers to its type
+Here `obj` is a typed array value. `savedType` already refers to its type
 description; `typeInfo` retains that identity. The description exposes primitive
 or element storage, rank and the axis constraints written in the normalized
 TYPE and compatibility relationships.
@@ -518,7 +519,7 @@ empty service Structure, or special field data. Its executable declarations and 
 remain available; runtime launch parameters are not user actuals.
 See [R0](LMX_semantics.en.md#root-entry).
 
-Startup always executes the root as an ordinary L3 Thread, without DATA or user actuals. CODE locals and calls use the common execution mechanism. A parent stub with values to deliver may send the root an ordinary Message. There is no alternate host-selected Main or library-body entry. A published test invocation such as `Example\run()` is an ordinary later call by already running root code or a reached message handler; DATA fragments and dependencies are not replacement entries. See [root startup and observations](LMX_semantics.en.md#source-entry-profiles). An accessible direct child gives an ordinary route to its root through `parent(child)`. Without such a reference the norm defines no universal source-level R0 self-name; zero-argument DATA queries and lexical `node` do not supply one ([root reference boundary](LMX_semantics.en.md#root-reference-boundary)).
+Startup always executes the root as an ordinary L3 Thread, without DATA or user actuals. CODE locals and calls use the common execution mechanism. A parent stub with values to deliver may send the root an ordinary Message. There is no alternate host-selected Main or library-body entry. A published test invocation such as `Example\run()` is an ordinary later call by already running root code or a reached message handler; DATA fragments and dependencies are not replacement entries. See [root startup and observations](LMX_semantics.en.md#source-entry-profiles). If `child` holds a reference to an immediate child of the root, `parent(child)` returns a reference to the root. Without such a reference the norm defines no universal source-level R0 self-name; zero-argument DATA queries and lexical `node` do not supply one ([root reference boundary](LMX_semantics.en.md#root-reference-boundary)).
 
 <a id="removed-builtins"></a>
 Removed built-in meanings are the special data name, a separate call-DATA parameter, fncall, sub, and executable
@@ -584,7 +585,7 @@ PrioritiesTemplate:
     []char: name
     return: int
 
-PrioritySignature :: PrioritiesTemplate
+PrioritySignature :: @PrioritiesTemplate
 
 PriorityProvider:
     []char: query
@@ -609,10 +610,10 @@ PairData:
         int: x
         int: y
 
-PairSignature :: PairData
+PairSignature :: @PairData
 ~~~
 
-In `PairSignature :: PairData`, the left occurrence is the declaration identifier and the single right occurrence is the whole DATA template. Its own DATA opening reads the input/result declaration list without changing outer arguments. The DATA reader extracts frame-variable requirements without executing initializers; there is no alternative whole/expanded candidate search.
+In `PairSignature :: @PairData`, the left occurrence is the declaration identifier and the single right occurrence is the whole DATA template. `@PairData` passes the address. A declaration group and primitive types in a signature expression are written directly, as in `f :: int -> (int int)`. The DATA reader extracts frame-variable requirements without executing initializers; there is no alternative whole/expanded candidate search.
 [Full contract](LMX_semantics.en.md#fn-signature).
 
 <a id="return-in-data"></a>
@@ -921,7 +922,7 @@ copy and merge retain permitted reusable native implementation references under 
 not implicitly compile a new implementation or register a call-table binding; explicit compilation or restoration
 establishes the binding. A common implementation address does not replace the selected occurrence's lexical links.
 
-`sys\compile(S)` builds/checks the clean graph, translates to L1/C, runs the required build/test phase in interpretation mode on the graph
+`sys\compile(@S)` builds/checks the clean graph, translates to L1/C, runs the required build/test phase in interpretation mode on the graph
 being accepted, and only after the tests pass compiles/links machine code, registers a successful result, and returns diagnostics. That test phase may
 execute checkers and their candidate calls; it does not launch S's application entry or scan all nested DATA for
 tests. `sys\check`, `sys\checkL3`, and `sys\translate` execute neither application code nor `test`.
@@ -938,7 +939,7 @@ Successful explicit compilation followed by the boundary guarantees the update a
 Endturn alone compiles nothing and publishes no locals.
 [Compilation contract](LMX_semantics.en.md#explicit-compilation).
 
-`sys\toLmx(Thread)` saves the selected Thread and serializable contents of its arena tables, including native/call
+`sys\toLmx(@Thread)` saves the selected Thread and serializable contents of its arena tables, including native/call
 tables. After a same-platform restart, module/entry identifiers allow ready binaries to be reused without
 retranslation. Tables are not silently added to arbitrary S; R0 is one particular Thread, not the only persistent
 root.
@@ -1298,7 +1299,7 @@ method remains unquoted in its ordinary use.
 []int: values [1 2 3]
 @: selected compress(source := values; mask := values > 1)
 @: joined concat(parts := (values; values))
-@: found index(items := values; accepts := Positive\run)
+@: found index(items := values; accepts := @Positive\run)
 ```
 
 Here Positive\run is an ordinary predicate declared by the example's caller. Found is Maybe, not an index sentinel. Values has dense int storage; selection retains that storage profile. `[]: pending` has a dynamic instance descriptor with an untyped element contract and implied element size `sizeof(unsigned char)`; it is not uninit:Array. `[]int: []` is an empty int Array. Absent names use `uninit:@[]char`; a ready name is a pointer to an existing character Array. `[]@int` and `@[]int` differ. Use `@node\x`, not the compact declaration `@(node\x)`, for the address of a graph field. [Full examples and contracts](CORE_SEQUENCES_REGEX.en.md).

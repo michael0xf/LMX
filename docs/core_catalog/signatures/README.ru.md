@@ -28,7 +28,7 @@ callbacks — в [signature_adapters](../signature_adapters). Числа и хе
 
 ## DATA объявляется в одном месте
 
-Сигнатура готового адаптера ссылается прямо на его фактический parent:
+В исходнике каталога правая часть объявления использует ссылку-атом на группу DATA готового адаптера. Группа описывает его фактический parent.
 
 ```lmx
 C99Signatures_genann_genann:
@@ -36,7 +36,7 @@ C99Signatures_genann_genann:
         genann_act_linear :: C99Typed_capi_44616543c9845426
 ```
 
-В этом DATA уже объявлены `context`, `arg_ann`, `arg_a` и
+При явной передаче адреса того же шаблона справа пишут `@C99Typed_capi_44616543c9845426`. В этом DATA уже объявлены `context`, `arg_ann`, `arg_a` и
 `return: @BridgeData\CallResult`. Список не повторяется в сигнатуре.
 У direct scalar-адаптера аналогичным источником служит `C99Direct_<id>`.
 Процедура без результата сохраняет отсутствие `return`.

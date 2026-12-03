@@ -51,6 +51,16 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=grammar&amp;lang=ru" />
   </url>
   <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=guide&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=guide&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=guide&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=guide&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=guide&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=guide&amp;lang=ru" />
+  </url>
+  <url>
     <loc>https://michael0xf.github.io/LMX/html/read.html?doc=..%2Fdocs%2Fspec%2Fpatterns%2FLMX_Comparison_2026-11-20.en.md&amp;lang=en</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=..%2Fdocs%2Fspec%2Fpatterns%2FLMX_Comparison_2026-11-20.en.md&amp;lang=en" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=..%2Fdocs%2Fspec%2Fpatterns%2FLMX_Comparison_2026-11-20.md&amp;lang=ru" />

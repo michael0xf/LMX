@@ -1,0 +1,29 @@
+---
+    Observed:
+        int: seen 1
+        int: back 1
+        int: deep 1
+    end: Observed
+---
+sub: main () (
+    A: (Inner)
+    B: (Inner)
+)
+    :=: (A [] 0) B
+    :=: (B [] 0) A
+end: main
+main:
+@: cycle_first
+@: cycle_second
+:=: cycle_first (((main \ data) \ A) [] 0)
+:=: cycle_second (cycle_first [] 0)
+int: seen (length (((main \ data) \ A) [] 0))
+int: back (length (cycle_first [] 0))
+int: deep (length (cycle_second [] 0))
+sub: observe ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ seen) seen
+    :=: ((shared \ Observed) \ back) back
+    :=: ((shared \ Observed) \ deep) deep
+end: observe
+observe:

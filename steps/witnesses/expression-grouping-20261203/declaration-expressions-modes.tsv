@@ -1,0 +1,3 @@
+case	verdict
+declaration-native-type-check	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:e18dba4be124082c native:e18dba4be124082c forced:e18dba4be124082c
+declaration-native-values	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:69a5f67381d92d52 native:69a5f67381d92d52 forced:69a5f67381d92d52

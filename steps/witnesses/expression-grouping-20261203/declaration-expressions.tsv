@@ -1,0 +1,16 @@
+case	source	entry	expected_answer	answer	expected	actual	verdict
+int_call	expression-declarations	Trial\int_call	ok	ok	(17, 0, 0)	(17, 0, 0)	PASS
+int_call_operand	expression-declarations	Trial\int_call_operand	ok	ok	(18, 0, 0)	(18, 0, 0)	PASS
+int_call_uninitialized	expression-declarations	Trial\int_call_uninitialized	run-5	run-5	(0, 0, 0)	(0, 0, 0)	PASS
+int_call_literal	expression-declarations	Trial\int_call_literal	ok	ok	(18, 0, 0)	(18, 0, 0)	PASS
+reached_declaration	expression-declarations	Trial\reached_declaration	ok	ok	(6, 5, 1)	(6, 5, 1)	PASS
+embedded_declaration	expression-declarations	Trial\embedded_declaration	ok	ok	(6, 0, 1)	(6, 0, 1)	PASS
+skipped_declaration	expression-declarations	Trial\skipped_declaration	ok	ok	(1, 0, 0)	(1, 0, 0)	PASS
+literal_declaration	expression-declarations	Trial\literal_declaration	ok	ok	(6, 5, 0)	(6, 5, 0)	PASS
+literal_unparenthesized	expression-declarations	Trial\literal_unparenthesized	ok	ok	(6, 5, 0)	(6, 5, 0)	PASS
+literal_direct	expression-declarations	Trial\literal_direct	ok	ok	(5, 5, 0)	(5, 5, 0)	PASS
+shadowing	expression-declarations	Trial\shadowing	ok	ok	(6, 17, 6)	(6, 17, 6)	PASS
+duplicate_later	expression-declarations	Trial\duplicate_later	run-2	run-2	(0, 0, 0)	(0, 0, 0)	PASS
+duplicate_earlier	expression-declarations	Trial\duplicate_earlier	run-2	run-2	(0, 0, 0)	(0, 0, 0)	PASS
+repeated	expression-declarations	Trial\repeated	ok	ok	(10, 5, 2)	(10, 5, 2)	PASS
+declaration_actual	expression-declarations	Trial\declaration_actual	run-4	run-4	(0, 0, 0)	(0, 0, 0)	PASS

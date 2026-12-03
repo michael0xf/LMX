@@ -259,3 +259,23 @@ python -I -B dev/pointer_forms/codex/p2912/replay_step5.py coordinate-fixtures N
 равен `6f6a4f7d545a72afe3ba1b99f03d5b082892035ea30039f64de6b1999430a9bf`.
 [Патч ядра](../../../dev/pointer_forms/codex/p2912/step5-array-coordinates.patch) ·
 [Перевод двух исходников и эталонов](../../../dev/pointer_forms/codex/p2912/step5-structure-index-corpus.patch)
+
+## Составная запись и запрос приоритета до изменения ядра
+
+На `c5rect2` из 21 программы составной записи с ожиданиями совпала одна. Короткое замыкание
+пропустило запись и сохранило нулевое число вызовов. В остальных случаях проверяются фаза отказа,
+полный граф и отдельно возвращённое значение, содержимое места и число вызовов. Например,
+если RHS заменяет `x = 6` на 70 и возвращает 5, `x += RHS` записывает 11. Для `1 + x += 3`
+проверяются результат 10 и сохранённое значение 9. [Исходник](../../../dev/pointer_forms/codex/p2912/controls/compound_numeric_place.lm3) · [21 наблюдение интерпретатора](compound-numeric-before.tsv)
+
+У всех 14 вызовов `sys\priority` на той же сборке интерпретатор вернул 3. С тремя исходами поиска
+неизвестного ключа совпали фаза и граф. Строки `"+"`, `"-"`, `"*"`, `"**"` должны дать 100,
+100, 110 и 131. Хранимый ключ и ключ из вызова проверяются раздельно. Запрос о пользовательском
+операторе должен вернуть его константу 120 при нуле запусков тела. [Исходник](../../../dev/pointer_forms/codex/p2912/controls/operator_priority_query.lm3) · [14 наблюдений интерпретатора](priority-query-before.tsv) · [Правило](../../../docs/spec/LMX_semantics.en.md#expression-priority)
+
+Числа для проверки заданы до исполнения кандидата. Обе команды получают исходный физический граф через `check`.
+
+```text
+python -I -B dev/pointer_forms/codex/p2912/prepare_graph_rows.py --compound-numeric GRAPH NEW_DIR
+python -I -B dev/pointer_forms/codex/p2912/prepare_graph_rows.py --priority-query GRAPH NEW_DIR
+```

@@ -5,6 +5,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import threading
 import unittest
 from contextlib import redirect_stderr
 from pathlib import Path
@@ -193,6 +194,108 @@ class WideRunnerTests(unittest.TestCase):
             self.assertEqual(snapshot.read_bytes(), original)
             self.assertIn(digest(original), result.stdout)
             self.assertNotEqual(live.read_bytes(), original)
+
+
+@unittest.skipUnless(shutil.which("bash"), "Git Bash is required for the build queue")
+class BuildQueueTests(unittest.TestCase):
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.root = Path(scratch.name).resolve()
+        self.scripts = self.root / "dev/leaf_writer/opus/l1"
+        self.scripts.mkdir(parents=True)
+        self.out = self.root / "build2/opus-lw"
+        self.head = self.out / "head-prev"
+        self.head.mkdir(parents=True)
+        self.calls = self.root / "calls"
+        self.env = dict(os.environ, LMX_QUEUE_TEST_ROOT=self.root.as_posix())
+        self.copy_script("queue_pf_s5.sh")
+        (self.scripts / "start_pf_s5.sh").write_bytes(b'printf "%s\\n" "$@" > "$LMX_QUEUE_TEST_ROOT/calls"\n')
+
+    def copy_script(self, name):
+        source = Path(__file__).with_name(name).read_bytes()
+        path = self.scripts / name
+        path.write_bytes(source.replace(b"C:/Nyasha_Planet/LMX", self.root.as_posix().encode()))
+        return path
+
+    def shell(self, script, *args):
+        command = [shutil.which("bash"), (self.scripts / script).as_posix(), *args]
+        with subprocess.Popen(command, cwd=self.root, env=self.env, text=True,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE) as child:
+            try:
+                stdout, stderr = child.communicate(timeout=10)
+            except subprocess.TimeoutExpired:
+                # On Windows Git Bash can start a second shell. Release that waiter through its fixture.
+                (self.head / "full.status").write_bytes(b"3\n")
+                (self.head / "quick.exit").write_bytes(b"3\n")
+                (self.out / "chain-prev-parts.out").write_bytes(b"prev chain done 12:00:00\n")
+                child.communicate(timeout=6)
+                raise
+            return subprocess.CompletedProcess(command, child.returncode, stdout, stderr)
+
+    def queued(self):
+        return self.shell("queue_pf_s5.sh", "prev", "next", "--quick", "base")
+
+    def finish_while_waiting(self, receipt, result):
+        def publish():
+            temporary = receipt.with_suffix(".tmp")
+            temporary.write_bytes(result.encode())
+            temporary.replace(receipt)
+
+        completion = threading.Timer(0.8, publish)
+        completion.start()
+        try:
+            return self.queued()
+        finally:
+            completion.join()
+
+    def test_full_failure_before_producers_leaves_terminal_status(self):
+        self.copy_script("start_pf_s5.sh")
+        subprocess.run(["git", "init", "-q", self.root], check=True)
+        self.assertEqual(self.shell("start_pf_s5.sh", "full").returncode, 4)
+        self.assertEqual((self.out / "head-full/full.status").read_text().strip(), "4")
+        seed = self.out / "stage-base/opus-base-feh01/l2trans.exe"
+        seed.parent.mkdir(parents=True)
+        seed.touch()
+        self.assertEqual(self.shell("start_pf_s5.sh", "short", "--quick", "base").returncode, 4)
+        self.assertEqual((self.out / "head-short/quick.exit").read_text().strip(), "4")
+
+    def test_full_run_waits_for_final_status_after_parts(self):
+        (self.head / "full.status").write_text("running\n")
+        (self.out / "chain-prev-parts.out").write_text("prev chain done 12:00:00\n")
+        result = self.finish_while_waiting(self.head / "full.status", "3\n")
+        self.assertEqual(result.returncode, 3, result.stderr)
+        self.assertIn("previous full build prev exited 3", result.stderr)
+        self.assertFalse(self.calls.exists())
+        (self.head / "full.status").write_text("0\n")
+        self.assertEqual(self.queued().returncode, 0)
+        self.assertEqual(self.calls.read_text().splitlines(), ["next", "--quick", "base"])
+
+    def test_old_graph_failure_and_failed_quick_with_parts(self):
+        build = self.out / "prev-build.out"
+        build.write_text("LW-STOPPED at build-graph 12:00:00\n")
+        result = self.queued()
+        self.assertEqual(result.returncode, 3)
+        self.assertIn("LW-STOPPED at build-graph", result.stderr)
+        self.assertIn("prev-build.out", result.stderr)
+        build.unlink()
+        (self.out / "chain-prev-parts.out").touch()
+        (self.head / "quick.exit").write_text("4\n")
+        result = self.queued()
+        self.assertEqual(result.returncode, 3)
+        self.assertIn("previous quick build prev exited 4", result.stderr)
+        self.assertFalse(self.calls.exists())
+
+    def test_separately_started_wide_set_controls_queue(self):
+        (self.head / "quick.exit").write_text("0\n")
+        parts = self.out / "chain-prev-parts.out"
+        parts.write_text("prev-part1 start 11:59:00\n")
+        result = self.finish_while_waiting(parts, "prev-part1 rc 1 12:00:00\n")
+        self.assertEqual(result.returncode, 3)
+        self.assertFalse(self.calls.exists())
+        parts.write_text("prev chain done 12:02:00\n")
+        self.assertEqual(self.queued().returncode, 0)
+        self.assertEqual(self.calls.read_text().splitlines(), ["next", "--quick", "base"])
 
 
 if __name__ == "__main__":

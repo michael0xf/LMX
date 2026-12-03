@@ -18,6 +18,8 @@
     python -I -B prepare_graph_rows.py --indexed-operators GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --actual-effects GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --coordinates GRAPH NEW_DIR
+    python -I -B prepare_graph_rows.py --pointer-index GRAPH NEW_DIR
+    python -I -B prepare_graph_rows.py --pointer-index-boundaries GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --canonical-splice GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --canonical-links GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --compound-numeric GRAPH NEW_DIR
@@ -525,6 +527,22 @@ if __name__ == "__main__":
                              "link_scope_", ("seen", "calls"), cases)
     elif len(sys.argv) == 4 and sys.argv[1] == "--coordinates":
         prepare_coordinates(*(Path(value).resolve() for value in sys.argv[2:]))
+    elif len(sys.argv) == 4 and sys.argv[1] == "--pointer-index":
+        cases = [
+            ("direct", 0, (8, 1)), ("target", 0, (8, 0)), ("direct_bounds", 7, (3, 0)),
+            ("fixed_read", 0, (3, 0)), ("open_read", 0, (5, 0)), ("write_alias", 0, (88, 1)),
+            ("rectangle", 0, (5, 0)), ("bounds", 7, (3, 0)),
+        ]
+        prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(),
+                             "pointer_array_index", "pointer_index_", ("seen", "calls"), cases)
+    elif len(sys.argv) == 4 and sys.argv[1] == "--pointer-index-boundaries":
+        cases = [
+            ("sequential", 0, (3, 1)), ("rebind_control", 0, (1, 1)), ("direct_address", 0, (3, 0)),
+            ("direct_compound", 0, (8, 0)), ("defended", 4, (3, 0)), ("address", 0, (3, 0)),
+            ("compound", 0, (8, 0)),
+        ]
+        prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(),
+                             "pointer_array_boundary", "pointer_boundary_", ("seen", "calls"), cases)
     elif len(sys.argv) == 4 and sys.argv[1] == "--canonical-splice":
         prepare_canonical_splice(*(Path(value).resolve() for value in sys.argv[2:]))
     elif len(sys.argv) == 4 and sys.argv[1] == "--canonical-links":

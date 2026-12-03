@@ -1,0 +1,53 @@
+Observed:
+    int: seen 0
+    int: calls 0
+Producer:
+    return: int
+    rhs:
+        Observed\calls := Observed\calls + 1
+        return: 8
+    end: rhs
+
+Case:
+    direct:
+        [3]int: a [7 3 5]
+        a[1] := Producer\rhs()
+        Observed\seen := a[1]
+        a[1] := 3
+    target:
+        [3]int: a [7 3 5]
+        [3]int: original [7 3 5]
+        [3]int: b [9 8 7]
+        @[]int: p @a
+        p := b
+        Observed\seen := a[1]
+        p := original
+    direct_bounds:
+        [3]int: a [7 3 5]
+        Observed\seen := 3
+        a[3] := Producer\rhs()
+        Observed\seen := 1
+    fixed_read:
+        [3]int: a [7 3 5]
+        @[3]int: p @a
+        Observed\seen := p[1]
+    open_read:
+        []int: a [7 3 5]
+        @[]int: p @a
+        Observed\seen := p[2]
+    write_alias:
+        [3]int: a [7 3 5]
+        @[]int: p @a
+        p[1] := Producer\rhs()
+        Observed\seen := a[1] * 10 + p[1]
+        a[1] := 3
+    rectangle:
+        [2][2]int: a [7 3; 5 9]
+        @[2][2]int: p @a
+        Observed\seen := p[1][0]
+    bounds:
+        [3]int: a [7 3 5]
+        @[3]int: p @a
+        Observed\seen := 3
+        p[3] := Producer\rhs()
+        Observed\seen := 1

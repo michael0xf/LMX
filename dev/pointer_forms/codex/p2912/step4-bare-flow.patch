@@ -1,0 +1,62 @@
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -7131,12 +7131,19 @@
+             continue
+-        if: kind != 4
+-            # A word reached as CODE resolves in this activation. Reading its value does not launch it.
+-            # A Structure held as data reaches this branch only when a receiver selects its body.
+-            if: kind = 2
+-                status := lmx_graph_eval_value(g, code, raw, @ discarded)
+-            i := i + 1U
+-            continue
+-        statement := (cast: (c.Lmx@) raw)
+-        n := c.lmx_graph_count(statement)
+-        head := c.lmx_graph_name_of(g, raw)
++        if: kind = 4
++            statement := (cast: (c.Lmx@) raw)
++            n := c.lmx_graph_count(statement)
++            head := c.lmx_graph_name_of(g, raw)
++        else:
++            # A control word written on its own selects the same receiver as its empty statement form.
++            head := c.lmx_graph_word_text(g, raw)
++            if: kind != 2 || (head != state\w_return && head != state\w_break && head != state\w_continue && head != state\w_redo)
++                if: kind = 2
++                    status := lmx_graph_eval_value(g, code, raw, @ discarded)
++                ---
++                i := i + 1U
++                continue
++            ---
++            statement := 0
++            n := 0U
++        ---
+         if: head = 0
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2
+@@ -2362,10 +2362,19 @@
+             continue
+-        if: kind != 4
+-            if: kind = 2
+-                status := lm_graph_emit_evaluated_operand(g, f, code, body, i, temps, leave_failure, @ result)
+-            i := i + 1U
+-            continue
+-        statement := (cast: (c.Lmx@) raw)
+-        n := c.lmx_graph_count(statement)
+-        head := c.lmx_graph_name_of(g, raw)
++        if: kind = 4
++            statement := (cast: (c.Lmx@) raw)
++            n := c.lmx_graph_count(statement)
++            head := c.lmx_graph_name_of(g, raw)
++        else:
++            # A control word written on its own selects the same receiver as its empty statement form.
++            head := c.lmx_graph_word_text(g, raw)
++            if: kind != 2 || (head != state\w_return && head != state\w_break && head != state\w_continue && head != state\w_redo)
++                if: kind = 2
++                    status := lm_graph_emit_evaluated_operand(g, f, code, body, i, temps, leave_failure, @ result)
++                ---
++                i := i + 1U
++                continue
++            ---
++            statement := 0
++            n := 0U
++        ---
+         if: head = 0

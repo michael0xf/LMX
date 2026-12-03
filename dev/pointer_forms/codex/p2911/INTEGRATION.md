@@ -11,7 +11,7 @@
 <a id="selected-scope"></a>
 ## Частная проверка области вызова
 
-Для воспроизведения `scscope8` примените к `s5i03` три патча по порядку: [области объявлений](selected-levels.patch), [вызовы и вхождения](selected-call-occurrences.patch), [источники вызова и самопроверка private](selected-call-sources.patch). SHA-256 итогового манифеста — `dea0f70deb9a0c091021f563b311f32fc4f67b9a76422e6b6e2ee25c050035ca`. Команды выполняются из корня LMX в Git Bash.
+Для воспроизведения `scscope9` примените к `s5i03` четыре патча в указанном порядке. SHA-256 итогового манифеста — `d89ccc6f59a8b03c99b92755be3f243b4bac7d685c328d31eb33ba734ab27e75`. Команды выполняются из корня LMX в Git Bash.
 
 ```bash
 set -eu
@@ -25,6 +25,7 @@ done
 git apply --directory="$job/overlay" "$kit/selected-levels.patch"
 git apply --directory="$job/overlay" "$kit/selected-call-occurrences.patch"
 git apply --directory="$job/overlay" "$kit/selected-call-sources.patch"
+git apply --directory="$job/overlay" "$kit/selected-call-chain.patch"
 python -I -B dev/leaf_writer/opus/l1/overlay_tree.py "$PWD" "$base" "$job/tree" "$job/overlay"
 sha256sum "$job/tree/inputs.sha256"
 label="${job##*/}"
@@ -39,6 +40,8 @@ bash dev/leaf_writer/opus/l1/lw_selftests.sh "$label" s5i03
 С флагом `--chain` та же команда проверяет вызов через `Relay` и два физических присваивания перед ним. `D[2] := Good[2]` заменяет вторую запись `v` полем `w`. `D[3] := Good[3]` помещает в слот `D` метод `Good\Run`, который читает `v` из `Good`. [Программа](selected_call_chain.lm3) · [Результаты](../../../../steps/witnesses/opus-2911-shallow-copy-20261203/selected-call-chain.tsv)
 
 `python -I -B dev/pointer_forms/codex/p2911/prepare_occurrence_rows.py GRAPH NEW_DIR` готовит восемь строк для `graph-check`. Ожидания задают конечное значение поля, число вызовов индекса и код отказа при неверном типе или выходе за границу. [Исходник](occurrence_expr.lm3) · [Результаты интерпретации, native и forced](../../../../steps/witnesses/opus-2911-shallow-copy-20261203/occurrence-expression-modes.tsv)
+
+`python -I -B dev/pointer_forms/codex/p2911/prepare_occurrence_rows.py --chain GRAPH NEW_DIR` готовит четыре положительных входа через `Relay`. Для каждого сохраняется полный ожидаемый граф, включая замену поля в `D` у `Use\replace_field`.
 
 ## Частный повтор
 

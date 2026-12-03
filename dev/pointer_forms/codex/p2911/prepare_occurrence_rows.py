@@ -1,6 +1,7 @@
-"""Prepare three-mode Graph rows for computed occurrence selectors.
+"""Prepare three-mode Graph rows for computed occurrence selectors or calls through Relay.
 
     python -I -B prepare_occurrence_rows.py GRAPH NEW_DIRECTORY
+    python -I -B prepare_occurrence_rows.py --chain GRAPH NEW_DIRECTORY
 
 The graph from check supplies the initial storage. Each expected run changes only
 the explicitly listed slots. Run the emitted selected.tsv with rows_set.py.
@@ -26,6 +27,8 @@ CASES = [
     ("wrong_type", 0, 4),
 ]
 
+CHAIN_CASES = [("good", 7, 0), ("keep", 42, 0), ("replace_field", 1, 0), ("replace_method", 7, 0)]
+
 
 def expected_write(graph, declaration, result):
     changed, n = re.subn(r"^    " + re.escape(declaration) + "$", "    " + result, graph, flags=re.M)
@@ -38,8 +41,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("graph", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--chain", action="store_true", help="prepare executable calls through Relay")
     args = parser.parse_args()
-    source = Path(__file__).with_name("occurrence_expr.lm3")
+    if args.chain:
+        source = Path(__file__).with_name("selected_call_chain.lm3")
+        cases, owner, prefix = CHAIN_CASES, "Use", "chain_"
+    else:
+        source = Path(__file__).with_name("occurrence_expr.lm3")
+        cases, owner, prefix = CASES, "Case", "occurrence_"
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
     fixtures = out / "fixtures"
@@ -52,17 +61,19 @@ def main():
     with (out / "selected.tsv").open("w", encoding="utf-8", newline="") as file:
         rows = csv.writer(file, delimiter="\t", lineterminator="\n")
         rows.writerow(["name", "kind", "source", "pin", "entry"])
-        for entry, seen, answer in CASES:
+        for entry, seen, answer in cases:
             expected = expected_write(before[1], "int: seen 0", f"int: seen {seen}")
             if entry == "effect_once":
                 expected = expected_write(expected, "int: calls 0", "int: calls 1")
             if entry == "write_at":
                 expected = expected_write(expected, "int: x 22", "int: x 33")
-            name = "occurrence_" + entry
+            if entry == "replace_field":
+                expected = expected_write(expected, "int: v 2", "int: w 9")
+            name = prefix + entry
             (fixtures / (name + ".lm3")).write_bytes(source.read_bytes())
             (fixtures / (name + ".expected")).write_text(expected, encoding="utf-8", newline="\n")
             pin = f"1 1 {answer}" if answer else "0 1 0"
-            rows.writerow([name, "graph", f"tests/graph/{name}.lm3", pin, "Case" + chr(92) + entry])
+            rows.writerow([name, "graph", f"tests/graph/{name}.lm3", pin, owner + chr(92) + entry])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,5 @@
+stage	program	expected_after_sha256	verdict
+scscope9	chain_good	e2f0c27e2efaf2bee478730941d6e32d6ec466a7657d9c6870d7a5942a062d7a	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:e2f0c27e2efaf2be native:e2f0c27e2efaf2be forced:e2f0c27e2efaf2be
+scscope9	chain_keep	709e2a584a5c6c9f3c5eb18eb0bdfd16c944cefe27c7aaca7595bc38b16f4c6f	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:709e2a584a5c6c9f native:709e2a584a5c6c9f forced:709e2a584a5c6c9f
+scscope9	chain_replace_field	a193fb9f828b269adce34ddea69520506f92f1a33b11f2b771f9b6edc0ffdc21	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:a193fb9f828b269a native:a193fb9f828b269a forced:a193fb9f828b269a
+scscope9	chain_replace_method	e2f0c27e2efaf2bee478730941d6e32d6ec466a7657d9c6870d7a5942a062d7a	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:e2f0c27e2efaf2be native:e2f0c27e2efaf2be forced:e2f0c27e2efaf2be

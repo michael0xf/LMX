@@ -1,0 +1,47 @@
+Plain:
+    Pair: 2 7
+NoSides:
+    int: depth
+    const: int: PRIORITY 100
+    Pair: 2 7
+Mutable:
+    @int: left
+    int: depth
+    @int: right
+    int: PRIORITY 100
+    Pair: 2 7
+WrongDepth:
+    @int: left
+    char: depth
+    @int: right
+    const: int: PRIORITY 100
+    Pair: 2 7
+WrongSide:
+    int: left
+    int: depth
+    int: right
+    const: int: PRIORITY 100
+    Pair: 2 7
+Observed:
+    int: seen 0
+    int: calls 0
+Receiver:
+    int: a
+    int: b
+    int: c
+    int: d
+    take:
+        Observed\seen := a * 1000 + b * 100 + c * 10 + d
+        Observed\calls := Observed\calls + 1
+    end: take
+Case:
+    plain:
+        Receiver\take(1; Plain\Pair; 4)
+    missing:
+        Receiver\take(1; NoSides\Pair; 4)
+    mutable:
+        Receiver\take(1; Mutable\Pair; 4)
+    depth:
+        Receiver\take(1; WrongDepth\Pair; 4)
+    sides:
+        Receiver\take(1; WrongSide\Pair; 4)

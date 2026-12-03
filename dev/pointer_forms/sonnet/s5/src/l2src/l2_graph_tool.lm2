@@ -1212,6 +1212,9 @@ fn: lm_graph_emit_tree (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; size_t@: tn; 
             c.fprintf(f, "        l2_t%d: 0 - l2_t%d\n", left, left)
         if: word = state\w_not
             c.fprintf(f, "        l2_t%d: (l2_t%d = 0)\n", left, left)
+        # ~x of a two's complement int, exact for every value.
+        if: word = c.lmx_graph_intern("~", 1U)
+            c.fprintf(f, "        l2_t%d: (0 - 1) - l2_t%d\n", left, left)
         temp[0] := left
         return: 0
     if: tn[3] = 2U
@@ -1225,8 +1228,11 @@ fn: lm_graph_emit_tree (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; size_t@: tn; 
             return: status
         if: word = state\w_slash || word = state\w_percent
             c.fprintf(f, "        if: l2_t%d = 0\n            %s\n", right, leave_failure)
-        if: word = c.lmx_graph_intern("**", 2U)
-            c.fprintf(f, "        if: lmx_expr_apply_int(lmx_graph_intern(\"**\", 2U), l2_t%d, l2_t%d, @ l2_t%d) != 0\n            %s\n", left, right, left, leave_failure)
+        # `**`, the shifts and & ^ | go through the one checked application, so a refused count or an unfit result leaves
+        # here exactly where the interpreter refuses.
+        if: word = c.lmx_graph_intern("**", 2U) || word = c.lmx_graph_intern("<<", 2U) || word = c.lmx_graph_intern(">>", 2U) || word = c.lmx_graph_intern("&", 1U) || word = c.lmx_graph_intern("^", 1U) || word = c.lmx_graph_intern("|", 1U)
+            unsigned: width (cast: (unsigned) c.strlen(word))
+            c.fprintf(f, "        if: lmx_expr_apply_int(lmx_graph_intern(\"%s\", %uU), l2_t%d, l2_t%d, @ l2_t%d) != 0\n            %s\n", word, width, left, right, left, leave_failure)
         else:
             c.fprintf(f, "        l2_t%d: l2_t%d %s l2_t%d\n", left, left, word, right)
         ---

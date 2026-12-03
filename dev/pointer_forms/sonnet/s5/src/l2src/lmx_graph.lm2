@@ -6495,6 +6495,29 @@ fn: lmx_expr_row (char@: word; int@: priority; int@: infix; int@: unary; int@: l
         priority[0] := 80
         infix[0] := 1
         return: 1
+    # C's shifts bind between the additive and the relational operators; its bitwise & ^ | between equality and &&.
+    if: word = lmx_graph_intern("<<", 2U) || word = lmx_graph_intern(">>", 2U)
+        priority[0] := 90
+        infix[0] := 1
+        return: 1
+    if: word = lmx_graph_intern("&", 1U)
+        priority[0] := 60
+        infix[0] := 1
+        return: 1
+    if: word = lmx_graph_intern("^", 1U)
+        priority[0] := 50
+        infix[0] := 1
+        return: 1
+    if: word = lmx_graph_intern("|", 1U)
+        priority[0] := 40
+        infix[0] := 1
+        return: 1
+    # The complement is a prefix operator that takes a `**` with its operand, as the signs do (argument 130, power 131).
+    if: word = lmx_graph_intern("~", 1U)
+        priority[0] := 120
+        unary[0] := 1
+        argument[0] := 130
+        return: 1
     if: word = state\w_plus || word = state\w_minus
         priority[0] := 100
         infix[0] := 1
@@ -6872,6 +6895,23 @@ fn: lmx_expr_apply_int (char@: word; int: left; int: right; int@: out) int
             return: status
         return: lmx_expr_int_of(@ result, out)
     ---
+    int: opcode lmx_expr_bitwise_opcode(word)
+    if: opcode != 0
+        c.LmxWalkValue: first
+        c.LmxWalkValue: second
+        c.LmxWalkValue: applied
+        int: answered lmx_expr_make_int(left, @ first)
+        if: answered = 0
+            answered := lmx_expr_make_int(right, @ second)
+        if: answered != 0
+            return: answered
+        answered := c.lmx_walk_value_bin(opcode, @ first, @ second, @ applied)
+        if: answered = c.LMX_WALK_THROWN + c.LMX_WALK_NAME_INTERPRETER
+            return: 6
+        if: answered != c.LMX_WALK_OK
+            return: 4
+        return: lmx_expr_int_of(@ applied, out)
+    ---
     if: word = state\w_plus
         out[0] := left + right
     if: word = state\w_minus
@@ -6900,6 +6940,23 @@ fn: lmx_expr_apply_int (char@: word; int: left; int: right; int@: out) int
         out[0] := (cast: (int) (left >= right))
     return: 0
 
+# The walker already owns the signed and unsigned bitwise contracts.
+fn: lmx_expr_bitwise_opcode (char@: word) int
+    if: word = 0
+        return: 0
+    if: word[0] = '&' && word[1] = 0
+        return: c.LMX_WALK_OP_BAND
+    if: word[0] = '|' && word[1] = 0
+        return: c.LMX_WALK_OP_BOR
+    if: word[0] = '^' && word[1] = 0
+        return: c.LMX_WALK_OP_BXOR
+    if: word[0] = '<' && word[1] = '<' && word[2] = 0
+        return: c.LMX_WALK_OP_SHL
+    if: word[0] = '>' && word[1] = '>' && word[2] = 0
+        return: c.LMX_WALK_OP_SHR
+    return: 0
+end: lmx_expr_bitwise_opcode
+
 # Resolve an ordinary arithmetic word to the typed operation shared with the walker.
 fn: lmx_expr_numeric_opcode (char@: word) int
     c.LmxGraphState@: state lmx_graph_state()
@@ -6915,17 +6972,7 @@ fn: lmx_expr_numeric_opcode (char@: word) int
         return: c.LMX_WALK_OP_DIV
     if: word = state\w_percent
         return: c.LMX_WALK_OP_MOD
-    if: word[0] = '&' && word[1] = 0
-        return: c.LMX_WALK_OP_BAND
-    if: word[0] = '|' && word[1] = 0
-        return: c.LMX_WALK_OP_BOR
-    if: word[0] = '^' && word[1] = 0
-        return: c.LMX_WALK_OP_BXOR
-    if: word[0] = '<' && word[1] = '<' && word[2] = 0
-        return: c.LMX_WALK_OP_SHL
-    if: word[0] = '>' && word[1] = '>' && word[2] = 0
-        return: c.LMX_WALK_OP_SHR
-    return: 0
+    return: lmx_expr_bitwise_opcode(word)
 end: lmx_expr_numeric_opcode
 
 # Apply the operation to complete numeric values. The caller may reuse an input for out.
@@ -6977,6 +7024,16 @@ fn: lmx_expr_apply_unary_int (char@: word; int: value; int@: out) int
 fn: lmx_expr_apply_unary (char@: word; c.LmxWalkValue@: value; c.LmxWalkValue@: out) int
     int: a 0
     int: r 0
+    if: word = lmx_graph_intern("~", 1U)
+        c.LmxWalkValue: complemented
+        int: walked c.lmx_walk_value_unary(c.LMX_WALK_OP_BNOT, value, @ complemented)
+        if: walked = c.LMX_WALK_THROWN + c.LMX_WALK_NAME_INTERPRETER
+            return: 6
+        if: walked != c.LMX_WALK_OK
+            return: 4
+        c.memcpy((cast: (@) out), (cast: (const: @) (@ complemented)), c.sizeof(c.LmxWalkValue))
+        return: 0
+    ---
     int: status lmx_expr_int_of(value, @ a)
     if: status != 0
         return: status

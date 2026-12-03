@@ -23,7 +23,7 @@ fn: lm_p0_scan_registry_compact_atom_piece (const: (char@: text); size_t: end_in
         best := 2U
     if: text[start] = 43 && text[start + 1U] = 43
         best := 2U
-    if: text[start] = 45 && text[start + 1U] = 45
+    if: text[start] = 45 && (text[start + 1U] = 45 || text[start + 1U] = 62)
         best := 2U
     if: text[start] = 91 && text[start + 1U] = 93
         best := 2U
@@ -73,13 +73,6 @@ fn: lm_p0_scan_number_token (const: (char@: text); size_t: end_index; size_t: st
     int: saw_digit 0
     size_t: hex_exponent_start 0U
     size_t: decimal_exponent_start 0U
-    if: i < end_index && (text[i] = '+' || text[i] = '-')
-        if: i + 1U < end_index && c.lm_p0_is_decimal_digit(text[i + 1U])
-            i := i + 1U
-        else:
-            out_end[0] := start
-            return: 0
-        ---
     if: i + 1U < end_index && text[i] = '0' && (text[i + 1U] = 'x' || text[i + 1U] = 'X')
         i := i + 2U
         while: i < end_index && lm_p0_is_hex_digit(text[i])
@@ -271,7 +264,7 @@ fn: lm_p0_scan_c_surface_piece (const: (char@: text); size_t: end_index; size_t:
     return: piece_stop
 end: lm_p0_scan_c_surface_piece
 
-fn: lm_p0_scan_compact_atom_piece (const: (char@: text); size_t: end_index; size_t: start; int: allow_signed_number) size_t
+fn: lm_p0_scan_compact_atom_piece (const: (char@: text); size_t: end_index; size_t: start) size_t
     size_t: i 0U
     size_t: number_end 0U
     char: first 0
@@ -293,7 +286,8 @@ fn: lm_p0_scan_compact_atom_piece (const: (char@: text); size_t: end_index; size
                 i := i + 1U
             ---
         return: i
-    if: c.lm_p0_is_decimal_digit(text[start]) || (allow_signed_number && start + 1U < end_index && (text[start] = '+' || text[start] = '-') && c.lm_p0_is_decimal_digit(text[start + 1U]))
+    # A leading sign is an operator. Only an exponent consumes its own sign.
+    if: c.lm_p0_is_decimal_digit(text[start])
         if: lm_p0_scan_number_token(text, end_index, start, @ number_end)
             return: number_end
         ---

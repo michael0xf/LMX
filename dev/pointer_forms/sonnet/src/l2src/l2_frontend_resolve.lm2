@@ -4545,8 +4545,16 @@ fn: lm_compiler_primary_prepare (c.L2ValueSpan@: span) int
     primary\source := span\node
     count := c.lm_compiler_count_active(body)
     if: count > 0 && span\values = 0 && span\prepared = 0
-        if: lm_compiler_value_body(body, (cast: (c.L2ValueSpan@@) (@ primary\body)), (cast: (int@) (@ primary\body_n))) != 0
-            return: (cast: (int) (1))
+        if: frame != 0 && c.lm_compiler_frame_head((cast: (const: c.LmP0Node@) span\node), "cast") != 0
+            # The first item is the type. The value starts its own expression.
+            c.LmP0Field@: first (cast: (c.LmP0Field@) body\first_field)
+            primary\body := lm_compiler_value_fields_from(first, count, 1, (cast: (int@) (@ primary\body_n)))
+            if: primary\body = 0
+                return: 1
+            ---
+        else:
+            if: lm_compiler_value_body(body, (cast: (c.L2ValueSpan@@) (@ primary\body)), (cast: (int@) (@ primary\body_n))) != 0
+                return: 1
         ---
     ---
     if: body != 0 && body\trailer != 0 && body\trailer\body != 0
@@ -4783,7 +4791,7 @@ end: lm_compiler_value_span_path
 # Original: l2src/l2trans.lm1:38664
 # Fill one existing physical range in place. No span or prepared pointer is
 # moved after preparation; both ordinary fields and unit ranges use this grammar.
-fn: lm_compiler_value_fields_into (c.LmP0Field@: first; int: count; c.L2ValueSpan@: spans; int@: result_length) int
+fn: lm_compiler_value_fields_into (c.LmP0Field@: first; int: count; int: operand_start; c.L2ValueSpan@: spans; int@: result_length) int
     c.L2ValueSpan@: item
     c.LmP0Field@: f c.lm_compiler_next_active(first)
     int: used 0
@@ -4792,6 +4800,8 @@ fn: lm_compiler_value_fields_into (c.LmP0Field@: first; int: count; c.L2ValueSpa
     int: want_value 1
     result_length[0] := 0
     while: used < count && f != 0
+        if: n = operand_start
+            want_value := 1
         item := spans + n
         c.lm_compiler_value_span_ref(item, f, 1)
         run := 1
@@ -4817,7 +4827,7 @@ fn: lm_compiler_value_fields_into (c.LmP0Field@: first; int: count; c.L2ValueSpa
     return: 0
 end: lm_compiler_value_fields_into
 
-fn: lm_compiler_value_fields (c.LmP0Field@: first; int: count; int@: result_length) c.L2ValueSpan@
+fn: lm_compiler_value_fields_from (c.LmP0Field@: first; int: count; int: operand_start; int@: result_length) c.L2ValueSpan@
     c.L2ValueSpan@: spans
     int: n 0
     result_length[0] := 0
@@ -4826,11 +4836,15 @@ fn: lm_compiler_value_fields (c.LmP0Field@: first; int: count; int@: result_leng
     spans := (cast: (c.L2ValueSpan@) c.lm_compiler_xmalloc((cast: (size_t) count) * c.sizeof(c.L2ValueSpan)))
     if: spans = 0
         return: (cast: (c.L2ValueSpan@) (0))
-    if: lm_compiler_value_fields_into(first, count, spans, @ n) != 0
+    if: lm_compiler_value_fields_into(first, count, operand_start, spans, @ n) != 0
         c.lm_compiler_value_spans_release(spans, n)
         return: (cast: (c.L2ValueSpan@) (0))
     result_length[0] := n
     return: spans
+end: lm_compiler_value_fields_from
+
+fn: lm_compiler_value_fields (c.LmP0Field@: first; int: count; int@: result_length) c.L2ValueSpan@
+    return: lm_compiler_value_fields_from(first, count, -1, result_length)
 end: lm_compiler_value_fields
 
 # A body owns one ordered list of prepared values. At an actual source-unit
@@ -4886,7 +4900,7 @@ fn: lm_compiler_value_body (const: (c.LmP0Structure@: body); c.L2ValueSpan@@: re
         if: field = 0
             break
         count := c.lm_compiler_unit_span_count(field)
-        if: lm_compiler_value_fields_into(field, count, spans + n, @ one) != 0
+        if: lm_compiler_value_fields_into(field, count, -1, spans + n, @ one) != 0
             c.lm_compiler_value_spans_release(spans, n + one)
             return: 1
         n := n + one

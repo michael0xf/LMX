@@ -1,0 +1,9 @@
+entry	phase_expected	seen_expected	calls_expected	x_expected	other_expected	phase	seen	calls	x	other
+typed	ok	6	0	6	3	run-3	0	0	7	3
+plain	ok	6	0	6	3	run-3	0	0	7	3
+address	ok	3	0	7	3	run-3	0	0	7	3
+selected	ok	63	1	6	3	run-3	0	0	7	3
+moved	ok	63	1	6	3	run-3	0	0	7	3
+null	run-2	0	0	7	3	run-3	0	0	7	3
+nonpointer	run-2	0	0	7	3	run-3	0	0	7	3
+skipped	ok	1	0	7	3	ok	1	0	7	3

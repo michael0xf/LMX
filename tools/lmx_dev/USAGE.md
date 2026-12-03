@@ -95,6 +95,11 @@
   сравнения. Выбирается только ведущим при основаниях из
   [to_fable2_fast_build.md](../../to_fable2_fast_build.md), не на каждом шаге.
 
+Для короткой сборки s5 из `HEAD` в согласованном окне W4 запусти из корня LMX
+`bash dev/leaf_writer/opus/l1/start_pf_s5.sh NEW_LABEL --quick FULL_BASE`.
+`NEW_LABEL` — новая метка, `FULL_BASE` — метка завершённой полной сборки s5 на этой машине.
+[Пример PowerShell, выбор базы и журналы](../../to_fable2_fast_build.md#s5-quick)
+
 Основной compiler/test/docs конвейер координирует **Opus** (с 2026-11-30 вместо Codex). Для согласованной
 проверки окно открывают командой `lmx-dev permit`. При `check_file` и
 `bootstrap` сервис проверяет срок и допуск связки, затем захватывает общую

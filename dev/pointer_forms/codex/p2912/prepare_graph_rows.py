@@ -10,6 +10,7 @@
     python -I -B prepare_graph_rows.py --operators GRAPH_C5DIR2 NEW_DIR
     python -I -B prepare_graph_rows.py --operator-shapes GRAPH_C5STREAM3 NEW_DIR
     python -I -B prepare_graph_rows.py --operator-priority GRAPH_C5STREAM3 NEW_DIR
+    python -I -B prepare_graph_rows.py --declaration-forms GRAPH MIGRATED_SOURCE NEW_DIR
     python -I -B prepare_graph_rows.py --deref-places GRAPH_C5DIR2 NEW_DIR
     python -I -B prepare_graph_rows.py --deref-addresses GRAPH_C5FORM1 GRAPH_C5ARR1 NEW_DIR
 
@@ -101,9 +102,9 @@ DEREF_PLACES = {
 }
 
 
-def set_observation(graph, name, value):
-    pattern = rf"^    int: {name} 0$"
-    changed, count = re.subn(pattern, f"    int: {name} {value}", graph, flags=re.M)
+def set_observation(graph, name, value, *, indent=4):
+    field = " " * indent + f"int: {name} "
+    changed, count = re.subn("^" + re.escape(field) + "0$", field + str(value), graph, flags=re.M)
     if count != 1:
         raise ValueError(f"expected one initial {name} field")
     return changed
@@ -181,6 +182,40 @@ def unexecuted_graph(run_graph, tool, work, stem, data):
     if phase != "ok" or before is None:
         raise ValueError(f"{stem}: baseline graph check returned {phase}")
     return before[1]
+
+
+def prepare_declaration_forms(tool, migrated, out):
+    run_graph = runpy.run_path(str(CONTROLS.parent / "probes.py"))["run_graph"]
+    original = migrated.read_bytes()
+    call = b"h(it := int(it 5); y := 4)"
+    if original.count(call) != 1 or b"fn: h (@Any: it; int: y 0)" not in original:
+        raise ValueError("expected the reviewed declarg_outer_name_literal_length source")
+    work = out / "baseline"
+    work.mkdir(parents=True, exist_ok=False)
+    cases = [
+        ("named", "it := int(it 5)", 6),
+        ("group", "it := (int(it 5))", 5),
+        ("nested", "it := ((int(it 5)))", 5),
+        ("positional", "int(it 5)", 6),
+        ("positional_group", "(int(it 5))", 5),
+        ("computed", "it := int(it producer())", 6),
+    ]
+    entries = []
+    for name, argument, length_plus_four in cases:
+        stem = "decl_form_" + name
+        data = original.replace(call, f"h({argument}; y := 4)".encode())
+        expected = unexecuted_graph(run_graph, tool, work, stem, data)
+        if name == "named":
+            # Use the physical declaration printed in the positional case. The
+            # outer label selects the input and adds no group to its value.
+            old = "(h (:= it ((int it 5))) (:= y 4))"
+            new = "(h (:= it (int it 5)) (:= y 4))"
+            if expected.count(old) + expected.count(new) != 1:
+                raise ValueError("unexpected named declaration in baseline Graph print")
+            expected = expected.replace(old, new)
+        expected = set_observation(expected, "seen", length_plus_four, indent=8)
+        entries.append((stem, "", "0 1 0", data, expected))
+    write_fixtures(out, entries)
 
 
 def prepare_stream(tool, out, *, edges=False):
@@ -344,6 +379,8 @@ if __name__ == "__main__":
         cases = [(name, 0, values) for name, values in OPERATOR_CASES.items()]
         prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(), "link_operator", "link_operator_",
                              ("seen", "calls", "made"), cases)
+    elif len(sys.argv) == 5 and sys.argv[1] == "--declaration-forms":
+        prepare_declaration_forms(*(Path(value).resolve() for value in sys.argv[2:]))
     elif len(sys.argv) == 4 and sys.argv[1] == "--deref-places":
         prepare_deref_places(*(Path(value).resolve() for value in sys.argv[2:]))
     elif len(sys.argv) == 5 and sys.argv[1] in {"--raw-addresses", "--live-addresses", "--deref-addresses"}:

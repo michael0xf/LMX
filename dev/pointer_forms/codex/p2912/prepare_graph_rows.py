@@ -15,6 +15,8 @@
     python -I -B prepare_graph_rows.py --operator-link-boundaries GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --operator-actuals GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --operator-actual-boundaries GRAPH NEW_DIR
+    python -I -B prepare_graph_rows.py --indexed-operators GRAPH NEW_DIR
+    python -I -B prepare_graph_rows.py --actual-effects GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --coordinates GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --canonical-splice GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --canonical-links GRAPH NEW_DIR
@@ -561,6 +563,21 @@ if __name__ == "__main__":
         ]
         prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(),
                              "operator_actuals", "operator_actual_", ("seen", "calls", "made"), cases)
+    elif len(sys.argv) == 4 and sys.argv[1] == "--actual-effects":
+        cases = [
+            ("ordinary", 0, (73, 12, 0)), ("empty", 0, (73, 12, 0)),
+            ("hidden_left", 0, (3, 2, 1)), ("held_left", 0, (3, 0, 1)), ("skipped", 0, (0, 0, 0)),
+        ]
+        prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(),
+                             "operator_actual_effects", "actual_effect_", ("seen", "order", "calls"), cases)
+    elif len(sys.argv) == 4 and sys.argv[1] == "--indexed-operators":
+        cases = [
+            ("direct", 0, (5, 1, 0)), ("held", 0, (5, 1, 0)), ("computed", 0, (5, 1, 1)),
+            ("value", 0, (5, 1, 1)), ("unused", 0, (2, 1, 0)), ("argument", 0, (5, 1, 1)),
+            ("skipped", 0, (0, 0, 0)),
+        ]
+        prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(),
+                             "operator_indexed_links", "indexed_operator_", ("seen", "calls", "reads"), cases)
     elif len(sys.argv) == 4 and sys.argv[1] == "--operator-actual-boundaries":
         cases = [
             ("prior_refusal", 4, (0, 0, 0)), ("unknown_tail", 5, (0, 1, 0)),

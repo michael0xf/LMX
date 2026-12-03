@@ -3,7 +3,8 @@
     python -I -B migrate_links.py REFERENCE_STAGE NEW_OUTPUT_DIRECTORY
 
 The output has wide/tests/graph for the s5 fixture overlay and controls/programs
-for the declaration controls. Coordinates and expected source bytes are pinned to STEP5-INIT.tsv.
+for the declaration controls. STEP5-INIT.tsv pins the edited source bytes and coordinates.
+STEP5-GOLDENS.tsv pins the reviewed full-line changes to three graph oracles.
 """
 import csv
 import hashlib
@@ -36,11 +37,28 @@ def migrate(stage, out):
             new = "@(" + old + ")" if row["action"] == "address-path" else "@" + old
             lines[pos] = lines[pos][:at] + new + lines[pos][at + len(old):]
         outputs[out / suite / rel] = "".join(lines).encode("utf-8")
+    goldens = defaultdict(list)
+    with (HERE / "STEP5-GOLDENS.tsv").open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            goldens[row["name"]].append(row)
+    for name, edits in goldens.items():
+        relative = Path("tests/graph") / (name + ".expected")
+        data = (stage / relative).read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        lines = data.splitlines(keepends=True)
+        for row in edits:
+            old = row["old_line"].encode("utf-8")
+            matches = [i for i, line in enumerate(lines) if line.rstrip(b"\r\n") == old]
+            if row["sha256"] != digest or len(matches) != 1:
+                raise ValueError(f"oracle or expected line changed: {name}")
+            i = matches[0]
+            lines[i] = row["new_line"].encode("utf-8") + lines[i][len(old):]
+        outputs[out / "wide" / relative] = b"".join(lines)
     out.mkdir(parents=True, exist_ok=False)
     for dest, data in outputs.items():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(data)
-    print(f"{sum(map(len, changes.values()))} reviewed edits in {len(outputs)} sources")
+    print(f"{sum(map(len, changes.values()))} reviewed edits in {len(changes)} sources, {len(goldens)} reviewed graph oracles")
 
 
 if __name__ == "__main__":

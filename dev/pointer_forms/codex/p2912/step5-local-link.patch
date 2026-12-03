@@ -1,0 +1,502 @@
+--- a/dev/pointer_forms/sonnet/s5/tools/build.lm2
++++ b/dev/pointer_forms/sonnet/s5/tools/build.lm2
+@@ -1303,7 +1303,7 @@
+         return: 1
+     if: c.fputs("define: LMX_TYPE_CTOR_MODEL 4\n", f) < 0
+         return: 1
+-    if: c.fputs("define: LMX_TYPE_CTOR_COMPUTED 6\ndefine: LMX_TYPE_CTOR_DECLARATION 7\ndefine: LMX_TYPE_CTOR_SQUARE 8\n\n", f) < 0
++    if: c.fputs("define: LMX_TYPE_CTOR_COMPUTED 6\ndefine: LMX_TYPE_CTOR_DECLARATION 7\ndefine: LMX_TYPE_CTOR_SQUARE 8\ndefine: LMX_TYPE_CTOR_LINK 9\n\n", f) < 0
+         return: 1
+     if: c.fputs("# A row: its code, its constructor and operand code, the root model of a type built\n", f) < 0
+         return: 1
+@@ -1369,7 +1369,7 @@
+         return: 1
+     if: c.fputs("    fn: lmx_types_level (@: LmxArena arena; @: Lmx description; @: int ctor; @: size_t count; @@: size_t axes; @@: Lmx element) int\n    fn: lmx_types_is_description (@: LmxArena arena; @: void value) int\n    fn: lmx_types_deref (@: LmxArena arena; @: Lmx description) @: Lmx\n", f) < 0
+         return: 1
+-    if: c.fputs("    fn: lmx_types_payload_kind (@: Lmx description) int\n    fn: lmx_types_size (@: Lmx description) int\n    fn: lmx_types_align (@: Lmx description) int\n    fn: lmx_types_array_element (@: Lmx description) @: Lmx\n    fn: lmx_types_head_cell (@: Lmx description; size_t: field) int\n    fn: lmx_types_absent_of (@: Lmx description) @: Lmx\n    fn: lmx_types_computed_type (@: LmxArena arena) @: Lmx\n    fn: lmx_types_declaration (@: LmxArena arena; @: Lmx head) @: Lmx\n    fn: lmx_types_square (@: LmxArena arena) @: Lmx\n    fn: lmx_types_admits (@: LmxArena arena; @: Lmx want; @: Lmx have) int\n    fn: lmx_types_convert_find (@: Lmx from_desc; @: Lmx to_desc; @@: void entry) int\n", f) < 0
++    if: c.fputs("    fn: lmx_types_payload_kind (@: Lmx description) int\n    fn: lmx_types_size (@: Lmx description) int\n    fn: lmx_types_align (@: Lmx description) int\n    fn: lmx_types_array_element (@: Lmx description) @: Lmx\n    fn: lmx_types_head_cell (@: Lmx description; size_t: field) int\n    fn: lmx_types_absent_of (@: Lmx description) @: Lmx\n    fn: lmx_types_link (@: LmxArena arena) @: Lmx\n    fn: lmx_types_computed_type (@: LmxArena arena) @: Lmx\n    fn: lmx_types_declaration (@: LmxArena arena; @: Lmx head) @: Lmx\n    fn: lmx_types_square (@: LmxArena arena) @: Lmx\n    fn: lmx_types_admits (@: LmxArena arena; @: Lmx want; @: Lmx have) int\n    fn: lmx_types_convert_find (@: Lmx from_desc; @: Lmx to_desc; @@: void entry) int\n", f) < 0
+         return: 1
+     if: c.fputs("end: prototype\n", f) < 0
+         return: 1
+@@ -1965,7 +1965,7 @@
+         return: 1
+     if: c.fputs("\nprototype:\n    # Numeric projection of complete evaluated Values; copied records own\n    # the resulting scalar refs. No evaluation/conversion/admission.\n    fn: lmx_walk_values_project (@: LmxWalkValue input_values; @@: void input_refs; size_t: input_count; size_t: first; @: LmxWalkValue output_values; @@: void output_refs; size_t: output_count) int\nend: prototype\n", f) < 0
+         return: 1
+-    if: c.fputs("\nprototype:\n    # Raw projection of the same selected physical Graph value decoder.\n    fn: lmx_walk_graph_value_ref (@: LmxArena arena; @: void child) @: void\nend: prototype\n", f) < 0
++    if: c.fputs("\nprototype:\n    # Raw projection of the same selected physical Graph value decoder.\n    fn: lmx_walk_graph_value_ref (@: LmxArena arena; @: void child) @: void\n    fn: lmx_walk_value_receive_graph (@: LmxArena arena; @: LmxWalkValue value; @: LmxWalkValue out) int\nend: prototype\n", f) < 0
+         return: 1
+     return: 0
+ end: decl_walk
+@@ -2402,7 +2402,7 @@
+     char@@: checks_names c.calloc(5U, sizeof(char@))
+     char@@: convert_impl_names c.calloc(72U, sizeof(char@))
+     char@@: language_names c.calloc(3U, sizeof(char@))
+-    char@@: graph_names c.calloc(154U, sizeof(char@))
++    char@@: graph_names c.calloc(155U, sizeof(char@))
+     char@@: graph_run_names c.calloc(102U, sizeof(char@))
+     char@: src txt_path(stage, "src")
+     if: list_names = 0 || range_names = 0 || pool_names = 0 || block_names = 0 || arena_names = 0 || src = 0
+@@ -2494,6 +2494,7 @@
+     graph_names[151] := "lmx_graph_pointer_assign"
+     graph_names[152] := "lmx_graph_pointer_leaf"
+     graph_names[153] := "lmx_graph_deref_target"
++    graph_names[154] := "lmx_graph_receive_link"
+     graph_names[58] := "lmx_graph_index_form"
+     graph_names[59] := "lmx_graph_index"
+     graph_names[60] := "lmx_graph_index_write"
+@@ -3610,6 +3611,7 @@
+     types_names[39] := "lmx_types_head_cell"
+     types_names[40] := "lmx_types_canonical_row"
+     types_names[41] := "lmx_types_convert_table"
++    types_names[42] := "lmx_types_link"
+     gc_graph_names[0] := "lmx_gc_note"
+     gc_graph_names[1] := "lmx_gc_cells"
+     gc_graph_names[2] := "lmx_gc_mark_value"
+@@ -3656,14 +3658,14 @@
+     language_names[2] := "lmx_language_call_word"
+     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_language_words", language_names, 3, 1) != 0
+         return: 1
+-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 154, 1) != 0
++    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 155, 1) != 0
+         return: 1
+     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 102, 1) != 0
+         return: 1
+     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_ids", ids_names, 6, 0) != 0
+         return: 1
+     # The type context (Р155) declares its functions itself: decls_write_all wrote lmx_types.h.lm1.
+-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_types", types_names, 42, 0) != 0
++    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_types", types_names, 43, 0) != 0
+         return: 1
+     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_source_names", source_names, 16, 0) != 0
+         return: 1
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/lmx_types.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/lmx_types.lm2
+@@ -1173,6 +1173,10 @@
+         label := "uninit:@"
+         count := 6U
+     ---
++    if: ctor = c.LMX_TYPE_CTOR_LINK
++        label := "lmx"
++        count := 6U
++    ---
+     if: ctor = c.LMX_TYPE_CTOR_COMPUTED
+         label := "computed TYPE"
+         count := 5U
+@@ -1204,7 +1208,7 @@
+     size_t: align sizeof(@)
+     size_t: kind 3U
+     # an object pointer is aligned to its size on the supported targets
+-    if: ctor = c.LMX_TYPE_CTOR_POINTER
++    if: ctor = c.LMX_TYPE_CTOR_POINTER || ctor = c.LMX_TYPE_CTOR_LINK
+         width := sizeof(@)
+         kind := 2U
+     ---
+@@ -1219,7 +1223,7 @@
+     if: lmx_types_head(arena, slots, description, width, align, kind) != 0
+         return: 0
+     ---
+-    if: ctor = c.LMX_TYPE_CTOR_COMPUTED
++    if: ctor = c.LMX_TYPE_CTOR_COMPUTED || ctor = c.LMX_TYPE_CTOR_LINK
+         return: description
+     ---
+     if: ctor = c.LMX_TYPE_CTOR_SQUARE
+@@ -1719,7 +1723,7 @@
+     if: ctx != 0
+         row := lmx_types_ref_of(ctx, pointer)
+     ---
+-    if: row != 0 && row\ctor = c.LMX_TYPE_CTOR_POINTER
++    if: row != 0 && (row\ctor = c.LMX_TYPE_CTOR_POINTER || row\ctor = c.LMX_TYPE_CTOR_LINK)
+         row := lmx_types_ref_intern(ctx, c.LMX_TYPE_CTOR_UNINIT, 0U, 0, 0U, pointer)
+         if: row != 0
+             if: lmx_types_ref_visible(ctx, arena, (cast: (@c.Lmx) row\description)) = 0
+@@ -1752,6 +1756,11 @@
+     lmx_types_leave()
+     return: result
+ end: lmx_types_kind_description
++
++# A link carries one address. Its own canonical description distinguishes it from every pointer.
++fn: lmx_types_link (@c.LmxArena: arena) c.Lmx@
++    return: lmx_types_kind_description(arena, c.LMX_TYPE_CTOR_LINK, 0)
++end: lmx_types_link
+
+ # The description of a computed TYPE record.
+ fn: lmx_types_computed_type (@c.LmxArena: arena) c.Lmx@
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2
+@@ -470,6 +470,16 @@
+         cell := c.lmx_walk_graph_value_ref((cast: (c.LmxArena@) g\arena), cell)
+         if: lmx_graph_kind(g, cell) != 4 || lmx_graph_dense_array(g, cell) != 0
+             return: 0
++    ---
++    if: lmx_graph_kind(g, cell) = 10 && lmx_graph_leaf_read(g, cell, @ held, @ size) = 0
++        if: lmx_graph_link_type((cast: (c.LmxArena@) g\arena), held) != 0
++            @@: link void (cast: (@@) cell)
++            cell := link[0]
++        else:
++            if: lmx_graph_link_type((cast: (c.LmxArena@) g\arena), c.lmx_types_absent_of(held)) != 0
++                return: 0
++            ---
++        ---
+     ---
+     if: lmx_graph_target_kind(g, cell) = 1
+         under := c.lmx_types_row_description((cast: (c.LmxArena@) g\arena), lmx_graph_code_row(c.LMX_TYPE_INT))
+@@ -1667,6 +1677,8 @@
+     size_t: i 0U
+     if: g = 0 || word = 0 || state = 0 || count > state\receivers_count
+         return: 0
++    if: word = lmx_graph_intern("lmx", 3U)
++        return: c.lmx_types_link((cast: (c.LmxArena@) g\arena))
+     first := state\receivers_count - count
+     while: i < count
+         if: state\receivers[first + i] = word && cells[i] != 0
+@@ -1722,6 +1734,42 @@
+         return: 0 - 1
+     return: c.lmx_types_head_cell(description, 4U)
+ end: lmx_graph_leaf_kind
++
++# A link shares the address layout of a pointer but owns a different canonical TypeRef.
++fn: lmx_graph_link_type (c.LmxArena@: arena; c.Lmx@: description) int
++    int: ctor 0
++    if: lmx_graph_leaf_kind(description) != 2
++        return: 0
++    return: (cast: (int) (c.lmx_types_level(arena, description, @ ctor, 0, 0, 0) != 0 && ctor = c.LMX_TYPE_CTOR_LINK))
++end: lmx_graph_link_type
++
++# Admission for a declared link and for a link result. Only the existing Structure head is retained.
++fn: lmx_graph_receive_link (c.LmxArena@: arena; c.LmxWalkValue@: value; c.LmxWalkValue@: out) int
++    int: ctor 0
++    size_t: depth 0U
++    c.Lmx@: element 0
++    c.Lmx@: target_type 0
++    if: arena = 0 || out = 0 || value = 0 || value\present = 0 || value\kind != c.LMX_WALK_VALUE_REFERENCE || value\ref = 0
++        return: 4
++    if: c.lmx_range_classify(arena, value\ref) != c.LMX_KIND_STRUCT
++        return: 4
++    target_type := c.lmx_types_record_reference(arena, value\ref)
++    if: target_type != 0 && c.lmx_types_level(arena, target_type, @ ctor, 0, 0, 0) != 0 && (ctor = c.LMX_TYPE_CTOR_ARRAY || ctor = c.LMX_TYPE_CTOR_SQUARE)
++        return: 4
++    if: c.lmx_type_base(value\type) != c.LMX_TYPE_LMX
++        if: value\source_type = 0 || c.lmx_types_level(arena, (cast: (c.Lmx@) value\source_type), @ ctor, @ depth, 0, @ element) = 0 || ctor != c.LMX_TYPE_CTOR_POINTER || depth != 1U || element = 0
++            return: 4
++        if: c.lmx_types_level(arena, element, @ ctor, 0, 0, 0) = 0 || ctor != c.LMX_TYPE_CTOR_MODEL
++            return: 4
++        ---
++    ---
++    c.Lmx@: declared c.lmx_types_link(arena)
++    if: declared = 0 || c.lmx_walk_value_receive_graph(arena, value, out) != c.LMX_WALK_OK
++        return: 4
++    out\source_type := (cast: (@) declared)
++    out\scalar_abi := 0
++    return: 0
++end: lmx_graph_receive_link
+
+ # 1 when description types a leaf without a value: its payload kind is nothing -- a description of absence, or a row
+ # without access operations.
+@@ -1787,6 +1835,8 @@
+         out[0] := record
+         return: 0
+     if: lmx_graph_leaf_kind(description) = 2
++        if: lmx_graph_link_type((cast: (c.LmxArena@) g\arena), description) != 0
++            return: 2
+         # an address literal: the address the number writes, admitted by the place's requirement
+         @: target void 0
+         status := lmx_graph_literal_address(literal, @ target)
+@@ -1838,6 +1888,17 @@
+         return: 4
+     kind := lmx_graph_leaf_kind(description)
+     if: kind = 2
++        if: lmx_graph_link_type((cast: (c.LmxArena@) g\arena), description) != 0
++            c.LmxWalkValue: link
++            status := lmx_graph_receive_link((cast: (c.LmxArena@) g\arena), value, @ link)
++            if: status != 0
++                return: status
++            @@: slot void (cast: (@@) c.lmx_arena_take_leaf(g\arena, description))
++            if: slot = 0
++                return: 3
++            slot[0] := link\ref
++            out[0] := (cast: (@) slot)
++            return: 0
+         status := lmx_graph_pointer_new(g, description, 0, @ record)
+         if: status != 0
+             return: status
+@@ -1969,13 +2030,13 @@
+     if: g = 0 || description = 0 || target = 0 || lmx_graph_kind(g, leaf) != 10 || lmx_graph_leaf_record_in((cast: (c.LmxArena@) g\arena), leaf, @ held, @ size) != 0
+         return: 4
+     target[0] := 0
+-    if: lmx_graph_leaf_kind(held) = 2
++    if: lmx_graph_leaf_kind(held) = 2 && lmx_graph_link_type((cast: (c.LmxArena@) g\arena), held) = 0
+         @@: cell void (cast: (@@) leaf)
+         description[0] := held
+         target[0] := cell[0]
+         return: 0
+     under := c.lmx_types_absent_of(held)
+-    if: under != 0 && lmx_graph_leaf_kind(under) = 2
++    if: under != 0 && lmx_graph_leaf_kind(under) = 2 && lmx_graph_link_type((cast: (c.LmxArena@) g\arena), under) = 0
+         description[0] := held
+         return: 1
+     return: 4
+@@ -2010,7 +2071,7 @@
+ # 2 a model requirement (make it with the null address, admit the target and set it); 3 without memory or for another
+ # description.
+ fn: lmx_graph_pointer_new (c.LmxGraph@: g; c.Lmx@: description; @: target; @@: out) int
+-    if: g = 0 || out = 0 || lmx_graph_leaf_kind(description) != 2
++    if: g = 0 || out = 0 || lmx_graph_leaf_kind(description) != 2 || lmx_graph_link_type((cast: (c.LmxArena@) g\arena), description) != 0
+         return: 3
+     out[0] := 0
+     int: status lmx_graph_pointer_admit(g, description, 0, target)
+@@ -2093,6 +2154,8 @@
+         held := under
+         absent := 3
+     ---
++    if: lmx_graph_link_type((cast: (c.LmxArena@) g\arena), held) != 0
++        return: 0
+     if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), held, @ ctor, @ depth, 0, @ element) != 0 && element != 0
+         if: depth > 1U || (c.lmx_types_level((cast: (c.LmxArena@) g\arena), element, @ ctor, 0, 0, 0) != 0 && ctor != c.LMX_TYPE_CTOR_MODEL)
+             form := 5
+@@ -2342,7 +2405,10 @@
+         @@: cell void (cast: (@@) value)
+         out\present := 1
+         out\kind := c.LMX_WALK_VALUE_REFERENCE
+-        out\type := lmx_graph_pointer_transport(g, description, cell[0])
++        if: lmx_graph_link_type((cast: (c.LmxArena@) g\arena), description) != 0
++            out\type := c.LMX_TYPE_LMX
++        else:
++            out\type := lmx_graph_pointer_transport(g, description, cell[0])
+         out\ref := cell[0]
+         out\source_type := (cast: (@) description)
+         return: 0
+@@ -2528,6 +2594,14 @@
+     if: lmx_graph_leaf_absent(held) != 0 || value\present = 0
+         return: 4
+     if: lmx_graph_leaf_kind(held) = 2
++        if: lmx_graph_link_type(arena, held) != 0
++            c.LmxWalkValue: link
++            int: status lmx_graph_receive_link(arena, value, @ link)
++            if: status != 0
++                return: status
++            @@: slot void (cast: (@@) place)
++            slot[0] := link\ref
++            return: 0
+         return: lmx_graph_pointer_store_value(arena, place, held, value)
+     source := lmx_graph_value_description_in(arena, value)
+     if: source = 0
+@@ -2567,6 +2641,8 @@
+     if: lmx_graph_leaf_absent(held) != 0
+         return: 4
+     if: lmx_graph_leaf_kind(held) = 2
++        if: lmx_graph_link_type(arena, held) != 0
++            return: 4
+         @: target void 0
+         status := lmx_graph_literal_address(literal, @ target)
+         if: status != 0
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2
+@@ -299,10 +299,18 @@
+     char@: local (cast: (char@) name_storage\failure)
+     if: lm_graph_emit_node(g, f, (cast: (@) pointer), map, next, @ described) != 0 || described = 0U
+         return: 1
++    int: ctor 0
++    if: c.lmx_types_level(g\arena, pointer, @ ctor, 0, 0, 0) = 0
++        return: 1
+     if: present = 0
+         c.fprintf(f, "        if: lmx_graph_leaf_write(l2_g, (cast: (@: Lmx) l2_gv%zu), 0, @ l2_gv%zu) != 0\n            return: 1\n", described, id)
+     else:
+-        c.fprintf(f, "        if: lmx_graph_pointer_new(l2_g, (cast: (@: Lmx) l2_gv%zu), 0, @ l2_gv%zu) != 0\n            return: 1\n", described, id)
++        if: ctor = c.LMX_TYPE_CTOR_LINK
++            # Register the place before descending into its target, which may refer back to it.
++            c.fprintf(f, "        l2_gv%zu: lmx_arena_take_leaf(arena, (cast: (@: Lmx) l2_gv%zu))\n        if: l2_gv%zu = 0\n            return: 1\n", id, described, id)
++        else:
++            c.fprintf(f, "        if: lmx_graph_pointer_new(l2_g, (cast: (@: Lmx) l2_gv%zu), 0, @ l2_gv%zu) != 0\n            return: 1\n", described, id)
++        ---
+     ---
+     c.snprintf(local, 64U, "l2_gv%zu", id)
+     if: lm_graph_emit_name_row(g, f, value, local) != 0
+@@ -311,10 +319,14 @@
+         return: 0
+     @@: cell void (cast: (@@) value)
+     if: cell[0] = 0
+-        return: 0
++        return: (cast: (int) (ctor = c.LMX_TYPE_CTOR_LINK))
+     if: lm_graph_emit_node(g, f, cell[0], map, next, @ target) != 0 || target = 0U
+         return: 1
+-    c.fprintf(f, "        if: lmx_graph_pointer_set(l2_g, l2_gv%zu, l2_gv%zu) != 0\n            return: 1\n", id, target)
++    if: ctor = c.LMX_TYPE_CTOR_LINK
++        c.fprintf(f, "        LmxWalkValue: l2_link%zu\n        if: lmx_walk_value_cell(arena, l2_gv%zu, @ l2_link%zu) != 0 || lmx_graph_leaf_store(l2_g, l2_gv%zu, @ l2_link%zu) != 0\n            return: 1\n", id, target, id, id, id)
++    else:
++        c.fprintf(f, "        if: lmx_graph_pointer_set(l2_g, l2_gv%zu, l2_gv%zu) != 0\n            return: 1\n", id, target)
++    ---
+     return: 0
+ end: lm_graph_emit_pointer
+
+@@ -383,6 +395,9 @@
+             return: 2
+         ---
+         c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_uninit_description(arena, (cast: (@: Lmx) l2_gv%zu)))\n", id, target)
++    ---
++    if: kind = c.LMX_TYPE_CTOR_LINK
++        c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_link(arena))\n", id)
+     ---
+     if: kind = c.LMX_TYPE_CTOR_COMPUTED
+         c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_computed_type(arena))\n", id)
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -361,7 +361,7 @@
+         # The row's Value names the row's own record -- the copy -- not the declaration's leaf. s5: a POINTER leaf's Value names the
+         # address the copy holds (the walk above gave it; lmx_graph_work_load compares exactly that on every load): graph_call_values
+         # `ModelRead(A)` read the root pointer `A` in the callee with the Value naming the copy itself, and answered 4 at work_load.
+-        if: c.lmx_graph_pointer_class(g, leaf_copy) = 0
++        if: value\kind != c.LMX_WALK_VALUE_REFERENCE
+             value\ref := leaf_copy
+         # L1.3: the row is loaded when its copy holds a value -- an absent copy is a place
+         # without one, and the read rule answers 5 at the read.
+@@ -536,19 +536,23 @@
+     return: lmx_graph_group_expression(g, 0, inner)
+ end: lmx_graph_computed_value
+
++# Read the value supplied to a leaf store. A graph leaf keeps its typed payload
++# in its own record, while a walker cell uses the arena's ordinary cell reader.
++fn: lmx_graph_store_source (c.LmxGraph@: g; @: cell; c.LmxWalkValue@: out) int
++    if: c.lmx_graph_kind(g, cell) = 10
++        return: c.lmx_graph_leaf_walk_value(g, cell, out)
++    if: c.lmx_walk_value_cell(g\arena, cell, out) != c.LMX_WALK_OK
++        return: 4
++    return: 0
++end: lmx_graph_store_source
++
+ # The leaf of the head's description made WITH the written value (plan 29.12 step 4e): the value comes first, as a complete walker Value (the record read_received_value answers goes by the restorer of a leaf,
+ # the cell reader of any other value), and the leaf is made with it by the one graph-side entry, never made absent and stored into (DESIGN-LEAF-WRITER 11.3). The one maker of the graph slot
+ # (lmx_graph_slot_materialize) and of the frame row (lmx_graph_work_open_declaration). 0, or the answer of the walk and of the admission.
+ fn: lmx_graph_leaf_from_value (c.LmxGraph@: g; c.Lmx@: model; @: value; @@: out) int
+     c.LmxWalkValue: walked
+-    if: c.lmx_graph_kind(g, value) = 10
+-        if: c.lmx_graph_leaf_walk_value(g, value, @ walked) != 0
+-            return: 4
+-        ---
+-    else:
+-        if: c.lmx_walk_value_cell(g\arena, value, @ walked) != c.LMX_WALK_OK
+-            return: 4
+-    ---
++    if: lmx_graph_store_source(g, value, @ walked) != 0
++        return: 4
+     return: c.lmx_graph_leaf_with_value(g, model, @ walked, out)
+ end: lmx_graph_leaf_from_value
+
+@@ -732,6 +736,11 @@
+             ---
+             return: 0
+         ---
++        if: current\kind = c.LMX_WALK_VALUE_REFERENCE && c.lmx_type_base(current\type) = c.LMX_TYPE_LMX
++            c.LmxWalkValue: loaded
++            if: c.lmx_graph_leaf_walk_value(g, row\cell, @ loaded) != 0 || loaded\ref != current\ref
++                return: 4
++            return: 0
+         if: current\ref != (cast: (@) row\cell)
+             return: 4
+         return: 0
+@@ -1287,6 +1296,7 @@
+     size_t: capacity 0U
+     size_t: matches 0U
+     int: required lmx_graph_own_kind(g, raw)
++    int: data_place 0
+     int: filled 0
+     int: status 0
+     int: actual 0
+@@ -1314,6 +1324,11 @@
+         if: matches > 1U
+             return: 3
+         if: matches = 1U
++            # A named Structure in DATA is visible for lookup. Only an actual variable
++            # of the same name supplies the frame place of a reached declaration.
++            lmx_graph_binding_name(g, (cast: (c.Lmx@) frame\data), c.lmx_graph_get_in(g, frame\data, slot), 1, @ data_place)
++            ---
++        if: data_place != 0
+             status := lmx_graph_work_bind_slot(g, frame, slot, name)
+             if: status != 0
+                 return: status
+@@ -2608,7 +2623,7 @@
+     # L1.2 part 6, rule 3: a write into a kind-10 element goes through the leaf writer and its
+     # answer is passed on; the record and its TypeRef stay.
+     if: c.lmx_graph_kind(g, cell) = 10
+-        if: c.lmx_walk_value_cell(g\arena, raw, @ leaf_value) != c.LMX_WALK_OK
++        if: lmx_graph_store_source(g, raw, @ leaf_value) != 0
+             return: 4
+         return: c.lmx_graph_leaf_store(g, cell, @ leaf_value)
+     if: pool = 0 || c.lmx_walk_value_cell(g\arena, raw, @ value) != c.LMX_WALK_OK || c.lmx_walk_cell_place(g\arena, cell, 0, @ place) != c.LMX_WALK_OK
+@@ -2654,7 +2669,7 @@
+         return: 0
+     ---
+     if: c.lmx_graph_kind(g, row\cell) = 10
+-        if: c.lmx_walk_value_cell(g\arena, value, @ walked) != c.LMX_WALK_OK
++        if: lmx_graph_store_source(g, value, @ walked) != 0
+             return: 4
+         status := lmx_graph_frame_leaf_store(g, row, @ walked)
+         if: status != 0
+@@ -3136,14 +3151,8 @@
+     # or the implicit throw convert).
+     if: c.lmx_graph_kind(g, old) = 10
+         c.LmxWalkValue: leaf_value
+-        if: c.lmx_graph_kind(g, value) = 10
+-            if: c.lmx_graph_leaf_walk_value(g, value, @ leaf_value) != 0
+-                return: 4
+-            ---
+-        else:
+-            if: c.lmx_walk_value_cell(g\arena, value, @ leaf_value) != c.LMX_WALK_OK
+-                return: 4
+-            ---
++        if: lmx_graph_store_source(g, value, @ leaf_value) != 0
++            return: 4
+         return: c.lmx_graph_leaf_store(g, old, @ leaf_value)
+     if: pool = 0
+         return: 4
+@@ -6237,7 +6246,7 @@
+     # s5 (item 10): a POINTER value (source_type = a pointer description, payload kind 2)
+     # materializes as a pointer leaf of its description holding its target
+     # (lmx_graph_pointer_new); the old reference-cell materialize is gone.
+-    if: out\kind = c.LMX_WALK_VALUE_REFERENCE && c.lmx_types_payload_kind((cast: (c.Lmx@) out\source_type)) = 2
++    if: out\kind = c.LMX_WALK_VALUE_REFERENCE && c.lmx_type_base(out\type) != c.LMX_TYPE_LMX && c.lmx_types_payload_kind((cast: (c.Lmx@) out\source_type)) = 2
+         status := c.lmx_graph_pointer_new(g, (cast: (c.Lmx@) out\source_type), out\ref, @ cell)
+         if: status != 0
+             return: status
+@@ -6594,28 +6603,7 @@
+     int: ty 0
+     int: reference_result lmx_graph_result_reference(g, code)
+     if: reference_result = 2
+-        # A link result must designate a live Structure. A pointer result can supply that target only when the
+-        # pointer's own TYPE identifies a model at depth one. A numeric address, void pointer, Array, pointer place
+-        # or scalar address has no such proof. The returned link carries the original target.
+-        if: value = 0 || value\present = 0 || value\kind != c.LMX_WALK_VALUE_REFERENCE || value\ref = 0
+-            return: 4
+-        if: c.lmx_range_classify(g\arena, value\ref) != c.LMX_KIND_STRUCT || c.lmx_graph_kind(g, value\ref) != 4 || c.lmx_graph_dense_array(g, value\ref) != 0
+-            return: 4
+-        if: c.lmx_type_base(value\type) != c.LMX_TYPE_LMX
+-            c.Lmx@: element 0
+-            int: ctor 0
+-            size_t: depth 0U
+-            if: value\source_type = 0 || c.lmx_types_level(g\arena, (cast: (c.Lmx@) value\source_type), @ ctor, @ depth, 0, @ element) = 0 || ctor != c.LMX_TYPE_CTOR_POINTER || depth != 1U || element = 0
+-                return: 4
+-            if: c.lmx_types_level(g\arena, element, @ ctor, 0, 0, 0) = 0 || ctor != c.LMX_TYPE_CTOR_MODEL
+-                return: 4
+-            ---
+-        ---
+-        if: c.lmx_walk_value_receive_graph(g\arena, value, value) != c.LMX_WALK_OK
+-            return: 4
+-        value\source_type := 0
+-        value\scalar_abi := 0
+-        return: 0
++        return: c.lmx_graph_receive_link((cast: (c.LmxArena@) g\arena), value, value)
+     if: reference_result = 1
+         # A reference result takes any reference, the null reference included; a number or a foreign scalar is the
+         # unsuitable type (4), as a scalar of another type is below.
+@@ -12280,7 +12268,11 @@
+                 int: ctor 0
+                 size_t: pdepth 0U
+                 c.Lmx@: element 0
+-                if: c.lmx_types_level(g\arena, dmodel, @ ctor, @ pdepth, 0, @ element) != 0 && element != 0
++                if: c.lmx_types_level(g\arena, dmodel, @ ctor, @ pdepth, 0, @ element) != 0
++                    if: ctor = c.LMX_TYPE_CTOR_LINK
++                        return: 10
++                    ---
++                if: element != 0
+                     if: pdepth > 1U || (c.lmx_types_level(g\arena, element, @ ctor, 0, 0, 0) != 0 && ctor != c.LMX_TYPE_CTOR_MODEL)
+                         return: 5
+                     return: 6

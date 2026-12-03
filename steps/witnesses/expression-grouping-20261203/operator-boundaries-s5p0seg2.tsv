@@ -1,0 +1,5 @@
+source	entry	phase	entries	operators	first	second	expected_first	expected_second	verdict
+operator-boundaries	single	ok	1	1	13	0	13	0	PASS
+operator-boundaries	single_spaced_group	ok	1	1	13	0	13	0	PASS
+operator-boundaries	comma	run-5	1	1	13	0	3	10	FAIL
+operator-boundaries	adjacent	run-5	1	1	13	0	3	10	FAIL

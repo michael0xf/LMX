@@ -1,0 +1,38 @@
+Observed:
+    int: entered 0
+    int: operatorCalls 0
+    int: leftSeen 0
+    int: rightSeen 0
+Ops:
+    @int: left
+    int: depth
+    @: right
+    const: int: PRIORITY 120
+    return: int
+    myOperator:
+        Observed\operatorCalls := Observed\operatorCalls + 1
+        return: \left + length(\right)
+    end: myOperator
+One:
+    int: a
+    take:
+        Observed\entered := Observed\entered + 1
+        Observed\leftSeen := a
+    end: take
+Two:
+    int: a
+    int: b
+    take:
+        Observed\entered := Observed\entered + 1
+        Observed\leftSeen := a
+        Observed\rightSeen := b
+    end: take
+Case:
+    single:
+        One\take(1 + 2 + 3 Ops\myOperator (1, 2, 3) + 4)
+    single_spaced_group:
+        One\take(1 + 2 + 3 Ops\myOperator (1 2 3) + 4)
+    comma:
+        Two\take(1 + 2, 3 Ops\myOperator (1, 2, 3) + 4)
+    adjacent:
+        Two\take(1 + 2  3 Ops\myOperator (1, 2, 3) + 4)

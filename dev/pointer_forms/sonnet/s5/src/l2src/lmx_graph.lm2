@@ -6235,6 +6235,17 @@ fn: lmx_graph_index_node (c.LmxGraph@: g; @: value) c.Lmx@
         return: 0
 return: c.lmx_graph_node_in((cast: (c.LmxArena@) g\arena), address)
 
+# Select the existing dense Array behind a pointer before evaluating its indices.
+# A Structure uses its existing slot receiver; an unavailable target supplies no place.
+fn: lmx_graph_index_base (c.LmxGraph@: g; @: value) @
+    @: target void 0
+    if: lmx_graph_dense_array(g, value) != 0
+        return: value
+    if: lmx_graph_deref_target(g, value, @ target) = 0 && lmx_graph_dense_array(g, target) != 0
+        return: target
+    return: (cast: (@) lmx_graph_index_node(g, value))
+end: lmx_graph_index_base
+
 # `S[i]`: an untyped reference to what slot index of the Structure value stands for holds -- the cell of an int field,
 # the pointer of a field without a value, a nested Structure, a word, a reference place. 0 and the reference in out; 4
 # for a value that stands for no Structure, or without memory; 7 for an index outside its fields.

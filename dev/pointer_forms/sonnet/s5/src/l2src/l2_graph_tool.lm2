@@ -733,6 +733,7 @@ fn: lm_graph_emit_index_location (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.L
     ---
     status := lm_graph_emit_received_operand(g, f, scope, owners[0U], 0U, 2, -1, temps, decl_names, decl_slots, decl_n, owner)
     if: status = 0
+        c.fprintf(f, "        l2_v%d: lmx_graph_index_base(l2_g, l2_v%d)\n", owner[0], owner[0])
         c.fprintf(f, "        @: LmxExecutionRoots l2_im%d lmx_execution_roots_mark(lmx_call_arena)\n        LmxExecutionRoots: l2_ir%d\n", id, id)
         c.fprintf(f, "        lmx_execution_roots_push(lmx_call_arena, @ l2_ir%d, 0, 0U, 0, 0U, l2_v%d, 0)\n", id, owner[0])
         temps[1] := failed

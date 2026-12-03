@@ -1,0 +1,54 @@
+diff --git a/dev/pointer_forms/sonnet/s5/tests/graph/own_initializer.expected b/dev/pointer_forms/sonnet/s5/tests/graph/own_initializer.expected
+new file mode 100644
+--- /dev/null
++++ b/dev/pointer_forms/sonnet/s5/tests/graph/own_initializer.expected
+@@ -0,0 +1,21 @@
++fn: tick () int (
++    int: calls 0
++)
++    :=: calls (calls + 1)
++    return: calls
++end: tick
++fn: cached () int (
++    int: seeded (tick)
++    int: dependent (seeded + 1)
++    :=: seeded (tick)
++    Nested: (int hidden (tick))
++    test: (tick)
++    data: (tick)
++    if: 1 ((tick))
++)
++    return: seeded
++end: cached
++int: first (cached)
++int: second (cached)
++int: calls ((tick \ data) \ calls)
++int: dependent ((cached \ data) \ dependent)
+diff --git a/dev/pointer_forms/sonnet/s5/tests/graph/known_data_deferred.expected b/dev/pointer_forms/sonnet/s5/tests/graph/known_data_deferred.expected
+new file mode 100644
+--- /dev/null
++++ b/dev/pointer_forms/sonnet/s5/tests/graph/known_data_deferred.expected
+@@ -0,0 +1,23 @@
++---
++    Observed:
++        int: before 0
++        int: after 0
++    end: Observed
++---
++int: calls 0
++fn: factory () int
++    :=: (node \ calls) ((node \ calls) + 1)
++    return: 7
++end: factory
++@: Box ((@ pick (factory)))
++int: before 0
++int: after 0
++:=: before 1
++int: result (Box \ pick)
++:=: after 2
++sub: main ()
++    @: shared (node [] 0)
++    :=: ((shared \ Observed) \ before) before
++    :=: ((shared \ Observed) \ after) after
++end: main
++main:

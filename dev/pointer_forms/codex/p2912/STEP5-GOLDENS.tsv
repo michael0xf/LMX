@@ -3,3 +3,6 @@ fn_alias_call	ad44c897ff1b7a5259d36337b3235614bbe40fdb83c835a15c8961f60b39aa8e	@
 sc_reference_keeps_parent	19831b49b66d79fa71cb6e2f7dfba4d7d87bd71192016de5c6e84bd8c638515f	@: Ref C	@: Ref (@ (Old \ C))	The address identifies C under its actual parent Old.
 copy_binding_walk	48e0001c9fd07268a60fe1c44541e87f05765b41d6e1ec44be77b9baf163c5d5	@: held leaf	@: held (@ leaf)	The written initializer takes the address of the original callable.
 copy_binding_walk	48e0001c9fd07268a60fe1c44541e87f05765b41d6e1ec44be77b9baf163c5d5	        int: source_count 1	        int: source_count 2	The calls through leaf and held each increment the same leaf.data.count once.
+path_context_alias_reassigned	eddd34079c687764142d12f4e35b8279ca9c0b37054a8a55401339046f8c6c07	        @: w (shared \ First)	        @: w (@ (shared \ First))	The initial pointer targets the actual First Structure.
+path_context_alias_reassigned	eddd34079c687764142d12f4e35b8279ca9c0b37054a8a55401339046f8c6c07	        :=: w (shared \ Second)	        :=: w (@ (shared \ Second))	Rebinding chooses Second, so the later write leaves First.x at 1 and sets Second.x to 9.
+construction_shape_runtime_guard	6e9cf2b2dd1efb1620947fd5131ffa53116c4e607196ae68138d8e0dea3ccbf8	    @: held opaque	    @: held (@ opaque)	Take the address of the original callable before testing its return contract.

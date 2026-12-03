@@ -31,6 +31,7 @@ RAW_ARRAY = (*LINK_FORMAL, "step5-link-raw-array")
 STREAM = (*RAW_ARRAY, "step5-link-stream")
 JOINT = (*STREAM, "step5-link-scope", "step4-dereferenced-place", "step5-operator-pointer-contract")
 OPERATOR_SHAPE = (*JOINT, "step5-operator-template", "step5-observer-data-address")
+DECLARATION_FORM = (*OPERATOR_SHAPE, "step5-named-declaration-form")
 # Ordered inputs and SHA-256 of the entire resulting manifest, including the test corpus.
 CHECKPOINTS = {
     "local-link": (LOCAL_LINK, "12cb24d54fbde26629d04661a19ead6fc80cb82b746489a0786f7d44f2dd3d74"),
@@ -40,8 +41,10 @@ CHECKPOINTS = {
     "deref-place": ((*RAW_ARRAY, "step4-dereferenced-place"), "0e6f9f764a5dbfea75fb667d0187ee98b19b23cf2480fc2d332450a0f6cc898e"),
     "joint": (JOINT, "735f8eebfdff281f6b7cf83edc8717dc44ffb95509e62848a682b26f0192fcab"),
     "operator-shape": (OPERATOR_SHAPE, "c2da093a3df8c289b514a5642116c78c7be376c2f1a2917635e8dc47250cda08"),
-    "declaration-form": ((*OPERATOR_SHAPE, "step5-named-declaration-form"),
+    "declaration-form": (DECLARATION_FORM,
                          "330e26def96fe4d84a839b32953cdb2ffc0e4af48314ef299fcca94c4de3db0c"),
+    "compound-tokens": ((*DECLARATION_FORM, "step5-compound-token"),
+                        "9a1645e0a678e8c9bf11632e1c4dbcf98c6c10fdccece291dc56c8ef36d24144"),
     "stream": (STREAM, "59300dda7d6b42239c9a3de22bedba7eebe7affb13eaf60a4eec36ec531720a1"),
 }
 
@@ -55,6 +58,8 @@ def replay(checkpoint, out):
     files = FILES.copy()
     if "step5-operator-pointer-contract" in patches:
         files["src/l2src/lmx_implements.lm2"] = "selfbuild"
+    if "step5-compound-token" in patches:
+        files["src/l2src/p0_scan.lm2"] = "selfbuild"
     if "step5-observer-data-address" in patches:
         files["tests/dyn/graph_fn_data_typed.lm2"] = SONNET
     out.mkdir(parents=True, exist_ok=False)

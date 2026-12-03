@@ -28,6 +28,7 @@ LOCAL_LINK = (
 LINK_ARRAY = (*LOCAL_LINK, "step5-link-array")
 LINK_FORMAL = (*LINK_ARRAY, "step5-link-formal")
 RAW_ARRAY = (*LINK_FORMAL, "step5-link-raw-array")
+STREAM = (*RAW_ARRAY, "step5-link-stream")
 # Ordered inputs and SHA-256 of the entire resulting manifest, including the test corpus.
 CHECKPOINTS = {
     "local-link": (LOCAL_LINK, "12cb24d54fbde26629d04661a19ead6fc80cb82b746489a0786f7d44f2dd3d74"),
@@ -35,7 +36,9 @@ CHECKPOINTS = {
     "link-formal": (LINK_FORMAL, "b0fd093391041fd025c9fabb04b4987cc7961ddf931e853c3130bddcb4ccd5fb"),
     "raw-array": (RAW_ARRAY, "ca4ac4e836bc3fdf08a12330c48cc731e99613f7a6adff86e3c503117c1ee243"),
     "deref-place": ((*RAW_ARRAY, "step4-dereferenced-place"), "0e6f9f764a5dbfea75fb667d0187ee98b19b23cf2480fc2d332450a0f6cc898e"),
-    "stream": ((*RAW_ARRAY, "step5-link-stream"), "59300dda7d6b42239c9a3de22bedba7eebe7affb13eaf60a4eec36ec531720a1"),
+    "joint": ((*STREAM, "step5-link-scope", "step4-dereferenced-place", "step5-operator-pointer-contract"),
+              "735f8eebfdff281f6b7cf83edc8717dc44ffb95509e62848a682b26f0192fcab"),
+    "stream": (STREAM, "59300dda7d6b42239c9a3de22bedba7eebe7affb13eaf60a4eec36ec531720a1"),
 }
 
 
@@ -44,18 +47,21 @@ def replay(checkpoint, out):
     accepted = ROOT / "build2/opus-lw/stage-a4e/inputs.sha256"
     if (base / "inputs.sha256").read_bytes() != accepted.read_bytes():
         raise ValueError("the a4e tree and accepted stage manifests differ")
+    patches, expected = CHECKPOINTS[checkpoint]
+    files = FILES.copy()
+    if "step5-operator-pointer-contract" in patches:
+        files["src/l2src/lmx_implements.lm2"] = "selfbuild"
     out.mkdir(parents=True, exist_ok=False)
-    for name, owner in FILES.items():
+    for name, owner in files.items():
         rel = f"{owner}/{name}"
         path = out / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(subprocess.check_output(["git", "show", f"{BASE_COMMIT}:{rel}"], cwd=ROOT))
-    patches, expected = CHECKPOINTS[checkpoint]
     for name in patches:
         subprocess.run(["git", "apply", "--no-index", "--whitespace=error", HERE / (name + ".patch")],
                        cwd=out, check=True)
     kernel = out / "kernel"
-    for name, owner in FILES.items():
+    for name, owner in files.items():
         dest = kernel / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes((out / owner / name).read_bytes())

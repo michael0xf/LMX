@@ -663,6 +663,17 @@ fn: lmx_graph_get_in (c.LmxGraph@: g; c.Lmx@: lmx; size_t: index) @
     return: c.lmx_graph_value_in((cast: (c.LmxArena@) g\arena), lmx, index)
 end: lmx_graph_get_in
 
+# A separator belongs to the physical field occurrence, even when two fields share a value.
+fn: lmx_graph_separator_after (c.LmxGraph@: g; c.Lmx@: holder; size_t: slot) int
+    @: cell void c.lmx_graph_cell_in(g\arena, holder, slot)
+    return: (cast: (int) c.lmx_source_name_get_at(g\arena, cell, (cast: (size_t) c.LMX_SOURCE_SEPARATOR_PORT)))
+end: lmx_graph_separator_after
+
+fn: lmx_graph_mark_separator (c.LmxGraph@: g; c.Lmx@: holder; size_t: slot) int
+    @: cell void c.lmx_graph_cell_in(g\arena, holder, slot)
+    return: c.lmx_source_name_set_at(g\arena, cell, (cast: (size_t) c.LMX_SOURCE_SEPARATOR_PORT), 1U)
+end: lmx_graph_mark_separator
+
 # Constructor fill only; ordinary stores retain their admission/barriers.
 fn: lmx_graph_put_in (c.LmxGraph@: g; c.Lmx@: lmx; size_t: index; @: value) int
     if: g = 0
@@ -6508,8 +6519,8 @@ fn: lmx_expr_is_chain (c.LmxGraph@: g; @: raw) int
     if: g = 0 || lmx_graph_kind(g, raw) != 4 || lmx_graph_name_of(g, raw) != 0
         return: 0
     if: lmx_graph_count(chain) = 2U && lmx_expr_row(lmx_graph_word_text(g, lmx_graph_get_in(g, chain, 0U)), @ priority, @ infix, @ unary, @ lazy, @ argument) != 0
-        return: unary
-    if: lmx_graph_count(chain) = 3U
+        return: (cast: (int) (unary != 0 && lmx_graph_separator_after(g, chain, 0U) = 0))
+    if: lmx_graph_count(chain) = 3U && lmx_graph_separator_after(g, chain, 0U) = 0 && lmx_graph_separator_after(g, chain, 1U) = 0
         return: lmx_expr_infix_word(lmx_graph_word_text(g, lmx_graph_get_in(g, chain, 1U)))
     return: 0
 
@@ -6691,6 +6702,10 @@ fn: lmx_expr_gather (c.LmxGraph@: g; c.Lmx@: chain; size_t@@: out) int
         return: 4
     fl[0] := n
     while: p < n
+        if: p + 1U < n && lmx_graph_separator_after(g, chain, p) != 0
+            c.free((cast: (@) fl))
+            return: 2
+        ---
         fl[1U + 2U * p] := (cast: (size_t) chain)
         fl[2U + 2U * p] := p
         p := p + 1U

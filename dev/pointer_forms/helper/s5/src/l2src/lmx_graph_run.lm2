@@ -5456,7 +5456,7 @@ end: lmx_graph_stream_side
 # A null stream is a query. An obtained link starts at the first field of its
 # own source and returns to this occurrence's unread tail. The ancestor path
 # ends with that expansion, permitting two subsequent links to the same target.
-fn: lmx_graph_stream_fields (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: holder; size_t: first; size_t: stop; c.Lmx@: origin; c.LmxGraphActualSource@: prior; c.LmxGraphExprStream@: stream; int: inspect; int@: matched) int
+fn: lmx_graph_stream_segment (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: holder; size_t: first; size_t: stop; c.Lmx@: origin; c.LmxGraphActualSource@: prior; c.LmxGraphExprStream@: stream; int: inspect; int@: matched) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     c.LmxGraphActualSource: current
     c.LmxGraphActualSource@: next prior
@@ -5572,6 +5572,33 @@ fn: lmx_graph_stream_fields (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: holder; size
     if: frame != 0
         frame\reading_link_fields := prior_reading
     return: status
+end: lmx_graph_stream_segment
+
+fn: lmx_graph_stream_fields (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: holder; size_t: first; size_t: stop; c.Lmx@: origin; c.LmxGraphActualSource@: prior; c.LmxGraphExprStream@: stream; int: inspect; int@: matched) int
+    if: stream = 0
+        return: lmx_graph_stream_segment(g, scope, holder, first, stop, origin, prior, stream, inspect, matched)
+    size_t: limit first
+    int: status 0
+    while: first < stop
+        limit := first + 1U
+        while: limit < stop && c.lmx_graph_separator_after(g, holder, limit - 1U) = 0
+            limit := limit + 1U
+        ---
+        # A scalar consumes one expression. An argument list finishes its pending unit at each comma.
+        if: limit < stop && stream\consumer = 0
+            return: 2
+        status := lmx_graph_stream_segment(g, scope, holder, first, limit, origin, prior, stream, inspect, matched)
+        if: status != 0
+            return: status
+        if: limit < stop
+            status := lmx_graph_drain_actuals(g, stream, 1)
+            if: status != 0
+                return: status
+            ---
+        ---
+        first := limit
+    ---
+    return: 0
 end: lmx_graph_stream_fields
 
 fn: lmx_graph_stream_open (c.LmxGraph@: g; c.Lmx@: holder; c.LmxGraphExprStream@: stream; c.LmxExecutionRoots@: guard) c.LmxExecutionRoots@

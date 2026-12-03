@@ -151,6 +151,18 @@ fn: lm_graph_build_put (c.LmxGraph@: g; c.Lmx@: parent; size_t: index; @: value)
     return: 0
 end: lm_graph_build_put
 
+fn: lm_graph_build_item (c.LmxGraph@: g; c.Lmx@: holder; size_t: slot; @: value; int: separated) int
+    int: status lm_graph_build_put(g, holder, slot, value)
+    if: status = 0 && separated != 0 && slot + 1U < c.lmx_graph_count(holder)
+        return: c.lmx_graph_mark_separator(g, holder, slot)
+    return: status
+end: lm_graph_build_item
+
+fn: lm_graph_field_separated (c.LmP0Field@: item) int
+    c.LmP0Node@: nd lm_graph_p0_value(item)
+    return: (cast: (int) ((nd\flags & c.LM_P0_NODE_SEPARATOR_AFTER) != 0U))
+end: lm_graph_field_separated
+
 # The receiver `independent` gives its written Structure no parent: the Structure given to the record directly or
 # through a chain of modifiers, a nameless group of one declaration being the same argument (R57). A declared place, a
 # `return`, a computed operand (a word of the language such as merge, and `copy`) and any value without a name are no
@@ -288,6 +300,7 @@ fn: lm_graph_build_occurrence (c.LmxGraph@: g; c.LmP0Field@: item; c.LmP0Field@@
     return: 0
 end: lm_graph_build_occurrence
 
+# boundary is 1 for a P0 separator and 2 for a closed short frame on a new line.
 fn: lm_graph_build_expression (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Field@@: cursor; int: least; int@: boundary; int: described; @@: out) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     c.LmP0Field@: item cursor[0]
@@ -340,7 +353,8 @@ fn: lm_graph_build_expression (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Field@@: cur
             c.LmP0Frame@: complete lm_graph_p0_frame(nd)
             c.LmP0Node@: following lm_graph_p0_value(cursor[0])
             if: (complete\flags & c.LM_P0_FRAME_COLON) != 0U && following\span\line > nd\span\line && following\span\column <= nd\span\column
-                boundary[0] := 1
+                if: boundary[0] = 0
+                    boundary[0] := 2
             ---
         ---
     ---
@@ -519,7 +533,8 @@ fn: lm_graph_build_return_body (c.LmxGraph@: g; c.LmP0Trailer@: tail; int: descr
 fn: lm_graph_build_sequence (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.LmP0Structure@: source; char@: head; @: lead; c.LmP0Trailer@: tail; int: described; c.Lmx@: declared; @@: out) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     size_t: capacity (cast: (size_t) (lm_graph_count_active(source) + 1U))
-    @@: items void (cast: (@@) c.calloc(capacity, sizeof(@)))
+    @@: items void (cast: (@@) c.calloc(capacity, sizeof(@) + sizeof(int)))
+    int@: separated 0
     size_t: count 0U
     size_t: i 0U
     c.LmP0Field@: cursor 0
@@ -541,6 +556,8 @@ fn: lm_graph_build_sequence (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.Lm
         own := 0U
     if: items = 0
         return: 1
+    # The temporary allocation holds the field pointers followed by their boundary flags.
+    separated := (cast: (int@) (items + capacity))
     if: lead != 0
         items[count] := lead
         count := count + 1U
@@ -559,6 +576,7 @@ fn: lm_graph_build_sequence (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.Lm
     if: cursor != 0 && (head = state\w_int || head = state\w_at || declared != 0)
         status := lm_graph_build_node(g, 0, scope, lm_graph_p0_value(cursor), described, @ items[count])
         if: status = 0
+            separated[count] := lm_graph_field_separated(cursor)
             count := count + 1U
             cursor := lm_graph_next_active(lm_graph_p0_next(cursor))
         ---
@@ -571,6 +589,7 @@ fn: lm_graph_build_sequence (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.Lm
             here := 1
         if: result_pieces != 0
             c.LmP0Node@: piece lm_graph_p0_value(cursor)
+            separated[count] := lm_graph_field_separated(cursor)
             if: piece\kind = c.LM_P0_NODE_STRUCTURE && (piece\flags & c.LM_P0_NODE_SQUARE) != 0U
                 status := lm_graph_build_square(g, scope, piece, @ items[count])
             else:
@@ -588,6 +607,7 @@ fn: lm_graph_build_sequence (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.Lm
         else:
             status := lm_graph_build_expression(g, scope, @ cursor, 1, @ boundary, here, @ items[count])
         if: status = 0
+            separated[count] := (cast: (int) (boundary = 1))
             count := count + 1U
         ---
     ---
@@ -599,9 +619,10 @@ fn: lm_graph_build_sequence (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.Lm
         if: group = 0
             status := 1
         while: status = 0 && element < count
-            status := lm_graph_build_put(g, group, element - 1U, items[element])
+            status := lm_graph_build_item(g, group, element - 1U, items[element], separated[element])
             element := element + 1U
         ---
+        separated[1U] := separated[count - 1U]
         items[1U] := (cast: (@) group)
         count := 2U
     ---
@@ -619,7 +640,7 @@ fn: lm_graph_build_sequence (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.Lm
         if: status = 0 && head != 0 && c.lmx_graph_name_address(g, (cast: (@) result), head) != 0
             status := 1
         while: i < count && status = 0
-            status := lm_graph_build_put(g, result, i, items[i])
+            status := lm_graph_build_item(g, result, i, items[i], separated[i])
             i := i + 1U
         ---
         if: own != 0U
@@ -1489,7 +1510,8 @@ end: lm_graph_char_literals
 # written values as expressions.
 fn: lm_graph_declared_application (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; @: head; c.LmP0Structure@: source; @@: out) int
     size_t: capacity (cast: (size_t) (lm_graph_count_active(source) + 1U))
-    @@: items void (cast: (@@) c.calloc(capacity, sizeof(@)))
+    @@: items void (cast: (@@) c.calloc(capacity, sizeof(@) + sizeof(int)))
+    int@: separated 0
     c.LmP0Field@: cursor lm_graph_next_active(lm_graph_p0_first(source))
     c.Lmx@: actuals 0
     c.Lmx@: application 0
@@ -1500,8 +1522,10 @@ fn: lm_graph_declared_application (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope
     int: status 0
     if: items = 0
         return: 1
+    separated := (cast: (int@) (items + capacity))
     if: cursor != 0
         status := lm_graph_build_node(g, 0, scope, lm_graph_p0_value(cursor), 0, @ items[0])
+        separated[0] := lm_graph_field_separated(cursor)
         count := 1U
         cursor := lm_graph_next_active(lm_graph_p0_next(cursor))
     ---
@@ -1509,6 +1533,7 @@ fn: lm_graph_declared_application (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope
         boundary := 0
         status := lm_graph_build_expression(g, scope, @ cursor, 1, @ boundary, 0, @ items[count])
         if: status = 0
+            separated[count] := (cast: (int) (boundary = 1))
             count := count + 1U
     ---
     if: status = 0
@@ -1520,7 +1545,7 @@ fn: lm_graph_declared_application (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope
         ---
     ---
     while: status = 0 && i < count
-        status := lm_graph_build_put(g, actuals, i, items[i])
+        status := lm_graph_build_item(g, actuals, i, items[i], separated[i])
         i := i + 1U
     ---
     c.free((cast: (@) items))
@@ -1962,6 +1987,8 @@ fn: lm_graph_build_fields (c.LmxGraph@: g; c.Lmx@: parent; c.LmP0Structure@: sou
             status := lm_graph_build_node(g, result, result, lm_graph_p0_value(item), 0, @ value)
             if: status = 0
                 status := c.lmx_graph_put_in(g, result, i, value)
+                if: status = 0 && lm_graph_field_separated(item) != 0 && i + 1U < c.lmx_graph_count(result)
+                    status := c.lmx_graph_mark_separator(g, result, i)
         ---
         i := i + 1U
         item := lm_graph_next_active(lm_graph_p0_next(item))
@@ -1986,7 +2013,7 @@ fn: lm_graph_build_fields (c.LmxGraph@: g; c.Lmx@: parent; c.LmP0Structure@: sou
         item := lm_graph_next_active(lm_graph_p0_first(source))
         while: i < c.lmx_graph_count(result) && item != 0 && status = 0
             if: lm_graph_own_field(g, result, i, lm_graph_p0_value(item)) != 0
-                status := lm_graph_build_put(g, outer, j, c.lmx_graph_get_in(g, result, i))
+                status := lm_graph_build_item(g, outer, j, c.lmx_graph_get_in(g, result, i), lm_graph_field_separated(item))
                 j := j + 1U
             i := i + 1U
             item := lm_graph_next_active(lm_graph_p0_next(item))
@@ -2020,6 +2047,8 @@ fn: lm_graph_build_field (c.LmxGraph@: g; c.Lmx@: root; size_t: slot; c.LmP0Node
     if: r != 0
         return: r
     r := c.lmx_graph_put_in(g, root, slot, value)
+    if: r = 0 && (nd\flags & c.LM_P0_NODE_SEPARATOR_AFTER) != 0U && slot + 1U < c.lmx_graph_count(root)
+        return: c.lmx_graph_mark_separator(g, root, slot)
     return: r
 end: lm_graph_build_field
 

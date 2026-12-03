@@ -1,0 +1,31 @@
+Observed:
+    int: seen 0
+    int: order 0
+    int: at 0
+    [2]int: cells [3 7]
+Tick:
+    return: int
+    index:
+        Observed\order := Observed\order * 10 + 1
+        return: Observed\at
+    rhs:
+        Observed\order := Observed\order * 10 + 2
+        Observed\at := 1
+        return: 5
+    end: rhs
+
+Case:
+    compound:
+        Observed\cells[Tick\index()] += Tick\rhs()
+        Observed\seen := Observed\cells[0] * 10 + Observed\cells[1]
+    once:
+        int: at Tick\index()
+        Observed\cells[at] := Observed\cells[at] + Tick\rhs()
+        Observed\seen := Observed\cells[0] * 10 + Observed\cells[1]
+    repeated:
+        Observed\cells[Tick\index()] := Observed\cells[Tick\index()] + Tick\rhs()
+        Observed\seen := Observed\cells[0] * 10 + Observed\cells[1]
+    bounds:
+        Observed\at := 2
+        Observed\cells[Tick\index()] := Tick\rhs()
+        Observed\seen := Observed\cells[0] * 10 + Observed\cells[1]

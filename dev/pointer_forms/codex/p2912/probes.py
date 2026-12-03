@@ -26,6 +26,12 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def capture_result(source, entry):
+    # Keep zero observable and leave the canonical program itself intact.
+    suffix = f"\n\nObserved:\n    int: seen 99\n    capture:\n        Observed\\seen := {entry}\n"
+    return (source.read_text(encoding="utf-8").removesuffix("\n") + suffix).encode("utf-8")
+
+
 def probes(out):
     # A positive graph answer in the run phase suffices for unknown name consumption.
     # Both the grammar and the unrelated call to the same source must succeed independently.
@@ -116,10 +122,7 @@ def probes(out):
         source = LINKS / case["source"]
         yield source, source, "check", "", "ok", None
         prepared = out / source.name
-        # The graph CLI prints state. Make the canonical returned integer observable, including zero.
-        entry = case["expected"]["entry"]
-        suffix = f"\n\nObserved:\n    int: seen 99\n    capture:\n        Observed\\seen := {entry}\n"
-        prepared.write_bytes((source.read_text(encoding="utf-8").removesuffix("\n") + suffix).encode("utf-8"))
+        prepared.write_bytes(capture_result(source, case["expected"]["entry"]))
         yield source, prepared, "run", r"Observed\capture", "ok", case["expected"]["result"]
 
 

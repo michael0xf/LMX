@@ -12,6 +12,8 @@
     python -I -B prepare_graph_rows.py --operator-priority GRAPH_C5STREAM3 NEW_DIR
     python -I -B prepare_graph_rows.py --operator-consumption GRAPH_C5JOINT2 NEW_DIR
     python -I -B prepare_graph_rows.py --coordinates GRAPH NEW_DIR
+    python -I -B prepare_graph_rows.py --canonical-splice GRAPH NEW_DIR
+    python -I -B prepare_graph_rows.py --compound-places GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --declaration-forms GRAPH MIGRATED_SOURCE NEW_DIR
     python -I -B prepare_graph_rows.py --deref-places GRAPH_C5DIR2 NEW_DIR
     python -I -B prepare_graph_rows.py --deref-addresses GRAPH_C5FORM1 GRAPH_C5ARR1 NEW_DIR
@@ -22,6 +24,7 @@ The skipped producer and the rejected typed actual leave calls zero. Two separat
 """
 import csv
 import hashlib
+import json
 import re
 import runpy
 import sys
@@ -104,9 +107,9 @@ DEREF_PLACES = {
 }
 
 
-def set_observation(graph, name, value, *, indent=4):
+def set_observation(graph, name, value, *, indent=4, initial=0):
     field = " " * indent + f"int: {name} "
-    changed, count = re.subn("^" + re.escape(field) + "0$", field + str(value), graph, flags=re.M)
+    changed, count = re.subn("^" + re.escape(field + str(initial)) + "$", field + str(value), graph, flags=re.M)
     if count != 1:
         raise ValueError(f"expected one initial {name} field")
     return changed
@@ -213,6 +216,54 @@ def prepare_coordinates(tool, out):
                     raise ValueError(f"{stem}: expected one initialized physical Array")
                 expected = expected.replace(old, "[7 3 8 9]")
             entries.append((stem, "Case\\" + name, f"1 1 {code}" if code else "0 1 0", data, expected))
+    write_fixtures(out, entries)
+
+
+def prepare_canonical_splice(tool, out):
+    probes = runpy.run_path(str(CONTROLS.parent / "probes.py"))
+    directory = probes["LINKS"]
+    expectations = json.loads((directory / "expectations.pending.json").read_text(encoding="utf-8"))
+    case, = (entry for entry in expectations["cases"] if entry["id"] == "002_computed_splice_once")
+    source = probes["capture_result"](directory / case["source"], case["expected"]["entry"])
+    short = rb"node\calls += 1"
+    if source.count(short) != 1:
+        raise ValueError("expected the single counter increment in canonical 002")
+    work = out / "baseline"
+    work.mkdir(parents=True, exist_ok=False)
+    cases = (("canonical", short), ("node_long", rb"node\calls := node\calls + 1"),
+             ("data_named", rb"Factory\calls := Factory\calls + 1"), ("data_short", rb"Factory\calls += 1"))
+    entries = []
+    for name, increment in cases:
+        stem = "canonical_splice_" + name
+        data = source.replace(short, increment)
+        graph = unexecuted_graph(probes["run_graph"], tool, work, stem, data)
+        expected = set_observation(graph, "seen", case["expected"]["result"], initial=99)
+        expected = set_observation(expected, "calls", 1)
+        entries.append((stem, r"Observed\capture", "0 1 0", data, expected))
+    write_fixtures(out, entries)
+
+
+def prepare_compound_places(tool, out):
+    run_graph = runpy.run_path(str(CONTROLS.parent / "probes.py"))["run_graph"]
+    work = out / "baseline"
+    work.mkdir(parents=True, exist_ok=False)
+    entries = []
+    # Each 1 in order is an index selection, each 2 an RHS evaluation.
+    # Repeating the selector in the source must remain visible even when the final array agrees.
+    cases = {"compound": (0, 87, 12, 1), "once": (0, 87, 12, 1),
+             "repeated": (0, 87, 112, 1), "bounds": (7, 0, 1, 2)}
+    for name, data in split_programs("compound_index_place.lm3", cases):
+        stem = "compound_place_" + name
+        graph = unexecuted_graph(run_graph, tool, work, stem, data)
+        answer, seen, order, at = cases[name]
+        for field, value in (("seen", seen), ("order", order), ("at", at)):
+            graph = set_observation(graph, field, value)
+        cells = "cells [3 7]"
+        if graph.count(cells) != 1:
+            raise ValueError(f"{stem}: expected one initialized physical Array")
+        if answer == 0:
+            graph = graph.replace(cells, "cells [8 7]")
+        entries.append((stem, "Case\\" + name, f"1 1 {answer}" if answer else "0 1 0", data, graph))
     write_fixtures(out, entries)
 
 
@@ -399,6 +450,10 @@ if __name__ == "__main__":
                              "link_scope_", ("seen", "calls"), cases)
     elif len(sys.argv) == 4 and sys.argv[1] == "--coordinates":
         prepare_coordinates(*(Path(value).resolve() for value in sys.argv[2:]))
+    elif len(sys.argv) == 4 and sys.argv[1] == "--canonical-splice":
+        prepare_canonical_splice(*(Path(value).resolve() for value in sys.argv[2:]))
+    elif len(sys.argv) == 4 and sys.argv[1] == "--compound-places":
+        prepare_compound_places(*(Path(value).resolve() for value in sys.argv[2:]))
     elif len(sys.argv) == 4 and sys.argv[1] == "--operator-consumption":
         cases = [("explicit", 0, (9, 1, 0, 9)), ("unused", 0, (3, 1, 0, 0)),
                  ("twice", 0, (14, 1, 1, 0)), ("destination", 0, (9, 1, 0, 9)),

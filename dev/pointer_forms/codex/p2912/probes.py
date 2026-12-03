@@ -2,6 +2,8 @@
 
     python -I -B dev/pointer_forms/codex/p2912/probes.py GRAPH_EXE NEW_OUTPUT_DIRECTORY
 
+    python -I -B dev/pointer_forms/codex/p2912/probes.py --roundtrip GRAPH_EXE NEW_OUTPUT_DIRECTORY
+
 results.tsv includes source and tool hashes, actual phases, Graph answers and printed observations.
 Exit 1 for a difference, 2 for a driver/slot failure. Each invocation of Graph starts a fresh graph.
 """
@@ -72,6 +74,16 @@ def probes(out):
         ("link_address_result", "run", r"Case\skip", "ok", 0),
         ("link_address_result", "run", r"Case\local", "ok", 7),
         ("link_address_result", "run", r"Case\returned", "ok", 7),
+        ("link_local", "run", r"Case\alias", "ok", 9),
+        ("link_local", "run", r"Case\copy", "ok", 7),
+        ("link_local", "run", r"Case\rebind", "ok", 73),
+        ("link_local", "run", r"Case\parent", "ok", 3),
+        ("link_local", "run", r"Case\skipped", "ok", 1),
+        ("link_local", "run", r"Case\scalar_address", "run-4", 0),
+        ("link_local", "run", r"Case\array_address", "run-4", 0),
+        ("link_local", "run", r"Case\raw_addresses", "run-4", 0),
+        ("link_local", "run", r"Case\pointer_address", "run-4", 0),
+        ("link_local", "run", r"Case\zero", "run-4", 0),
         ("for_header", "run", r"Case\assign", "ok", 33),
         ("for_header", "run", r"Case\declared", "ok", 123),
         ("for_header", "run", r"Case\flow", "ok", 135),
@@ -105,17 +117,33 @@ def probes(out):
         yield source, source, "check", "", "ok", None
         prepared = out / source.name
         # The graph CLI prints state. Make the canonical returned integer observable, including zero.
-        # A blank physical line closes the preceding root declaration. The archived examples omit
-        # it between a method body at level two and the following top-level declaration.
-        lines = []
-        for line in source.read_text(encoding="utf-8").splitlines():
-            if lines and lines[-1].startswith("        ") and line and not line[0].isspace():
-                lines.append("")
-            lines.append(line)
         entry = case["expected"]["entry"]
         suffix = f"\n\nObserved:\n    int: seen 99\n    capture:\n        Observed\\seen := {entry}\n"
-        prepared.write_bytes(("\n".join(lines) + suffix).encode("utf-8"))
+        prepared.write_bytes((source.read_text(encoding="utf-8").removesuffix("\n") + suffix).encode("utf-8"))
         yield source, prepared, "run", r"Observed\capture", "ok", case["expected"]["result"]
+
+
+def run_graph(graph, work, verb, prepared, entry):
+    args = [DRIVER, "--root", ROOT, "sandbox-build", "--cwd", work, "--",
+            graph, "0", "entry", "0", "--", verb, prepared]
+    if verb == "run":
+        args += ["1", entry]
+    proc = subprocess.run([p.as_posix() if isinstance(p, Path) else p for p in args],
+                          capture_output=True, encoding="utf-8", errors="replace", timeout=90)
+    output = proc.stdout + proc.stderr
+    match = re.search(r"^sandbox-build log:\s*(.+)", output, re.M)
+    if not match:
+        raise RuntimeError(output.strip())
+    log = Path(match[1].strip()).read_text(encoding="utf-8-sig", errors="replace")
+    diagnosis = re.search(r"^graph: (build|run|emit) answered (\d+)\s*$", log, re.M)
+    if diagnosis and int(diagnosis[2]) > 0 and proc.returncode != 0:
+        phase = "-".join(diagnosis.groups())
+    elif proc.returncode == 0 and "42 checks, 0 roots" in log and diagnosis is None:
+        phase = "ok"
+    else:
+        raise RuntimeError(f"{prepared.name} {entry}: missing Graph result (exit {proc.returncode})")
+    after = re.search(r"^GRAPH-AFTER-BEGIN\n(.*?)^GRAPH-AFTER-END$", log, re.M | re.S)
+    return log, phase, after
 
 
 def main(graph, out):
@@ -129,26 +157,8 @@ def main(graph, out):
         table.writerow(("source", "verb", "entry", "expected_phase", "expected_seen", "phase", "seen",
                         "verdict", "source_sha256", "input_sha256", "graph_sha256"))
         for source, prepared, verb, entry, expected, seen in probes(out):
-            args = [DRIVER, "--root", ROOT, "sandbox-build", "--cwd", work, "--",
-                    graph, "0", "entry", "0", "--", verb, prepared]
-            if verb == "run":
-                args += ["1", entry]
-            proc = subprocess.run([p.as_posix() if isinstance(p, Path) else p for p in args],
-                                  capture_output=True, encoding="utf-8", errors="replace", timeout=90)
-            output = proc.stdout + proc.stderr
-            match = re.search(r"^sandbox-build log:\s*(.+)", output, re.M)
-            if not match:
-                raise RuntimeError(output.strip())
-            log = Path(match[1].strip()).read_text(encoding="utf-8-sig", errors="replace")
+            log, phase, after = run_graph(graph, work, verb, prepared, entry)
             (out / f"{source.stem}-{verb}-{entry.split(chr(92))[-1]}.log").write_text(log, encoding="utf-8")
-            diagnosis = re.search(r"^graph: (build|run|emit) answered (\d+)\s*$", log, re.M)
-            if diagnosis and int(diagnosis[2]) > 0 and proc.returncode != 0:
-                phase = "-".join(diagnosis.groups())
-            elif proc.returncode == 0 and "42 checks, 0 roots" in log and diagnosis is None:
-                phase = "ok"
-            else:
-                raise RuntimeError(f"{source.name} {entry}: missing Graph result (exit {proc.returncode})")
-            after = re.search(r"^GRAPH-AFTER-BEGIN\n(.*?)^GRAPH-AFTER-END$", log, re.M | re.S)
             values = re.findall(r"^\s*int: seen (-?\d+)\s*$", after[1], re.M) if after else []
             phase_ok = phase == expected or (expected == "run-refusal" and phase.startswith("run-"))
             ok = phase_ok and after is not None and (seen is None or values == [str(seen)])
@@ -160,11 +170,58 @@ def main(graph, out):
     return int(passed != total)
 
 
+def roundtrip(graph, out):
+    out.mkdir(parents=True, exist_ok=False)
+    source = HERE / "controls/link_data.lm3"
+    data = source.read_bytes()
+    inspector = r"""
+Observed:
+    int: seen 0
+Inspector:
+    run:
+        @: a @(Links\first)
+        @: b @(Links\second)
+        a\x := {value}
+        Observed\seen := b\x
+"""
+    with (out / "roundtrip.tsv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer.writerow(("pass", "value", "seen", "data_sha256", "graph_sha256"))
+        graph_hash = digest(graph)
+        for index, value in enumerate((12, 15, 15), start=1):
+            program = out / f"run-{index}.lm3"
+            program.write_bytes(data + inspector.format(value=value).encode())
+            log, phase, after = run_graph(graph, out, "run", program, r"Inspector\run")
+            (out / f"run-{index}.log").write_text(log, encoding="utf-8")
+            if phase != "ok" or after is None:
+                raise RuntimeError(f"round trip {index}: {phase}")
+            graph_data, boundary, observed = after[1].partition("Observed:\n")
+            seen = re.findall(r"^    int: seen (-?\d+)$", observed, re.M)
+            model = re.findall(r"^    int: x (-?\d+)$", graph_data, re.M)
+            links = re.findall(r"^    lmx: (.+)$", graph_data, re.M)
+            if not boundary or seen != [str(value)] or model != seen or links != ["first @Model", "second @Model"]:
+                raise RuntimeError(f"round trip {index}: model={model}, seen={seen}, links={links}")
+            printed = graph_data.encode()
+            if index == 3 and printed != data:
+                raise RuntimeError("the same materialized DATA printed differently after rereading")
+            data = printed
+            snapshot = out / f"data-{index}.lm3"
+            snapshot.write_bytes(data)
+            writer.writerow((index, value, seen[0], digest(snapshot), graph_hash))
+        print(f"3 DATA round trips passed; {out / 'roundtrip.tsv'}")
+    return 0
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    args = sys.argv[1:]
+    verify = main
+    if args[:1] == ["--roundtrip"]:
+        verify = roundtrip
+        args = args[1:]
+    if len(args) != 2:
         sys.exit(__doc__)
     try:
-        sys.exit(main(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()))
+        sys.exit(verify(Path(args[0]).resolve(), Path(args[1]).resolve()))
     except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
         print(error, file=sys.stderr)
         sys.exit(2)

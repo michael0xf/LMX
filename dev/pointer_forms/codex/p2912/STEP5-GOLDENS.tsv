@@ -11,3 +11,6 @@ select_nested_carried	e2ba77b8dfc8218b4d6413529abd8a37ca4129e29a555ba55e3a95bc10
 select_nested_carried	e2ba77b8dfc8218b4d6413529abd8a37ca4129e29a555ba55e3a95bc10ceb2d8	fn: k (@: s Model) int	fn: k (@Model(s)) int	The model overload declares a typed pointer formal.
 select_nested_carried	e2ba77b8dfc8218b4d6413529abd8a37ca4129e29a555ba55e3a95bc10ceb2d8	fn: h (@: s Model) int	fn: h (@Model(s)) int	The model overload declares a typed pointer formal.
 select_nested_carried	e2ba77b8dfc8218b4d6413529abd8a37ca4129e29a555ba55e3a95bc10ceb2d8	fn: g (@: s Model) int	fn: g (@Model(s)) int	The model overload declares a typed pointer formal.
+checks_pointer_nulled	bfc363712cb196f67271a18bfefc2a9489f3752fd0ba2f3f1719029128c2d517	    @: p A	    @: p (@ A)	The pointer initially addresses A in main DATA before p is set to zero.
+checks_pointer_null_step	8809d436d92bca4c4dc87c292093c5a6892f5728ed86e8635c69e36f3dc55a16	    @: p A	    @: p (@ A)	The pointer initially addresses A in main DATA before p is set to zero.
+checks_pointer_null_path_write	bf47eaeb3ae032b7a8f1a87ba766a7567e0389864fd821d69355584192eeecdf	    @: p A	    @: p (@ A)	The pointer initially addresses A in main DATA before p is set to zero.

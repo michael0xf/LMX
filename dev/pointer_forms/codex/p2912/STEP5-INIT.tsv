@@ -4,7 +4,7 @@ wide	admission_structure_index	89ea17cd435ec749964a929d4261509e4f6f18579390599b9
 wide	admission_structure_values	b8fea0859085f308e8c3e99cfb470dd0e4755effb7c526ad2795e031acc46791	17	10	Alias	Candidate	review	exit 1; interp:ans3 native:stop forced:stop
 wide	admission_structure_values	b8fea0859085f308e8c3e99cfb470dd0e4755effb7c526ad2795e031acc46791	19	20	value	Model	review	exit 1; interp:ans3 native:stop forced:stop
 wide	admission_structure_values	b8fea0859085f308e8c3e99cfb470dd0e4755effb7c526ad2795e031acc46791	23	20	value	Model	review	exit 1; interp:ans3 native:stop forced:stop
-wide	checks_pointer_nulled	72d67927dc45645bb30106a1b8434efd94a7b1ff55fc1f809e60745d75f4c4cc	10	10	p	A	review	exit 0; interp:ok native:ok forced:ok
+wide	checks_pointer_nulled	72d67927dc45645bb30106a1b8434efd94a7b1ff55fc1f809e60745d75f4c4cc	10	10	p	A	address	exit 0; interp:ok native:ok forced:ok
 wide	construction_paths_fn_data	b86ab83f469e8f24f0734429ec369adb0f3516b6a78665e2a00192066237500b	17	24	data_snapshot	f\data	review	exit 1; interp:ok native:ok forced:ok
 wide	construction_paths_fn_data	b86ab83f469e8f24f0734429ec369adb0f3516b6a78665e2a00192066237500b	17	49	args_snapshot	f\args	review	exit 1; interp:ok native:ok forced:ok
 wide	construction_paths_fn_data	b86ab83f469e8f24f0734429ec369adb0f3516b6a78665e2a00192066237500b	17	74	code_snapshot	f\code	review	exit 1; interp:ok native:ok forced:ok
@@ -109,7 +109,7 @@ wide	admission_structure_snapshot	2b956da691adea1c91631b64edcf688b81c506200728b7
 wide	bind_place_chain_reference_pass	70385a26fe12abcf98589a09466decef13add7d0995d11511fd45eecfc925192	12	16	s	Mark	review	exit 1; interp:ok native:ok forced:ok
 wide	bind_place_chain_reference_pass	70385a26fe12abcf98589a09466decef13add7d0995d11511fd45eecfc925192	24	17	selected	shared\First	review	exit 1; interp:ok native:ok forced:ok
 wide	bind_place_reference	45d57f326e65fb752d2614a80dbc0ad0184d51db0be73f64feea2391c71e505f	21	17	selected	shared\First	review	exit 0; interp:ok native:ok forced:ok
-wide	checks_pointer_null_path_write	382cd72b882f14672552b2bd4fcf94edb5e4bee148ddcca316b5ca6d323bffcf	10	10	p	A	review	exit 0; interp:ans4 native:stop forced:stop
+wide	checks_pointer_null_path_write	382cd72b882f14672552b2bd4fcf94edb5e4bee148ddcca316b5ca6d323bffcf	10	10	p	A	address	exit 0; interp:ans4 native:stop forced:stop
 wide	checks_pointer_takes_number	05121b2b54f8b87fb1afffb7a7b17e9769edc500b85c244f72f5217e729ce268	10	10	p	A	review	exit 1; interp:? native:? forced:?
 wide	checks_reference_structure_takes_int	e5fc77564d128c13abcf35d6f8a30f8e5f9d637c918f72b1e94be23cf054f557	11	10	p	A	review	exit 1; interp:? native:? forced:?
 wide	construction_path_ambiguous	4734266d12c25457446b6deaa178f061ef0d57d069c2ac4d17085c4a7af23a84	1	69	p	S\f	review	exit 1; interp:ans5 native:stop forced:stop
@@ -163,7 +163,7 @@ wide	selector_collision	250a90fe1901444866531f16cbefd3d3a388ad9f8cf3b3ed98040e99
 wide	struct_launch_operand_root	40b170110f1a75c6fc30705188e7c65b7f048632bfd95b2c5a4a78c6313adbcd	5	10	s	S	review	exit 0; interp:ans5 native:stop forced:stop
 wide	admission_structure_type_refused	41257017b6bdbb5159602878abcb516f1f8d72e75a803daba67a16aadde1b11d	7	20	value	Model	legacy-model-formal	exit 1; interp:ans4 native:stop forced:stop
 wide	bind_place_chain_reference_read	2b7cc6806ae571efeaeb3c2832bb5cf6f7ef762952133fea8b45da935f091e7a	21	17	selected	shared\First	review	exit 0; interp:ok native:ok forced:ok
-wide	checks_pointer_null_step	8c13ee41b7876830e77542346634ee9722d05980eb95e1196fd675d2acd9a15b	10	10	p	A	review	exit 0; interp:ans3 native:stop forced:stop
+wide	checks_pointer_null_step	8c13ee41b7876830e77542346634ee9722d05980eb95e1196fd675d2acd9a15b	10	10	p	A	address	exit 0; interp:ans3 native:stop forced:stop
 wide	construction_paths	a1be70b682f3bee9aa5ddee3e780d59c843532ce6998efcb215b5636ecdca8bb	2	77	cp_path_p	cp_path_Box\cp_path_Leaf	review	exit 1; interp:ans3 native:stop forced:stop
 wide	construction_paths	a1be70b682f3bee9aa5ddee3e780d59c843532ce6998efcb215b5636ecdca8bb	13	144	cp_mutable_current	cp_mutable_A	review	exit 1; interp:ans3 native:stop forced:stop
 wide	construction_paths	a1be70b682f3bee9aa5ddee3e780d59c843532ce6998efcb215b5636ecdca8bb	13	178	cp_mutable_saved	cp_mutable_current\cp_mutable_Leaf	review	exit 1; interp:ans3 native:stop forced:stop

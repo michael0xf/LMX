@@ -1,0 +1,33 @@
+entry	operation	type	cell	result_cell	target
+alias	receive	8			0x2be3e2d8b60
+alias	read	8	0x2be3e12c928		0x2be3e2d8b60
+alias	address		0x2be3e12c928	0x2be3e12cb18	0x2be3e2d8b60
+alias	read	1001026	0x2be3e12cb18		0x2be3e2d8b60
+alias	read	1001026	0x2be3e12cb18		0x2be3e2d8b60
+alias	receive	8			0x2be3e2d8b60
+alias	read	8	0x2be3e12cd68		0x2be3e2d8b60
+alias	address		0x2be3e12c928	0x2be3e12cb28	0x2be3e2d8b60
+alias	read	1001026	0x2be3e12cb28		0x2be3e2d8b60
+alias	read	1001026	0x2be3e12cb28		0x2be3e2d8b60
+alias	read	1001026	0x2be3e12cfb8		0x2be3e2d8b60
+alias	address		0x2be3e12cd68	0x2be3e12cb38	0x2be3e2d8b60
+alias	read	1001026	0x2be3e12cb38		0x2be3e2d8b60
+alias	read	1001026	0x2be3e12cb38		0x2be3e2d8b60
+alias	read	1001026	0x2be3e12d1a8		0x2be3e2d8b60
+alias	read	1001026	0x2be3e12cfb8		0x2be3e2d8b60
+alias	read	1001026	0x2be3e12d1a8		0x2be3e2d8b60
+alias	read	1001026	0x2be3e12cfb8		0x2be3e2d8b60
+rebind	receive	8			0x1ef0c988b60
+rebind	read	8	0x1ef0c8cc928		0x1ef0c988b60
+rebind	address		0x1ef0c8cc928	0x1ef0c8ccb18	0x1ef0c988b60
+rebind	read	1001026	0x1ef0c8ccb18		0x1ef0c988b60
+rebind	read	1001026	0x1ef0c8ccb18		0x1ef0c988b60
+rebind	read	1001026	0x1ef0c8ccd68		0x1ef0c988b60
+rebind	receive	8			0x1ef0c989110
+rebind	read	8	0x1ef0c8cc928		0x1ef0c989110
+rebind	address		0x1ef0c8cc928	0x1ef0c8d1888	0x1ef0c989110
+rebind	read	1001026	0x1ef0c8d1888		0x1ef0c989110
+rebind	read	1001026	0x1ef0c8d1888		0x1ef0c989110
+rebind	read	1001026	0x1ef0c8d1ad8		0x1ef0c989110
+rebind	read	1001026	0x1ef0c8ccd68		0x1ef0c988b60
+rebind	read	1001026	0x1ef0c8d1ad8		0x1ef0c989110

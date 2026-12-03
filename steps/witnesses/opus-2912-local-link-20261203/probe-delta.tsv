@@ -1,0 +1,12 @@
+program	entry	expected_seen	c5int4_phase	c5int4_seen	c5local5_phase	c5local5_seen	verdict
+link_address_result	Case\local	7	run-3	0	ok	7	PASS
+link_address_result	Case\returned	7	run-3	0	ok	7	PASS
+link_local	Case\alias	9	run-3	0	ok	9	PASS
+link_local	Case\copy	7	run-3	0	ok	7	PASS
+link_local	Case\rebind	73	run-3	0	ok	73	PASS
+link_local	Case\parent	3	run-3	0	ok	3	PASS
+link_local	Case\scalar_address	0	run-3	0	run-4	0	PASS
+link_local	Case\array_address	0	run-3	0	run-4	0	PASS
+link_local	Case\raw_addresses	0	run-3	0	run-4	0	PASS
+link_local	Case\pointer_address	0	run-3	0	run-4	0	PASS
+link_local	Case\zero	0	run-3	0	run-4	0	PASS

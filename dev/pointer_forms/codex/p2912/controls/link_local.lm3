@@ -1,0 +1,69 @@
+First:
+    int: x 7
+Second:
+    int: x 3
+Observed:
+    int: seen 0
+    int: calls 0
+Objects:
+    []int: values
+    []@: addresses
+Factory:
+    return: lmx
+    produce:
+        Observed\calls := Observed\calls + 1
+        return: @First
+    end: produce
+
+Original:
+    int: tag 3
+    read:
+        Observed\seen := tag
+    end: read
+
+Case:
+    alias:
+        lmx: held @First
+        lmx: alias @held
+        @: a @held
+        @: b @alias
+        a\x := 9
+        Observed\seen := b\x
+        a\x := 7
+    copy:
+        lmx: held Factory\produce()
+        lmx: other held
+        @: p @other
+        Observed\seen := p\x
+    rebind:
+        lmx: held @First
+        @: old @held
+        held := @Second
+        @: current @held
+        Observed\seen := old\x * 10 + current\x
+    parent:
+        int: tag 9
+        lmx: held @(Original\read)
+        @: p @held
+        p()
+    skipped:
+        if: 0
+            lmx: held Factory\produce()
+        ---
+        Observed\seen := 1
+    scalar_address:
+        lmx: held @(First\x)
+        Observed\seen := 1
+    array_address:
+        lmx: held @(Objects\values)
+        Observed\seen := 1
+    raw_addresses:
+        lmx: held @(Objects\addresses)
+        Observed\seen := 1
+    pointer_address:
+        @: p @First
+        lmx: held @p
+        Observed\seen := 1
+    zero:
+        lmx: held 0
+        Observed\seen := 1

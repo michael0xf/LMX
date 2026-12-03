@@ -3,6 +3,8 @@
 Sonnet, 29 ноября 2026, поручение `OPUS-SONNET-S2-RECEIPT-TRACES-20261129-21` (Fable
 21.5 и Codex). gdb в слоте sandbox-build; ничего не собирал, замок не брал.
 
+**Примечание от 3 декабря 2026 года.** В строках `z1_bare_const` для `Inner` записаны физический `parent = const` и фактически переданная `DATA = D` на обоих маршрутах. Это расхождение кандидата с правилом вызова. У `const` нет `return`, поэтому при потреблении результата тело `Inner` не должно запускаться. [Критерии S2 и родитель вызова](../../../design/structural-call/DESIGN-STRUCTURAL-CALL.md#parent-rule-s2)
+
 - Кандидат — `build2/opus-s2/stage-s2k01/opus-s2k01-graph02/graph_trans-prod.exe`
   (`fbcbcfe7`), ядро этапа `lmx_graph_run.lm2` (`3c061d21`); native —
   `build2/opus-s2/s2k01/accept/native/<имя>/p-prod.exe`.

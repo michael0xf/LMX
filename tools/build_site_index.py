@@ -40,9 +40,9 @@ def main():
         add_pair({lang: f"html/{name}.html?lang={lang}" for lang in languages})
 
     docs = []
-    for name in ("semantics", "grammar"):
-        add_pair({lang: f"html/read.html?doc={name}&lang={lang}" for lang in languages})
-        docs.extend(f"docs/spec/LMX_{name}.{lang}.md" for lang in languages)
+    for reader_id, book in (("semantics", "semantics"), ("grammar", "grammar"), ("guide", "semantics_guide")):
+        add_pair({lang: f"html/read.html?doc={reader_id}&lang={lang}" for lang in languages})
+        docs.extend(f"docs/spec/LMX_{book}.{lang}.md" for lang in languages)
     for pattern in manifest:
         paths = {}
         for lang in languages:

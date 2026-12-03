@@ -96,7 +96,7 @@ A runtime operation can allocate the values and graph nodes required for its res
 A Structure is an ordered collection of fields holding references to values.
 Lexical nesting forms a forest, while stored references may add sharing and cycles.
 Placing a reference in another container does not reparent its target;
-`sys\changeParent(Struct, Parent)` stores a new parent, and `sys\moveStruct(Struct, Parent, index)`
+`sys\changeParent(Struct, Parent)` stores a new parent, and `moveField`
 moves a Structure in the lexical tree. Names
 belong to the existing address-to-name representation; they are not extra
 fields inserted into every value.

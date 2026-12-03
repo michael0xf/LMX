@@ -213,7 +213,7 @@ code requires an explicit argument. R0 has no artificial DATA for these queries.
 Ordinary paths S\parent, S\length, and S\storage select written fields without pseudo-fields. `S\rank` and `S\shape` likewise gain no service meaning.
 
 sys\changeParent(Struct, Parent) stores Parent into the parent header field of Struct and changes nothing else.
-sys\moveStruct(Struct, Parent, index) moves the Structure into the element Parent[index], changes its parent and
+moveField moves the Structure into the element Parent[index], changes its parent and
 empties the element of the former parent. [Norm](LMX_semantics.en.md#system-change-parent).
 
 The selected Structure performs CODE and its actual parent performs DATA ([§11](#call-receivers));

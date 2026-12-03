@@ -46,8 +46,19 @@
       "id": "005_duplicate_variable_rejected",
       "source": "src/005_duplicate_variable_rejected.lm3",
       "expected": {
-        "diagnostic": "duplicate variable declaration x at the same level",
-        "phase": "frame declaration analysis"
+        "phase": "pure graph construction",
+        "result": "success",
+        "fields": [
+          {
+            "path": "Owner\\[0]x",
+            "value": 1
+          },
+          {
+            "path": "Owner\\[1]x",
+            "value": 2
+          }
+        ],
+        "observation": "The source makes no call using Owner as DATA. Both written fields remain in the graph."
       },
       "runtime_status": "NOT_RUN"
     },

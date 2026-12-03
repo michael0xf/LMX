@@ -1,0 +1,34 @@
+Original:
+    int: x 3
+Other:
+    int: y 7
+Observed:
+    int: seen 0
+    int: calls 0
+Factory:
+    return: @
+    original:
+        Observed\calls := Observed\calls + 1
+        return: @Original
+    end: original
+FromCopy:
+    copy(Factory\original())
+    measure:
+        Observed\seen := x
+    end: measure
+Case:
+    untouched:
+        Observed\seen := length(FromCopy) + 10
+    defaulted:
+        FromCopy\measure()
+    supplied:
+        FromCopy\measure(8)
+    named:
+        FromCopy\measure(x := 6)
+    deep:
+        @: whole merge(@Original @Other)
+        whole\x := 9
+        Observed\seen := Original\x * 10 + whole\x
+    one_merge:
+        @: whole merge(@Original)
+        Observed\seen := length(whole) + 1

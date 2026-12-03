@@ -1,6 +1,6 @@
 """Prepare 29.11.2 graph rows before executing the first copy candidate.
 
-    python -I -B dev/pointer_forms/codex/p2911/prepare_copy_rows.py [--namespace] GRAPH NEW_DIRECTORY
+    python -I -B dev/pointer_forms/codex/p2911/prepare_copy_rows.py [--namespace | --data-arguments] GRAPH NEW_DIRECTORY
 """
 from pathlib import Path
 import runpy
@@ -38,15 +38,29 @@ NAMESPACE_CASES = (
 )
 
 
-def prepare(graph, destination, *, namespace=False):
+DATA_CASES = (
+    # Entry, run diagnostic, Original.x, Observed.seen, Factory calls.
+    ("untouched", 0, 3, 12, 0),
+    ("defaulted", 0, 3, 3, 1),
+    ("supplied", 0, 3, 8, 1),
+    ("named", 0, 3, 6, 1),
+    ("deep", 0, 3, 39, 0),
+    ("one_merge", 5, 3, 0, 0),
+)
+
+SUITES = {
+    "receiver": ("shallow_copy", "item", 7, "copy_", CASES),
+    "--namespace": ("copy_namespace", "left", 2, "copy_ns_", NAMESPACE_CASES),
+    "--data-arguments": ("copy_data_arguments", "x", 3, "copy_args_", DATA_CASES),
+}
+
+
+def prepare(graph, destination, suite="receiver"):
     rows = runpy.run_path(str(SHARED / "prepare_graph_rows.py"))
     run_graph = runpy.run_path(str(SHARED / "probes.py"))["run_graph"]
     work = destination / "baseline"
     work.mkdir(parents=True, exist_ok=False)
-    stem, field, start, prefix, cases = (
-        ("copy_namespace", "left", 2, "copy_ns_", NAMESPACE_CASES) if namespace else
-        ("shallow_copy", "item", 7, "copy_", CASES)
-    )
+    stem, field, start, prefix, cases = SUITES[suite]
     source = (HERE / (stem + ".lm3")).read_bytes()
     before = rows["unexecuted_graph"](run_graph, graph, work, stem, source)
     entries = []
@@ -61,9 +75,7 @@ def prepare(graph, destination, *, namespace=False):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    namespace = args[:1] == ["--namespace"]
-    if namespace:
-        args = args[1:]
+    suite = args.pop(0) if args and args[0] in ("--namespace", "--data-arguments") else "receiver"
     if len(args) != 2:
         raise SystemExit(__doc__)
-    prepare(Path(args[0]).resolve(), Path(args[1]).resolve(), namespace=namespace)
+    prepare(Path(args[0]).resolve(), Path(args[1]).resolve(), suite)

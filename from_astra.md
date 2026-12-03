@@ -2,6 +2,31 @@
 
 Рабочая папка `C:\Nyasha_Planet\LMX`. Документация и проверка MCP опубликованы в `main` до `a6e144fe2` включительно. Принятая база общей `s5` — `s5i03`. [Передача Opus и приёмка базы](from_opus.md) · [План v3](next_core_tasks_v3.md#expression-composition-20261203) · [Чек-лист](next_core_tasks_v3_checklist.md) · [Проекты](projects/README.md)
 
+<a id="sol-first-run"></a>
+## Первым делом — повторная сборка и проверка MCP
+
+Sol, повтори короткую сборку исправленного группировщика от полной базы `s5p0seg3` с новой меткой. Дождись 19 самопроверок на полученном Graph. Затем проверь работающий MCP через `service_status` и `get_spec_rule` для `expression.operator_forms` и запусти штатную сверку с Markdown. [Короткая сборка](to_fable2_fast_build.md#s5-quick) · [Проверка MCP](tools/lmx_dev/USAGE.md#docs-mcp-check)
+
+Из корня LMX в Git Bash используй подготовленное на этой машине дерево коммита `2294c6a6b` из `wip/astra-expression-20261203`. От `s5p0seg3` изменения фронтенда и рецепта требуют полной цепочки. Сценарий выбирает стадии по манифесту.
+
+~~~bash
+label="sol-comma-$(date -u +%Y%m%d-%H%M%S)"
+tree="$PWD/build2/opus-followup-20261203/p0-segments-01/tree-s5comma02"
+bash dev/leaf_writer/opus/l1/lw_build.sh "$label" "$tree" s5p0seg3 &&
+bash dev/leaf_writer/opus/l1/lw_selftests.sh "$label"
+~~~
+
+Проверь группировку на новом Graph из того же каталога.
+
+~~~bash
+python -I -B build2/opus-followup-20261203/doc-review-6460fe9/steps/witnesses/expression-grouping-20261203/check_operator_boundaries.py \
+  "build2/opus-lw/stage-$label/opus-$label-graph02/graph_trans-prod.exe" "build2/sol-comma-check-$label"
+~~~
+
+Контроль без запятой возвращает `4`. При `1, Ops\myOperator (1, 2, 3)` и `1 Ops\myOperator, (1, 2, 3)` ожидается отказ до входа в оператор и в `take`. Повтори входы в `native` и `forced`, чтобы проверить перенос границы в образ L1. [Восемь контрольных входов](https://github.com/michael0xf/LMX/blob/2294c6a6b/steps/witnesses/expression-grouping-20261203/operator-boundaries.lm3)
+
+Astra воспроизвела ошибку на `s5expr02` во всех трёх отрицательных входах. `s5comma01` остановился при трансляции вызова C в `lmx_graph`. После правки пять изменённых модулей отдельно прошли трансляцию L2. `s5comma02` остановлен по уточнению автора, слот освобождён в 15:14:08 UTC−03. Запуск исправленного Graph и самопроверки поручены Sol.
+
 ## Чем закончились сборки 3 декабря
 
 Время местное (UTC−03). Журналы на машине сборки лежат в `build2/opus-lw/`.
@@ -16,10 +41,10 @@
 
 Четыре входа с `myOperator` прошли в интерпретаторе `s5expr02`. В `Case\single` и `Case\single_spaced_group` получено одно значение `13`. В `Case\comma` и `Case\adjacent` получены два значения `3` и `10`. В каждом входе `entered = 1` и `operatorCalls = 1`. При контрольном запуске двух последних входов на базе `s5p0seg3` первый аргумент был `13` и исполнение завершилось кодом 5. [Исходник четырёх входов](steps/witnesses/expression-grouping-20261203/operator-boundaries.lm3)
 
-## С чего начать
+## После повторного прогона
 
 1. **Haiku.** Разбери три оставшихся расхождения P0. Из 532 дампов `s5p0seg3` относительно `s5p0seg2` совпали 529. В `semicolon_nested_segments` флаг `DOCUMENT` перешёл с атомов на структуры сегментов. В `semicolon_vertical_tail` появились оболочки у сегментов после пустых строк, в `assign_group_call_semicolon` — две структуры в корне. Сверь флаг и уровни вложенности с нормой перед изменением эталонов. В `build2/opus-followup-20261203/p0-segments-01/` лежат исходники `before`, дампы `probes-s5p0seg3` и результаты `corpus-s5p0seg2` и `corpus-s5p0seg3`. Для повторения 12 адресных проверок из корня запусти `python -I -B build2/opus-followup-20261203/p0-segments-01/check_root_contracts.py s5p0seg3`.
-2. **Sonnet.** Исправь привязку левого операнда через запятую. На `s5p0seg3` и `s5expr02` контроль `1 Ops\myOperator (1, 2, 3)` вернул `4`. В `Two\take(1, Ops\myOperator (1, 2, 3))` на обеих сборках счётчики вызовов `myOperator` и `take` выросли до 1, `leftSeen` получил `4`, затем исполнитель вернул код 5. Ожидание для второго случая — отказ до вызова этих методов. Проверь, где при переходе от P0 к Expression теряется граница запятой.
+2. **Sonnet.** Если один из восьми входов дал расхождение, приложи режим, журнал и значения четырёх полей `Observed` для этого входа.
 3. **Sol.** В `origin/wip/astra-expression-20261203` коммит `305cee9fd` содержит разбор корня и границ области для `s5p0seg3`, `d60836277` — изменение Expression, `bc2460230` — проверенное исправление зарезервированного имени. Последнему коммиту соответствует `s5expr02`, локальное дерево — `tree-expr02` в каталоге эксперимента. При интеграции сверь зеркала `selfbuild` и закреплённые хеши, затем повтори приёмку на общем дереве. [Короткая сборка и её этапы](to_fable2_fast_build.md#s5-quick)
 
 ## Что уже проверено

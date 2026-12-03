@@ -1,10 +1,13 @@
 """Prepare 29.11.2 graph rows before executing the first copy candidate.
 
-    python -I -B dev/pointer_forms/codex/p2911/prepare_copy_rows.py [--namespace | --data-arguments | --sources | --nested-sources | --graph-sources | --merge-targets | --parent | --lifetime | --data-result | --explicit-call | --retained] GRAPH NEW_DIRECTORY
+    python -I -B dev/pointer_forms/codex/p2911/prepare_copy_rows.py [--namespace | --data-arguments | --sources | --nested-sources | --graph-sources | --merge-targets | --parent | --lifetime | --data-result | --explicit-call | --retained | --book-retained] GRAPH NEW_DIRECTORY
 """
+import json
 from pathlib import Path
+import re
 import runpy
 import sys
+import textwrap
 
 HERE = Path(__file__).resolve().parent
 SHARED = HERE.parent / "p2912"
@@ -125,11 +128,48 @@ SUITES = {
 }
 
 
+def book_retained_rows(graph, work, rows, run_graph):
+    book = HERE.parents[3] / "docs/spec/examples/data_frames"
+    endings = {
+        "001_own_and_retained_outer": ("ExplicitMain", "Scope"),
+        "011_repeated_argument_binding": ("refused", "SharedArguments"),
+    }
+    entries = []
+    for case in json.loads((book / "cases.json").read_text(encoding="utf-8"))["cases"]:
+        if case["id"] not in endings:
+            continue
+        if case["source_role"] != "DATA_FRAGMENT":
+            raise ValueError(f"{case['id']} must be called from an ordinary R0")
+        method, owner = endings[case["id"]]
+        fragment = (book / case["source"]).read_text(encoding="utf-8").rstrip() + "\n"
+        # Close the levels implicitly closed at the source file's EOF before adding the observer.
+        fragment += f"    end: {method}\nend: {owner}\n"
+        calls = [(item["id"], item["ordinary_call"], item["expected"]) for item in case["observations"]
+                 if item["kind"] == "value" and isinstance(item["expected"], int)]
+        if owner == "Scope":
+            calls.insert(0, ("direct-control", r"Scope\C()", 5))
+        for key, call, expected in calls:
+            name = "active_" + case["id"][:3] + "_" + key.replace("-", "_")
+            source = ("(\n" + textwrap.indent(fragment, "    ") +
+                      "    CoreObserved:\n        int: seen 0\n    end: CoreObserved\n)\n"
+                      "sub: main ()\n    @: shared node[0]\n"
+                      f"    shared\\CoreObserved\\seen := shared\\{call}\nmain()\n").encode("utf-8")
+            before = rows["unexecuted_graph"](run_graph, graph, work, name, source)
+            [indent] = re.findall(r"^( *)int: seen 0$", before, re.M)
+            after = rows["set_observation"](before, "seen", expected, indent=len(indent))
+            entries.append((name, "", "0 1 0", source, after))
+    return entries
+
+
 def prepare(graph, destination, suite="receiver"):
     rows = runpy.run_path(str(SHARED / "prepare_graph_rows.py"))
     run_graph = runpy.run_path(str(SHARED / "probes.py"))["run_graph"]
     work = destination / "baseline"
     work.mkdir(parents=True, exist_ok=False)
+    if suite == "--book-retained":
+        entries = book_retained_rows(graph, work, rows, run_graph)
+        rows["write_fixtures"](destination, entries)
+        return
     stem, field, start, prefix, cases = SUITES[suite]
     source = (HERE / (stem + ".lm3")).read_bytes()
     before = rows["unexecuted_graph"](run_graph, graph, work, stem, source)
@@ -145,7 +185,7 @@ def prepare(graph, destination, suite="receiver"):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    suite = args.pop(0) if args and args[0] in SUITES and args[0].startswith("--") else "receiver"
+    suite = args.pop(0) if args and args[0].startswith("--") and args[0] in (*SUITES, "--book-retained") else "receiver"
     if len(args) != 2:
         raise SystemExit(__doc__)
     prepare(Path(args[0]).resolve(), Path(args[1]).resolve(), suite)

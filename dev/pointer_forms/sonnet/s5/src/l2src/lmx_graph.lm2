@@ -251,6 +251,7 @@ fn: lmx_graph_state () c.LmxGraphState@
     state\w_until := lmx_graph_intern_in(state, "until", 5U)
     state\w_finally := lmx_graph_intern_in(state, "finally", 7U)
     state\w_merge := lmx_graph_intern_in(state, "merge", 5U)
+    state\w_copy := lmx_graph_intern_in(state, "copy", 4U)
     # The C door's declarations of a unit (L2: include, predef): they stand in the root, read by the translation.
     state\w_include := lmx_graph_intern_in(state, "include", 7U)
     state\w_predef := lmx_graph_intern_in(state, "predef", 6U)
@@ -295,7 +296,7 @@ fn: lmx_graph_state () c.LmxGraphState@
     state\w_nil := lmx_graph_intern_in(state, "nil", 3U)
     if: state\w_nil = 0
         return: 0
-    if: state\w_until = 0 || state\w_finally = 0 || state\w_merge = 0 || state\w_include = 0 || state\w_predef = 0
+    if: state\w_until = 0 || state\w_finally = 0 || state\w_merge = 0 || state\w_copy = 0 || state\w_include = 0 || state\w_predef = 0
         return: 0
     if: state\w_args = 0 || state\w_code = 0 || state\w_name = 0 || state\w_fm = 0
         return: 0
@@ -1043,7 +1044,9 @@ end: lmx_graph_place_cell
 fn: lmx_graph_slot_name (c.LmxGraph@: g; c.Lmx@: lmx; size_t: index) char@
     @: value void lmx_graph_get_in(g, lmx, index)
     @: cell void 0
-    char@: declared 0
+    char@: declared lmx_graph_name_of(g, c.lmx_graph_cell_in(g\arena, lmx, index))
+    if: declared != 0
+        return: declared
     value := lmx_graph_binding_leaf(g, value)
     if: value = 0
         return: 0
@@ -5558,6 +5561,28 @@ fn: lmx_graph_dump_statement_word (char@: word) int
     return: (cast: (int) (word = state\w_if || word = state\w_else || word = state\w_while || word = state\w_for || word = state\w_until || word = state\w_finally || word = state\w_return || word = state\w_call || word = state\w_break || word = state\w_continue || word = state\w_redo || word = state\w_merge))
 end: lmx_graph_dump_statement_word
 
+# A pointer place initialized by a group of receiver records has the same printed
+# layout before and after the initializer can be folded. Inspect its written fields.
+fn: lmx_graph_dump_group_place (c.LmxGraph@: g; @: value) int
+    c.LmxGraphState@: state lmx_graph_state()
+    c.Lmx@: decl (cast: (c.Lmx@) value)
+    c.Lmx@: group 0
+    @: field void 0
+    size_t: i 0U
+    if: state = 0 || lmx_graph_name_of(g, value) != state\w_at || lmx_graph_count(decl) != 2U
+        return: 0
+    group := (cast: (c.Lmx@) lmx_graph_get_in(g, decl, 1U))
+    if: lmx_graph_kind(g, (cast: (@) group)) != 4 || lmx_graph_name_of(g, (cast: (@) group)) != 0
+        return: 0
+    while: i < lmx_graph_count(group)
+        field := lmx_graph_get_in(g, group, i)
+        if: lmx_graph_kind(g, field) = 4 && lmx_graph_language_receiver(lmx_graph_name_of(g, field)) != 0
+            return: 1
+        i := i + 1U
+    ---
+    return: 0
+end: lmx_graph_dump_group_place
+
 # Whether the named Frame inner prints as its block `head:` ... `end: head`: it is no statement of the language, and a
 # field of it is a place or a statement of the language, two of its fields are Frames, or its Frame field prints as a
 # block itself (a data block holding another, `Holder:` `Inner:`) -- a Frame on the path of the print (path, with inner
@@ -5580,7 +5605,7 @@ fn: lmx_graph_dump_block (c.LmxGraph@: g; c.Lmx@: inner; @@: path) int
         if: kind = 0 && lmx_graph_typed_place(g, field) != 0
             return: 1
         if: kind = 4 && lmx_graph_name_of(g, field) != 0
-            if: lmx_graph_dump_statement_word(lmx_graph_name_of(g, field)) != 0
+            if: lmx_graph_dump_group_place(g, field) != 0 || lmx_graph_dump_statement_word(lmx_graph_name_of(g, field)) != 0
                 return: 1
             frames := frames + 1U
             if: frames >= 2U

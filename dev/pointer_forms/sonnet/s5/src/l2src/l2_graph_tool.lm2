@@ -800,7 +800,7 @@ fn: lm_graph_emit_operand (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: ho
     # existing emitter; only a numerical consumer asks for an int projection.
     if: kind = 4 && c.lmx_graph_name_of(g, raw) != 0
         if: c.lmx_graph_name_of(g, raw) = state\w_merge
-            return: lm_graph_emit_merge(g, f, scope, (cast: (c.Lmx@) raw), temps, decl_names, decl_slots, decl_n, temp)
+            return: lm_graph_emit_evaluated_operand(g, f, scope, holder, index, temps, leave_failure, temp)
         if: c.lmx_graph_name_of(g, raw) = state\w_fncall
             return: lm_graph_emit_fncall(g, f, scope, (cast: (c.Lmx@) raw), temps, decl_names, decl_slots, decl_n, 2, temp)
         # The receiver call read as a value keeps its whole result, then gives its cell (lm_graph_emit_evaluated).
@@ -5368,89 +5368,6 @@ fn: lm_graph_main (char@@: args; int: n) int
     c.fputs("graph_trans: usage: check FILE | run SOURCES [COUNT] [ENTRY] | emit|emit-check SOURCES OUT.lm1 native|forced [COUNT] [ENTRY] | p0 FILE [lower-types] [flags|nodes|boundaries|bounds] | retype --dry|--write ROOT LIST [REPORT] | groups ROOT LIST NEW_OUT | intern\n", c.stderr)
     return: 2
 end: lm_graph_main
-
-# merge(operand; ...) in native code: each operand once, in order, by its own route -- the constructed value of a written
-# anonymous Structure through the kernel's literal calls, a nested merge, any other operand address (a call included,
-# applied once) -- then the one composition of the kernel (lmx_graph_merge_values), shared with the interpreter. A bare
-# Frame describing a structure is refused at run time by the kernel's own predicate, with the interpreter's form answer.
-# The emitted code computes no merge ahead of execution: the result is built when the code runs.
-fn: lm_graph_emit_merge (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: expression; int@: temps; char@@: decl_names; size_t@: decl_slots; size_t: decl_n; int@: temp) int
-    c.LmxGraphEmitScratch: leave_storage
-    char@: leave_failure (cast: (char@) leave_storage\failure)
-    lm_graph_emit_leave_text(leave_failure, temps[1], 1)
-    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
-    @: raw void 0
-    c.Lmx@: literal 0
-    c.Lmx@: element 0
-    size_t: n (cast: (size_t) c.lmx_graph_count(expression))
-    size_t: j 0U
-    size_t: i 0U
-    size_t: at 0U
-    int: ops temps[0]
-    int: made 0
-    int: value 0
-    int: status 0
-    temps[0] := temps[0] + 1
-    c.fprintf(f, "        []: @(void) l2_ops%d %zuU\n", ops, n + 1U)
-    while: j < n && status = 0
-        raw := c.lmx_graph_get_in(g, expression, j)
-        if: c.lmx_graph_merge_literal(g, scope, raw) != 0
-            literal := (cast: (c.Lmx@) raw)
-            made := temps[0]
-            temps[0] := temps[0] + 1
-            c.fprintf(f, "        @: void l2_v%d 0\n        if: lmx_graph_merge_literal_open(l2_g, lmx_call_code, ", made)
-            status := lm_graph_emit_address(g, f, scope, literal)
-            c.fprintf(f, ", @ l2_v%d) != 0\n            %s\n", made, leave_failure)
-            i := 0U
-            while: i < c.lmx_graph_count(literal) && status = 0
-                # A field of the literal: a leaf `T: name [literal]` is its own value; a Frame `int: name value` has its
-                # value second, a Frame `@: name int value` third (lmx_graph_literal_field).
-                value := -1
-                if: c.lmx_graph_kind(g, c.lmx_graph_get_in(g, literal, i)) = 10
-                    status := lm_graph_emit_operand(g, f, scope, literal, i, temps, decl_names, decl_slots, decl_n, @ value)
-                ---
-                if: c.lmx_graph_kind(g, c.lmx_graph_get_in(g, literal, i)) = 4
-                    element := (cast: (c.Lmx@) c.lmx_graph_get_in(g, literal, i))
-                    at := 1U
-                    if: c.lmx_graph_name_of(g, (cast: (@) element)) = state\w_at
-                        at := 2U
-                    ---
-                    if: at < c.lmx_graph_count(element)
-                        status := lm_graph_emit_operand(g, f, scope, element, at, temps, decl_names, decl_slots, decl_n, @ value)
-                    ---
-                ---
-                if: status = 0
-                    c.fputs("        if: lmx_graph_merge_literal_put(l2_g, ", f)
-                    status := lm_graph_emit_address(g, f, scope, literal)
-                    if: value < 0
-                        c.fprintf(f, ", (cast: (@: Lmx) l2_v%d), %zuU, 0) != 0\n            %s\n", made, i, leave_failure)
-                    else:
-                        c.fprintf(f, ", (cast: (@: Lmx) l2_v%d), %zuU, l2_v%d) != 0\n            %s\n", made, i, value, leave_failure)
-                    ---
-                ---
-                i := i + 1U
-            ---
-            value := made
-        else:
-            if: c.lmx_graph_merge_description(g, scope, raw) != 0
-                value := temps[0]
-                temps[0] := temps[0] + 1
-                c.fprintf(f, "        @: void l2_v%d 0\n        if: lmx_graph_merge_description(l2_g, lmx_call_code, (cast: (@: void) ", value)
-                status := lm_graph_emit_address(g, f, scope, (cast: (c.Lmx@) raw))
-                c.fprintf(f, ")) != 0\n            %s\n", leave_failure)
-            else:
-                status := lm_graph_emit_operand(g, f, scope, expression, j, temps, decl_names, decl_slots, decl_n, @ value)
-            ---
-        ---
-        c.fprintf(f, "        l2_ops%d[%zuU]: l2_v%d\n", ops, j, value)
-        j := j + 1U
-    ---
-    value := temps[0]
-    temps[0] := temps[0] + 1
-    c.fprintf(f, "        @: void l2_v%d 0\n        if: lmx_graph_merge_values(l2_g, l2_ops%d, %zuU, @ l2_v%d) != 0\n            %s\n", value, ops, n, value, leave_failure)
-    temp[0] := value
-    return: status
-end: lm_graph_emit_merge
 
 # The emitted selection of a call (lmx_graph_eval_selected): its record value in l2_cv, then the projection the consumer
 # asks for -- an int (want_result 1, l2_t), a cell (2, l2_v), the record itself (3, l2_cv), nothing (0).

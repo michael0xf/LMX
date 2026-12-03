@@ -1,6 +1,6 @@
 """Prepare graph-check fixtures from a baseline probes.py run, before running the candidate.
 
-    python -I -B prepare_graph_rows.py BASELINE_RESULTS_DIR NEW_DIR retained|result|result-types|address-result|for|word|model
+    python -I -B prepare_graph_rows.py BASELINE_RESULTS_DIR NEW_DIR retained|result|result-types|address-result|for|word|flow-words|model
 
 The unexecuted GRAPH-BEFORE supplies the declarations. Each program writes the global seen
 observation. Result and model controls increment calls on entry to the producer or receiving method.
@@ -21,6 +21,7 @@ FAMILIES = {
     "address-result": {"link_address_result"},
     "for": {"for_header"},
     "word": {"code_word"},
+    "flow-words": {"bare_flow"},
     "model": {"formal_model"},
 }
 

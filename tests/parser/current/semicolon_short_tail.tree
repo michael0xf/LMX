@@ -13,8 +13,10 @@ structure fields=7 ##
     frame head="g" body=structure fields=1 ## {COLON INLINE}
       atom "b" ##
   frame head="f" body=structure fields=2 ## {COMPACT}
-    atom "a" ## [SEP SEMICOLON]
-    atom "b" ##
+    structure fields=1 ## [SEMICOLON]
+      atom "a" ## [SEP]
+    structure fields=1 ##
+      atom "b" ##
   structure fields=2 ##
     frame head="print" body=structure fields=3 ## [SEMICOLON] {COLON INLINE SEPCLOSED}
       atom "a" ##

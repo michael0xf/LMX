@@ -106,10 +106,27 @@ def definition(tool):
     return {k: tool[k] for k in ("name", "description", "inputSchema", "outputSchema", "annotations")}
 
 
+def verify_rule_source(rule_id, location, reply):
+    if reply.get("status") != "found" or reply["truncated"] or reply["ruleId"] != rule_id:
+        raise AssertionError(f"{rule_id}: expected the complete catalogue rule at {location}")
+    path, anchor = location.rsplit("#", 1)
+    source = reply["source"]
+    if (source["file"], source["anchor"]) != (path, anchor):
+        raise AssertionError(f"{rule_id}: returned source differs from {location}")
+    lines = (ROOT / path).read_bytes().decode("utf-8-sig").splitlines(keepends=True)
+    first, last = source["lineStart"], source["lineEnd"]
+    if not 1 <= first <= last <= len(lines):
+        raise AssertionError(f"{rule_id}: invalid source lines {first}..{last} in {path}")
+    body = "".join(lines[first - 1:last])
+    if reply["text"] != body or reply["sectionHash"] != hashlib.sha256(body.encode()).hexdigest():
+        raise AssertionError(f"{rule_id}: text or SHA-256 differs from {path}, lines {first}..{last}")
+
+
 async def run(binary, config):
     python = [sys.executable, "-B", str(ROOT / "tools/lmx_dev/entry.py")]
     native = [str(binary)]
     catalogue = json.loads(CATALOGUE.read_bytes())
+    sources = {rule["id"]: rule["source"] for rule in catalogue["rules"]}
     topics = [
         {"topic": topic}
         for rule in catalogue["rules"]
@@ -129,9 +146,17 @@ async def run(binary, config):
         observed = {tool["name"]: definition(tool) for tool in (await right("tools/list"))["tools"]}
         assert expected == observed and set(observed) == TOOLS
         live = await compare(left, right, "service_status")
+        lookups = len(topics)
         for arguments in topics:
-            await compare(left, right, "get_spec_rule", arguments)
-    print(f"Live config: {len(topics)} spec lookups; status with {len(live['closures'])} closures.")
+            topic = arguments["topic"]
+            reply = await compare(left, right, "get_spec_rule", arguments)
+            if topic in sources:
+                if reply["status"] == "sectionTooLarge":
+                    reply = await compare(left, right, "get_spec_rule", dict(arguments, max_chars=80000))
+                    lookups += 1
+                verify_rule_source(topic, sources[topic], reply)
+    print(f"Live config: {lookups} spec lookups, {len(sources)} catalogue rules matched Markdown; "
+          f"status with {len(live['closures'])} closures.")
 
     with tempfile.TemporaryDirectory(prefix="lmx-status-parity-") as scratch:
         folder = Path(scratch)

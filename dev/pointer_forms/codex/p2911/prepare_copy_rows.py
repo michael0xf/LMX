@@ -1,6 +1,6 @@
 """Prepare 29.11.2 graph rows before executing the first copy candidate.
 
-    python -I -B dev/pointer_forms/codex/p2911/prepare_copy_rows.py [--namespace | --data-arguments | --sources | --parent | --lifetime] GRAPH NEW_DIRECTORY
+    python -I -B dev/pointer_forms/codex/p2911/prepare_copy_rows.py [--namespace | --data-arguments | --sources | --parent | --lifetime | --data-result] GRAPH NEW_DIRECTORY
 """
 from pathlib import Path
 import runpy
@@ -75,6 +75,13 @@ SUITES = {
         ("mixed_defaults", 0, 3, 537, 1),
         ("mixed_position", 0, 3, 123, 1),
         ("mixed_names", 0, 3, 789, 1),
+    )),
+    "--data-result": ("copy_data_result", "x", 3, "copy_return_", (
+        ("inspect_result", 0, 3, 12, 0),
+        ("returned", 0, 3, 3, 1),
+        ("supplied", 0, 3, 8, 1),
+        ("inspect_conflict", 0, 3, 13, 0),
+        ("duplicate", 2, 3, 0, 1),
     )),
     "--sources": ("composition_sources", "x", 3, "composition_", SOURCE_CASES),
     "receiver": ("shallow_copy", "item", 7, "copy_", CASES),

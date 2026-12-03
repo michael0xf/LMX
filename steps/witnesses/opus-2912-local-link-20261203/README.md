@@ -36,27 +36,11 @@ GDB показал у двух мест `alias` разные адреса яче
 
 ```bash
 set -euo pipefail
-root=$PWD
-work=$(mktemp -d "$root/build2/opus-link-XXXXXX")
-son=dev/pointer_forms/sonnet/s5
-helper=dev/pointer_forms/helper/s5/src/l2src
 p=dev/pointer_forms/codex/p2912
-base=dev/leaf_writer/opus/l1/tree-a4e
-cmp "$base/inputs.sha256" build2/opus-lw/stage-a4e/inputs.sha256
-git archive 6ca4e6940 "$son/tools/build.lm2" "$son/src/l2src/lmx_types.lm2" "$son/src/l2src/lmx_graph.lm2" "$son/src/l2src/l2_graph_tool.lm2" "$helper/lmx_graph_run.lm2" | tar -x -C "$work"
-(
-    cd "$work"
-    for patch in step5-structure-address step4-retained-pointer step4-model-formal step4-code-word step4-for-header step5-link-result step5-returned-link-address step4-bare-flow step5-local-link; do
-        git apply --no-index --whitespace=error "$root/$p/$patch.patch"
-    done
-)
-mkdir -p "$work/kernel/src/l2src" "$work/kernel/tools"
-cp "$work/$son/tools/build.lm2" "$work/kernel/tools/"
-cp "$work/$son/src/l2src/"{lmx_types,lmx_graph,l2_graph_tool}.lm2 "$work/$helper/lmx_graph_run.lm2" "$work/kernel/src/l2src/"
-python -I -B dev/leaf_writer/opus/l1/overlay_tree.py "$root" "$base" "$work/tree" "$work/kernel"
-sha256sum "$work/tree/inputs.sha256"
+work=$(mktemp -d "$PWD/build2/opus-link-XXXXXX")
+python -I -B "$p/replay_step5.py" local-link "$work/replay"
 label="local-link-$(date +%Y%m%d-%H%M%S)"
-bash dev/leaf_writer/opus/l1/lw_build.sh "$label" "$work/tree" a4e
+bash dev/leaf_writer/opus/l1/lw_build.sh "$label" "$work/replay/tree" a4e
 bash dev/leaf_writer/opus/l1/lw_selftests.sh "$label" a4e
 graph="build2/opus-lw/stage-$label/opus-$label-graph02/graph_trans-prod.exe"
 python -I -B "$p/probes.py" --roundtrip "$graph" "$work/data"

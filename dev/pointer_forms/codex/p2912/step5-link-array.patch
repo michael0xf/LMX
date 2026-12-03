@@ -1,0 +1,192 @@
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -8019,7 +8019,7 @@
+     # A base that is neither int nor char -- `[2][2]double` --: the element is described, the store is dense by its description and each
+     # literal goes straight into its element place (ARRAY-ELEMENT-ROW).
+     if: c.lmx_types_reference_details(g\arena, reference, @ axes, @ rank, @ depth, @ base) = 0
+-        return: lmx_graph_array_literal_described(g, parent, reference, initializer, out)
++        return: lmx_graph_array_literal_described(g, 0, parent, reference, initializer, out)
+     ---
+     if: depth != 0U || rank = 0U
+         return: 2
+@@ -8105,7 +8105,7 @@
+ # by the row of its element place (lmx_graph_leaf_store_atom -- rule 19). The same answers as lmx_graph_array_literal: 0 and the
+ # Array in out; 1 without memory; 2 when the literal does not read as an Array of this element -- the element is no bytes, the
+ # shape does not fit, or a literal the row does not take --; -1 when a field is no cell (the declaration stays a written computation).
+-fn: lmx_graph_array_literal_described (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: reference; @: initializer; @@: out) int
++fn: lmx_graph_array_literal_described (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: parent; c.Lmx@: reference; @: initializer; @@: out) int
+     int: ctor 0
+     size_t: rank 0U
+     size_t@: axes 0
+@@ -8119,7 +8119,14 @@
+     if: out = 0 || c.lmx_types_level((cast: (c.LmxArena@) g\arena), reference, @ ctor, @ rank, @ axes, @ element) = 0 || ctor != c.LMX_TYPE_CTOR_ARRAY || rank = 0U || element = 0
+         return: 2
+     ---
+-    if: c.lmx_types_payload_kind(element) != 1 || c.lmx_graph_kind(g, initializer) != 4
++    int: base c.LMX_TYPE_FOREIGN
++    int: element_ctor 0
++    if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), element, @ element_ctor, 0, 0, 0) != 0 && element_ctor = c.LMX_TYPE_CTOR_LINK
++        if: scope = 0
++            return: -1
++        base := c.LMX_TYPE_LMX
++    ---
++    if: (base != c.LMX_TYPE_LMX && c.lmx_types_payload_kind(element) != 1) || c.lmx_graph_kind(g, initializer) != 4
+         return: 2
+     ---
+     if: rank > ((cast: (size_t) -1) / c.sizeof(c.size_t)) / 2U
+@@ -8138,7 +8145,7 @@
+     else:
+         c.memcpy((cast: (@) shape), (cast: (const: @) axes), shape_bytes)
+     ---
+-    admitted := lmx_graph_literal_cells(g, region, shape, counts, 0U, rank, c.LMX_TYPE_FOREIGN, 0, @ count)
++    admitted := lmx_graph_literal_cells(g, region, shape, counts, 0U, rank, base, 0, @ count)
+     if: admitted != 1
+         c.free((cast: (@) shape))
+         if: admitted < 0
+@@ -8165,7 +8172,15 @@
+     if: status != 0 || array = 0
+         return: 2
+     ---
+-    status := lmx_graph_literal_places(g, region, array, @ cursor)
++    # An element producer may call into the program while this array is still being filled.
++    c.LmxExecutionRoots: roots
++    c.LmxExecutionRoots@: mark c.lmx_execution_roots_mark(g\arena)
++    c.lmx_execution_roots_push(g\arena, @ roots, 0, 0U, 0, 0U, (cast: (@) array), 0)
++    status := lmx_graph_literal_places(g, scope, region, array, base, @ cursor)
++    c.lmx_execution_roots_restore(g\arena, mark)
++    if: status != 0 && base = c.LMX_TYPE_LMX
++        return: status
++    ---
+     if: status != 0 || cursor != count
+         return: 2
+     ---
+@@ -8176,7 +8191,8 @@
+ # Each literal of the written region, in the order of the Array, received by the row of its element place; the groups (an anonymous
+ # Structure without a name) are entered as lmx_graph_literal_cells entered them. 0; 4 for a cell outside the Array or a literal
+ # the place's row does not take.
+-fn: lmx_graph_literal_places (c.LmxGraph@: g; c.Lmx@: region; c.LmxArray@: array; size_t@: cursor) int
++fn: lmx_graph_literal_places (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: region; c.LmxArray@: array; int: base; size_t@: cursor) int
++    c.LmxWalkValue: element_value
+     size_t: count c.lmx_graph_count(region)
+     size_t: i 0U
+     int: status 0
+@@ -8184,14 +8200,21 @@
+     @: place void 0
+     while: i < count && status = 0
+         item := c.lmx_graph_get_in(g, region, i)
+-        if: c.lmx_graph_kind(g, item) = 4 && c.lmx_graph_name_of(g, item) = 0
+-            status := lmx_graph_literal_places(g, (cast: (c.Lmx@) item), array, cursor)
++        if: lmx_graph_literal_group(g, item, base) != 0
++            status := lmx_graph_literal_places(g, scope, (cast: (c.Lmx@) item), array, base, cursor)
+         else:
+             place := c.lmx_array_cell_in(g\arena, array, cursor[0])
+             if: place = 0
+                 status := 4
+             else:
+-                status := c.lmx_graph_leaf_store_atom(g, place, item)
++                if: base = c.LMX_TYPE_LMX
++                    status := lmx_graph_eval_record(g, scope, item, @ element_value)
++                    if: status = 0
++                        status := c.lmx_graph_leaf_store(g, place, @ element_value)
++                    ---
++                else:
++                    status := c.lmx_graph_leaf_store_atom(g, place, item)
++                ---
+                 cursor[0] := cursor[0] + 1U
+             ---
+         ---
+@@ -8199,6 +8222,16 @@
+     ---
+     return: status
+ end: lmx_graph_literal_places
++
++# A link-producing expression occupies one literal element. A group of elements
++# supplies the geometry. Counting and filling use this same distinction.
++fn: lmx_graph_literal_group (c.LmxGraph@: g; @: item; int: base) int
++    if: c.lmx_graph_kind(g, item) != 4 || c.lmx_graph_name_of(g, item) != 0
++        return: 0
++    if: base = c.LMX_TYPE_LMX && (c.lmx_graph_application_parts(g, item, 0, 0, 0) != 0 || lmx_graph_group_expression(g, 0, item) != 0)
++        return: 0
++    return: 1
++end: lmx_graph_literal_group
+
+ # The cells of the written region in the order of the array: each is a cell of the base's row; the geometry -- the
+ # groups of a rank above one, the open axes, the counts -- is read the same way for int and for char. With values the
+@@ -8217,7 +8250,7 @@
+     int: code 0
+     if: rank > 1U && count != 0U
+         @: first void c.lmx_graph_get_in(g, region, 0U)
+-        if: c.lmx_graph_kind(g, first) = 4 && c.lmx_graph_name_of(g, first) = 0
++        if: lmx_graph_literal_group(g, first, base) != 0
+             if: level + 1U = rank || (shape[level] != unknown && shape[level] != count)
+                 return: 0
+             ---
+@@ -8230,15 +8263,22 @@
+         @: item void c.lmx_graph_get_in(g, region, i)
+         int: kind c.lmx_graph_kind(g, item)
+         char@: item_name c.lmx_graph_name_of(g, item)
+-        if: grouped != 0 || (rank = 1U && kind = 4 && item_name = 0)
++        if: grouped != 0 || (rank = 1U && lmx_graph_literal_group(g, item, base) != 0)
+             size_t: child_level level + (cast: (size_t) grouped)
+             int: admitted lmx_graph_literal_cells(g, (cast: (c.Lmx@) item), shape, counts, child_level, rank, base, values, cursor)
+             if: admitted != 1
+                 return: admitted
+             ---
+         else:
+-            if: kind = 4 && item_name = 0
++            if: lmx_graph_literal_group(g, item, base) != 0
+                 return: 0
++            ---
++            if: base = c.LMX_TYPE_LMX
++                if: cursor[0] = unknown
++                    return: 0
++                cursor[0] := cursor[0] + 1U
++                i := i + 1U
++                continue
+             ---
+             # A literal of a described element -- `2.5` for a double --, whose value cell is of a FOREIGN row, not an int cell
+             # (base FOREIGN: the Array is built by lmx_graph_array_literal_described).
+@@ -8384,7 +8424,11 @@
+             int: written_ctor 0
+             if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), reference, @ written_ctor, 0, 0, 0) != 0 && written_ctor = c.LMX_TYPE_CTOR_POINTER
+                 return: lmx_graph_pointer_declared(g, code, reference, literal, out)
+-            status := lmx_graph_array_literal(g, (cast: (c.Lmx@) declaration\parent), reference, literal, out)
++            if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), c.lmx_types_array_element(reference), @ written_ctor, 0, 0, 0) != 0 && written_ctor = c.LMX_TYPE_CTOR_LINK
++                status := lmx_graph_array_literal_described(g, code, (cast: (c.Lmx@) declaration\parent), reference, literal, out)
++            else:
++                status := lmx_graph_array_literal(g, (cast: (c.Lmx@) declaration\parent), reference, literal, out)
++            ---
+             if: status < 0 || status = 2
+                 return: 4
+             ---
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2
+@@ -1501,8 +1501,8 @@
+     c.LmP0Node@: root (cast: (c.LmP0Node@) c.lm_p0_document_root(parsed))
+     int: rejected 0
+     c.Lmx@: reference lm_graph_build_type_reference(g, scope, lm_graph_p0_structure(root), @ rejected)
+-    c.lm_p0_document_destroy(parsed)
+     if: reference = 0
++        c.lm_p0_document_destroy(parsed)
+         return: rejected
+     ---
+     c.LmP0Field@: field lm_graph_next_active(lm_graph_p0_first(lm_graph_p0_body(frame)))
+@@ -1518,6 +1518,18 @@
+                 item := lm_graph_p0_value(field)
+             ---
+         ---
++    ---
++    # A square literal of links reads its elements in the activation reaching the declaration.
++    # Keep its written TYPE and operands on the existing computed declaration route.
++    int: element_ctor 0
++    if: item != 0 && (item\flags & c.LM_P0_NODE_SQUARE) != 0U && c.lmx_types_level((cast: (c.LmxArena@) g\arena), c.lmx_types_array_element(reference), @ element_ctor, 0, 0, 0) != 0 && element_ctor = c.LMX_TYPE_CTOR_LINK
++        @: recipe void 0
++        rejected := lm_graph_computed_type(g, scope, lm_graph_p0_structure(root), @ recipe)
++        reference := (cast: (c.Lmx@) recipe)
++    ---
++    c.lm_p0_document_destroy(parsed)
++    if: rejected != 0
++        return: rejected
+     ---
+     # A declaration with a head the build does not compose: the application of the record of its pieces to the written
+     # name and values -- the carrier publish replaces for a program-name base with a ready or no value.

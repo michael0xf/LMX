@@ -32,6 +32,8 @@ STREAM = (*RAW_ARRAY, "step5-link-stream")
 JOINT = (*STREAM, "step5-link-scope", "step4-dereferenced-place", "step5-operator-pointer-contract")
 OPERATOR_SHAPE = (*JOINT, "step5-operator-template", "step5-observer-data-address")
 DECLARATION_FORM = (*OPERATOR_SHAPE, "step5-named-declaration-form")
+COORDINATES = (*DECLARATION_FORM, "step5-array-coordinates")
+COORDINATE_PATHS = (*COORDINATES, "step5-structure-index-test-path")
 # Ordered inputs and SHA-256 of the entire resulting manifest, including the test corpus.
 CHECKPOINTS = {
     "local-link": (LOCAL_LINK, "12cb24d54fbde26629d04661a19ead6fc80cb82b746489a0786f7d44f2dd3d74"),
@@ -43,6 +45,12 @@ CHECKPOINTS = {
     "operator-shape": (OPERATOR_SHAPE, "c2da093a3df8c289b514a5642116c78c7be376c2f1a2917635e8dc47250cda08"),
     "declaration-form": (DECLARATION_FORM,
                          "330e26def96fe4d84a839b32953cdb2ffc0e4af48314ef299fcca94c4de3db0c"),
+    "coordinate-fixtures": ((*COORDINATE_PATHS, "step5-structure-index-corpus"),
+                            "8d40fddb8710df8ba601cec0725fad84d93eaf404c63f312bd78c38b1cf7c54f"),
+    "coordinate-paths": (COORDINATE_PATHS,
+                         "a53c648aaaebf858f04c7633a46e59fe12fbf818ea414c9f420ca99d4deaf7d9"),
+    "coordinates": (COORDINATES,
+                    "690cca02b27886aef40bb1ed77020ddee43a9af24b3c74ea3d4cf2a7f5a63411"),
     "compound-tokens": ((*DECLARATION_FORM, "step5-compound-token"),
                         "9a1645e0a678e8c9bf11632e1c4dbcf98c6c10fdccece291dc56c8ef36d24144"),
     "stream": (STREAM, "59300dda7d6b42239c9a3de22bedba7eebe7affb13eaf60a4eec36ec531720a1"),
@@ -58,6 +66,12 @@ def replay(checkpoint, out):
     files = FILES.copy()
     if "step5-operator-pointer-contract" in patches:
         files["src/l2src/lmx_implements.lm2"] = "selfbuild"
+    if "step5-structure-index-test-path" in patches:
+        files["tests/dyn/graph_call_frames.lm2"] = SONNET
+        files["tests/dyn/graph_private_binding.lm2"] = "dev/leaf_writer/haiku/l1_3"
+    if "step5-structure-index-corpus" in patches:
+        for name in ("index_cycle_paths.lm3", "index_cycle_paths.expected", "receiving_names.lm2", "receiving_names.expected"):
+            files[f"tests/graph/{name}"] = "selfbuild"
     if "step5-compound-token" in patches:
         files["src/l2src/p0_scan.lm2"] = "selfbuild"
     if "step5-observer-data-address" in patches:

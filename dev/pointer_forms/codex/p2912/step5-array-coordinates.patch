@@ -1,0 +1,377 @@
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2
+@@ -6104,4 +6104,97 @@
+ end: lmx_graph_index_form
+
++# The owners of adjacent [] suffixes in source order. An explicit group or path step ends the chain.
++# Each owner retains its own index expression at 2. The first owner retains the source at 0.
++fn: lmx_graph_coordinate_owners (c.LmxGraph@: g; c.Lmx@: outer; size_t@: count) c.Lmx@@
++    c.Lmx@: cursor outer
++    c.Lmx@@: owners 0
++    size_t: n 0U
++    while: lmx_graph_index_form(g, (cast: (@) cursor)) != 0
++        n := n + 1U
++        cursor := (cast: (c.Lmx@) lmx_graph_get_in(g, cursor, 0U))
++    ---
++    if: n < 2U || n > (cast: (size_t) -1) / sizeof(@)
++        return: 0
++    owners := (cast: (c.Lmx@@) c.calloc(n, sizeof(@)))
++    if: owners = 0
++        return: 0
++    count[0] := n
++    cursor := outer
++    while: n != 0U
++        n := n - 1U
++        owners[n] := cursor
++        cursor := (cast: (c.Lmx@) lmx_graph_get_in(g, cursor, 0U))
++    ---
++    return: owners
++end: lmx_graph_coordinate_owners
++
++# One missing dimension can be recovered from the current length. Initializer rows are gone.
++fn: lmx_graph_coordinate_extent (size_t@: axes; size_t: rank; size_t: axis; size_t: element_count; size_t@: out) int
++    size_t: product 1U
++    size_t: i 0U
++    if: axes[axis] != (cast: (size_t) -1)
++        out[0] := axes[axis]
++        return: 0
++    ---
++    while: i < rank
++        if: i != axis
++            if: axes[i] = (cast: (size_t) -1) || axes[i] = 0U
++                return: 4
++            if: product > (cast: (size_t) -1) / axes[i]
++                return: 7
++            product := product * axes[i]
++        ---
++        i := i + 1U
++    ---
++    if: element_count % product != 0U
++        return: 4
++    out[0] := element_count / product
++    return: 0
++end: lmx_graph_coordinate_extent
++
++# Fold complete signed coordinates in row-major order without narrowing or testing an individual
++# coordinate against its axis. The existing index receiver checks the final element.
++fn: lmx_graph_coordinate_offset (c.LmxGraph@: g; @: base; size_t: count; ullong@: values; int@: signs; ullong@: out; int@: negative) int
++    c.LmxArena@: arena (cast: (c.LmxArena@) g\arena)
++    c.LmxArray@: array (cast: (c.LmxArray@) base)
++    c.VoidArray@: data @ array\array
++    size_t@: axes 0
++    size_t: rank 0U
++    size_t: axis 1U
++    size_t: extent 0U
++    ullong: part 0U
++    ullong: offset values[0U]
++    int: sign signs[0U]
++    int: ctor 0
++    int: status 0
++    if: lmx_graph_dense_array(g, base) = 0 || c.lmx_types_level(arena, c.lmx_types_record_reference(arena, base), @ ctor, @ rank, @ axes, 0) = 0 || ctor != c.LMX_TYPE_CTOR_ARRAY || rank != count || axes = 0
++        return: 4
++    while: axis < rank
++        status := lmx_graph_coordinate_extent(axes, rank, axis, data\size, @ extent)
++        if: status != 0
++            return: status
++        if: extent != 0U && offset > ((cast: (ullong) -1) / (cast: (ullong) extent))
++            return: 7
++        offset := offset * (cast: (ullong) extent)
++        part := values[axis]
++        if: signs[axis] = sign
++            if: offset > ((cast: (ullong) -1) - part)
++                return: 7
++            offset := offset + part
++        else:
++            if: part > offset
++                offset := part - offset
++                sign := signs[axis]
++            else:
++                offset := offset - part
++            ---
++        ---
++        axis := axis + 1U
++    ---
++    out[0] := offset
++    negative[0] := (cast: (int) (offset != 0U && sign != 0))
++    return: 0
++end: lmx_graph_coordinate_offset
++
+ fn: lmx_graph_index_node (c.LmxGraph@: g; @: value) c.Lmx@
+     c.Lmx@: current 0
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -3243,22 +3243,80 @@
+ end: lmx_graph_path_field
+
+-# A write through the index of a Structure, `base[index] := value` (the book, structure-index): the base and the index
+-# first, then the value -- an address, not a number --, then the physical slot write
+-# (lmx_graph_index_write). 0; 4 or 7 as the kernel answers; the answer of an evaluation.
++# Resolve the base and each written coordinate once before converting to a physical offset.
++fn: lmx_graph_eval_index_location (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: outer; @@: base; ullong@: magnitude; int@: negative) int
++    c.Lmx@@: owners 0
++    c.Lmx@: first outer
++    size_t: count 1U
++    size_t: i 0U
++    ullong@: values 0
++    int@: signs 0
++    c.LmxExecutionRoots: roots
++    c.LmxExecutionRoots@: mark 0
++    int: status 0
++    if: c.lmx_graph_index_form(g, c.lmx_graph_get_in(g, outer, 0U)) != 0
++        owners := c.lmx_graph_coordinate_owners(g, outer, @ count)
++        if: owners = 0
++            return: 1
++        first := owners[0U]
++    ---
++    status := lmx_graph_read_received_value(g, scope, c.lmx_graph_get_in(g, first, 0U), 2, base)
++    if: status = 0
++        mark := c.lmx_execution_roots_mark(g\arena)
++        c.lmx_execution_roots_push(g\arena, @ roots, 0, 0U, 0, 0U, base[0], 0)
++        if: owners = 0
++            status := lmx_graph_eval_index_parts(g, scope, c.lmx_graph_get_in(g, first, 2U), magnitude, negative)
++        else:
++            values := (cast: (ullong@) c.calloc(count, sizeof(ullong)))
++            signs := (cast: (int@) c.calloc(count, sizeof(int)))
++            if: values = 0 || signs = 0
++                status := 1
++            ---
++            while: i < count && status = 0
++                status := lmx_graph_eval_index_parts(g, scope, c.lmx_graph_get_in(g, owners[i], 2U), values + i, signs + i)
++                i := i + 1U
++            ---
++            if: status = 0
++                status := c.lmx_graph_coordinate_offset(g, base[0], count, values, signs, magnitude, negative)
++            c.free((cast: (@) signs))
++            c.free((cast: (@) values))
++        ---
++        c.lmx_execution_roots_restore(g\arena, mark)
++    ---
++    c.free((cast: (@) owners))
++    return: status
++end: lmx_graph_eval_index_location
++
++# An indexed receiver chooses its element before consuming the RHS. Both executors retain the
++# source descriptor until the written value has been admitted to the selected place.
++fn: lmx_graph_write_index_at (c.LmxGraph@: g; c.Lmx@: code; @: base; ullong: magnitude; int: negative; @: operand) int
++    c.LmxExecutionRoots: roots
++    c.LmxExecutionRoots@: mark c.lmx_execution_roots_mark(g\arena)
++    int: status 0
++    c.lmx_execution_roots_push(g\arena, @ roots, 0, 0U, 0, 0U, base, 0)
++    status := lmx_graph_write_index_received(g, code, base, magnitude, negative, operand)
++    c.lmx_execution_roots_restore(g\arena, mark)
++    return: status
++end: lmx_graph_write_index_at
++
+ fn: lmx_graph_eval_index_write (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: left; @: operand) int
+     @: base void 0
++    ullong: magnitude 0U
++    int: negative 0
++    int: status lmx_graph_eval_index_location(g, code, left, @ base, @ magnitude, @ negative)
++    if: status != 0
++        return: status
++    return: lmx_graph_write_index_at(g, code, base, magnitude, negative, operand)
++end: lmx_graph_eval_index_write
++
++fn: lmx_graph_write_index_received (c.LmxGraph@: g; c.Lmx@: code; @: base; ullong: magnitude; int: negative; @: operand) int
+     @: value void 0
+     @: element void 0
+     @: rhs void operand
+-    ullong: magnitude (cast: (ullong) 0)
+-    int: negative 0
++    c.LmxWalkValue: source
++    c.LmxWalkPlace: place
++    c.LmxPointerCellWrite: write c.lmx_pointer_store_known
+     int: status 0
+     int: rhs_kind 0
+-    status := lmx_graph_read_received_value(g, code, c.lmx_graph_get_in(g, left, 0U), 2, @ base)
+-    if: status != 0
+-        return: status
+-    status := lmx_graph_eval_index_parts(g, code, c.lmx_graph_get_in(g, left, 2U), @ magnitude, @ negative)
+-    if: status != 0
+-        return: status
++    int: leaf 0
+     # An element of a dense Array -- int, char or of a described element -- is written in place: the value goes into the element by
+     # its row (ARRAY_STORAGE 2.4: `a[i]` is the element stored directly at i; no address replaces it). The index is checked against the
+@@ -3273,6 +3331,10 @@
+             rhs_kind := c.lmx_graph_kind(g, rhs)
+         ---
++        leaf := (cast: (int) (c.lmx_graph_kind(g, element) = 10))
++        # Native int and char backing cells select their place from the Array before the RHS.
++        if: leaf = 0 && c.lmx_value_array_place(g\arena, (cast: (c.LmxArray@) base), magnitude, negative, @ place) != c.LMX_WALK_OK
++            return: 4
+         # A written number is the atom the builder made: the element's row receives it as a declaration receives a literal.
+-        if: c.lmx_graph_kind(g, element) = 10 && (rhs_kind = 1 || (rhs_kind = 0 && lmx_graph_scalar_pool(g, rhs) != 0))
++        if: leaf != 0 && (rhs_kind = 1 || (rhs_kind = 0 && lmx_graph_scalar_pool(g, rhs) != 0))
+             return: c.lmx_graph_leaf_store_atom(g, element, rhs)
+         ---
+@@ -3280,5 +3342,11 @@
+         if: status != 0
+             return: status
+-        return: lmx_graph_scalar_store_cell(g, element, value)
++        if: leaf != 0
++            return: lmx_graph_scalar_store_cell(g, element, value)
++        if: lmx_graph_store_source(g, value, @ source) != 0
++            return: 4
++        if: c.lmx_walk_value_store_place(g\arena, @ place, @ source, write, 1) != c.LMX_WALK_OK
++            return: 4
++        return: 0
+     ---
+     status := lmx_graph_read_received_value(g, code, operand, 2, @ value)
+@@ -3286,5 +3354,5 @@
+         return: status
+     return: c.lmx_graph_index_write_parts(g, base, magnitude, negative, value)
+-end: lmx_graph_eval_index_write
++end: lmx_graph_write_index_received
+
+ # A complete integer Value, evaluated once, supplies the checked Graph index without an int or size_t reception.
+@@ -8820,8 +8888,5 @@
+                 # number, then the kernel's read of the slot -- an untyped reference to what the slot holds.
+                 if: count = 3U && word = state\w_index
+-                    status := lmx_graph_read_received_value(g, scope, c.lmx_graph_get_in(g, expression, 0U), 2, @ value)
+-                    if: status != 0
+-                        return: status
+-                    status := lmx_graph_eval_index_parts(g, scope, c.lmx_graph_get_in(g, expression, 2U), @ index_magnitude, @ index_negative)
++                    status := lmx_graph_eval_index_location(g, scope, expression, @ value, @ index_magnitude, @ index_negative)
+                     if: status != 0
+                         return: status
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2
+@@ -707,4 +707,52 @@
+ end: lm_graph_emit_index_parts
+
++# Emit the source and its coordinates in written order. The runtime uses its actual TypeRef,
++# just as the interpreter does, after the generated coordinate expressions have produced their values.
++fn: lm_graph_emit_index_location (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: outer; int@: temps; char@@: decl_names; size_t@: decl_slots; size_t: decl_n; int@: owner; int@: position) int
++    c.LmxGraphEmitScratch: leave_storage
++    char@: leave_failure (cast: (char@) leave_storage\failure)
++    c.Lmx@@: owners @ outer
++    size_t: count 1U
++    size_t: i 0U
++    int: previous temps[1]
++    int: id temps[0]
++    int: failed id + 1
++    int: done id + 2
++    int: part 0
++    int: status 0
++    temps[0] := id + 3
++    lm_graph_emit_leave_text(leave_failure, previous, 1)
++    if: c.lmx_graph_index_form(g, c.lmx_graph_get_in(g, outer, 0U)) != 0
++        owners := c.lmx_graph_coordinate_owners(g, outer, @ count)
++        if: owners = 0
++            return: 1
++    ---
++    status := lm_graph_emit_received_operand(g, f, scope, owners[0U], 0U, 2, -1, temps, decl_names, decl_slots, decl_n, owner)
++    if: status = 0
++        c.fprintf(f, "        @: LmxExecutionRoots l2_im%d lmx_execution_roots_mark(lmx_call_arena)\n        LmxExecutionRoots: l2_ir%d\n", id, id)
++        c.fprintf(f, "        lmx_execution_roots_push(lmx_call_arena, @ l2_ir%d, 0, 0U, 0, 0U, l2_v%d, 0)\n", id, owner[0])
++        temps[1] := failed
++        if: count > 1U
++            c.fprintf(f, "        []: LmxScalarMagnitude l2_imags%d %zuU\n        []: int l2_isigns%d %zuU\n", id, count, id, count)
++        while: i < count && status = 0
++            status := lm_graph_emit_index_parts(g, f, scope, owners[i], 2U, temps, decl_names, decl_slots, decl_n, @ part)
++            if: status = 0 && count > 1U
++                c.fprintf(f, "        l2_imags%d[%zuU]: l2_index_mag%d\n        l2_isigns%d[%zuU]: l2_index_neg%d\n", id, i, part, id, i, part)
++            i := i + 1U
++        ---
++        temps[1] := previous
++        if: count > 1U
++            c.fprintf(f, "        LmxScalarMagnitude: l2_index_mag%d 0U\n        int: l2_index_neg%d 0\n", id, id)
++            c.fprintf(f, "        if: lmx_graph_coordinate_offset(l2_g, l2_v%d, %zuU, l2_imags%d, l2_isigns%d, @ l2_index_mag%d, @ l2_index_neg%d) != 0\n            goto: l2_label%d\n", owner[0], count, id, id, id, id, failed)
++            part := id
++        ---
++        c.fprintf(f, "        lmx_execution_roots_restore(lmx_call_arena, l2_im%d)\n        goto: l2_label%d\n        l2_label%d:\n        lmx_execution_roots_restore(lmx_call_arena, l2_im%d)\n        %s\n        l2_label%d:\n", id, done, failed, id, leave_failure, done)
++        position[0] := part
++    ---
++    if: count > 1U
++        c.free((cast: (@) owners))
++    return: status
++end: lm_graph_emit_index_location
++
+ # Emit a read in the active CODE scope. The generated program looks up the original holder and slot at execution.
+ fn: lm_graph_emit_evaluated_operand (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: holder; size_t: index; int@: temps; char@: leave_failure; int@: temp) int
+@@ -769,10 +817,10 @@
+             if: lm_graph_level2(g, (cast: (@) expression)) != 0
+                 status := lm_graph_emit_operand(g, f, scope, expression, 0U, temps, decl_names, decl_slots, decl_n, @ value)
++                if: status = 0
++                    status := lm_graph_emit_index_parts(g, f, scope, expression, 2U, temps, decl_names, decl_slots, decl_n, @ number)
++                ---
+             else:
+-                status := lm_graph_emit_received_operand(g, f, scope, expression, 0U, 2, -1, temps, decl_names, decl_slots, decl_n, @ value)
++                status := lm_graph_emit_index_location(g, f, scope, expression, temps, decl_names, decl_slots, decl_n, @ value, @ number)
+             ---
+-            if: status != 0
+-                return: status
+-            status := lm_graph_emit_index_parts(g, f, scope, expression, 2U, temps, decl_names, decl_slots, decl_n, @ number)
+             if: status != 0
+                 return: status
+@@ -2098,9 +2146,14 @@
+     # physical slot write.
+     if: name = 0 && c.lmx_graph_index_form(g, left) != 0
+-        if: raw != 0
+-            status := lm_graph_emit_operand(g, f, code, (cast: (c.Lmx@) left), 0U, temps, decl_names, decl_slots, decl_n, @ owner)
+-        else:
+-            status := lm_graph_emit_received_operand(g, f, code, (cast: (c.Lmx@) left), 0U, 2, -1, temps, decl_names, decl_slots, decl_n, @ owner)
+-        ---
++        if: raw = 0
++            status := lm_graph_emit_index_location(g, f, code, (cast: (c.Lmx@) left), temps, decl_names, decl_slots, decl_n, @ owner, @ value)
++            if: status != 0
++                return: status
++            c.fprintf(f, "        if: lmx_graph_write_index_at(l2_g, lmx_call_code, l2_v%d, l2_index_mag%d, l2_index_neg%d, lmx_graph_get_in(l2_g, ", owner, value, value)
++            status := lm_graph_emit_address(g, f, code, statement)
++            c.fprintf(f, ", 2U)) != 0\n            %s\n", leave_failure)
++            return: status
++        ---
++        status := lm_graph_emit_operand(g, f, code, (cast: (c.Lmx@) left), 0U, temps, decl_names, decl_slots, decl_n, @ owner)
+         if: status != 0
+             return: status
+@@ -2108,15 +2161,8 @@
+         if: status != 0
+             return: status
+-        if: raw != 0
+-            status := lm_graph_emit_operand(g, f, code, statement, 2U, temps, decl_names, decl_slots, decl_n, @ source)
+-        else:
+-            status := lm_graph_emit_received_operand(g, f, code, statement, 2U, 2, -1, temps, decl_names, decl_slots, decl_n, @ source)
+-        ---
++        status := lm_graph_emit_operand(g, f, code, statement, 2U, temps, decl_names, decl_slots, decl_n, @ source)
+         if: status != 0
+             return: status
+-        if: raw != 0
+-            c.fprintf(f, "        if: lmx_graph_reference_index_store(l2_g, (cast: (@: Lmx) lmx_graph_target(l2_g, l2_v%d)), l2_index_mag%d, l2_index_neg%d, l2_v%d) != 0\n            %s\n", owner, value, value, source, leave_failure)
+-            return: 0
+-        c.fprintf(f, "        if: lmx_graph_index_write_parts(l2_g, l2_v%d, l2_index_mag%d, l2_index_neg%d, l2_v%d) != 0\n            %s\n", owner, value, value, source, leave_failure)
++        c.fprintf(f, "        if: lmx_graph_reference_index_store(l2_g, (cast: (@: Lmx) lmx_graph_target(l2_g, l2_v%d)), l2_index_mag%d, l2_index_neg%d, l2_v%d) != 0\n            %s\n", owner, value, value, source, leave_failure)
+         return: 0
+     # A number atom on the right side (Fable 19.1): the emitted code takes the interpreter's one assignment, which
+--- a/dev/pointer_forms/sonnet/s5/tools/build.lm2
++++ b/dev/pointer_forms/sonnet/s5/tools/build.lm2
+@@ -2403,5 +2403,5 @@
+     char@@: convert_impl_names c.calloc(72U, sizeof(char@))
+     char@@: language_names c.calloc(3U, sizeof(char@))
+-    char@@: graph_names c.calloc(158U, sizeof(char@))
++    char@@: graph_names c.calloc(160U, sizeof(char@))
+     char@@: graph_run_names c.calloc(102U, sizeof(char@))
+     char@: src txt_path(stage, "src")
+@@ -2499,4 +2499,6 @@
+     graph_names[156] := "lmx_graph_array_from_link"
+     graph_names[157] := "lmx_graph_deref_form"
++    graph_names[158] := "lmx_graph_coordinate_owners"
++    graph_names[159] := "lmx_graph_coordinate_offset"
+     graph_names[58] := "lmx_graph_index_form"
+     graph_names[59] := "lmx_graph_index"
+@@ -2763,4 +2765,5 @@
+     graph_run_names[99] := "lmx_graph_eval_assignment"
+     graph_run_names[100] := "lmx_graph_place_store_scalar"
++    graph_run_names[101] := "lmx_graph_write_index_at"
+     clock_names[0] := "lmx_clock_now"
+     clock_names[1] := "lmx_clock_ticks"
+@@ -3661,7 +3664,7 @@
+     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_language_words", language_names, 3, 1) != 0
+         return: 1
+-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 158, 1) != 0
+-        return: 1
+-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 101, 1) != 0
++    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 160, 1) != 0
++        return: 1
++    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 102, 1) != 0
+         return: 1
+     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_ids", ids_names, 6, 0) != 0

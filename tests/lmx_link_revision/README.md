@@ -14,3 +14,5 @@ an unselected producer with no effects.
 The expectation file retains `NOT_RUN` for both interpreter and native paths.
 A producer's declared `lmx` result is expanded only after that producer is
 actually demanded; already completed effects must not be repeated.
+
+A blank physical line closes a method body before the next root declaration. The source files include those boundaries so that each input can be checked directly. Case 005 expects rejection of the second declaration of `x` at the same level. [Source levels and separators](../../docs/short/GRAMMAR.md#3-разделители-и-уровни)

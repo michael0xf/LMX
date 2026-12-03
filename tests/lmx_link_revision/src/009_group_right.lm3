@@ -7,6 +7,7 @@ Ops:
     weighted:
         @: values \right
         return: \left * 100 + \values[0] * 10 + \values[1]
+
 Probe:
     return: int
     run:

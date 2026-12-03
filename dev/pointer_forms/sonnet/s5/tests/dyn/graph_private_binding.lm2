@@ -149,7 +149,7 @@ fn: gp_private_check () int
     file := c.fopen("graph_private_binding_code.lm3", "ab")
     if: file = 0
         return: 102
-    if: c.fputs("\nfn: Eligible (private: (int: x 20); int: x 30) int\n    return: Library\\read()\nend: Eligible\n", file) < 0 || c.fclose(file) != 0
+    if: c.fputs("\nfn: Eligible (private: (int: x 20); int: x 30) int\n    PrivateCounter\\calls := 1\n    return: Library\\read()\nend: Eligible\n\nfn: EligiblePublic (private: (int: other 20); int: x 30) int\n    return: Library\\read()\nend: EligiblePublic\n\nfn: EligiblePrivate (private: (int: x 20); int: other 30) int\n    return: Library\\read()\nend: EligiblePrivate\n", file) < 0 || c.fclose(file) != 0
         return: 102
     status := c.lm_graph_build_file(g, "graph_private_binding_code.lm3", @ root)
     c.remove("graph_private_binding_code.lm3")
@@ -163,8 +163,15 @@ fn: gp_private_check () int
     data_private := gp_named(g, root, "DataPrivate")
     if: counter = 0 || data_private = 0 || gp_number(g, counter, "calls") != 0 || gp_number(g, counter, "local") != 0
         return: 104
-    # Library\read sees Library's private x lexically: neither data field of Eligible replaces it (R05).
-    status := gp_call(g, root, "Eligible", 10, 119)
+    # The duplicate is legal in the graph; the selected call refuses it before its first write.
+    @: duplicate c.Lmx gp_named(g, root, "Eligible")
+    if: duplicate = 0 || c.lmx_graph_invoke_value(g, duplicate, 0, 0U, @ result) != 2 || gp_number(g, counter, "calls") != 0
+        return: 119
+    # Either visibility in the caller leaves Library's lexical private x at 10.
+    status := gp_call(g, root, "EligiblePublic", 10, 139)
+    if: status != 0
+        return: status
+    status := gp_call(g, root, "EligiblePrivate", 10, 140)
     if: status != 0
         return: status
     status := gp_call(g, root, "CodePrivate", 2110, 105)

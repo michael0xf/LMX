@@ -41,9 +41,16 @@ def cases():
     for name in ("two_places", "two_places_named"):
         yield FABLE / (name + ".lm2"), "", "v", ["check", "run", "native", "forced"], (), ""
 
+    sibling = Path(__file__).with_name("selected_sibling.lm3")
+    yield sibling, "", "", ["check"], ("int: v 1", "int: v 2"), ""
+    for entry in (r"Use\plain", r"Use\named"):
+        yield sibling, entry, "v", ["run", "native", "forced"], (), ""
+    yield sibling, r"Use\keep", "", ["run", "native", "forced"], (), "int: seen 42"
+
 
 def observe(graph, folder, source, entry, operation):
-    name = source.stem + "-" + operation
+    parts = entry.split("\\") if entry and operation != "check" else []
+    name = "-".join([source.stem, *parts, operation])
     emitted = folder / (name + ".lm1")
     args = [operation, source]
     if operation in ("native", "forced"):
@@ -87,7 +94,7 @@ def main():
     failures = total = 0
     with (folder / "results.tsv").open("w", encoding="utf-8", newline="") as file:
         rows = csv.writer(file, delimiter="\t", lineterminator="\n")
-        rows.writerow(["program", "operation", "expected", "phase", "duplicate", "seen", "has_L1", "verdict", "source_sha256"])
+        rows.writerow(["program", "entry", "operation", "expected", "phase", "duplicate", "seen", "has_L1", "verdict", "source_sha256"])
         for source, entry, duplicate, operations, fields, seen in cases():
             digest = hashlib.sha256(source.read_bytes()).hexdigest()
             for operation in operations:
@@ -110,7 +117,7 @@ def main():
                 else:
                     passed = phase == "ok" and has_l1
                 visible = next((line for line in lines if line.startswith("int: seen ")), "")
-                rows.writerow([source.stem, operation, expected, phase, ",".join(names), visible,
+                rows.writerow([source.stem, entry if operation != "check" else "", operation, expected, phase, ",".join(names), visible,
                                int(has_l1), "PASS" if passed else "DIFF", digest])
                 failures += int(not passed)
                 total += 1

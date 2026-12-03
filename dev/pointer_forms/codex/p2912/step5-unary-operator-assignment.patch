@@ -1,0 +1,16 @@
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -3740,7 +3740,12 @@
+             if: c.lmx_graph_name_of(g, rhs) = 0 && c.lmx_graph_count(rhs) = 2U
+                 @: first void c.lmx_graph_get_in(g, rhs, 0U)
+                 if: c.lmx_graph_kind(g, first) != 2
+-                    return: 2
++                    int: grouped 0
++                    status := lmx_graph_mixed_region(g, code, rhs, 0, @ grouped)
++                    if: status != 0
++                        return: status
++                    if: grouped = 0
++                        return: 2
+                 ---
+             ---
+         ---

@@ -13,6 +13,7 @@
     python -I -B prepare_graph_rows.py --operator-consumption GRAPH_C5JOINT2 NEW_DIR
     python -I -B prepare_graph_rows.py --operator-links GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --operator-link-boundaries GRAPH NEW_DIR
+    python -I -B prepare_graph_rows.py --operator-actuals GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --coordinates GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --canonical-splice GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --canonical-links GRAPH NEW_DIR
@@ -550,6 +551,15 @@ if __name__ == "__main__":
         ]
         prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(),
                              "operator_link_boundaries", "operator_boundary_", ("seen", "calls", "made"), cases)
+    elif len(sys.argv) == 4 and sys.argv[1] == "--operator-actuals":
+        cases = [
+            ("single", 0, (5, 1, 0)), ("grouped", 0, (5, 1, 0)),
+            ("middle", 0, (759, 1, 0)), ("named", 0, (759, 1, 0)),
+            ("from_link", 0, (5, 1, 0)), ("computed", 0, (5, 1, 1)),
+            ("unknown", 5, (0, 0, 0)), ("skipped", 0, (0, 0, 0)),
+        ]
+        prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(),
+                             "operator_actuals", "operator_actual_", ("seen", "calls", "made"), cases)
     elif len(sys.argv) == 4 and sys.argv[1] == "--group-data":
         cases = [
             ("named", 0, (234, 1)), ("spaced", 0, (234, 1)), ("compact", 0, (234, 1)),

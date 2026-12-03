@@ -341,3 +341,11 @@ python -I -B dev/pointer_forms/codex/p2912/prepare_graph_rows.py --operator-link
 ```text
 python -I -B dev/pointer_forms/codex/p2912/replay_step5.py selected-operators NEW_TREE_DIR
 ```
+
+## Односторонние операторы при скалярной записи
+
+На `c5unary1` префиксный `Prefix\negate 3` дал −3, суффиксный `4 Suffix\twice` дал 8. В обоих случаях метод вызван один раз. При записи пары полей в скаляр ядро проверяет наличие выбранного оператора, прежде чем диагностировать два соседних операнда. Существующие `expr_n01` и `reference_number_refused` по-прежнему дают предусмотренный отказ до побочных эффектов. Все 46 программ прошли в трёх режимах. [138 поимённых исходов](one-sided-c5unary1.tsv) · [Поправка присваивания](../../../dev/pointer_forms/codex/p2912/step5-unary-operator-assignment.patch)
+
+Короткая сборка `c5unary1` использовала tool и frontend полной `c5operator2`. Прошли 19 самопроверок, 88 прикладных наблюдений и три цикла DATA. Результаты каждого из 236 декларационных контролей совпали с `c5operator2`, из них 195 удовлетворяют ожиданиям. Дерево восстанавливается командой `python -I -B dev/pointer_forms/codex/p2912/replay_step5.py one-sided-operators NEW_TREE_DIR`. [Хеши производителей](builds.tsv)
+
+В восьми новых программах сравнивается операторная запись в аргументах обычного метода. Вложенная группа и именованный аргумент дают 5 и 759. Неизвестное имя отвечает 5 до вызова производителя, пропущенная ветвь сохраняет нулевые счётчики. Четыре достигнутые плоские записи, включая `One\save(2 Factory\operation() 3)`, отвечают 4. [Исходники](../../../dev/pointer_forms/codex/p2912/controls/operator_actuals.lm3) · [Фазы, счётчики и хеши](operator-actuals-c5unary1.tsv)

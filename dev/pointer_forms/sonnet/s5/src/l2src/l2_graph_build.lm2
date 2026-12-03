@@ -343,10 +343,16 @@ fn: lm_graph_build_expression (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Field@@: cur
         token := lm_graph_p0_atom(nd)
         word := c.lmx_graph_intern(lm_graph_p0_data(token), lm_graph_p0_length(token))
     ---
-    if: word != 0 && (word = state\w_plus || word = state\w_minus || word = state\w_deref || word = state\w_at || word = state\w_not)
+    if: word = state\w_deref || word = state\w_at
+        unary := 1
+        argument := 130
+    else:
+        c.lmx_expr_row(word, @ priority, @ infix, @ unary, @ lazy, @ argument)
+    ---
+    if: unary != 0
         if: boundary[0] != 0
             return: 2
-        status := lm_graph_build_expression(g, scope, cursor, 130, boundary, described, @ right)
+        status := lm_graph_build_expression(g, scope, cursor, argument, boundary, described, @ right)
         if: status != 0
             return: status
         expression := c.lmx_graph_lmx(g, 0, 2U)
@@ -1892,7 +1898,15 @@ fn: lm_graph_build_node (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.LmP0No
         ---
         # A prefix operator applied in the compact form `-(2 + 3)` is that operation, as everywhere in an expression
         # (§3.3): the operator word and its operand, not a Frame named by a receiver. `@: name T` declares a reference.
-        if: (frame\flags & c.LM_P0_FRAME_COLON) = 0U && (head = state\w_plus || head = state\w_minus || head = state\w_deref || head = state\w_at || head = state\w_not)
+        int: priority 0
+        int: infix 0
+        int: unary 0
+        int: lazy 0
+        int: argument 0
+        if: (frame\flags & c.LM_P0_FRAME_COLON) = 0U
+            c.lmx_expr_row(head, @ priority, @ infix, @ unary, @ lazy, @ argument)
+        ---
+        if: (frame\flags & c.LM_P0_FRAME_COLON) = 0U && (unary != 0 || head = state\w_deref || head = state\w_at)
             value := c.lmx_graph_word_of(g, head)
             if: value = 0
                 return: 1

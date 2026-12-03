@@ -1,7 +1,8 @@
 structure fields=2
   frame head="x" body=structure fields=1
-    frame head="`py.abs`" body=structure fields=1
-      atom "-7"
+    frame head="`py.abs`" body=structure fields=2
+      atom "-"
+      atom "7"
   frame head="z" body=structure fields=1
     frame head="py" body=structure fields=1
       atom "1"

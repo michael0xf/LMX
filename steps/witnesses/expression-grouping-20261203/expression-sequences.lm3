@@ -1,0 +1,91 @@
+S: 2 + 3
+T: S
+S1: 3
+S2: 5
+Cycle: 1 + Cycle
+
+Observed:
+    int: first 0
+    int: second 0
+    int: calls 0
+    int: effects 0
+
+fn: f (int: a; int: b 90) int
+    Observed\calls := Observed\calls + 1
+    Observed\first := a
+    Observed\second := b
+    return: a
+end: f
+
+fn: effect () int
+    Observed\effects := Observed\effects + 1
+    return: 1
+end: effect
+
+@: Any ()
+fn: width (@: sample Any) int
+    Observed\calls := Observed\calls + 1
+    return: length(sample)
+end: width
+
+Producer:
+    return: lmx
+    make:
+        Observed\effects := Observed\effects + 1
+        return: @S
+end: Producer
+
+Trial:
+    adjacent:
+        f(1 + 2 3 + 4 )
+    comma:
+        f(1 + 2, 3 + 4 )
+    adjacent_links:
+        f(1 + 2 + S1 S2 + 4)
+    sum:
+        f( 1 +2 +3 + 4)
+    difference:
+        f(9 -2 * 3)
+    negative:
+        f(1, -2)
+    unary_power:
+        f(-2 ** 2)
+    grouped_power:
+        f((-2) ** 2)
+    shift_precedence:
+        f(1 << 2 < 5, 64 >> 2 + 1)
+    shift_associativity:
+        f(1 << 2 << 3, 2 ** 3 << 1)
+    bitwise_precedence:
+        f(1 | 6 ^ 3 & 5, 6 & 3 = 2)
+    bitwise_compact:
+        f(1<<2|1, 6^3)
+    bitwise_prefix:
+        f(~2 ** 2, ~0 & 7)
+    atom:
+        f((((1))))
+    nested:
+        Observed\first := length((((1 2 3 4 5))))
+        Observed\second := \((((1 2 3 4 5)))[4])
+    plain_actual:
+        Observed\first := width((1 2 3 4 5))
+    nested_actual:
+        Observed\first := width((((1 2 3 4 5))))
+    empty:
+        Observed\first := length((((()))))
+    raw:
+        Observed\first := length((effect()))
+    once:
+        f((((effect()))))
+    linked:
+        Observed\first := 10 * S
+    linked_actual:
+        f(10 * S 9)
+    alias:
+        Observed\first := 10 * T
+    returned:
+        Observed\first := 10 * Producer\make()
+    returned_actual:
+        f(10 * Producer\make() 9)
+    cyclic:
+        Observed\first := 10 * Cycle

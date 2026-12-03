@@ -661,7 +661,7 @@ fn: lmx_graph_occurrence_leaf (c.LmxGraph@: g; c.Lmx@: scope; size_t@: tree; @@:
             @: raw void c.lmx_graph_get_in(g, (cast: (c.Lmx@) tree[3]), tree[1])
             # Preserve a DATA group; an expression or place keeps its ordinary address reading.
             if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_application_parts(g, raw, 0, 0, 0) = 0 && lmx_graph_group_expression(g, scope, raw) = 0
-                place[0] := raw
+                place[0] := lmx_graph_expression_group(g, scope, raw)
             else:
                 status := lmx_graph_eval_value(g, scope, raw, place)
             ---
@@ -2718,6 +2718,32 @@ fn: lmx_graph_activation_data (c.LmxGraph@: g; c.LmxActivation@: active) c.Lmx@
     return: 0
 end: lmx_graph_activation_data
 
+# A numeric receiver obtains one value from the linked Structure. The common
+# grouper reads its own fields and scope before the enclosing operation resumes.
+fn: lmx_graph_number_from_group (c.LmxGraph@: g; c.Lmx@: source; int@: out) int
+    c.LmxWalkValue: value
+    c.LmxGraphGroupDemand: demand
+    c.LmxGraphGroupDemand@: earlier (cast: (c.LmxGraphGroupDemand@) g\group_demand)
+    c.LmxActivation@: active c.lmx_activation_stand((cast: (c.LmxActivation@) g\arena\activation))
+    int: matched 0
+    int: status 0
+    if: c.lmx_graph_kind(g, source) != 4 || c.lmx_graph_dense_array(g, source) != 0 || c.lmx_graph_method(g, source) != 0
+        return: 4
+    while: earlier != 0
+        if: earlier\source = source && earlier\activation = active
+            return: 4
+        earlier := (cast: (c.LmxGraphGroupDemand@) earlier\prior)
+    ---
+    demand\source := source
+    demand\activation := active
+    demand\prior := g\group_demand
+    g\group_demand := (cast: (@) (@ demand))
+    c.lmx_walk_value_clear(@ value)
+    status := lmx_graph_consume_stream(g, source, source, 0U, c.lmx_graph_count(source), source, @ value, 0, out, @ matched)
+    g\group_demand := demand\prior
+    return: status
+end: lmx_graph_number_from_group
+
 # A bare int name reads the current working value before caller bindings and lexical graph data. Explicit paths
 # read the source graph. Argument operands snapshot the local value before a later actual can change it.
 fn: lmx_graph_named_int (c.LmxGraph@: g; c.Lmx@: scope; char@: name; int@: out) int
@@ -2745,9 +2771,13 @@ fn: lmx_graph_named_int (c.LmxGraph@: g; c.Lmx@: scope; char@: name; int@: out) 
             if: leaf_value\present = 0
                 return: 5
             if: leaf_value\kind != c.LMX_WALK_VALUE_NUMBER
+                if: c.lmx_type_base(leaf_value\type) = c.LMX_TYPE_LMX
+                    return: lmx_graph_result_int(g, @ leaf_value, out)
                 return: 4
             \out := leaf_value\number
             return: 0
+        if: c.lmx_graph_kind(g, (cast: (@) row\cell)) = 4
+            return: lmx_graph_number_from_group(g, (cast: (c.Lmx@) row\cell), out)
         if: lmx_graph_scalar_pool(g, (cast: (@) row\cell)) != 0 || lmx_graph_own_kind(g, (cast: (@) row\cell)) != 1
             return: 4
         out[0] := row\number
@@ -2763,9 +2793,13 @@ fn: lmx_graph_named_int (c.LmxGraph@: g; c.Lmx@: scope; char@: name; int@: out) 
         if: leaf_value\present = 0
             return: 5
         if: leaf_value\kind != c.LMX_WALK_VALUE_NUMBER
+            if: c.lmx_type_base(leaf_value\type) = c.LMX_TYPE_LMX
+                return: lmx_graph_result_int(g, @ leaf_value, out)
             return: 4
         \out := leaf_value\number
         return: 0
+    if: c.lmx_graph_kind(g, value) = 4
+        return: lmx_graph_number_from_group(g, (cast: (c.Lmx@) value), out)
     return: c.lmx_graph_value_int(g, value, out)
 end: lmx_graph_named_int
 
@@ -5827,6 +5861,8 @@ fn: lmx_graph_group_expression (c.LmxGraph@: g; c.Lmx@: scope; @: raw) int
     int: kind 0
     if: state = 0 || c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_name_of(g, raw) != 0
         return: 0
+    if: c.lmx_expr_is_chain(g, raw) != 0
+        return: 1
     int: grouped 0
     if: lmx_graph_mixed_region(g, scope, raw, 0, @ grouped) = 0 && grouped != 0
         return: 1
@@ -5852,13 +5888,22 @@ fn: lmx_graph_group_expression (c.LmxGraph@: g; c.Lmx@: scope; @: raw) int
         return: lmx_graph_group_expression(g, scope, child)
     word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, value, 0U))
     if: count = 2U
-        return: (cast: (int) (word = state\w_plus || word = state\w_minus || word = state\w_not || word = state\w_deref || word = state\w_at))
+        return: (cast: (int) (word = state\w_deref || word = state\w_at))
     if: count = 3U
         if: word = state\w_assign || c.lmx_expr_compound_base(word) != 0
             return: 1
         word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, value, 1U))
-        return: (cast: (int) (word = state\w_apply || word = state\w_deref || word = state\w_index || word = state\w_plus || word = state\w_minus || word = state\w_star || word = state\w_slash || word = state\w_percent || word = state\w_eq || word = state\w_ne || word = state\w_lt || word = state\w_le || word = state\w_gt || word = state\w_ge || word = state\w_and || word = state\w_or))
+        return: (cast: (int) (word = state\w_apply || word = state\w_deref || word = state\w_index))
 return: 0
+
+# Extra anonymous parentheses in Expression enclose the same data group.
+# This selects the existing inner group and preserves its fields and parent.
+fn: lmx_graph_expression_group (c.LmxGraph@: g; c.Lmx@: scope; @: raw) @
+    @: inner void lmx_graph_ungroup(g, raw)
+    if: inner != raw && c.lmx_graph_kind(g, inner) = 4 && c.lmx_graph_name_of(g, inner) = 0 && lmx_graph_group_expression(g, scope, inner) = 0 && c.lmx_graph_application_parts(g, inner, 0, 0, 0) = 0
+        return: inner
+    return: raw
+end: lmx_graph_expression_group
 
 # A preserved written group is data unless its root is an operator expression.
 # In particular, a one-field wrapper keeps its field even if that field names
@@ -5885,7 +5930,8 @@ fn: lmx_graph_read_received_value (c.LmxGraph@: g; c.Lmx@: scope; @: raw; int: c
     if: out = 0
         return: 4
     if: contract = 2 && lmx_graph_written_group(g, raw) != 0
-        return: lmx_graph_copy_group(g, scope, (cast: (c.Lmx@) raw), 0, out)
+        @: group void lmx_graph_expression_group(g, scope, raw)
+        return: lmx_graph_copy_group(g, scope, (cast: (c.Lmx@) group), 0, out)
     return: lmx_graph_eval_value(g, scope, raw, out)
 
 fn: lmx_graph_data_contract (c.LmxGraph@: g; c.Lmx@: data; size_t: index) int
@@ -8144,7 +8190,8 @@ fn: lmx_graph_read_formal_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.
             return: status
         return: lmx_graph_admit_value(g, code, data, index, out, out)
     if: contract = 2 && lmx_graph_written_group(g, raw) != 0
-        status := c.lmx_walk_value_cell(g\arena, raw, out)
+        form := lmx_graph_expression_group(g, scope, raw)
+        status := c.lmx_walk_value_cell(g\arena, form, out)
     else:
         status := lmx_graph_eval_record(g, scope, raw, out)
     ---
@@ -8172,6 +8219,8 @@ fn: lmx_graph_result_int (c.LmxGraph@: g; c.LmxWalkValue@: value; int@: out) int
         if: c.lmx_graph_value_int(g, value\ref, out) != 0
             return: 4
         return: 0
+    if: value\kind = c.LMX_WALK_VALUE_REFERENCE && c.lmx_type_base(value\type) = c.LMX_TYPE_LMX
+        return: lmx_graph_number_from_group(g, (cast: (c.Lmx@) value\ref), out)
     if: value\kind != c.LMX_WALK_VALUE_NUMBER || c.lmx_type_base(value\type) != c.LMX_TYPE_INT
         return: 4
     out[0] := value\number
@@ -10496,11 +10545,11 @@ end: lmx_graph_array_typeof
 fn: lmx_graph_eval_value (c.LmxGraph@: g; c.Lmx@: scope; @: raw; @@: out) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     c.Lmx@: expression 0
-    @: value void raw
+    @: value void lmx_graph_expression_group(g, scope, raw)
     char@: word 0
     c.LmxWalkValue: result
     size_t: count 0U
-    int: kind (cast: (int) c.lmx_graph_kind(g, raw))
+    int: kind (cast: (int) c.lmx_graph_kind(g, value))
     int: number 0
     ullong: index_magnitude (cast: (ullong) 0)
     int: index_negative 0
@@ -10508,6 +10557,7 @@ fn: lmx_graph_eval_value (c.LmxGraph@: g; c.Lmx@: scope; @: raw; @@: out) int
     int: snapshot (cast: (int) (kind = 5 || kind = 6 || kind = 8 || kind = 9))
     if: out = 0
         return: 2
+    raw := value
     int: grouped 0
     if: lmx_graph_composition_field(g, raw) = 1
         return: lmx_graph_copy_group(g, scope, (cast: (c.Lmx@) raw), 1, out)
@@ -11270,6 +11320,7 @@ fn: lmx_graph_select_whole (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: expression; c
     while: lmx_graph_grouped_name(g, raw) != 0
         raw := c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U)
     if: lmx_graph_written_group(g, raw) != 0
+        raw := lmx_graph_expression_group(g, scope, raw)
         return: c.lmx_walk_value_cell(g\arena, raw, whole)
     # Only an actual without an effect is read: a name or a path. An actual with an effect leaves the whole empty.
     if: lmx_graph_actual_pure(g, expression, 0U) = 0
@@ -16519,21 +16570,10 @@ fn: lmx_graph_computed_structure (c.LmxGraph@: g; c.Lmx@: scope; @: raw) int
         return: 0
     return: (cast: (int) (lmx_graph_described_class(g, scope, raw) = 3))
 
-# Is the record an expression of a built-in operator whose result is a primitive -- arithmetic, comparison, logic, a
-# sign (the words of lmx_graph_group_expression less the selectors, the application and the assignment)? 1 or 0.
+# Identify an ordinary expression of the shared operator table for static admission.
 fn: lmx_graph_primitive_operator (c.LmxGraph@: g; @: raw) int
-    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
-    c.Lmx@: value (cast: (c.Lmx@) raw)
-    char@: word 0
-    if: state = 0 || c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_name_of(g, raw) != 0
-        return: 0
-    if: c.lmx_graph_count(value) = 2U
-        word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, value, 0U))
-        return: (cast: (int) (word = state\w_plus || word = state\w_minus || word = state\w_not))
-    if: c.lmx_graph_count(value) != 3U
-        return: 0
-    word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, value, 1U))
-    return: (cast: (int) (word = state\w_plus || word = state\w_minus || word = state\w_star || word = state\w_slash || word = state\w_percent || word = state\w_eq || word = state\w_ne || word = state\w_lt || word = state\w_le || word = state\w_gt || word = state\w_ge || word = state\w_and || word = state\w_or))
+    return: c.lmx_expr_is_chain(g, raw)
+end: lmx_graph_primitive_operator
 
 # The record a description is read from: a group of one around a record is read through it (a grouped value).
 fn: lmx_graph_described_root (c.LmxGraph@: g; @: raw) @

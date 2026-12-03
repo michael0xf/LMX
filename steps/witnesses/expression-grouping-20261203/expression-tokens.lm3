@@ -1,0 +1,6 @@
+signs: f(1 +2 +3 -4)
+unary: f(-2 +3)
+exponents: f(1e-3 0x1.8p+2)
+exact: f(`a+b` "a-b")
+operators: f(a++ --b c<<=d e**f)
+signature: f :: int -> (int int)

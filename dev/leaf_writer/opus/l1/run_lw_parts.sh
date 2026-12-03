@@ -4,8 +4,8 @@
 #   bash run_lw_parts.sh LABEL > build2/opus-lw/chain-LABEL-parts.out 2>&1
 set -u
 L=$1
-R=C:/Nyasha_Planet/LMX
-D=$R/dev/leaf_writer/opus/l1
+D=$(cd -- "$(dirname -- "$0")" && pwd) || exit 2
+R=$(cd -- "$D/../../../.." && pwd) || exit 2
 A=$R/build2/opus-lw
 free_mb() { powershell -NoProfile -Command "[math]::Round((Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory/1024)" | tr -d '\r'; }
 step() {
@@ -16,7 +16,12 @@ step() {
   echo "$name rc $rc $(date +%H:%M:%S)"
   return $rc
 }
+# All four parts execute the same runner bytes, including after a worktree update.
+# Keep the snapshot with the build receipts for a later comparison or retry.
+part_runner=$(mktemp "$A/$L/lw_graph_part.sh.XXXXXX") || exit 2
+cat "$D/lw_graph_part.sh" > "$part_runner" || exit 2
+sha256sum "$part_runner" || exit 2
 for p in 1 2 3 4; do
-  step $L-part$p $A/$L-part$p.out bash $D/lw_graph_part.sh $L $p graph-part$p || exit 1
+  step "$L-part$p" "$A/$L-part$p.out" bash "$part_runner" "$L" "$p" "graph-part$p" || exit 1
 done
 echo "$L chain done $(date +%H:%M:%S)"

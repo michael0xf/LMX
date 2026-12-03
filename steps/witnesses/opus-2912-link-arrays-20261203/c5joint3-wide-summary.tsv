@@ -1,0 +1,21 @@
+stage	part	pass	fail	timeout
+a4e	1	95	71	1
+a4e	2	99	67	0
+a4e	3	101	65	0
+a4e	4	99	67	0
+a4e	all	394	270	1
+c5local5	1	96	71	0
+c5local5	2	100	66	0
+c5local5	3	99	67	0
+c5local5	4	98	68	0
+c5local5	all	393	272	0
+c5joint3 raw	1	95	72	0
+c5joint3 raw	2	100	66	0
+c5joint3 raw	3	99	67	0
+c5joint3 raw	4	98	68	0
+c5joint3 raw	all	392	273	0
+c5joint3 reviewed	1	100	67	0
+c5joint3 reviewed	2	106	60	0
+c5joint3 reviewed	3	105	61	0
+c5joint3 reviewed	4	103	63	0
+c5joint3 reviewed	all	414	251	0

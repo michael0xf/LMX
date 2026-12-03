@@ -1,0 +1,57 @@
+Seen:
+    int: binary 0
+    int: prefixCount 0
+    int: suffixCount 0
+    int: value 0
+Binary:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY sys\priority("+")
+    return: int
+    apply:
+        Seen\binary := Seen\binary + 1
+        return: \left + \right
+
+Prefix:
+    int: depth
+    @int: right
+    const: int: PRIORITY sys\priority("+")
+    return: int
+    apply:
+        Seen\prefixCount := Seen\prefixCount + 1
+        return: -\right
+
+Suffix:
+    @int: left
+    int: depth
+    const: int: PRIORITY sys\priority("+")
+    return: int
+    apply:
+        Seen\suffixCount := Seen\suffixCount + 1
+        return: \left * 2
+
+Example:
+    return: int
+    run:
+        return: (1 Binary\apply 2) + (Prefix\apply 3) + (4 Suffix\apply)
+
+Probe:
+    binary:
+        Seen\value := (1 Binary\apply 2)
+    prefix:
+        Seen\value := (Prefix\apply 3)
+    suffix:
+        Seen\value := (4 Suffix\apply)
+    combined:
+        Seen\value := Example\run()
+    ordinary:
+        Seen\value := 1 + 2 * 3
+    fused:
+        Seen\value := fuse(1 + 2 * 3)
+    single_group:
+        Seen\value := (((1)))
+    linked:
+        Seen\value := 10 * S
+
+S: 2 + 3

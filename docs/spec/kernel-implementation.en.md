@@ -610,7 +610,7 @@ side group has no remaining operators, that whole group goes to the operator,
 which determines how to consume its contents. There is no variadic right tail
 or `PASS_ARGS_AS_IS` field. `PRIORITY` remains the ordinary ready metadata for
 priority grouping. The `linear` receiver processes from left to right without
-priorities; the old infix/postfix expression receivers are removed.
+priorities; the former `prefix` and `infix` notation switches have been removed.
 
 Grouping selects source occurrences without executing them. Each operation
 consumes values, places or unevaluated expressions under its contract. A data

@@ -828,7 +828,7 @@ Power `**` has priority 131: above multiplication 110 and the unary `+`/`-` argu
 <a id="expression-notation"></a>
 ### Ordinary expressions and `linear`
 
-`linear` is an ordinary method using the common written expression graph. It evaluates its region from left to right without priority comparisons at that level; explicit nested groups retain their boundaries. `linear(2 + 3 * 4)` gives 20, while the ordinary expression gives 14. It changes neither argument roles nor short-circuit behavior. The former notation-mode operators are removed; no special `linear` production, alternative parser or global mode is needed. Prefix/infix/suffix remain names of operator shapes.
+`linear` is an ordinary method using the common written expression graph. It evaluates its region from left to right without priority comparisons at that level; explicit nested groups retain their boundaries. `linear(2 + 3 * 4)` gives 20, while the ordinary expression gives 14. It changes neither argument roles nor short-circuit behavior. The `prefix` and `infix` notation switches have been removed; no special `linear` production, alternative parser or global mode is needed. Prefix/infix/suffix remain names of operator shapes.
 
 <a id="paths"></a>
 

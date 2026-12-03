@@ -1,0 +1,9 @@
+entry	phase	result	binaryCalls	prefixCalls	suffixCalls	expected	native_L1	forced_L1
+Probe\binary	ok	3	1	0	0	3	ok	ok
+Probe\prefix	ok	-3	0	1	0	-3	ok	ok
+Probe\suffix	ok	8	0	0	1	8	ok	ok
+Probe\combined	ok	8	1	1	1	8	ok	ok
+Probe\ordinary	ok	7	0	0	0	7	ok	ok
+Probe\fused	run-3	0	0	0	0	7	ok	ok
+Probe\single_group	run-11	0	0	0	0	1	ok	ok
+Probe\linked	run-3	0	0	0	0	50	ok	ok

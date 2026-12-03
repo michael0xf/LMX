@@ -49,12 +49,12 @@ structure fields=4 ##
         atom "e" ##
   frame head="Multiline" body=structure fields=1 ## {COLON INLINE}
     structure fields=3 ##
-      structure fields=2 ## [SEMICOLON]
-        atom "a" ## [DOCUMENT]
-        atom "b" ## [SEP DOCUMENT]
-      structure fields=2 ## [SEMICOLON]
-        atom "c" ## [DOCUMENT]
-        atom "d" ## [SEP DOCUMENT]
-      structure fields=2 ##
-        atom "e" ## [DOCUMENT]
-        atom "f" ## [DOCUMENT]
+      structure fields=2 ## [DOCUMENT SEMICOLON]
+        atom "a" ##
+        atom "b" ## [SEP]
+      structure fields=2 ## [DOCUMENT SEMICOLON]
+        atom "c" ##
+        atom "d" ## [SEP]
+      structure fields=2 ## [DOCUMENT]
+        atom "e" ##
+        atom "f" ##

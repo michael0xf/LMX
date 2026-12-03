@@ -14,6 +14,7 @@ class Group:
     items: tuple
     parent: object
     name: str | None = None
+    separators: tuple = ()
 
 
 class View(ref.GraphView):
@@ -24,6 +25,8 @@ class View(ref.GraphView):
     def name(self, node): return node.name
     def parent(self, node): return node.parent
     def fields(self, node): return node.items
+    def separator_after(self, owner, index):
+        return index in getattr(owner, "separators", ())
     def binding(self, node, context):
         return self.operations.get(node) if isinstance(node, str) else None
     def bindings(self, node, context):
@@ -52,7 +55,7 @@ class Contracts(unittest.TestCase):
             "*": ref.Binding("*", 110),
             "**": ref.Binding("**", 131, True),
             "neg": ref.Binding("neg", 130, prefix_priority=130, form="prefix"),
-            "optional": ref.Binding("optional", 150, form="suffix"),
+            "++": ref.Binding("++", 150, form="suffix"),
             ":=": ref.Binding(":=", 10, True),
             "op": ref.Binding("op", 70),
         }
@@ -72,7 +75,7 @@ class Contracts(unittest.TestCase):
 
     def test_prefix_has_only_right_and_suffix_only_left(self):
         prefix = self.plan("neg", 5)[0]
-        suffix = self.plan(5, "optional")[0]
+        suffix = self.plan(5, "++")[0]
         self.assertIs(prefix.left, ABSENT)
         self.assertEqual(shape(prefix.right), 5)
         self.assertEqual(shape(suffix.left), 5)
@@ -83,7 +86,7 @@ class Contracts(unittest.TestCase):
             self.plan("+", 1, 2)
 
     def test_required_side_cannot_be_synthesized(self):
-        for items in [(1, "+"), ("neg",), ("optional", 1)]:
+        for items in [(1, "+"), ("neg",), ("++", 1)]:
             with self.assertRaises(ValueError): self.plan(*items)
 
     def test_bilateral_template_is_checked_first(self):
@@ -109,12 +112,48 @@ class Contracts(unittest.TestCase):
         app = self.prepared(self.group("a", "b"), "op", self.group("b", "a"))[0]
         self.assertEqual(shape(app), ("op", ("group", ("a", "b")), ("group", ("b", "a"))))
 
-    def test_empty_and_singleton_groups_keep_boundary(self):
-        for source in [self.group(), self.group(1), self.group(self.group(1))]:
+    def test_single_argument_normalizes_with_source_identity(self):
+        for source, expected in [(self.group(), ("group", ())), (self.group(1), 1),
+                                 (self.group(self.group(1)), 1),
+                                 (self.group(1, "+", 2), ("+", 1, 2))]:
             result = self.prepared(source)
-            self.assertEqual(len(result), 1)
-            self.assertIsInstance(result[0].value, ref.PreparedGroup)
+            self.assertEqual(shape(result), (expected,))
             self.assertIs(result[0].raw, source)
+
+    def test_custom_infix_and_comma_use_their_own_level(self):
+        self.ops["myOperator"] = ref.Binding("myOperator", 120)
+        def planned(items, separators):
+            raw = Group(tuple(items), self.owner, separators=separators)
+            return shape(ref.normalize_expression(self.planner.plan(raw, self.context), self.planner))
+        for separators in [(), (0, 1)]:
+            rhs = Group((1, 2, 3), self.owner, separators=separators)
+            side = ("myOperator", 3, ("group", (1, 2, 3)))
+            self.assertEqual(planned((1, "+", 2, "+", 3, "myOperator", rhs, "+", 4), ()),
+                             (("+", ("+", ("+", 1, 2), side), 4),))
+            items = (1, "+", 2, 3, "myOperator", rhs, "+", 4)
+            for boundary in [(), (2,)]:
+                self.assertEqual(planned(items, boundary), (("+", 1, 2), ("+", side, 4)))
+        with self.assertRaisesRegex(ValueError, "right"):
+            planned((1, "+", 2), (1,))
+
+    def test_fuse_consumes_the_same_grouped_scalar_expression(self):
+        import array_expression_reference as tensor
+
+        def prepared_operation(plan):
+            if isinstance(plan, ref.PreparedAtom):
+                return prepared_operation(plan.value)
+            if isinstance(plan, ref.Apply):
+                return tensor.op(plan.operation.name, prepared_operation(plan.left.region),
+                                 prepared_operation(plan.right))
+            return plan.node
+
+        link = ref.LmxLink(self.group(2, "+", 3))
+        grouped, = self.prepared(10, "*", link)
+        self.assertEqual(shape(grouped), ("*", 10, ("+", 2, 3)))
+        operation = prepared_operation(grouped)
+        profile = tensor.python_profile()
+        self.assertEqual(tensor.evaluate(operation, profile=profile), 50)
+        self.assertEqual(tensor.fuse(operation, profile=profile), 50)
 
     def test_sole_group_has_no_special_argument_opening(self):
         source = self.group(1, 2, 3)
@@ -128,9 +167,9 @@ class Contracts(unittest.TestCase):
         self.assertIs(stream.next_ready(), array)
         self.assertIs(stream.next_ready(), ABSENT)
 
-    def test_static_lmx_expands_at_any_position(self):
+    def test_static_link_retains_one_group_at_any_position(self):
         target = Group((2, 3), object(), "S")
-        self.assertEqual(shape(self.plan(1, ref.LmxLink(target), 4)), (1, 2, 3, 4))
+        self.assertEqual(shape(self.prepared(1, ref.LmxLink(target), 4)), (1, ("group", (2, 3)), 4))
 
     def test_link_address_preserves_target_value_but_not_link_type(self):
         target = Group((2, 3), object(), "S")
@@ -141,7 +180,7 @@ class Contracts(unittest.TestCase):
         self.assertFalse(self.view.is_lmx(pointer))
         self.assertEqual(shape(self.plan("p", ":=", pointer)), ((":=", "p", pointer),))
         # A pointer destination gives no exemption to a bare lmx-link RHS.
-        self.assertEqual(shape(self.plan("p", ":=", link)), ((":=", "p", 2), 3))
+        self.assertEqual(shape(self.prepared("p", ":=", link)), ((":=", "p", ("group", (2, 3))),))
 
     def test_link_address_lowering_does_not_replay_producer(self):
         calls = []
@@ -157,14 +196,18 @@ class Contracts(unittest.TestCase):
         self.assertIs(pointer.target, target)
         self.assertEqual(calls, ["called"])
 
-    def test_nested_lmx_restarts_at_first_inserted_element(self):
+    def test_nested_links_preserve_each_group(self):
         inner = Group((2, 3), object(), "Inner")
         outer = Group((ref.LmxLink(inner), 4), object(), "Outer")
-        self.assertEqual(shape(self.plan(1, ref.LmxLink(outer), 5)), (1, 2, 3, 4, 5))
+        self.assertEqual(shape(self.prepared(1, ref.LmxLink(outer), 5)), (1, ("group", (("group", (2, 3)), 4)), 5))
 
-    def test_spliced_operator_participates_in_same_grouping(self):
-        target = Group(("+", 2, "*", 3), object(), "Expression")
-        self.assertEqual(shape(self.plan(1, ref.LmxLink(target))), (("+", 1, ("*", 2, 3)),))
+    def test_link_expression_keeps_its_operator_scope(self):
+        target = Group((2, "+", 3), object(), "S")
+        self.assertEqual(shape(self.prepared(10, "*", ref.LmxLink(target))),
+                         (("*", 10, ("+", 2, 3)),))
+        target = Group((2, "+"), object(), "unfinished")
+        with self.assertRaisesRegex(ValueError, "right"):
+            self.prepared(ref.LmxLink(target), 3)
 
     def test_lmx_operator_is_not_opened_as_data(self):
         operand = ref.LmxLink("+")
@@ -199,7 +242,8 @@ class Contracts(unittest.TestCase):
         self.assertIs(stream.next_ready(), deferred)
         self.assertEqual(calls, [])
         stream.resume(deferred.obtain())
-        self.assertEqual([stream.next_ready(), stream.next_ready(), stream.next_ready()], [2, 3, 4])
+        self.assertIs(stream.next_ready().target, target)
+        self.assertEqual(stream.next_ready(), 4)
         self.assertIs(stream.next_ready(), ABSENT)
         self.assertEqual(calls, ["called"])
         self.assertEqual(len(stream.completed), 1)
@@ -233,7 +277,7 @@ class Contracts(unittest.TestCase):
         for _ in range(2):
             pending = stream.next_ready()
             stream.resume(pending.obtain())
-            self.assertEqual(stream.next_ready(), 7)
+            self.assertEqual(stream.next_ready().target.items, (7,))
         self.assertEqual(calls, [0, 1])
 
     def test_depth_is_not_obtained_by_planning(self):

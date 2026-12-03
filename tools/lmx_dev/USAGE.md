@@ -6,7 +6,7 @@
 память, окна и запуски ведёт Opus. Permit записывает и проверяет `lmx-dev.exe`.
 
 
-Для редакции 27 ноября сервис возвращает правила `expression.notation` (`prefix`/`infix`), `expression.power`, `tensor.brackets`, `tensor.depth`, `tensor.assignment` и `tensor.inventory`. Порядок работы можно запросить по `plan.grammar`, `plan.kernel`, `plan.runtime_api` и `plan.after_kernel`; общие операции интерпретатора — по `kernel.interpreter_jit`. У больших разделов передайте указанный ответом `sectionTooLarge` размер в `max_chars`. Для редакции 28 ноября `syntax.names` выдаёт грамматику буквальных идентификаторов, `syntax.name_keys` — договор выбора по строке, `plan.names` — приоритет в v3. Эти запросы читают текущие файлы и возвращают хеш раздела. Проверяйте фактическую фазу и версию связки отдельно через статус сервиса.
+Для редакции 27 ноября сервис возвращает правила `expression.notation` (приоритеты Expression), `expression.power`, `tensor.brackets`, `tensor.depth`, `tensor.assignment` и `tensor.inventory`. Порядок работы можно запросить по `plan.grammar`, `plan.kernel`, `plan.runtime_api` и `plan.after_kernel`; общие операции интерпретатора — по `kernel.interpreter_jit`. У больших разделов передайте указанный ответом `sectionTooLarge` размер в `max_chars`. Для редакции 28 ноября `syntax.names` выдаёт грамматику буквальных идентификаторов, `syntax.name_keys` — договор выбора по строке, `plan.names` — приоритет в v3. Эти запросы читают текущие файлы и возвращают хеш раздела. Проверяйте фактическую фазу и версию связки отдельно через статус сервиса.
 
 Проект следующего сервера описывают `runtime.agent_api`, `runtime.catalogue` и `runtime.mcp`. Это правила для реализации. Доступные сейчас инструменты и состояние связки по-прежнему показывает `service_status`. [API на LMX и переход клиентов](../../docs/runtime_server/MCP.md#development-parity).
 
@@ -180,3 +180,12 @@ CLI применяет ту же блокировку, permit и адаптер�
 обращения (MCP или CLI), запрос, статус, `ruleId` или источник, состояние окна, ошибки и исходный Request ID.
 
 Установка, конфигурация, ограничения и тесты сервиса: [README](README.md).
+
+<a id="docs-mcp-check"></a>
+## Проверка после правок документации
+
+Запросите `service_status` у работающего MCP. Для изменённых разделов каталога запросите `get_spec_rule` по ID. Сверьте путь, якорь, полный текст и SHA-256 раздела (`sectionHash`) с текущим файлом. Если правка затронула только файл вне каталога, проверьте одно действующее правило. Для проверки всего каталога сопоставьте ответы обоих stdio-серверов из корня LMX:
+
+```powershell
+build2/lmx_dev/venv/Scripts/python.exe -B tools/lmx_dev/native/verify.py build2/lmx_dev/native/lmx-dev.exe
+```

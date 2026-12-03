@@ -946,7 +946,7 @@ A declaration *executed inside an expression* retains ordinary declaration/admis
 <a id="operand-receiver"></a>
 ### User operators: three shapes and one consuming contract
 
-An executable lmx is recognized by `satisfies` against an ordinary operator template. Check the bilateral template first, then the unilateral templates. The supplied inputs are exactly:
+When translating a reached call, ordinary `satisfies` matches the resolved method’s DATA against the operator templates. The bilateral template is checked first, then the unilateral templates. Infix, prefix and suffix describe operator positions. Grouping requires no notation-switch call. The supplied inputs are exactly:
 
 | Shape | Inputs in order |
 | --- | --- |
@@ -990,7 +990,7 @@ After grouping, separate actuals are mapped to the known DATA places: `f((1), (2
 <a id="expression-notation"></a>
 #### Ordinary priority and `linear`
 
-Ordinary expressions retain their precedence, associativity and written groups, including right-associative `**`. The method `linear` evaluates its expression from left to right without priority comparisons at that level. Explicit groups retain their boundaries. The former expression-mode methods are removed; prefix, infix and suffix here name operator shapes. `linear` changes grouping order, not side count, argument roles, short-circuit contracts or the source graph.
+Ordinary expressions retain their precedence, associativity and written groups, including right-associative `**`. The method `linear` evaluates its expression from left to right without priority comparisons at that level. Explicit groups retain their boundaries. The `prefix` and `infix` notation switches have been removed; prefix, infix and suffix here name operator shapes. `linear` changes grouping order, not side count, argument roles, short-circuit contracts or the source graph.
 
 ```lmx
 int: normal 2 + 3 * 4

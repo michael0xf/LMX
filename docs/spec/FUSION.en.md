@@ -4,6 +4,8 @@ Array assignment copies elements into the existing destination storage after pre
 
 `fuse(expression)` is a standard receiver consuming one **RAW Expression** through the common mechanism. It requires a supported plan without materializing the plan's intermediate Array results. The final result, scalar values and small access descriptions are allowed. It does not promise no RAM traffic, mandatory register allocation or faster elapsed time for every input.
 
+The same Expression grouper supplies this RAW argument. For `S: 2 + 3`, both `10 * S` and the argument of `fuse(10 * S)` have the tree `10 * (2 + 3)`. Operator recognition, commas and anonymous group boundaries are resolved before the receiver checks whether it supports this plan.
+
 The complete normative contract is [TENSOR_EXPRESSIONS.md](TENSOR_EXPRESSIONS.md#fuse-contract). Ordinary Array operations are elementwise. `.(d)op` specifies one outer traversal; explicit depth 0 means maximum depth and scalar cells. `[op ...]` retains its selected indexed/whole-object contract inside fuse. General `.op` abbreviations and depth-based callable aliases are not used.
 
 ## 1. Initial capability boundary

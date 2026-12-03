@@ -6,6 +6,8 @@ In project prose, write the full language name as `Lingvamyxa (LMX)`. The short 
 
 **Merge incoming task packages by content.** Follow your personal instructions for delegation when inventorying a package, auditing the proposed merge, and checking the result. Compare each affected working file to the package base before editing. Preserve later changes and update the canonical sources for generated documentation. Keep task documents in `docs/tasks`; working documentation and plans link to the integrated contracts, never to their task copies.
 
+**Check MCP after documentation edits.** Call `service_status` on the running `lmx-dev` MCP server. Use `get_spec_rule` for each affected catalogue section and compare its text and `sectionHash` with the current Markdown. For an unindexed edit, smoke-test an indexed rule. [Stdio catalogue check](tools/lmx_dev/USAGE.md#docs-mcp-check)
+
 **Startup.** Read your personal `to_*.md` instructions and the [shared agent rules](AGENT_RULES.md), then wait for an assignment. For a plan v3 assignment, consult the [current first task](next_core_tasks_v3.md#grammar-first-20261126).
 
 Read and follow [the mandatory guide for all models](READ.ME), then [current working instructions](steps/current.md) and the mandatory [component build policy](to_fable2_fast_build.md). This policy supersedes older requirements for a whole bootstrap or full suite on every slice. Archive in `LMX_blog/` only the author’s technical language clarifications that directly affect the specification; exclude organizational messages. Follow the quotation rules in READ.ME.

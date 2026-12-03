@@ -2,7 +2,7 @@
 
 It receives graph objects, not source text. It is NOT an LMX parser, namespace,
 translator or runtime. The model checks fixed operator sides, pure grouping,
-static lmx splicing and a demand-controlled continuation for computed lmx.
+group boundaries and a demand-controlled continuation for computed lmx.
 The production target still has one main parser and one common grouper.
 """
 from dataclasses import dataclass, replace
@@ -179,6 +179,7 @@ class GraphView:
     def parent(self, node): raise NotImplementedError
     def fields(self, node): raise NotImplementedError
     def binding(self, node, context): raise NotImplementedError
+    def separator_after(self, owner, index): return False
 
     def is_lmx(self, node): return isinstance(node, LmxLink)
     def lmx_target(self, node, context): return node.target
@@ -220,12 +221,6 @@ class ExpansionSession:
             if isinstance(item, DeferredOccurrence):
                 self.pending = item
                 return item
-            if self.view.is_lmx(item):
-                target = self.view.lmx_target(item, self.context)
-                if choose_binding(self.view, target, self.context) is None:
-                    # Only replace the occurrence. The target and parent stay intact.
-                    self.items[self.index:self.index + 1] = list(self.view.fields(target))
-                    continue
             self.index += 1
             return item
         return ABSENT
@@ -248,7 +243,8 @@ class NeedsValue(RuntimeError):
 class Cursor:
     def __init__(self, owner, items):
         self.owner, self.items, self.index = owner, tuple(items), 0
-    def more(self): return self.index < len(self.items)
+        self.stop = len(self.items)
+    def more(self): return self.index < self.stop
     def peek(self): return self.items[self.index]
     def take(self):
         item = self.peek()
@@ -264,8 +260,7 @@ class Planner:
         node = self.view.resolve(item, context)
         if not self.view.is_structure(node):
             return Unit("atom", node, context, item)
-        # Only direct Frame nodes reach this rule; nonoperator lmx was spliced.
-        kind = ("group" if self.view.name(node) is None
+        kind = ("group" if self.view.is_lmx(item) or self.view.name(node) is None
                 or self.view.parent(node) is not context.lexical_parent else "receiver")
         return Unit(kind, node, context, item)
 
@@ -283,8 +278,11 @@ class Planner:
 
     def plan_ready(self, owner, items, context):
         cursor, result = Cursor(owner, items), []
-        while cursor.more():
-            result.append(self._unit(cursor, Limit(), context))
+        for end in range(1, len(cursor.items) + 1):
+            if end == len(cursor.items) or self.view.separator_after(owner, end - 1):
+                cursor.stop = end
+                while cursor.more():
+                    result.append(self._unit(cursor, Limit(), context))
         return tuple(result)
 
     def _node(self, item, context):
@@ -356,7 +354,7 @@ def normalize_expression(units, planner):
                 try:
                     children = tuple(prepare(x) for x in planner.plan(item.node, context))
                     anchor.items = children
-                    value = PreparedGroup(children)
+                    value = children[0] if len(children) == 1 else PreparedGroup(children)
                 finally:
                     del active[key]
             result = PreparedAtom((item,), value)

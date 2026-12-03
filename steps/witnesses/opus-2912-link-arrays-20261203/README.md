@@ -295,3 +295,17 @@ python -I -B dev/pointer_forms/codex/p2912/replay_step5.py compound-write NEW_CO
 python -I -B dev/pointer_forms/codex/p2912/replay_step5.py priority-query NEW_PRIORITY_DIR
 python -I -B dev/pointer_forms/codex/p2912/prepare_graph_rows.py --array-result GRAPH NEW_FIXTURES_DIR
 ```
+
+## Результат массива и граница следующей строки
+
+В частной сборке `c5value1` прошли 53 программы в трёх режимах `graph-check`. Составная запись через `\p` на следующей строке дала 9. Метод с договором `return: []char` вернул массив, и `sys\priority` прочитал из него ключ с приоритетом 100 за один вызов. При несовпадении элемента или длины фиксированного массива метод вернул ответ 4. Пропущенный вызов оставил счётчик равным нулю. Все 19 самопроверок ядра и три цикла печати и чтения DATA прошли. В прикладном наборе совпали 86 из 88 наблюдений, в контролях объявлений — 195 из 236. [159 исходов с хешами графов](compound-array-c5value1.tsv) · [Граница строки](../../../dev/pointer_forms/codex/p2912/step5-completed-frame-boundary.patch) · [Квадратные скобки и договор результата](../../../dev/pointer_forms/codex/p2912/step5-array-result-type.patch)
+
+Дополнительный контроль вызвал метод и отбросил результат. `return: @Storage\symbol` ошибочно прошёл договор `[]char`, и вызывающий код успел записать 9. Контроль через `length` ранее давал ожидаемый отказ 4 уже у потребителя. Для правой группы `009` явный вызов `Ops\weighted(@2; 0; @Pair)` один раз вошёл в тело и остановился с ответом 2. Ядро вернуло зарегистрированную ссылку вида 7 на целый элемент вида 1. Компактная запись `@(3 4)` дала длину 3, раздельная `@ (3 4)` дала 2. [Входы и результаты до исправления](group-data-and-array-discard-before.tsv) · [Вызовы с группой](../../../dev/pointer_forms/codex/p2912/controls/operator_group_data.lm3) · [Вызов с отброшенным результатом](../../../dev/pointer_forms/codex/p2912/controls/array_result_discard.lm3)
+
+Следующая команда восстанавливает все 1939 входов `c5value1`. SHA-256 манифеста равен `6f495158fe0a1960230c46edc5266f3d73ef2b1dffbaa6e8ef964cd3a5a2a608`. Для двух новых наборов генератор закрепляет ожидаемые фазы и значения по правилам и берёт начальный граф до исполнения. Каждая команда записи требует нового каталога назначения. [Короткая сборка s5](../../../to_fable2_fast_build.md#s5-quick)
+
+```text
+python -I -B dev/pointer_forms/codex/p2912/replay_step5.py array-result NEW_TREE_DIR
+python -I -B dev/pointer_forms/codex/p2912/prepare_graph_rows.py --group-data GRAPH NEW_GROUP_DIR
+python -I -B dev/pointer_forms/codex/p2912/prepare_graph_rows.py --array-result-discard GRAPH NEW_DISCARD_DIR
+```

@@ -1,0 +1,83 @@
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2
+@@ -546,6 +546,15 @@
+         count := count + 1U
+     if: source != 0
+         cursor := lm_graph_next_active(lm_graph_p0_first(source))
++    # Keep the square records in a written result TYPE. The same return record is
++    # available in DATA and CODE; its consumer selects the role at execution.
++    int: result_pieces 0
++    if: head = state\w_return && cursor != 0 && lm_graph_count_active(source) >= 2U
++        c.LmP0Node@: first lm_graph_p0_value(cursor)
++        if: first\kind = c.LM_P0_NODE_STRUCTURE && (first\flags & c.LM_P0_NODE_SQUARE) != 0U
++            result_pieces := lm_graph_pieces_chain(source)
++        ---
++    ---
+     # The written name of a declaration is its first argument, not the left operand of its initializer.
+     if: cursor != 0 && (head = state\w_int || head = state\w_at || declared != 0)
+         status := lm_graph_build_node(g, 0, scope, lm_graph_p0_value(cursor), described, @ items[count])
+@@ -560,6 +569,18 @@
+         here := described
+         if: head = c.lmx_graph_intern("cast", 4U) && count = 0U
+             here := 1
++        if: result_pieces != 0
++            c.LmP0Node@: piece lm_graph_p0_value(cursor)
++            if: piece\kind = c.LM_P0_NODE_STRUCTURE && (piece\flags & c.LM_P0_NODE_SQUARE) != 0U
++                status := lm_graph_build_square(g, scope, piece, @ items[count])
++            else:
++                status := lm_graph_build_node(g, 0, scope, piece, described, @ items[count])
++            ---
++            cursor := lm_graph_next_active(lm_graph_p0_next(cursor))
++            if: status = 0
++                count := count + 1U
++            continue
++        ---
+         if: body_part != 0 && lm_graph_return_tail(tail) != 0U && lm_graph_last_structure(cursor) != 0
+             absorbed := 1
+             status := lm_graph_build_sequence(g, 0, scope, lm_graph_p0_structure(lm_graph_p0_value(cursor)), 0, 0, tail, described, 0, @ items[count])
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -6805,6 +6805,18 @@
+     described := (cast: (c.Lmx@) c.lmx_graph_part(g, (cast: (@) data), (cast: (char@) state\w_return)))
+     if: described = 0 || c.lmx_graph_kind(g, (cast: (@) described)) != 4 || c.lmx_graph_count(described) = 0U
+         return: 0
++    # A square in a result contract is the written TYPE constructor. Compose
++    # literal axes with the same element lookup and TYPE operation as declarations.
++    if: c.lmx_graph_record_class(g, c.lmx_graph_get_in(g, described, 0U)) = c.LMX_TYPE_CTOR_SQUARE
++        c.Lmx@: base lmx_graph_array_base(g, data, (cast: (@) described), 1)
++        char@: last c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, described, c.lmx_graph_count(described) - 1U))
++        c.Lmx@: contract 0
++        if: last != 0 && last[0] != 64 && base = 0
++            return: 0
++        if: c.lmx_graph_pieces_compose(g, described, 0U, base, @ contract) != 0
++            return: 0
++        return: contract
++    ---
+     while: i < c.lmx_graph_count(described)
+         if: c.lmx_graph_declaration_place_name(g, c.lmx_graph_get_in(g, described, i)) = 0
+             return: 0
+@@ -6848,6 +6860,15 @@
+     described := lmx_graph_result_description(g, code)
+     if: described = 0
+         return: 5
++    int: ctor 0
++    if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), described, @ ctor, 0, 0, 0) != 0 && ctor = c.LMX_TYPE_CTOR_ARRAY
++        if: value\ref = 0 || c.lmx_graph_dense_array(g, value\ref) = 0
++            return: 4
++        c.Lmx@: actual c.lmx_types_record_reference(g\arena, value\ref)
++        if: actual = 0 || c.lmx_types_admits(g\arena, described, actual) = 0
++            return: 4
++        return: 0
++    ---
+     if: value\kind = c.LMX_WALK_VALUE_REFERENCE && c.lmx_graph_kind(g, (cast: (@) value\ref)) = 4
+         structure := value\ref
+     else:
+@@ -6989,7 +7010,7 @@
+     size_t: i 0U
+     int: status 0
+     described := lmx_graph_result_description(g, code)
+-    if: described = 0 || n != c.lmx_graph_count(described)
++    if: described = 0 || c.lmx_types_is_description(g\arena, (cast: (@) described)) != 0 || n != c.lmx_graph_count(described)
+         return: 5
+     made := c.lmx_graph_lmx(g, 0, n)
+     if: made = 0

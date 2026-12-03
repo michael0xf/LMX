@@ -16,6 +16,8 @@
     python -I -B prepare_graph_rows.py --compound-numeric GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --priority-query GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --array-result GRAPH NEW_DIR
+    python -I -B prepare_graph_rows.py --array-result-discard GRAPH NEW_DIR
+    python -I -B prepare_graph_rows.py --group-data GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --compound-places GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --declaration-forms GRAPH MIGRATED_SOURCE NEW_DIR
     python -I -B prepare_graph_rows.py --deref-places GRAPH_C5DIR2 NEW_DIR
@@ -507,6 +509,18 @@ if __name__ == "__main__":
                  ("argument", 0, (9, 1, 0, 9)), ("skipped", 0, (0, 0, 0, 0))]
         prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(), "link_operator_consumption",
                              "link_consumption_", ("seen", "calls", "reads", "place"), cases)
+    elif len(sys.argv) == 4 and sys.argv[1] == "--group-data":
+        cases = [
+            ("named", 0, (234, 1)), ("spaced", 0, (234, 1)), ("compact", 0, (234, 1)),
+            ("compact_count", 0, (2, 1)), ("named_count", 0, (2, 1)), ("direct", 0, (34, 0)),
+            ("outside", 7, (0, 0)), ("skipped", 0, (0, 0)),
+        ]
+        prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(),
+                             "operator_group_data", "group_data_", ("seen", "calls"), cases)
+    elif len(sys.argv) == 4 and sys.argv[1] == "--array-result-discard":
+        cases = [("value", 0, (9, 1)), ("pointer", 4, (0, 1)), ("wrong_element", 4, (0, 1))]
+        prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(),
+                             "array_result_discard", "discard_array_", ("seen", "calls"), cases)
     elif len(sys.argv) == 4 and sys.argv[1] == "--array-result":
         cases = [
             ("direct", 0, (1, 1)), ("sized", 0, (2, 1)), ("wrong_element", 4, (0, 1)),

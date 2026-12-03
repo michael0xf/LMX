@@ -1,0 +1,18 @@
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2
+@@ -333,6 +333,15 @@
+         status := lm_graph_build_node(g, 0, scope, nd, described, @ left)
+         if: status != 0
+             return: status
++        ---
++        # P0 has closed this short Frame and selected its next sibling. A new line
++        # at the same or an outer column starts another occurrence in this body.
++        if: nd\kind = c.LM_P0_NODE_FRAME && cursor[0] != 0
++            c.LmP0Frame@: complete lm_graph_p0_frame(nd)
++            c.LmP0Node@: following lm_graph_p0_value(cursor[0])
++            if: (complete\flags & c.LM_P0_FRAME_COLON) != 0U && following\span\line > nd\span\line && following\span\column <= nd\span\column
++                boundary[0] := 1
++            ---
+         ---
+     ---
+     while: cursor[0] != 0 && boundary[0] = 0

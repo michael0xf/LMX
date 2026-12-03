@@ -1,0 +1,34 @@
+Observed:
+    int: seen 0
+    int: calls 0
+Plain:
+    int: y 4
+    return: int
+    get:
+        return: y
+    end: get
+Signature:
+    int: x 3
+    return: int
+Factory:
+    return: @
+    signature:
+        Observed\calls := Observed\calls + 1
+        return: @Signature
+    end: signature
+Composed:
+    copy(Factory\signature())
+    get:
+        return: x
+    end: get
+Args:
+    8
+Case:
+    control:
+        Observed\seen := call(code := @(Plain\get))
+    control_args:
+        Observed\seen := call(args := @Args; code := @(Plain\get))
+    explicit:
+        Observed\seen := call(code := @(Composed\get))
+    with_args:
+        Observed\seen := call(args := @Args; code := @(Composed\get))

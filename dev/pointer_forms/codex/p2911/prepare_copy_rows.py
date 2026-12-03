@@ -1,6 +1,6 @@
 """Prepare 29.11.2 graph rows before executing the first copy candidate.
 
-    python -I -B dev/pointer_forms/codex/p2911/prepare_copy_rows.py [--namespace | --data-arguments | --sources | --parent | --lifetime | --data-result] GRAPH NEW_DIRECTORY
+    python -I -B dev/pointer_forms/codex/p2911/prepare_copy_rows.py [--namespace | --data-arguments | --sources | --nested-sources | --parent | --lifetime | --data-result | --explicit-call] GRAPH NEW_DIRECTORY
 """
 from pathlib import Path
 import runpy
@@ -76,12 +76,25 @@ SUITES = {
         ("mixed_position", 0, 3, 123, 1),
         ("mixed_names", 0, 3, 789, 1),
     )),
+    "--explicit-call": ("copy_explicit_call", "x", 3, "copy_explicit_", (
+        ("control", 0, 3, 4, 0),
+        ("control_args", 0, 3, 8, 0),
+        ("explicit", 0, 3, 3, 1),
+        ("with_args", 0, 3, 8, 1),
+    )),
     "--data-result": ("copy_data_result", "x", 3, "copy_return_", (
         ("inspect_result", 0, 3, 12, 0),
         ("returned", 0, 3, 3, 1),
         ("supplied", 0, 3, 8, 1),
         ("inspect_conflict", 0, 3, 13, 0),
         ("duplicate", 2, 3, 0, 1),
+    )),
+    "--nested-sources": ("composition_nested_sources", "x", 3, "composition_nested_", (
+        ("named", 0, 3, 3, 0),
+        ("extra", 5, 3, 0, 0),
+        ("deep", 0, 3, 37, 0),
+        ("held", 0, 3, 12, 0),
+        ("deferred", 0, 3, 3, 1),
     )),
     "--sources": ("composition_sources", "x", 3, "composition_", SOURCE_CASES),
     "receiver": ("shallow_copy", "item", 7, "copy_", CASES),

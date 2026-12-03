@@ -20,18 +20,21 @@ FILES = {
     "src/l2src/l2_graph_build.lm2": SONNET,
     "src/l2src/lmx_graph_run.lm2": HELPER,
 }
-PATCHES = (
+LOCAL_LINK = (
     "step5-structure-address", "step4-retained-pointer", "step4-model-formal",
     "step4-code-word", "step4-for-header", "step5-link-result",
-    "step5-returned-link-address", "step4-bare-flow", "step5-local-link", "step5-link-array",
-    "step5-link-formal", "step5-link-raw-array",
+    "step5-returned-link-address", "step4-bare-flow", "step5-local-link",
 )
-# Last patch and SHA-256 of the entire resulting inputs.sha256, including the test corpus.
+LINK_ARRAY = (*LOCAL_LINK, "step5-link-array")
+LINK_FORMAL = (*LINK_ARRAY, "step5-link-formal")
+RAW_ARRAY = (*LINK_FORMAL, "step5-link-raw-array")
+# Ordered inputs and SHA-256 of the entire resulting manifest, including the test corpus.
 CHECKPOINTS = {
-    "local-link": ("step5-local-link", "12cb24d54fbde26629d04661a19ead6fc80cb82b746489a0786f7d44f2dd3d74"),
-    "link-array": ("step5-link-array", "21ab3ac37454e70da9700c984978cc68c7ce0876f6fa83dfd79d1cb40b46b2e3"),
-    "link-formal": ("step5-link-formal", "b0fd093391041fd025c9fabb04b4987cc7961ddf931e853c3130bddcb4ccd5fb"),
-    "raw-array": ("step5-link-raw-array", "ca4ac4e836bc3fdf08a12330c48cc731e99613f7a6adff86e3c503117c1ee243"),
+    "local-link": (LOCAL_LINK, "12cb24d54fbde26629d04661a19ead6fc80cb82b746489a0786f7d44f2dd3d74"),
+    "link-array": (LINK_ARRAY, "21ab3ac37454e70da9700c984978cc68c7ce0876f6fa83dfd79d1cb40b46b2e3"),
+    "link-formal": (LINK_FORMAL, "b0fd093391041fd025c9fabb04b4987cc7961ddf931e853c3130bddcb4ccd5fb"),
+    "raw-array": (RAW_ARRAY, "ca4ac4e836bc3fdf08a12330c48cc731e99613f7a6adff86e3c503117c1ee243"),
+    "stream": ((*RAW_ARRAY, "step5-link-stream"), "59300dda7d6b42239c9a3de22bedba7eebe7affb13eaf60a4eec36ec531720a1"),
 }
 
 
@@ -46,8 +49,8 @@ def replay(checkpoint, out):
         path = out / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(subprocess.check_output(["git", "show", f"{BASE_COMMIT}:{rel}"], cwd=ROOT))
-    final, expected = CHECKPOINTS[checkpoint]
-    for name in PATCHES[: PATCHES.index(final) + 1]:
+    patches, expected = CHECKPOINTS[checkpoint]
+    for name in patches:
         subprocess.run(["git", "apply", "--no-index", "--whitespace=error", HERE / (name + ".patch")],
                        cwd=out, check=True)
     kernel = out / "kernel"

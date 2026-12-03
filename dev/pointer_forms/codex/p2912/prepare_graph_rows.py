@@ -6,6 +6,7 @@
     python -I -B prepare_graph_rows.py --live-addresses GRAPH_C5FORM1 GRAPH_C5ARR1 NEW_DIR
     python -I -B prepare_graph_rows.py --stream GRAPH_C5LOCAL5 NEW_DIR
     python -I -B prepare_graph_rows.py --stream-edges GRAPH_C5DIR2 NEW_DIR
+    python -I -B prepare_graph_rows.py --stream-scope GRAPH_C5STREAM3 NEW_DIR
     python -I -B prepare_graph_rows.py --operators GRAPH_C5DIR2 NEW_DIR
     python -I -B prepare_graph_rows.py --deref-places GRAPH_C5DIR2 NEW_DIR
     python -I -B prepare_graph_rows.py --deref-addresses GRAPH_C5FORM1 GRAPH_C5ARR1 NEW_DIR
@@ -73,6 +74,10 @@ STREAM_CASES = {
 }
 
 # Each tuple is the required run diagnostic and the final seen value. No producer is called.
+STREAM_SCOPE = {
+    "nested": (0, (1274, 0)), "math": (0, (1374, 0)), "produced": (0, (1674, 1)),
+    "restore": (0, (1283, 0)), "missing": (3, (0, 0)), "caller": (0, (1984, 0)),
+}
 STREAM_EDGES = {
     "held": (0, 1274), "repeated": (0, 2727), "scope": (0, 1274),
     "address": (0, 2), "pointer": (0, 2), "suffix": (0, 1274), "empty_named": (0, 1274),
@@ -319,6 +324,10 @@ def prepare_typed_links(early, local, out):
 if __name__ == "__main__":
     if len(sys.argv) == 5 and sys.argv[1] == "--typed-links":
         prepare_typed_links(*(Path(value).resolve() for value in sys.argv[2:]))
+    elif len(sys.argv) == 4 and sys.argv[1] == "--stream-scope":
+        cases = [(name, code, values) for name, (code, values) in STREAM_SCOPE.items()]
+        prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(), "link_stream_scope",
+                             "link_scope_", ("seen", "calls"), cases)
     elif len(sys.argv) == 4 and sys.argv[1] == "--operators":
         cases = [(name, 0, values) for name, values in OPERATOR_CASES.items()]
         prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(), "link_operator", "link_operator_",

@@ -84,6 +84,12 @@ fn: lm_graph_emit_declared (c.FILE@: f; size_t: id; size_t: target) int
     return: 0
 end: lm_graph_emit_declared
 
+sub: lm_graph_emit_separator (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: source; size_t: slot; char@: holder)
+    if: c.lmx_graph_separator_after(g, source, slot) != 0
+        c.fprintf(f, "        if: lmx_graph_mark_separator(l2_g, (cast: (@: Lmx) %s), %zuU) != 0\n            return: 1\n", holder, slot)
+    return
+end: lm_graph_emit_separator
+
 # One temporary source-address map covers the emitted graph, primitives and uninitialized referents. Each live
 # address is allocated once; subsequent edges use that generated local. The map is destroyed by this translation.
 fn: lm_graph_emit_node (c.LmxGraph@: g; c.FILE@: f; @: value; c.LmxCopyMap@: map; size_t@: next; size_t@: out) int
@@ -276,6 +282,7 @@ fn: lm_graph_emit_node (c.LmxGraph@: g; c.FILE@: f; @: value; c.LmxCopyMap@: map
                 status := lm_graph_emit_node(g, f, field, map, next, @ target)
                 if: status = 0 && target != 0U
                     c.fprintf(f, "        if: lmx_graph_put_in(l2_g, (cast: (@: Lmx) l2_gv%zu), %zuU, l2_gv%zu) != 0\n            return: 1\n", id, j, target)
+                    lm_graph_emit_separator(g, f, inner, j, local)
                 else:
                     status := 1
                 ---
@@ -450,6 +457,7 @@ fn: lm_graph_emit_value (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: source; @: value; c
         return: 1
     if: status = 0
         c.fprintf(f, "        if: lmx_graph_put_in(l2_g, %s, %zuU, l2_gv%zu) != 0\n            return: 1\n", holder, k, id)
+        lm_graph_emit_separator(g, f, source, k, holder)
     return: status
 end: lm_graph_emit_value
 

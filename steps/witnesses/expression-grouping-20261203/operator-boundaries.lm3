@@ -36,3 +36,11 @@ Case:
         Two\take(1 + 2, 3 Ops\myOperator (1, 2, 3) + 4)
     adjacent:
         Two\take(1 + 2  3 Ops\myOperator (1, 2, 3) + 4)
+    connected:
+        One\take(1 Ops\myOperator (1, 2, 3))
+    missing_left:
+        One\take(1, Ops\myOperator (1, 2, 3))
+    missing_left_two:
+        Two\take(1, Ops\myOperator (1, 2, 3))
+    missing_right:
+        Two\take(1 Ops\myOperator, (1, 2, 3))

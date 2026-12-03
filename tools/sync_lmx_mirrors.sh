@@ -1,17 +1,18 @@
 #!/bin/sh
-# Копирование рабочего дерева LMX в локальные зеркала Bitbucket и GitLab.
+# Копирование LMX в зеркала Bitbucket и GitLab и подготовка сайта Bitbucket.
 set -eu
 
 base=/Users/mtk0xf/nyahska_planet/git
 source_dir=$base/LMX
 bitbucket=$base/bb/lmx
 gitlab=$base/gitlab/lmx
+public_repo=$base/bb/mtkravchenko.bitbucket.io
 
 if [ "$#" -ne 0 ]; then
     echo "Запустите скрипт без аргументов." >&2
     exit 2
 fi
-for repo in "$source_dir" "$bitbucket" "$gitlab"; do
+for repo in "$source_dir" "$bitbucket" "$gitlab" "$public_repo"; do
     if [ ! -d "$repo" ] || [ ! -e "$repo/.git" ]; then
         echo "Не найден репозиторий: $repo" >&2
         exit 1
@@ -20,8 +21,9 @@ done
 
 # Проверяются только ресурсы сайта и скрипты. Ссылки в документации — часть текста.
 site_url='michael0xf\.github\.io|michael0xf\.gitlab\.io|lmx-ff21e8\.gitlab\.io|mtkravchenko\.bitbucket\.io|(github\.com/michael0xf|gitlab\.com/michael0xf|bitbucket\.org/mtkravchenko)/(lmx|lastcontact)([^[:alnum:]_-]|$)'
-list=$(mktemp "${TMPDIR:-/tmp}/sync-lmx.XXXXXXXX")
-trap 'rm -f "$list"' EXIT
+work=$(mktemp -d "${TMPDIR:-/tmp}/sync-lmx.XXXXXXXX")
+list=$work/files
+trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 cd "$source_dir"
 
@@ -60,3 +62,8 @@ for mirror in "$bitbucket" "$gitlab"; do
     # Директории копируются без рекурсивного обхода rsync: каждый путь уже в списке.
     rsync -dltpc -0 --files-from="$list" -- "$source_dir/" "$mirror/"
 done
+
+printf '%s → %s/lmx/\n' "$bitbucket" "$public_repo"
+# Сборщик берёт документы и адреса сайта из зеркала Bitbucket.
+python3 "$bitbucket/tools/build_site_index.py" --publish-to "$work/site"
+rsync -rltpc --delay-updates -- "$work/site/" "$public_repo/lmx/"

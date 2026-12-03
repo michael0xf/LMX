@@ -1,0 +1,42 @@
+Original:
+    int: x 3
+Other:
+    int: y 7
+One:
+    @Original
+Pair:
+    @Original
+    @Other
+Observed:
+    int: seen 0
+    int: calls 0
+Factory:
+    return: lmx
+    one:
+        Observed\calls := Observed\calls + 1
+        return: @One
+    end: one
+NamedOne:
+    lmx: step @One
+NamedPair:
+    lmx: step @Pair
+Held:
+    @: step @Pair
+Deferred:
+    lmx: step Factory\one()
+Case:
+    named:
+        @: whole (copy(NamedOne))
+        Observed\seen := whole\x
+    extra:
+        @: whole (copy(NamedPair))
+        Observed\seen := length(whole)
+    deep:
+        @: whole merge(NamedPair)
+        Observed\seen := whole\x * 10 + whole\y
+    held:
+        @: whole (copy(Held))
+        Observed\seen := length(whole) + 10
+    deferred:
+        @: whole (copy(Deferred))
+        Observed\seen := whole\x

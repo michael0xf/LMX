@@ -34,6 +34,7 @@ CHECKPOINTS = {
     "link-array": (LINK_ARRAY, "21ab3ac37454e70da9700c984978cc68c7ce0876f6fa83dfd79d1cb40b46b2e3"),
     "link-formal": (LINK_FORMAL, "b0fd093391041fd025c9fabb04b4987cc7961ddf931e853c3130bddcb4ccd5fb"),
     "raw-array": (RAW_ARRAY, "ca4ac4e836bc3fdf08a12330c48cc731e99613f7a6adff86e3c503117c1ee243"),
+    "deref-place": ((*RAW_ARRAY, "step4-dereferenced-place"), "0e6f9f764a5dbfea75fb667d0187ee98b19b23cf2480fc2d332450a0f6cc898e"),
     "stream": ((*RAW_ARRAY, "step5-link-stream"), "59300dda7d6b42239c9a3de22bedba7eebe7affb13eaf60a4eec36ec531720a1"),
 }
 

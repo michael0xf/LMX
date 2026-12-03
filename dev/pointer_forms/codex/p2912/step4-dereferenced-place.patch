@@ -1,0 +1,129 @@
+--- a/dev/pointer_forms/sonnet/s5/tools/build.lm2
++++ b/dev/pointer_forms/sonnet/s5/tools/build.lm2
+@@ -2402,7 +2402,7 @@
+     char@@: checks_names c.calloc(5U, sizeof(char@))
+     char@@: convert_impl_names c.calloc(72U, sizeof(char@))
+     char@@: language_names c.calloc(3U, sizeof(char@))
+-    char@@: graph_names c.calloc(157U, sizeof(char@))
++    char@@: graph_names c.calloc(158U, sizeof(char@))
+     char@@: graph_run_names c.calloc(102U, sizeof(char@))
+     char@: src txt_path(stage, "src")
+     if: list_names = 0 || range_names = 0 || pool_names = 0 || block_names = 0 || arena_names = 0 || src = 0
+@@ -2497,6 +2497,7 @@
+     graph_names[154] := "lmx_graph_receive_link"
+     graph_names[155] := "lmx_graph_link_type"
+     graph_names[156] := "lmx_graph_array_from_link"
++    graph_names[157] := "lmx_graph_deref_form"
+     graph_names[58] := "lmx_graph_index_form"
+     graph_names[59] := "lmx_graph_index"
+     graph_names[60] := "lmx_graph_index_write"
+@@ -3660,7 +3661,7 @@
+     language_names[2] := "lmx_language_call_word"
+     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_language_words", language_names, 3, 1) != 0
+         return: 1
+-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 157, 1) != 0
++    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 158, 1) != 0
+         return: 1
+     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 102, 1) != 0
+         return: 1
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2
+@@ -6086,6 +6086,15 @@
+ end: lmx_graph_ref
+
+ # Is left the index the builder makes of an attached `base[index]`: the unnamed expression [base, [], index]? 1 or 0.
++# A unary dereference selects a place when it is the left operand of assignment.
++fn: lmx_graph_deref_form (c.LmxGraph@: g; @: left) int
++    c.LmxGraphState@: state lmx_graph_state()
++    c.Lmx@: expression (cast: (c.Lmx@) left)
++    if: state = 0 || lmx_graph_kind(g, left) != 4 || lmx_graph_name_of(g, left) != 0 || lmx_graph_count(expression) != 2U
++        return: 0
++    return: (cast: (int) (lmx_graph_word_text(g, lmx_graph_get_in(g, expression, 0U)) = state\w_deref))
++end: lmx_graph_deref_form
++
+ fn: lmx_graph_index_form (c.LmxGraph@: g; @: left) int
+     c.LmxGraphState@: state lmx_graph_state()
+     c.Lmx@: expression (cast: (c.Lmx@) left)
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2
+@@ -2147,7 +2147,8 @@
+         return: 0
+     # A number atom on the right side (Fable 19.1): the emitted code takes the interpreter's one assignment, which
+     # selects the place and writes a leaf by lmx_graph_leaf_store_atom -- a frame variable included.
+-    if: lm_graph_atom_right(g, statement) != 0
++    # Graph-level writes through a pointer share place selection with a read through the same pointer.
++    if: lm_graph_atom_right(g, statement) != 0 || (raw = 0 && c.lmx_graph_deref_form(g, left) != 0)
+         c.fputs("        if: lmx_graph_eval_assignment(l2_g, lmx_call_code, ", f)
+         status := lm_graph_emit_address(g, f, code, statement)
+         c.fprintf(f, ", %d) != 0\n            %s\n", mode, leave_failure)
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -3296,6 +3296,41 @@
+     return: 0
+ end: lmx_graph_eval_index_parts
+
++# Resolve the unary PLACE before the RHS. The pointer can be rebound by the RHS, so keep its
++# original target live until the target's own scalar, pointer or Array contract has received the value.
++fn: lmx_graph_eval_deref_write (c.LmxGraph@: g; c.Lmx@: code; @: left; @: operand) int
++    @: target void 0
++    @: value void 0
++    @: atom void 0
++    int: pointer 0
++    int: status lmx_graph_eval_value(g, code, left, @ target)
++    c.LmxExecutionRoots: roots
++    c.LmxExecutionRoots@: mark 0
++    if: status != 0
++        return: status
++    pointer := c.lmx_graph_pointer_leaf(g, target)
++    if: pointer = 0 && c.lmx_graph_kind(g, target) != 10 && lmx_graph_scalar_pool(g, target) = 0 && c.lmx_graph_dense_array(g, target) = 0
++        return: 4
++    if: pointer = 0 && c.lmx_graph_kind(g, target) = 10 && c.lmx_graph_dense_array(g, target) = 0
++        atom := lmx_graph_ungroup(g, operand)
++        if: c.lmx_graph_kind(g, atom) = 1 || lmx_graph_scalar_pool(g, atom) != 0
++            return: c.lmx_graph_leaf_store_atom(g, target, atom)
++        ---
++    ---
++    mark := c.lmx_execution_roots_mark(g\arena)
++    c.lmx_execution_roots_push(g\arena, @ roots, 0, 0U, 0, 0U, target, 0)
++    status := lmx_graph_read_received_value(g, code, operand, 0, @ value)
++    if: status = 0
++        if: pointer != 0
++            status := c.lmx_graph_pointer_assign(g, target, value)
++        else:
++            status := lmx_graph_scalar_store_cell(g, target, value)
++        ---
++    ---
++    c.lmx_execution_roots_restore(g\arena, mark)
++    return: status
++end: lmx_graph_eval_deref_write
++
+ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; int: mode) int
+     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+     @: left void c.lmx_graph_get_in(g, statement, 1U)
+@@ -3316,6 +3351,8 @@
+     int: status 0
+     if: state = 0 || c.lmx_graph_count(statement) != 3U
+         return: 2
++    if: name = 0 && c.lmx_graph_deref_form(g, left) != 0
++        return: lmx_graph_eval_deref_write(g, code, left, c.lmx_graph_get_in(g, statement, 2U))
+     if: name = 0 && c.lmx_graph_index_form(g, left) != 0
+         return: lmx_graph_eval_index_write(g, code, (cast: (c.Lmx@) left), c.lmx_graph_get_in(g, statement, 2U))
+     if: name != 0
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2
+@@ -652,13 +652,13 @@
+     return: status
+ end: lm_graph_build_indexed
+
+-# A written selector -- `name` or `owner\field...` -- as the graph's value: a word, or the nested path [owner, \, field]
++# A written selector (name, path, index or prefix dereference) as the graph's value: a word, or the nested path [owner, \, field]
+ # (the same Lmx every path expression has, §3.3). Compound selectors reuse P0 and the one expression builder;
+ # a separate splitter cannot discard exact-identifier boundaries. 0 and out, 1 without memory, 2 for invalid text.
+ fn: lm_graph_build_selector (c.LmxGraph@: g; const: (char@: bytes); size_t: text_size; @@: out) int
+     @: left void 0
+     out[0] := 0
+-    if: lm_graph_path_text(bytes, text_size) != 0 || lm_graph_index_text(bytes, text_size) != 0 || c.memchr((cast: (const: @) bytes), 96, text_size) != 0
++    if: (text_size > 1U && bytes[0] = 92) || lm_graph_path_text(bytes, text_size) != 0 || lm_graph_index_text(bytes, text_size) != 0 || c.memchr((cast: (const: @) bytes), 96, text_size) != 0
+         return: lm_graph_build_indexed(g, bytes, text_size, out)
+     if: text_size = 0U
+         return: 2

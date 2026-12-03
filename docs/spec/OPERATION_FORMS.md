@@ -189,7 +189,7 @@ Resize:
 | `parent`, `length`, `sys\native/storage/capacity/typeof/indexof` | Реальная запись/identity и текущий фактический тип. Нулевой вариант относится к исходной DATA, не DATA адаптера. |
 | `sys\descriptor` | Каноническая системная TypeRef → та же неизменяемая Structure описания типа; эта ветвь имеет приоритет для системного TYPE. Обычный Array/Structure VALUE → три живых адреса основного Lmx. `sys\descriptor(typeof(obj))` не ищет int-код и не выделяет второй дескриптор экземпляра. Нулевая форма сохраняет исходную DATA. |
 | `sys\resize`, `sys\reserve`, Array mutation | Настоящая цель и её storage profile, прежний результат/отказы. |
-| `sys\changeParent`, `sys\moveStruct` | Настоящая Structure по её адресу: меняются поле `parent` заголовка и элементы владельцев. Без копии; имя и native остаются при адресе. |
+| `sys\changeParent`, `moveField` | Настоящая Structure по её адресу: меняются поле `parent` заголовка и элементы владельцев. Без копии; имя и native остаются при адресе. |
 | `sys\check/checkL3/translate/compile/toLmx/fromLmx` | Graph/text, phase policy и explicit compilation; осмотр не запускает программу. |
 | `sys\assert`, `sys\endturn`, `print/log/error` | Сохранить вид диагностики, system exit, cleanup; не делать всё recoverable throw. |
 | `post`, `ask`, `answer`, `timeout`, `undelivered`, `unanswered`, `send`, `receive` | Exchange DATA, отложенные вызовы/handlers, Message owner; подготовка целого описания до publish. |

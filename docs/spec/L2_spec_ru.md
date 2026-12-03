@@ -203,7 +203,7 @@ sys\native(S) возвращает обычный native-дескриптор и
 `S\rank` и `S\shape` обращаются к обычным записанным полям без псевдополей.
 
 sys\changeParent(Struct, Parent) записывает Parent в поле parent заголовка Struct и больше ничего не меняет.
-sys\moveStruct(Struct, Parent, index) переносит Structure в элемент Parent[index], меняет её parent и освобождает
+moveField переносит Structure в элемент Parent[index], меняет её parent и освобождает
 элемент прежнего родителя. [Норма](LMX_semantics.ru.md#system-change-parent).
 
 Выбранная Structure выполняет CODE, а её фактический родитель выполняет DATA ([§11](#call-receivers)); `node` —

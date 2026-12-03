@@ -483,9 +483,9 @@ unrelated technical structure. Call takes args/code, and `node` retains its lexi
 <a id="change-parent"></a>
 `sys\changeParent(Struct, Parent)` stores `Parent` into the `parent` header field of `Struct` and
 changes nothing else. Merge initializes parents of copied Structures through its common map; copy retains original targets and parents.
-`sys\moveStruct(Struct, Parent, index)` moves a Structure in the lexical tree: it stores its address
+`moveField` moves a Structure in the lexical tree: it stores its address
 into the element `Parent[index]`, changes `parent` and empties the element of the former parent.
-Both receivers are thin operations over the header and the elements; they introduce no new field,
+Both methods are thin operations over the header and the elements; they introduce no new field,
 table or mechanism. In the array role a Structure is assigned as is, directly by indexes and
 addresses: `myStruct[0] := templates[0]` stores an address without a copy, and a `{type value}`
 record has no parent (the author's clarifications of 2026-11-30).
@@ -871,8 +871,7 @@ rows for dead records.
 A node's name is not used during execution: the table `{address → name}` serves printing the graph as
 text and the input boundaries, and execution works with addresses and indexes. The name in a table row
 is a pointer to a string of the common name table (§4), so equal names of different records share one
-string. The address in a table row is the address of the slot in `storage`. A name is looked for only when LMX
-text is printed. A pointer to a Structure holds the address of the Structure itself, not of the slot, so when
+string. The address in a table row is the address of the slot in `storage`. A system method retrieves the name for a known address. Searching the compilation catalogue by name returns all matching occurrences. A pointer to a Structure holds the address of the Structure itself, not of the slot, so when
 the source `@Struct: ptr @Struct` is printed the name of the Structure is found through a second table
 `{address of the Structure → address of the slot}`. It stays valid: declarations of Structures do not change and
 addresses do not move. The arena does not move in memory: addresses of live records do not change, and table rows

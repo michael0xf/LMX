@@ -279,3 +279,19 @@ python -I -B dev/pointer_forms/codex/p2912/replay_step5.py coordinate-fixtures N
 python -I -B dev/pointer_forms/codex/p2912/prepare_graph_rows.py --compound-numeric GRAPH NEW_DIR
 python -I -B dev/pointer_forms/codex/p2912/prepare_graph_rows.py --priority-query GRAPH NEW_DIR
 ```
+
+## Составная запись и готовый приоритет
+
+На частной полной сборке `c5compound2` канонический `002` даёт 91 и вызывает `Factory\produce` один раз. Все четыре варианта `002` совпали с эталоном в интерпретаторе, native и forced. В индексе `+=` даёт 87 при порядке вызовов 12. Запись с повторным вычислением левой стороны также даёт 87 и оставляет порядок 112. Неверный индекс возвращает 7 до правой части. Всего совпали 28 из 29 программ во всех трёх режимах. Для `through_pointer` граф присоединил `\p` к декларации на предыдущей строке. [87 исходов с хешами полных графов](compound-write-c5compound2.tsv) · [Патч исполнения](../../../dev/pointer_forms/codex/p2912/step5-compound-write.patch)
+
+Прошли 19 самопроверок и три последовательных чтения DATA. В прикладных проверках совпали 86 из 88 наблюдений. У `c5rect1` и `c5rect2` совпадает SHA транслятора Graph. По сравнению с этой базой изменился только запуск `002`. Для `003` получено 20 при ожидаемом 51, для `009` получен ответ 5 при ожидаемом 234. В контролях объявлений совпали 195 из 236. [Канонические программы до и после](canonical-compound-results.tsv)
+
+На `c5prio1` запрос `sys\priority` проходит 13 из 14 программ во всех трёх режимах. Для канонических методов `Ops\add` и `Ops\weighted` вызов `lmx_graph_operator_role` на исходном графе вернул код 0, маску сторон 3 и приоритет 100. На `c5rect2` маска и приоритет равнялись нулю. Вызов с вычисленным ключом через возвращённый указатель даёт 100 за один вызов. Метод с результатом `[]char` останавливается до входа в тело, когда готовится его договор `return`. [42 исхода запроса](priority-query-c5prio1.tsv) · [Ответы ядра по двум операторам](canonical-operator-roles.tsv) · [Десять контролей результата Array](array-result-before.tsv) · [Патч поиска приоритета](../../../dev/pointer_forms/codex/p2912/step5-priority-query.patch)
+
+В корне LMX команды ниже воссоздают полные деревья входов. Укажи новые каталоги назначения. Для `compound-write` SHA-256 манифеста равен `29fc98fafe0faf7148a0e480b06e3808598b6e33e08ae6040029e213ddc0d529`, для `priority-query` — `85b7e049d8ea7fdac23ae40646b4e512e27b9fa0646a479965adcf32c8c108aa`. Сборку и `graph-check` запускай в окне W4 по [инструкции короткой сборки](../../../to_fable2_fast_build.md#s5-quick).
+
+```text
+python -I -B dev/pointer_forms/codex/p2912/replay_step5.py compound-write NEW_COMPOUND_DIR
+python -I -B dev/pointer_forms/codex/p2912/replay_step5.py priority-query NEW_PRIORITY_DIR
+python -I -B dev/pointer_forms/codex/p2912/prepare_graph_rows.py --array-result GRAPH NEW_FIXTURES_DIR
+```

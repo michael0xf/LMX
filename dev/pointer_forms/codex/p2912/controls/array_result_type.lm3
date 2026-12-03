@@ -1,0 +1,66 @@
+Observed:
+    int: seen 0
+    int: calls 0
+Storage:
+    [1]char: symbol [43]
+    [2]int: numbers [7 8]
+ArrayKey:
+    return: []char
+    read:
+        Observed\calls := Observed\calls + 1
+        return: Storage\symbol
+    end: read
+    wrong:
+        Observed\calls := Observed\calls + 1
+        return: Storage\numbers
+    end: wrong
+    address:
+        Observed\calls := Observed\calls + 1
+        return: @Storage\symbol
+    end: address
+Sized:
+    return: [2]int
+    read:
+        Observed\calls := Observed\calls + 1
+        return: Storage\numbers
+    end: read
+WrongSize:
+    return: [3]int
+    read:
+        Observed\calls := Observed\calls + 1
+        return: Storage\numbers
+    end: read
+Round:
+    return: () char
+    read:
+        Observed\calls := Observed\calls + 1
+        return: Storage\symbol
+    end: read
+PointerKey:
+    return: @
+    read:
+        Observed\calls := Observed\calls + 1
+        return: @Storage\symbol
+    end: read
+
+Case:
+    direct:
+        Observed\seen := length(ArrayKey\read())
+    sized:
+        Observed\seen := length(Sized\read())
+    wrong_element:
+        Observed\seen := length(ArrayKey\wrong())
+    wrong_extent:
+        Observed\seen := length(WrongSize\read())
+    pointer_value:
+        Observed\seen := length(ArrayKey\address())
+    round:
+        Observed\seen := length(Round\read())
+    typed_query:
+        Observed\seen := sys\priority(ArrayKey\read())
+    pointer_source:
+        Observed\seen := length(\(PointerKey\read()))
+    pointer_query:
+        Observed\seen := sys\priority(\(PointerKey\read()))
+    skipped:
+        Observed\seen := 0 && sys\priority(\(PointerKey\read()))

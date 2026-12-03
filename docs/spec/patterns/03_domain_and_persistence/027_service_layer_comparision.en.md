@@ -27,7 +27,7 @@ Checkout:
         db\atomic(body := partial(@body; (db; repository; accountId; amount)))
 ```
 
-db.atomic, repository.load/save, and the domain operation account.debit are specified as ports. load provides a fresh copy; a failed request therefore does not corrupt the shared identity map. HTTP uses the existing profile and Message intake before the service. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` preserves the entire structure or method; a named actual selects an already defined DATA location and does not change the `lmx` expansion rule.
+db.atomic, repository.load/save, and the domain operation account.debit are specified as ports. load provides a fresh copy; a failed request therefore does not corrupt the shared identity map. HTTP uses the existing profile and Message intake before the service. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.
 
 [Standalone listing](examples/lmx/027_service_layer.lm3)
 
@@ -73,7 +73,7 @@ The listing shows the service, not the router and SQL backend. The transaction d
 
 ## LMX walkthrough
 
-db.atomic, repository.load/save, and the domain operation account.debit are specified as ports. load provides a fresh copy; a failed request therefore does not corrupt the shared identity map. HTTP uses the existing profile and Message intake before the service. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` preserves the entire structure or method; a named actual selects an already defined DATA location and does not change the `lmx` expansion rule.
+db.atomic, repository.load/save, and the domain operation account.debit are specified as ports. load provides a fresh copy; a failed request therefore does not corrupt the shared identity map. HTTP uses the existing profile and Message intake before the service. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.
 
 ## Comparison
 
@@ -99,7 +99,7 @@ Expose the same application operation to multiple interfaces.
 
 **Expected observation.** Both entrances use load → debit → save. Insufficient funds skip save and roll back the database.
 
-**LMX.** db.atomic, repository and account.debit are explicit ports. load returns a fresh copy. LMX HTTP uses its documented profile and Message intake before the service. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.
+**LMX.** db.atomic, repository and account.debit are explicit ports. load returns a fresh copy. LMX HTTP uses its documented profile and Message intake before the service. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` supplies the address of a structure or method; a named actual selects an existing DATA place and follows its consumption contract.
 
 **Comparison.** Transport adapters stay thin. The service coordinates the domain and infrastructure; unlike Transaction Script, debit rules live in the domain object.
 
@@ -107,7 +107,7 @@ Expose the same application operation to multiple interfaces.
 
 ### Dependencies and execution boundaries
 
-- **LMX:** db.atomic, repository and account.debit are explicit ports. load returns a fresh copy. LMX HTTP uses its documented profile and Message intake before the service. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.
+- **LMX:** db.atomic, repository and account.debit are explicit ports. load returns a fresh copy. LMX HTTP uses its documented profile and Message intake before the service. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` supplies the address of a structure or method; a named actual selects an existing DATA place and follows its consumption contract.
 - **Python:** The listing excludes HTTP routing and the SQL backend. External notifications require an outbox rather than assuming transaction rollback covers them.
 - **C#:** The listing excludes HTTP routing and the SQL backend. External notifications require an outbox rather than assuming transaction rollback covers them.
 

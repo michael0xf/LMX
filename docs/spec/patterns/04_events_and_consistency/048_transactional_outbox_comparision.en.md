@@ -38,7 +38,7 @@ RelayMessage:
             i += 1
 ```
 
-OutboxMessage and RelayMessage are separate owners. db.atomic(write) calls write synchronously; the business row and outbox reside in the same transactional database. transport.publish is an adapter to Message/post or the HTTP profile; its successful return signifies the agreed broker acknowledgment, not execution by the consumer. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` preserves the entire structure or method; a named actual selects an already defined DATA location and does not change the `lmx` expansion rule.
+OutboxMessage and RelayMessage are separate owners. db.atomic(write) calls write synchronously; the business row and outbox reside in the same transactional database. transport.publish is an adapter to Message/post or the HTTP profile; its successful return signifies the agreed broker acknowledgment, not execution by the consumer. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.
 
 [Standalone listing](examples/lmx/048_transactional_outbox.lm3)
 
@@ -106,7 +106,7 @@ One relay, an ordered pending batch, and a unique event-id. Parallel relays requ
 
 ## LMX walkthrough
 
-OutboxMessage and RelayMessage are separate owners. db.atomic(write) calls write synchronously; the business row and outbox reside in the same transactional database. transport.publish is an adapter to Message/post or the HTTP profile; its successful return signifies the agreed broker acknowledgment, not execution by the consumer. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` preserves the entire structure or method; a named actual selects an already defined DATA location and does not change the `lmx` expansion rule.
+OutboxMessage and RelayMessage are separate owners. db.atomic(write) calls write synchronously; the business row and outbox reside in the same transactional database. transport.publish is an adapter to Message/post or the HTTP profile; its successful return signifies the agreed broker acknowledgment, not execution by the consumer. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.
 
 ## Comparison
 
@@ -136,7 +136,7 @@ Commit the business change and outgoing event in one local database transaction.
 
 **Expected observation.** Rollback leaves neither change nor outbox row. Commit persists both. The crash causes event 51 to be published again, so consumption must be idempotent.
 
-**LMX.** OutboxMessage and RelayMessage are separate owners. db.atomic invokes write synchronously; both rows share a transaction. The transport port uses Message/post or HTTP; successful publish means the chosen broker acknowledgement, not consumer execution. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.
+**LMX.** OutboxMessage and RelayMessage are separate owners. db.atomic invokes write synchronously; both rows share a transaction. The transport port uses Message/post or HTTP; successful publish means the chosen broker acknowledgement, not consumer execution. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` supplies the address of a structure or method; a named actual selects an existing DATA place and follows its consumption contract.
 
 **Comparison.** Every version inserts before commit and marks sent only after publication. End-of-turn Message staging is not a durable database outbox.
 
@@ -146,7 +146,7 @@ The shown application protocol runs on existing Message turns. post already supp
 
 ### Dependencies and execution boundaries
 
-- **LMX:** OutboxMessage and RelayMessage are separate owners. db.atomic invokes write synchronously; both rows share a transaction. The transport port uses Message/post or HTTP; successful publish means the chosen broker acknowledgement, not consumer execution. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.
+- **LMX:** OutboxMessage and RelayMessage are separate owners. db.atomic invokes write synchronously; both rows share a transaction. The transport port uses Message/post or HTTP; successful publish means the chosen broker acknowledgement, not consumer execution. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` supplies the address of a structure or method; a named actual selects an existing DATA place and follows its consumption contract.
 - **Java:** One relay, ordered batches and unique event IDs are assumed. Parallel relays need claims/leases. No exactly-once delivery is promised.
 - **Go:** One relay, ordered batches and unique event IDs are assumed. Parallel relays need claims/leases. No exactly-once delivery is promised.
 

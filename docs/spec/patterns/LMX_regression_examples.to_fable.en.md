@@ -78,7 +78,7 @@ An executed Structure `C` has `D = parent(C)`, possibly zero. Every ordinary
 invocation reuses the active frame of its exact DATA owner or creates one
 when none is active. Same-DATA sibling methods and recursion share those
 formal places; CODE locals, control and result remain separate. Full actual
-evaluation/lmx-expansion/binding/admission/required processing repeats on every entry:
+evaluation/grouping/binding/admission/required processing repeats on every entry:
 explicit actuals update shared places and omissions keep ready retained values
 without replaying defaults. Return does not restore or copy back DATA. Save any
 earlier value needed after a nested call in an explicit CODE local first.
@@ -659,7 +659,7 @@ Multi-source variant: supply another Structure containing `const: int: bias 2`, 
 
 In a nested-consumer harness, `f(import(Library Extra))` supplies its stream to `f` only; it must not also install the imported names in the caller as an extra effect. For a one-written-source fixture whose W and E readings both admit the sources, require ordinary ambiguity, not an import-specific preference for W. The multi-source example above is not such an ambiguity fixture.
 
-**Basis:** [import of a model, a named signature and an implementation](../LMX_semantics.en.md#import-model-signature); the [observations I01–I09](../LMX_semantics.en.md#declaration-observations); [import](../LMX_semantics.en.md#import-receiver); [streams and lmx expansion](../LMX_semantics.en.md#composition).
+**Basis:** [import of a model, a named signature and an implementation](../LMX_semantics.en.md#import-model-signature); the [observations I01–I09](../LMX_semantics.en.md#declaration-observations); [import](../LMX_semantics.en.md#import-receiver); [streams and expression grouping](../LMX_semantics.en.md#composition).
 
 ### C-01 — A no-RHS local in an inline nested scope remains uninitialized
 
@@ -1018,16 +1018,17 @@ The spelling `2 weighted 3 5 7` does not give this operation three right inputs.
 | `prefixOp (c d)` | No left formal | One whole group |
 | `(a b) suffixOp` | One whole group | No right formal |
 | `a op @S` | Scalar `a` | One explicit pointer |
-| `f(S)` where nonoperator `S` is an `lmx` link to `2 7` | Not an operator application | Actual array becomes `2, 7` |
-| `f(produce())` where the demanded result is such an `lmx` | Not an operator application | The result is expanded after production, without replaying `produce()` |
+| `f(S)` where nonoperator `S` is an `lmx` link to `2 7` | Not an operator application | S retains the group `(2 7)`; the receiving DATA contract determines its consumption |
+| `f(produce())` where the demanded result is such an `lmx` | Not an operator application | The result retains its group boundary without replaying `produce()` |
 | `Name :: (int: a; int: b; return: int)` | Declaration name | One DATA group |
 
 Grouping does not execute an unselected branch to inspect a possible result.
-For static material the plan is static; a demanded computed `lmx` continues the
-same processing after it is available. Explicit pointer actuals and anonymous
-groups do not acquire `lmx` expansion merely because their storage is addressable.
-A group remains intact once no operator remains within it. The consuming
-operation decides whether its contents are values, places or unevaluated forms.
+Static material is grouped ahead of consumption; a demanded computed array
+retains the same boundary once it becomes available. Every group is itself
+LMX: a structure and an array. Nested single-atom groups can reduce to that
+atom. With `S1: 3` and `S2: 5`, `1 + 2 + S1 S2 + 4` contains two Expressions
+and produces the LMX group `(6 9)`. The consuming operation determines
+whether its contents are values, places or unevaluated forms.
 
 For `(a b c) := (a c b)`, assignment receives one left place group and one right
 value group and performs the group operation itself. All selected source values
@@ -2873,7 +2874,7 @@ V05 instruments these distinct events rather than assigning one global count to 
 | `reference/` document paths and old exported-file line numbers | Bundled `docs/` paths; stable sections/anchors |
 | Single-source `merge(Source)` intended to make one object | `(copy(Source))` |
 | Multi-source `merge(Model Values)` intended as one reference or returned Structure | `(merge(Model Values))` |
-| DATA placement gives import/copy/merge DATA arguments | All three consume sources under their contract and use common lmx expansion in every placement |
+| DATA placement gives import/copy/merge DATA arguments | All three consume sources under their contract; expression grouping preserves each array boundary in every placement |
 | Copying or merging directly overwrites the receiving source graph | The receiver remains written; its result stream is consumed through namespace |
 | Separate streams overlay the destination using merge's model-slot rule | Only one merge's explicit sources participate in its overlay; normal DATA repetition governs separate streams |
 | Inline-local initialization left as an open choice or based on old answer R106 | C-01 follows unmarked receiving declarations and nested own-place rules: the new local is uninit, checked safely by required |

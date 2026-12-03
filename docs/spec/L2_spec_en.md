@@ -550,12 +550,13 @@ retains a link to ExistingCode and its original parent; copying that link does
 not clone or reparent the method. `node` retains its actual lexical source.
 
 The frame already contains the DATA variable places in declaration order before
-actuals fill them. Arguments are one sequence, absent or of a resulting length.
-A nonoperator `lmx`, including a computed result, inserts its elements at the
-current position and resumes from the first inserted occurrence. An operator
-consumes its selected side occurrences. An anonymous group is not `lmx`; no
-sole-argument, sole-Structure or sole-parenthesis opening rule remains.
-Explicit `@Struct` passes a whole Structure pointer.
+actuals fill them. The common grouper first identifies separate Expressions,
+then processes each group within its own region. A data link and a computed
+result retain their occurrence. Every group is an LMX Structure and Array;
+atomic wrappers simplify, while empty and multi-field groups are retained.
+The resulting actuals fill the known DATA places in the established order.
+An operator consumes exactly its declared sides; types, WHOLE and source
+contracts are unchanged. Explicit `@Struct` passes the whole Structure address.
 
 A standalone `name := value` maps to that named DATA place. If it is the current
 position it also advances the positional counter; otherwise it disables further
@@ -1083,7 +1084,8 @@ The C door also has the opposite direction: a machine L2 function may be exporte
 
 **Numeric power clarification, 2026-11-27:** `sys\priority("**") = 131`, with derived RHS minimum `131`; the common grouper admits equal-level power on the right. This value is `max(110, 130) + 1`, strictly above multiplication and the prefix-sign argument threshold. `2 ** 3 ** 2` is `512`, `2 * 3 ** 2` is `18`, and `2 ** 3 * 4` is `32`; existing unary asymmetry and low assignment priority are retained. [Derivation and implementation status](EXPRESSION_ALGORITHM.md#power-priority).
 
-Expression grouping uses C's relative priorities and associativity for supported operations;
+LMX precedence is a superset of C precedence: all corresponding C operations have identical relative precedence and associativity.
+LMX `:=` corresponds to C assignment `=`, and LMX `=` to C equality `==`. Additional operations extend the scale;
 `**` retains Python-like right grouping and the asymmetric unary relationship:
 `-2 ** 2` means `-(2 ** 2)`, `2 ** -2` means `2 ** (-2)`, and `2 ** 3 ** 2` means
 `2 ** (3 ** 2)`. Assignment and compound assignment have the lowest priority and associate to
@@ -1125,15 +1127,19 @@ or `PASS_ARGS_AS_IS` field. `PRIORITY` remains the ordinary ready metadata for
 priority grouping. The `linear` receiver processes from left to right without
 priorities; the old infix/postfix expression receivers are removed.
 
-Grouping selects original argument occurrences without executing them. Each
-operation consumes values, places or unevaluated expressions under its declared
-contract. Source context and once-per-evaluation results stay attached to those
-occurrences. Do not eagerly run unused inputs or replay a completed producer.
-For statically known material, preparation remains static. When computation
-returns `lmx`, common processing resumes with that value: an operator consumes
-its selected arguments; a nonoperator inserts its elements at that position and
-resumes from the first inserted element. Anonymous groups are not type `lmx`.
-A whole Structure argument uses explicit `@Struct`.
+Grouping selects source occurrences without executing them. Each operation
+consumes values, places or unevaluated expressions under its contract. A data
+link S retains its own group: with `S: 2 + 3`, `10 * S` means
+`10 * (2 + 3)` and yields 50. In `1 + 2 + S1 S2 + 4`, the space between
+S1 and S2 separates two Expressions when S1 and S2 are data, not operators.
+With `S1: 3` and `S2: 5`, their results form the LMX group `(6 9)`.
+Each result occupies one position, even when it is itself an Array.
+Every group is an LMX Structure and Array. The grouper simplifies atomic
+wrappers as `(((1)))` → `1`, preserving empty and multi-field groups and the
+source graph. Known material is analyzed without execution; a computed result
+retains its occurrence. Unused inputs are not evaluated and completed
+producers are not replayed. Pass a whole Structure address as `@Struct`;
+TYPE, DATA, WHOLE and source contracts are retained.
 
 The method keeps its declared result type. Addressable scalar results use the
 existing typed storage bridge where required; dense elements/native locals do
@@ -1228,11 +1234,13 @@ See [the unified type contract](CORE_SEQUENCES_REGEX.en.md#types) and the
 The [shared contract](ARRAY_EXPRESSIONS.en.md) applies in both interpreted and
 native L2. Ordinary arithmetic, comparisons, shifts and updates are pointwise.
 Array presence does not turn `a * b` into matrix multiplication; use `a [*] b`.
-Explicit `[op …]` rules select an indexed profile. `:=` is pointwise assignment;
-`.:` is broadcast assignment to a slice. `[]@` has raw address elements,
-`[]lmx` has lmx-link elements, and `[]char` has character elements;
-their actual element contracts determine admission. A nonoperator `lmx` itself
-first follows common sequence expansion unless passed whole explicitly.
+Explicit `[op …]` rules select an indexed profile. `:=` is pointwise assignment.
+`.:` is slice assignment with broadcasting to the fixed destination shape:
+RHS axes align on the right and their extents match the target or are 1.
+`[]@` has raw address elements, `[]lmx` lmx links to Structures, and `[]char`
+character elements; admission uses the actual element contract. A data lmx
+link retains its own Expression group; its contents are not inserted into
+the surrounding stream. Whole-value contracts are retained.
 
 <a id="operand-depth"></a>
 ### Depth in interpretation and native calls

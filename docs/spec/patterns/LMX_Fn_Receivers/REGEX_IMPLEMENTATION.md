@@ -163,12 +163,12 @@ one part. Explicit nil remains a present invalid Pattern/text value; it is not
 an absent side of a binary operator.
 
 Grouping selects occurrences without executing producers. The selected
-Pattern operation consumes its reached values once. A produced nonoperator
-`lmx` continues general expansion, whereas a pre-obtained ordinary Pattern
-pointer remains a single value. Use `@PatternStructure` when passing a named
-structure whole. Anonymous grouping containers are not `lmx` links. Named
-links do not invoke a method implicitly: explicit `method()` or `method: args`
-forms invoke it.
+Pattern operation consumes its reached values once. A produced array retains
+its group boundary inside the expression. Each group is itself LMX, and adjacent
+expressions contribute separate elements to their containing group. A Pattern
+pointer remains one value under the Pattern consumer's contract. Use
+`@PatternStructure` to pass a named structure by address. Named links do not
+invoke a method implicitly: explicit `method()` or `method: args` forms invoke it.
 
 The existing binary `|` implementation calls
 `RxAlternativeDispatch\probe(left := left; right := right)` after its

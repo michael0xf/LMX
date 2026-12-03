@@ -6,9 +6,9 @@ If every axis length is specified at creation, storage for the complete fixed ex
 
 Every Array TYPE occurrence, including the target type in `@[]T`, obtains the shared canonical type descriptor. Constructing a typed pointer TYPE also obtains its canonical descriptor and retains the target TypeRef. The `type` field has an actual target; this is not deferred until an Array instance exists. A pointer declaration alone does not create that target instance. The shared TYPE descriptor and the instance descriptor in `value` are distinct. [Declaration](ARRAY_STORAGE.en.md#array-declaration) · [Fixed and dynamic](ARRAY_STORAGE.en.md#fixed-and-dynamic) · [TYPE materialization](ARRAY_STORAGE.en.md#type-materialization).
 
-`lmx` is the distinct **lmx-link** type: a reference to the existing Array that represents an LMX Structure, not that Array value or an ordinary pointer type. A bare Structure mention is such a link. `@link` yields an ordinary pointer directly to the target Structure, not the address of the link record and not a double pointer. The link and that pointer have the same `value` — the target Structure address — but different types and translation rules. A reached nonoperator lmx-link expands in expressions and actual sequences, including a computed link; `@link` passes the Structure whole. [lmx-link](LMX_semantics.en.md#lmx-link).
+LMX Structures and groups are Arrays. The **lmx-link** type holds a reference to such an Array; a bare Structure mention in the graph is this reference. `@link` yields an ordinary pointer directly to the target Structure, with the same value address and no extra indirection. In an Expression, a data reference retains its group boundary, including after computation. `@link` explicitly passes the whole address; `[]lmx`, `[]@` and `[]int` retain their element layouts. [lmx-link](LMX_semantics.en.md#lmx-link).
 
-Ordinary pointers transparently support target field access, indexing, calls and the applicable target-assignment operations. Assigning an address to a pointer uses the existing conversion table and `satisfies` on that address. A numeric RHS is an address candidate: zero passes the same check, bare `@` admits every numeric address, and `@int: p; p := 16384` checks address 16384 for `@int` rather than rejecting its numeric spelling or writing 16384 into the target int. Addresses are stable and the TypeRef before `value` supplies the addressed value’s type. A pointer-valued RHS retains its TYPE. Failed address admission does not trigger a second interpretation as target assignment. When the target-assignment contract consumes an Array value through a pointer to Array, it copies elements into the existing target storage without replacing the descriptor. Bare lmx-link follows its distinct expansion rule; `@link` supplies the target pointer. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
+Typed pointers support their structural target's operations: field access, indexing, function calls and Array operations. Assignment has a separate pointer-place contract. A pointer-valued RHS retains its TYPE; a numeric RHS is an address candidate checked by the conversion table and `satisfies`. Zero passes that same check, bare `@` admits every numeric address, and `@int: p; p := 16384` checks address 16384 for @int rather than storing the number into the target int. Failed address admission does not permit another interpretation of the same write. An Array RHS through a pointer to Array copies into the existing target storage without replacing the descriptor. The RHS is obtained once. LMX grouping retains the structural value's boundary; `@link` explicitly supplies the target pointer. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
 
 This chapter is the Array-facing entry to the complete normative [tensor specification](TENSOR_EXPRESSIONS.md). Written operator bodies follow the [bracket subparser](BRACKET_SUBPARSER.en.md); ordinary expressions, names, roles and live graph traversal retain their common rules. These are documentation and implementation contracts, not a claim that production parsing or execution has passed.
 
@@ -21,13 +21,7 @@ must not be conflated. Array operations use the actual admitted element type;
 a method that cannot consume an element diagnoses that application. Text remains
 an Array with its declared character element type.
 
-In an Expression or argument sequence, a nonoperator `lmx` is expanded at its
-current position and processing resumes at its first inserted occurrence.
-The rule applies equally to a computed `lmx` result. Explicit `@link` instead supplies an ordinary pointer whose value is the same target Structure address; it does not expand or introduce another pointer level. An ordinary Array or an
-anonymous grouping region does not acquire this behavior merely from its graph
-representation. A whole Structure is passed explicitly as `@Struct`. Grouping
-selects occurrences without executing them; each operation obtains values,
-places or unevaluated expressions according to its own contract.
+In an Expression, a reference to an Array used as data retains its group boundary, including after computation. Every group is an LMX Structure and Array. With `S: 2 + 3`, `10 * S` corresponds to `10 * (2 + 3)`. The space between data values S1 and S2 in `1 + 2 + S1 S2 + 4` separates two Expressions whose results form a two-element group. The grouper simplifies nested wrappers around one atom without changing the source graph. `@Struct` explicitly passes a whole address. Each operation obtains values, places or unevaluated expressions under its own contract.
 
 The existing Array object retains `parent/length/storage`; a `lmx` value stores
 the address of that object as a link value, with no duplicated header. TypeRef points directly to a canonical immutable type description. The complete normalized left declaration determines that type: `[2][3]int` retains shape `(2,3)`, whereas `[][]int` retains two unspecified extents. Initializer rows validate rectangularity and flatten data without silently specializing `[][]int`. An operation obtains dimensions from the actual type, uniquely derivable information and its available instance access context; missing required dimensions cause a diagnostic. Flat operations remain valid when they do not need those dimensions.
@@ -69,8 +63,9 @@ Iterated Array shapes/frames match exactly. Scalars contribute no axes and can b
 ### 2.1. Inline Array values
 
 In VALUE position `[items]` constructs one anonymous Array through common P0.
-Its element type and storage follow its ordinary constructor contract. The
-brackets do not assign type `lmx` or identify every Array with `[]@`. Elements
+Its element type and storage follow its ordinary constructor contract. Every
+group is an LMX Structure and Array; square notation keeps its constructor
+contract and does not identify every Array with `[]@`. Elements
 are obtained in ordinary demand order; the first element is not trial-executed
 to choose a type. A typed constructor such as `[]int: [10 20]` uses the declared
 element requirement directly. Empty and singleton Arrays remain Array values;
@@ -222,8 +217,8 @@ int: c 3
 `(a b c) := copy(@d)` uses the group/field-stream consumer when d names the
 source Structure; the explicit pointer preserves d as the copy input. Copy
 moves stored addresses, without cloning their records. Any result whose type
-is `lmx` resumes the common expansion mechanism at its current position. No
-special single-argument or single-Structure rule is added. A ready Array destination retains its count, shape and identity. A declared reference PLACE keeps its separate ordinary reference-assignment admission; real row/plane regions do not have fictitious pointer slots to rebind.
+is `lmx` retains its own grouping region at the current position. A group with several
+elements does not become several outer actuals; the grouper handles nested atomic wrappers. A ready Array destination retains its count, shape and identity. A declared reference PLACE keeps its separate ordinary reference-assignment admission; real row/plane regions do not have fictitious pointer slots to rebind.
 
 `slice .: source` broadcasts the RHS to the already selected destination shape. Align source axes to the right, pad missing leading axes with one, and require each source extent to equal its target extent or be one. Extent 1 may expand to zero; extent zero cannot expand to a positive length. The destination is not resized.
 
@@ -263,7 +258,7 @@ return: compress(scores; mask)
 <a id="implementation"></a>
 Preparation uses the statically available method, role, type, dimension and
 access information. If demanded execution produces a `lmx`, processing resumes
-with its type-driven expansion; a complete final sequence need not be known
+with grouping inside the Array’s own region; values need not be known
 before all execution. Ordinary Structures/templates and copy/merge carry
 settings and parent context. The executor consumes them without an expanded
 program clone, alternate namespace, eager evaluation of unused arguments or

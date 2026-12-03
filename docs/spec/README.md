@@ -4,7 +4,7 @@
 
 **Archive v5 review — 2 December 2026:** [drafts, test migration, shared Array descriptors, matrix operations and verification scope](REVISION_2026-12-02_DRAFT_REVIEW_V5.md). The platform-dependent graph address-slot size is `LMX_POINTER_SIZE`, defined as `sizeof(TypeRef)` in the C projection; `size_t` remains the size/length type.
 
-**Array revision — 2 December 2026:** [Array storage assignment, declaration and fixed/dynamic lifetime, shared TYPE descriptions, transparent pointer assignment and the distinct lmx-link type](REVISION_2026-12-02_ARRAYS.md). In particular, @link returns the target Structure address, not a pointer to the link record. The [1 December revision](REVISION_2026-12-01_LMX.md) remains provenance for common expansion, the three operator shapes, DATA filling and shallow copy versus deep merge; its pointer terminology is superseded. Runtime receipts from earlier revisions remain historical.
+**Array revision — 2 December 2026:** [Array storage assignment, declaration and fixed/dynamic lifetime, shared TYPE descriptions, transparent pointer assignment and the distinct lmx-link type](REVISION_2026-12-02_ARRAYS.md). In particular, @link returns the target Structure address, not a pointer to the link record. The [1 December revision](REVISION_2026-12-01_LMX.md) remains provenance for the grouping review, operator templates, DATA filling and shallow copy versus deep merge; current grouping and pointer contracts are specified in the linked normative chapters. Runtime receipts from earlier revisions remain historical.
 
 
 **Concise reference:** [grammar and semantics separately](../short/README.md). The [DATA-frame rule](LMX_semantics.en.md#retained-data-frame) defines reused active DATA, repeated argument binding and separate CODE state; [written graph versus execution](LMX_semantics.en.md#pure-graph-and-execution) states the raw-graph and primitive-arena rules. [Runnable-source witness and declared validation scope](examples/data_frames/README.md#own-and-retained-outer).
@@ -25,7 +25,7 @@
 records the `->` signature name, shortened examples, refreshed comparisons and
 the author's final Expression grouping rules. See the [clean-graph grouping
 chapter](EXPRESSION_GROUPING.md) and [detailed algorithm with reference code](EXPRESSION_ALGORITHM.md).
-Those historical two-form/right-tail and retained-nonoperator-lmx descriptions are superseded. Current infix, prefix and suffix forms have the inputs left/depth/right, depth/right and left/depth; right is one argument. Nonoperator lmx-links expand at their reached position, including computed results. The separate application adapter retains its explicitly declared group contract.
+Current binary infix operations have left/depth/right; separately declared unary prefix and suffix operations have depth/right and left/depth. Each declared side is one argument. An lmx Array used as a value keeps its group boundary, including after computation. Every named or anonymous group is an LMX Array/Structure. The separate application adapter retains its explicitly declared group contract.
 
 This is the documentation layout of the current uploaded archive. Historical notes
 inside individual files can refer to the author's wider repository; those paths do
@@ -92,7 +92,7 @@ wherever their receiver records occur. An anonymous Structure is not itself a
 call, but its contents can contain calls and initializers with their ordinary
 contracts.
 
-Expression uses the one semantic grouper. It selects occurrences without execution; operations consume values, places or retained expressions by their own contracts. Infix/prefix/suffix have left/depth/right, depth/right and left/depth respectively, with one right argument and preserved groups. Nonoperator lmx values expand recursively at their reached position, including computed results without replaying effects. `linear` evaluates left to right without priorities. [Current grouping](EXPRESSION_GROUPING.md) · [revision](REVISION_2026-12-02_ARRAYS.md).
+Expression uses one semantic grouper. It selects occurrences without execution; operations consume values, places or retained expressions under their own contracts. Binary infix operations have left/depth/right; separate unary templates have depth/right or left/depth. An lmx Array used as a value retains its group boundary, including computed results without replaying effects. When S1 and S2 are data, the space between them in `1 + 2 + S1 S2 + 4` separates two expressions whose results occupy two elements of the same LMX group. For `S1: 3` and `S2: 5`, that group is `(6 9)`. C-counterpart operations preserve C's exact relative precedence and associativity; additional operations extend the table. `linear` evaluates left to right without priority comparisons. [Current grouping](EXPRESSION_GROUPING.md) · [revision](REVISION_2026-12-02_ARRAYS.md).
 
 The clean graph is the complete literal source representation, including terminal
 primitive leaves as `{type value}` at addresses referenced by Structure cells.

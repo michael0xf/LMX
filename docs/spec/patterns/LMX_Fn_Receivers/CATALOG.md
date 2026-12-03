@@ -4,7 +4,7 @@
 
 Both forms use the same algorithms and real owner DATA. Complete family/role binding, adaptive capture and exact result projection are defined in [PUBLICATION_CONTRACT.md](PUBLICATION_CONTRACT.md). Runtime execution is **NOT_RUN**.
 
-Operator shapes are infix `left/depth/right`, prefix `depth/right`, and suffix `left/depth`; bilateral matching precedes unilateral matching. `right` is one argument, possibly a whole group. Grouping selects occurrences without execution; consumer roles determine value, place or unevaluated consumption. Every obtained nonoperator `lmx`, including computed results, expands through the common mechanism; explicit `@Struct` passes the structure whole. The only ready common property is `PRIORITY`. Optional depth, maximum zero in common Map, exact results and PD01 integration retain their documented contracts. Runtime execution is **NOT_RUN**.
+Operator shapes are infix `left/depth/right`, prefix `depth/right`, and suffix `left/depth`; bilateral matching precedes unilateral matching. `right` is one argument, possibly a whole group. Grouping selects occurrences without execution; consumer roles determine value, place or unevaluated consumption. Each array retains its boundary within the expression; adjacent expressions contribute separate elements to their containing LMX group. Nested single-atom groups may reduce to the atom. Explicit `@Struct` passes the structure by address. The only ready common property is `PRIORITY`. Optional depth, maximum zero in common Map, exact results and PD01 integration retain their documented contracts. Runtime execution is **NOT_RUN**.
 
 | Name | Ordinary form | Implementations and operand form |
 | --- | --- | --- |
@@ -417,8 +417,8 @@ Operator shapes are infix `left/depth/right`, prefix `depth/right`, and suffix `
 - **parse** — Strict whole-input signed bigint parse in radix 2..36; optional sign, ASCII digits case-insensitive, no whitespace/prefix/trailing text.. Roles: DECLARED_INPUT_ROLES.
 - **removePrefix** — Remove one exact leading affix when present; fresh slice either way.. Roles: DECLARED_INPUT_ROLES.
 - **removeSuffix** — The same affix-removal algorithm at the end.. Roles: DECLARED_INPUT_ROLES.
-- **sum** — Common (+ initial copy(items)) Expression over actual ready numeric fields; empty input returns the initial value record.. Roles: DECLARED_INPUT_ROLES.
-- **product** — Common (* initial copy(items)) Expression over actual ready numeric fields; empty input returns the initial value record.. Roles: DECLARED_INPUT_ROLES.
+- **sum** — Left fold over numeric fields using binary `+` at each step; empty input returns the initial value record.. Roles: DECLARED_INPUT_ROLES.
+- **product** — Left fold over numeric fields using binary `*` at each step; empty input returns the initial value record.. Roles: DECLARED_INPUT_ROLES.
 - **minimum** — First least ordered numeric value as its original typed record; empty input raises SequenceSize.. Roles: DECLARED_INPUT_ROLES.
 - **maximum** — First greatest ordered numeric value as its original typed record; empty input raises SequenceSize.. Roles: DECLARED_INPUT_ROLES.
 - **argMin** — Zero-based first index of the least ordered numeric value, using the same extremum loop.. Roles: DECLARED_INPUT_ROLES.

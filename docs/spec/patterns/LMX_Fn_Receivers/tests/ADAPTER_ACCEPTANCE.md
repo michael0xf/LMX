@@ -31,7 +31,7 @@ All probes use ordinary typed inputs; the counters are observation tools, not an
 The JSON records every original required case, not only those for which a positive source probe has been drafted. In particular, kernel integration must supply negative selection tests without pretending that an ordinary refusal is a declared catchable exception, and cover:
 
 - A02's nil/null/empty/uninit distinctions; A03 and A04 selection versus reached required; receiving dynamic enabled/absent with unmarked read callers, dynamic-marked versus unmarked caller write targets, and unchanged ordinary place/forwarding chains.
-- `node` and nested default identity, declaration-form actuals with associated bodies, actual label aliases, duplicate/excess/name and lmx-expansion checks before effects.
+- `node` and nested default identity, declaration-form actuals with associated bodies, actual label aliases, duplicate/excess/name and expression-grouping checks before effects.
 - Once failure/retry/reentrancy paths, memo failure/no insertion and mutable-key policy, mixed pointer depth and dense-array prefixes, full prefix and invalid prefix.
 - Structure-model next stages, long mixed chains, final primitive/Structure/void, wrong reached stage/input/result, named and implicit failures, effectful outer actual ordering, independent user chains and native/graph-change/lifetime paths.
 

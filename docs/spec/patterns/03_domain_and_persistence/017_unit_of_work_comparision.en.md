@@ -33,7 +33,7 @@ Work:
         node\dirty\clear()
 ```
 
-dirty is an explicitly supplied ordinary map with set/entries/clear; db is a port with upsert/atomic. atomic calls the callback once within a transaction; the adapter implements commit/rollback. node selects the state of this Unit of Work. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` preserves the entire structure or method; a named actual selects an already defined DATA location and does not change the `lmx` expansion rule.
+dirty is an explicitly supplied ordinary map with set/entries/clear; db is a port with upsert/atomic. atomic calls the callback once within a transaction; the adapter implements commit/rollback. node selects the state of this Unit of Work. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.
 
 [Standalone listing](examples/lmx/017_unit_of_work.lm3)
 
@@ -82,7 +82,7 @@ The map preserves the order of first insertion. The atomic port guarantees commi
 
 ## LMX walkthrough
 
-dirty is an explicitly supplied ordinary map with set/entries/clear; db is a port with upsert/atomic. atomic calls the callback once within a transaction; the adapter implements commit/rollback. node selects the state of this Unit of Work. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` preserves the entire structure or method; a named actual selects an already defined DATA location and does not change the `lmx` expansion rule.
+dirty is an explicitly supplied ordinary map with set/entries/clear; db is a port with upsert/atomic. atomic calls the callback once within a transaction; the adapter implements commit/rollback. node selects the state of this Unit of Work. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.
 
 ## Comparison
 
@@ -108,7 +108,7 @@ Accumulate changes and flush them in one transaction.
 
 **Expected observation.** No writes before flush. A successful transaction writes (7,130),(9,200) and clears dirty; failure rolls back and retains dirty.
 
-**LMX.** dirty is an explicitly supplied map with set/entries/clear; db supplies upsert/atomic. atomic invokes the callback once and owns commit/rollback. node selects this unit of work state. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.
+**LMX.** dirty is an explicitly supplied map with set/entries/clear; db supplies upsert/atomic. atomic invokes the callback once and owns commit/rollback. node selects this unit of work state. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` supplies the address of a structure or method; a named actual selects an existing DATA place and follows its consumption contract.
 
 **Comparison.** Python dict, C# Dictionary and an LMX map serve the same job. All three depend on the same transaction contract.
 
@@ -116,7 +116,7 @@ Accumulate changes and flush them in one transaction.
 
 ### Dependencies and execution boundaries
 
-- **LMX:** dirty is an explicitly supplied map with set/entries/clear; db supplies upsert/atomic. atomic invokes the callback once and owns commit/rollback. node selects this unit of work state. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.
+- **LMX:** dirty is an explicitly supplied map with set/entries/clear; db supplies upsert/atomic. atomic invokes the callback once and owns commit/rollback. node selects this unit of work state. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` supplies the address of a structure or method; a named actual selects an existing DATA place and follows its consumption contract.
 - **Python:** Insertion order is preserved. atomic commits normal completion and rolls back exceptions. Nested transactions and automatic setter tracking are outside scope.
 - **C#:** Insertion order is preserved. atomic commits normal completion and rolls back exceptions. Nested transactions and automatic setter tracking are outside scope.
 

@@ -246,12 +246,13 @@ retains a link to ExistingCode and its original parent; copying that link does
 not clone or reparent the method. `node` retains its actual lexical source.
 
 The frame already contains the DATA variable places in declaration order before
-actuals fill them. Arguments are one sequence, absent or of a resulting length.
-A nonoperator `lmx`, including a computed result, inserts its elements at the
-current position and resumes from the first inserted occurrence. An operator
-consumes its selected side occurrences. An anonymous group is not `lmx`; no
-sole-argument, sole-Structure or sole-parenthesis opening rule remains.
-Explicit `@Struct` passes a whole Structure pointer.
+actuals fill them. The common grouper first identifies separate Expressions,
+then processes each group within its own region. A data link and a computed
+result retain their occurrence. Every group is an LMX Structure and Array;
+atomic wrappers simplify, while empty and multi-field groups are retained.
+The resulting actuals fill the known DATA places in the established order.
+An operator consumes exactly its declared sides; types, WHOLE and source
+contracts are unchanged. Explicit `@Struct` passes the whole Structure address.
 
 A standalone `name := value` maps to that named DATA place. If it is the current
 position it also advances the positional counter; otherwise it disables further

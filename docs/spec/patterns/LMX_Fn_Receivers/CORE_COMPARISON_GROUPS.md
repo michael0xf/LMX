@@ -17,7 +17,7 @@ second namespace, or second scheduler is introduced.
 
 `compose(outer; inner)` constructs an ordinary composed callable. `pipe(value; stages)` applies a finite sequence of stages immediately and retains the actual final result type. [coreGenericOperations.lmx](src/coreGenericOperations.lmx) supplies the one pipeline engine and exact-signature builder; [093](../02_architecture_and_boundaries/093_pipe_implementation_comparision.md) compares its complete value-application contract. `equals(first; second; projection=0; same=0)` reuses the shared equality after at most one projection per value. Money remains application DATA. `retry(operation; retryOn; limit; delay=0; arguments=())` is ordinary result-based retry; asynchronous Message retry remains `retryPost`.
 
-`allOf(predicates := (@First; @Second))` supplies one explicit group containing two method pointers. The optional contract has a separate existing DATA place. A group is not lmx and is not flattened by argument transport; named supply determines the destination place, while @ keeps each named method whole. Type validation compares canonical signature descriptions and does not trial-run candidate bodies.
+`allOf(predicates := (@First; @Second))` supplies one explicit group containing two method pointers. The optional contract has a separate existing DATA place. A group is itself LMX: a structure and an array. It retains its boundary during expression grouping; the receiving contract determines how to consume its elements. Named supply determines the destination place, while @ supplies each named method by address. Type validation compares canonical signature descriptions and does not trial-run candidate bodies.
 
 ## Failure and ownership boundaries
 
@@ -27,7 +27,7 @@ envelope. User-declared failures retain their names and typed payloads. Internal
 empty `()` payload contract. Stage diagnostics, implicit execution failures and
 system termination are not fabricated as successful results.
 
-An lmx-link refers to a Structure Array. Bare links expand; @link supplies a whole ordinary pointer with the same target address value and a different TYPE/translation behavior. The target storage view as []@ exposes stored addresses. A direct []@ Array itself contains raw void pointers.
+An lmx-link refers to a Structure Array. A link to data retains its array boundary in an expression; @link supplies an ordinary pointer with the same target address value and a different TYPE/translation behavior. The target storage view as []@ exposes stored addresses. A direct []@ Array itself contains raw void pointers.
 Common narrow `FxKernel` metadata/call/Array hooks are still integration points
 of the uploaded source package. These algorithms add no new kernel hook.
 Reference lifetimes and ordinary admission remain in force.

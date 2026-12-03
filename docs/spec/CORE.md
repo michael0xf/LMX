@@ -6,9 +6,9 @@ If every axis length is specified at creation, storage for the complete fixed ex
 
 Every Array TYPE occurrence, including the target type in `@[]T`, obtains the shared canonical type descriptor. Constructing a typed pointer TYPE also obtains its canonical descriptor and retains the target TypeRef. The `type` field has an actual target; this is not deferred until an Array instance exists. A pointer declaration alone does not create that target instance. The shared TYPE descriptor and the instance descriptor in `value` are distinct. [Declaration](ARRAY_STORAGE.en.md#array-declaration) · [Fixed and dynamic](ARRAY_STORAGE.en.md#fixed-and-dynamic) · [TYPE materialization](ARRAY_STORAGE.en.md#type-materialization).
 
-`lmx` is the distinct **lmx-link** type: a reference to the existing Array that represents an LMX Structure, not that Array value or an ordinary pointer type. A bare Structure mention is such a link. `@link` yields an ordinary pointer directly to the target Structure, not the address of the link record and not a double pointer. The link and that pointer have the same `value` — the target Structure address — but different types and translation rules. A reached nonoperator lmx-link expands in expressions and actual sequences, including a computed link; `@link` passes the Structure whole. [lmx-link](LMX_semantics.en.md#lmx-link).
+`lmx` is the distinct **lmx-link** type: a reference to the existing Array that represents an LMX Structure, not that Array value or an ordinary pointer type. A bare Structure mention is such a link. `@link` yields an ordinary pointer directly to the target Structure, not the address of the link record and not a double pointer. The link and that pointer have the same `value` — the target Structure address — but different types and translation rules. A reached nonoperator lmx-link retains its target as a group within the current expression, including after computation; `@link` explicitly passes the Structure whole. Named and anonymous groups are LMX Arrays. [lmx-link](LMX_semantics.en.md#lmx-link).
 
-Ordinary pointers transparently support target field access, indexing, calls and the applicable target-assignment operations. Assigning an address to a pointer uses the existing conversion table and `satisfies` on that address. A numeric RHS is an address candidate: zero passes the same check, bare `@` admits every numeric address, and `@int: p; p := 16384` checks address 16384 for `@int` rather than rejecting its numeric spelling or writing 16384 into the target int. Addresses are stable and the TypeRef before `value` supplies the addressed value’s type. A pointer-valued RHS retains its TYPE. Failed address admission does not trigger a second interpretation as target assignment. When the target-assignment contract consumes an Array value through a pointer to Array, it copies elements into the existing target storage without replacing the descriptor. Bare lmx-link follows its distinct expansion rule; `@link` supplies the target pointer. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
+Typed pointers to structural data support target field access, indexing and calls. Assignment has its own contract, determined by the actual RHS type. Assigning an address to a pointer uses the existing conversion table and `satisfies` on that address. A numeric RHS is an address candidate: zero passes the same check, bare `@` admits every numeric address, and `@int: p; p := 16384` checks address 16384 for `@int` rather than rejecting its numeric spelling or writing 16384 into the target int. Addresses are stable and the TypeRef before `value` supplies the addressed value’s type. A pointer-valued RHS retains its TYPE. Failed address admission does not trigger a second interpretation as target assignment. When the target-assignment contract consumes an Array value through a pointer to Array, it copies elements into the existing target storage without replacing the descriptor. A bare lmx-link used as a value retains its group boundary; `@link` supplies the target pointer. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
 
 **DATA-frame contract, 2026-11-30.** The selected CODE still takes DATA and expected arguments from its actual `parent(C)`, including `0`. At any depth a call reuses the applicable active DATA frame while retaining separate CODE locals/control/result. The existing argument mechanism runs again over these places; explicit actuals update them, omitted actuals preserve established values/descriptions, and no old DATA values are restored on return. Signatures, arity and optional inputs are unchanged; there is no requirement to supply every DATA field. Recursion uses the same rule. CODE contains no nested function declarations and does not implicitly expose non-dynamic CODE locals. [Normative contract](LMX_semantics.en.md#retained-data-frame) · [Raw graph and primitive arena records](LMX_semantics.en.md#pure-graph-and-execution).
 
@@ -86,7 +86,7 @@ existing compile/endturn restart mechanism handles executable changes where
 recompilation is needed.
 
 P0 preserves Frames, grouping, argument order, and lexical nesting. Binding,
-expression evaluation, argument expansion, import, copying, and composition do
+expression evaluation, argument processing, import, copying, and composition do
 not replace source receiver records with their computed results. A computed RHS
 remains a written form. Serialization reconstructs a terminal primitive declaration
 from its value record and name; it preserves other written receiver records.
@@ -103,7 +103,7 @@ fields inserted into every value.
 
 ### 2.1a Links, slots and declared Array elements
 
-`lmx` is the distinct lmx-link type referencing the Array of an existing LMX Structure. Copying a link value under a consumer that accepts it preserves the target address without creating another parent/length/storage header. `@link` produces an ordinary pointer with that same target address; it does not address the link record. `[]lmx` is an Array of link values. `[]int` stores ints directly, and `[]@` stores raw void-pointer addresses. The declared lmx-to-`[]@` admission exposes the target address-array view; it does not identify the link type with an Array or ordinary pointer type, and does not permit reverse implicit narrowing. Array pointers can be accessed as arrays; that alone does not cause expression expansion. Names remain attached to storage-slot addresses.
+`lmx` is the distinct lmx-link type referencing the Array of an existing LMX Structure. Copying a link value under a consumer that accepts it preserves the target address without creating another parent/length/storage header. `@link` produces an ordinary pointer with that same target address; it does not address the link record. `[]lmx` is an Array of link values. `[]int` stores ints directly, and `[]@` stores raw void-pointer addresses. The declared lmx-to-`[]@` admission exposes the target address-array view; it does not identify the link type with an Array or ordinary pointer type, and does not permit reverse implicit narrowing. Array pointers support their targets' operations while preserving their type and group boundaries. Names remain attached to storage-slot addresses.
 
 ### 2.2 Value records and the arena
 
@@ -359,7 +359,7 @@ The internal declared name is never searched among receiving inputs, even on a
 name coincidence; it neither selects another formal nor redirects positional
 supply. Only an explicit outer label names a destination. Interpreter reception
 and native lowering use this same rule without a found-name/absent-name branch.
-The common actual-sequence mechanism and preserved anonymous-group boundaries apply; only lmx expands automatically.
+The common actual-sequence mechanism preserves expression and group boundaries. Anonymous groups are LMX Arrays; the selected consumer determines whether to obtain their values or read their fields.
 
 When the accepted form is executed, its root-level declaration participates through
 the ordinary namespace mechanism without changing physical source parents or copying
@@ -380,7 +380,7 @@ declaration receiver is not a blanket rule turning calls into unevaluated DATA.
 
 Resolve the explicit target first. Same-named Structures require an occurrence index, such as `S\[1]func()`; actual types do not choose a declaration. Extract its DATA variable places in their known order, including computed declarations such as `int: x f()` and excluding ordinary Structure definitions. Create or reuse the active DATA frame under the existing retained-frame rule.
 
-The call has no actuals or one ordered actual sequence. Common expression processing reduces operators and expands reached nonoperator lmx at the current position, resuming from the first inserted element. Computed lmx follows the same mechanism after acquisition. Anonymous groups remain groups; explicit `@Struct` supplies a whole pointer. There is no second actual reading or overload search.
+The call has no actuals or one ordered actual sequence. Each expression retains its boundary. An lmx operator follows its template; an lmx used as a value is grouped within its target Array, including after computation. Producers run once when demanded. Named and anonymous groups are LMX Arrays; explicit `@Struct` supplies a whole pointer. There is no second actual reading or overload search.
 
 Fill the known places positionally. A named actual at the current position still advances the positional counter; naming another position disables later positional supply. Unknown names, duplicate supply and excess actuals fail. The selected target retains its default, required and dynamic contracts, and active DATA values remain available to later calls with omitted inputs. CODE locals remain separate per invocation.
 
@@ -392,15 +392,15 @@ The one main parser, its square subparser and the shared semantic grouper serve 
 
 | Shape | Inputs |
 | --- | --- |
-| Infix | left, depth, right |
-| Prefix | depth, right |
-| Suffix | left, depth |
+| Binary infix | left, depth, right |
+| Unary prefix | depth, right |
+| Unary suffix | left, depth |
 
-Check the bilateral template first, then unilateral templates. `PRIORITY` remains explicit; the former passing-mode field is removed. `right` is one argument, including a whole group or Array. Groups without remaining operators are passed intact. There is no accumulated right-tail vector, missing-left shift or automatic binary fold.
+Check the bilateral template first, then the separately declared unary templates. `PRIORITY` remains explicit. A binary operation has one left and one right argument; a group or typed Array can occupy either side. A missing left operand does not change the binary operation's arity or make it prefix. The selected method consumes the grouped operand under its own contract.
 
-A reached lmx is checked for an operator shape. A nonoperator lmx expands into the current sequence at its position; processing restarts at its first element. Every computed lmx result follows the same mechanism, without replaying its producer. Static analysis handles known material, and processing continues after a dynamic result exists. Anonymous groups and ordinary Array pointers do not acquire lmx expansion.
+A reached lmx denoting an operator follows its declared shape. A data Array retains its group boundary: with `S: 2 + 3`, `10 * S` means `10 * (2 + 3)` and yields 50. When S1 and S2 are data, the space between them in `1 + 2 + S1 S2 + 4` separates two expressions; for `S1: 3` and `S2: 5`, their results form the LMX group `(6 9)`. The remaining spaces are inside those expressions. Every group is an LMX Array/Structure; no different container or textual splice is introduced. Computed results use the same grouping rule without replaying their producers. Numeric grouping can reduce `(((1)))` to the atom 1 without removing arbitrary multi-element groups or typed-Array dimensions.
 
-The ordinary mode preserves precedence and associativity, including right-associative power with priority 131 and the established unary boundary. `linear` is the receiver for left-to-right evaluation without priority comparisons at that level. Prefix/infix/suffix name operator shapes, not separate expression-mode receivers. Short-circuit consumption and assignment's single PLACE evaluation remain intact.
+Ordinary LMX precedence extends C: every operation with a C counterpart preserves exactly that operation's relative precedence and associativity. LMX `:=` corresponds to C assignment `=`, while LMX `=` corresponds to C equality `==`. Additional operations extend this ordering, including right-associative power with priority 131 and its established unary boundary. `linear` is the method for left-to-right evaluation without priority comparisons at that level. Prefix/infix/suffix describe operator shapes. Short-circuit consumption and assignment's single PLACE evaluation remain intact.
 
 `.(depth)op` passes the existing depth input. Absence preserves the selected contract; standard Array depth 0 means maximum, positive d selects d outer axes and checks the applicable rank. A custom operation can interpret its depth argument under its own contract. No automatic second lifting of selected cells is added.
 
@@ -418,7 +418,7 @@ One merge retains its model positions, replaces admitted matching slot values an
 
 Merge deeply copies the complete used graph, including required referenced values and lexical chains to a zero parent, with one common source-to-copy map across all its admitted sources. Shared targets remain shared within the result, cycles remain cycles, and ordinary references and parent links are redirected through that map. Mutable copied material has distinct storage. Required ancestors do not become extra visible fields. A collector has its own slots and does not become a copied method's DATA merely by receiving its reference. Qualified `independent: immutable` branches retain their original physical references under the existing preflight and lifetime rules; reusable native implementation references retain their terminal implementation role. This graph-copying contract belongs to merge, not copy.
 
-Import selects eligible root constant declarations, preserving original identities and parents. Its result goes to its surrounding consumer without a duplicate hidden import elsewhere. Ordinary groups preserve boundaries. A returned constructed lmx expands by its type, with no sole-Structure exception.
+Import selects eligible root constant declarations, preserving original identities and parents. Its result goes to its surrounding consumer without a duplicate hidden import elsewhere. Ordinary groups preserve boundaries. A constructed lmx result retains its group boundary; the surrounding consumer reads its fields under the applicable field-stream contract.
 
 A copied method pointer still uses its original parent/DATA. Independent mutable state requires explicit new records and correctly constructed DATA/CODE relationships. `sys\changeParent` changes the existing target explicitly and is visible through every alias. Copy does not create a fresh callable owner, capture frames, extend lifetimes or compile native code. Explicit arena relocation by the independent/ownership protocol retains its separate contract.
 
@@ -505,7 +505,7 @@ state, and write destinations. A check of one returned integer cannot by itself
 establish all of those contracts.
 
 For field streams, check source preservation, separate input/output counts,
-type-driven lmx expansion, empty output, explicit grouping, shared targets, and the
+lmx expression boundaries, empty output, explicit grouping, shared targets, and the
 absence of destination-as-model behavior. For declaration actuals, check retained
 DATA forms without execution during passing, positional supply despite an inner-name
 coincidence, explicit outer labels, ordinary admission, repeated execution, namespace

@@ -80,7 +80,7 @@ def demo():
 
 ## Разбор LMX
 
-withCount и withPrice — обычные методы с общим DATA-заголовком, полученным через copy: sys\OPERANDS_TEMPLATE. \left получает ссылку на Options, \right[0] — значение настройки. Возврат target связывает два реальных применения операндов в цепочку; это не специальный синтаксис setter и не скрытая библиотека настроек.
+withCount и withPrice — обычные методы с общим DATA-заголовком, полученным через copy: sys\OPERANDS_TEMPLATE. \left получает ссылку на Options, \right — значение настройки. Возврат target связывает два реальных применения операндов в цепочку; это не специальный синтаксис setter и не скрытая библиотека настроек.
 
 ## Сопоставление
 
@@ -106,7 +106,7 @@ API operations return a context so the interaction can continue fluently.
 
 **Expected observation.** 21; both setters return the original object.
 
-**LMX.** withCount and withPrice are ordinary methods whose shared DATA header comes from copy: sys\OPERANDS_TEMPLATE. \left obtains the Options reference and \right[0] the setting value. Returning target connects two actual operator applications; no special setter syntax or hidden settings library is introduced.
+**LMX.** withCount and withPrice are ordinary methods whose shared DATA header comes from copy: sys\OPERANDS_TEMPLATE. \left obtains the Options reference and \right the setting value. Returning target connects two actual operator applications; no special setter syntax or hidden settings library is introduced.
 
 **Comparison.** LMX now shows the fluent chain directly in an expression; Java and Python use method chaining. All three mutate and return the same object rather than create independent configuration values. The common operand header is accounted for by the copy line.
 

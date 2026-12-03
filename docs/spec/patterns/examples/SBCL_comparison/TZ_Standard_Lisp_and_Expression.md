@@ -16,13 +16,13 @@ parser modes, типов операнда или дополнительных VM
 | [patterns/LMX_Fn_Receivers/src/regex/operands.lmx](../../LMX_Fn_Receivers/src/regex/operands.lmx) | Уже существующий общий `RxLogicalArguments` |
 | [patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md](../../LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md) | Existing `signatureData`, `callable`, `attempt`, `raise` |
 | [patterns/tools/throws_metrics.py](../../tools/throws_metrics.py) | Единственный общий алгоритм дополнительной метрики Throws |
-| [patterns/examples/SBCL_comparison/source/lmx/Expression_examples.lm3](source/lmx/Expression_examples.lm3) | Полный короткий пример двух положений одного операнда |
+| [Пример настройки оператора](EXPRESSION_REVIEW.md) | Полный короткий пример бинарной формы `left myOp right` |
 
 ## Приёмка asOperand без нового примитива
 
 Основания: [структурное обнаружение](../../../LMX_semantics.en.md#operand-receiver),
 [prepared left/right](../../../LMX_semantics.en.md#prepared-operands),
-[единственное RHS-открытие](../../../LMX_semantics.en.md#operand-right-only-opening),
+[границы групп](../../../LMX_semantics.en.md#operand-right-only-opening),
 [единая композиция](../../../LMX_semantics.en.md#composition).
 
 1. `signatureData(inputs; void; labels)` по существующему договору **не создаёт
@@ -33,11 +33,11 @@ parser modes, типов операнда или дополнительных VM
    обычные DATA declarations, разрешение dynamic и required и две готовые константы. Проверить
    structural discovery на настоящем `parent` результата после выхода фабрики.
    Нельзя оставить вместо DATA только позиционную пару типов, утратив свойства.
-3. `(myOp 1 2 3 4 5)` и `(1 myOp 2 3 4 5)` вызывают одну и ту же функцию,
-   задавая одинаковую итоговую последовательность actual. Не переносить первый
-   right в left до адаптера; missing left остаётся отсутствием.
-4. Проверить отсутствие левого actual при одноимённой внешней переменной,
-   пустой right, ноль, null, uninit, контейнер как один actual, обычные defaults и
+3. `5 myOp 10` передаёт две явно выбранные стороны тому же исходному
+   callable, что и обычный вызов `Numbers\add(5, 10)`. Каждая сторона — одно
+   вхождение; группу принимает только подходящий контракт исходного метода.
+4. Проверить обе обязательные стороны бинарного оператора, ноль, null, uninit,
+   контейнер как один actual, обычные defaults и
    required/dynamic, чтение через неиспользующий имя посредник и разрешение dynamic у caller-поля для непосредственной динамической записи на обычных лексических условиях.
 5. Сохранить точный R для primitive, Array, Structure, callable и procedure;
    исходные объявленные failures проходят со своим именем и payload. Не вводить
@@ -47,14 +47,14 @@ parser modes, типов операнда или дополнительных VM
    парсятся заново на каждом вызове; новая ABI не использует чужую native entry.
 
 Если текущий provider нарушит пункт 1 или 2, это дефект/недостаток конкретной
-интеграции существующего `signatureData/callable`, а не повод добавлять новый
-«тип префиксного операнда». Фикстура должна показать реальный граф и результат;
+интеграции существующего `signatureData/callable`. Фикстура должна показать реальный граф и результат;
 подготовленный текст сам по себе этого не доказывает.
 
-Отдельно проверить `(+ 0 copy(items))` и `(0 + copy(items))`: пустой stream,
-плотные numeric Arrays, Structure из готовых числовых записей, 0 против uninit,
-однократное вычисление источника. [Полевая выдача](../../../LMX_semantics.en.md#stream-or-group)
-явная; автоматического раскрытия произвольного Array нет.
+Отдельно проверить `FxSum\sum(items)` и `FxProduct\product(items)`: пустой вход,
+плотные числовые массивы, Structure из готовых числовых записей, 0 против uninit
+и однократное вычисление источника. Общий цикл применяет бинарный оператор
+к накопленному значению и очередному элементу; массив сохраняет свою границу
+[группы внутри выражения](../../../LMX_semantics.en.md#stream-or-group).
 
 ## Оставшиеся группы совместимости
 

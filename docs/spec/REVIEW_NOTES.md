@@ -31,7 +31,7 @@ The author removed the proposed DATA-argument variants.
 **All three receivers use standard CODE arguments in every placement.** This
 includes their records inside a surrounding DATA Structure. The same general translator/evaluator argument mechanism applies. The target is selected first; one actual sequence fills its known DATA places. Alternative W/E readings do not select targets.
 
-A named whole Structure source is explicitly supplied as `@Struct`; an existing pointer variable is supplied by value. Reached non-operator lmx links expand, including computed results, without implicitly calling the referenced Structure. Anonymous groups do not become lmx through their graph representation. An anonymous Structure can nevertheless contain calls or computed
+A named whole Structure source is explicitly supplied as `@Struct`; an existing pointer variable is supplied by value. Nonoperator lmx values preserve their group boundaries, including computed results, without implicitly calling the referenced Structure. Every anonymous group is an LMX Array/Structure; the selected consumer determines whether to obtain its value or read its fields. An anonymous Structure can nevertheless contain calls or computed
 declarations. Their normal contracts determine when they execute. Grouping is
 neither a universal quotation nor a request to execute every initializer early.
 
@@ -125,9 +125,9 @@ Current rule reconciliation: [1 December 2026](REVISION_2026-12-01_LMX.md). The 
 | Receiving dynamic | Only the receiver permits caller lookup; plain receivers remain lexical, computed-type DATA declarations retain formal positions, and explicit passing remains ordinary | Semantics, guide, kernel |
 | Declaration actuals | The receiving contract preserves the declaration as DATA without executing its initializer during supply | Semantics, guide, kernel |
 | Iterate behavior | Step repeatedly executes the retained declaration; body uses the same receiving item and its original live demo.total place without an extra initializer call | Guide, semantics, coding instruction |
-| Operands | Infix left/depth/right, prefix depth/right, suffix left/depth; bilateral match first. Right is one value, possibly a group. Grouping selects occurrences, the operation consumes them, and reached lmx values use common matching/expansion | Semantics, grammar, L2, guide |
+| Operands | Binary infix left/depth/right; separately declared unary prefix depth/right and suffix left/depth; bilateral match first. Each side is one argument. Grouping preserves each expression and LMX Array boundary; the selected operation consumes the grouped input. | Semantics, grammar, L2, guide |
 | Raw expression arguments | Original occurrence/context, explicit sys eval, no hidden evaluation by dereference, no permanent graph cache | Semantics, guide, kernel |
-| Expression order | Demand dependencies, per-evaluation effect count, normal C ordering plus the specified exponentiation rule | Semantics, grammar, coding instruction |
+| Expression order | LMX demand dependencies and per-evaluation effect count; exact C-relative precedence and associativity for C counterparts, extended by additional LMX operations including power | Semantics, grammar, coding instruction |
 | Sys name/priority | Identifier spelling without value lookup; priority from the available operand's ordinary properties | Semantics, L2, guide |
 | Import | Root const declarations, including intrinsically constant user Structures; preserved source identity/parent; multiple sources | Semantics, guide |
 | Copy and merge | Copy transfers stored slot addresses and keeps original targets/parents. Merge deeply copies its used graph with one shared reference/parent map; first source supplies model slots | Semantics, L2, kernel, guide |

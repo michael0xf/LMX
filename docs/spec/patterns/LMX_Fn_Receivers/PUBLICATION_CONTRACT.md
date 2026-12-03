@@ -235,7 +235,7 @@ The actor context has explicit input routes for:
 reference depth. The input expression is evaluated once. The selected value
 is retained as one record and passed by the named internal `p0` mapping.
 The capture receives the already projected actual record. It does not regroup
-the source, reopen that value or repeat ordinary lmx expansion. Some(null),
+the source, reopen that value or repeat expression grouping. Some(null),
 Some(0), an empty Array and absence remain distinct.
 
 `FxRecordAdapter` is implemented in
@@ -283,7 +283,7 @@ retry remains `retryPost`.
 
 ## TYPE and prepared argument routes
 
-Expression selects one left and one right occurrence for an infix operator. In `(a b) op (c d)` both anonymous groups remain whole; the operation decides how to consume their members. There is no sole-group opening rule. Every obtained nonoperator `lmx`, including a computed result, expands at the current position and processing resumes with its first member. Anonymous groups are not `lmx`; explicit `@Struct` passes a structure or method whole. Grouping does not execute undemanded arguments or replay completed effects. Static analysis continues when a computed `lmx` becomes available. The target DATA slots are already established; alternative argument readings do not choose another function. [Common algorithm](../../EXPRESSION_GROUPING.md).
+A binary operator binds one left and one right occurrence. In `(a b) op (c d)`, each side remains a separate group that the method consumes according to its contract. An array `S` retains its boundary inside an expression: `1 + 2 + S + 4` groups as `1 + 2 + (contents of S) + 4`. With `S1: 3` and `S2: 5`, `1 + 2 + S1 S2 + 4` contains two Expressions and produces the LMX group `(6 9)`. Every group is itself LMX: both a structure and an array. The grouper can reduce nested groups containing one atom to that atom, as in `(((1)))` and `1`. Grouping does not execute undemanded arguments or replay effects; the consumer determines whether to read a value, a place or an unevaluated form. The target method's DATA is established before argument binding. [Common algorithm](../../EXPRESSION_GROUPING.md).
 
 For `(a b c) := (a c b)`, the method receives one left group and one right group. The assignment contract reads the right members before writing selected left places. Three nested right groups require one explicit enclosing group, for example `(a b c) := ((f g h) (f g h) (f g h))`. `(a b) := (copy(@Pair))` preserves that single right argument. No universal equivalence with an ungrouped field stream is claimed.
 

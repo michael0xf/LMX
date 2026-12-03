@@ -70,7 +70,7 @@ active frame of its exact DATA owner; otherwise it creates a DATA frame. Methods
 with that same DATA and recursive calls share its places. Each CODE entry has
 separate locals, control, cleanup and result.
 
-Every entry performs full actual evaluation, lmx expansion, binding, admission
+Every entry performs full actual evaluation, expression grouping, binding, admission
 and required checks. Explicit actuals update shared DATA places in the
 namespace/frame, not fields of the raw source graph; an omitted
 actual keeps a ready retained value without replaying its source default.
@@ -154,7 +154,7 @@ The original signature, graph-building, ready-call and named-failure bridges rem
 | --- | --- | --- |
 | `currentCall(owner)` | Obtain the current generated invocation's already selected frame view | Read an input, search a factory environment or enter target CODE |
 | `frameSlot(frame,index,demand)` | Observe one selected place, or perform its ordinary demanded read | Read the other inputs or invent values for omissions |
-| `prepare(operation,entries)` | Perform the reached ordinary call's shape checks, admission and namespace preparation | Execute target CODE, repeat lmx expansion, evaluate declaration initializers eagerly |
+| `prepare(operation,entries)` | Perform the reached ordinary call's shape checks, admission and namespace preparation | Execute target CODE, repeat expression grouping, evaluate declaration initializers eagerly |
 | `enter(frame,failures)` | Resume the selected call once through the ordinary native/interpreted dispatcher | Re-select actuals, rebind in engine locals, interpret a separate instruction language |
 | `releaseCall(frame)` | End a frame owned by `prepare` on every path | Extend a local's lifetime or destroy returned live arena values |
 

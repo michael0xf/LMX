@@ -153,7 +153,7 @@ A character count answers one precise question: how many characters a particular
 
 In this revision, LMX has both the shortest listing by non-whitespace count and recognizable mathematical notation. Its readability still comes from the arrangement: the operation, its shared header, and the expression using it are explicitly connected.
 
-An LMX reader can work from top to bottom: see the source of the shared fields, the result and operation body, then the expression and its two calls. If `left`, `right[0]`, or the settings need explanation, the complete template is shown alongside.
+An LMX reader can work from top to bottom: see the source of the shared fields, the result and operation body, then the expression and its two calls. If `left`, `right`, or the settings need explanation, the complete template is shown alongside.
 
 **The operation is defined above. An expression using it is written below. Ordinary `copy` connects the short notation to a visible description of its structure.**
 

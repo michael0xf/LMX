@@ -30,7 +30,7 @@ label="${job##*/}"
 bash dev/leaf_writer/opus/l1/lw_build.sh "$label" "$PWD/$job/tree" s5i03
 ```
 
-`python -I -B dev/pointer_forms/codex/p2911/check_scope.py GRAPH NEW_DIR` проверяет один и тот же исходник при построении, вызове и выдаче L1. `GRAPH` — полный путь к `graph_trans-prod.exe`. При ошибке компиляции проверяются имя переменной и отсутствие выходного файла.
+`python -I -B dev/pointer_forms/codex/p2911/check_scope.py GRAPH NEW_DIR` проверяет один и тот же исходник при построении, вызове и выдаче L1. `GRAPH` — полный путь к `graph_trans-prod.exe`. При ошибке компиляции проверяются имя переменной и отсутствие выходного файла. В [контроле соседней `D:`](selected_sibling.lm3) три входа делят один граф. Для каждого входа сохраняются отдельный журнал и результат трансляции. [Результаты](../../../../steps/witnesses/opus-2911-shallow-copy-20261203/selected-sibling.tsv)
 
 `python -I -B dev/pointer_forms/codex/p2911/prepare_occurrence_rows.py GRAPH NEW_DIR` готовит восемь строк для `graph-check`. Ожидания задают конечное значение поля, число вызовов индекса и код отказа при неверном типе или выходе за границу. [Исходник](occurrence_expr.lm3) · [Результаты интерпретации, native и forced](../../../../steps/witnesses/opus-2911-shallow-copy-20261203/occurrence-expression-modes.tsv)
 

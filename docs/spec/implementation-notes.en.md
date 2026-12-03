@@ -272,8 +272,7 @@ admission and existing implicit binding act on that selected target; they do
 not search for another declaration. [Current rule](LMX_semantics.en.md#declaration-selection).
 
 A variable declaration in a genuinely nested scope creates its own place and
-shadows an outer name. Two distinct same-named variable declarations at one
-level are forbidden. Reaching one original declaration again in a loop or a
+shadows an outer name. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE. Reaching one original declaration again in a loop or a
 later call follows that declaration's ordinary initialization/update contract;
 it is not a second source declaration. On leaving the inner scope the outer
 place and its binding policy remain. A future local declaration does not mask
@@ -296,9 +295,7 @@ Import exposes eligible root constant declarations by reference and retains
 their original owners. Ordinary Structure definitions and constant signature
 names are eligible; mutable variables are not. An import nested in another
 consumer supplies only that consumer. Copy and merge do not inherit import's
-const filter. Independent streams keep ordinary declaration rules: duplicate
-same-level variables are rejected, while same-named Structures remain explicitly
-indexed.
+const filter. The pure graph retains all repeated Structures and literals. For same-named fields, `struct\[index]field` accepts any expression returning `size_t`. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE.
 
 Copy transfers **the addresses held in source storage slots** to destination
 slots. It neither copies the addresses of the slots nor clones their typed
@@ -334,8 +331,7 @@ change explicit link-value copying, which shares the existing target; the ordina
 
 Within one merge, the first source fixes model order. Later compatible matching
 fields replace the admitted values of those model places, retaining their
-types; new fields append. This is that merge's overlay contract, not permission
-to redeclare a same-level variable in surrounding DATA. The receiving namespace
+types; new fields append. This overlay belongs to the merge operation. The enclosing graph may contain repeated fields. The receiving namespace
 is not an implicit model/source. The output field stream and any explicit
 collector keep the ordinary receiving contracts; a result of type `lmx`
 continues common processing after it is obtained. Neither grouping nor a named

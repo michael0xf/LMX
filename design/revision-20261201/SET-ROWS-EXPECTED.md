@@ -12,8 +12,7 @@ the runs only check the rows against their rules.
    point 5: "An error does not try another target"). A call through a bare name over two or more same-named
    Structures selects no target: it is ambiguous and refused, as every ambiguity is. The program that meant one of
    them writes `S\[N]f(...)`.
-2. **Two distinct same-named variable declarations on one level are forbidden** (REVISION §4). A program that writes
-   them is refused at the second declaration; the repeated execution of one declaration is not affected.
+2. **Check declarations when compiling or executing a call** (REVISION §4, clarified 3 December). Two distinct variable declarations of the same name at one level in its DATA or CODE are an error. One source declaration may execute repeatedly. Every occurrence can be stored in the pure graph and read by index. The build refusals recorded below are measurements from 2 December. [Current examples](../../docs/spec/LMX_semantics_guide.en.md#graph-field-occurrences)
 3. **`copy` is shallow** (REVISION §1): the receiving slots hold the same stored addresses; a write through a shared
    target is visible through both. Where a row expected a deep copy from `copy`, the outcome changes; `merge` keeps the
    deep copy.

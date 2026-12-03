@@ -1,0 +1,49 @@
+Observed:
+    int: seen 0
+    int: calls 0
+    int: reads 0
+    int: place 0
+Producer:
+    return: int
+    number:
+        Observed\reads := Observed\reads + 1
+        return: 7
+    end: number
+Ops:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY 100
+    return: int
+    take_right:
+        Observed\calls := Observed\calls + 1
+        return: \right
+    end: take_right
+    twice:
+        Observed\calls := Observed\calls + 1
+        return: \left + \left
+    end: twice
+    write:
+        Observed\calls := Observed\calls + 1
+        \left := \right
+        return: \left
+    end: write
+Receiver:
+    int: value
+    keep:
+        Observed\seen := value
+    end: keep
+
+Case:
+    explicit:
+        Observed\seen := Ops\write(left := @(Observed\place); right := @9)
+    unused:
+        Observed\seen := (Producer\number() Ops\take_right 3)
+    twice:
+        Observed\seen := (Producer\number() Ops\twice 3)
+    destination:
+        Observed\seen := (Observed\place Ops\write 9)
+    argument:
+        Receiver\keep((Observed\place Ops\write 9))
+    skipped:
+        Observed\seen := (0 && (Producer\number() Ops\twice 3))

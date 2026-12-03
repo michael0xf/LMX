@@ -127,7 +127,9 @@ def run_graph(graph, work, verb, prepared, entry):
     args = [DRIVER, "--root", ROOT, "sandbox-build", "--cwd", work, "--",
             graph, "0", "entry", "0", "--", verb, prepared]
     if verb == "run":
-        args += ["1", entry]
+        args.append("1")
+        if entry:
+            args.append(entry)
     proc = subprocess.run([p.as_posix() if isinstance(p, Path) else p for p in args],
                           capture_output=True, encoding="utf-8", errors="replace", timeout=90)
     output = proc.stdout + proc.stderr

@@ -1,4 +1,4 @@
-name	sha256	old_line	new_line	basis
+name	sha256	old_line	new_line	basis	occurrences
 fn_alias_call	ad44c897ff1b7a5259d36337b3235614bbe40fdb83c835a15c8961f60b39aa8e	@: h f	@: h (@ f)	The written initializer takes the address of the callable f.
 sc_reference_keeps_parent	19831b49b66d79fa71cb6e2f7dfba4d7d87bd71192016de5c6e84bd8c638515f	@: Ref C	@: Ref (@ (Old \ C))	The address identifies C under its actual parent Old.
 copy_binding_walk	48e0001c9fd07268a60fe1c44541e87f05765b41d6e1ec44be77b9baf163c5d5	@: held leaf	@: held (@ leaf)	The written initializer takes the address of the original callable.
@@ -14,3 +14,57 @@ select_nested_carried	e2ba77b8dfc8218b4d6413529abd8a37ca4129e29a555ba55e3a95bc10
 checks_pointer_nulled	bfc363712cb196f67271a18bfefc2a9489f3752fd0ba2f3f1719029128c2d517	    @: p A	    @: p (@ A)	The pointer initially addresses A in main DATA before p is set to zero.
 checks_pointer_null_step	8809d436d92bca4c4dc87c292093c5a6892f5728ed86e8635c69e36f3dc55a16	    @: p A	    @: p (@ A)	The pointer initially addresses A in main DATA before p is set to zero.
 checks_pointer_null_path_write	bf47eaeb3ae032b7a8f1a87ba766a7567e0389864fd821d69355584192eeecdf	    @: p A	    @: p (@ A)	The pointer initially addresses A in main DATA before p is set to zero.
+declarg_a03c_absent_computed_alone	da4809e831f96d7ac1332163c33eb33c754b3433e67fa73085a2afdd6439d1f9	Any:	@: Any ()	The pointer declaration holds its written empty group.
+declarg_a03c_absent_computed_alone	da4809e831f96d7ac1332163c33eb33c754b3433e67fa73085a2afdd6439d1f9	end: Any		The pointer declaration prints on one line.
+declarg_a03c_absent_computed_alone	da4809e831f96d7ac1332163c33eb33c754b3433e67fa73085a2afdd6439d1f9	fn: h (@: it Any; int: y 6) int	fn: h (@Any(it); int: y 6) int	The first input is a pointer formal requiring the Any model.
+declarg_a03m_absent_literal_alone	4caf3ca1152ad1661f2d8cd6a03b9feb684ee75f67c46917fee0d548459b68a9	Any:	@: Any ()	The pointer declaration holds its written empty group.
+declarg_a03m_absent_literal_alone	4caf3ca1152ad1661f2d8cd6a03b9feb684ee75f67c46917fee0d548459b68a9	end: Any		The pointer declaration prints on one line.
+declarg_a03m_absent_literal_alone	4caf3ca1152ad1661f2d8cd6a03b9feb684ee75f67c46917fee0d548459b68a9	fn: h (@: it Any; int: y 6) int	fn: h (@Any(it); int: y 6) int	The first input is a pointer formal requiring the Any model.
+declarg_same_name_by_position	bccdc1cf1f51000ab9a2b55f294f18b0338722569d1868f23bf1c8087e95a250	Any:	@: Any ()	The pointer declaration holds its written empty group.
+declarg_same_name_by_position	bccdc1cf1f51000ab9a2b55f294f18b0338722569d1868f23bf1c8087e95a250	end: Any		The pointer declaration prints on one line.
+declarg_same_name_by_position	bccdc1cf1f51000ab9a2b55f294f18b0338722569d1868f23bf1c8087e95a250	fn: h (@: a Any; int: b 6) int	fn: h (@Any(a); int: b 6) int	The first input is a pointer formal requiring the Any model.
+declarg_a03c_absent_computed_then_positional	e4f904578b6bfb3848cabaafab7d3d12ac8d53b1778db192d975b155d2784bc8	Any:	@: Any ()	The pointer declaration holds its written empty group.
+declarg_a03c_absent_computed_then_positional	e4f904578b6bfb3848cabaafab7d3d12ac8d53b1778db192d975b155d2784bc8	end: Any		The pointer declaration prints on one line.
+declarg_a03c_absent_computed_then_positional	e4f904578b6bfb3848cabaafab7d3d12ac8d53b1778db192d975b155d2784bc8	fn: h (@: it Any; int: y 0) int	fn: h (@Any(it); int: y 0) int	The first input is a pointer formal requiring the Any model.
+declarg_a03m_absent_literal_then_positional	c3eda1896645b4ddcecb7277ed97fa72555f7d9ecc4641a96416874b60e482da	Any:	@: Any ()	The pointer declaration holds its written empty group.
+declarg_a03m_absent_literal_then_positional	c3eda1896645b4ddcecb7277ed97fa72555f7d9ecc4641a96416874b60e482da	end: Any		The pointer declaration prints on one line.
+declarg_a03m_absent_literal_then_positional	c3eda1896645b4ddcecb7277ed97fa72555f7d9ecc4641a96416874b60e482da	fn: h (@: it Any; int: y 0) int	fn: h (@Any(it); int: y 0) int	The first input is a pointer formal requiring the Any model.
+declarg_a05c_outer_named_computed	57c14f8c21e4fa964aaf3cc6362e04ea2b362bc1e70bd592ed0ae9bbbf84fa9f	Any:	@: Any ()	The pointer declaration holds its written empty group.
+declarg_a05c_outer_named_computed	57c14f8c21e4fa964aaf3cc6362e04ea2b362bc1e70bd592ed0ae9bbbf84fa9f	end: Any		The pointer declaration prints on one line.
+declarg_a05c_outer_named_computed	57c14f8c21e4fa964aaf3cc6362e04ea2b362bc1e70bd592ed0ae9bbbf84fa9f	fn: h (@: it Any; int: y 0) int	fn: h (@Any(it); int: y 0) int	The first input is a pointer formal requiring the Any model.
+declarg_a07c_form_after_off_position	1df22cf14c87836f41c8abdbeb927183bfd9dfbe9c6d69968584ee8eb70277d8	Any:	@: Any ()	The pointer declaration holds its written empty group.
+declarg_a07c_form_after_off_position	1df22cf14c87836f41c8abdbeb927183bfd9dfbe9c6d69968584ee8eb70277d8	end: Any		The pointer declaration prints on one line.
+declarg_a07c_form_after_off_position	1df22cf14c87836f41c8abdbeb927183bfd9dfbe9c6d69968584ee8eb70277d8	fn: h (@: it Any; int: y 0) int	fn: h (@Any(it); int: y 0) int	The first input is a pointer formal requiring the Any model.
+declarg_no_position_left	6f07e37c62b6288617f9f800dcde3973942f54c9e3ad994378c19b543832b709	Any:	@: Any ()	The pointer declaration holds its written empty group.
+declarg_no_position_left	6f07e37c62b6288617f9f800dcde3973942f54c9e3ad994378c19b543832b709	end: Any		The pointer declaration prints on one line.
+declarg_no_position_left	6f07e37c62b6288617f9f800dcde3973942f54c9e3ad994378c19b543832b709	fn: h (@: a Any) int	fn: h (@Any(a)) int	The first input is a pointer formal requiring the Any model.
+declarg_same_name_then_positional	8bea53262e4b2fcb944215e24e1a20db0b0e93ea9b2655fad456dee827fec456	Any:	@: Any ()	The pointer declaration holds its written empty group.
+declarg_same_name_then_positional	8bea53262e4b2fcb944215e24e1a20db0b0e93ea9b2655fad456dee827fec456	end: Any		The pointer declaration prints on one line.
+declarg_same_name_then_positional	8bea53262e4b2fcb944215e24e1a20db0b0e93ea9b2655fad456dee827fec456	fn: h (@: a Any; int: b 0) int	fn: h (@Any(a); int: b 0) int	The first input is a pointer formal requiring the Any model.
+declarg_a03n_literal_and_computed_forms_same_kind	a2988efd0ea6da2a5d9c98e4e4099313bd326b72c9ad0042dd9fd2331f524be9	Any:	@: Any ()	The pointer declaration holds its written empty group.
+declarg_a03n_literal_and_computed_forms_same_kind	a2988efd0ea6da2a5d9c98e4e4099313bd326b72c9ad0042dd9fd2331f524be9	end: Any		The pointer declaration prints on one line.
+declarg_a03n_literal_and_computed_forms_same_kind	a2988efd0ea6da2a5d9c98e4e4099313bd326b72c9ad0042dd9fd2331f524be9	fn: h (@: it Any) int	fn: h (@Any(it)) int	The first input is a pointer formal requiring the Any model.
+declarg_a05m_outer_named_literal	9398252d1c6b5827ad4b32d24964ef8217961012403e0252a82baa5100dc7d80	Any:	@: Any ()	The pointer declaration holds its written empty group.
+declarg_a05m_outer_named_literal	9398252d1c6b5827ad4b32d24964ef8217961012403e0252a82baa5100dc7d80	end: Any		The pointer declaration prints on one line.
+declarg_a05m_outer_named_literal	9398252d1c6b5827ad4b32d24964ef8217961012403e0252a82baa5100dc7d80	fn: h (@: it Any; int: y 0) int	fn: h (@Any(it); int: y 0) int	The first input is a pointer formal requiring the Any model.
+declarg_outer_name_literal_length	d14975863a3fa8eb70fe99b672bfdac8e62baab7f8b16c3486890defcf8e982a	Any:	@: Any ()	The pointer declaration holds its written empty group.
+declarg_outer_name_literal_length	d14975863a3fa8eb70fe99b672bfdac8e62baab7f8b16c3486890defcf8e982a	end: Any		The pointer declaration prints on one line.
+declarg_outer_name_literal_length	d14975863a3fa8eb70fe99b672bfdac8e62baab7f8b16c3486890defcf8e982a	fn: h (@: it Any; int: y 0) int	fn: h (@Any(it); int: y 0) int	The first input is a pointer formal requiring the Any model.
+declarg_a03c_then_named_own_position	c48b2af468edf86b56d32924bc7adf32a0ae2a312db46afef0fc4f935ee2fd2e	Any:	@: Any ()	The pointer declaration holds its written empty group.
+declarg_a03c_then_named_own_position	c48b2af468edf86b56d32924bc7adf32a0ae2a312db46afef0fc4f935ee2fd2e	end: Any		The pointer declaration prints on one line.
+declarg_a03c_then_named_own_position	c48b2af468edf86b56d32924bc7adf32a0ae2a312db46afef0fc4f935ee2fd2e	fn: h (@: it Any; int: y 0) int	fn: h (@Any(it); int: y 0) int	The first input is a pointer formal requiring the Any model.
+declarg_a03r_reference_declaration_absent_name	f99cf25484c559327a5a8e06355cf9e8b72d2b0901dc22b381fff3e3980b3d7d	Any:	@: Any ()	The pointer declaration holds its written empty group.
+declarg_a03r_reference_declaration_absent_name	f99cf25484c559327a5a8e06355cf9e8b72d2b0901dc22b381fff3e3980b3d7d	end: Any		The pointer declaration prints on one line.
+declarg_a03r_reference_declaration_absent_name	f99cf25484c559327a5a8e06355cf9e8b72d2b0901dc22b381fff3e3980b3d7d	fn: h (@: it Any; int: y 6) int	fn: h (@Any(it); int: y 6) int	The first input is a pointer formal requiring the Any model.
+declarg_a08c_reversed_with_form	39cc31fe1c567dae19ed23c69a165eae0b2ab102598c0ccb59571aa4b1b13489	Any:	@: Any ()	The pointer declaration holds its written empty group.
+declarg_a08c_reversed_with_form	39cc31fe1c567dae19ed23c69a165eae0b2ab102598c0ccb59571aa4b1b13489	end: Any		The pointer declaration prints on one line.
+declarg_a08c_reversed_with_form	39cc31fe1c567dae19ed23c69a165eae0b2ab102598c0ccb59571aa4b1b13489	fn: h (@: it Any; int: y 0) int	fn: h (@Any(it); int: y 0) int	The first input is a pointer formal requiring the Any model.
+declarg_outer_name_same_inner	dab925564486c9820344b654cdaa09e129498711d01f384a9ff207b4ed6e55e5	Any:	@: Any ()	The pointer declaration holds its written empty group.
+declarg_outer_name_same_inner	dab925564486c9820344b654cdaa09e129498711d01f384a9ff207b4ed6e55e5	end: Any		The pointer declaration prints on one line.
+declarg_outer_name_same_inner	dab925564486c9820344b654cdaa09e129498711d01f384a9ff207b4ed6e55e5	fn: h (@: it Any; int: y 0) int	fn: h (@Any(it); int: y 0) int	The first input is a pointer formal requiring the Any model.
+bind_place_chain_reference_read	d88f1e5dc72726e4f881981580138b3a1dd21667ae27b0d720cda781e39f2989	    @: selected (shared \ First)	    @: selected (@ (shared \ First))	The initial pointer targets the original First Structure.	1
+bind_place_chain_reference_read	d88f1e5dc72726e4f881981580138b3a1dd21667ae27b0d720cda781e39f2989	    :=: selected (shared \ Second)	    :=: selected (@ (shared \ Second))	Rebinding targets Second both through the local copy and through caller storage when present.	1
+bind_place_reference	996d08e037f2ced12fab34414b058318abd4daa194b0615cd970678abadc536f	    @: selected (shared \ First)	    @: selected (@ (shared \ First))	The initial pointer targets the original First Structure.	1
+bind_place_reference	996d08e037f2ced12fab34414b058318abd4daa194b0615cd970678abadc536f	    :=: selected (shared \ Second)	    :=: selected (@ (shared \ Second))	Rebinding targets Second both through the local copy and through caller storage when present.	2
+checks_pointer_null_call	39934fdd0b4dae966354b14c65c48b9553c5d7c004f312c1b41ad34708c1a935	    @: m two	    @: m (@ two)	The initialized pointer holds the address of the original callable or Structure.	1
+struct_launch_operand_root	8da3c0b46a09efbc82994e6b24210e8ee7400581aed60a52034786e49379cee8	    @: s S	    @: s (@ S)	The initialized pointer holds the address of the original callable or Structure.	1

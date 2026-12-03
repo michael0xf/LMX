@@ -38,6 +38,7 @@ COMPOUND = (*COORDINATE_PATHS, "step5-structure-index-corpus", "step5-compound-t
 PRIORITY_QUERY = (*COMPOUND, "step5-priority-query")
 ARRAY_RESULT = (*PRIORITY_QUERY, "step5-completed-frame-boundary", "step5-array-result-type")
 GROUP_DATA = (*ARRAY_RESULT, "step5-structure-slot-deref", "step5-compact-group-address", "step5-array-result-transport")
+SELECTED_OPERATORS = (*GROUP_DATA, "step5-selected-operators")
 # Ordered inputs and SHA-256 of the entire resulting manifest, including the test corpus.
 CHECKPOINTS = {
     "local-link": (LOCAL_LINK, "12cb24d54fbde26629d04661a19ead6fc80cb82b746489a0786f7d44f2dd3d74"),
@@ -56,6 +57,8 @@ CHECKPOINTS = {
                      "6f495158fe0a1960230c46edc5266f3d73ef2b1dffbaa6e8ef964cd3a5a2a608"),
     "group-data": (GROUP_DATA,
                    "02592eeba7da9049853b406e6546e4fe32cef3e03632d81ff000141c9f39d9b7"),
+    "selected-operators": (SELECTED_OPERATORS,
+                           "ce38f3ae0d98df50d44d30e4d31f776d2d061babfcdbb6e76267b4bad09af0e9"),
     "coordinate-fixtures": ((*COORDINATE_PATHS, "step5-structure-index-corpus"),
                             "8d40fddb8710df8ba601cec0725fad84d93eaf404c63f312bd78c38b1cf7c54f"),
     "coordinate-paths": (COORDINATE_PATHS,

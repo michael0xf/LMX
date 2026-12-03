@@ -1,0 +1,60 @@
+Model:
+    int: x 7
+Observed:
+    int: seen 0
+    int: calls 0
+    int: made 0
+Sink:
+    lmx: incoming
+    consume:
+        Observed\calls := Observed\calls + 1
+        @: address @incoming
+        Observed\seen := address\x
+    end: consume
+
+Factory:
+    return: lmx
+    get:
+        Observed\made := Observed\made + 1
+        return: @Model
+    end: get
+
+Ready:
+    lmx: incoming @Model
+    read:
+        @: ptr @incoming
+        Observed\seen := ptr\x
+    end: read
+
+Deferred:
+    lmx: incoming Factory\get()
+    read:
+        @: ptr @incoming
+        Observed\seen := ptr\x
+    end: read
+
+Case:
+    explicit:
+        Sink\consume(@Model)
+    held:
+        lmx: kept @Model
+        Sink\consume(@kept)
+    invalid:
+        Sink\consume(@(Model\x))
+    zero:
+        Sink\consume(0)
+    computed:
+        Sink\consume(@(Factory\get()))
+    named:
+        Sink\consume(incoming := @Model)
+    ordinary:
+        @: p @Model
+        Sink\consume(p)
+    fallback:
+        Ready\read()
+    default_supplied:
+        Ready\read(@Model)
+    default_computed:
+        Deferred\read()
+    default_replaced:
+        Deferred\read(@Model)

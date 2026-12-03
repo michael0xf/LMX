@@ -6539,7 +6539,7 @@ fn: lmx_expr_node (size_t: kind; size_t: a; size_t: mode; size_t: count) size_t@
 # A binary node owns its left operand on entry. Failure releases every completed operand.
 fn: lmx_expr_builtin (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; size_t@: pos; size_t@: left; char@: word; llong: limit; size_t: mode; size_t@@: out) int
     size_t@: right 0
-    size_t@: node 0
+    size_t@: result_tree 0
     size_t: count 1U
     int: status 0
     out[0] := 0
@@ -6552,15 +6552,15 @@ fn: lmx_expr_builtin (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; s
         return: status
     if: left != 0
         count := 2U
-    node := lmx_expr_node(1U, (cast: (size_t) word), mode, count)
-    if: node = 0
+    result_tree := lmx_expr_node(1U, (cast: (size_t) word), mode, count)
+    if: result_tree = 0
         lmx_expr_free(left)
         lmx_expr_free(right)
         return: 4
     if: left != 0
-        node[4U] := (cast: (size_t) left)
-    node[3U + count] := (cast: (size_t) right)
-    out[0] := node
+        result_tree[4U] := (cast: (size_t) left)
+    result_tree[3U + count] := (cast: (size_t) right)
+    out[0] := result_tree
     return: 0
 end: lmx_expr_builtin
 

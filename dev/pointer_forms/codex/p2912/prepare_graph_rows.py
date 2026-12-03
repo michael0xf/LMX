@@ -12,6 +12,7 @@
     python -I -B prepare_graph_rows.py --operator-priority GRAPH_C5STREAM3 NEW_DIR
     python -I -B prepare_graph_rows.py --operator-consumption GRAPH_C5JOINT2 NEW_DIR
     python -I -B prepare_graph_rows.py --operator-links GRAPH NEW_DIR
+    python -I -B prepare_graph_rows.py --operator-link-boundaries GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --coordinates GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --canonical-splice GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --canonical-links GRAPH NEW_DIR
@@ -540,6 +541,15 @@ if __name__ == "__main__":
                  ("unused", 0, (2, 1, 0)), ("skipped", 0, (0, 0, 0))]
         prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(), "operator_link_occurrence",
                              "operator_link_", ("seen", "calls", "made"), cases)
+    elif len(sys.argv) == 4 and sys.argv[1] == "--operator-link-boundaries":
+        cases = [
+            ("lexical", 0, (5, 1, 0)), ("repeated", 0, (6, 1, 0)),
+            ("long_chain", 0, (16, 5, 0)), ("two_calls", 0, (6, 1, 2)),
+            ("unused_right", 0, (2, 1, 0)), ("unused_left", 0, (4, 1, 0)),
+            ("skipped", 0, (0, 0, 0)),
+        ]
+        prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(),
+                             "operator_link_boundaries", "operator_boundary_", ("seen", "calls", "made"), cases)
     elif len(sys.argv) == 4 and sys.argv[1] == "--group-data":
         cases = [
             ("named", 0, (234, 1)), ("spaced", 0, (234, 1)), ("compact", 0, (234, 1)),

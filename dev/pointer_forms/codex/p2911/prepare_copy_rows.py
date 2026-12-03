@@ -1,6 +1,6 @@
 """Prepare 29.11.2 graph rows before executing the first copy candidate.
 
-    python -I -B dev/pointer_forms/codex/p2911/prepare_copy_rows.py [--namespace | --data-arguments] GRAPH NEW_DIRECTORY
+    python -I -B dev/pointer_forms/codex/p2911/prepare_copy_rows.py [--namespace | --data-arguments | --sources | --parent] GRAPH NEW_DIRECTORY
 """
 from pathlib import Path
 import runpy
@@ -48,7 +48,26 @@ DATA_CASES = (
     ("one_merge", 5, 3, 0, 0),
 )
 
+SOURCE_CASES = (
+    # Entry, run diagnostic, Original.x, Observed.seen, Factory calls.
+    ("shallow", 0, 3, 3, 0),
+    ("kept", 0, 3, 21, 0),
+    ("computed", 0, 3, 3, 1),
+    ("extra", 5, 3, 0, 1),
+    ("deep", 0, 3, 397, 0),
+    ("empty_between", 0, 3, 37, 0),
+    ("only_one", 5, 3, 0, 0),
+    ("deep_computed", 0, 3, 37, 1),
+)
+
+
 SUITES = {
+    "--parent": ("copy_parent", "seed", 5, "copy_parent_", (
+        ("direct", 0, 5, 5, 0),
+        ("by_pointer", 0, 5, 5, 0),
+        ("copied", 0, 5, 5, 0),
+    )),
+    "--sources": ("composition_sources", "x", 3, "composition_", SOURCE_CASES),
     "receiver": ("shallow_copy", "item", 7, "copy_", CASES),
     "--namespace": ("copy_namespace", "left", 2, "copy_ns_", NAMESPACE_CASES),
     "--data-arguments": ("copy_data_arguments", "x", 3, "copy_args_", DATA_CASES),
@@ -75,7 +94,7 @@ def prepare(graph, destination, suite="receiver"):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    suite = args.pop(0) if args and args[0] in ("--namespace", "--data-arguments") else "receiver"
+    suite = args.pop(0) if args and args[0] in SUITES and args[0].startswith("--") else "receiver"
     if len(args) != 2:
         raise SystemExit(__doc__)
     prepare(Path(args[0]).resolve(), Path(args[1]).resolve(), suite)

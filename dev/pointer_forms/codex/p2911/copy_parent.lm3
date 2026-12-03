@@ -1,0 +1,22 @@
+Observed:
+    int: seen 0
+    int: calls 0
+Model:
+    int: seed 5
+    Child:
+        read:
+            Observed\seen := seed
+        end: read
+    end: Child
+Alternate:
+    int: different 9
+Case:
+    direct:
+        Model\Child\read()
+    by_pointer:
+        @: whole @Model
+        whole\Child\read()
+    copied:
+        @: whole (copy(@Model))
+        whole[0] := @(Alternate\different)
+        whole\Child\read()

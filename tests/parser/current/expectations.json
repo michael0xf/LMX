@@ -1594,8 +1594,8 @@
     "path": "tests/parser/current/t237_a09_flags_compact.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Step 23.7a: a head with its fields in parentheses is a compact Frame (COMPACT), no colon; the semicolon marks the field before it (SEP)",
-    "stdout_exact": "structure fields=1 ##\n  frame head=\"f\" body=structure fields=2 ## {COMPACT}\n    atom \"x\" ## [SEP SEMICOLON]\n    atom \"y\" ##\n"
+    "authority": "A compact Frame owns the same semicolon-delimited segments as a written group without a head",
+    "stdout_exact": "structure fields=1 ##\n  frame head=\"f\" body=structure fields=2 ## {COMPACT}\n    structure fields=1 ## [SEMICOLON]\n      atom \"x\" ## [SEP]\n    structure fields=1 ##\n      atom \"y\" ##\n"
   },
   {
     "path": "tests/parser/current/t237_a14_flags_mark.lmx",
@@ -1825,7 +1825,7 @@
     "path": "tests/parser/current/semicolon_short_tail.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Common P0: semicolon closes an open short form and leaves compact call arguments as fields",
+    "authority": "A semicolon closes an open short form; in a compact body it separates anonymous segments",
     "stdout_file": "tests/parser/current/semicolon_short_tail.tree"
   },
   {
@@ -1934,7 +1934,7 @@
     "path": "tests/parser/current/call_line_semicolon_inside.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Slice 1a (coder, 2026-11-28; DESIGN-G1 section 8; Sol, Request ID CODER-SOL-DESIGN-G1A-20261128-01): the body of a call on one line is read in a context of the loop of fields that stops before its closing parenthesis and leaves it to the owner; the tree is that of the accepted P0 before the slice (coder-gen05), reviewed against the input",
+    "authority": "Returning from a compact call preserves anonymous semicolon segments at the call depth",
     "stdout_file": "tests/parser/current/call_line_semicolon_inside.tree"
   },
   {

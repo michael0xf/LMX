@@ -2147,9 +2147,8 @@ fn: lm_p0_segment_standalone (c.LmP0Node@: value) int
     return: (value\kind = c.LM_P0_NODE_FRAME) && ((value\as\frame\flags & c.LM_P0_FRAME_SEPARATOR_CLOSED) != 0U)
 end: lm_p0_segment_standalone
 
-# Finish the anonymous segments of a written group or a vertical body. A short
-# form already handled its own semicolon. Compact argument lists also keep
-# their own field contract. Relink the parsed fields without reading text again.
+# Assemble the semicolon-delimited segments at this level from the parsed fields.
+# A separator that already closed a short form belongs to that form.
 fn: lm_p0_group_segments (c.LmP0Document@: document; c.LmP0Structure@: structure) int
     c.LmP0Field@: first structure\first_field
     c.LmP0Field@: last first
@@ -6982,9 +6981,7 @@ fn: lm_p0_postprocess_run (c.LmP0Document@: document; c.LmOwnPtrStack@: stack) i
             if: (parsed_frame\flags & c.LM_P0_FRAME_INLINE_BODY) != 0U
                 status := lm_p0_wrap_fields_from_line(document, structure, p0_node\span\line, p0_node\span\offset + p0_node\span\length)
             else:
-                if: (parsed_frame\flags & c.LM_P0_FRAME_COLON) != 0U && (parsed_frame\flags & c.LM_P0_FRAME_COMPACT) = 0U
-                    status := lm_p0_group_segments(document, structure)
-                ---
+                status := lm_p0_group_segments(document, structure)
             ---
             continue
         status := 0

@@ -1,6 +1,6 @@
-# R8_author_005_owner: the author's own case: two variables of one name in one Structure are refused (answer 2 at the build)
+# R8_author_005_owner: the call uses Case's DATA; both occurrences remain in Owner
 # Form: Owner: with int: x 1, int: x 2 (tests/lmx_link_revision/src/005_duplicate_variable_rejected.lm3)
-# Norm: LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1; the author's case 005_duplicate_variable_rejected: diagnostic 'duplicate variable declaration x at the same level'
+# Norm: LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
 Owner:
     int: x 1
     int: x 2

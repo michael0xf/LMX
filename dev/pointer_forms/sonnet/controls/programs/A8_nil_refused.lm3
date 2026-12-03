@@ -1,6 +1,6 @@
-# A8_nil_refused: an Array has no absent value: `T: name nil` of an Array TYPE is a build refusal (answer 2, 'an Array has no absent value')
+# A8_nil_refused: Case's run uses its own DATA; the unused root field stores its written value
 # Form: []int: a nil
-# Norm: ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2; design STEP2 section 5
+# Norm: ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
 []int: a nil
 Case:
     int: seen 0

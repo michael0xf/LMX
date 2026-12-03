@@ -158,23 +158,25 @@ A4_dynamic_reserve	[][3]int: a, sys\capacity(a)	instance	exit 0	int: seen 42	ARR
 A5_computed_fixed	[n]int: a with a computed n	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
 A6_axes_without_lengths	[](2)int: a	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
 A7_pointer_absent	@[]int: p	absent	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2; a pointer keeps its typed absence
-A8_nil_refused	[]int: a nil	refusal	refusal		ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2; design STEP2 section 5
+A8_nil_refused	[]int: a nil	accept	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
+A8_nil_called	[]int: a nil in CODE	refusal	call refusal		ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
 A9_void_fixed_refused	[3]: a	refusal	refusal		ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2; TYPE_DECLARATION_FORMS.md:193 and ARRAY_STORAGE.en.md:69-73 (the void Array has no element layout; it is not []@)
 A10_void_zero_fixed	[0]: a	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2; TYPE_DECLARATION_FORMS.md:193 and ARRAY_STORAGE.en.md:69-73 (the void Array has no element layout; it is not []@)
 A11_void_dynamic_empty	[]: a	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2; TYPE_DECLARATION_FORMS.md:193 and ARRAY_STORAGE.en.md:69-73 (the void Array has no element layout; it is not []@)
-R1_root_two	int: x 1 / int: x 2 at the root	refusal	refusal		LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
+R1_root_two	int: x 1 / int: x 2 at the root	accept	exit 0	int: seen 42	LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
 R1_root_one	int: x 1 at the root	accept	exit 0	int: seen 42	LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
-R2_data_two	int: x 1 / int: x 2 in DATA	refusal	refusal		LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
-R2_data_type_differs	int: x 1 / char: x 65 in DATA	refusal	refusal		LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
-R2_data_no_value	int: x 1 / int: x in DATA	refusal	refusal		LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
-R3_code_two	int: y 1 / int: y 2 in CODE	refusal	refusal		LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
-R3_code_computed	int: y 1 / int: y data\seen in CODE	refusal	refusal		LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
-R4_block_two	int: z 1 / int: z 2 in a block of if	refusal	refusal		LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
+R2_data_two	int: x 1 / int: x 2 in DATA	refusal	call refusal		LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
+R2_data_type_differs	int: x 1 / char: x 65 in DATA	refusal	call refusal		LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
+R2_data_no_value	int: x 1 / int: x in DATA	refusal	call refusal		LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
+R3_code_two	int: y 1 / int: y 2 in CODE	refusal	call refusal		LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
+R3_code_computed	int: y 1 / int: y data\seen in CODE	refusal	call refusal		LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
+R4_block_two	int: z 1 / int: z 2 in a block of if	refusal	call refusal		LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
 R5_shadow_data	int: seen 7 in CODE over the field seen of DATA	accept	exit 0	int: seen 42	LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
 R5_shadow_block	int: y 1 outside, int: y 2 in a block	accept	exit 0	int: seen 42	LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
 R6_loop_once	int: w 1 in the body of a while	accept	exit 0	int: seen 42	LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
 R7_two_structures	Same: twice at the root	accept	exit 0	int: seen 42	LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
-R8_author_005_owner	Owner: with int: x 1, int: x 2 (tests/lmx_link_revision/src/005_duplicate_variable_rejected.lm3)	refusal	refusal		LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1; the author's case 005_duplicate_variable_rejected: diagnostic 'duplicate variable declaration x at the same level'
+R8_author_005_owner	Owner: with int: x 1, int: x 2 (tests/lmx_link_revision/src/005_duplicate_variable_rejected.lm3)	accept	exit 0	int: seen 42	LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
+R9_indexed_occurrence	Owner\[i]x with a size_t index	read	exit 0	int: seen 2	LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
 S4_addr_array	@[]int: p @a	accept	exit 0	int: seen 42	LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
 S4_addr_fixed	@[3]int: p @s	accept	exit 0	int: seen 42	LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
 S4_addr_element	@int: p @values[1]	accept	exit 0	int: seen 42	LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4

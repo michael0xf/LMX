@@ -3,6 +3,7 @@
     python -I -B prepare_graph_rows.py BASELINE_RESULTS_DIR NEW_DIR FAMILY
     python -I -B prepare_graph_rows.py --typed-links GRAPH_C5INT4 GRAPH_C5LOCAL5 NEW_DIR
     python -I -B prepare_graph_rows.py --raw-addresses GRAPH_C5FORM1 GRAPH_C5ARR1 NEW_DIR
+    python -I -B prepare_graph_rows.py --live-addresses GRAPH_C5FORM1 GRAPH_C5ARR1 NEW_DIR
     python -I -B prepare_graph_rows.py --stream GRAPH_C5LOCAL5 NEW_DIR
 
 The unexecuted GRAPH-BEFORE supplies the declarations. Each program writes the global seen
@@ -165,7 +166,7 @@ def prepare_stream(tool, out):
     write_fixtures(out, entries)
 
 
-def prepare_raw_arrays(formal, array, out):
+def prepare_raw_arrays(formal, array, out, *, deferred=False):
     run_graph = runpy.run_path(str(CONTROLS.parent / "probes.py"))["run_graph"]
     work = out / "baseline"
     work.mkdir(parents=True)
@@ -179,7 +180,17 @@ def prepare_raw_arrays(formal, array, out):
             if data.count(literal) != 1:
                 raise ValueError(f"{stem}: ambiguous declaration")
             witness = data.replace(literal, b"[]lmx: dest [")
+            indexed = b" dest[0]\n"
+            reads = witness.count(indexed) if deferred else 0
+            if reads:
+                # An unreached computed declaration has no element address at graph construction.
+                # A fresh unresolved name makes the reference printer retain precisely that expression.
+                witness = witness.replace(indexed, b" unresolvedArray[0]\n")
             printed = unexecuted_graph(run_graph, array, work, stem, witness)
+            if reads:
+                if printed.count("unresolvedArray") != reads:
+                    raise ValueError(f"{stem}: missing deferred element")
+                printed = printed.replace("unresolvedArray", "dest")
             if printed.count("[]lmx") != 1:
                 raise ValueError(f"{stem}: missing printed type")
             expected = printed.replace("[]lmx", "[]@")
@@ -231,8 +242,8 @@ def prepare_typed_links(early, local, out):
 if __name__ == "__main__":
     if len(sys.argv) == 5 and sys.argv[1] == "--typed-links":
         prepare_typed_links(*(Path(value).resolve() for value in sys.argv[2:]))
-    elif len(sys.argv) == 5 and sys.argv[1] == "--raw-addresses":
-        prepare_raw_arrays(*(Path(value).resolve() for value in sys.argv[2:]))
+    elif len(sys.argv) == 5 and sys.argv[1] in {"--raw-addresses", "--live-addresses"}:
+        prepare_raw_arrays(*(Path(value).resolve() for value in sys.argv[2:]), deferred=sys.argv[1] == "--live-addresses")
     elif len(sys.argv) == 4 and sys.argv[1] == "--stream":
         prepare_stream(*(Path(value).resolve() for value in sys.argv[2:]))
     elif len(sys.argv) == 4 and sys.argv[3] in FAMILIES:

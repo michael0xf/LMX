@@ -1,0 +1,45 @@
+Observed:
+    int: seen 0
+    int: calls 0
+    int: made 0
+Low:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY 100
+    return: int
+    add:
+        Observed\calls := Observed\calls + 1
+        return: \left + \right
+    end: add
+High:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY 120
+    return: int
+    add:
+        Observed\calls := Observed\calls + 1
+        return: \left + \right
+    end: add
+Factory:
+    return: lmx
+    high:
+        Observed\made := Observed\made + 1
+        return: @High\add
+    end: high
+Case:
+    lower:
+        Observed\seen := (2 Low\add 3 * 4)
+    higher:
+        Observed\seen := (2 High\add 3 * 4)
+    right:
+        Observed\seen := (2 High\add (3 * 4))
+    left:
+        Observed\seen := ((2 Low\add 3) * 4)
+    computed:
+        Observed\seen := (2 Factory\high() 3 * 4)
+    lazy:
+        Observed\seen := (0 && (2 Factory\high() 3))
+    ordinary:
+        Observed\seen := 2 + 3 * 4

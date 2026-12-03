@@ -1,0 +1,75 @@
+# Physical, ready source descriptions for the ordinary operator side requirement.
+predef: "l2src/lmx_arena.h.lm1"
+predef: "l2src/lmx_graph.h.lm1"
+predef: "l2src/lmx_graph_run.h.lm1"
+predef: "l2src/lmx_implements.h.lm1"
+predef: "l2src/lmx_types.h.lm1"
+include: "<string.h>"
+
+fn: oc_side (c.LmxGraph@: g; c.Lmx@: description; int: constant) c.Lmx@
+    c.Lmx@: model c.lmx_graph_lmx(g, 0, 1U)
+    c.Lmx@: holder model
+    @: leaf void 0
+    if: model = 0
+        return: 0
+    if: constant != 0
+        holder := c.lmx_graph_lmx(g, model, 1U)
+        if: holder = 0 || c.lmx_graph_put_in(g, model, 0U, (cast: (@) holder)) != 0 || c.lmx_graph_name(g, (cast: (@) holder), "const", 5U) != 0
+            return: 0
+        ---
+    ---
+    if: c.lmx_graph_leaf_write(g, description, 0, @ leaf) != 0 || c.lmx_graph_put_in(g, holder, 0U, leaf) != 0 || c.lmx_graph_name(g, leaf, "left", 4U) != 0
+        return: 0
+    ---
+    return: model
+end: oc_side
+
+fn: oc_accepts (c.LmxGraph@: g; c.Lmx@: offered; c.Lmx@: required; int: expected) int
+    int: answer c.LMX_IMPLEMENTS_UNKNOWN
+    if: offered = 0 || required = 0 || c.lmx_graph_source_interface(g, offered, required, @ answer) != c.LMX_WALK_OK
+        return: 0
+    ---
+    return: (cast: (int) (answer = expected))
+end: oc_accepts
+
+fn: oc_contract_check () int
+    c.LmxArena: arena
+    c.LmxGraph@: g 0
+    c.Lmx@: number 0
+    c.Lmx@: pointer 0
+    c.Lmx@: typed 0
+    c.Lmx@: universal 0
+    c.Lmx@: int_side 0
+    c.Lmx@: req_const 0
+    int: result 7
+    c.memset((cast: (@) @ arena), 0, c.sizeof(c.LmxArena))
+    if: c.lmx_arena_open(@ arena) != 0
+        return: 80
+    g := c.lmx_graph_open(@ arena)
+    if: g = 0
+        c.lmx_arena_release(@ arena)
+        return: 81
+    number := c.lmx_graph_row_description(g, c.lmx_graph_intern("int", 3U))
+    pointer := c.lmx_types_pointer_of(@ arena, number, 1U)
+    typed := oc_side(g, pointer, 0)
+    universal := oc_side(g, c.lmx_types_pointer_of(@ arena, 0, 1U), 0)
+    int_side := oc_side(g, number, 0)
+    req_const := oc_side(g, c.lmx_types_pointer_of(@ arena, 0, 1U), 1)
+    if: oc_accepts(g, universal, universal, c.LMX_IMPLEMENTS_YES) = 0
+        result := 82
+    if: oc_accepts(g, int_side, universal, c.LMX_IMPLEMENTS_UNKNOWN) = 0
+        result := 83
+    if: oc_accepts(g, universal, typed, c.LMX_IMPLEMENTS_UNKNOWN) = 0
+        result := 84
+    if: oc_accepts(g, typed, req_const, c.LMX_IMPLEMENTS_UNKNOWN) = 0
+        result := 85
+    if: oc_accepts(g, oc_side(g, c.lmx_types_link(@ arena), 0), universal, c.LMX_IMPLEMENTS_UNKNOWN) = 0
+        result := 86
+    if: oc_accepts(g, typed, universal, c.LMX_IMPLEMENTS_YES) = 0
+        result := 87
+    if: oc_accepts(g, oc_side(g, pointer, 1), req_const, c.LMX_IMPLEMENTS_YES) = 0
+        result := 88
+    c.lmx_graph_close(g)
+    c.lmx_arena_release(@ arena)
+    return: result
+end: oc_contract_check

@@ -8,6 +8,8 @@
     python -I -B prepare_graph_rows.py --stream-edges GRAPH_C5DIR2 NEW_DIR
     python -I -B prepare_graph_rows.py --stream-scope GRAPH_C5STREAM3 NEW_DIR
     python -I -B prepare_graph_rows.py --operators GRAPH_C5DIR2 NEW_DIR
+    python -I -B prepare_graph_rows.py --operator-shapes GRAPH_C5STREAM3 NEW_DIR
+    python -I -B prepare_graph_rows.py --operator-priority GRAPH_C5STREAM3 NEW_DIR
     python -I -B prepare_graph_rows.py --deref-places GRAPH_C5DIR2 NEW_DIR
     python -I -B prepare_graph_rows.py --deref-addresses GRAPH_C5FORM1 GRAPH_C5ARR1 NEW_DIR
 
@@ -328,6 +330,16 @@ if __name__ == "__main__":
         cases = [(name, code, values) for name, (code, values) in STREAM_SCOPE.items()]
         prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(), "link_stream_scope",
                              "link_scope_", ("seen", "calls"), cases)
+    elif len(sys.argv) == 4 and sys.argv[1] == "--operator-priority":
+        outcomes = {"lower": (14, 1, 0), "higher": (20, 1, 0), "right": (14, 1, 0),
+                    "left": (20, 1, 0), "computed": (20, 1, 1), "lazy": (0, 0, 0), "ordinary": (14, 0, 0)}
+        cases = [(name, 0, values) for name, values in outcomes.items()]
+        prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(), "link_operator_priority",
+                             "link_priority_", ("seen", "calls", "made"), cases)
+    elif len(sys.argv) == 4 and sys.argv[1] == "--operator-shapes":
+        cases = [(name, 0, (1274, 1)) for name in ("plain", "missing", "mutable", "depth", "sides")]
+        prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(), "link_operator_shape",
+                             "link_shape_", ("seen", "calls"), cases)
     elif len(sys.argv) == 4 and sys.argv[1] == "--operators":
         cases = [(name, 0, values) for name, values in OPERATOR_CASES.items()]
         prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(), "link_operator", "link_operator_",

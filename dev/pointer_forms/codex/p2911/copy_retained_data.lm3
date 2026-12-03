@@ -63,7 +63,7 @@ Case:
         Plain\outside()
     nested:
         Shared\outside()
-    independent:
+    separate:
         Shared\inside()
         Shared\inside(8)
     pointer_control:

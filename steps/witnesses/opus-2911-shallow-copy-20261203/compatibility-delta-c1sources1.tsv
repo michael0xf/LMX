@@ -1,0 +1,2 @@
+build	suite	program	verb	entry	c5source1	observed
+c1sources1	application	link_local	run	Case\copy	ok | 7 | PASS	run-3 | 0 | DIFF

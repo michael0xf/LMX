@@ -2,11 +2,16 @@
 
     python -I -B dev/pointer_forms/codex/p2912/probes.py GRAPH_EXE NEW_OUTPUT_DIRECTORY
 
+    python -I -B dev/pointer_forms/codex/p2912/probes.py --copy-receiver GRAPH_EXE NEW_OUTPUT_DIRECTORY
+
     python -I -B dev/pointer_forms/codex/p2912/probes.py --roundtrip GRAPH_EXE NEW_OUTPUT_DIRECTORY
 
+Use --copy-receiver for the 29.11.2 vocabulary. It renames the link-assignment
+test method from copy to duplicate. The unflagged run replays the original source.
 results.tsv includes source and tool hashes, actual phases, Graph answers and printed observations.
 Exit 1 for a difference, 2 for a driver/slot failure. Each invocation of Graph starts a fresh graph.
 """
+import argparse
 import csv
 import hashlib
 import json
@@ -32,7 +37,7 @@ def capture_result(source, entry):
     return (source.read_text(encoding="utf-8").removesuffix("\n") + suffix).encode("utf-8")
 
 
-def probes(out):
+def probes(out, *, copy_receiver=False):
     # A positive graph answer in the run phase suffices for unknown name consumption.
     # Both the grammar and the unrelated call to the same source must succeed independently.
     cases = [
@@ -113,8 +118,19 @@ def probes(out):
         ("link_address", "run", r"Case\group", "ok", 9),
         ("link_address", "run", r"Case\pointer_cell", "ok", 7),
     ]
+    renamed = out / "link_local.lm3"
+    if copy_receiver:
+        source = (HERE / "controls/link_local.lm3").read_bytes()
+        updated, count = re.subn(rb"(?m)^    copy:(\r?)$", rb"    duplicate:\1", source)
+        if count != 1:
+            raise ValueError("Expected one link_local method named copy")
+        renamed.write_bytes(updated)
     for stem, verb, entry, phase, seen in cases:
         path = HERE / "controls" / (stem + ".lm3")
+        if copy_receiver and stem == "link_local":
+            path = renamed
+            if entry == r"Case\copy":
+                entry = r"Case\duplicate"
         yield path, path, verb, entry, phase, seen
     for case in json.loads((LINKS / "expectations.pending.json").read_text(encoding="utf-8"))["cases"]:
         if case["id"][:3] not in {"001", "002", "003", "004", "009", "010"}:
@@ -151,7 +167,7 @@ def run_graph(graph, work, verb, prepared, entry):
     return log, phase, after
 
 
-def main(graph, out):
+def main(graph, out, *, copy_receiver=False):
     out.mkdir(parents=True, exist_ok=False)
     work = out / "work"
     work.mkdir()
@@ -161,7 +177,7 @@ def main(graph, out):
         table = csv.writer(stream, delimiter="\t", lineterminator="\n")
         table.writerow(("source", "verb", "entry", "expected_phase", "expected_seen", "phase", "seen",
                         "verdict", "source_sha256", "input_sha256", "graph_sha256"))
-        for source, prepared, verb, entry, expected, seen in probes(out):
+        for source, prepared, verb, entry, expected, seen in probes(out, copy_receiver=copy_receiver):
             log, phase, after = run_graph(graph, work, verb, prepared, entry)
             (out / f"{source.stem}-{verb}-{entry.split(chr(92))[-1]}.log").write_text(log, encoding="utf-8")
             values = re.findall(r"^\s*int: seen (-?\d+)\s*$", after[1], re.M) if after else []
@@ -218,15 +234,18 @@ Inspector:
 
 
 if __name__ == "__main__":
-    args = sys.argv[1:]
-    verify = main
-    if args[:1] == ["--roundtrip"]:
-        verify = roundtrip
-        args = args[1:]
-    if len(args) != 2:
-        sys.exit(__doc__)
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--roundtrip", action="store_true")
+    mode.add_argument("--copy-receiver", action="store_true")
+    parser.add_argument("graph", type=Path)
+    parser.add_argument("out", type=Path)
+    args = parser.parse_args()
     try:
-        sys.exit(verify(Path(args[0]).resolve(), Path(args[1]).resolve()))
-    except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
+        graph, out = args.graph.resolve(), args.out.resolve()
+        if args.roundtrip:
+            sys.exit(roundtrip(graph, out))
+        sys.exit(main(graph, out, copy_receiver=args.copy_receiver))
+    except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as error:
         print(error, file=sys.stderr)
         sys.exit(2)

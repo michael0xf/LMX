@@ -2162,7 +2162,8 @@ fn: lm_p0_group_segments (c.LmP0Document@: document; c.LmP0Structure@: structure
     unsigned: boundary 0U
     while: last != 0
         value := last\value
-        if: (value\flags & c.LM_P0_NODE_SEMICOLON_AFTER) != 0U && lm_p0_segment_standalone(value) = 0
+        # A written separator sets both bits. A finished segment carries only SEMICOLON.
+        if: (value\flags & c.LM_P0_NODE_SEPARATOR_AFTER) != 0U && (value\flags & c.LM_P0_NODE_SEMICOLON_AFTER) != 0U && lm_p0_segment_standalone(value) = 0
             break
         ---
         last := last\next
@@ -2824,30 +2825,51 @@ sub: lm_p0_append_field_chain (c.LmP0Structure@: destination; c.LmP0Structure@: 
     ---
 end: lm_p0_append_field_chain
 
-# The square parser owns slice colons. Finish each expression between them through the common segmenter.
-fn: lm_p0_group_index_fields (c.LmP0Document@: document; c.LmP0Structure@: structure; size_t: separators) int
-    c.LmP0Field@: field structure\first_field
+# Group a block once between each pair of boundaries. A slice colon stays a field
+# of its own level. A blank closes the open region after its last field.
+fn: lm_p0_finish_segments (c.LmP0Document@: document; c.LmP0Structure@: structure) int
+    c.LmP0Field@: field 0
     c.LmP0Field@: following 0
     c.LmP0Structure: part
-    if: separators = 0U
+    int: blank 0
+    if: structure = 0
+        return: 1
+    ---
+    field := structure\first_field
+    while: field != 0
+        if: (field\value\flags & (c.LM_P0_NODE_BLANK_AFTER | c.LM_P0_NODE_SLICE_SEPARATOR)) != 0U
+            break
+        ---
+        field := field\next
+    ---
+    if: field = 0
         return: lm_p0_group_segments(document, structure)
     ---
+    field := structure\first_field
     structure\first_field := 0
     structure\last_field := 0
     structure\field_count := 0U
     while: field != 0
         c.memset(@ part, 0, c.sizeof(c.LmP0Structure))
         while: field != 0 && (field\value\flags & c.LM_P0_NODE_SLICE_SEPARATOR) = 0U
+            blank := (field\value\flags & c.LM_P0_NODE_BLANK_AFTER) != 0U
+            if: blank != 0
+                field\value\flags := field\value\flags - c.LM_P0_NODE_BLANK_AFTER
+            ---
             following := field\next
             field\next := 0
             lm_p0_link_field(@ part, field)
             field := following
+            if: blank != 0
+                break
+            ---
         ---
         if: lm_p0_group_segments(document, @ part) = 0
             return: 0
         ---
         lm_p0_append_field_chain(structure, @ part)
-        if: field != 0
+        if: field != 0 && (field\value\flags & c.LM_P0_NODE_SLICE_SEPARATOR) != 0U
+            field\value\flags := field\value\flags - (field\value\flags & c.LM_P0_NODE_BLANK_AFTER)
             following := field\next
             field\next := 0
             lm_p0_link_field(structure, field)
@@ -2855,7 +2877,7 @@ fn: lm_p0_group_index_fields (c.LmP0Document@: document; c.LmP0Structure@: struc
         ---
     ---
     return: 1
-end: lm_p0_group_index_fields
+end: lm_p0_finish_segments
 
 # The index `[...]` after a head (LMX_grammar section 30, slices) is its own bounded level, parsed with LM_P0_FIELD_PARSE_INDEX_SUFFIX:
 # a colon there is never a frame colon. A colon with no open question is a slice separator (LM_P0_NODE_SLICE_SEPARATOR, dumped as
@@ -2947,7 +2969,7 @@ fn: lm_p0_index_content (c.LmP0Document@: document; c.LmP0Structure@: structure;
         lm_p0_append_field_chain(structure, index_structure)
         return: 1
     ---
-    if: has_semicolon != 0 && lm_p0_group_index_fields(document, index_structure, separators) = 0
+    if: has_semicolon != 0 && lm_p0_finish_segments(document, index_structure) = 0
         return: 0
     ---
     index_node := lm_p0_new_node(document, c.LM_P0_NODE_STRUCTURE)
@@ -6379,6 +6401,10 @@ fn: lm_p0_stream_apply_blank (c.LmP0Document@: document; c.LmP0Stack@: stack; c.
         return: 0
     if: (lm_p0_stream_resolve_pending_delimiter(document, stack, pending, (cast: (size_t) -1)) = 0)
         return: 0
+    c.LmP0Field@: last_field document\root\as\structure\last_field
+    if: last_field != 0
+        last_field\value\flags := last_field\value\flags | c.LM_P0_NODE_BLANK_AFTER
+    ---
     lm_p0_stack_truncate_deeper(stack, 0U)
     indent_stack\count := 1U
     return: 1
@@ -7106,7 +7132,8 @@ fn: lm_p0_postprocess_run (c.LmP0Document@: document; c.LmOwnPtrStack@: stack) i
                 status := (((lm_p0_postprocess_push_trailer(stack, (cast: (c.LmP0Trailer@) p0_node\as\frame\trailer)) = 0) && (lm_p0_postprocess_push_frame_wrap(stack, p0_node) = 0)) && (lm_p0_postprocess_push_structure(stack, (cast: (c.LmP0Structure@) p0_node\as\frame\body)) = 0))
             else:
                 if: (p0_node\kind = c.LM_P0_NODE_STRUCTURE)
-                    status := ((lm_p0_postprocess_push_trailer(stack, (cast: (c.LmP0Trailer@) p0_node\as\structure\trailer)) = 0) && (lm_p0_postprocess_push_structure(stack, (cast: (c.LmP0Structure@) p0_node\as\structure)) = 0))
+                    structure := p0_node\as\structure
+                    status := lm_p0_finish_segments(document, structure) && (lm_p0_postprocess_push_trailer(stack, (cast: (c.LmP0Trailer@) structure\trailer)) = 0) && (lm_p0_postprocess_push_structure(stack, structure) = 0)
                 ---
             continue
         if: (frame\phase = c.LM_P0_POSTPROCESS_STRUCTURE)
@@ -7127,7 +7154,7 @@ fn: lm_p0_postprocess_run (c.LmP0Document@: document; c.LmOwnPtrStack@: stack) i
                 continue
             structure := frame\trailer\body
             c.lm_own_delete(c.lm_own_ptr_stack_pop(stack), 0)
-            status := (lm_p0_postprocess_push_structure(stack, structure) = 0)
+            status := lm_p0_finish_segments(document, structure) && (lm_p0_postprocess_push_structure(stack, structure) = 0)
             continue
         if: (frame\phase = c.LM_P0_POSTPROCESS_FRAME_WRAP)
             p0_node := frame\node
@@ -7139,8 +7166,9 @@ fn: lm_p0_postprocess_run (c.LmP0Document@: document; c.LmOwnPtrStack@: stack) i
             structure := parsed_frame\body
             if: (parsed_frame\flags & c.LM_P0_FRAME_INLINE_BODY) != 0U
                 status := lm_p0_wrap_fields_from_line(document, structure, p0_node\span\line, p0_node\span\offset + p0_node\span\length)
-            else:
-                status := lm_p0_group_segments(document, structure)
+            ---
+            if: status != 0
+                status := lm_p0_finish_segments(document, structure)
             ---
             continue
         status := 0

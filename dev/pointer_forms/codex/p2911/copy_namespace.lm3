@@ -2,6 +2,9 @@ A:
     int: left 2
 B:
     int: right 7
+Observed:
+    int: seen 0
+    int: calls 0
 Model:
     int: seed 5
     Child:
@@ -11,9 +14,6 @@ Model:
     end: Child
 Alternate:
     int: different 9
-Observed:
-    int: seen 0
-    int: calls 0
 Factory:
     return: @
     source:

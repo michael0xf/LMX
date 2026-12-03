@@ -1,10 +1,10 @@
 """Prepare graph-check fixtures from a baseline probes.py run, before running the candidate.
 
-    python -I -B prepare_graph_rows.py BASELINE_RESULTS_DIR NEW_DIR retained|result|result-types|for|word|model
+    python -I -B prepare_graph_rows.py BASELINE_RESULTS_DIR NEW_DIR retained|result|result-types|address-result|for|word|model
 
 The unexecuted GRAPH-BEFORE supplies the declarations. Each program writes the global seen
 observation. Result and model controls increment calls on entry to the producer or receiving method.
-The skipped producer and the rejected typed actual leave calls zero.
+The skipped producer and the rejected typed actual leave calls zero. Two separate demanded calls count twice.
 """
 import csv
 import hashlib
@@ -18,9 +18,15 @@ FAMILIES = {
     "retained": {"retained_pointer", "retained_pointer_identity", "retained_pointer_forms", "retained_pointer_untyped"},
     "result": {"link_result"},
     "result-types": {"link_result_types"},
+    "address-result": {"link_address_result"},
     "for": {"for_header"},
     "word": {"code_word"},
     "model": {"formal_model"},
+}
+
+ADDRESS_RESULT_CALLS = {
+    "direct": 0, "immediate": 1, "relay": 1, "twice": 2,
+    "pointer_cell": 0, "skip": 0, "local": 0, "returned": 1,
 }
 
 
@@ -52,6 +58,8 @@ def prepare(baseline, out, family):
             expected = set_observation(before[1], "seen", row["expected_seen"])
             if family in {"result", "result-types", "model"}:
                 expected = set_observation(expected, "calls", 0 if short in {"skip", "typed_wrong"} else 1)
+            if family == "address-result":
+                expected = set_observation(expected, "calls", ADDRESS_RESULT_CALLS[short])
             phase = row["expected_phase"]
             if phase == "ok":
                 pin = "0 1 0"

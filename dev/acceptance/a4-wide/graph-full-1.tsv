@@ -28,7 +28,7 @@ callable_data_call	graph	tests/graph/callable_data_call.lm3	0 1 0
 callable_data_structure	graph	tests/graph/callable_data_structure.lm3	0 1 0	
 callable_part_names	graph	tests/graph/callable_part_names.lm3	1 1 3	
 cdoor_declarations	graph	tests/graph/cdoor_declarations.lm2	0 1 0	
-checks_data_read_not_reference	graph	tests/graph/checks_data_read_not_reference.lm3	1 1 2	
+checks_data_read_not_reference	graph	tests/graph/checks_data_read_not_reference.lm3	0 1 0	
 checks_index_write_past	graph	tests/graph/checks_index_write_past.lm3	1 1 7	
 checks_pointer_nulled	graph	tests/graph/checks_pointer_nulled.lm3	0 1 0	
 checks_reference_path_int_takes_structure	graph	tests/graph/checks_reference_path_int_takes_structure.lm3	1 1 4	
@@ -110,7 +110,7 @@ marks_private_code	graph	tests/graph/marks_private_code.lm3	0 1 0
 marks_ref_code_public	graph	tests/graph/marks_ref_code_public.lm3	0 1 0	
 marks_required_supplied	graph	tests/graph/marks_required_supplied.lm3	0 1 0	
 merge_code_descriptions	graph	tests/graph/merge_code_descriptions.lm3	0 1 0	
-merge_reference	graph	tests/graph/merge_reference.lm3	0 1 0	
+merge_reference	graph	tests/graph/merge_reference.lm3	1 1 3	
 node_bare_local	graph	tests/graph/node_bare_local.lm3	0 1 0	
 node_read	graph	tests/graph/node_read.lm3	0 1 0	
 node_vs_dynamic	graph	tests/graph/node_vs_dynamic.lm3	0 1 0	

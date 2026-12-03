@@ -1,0 +1,120 @@
+"""Run 29.12 source witnesses through the chosen Graph interpreter, using the lmx-dev application slot.
+
+    python -I -B dev/pointer_forms/codex/p2912/probes.py GRAPH_EXE NEW_OUTPUT_DIRECTORY
+
+results.tsv includes source and tool hashes, actual phases, Graph answers and printed observations.
+Exit 1 for a difference, 2 for a driver/slot failure. Each invocation of Graph starts a fresh graph.
+"""
+import csv
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+DRIVER = ROOT / "build2/lmx_dev/native/lmx-dev.exe"
+LINKS = ROOT / "tests/lmx_link_revision"
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def probes(out):
+    # A positive graph answer in the run phase suffices for unknown name consumption.
+    # Both the grammar and the unrelated call to the same source must succeed independently.
+    cases = [
+        ("holder_word", "check", "", "ok", 0),
+        ("holder_word", "run", r"Probe\keep", "ok", 42),
+        ("holder_word", "run", r"Probe\read", "ok", 1),
+        ("holder_word", "run", r"Holder\Model", "run-refusal", 0),
+        ("holder_word_consumed", "check", "", "ok", 0),
+        ("holder_word_consumed", "run", r"Probe\keep", "ok", 42),
+        ("holder_word_consumed", "run", r"Holder\Model", "run-refusal", 0),
+        ("retained_pointer", "run", r"Case\start", "ok", 799),
+        ("retained_pointer", "run", r"Case\omit", "ok", 7),
+        ("retained_pointer", "run", r"Case\bad", "run-4", 0),
+        ("link_arguments", "run", r"Case\direct", "ok", 1274),
+        ("link_arguments", "run", r"Case\middle", "ok", 1274),
+        ("link_address", "run", r"Case\whole", "ok", 9),
+        ("link_address", "run", r"Case\typed", "ok", 9),
+        ("link_address", "run", r"Case\group", "ok", 9),
+        ("link_address", "run", r"Case\pointer_cell", "ok", 7),
+    ]
+    for stem, verb, entry, phase, seen in cases:
+        path = HERE / "controls" / (stem + ".lm3")
+        yield path, path, verb, entry, phase, seen
+    for case in json.loads((LINKS / "expectations.pending.json").read_text(encoding="utf-8"))["cases"]:
+        if case["id"][:3] not in {"001", "002", "003", "004", "009", "010"}:
+            continue
+        source = LINKS / case["source"]
+        yield source, source, "check", "", "ok", None
+        prepared = out / source.name
+        # The graph CLI prints state. Make the canonical returned integer observable, including zero.
+        # A blank physical line closes the preceding root declaration. The archived examples omit
+        # it between a method body at level two and the following top-level declaration.
+        lines = []
+        for line in source.read_text(encoding="utf-8").splitlines():
+            if lines and lines[-1].startswith("        ") and line and not line[0].isspace():
+                lines.append("")
+            lines.append(line)
+        entry = case["expected"]["entry"]
+        suffix = f"\n\nObserved:\n    int: seen 99\n    capture:\n        Observed\\seen := {entry}\n"
+        prepared.write_bytes(("\n".join(lines) + suffix).encode("utf-8"))
+        yield source, prepared, "run", r"Observed\capture", "ok", case["expected"]["result"]
+
+
+def main(graph, out):
+    out.mkdir(parents=True, exist_ok=False)
+    work = out / "work"
+    work.mkdir()
+    graph_hash = digest(graph)
+    passed = total = 0
+    with (out / "results.tsv").open("w", encoding="utf-8", newline="") as stream:
+        table = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        table.writerow(("source", "verb", "entry", "expected_phase", "expected_seen", "phase", "seen",
+                        "verdict", "source_sha256", "input_sha256", "graph_sha256"))
+        for source, prepared, verb, entry, expected, seen in probes(out):
+            args = [DRIVER, "--root", ROOT, "sandbox-build", "--cwd", work, "--",
+                    graph, "0", "entry", "0", "--", verb, prepared]
+            if verb == "run":
+                args += ["1", entry]
+            proc = subprocess.run([p.as_posix() if isinstance(p, Path) else p for p in args],
+                                  capture_output=True, encoding="utf-8", errors="replace", timeout=90)
+            output = proc.stdout + proc.stderr
+            match = re.search(r"^sandbox-build log:\s*(.+)", output, re.M)
+            if not match:
+                raise RuntimeError(output.strip())
+            log = Path(match[1].strip()).read_text(encoding="utf-8-sig", errors="replace")
+            (out / f"{source.stem}-{verb}-{entry.split(chr(92))[-1]}.log").write_text(log, encoding="utf-8")
+            diagnosis = re.search(r"^graph: (build|run|emit) answered (\d+)\s*$", log, re.M)
+            if diagnosis and int(diagnosis[2]) > 0 and proc.returncode != 0:
+                phase = "-".join(diagnosis.groups())
+            elif proc.returncode == 0 and "42 checks, 0 roots" in log and diagnosis is None:
+                phase = "ok"
+            else:
+                raise RuntimeError(f"{source.name} {entry}: missing Graph result (exit {proc.returncode})")
+            after = re.search(r"^GRAPH-AFTER-BEGIN\n(.*?)^GRAPH-AFTER-END$", log, re.M | re.S)
+            values = re.findall(r"^\s*int: seen (-?\d+)\s*$", after[1], re.M) if after else []
+            phase_ok = phase == expected or (expected == "run-refusal" and phase.startswith("run-"))
+            ok = phase_ok and after is not None and (seen is None or values == [str(seen)])
+            table.writerow((source.stem, verb, entry, expected, seen, phase, ",".join(values), "PASS" if ok else "DIFF",
+                            digest(source), digest(prepared), graph_hash))
+            passed += ok
+            total += 1
+    print(f"{passed}/{total} observations matched; {out / 'results.tsv'}")
+    return int(passed != total)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    try:
+        sys.exit(main(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()))
+    except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
+        print(error, file=sys.stderr)
+        sys.exit(2)

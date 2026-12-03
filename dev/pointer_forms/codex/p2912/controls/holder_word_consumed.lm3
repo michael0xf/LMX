@@ -1,0 +1,9 @@
+Observed:
+    int: seen 0
+Holder:
+    Model:
+        Observed\seen := x
+    end: Model
+Probe:
+    keep:
+        Observed\seen := 42

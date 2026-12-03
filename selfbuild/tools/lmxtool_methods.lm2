@@ -1788,6 +1788,7 @@ fn: tool_main (char@@: args; int: n) int
         return: 0
     if: n >= 11 && c.strcmp(args[1], "graph-check") = 0
         int: expected_exit 0
+        int: answer 0
         char@: runs "1"
         char@: interp_exit "0"
         char@: entry 0
@@ -1819,8 +1820,9 @@ fn: tool_main (char@@: args; int: n) int
             runs := args[12]
         if: n >= 14
             interp_exit := args[13]
-            if: c.strlen(interp_exit) != 1U || interp_exit[0] < 48 || interp_exit[0] > 56 || (expected_exit = 0 && interp_exit[0] != 48) || (expected_exit = 2 && interp_exit[0] = 48) || (expected_exit = 3 && interp_exit[0] = 48)
-                c.fputs("graph-check: interpreter answer must be 0..8 and agree with success\n", c.stderr)
+            # Build and emit diagnostics compare the printed decimal number as well as the exit class.
+            if: parse_entry(interp_exit, @ answer) != 0 || interp_exit[0] = 45 || (interp_exit[0] = 48 && interp_exit[1] != 0) || (expected_exit = 0 && answer != 0) || (expected_exit >= 2 && answer = 0)
+                c.fputs("graph-check: interpreter answer must be a canonical nonnegative int and agree with the exit class\n", c.stderr)
                 return: 2
             ---
         ---

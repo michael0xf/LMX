@@ -1,0 +1,21 @@
+Model:
+    int: x 7
+Observed:
+    int: seen 0
+Case:
+    whole:
+        @: p @Model
+        p\x := 9
+        Observed\seen := Model\x
+    typed:
+        @Model: p @Model
+        p\x := 9
+        Observed\seen := Model\x
+    group:
+        @: p (int: x 7)
+        p\x := 9
+        Observed\seen := p\x
+    pointer_cell:
+        @int: p @(Model\x)
+        @@int: pp @p
+        Observed\seen := \(\pp)

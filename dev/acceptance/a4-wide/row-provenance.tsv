@@ -111,7 +111,7 @@ cdoor_declarations	cdoor_declarations.lm2	0 1 0		63c06d36b2e8f67e944b4763915b725
 checks_data_pointer_null_read	checks_data_pointer_null_read.lm3	1 1 2		e9b80d17f35c6de5589cae3fba2e3543cfc7997257729df250fe66be1f9bea57	A2 record.txt run, emit-check and program commands
 checks_data_pointer_nulled	checks_data_pointer_nulled.lm3	0 1 0		428abdcb920bfa4e29abca2631484e557386d8bb68d79e7f413c8b9333e89f8e	A2 record.txt run, emit-check and program commands
 checks_data_read	checks_data_read.lm3	0 1 0		1f98110d8f463d5f3c0411bf270fcd95b63cdcc6e201edad394d788b7c266030	A2 record.txt run, emit-check and program commands
-checks_data_read_not_reference	checks_data_read_not_reference.lm3	1 1 2		ed5d530fc1b72fc50be8f3ab8c74a4c46dd0683bce17c01672ad46eea1c79f7e	A2 record.txt run, emit-check and program commands
+checks_data_read_not_reference	checks_data_read_not_reference.lm3	0 1 0		ba8e14d8213b4bc332cd995179c69a5af5fed1fe4949b8d82fc8e69f7c207884	29.12 step 4c, char -> int; dev/pointer_forms/codex/p2912/STEP4-FOLLOWUP.md; s5 a4e source
 checks_index_read_negative	checks_index_read_negative.lm3	1 1 7		6c91e500459626f9ab291c993230f36e97be11ddf5745a4fa121c9fd29e58f36	A2 record.txt run, emit-check and program commands
 checks_index_read_past	checks_index_read_past.lm3	1 1 7		439658fb6ddad2286def1299f7556b8b90447684d2ed9898e87eb0f86937a0ee	A2 record.txt run, emit-check and program commands
 checks_index_write_any_address	checks_index_write_any_address.lm3	0 1 0		2963d5e032edfabac391381ddbe7b5e73fae9a401dec074c700136edf23212d0	A2 record.txt run, emit-check and program commands
@@ -440,10 +440,10 @@ mention_before_declaration	mention_before_declaration.lm3	0 1 0		3d5d95d78b722f0
 merge_arguments	merge_arguments.lm3	0 1 0		fd44071c6a550fa7fef5cf95ab0de5bfa47eadf7a952e05b59e000615455d30f	A2 record.txt run, emit-check and program commands
 merge_callable	merge_callable.lm3	0 1 0		5f02db18842d9e0bc7c5825fdd0b18f711b47e3cb47c067795187539f7b96bc3	A2 record.txt run, emit-check and program commands
 merge_code_descriptions	merge_code_descriptions.lm3	0 1 0		baed0fa9d076dd86126b90b3af50d22b1e211088b47f13e76441ce2287293ce7	A2 record.txt run, emit-check and program commands
-merge_held	merge_held.lm3	0 1 0		a450234c66c2e0e750403b5a6c199d92a8312c7c3628fbf676451d53270d7dab	A2 record.txt run, emit-check and program commands
-merge_nested_part	merge_nested_part.lm3	0 1 0		33aee8ee23edee298ec02de1ac2410bfbcebd676beb10249899529b3800f6672	A2 record.txt run, emit-check and program commands
+merge_held	merge_held.lm3	1 1 4		a450234c66c2e0e750403b5a6c199d92a8312c7c3628fbf676451d53270d7dab	29.12 PNX, path-reads-no-execution; dev/pointer_forms/codex/p2912/STEP4-FOLLOWUP.md; s5 a4e source
+merge_nested_part	merge_nested_part.lm3	1 1 3		33aee8ee23edee298ec02de1ac2410bfbcebd676beb10249899529b3800f6672	29.12 PNX, path-reads-no-execution; dev/pointer_forms/codex/p2912/STEP4-FOLLOWUP.md; s5 a4e source
 merge_recursion	merge_recursion.lm3	0 1 0		9f0d84352a2661ff55fe2928cfa9acc55991ea90814934d44a0f994f724c126b	A2 record.txt run, emit-check and program commands
-merge_reference	merge_reference.lm3	0 1 0		8cea7c379dd767cebe3bb4780d3849f1551bb33252b63ce7c2e87b548df4947f	A2 record.txt run, emit-check and program commands
+merge_reference	merge_reference.lm3	1 1 3		486dd6fbfa5a5176b8221a7a3130e85baeebc7c721060853ff6b7850c35e563f	29.12 PNX, path-reads-no-execution; dev/pointer_forms/codex/p2912/STEP4-FOLLOWUP.md; s5 a4e source
 merge_repeat	merge_repeat.lm3	0 1 0		5c2cb6a0694f8b91d05135476fb9922345009eca86379391df53311c73c8f4a9	A2 record.txt run, emit-check and program commands
 named_arguments	named_arguments.lm3	0 1 0		ea45636f1ebd984503b8a58251399c0a2521676f5f02dcbd68a7333115216aa9	A2 record.txt run, emit-check and program commands
 nested_expressions	nested_expressions.lm3	0 1 0		a45d10d5856e1a5e3493c0b8ae0dc9a67c898cd207216cc20248a941b07be228	A2 record.txt run, emit-check and program commands
@@ -492,7 +492,7 @@ private_path_write	private_path_write.lm3	0 1 0		318deb1adf3bfa6b54271c07b250f35
 r0_exit_text	r0_exit_text.lm3	0 1 0		e3aee1336d7469817a2b47d2abdabff3ef59181cee42532cd179d339c2efc1b0	A2 record.txt run, emit-check and program commands
 received_assignment_preflight_refused	received_assignment_preflight_refused.lm3	1 1 4		7723b95764cf950e49376a0bffde9c8efeb054f7658accb1fdccaf710157bac9	A2 record.txt run, emit-check and program commands
 received_assignment_snapshots	received_assignment_snapshots.lm3	0 1 0		d93f5d90ef0343289de496f7688aa80a3de527c2c954e20d24aa07cb37d95f04	A2 record.txt run, emit-check and program commands
-received_field_read_refused	received_field_read_refused.lm3	1 1 4		0e00ff52dba51dfeb61de988053a5aca641cc0cbea71551d306736c121c84f7c	A2 record.txt run, emit-check and program commands
+received_field_read_refused	received_field_read_refused.lm3	0 1 0		921c1e6763b3fe62ffc8d53f3ed155817f7a1dca011f50c877add3d70791d982	29.12 PNX, path-reads-no-execution; dev/pointer_forms/codex/p2912/STEP4-FOLLOWUP.md; s5 a4e source
 received_structure_values	received_structure_values.lm3	0 1 0		07892db2c0e77ff2c7dd91d89ecea18a61dcbfc05ee5a6e7bc40baed6f4a731e	A2 record.txt run, emit-check and program commands
 receiver_actual_order	receiver_actual_order.lm3	1 1 5		ca7844d03715ea3f4632a259ef35f8fa64baea5471793f92b2ce2c84f803f5ef	A2 record.txt run, emit-check and program commands
 receiver_args_refused	receiver_args_refused.lm3	1 1 3		d99a9002bbc5e5db8d6f43215d78b6d3bb3770eb840dfd206b33f0fc04746e39	A2 record.txt run, emit-check and program commands

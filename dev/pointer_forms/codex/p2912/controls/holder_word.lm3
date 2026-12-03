@@ -1,0 +1,10 @@
+Model:
+    int: a 1
+Holder:
+    Model: x
+Probe:
+    int: seen 0
+    keep:
+        Probe\seen := 42
+    read:
+        Probe\seen := length(Holder\Model)

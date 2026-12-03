@@ -15,7 +15,7 @@ executors (code copies, controls, counters, inventories, OUTCOMES) stay under `d
 | Pointer and array forms (plan 29.9) | [pointer-forms](pointer-forms/) | the step design, the one TYPE consumer, the records of section 5, the nil item, the pointer-leaf draft, the accessors of pf04 step 1, the dense Array of any row, the switch criterion and its acceptance (`pf07o`), Fable's review |
 | Test migration | [test-migration](test-migration/) | Sonnet's plan |
 | The author's revision of 1 Dec (plan 29.11) | [revision-20261201](revision-20261201/) | the set rows whose expectation the revision changes; step 1 (redeclaration refused) |
-| The author's revision of 2 Dec (plan 29.12) | [revision-20261202](revision-20261202/) | step 2 (an Array declaration creates its instance), step 3 (Array assignment copies into the existing storage), step 4 (pointer assignment by the RHS obtained) |
+| The author's revision of 2 Dec (plan 29.12) | [revision-20261202](revision-20261202/) | step 2 (Array instance at declaration), step 3 (assignment into existing storage), step 4 (pointer assignment by the RHS obtained), [step 5 (lmx-link and the target Structure address)](revision-20261202/STEP5-LMX-LINK.md) |
 
 New designs go into the folder of their step; a new step gets a new folder and a row here.
 

@@ -1,0 +1,49 @@
+Model:
+    int: x 7
+Other:
+    int: x 3
+Box:
+    @int: p @(Model\x)
+Observed:
+    int: seen 0
+    int: calls 0
+Factory:
+    return: int
+    change:
+        Observed\calls := Observed\calls + 1
+        Box\p := @(Other\x)
+        return: 6
+    end: change
+
+Case:
+    typed:
+        @int: p @(Model\x)
+        \p := 6
+        Observed\seen := Model\x
+    plain:
+        @: p @(Model\x)
+        \p := 2 * 3
+        Observed\seen := Model\x
+    address:
+        @: pp @(Box\p)
+        \pp := @(Other\x)
+        Observed\seen := \(Box\p)
+    selected:
+        @int: held Box\p
+        \held := Factory\change()
+        Observed\seen := Model\x * 10 + Other\x
+    moved:
+        \Box\p := Factory\change()
+        Observed\seen := Model\x * 10 + Other\x
+    null:
+        @int: p 0
+        \p := Factory\change()
+    nonpointer:
+        int: value 1
+        \value := Factory\change()
+    skipped:
+        @int: p 0
+        if: 0
+            \p := Factory\change()
+        ---
+        Observed\seen := 1

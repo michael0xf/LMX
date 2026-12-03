@@ -6,6 +6,8 @@
     python -I -B prepare_graph_rows.py --live-addresses GRAPH_C5FORM1 GRAPH_C5ARR1 NEW_DIR
     python -I -B prepare_graph_rows.py --stream GRAPH_C5LOCAL5 NEW_DIR
     python -I -B prepare_graph_rows.py --stream-edges GRAPH_C5DIR2 NEW_DIR
+    python -I -B prepare_graph_rows.py --deref-places GRAPH_C5DIR2 NEW_DIR
+    python -I -B prepare_graph_rows.py --deref-addresses GRAPH_C5FORM1 GRAPH_C5ARR1 NEW_DIR
 
 The unexecuted GRAPH-BEFORE supplies the declarations. Each program writes the global seen
 observation. Result and model controls increment calls on entry to the producer or receiving method.
@@ -74,6 +76,14 @@ STREAM_EDGES = {
     "held": (0, 1274), "repeated": (0, 2727), "scope": (0, 1274),
     "address": (0, 2), "pointer": (0, 2), "suffix": (0, 1274), "empty_named": (0, 1274),
     "unknown": (5, 0), "duplicate": (5, 0), "displaced": (5, 0),
+}
+
+# Run diagnostic, observation, RHS calls, Model.x, and whether Box.p was rebound to Other.x.
+DEREF_PLACES = {
+    "typed": (0, 6, 0, 6, False), "plain": (0, 6, 0, 6, False),
+    "address": (0, 3, 0, 7, True), "selected": (0, 63, 1, 6, True),
+    "moved": (0, 63, 1, 6, True), "null": (2, 0, 0, 7, False),
+    "nonpointer": (2, 0, 0, 7, False), "skipped": (0, 1, 0, 7, False),
 }
 
 
@@ -183,7 +193,43 @@ def prepare_stream(tool, out, *, edges=False):
     write_fixtures(out, entries)
 
 
-def prepare_raw_arrays(formal, array, out, *, deferred=False):
+def prepare_deref_places(tool, out):
+    run_graph = runpy.run_path(str(CONTROLS.parent / "probes.py"))["run_graph"]
+    work = out / "baseline"
+    work.mkdir(parents=True)
+    data = (CONTROLS / "deref_place.lm3").read_bytes()
+    # The earlier Graph prints a raw word in a unary destination. Ask it to print a compound
+    # destination in the same statement, then substitute the ordinary unary expression tree.
+    surrogate = data.decode("utf-8")
+    printed = {}
+    for i, name in enumerate((r"Box\p", "held", "pp", "value", "p")):
+        stand_in = f"placeWitness\\field{i}"
+        surrogate, count = re.subn(r"^( *)\\" + re.escape(name) + " :=", lambda m: m[1] + stand_in + " :=", surrogate, flags=re.M)
+        if not count:
+            raise ValueError(f"missing unary destination {name}")
+        child = r"(Box \ p)" if name == r"Box\p" else name
+        printed[f"(placeWitness \\ field{i})"] = (f"(\\ {child})", count)
+    before = unexecuted_graph(run_graph, tool, work, "deref_place", surrogate.encode("utf-8"))
+    for old, (new, count) in printed.items():
+        if before.count(old) != count:
+            raise ValueError(f"unexpected number of printed destinations: {old}")
+        before = before.replace(old, new)
+    box = r"Box: (@int p (@ (Model \ x)))"
+    model = "Model:\n    int: x 7\n"
+    if before.count(box) != 1 or before.count(model) != 1:
+        raise ValueError("missing original physical fields")
+    entries = []
+    for name, (code, seen, calls, x, rebound) in DEREF_PLACES.items():
+        expected = set_observation(set_observation(before, "seen", seen), "calls", calls)
+        expected = expected.replace(model, f"Model:\n    int: x {x}\n")
+        if rebound:
+            expected = expected.replace(box, "Box:\n    @int: p @(Other\\x)\nend: Box")
+        pin = f"1 1 {code}" if code else "0 1 0"
+        entries.append(("deref_place_" + name, "Case\\" + name, pin, data, expected))
+    write_fixtures(out, entries)
+
+
+def prepare_raw_arrays(formal, array, out, *, deferred=False, deref=False):
     run_graph = runpy.run_path(str(CONTROLS.parent / "probes.py"))["run_graph"]
     work = out / "baseline"
     work.mkdir(parents=True)
@@ -216,6 +262,12 @@ def prepare_raw_arrays(formal, array, out, *, deferred=False):
         phase, seen, made = RAW_ARRAY_CASES[name]
         expected = set_observation(set_observation(expected, "seen", seen), "made", made)
         if name == "preserve":
+            if deref:
+                for pointer in ("old", "now"):
+                    word = f":=: \\{pointer} "
+                    if expected.count(word) != 1:
+                        raise ValueError(f"{stem}: missing unary destination {pointer}")
+                    expected = expected.replace(word, f":=: (\\ {pointer}) ")
             for old, new in ((7, 8), (3, 9)):
                 field = f"    int: x {old}\n"
                 if expected.count(field) != 1:
@@ -259,8 +311,11 @@ def prepare_typed_links(early, local, out):
 if __name__ == "__main__":
     if len(sys.argv) == 5 and sys.argv[1] == "--typed-links":
         prepare_typed_links(*(Path(value).resolve() for value in sys.argv[2:]))
-    elif len(sys.argv) == 5 and sys.argv[1] in {"--raw-addresses", "--live-addresses"}:
-        prepare_raw_arrays(*(Path(value).resolve() for value in sys.argv[2:]), deferred=sys.argv[1] == "--live-addresses")
+    elif len(sys.argv) == 4 and sys.argv[1] == "--deref-places":
+        prepare_deref_places(*(Path(value).resolve() for value in sys.argv[2:]))
+    elif len(sys.argv) == 5 and sys.argv[1] in {"--raw-addresses", "--live-addresses", "--deref-addresses"}:
+        prepare_raw_arrays(*(Path(value).resolve() for value in sys.argv[2:]), deferred=sys.argv[1] != "--raw-addresses",
+                           deref=sys.argv[1] == "--deref-addresses")
     elif len(sys.argv) == 4 and sys.argv[1] in {"--stream", "--stream-edges"}:
         prepare_stream(*(Path(value).resolve() for value in sys.argv[2:]), edges=sys.argv[1] == "--stream-edges")
     elif len(sys.argv) == 4 and sys.argv[3] in FAMILIES:

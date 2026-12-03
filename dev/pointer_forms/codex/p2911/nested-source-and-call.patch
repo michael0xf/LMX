@@ -1,0 +1,193 @@
+--- a/src/l2src/lmx_graph_run.lm2
++++ b/src/l2src/lmx_graph_run.lm2
+@@ -1754,8 +1754,14 @@
+     if: i = n
+         return: 0
+     while: outer != 0
+-        if: outer\data = data && outer\preparing != 0
+-            return: 4
++        if: outer\data = data
++            if: outer\preparing != 0
++                return: 4
++            # The active DATA already owns these produced slots. Its nested call still binds its own actuals.
++            if: lmx_graph_active_data((cast: (c.LmxActivation@) g\arena\activation), data) != 0
++                return: 0
++            ---
++        ---
+         outer := (cast: (c.LmxGraphReceivedData@) outer\prior)
+     ---
+     if: n > (cast: (size_t) -1) / sizeof(@)
+@@ -1941,17 +1947,20 @@
+
+ # Find an earlier structural activation whose actual DATA is this same graph object. A representative follows its
+ # lexical owner. A namespace opened while executing CODE is not the DATA activation.
+-fn: lmx_graph_retained_frame (c.LmxGraphFrame@: frame) c.LmxGraphFrame@
+-    c.LmxActivation@: active c.lmx_activation_next((cast: (c.LmxActivation@) frame\activation))
++fn: lmx_graph_active_data (c.LmxActivation@: active; c.Lmx@: data) c.LmxGraphFrame@
+     c.LmxGraphFrame@: outer 0
+     while: active != 0
+         outer := (cast: (c.LmxGraphFrame@) active\frame)
+         while: outer != 0
+-            if: outer\data = frame\data && outer\body = outer\code && outer\body != outer\data
++            if: outer\data = data && outer\body = outer\code && outer\body != outer\data
+                 return: outer
+             outer := (cast: (c.LmxGraphFrame@) outer\prior)
+         active := c.lmx_activation_next(active)
+     return: 0
++end: lmx_graph_active_data
++
++fn: lmx_graph_retained_frame (c.LmxGraphFrame@: frame) c.LmxGraphFrame@
++    return: lmx_graph_active_data(c.lmx_activation_next((cast: (c.LmxActivation@) frame\activation)), (cast: (c.Lmx@) frame\data))
+ end: lmx_graph_retained_frame
+
+ # Input rows of the same DATA open in declaration order. A changed input layout still has to match the written field,
+@@ -11537,6 +11546,7 @@
+     size_t: slot 0U
+     c.LmxGraphInput@: input 0
+     c.LmxWalkValue: value
++    c.LmxWalkValue: stored
+     c.Lmx@: target 0
+     int: kind c.lmx_graph_kind(g, raw)
+     int: status 0
+@@ -11564,6 +11574,16 @@
+     if: form = 0 && kind = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_application_parts(g, raw, 0, 0, 0) = 0 && lmx_graph_written_group(g, raw) != 0 && lmx_graph_group_expression(g, scope, raw) = 0
+         form := 1
+     ---
++    if: form != 0 && actuals\source_roots != 0 && path != 0 && path\prior != 0
++        int: taken 0
++        status := lmx_graph_source_field_value(g, scope, raw, @ stored, @ taken)
++        if: status != 0
++            return: status
++        if: taken != 0
++            ready := @ stored
++            form := 0
++        ---
++    ---
+     if: form = 0
+         c.lmx_walk_value_clear(@ value)
+         if: ready != 0
+@@ -11592,7 +11612,7 @@
+         if: pending[0] != 0 && (actuals\source_limit != 1U || pending[0] != c.lmx_graph_intern("source", 6U))
+             return: 5
+         pending[0] := 0
+-        return: lmx_graph_append_source(g, scope, raw, @ value, form, path, actuals)
++        return: lmx_graph_append_source(g, scope, raw, @ value, form, actuals)
+     ---
+     if: input = 0 || actuals\seen[slot] != 0 || (pending[0] = 0 && actuals\named != 0)
+         return: 5
+@@ -12183,10 +12203,16 @@
+     if: c.lmx_graph_kind(g, (cast: (@) chosen)) != 4
+         return: 5
+     data := (cast: (c.Lmx@) chosen\parent)
++    c.LmxGraphReceivedData: received
++    c.LmxExecutionRoots: received_roots
++    status := lmx_graph_receive_data(g, data, @ received, @ received_roots)
++    if: status != 0
++        return: status
+     if: want_result != 0
+         lmx_graph_structure_result(g, data, @ result, @ described)
+         # A consumed value with no described result is refused before any effect.
+         if: result = 0 && described = 0
++            lmx_graph_release_data(g, @ received)
+             return: 5
+         ---
+     ---
+@@ -12209,11 +12235,12 @@
+             ---
+         ---
+         if: status = 0
+-            status := lmx_graph_launch_prepared(g, chosen, data, values, count, bindings, want_result, out)
++            status := lmx_graph_run_prepared(g, chosen, data, values, count, bindings, want_result, out)
+         c.lmx_execution_roots_restore(g\arena, roots_mark)
+     ---
+     c.free((cast: (@) values))
+     c.free((cast: (@) bindings))
++    lmx_graph_release_data(g, @ received)
+     return: status
+
+ # The same launch of a record without actuals; a record with actuals reaches the launch through the structural call
+@@ -13896,7 +13923,46 @@
+
+ # Source reception uses the same ordered occurrence stream as a callable.
+ # A declaration read from an expanded source supplies its value in that source's scope.
+-fn: lmx_graph_append_source (c.LmxGraph@: g; c.Lmx@: scope; @: raw; c.LmxWalkValue@: value; int: form; c.LmxGraphActualSource@: path; c.LmxGraphActuals@: actuals) int
++# A named place reached inside an expanded source supplies its declared value.
++# The ordinary actual-sequence reader then decides whether this value opens another link.
++fn: lmx_graph_source_field_value (c.LmxGraph@: g; c.Lmx@: scope; @: raw; c.LmxWalkValue@: out; int@: taken) int
++    c.Lmx@: leaf 0
++    c.Lmx@: model 0
++    c.Lmx@: written 0
++    c.Lmx@: declared 0
++    c.LmxWalkValue: candidate
++    c.LmxExecutionRoots: roots
++    c.LmxExecutionRoots@: mark 0
++    @: place void 0
++    int: presence 0
++    int: known 0
++    int: status 0
++    taken[0] := 0
++    if: c.lmx_graph_declaration_parts(g, raw, @ leaf, @ model, @ written, @ presence, @ known) = 0
++        return: 0
++    taken[0] := 1
++    if: c.lmx_graph_kind(g, raw) = 10
++        return: c.lmx_graph_leaf_walk_value(g, raw, out)
++    if: written = 0
++        return: 4
++    declared := lmx_graph_formal_pointer_type(g, raw)
++    if: declared = 0
++        return: lmx_graph_eval_record(g, scope, (cast: (@) written), out)
++    c.lmx_walk_value_clear(@ candidate)
++    mark := c.lmx_execution_roots_mark(g\arena)
++    c.lmx_execution_roots_push(g\arena, @ roots, (cast: (@) (@ candidate)), 1U, 0, 0U, (cast: (@) declared), 0)
++    status := lmx_graph_eval_record(g, scope, (cast: (@) written), @ candidate)
++    if: status = 0
++        status := c.lmx_graph_leaf_with_value(g, declared, @ candidate, @ place)
++        if: status = 0
++            status := c.lmx_graph_leaf_walk_value(g, place, out)
++        ---
++    ---
++    c.lmx_execution_roots_restore(g\arena, mark)
++    return: status
++end: lmx_graph_source_field_value
++
++fn: lmx_graph_append_source (c.LmxGraph@: g; c.Lmx@: scope; @: raw; c.LmxWalkValue@: value; int: form; c.LmxGraphActuals@: actuals) int
+     c.LmxExecutionRoots@: held (cast: (c.LmxExecutionRoots@) actuals\source_roots)
+     @: source void 0
+     @@: entries void 0
+@@ -13905,30 +13971,12 @@
+     if: actuals\source_limit != 0U && actuals\used >= actuals\source_limit
+         return: 5
+     if: form != 0
+-        c.Lmx@: leaf 0
+-        c.Lmx@: model 0
+-        c.Lmx@: written 0
+-        int: presence 0
+-        int: known 0
+-        if: path\prior != 0 && c.lmx_graph_declaration_parts(g, raw, @ leaf, @ model, @ written, @ presence, @ known) != 0
+-            if: c.lmx_graph_kind(g, raw) = 10
+-                status := c.lmx_graph_leaf_walk_value(g, raw, value)
+-            else:
+-                if: written = 0
+-                    return: 4
+-                status := lmx_graph_eval_record(g, scope, (cast: (@) written), value)
+-            ---
+-            if: status = 0 && value\present != 0 && value\kind = c.LMX_WALK_VALUE_REFERENCE
+-                source := value\ref
+-            ---
+-        else:
+-            source := raw
+-            if: actuals\source_limit = 0U && lmx_graph_merge_literal(g, scope, raw) != 0
+-                status := lmx_graph_merge_operand(g, scope, raw, @ source)
+-            ---
+-            if: c.lmx_graph_kind(g, raw) = 10
+-                status := lmx_graph_form_record(g, raw, @ source)
+-            ---
++        source := raw
++        if: actuals\source_limit = 0U && lmx_graph_merge_literal(g, scope, raw) != 0
++            status := lmx_graph_merge_operand(g, scope, raw, @ source)
++        ---
++        if: c.lmx_graph_kind(g, raw) = 10
++            status := lmx_graph_form_record(g, raw, @ source)
+         ---
+     else:
+         if: value\present != 0 && value\kind = c.LMX_WALK_VALUE_REFERENCE

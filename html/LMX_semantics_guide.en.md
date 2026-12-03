@@ -584,7 +584,7 @@ PrioritiesTemplate:
     []char: name
     return: int
 
-PrioritySignature :: PrioritiesTemplate
+PrioritySignature :: @PrioritiesTemplate
 
 PriorityProvider:
     []char: query
@@ -597,7 +597,7 @@ PriorityProvider:
 
 PrioritySignature requires one character-array input and an int result, so lookup satisfies it. In `priorityCall(name := "+")`, name denotes the query position. A structural model requiring a field named name would check that exact name and would not accept query instead. An additional method or subtree in such a model would also be required. Under either kind of check, PriorityProvider remains the method's actual DATA.
 
-`PairSignature :: PairData` uses the description from §4.4: count becomes an input, and the return branch describes the composite result. Only PairData's immediate declarations are read; their initializers are not executed, and nested Structures do not recursively become additional inputs.
+`PairSignature :: @PairData` uses the description from §4.4: count becomes an input, and the return branch describes the composite result. Only PairData's immediate declarations are read; their initializers are not executed, and nested Structures do not recursively become additional inputs.
 
 In the SumSignature declaration above, all declarations to the right of `::` are enclosed in one group. The operation receives that whole group and then reads its fields as a DATA description. A description can also be computed by an explicit call: that producer executes under ordinary CODE rules, after which the resulting template's fields are read as data with their initializers retained.
 
@@ -874,7 +874,7 @@ Pointwise assignment `:=` and **slice assignment with broadcasting**, `.:`, rema
 <a id="header-receivers"></a>
 ### 6.4 Inspecting a value
 
-An Lmx Array or Structure has a primary header: **parent** stores its parent, **length** its element count, and **storage** the address of its element storage. The methods below read these properties. Native implementation data and an optional dynamic Array reserve are stored in separate tables.
+An Lmx Array or Structure has a primary header: **parent** stores its parent, **length** its element count, and **storage** the address of its element storage. The methods below read these properties. Native implementation data and an optional dynamic Array reserve are stored in separate tables. In the forms below, S denotes a supplied Array value or an already obtained Structure reference.
 
 | Method | Result |
 | --- | --- |
@@ -896,9 +896,10 @@ Let d hold that result, n be a new length, and p another address of a length fie
 <a id="get-type-descriptor"></a>
 ### 6.5 Inspecting a type
 
-`typeof` and `sys\typeof` return a TypeRef, a reference to the value's type description. For an ordinary Array or Structure, `sys\descriptor` exposes header fields; for a system TYPE description, it returns that immutable description itself. In the following example, obj is an existing Array or Structure.
+`typeof` and `sys\typeof` return a TypeRef, a reference to the value's type description. For an ordinary Array or Structure, `sys\descriptor` exposes header fields; for a system TYPE description, it returns that immutable description itself. In the following example, obj is a typed Array.
 
 ```lmx
+[]int: obj [1 2 3]
 @: savedType sys\typeof(obj)
 @: valueFields sys\descriptor(obj)
 @: typeInfo sys\descriptor(savedType)
@@ -923,7 +924,7 @@ If one reference appears at physical positions 2 and 5, occurrence 1 gives physi
 
 A system method can obtain a name from a known address. Reverse lookup needs a scope and, for repeated names, an occurrence choice. During compilation, the graph's occurrences are catalogued in a database, where name search returns all matches. `sys\name(NAME)` remains the separate operation that returns the written identifier token.
 
-Let newField be an existing named Structure. `struct[5] := @newField` places a reference to it in struct's sixth cell while retaining newField's existing parent. To change only the parent, use `sys\changeParent(Struct, Parent)`, where Struct is the Structure being changed and Parent its new parent. `moveField` moves the field, updating its placement and parent while retaining its existing name. Moving an already named Structure therefore needs no new name registration; associating an address with a new name is a separate core operation.
+Let newField be an existing named Structure. `struct[5] := @newField` places a reference to it in struct's sixth cell while retaining newField's existing parent. To change only the parent, use `sys\changeParent(@Struct, @Parent)`, where Struct names the Structure being changed and Parent names its new parent. `moveField` moves the field, updating its placement and parent while retaining its existing name. Moving an already named Structure therefore needs no new name registration; associating an address with a new name is a separate core operation.
 
 <a id="data-name-and-explicit-path"></a>
 ### 6.7 Visibility does not replace a parent
@@ -1091,7 +1092,7 @@ Assume Positive\run is an admitted predicate that accepts positive integers:
 []int: values [1 2 3]
 @: selected compress(source := values; mask := values > 1)
 @: joined concat(parts := (values, values))
-@: found index(items := values; accepts := Positive\run)
+@: found index(items := values; accepts := @Positive\run)
 ```
 
 The mask `values > 1` selects 2 and 3. `concat` places the two values sequences end to end. `index` finds the first position whose value Positive\run accepts: on success, Maybe holds the index; with no match, it represents absence. Element selection preserves the original dense int storage.
@@ -1125,7 +1126,7 @@ The program root, denoted R0, starts as an ordinary L3Thread. Its entry is a pro
 
 Launch parameters configure the runtime. To pass values to a running root, a supervising parent sends it an ordinary Message. This supervision relationship is separate from a Structure's lexical parent.
 
-Running root code or a handler can call `Example\run()`; that method's DATA remains its actual parent, Example. Accessing the root graph itself requires a reference: for example, `parent(child)` provides it through an accessible immediate child. The designation R0 does not introduce a universal source name for the root; neither `node` nor no-argument DATA queries provide that reference.
+Running root code or a handler can call `Example\run()`; that method's DATA remains its actual parent, Example. Accessing the root graph itself requires a reference. If child already holds a reference to an immediate child of the root, `parent(child)` returns a reference to the root. The designation R0 does not introduce a universal source name for the root; neither `node` nor no-argument DATA queries provide that reference.
 
 The successful version of the Inner example in [§6.7](#data-name-and-explicit-path) can report its result from root code with:
 
@@ -1199,7 +1200,7 @@ The core can retain a completed type-pair check in a table: “this actual TYPE 
 
 ### 9.3 Compiling a changed graph
 
-`sys\check`, `sys\checkL3` and `sys\translate` execute neither application code nor test. `sys\compile(S)` performs a larger operation:
+`sys\check`, `sys\checkL3` and `sys\translate` execute neither application code nor test. If S names the selected program Structure, compiling it through `sys\compile(@S)` includes these steps:
 
 1. Build the clean graph by grammar and check the calls affected by the compilation.
 2. Translate it to L1/C, the intermediate representation used for native compilation.
@@ -1223,7 +1224,7 @@ Successful explicit compilation followed by the boundary guarantees the updated 
 
 ### 9.5 Saving state and finding source fields
 
-`sys\toLmx(Thread)` saves the selected Thread and the serializable contents of its arena tables, including native and call tables. On a same-platform restart, saved module and entry identifiers allow ready binaries to be reused without translation. The operation does not silently add those tables to an arbitrary Structure. R0 is one possible saved Thread, not the only persistent root.
+If S names the selected Thread, `sys\toLmx(@S)` saves it and the serializable contents of its arena tables, including native and call tables. On a same-platform restart, saved module and entry identifiers allow ready binaries to be reused without translation. The operation does not silently add those tables to an arbitrary Structure. R0 is one possible saved Thread, not the only persistent root.
 
 Names can repeat, so a text query needs a scope and, when necessary, an occurrence choice. Compilation catalogues graph occurrences in the database; a name search can return every matching occurrence. A known address instead permits a direct name query, as described in [§6.6](#system-indexof). The catalogue does not turn names into globally unique addresses.
 

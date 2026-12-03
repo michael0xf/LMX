@@ -779,10 +779,10 @@ SumData:
     int: b
     return: int
 
-SumSignature :: SumData
+SumSignature :: @SumData
 ```
 
-Here the right operand of `::` is one description, SumData. It supplies two int inputs and an int result. This allows either a group written directly in place or a reference to a Structure containing the declarations. If the right operand is already a signature, its input and result contract is used.
+Here `@SumData` passes a reference to the whole Structure containing the description: two int inputs and an int result. The description can be written directly in a group, as in the first three examples, or passed by reference, as in the fourth. If the right operand is already a signature, its input and result contract is used.
 
 Like other binary operations, `::` has one right operand. If A and B denote ordinary data, `Name :: A B` contains two expressions: `Name :: A` and a separate B. When A is a suitable description, the first expression correctly declares a signature from A. Several declarations can be written as one description by placing them in a group, as in the first three examples.
 
@@ -833,7 +833,7 @@ Priorities:
     lookup:
         return: sys\priority(name)
 
-PrioritySignature :: PrioritiesTemplate
+PrioritySignature :: @PrioritiesTemplate
 @PrioritiesTemplate: priorities_data @Priorities
 @PrioritySignature: priority_fn @Priorities\lookup
 ```
@@ -878,7 +878,7 @@ The canonical type-token constructor is `->`. Its operand form takes one left TY
 
 The ordinary method projection takes one token sequence: `` `->`(tokens := (A0 A1 R)) ``. A nullary form is `` `->`(tokens := (R)) `` or `Nullary :: (return: R)`. The helper `` FxToTypes\`->`(inputs := inputTypes; result := resultType) `` accepts its separate input sequence and result under the same builder contract.
 
-These operations answer different questions. `Name :: DATA` declares a named signature, while `signature(C)` obtains a description of an already selected callable. `type(x)` or `x type` returns x's canonical TypeRef, including all constraints of its Array type. Equal TypeRefs identify one canonical type; admission may permit values of different types when the receiving requirements are met.
+These operations answer different questions. `Name :: DATA` declares a named signature, while `signature(@C)` obtains a description of the named callable Structure C, passed whole by reference. `type(x)` or `x type` returns x's canonical TypeRef, including all constraints of its Array type. Equal TypeRefs identify one canonical type; admission may permit values of different types when the receiving requirements are met.
 
 <a id="signature-grouping"></a>
 ```lmx
@@ -1124,10 +1124,10 @@ Tests may themselves call candidates and helpers through ordinary native/interpr
 An explicit check can express a condition that an interface alone cannot establish. Without written tests, admission makes no additional claim about behavior. For example:
 
 ```lmx
-test: op checkIncrement
+test: op @checkIncrement
 ```
 
-When reached, this form associates receiving place op with the ordinary checking expression checkIncrement. Its names are arguments, not implicit calls. `test` is reserved; a user method can use a name such as `mytest`.
+When reached, this form associates receiving place op with the checking Structure checkIncrement, passed by reference as `@checkIncrement`. `test` is reserved; a user method can use a name such as `mytest`.
 
 The association belongs to the receiving Consumer, not the candidate. Several associations require several checks. A nested Consumer's checks are not automatically promoted to the outer Consumer. Without an explicit Consumer, checks belong to the receiving description, the second argument of `satisfies`.
 
@@ -1648,6 +1648,7 @@ An actual Array copy has separate backing. Reference transport and returning a r
 An integer, a similarly named user Structure, or a user record with similar fields is not automatically a TypeRef. The distinction is the selected canonical type object, not its apparent shape or capitalization.
 
 ```lmx
+[]int: obj [1 2 3]
 @: savedType sys\typeof(obj)
 @: valueFields sys\descriptor(obj)
 @: typeInfo sys\descriptor(savedType)
@@ -1655,7 +1656,7 @@ An integer, a similarly named user Structure, or a user record with similar fiel
 @: primitiveTypeInfo sys\descriptor(int)
 ```
 
-For an ordinary Array/Structure `obj`, `valueFields` contains instance-field addresses. `savedType`, `typeInfo`, and `currentTypeInfo` refer to the same immutable type description. That description contains the primitive or element storage contract, rank, written axis constraints, and compatibility relations. Unspecified axes stay unspecified; observing initializer rows does not create per-object type metadata.
+Here obj is a typed Array, and `valueFields` contains the addresses of its header fields. `savedType`, `typeInfo`, and `currentTypeInfo` refer to the same immutable type description. That description contains the primitive or element storage contract, rank, written axis constraints, and compatibility relations. Unspecified axes stay unspecified; observing initializer rows does not create per-object type metadata.
 
 Reserve and admitted resizing do not change an Array's type, so a saved TypeRef remains valid. A later query after pointer rebinding or explicit graph replacement describes the newly selected value without changing the old type object. Type objects themselves use a finite bootstrapped description graph, with ordinary links and permitted cycles; `typeof(typeof(obj))` does not allocate an endless tower.
 
@@ -1720,7 +1721,7 @@ A Structure, including an Array, has the primary header `parent/length/storage`.
 | `sys\native(S)` | Native descriptor from call tables, including signature variants; 0 if absent. The query does not call it. | `sys\native(D)` |
 | `sys\capacity(S)` | For a dynamic Array, reserved capacity or length when no reserve entry exists. Fixed Arrays have no capacity. | `sys\capacity(D)` |
 
-Here `D` is the current launch's DATA. Nested control bodies do not substitute another default DATA, and an explicit-argument `call` does not replace it. The program’s root entry, R0, has no DATA from which to supply a default D. A query on CODE needs an explicit reference to that code.
+Here S denotes a supplied Array value or an already obtained Structure reference, and D is the current launch's DATA. Nested control bodies do not substitute another default DATA, and an explicit-argument `call` does not replace it. The program’s root entry, R0, has no DATA from which to supply a default D. A query on CODE needs an explicit reference to that code.
 
 These are method calls, not header pseudo-fields in a path. `D\length`, `D\parent`, and `D\storage` select written user fields with those names. Repeated names use ordinary occurrence selection. `node` has its own lexical-context meaning and is not a zero-argument parent query.
 
@@ -1743,7 +1744,7 @@ The result covers only the three primary fields. It exposes neither type/shape m
 <a id="system-change-parent"></a>
 ### 13.6. Changing a lexical relationship
 
-`sys\changeParent(Struct, Parent)` writes only Struct's parent header. It changes neither parent's field storage and makes no copy. Parent may be 0. A subsequent ordinary call of Struct takes its DATA from the resulting parent; existing frames do not change.
+`sys\changeParent(@Struct, @Parent)` receives references to two named Structures and writes only Struct's parent header. It changes neither parent's field storage and makes no copy. `sys\changeParent(@Struct, 0)` removes the parent link. A subsequent ordinary call of Struct takes its DATA from the resulting parent; existing frames do not change.
 
 The `moveField` method moves an existing Structure to a selected element of the destination parent. It stores the Structure's address in that element, changes its `parent`, and empties its former slot. Its name and the indexes of other elements remain unchanged. The operation combines an element store, `sys\changeParent`, and an occurrence lookup in the former parent. The destination index is checked at the current execution level. Checked modes refuse a move into the Structure itself or a descendant; native L2 does not add this check automatically. Moving an already named Structure needs no new name-table entry.
 
@@ -2266,7 +2267,7 @@ Library:
     PrioritiesTemplate:
         []char: name
         return: int
-    PrioritySignature :: PrioritiesTemplate
+    PrioritySignature :: @PrioritiesTemplate
     Priorities:
         []char: name
         return: int
@@ -2548,7 +2549,7 @@ Equivalence is measured by the receiving expression's used tree and tests, not p
 <a id="source-codec"></a>
 #### 15.14.1. Saving the current graph with `sys\toLmx`
 
-`sys\toLmx(S)` writes the current clean graph of the selected Structure. For an L3 Thread it also saves that Thread arena's tables, including call tables and native descriptors. This works for any admitted L3 Thread; arbitrary Structure serialization does not silently attach external arena tables.
+`sys\toLmx(@S)` receives a reference to the named Structure S and writes its current clean graph. For an L3 Thread it also saves that Thread arena's tables, including call tables and native descriptors. This works for any admitted L3 Thread; arbitrary Structure serialization does not silently attach external arena tables.
 
 The text preserves enough information to reconstruct the graph: field order, empty positions, shared references, cycles, names, typed values, every written method, Expressions and their square-bracket contents, comments, and group boundaries. Mix marks are placed at their defined source anchors. With no Mix marks, printing the graph completes the output. Formatting spaces and line breaks may differ, but literal/comment contents and mark attachments keep their meaning. Blank lines appear only at intended complete document-root boundaries.
 
@@ -2837,7 +2838,7 @@ The binary contains methods, including R0 and the interpreter's implementation, 
 
 Compilation of a selected Structure uses the common body and frame mechanism; no name or special function declaration is required for it. Native entry addresses and generated C function signatures are determined by actual calls, not the entire model of possible inputs. Different admissible argument sets may therefore have different native signatures. A known call invokes its C function directly; a dynamic call selects a suitable existing variant.
 
-`sys\native(C)` obtains the descriptor from the Structure-address-to-native-descriptor table without executing C. A write or call entry does not clear native entries or track them automatically. Explicit compilation updates them; endturn alone does not compile. A runtime call without a suitable native entry follows the existing admissible execution path, without hidden compilation. Each variant retains the actual target's DATA and binding-place modes.
+`sys\native(@C)` receives a reference to the named Structure C and obtains its descriptor from the Structure-address-to-native-descriptor table without executing C. A write or call entry does not clear native entries or track them automatically. Explicit compilation updates them; endturn alone does not compile. A runtime call without a suitable native entry follows the existing admissible execution path, without hidden compilation. Each variant retains the actual target's DATA and binding-place modes.
 
 A low-level **L1 Thread** provides the execution context at which the conversion table used by `satisfies` can be selected. This does not create an implicit process-wide type registry or change the Message-local symbolic binding rules.
 
@@ -3186,14 +3187,14 @@ Ordinary C locals and dense Array cells have no arena TypeRef header immediately
 <a id="system-receivers"></a>
 ### 17.4. Inspecting and preparing a graph
 
-System operations live under the ordinary group `sys\`; their member names are not globally reserved words. `length` is globally available, and `parent` is ordinary structural navigation.
+System operations live under the ordinary group `sys\`; their member names are not globally reserved words. `length` is globally available, and `parent` is ordinary structural navigation. In the following examples S names an available Structure; `@S` passes a reference to the whole object.
 
 | Operation | Purpose |
 | --- | --- |
-| `sys\check(S)` | Check names and statically known requirements for the selected calls and the data affecting them. |
-| `sys\checkL3(S)` | Check whether the selected body belongs to L3. |
-| `sys\translate(S)` | Produce L1 text and diagnostics, returned as an ordinary Structure with `l1` and `errors`. |
-| `sys\compile(S)` | Run the requested construction/checking, L1/C generation, build-test, machine-compilation, and registration chain. |
+| `sys\check(@S)` | Check names and statically known requirements for the selected calls and the data affecting them. |
+| `sys\checkL3(@S)` | Check whether the selected body belongs to L3. |
+| `sys\translate(@S)` | Produce L1 text and diagnostics, returned as an ordinary Structure with `l1` and `errors`. |
+| `sys\compile(@S)` | Run the requested construction/checking, L1/C generation, build-test, machine-compilation, and registration chain. |
 | `sys\toLmx`, `sys\fromLmx` | Serialize current graph state and parse LMX. |
 | `sys\endturn()` | Reach the turn boundary under the execution contract. |
 
@@ -3209,7 +3210,7 @@ Graph editing, frame state, and native installation have different timing:
 | --- | --- |
 | Explicit graph write | Changes the addressed graph. Direct graph reads see that change. |
 | Write to an established frame place | Changes that place and its actual aliases. |
-| `sys\compile(S)` | Prepares a native implementation through the compilation and test contract. |
+| `sys\compile(@S)` | Prepares a native implementation through the compilation and test contract. |
 | `sys\endturn()` after successful compilation | Reaches the boundary at which the prepared machine update becomes available to the next entry. |
 
 Graph edits do not refresh already selected frame values or descriptions. They also do not invalidate native entries, track reverse code dependencies, or compile automatically. Before the turn boundary, interpreted and existing native code need not observe an edit at the same time. Guaranteed use of the new native implementation requires explicit successful compilation and the boundary.
@@ -3224,9 +3225,9 @@ The ahead-of-time path is:
 
 Compiling does not launch the application's entry. Tests follow their ordinary method and call contracts; this is not a recursive search that executes every DATA `test`. A failed test stops machine installation but does not roll back effects of already executed test code. When isolation is needed, the test constructs or copies the data it needs explicitly.
 
-A runtime backend such as SLJIT follows the corresponding contract—graph preparation, interpreted tests, machine compilation and registration, then the boundary—without requiring C text or an external C compiler. `sys\translate(S)` has its separate result contract: L1 text and diagnostics. It does not become a hidden consequence of calling or editing a Structure.
+A runtime backend such as SLJIT follows the corresponding contract—graph preparation, interpreted tests, machine compilation and registration, then the boundary—without requiring C text or an external C compiler. `sys\translate(@S)` has its separate result contract: L1 text and diagnostics. It does not become a hidden consequence of calling or editing a Structure.
 
-A native descriptor is an ordinary Structure describing machine variants/signatures, module and entry references, and any generated L1/C paths. An arena service table maps Structure addresses to those descriptors. `sys\native(S)` reads that mapping without executing S. The table is LMX data; the compiler does not add a native field to the compiled Structure's parent/length/storage header.
+A native descriptor is an ordinary Structure describing machine variants/signatures, module and entry references, and any generated L1/C paths. An arena service table maps Structure addresses to those descriptors. `sys\native(@S)` reads that mapping without executing S. The table is LMX data; the compiler does not add a native field to the compiled Structure's parent/length/storage header.
 
 A dynamic call uses a suitable registered variant or the interpreter. A known direct C call is part of its compiled caller. Recompiling only the callee does not rewrite that older caller; explicitly compile a common unit containing the needed callers and targets. Existing machine activations, including their cleanups, finish before their code is released.
 

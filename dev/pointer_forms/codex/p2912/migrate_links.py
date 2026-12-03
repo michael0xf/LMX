@@ -4,7 +4,7 @@
 
 The output has wide/tests/graph for the s5 fixture overlay and controls/programs
 for the declaration controls. STEP5-INIT.tsv pins the edited source bytes and coordinates.
-STEP5-GOLDENS.tsv pins the reviewed full-line changes to three graph oracles.
+STEP5-GOLDENS.tsv pins the reviewed full-line changes to graph oracles.
 """
 import csv
 import hashlib
@@ -24,8 +24,12 @@ def migrate(stage, out):
                 changes[row["suite"], row["name"]].append(row)
     outputs = {}
     for (suite, name), rows in changes.items():
-        rel = Path("tests/graph" if suite == "wide" else "programs") / (name + ".lm3")
-        source = (stage if suite == "wide" else HERE.parents[1] / "sonnet/controls") / rel
+        root = stage if suite == "wide" else HERE.parents[1] / "sonnet/controls"
+        folder = root / ("tests/graph" if suite == "wide" else "programs")
+        source = folder / (name + ".lm3")
+        if suite == "wide" and not source.is_file():
+            source = source.with_suffix(".lm2")
+        rel = source.relative_to(root)
         data = source.read_bytes()
         source_hash = hashlib.sha256(data).hexdigest()
         lines = data.decode("utf-8").splitlines(keepends=True)

@@ -7,11 +7,17 @@
 # frontend and the driver.o of the published runtime (the S2 fix, s2k04 rt02). One heavy producer: the common
 # machine.lock.d for the whole script; each build under the memory guard dev/acceptance/guarded_build.ps1 (floor 600 MB).
 # Nothing is removed.
-#   bash lw_build.sh LABEL TREE [REFERENCE_FULL_LABEL]
+#   bash lw_build.sh LABEL TREE [FULL_LABEL]
+#   bash lw_build.sh LABEL TREE STOPPED_LABEL --resume-graph
 # LABEL names the stage and receipts (build2/opus-lw/stage-LABEL, build2/opus-lw/LABEL); TREE holds the files at their
 # paths under the stage root and inputs.sha256.
 set -u
+if [[ $# -lt 2 || $# -gt 4 || ($# == 4 && ($4 != --resume-graph || -z $3)) ]]; then
+  echo "usage: bash lw_build.sh LABEL TREE [REFERENCE [--resume-graph]]" >&2; exit 2
+fi
 LABEL=$1; TREE=$2; REF=${3:-}
+quick_args=()
+if [[ $# == 4 ]]; then quick_args+=(--resume-graph); fi
 [[ $LABEL =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]] || exit 2
 if [[ -n $REF && ! $REF =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]]; then exit 2; fi
 R=C:/Nyasha_Planet/LMX
@@ -63,7 +69,7 @@ echo "verify stage exit $rc | $(tail -n 1 $A/verify-stage.log)"
 cd "$S" || exit 2
 mode=full; tool_action=build; runtime_action=build; graph_action=build
 if [[ -n $REF ]]; then
-  plan=$(python -I "$D/quick_s5.py" "$R/build2/opus-lw/stage-$REF" "$S" 2>"$A/quick-plan.log") || {
+  plan=$(python -I "$D/quick_s5.py" "$R/build2/opus-lw/stage-$REF" "$S" "${quick_args[@]}" 2>"$A/quick-plan.log") || {
     cat "$A/quick-plan.log"; exit 3;
   }
   read -r mode tool_action runtime_action graph_action <<< "${plan%$'\r'}"

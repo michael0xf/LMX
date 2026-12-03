@@ -102,6 +102,60 @@ class QuickBuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "completed full build"):
             self.plan(self.root / "stage-partial", self.kernel)
 
+    def stop_at_graph(self):
+        (self.root / "base-build.out").write_text("LW-STOPPED at build-graph 12:01:00\n")
+        receipts = self.root / "base"
+        receipts.mkdir()
+        for phase in ("self", "rt01", "feh01", "rt02", "graph02"):
+            rc = int(phase == "graph02")
+            (receipts / f"build-{phase}.log.guard").write_text(f"exit {rc} at 12:01:00; minutes 1\n")
+        return receipts
+
+    def resume(self, name, changed):
+        stage = self.root / name
+        stage.mkdir()
+        self.write_manifest(stage, self.sources | {changed: digest(b"changed")})
+        with redirect_stderr(io.StringIO()):
+            return prepare(self.base, stage, resume_graph=True)
+
+    def test_resume_rebuilds_graph_with_only_the_four_completed_phases(self):
+        self.stop_at_graph()
+        failed = self.base / "opus-base-graph02"
+        (failed / "graph_trans-prod.exe").write_bytes(b"partial")
+        (failed / "headers" / "record.txt").unlink()
+        self.assertEqual(self.resume("stage-retry", self.graph), "quick reuse reuse build")
+        stage = self.root / "stage-retry"
+        self.assertFalse((stage / "opus-retry-graph02").exists())
+        self.assertEqual((stage / "opus-retry-rt02" / "driver.o").read_bytes(),
+                         (self.base / "opus-base-rt02" / "driver.o").read_bytes())
+
+    def test_resume_restores_only_independently_pinned_generated_variants(self):
+        self.stop_at_graph()
+        profile = self.base / "src/l2src/profile.lm1"
+        profile.parent.mkdir(parents=True)
+        frontend_profile, runtime_profile = b"frontend profile", b"runtime profile"
+        profile.write_bytes(frontend_profile)
+        for role, data in (("feh01", frontend_profile), ("rt02", runtime_profile), ("graph02", frontend_profile)):
+            with (self.base / f"opus-base-{role}/record.txt").open("a") as receipt:
+                receipt.write(f"\n  out {digest(data)} {profile.as_posix()}\n")
+        self.assertEqual(self.resume("stage-profile", self.graph), "quick reuse reuse build")
+        self.assertEqual((self.root / "stage-profile/src/l2src/profile.lm1").read_bytes(), frontend_profile)
+        profile.write_bytes(b"unverified")
+        with (self.base / "opus-base-graph02/record.txt").open("a") as receipt:
+            receipt.write(f"\n  out {digest(profile.read_bytes())} {profile.as_posix()}\n")
+        with self.assertRaisesRegex(ValueError, "differs from its build record"):
+            self.resume("stage-unverified", self.graph)
+
+    def test_resume_checks_upstream_guards_inputs_and_runtime_bytes(self):
+        receipts = self.stop_at_graph()
+        self.assertEqual(self.resume("stage-upstream", self.kernel), "full build build build")
+        (self.base / "opus-base-rt02" / "driver.o").write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "differs from its build record"):
+            self.resume("stage-bad-object", self.graph)
+        (receipts / "build-rt02.log.guard").write_text("exit 1 at 12:01:00\n")
+        with self.assertRaisesRegex(ValueError, "four successful phases"):
+            self.resume("stage-bad-guard", self.graph)
+
     def test_host_compiler_change_invalidates_reuse(self):
         (self.root / "gcc.exe").write_bytes(b"changed")
         self.assertEqual(self.plan(self.root / "stage-new-compiler", self.kernel), "full build build build")

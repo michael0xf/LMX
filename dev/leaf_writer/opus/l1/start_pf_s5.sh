@@ -1,13 +1,14 @@
 #!/bin/bash
-# bash start_pf_s5.sh LABEL [--quick REFERENCE_FULL_LABEL]
+# bash start_pf_s5.sh LABEL [--quick FULL_LABEL | --resume-graph STOPPED_LABEL]
 # Opus, 2 Dec 2026 (moved here from the session scratchpad for the handoff, from_opus.md).
 # Overlay the executors' COMMITTED files (git archive HEAD, never a file in the middle of an edit) into tree-LABEL
 # (stop on any overlay or dedent failure), build LABEL with the frontend FE0_OVERRIDE (default lw13a's), then
 # self-tests and the four parts of the set. --quick compares with a named full build,
 # runs the required producers and kernel self-tests, and leaves the wide set to run_lw_parts.sh.
+# --resume-graph checks the four successful upstream phases of STOPPED_LABEL and rebuilds Graph.
 set -uo pipefail
-if [[ $# -ne 1 ]] && [[ $# -ne 3 || ${2:-} != --quick ]]; then
-  echo "usage: bash start_pf_s5.sh LABEL [--quick REFERENCE_FULL_LABEL]" >&2; exit 2
+if [[ $# -ne 1 ]] && [[ $# -ne 3 || (${2:-} != --quick && ${2:-} != --resume-graph) ]]; then
+  echo "usage: bash start_pf_s5.sh LABEL [--quick FULL_LABEL | --resume-graph STOPPED_LABEL]" >&2; exit 2
 fi
 L=$1
 REF=${3:-}
@@ -63,7 +64,9 @@ else
 fi
 echo "FE0 $LW_FE0" >> $O/$L-overlay.out
 if [[ -n $REF ]]; then
-  bash "$D/lw_build.sh" "$L" "$TREE" "$REF" 2>&1 | tee "$O/$L-build.out" || exit 3
+  quick_args=("$REF")
+  if [[ $2 == --resume-graph ]]; then quick_args+=(--resume-graph); fi
+  bash "$D/lw_build.sh" "$L" "$TREE" "${quick_args[@]}" 2>&1 | tee "$O/$L-build.out" || exit 3
   build_seconds=$SECONDS
   bash "$D/lw_selftests.sh" "$L" "$REF" 2>&1 | tee "$O/$L-selftests.out"
   self_rc=$?

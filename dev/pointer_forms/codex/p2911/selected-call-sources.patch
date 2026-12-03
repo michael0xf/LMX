@@ -1,24 +1,79 @@
 --- a/src/l2src/lmx_graph_run.lm2
 +++ b/src/l2src/lmx_graph_run.lm2
-@@ -6449,10 +6449,63 @@
+@@ -6449,16 +6449,103 @@
      return: (cast: (int) (kind = 1 || kind = 3 || c.lmx_graph_name_of(g, field) = state\w_int))
  end: lmx_graph_preflight_numeric_place
 
-+# An assignment resolves a physical DATA place before reading its right operand.
-+# A path of literal field names from data or node evaluates no user expression.
-+fn: lmx_graph_call_passive_path (c.LmxGraph@: g; @: raw) int
++# Recover a plain pointer declaration's written Structure literal. Folded pointer
++# cells retain their original declaration as the literal's physical parent.
++fn: lmx_graph_call_pointer_literal (c.LmxGraph@: g; @: raw; char@: name) @
++    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
++    c.Lmx@: declaration (cast: (c.Lmx@) raw)
++    c.Lmx@: literal 0
++    @: value void 0
++    if: c.lmx_graph_pointer_leaf(g, raw) != 0
++        value := c.lmx_graph_target(g, raw)
++        if: c.lmx_graph_kind(g, value) != 4
++            return: 0
++        literal := (cast: (c.Lmx@) value)
++        declaration := (cast: (c.Lmx@) literal\parent)
++    if: c.lmx_graph_name_of(g, (cast: (@) declaration)) != state\w_at || c.lmx_graph_count(declaration) != 2U || c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, declaration, 0U)) != name
++        return: 0
++    @: operand void c.lmx_graph_get_in(g, declaration, 1U)
++    if: (value != 0 && operand != value) || lmx_graph_written_group(g, operand) = 0 || lmx_graph_group_composes(g, operand) != 0
++        return: 0
++    return: operand
++end: lmx_graph_call_pointer_literal
++
++# Find the nearest executed, plain pointer declaration before this operand.
++# A computed initializer can supply a place to a write but does not prove a
++# passive read. Modifiers and other declarations of the name end this proof.
++fn: lmx_graph_call_local_pointer (c.LmxGraph@: g; c.Lmx@: body; c.Lmx@: use; char@: name; int: ready) int
++    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
++    c.Lmx@: part use
++    c.Lmx@: scope 0
++    @: raw void 0
++    char@: head 0
++    size_t: i 0U
++    while: part != 0 && part != body
++        scope := (cast: (c.Lmx@) part\parent)
++        if: scope = 0
++            return: 0
++        if: lmx_graph_code_within(g, body, scope) != 0
++            i := 0U
++            while: i < c.lmx_graph_count(scope) && c.lmx_graph_get_in(g, scope, i) != part
++                i := i + 1U
++            if: i = c.lmx_graph_count(scope)
++                return: 0
++            while: i != 0U
++                i := i - 1U
++                raw := c.lmx_graph_get_in(g, scope, i)
++                head := c.lmx_graph_name_of(g, raw)
++                if: (head = state\w_at && c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U)) = name) || (head = name && c.lmx_graph_pointer_leaf(g, raw) != 0)
++                    return: (cast: (int) (ready = 0 || lmx_graph_call_pointer_literal(g, raw, name) != 0))
++                if: head = name || c.lmx_graph_declaration_name(g, raw) = name
++                    return: 0
++                ---
++            ---
++        part := scope
++    return: 0
++end: lmx_graph_call_local_pointer
++
++# Selecting literal physical fields cannot execute the selected records. A
++# computed occurrence or a base with a deferred initializer may run user code.
++fn: lmx_graph_call_passive_path (c.LmxGraph@: g; c.Lmx@: body; c.Lmx@: use; @: raw) int
 +    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
 +    c.Lmx@: path (cast: (c.Lmx@) raw)
 +    char@: name c.lmx_graph_word_text(g, raw)
 +    size_t: ordinal 0U
 +    if: name != 0
-+        return: (cast: (int) (name = state\w_data || name = state\w_node))
++        return: (cast: (int) (name = state\w_data || name = state\w_node || lmx_graph_call_local_pointer(g, body, use, name, 1) != 0))
 +    if: c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_name_of(g, raw) != 0 || c.lmx_graph_count(path) != 3U || c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, path, 1U)) != state\w_deref
 +        return: 0
 +    raw := c.lmx_graph_get_in(g, path, 2U)
 +    if: c.lmx_graph_word_text(g, raw) = 0 && c.lmx_graph_occurrence(g, raw, @ ordinal, @ name) = 0
 +        return: 0
-+    return: lmx_graph_call_passive_path(g, c.lmx_graph_get_in(g, path, 0U))
++    return: lmx_graph_call_passive_path(g, body, use, c.lmx_graph_get_in(g, path, 0U))
 +end: lmx_graph_call_passive_path
 +
 +# A fresh entry also has its immutable, lexically visible Structure declarations.
@@ -37,26 +92,6 @@
 +    return: value
 +end: lmx_graph_call_declared_structure
 +
-+# A bare assignment can replace this name when its preceding declaration opens a
-+# mutable pointer place. Stop at any other declaration of the same name.
-+fn: lmx_graph_call_local_pointer (c.LmxGraph@: g; c.Lmx@: scope; size_t: before; char@: name) int
-+    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
-+    @: raw void 0
-+    char@: head 0
-+    while: before != 0U
-+        before := before - 1U
-+        raw := c.lmx_graph_get_in(g, scope, before)
-+        head := c.lmx_graph_name_of(g, raw)
-+        if: head = state\w_at && c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U)) = name
-+            return: 1
-+        if: head = name
-+            return: c.lmx_graph_pointer_leaf(g, raw)
-+        if: c.lmx_graph_declaration_name(g, raw) = name
-+            return: 0
-+        ---
-+    return: 0
-+end: lmx_graph_call_local_pointer
-+
  # Find the local Structure literal reaching a call. Walk back from the actual
  # use in physical operand order and across its active lexical levels. Stop at
  # any intervening operation which could rebind the root or change a child.
@@ -65,16 +100,35 @@
      c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
      c.Lmx@: part use
      c.Lmx@: holder 0
-@@ -6498,7 +6551,19 @@
-                 if: c.lmx_graph_name_of(g, (cast: (@) written)) = state\w_at && c.lmx_graph_count(written) = 2U && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, written, 0U)) = name && c.lmx_graph_get_in(g, written, 1U) = value
-                     return: value
-                 return: 0
+     @: prior void 0
+     @: value void 0
+-    c.Lmx@: literal 0
+     c.Lmx@: written 0
+     char@: head 0
+     size_t: i 0U
+@@ -6486,19 +6573,20 @@
+                 continue
+             ---
+             if: level != 0 && head = name
+-                # Construction folds an immediately written @ literal into a named
+-                # pointer leaf. Check its original declaration before using that value.
+-                if: c.lmx_graph_pointer_leaf(g, prior) = 0
+-                    return: 0
+-                value := c.lmx_graph_target(g, prior)
+-                if: c.lmx_graph_kind(g, value) != 4 || lmx_graph_written_group(g, value) = 0 || lmx_graph_group_composes(g, value) != 0
+-                    return: 0
+-                literal := (cast: (c.Lmx@) value)
+-                written := (cast: (c.Lmx@) literal\parent)
+-                if: c.lmx_graph_name_of(g, (cast: (@) written)) = state\w_at && c.lmx_graph_count(written) = 2U && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, written, 0U)) = name && c.lmx_graph_get_in(g, written, 1U) = value
+-                    return: value
+-                return: 0
 -            if: c.lmx_graph_kind(g, prior) = 4
++                return: lmx_graph_call_pointer_literal(g, prior, name)
 +            if: level != 0 && c.lmx_graph_kind(g, prior) = 4
 +                written := (cast: (c.Lmx@) prior)
 +                size_t: width c.lmx_graph_count(written)
 +                if: (head = state\w_assign && width = 2U) || (head = 0 && width = 3U && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, written, 0U)) = state\w_assign)
-+                    if: c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, written, width - 2U)) = name && lmx_graph_call_local_pointer(g, holder, i, name) != 0
++                    if: c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, written, width - 2U)) = name && lmx_graph_call_local_pointer(g, body, written, name, 0) != 0
 +                        # Continue the backward search for the right-hand name at the assignment.
 +                        name := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, written, width - 1U))
 +                        if: name = 0
@@ -82,11 +136,11 @@
 +                        continue
 +                    ---
 +                ---
-+            if: c.lmx_graph_kind(g, prior) = 4 && lmx_graph_call_passive_path(g, prior) = 0
++            if: c.lmx_graph_kind(g, prior) = 4 && lmx_graph_call_passive_path(g, body, (cast: (c.Lmx@) prior), prior) = 0
                  return: 0
          ---
          head := c.lmx_graph_name_of(g, (cast: (@) holder))
-@@ -6506,11 +6571,13 @@
+@@ -6506,11 +6594,13 @@
              return: 0
          part := holder
      ---
@@ -101,7 +155,7 @@
      c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
      c.Lmx@: path (cast: (c.Lmx@) raw)
      @: owner void 0
-@@ -6518,10 +6585,10 @@
+@@ -6518,10 +6608,10 @@
      char@: name c.lmx_graph_word_text(g, raw)
      size_t: slot 0U
      if: name != 0
@@ -114,7 +168,7 @@
      if: c.lmx_graph_kind(g, owner) != 4
          return: 0
      slot := lmx_graph_step_index(g, (cast: (c.Lmx@) owner), c.lmx_graph_get_in(g, path, 2U))
-@@ -6538,7 +6605,7 @@
+@@ -6538,7 +6628,7 @@
      return: selected
  end: lmx_graph_call_written_head
 
@@ -123,7 +177,7 @@
      c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
      c.LmxGraphFrame: frame
      c.Lmx@@: statements 0
-@@ -6560,6 +6627,7 @@
+@@ -6560,6 +6650,7 @@
      @: raw void 0
      char@: head 0
      char@: op 0
@@ -131,7 +185,7 @@
      size_t@: bindings 0
      size_t@: fields 0
      int: status 0
-@@ -6623,7 +6691,7 @@
+@@ -6623,7 +6714,7 @@
              if: calls != 0
                  c.Lmx@: called target
                  if: head_expr != 0
@@ -140,7 +194,7 @@
                  if: called != 0
                      status := c.lmx_graph_scan_add(calls, count, cap, called)
                      if: status != 0
-@@ -6677,8 +6745,9 @@
+@@ -6677,8 +6768,9 @@
              if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U)) = state\w_assign && target != 0
                  raw := c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 2U)
              if: head = 0 && n = 3U && op = state\w_deref && i = 2U
@@ -152,7 +206,7 @@
              status := lmx_graph_preflight_add(g, raw, group, @ expressions, @ ne, @ ce)
              i := i + 1U
          ---
-@@ -6703,7 +6772,7 @@
+@@ -6703,7 +6795,7 @@
      while: callee != 0 && status = 0
          status := lmx_graph_call_levels(g, data, body)
          if: status = 0

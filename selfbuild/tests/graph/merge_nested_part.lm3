@@ -10,7 +10,7 @@ sub: main () (
         P(int: u 2)
     B:
         P(int: v 3)
-    @: R merge(A; B)
+    @: R merge(A, B)
     int: a_count 0
     int: a_p_count 0
     int: b_count 0

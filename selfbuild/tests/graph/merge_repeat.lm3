@@ -17,8 +17,8 @@ sub: main () (
     int: m_a 0
     int: n_a 0
 )
-    data\r := merge(M; N; M)\a
-    data\s := merge(N; M; N)\a
+    data\r := merge(M, N, M)\a
+    data\s := merge(N, M, N)\a
     data\m_a := M\a
     data\n_a := N\a
 main()

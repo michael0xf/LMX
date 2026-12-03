@@ -3,5 +3,5 @@
 # following write.
 int: reached 0
 reached := 1
-S(1; 2)
+S(1, 2)
 reached := 2

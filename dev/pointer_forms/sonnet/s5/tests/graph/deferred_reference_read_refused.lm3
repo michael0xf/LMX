@@ -15,4 +15,4 @@ fn: touch () int
     @: held p
     before := 2
 )
-call(D; Code)
+call(D, Code)

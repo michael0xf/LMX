@@ -2,7 +2,7 @@
 sub: main () (
     M:
         int: v 1
-    int: r merge(M; v: 9)\v
+    int: r merge(M, v: 9)\v
     int: out 0
 )
     out := r

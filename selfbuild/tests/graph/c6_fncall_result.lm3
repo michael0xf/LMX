@@ -16,5 +16,5 @@ fn: f (int: a) int
 fn: f (u8: a) int
     return: 2
 sub: main ()
-    f(fncall(int; Self\code))
+    f(fncall(int, Self\code))
 main()

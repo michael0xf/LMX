@@ -10,7 +10,7 @@ fn: f (int: y; @: Inner Model) int
 fn: f (int: y; int: Inner) int
     return: 99
 sub: main () (
-    Holder(Inner(int: x 1); int: y 2)
+    Holder(Inner(int: x 1), int: y 2)
 )
     @: shared node[0]
     shared\Observed\seen := f(Holder)

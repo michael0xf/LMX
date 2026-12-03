@@ -7,9 +7,9 @@ fn: f (int: a; int: b) int (int: calls 0; int: last 0)
     return: last
 end: f
 fn: g merge(f)
-g(1; 2)
+g(1, 2)
 fn: pair (int: x) int
-    g(3; 4)
+    g(3, 4)
     return: x + 1
 end: pair
 int: r pair(5)

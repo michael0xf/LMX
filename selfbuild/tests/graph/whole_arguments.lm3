@@ -20,7 +20,7 @@ sub: main () (
         int: a 1
         int: z 9
     Unnamed(2 3)
-    Mixed(4; int: a 6)
+    Mixed(4, int: a 6)
     int: whole_both 0
     int: whole_one 0
     int: whole_required 0

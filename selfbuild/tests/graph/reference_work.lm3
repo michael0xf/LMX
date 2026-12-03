@@ -5,14 +5,14 @@ sub: main () (
     A(int: x 1)
     B(int: x 2)
     @: p A
-    @: own merge(A; B)
+    @: own merge(A, B)
     int: seen 0
     int: published 0
     int: merged 0
     int: pending_work 0
     int: pending_pub 0
 )
-    @: body merge(A; B)
+    @: body merge(A, B)
     p := B
     seen := p\x
     published := data\p\x

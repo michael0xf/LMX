@@ -3,7 +3,7 @@
 fn: mytest (int: c 3; int: a) int
     return: c * 10 + a
 sub: main () (
-    @: pack merge(mytest\args; (int: a 5))
+    @: pack merge(mytest\args, (int: a 5))
 ) ()
 main()
 int: r mytest(main\data\pack)

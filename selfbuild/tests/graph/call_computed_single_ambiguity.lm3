@@ -12,6 +12,6 @@
 # code), the record call(C) is an error of ambiguity»), #declaration-selection (checks available before argument
 # effects occur first; no evaluation for the choice).
 @: Log (int: made 0; int: after 0; int: steps 0)
-@: D (P((int: a 7); (Log\steps := 1)); return: @; Mk(Log\made := Log\made + 1; return: node\P))
+@: D (P((int: a 7), (Log\steps := 1)); return: @; Mk(Log\made := Log\made + 1; return: node\P))
 call(D\Mk())
 Log\after := 1

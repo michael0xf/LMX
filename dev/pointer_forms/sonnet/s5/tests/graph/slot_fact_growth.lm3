@@ -10,7 +10,7 @@ sub: main () (
     A(int: value 1)
     B(int: value 7)
     C(int: value 9; int: extra 2)
-    Grid(A; A; A; A; A; A; A; A; A; A; A; A)
+    Grid(A, A, A, A, A, A, A, A, A, A, A, A)
     int: j 41
     @int: p @j
     int: i 0

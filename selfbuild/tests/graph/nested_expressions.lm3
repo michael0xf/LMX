@@ -44,7 +44,7 @@ sub: main () (
 main()
 int: arithmetic main\data\arithmetic
 int: negative main\data\negative
-int: boundary numeric(8 - 2; 3 * 4)
+int: boundary numeric(8 - 2, 3 * 4)
 int: unary -(2 + 3) * 4
 int: nested main\data\nested
 int: through_path main\data\through_path

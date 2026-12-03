@@ -10,4 +10,4 @@ fn: outer () int (
 )
     return: local(a := 3)
 int: result outer()
-int: by_path fncall(int; outer\data\local)
+int: by_path fncall(int, outer\data\local)

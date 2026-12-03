@@ -11,5 +11,5 @@ fn: tick () int
 fn: f (int: a) int
     return: a
 sub: main ()
-    f(tick(); z := 3)
+    f(tick(), z := 3)
 main()

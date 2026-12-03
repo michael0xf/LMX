@@ -5,4 +5,4 @@ fn: outer () int (
 )
     return: inner()
 int: by_name outer()
-int: by_path fncall(int; outer\data\inner)
+int: by_path fncall(int, outer\data\inner)

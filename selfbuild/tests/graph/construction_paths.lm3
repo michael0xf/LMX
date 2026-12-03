@@ -53,7 +53,7 @@ int: cp_atom_formal_seen cp_atom_formal_cold\code\cp_atom_formal_p()
 int: cp_atom_formal_raw length(cp_atom_formal_cold\code[1])
 
 # dynamic_index
-@: cp_dynamic_index_D (cp_dynamic_index_S(cp_dynamic_index_A(int: cp_dynamic_index_v 1); cp_dynamic_index_B(int: cp_dynamic_index_v 2)); int: cp_dynamic_index_i 0; @: cp_dynamic_index_p cp_dynamic_index_S[cp_dynamic_index_i])
+@: cp_dynamic_index_D (cp_dynamic_index_S(cp_dynamic_index_A(int: cp_dynamic_index_v 1), cp_dynamic_index_B(int: cp_dynamic_index_v 2)); int: cp_dynamic_index_i 0; @: cp_dynamic_index_p cp_dynamic_index_S[cp_dynamic_index_i])
 @: cp_dynamic_index_C (@: cp_dynamic_index_p cp_dynamic_index_S[cp_dynamic_index_i])
 int: cp_dynamic_index_raw length(cp_dynamic_index_D[2])
 cp_dynamic_index_D\cp_dynamic_index_i := 1
@@ -66,13 +66,13 @@ int: cp_application_fields length(cp_application_D\cp_application_p)
 int: cp_application_effects cp_application_D\cp_application_S\cp_application_calls
 
 # pending_atom
-@: cp_pending_atom_D (cp_pending_atom_A(int: cp_pending_atom_v 7); cp_pending_atom_Scope(fn: cp_pending_atom_prepared; cp_pending_atom_Alias(cp_pending_atom_A); @: cp_pending_atom_p cp_pending_atom_Alias\cp_pending_atom_A))
+@: cp_pending_atom_D (cp_pending_atom_A(int: cp_pending_atom_v 7); cp_pending_atom_Scope(fn: cp_pending_atom_prepared; cp_pending_atom_Alias(cp_pending_atom_A), @: cp_pending_atom_p cp_pending_atom_Alias\cp_pending_atom_A))
 int: cp_pending_atom_raw length(cp_pending_atom_D\cp_pending_atom_Scope[2])
 
 # atom_free
 fn: cp_atom_free_a () int (return: 7)
 fn: cp_atom_free_cold () int
-    cp_atom_free_unknown((@: cp_atom_free_p (cp_atom_free_a)\cp_atom_free_a; @: cp_atom_free_q cp_atom_free_a); fn: cp_atom_free_prepared)
+    cp_atom_free_unknown((@: cp_atom_free_p (cp_atom_free_a)\cp_atom_free_a; @: cp_atom_free_q cp_atom_free_a), fn: cp_atom_free_prepared)
     return: 0
 int: cp_atom_free_seen cp_atom_free_cold\code[0][0]\cp_atom_free_p()
 int: cp_atom_free_raw length(cp_atom_free_cold\code[0][0][1])
@@ -82,7 +82,7 @@ int: cp_atom_free_raw length(cp_atom_free_cold\code[0][0][1])
 int: cp_forward_seen cp_forward_D\cp_forward_p\cp_forward_v
 
 # self
-@: cp_self_D (cp_self_Self(cp_self_Child(int: cp_self_v 6); @: cp_self_p cp_self_Self\cp_self_Child))
+@: cp_self_D (cp_self_Self(cp_self_Child(int: cp_self_v 6), @: cp_self_p cp_self_Self\cp_self_Child))
 int: cp_self_seen cp_self_D\cp_self_Self\cp_self_p\cp_self_v
 
 # descriptor
@@ -97,7 +97,7 @@ int: cp_quoted_seen cp_quoted_Q\p\v
 # atom_expr
 fn: cpx_a () int (return: 7)
 fn: cpx_cold (@: cpx_a cpx_Any) int
-    cpx_unknown((@: cpx_p (cpx_a)\cpx_a; @: cpx_q cpx_a); fn: cpx_prepared)
+    cpx_unknown((@: cpx_p (cpx_a)\cpx_a; @: cpx_q cpx_a), fn: cpx_prepared)
     return: 0
 int: cpx_seen cpx_cold\code[0][0]\cpx_p()
 int: cpx_raw length(cpx_cold\code[0][0][1])

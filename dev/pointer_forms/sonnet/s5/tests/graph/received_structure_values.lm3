@@ -21,13 +21,13 @@ int: replaced_n Own\data\replaced
 int: path_n Own\data\path_seen
 @: D (@: held Missing; int: seen 0)
 @: Code (@: held (int: p touch()); seen := length(held))
-call(D; Code)
+call(D, Code)
 int: given_n D\seen
 fn: Groups () int
     @: one (int: p touch())
     @: many (unbound_a unbound_b unbound_c)
     @: empty ()
-    @: invocation (fncall(int; touch))
+    @: invocation (fncall(int, touch))
     return: length(one) * 1000 + length(many) * 100 + length(empty) * 10 + length(invocation)
 int: method_counts Groups()
 int: method_fields length(Groups\data)
@@ -35,7 +35,7 @@ int: method_fields length(Groups\data)
 Slots[0] := (int: p touch())
 int: indexed_n length(Slots[0])
 int: literal_calls data\calls
-@: merged merge((int: p touch()); (int: q 2))
+@: merged merge((int: p touch()), (int: q 2))
 int: merged_n length(merged)
 int: merged_p merged\p
 int: merge_calls data\calls

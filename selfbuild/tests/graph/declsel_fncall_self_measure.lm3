@@ -10,5 +10,5 @@ fn: Self () int
     return: 7
 sub: main ()
     @: shared node[0]
-    shared\Observed\seen := fncall(int; Self)
+    shared\Observed\seen := fncall(int, Self)
 main()

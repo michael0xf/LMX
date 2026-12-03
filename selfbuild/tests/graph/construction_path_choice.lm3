@@ -4,7 +4,7 @@
 # the value of the occurrence its parent's input names and writes it into `Log`: first 11, second 12; before 1, after 1.
 @: Log (int: before 0; int: first 0; int: second 0; int: after 0)
 @: D (
-    S(f(int: v 11); f(int: v 12))
+    S(f(int: v 11), f(int: v 12))
     F1(
         @: p S\[0]f
         go:

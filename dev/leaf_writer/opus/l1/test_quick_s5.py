@@ -1,6 +1,9 @@
 """Regression checks for selecting and pinning s5 producers without running a compiler."""
 import hashlib
 import io
+import os
+import shutil
+import subprocess
 import tempfile
 import unittest
 from contextlib import redirect_stderr
@@ -159,6 +162,37 @@ class QuickBuildTests(unittest.TestCase):
     def test_host_compiler_change_invalidates_reuse(self):
         (self.root / "gcc.exe").write_bytes(b"changed")
         self.assertEqual(self.plan(self.root / "stage-new-compiler", self.kernel), "full build build build")
+
+
+@unittest.skipUnless(shutil.which("bash"), "Git Bash is required for the wide runner")
+class WideRunnerTests(unittest.TestCase):
+    def test_four_parts_keep_the_dispatched_script(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary).resolve()
+            scripts = repo / "dev/leaf_writer/opus/l1"
+            scripts.mkdir(parents=True)
+            accepted = repo / "build2/opus-lw/candidate"
+            accepted.mkdir(parents=True)
+            chain = scripts / "run_lw_parts.sh"
+            shutil.copyfile(Path(__file__).with_name(chain.name), chain)
+            live = scripts / "lw_graph_part.sh"
+            original = b'echo "$2" >> "$PART_CALLS"\nprintf "exit 99\\n" > "$LIVE_PART"\n'
+            live.write_bytes(original)
+            powershell = scripts / "powershell"
+            powershell.write_bytes(b"#!/bin/sh\necho 10000\n")
+            powershell.chmod(0o755)
+            calls = repo / "calls"
+            env = dict(os.environ, PART_CALLS=calls.as_posix(), LIVE_PART=live.as_posix())
+            env["PATH"] = str(scripts) + os.pathsep + env["PATH"]
+
+            result = subprocess.run([shutil.which("bash"), chain.as_posix(), "candidate"],
+                                    cwd=repo, env=env, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual(calls.read_text().splitlines(), ["1", "2", "3", "4"])
+            snapshot, = accepted.glob("lw_graph_part.sh.*")
+            self.assertEqual(snapshot.read_bytes(), original)
+            self.assertIn(digest(original), result.stdout)
+            self.assertNotEqual(live.read_bytes(), original)
 
 
 if __name__ == "__main__":

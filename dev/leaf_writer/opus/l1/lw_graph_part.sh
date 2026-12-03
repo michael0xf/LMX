@@ -15,7 +15,7 @@ R=C:/Nyasha_Planet/LMX
 CF=$R/build2/codex_fix250generationchain01
 TZ=$CF/runs/fable-m10-call-forms-20261116-01/fable/tz-20261121
 LOCK=$TZ/machine.lock.d
-W=$R/dev/acceptance/a4-wide
+ROWS=$R/steps/handoff/coder-20261129/coder-tools-20261129/rows_set.py
 L=$R/dev/acceptance/a4-wide   # the published lists: rows a, b and c keep their pins (second design)
 S=$R/build2/opus-lw/stage-$LABEL
 TAG=opus-$LABEL
@@ -39,7 +39,7 @@ finish() { rm -f "$A.lock.txt"; rmdir "$LOCK" 2>/dev/null; echo "lock released $
 trap finish EXIT
 echo "set: tool $(sha256sum $TOOL | cut -c1-8) frontend $(sha256sum $FE | cut -c1-8) runtime $(sha256sum $RT/driver.o | cut -c1-8) / $(sha256sum $RT/driver-observe.o | cut -c1-8) graph $(sha256sum $GRAPH | cut -c1-8)"
 echo "part $PART start $(date '+%H:%M:%S')"
-python -I $W/rows_set.py $L/graph-full-$PART.tsv $A/graph-rows $S "$TOOL" "$FE" "$RT" "$GRAPH" $S/tests/graph > $A/graph-rows-part$PART.out 2>&1
+python -I "$ROWS" "$L/graph-full-$PART.tsv" $A/graph-rows $S "$TOOL" "$FE" "$RT" "$GRAPH" $S/tests/graph > $A/graph-rows-part$PART.out 2>&1
 RC=$?
 echo "part $PART rc $RC | $(tail -n 1 $A/graph-rows-part$PART.out | cut -c1-100) | end $(date '+%H:%M:%S')"
 nostart=$(grep -l '^exit 3221225794 ' $A/graph-rows/*.verdict 2>/dev/null | wc -l | tr -d ' ')

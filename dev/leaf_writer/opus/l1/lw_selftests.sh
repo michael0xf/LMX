@@ -1,7 +1,7 @@
 #!/bin/bash
 # opus, 2026-11-30: the kernel self-tests (the dyn/graph_* rows and arena_hot_subsequence of the stage's full list) on a
 # physical-write candidate of pw_build.sh (build2/opus-lw/stage-LABEL), run by the candidate's own tool. The selftests
-# branch of dev/acceptance/a4-wide/gen_accept.sh, as s2_selftests.sh runs it. Under machine.lock.d (one_build.sh);
+# branch of dev/acceptance/a4-wide/gen_accept.sh, as s2_selftests.sh runs it. Under machine.lock.d;
 # nothing is removed.
 #   bash lw_selftests.sh LABEL [REFERENCE_FULL_LABEL]
 set -u
@@ -9,7 +9,7 @@ LABEL=$1
 R=C:/Nyasha_Planet/LMX
 CF=$R/build2/codex_fix250generationchain01
 B=$CF/cold-candidate48/full48/g2/frontend
-W=$R/dev/acceptance/a4-wide
+LOCK=$CF/runs/fable-m10-call-forms-20261116-01/fable/tz-20261121/machine.lock.d
 S=$R/build2/opus-lw/stage-$LABEL
 TAG=opus-$LABEL
 TOOL=$S/$TAG-tool01/lmxtool-tool.exe
@@ -41,7 +41,18 @@ if [[ -n ${2:-} ]] && grep -Fxq 'plan quick reuse reuse reuse' "$R/build2/opus-l
     exit 0
   fi
 fi
-bash "$W/one_build.sh" "$S" "$TOOL" selftests "$A" -- 0 entry 0 -- suite "$LIST" "$R" "$S" "$B" "$FE" "$RT/driver.o" "$A/selftests" "$RT/driver-observe.o"
+if ! mkdir "$LOCK" 2>/dev/null; then
+  echo "SELFTESTS-REFUSED: machine.lock.d exists (another producer holds the machine)" >&2
+  exit 4
+fi
+trap 'rmdir "$LOCK"' EXIT
+echo "lock taken $(date '+%H:%M:%S')"
+mkdir "$A" || exit 5
+LOG=$A/selftests.log
+powershell -NoProfile -ExecutionPolicy Bypass -File "$R/dev/acceptance/guarded_build.ps1" \
+  -Tool "$TOOL" -Dir "$S" -Log "$LOG" -Out "$LOG.guard" -FloorMB 600 \
+  -ToolArgs "0 entry 0 -- suite $LIST $R $S $B $FE $RT/driver.o $A/selftests $RT/driver-observe.o"
 RC=$?
+echo "selftests: exit $RC | $(tail -n 1 "$LOG.guard")"
 echo "kernel self-tests: exit $RC | $(grep -a -E '^SUITE ' $A/selftests.log | tail -n 1 | cut -c1-120)"
 exit $RC

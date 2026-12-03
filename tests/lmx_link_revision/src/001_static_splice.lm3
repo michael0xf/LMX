@@ -5,6 +5,7 @@ Sink:
     return: int
     sum:
         return: first + second
+
 Probe:
     return: int
     run:

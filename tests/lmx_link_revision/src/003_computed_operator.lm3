@@ -6,12 +6,14 @@ Ops:
     return: int
     add:
         return: \left + \right
+
 Factory:
     int: calls 0
     return: lmx
     produce:
         node\calls += 1
         return: @Ops\add
+
 Probe:
     return: int
     run:

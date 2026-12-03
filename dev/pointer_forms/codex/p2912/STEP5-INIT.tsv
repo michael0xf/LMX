@@ -8,9 +8,9 @@ wide	checks_pointer_nulled	72d67927dc45645bb30106a1b8434efd94a7b1ff55fc1f809e607
 wide	construction_paths_fn_data	b86ab83f469e8f24f0734429ec369adb0f3516b6a78665e2a00192066237500b	17	24	data_snapshot	f\data	review	exit 1; interp:ok native:ok forced:ok
 wide	construction_paths_fn_data	b86ab83f469e8f24f0734429ec369adb0f3516b6a78665e2a00192066237500b	17	49	args_snapshot	f\args	review	exit 1; interp:ok native:ok forced:ok
 wide	construction_paths_fn_data	b86ab83f469e8f24f0734429ec369adb0f3516b6a78665e2a00192066237500b	17	74	code_snapshot	f\code	review	exit 1; interp:ok native:ok forced:ok
-wide	declarg_a03c_absent_computed_alone	a573fc62390baa857a8c914208569e7f34f52ba292e405850a68cb5323c0a01e	12	14	it	Any	legacy-model-formal	exit 1; interp:ok native:ok forced:ok
-wide	declarg_a03m_absent_literal_alone	d8c99335f127c3a081119cd707aeac4bc4179515cff953a0c8f7653e9ffee9fe	8	14	it	Any	legacy-model-formal	exit 1; interp:ok native:ok forced:ok
-wide	declarg_same_name_by_position	6e05560b22bd4e48432efc892a171f70100bcee16db649f2bf4301a3f2e998d5	14	13	a	Any	legacy-model-formal	exit 1; interp:ok native:ok forced:ok
+wide	declarg_a03c_absent_computed_alone	a573fc62390baa857a8c914208569e7f34f52ba292e405850a68cb5323c0a01e	12	14	it	Any	typed-model-formal	exit 1; interp:ok native:ok forced:ok
+wide	declarg_a03m_absent_literal_alone	d8c99335f127c3a081119cd707aeac4bc4179515cff953a0c8f7653e9ffee9fe	8	14	it	Any	typed-model-formal	exit 1; interp:ok native:ok forced:ok
+wide	declarg_same_name_by_position	6e05560b22bd4e48432efc892a171f70100bcee16db649f2bf4301a3f2e998d5	14	13	a	Any	typed-model-formal	exit 1; interp:ok native:ok forced:ok
 wide	declsel_both_readings	e7a92481debd872303559e1bf8a9e39c6f441aec1010fc6123217011927b4adf	13	27	value	Any	legacy-model-formal	exit 1; interp:ans3 native:stop forced:stop
 wide	declsel_both_readings	e7a92481debd872303559e1bf8a9e39c6f441aec1010fc6123217011927b4adf	14	34	field	Any	qualified-data-field	exit 1; interp:ans3 native:stop forced:stop
 wide	declsel_t05	71eba2e3b9f36fd2d203fca8c5b27da85c778fdb2177127f04f547f2df05377e	12	53	a	Inner	review	exit 1; interp:? native:? forced:?
@@ -47,17 +47,17 @@ wide	slot_typed_rhs_refused	83098f6797845a063a9140f408b723bbebc263ef6dd5d3e4199f
 wide	typeof	8063086cbb767eb2a78a53cf043269fe7d2d0575076784f1e8a863798731b6ef	11	10	h	Box	review	exit 1; interp:ans11 native:stop forced:stop
 wide	typeof	8063086cbb767eb2a78a53cf043269fe7d2d0575076784f1e8a863798731b6ef	26	15	observed_h	main\data\h	review	exit 1; interp:ans11 native:stop forced:stop
 wide	admission_structure_missing	f385bf10511d1e3c39ce2d56659a174b0359f38eed943c9ea51413eec1abd8fc	7	20	value	Model	legacy-model-formal	exit 1; interp:ans4 native:stop forced:stop
-wide	checks_pointer_null_call	57b73dacf9288c4749c2cc1f3186d8453dff5d1a48c8d1de3230c8a76d86c0f8	11	10	m	two	review	exit 0; interp:ans3 native:stop forced:stop
+wide	checks_pointer_null_call	57b73dacf9288c4749c2cc1f3186d8453dff5d1a48c8d1de3230c8a76d86c0f8	11	10	m	two	address	exit 0; interp:ans3 native:stop forced:stop
 wide	computed_body_privacy	93a436190b7043eeb2408ba740d5133871cc0fc16445da01236be0013fc22de4	13	29	value	Q	review	exit 1; interp:ok native:ok forced:ok
 wide	construction_paths_owned_data	84111862ba8f44cf071fd30c50f30afd637592770bd8eb0b007a728881a17865	12	18	held	outer	review	exit 1; interp:ok native:ok forced:ok
 wide	construction_paths_owned_data	84111862ba8f44cf071fd30c50f30afd637592770bd8eb0b007a728881a17865	12	44	held_descriptor	descriptor	review	exit 1; interp:ok native:ok forced:ok
 wide	construction_shape_path_group	3f125b13852b59cc4b28af3d4ef1ba5737bc77da7af9e2710ce47426366ed029	10	31	value	Empty	review	exit 1; interp:ok native:ok forced:ok
-wide	declarg_a03c_absent_computed_then_positional	24d72459bd3dcd6859e94a970e2533c8473c02edf6a7779aa7b924b9d230e6f3	12	14	it	Any	legacy-model-formal	exit 1; interp:ok native:ok forced:ok
-wide	declarg_a03m_absent_literal_then_positional	ebf2f84c2c8c7176475d6121f1214162e6e0c982ebce9f175157e8ecbb8c6c70	8	14	it	Any	legacy-model-formal	exit 1; interp:ok native:ok forced:ok
-wide	declarg_a05c_outer_named_computed	b4366be6e851d236928f1ad6d61c125dfeb99b53ac2331556a0eb2c85126bb52	12	14	it	Any	legacy-model-formal	exit 1; interp:ok native:ok forced:ok
-wide	declarg_a07c_form_after_off_position	609966070fd9555bcd8be3394d2149df882c0e03b38398f04f1671839a9108d0	12	14	it	Any	legacy-model-formal	exit 1; interp:ans5 native:stop forced:stop
-wide	declarg_no_position_left	71fe3f5ccc9dda1b4a39d5bca618b256e02a1800c917d32c4f4f5e47685b040b	13	13	a	Any	legacy-model-formal	exit 1; interp:ans5 native:stop forced:stop
-wide	declarg_same_name_then_positional	b4d451781a9a588a463652f0ff2ab4183d793ed3296836c8953e8c6162337e56	14	13	a	Any	legacy-model-formal	exit 1; interp:ok native:ok forced:ok
+wide	declarg_a03c_absent_computed_then_positional	24d72459bd3dcd6859e94a970e2533c8473c02edf6a7779aa7b924b9d230e6f3	12	14	it	Any	typed-model-formal	exit 1; interp:ok native:ok forced:ok
+wide	declarg_a03m_absent_literal_then_positional	ebf2f84c2c8c7176475d6121f1214162e6e0c982ebce9f175157e8ecbb8c6c70	8	14	it	Any	typed-model-formal	exit 1; interp:ok native:ok forced:ok
+wide	declarg_a05c_outer_named_computed	b4366be6e851d236928f1ad6d61c125dfeb99b53ac2331556a0eb2c85126bb52	12	14	it	Any	typed-model-formal	exit 1; interp:ok native:ok forced:ok
+wide	declarg_a07c_form_after_off_position	609966070fd9555bcd8be3394d2149df882c0e03b38398f04f1671839a9108d0	12	14	it	Any	typed-model-formal	exit 1; interp:ans5 native:stop forced:stop
+wide	declarg_no_position_left	71fe3f5ccc9dda1b4a39d5bca618b256e02a1800c917d32c4f4f5e47685b040b	13	13	a	Any	typed-model-formal	exit 1; interp:ans5 native:stop forced:stop
+wide	declarg_same_name_then_positional	b4d451781a9a588a463652f0ff2ab4183d793ed3296836c8953e8c6162337e56	14	13	a	Any	typed-model-formal	exit 1; interp:ok native:ok forced:ok
 wide	declsel_t06	e8e094b1a3b8dcf22a00320b900e34c3005c8b9d260a2326f0c1f40c4031dc84	9	53	a	Inner	review	exit 1; interp:? native:? forced:?
 wide	declsel_t06	e8e094b1a3b8dcf22a00320b900e34c3005c8b9d260a2326f0c1f40c4031dc84	11	17	a	M1	review	exit 1; interp:? native:? forced:?
 wide	declsel_t10	7908585918ad4db666647e781b80e963367ca6706ce64bfd59e3da829544fcac	11	17	v	M	review	exit 1; interp:? native:? forced:?
@@ -108,7 +108,7 @@ wide	admission_structure_snapshot	2b956da691adea1c91631b64edcf688b81c506200728b7
 wide	admission_structure_snapshot	2b956da691adea1c91631b64edcf688b81c506200728b735dafec387b245ed17	19	24	value	Model	review	exit 1; interp:ok native:stop forced:ok
 wide	bind_place_chain_reference_pass	70385a26fe12abcf98589a09466decef13add7d0995d11511fd45eecfc925192	12	16	s	Mark	review	exit 1; interp:ok native:ok forced:ok
 wide	bind_place_chain_reference_pass	70385a26fe12abcf98589a09466decef13add7d0995d11511fd45eecfc925192	24	17	selected	shared\First	review	exit 1; interp:ok native:ok forced:ok
-wide	bind_place_reference	45d57f326e65fb752d2614a80dbc0ad0184d51db0be73f64feea2391c71e505f	21	17	selected	shared\First	review	exit 0; interp:ok native:ok forced:ok
+wide	bind_place_reference	45d57f326e65fb752d2614a80dbc0ad0184d51db0be73f64feea2391c71e505f	21	17	selected	shared\First	address-path	exit 0; interp:ok native:ok forced:ok
 wide	checks_pointer_null_path_write	382cd72b882f14672552b2bd4fcf94edb5e4bee148ddcca316b5ca6d323bffcf	10	10	p	A	address	exit 0; interp:ans4 native:stop forced:stop
 wide	checks_pointer_takes_number	05121b2b54f8b87fb1afffb7a7b17e9769edc500b85c244f72f5217e729ce268	10	10	p	A	review	exit 1; interp:? native:? forced:?
 wide	checks_reference_structure_takes_int	e5fc77564d128c13abcf35d6f8a30f8e5f9d637c918f72b1e94be23cf054f557	11	10	p	A	review	exit 1; interp:? native:? forced:?
@@ -124,9 +124,9 @@ wide	copy_held_state	1f48aa46f2eeeb4b8448ecdb0069fe04c58401666037d65c918bb25fe49
 wide	declare_forms	b2c5abadd55218cccc1290566e0c7ee182201a7c75125149906d15702220db41	14	10	p	Model	address	exit 1; interp:ok native:ok forced:ok
 wide	declare_forms	b2c5abadd55218cccc1290566e0c7ee182201a7c75125149906d15702220db41	31	15	observed_p	main\data\p	keep-pointer	exit 1; interp:ok native:ok forced:ok
 wide	declared_model_interface	c1e1af45e1f886c3460d6791fd00572c6885044888ff70f098201d5ecb790f16	6	113	held	FactModel	review	exit 1; interp:ok native:ok forced:ok
-wide	declarg_a03n_literal_and_computed_forms_same_kind	18ae104521b22b19cee7b815e7ff43c0f498e3895af13a556f067463147fe6ec	13	14	it	Any	legacy-model-formal	exit 1; interp:ok native:ok forced:ok
-wide	declarg_a05m_outer_named_literal	0485e93ad15c9da152a54e7c4558d78c73477c7457f1d53dd3705343dbf3a35e	8	14	it	Any	legacy-model-formal	exit 1; interp:ok native:ok forced:ok
-wide	declarg_outer_name_literal_length	e5224281e561cf8cbb38923609772e156325f1242fd4d46c0a47bbbfad40fa4d	15	14	it	Any	legacy-model-formal	exit 1; interp:ok native:ok forced:ok
+wide	declarg_a03n_literal_and_computed_forms_same_kind	18ae104521b22b19cee7b815e7ff43c0f498e3895af13a556f067463147fe6ec	13	14	it	Any	typed-model-formal	exit 1; interp:ok native:ok forced:ok
+wide	declarg_a05m_outer_named_literal	0485e93ad15c9da152a54e7c4558d78c73477c7457f1d53dd3705343dbf3a35e	8	14	it	Any	typed-model-formal	exit 1; interp:ok native:ok forced:ok
+wide	declarg_outer_name_literal_length	e5224281e561cf8cbb38923609772e156325f1242fd4d46c0a47bbbfad40fa4d	15	14	it	Any	typed-model-formal	exit 1; interp:ok native:ok forced:ok
 wide	declsel_c02	2b436196a1d4c77e206d5fedfacdb2fafdd7b3ebc51c9b6cc08179ec9a96cd3f	12	65	data	D	review	exit 1; interp:? native:? forced:?
 wide	declsel_c02	2b436196a1d4c77e206d5fedfacdb2fafdd7b3ebc51c9b6cc08179ec9a96cd3f	12	76	code	C	review	exit 1; interp:? native:? forced:?
 wide	declsel_c12	94aedc6323353a2699a8b1a15d77e46760ae1370c71561c5eba3f7a092991baf	12	35	code	D	review	exit 1; interp:? native:? forced:?
@@ -160,9 +160,9 @@ wide	select_nested_carried	f9a2f320f0ea38ce74601a5147ca93e208ba6c3d46cfcde60c55b
 wide	select_receiver_sole_ref	be6274d14591f35459861a036e695cbb177a86c7add1637fdb197feb6e77a198	8	13	s	Model	review	exit 1; interp:ans3 native:stop forced:stop
 wide	selector_admission	5460e6a47dbcef73f2be7c1301a1f47ec83dc67f96c2d216c91044c6b9f6e6f5	10	20	value	Model	review	exit 1; interp:? native:? forced:?
 wide	selector_collision	250a90fe1901444866531f16cbefd3d3a388ad9f8cf3b3ed98040e9992b370e7	16	10	Alias	S	review	exit 1; interp:? native:? forced:?
-wide	struct_launch_operand_root	40b170110f1a75c6fc30705188e7c65b7f048632bfd95b2c5a4a78c6313adbcd	5	10	s	S	review	exit 0; interp:ans5 native:stop forced:stop
+wide	struct_launch_operand_root	40b170110f1a75c6fc30705188e7c65b7f048632bfd95b2c5a4a78c6313adbcd	5	10	s	S	address	exit 0; interp:ans5 native:stop forced:stop
 wide	admission_structure_type_refused	41257017b6bdbb5159602878abcb516f1f8d72e75a803daba67a16aadde1b11d	7	20	value	Model	legacy-model-formal	exit 1; interp:ans4 native:stop forced:stop
-wide	bind_place_chain_reference_read	2b7cc6806ae571efeaeb3c2832bb5cf6f7ef762952133fea8b45da935f091e7a	21	17	selected	shared\First	review	exit 0; interp:ok native:ok forced:ok
+wide	bind_place_chain_reference_read	2b7cc6806ae571efeaeb3c2832bb5cf6f7ef762952133fea8b45da935f091e7a	21	17	selected	shared\First	address-path	exit 0; interp:ok native:ok forced:ok
 wide	checks_pointer_null_step	8c13ee41b7876830e77542346634ee9722d05980eb95e1196fd675d2acd9a15b	10	10	p	A	address	exit 0; interp:ans3 native:stop forced:stop
 wide	construction_paths	a1be70b682f3bee9aa5ddee3e780d59c843532ce6998efcb215b5636ecdca8bb	2	77	cp_path_p	cp_path_Box\cp_path_Leaf	review	exit 1; interp:ans3 native:stop forced:stop
 wide	construction_paths	a1be70b682f3bee9aa5ddee3e780d59c843532ce6998efcb215b5636ecdca8bb	13	144	cp_mutable_current	cp_mutable_A	review	exit 1; interp:ans3 native:stop forced:stop
@@ -184,11 +184,11 @@ wide	construction_paths	a1be70b682f3bee9aa5ddee3e780d59c843532ce6998efcb215b5636
 wide	construction_paths	a1be70b682f3bee9aa5ddee3e780d59c843532ce6998efcb215b5636ecdca8bb	100	51	cpx_q	cpx_a	review	exit 1; interp:ans3 native:stop forced:stop
 wide	construction_shape_runtime_guard	3a4ec3723c955ce7eba201f0decccd7201bac17e118abcb8fa5fe55747329195	9	9	held	opaque	address	exit 0; interp:ans5 native:stop forced:stop
 wide	declared_model_missing	3ec33f492c42ba588fabd842e62f949318107dc39570af2a43abb67473a53ab2	4	9	held	FactModel	review	exit 0; interp:ok native:? forced:?
-wide	declarg_a03c_then_named_own_position	cded4ac0038309b8d7626a916f6f6cd665fda009ab07cb03facb8c23b2e6eb9f	12	14	it	Any	legacy-model-formal	exit 1; interp:ok native:ok forced:ok
-wide	declarg_a03r_reference_declaration_absent_name	8ee25d36489e6fd0786c81a0a7a2c52e454baa22f49b62a802da51d2373d7ef5	8	14	it	Any	legacy-model-formal	exit 1; interp:ok native:ok forced:ok
+wide	declarg_a03c_then_named_own_position	cded4ac0038309b8d7626a916f6f6cd665fda009ab07cb03facb8c23b2e6eb9f	12	14	it	Any	typed-model-formal	exit 1; interp:ok native:ok forced:ok
+wide	declarg_a03r_reference_declaration_absent_name	8ee25d36489e6fd0786c81a0a7a2c52e454baa22f49b62a802da51d2373d7ef5	8	14	it	Any	typed-model-formal	exit 1; interp:ok native:ok forced:ok
 wide	declarg_a03r_reference_declaration_absent_name	8ee25d36489e6fd0786c81a0a7a2c52e454baa22f49b62a802da51d2373d7ef5	12	39	item	Pair	review	exit 1; interp:ok native:ok forced:ok
-wide	declarg_a08c_reversed_with_form	9f5ebcf1deea7c9d3c12e54af877796e2364a87e76bdc85e265fdf12076e175c	12	14	it	Any	legacy-model-formal	exit 1; interp:ok native:ok forced:ok
-wide	declarg_outer_name_same_inner	1cfa012d23cf94f300f84665f62815d0c9b5ce755cbb0aa83b31e9b7b6298355	14	14	it	Any	legacy-model-formal	exit 1; interp:ok native:ok forced:ok
+wide	declarg_a08c_reversed_with_form	9f5ebcf1deea7c9d3c12e54af877796e2364a87e76bdc85e265fdf12076e175c	12	14	it	Any	typed-model-formal	exit 1; interp:ok native:ok forced:ok
+wide	declarg_outer_name_same_inner	1cfa012d23cf94f300f84665f62815d0c9b5ce755cbb0aa83b31e9b7b6298355	14	14	it	Any	typed-model-formal	exit 1; interp:ok native:ok forced:ok
 wide	declsel_c03	5e9672d9d4656e636ab5a16f2df25625d9215bb9a1862094ea4e1f4d363ed063	9	65	data	D	review	exit 1; interp:? native:? forced:?
 wide	declsel_c03	5e9672d9d4656e636ab5a16f2df25625d9215bb9a1862094ea4e1f4d363ed063	9	76	code	C	review	exit 1; interp:? native:? forced:?
 wide	declsel_g04	997c6002f6f24f4a20291f75c05216f526eea59590d3a09624197398199500cd	11	51	v	Inner	review	exit 1; interp:? native:? forced:?
@@ -222,3 +222,6 @@ wide	selector_admission_missing	5669824dd5387d34c9c2d470f65d962237655bcf541118fa
 controls	L02_target	a6e674bf543b47fc6b332775c1abe3791f54668ecf05fad9dcee37d748ff5d98	11	14	p	myModel	address	exit 0, int: seen 42 ok
 controls	L09_method	a09cb13e62c41cd5780b8d038f3f1f136720bb5e52caafe5e874f39ee3027702	11	16	ptr	First	address	exit 0, int: seen 42 ok
 controls	L09_method	a09cb13e62c41cd5780b8d038f3f1f136720bb5e52caafe5e874f39ee3027702	12	16	ptr	Second	address-assignment	exit 0, int: seen 42 ok
+wide	bind_place_chain_reference_read	2b7cc6806ae571efeaeb3c2832bb5cf6f7ef762952133fea8b45da935f091e7a	13	17	selected	shared\Second	address-path	exit 0; interp:ok native:ok forced:ok
+wide	bind_place_reference	45d57f326e65fb752d2614a80dbc0ad0184d51db0be73f64feea2391c71e505f	13	17	selected	shared\Second	address-path	exit 0; interp:ok native:ok forced:ok
+wide	bind_place_reference	45d57f326e65fb752d2614a80dbc0ad0184d51db0be73f64feea2391c71e505f	17	17	selected	shared\Second	address-path	exit 0; interp:ok native:ok forced:ok

@@ -59,13 +59,14 @@ def migrate(stage, out):
         for row in edits:
             old = row["old_line"].encode("utf-8")
             matches = [i for i, line in enumerate(lines) if line.rstrip(b"\r\n") == old]
-            if row["sha256"] != digest or len(matches) != 1:
+            occurrences = int(row.get("occurrences") or 1)
+            if row["sha256"] != digest or occurrences < 1 or len(matches) != occurrences:
                 raise ValueError(f"oracle or expected line changed: {name}")
-            i = matches[0]
-            if row["new_line"]:
-                lines[i] = row["new_line"].encode("utf-8") + lines[i][len(old):]
-            else:
-                del lines[i]
+            for i in reversed(matches):
+                if row["new_line"]:
+                    lines[i] = row["new_line"].encode("utf-8") + lines[i][len(old):]
+                else:
+                    del lines[i]
         outputs[out / "wide" / relative] = b"".join(lines)
     out.mkdir(parents=True, exist_ok=False)
     for dest, data in outputs.items():

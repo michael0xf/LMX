@@ -1,0 +1,37 @@
+Original:
+    int: x 3
+Holder:
+    @: first @Original
+    @: other @Original
+Cycle:
+    int: marker 7
+    @: again 0
+Arrays:
+    []int: numbers
+    []@: addresses
+Observed:
+    int: seen 0
+    int: calls 0
+Case:
+    aliases:
+        @: whole (copy(@Holder))
+        whole\first\x := 8
+        Observed\seen := whole\other\x * 10 + Original\x
+    loop_control:
+        Cycle\again := @Cycle
+        Observed\seen := Cycle\again\marker
+        Cycle\again := 0
+    loop_copy:
+        Cycle\again := @Cycle
+        @: whole (copy(@Cycle))
+        Observed\seen := whole\again\again\marker
+        Cycle\again := 0
+    typed_array:
+        @: whole (copy(@(Arrays\numbers)))
+        Observed\seen := length(whole) + 10
+    raw_array:
+        @: whole (copy(@(Arrays\addresses)))
+        Observed\seen := length(whole) + 10
+    deep_array:
+        @: whole merge(@Original @(Arrays\addresses))
+        Observed\seen := length(whole) + 10

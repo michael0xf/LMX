@@ -16,14 +16,20 @@ PRODUCER = ROOT / "dev/leaf_writer/opus/l1"
 LINK_OVERLAY = HERE.parent / "p2912/integration-a4e/overlay"
 LINK_MANIFEST = "705de609b946a9dc3bb0fbdcba7a2df99ea5425d6bc8ba81be064fc9c0da3ed0"
 FILES = (
+    "src/l2src/l2_graph_tool.lm2",
     "src/l2src/lmx_graph.lm2",
     "src/l2src/lmx_graph_run.lm2",
     "src/l2src/lmx_language_words.lm2",
     "tests/dyn/graph_call_word.lm2",
     "tools/build.lm2",
 )
+LAYOUT = ("shallow-receiver.patch", "composition-demand.patch", "group-place-print.patch")
+SOURCES = (*LAYOUT, "composition-sources.patch")
 CHECKPOINTS = {
-    "layout": (("shallow-receiver.patch", "composition-demand.patch", "group-place-print.patch"),
+    "sources": (SOURCES, "36890b05f6c1222c0a0cc00199665434ced7103e2099dfa3750ac4013a8de89c"),
+    "data": ((*SOURCES, "received-data.patch"),
+             "1d2db416bc126821804075e65e911382a24dbdae7b8a4fee82537b5e4b585be0"),
+    "layout": (LAYOUT,
                "37b79094f46e58e0d485b802992b24a4b2d7a3ac6bfc07c8b4e376dc8da89f9c"),
     "demand": (("shallow-receiver.patch", "composition-demand.patch"),
                "53b0cecc743cb099b0bcc4f08c9b3aea40224d0e1da65f0d7e00e340359a8f8b"),

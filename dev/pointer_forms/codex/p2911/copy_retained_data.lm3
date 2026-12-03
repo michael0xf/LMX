@@ -1,0 +1,72 @@
+Observed:
+    int: seen 0
+    int: calls 0
+Fields:
+    int: x 3
+Values:
+    int: left 7
+    int: right 9
+PointerFields:
+    @int: p
+Factory:
+    return: @
+    fields:
+        Observed\calls := Observed\calls + 1
+        return: @Fields
+    end: fields
+    pointer:
+        Observed\calls := Observed\calls + 1
+        return: @PointerFields
+    end: pointer
+Plain:
+    int: y 4
+    inside:
+        Observed\seen := Observed\seen * 10 + y
+    end: inside
+    outside:
+        y := 7
+        inside()
+        inside(9)
+        Observed\seen := Observed\seen * 10 + y
+    end: outside
+Shared:
+    copy(Factory\fields())
+    inside:
+        Observed\seen := Observed\seen * 10 + x
+    end: inside
+    outside:
+        x := 7
+        inside()
+        inside(9)
+        Observed\seen := Observed\seen * 10 + x
+    end: outside
+PlainPointer:
+    @int: p
+    outside:
+        Observed\seen := \p
+        PlainPointer\inside(@(Values\right))
+        Observed\seen := Observed\seen * 10 + (\p)
+    inside:
+        Observed\seen := Observed\seen * 10 + (\p)
+    end: inside
+SharedPointer:
+    copy(Factory\pointer())
+    outside:
+        Observed\seen := \p
+        SharedPointer\inside(@(Values\right))
+        Observed\seen := Observed\seen * 10 + (\p)
+    inside:
+        Observed\seen := Observed\seen * 10 + (\p)
+    end: inside
+Case:
+    control:
+        Plain\outside()
+    nested:
+        Shared\outside()
+    independent:
+        Shared\inside()
+        Shared\inside(8)
+    pointer_control:
+        PlainPointer\outside(@(Values\left))
+    pointer:
+        SharedPointer\outside(@(Values\left))

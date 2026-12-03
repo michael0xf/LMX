@@ -555,11 +555,7 @@ pointer variable. Generic pointer RHS dispatch therefore requires explicit
 `@link`; it does not classify a bare link as an ordinary pointer. See
 [ordinary pointer assignment](LMX_semantics.en.md#pointer-assignment).
 
-Indexability alone does not enable lmx-link expansion. A computed nonoperator
-`lmx` expands at its current position in the ordinary expression/actual stream.
-Demand remains the consumer's contract; passing a Structure whole uses explicit
-`@Struct`. An explicit link-value consumer can copy the reference, but this does
-not establish a universal syntax for bypassing argument expansion.
+In an Expression, a nonoperator `lmx` link preserves the boundary of its target array. An index selects one element. `@Struct` passes an ordinary pointer to the entire structure. An explicit consumer of an `lmx` value can copy the link itself.
 
 <a id="indexing"></a>
 ## 3. Linear access, coordinates, and ordinary paths

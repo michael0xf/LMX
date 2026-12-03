@@ -14,7 +14,7 @@ common array-access boundaries and the ordinary prefix type machinery.
 ## 1. What was unified
 
 Universal sequence parameters are `@` references to existing values. An `lmx`
-link refers to an existing LMX Structure Array; bare argument use expands it.
+link refers to an existing LMX Structure Array; a data link in an argument retains the boundary of that array.
 `@link` supplies an ordinary pointer to that target Array, not to a link cell.
 The link and this pointer have the same address value, with different TYPE and
 translation behavior. The graph storage is viewed as `[]@`; a dense `[]T`

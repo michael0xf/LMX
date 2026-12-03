@@ -726,7 +726,7 @@ lexical owners. It does not call an anonymous Structure or execute formal
 initializers. Execution of an anonymous CODE/Expression body is in place, not
 a callable invocation or a new activation.
 
-The common grouper identifies separate Expressions and processes each group within its own boundary. A data lmx link and a computed result retain their occurrence; their fields are not inserted into the surrounding stream. Singleton atomic groups are transparent, while empty and multi-field groups retain their boundary. Pass a whole structural pointer as `@Struct`. There is one resolved target and one ordered DATA-place mapping. Argument roles and effect timing belong to the selected consumer; no effects are repeated or eagerly performed on unneeded occurrences. See [actuals](#whole-arguments).
+The receiver determines when to read immediate fields and evaluate selected arguments. [Call arguments](#whole-arguments)
 
 #### Anonymous Structures and value positions
 
@@ -844,7 +844,7 @@ The compiler checks declarations at each level of the DATA and CODE of a call. O
 
 Explicit [copy and merge](#composition) produce result fields under the surrounding consumer contract. `copy(@A)` accepts one source and copies held addresses into distinct receiving slots, retaining original records and parents. `merge(@A @C)` accepts at least two sources and deeply copies the used graph through one map, preserving internal sharing and the corresponding copied parent relationships. The destination is not an implicit source/model. An anonymous result group is an LMX Structure and Array; the group itself performs no additional copy. A computed lmx retains its own group in subsequent processing.
 
-The common grouper identifies separate Expressions and processes each group within its own boundary. A data lmx link and a computed result retain their occurrence; their fields are not inserted into the surrounding stream. Singleton atomic groups are transparent, while empty and multi-field groups retain their boundary. Pass a whole structural pointer as `@Struct`. There is one resolved target and one ordered DATA-place mapping. Argument roles and effect timing belong to the selected consumer; no effects are repeated or eagerly performed on unneeded occurrences. See [actuals](#whole-arguments).
+A data link used as a source preserves its target group. [Call arguments](#whole-arguments)
 
 The `@:` method takes the declaration name as its first field and creates the new pointer place under ordinary [admission](#admission). In a signature it describes an input requirement. An existing pointer place is updated by `:=`, not by another declaration. After admission, accesses use the resolved addresses without another textual name lookup. A stored method pointer b is invoked as `b: args`, `b(args)` or `(\b)(args)`; `\b(args)` dereferences the call result under ordinary precedence. Unary `@b` separately addresses the pointer variable's cell.
 
@@ -875,7 +875,7 @@ A headed structural form—parenthesized, short, or vertical—applies the same 
 
 Root DATA inputs are available to the selected CODE; CODE variables and constants retain sequential visibility. True nested declarations shadow outer places. The source graph retains both written method occurrences, and CODE locals do not become source DATA fields. P0 does not classify a head or invent a different tree to implement these rules.
 
-The common grouper identifies separate Expressions and processes each group within its own boundary. A data lmx link and a computed result retain their occurrence; their fields are not inserted into the surrounding stream. Singleton atomic groups are transparent, while empty and multi-field groups retain their boundary. Pass a whole structural pointer as `@Struct`. There is one resolved target and one ordered DATA-place mapping. Argument roles and effect timing belong to the selected consumer; no effects are repeated or eagerly performed on unneeded occurrences. See [actuals](#whole-arguments).
+The selected method receives one ordered argument list. [DATA binding](#whole-arguments)
 
 Compilation and execution of a call reject two distinct declarations of the same variable name at one lexical level. An existing place is changed by assignment. A nested declaration shadows the outer one. Repeated execution of one original declaration is not a duplicate and retains its ordinary effects, including `bump()` in `int: x bump()`. Same-named ordinary Structures are separate occurrences, selected explicitly by index. In DATA, `Struct1: Struct2` retains a link to `Struct2` without cloning its fields; in CODE it calls `Struct1`. `b(args)` calls a stored callable or Structure pointer; a number or a null pointer is not callable. Colon does not replace `:=`. A call appends no hidden places to source DATA or CODE; CODE locals belong to its activation. The source graph, sequential visibility and DATA reuse are retained. See [declaration levels](#shadowing-levels) and [frame rules](#call-frame-20261115).
 
@@ -3757,7 +3757,7 @@ errors, not a negative predicate result. See the [unified Pattern contract](CORE
 
 ### Construction, source rules and verification
 
-The common grouper identifies separate Expressions and processes each group within its own boundary. A data lmx link and a computed result retain their occurrence; their fields are not inserted into the surrounding stream. Singleton atomic groups are transparent, while empty and multi-field groups retain their boundary. Pass a whole structural pointer as `@Struct`. There is one resolved target and one ordered DATA-place mapping. Argument roles and effect timing belong to the selected consumer; no effects are repeated or eagerly performed on unneeded occurrences. See [actuals](#whole-arguments).
+The selected method determines when to evaluate each operand. [Call arguments](#whole-arguments)
 
 Capture and generated source keep actual parents, ordinary lexical state and the normal
 lifetime rules. Code generation must respect blank-line root termination and
@@ -4042,7 +4042,7 @@ silent transfer of the whole test to the interpreter does not count as coverage.
 | B10 | A chain from `curry` and an independent user chain | Both use one ordinary mechanism; no special mark "created by our library" is needed |
 | B11 | The obtained stage outlives the creation of the wrapper; a native/walker transition; a permitted graph change | There is no reference to a finished C-stack local; the ordinary lifetime and the boundaries of validity of compiled entries apply |
 
-The common grouper identifies separate Expressions and processes each group within its own boundary. A data lmx link and a computed result retain their occurrence; their fields are not inserted into the surrounding stream. Singleton atomic groups are transparent, while empty and multi-field groups retain their boundary. Pass a whole structural pointer as `@Struct`. There is one resolved target and one ordered DATA-place mapping. Argument roles and effect timing belong to the selected consumer; no effects are repeated or eagerly performed on unneeded occurrences. See [actuals](#whole-arguments).
+Calling the resulting stage evaluates each needed argument once. [Call arguments](#whole-arguments)
 
 The work on the adapters is complete only when the mandatory observations A and B
 are confirmed on the real kernel, the ordinary signatures and the named-call

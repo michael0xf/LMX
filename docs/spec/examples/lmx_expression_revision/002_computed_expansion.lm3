@@ -1,24 +1,16 @@
-Values: 2 3
+Values: 2 + 3
 
 Producer:
     int: calls 0
     return: lmx
     make:
-        Producer\calls += 1
+        Producer\calls := Producer\calls + 1
         return: @Values
-
-SumFour:
-    int: first
-    int: second
-    int: third
-    int: fourth
-    return: int
-    sum:
-        return: first + second + third + fourth
+end: Producer
 
 Example:
     return: int
     run:
         Producer\calls := 0
-        int: expanded SumFour\sum(1 Producer\make() 4)
-        return: expanded * 10 + Producer\calls
+        int: product 10 * Producer\make()
+        return: product * 10 + Producer\calls

@@ -407,7 +407,7 @@ an ordinary pointer to that target, not the address of the link cell and not an
 extra pointer level. Ordinary `@p`, where p is an ordinary pointer variable,
 continues to address p's cell. A consumer that explicitly accepts a link value
 copies that reference without allocating another `parent/length/storage` header.
-This does not bypass lmx-link expansion in the ordinary actual-argument stream.
+In an argument list a data link preserves the boundary of its target group.
 `[]lmx` stores lmx-links; `[]@` stores raw void-pointer values and `[]int` stores
 ints directly. Dense elements have no individual `{type value}` prefix.
 Structure storage holds addresses of the value parts of typed arena records.
@@ -1291,7 +1291,7 @@ For DATA `Struct: merge(@A @B)`, the source Struct retains that merge record. A 
 read receives A/B’s merged fields; an existing Struct field is not an implicit model slot.
 Copy retains original slot-held addresses and parents; each merge uses its own common
 map to clone the used graph and remap internal references and copied parent links. An explicit anonymous group
-remains a group; any reached computed lmx result expands by the common type-driven rule.
+remains a group; a computed lmx link to data preserves its target group.
 The parser and serializer preserve the written source and groups.
 
 <a id="transition"></a>

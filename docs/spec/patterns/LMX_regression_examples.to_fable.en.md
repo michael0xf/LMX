@@ -945,10 +945,7 @@ possibly a whole group or Array; there is no variadic transport vector or mode
 field. A bilateral template is checked before unilateral templates. `linear`
 uses the same selection and consumption rules in left-to-right order.
 
-Any obtained `lmx`, including a computed result, is checked against the operator
-templates; otherwise its elements are inserted at the current position and
-processing resumes with the first inserted element. Anonymous groups are not
-`lmx`. Use `@Struct` to pass a whole structure address as one ordinary actual.
+For any `lmx` value, including a computed result, an operator binds its declared sides. A link to data preserves its target group as one occurrence. `@Struct` passes an ordinary pointer to the entire target.
 The pending expectations below are not an LMX runtime execution receipt.
 
 ### OP01 — An ordinary method acquires operand use from its actual DATA

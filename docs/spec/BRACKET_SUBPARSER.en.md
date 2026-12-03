@@ -19,8 +19,7 @@ Structural bracket contents remain ordinary graph regions, including inside an
 Expression. Being represented by an LMX node does not give an anonymous group
 the value type `lmx`. Nested calls, expressions and comments survive
 [serialization to LMX](LMX_semantics.en.md#source-codec). Target resolution and
-argument consumption follow parsing; any later demanded `lmx` result is expanded
-by the common sequence mechanism, without rerunning the producer.
+argument consumption follow parsing. A demanded `lmx` result that refers to data retains its target group. The producer runs once.
 
 ## 2. Production recognition and context validation
 

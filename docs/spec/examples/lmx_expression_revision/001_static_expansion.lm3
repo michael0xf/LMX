@@ -1,23 +1,6 @@
-Values: 2 3
-
-SumFour:
-    int: first
-    int: second
-    int: third
-    int: fourth
-    return: int
-    sum:
-        return: first + second + third + fourth
-
-WholeLength:
-    @: value
-    return: int
-    count:
-        return: length(value)
+Values: 2 + 3
 
 Example:
     return: int
     run:
-        int: expanded SumFour\sum(1 Values 4)
-        int: whole WholeLength\count(@Values)
-        return: expanded * 10 + whole
+        return: 10 * Values

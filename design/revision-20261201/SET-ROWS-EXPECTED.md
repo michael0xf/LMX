@@ -18,7 +18,7 @@ the runs only check the rows against their rules.
    deep copy.
 4. **One actual sequence, no second reading** (REVISION §2 and §4; `LMX_semantics.en.md#declaration-selection`,
    points 3 and 5: "An error does not try another target or another interpretation of the same actuals"). An
-   anonymous group is not lmx and is not expanded: it is one actual and fills the next DATA place. The old rule that
+   anonymous group is an LMX array. A link to data preserves its target as one group. An atomic group can supply its atom when the receiving position requires a value. The old rule that
    a single Structure argument is read both whole and opened, and that two admitted readings make the call ambiguous,
    is removed.
 

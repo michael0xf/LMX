@@ -1,0 +1,362 @@
+--- a/dev/pointer_forms/sonnet/s5/tools/build.lm2
++++ b/dev/pointer_forms/sonnet/s5/tools/build.lm2
+@@ -2402,7 +2402,7 @@
+     char@@: checks_names c.calloc(5U, sizeof(char@))
+     char@@: convert_impl_names c.calloc(72U, sizeof(char@))
+     char@@: language_names c.calloc(3U, sizeof(char@))
+-    char@@: graph_names c.calloc(155U, sizeof(char@))
++    char@@: graph_names c.calloc(157U, sizeof(char@))
+     char@@: graph_run_names c.calloc(102U, sizeof(char@))
+     char@: src txt_path(stage, "src")
+     if: list_names = 0 || range_names = 0 || pool_names = 0 || block_names = 0 || arena_names = 0 || src = 0
+@@ -2495,6 +2495,8 @@
+     graph_names[152] := "lmx_graph_pointer_leaf"
+     graph_names[153] := "lmx_graph_deref_target"
+     graph_names[154] := "lmx_graph_receive_link"
++    graph_names[155] := "lmx_graph_link_type"
++    graph_names[156] := "lmx_graph_array_from_link"
+     graph_names[58] := "lmx_graph_index_form"
+     graph_names[59] := "lmx_graph_index"
+     graph_names[60] := "lmx_graph_index_write"
+@@ -3658,7 +3660,7 @@
+     language_names[2] := "lmx_language_call_word"
+     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_language_words", language_names, 3, 1) != 0
+         return: 1
+-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 155, 1) != 0
++    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 157, 1) != 0
+         return: 1
+     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 102, 1) != 0
+         return: 1
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/lmx_types.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/lmx_types.lm2
+@@ -1782,6 +1782,20 @@
+     return: lmx_types_kind_description(arena, c.LMX_TYPE_CTOR_SQUARE, references)
+ end: lmx_types_square
+
++# An LMX Structure exposes its slots through the open, one-dimensional Array of raw addresses.
++fn: lmx_types_raw_address_array (@c.LmxArena: arena; @c.Lmx: reference) int
++    int: ctor 0
++    size_t: count 0U
++    @size_t: axes 0
++    @c.Lmx: element 0
++    @c.Lmx: target 0
++    if: lmx_types_level(arena, reference, @ ctor, @ count, @ axes, @ element) = 0 || ctor != c.LMX_TYPE_CTOR_ARRAY || count != 1U || axes = 0 || axes[0] != (cast: (size_t) -1)
++        return: 0
++    if: lmx_types_level(arena, element, @ ctor, @ count, 0, @ target) = 0
++        return: 0
++    return: (cast: (int) (ctor = c.LMX_TYPE_CTOR_POINTER && count = 1U && target = 0))
++end: lmx_types_raw_address_array
++
+ # 1 when the requirement want admits a value of the type have (the author 1 December: a more general type admits a less
+ # general one, no type changes, the reverse is not admitted; ARRAY_STORAGE #array-admission), else 0 -- a decision of
+ # the two TYPES alone, without a value's length. The same description or field set admits. A universal pointer admits a
+@@ -1815,6 +1829,8 @@
+         @@: b void (cast: (@@) offered\data)
+         return: (cast: (int) (a[3] = b[3]))
+     ---
++    if: given = c.LMX_TYPE_CTOR_LINK && ctor = c.LMX_TYPE_CTOR_ARRAY
++        return: lmx_types_raw_address_array(arena, want)
+     if: ctor != given
+         return: 0
+     ---
+@@ -1825,6 +1841,8 @@
+         if: count != other || under = 0
+             return: 0
+         ---
++        if: count = 1U && lmx_types_raw_address_array(arena, element) != 0 && lmx_types_level(arena, under, @ given, 0, 0, 0) != 0 && given = c.LMX_TYPE_CTOR_MODEL
++            return: 1
+         return: lmx_types_admits(arena, element, under)
+     ---
+     if: ctor != c.LMX_TYPE_CTOR_ARRAY || axes = 0 || actual = 0
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2
+@@ -2317,6 +2317,50 @@
+     return: 0
+ end: lmx_graph_array_element_value
+
++# Copy the addresses held in a linked Structure into an existing raw Array. The source may
++# use FIELD_ADDRESSES, so each stored address is read through the physical slot accessor.
++# A refused shape or slot leaves the destination intact. An admission-only call writes no slots.
++fn: lmx_graph_array_from_link (c.LmxGraph@: g; @: destination; c.LmxWalkValue@: value; int: copy) int
++    c.LmxArena@: arena (cast: (c.LmxArena@) g\arena)
++    c.LmxWalkValue: checked
++    c.Lmx@: source 0
++    c.LmxArray@: dest (cast: (c.LmxArray@) destination)
++    c.VoidArray@: storage @ dest\array
++    @@: snapshot void 0
++    @: cell void 0
++    c.LmxPointerCellRead: read 0
++    c.LmxPointerCellWrite: write 0
++    size_t: count 0U
++    size_t: i 0U
++    int: status 0
++    if: value = 0 || c.lmx_type_base(value\type) != c.LMX_TYPE_LMX || lmx_graph_dense_array(g, destination) = 0
++        return: 4
++    if: lmx_graph_receive_link(arena, value, @ checked) != 0 || c.lmx_types_admits(arena, c.lmx_types_record_reference(arena, destination), (cast: (c.Lmx@) checked\source_type)) = 0
++        return: 4
++    source := (cast: (c.Lmx@) checked\ref)
++    count := lmx_graph_count(source)
++    if: count != storage\size || count > (cast: (size_t) -1) / sizeof(@)
++        return: 4
++    if: count = 0U || copy = 0
++        return: 0
++    snapshot := (cast: (@@) c.malloc(count * sizeof(@)))
++    if: snapshot = 0
++        return: 1
++    while: i < count && status = 0
++        cell := c.lmx_graph_cell_in(arena, source, i)
++        if: cell = 0 || c.lmx_value_cell_access(arena, cell, @ read, @ write) != 0 || read = 0
++            status := 4
++        else:
++            snapshot[i] := read(cell)
++        ---
++        i := i + 1U
++    ---
++    if: status = 0
++        c.memcpy(storage\data, (cast: (const: @) snapshot), count * sizeof(@))
++    c.free((cast: (@) snapshot))
++    return: status
++end: lmx_graph_array_from_link
++
+ # An Array assignment (plan 29.12 step 3): `destination := source` of two Arrays copies the elements of the source into the existing storage of the destination; its descriptor, parent, TypeRef,
+ # length, storage pointer and reserve stay and the source stays its own instance. Everything that can refuse is judged BEFORE the first write: the shape (lmx_graph_array_shape) and the element.
+ # The same element description is a copy of the bytes (memmove: the snapshot of an overlapping source is the copy itself); another description is received element by element by the leaf writer
+@@ -2342,7 +2386,21 @@
+     size_t: count 0U
+     size_t: i 0U
+     int: same 0
+-    int: status lmx_graph_array_shape(g, destination, source)
++    int: status 0
++    if: lmx_graph_dense_array(g, source) = 0
++        # Only a link place, a materialized link result or a named Structure supplies the storage contract.
++        if: lmx_graph_kind(g, source) = 10
++            status := lmx_graph_leaf_walk_value(g, source, @ value)
++        else:
++            if: c.lmx_range_type_of(arena, source) != c.LMX_TYPE_LMX && (lmx_graph_kind(g, source) != 4 || lmx_graph_name_of(g, source) = 0)
++                return: 4
++            status := c.lmx_walk_value_cell(arena, source, @ value)
++        ---
++        if: status != 0
++            return: 4
++        return: lmx_graph_array_from_link(g, destination, @ value, 1)
++    ---
++    status := lmx_graph_array_shape(g, destination, source)
+     if: status != 0
+         return: status
+     count := dest_data\size
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -1926,12 +1926,16 @@
+         ---
+     else:
+         if: supplied != 0
+-            if: c.lmx_graph_dense_array(g, raw) != 0 && supplied\ref != 0 && c.lmx_graph_dense_array(g, supplied\ref) != 0
++            if: c.lmx_graph_dense_array(g, raw) != 0 && supplied\ref != 0 && (c.lmx_graph_dense_array(g, supplied\ref) != 0 || c.lmx_graph_link_type((cast: (c.LmxArena@) g\arena), (cast: (c.Lmx@) supplied\source_type)) != 0)
+                 # An Array actual given to a DATA place that holds an Array instance is COPIED into it (plan 29.12 step 3; #retained-data-frame): the row takes the place as an
+                 # unsupplied row does, and the elements of the actual go into the place's own storage -- descriptor, parent, TypeRef, length and storage stay.
+                 status := lmx_graph_work_snapshot(g, row, raw)
+                 if: status = 0
+-                    status := c.lmx_graph_array_assign(g, raw, supplied\ref)
++                    if: c.lmx_graph_link_type((cast: (c.LmxArena@) g\arena), (cast: (c.Lmx@) supplied\source_type)) != 0
++                        status := c.lmx_graph_array_from_link(g, raw, supplied, 1)
++                    else:
++                        status := c.lmx_graph_array_assign(g, raw, supplied\ref)
++                    ---
+                 ---
+             else:
+                 status := lmx_graph_work_snapshot_value(g, row, supplied)
+@@ -5333,7 +5337,9 @@
+         return: lmx_graph_construct_atom(g, owner, c.lmx_graph_word_text(g, raw), data, nd, codes, nc)
+     # An explicit path selects the stored Frame as data, even when its head
+     # would be an application in CODE. Only a declaring place needs its value.
+-    if: kind = 4 && c.lmx_graph_declaration_receiver(head) = 0
++    # A computed TYPE application still holds its recipe and initializer syntax. Its value
++    # exists when the declaration is reached; an index into it cannot be resolved here.
++    if: kind = 4 && c.lmx_graph_type_form(g, raw) != 3 && c.lmx_graph_record_class(g, raw) != c.LMX_TYPE_CTOR_DECLARATION && c.lmx_graph_declaration_receiver(head) = 0
+         return: raw
+     return: (cast: (@) 0)
+
+@@ -6162,6 +6168,8 @@
+         return: 0
+     ---
+     # An Array formal admits an Array actual by its shape (plan 29.12 step 3); the elements go into the formal's own storage where the row is opened (lmx_graph_work_open_row).
++    if: c.lmx_graph_dense_array(g, formal) != 0 && c.lmx_graph_link_type((cast: (c.LmxArena@) g\arena), (cast: (c.Lmx@) out\source_type)) != 0
++        return: c.lmx_graph_array_from_link(g, formal, out, 0)
+     if: c.lmx_graph_dense_array(g, formal) != 0 && out\ref != 0 && c.lmx_graph_dense_array(g, out\ref) != 0
+         return: c.lmx_graph_array_shape(g, formal, out\ref)
+     branch := lmx_graph_primitive_branch(g, formal, pool)
+@@ -8050,7 +8058,7 @@
+         c.memcpy((cast: (@) shape), (cast: (const: @) axes), shape_bytes)
+     ---
+     size_t: count 0U
+-    int: admitted lmx_graph_literal_cells(g, region, shape, counts, 0U, rank, base, 0, @ count)
++    int: admitted lmx_graph_literal_cells(g, region, shape, counts, 0U, rank, base, 0, 0, @ count)
+     if: admitted != 1
+         c.free((cast: (@) shape))
+         if: admitted < 0
+@@ -8082,7 +8090,7 @@
+                 return: 1
+             ---
+             count := 0U
+-            lmx_graph_literal_cells(g, region, shape, counts, 0U, rank, base, codes, @ count)
++            lmx_graph_literal_cells(g, region, shape, counts, 0U, rank, base, 0, codes, @ count)
+             i := 0U
+             while: i < count
+                 bytes[i] := (cast: (char) codes[i])
+@@ -8096,7 +8104,7 @@
+             data := @ array\array
+             values := (cast: (int@) (data\data))
+             count := 0U
+-            lmx_graph_literal_cells(g, region, shape, counts, 0U, rank, base, values, @ count)
++            lmx_graph_literal_cells(g, region, shape, counts, 0U, rank, base, 0, values, @ count)
+         ---
+     ---
+     out[0] := (cast: (@) array)
+@@ -8125,14 +8133,14 @@
+     if: out = 0 || c.lmx_types_level((cast: (c.LmxArena@) g\arena), reference, @ ctor, @ rank, @ axes, @ element) = 0 || ctor != c.LMX_TYPE_CTOR_ARRAY || rank = 0U || element = 0
+         return: 2
+     ---
+-    int: base c.LMX_TYPE_FOREIGN
+     int: element_ctor 0
+-    if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), element, @ element_ctor, 0, 0, 0) != 0 && element_ctor = c.LMX_TYPE_CTOR_LINK
++    int: evaluated 0
++    if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), element, @ element_ctor, 0, 0, 0) != 0 && (element_ctor = c.LMX_TYPE_CTOR_LINK || element_ctor = c.LMX_TYPE_CTOR_POINTER)
+         if: scope = 0
+             return: -1
+-        base := c.LMX_TYPE_LMX
+-    ---
+-    if: (base != c.LMX_TYPE_LMX && c.lmx_types_payload_kind(element) != 1) || c.lmx_graph_kind(g, initializer) != 4
++        evaluated := 1
++    ---
++    if: (evaluated = 0 && c.lmx_types_payload_kind(element) != 1) || c.lmx_graph_kind(g, initializer) != 4
+         return: 2
+     ---
+     if: rank > ((cast: (size_t) -1) / c.sizeof(c.size_t)) / 2U
+@@ -8151,7 +8159,7 @@
+     else:
+         c.memcpy((cast: (@) shape), (cast: (const: @) axes), shape_bytes)
+     ---
+-    admitted := lmx_graph_literal_cells(g, region, shape, counts, 0U, rank, base, 0, @ count)
++    admitted := lmx_graph_literal_cells(g, region, shape, counts, 0U, rank, c.LMX_TYPE_FOREIGN, evaluated, 0, @ count)
+     if: admitted != 1
+         c.free((cast: (@) shape))
+         if: admitted < 0
+@@ -8182,9 +8190,9 @@
+     c.LmxExecutionRoots: roots
+     c.LmxExecutionRoots@: mark c.lmx_execution_roots_mark(g\arena)
+     c.lmx_execution_roots_push(g\arena, @ roots, 0, 0U, 0, 0U, (cast: (@) array), 0)
+-    status := lmx_graph_literal_places(g, scope, region, array, base, @ cursor)
++    status := lmx_graph_literal_places(g, scope, region, array, evaluated, @ cursor)
+     c.lmx_execution_roots_restore(g\arena, mark)
+-    if: status != 0 && base = c.LMX_TYPE_LMX
++    if: status != 0 && evaluated != 0
+         return: status
+     ---
+     if: status != 0 || cursor != count
+@@ -8197,7 +8205,7 @@
+ # Each literal of the written region, in the order of the Array, received by the row of its element place; the groups (an anonymous
+ # Structure without a name) are entered as lmx_graph_literal_cells entered them. 0; 4 for a cell outside the Array or a literal
+ # the place's row does not take.
+-fn: lmx_graph_literal_places (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: region; c.LmxArray@: array; int: base; size_t@: cursor) int
++fn: lmx_graph_literal_places (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: region; c.LmxArray@: array; int: evaluated; size_t@: cursor) int
+     c.LmxWalkValue: element_value
+     size_t: count c.lmx_graph_count(region)
+     size_t: i 0U
+@@ -8206,14 +8214,14 @@
+     @: place void 0
+     while: i < count && status = 0
+         item := c.lmx_graph_get_in(g, region, i)
+-        if: lmx_graph_literal_group(g, item, base) != 0
+-            status := lmx_graph_literal_places(g, scope, (cast: (c.Lmx@) item), array, base, cursor)
++        if: lmx_graph_literal_group(g, item, evaluated) != 0
++            status := lmx_graph_literal_places(g, scope, (cast: (c.Lmx@) item), array, evaluated, cursor)
+         else:
+             place := c.lmx_array_cell_in(g\arena, array, cursor[0])
+             if: place = 0
+                 status := 4
+             else:
+-                if: base = c.LMX_TYPE_LMX
++                if: evaluated != 0
+                     status := lmx_graph_eval_record(g, scope, item, @ element_value)
+                     if: status = 0
+                         status := c.lmx_graph_leaf_store(g, place, @ element_value)
+@@ -8229,12 +8237,12 @@
+     return: status
+ end: lmx_graph_literal_places
+
+-# A link-producing expression occupies one literal element. A group of elements
++# A computed reference used as an element occupies one place. A group of elements
+ # supplies the geometry. Counting and filling use this same distinction.
+-fn: lmx_graph_literal_group (c.LmxGraph@: g; @: item; int: base) int
++fn: lmx_graph_literal_group (c.LmxGraph@: g; @: item; int: evaluated) int
+     if: c.lmx_graph_kind(g, item) != 4 || c.lmx_graph_name_of(g, item) != 0
+         return: 0
+-    if: base = c.LMX_TYPE_LMX && (c.lmx_graph_application_parts(g, item, 0, 0, 0) != 0 || lmx_graph_group_expression(g, 0, item) != 0)
++    if: evaluated != 0 && (c.lmx_graph_application_parts(g, item, 0, 0, 0) != 0 || lmx_graph_group_expression(g, 0, item) != 0)
+         return: 0
+     return: 1
+ end: lmx_graph_literal_group
+@@ -8243,7 +8251,7 @@
+ # groups of a rank above one, the open axes, the counts -- is read the same way for int and for char. With values the
+ # cells are written there (an int cell gives its number, a cell of the char row its byte), without them only counted.
+ # 1; 0 when an axis is still open; -1 for a field that is no cell.
+-fn: lmx_graph_literal_cells (c.LmxGraph@: g; c.Lmx@: region; size_t@: shape; size_t@: counts; size_t: level; size_t: rank; int: base; int@: values; size_t@: cursor) int
++fn: lmx_graph_literal_cells (c.LmxGraph@: g; c.Lmx@: region; size_t@: shape; size_t@: counts; size_t: level; size_t: rank; int: base; int: evaluated; int@: values; size_t@: cursor) int
+     if: c.lmx_graph_kind(g, region) != 4 || c.lmx_graph_name_of(g, region) != 0
+         return: 0
+     ---
+@@ -8256,7 +8264,7 @@
+     int: code 0
+     if: rank > 1U && count != 0U
+         @: first void c.lmx_graph_get_in(g, region, 0U)
+-        if: lmx_graph_literal_group(g, first, base) != 0
++        if: lmx_graph_literal_group(g, first, evaluated) != 0
+             if: level + 1U = rank || (shape[level] != unknown && shape[level] != count)
+                 return: 0
+             ---
+@@ -8269,17 +8277,17 @@
+         @: item void c.lmx_graph_get_in(g, region, i)
+         int: kind c.lmx_graph_kind(g, item)
+         char@: item_name c.lmx_graph_name_of(g, item)
+-        if: grouped != 0 || (rank = 1U && lmx_graph_literal_group(g, item, base) != 0)
++        if: grouped != 0 || (rank = 1U && lmx_graph_literal_group(g, item, evaluated) != 0)
+             size_t: child_level level + (cast: (size_t) grouped)
+-            int: admitted lmx_graph_literal_cells(g, (cast: (c.Lmx@) item), shape, counts, child_level, rank, base, values, cursor)
++            int: admitted lmx_graph_literal_cells(g, (cast: (c.Lmx@) item), shape, counts, child_level, rank, base, evaluated, values, cursor)
+             if: admitted != 1
+                 return: admitted
+             ---
+         else:
+-            if: lmx_graph_literal_group(g, item, base) != 0
++            if: lmx_graph_literal_group(g, item, evaluated) != 0
+                 return: 0
+             ---
+-            if: base = c.LMX_TYPE_LMX
++            if: evaluated != 0
+                 if: cursor[0] = unknown
+                     return: 0
+                 cursor[0] := cursor[0] + 1U
+@@ -8430,7 +8438,7 @@
+             int: written_ctor 0
+             if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), reference, @ written_ctor, 0, 0, 0) != 0 && written_ctor = c.LMX_TYPE_CTOR_POINTER
+                 return: lmx_graph_pointer_declared(g, code, reference, literal, out)
+-            if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), c.lmx_types_array_element(reference), @ written_ctor, 0, 0, 0) != 0 && written_ctor = c.LMX_TYPE_CTOR_LINK
++            if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), c.lmx_types_array_element(reference), @ written_ctor, 0, 0, 0) != 0 && (written_ctor = c.LMX_TYPE_CTOR_LINK || written_ctor = c.LMX_TYPE_CTOR_POINTER)
+                 status := lmx_graph_array_literal_described(g, code, (cast: (c.Lmx@) declaration\parent), reference, literal, out)
+             else:
+                 status := lmx_graph_array_literal(g, (cast: (c.Lmx@) declaration\parent), reference, literal, out)
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2
+@@ -1519,10 +1519,10 @@
+             ---
+         ---
+     ---
+-    # A square literal of links reads its elements in the activation reaching the declaration.
++    # A square literal of links or ordinary pointers reads its elements in the activation reaching the declaration.
+     # Keep its written TYPE and operands on the existing computed declaration route.
+     int: element_ctor 0
+-    if: item != 0 && (item\flags & c.LM_P0_NODE_SQUARE) != 0U && c.lmx_types_level((cast: (c.LmxArena@) g\arena), c.lmx_types_array_element(reference), @ element_ctor, 0, 0, 0) != 0 && element_ctor = c.LMX_TYPE_CTOR_LINK
++    if: item != 0 && (item\flags & c.LM_P0_NODE_SQUARE) != 0U && c.lmx_types_level((cast: (c.LmxArena@) g\arena), c.lmx_types_array_element(reference), @ element_ctor, 0, 0, 0) != 0 && (element_ctor = c.LMX_TYPE_CTOR_LINK || element_ctor = c.LMX_TYPE_CTOR_POINTER)
+         @: recipe void 0
+         rejected := lm_graph_computed_type(g, scope, lm_graph_p0_structure(root), @ recipe)
+         reference := (cast: (c.Lmx@) recipe)

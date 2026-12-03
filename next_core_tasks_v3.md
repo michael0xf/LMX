@@ -1588,7 +1588,7 @@ Full-suite нужен при широком влиянии, общей регр�
      только `merge`. Проверено 2 декабря: ресивера `copy` в ядре s5 нет (слова ресиверов — `lmx_graph.lm2`, интерн
      `merge` есть, `copy` нет); `lmx_graph_copy_value` (глубокая копия по карте) не вызывается; программ набора с
      `copy(` нет. Ресивер `copy(@Source)` пишется сразу поверхностным (книга `#edit-api-copy`,
-     `#copy-shares-records-parent-mutation-is-explicit`), без `lmx_graph_copy_value`.
+     `#copy-shares-records-parent-mutation-is-explicit`), без `lmx_graph_copy_value`. [Проект шага и исходные проверки](design/revision-20261201/STEP2-SHALLOW-COPY.md).
   3. Тип `lmx` — указатель на LMX-структуру (`{lmx LMX_pointer}`), `[]lmx` — массив таких указателей; `[]@` — массив
      void-адресов; допуск `lmx` → `[]@`, обратного нет. Указатель на массив допускает массивный доступ.
   4. Формы операторов infix, prefix, suffix (left, depth, right), сначала двусторонний шаблон; поле режима передачи

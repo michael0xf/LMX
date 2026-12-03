@@ -40,6 +40,8 @@ CHECKPOINTS = {
     "deref-place": ((*RAW_ARRAY, "step4-dereferenced-place"), "0e6f9f764a5dbfea75fb667d0187ee98b19b23cf2480fc2d332450a0f6cc898e"),
     "joint": (JOINT, "735f8eebfdff281f6b7cf83edc8717dc44ffb95509e62848a682b26f0192fcab"),
     "operator-shape": (OPERATOR_SHAPE, "c2da093a3df8c289b514a5642116c78c7be376c2f1a2917635e8dc47250cda08"),
+    "declaration-form": ((*OPERATOR_SHAPE, "step5-named-declaration-form"),
+                         "330e26def96fe4d84a839b32953cdb2ffc0e4af48314ef299fcca94c4de3db0c"),
     "stream": (STREAM, "59300dda7d6b42239c9a3de22bedba7eebe7affb13eaf60a4eec36ec531720a1"),
 }
 

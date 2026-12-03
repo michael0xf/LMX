@@ -1,0 +1,24 @@
+--- a/selfbuild/src/l2src/p0_scan.lm2
++++ b/selfbuild/src/l2src/p0_scan.lm2
+@@ -6,4 +6,6 @@
+ fn: lm_p0_scan_registry_compact_atom_piece (const: (char@: text); size_t: end_index; size_t: start) size_t
+     size_t: best 0U
++    char: first 0
++    char: second 0
+     if: start >= end_index
+         return: start
+@@ -40,7 +42,12 @@
+     if: text[start] = 46 && text[start + 1U] = 58 && (start + 2U >= end_index || (text[start + 2U] != 58 && text[start + 2U] != 61))
+         best := 2U
+-    # The power `**` and its assignment `**=` (LMX_grammar section 21): one token each, the longest match first.
+-    if: text[start] = 42 && text[start + 1U] = 42 && start + 2U < end_index && text[start + 2U] = 61
++    # Assignment signs are single atoms (LMX grammar, operators). Keep the longest
++    # spelling when the base operator itself has two bytes.
++    first := text[start]
++    second := text[start + 1U]
++    if: first = second && (first = '<' || first = '>' || first = '*') && start + 2U < end_index && text[start + 2U] = '='
+         return: start + 3U
++    if: second = '=' && (first = '+' || first = '-' || first = '*' || first = '/' || first = '%' || first = '&' || first = '|' || first = '^')
++        return: start + 2U
+     if: text[start] = 42 && text[start + 1U] = 42
+         best := 2U

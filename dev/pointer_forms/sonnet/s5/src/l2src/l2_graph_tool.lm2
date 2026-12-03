@@ -803,8 +803,12 @@ fn: lm_graph_emit_operand (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: ho
     if: type_form = 2 || type_form = 4 || c.lmx_expr_conditional_form(g, raw) != 0 || (kind = 4 && c.lmx_graph_name_of(g, raw) = state\w_nil)
         return: lm_graph_emit_evaluated_operand(g, f, scope, holder, index, temps, leave_failure, temp)
     ---
-    if: kind = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_count((cast: (c.Lmx@) raw)) = 3U && c.lmx_expr_compound_base(c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U))) != 0
-        return: lm_graph_emit_evaluated_operand(g, f, scope, holder, index, temps, leave_failure, temp)
+    if: kind = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_count((cast: (c.Lmx@) raw)) = 3U
+        char@: assigned c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U))
+        if: assigned = state\w_assign || c.lmx_expr_compound_base(assigned) != 0
+            return: lm_graph_emit_evaluated(g, f, scope, (cast: (c.Lmx@) raw), temps, 2, temp)
+        ---
+    ---
     # User applications carry a full result. Numeric built-ins keep their
     # existing emitter; only a numerical consumer asks for an int projection.
     if: kind = 4 && c.lmx_graph_name_of(g, raw) != 0
@@ -1036,15 +1040,9 @@ fn: lm_graph_emit_number (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: hol
             return: lm_graph_emit_application(g, f, scope, expression, temps, decl_names, decl_slots, decl_n, 1, temp)
         count := c.lmx_graph_count(expression)
         word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, expression, 1U))
-        if: count = 3U && c.lmx_expr_compound_base(c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, expression, 0U))) != 0
-            status := lm_graph_emit_evaluated_operand(g, f, scope, holder, index, temps, leave_failure, @ value)
-            if: status != 0
-                return: status
-            left := temps[0]
-            temps[0] := left + 1
-            c.fprintf(f, "        int: l2_t%d 0\n        if: lmx_graph_int_value(l2_g, l2_v%d, @ l2_t%d) != 0\n            %s\n", left, value, left, leave_failure)
-            temp[0] := left
-            return: 0
+        char@: assigned c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, expression, 0U))
+        if: count = 3U && (assigned = state\w_assign || c.lmx_expr_compound_base(assigned) != 0)
+            return: lm_graph_emit_evaluated(g, f, scope, expression, temps, 1, temp)
         if: count = 3U && word = state\w_eq
             @: first void c.lmx_graph_get_in(g, expression, 0U)
             @: second void c.lmx_graph_get_in(g, expression, 2U)
@@ -5541,7 +5539,8 @@ fn: lm_graph_emit_application (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@
     # the image does not prepare it yet (fable's answer Q6 (b); the call tables are OPEN).
     if: name != 0 && c.lmx_graph_call_selects(g, scope, name, actuals) != 0
         return: lm_graph_emit_selected_call(g, f, scope, application, actuals, temps, want_result, temp)
-    if: want_result = 0 && c.lmx_expr_update_form(g, (cast: (@) application), 0) != 0
+    int: prepare_here c.lmx_graph_actuals_may_assign(g, actuals, 0)
+    if: want_result = 0 && (prepare_here != 0 || c.lmx_expr_update_form(g, (cast: (@) application), 0) != 0)
         c.fputs("        if: lmx_graph_eval_application_value(l2_g, lmx_call_code, ", f)
         status := lm_graph_emit_address(g, f, scope, application)
         c.fprintf(f, ", 0, 0) != 0\n            %s\n", leave_failure)
@@ -5550,7 +5549,7 @@ fn: lm_graph_emit_application (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@
     # A consumed value whose head is not an ordinary fn proven here (lm_graph_head_proven_fn) is read by the common
     # evaluator when the code runs (lm_graph_emit_evaluated): nothing of the head is evaluated before it, so no head is
     # evaluated twice. A statement (want_result 0) keeps both routes written below.
-    if: want_result != 0 && lm_graph_head_proven_fn(g, scope, name) = 0
+    if: want_result != 0 && (prepare_here != 0 || lm_graph_head_proven_fn(g, scope, name) = 0)
         return: lm_graph_emit_evaluated(g, f, scope, application, temps, want_result, temp)
     temps[0] := temps[0] + 3
     # The flag of the head (lmx_graph_head_bound) is set by the kernel where the head is read, when the code runs; the

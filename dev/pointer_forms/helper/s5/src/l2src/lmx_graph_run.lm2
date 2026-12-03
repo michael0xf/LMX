@@ -3817,27 +3817,44 @@ end: lmx_graph_eval_index_location
 
 # An indexed receiver chooses its element before consuming the RHS. Both executors retain the
 # source descriptor until the written value has been admitted to the selected place.
-fn: lmx_graph_write_index_at (c.LmxGraph@: g; c.Lmx@: code; @: base; ullong: magnitude; int: negative; @: operand) int
+# Capture the already selected cell. A typed scalar with foreign storage has
+# to carry its own saved payload when a later operation modifies the place.
+fn: lmx_graph_written_cell (c.LmxGraph@: g; @: cell; c.LmxWalkValue@: out; int: status) int
+    if: status != 0 || out = 0
+        return: status
+    status := lmx_graph_store_source(g, cell, out)
+    if: status != 0
+        return: status
+    if: c.lmx_walk_scalar_snapshot(g\arena, out) != c.LMX_WALK_OK
+        return: 4
+    return: 0
+end: lmx_graph_written_cell
+
+fn: lmx_graph_write_index_result (c.LmxGraph@: g; c.Lmx@: code; @: base; ullong: magnitude; int: negative; @: operand; c.LmxWalkValue@: out) int
     c.LmxExecutionRoots: roots
     c.LmxExecutionRoots@: mark c.lmx_execution_roots_mark(g\arena)
     int: status 0
     c.lmx_execution_roots_push(g\arena, @ roots, 0, 0U, 0, 0U, base, 0)
-    status := lmx_graph_write_index_received(g, code, base, magnitude, negative, operand)
+    status := lmx_graph_write_index_received(g, code, base, magnitude, negative, operand, out)
     c.lmx_execution_roots_restore(g\arena, mark)
     return: status
+end: lmx_graph_write_index_result
+
+fn: lmx_graph_write_index_at (c.LmxGraph@: g; c.Lmx@: code; @: base; ullong: magnitude; int: negative; @: operand) int
+    return: lmx_graph_write_index_result(g, code, base, magnitude, negative, operand, 0)
 end: lmx_graph_write_index_at
 
-fn: lmx_graph_eval_index_write (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: left; @: operand) int
+fn: lmx_graph_eval_index_write (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: left; @: operand; c.LmxWalkValue@: out) int
     @: base void 0
     ullong: magnitude 0U
     int: negative 0
     int: status lmx_graph_eval_index_location(g, code, left, @ base, @ magnitude, @ negative)
     if: status != 0
         return: status
-    return: lmx_graph_write_index_at(g, code, base, magnitude, negative, operand)
+    return: lmx_graph_write_index_result(g, code, base, magnitude, negative, operand, out)
 end: lmx_graph_eval_index_write
 
-fn: lmx_graph_write_index_received (c.LmxGraph@: g; c.Lmx@: code; @: base; ullong: magnitude; int: negative; @: operand) int
+fn: lmx_graph_write_index_received (c.LmxGraph@: g; c.Lmx@: code; @: base; ullong: magnitude; int: negative; @: operand; c.LmxWalkValue@: out) int
     @: value void 0
     @: element void 0
     @: rhs void operand
@@ -3867,23 +3884,34 @@ fn: lmx_graph_write_index_received (c.LmxGraph@: g; c.Lmx@: code; @: base; ullon
             return: 4
         # A written number is the atom the builder made: the element's row receives it as a declaration receives a literal.
         if: leaf != 0 && (rhs_kind = 1 || (rhs_kind = 0 && lmx_graph_scalar_pool(g, rhs) != 0))
-            return: c.lmx_graph_leaf_store_atom(g, element, rhs)
+            status := c.lmx_graph_leaf_store_atom(g, element, rhs)
+            return: lmx_graph_written_cell(g, element, out, status)
         ---
         status := lmx_graph_read_received_value(g, code, operand, 0, @ value)
         if: status != 0
             return: status
         if: leaf != 0
-            return: lmx_graph_scalar_store_cell(g, element, value)
+            status := lmx_graph_scalar_store_cell(g, element, value)
+            return: lmx_graph_written_cell(g, element, out, status)
         if: lmx_graph_store_source(g, value, @ source) != 0
             return: 4
         if: c.lmx_walk_value_store_place(g\arena, @ place, @ source, write, 1) != c.LMX_WALK_OK
             return: 4
+        if: out != 0
+            if: c.lmx_walk_place_load(g\arena, @ place, out) != c.LMX_WALK_OK || c.lmx_walk_scalar_snapshot(g\arena, out) != c.LMX_WALK_OK
+                return: 4
+            ---
+        ---
         return: 0
     ---
     status := lmx_graph_read_received_value(g, code, operand, 2, @ value)
     if: status != 0
         return: status
-    return: c.lmx_graph_index_write_parts(g, base, magnitude, negative, value)
+    status := c.lmx_graph_index_write_parts(g, base, magnitude, negative, value)
+    if: status != 0 || out = 0
+        return: status
+    status := c.lmx_graph_index_parts(g, base, magnitude, negative, @ element)
+    return: lmx_graph_written_cell(g, element, out, status)
 end: lmx_graph_write_index_received
 
 # A complete integer Value, evaluated once, supplies the checked Graph index without an int or size_t reception.
@@ -3899,7 +3927,7 @@ end: lmx_graph_eval_index_parts
 
 # Resolve the unary PLACE before the RHS. The pointer can be rebound by the RHS, so keep its
 # original target live until the target's own scalar, pointer or Array contract has received the value.
-fn: lmx_graph_eval_deref_write (c.LmxGraph@: g; c.Lmx@: code; @: left; @: operand) int
+fn: lmx_graph_eval_deref_write (c.LmxGraph@: g; c.Lmx@: code; @: left; @: operand; c.LmxWalkValue@: out) int
     @: target void 0
     @: value void 0
     @: atom void 0
@@ -3915,7 +3943,8 @@ fn: lmx_graph_eval_deref_write (c.LmxGraph@: g; c.Lmx@: code; @: left; @: operan
     if: pointer = 0 && c.lmx_graph_kind(g, target) = 10 && c.lmx_graph_dense_array(g, target) = 0
         atom := lmx_graph_ungroup(g, operand)
         if: c.lmx_graph_kind(g, atom) = 1 || lmx_graph_scalar_pool(g, atom) != 0
-            return: c.lmx_graph_leaf_store_atom(g, target, atom)
+            status := c.lmx_graph_leaf_store_atom(g, target, atom)
+            return: lmx_graph_written_cell(g, target, out, status)
         ---
     ---
     mark := c.lmx_execution_roots_mark(g\arena)
@@ -3928,15 +3957,32 @@ fn: lmx_graph_eval_deref_write (c.LmxGraph@: g; c.Lmx@: code; @: left; @: operan
             status := lmx_graph_scalar_store_cell(g, target, value)
         ---
     ---
+    status := lmx_graph_written_cell(g, target, out, status)
     c.lmx_execution_roots_restore(g\arena, mark)
     return: status
 end: lmx_graph_eval_deref_write
 
 # The destination has already been selected. Snapshot its value before the RHS and write
 # through that same frame token, graph field, pointer target or dense element on success.
+# The ordinary operation computes the update before any write to the selected place.
+fn: lmx_graph_update_result (c.LmxGraph@: g; c.Lmx@: scope; char@: op; @: rhs; c.LmxWalkValue@: old; c.LmxWalkValue@: result) int
+    c.LmxWalkValue: operand
+    int: status 0
+    if: rhs = 0
+        if: c.lmx_walk_value_lit(@ operand, (cast: (ullong) 1), 0, 0) != c.LMX_WALK_OK
+            return: 4
+        ---
+    else:
+        status := lmx_graph_eval_record(g, scope, rhs, @ operand)
+        if: status != 0
+            return: status
+        ---
+    ---
+    return: c.lmx_expr_apply(op, old, @ operand, result)
+end: lmx_graph_update_result
+
 fn: lmx_graph_update_write (c.LmxGraph@: g; c.Lmx@: scope; char@: op; @: rhs; int: suffix; @: cell; c.LmxWalkPlace@: element; size_t: token; c.Lmx@: owner; size_t: slot; c.LmxWalkValue@: out) int
     c.LmxWalkValue: old
-    c.LmxWalkValue: supplied
     c.LmxWalkValue: result
     c.LmxPointerCellWrite: write c.lmx_pointer_store_known
     @: boxed void 0
@@ -3955,14 +4001,7 @@ fn: lmx_graph_update_write (c.LmxGraph@: g; c.Lmx@: scope; char@: op; @: rhs; in
         return: 5
     if: suffix != 0 && out != 0 && c.lmx_walk_scalar_snapshot(g\arena, @ old) != c.LMX_WALK_OK
         return: 4
-    if: rhs = 0
-        status := c.lmx_expr_make_int(1, @ supplied)
-    else:
-        status := lmx_graph_eval_record(g, scope, rhs, @ supplied)
-    ---
-    if: status != 0
-        return: status
-    status := c.lmx_expr_apply(op, @ old, @ supplied, @ result)
+    status := lmx_graph_update_result(g, scope, op, rhs, @ old, @ result)
     if: status != 0
         return: status
     if: element != 0
@@ -3991,6 +4030,114 @@ fn: lmx_graph_update_write (c.LmxGraph@: g; c.Lmx@: scope; char@: op; @: rhs; in
     return: status
 end: lmx_graph_update_write
 
+# A prepared DATA place is selected by the receiving scope and formal ordinal.
+fn: lmx_graph_prepared_actual_place (c.LmxGraph@: g; c.Lmx@: scope; char@: name; size_t@: slot) c.LmxGraphActualWrites@
+    c.LmxGraphActualWrites@: writes (cast: (c.LmxGraphActualWrites@) g\actual_writes)
+    if: writes = 0 || name = 0 || scope != writes\scope || (cast: (c.LmxActivation@) g\arena\activation) != writes\activation
+        return: 0
+    slot[0] := lmx_graph_formal_ordinal(g, (cast: (c.Lmx@) writes\data), name)
+    if: slot[0] >= writes\width
+        return: 0
+    return: writes
+end: lmx_graph_prepared_actual_place
+
+fn: lmx_graph_write_prepared_actual (c.LmxGraph@: g; c.LmxGraphActualWrites@: writes; size_t: slot; c.LmxWalkValue@: value) int
+    if: c.lmx_walk_scalar_snapshot(g\arena, value) != c.LMX_WALK_OK
+        return: 4
+    c.memcpy((cast: (@) (writes\values + slot)), (cast: (const: @) value), c.sizeof(c.LmxWalkValue))
+    writes\supplied[slot] := 1
+    return: 0
+end: lmx_graph_write_prepared_actual
+
+# Update an already admitted formal, or demand its ordinary stored default.
+# A computed default uses the receiving frame's normal loader.
+fn: lmx_graph_prepared_actual_value (c.LmxGraph@: g; c.LmxGraphActualWrites@: writes; size_t: slot; c.LmxWalkValue@: out) int
+    c.Lmx@: code (cast: (c.Lmx@) writes\code)
+    c.Lmx@: data (cast: (c.Lmx@) writes\data)
+    c.Lmx@: block code
+    c.LmxActivation: activation
+    c.LmxGraphFrame: frame
+    c.LmxGraphWork@: row 0
+    c.LmxWalkValue@: payload 0
+    char@: name 0
+    char@: field 0
+    @: raw void 0
+    size_t: i 0U
+    size_t: ordinal 0U
+    int: status 0
+    if: writes\supplied[slot] != 0
+        c.memcpy((cast: (@) out), (cast: (const: @) (writes\values + slot)), c.sizeof(c.LmxWalkValue))
+        return: 0
+    raw := lmx_graph_formal_raw(g, data, slot)
+    if: c.lmx_graph_kind(g, raw) = 10
+        return: lmx_graph_store_source(g, raw, out)
+    if: c.lmx_graph_method(g, code) != 0
+        block := c.lmx_graph_method_code(g, code)
+    status := c.lmx_activation_push(g\arena, @ activation, 2, code, 0, (cast: (@) writes\values), (cast: (size_t) writes\width), 0)
+    if: status != 0
+        return: status
+    status := lmx_graph_work_open_parts(g, code, data, block, 0, 0, @ frame)
+    if: status = 0
+        name := lmx_graph_formal_name_at(g, data, slot)
+        row := lmx_graph_work_row(g, @ frame, name)
+        status := lmx_graph_work_load(g, @ row)
+        if: status = 0
+            payload := (cast: (c.LmxWalkValue@) (@ row\value))
+            status := lmx_graph_work_value(g, row, payload, out)
+        ---
+        while: status = 0 && i < frame\count
+            row := lmx_graph_work_target(frame\rows + i)
+            if: row != 0 && (row\loaded & 1) != 0
+                field := (cast: (char@) row\name)
+                ordinal := lmx_graph_formal_ordinal(g, data, field)
+                payload := (cast: (c.LmxWalkValue@) (@ row\value))
+                if: ordinal < writes\width && writes\supplied[ordinal] = 0 && payload\present != 0
+                    status := lmx_graph_write_prepared_actual(g, writes, ordinal, payload)
+                ---
+            ---
+            i := i + 1U
+        ---
+        if: status = 0 && out\present != 0
+            if: writes\supplied[slot] = 0
+                status := lmx_graph_write_prepared_actual(g, writes, slot, out)
+            else:
+                c.memcpy((cast: (@) out), (cast: (const: @) (writes\values + slot)), c.sizeof(c.LmxWalkValue))
+            ---
+        ---
+        status := lmx_graph_work_finish(g, @ frame, status)
+    ---
+    c.lmx_activation_pop(g\arena, @ activation)
+    return: status
+end: lmx_graph_prepared_actual_value
+
+fn: lmx_graph_update_prepared_actual (c.LmxGraph@: g; c.Lmx@: scope; c.LmxGraphActualWrites@: writes; size_t: slot; char@: op; @: rhs; int: suffix; c.LmxWalkValue@: out) int
+    c.Lmx@: code (cast: (c.Lmx@) writes\code)
+    c.Lmx@: data (cast: (c.Lmx@) writes\data)
+    c.LmxWalkValue: old
+    c.LmxWalkValue: result
+    c.LmxWalkValue: stored
+    c.LmxWalkValue@: wanted 0
+    int: status lmx_graph_prepared_actual_value(g, writes, slot, @ old)
+    if: status != 0
+        return: status
+    if: old\present = 0
+        return: 5
+    if: suffix != 0 && out != 0 && c.lmx_walk_scalar_snapshot(g\arena, @ old) != c.LMX_WALK_OK
+        return: 4
+    status := lmx_graph_update_result(g, scope, op, rhs, @ old, @ result)
+    if: status = 0
+        status := lmx_graph_admit_value(g, code, data, slot, @ result, @ stored)
+    if: status = 0
+        status := lmx_graph_write_prepared_actual(g, writes, slot, @ stored)
+    if: status = 0 && out != 0
+        wanted := @ stored
+        if: suffix != 0
+            wanted := @ old
+        ---
+        c.memcpy((cast: (@) out), (cast: (const: @) wanted), c.sizeof(c.LmxWalkValue))
+    return: status
+end: lmx_graph_update_prepared_actual
+
 fn: lmx_graph_eval_update (c.LmxGraph@: g; c.Lmx@: scope; @: place; @: rhs; char@: op; int: suffix; int: mode; c.LmxWalkValue@: out) int
     @: left void lmx_graph_ungroup(g, place)
     char@: name c.lmx_graph_word_text(g, left)
@@ -4012,6 +4159,9 @@ fn: lmx_graph_eval_update (c.LmxGraph@: g; c.Lmx@: scope; @: place; @: rhs; char
     c.LmxWalkPlace@: element 0
     c.LmxExecutionRoots: roots
     c.LmxExecutionRoots@: mark 0
+    c.LmxGraphActualWrites@: writes lmx_graph_prepared_actual_place(g, scope, name, @ slot)
+    if: writes != 0
+        return: lmx_graph_update_prepared_actual(g, scope, writes, slot, op, rhs, suffix, out)
     if: mode < 0
         mode := (cast: (int) (active = 0 || active\code != scope || active\frame = 0))
     if: name != 0 && mode = 0
@@ -4084,7 +4234,114 @@ fn: lmx_graph_eval_unary_update (c.LmxGraph@: g; c.Lmx@: scope; @: raw; char@: o
     return: lmx_graph_eval_update(g, scope, place, 0, op, suffix, -1, out)
 end: lmx_graph_eval_unary_update
 
-fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; int: mode) int
+# The frame token survives any evaluation of the RHS. Read the installed
+# cell of that token, or the selected physical slot, before returning.
+fn: lmx_graph_written_slot (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: owner; size_t: slot; size_t: token; c.LmxWalkValue@: out; int: status) int
+    if: status != 0 || out = 0
+        return: status
+    if: token = (cast: (size_t) -1)
+        return: lmx_graph_written_cell(g, c.lmx_graph_get_in(g, owner, slot), out, 0)
+    c.LmxActivation@: active (cast: (c.LmxActivation@) g\arena\activation)
+    if: active = 0 || active\code != code || active\frame = 0 || token < active\width
+        return: 4
+    c.LmxGraphFrame@: frame (cast: (c.LmxGraphFrame@) active\frame)
+    size_t: index token - active\width
+    if: index >= frame\count
+        return: 4
+    c.LmxGraphWork@: row lmx_graph_work_target(frame\rows + index)
+    if: row = 0
+        return: 4
+    c.LmxWalkValue@: current (cast: (c.LmxWalkValue@) (@ row\value))
+    if: current\kind = 0
+        return: lmx_graph_written_cell(g, (cast: (@) row\cell), out, 0)
+    int: answer lmx_graph_work_value(g, row, current, out)
+    if: answer != 0
+        return: answer
+    if: c.lmx_walk_scalar_snapshot(g\arena, out) != c.LMX_WALK_OK
+        return: 4
+    return: 0
+end: lmx_graph_written_slot
+
+# The actual receiver and the expression share one complete Value per DATA slot.
+fn: lmx_graph_prepare_actual_writes (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@: data; c.Lmx@: expression; size_t: width; c.LmxGraphActualWrites@: writes; c.LmxExecutionRoots@: roots) int
+    if: lmx_graph_actuals_may_assign(g, expression, 0) = 0
+        g\actual_writes := 0
+        return: 0
+    ---
+    writes\scope := scope
+    writes\code := code
+    writes\data := data
+    writes\activation := (cast: (c.LmxActivation@) g\arena\activation)
+    writes\width := width
+    writes\values := (cast: (c.LmxWalkValue@) c.calloc(width + 1U, c.sizeof(c.LmxWalkValue)))
+    writes\supplied := (cast: (int@) c.calloc(width + 1U, sizeof(int)))
+    if: writes\values = 0 || writes\supplied = 0
+        return: 4
+    c.lmx_execution_roots_push(g\arena, roots, (cast: (@) writes\values), width, 0, 0U, (cast: (@) data), 0)
+    g\actual_writes := (cast: (@) writes)
+    return: 0
+end: lmx_graph_prepare_actual_writes
+
+sub: lmx_graph_record_actual_value (c.LmxGraph@: g; c.Lmx@: code; size_t: slot; c.LmxWalkValue@: value)
+    c.LmxGraphActualWrites@: writes (cast: (c.LmxGraphActualWrites@) g\actual_writes)
+    if: writes != 0 && writes\code = code && slot < writes\width
+        c.memcpy((cast: (@) (writes\values + slot)), (cast: (const: @) value), c.sizeof(c.LmxWalkValue))
+        writes\supplied[slot] := 1
+    ---
+end: lmx_graph_record_actual_value
+
+fn: lmx_graph_collect_actual_values (c.LmxGraphActualWrites@: writes; c.LmxWalkValue@: values; size_t@: bindings) size_t
+    size_t: slot 0U
+    size_t: count 0U
+    while: slot < writes\width
+        if: writes\supplied[slot] != 0
+            c.memcpy((cast: (@) (values + count)), (cast: (const: @) (writes\values + slot)), c.sizeof(c.LmxWalkValue))
+            bindings[count] := slot
+            count := count + 1U
+        ---
+        slot := slot + 1U
+    ---
+    return: count
+end: lmx_graph_collect_actual_values
+
+fn: lmx_graph_check_actual_writes (c.LmxGraph@: g; c.LmxGraphActualWrites@: writes) int
+    c.Lmx@: data (cast: (c.Lmx@) writes\data)
+    size_t: width lmx_graph_formal_width(g, data)
+    size_t: slot 0U
+    while: slot < width
+        if: writes\supplied[slot] = 0 && lmx_graph_formal_required(g, data, slot) != 0
+            return: 5
+        ---
+        slot := slot + 1U
+    ---
+    return: 0
+end: lmx_graph_check_actual_writes
+
+sub: lmx_graph_dispose_actual_writes (c.LmxGraphActualWrites@: writes)
+    c.free((cast: (@) writes\values))
+    c.free((cast: (@) writes\supplied))
+end: lmx_graph_dispose_actual_writes
+
+# A named write within a written actual belongs to the selected receiving DATA.
+# The caller supplies the lexical context of the RHS. Nothing is installed in
+# the source DATA, and running code sees the provisional values through admission.
+fn: lmx_graph_actual_assignment (c.LmxGraph@: g; c.Lmx@: scope; char@: name; @: raw; c.LmxWalkValue@: out; int@: matched) int
+    size_t: slot 0U
+    c.LmxGraphActualWrites@: writes lmx_graph_prepared_actual_place(g, scope, name, @ slot)
+    int: status 0
+    matched[0] := 0
+    if: writes = 0
+        return: 0
+    c.Lmx@: data (cast: (c.Lmx@) writes\data)
+    c.Lmx@: code (cast: (c.Lmx@) writes\code)
+    matched[0] := 1
+    status := lmx_graph_read_formal_value(g, scope, code, data, slot, raw, out, 1)
+    if: status != 0
+        return: status
+    return: lmx_graph_write_prepared_actual(g, writes, slot, out)
+end: lmx_graph_actual_assignment
+
+fn: lmx_graph_eval_assignment_value (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; int: mode; c.LmxWalkValue@: out) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     @: left void c.lmx_graph_get_in(g, statement, 1U)
     char@: name c.lmx_graph_word_text(g, left)
@@ -4096,21 +4353,32 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
     @: inner_field void 0
     size_t: slot 0U
     size_t: at 0U
-    size_t: token 0U
+    size_t: token (cast: (size_t) -1)
     int: number 0
     int: kind 0
     int: rhs_kind 0
     int: contract 0
     int: status 0
+    if: mode < 0
+        c.LmxActivation@: active (cast: (c.LmxActivation@) g\arena\activation)
+        mode := (cast: (int) (active = 0 || active\code != code || active\frame = 0))
+    ---
     if: state = 0 || c.lmx_graph_count(statement) != 3U
         return: 2
     char@: op c.lmx_expr_compound_base(c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, statement, 0U)))
     if: op != 0
-        return: lmx_graph_eval_compound(g, code, statement, op, mode, 0)
+        return: lmx_graph_eval_compound(g, code, statement, op, mode, out)
+    if: name != 0 && out != 0
+        int: matched 0
+        status := lmx_graph_actual_assignment(g, code, name, c.lmx_graph_get_in(g, statement, 2U), out, @ matched)
+        if: status != 0 || matched != 0
+            return: status
+        ---
+    ---
     if: name = 0 && c.lmx_graph_deref_form(g, left) != 0
-        return: lmx_graph_eval_deref_write(g, code, left, c.lmx_graph_get_in(g, statement, 2U))
+        return: lmx_graph_eval_deref_write(g, code, left, c.lmx_graph_get_in(g, statement, 2U), out)
     if: name = 0 && c.lmx_graph_index_form(g, left) != 0
-        return: lmx_graph_eval_index_write(g, code, (cast: (c.Lmx@) left), c.lmx_graph_get_in(g, statement, 2U))
+        return: lmx_graph_eval_index_write(g, code, (cast: (c.Lmx@) left), c.lmx_graph_get_in(g, statement, 2U), out)
     if: name != 0
         if: mode = 0
             status := lmx_graph_place_site(g, code, statement, 1U, @ token, @ kind)
@@ -4193,11 +4461,13 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
         if: rhs_kind = 1 || (rhs_kind = 0 && lmx_graph_scalar_pool(g, rhs) != 0)
             if: name != 0 && mode != 0
                 if: c.lmx_graph_kind(g, cell) = 10
-                    return: c.lmx_graph_leaf_store_atom(g, cell, rhs)
+                    status := c.lmx_graph_leaf_store_atom(g, cell, rhs)
+                    return: lmx_graph_written_slot(g, code, owner, slot, token, out, status)
                 ---
             ---
             if: name = 0 && c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) = 10
-                return: c.lmx_graph_leaf_store_atom(g, c.lmx_graph_get_in(g, owner, slot), rhs)
+                status := c.lmx_graph_leaf_store_atom(g, c.lmx_graph_get_in(g, owner, slot), rhs)
+                return: lmx_graph_written_slot(g, code, owner, slot, token, out, status)
             ---
             # The frame record of a formal given by place_site: the row's cell is the frame's own
             # copy of the declaration's leaf (work_snapshot), the atom writes it -- an absent
@@ -4208,7 +4478,8 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
                     c.LmxGraphFrame@: aframe (cast: (c.LmxGraphFrame@) active\frame)
                     c.LmxGraphWork@: drow lmx_graph_work_target(aframe\rows + token - active\width)
                     if: drow != 0 && c.lmx_graph_kind(g, drow\cell) = 10
-                        return: lmx_graph_frame_leaf_store_atom(g, drow, rhs)
+                        status := lmx_graph_frame_leaf_store_atom(g, drow, rhs)
+                        return: lmx_graph_written_slot(g, code, owner, slot, token, out, status)
                     ---
                 ---
             ---
@@ -4217,10 +4488,13 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
         if: status != 0
             return: status
         if: name != 0 && mode = 0
-            return: lmx_graph_place_store_scalar(g, code, token, value)
+            status := lmx_graph_place_store_scalar(g, code, token, value)
+            return: lmx_graph_written_slot(g, code, owner, slot, token, out, status)
         if: name = 0
-            return: lmx_graph_store_path_scalar(g, owner, slot, value)
-        return: lmx_graph_scalar_store_cell(g, cell, value)
+            status := lmx_graph_store_path_scalar(g, owner, slot, value)
+            return: lmx_graph_written_slot(g, code, owner, slot, token, out, status)
+        status := lmx_graph_scalar_store_cell(g, cell, value)
+        return: lmx_graph_written_slot(g, code, owner, slot, token, out, status)
     if: kind = 5 || kind = 6
         # The right side of `:=` in the CODE role is an Expression, read by its content, never by the kind of the place
         # (#assign-known; the second physical-write design, 2.3).
@@ -4229,9 +4503,12 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
             return: status
         if: name != 0
             if: mode = 0
-                return: lmx_graph_place_store_reference(g, code, token, value)
-            return: lmx_graph_store_reference(g, code, name, mode, value)
-        return: lmx_graph_store_path_reference(g, owner, slot, value)
+                status := lmx_graph_place_store_reference(g, code, token, value)
+                return: lmx_graph_written_slot(g, code, owner, slot, token, out, status)
+            status := lmx_graph_store_reference(g, code, name, mode, value)
+            return: lmx_graph_written_slot(g, code, owner, slot, token, out, status)
+        status := lmx_graph_store_path_reference(g, owner, slot, value)
+        return: lmx_graph_written_slot(g, code, owner, slot, token, out, status)
     if: kind = 1
         # L1.3: the place answering kind 1 is the Frame cell of a computed declaration (its
         # own kind) or the int-canonical leaf place_site answers as 1. The write goes by the
@@ -4276,14 +4553,17 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
                     # L1.3: no frame row -- the atom branch falls through to the ordinary
                     # route (the computed tail stores by place_store_int).
                     if: drow != 0
-                        return: lmx_graph_frame_leaf_store_atom(g, drow, rhs)
+                        status := lmx_graph_frame_leaf_store_atom(g, drow, rhs)
+                        return: lmx_graph_written_slot(g, code, owner, slot, token, out, status)
                     ---
                 ---
             if: name != 0 && c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) = 10
-                return: c.lmx_graph_leaf_store_atom(g, c.lmx_graph_get_in(g, owner, slot), rhs)
+                status := c.lmx_graph_leaf_store_atom(g, c.lmx_graph_get_in(g, owner, slot), rhs)
+                return: lmx_graph_written_slot(g, code, owner, slot, token, out, status)
             ---
             if: name = 0 && c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) = 10
-                return: c.lmx_graph_leaf_store_atom(g, c.lmx_graph_get_in(g, owner, slot), rhs)
+                status := c.lmx_graph_leaf_store_atom(g, c.lmx_graph_get_in(g, owner, slot), rhs)
+                return: lmx_graph_written_slot(g, code, owner, slot, token, out, status)
             ---
             # The slot write into the Frame of a computed declaration refuses, as
             # lmx_graph_assign_int refused it; the path write accepted and replaces the
@@ -4292,17 +4572,25 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
             if: name != 0 && c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) = 4
                 return: 1
             if: name = 0 && c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) = 4
-                return: lmx_graph_frame_path_leaf(g, owner, slot, 0, rhs)
+                status := lmx_graph_frame_path_leaf(g, owner, slot, 0, rhs)
+                return: lmx_graph_written_slot(g, code, owner, slot, token, out, status)
         ---
         status := lmx_graph_eval_number(g, code, c.lmx_graph_get_in(g, statement, 2U), @ number)
         if: status != 0
             return: status
         if: name != 0 && mode = 0
-            return: lmx_graph_place_store_int(g, code, token, number)
+            status := lmx_graph_place_store_int(g, code, token, number)
+            return: lmx_graph_written_slot(g, code, owner, slot, token, out, status)
         if: name = 0
-            return: lmx_graph_store_path_int(g, owner, slot, number)
-        return: lmx_graph_store_field(g, owner, slot, number)
+            status := lmx_graph_store_path_int(g, owner, slot, number)
+            return: lmx_graph_written_slot(g, code, owner, slot, token, out, status)
+        status := lmx_graph_store_field(g, owner, slot, number)
+        return: lmx_graph_written_slot(g, code, owner, slot, token, out, status)
     return: status
+end: lmx_graph_eval_assignment_value
+
+fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; int: mode) int
+    return: lmx_graph_eval_assignment_value(g, code, statement, mode, 0)
 end: lmx_graph_eval_assignment
 
 
@@ -6091,6 +6379,83 @@ fn: lmx_graph_single_candidate (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: expressio
         return: 0
     return: lmx_graph_written_group(g, raw)
 
+# Could evaluating the written actual part raw assign name? A reading of the record only: nothing is evaluated and nothing
+# is resolved. It follows what an expression reaches in this activation -- the operands of operators (a lazy one's right
+# side too), a group of one, the right side of an assignment, a compound's operands, the condition and both branches of
+# `?:`, an index -- and stops at an application, whose actuals are another call's, and at any other Structure, which an
+# expression gives as data. A compound assignment needs the place's former value and so does not count as filling it.
+# 1 or 0.
+fn: lmx_graph_actual_may_assign (c.LmxGraph@: g; @: raw; char@: name) int
+    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+    c.Lmx@: record (cast: (c.Lmx@) raw)
+    c.Lmx@: branches 0
+    char@: word 0
+    char@: middle 0
+    size_t: count 0U
+    size_t: i 0U
+    if: state = 0 || c.lmx_graph_kind(g, raw) != 4
+        return: 0
+    if: c.lmx_expr_update_form(g, raw, 0) != 0
+        if: name = 0
+            return: 1
+        return: lmx_graph_actual_may_assign(g, c.lmx_graph_get_in(g, record, 0U), name)
+    if: c.lmx_graph_name_of(g, raw) != 0
+        return: 0
+    count := c.lmx_graph_count(record)
+    if: count = 1U
+        return: lmx_graph_actual_may_assign(g, c.lmx_graph_get_in(g, record, 0U), name)
+    if: count = 3U
+        word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, record, 0U))
+        middle := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, record, 1U))
+        if: word = state\w_assign
+            if: middle != 0 && (name = 0 || middle = name)
+                return: 1
+            if: lmx_graph_actual_may_assign(g, c.lmx_graph_get_in(g, record, 1U), name) != 0
+                return: 1
+            return: lmx_graph_actual_may_assign(g, c.lmx_graph_get_in(g, record, 2U), name)
+        if: word != 0 && c.lmx_expr_compound_base(word) != 0
+            if: name = 0 && middle != 0
+                return: 1
+            ---
+            if: lmx_graph_actual_may_assign(g, c.lmx_graph_get_in(g, record, 1U), name) != 0
+                return: 1
+            return: lmx_graph_actual_may_assign(g, c.lmx_graph_get_in(g, record, 2U), name)
+    ---
+    if: c.lmx_expr_conditional_form(g, raw) != 0
+        if: lmx_graph_actual_may_assign(g, c.lmx_graph_get_in(g, record, 0U), name) != 0
+            return: 1
+        branches := (cast: (c.Lmx@) c.lmx_graph_get_in(g, record, 2U))
+        while: i < c.lmx_graph_count(branches)
+            if: lmx_graph_actual_may_assign(g, c.lmx_graph_get_in(g, branches, i), name) != 0
+                return: 1
+            i := i + 1U
+        return: 0
+    if: c.lmx_expr_is_chain(g, raw) != 0 || (count = 3U && middle = state\w_index)
+        while: i < count
+            if: lmx_graph_actual_may_assign(g, c.lmx_graph_get_in(g, record, i), name) != 0
+                return: 1
+            i := i + 1U
+        ---
+    ---
+    return: 0
+end: lmx_graph_actual_may_assign
+
+# The same question over the written actuals of a call. A top-level `name := value` is itself a named actual (it binds a
+# formal and is counted as such); only what its value reaches is a nested assignment.
+fn: lmx_graph_actuals_may_assign (c.LmxGraph@: g; c.Lmx@: expression; char@: name) int
+    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+    @: raw void 0
+    size_t: i 0U
+    while: i < c.lmx_graph_count(expression)
+        raw := c.lmx_graph_get_in(g, expression, i)
+        if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_count((cast: (c.Lmx@) raw)) = 3U && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U)) = state\w_assign
+            raw := c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 2U)
+        if: lmx_graph_actual_may_assign(g, raw, name) != 0
+            return: 1
+        i := i + 1U
+    return: 0
+end: lmx_graph_actuals_may_assign
+
 # Bind the written actuals of expression to the formals of a signature before any of them is evaluated -- the one binder
 # of a call (lmx_graph_bind_call) and of the contract of a receiver (lmx_graph_receiver_bind). A positional actual takes
 # the formal at its position; a named actual `name := value` the formal of that name, after which no positional actual
@@ -6165,7 +6530,10 @@ fn: lmx_graph_bind_formals (c.LmxGraph@: g; c.Lmx@: formals; c.Lmx@: expression;
     i := 0U
     while: i < width && status = 0
         if: seen[i] = 0 && lmx_graph_formal_required(g, formals, i) != 0
-            status := 5
+            if: code_actuals = 0 || lmx_graph_actuals_may_assign(g, expression, lmx_graph_formal_name_at(g, formals, i)) = 0
+                status := 5
+            ---
+        ---
         i := i + 1U
     return: status
 end: lmx_graph_bind_formals
@@ -9716,19 +10084,24 @@ fn: lmx_graph_eval_call_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: expression
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     size_t: count (cast: (size_t) c.lmx_graph_count(expression))
     size_t: i 0U
-    c.LmxWalkValue@: values (cast: (c.LmxWalkValue@) c.calloc(count + 1U, c.sizeof(c.LmxWalkValue)))
-    size_t@: bindings (cast: (size_t@) c.calloc(count + 1U, sizeof(size_t)))
+    c.Lmx@: data c.lmx_graph_method_data(g, code)
+    size_t: width lmx_graph_formal_width(g, data)
+    if: width < count
+        width := count
+    c.LmxWalkValue@: values (cast: (c.LmxWalkValue@) c.calloc(width + 1U, c.sizeof(c.LmxWalkValue)))
+    size_t@: bindings (cast: (size_t@) c.calloc(width + 1U, sizeof(size_t)))
     @: actual void 0
     c.LmxWalkValue: candidate
     @: raw void 0
     int: status 4
     c.LmxExecutionRoots: actual_roots
     c.LmxExecutionRoots: scope_roots
+    c.LmxExecutionRoots: write_roots
     c.LmxExecutionRoots@: roots_mark c.lmx_execution_roots_mark(g\arena)
     # Earlier actuals remain live while a later actual calls arbitrary code.
     # The calloc span starts empty; admission fills each existing slot once.
     c.lmx_execution_roots_push(g\arena, @ scope_roots, 0, 0U, 0, 0U, (cast: (@) scope), 0)
-    c.lmx_execution_roots_push(g\arena, @ actual_roots, (cast: (@) values), count, 0, 0U, (cast: (@) code), 0)
+    c.lmx_execution_roots_push(g\arena, @ actual_roots, (cast: (@) values), width, 0, 0U, (cast: (@) code), 0)
     if: values != 0 && bindings != 0
         status := lmx_graph_bind_call(g, scope, code, expression, bindings)
     if: status = 0 && bindings[count] != 0U
@@ -9744,18 +10117,34 @@ fn: lmx_graph_eval_call_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: expression
         c.free((cast: (@) values))
         c.free((cast: (@) bindings))
         return: status
+    c.LmxGraphActualWrites: writes
+    @: prior void (cast: (@) g\actual_writes)
+    c.memset((cast: (@) (@ writes)), 0, c.sizeof(c.LmxGraphActualWrites))
+    if: status = 0
+        status := lmx_graph_prepare_actual_writes(g, scope, code, data, expression, width, @ writes, @ write_roots)
     while: i < count && status = 0
         raw := c.lmx_graph_get_in(g, expression, i)
         if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U)) = state\w_assign
             raw := c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 2U)
         status := lmx_graph_read_actual_value(g, scope, code, bindings[i], raw, values + i)
+        if: status = 0
+            lmx_graph_record_actual_value(g, code, bindings[i], values + i)
+        ---
         i := i + 1U
+    ---
+    g\actual_writes := prior
+    if: status = 0 && writes\values != 0
+        status := lmx_graph_check_actual_writes(g, @ writes)
+        if: status = 0
+            count := lmx_graph_collect_actual_values(@ writes, values, bindings)
+        ---
     ---
     if: status = 0
         status := lmx_graph_invoke_values(g, code, values, count, bindings, out)
     c.lmx_execution_roots_restore(g\arena, roots_mark)
     c.free((cast: (@) values))
     c.free((cast: (@) bindings))
+    lmx_graph_dispose_actual_writes(@ writes)
     return: status
 end: lmx_graph_eval_call_value
 
@@ -9810,6 +10199,12 @@ fn: lmx_graph_eval_record (c.LmxGraph@: g; c.Lmx@: scope; @: raw; c.LmxWalkValue
     int: grouped 0
     if: g = 0 || out = 0
         return: 4
+    if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_count((cast: (c.Lmx@) raw)) = 3U
+        word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U))
+        if: word = state\w_assign || c.lmx_expr_compound_base(word) != 0
+            return: lmx_graph_eval_assignment_value(g, scope, (cast: (c.Lmx@) raw), -1, out)
+        ---
+    ---
     if: c.lmx_expr_conditional_form(g, raw) != 0
         return: lmx_graph_eval_chain_value(g, scope, (cast: (c.Lmx@) raw), out)
     status := lmx_graph_mixed_region(g, scope, raw, out, @ grouped)
@@ -10602,9 +10997,9 @@ fn: lmx_graph_eval_value (c.LmxGraph@: g; c.Lmx@: scope; @: raw; @@: out) int
         return: lmx_graph_result_cell(g, @ result, out)
     ---
     if: kind = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_count((cast: (c.Lmx@) raw)) = 3U
-        word := c.lmx_expr_compound_base(c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U)))
-        if: word != 0
-            status := lmx_graph_eval_compound(g, scope, (cast: (c.Lmx@) raw), word, -1, @ result)
+        word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U))
+        if: word = state\w_assign || c.lmx_expr_compound_base(word) != 0
+            status := lmx_graph_eval_assignment_value(g, scope, (cast: (c.Lmx@) raw), -1, @ result)
             if: status != 0
                 return: status
             return: lmx_graph_result_cell(g, @ result, out)
@@ -11058,11 +11453,12 @@ fn: lmx_graph_eval_number (c.LmxGraph@: g; c.Lmx@: scope; @: raw; int@: out) int
             return: 0
         ---
     ---
-    if: count = 3U && c.lmx_expr_compound_base(c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, expression, 0U))) != 0
-        status := lmx_graph_eval_value(g, scope, raw, @ value)
+    char@: assigned c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, expression, 0U))
+    if: count = 3U && (assigned = state\w_assign || c.lmx_expr_compound_base(assigned) != 0)
+        status := lmx_graph_eval_assignment_value(g, scope, expression, -1, @ result)
         if: status != 0
             return: status
-        return: c.lmx_graph_int_value(g, value, out)
+        return: lmx_graph_result_int(g, @ result, out)
     ---
     # A field path gives the int of its place; the index of a Structure gives an address, which has no int (answer 1).
     if: count = 3U && (word = state\w_deref || word = state\w_index)
@@ -11474,6 +11870,9 @@ fn: lmx_graph_pair_written (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@:
                 else:
                     status := lmx_graph_read_actual_value(g, scope, code, bindings[i], raw, values + i)
         ---
+        if: status = 0 && run != 0
+            lmx_graph_record_actual_value(g, code, bindings[i], values + i)
+        ---
         i := i + 1U
     if: status = 0
         stage[0] := 0
@@ -11749,24 +12148,43 @@ fn: lmx_graph_call_selected (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@
     int: stage 0
     int: status 4
     c.LmxExecutionRoots: actual_roots
+    c.LmxExecutionRoots: write_roots
     c.LmxExecutionRoots@: roots_mark 0
+    c.LmxGraphActualWrites: writes
+    @: prior void 0
+    size_t: supplied_count 0U
     if: opened != 0
         return: lmx_graph_call_single_record(g, code, whole, out)
     if: width < count
         width := count
     values := (cast: (c.LmxWalkValue@) c.calloc(width + 1U, c.sizeof(c.LmxWalkValue)))
     bindings := (cast: (size_t@) c.calloc(width + 1U, sizeof(size_t)))
+    c.memset((cast: (@) (@ writes)), 0, c.sizeof(c.LmxGraphActualWrites))
     roots_mark := c.lmx_execution_roots_mark(g\arena)
-    c.lmx_execution_roots_push(g\arena, @ actual_roots, (cast: (@) values), count, 0, 0U, (cast: (@) code), 0)
+    c.lmx_execution_roots_push(g\arena, @ actual_roots, (cast: (@) values), width, 0, 0U, (cast: (@) code), 0)
     if: values != 0 && bindings != 0
-        status := lmx_graph_pair_written(g, scope, code, expression, whole, values, bindings, @ stage, 1, carry)
+        prior := (cast: (@) g\actual_writes)
+        status := lmx_graph_prepare_actual_writes(g, scope, code, c.lmx_graph_method_data(g, code), expression, width, @ writes, @ write_roots)
+        if: status = 0
+            status := lmx_graph_pair_written(g, scope, code, expression, whole, values, bindings, @ stage, 1, carry)
+        ---
+        g\actual_writes := prior
+    ---
     if: status = 0 && stage != 0
         status := 5
+    supplied_count := count
+    if: status = 0 && writes\values != 0
+        status := lmx_graph_check_actual_writes(g, @ writes)
+        if: status = 0
+            supplied_count := lmx_graph_collect_actual_values(@ writes, values, bindings)
+        ---
+    ---
     if: status = 0
-        status := lmx_graph_invoke_values(g, code, values, count, bindings, out)
+        status := lmx_graph_invoke_values(g, code, values, supplied_count, bindings, out)
     c.lmx_execution_roots_restore(g\arena, roots_mark)
     c.free((cast: (@) values))
     c.free((cast: (@) bindings))
+    lmx_graph_dispose_actual_writes(@ writes)
     return: status
 
 # Does a call of name with the actuals args go through the selection (lmx_graph_eval_selected)? The emitter asks it at
@@ -12394,6 +12812,7 @@ fn: lmx_graph_actual_receive (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx
         if: pending[0] != 0 && p != actuals\used
             actuals\named := 1
         ---
+        lmx_graph_record_actual_value(g, code, slot, actuals\values + actuals\used)
         actuals\seen[slot] := 1
         actuals\bindings[actuals\used] := slot
         actuals\used := actuals\used + 1U
@@ -12407,19 +12826,6 @@ end: lmx_graph_actual_receive
 fn: lmx_graph_eval_structural (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: given_code; c.Lmx@: expression; int: want_result; c.LmxWalkValue@: out; int: by_name) int
     c.Lmx@: code (cast: (c.Lmx@) c.lmx_graph_target(g, (cast: (@) given_code)))
     c.Lmx@: data 0
-    char@: result 0
-    c.Lmx@: described 0
-    c.LmxGraphActuals: storage
-    c.LmxGraphActuals@: actuals @ storage
-    c.LmxGraphInputCursor: cursor
-    c.LmxExecutionRoots: code_root
-    c.LmxExecutionRoots: values_root
-    c.LmxExecutionRoots@: mark 0
-    char@: pending 0
-    size_t: width 0U
-    size_t: i 0U
-    int: next 1
-    int: status 0
     if: out = 0 || c.lmx_graph_kind(g, (cast: (@) code)) != 4
         return: 5
     ---
@@ -12431,6 +12837,28 @@ fn: lmx_graph_eval_structural (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: given_code
     if: data = code || c.lmx_graph_method(g, code) != 0
         return: lmx_graph_eval_launch_given(g, scope, expression, code)
     ---
+    return: lmx_graph_eval_structural_fields(g, scope, code, data, expression, want_result, out)
+end: lmx_graph_eval_structural
+
+# Written actual fields have their own scope. Their receiving places are those
+# of the already chosen DATA, and their CODE identity is fixed before a field runs.
+fn: lmx_graph_eval_structural_fields (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@: data; c.Lmx@: expression; int: want_result; c.LmxWalkValue@: out) int
+    char@: result 0
+    c.Lmx@: described 0
+    c.LmxGraphActuals: storage
+    c.LmxGraphActuals@: actuals @ storage
+    c.LmxGraphInputCursor: cursor
+    c.LmxExecutionRoots: code_root
+    c.LmxExecutionRoots: values_root
+    c.LmxExecutionRoots: write_roots
+    c.LmxGraphActualWrites: writes
+    @: prior void 0
+    c.LmxExecutionRoots@: mark 0
+    char@: pending 0
+    size_t: width 0U
+    size_t: i 0U
+    int: next 1
+    int: status 0
     c.LmxGraphReceivedData: received
     c.LmxExecutionRoots: received_roots
     status := lmx_graph_receive_data(g, data, @ received, @ received_roots)
@@ -12460,18 +12888,27 @@ fn: lmx_graph_eval_structural (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: given_code
             status := 5
         ---
     ---
+    c.memset((cast: (@) (@ writes)), 0, c.sizeof(c.LmxGraphActualWrites))
     mark := c.lmx_execution_roots_mark(g\arena)
     if: status = 0
         c.lmx_execution_roots_push(g\arena, @ code_root, 0, 0U, 0, 0U, (cast: (@) code), 0)
         c.lmx_execution_roots_push(g\arena, @ values_root, (cast: (@) actuals\values), width, 0, 0U, (cast: (@) data), 0)
-        status := lmx_graph_actual_sequence(g, scope, code, data, expression, actuals, 0, @ pending)
+        prior := (cast: (@) g\actual_writes)
+        status := lmx_graph_prepare_actual_writes(g, scope, code, data, expression, width, @ writes, @ write_roots)
+        if: status = 0
+            status := lmx_graph_actual_sequence(g, scope, code, data, expression, actuals, 0, @ pending)
+        ---
+        g\actual_writes := prior
         while: status = 0 && i < actuals\input_count
             c.LmxGraphInput@: input actuals\inputs + i
             size_t: slot input\formal
-            if: actuals\seen[slot] = 0 && lmx_graph_formal_required(g, data, slot) != 0
+            if: actuals\seen[slot] = 0 && (writes\values = 0 || writes\supplied[slot] = 0) && lmx_graph_formal_required(g, data, slot) != 0
                 status := 5
             ---
             i := i + 1U
+        ---
+        if: status = 0 && writes\values != 0
+            actuals\used := lmx_graph_collect_actual_values(@ writes, (cast: (c.LmxWalkValue@) actuals\values), (cast: (size_t@) actuals\bindings))
         ---
         if: status = 0
             status := lmx_graph_run_prepared(g, code, data, (cast: (c.LmxWalkValue@) actuals\values), (cast: (size_t) actuals\used), (cast: (size_t@) actuals\bindings), want_result, out)
@@ -12482,9 +12919,10 @@ fn: lmx_graph_eval_structural (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: given_code
     c.free((cast: (@) actuals\values))
     c.free((cast: (@) actuals\seen))
     c.free((cast: (@) actuals\inputs))
+    lmx_graph_dispose_actual_writes(@ writes)
     lmx_graph_release_data(g, @ received)
     return: status
-end: lmx_graph_eval_structural
+end: lmx_graph_eval_structural_fields
 
 # The same selected head uses the existing callable binder/admission, or the
 # ordinary launch contract. A value context requires a declared result before
@@ -12988,6 +13426,9 @@ fn: lmx_graph_call_explicit (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: chosen; int:
     if: c.lmx_graph_kind(g, (cast: (@) chosen)) != 4
         return: 5
     data := (cast: (c.Lmx@) chosen\parent)
+    if: supplied != 0 && written != 0
+        return: lmx_graph_eval_structural_fields(g, scope, chosen, data, (cast: (c.Lmx@) whole\ref), want_result, out)
+    ---
     c.LmxGraphReceivedData: received
     c.LmxExecutionRoots: received_roots
     status := lmx_graph_receive_data(g, data, @ received, @ received_roots)
@@ -16599,6 +17040,7 @@ fn: lmx_graph_written_of (c.LmxGraph@: g; c.Lmx@: holder; size_t: index) @
 fn: lmx_graph_record_effect (c.LmxGraph@: g; @: raw; int: contract) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     c.Lmx@: record 0
+    char@: operator 0
     size_t: i 0U
     if: c.lmx_graph_kind(g, raw) != 4
         return: 0
@@ -16607,9 +17049,14 @@ fn: lmx_graph_record_effect (c.LmxGraph@: g; @: raw; int: contract) int
         return: 1
     if: contract = 2 && lmx_graph_written_group(g, raw) != 0
         return: 0
-    record := (cast: (c.Lmx@) raw)
-    if: c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_count(record) != 0U && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, record, 0U)) = state\w_assign
+    if: c.lmx_expr_update_form(g, raw, 0) != 0
         return: 1
+    record := (cast: (c.Lmx@) raw)
+    if: c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_count(record) != 0U
+        operator := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, record, 0U))
+        if: operator = state\w_assign || c.lmx_expr_compound_base(operator) != 0
+            return: 1
+    ---
     while: i < c.lmx_graph_count(record)
         if: lmx_graph_record_effect(g, c.lmx_graph_get_in(g, record, i), 0) != 0
             return: 1

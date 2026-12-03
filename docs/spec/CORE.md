@@ -96,7 +96,7 @@ A runtime operation can allocate the values and graph nodes required for its res
 A Structure is an ordered collection of fields holding references to values.
 Lexical nesting forms a forest, while stored references may add sharing and cycles.
 Placing a reference in another container does not reparent its target;
-`sys\changeParent(Struct, Parent)` stores a new parent, and `moveField`
+`sys\changeParent(@Struct, @Parent)` stores a new parent, and `moveField`
 moves a Structure in the lexical tree. Names
 belong to the existing address-to-name representation; they are not extra
 fields inserted into every value.
@@ -468,7 +468,7 @@ or implicit compilation on a failed native lookup. The current
 [call-frame contract](LMX_semantics.en.md#call-frame-20261115) and
 [editing API](LMX_semantics.en.md#edit-api) define the detailed boundary.
 
-`sys\compile` explicitly checks/prepares the selected graph, translates through L1/C, runs its required
+`sys\compile(@S)` takes the address of the named Structure `S`. It explicitly checks/prepares the selected graph, translates through L1/C, runs its required
 build/test phase in interpretation mode on the graph being accepted, and only after the tests pass invokes the host toolchain and installs
 successful native descriptors in the call tables. That check phase may execute
 checkers and their candidate calls; compile does not launch the selected graph's

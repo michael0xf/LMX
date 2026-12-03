@@ -139,7 +139,7 @@ adds no permanently nonreplaceable code category or special mutation-only API. F
 local. Explicit qualification/protection contracts are separate from representation. Graph writes are not
 tracked for native, do not check future executability, and do not start compilation automatically. The builder and explicitly invoked sys tools check
 a clean graph. The walker executes admissible L3; explicit compilation updates machine execution.
-`sys\toLmx(S)` saves selected S in its current form, without reconstructing earlier source.
+`sys\toLmx(@S)` saves selected S in its current form, without reconstructing earlier source.
 See [semantics](LMX_semantics.en.md#source-codec).
 
 <a id="get-descriptor"></a>
@@ -203,6 +203,7 @@ The TypeRef migration is **DOC_SPEC_ADDITION_ONLY**; production acceptance **NOT
 <a id="header-receivers"></a>
 ### 2.3. Reading the header and service tables
 
+Here `S` is a variable holding a pointer to a Structure or an Array value accepted by the query. For a named Structure `Tree`, write `parent(@Tree)`.
 parent(S), length(S), sys\storage(S) directly read parent, length, storage.
 sys\native(S) returns the ordinary native descriptor from call tables, including signature variants,
 or 0 when absent. For dynamic Arrays only, sys\capacity(S) consults the optional
@@ -212,7 +213,7 @@ These queries construct no auxiliary descriptor. Every zero-argument form select
 code requires an explicit argument. R0 has no artificial DATA for these queries. Resolved system queries retain their contracts in DATA as well. A path such as `D\for` selects an actually stored field; path lookup does not execute its source or reclassify a receiver application as a declaration.
 Ordinary paths S\parent, S\length, and S\storage select written fields without pseudo-fields. `S\rank` and `S\shape` likewise gain no service meaning.
 
-sys\changeParent(Struct, Parent) stores Parent into the parent header field of Struct and changes nothing else.
+sys\changeParent(@Struct, @Parent) stores Parent into the parent header field of Struct and changes nothing else.
 moveField moves the Structure into the element Parent[index], changes its parent and
 empties the element of the former parent. [Norm](LMX_semantics.en.md#system-change-parent).
 
@@ -825,7 +826,7 @@ caller: resumption uses the state of the saved activation and the ordinary lifet
 <a id="explicit-compilation"></a>
 ### 11.1. Explicit compilation and direct native calls
 
-`sys\compile(S)` includes clean-graph construction/checking (from sources only when they are given; an already built runtime or clean graph is used as it is), L1/C generation, the required build tests, which run in interpretation mode on the graph being accepted, and only after they pass machine compilation and registration of resulting variants in call tables. Construction/checking executes no program, initializer or test; the separate test phase interprets the graph being accepted and executes only the checks reached through ordinary build/receiver contracts; the candidate and helper calls of a check follow ordinary dispatch inside that interpreted run, which is not a bypass of the interpreted mode. Compilation does not launch S's application entry. The build chain reuses working builder code; at run time the translation and machine compilation are planned to be done by the separate SLJIT module ([runtime backend](kernel-implementation.en.md#runtime-backend)). sys\translate returns L1 and errors, not LMX or installed native. Failed compilation, including a failed test, installs no new entry and does not undo the effects of the code already executed; no candidate copy, snapshot or rollback of the graph is made, and a test copies explicitly when it needs isolation ([acceptance boundary](kernel-implementation.en.md#acceptance-boundary)).
+`sys\compile(@S)` includes clean-graph construction/checking (from sources only when they are given; an already built runtime or clean graph is used as it is), L1/C generation, the required build tests, which run in interpretation mode on the graph being accepted, and only after they pass machine compilation and registration of resulting variants in call tables. Construction/checking executes no program, initializer or test; the separate test phase interprets the graph being accepted and executes only the checks reached through ordinary build/receiver contracts; the candidate and helper calls of a check follow ordinary dispatch inside that interpreted run, which is not a bypass of the interpreted mode. Compilation does not launch S's application entry. The build chain reuses working builder code; at run time the translation and machine compilation are planned to be done by the separate SLJIT module ([runtime backend](kernel-implementation.en.md#runtime-backend)). sys\translate returns L1 and errors, not LMX or installed native. Failed compilation, including a failed test, installs no new entry and does not undo the effects of the code already executed; no candidate copy, snapshot or rollback of the graph is made, and a test copies explicitly when it needs isolation ([acceptance boundary](kernel-implementation.en.md#acceptance-boundary)).
 
 Known native code calls the known variant directly in C with actual and hidden arguments.
 That call needs no graph packaging, call-table lookup, or universal trampoline.

@@ -635,29 +635,29 @@ Library:
     Inputs:
         int: n
         return: int
-    TransformSignature :: Inputs
+    TransformSignature :: @Inputs
     Transform:
         int: n
         return: int
         apply:
             return: n * 3
     ---
-    @TransformSignature: selected Transform\apply
+    @TransformSignature: selected @Transform\apply
 
 Use:
-    import: Library
+    import: @Library
     return: int
     demo:
-        @TransformSignature: chosen Transform\apply
+        @TransformSignature: chosen @Transform\apply
         return: chosen(4) + factor
 ```
 Expect **15**. `factor`, `Inputs`, `TransformSignature` and `Transform` become imported names. `mutableValue` and `selected` do not. Nested `n`, `return` and `apply` are not lifted into `Use`; the actual parent of the chosen callable remains `Library\Transform`. This is namespace import, not graph copying or parent replacement.
 
 Negative fixtures directly reading bare `mutableValue` or `selected` in `Use\demo`, with no other source in scope, must fail at the ordinary reached name resolution. Do not claim a negative test from a dead branch.
 
-Multi-source variant: supply another Structure containing `const: int: bias 2`, replace the import with `import(Library Extra)`, and add `bias` to the final expression. Expect `17`, with the original imported parents preserved. Exercise the import both in `Use`'s DATA and as reached code in `demo`; its source arguments use ordinary CODE processing in both placements. The written import record stays in the source graph.
+Multi-source variant: supply another Structure containing `const: int: bias 2`, replace the import with `import(@Library @Extra)`, and add `bias` to the final expression. Expect `17`, with the original imported parents preserved. Exercise the import both in `Use`'s DATA and as reached code in `demo`; its source arguments use ordinary CODE processing in both placements. The written import record stays in the source graph.
 
-In a nested-consumer harness, `f(import(Library Extra))` supplies its stream to `f` only; it must not also install the imported names in the caller as an extra effect. For a one-written-source fixture whose W and E readings both admit the sources, require ordinary ambiguity, not an import-specific preference for W. The multi-source example above is not such an ambiguity fixture.
+In a nested-consumer harness, `f(import(@Library @Extra))` supplies its stream to `f` only; it must not also install the imported names in the caller as an extra effect. For a one-written-source fixture whose W and E readings both admit the sources, require ordinary ambiguity, not an import-specific preference for W. The multi-source example above is not such an ambiguity fixture.
 
 **Basis:** [import of a model, a named signature and an implementation](../LMX_semantics.en.md#import-model-signature); the [observations I01–I09](../LMX_semantics.en.md#declaration-observations); [import](../LMX_semantics.en.md#import-receiver); [streams and expression grouping](../LMX_semantics.en.md#composition).
 
@@ -1689,7 +1689,7 @@ Commissioning:
         int: off_seen candidate\observe()
         return: on_ack = 1 && on_seen = 1 && off_ack = 1 && off_seen = 0
 ```
-For each row, create a fresh candidate with `@: device (merge(Indicator; (int: fault F)))`, where F is the row's fault value, and call `Commissioning\check(candidate := device)` with that reference.
+For each row, create a fresh candidate with `@: device (merge(@Indicator; (int: fault F)))`, where F is the row's fault value, and call `Commissioning\check(candidate := device)` with that reference.
 
 | Fault | Meaning in this fixture | Verdict | Final `commanded` | Final `sensed` | Writes / reads | Trace |
 |---:|---|---:|---:|---:|---|---:|
@@ -2541,7 +2541,7 @@ For whole structure delivery use an explicit pointer, for example `f(arg0 := @So
 
 **Kind:** graph fixture. **Sources:** [SEM] §§20, 22–23.
 
-Build an admitted `independent: immutable` branch `E` and a mutable template `T` with a reference to `E` and an ordinary mutable numeric field `count = 2`. Construct `A = (copy(T))` and `B = (copy(T))`.
+Build an admitted `independent: immutable` branch `E` and a mutable template `T` with a reference to `E` and an ordinary mutable numeric field `count = 2`. Construct `A = (copy(@T))` and `B = (copy(@T))`.
 
 **Expected:** both references to `E` retain its original address. Mutable
 records referenced by copied slots are shared as well: writing the pointed
@@ -2759,7 +2759,7 @@ RevisionUnit:
 1. Explicitly compile `RevisionUnit` and enter through `caller`; expect `8`.
 2. Through ordinary graph editing, replace `target`'s executable return expression with the expression returning `9`. Keep the target occurrence and compatible call contract. Record that the graph changed.
 3. Verify that this write itself neither clears native entries nor invokes compilation. **Do not assert an intermediate call result:** the documents leave pre-boundary executable-edit timing unspecified.
-4. Successfully execute `sys\compile(RevisionUnit)`, then reach `sys\endturn()` through the ordinary exit mechanism.
+4. Successfully execute `sys\compile(@RevisionUnit)`, then reach `sys\endturn()` through the ordinary exit mechanism.
 5. Enter `RevisionUnit\caller()` on the next scheduled turn; expect `10`.
 
 No hidden code snapshot or automatic reverse-dependency invalidation is needed to satisfy the case.
@@ -2776,7 +2776,7 @@ The test must not claim that replacing one target table entry retroactively patc
 
 **Kind:** native table observation. **Sources:** [SEM] §20, “Native implementation reuse and copied callable occurrences”.
 
-Compile a source Structure containing methods, record the call-table registrations, and obtain `(copy(Source))` from that graph as a new grouped result.
+Compile a source Structure containing methods, record the call-table registrations, and obtain `(copy(@Source))` from that graph as a new grouped result.
 
 **Expected:** distinct result storage slots retaining the same stored method and data addresses. Their targets and actual parents remain unchanged. Copy invokes no compiler and creates no new method occurrence requiring a new native registration. Explicit new graph construction, modification and compilation follow their own contracts; copied slots do not imply independently cloned mutable state.
 
@@ -2842,7 +2842,7 @@ Test the same small graph under three operations:
 | Operation | Identity and ownership observation |
 |---|---|
 | ordinary reference passing within one owner | same graph; same structural parent |
-| `(copy(Template))` or a new executing Message from an explicitly supplied template | new slot sequence with stored addresses retained; a new Message uses its separate construction/ownership contract |
+| `(copy(@Template))` or a new executing Message from an explicitly supplied template | new slot sequence with stored addresses retained; a new Message uses its separate construction/ownership contract |
 | supported transfer of a non-executing letter's storage | storage/addresses preserved; one owner after transfer; structural parent unchanged |
 
 Retain a result reference across an ordinary function return and confirm it stays reachable without an implicit return-time copy. After all ordinary roots are released, test collection at the specified end-of-turn boundary. Do not infer lifetime of an escaped pointer to a completed native activation from graph reachability.
@@ -2869,8 +2869,8 @@ V05 instruments these distinct events rather than assigning one global count to 
 | Earlier corpus form or claim | Current contract used here |
 |---|---|
 | `reference/` document paths and old exported-file line numbers | Bundled `docs/` paths; stable sections/anchors |
-| Single-source `merge(Source)` intended to make one object | `(copy(Source))` |
-| Multi-source `merge(Model Values)` intended as one reference or returned Structure | `(merge(Model Values))` |
+| Single-source `merge(Source)` intended to make one object | `(copy(@Source))` |
+| Multi-source `merge(Model Values)` intended as one reference or returned Structure | `(merge(@Model @Values))` |
 | DATA placement gives import/copy/merge DATA arguments | All three consume sources under their contract; expression grouping preserves each array boundary in every placement |
 | Copying or merging directly overwrites the receiving source graph | The receiver remains written; its result stream is consumed through namespace |
 | Separate streams overlay the destination using merge's model-slot rule | Only one merge's explicit sources participate in its overlay; normal DATA repetition governs separate streams |

@@ -13,6 +13,8 @@
     python -I -B prepare_graph_rows.py --operator-consumption GRAPH_C5JOINT2 NEW_DIR
     python -I -B prepare_graph_rows.py --coordinates GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --canonical-splice GRAPH NEW_DIR
+    python -I -B prepare_graph_rows.py --compound-numeric GRAPH NEW_DIR
+    python -I -B prepare_graph_rows.py --priority-query GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --compound-places GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --declaration-forms GRAPH MIGRATED_SOURCE NEW_DIR
     python -I -B prepare_graph_rows.py --deref-places GRAPH_C5DIR2 NEW_DIR
@@ -243,6 +245,48 @@ def prepare_canonical_splice(tool, out):
     write_fixtures(out, entries)
 
 
+def prepare_compound_numeric(tool, out):
+    run_graph = runpy.run_path(str(CONTROLS.parent / "probes.py"))["run_graph"]
+    work = out / "baseline"
+    work.mkdir(parents=True, exist_ok=False)
+    # phase, returned observation, stored x, stored y, RHS calls
+    cases = {
+        "local": (0, 9, 6, 2, 0), "through_pointer": (0, 9, 9, 2, 0),
+        "old_value": (0, 11, 11, 2, 1), "result": (0, 10, 9, 2, 0),
+        "immediate": (0, 10, 9, 2, 0), "right": (0, 12, 12, 6, 0),
+        "skipped": (0, 0, 6, 2, 0), "unknown": (3, 0, 6, 2, 0),
+        "failed": (6, 0, 6, 2, 0), "overflow": (6, 0, 2147483647, 2, 0),
+        "operation": None,
+    }
+    operations = {
+        "add": ("+=", 9), "subtract": ("-=", 3), "multiply": ("*=", 18),
+        "divide": ("/=", 2), "remainder": ("%=", 0), "shift_left": ("<<=", 48),
+        "shift_right": (">>=", 0), "and": ("&=", 2), "or": ("|=", 7),
+        "xor": ("^=", 5), "power": ("**=", 216),
+    }
+    entries = []
+
+    def pin(name, entry, data, outcome):
+        phase, seen, x, y, calls = outcome
+        stem = "compound_numeric_" + name
+        graph = unexecuted_graph(run_graph, tool, work, stem, data)
+        for field, value, initial in (("seen", seen, 0), ("x", x, 6), ("y", y, 2), ("calls", calls, 0)):
+            graph = set_observation(graph, field, value, initial=initial)
+        entries.append((stem, "Case\\" + entry, f"1 1 {phase}" if phase else "0 1 0", data, graph))
+
+    for name, data in split_programs("compound_numeric_place.lm3", cases):
+        if name != "operation":
+            pin(name, name, data, cases[name])
+            continue
+        operation = rb"Observed\x += 3"
+        if data.count(operation) != 1:
+            raise ValueError("expected one selected operation in the numeric control")
+        for label, (spelling, value) in operations.items():
+            source = data.replace(operation, rb"Observed\x " + spelling.encode() + b" 3")
+            pin(label, name, source, (0, value, value, 2, 0))
+    write_fixtures(out, entries)
+
+
 def prepare_compound_places(tool, out):
     run_graph = runpy.run_path(str(CONTROLS.parent / "probes.py"))["run_graph"]
     work = out / "baseline"
@@ -452,6 +496,8 @@ if __name__ == "__main__":
         prepare_coordinates(*(Path(value).resolve() for value in sys.argv[2:]))
     elif len(sys.argv) == 4 and sys.argv[1] == "--canonical-splice":
         prepare_canonical_splice(*(Path(value).resolve() for value in sys.argv[2:]))
+    elif len(sys.argv) == 4 and sys.argv[1] == "--compound-numeric":
+        prepare_compound_numeric(*(Path(value).resolve() for value in sys.argv[2:]))
     elif len(sys.argv) == 4 and sys.argv[1] == "--compound-places":
         prepare_compound_places(*(Path(value).resolve() for value in sys.argv[2:]))
     elif len(sys.argv) == 4 and sys.argv[1] == "--operator-consumption":
@@ -460,6 +506,16 @@ if __name__ == "__main__":
                  ("argument", 0, (9, 1, 0, 9)), ("skipped", 0, (0, 0, 0, 0))]
         prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(), "link_operator_consumption",
                              "link_consumption_", ("seen", "calls", "reads", "place"), cases)
+    elif len(sys.argv) == 4 and sys.argv[1] == "--priority-query":
+        cases = [
+            ("plus", 0, (100, 0)), ("minus", 0, (100, 0)), ("times", 0, (110, 0)),
+            ("power", 0, (131, 0)), ("named", 0, (100, 0)), ("stored", 0, (100, 0)),
+            ("computed", 0, (100, 1)), ("user", 0, (120, 0)), ("quoted", 3, (0, 0)),
+            ("nul", 3, (0, 0)), ("missing", 3, (0, 0)), ("unsuitable", 4, (0, 0)),
+            ("wrong_type", 4, (0, 0)), ("two", 5, (0, 0)),
+        ]
+        prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(),
+                             "operator_priority_query", "priority_query_", ("seen", "calls"), cases)
     elif len(sys.argv) == 4 and sys.argv[1] == "--operator-priority":
         outcomes = {"lower": (14, 1, 0), "higher": (20, 1, 0), "right": (14, 1, 0),
                     "left": (20, 1, 0), "computed": (20, 1, 1), "lazy": (0, 0, 0), "ordinary": (14, 0, 0)}

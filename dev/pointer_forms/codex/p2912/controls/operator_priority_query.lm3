@@ -1,0 +1,53 @@
+Observed:
+    int: seen 0
+    int: calls 0
+Keys:
+    [1]char: plus_key [43]
+    return: []char
+    give:
+        Observed\calls := Observed\calls + 1
+        return: Keys\plus_key
+    end: give
+LocalOps:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY 120
+    return: int
+    custom:
+        Observed\calls := Observed\calls + 1
+        return: \left + \right
+    query:
+        return: sys\priority("custom")
+    end: query
+Plain: 3 4
+
+Case:
+    plus:
+        Observed\seen := sys\priority("+")
+    minus:
+        Observed\seen := sys\priority("-")
+    times:
+        Observed\seen := sys\priority("*")
+    power:
+        Observed\seen := sys\priority("**")
+    named:
+        Observed\seen := sys\priority(name := "+")
+    stored:
+        Observed\seen := sys\priority(Keys\plus_key)
+    computed:
+        Observed\seen := sys\priority(Keys\give())
+    user:
+        Observed\seen := LocalOps\query()
+    quoted:
+        Observed\seen := sys\priority("`+`")
+    nul:
+        Observed\seen := sys\priority("+\0")
+    missing:
+        Observed\seen := sys\priority("NoSuchOperand")
+    unsuitable:
+        Observed\seen := sys\priority("Plain")
+    wrong_type:
+        Observed\seen := sys\priority(3)
+    two:
+        Observed\seen := sys\priority(Keys\give(); "+")

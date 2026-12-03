@@ -1062,7 +1062,7 @@ Import выбирает допущенные корневые константн
 
 Чтение последовательности сохраняет исходный граф, порядок полей, тождество и лексических владельцев. Оно не вызывает безымянную Structure и не исполняет инициализаторы формалов. Исполнение безымянного тела CODE/Expression идёт на месте, а не вызовом callable или новой активацией.
 
-Общий группировщик выделяет отдельные Expression и обрабатывает содержимое каждой группы в её собственной области. Ссылка lmx на данные и вычисленный результат сохраняют своё вхождение; их поля не вставляются в окружающий поток. Одноэлементные атомные группы прозрачны, пустые и многополевые группы сохраняют границу. Целый структурный указатель передаётся как `@Struct`. Цель одна, DATA-места и их порядок известны. Роли аргументов и время эффектов определяет выбранный потребитель; эффекты не повторяются, невостребованные вхождения не исполняются заранее. См. [актуалы](#whole-arguments).
+Принимающая позиция определяет, когда читать непосредственные поля и вычислять выбранные аргументы. [Аргументы вызова](#whole-arguments)
 
 #### Анонимные Structure и позиции значений
 
@@ -1180,7 +1180,7 @@ F:
 
 Явные [copy и merge](#composition) поставляют поля результата по договору окружающего потребителя. `copy(@A)` принимает один источник и переносит хранимые адреса в отдельные принимающие слоты, сохраняя исходные записи и parent. `merge(@A @C)` принимает не менее двух источников и глубоко копирует используемый граф через одну карту, сохраняя внутреннюю общность целей и соответствующие скопированные связи parent. Назначение не является неявным источником/моделью. Безымянная группа результата — LMX-структура и массив; сама группа не выполняет ещё одно копирование. Вычисленный lmx после получения сохраняет собственную группу при дальнейшей обработке.
 
-Общий группировщик выделяет отдельные Expression и обрабатывает содержимое каждой группы в её собственной области. Ссылка lmx на данные и вычисленный результат сохраняют своё вхождение; их поля не вставляются в окружающий поток. Одноэлементные атомные группы прозрачны, пустые и многополевые группы сохраняют границу. Целый структурный указатель передаётся как `@Struct`. Цель одна, DATA-места и их порядок известны. Роли аргументов и время эффектов определяет выбранный потребитель; эффекты не повторяются, невостребованные вхождения не исполняются заранее. См. [актуалы](#whole-arguments).
+Ссылка на данные в источниках сохраняет границу целевой группы. [Аргументы вызова](#whole-arguments)
 
 Метод `@:` принимает объявляемое имя первым полем и создаёт новое место указателя по обычному [допуску](#admission). В сигнатуре он описывает требование входа. Существующее место меняется через `:=`, а не повторным объявлением. После допуска обращения используют разрешённые адреса без повторного поиска текста имени. Сохранённый указатель на метод b вызывается как `b: args`, `b(args)` или `(\b)(args)`; `\b(args)` разыменовывает результат вызова по обычным приоритетам. Унарный `@b` отдельно адресует ячейку переменной-указателя.
 
@@ -1211,7 +1211,7 @@ F:
 
 Входы корневого DATA доступны выбранному CODE; переменные и константы CODE сохраняют последовательную видимость. Настоящие вложенные объявления затеняют внешние места. Исходный граф сохраняет оба записанных вхождения метода, а локальные переменные CODE не становятся полями исходного DATA. P0 не классифицирует голову и не придумывает другого дерева для реализации этих правил.
 
-Общий группировщик выделяет отдельные Expression и обрабатывает содержимое каждой группы в её собственной области. Ссылка lmx на данные и вычисленный результат сохраняют своё вхождение; их поля не вставляются в окружающий поток. Одноэлементные атомные группы прозрачны, пустые и многополевые группы сохраняют границу. Целый структурный указатель передаётся как `@Struct`. Цель одна, DATA-места и их порядок известны. Роли аргументов и время эффектов определяет выбранный потребитель; эффекты не повторяются, невостребованные вхождения не исполняются заранее. См. [актуалы](#whole-arguments).
+Выбранный метод получает один упорядоченный список аргументов. [Связывание с DATA](#whole-arguments)
 
 При компиляции и исполнении вызова два разных объявления переменной с одним именем на одном лексическом уровне запрещены. Существующее место меняется присваиванием. Вложенное объявление затеняет внешнее. Повторное исполнение одного исходного объявления не является дубликатом и сохраняет свои обычные действия, в том числе вызов `bump()` в `int: x bump()`. Одноимённые поля графа выбираются путём `S\[index]field`, где выражение `index` возвращает `size_t`. В DATA `Struct1: Struct2` сохраняет связь со `Struct2` без копирования её полей; в CODE эта запись вызывает `Struct1`. `b(args)` вызывает сохранённый указатель на вызываемое или на Structure; число и нулевой указатель не вызываются. Двоеточие не заменяет `:=`. Вызов не добавляет скрытых мест в исходные DATA и CODE; локальные CODE принадлежат его активации. Исходный граф, последовательная видимость и переиспользование DATA сохраняются. См. [уровни объявлений](#shadowing-levels) и [правила кадра](#call-frame-20261115).
 
@@ -1610,7 +1610,7 @@ lexical owners. It does not call an anonymous Structure or execute formal
 initializers. Execution of an anonymous CODE/Expression body is in place, not
 a callable invocation or a new activation.
 
-The common grouper identifies separate Expressions and processes each group within its own boundary. A data lmx link and a computed result retain their occurrence; their fields are not inserted into the surrounding stream. Singleton atomic groups are transparent, while empty and multi-field groups retain their boundary. Pass a whole structural pointer as `@Struct`. There is one resolved target and one ordered DATA-place mapping. Argument roles and effect timing belong to the selected consumer; no effects are repeated or eagerly performed on unneeded occurrences. See [actuals](#whole-arguments).
+The receiver determines when to read immediate fields and evaluate selected arguments. [Call arguments](#whole-arguments)
 
 #### Anonymous Structures and value positions
 
@@ -1728,7 +1728,7 @@ The compiler checks declarations at each level of the DATA and CODE of a call. O
 
 Explicit [copy and merge](#composition) produce result fields under the surrounding consumer contract. `copy(@A)` accepts one source and copies held addresses into distinct receiving slots, retaining original records and parents. `merge(@A @C)` accepts at least two sources and deeply copies the used graph through one map, preserving internal sharing and the corresponding copied parent relationships. The destination is not an implicit source/model. An anonymous result group is an LMX Structure and Array; the group itself performs no additional copy. A computed lmx retains its own group in subsequent processing.
 
-The common grouper identifies separate Expressions and processes each group within its own boundary. A data lmx link and a computed result retain their occurrence; their fields are not inserted into the surrounding stream. Singleton atomic groups are transparent, while empty and multi-field groups retain their boundary. Pass a whole structural pointer as `@Struct`. There is one resolved target and one ordered DATA-place mapping. Argument roles and effect timing belong to the selected consumer; no effects are repeated or eagerly performed on unneeded occurrences. See [actuals](#whole-arguments).
+A data link used as a source preserves its target group. [Call arguments](#whole-arguments)
 
 The `@:` method takes the declaration name as its first field and creates the new pointer place under ordinary [admission](#admission). In a signature it describes an input requirement. An existing pointer place is updated by `:=`, not by another declaration. After admission, accesses use the resolved addresses without another textual name lookup. A stored method pointer b is invoked as `b: args`, `b(args)` or `(\b)(args)`; `\b(args)` dereferences the call result under ordinary precedence. Unary `@b` separately addresses the pointer variable's cell.
 
@@ -1759,7 +1759,7 @@ A headed structural form—parenthesized, short, or vertical—applies the same 
 
 Root DATA inputs are available to the selected CODE; CODE variables and constants retain sequential visibility. True nested declarations shadow outer places. The source graph retains both written method occurrences, and CODE locals do not become source DATA fields. P0 does not classify a head or invent a different tree to implement these rules.
 
-The common grouper identifies separate Expressions and processes each group within its own boundary. A data lmx link and a computed result retain their occurrence; their fields are not inserted into the surrounding stream. Singleton atomic groups are transparent, while empty and multi-field groups retain their boundary. Pass a whole structural pointer as `@Struct`. There is one resolved target and one ordered DATA-place mapping. Argument roles and effect timing belong to the selected consumer; no effects are repeated or eagerly performed on unneeded occurrences. See [actuals](#whole-arguments).
+The selected method receives one ordered argument list. [DATA binding](#whole-arguments)
 
 Compilation and execution of a call reject two distinct declarations of the same variable name at one lexical level. An existing place is changed by assignment. A nested declaration shadows the outer one. Repeated execution of one original declaration is not a duplicate and retains its ordinary effects, including `bump()` in `int: x bump()`. Same-named ordinary Structures are separate occurrences, selected explicitly by index. In DATA, `Struct1: Struct2` retains a link to `Struct2` without cloning its fields; in CODE it calls `Struct1`. `b(args)` calls a stored callable or Structure pointer; a number or a null pointer is not callable. Colon does not replace `:=`. A call appends no hidden places to source DATA or CODE; CODE locals belong to its activation. The source graph, sequential visibility and DATA reuse are retained. See [declaration levels](#shadowing-levels) and [frame rules](#call-frame-20261115).
 
@@ -6546,7 +6546,7 @@ List — обычная последовательность ссылок, оп�
 
 ### Построение, правила исходного текста и проверка
 
-Общий группировщик выделяет отдельные Expression и обрабатывает содержимое каждой группы в её собственной области. Ссылка lmx на данные и вычисленный результат сохраняют своё вхождение; их поля не вставляются в окружающий поток. Одноэлементные атомные группы прозрачны, пустые и многополевые группы сохраняют границу. Целый структурный указатель передаётся как `@Struct`. Цель одна, DATA-места и их порядок известны. Роли аргументов и время эффектов определяет выбранный потребитель; эффекты не повторяются, невостребованные вхождения не исполняются заранее. См. [актуалы](#whole-arguments).
+Порядок и момент вычисления операндов задаёт выбранный метод. [Аргументы вызова](#whole-arguments)
 
 Захват и порождённый исходный текст сохраняют фактических родителей, приватное состояние и обычные правила времени жизни. Порождение кода должно учитывать завершение корня пустой строкой и явные отсекатели хвоста. Компиляция остаётся явной; скопированное или перестроенное вызываемое не наследует несовместимый нативный вход. Повторно используемые формы можно разделять, только если остаются верными их контракты типа, владения, состояния и эффектов.
 
@@ -6663,7 +6663,7 @@ List — обычная последовательность ссылок, оп�
 | B10 | Цепочка из `curry` и независимая пользовательская цепочка | Обе используют один обычный механизм; приватный признак «создано нашей библиотекой» не требуется |
 | B11 | Полученная ступень переживает создание wrapper; переход native/walker; разрешённое изменение графа | Нет ссылки на завершившийся C-stack local; действуют обычные lifetime и границы актуальности compiled entries |
 
-Общий группировщик выделяет отдельные Expression и обрабатывает содержимое каждой группы в её собственной области. Ссылка lmx на данные и вычисленный результат сохраняют своё вхождение; их поля не вставляются в окружающий поток. Одноэлементные атомные группы прозрачны, пустые и многополевые группы сохраняют границу. Целый структурный указатель передаётся как `@Struct`. Цель одна, DATA-места и их порядок известны. Роли аргументов и время эффектов определяет выбранный потребитель; эффекты не повторяются, невостребованные вхождения не исполняются заранее. См. [актуалы](#whole-arguments).
+При вызове полученной ступени каждый востребованный аргумент вычисляется один раз. [Аргументы вызова](#whole-arguments)
 
 Работа над адаптерами завершена, только когда обязательные наблюдения A и B подтверждены на настоящем ядре, обычные сигнатуры и отношения именованного вызова не изменены, а пользователю не нужно дописывать актуалы, стирать промежуточные модели до `@` или вручную оборачивать ступени ради обхода дефекта адаптера. Отчёт называет пути и символы исправления, исполняемые случаи с командами запуска, результат каждого режима, журнал значимых эффектов и отдельно проверки, которые ещё не выполнены. Документация о снятии ограничений обновляется по фактически подтверждённым результатам. Проверку текста, сборку файла и наличие assertions не выдают за прохождение при исполнении.
 
@@ -7117,7 +7117,7 @@ errors, not a negative predicate result. See the [unified Pattern contract](CORE
 
 ### Construction, source rules and verification
 
-The common grouper identifies separate Expressions and processes each group within its own boundary. A data lmx link and a computed result retain their occurrence; their fields are not inserted into the surrounding stream. Singleton atomic groups are transparent, while empty and multi-field groups retain their boundary. Pass a whole structural pointer as `@Struct`. There is one resolved target and one ordered DATA-place mapping. Argument roles and effect timing belong to the selected consumer; no effects are repeated or eagerly performed on unneeded occurrences. See [actuals](#whole-arguments).
+The selected method determines when to evaluate each operand. [Call arguments](#whole-arguments)
 
 Capture and generated source keep actual parents, ordinary lexical state and the normal
 lifetime rules. Code generation must respect blank-line root termination and
@@ -7402,7 +7402,7 @@ silent transfer of the whole test to the interpreter does not count as coverage.
 | B10 | A chain from `curry` and an independent user chain | Both use one ordinary mechanism; no special mark "created by our library" is needed |
 | B11 | The obtained stage outlives the creation of the wrapper; a native/walker transition; a permitted graph change | There is no reference to a finished C-stack local; the ordinary lifetime and the boundaries of validity of compiled entries apply |
 
-The common grouper identifies separate Expressions and processes each group within its own boundary. A data lmx link and a computed result retain their occurrence; their fields are not inserted into the surrounding stream. Singleton atomic groups are transparent, while empty and multi-field groups retain their boundary. Pass a whole structural pointer as `@Struct`. There is one resolved target and one ordered DATA-place mapping. Argument roles and effect timing belong to the selected consumer; no effects are repeated or eagerly performed on unneeded occurrences. See [actuals](#whole-arguments).
+Calling the resulting stage evaluates each needed argument once. [Call arguments](#whole-arguments)
 
 The work on the adapters is complete only when the mandatory observations A and B
 are confirmed on the real kernel, the ordinary signatures and the named-call

@@ -1,24 +1,24 @@
 {
-  "revision": "2026-12-01",
-  "scope": "Normative source expectations, not runtime receipts",
+  "revision": "2026-12-03",
+  "scope": "Language expectations; phase observations are for s5i03.",
   "cases": [
     {
       "source": "001_static_expansion.lm3",
       "entry": "Example\\run",
-      "expected": 102,
-      "contract": "static lmx in the middle; explicit whole @Values",
-      "production_parser": "NOT_RUN",
-      "production_translator": "NOT_RUN",
-      "lmx_runtime": "NOT_RUN"
+      "expected": 50,
+      "contract": "The named data group is the right operand of multiplication.",
+      "production_parser": "s5i03: graph check OK",
+      "production_translator": "s5i03: L1 emitted in native and forced modes",
+      "lmx_runtime": "s5i03: interpreter run answered 5"
     },
     {
       "source": "002_computed_expansion.lm3",
       "entry": "Example\\run",
-      "expected": 101,
-      "contract": "computed lmx expansion, exactly one producer effect",
-      "production_parser": "NOT_RUN",
-      "production_translator": "NOT_RUN",
-      "lmx_runtime": "NOT_RUN"
+      "expected": 501,
+      "contract": "The returned data group retains its boundary and the producer runs once.",
+      "production_parser": "s5i03: graph check OK",
+      "production_translator": "s5i03: L1 emitted in native and forced modes",
+      "lmx_runtime": "s5i03: interpreter run answered 4"
     },
     {
       "source": "003_operator_sides.lm3",

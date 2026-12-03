@@ -469,7 +469,7 @@ Migration of legacy source forms is semantic:
 - An old separate DATA argument is not mechanically renamed to args.
 - An executable fn/sub definition becomes an ordinary Structure arrangement;
   a signature requirement becomes `Name :: DATA`.
-- A merge with only one admitted source becomes copy; a bare lmx is expanded by the common sequence mechanism before source-count admission.
+- Use `copy` for one source and `merge` for two or more. A data link occupies one argument position.
 - A whole named Structure actual is explicitly `@Struct`; an anonymous group retains its own boundary.
 - Multiple DATA merges remain separate operations.
 - Declaration actuals remain executable descriptions, not eager initializer values.

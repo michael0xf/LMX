@@ -85,7 +85,7 @@ an ordinary pointer to that target, not the address of the link cell and not an
 extra pointer level. Ordinary `@p`, where p is an ordinary pointer variable,
 continues to address p's cell. A consumer that explicitly accepts a link value
 copies that reference without allocating another `parent/length/storage` header.
-This does not bypass lmx-link expansion in the ordinary actual-argument stream.
+In an argument list a data link preserves the boundary of its target group.
 `[]lmx` stores lmx-links; `[]@` stores raw void-pointer values and `[]int` stores
 ints directly. Dense elements have no individual `{type value}` prefix.
 Structure storage holds addresses of the value parts of typed arena records.

@@ -56,7 +56,7 @@ The map is `docs/spec/REVISION_2026-12-01_LMX.md`; the kernel work is plan item 
   corrected in `pointer-forms/DESIGN-TYPE-CONSUMER.md`;
 - `copy` copies the address stored in a slot; only `merge` deep-copies through the source-to-clone map:
   corrected in `leaf-writer/DESIGN-LEAF-WRITER.md`;
-- actuals are one array; a bare nonoperator lmx expands from its position; a whole Structure is passed as `@Struct`;
+- actuals are one array; a link to data preserves the boundary of its target group; a whole Structure is passed as `@Struct`;
   the old expansion of a single Structure argument is removed. `structural-call/DESIGN-STRUCTURAL-CALL.md` and
   `path-step/DESIGN-PATH-STEP.md` describe the old grouping and expansion of arguments; their argument rules are
   replaced by REVISION §2 and §4 and are reconciled in item 29.11, step 5. The reviews beside the designs are records

@@ -28,4 +28,4 @@
 
 > Приоритеты являются надмножеством Си (так как многие операторы в Си отсутствуют и в LMX есть кастомные операторы ), приоритет всех Си аналогов идентичный Си
 
-Действующие формулировки включены в [алгоритм Expression](../docs/spec/EXPRESSION_ALGORITHM.md), [группировку](../docs/spec/EXPRESSION_GROUPING.md) и опубликованные книги в `html/`.
+Действующие формулировки включены в [алгоритм Expression](../docs/spec/EXPRESSION_ALGORITHM.md), [группировку](../docs/spec/EXPRESSION_GROUPING.md) для рабочих книг. [Замечания к сборке HTML](../html/REVIEW-2026-12-03.md#expression-grouping).

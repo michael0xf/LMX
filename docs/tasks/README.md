@@ -1,6 +1,8 @@
 # Статус архивных задач LMX
 
-**Текущая редакция: 2 декабря 2026.** [Свод уточнений](../spec/REVISION_2026-12-02_ARRAYS.md) задаёт присваивание Array в существующее storage, немедленное создание дескриптора, fixed без capacity, dynamic при неполных осях, общие TYPE-дескрипторы, прозрачные операции указателей и адресный допуск через satisfies, включая числовые адреса и 0 и отдельный тип lmx-link. @link возвращает адрес целевой структуры без дополнительного уровня указателя. Единое раскрытие вычисленных ссылок, три формы оператора, один right, отсутствие W/E и запрет дублей переменных сохраняются. Датированные ТЗ ниже сохраняют историю; несовместимые прежние правила не являются действующими требованиями.
+**Редакция 3 декабря.** [Журнал автора](../../LMX_blog/2026-12-03-grammar-graph-methods.md) и [пример вызова Inner](../spec/LMX_semantics_guide.ru.md#data-name-and-explicit-path).
+
+**Редакция 2 декабря.** [Свод уточнений](../spec/REVISION_2026-12-02_ARRAYS.md) задаёт присваивание Array в существующее storage, немедленное создание дескриптора, fixed без capacity, dynamic при неполных осях, общие TYPE-дескрипторы, прозрачные операции указателей и адресный допуск через satisfies, включая числовые адреса и 0 и отдельный тип lmx-link. @link возвращает адрес целевой структуры без дополнительного уровня указателя. Единое раскрытие вычисленных ссылок, три формы оператора, один right, отсутствие W/E и запрет дублей переменных сохраняются. Датированные ТЗ ниже сохраняют историю; несовместимые прежние правила не являются действующими требованиями.
 
 
 Пометки сверены с редакцией от 28 ноября 2026 года. В каждой поставке
@@ -20,27 +22,27 @@ dirty и изменяющем API исправлены старые разреш
 
 | Поставка | Пометка рядом с исходниками | План v3 |
 | --- | --- | --- |
-| 24 ноября, группировка Expression и сигнатуры | [Статус](24-Nov-2026/STATUS.md) | [28](../../next_core_tasks_v3.md#docs-20261124), [29.8.4](../../next_core_tasks_v3.md#expression-reference-array) |
-| 25 ноября, дополнение примеров и каталога | [Статус](25-Nov-2026/STATUS.md) | [28.7–28.8](../../next_core_tasks_v3.md#docs-20261124) |
-| 25 ноября (2), опись и мост C99 | [Статус](25-Nov-2026-2/STATUS.md) | [29.7](../../next_core_tasks_v3.md#c99-catalog-20261125), [29.7.4](../../next_core_tasks_v3.md#c99-census-20261126) |
-| 25 ноября (3), самостоятельная коллекция C99 | [Статус](25-Nov-2026-3/STATUS.md) | [29.7](../../next_core_tasks_v3.md#c99-catalog-20261125), [29.7.4](../../next_core_tasks_v3.md#c99-census-20261126) |
-| 26 ноября, обновление коллекции C99 | [Статус](26-Nov-2026/STATUS.md) | [29.7.4](../../next_core_tasks_v3.md#c99-census-20261126) |
-| 26 ноября (2), грамматика, Expression, массивы и SLJIT | [Статус](26-Nov-2026-2/STATUS.md) | [первый шаг](../../next_core_tasks_v3.md#grammar-first-20261126), [29.8](../../next_core_tasks_v3.md#types-arrays-20261126) |
-| 26 ноября (3), размеры осей и TypeRef | [Статус](26-Nov-2026-3/STATUS.md) | [29.8](../../next_core_tasks_v3.md#types-arrays-20261126), [29.9](../../next_core_tasks_v3.md#prefix-types-20261126) |
-| 27 ноября, Expression, массивы и каталог | [Статус](27-Nov-2026/STATUS.md) | [Грамматика и общий P0](../../next_core_tasks_v3.md#grammar-complete-20261127) |
-| 28 ноября, матрицы, имена и квадратные формы | [Статус](28-Nov-2026/STATUS.md) | [Имена](../../next_core_tasks_v3.md#identifier-bytes-priority-20261128), [квадратный подпарсер](../../next_core_tasks_v3.md#square-bracket-receiver-20261128), [матрицы](../../next_core_tasks_v3.md#matrix-bridge-20261128) |
-| 28 ноября (2), платформы и Python, P0/MIX и Message 109–112 | [Статус](28-Nov-2026-2/STATUS.md) | [Подготовка P0](../../next_core_tasks_v3.md#p0-mix-python-priority-20261128), [исполнение после ядра и API](../../next_core_tasks_v3.md#mix-python-message-after-kernel) |
+| 24 ноября, группировка Expression и сигнатуры | [Статус](https://github.com/michael0xf/LMX/blob/c01683c94db60cf3a90d511d3176baa0da2403e5/docs/tasks/24-Nov-2026/STATUS.md) | [28](../../next_core_tasks_v3.md#docs-20261124), [29.8.4](../../next_core_tasks_v3.md#expression-reference-array) |
+| 25 ноября, дополнение примеров и каталога | [Статус](https://github.com/michael0xf/LMX/blob/c01683c94db60cf3a90d511d3176baa0da2403e5/docs/tasks/25-Nov-2026/STATUS.md) | [28.7–28.8](../../next_core_tasks_v3.md#docs-20261124) |
+| 25 ноября (2), опись и мост C99 | [Статус](https://github.com/michael0xf/LMX/blob/c01683c94db60cf3a90d511d3176baa0da2403e5/docs/tasks/25-Nov-2026-2/STATUS.md) | [29.7](../../next_core_tasks_v3.md#c99-catalog-20261125), [29.7.4](../../next_core_tasks_v3.md#c99-census-20261126) |
+| 25 ноября (3), самостоятельная коллекция C99 | [Статус](https://github.com/michael0xf/LMX/blob/c01683c94db60cf3a90d511d3176baa0da2403e5/docs/tasks/25-Nov-2026-3/STATUS.md) | [29.7](../../next_core_tasks_v3.md#c99-catalog-20261125), [29.7.4](../../next_core_tasks_v3.md#c99-census-20261126) |
+| 26 ноября, обновление коллекции C99 | [Статус](https://github.com/michael0xf/LMX/blob/c01683c94db60cf3a90d511d3176baa0da2403e5/docs/tasks/26-Nov-2026/STATUS.md) | [29.7.4](../../next_core_tasks_v3.md#c99-census-20261126) |
+| 26 ноября (2), грамматика, Expression, массивы и SLJIT | [Статус](https://github.com/michael0xf/LMX/blob/c01683c94db60cf3a90d511d3176baa0da2403e5/docs/tasks/26-Nov-2026-2/STATUS.md) | [первый шаг](../../next_core_tasks_v3.md#grammar-first-20261126), [29.8](../../next_core_tasks_v3.md#types-arrays-20261126) |
+| 26 ноября (3), размеры осей и TypeRef | [Статус](https://github.com/michael0xf/LMX/blob/c01683c94db60cf3a90d511d3176baa0da2403e5/docs/tasks/26-Nov-2026-3/STATUS.md) | [29.8](../../next_core_tasks_v3.md#types-arrays-20261126), [29.9](../../next_core_tasks_v3.md#prefix-types-20261126) |
+| 27 ноября, Expression, массивы и каталог | [Статус](https://github.com/michael0xf/LMX/blob/c01683c94db60cf3a90d511d3176baa0da2403e5/docs/tasks/27-Nov-2026/STATUS.md) | [Грамматика и общий P0](../../next_core_tasks_v3.md#grammar-complete-20261127) |
+| 28 ноября, матрицы, имена и квадратные формы | [Статус](https://github.com/michael0xf/LMX/blob/c01683c94db60cf3a90d511d3176baa0da2403e5/docs/tasks/28-Nov-2026/STATUS.md) | [Имена](../../next_core_tasks_v3.md#identifier-bytes-priority-20261128), [квадратный подпарсер](../../next_core_tasks_v3.md#square-bracket-receiver-20261128), [матрицы](../../next_core_tasks_v3.md#matrix-bridge-20261128) |
+| 28 ноября (2), платформы и Python, P0/MIX и Message 109–112 | [Статус](https://github.com/michael0xf/LMX/blob/c01683c94db60cf3a90d511d3176baa0da2403e5/docs/tasks/28-Nov-2026-2/STATUS.md) | [Подготовка P0](../../next_core_tasks_v3.md#p0-mix-python-priority-20261128), [исполнение после ядра и API](../../next_core_tasks_v3.md#mix-python-message-after-kernel) |
 
 ## Пометки к прежним выпускам по редакции 28 ноября
 
 | Устаревшее правило или пример | Где встречается | Действующее правило |
 | --- | --- | --- |
-| Снятие обратных кавычек точного имени в `sys\name`. | [24 ноября](24-Nov-2026/spec/LMX_semantics.ru.md), строка 1044; [26 ноября (2)](26-Nov-2026-2/docs/spec/LMX_semantics.ru.md), 1092; [26 ноября (3)](26-Nov-2026-3/docs/spec/LMX_semantics.ru.md), 1181. Также в параллельных переводах. | В ключ и результат `sys\name` входят все байты токена. [Написание](../spec/LMX_semantics.ru.md#string-identifier) |
-| Краткая декорация глубины `.*`, `.+` и схожие формы в коде LMX. | [Снимок 26 ноября (2)](26-Nov-2026-2/STATUS.md), в том числе `docs/spec/examples/array_expressions/fused_update.lm3:12` и его копия в реестре. | `.(E)op` задаёт явную глубину. Обычный поэлементный оператор пишется без точки. `.:` — самостоятельный оператор записи. Защищённый текст и примеры намеренных отказов сохраняют написание. [Глубина](../spec/OPERATOR_DEPTH.ru.md#syntax) |
+| Снятие обратных кавычек точного имени в `sys\name`. | [24 ноября](https://github.com/michael0xf/LMX/blob/c01683c94db60cf3a90d511d3176baa0da2403e5/docs/tasks/24-Nov-2026/spec/LMX_semantics.ru.md), строка 1044; [26 ноября (2)](https://github.com/michael0xf/LMX/blob/c01683c94db60cf3a90d511d3176baa0da2403e5/docs/tasks/26-Nov-2026-2/docs/spec/LMX_semantics.ru.md), 1092; [26 ноября (3)](https://github.com/michael0xf/LMX/blob/c01683c94db60cf3a90d511d3176baa0da2403e5/docs/tasks/26-Nov-2026-3/docs/spec/LMX_semantics.ru.md), 1181. Также в параллельных переводах. | В ключ и результат `sys\name` входят все байты токена. [Написание](../spec/LMX_semantics.ru.md#string-identifier) |
+| Краткая декорация глубины `.*`, `.+` и схожие формы в коде LMX. | [Снимок 26 ноября (2)](https://github.com/michael0xf/LMX/blob/c01683c94db60cf3a90d511d3176baa0da2403e5/docs/tasks/26-Nov-2026-2/STATUS.md), в том числе `docs/spec/examples/array_expressions/fused_update.lm3:12` и его копия в реестре. | `.(E)op` задаёт явную глубину. Обычный поэлементный оператор пишется без точки. `.:` — самостоятельный оператор записи. Защищённый текст и примеры намеренных отказов сохраняют написание. [Глубина](../spec/OPERATOR_DEPTH.ru.md#syntax) |
 | Ограничения на раскрытие группы слева и обязательную обёртку потока справа. | Отдельное [ТЗ о потоках](LMX_Fable_TZ_Import_Copy_Merge_Field_Streams_2026-11-21.md), §8, и одноимённые места в снимках. | Группировщик сохраняет одну группу left и одну right; сам `:=` потребляет места и значения. lmx раскрывается общим механизмом, без правила единственной группы. [Групповое присваивание](../spec/LMX_semantics.ru.md#group-assign) |
 
 Старые разделы Grammar об именах также сворачивают удвоенную обратную кавычку.
-В живых снимках это `24-Nov-2026/spec/LMX_grammar.en.md:125`,
+В архивных снимках это `24-Nov-2026/spec/LMX_grammar.en.md:125`,
 `26-Nov-2026-2/docs/spec/LMX_grammar.en.md:129` и
 `26-Nov-2026-3/docs/spec/LMX_grammar.en.md:130`. Эта часть правила
 устарела вместе со снятием внешних кавычек. [Байты имени](../spec/LMX_grammar.en.md#identifiers)

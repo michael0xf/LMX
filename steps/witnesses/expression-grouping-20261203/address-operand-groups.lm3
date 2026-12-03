@@ -1,0 +1,34 @@
+Observed:
+    int: seen 0
+    int: called 0
+    int: entered 0
+Container:
+    chosen:
+        int: score 17
+        Observed\called := 1
+    end: chosen
+    alternate:
+        int: score 31
+        Observed\called := 2
+    end: alternate
+end: Container
+fn: inspect (@: subject) int
+    Observed\entered := 1
+    subject\score := subject\score + 100
+    return: subject\score
+end: inspect
+Case:
+    plain:
+        Observed\seen := inspect(@Container\chosen)
+    grouped:
+        Observed\seen := inspect((@Container\chosen))
+    nested:
+        Observed\seen := inspect(((@Container\chosen)))
+    address_path:
+        Observed\seen := (@Container\chosen)\score
+    address_base:
+        Observed\seen := (@Container)\alternate\score
+    address_index:
+        Observed\seen := (@Container)[1]\score
+    end: address_index
+end: Case

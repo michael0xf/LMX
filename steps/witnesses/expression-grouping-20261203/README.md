@@ -41,3 +41,9 @@ Graph SHA-256 `368b2e896232f1fb4f3747bedffae5898ed8a3602e4c17984879858ffa3992e5`
 Из корня репозитория запусти `python -I -B steps/witnesses/expression-grouping-20261203/check_call_argument_segments.py <graph_trans-prod.exe> <новый-каталог>`. Проверка требует успешного завершения и значения `7` для каждой строки.
 
 После правки прошли 19 самопроверок ядра, восемь числовых форм вызова и все восемь контролей границ оператора в трёх режимах. Результаты восьми ранее мигрированных тестовых входов совпали с предыдущим кандидатом. Штатная проверка манифеста `selfbuild` подтвердила 1 937 файлов.
+
+## Адрес в группе и в пути
+
+Скобки вокруг `@Container\chosen` сохраняют адрес `chosen`. Получатель увеличивает `score` с 17 до 117 и записывает результат в `Observed\seen`. Вычисление пути от `(@Container)` выбирает поле по имени или индексу. Ни один из этих входов не запускает тело выбранной структуры. [Договор Expression](../../../docs/spec/EXPRESSION_ALGORITHM.md#address-in-path) · [Исходник](address-operand-groups.lm3)
+
+Из корня репозитория запусти `python -I -B steps/witnesses/expression-grouping-20261203/check_address_operand_groups.py <graph_trans-prod.exe> <новый-каталог>`. На `sol-call-scope-20261203-193021` прошёл один из шести входов. На `sol-scope-emission-20261203-194956` прошли все шесть. Отдельный `graph-check` подтвердил десять пар исходников и снимков в каждом из режимов `interp`, `native` и `forced`. SHA-256 Graph `d57417b7f58b7eefba83e22486290d77bd0cf6bfa42698ffa55405719430af5e`.

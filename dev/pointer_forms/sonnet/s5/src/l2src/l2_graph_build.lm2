@@ -237,18 +237,19 @@ fn: lm_graph_build_atom_is (c.LmP0Field@: field; int: b) int
     return: lm_graph_build_atom_bytes(lm_graph_p0_data(token), lm_graph_p0_length(token), b)
 end: lm_graph_build_atom_is
 
-# The step of an occurrence (the book, fields: `s\[N]field` selects the record N of field at the root level of s; plan
-# M11 5a): when the atoms after the operator `\` at item are `[`, a number N, `]` and a name, written without a
-# separator, out takes an anonymous pair [WORD(digits), WORD(name)], distinct from every literal WORD name.
-# The common path reader consumes it without evaluation; the cursor moves past the name. Other atoms leave out 0 and
-# the cursor where it was. 0, or 1 without memory.
-fn: lm_graph_build_occurrence (c.LmxGraph@: g; c.LmP0Field@: item; c.LmP0Field@@: cursor; int@: boundary; @@: out) int
+# A decimal ordinal keeps its literal WORD. Other ordinals keep the ordinary expression
+# inside a single-field Structure so a bare index name differs from a quoted field name.
+fn: lm_graph_build_occurrence (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Field@: item; c.LmP0Field@@: cursor; int@: boundary; int: described; @@: out) int
     c.LmP0Field@: open 0
     c.LmP0Field@: number 0
     c.LmP0Field@: close 0
     c.LmP0Field@: name 0
     c.LmP0Node@: nd 0
     c.LmP0Text@: digits 0
+    c.Lmx@: group 0
+    @: expression void 0
+    int: ended 0
+    int: status 0
     c.LmP0Text@: label 0
     char@: label_name 0
     c.Lmx@: occurrence 0
@@ -267,15 +268,27 @@ fn: lm_graph_build_occurrence (c.LmxGraph@: g; c.LmP0Field@: item; c.LmP0Field@@
     if: (nd\flags & c.LM_P0_NODE_SEPARATOR_AFTER) != 0U
         return: 0
     number := lm_graph_next_active(lm_graph_p0_next(open))
-    if: lm_graph_build_atom_is(number, 0) = 0
+    if: number = 0 || lm_graph_build_atom_is(number, 93) != 0
         return: 0
-    nd := lm_graph_p0_value(number)
-    if: (nd\flags & c.LM_P0_NODE_SEPARATOR_AFTER) != 0U
-        return: 0
-    digits := lm_graph_p0_atom(nd)
     close := lm_graph_next_active(lm_graph_p0_next(number))
-    if: lm_graph_build_atom_is(close, 93) = 0
-        return: 0
+    if: lm_graph_build_atom_is(number, 0) != 0 && lm_graph_build_atom_is(close, 93) != 0
+        nd := lm_graph_p0_value(number)
+        if: (nd\flags & c.LM_P0_NODE_SEPARATOR_AFTER) != 0U
+            return: 0
+        digits := lm_graph_p0_atom(nd)
+        ordinal := c.lmx_graph_word(g, lm_graph_p0_data(digits), lm_graph_p0_length(digits))
+    else:
+        close := number
+        status := lm_graph_build_expression(g, scope, @ close, 1, @ ended, described, @ expression)
+        if: status != 0
+            return: status
+        if: ended != 0 || lm_graph_build_atom_is(close, 93) = 0
+            return: 0
+        group := c.lmx_graph_lmx(g, 0, 1U)
+        if: group = 0 || lm_graph_build_put(g, group, 0U, expression) != 0
+            return: 1
+        ordinal := (cast: (@) group)
+    ---
     nd := lm_graph_p0_value(close)
     if: (nd\flags & c.LM_P0_NODE_SEPARATOR_AFTER) != 0U
         return: 0
@@ -290,7 +303,6 @@ fn: lm_graph_build_occurrence (c.LmxGraph@: g; c.LmP0Field@: item; c.LmP0Field@@
     if: label_name = 0
         return: 1
     occurrence := c.lmx_graph_lmx(g, 0, 2U)
-    ordinal := c.lmx_graph_word(g, lm_graph_p0_data(digits), lm_graph_p0_length(digits))
     field := c.lmx_graph_word_of(g, label_name)
     if: occurrence = 0 || ordinal = 0 || field = 0 || lm_graph_build_put(g, occurrence, 0U, ordinal) != 0 || lm_graph_build_put(g, occurrence, 1U, field) != 0
         return: 1
@@ -396,7 +408,7 @@ fn: lm_graph_build_expression (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Field@@: cur
             continue
         # The occurrence step is a structural unit after the path operator, not an encoded name.
         if: word = state\w_deref && 150 >= least
-            status := lm_graph_build_occurrence(g, item, cursor, boundary, @ right)
+            status := lm_graph_build_occurrence(g, scope, item, cursor, boundary, described, @ right)
             if: status != 0
                 return: status
             if: right != 0
@@ -1619,7 +1631,8 @@ fn: lm_graph_build_typed_composition (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: sc
             if: lm_graph_next_active(lm_graph_p0_next(field)) != 0
                 return: 2
             if: lm_graph_array_type(g, reference) != 0
-                return: 2
+                # Keep the written initializer until a call uses this declaration.
+                return: lm_graph_build_sequence(g, parent, scope, lm_graph_p0_body(frame), lm_graph_p0_name_word(head), 0, 0, 0, reference, out)
             out[0] := c.lmx_types_uninit_composed(g\arena, reference)
             if: out[0] = 0 || c.lmx_graph_name_address(g, out[0], lm_graph_p0_name_word(name)) != 0
                 return: 1
@@ -2096,161 +2109,13 @@ fn: lm_graph_build_root (c.LmxGraph@: g; c.LmP0Document@: doc; int: level2; c.Lm
         i := i + 1U
         f := lm_graph_next_active(lm_graph_p0_next(f))
     ---
-    # Construction is its own walk. Its retained reference values are graph
-    # contents; the following pure preflight owns a different empty namespace.
+    # Retain constructed graph values. The selected invocation checks its own scope.
     r := c.lmx_graph_construct(g, root)
-    if: r = 0
-        r := c.lmx_graph_preflight(g, root)
     if: r != 0
         return: r
     out[0] := root
     return: 0
 end: lm_graph_build_root
-
-# The name a written field declares as a variable, or 0 (plan 29.11, step 1; the book #shadowing-levels): a Frame `T: name ...` whose head is a TYPE --
-# a row of the catalog or a c.X of its spellings, a prefix TYPE (`@T`, `[]T`, `[N]T`, `@(N)T`, `@` alone), `dynamic`, `lmx` -- declares its first
-# argument, with a value or without, a literal one or a computed. A definition of a Structure (`Name:` with a body), `fn:`, `sub:`, an
-# assignment and any statement declare no variable. The old three-argument local `[]: T name N` keeps its reading: its name is not the first argument.
-fn: lm_graph_declared_variable (c.LmxGraph@: g; c.LmP0Node@: nd) char@
-    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
-    c.LmP0Frame@: fr 0
-    c.LmP0Text@: head_text 0
-    c.LmP0Text@: name_text 0
-    const: (char@: written 0)
-    char@: head 0
-    int: typed 0
-    if: state = 0 || nd = 0 || nd\kind != c.LM_P0_NODE_FRAME
-        return: 0
-    fr := lm_graph_p0_frame(nd)
-    if: (fr\flags & c.LM_P0_FRAME_COLON) = 0U || (fr\flags & c.LM_P0_FRAME_ASSIGN) != 0U
-        return: 0
-    head_text := lm_graph_p0_head(fr)
-    if: head_text = 0 || lm_graph_p0_length(head_text) = 0U
-        return: 0
-    written := lm_graph_p0_data(head_text)
-    head := lm_graph_p0_name_word(head_text)
-    if: head = 0
-        return: 0
-    typed := (cast: (int) (written[0] = '@' || written[0] = '[' || head = c.lmx_graph_intern("dynamic", 7U) || head = c.lmx_graph_intern("lmx", 3U)))
-    if: typed = 0 && c.lmx_graph_row_description(g, head) != 0
-        typed := 1
-    if: typed = 0
-        return: 0
-    if: lm_graph_p0_length(head_text) = 2U && written[0] = '[' && written[1] = ']' && lm_graph_count_active(lm_graph_p0_body(fr)) > 2U
-        return: 0
-    name_text := lm_graph_first_atom(fr)
-    if: name_text = 0
-        return: 0
-    return: lm_graph_p0_name_word(name_text)
-end: lm_graph_declared_variable
-
-# The Structure of a parse node that holds written fields -- a Frame's body or a Structure --, or 0.
-fn: lm_graph_level_of (c.LmP0Node@: nd) c.LmP0Structure@
-    if: nd = 0
-        return: 0
-    if: nd\kind = c.LM_P0_NODE_FRAME
-        return: lm_graph_p0_body(lm_graph_p0_frame(nd))
-    if: nd\kind = c.LM_P0_NODE_STRUCTURE
-        return: lm_graph_p0_structure(nd)
-    return: 0
-end: lm_graph_level_of
-
-# 1 when nd is `[...]T: name nil`: a declaration of an Array with the value nil. An Array has no absent value (plan 29.12 step 2), so the text is refused at
-# its place; the same words under a pointer or a model head are the typed absence and stay.
-fn: lm_graph_array_nil (c.LmP0Node@: nd) int
-    c.LmP0Frame@: fr 0
-    c.LmP0Text@: head_text 0
-    c.LmP0Field@: second 0
-    c.LmP0Node@: item 0
-    const: (char@: written 0)
-    if: nd = 0 || nd\kind != c.LM_P0_NODE_FRAME
-        return: 0
-    fr := lm_graph_p0_frame(nd)
-    if: (fr\flags & c.LM_P0_FRAME_COLON) = 0U || (fr\flags & c.LM_P0_FRAME_ASSIGN) != 0U || lm_graph_p0_body(fr) = 0 || lm_graph_count_active(lm_graph_p0_body(fr)) != 2U
-        return: 0
-    head_text := lm_graph_p0_head(fr)
-    if: head_text = 0 || lm_graph_p0_length(head_text) < 2U
-        return: 0
-    written := lm_graph_p0_data(head_text)
-    if: written[0] != '['
-        return: 0
-    second := lm_graph_next_active(lm_graph_p0_next(lm_graph_next_active(lm_graph_p0_first(lm_graph_p0_body(fr)))))
-    if: second = 0
-        return: 0
-    return: lm_graph_nil_item(lm_graph_p0_value(second))
-end: lm_graph_array_nil
-
-# Is nd the switch of the target platform, a Frame `os:`? Its branches are structure only until the target selects one, and an unselected branch is
-# never read (the author, 2026-10-23, LMX_blog; docs/spec/kernel-implementation.en.md, "Target os selection occurs before semantic processing of
-# unselected branches"): no level inside it is compared here. The graph route selects no branch today (a program with an `os:` block answers run 3 on l14d: the block is
-# a Structure like another, and nothing in it is read), so no call of lm_graph_check_levels belongs to a selection here; the translator's selection
-# (lm_compiler_os_selected_branch, l2_frontend_helpers) is the one that reads a branch, and the check of the branch it selects is that selection's to make.
-fn: lm_graph_platform_switch (c.LmP0Node@: nd) int
-    c.LmP0Frame@: fr 0
-    c.LmP0Text@: head_text 0
-    if: nd = 0 || nd\kind != c.LM_P0_NODE_FRAME
-        return: 0
-    fr := lm_graph_p0_frame(nd)
-    head_text := lm_graph_p0_head(fr)
-    if: head_text = 0
-        return: 0
-    if: lm_graph_p0_name_word(head_text) = c.lmx_graph_intern("os", 2U)
-        return: 1
-    return: 0
-end: lm_graph_platform_switch
-
-# One level and, below it, every level of its fields: two declarations of a variable of one name among the direct fields of a Structure are
-# refused (the book #shadowing-levels, REVISION 2026-12-01 section 4); a declaration of a nested level shadows the outer one, a declaration in
-# a loop is one source declaration, same-named definitions of Structures are no variables. 0, 1 without memory, 2 for the second declaration,
-# whose line, column and name come out.
-fn: lm_graph_check_levels (c.LmxGraph@: g; c.LmP0Node@: nd; size_t@: line; size_t@: column; char@@: name) int
-    c.LmP0Structure@: level lm_graph_level_of(nd)
-    c.LmP0Field@: field 0
-    c.LmP0Node@: item 0
-    char@@: seen 0
-    char@: declared 0
-    size_t: count 0U
-    size_t: i 0U
-    int: status 0
-    if: level = 0 || lm_graph_platform_switch(nd) != 0
-        return: 0
-    seen := (cast: (char@@) c.calloc(lm_graph_count_active(level) + 1U, sizeof(char@)))
-    if: seen = 0
-        return: 1
-    field := lm_graph_next_active(lm_graph_p0_first(level))
-    while: field != 0 && status = 0
-        item := lm_graph_p0_value(field)
-        if: lm_graph_array_nil(item) != 0
-            line[0] := (cast: (size_t) item\span\line)
-            column[0] := (cast: (size_t) item\span\column)
-            name[0] := 0
-            status := 3
-        declared := lm_graph_declared_variable(g, item)
-        if: status = 0 && declared != 0
-            i := 0U
-            while: i < count && seen[i] != declared
-                i := i + 1U
-            ---
-            if: i < count
-                line[0] := (cast: (size_t) item\span\line)
-                column[0] := (cast: (size_t) item\span\column)
-                name[0] := declared
-                status := 2
-            else:
-                seen[count] := declared
-                count := count + 1U
-            ---
-        ---
-        field := lm_graph_next_active(lm_graph_p0_next(field))
-    ---
-    c.free((cast: (@) seen))
-    field := lm_graph_next_active(lm_graph_p0_first(level))
-    while: field != 0 && status = 0
-        status := lm_graph_check_levels(g, lm_graph_p0_value(field), line, column, name)
-        field := lm_graph_next_active(lm_graph_p0_next(field))
-    ---
-    return: status
-end: lm_graph_check_levels
 
 # The clean graph of the source file at path in the arena of g: parsed by P0, built, the parse tree destroyed; a path
 # ending in .lm2 is the code of L2 (lm_graph_build_root wraps it in the record L2). 0 and the root in out; 1 without
@@ -2277,26 +2142,6 @@ fn: lm_graph_build_file (c.LmxGraph@: g; const: (char@: path); c.Lmx@@: out) int
             c.fprintf(c.stderr, "graph: %s: cannot read or parse\n", path)
         ---
         return: 2
-    # The property of the text is told before any construction: a second declaration of a variable on one level is the refusal of
-    # the program, as a refusal of P0 is (plan 29.11, step 1).
-    size_t: at_line 0U
-    size_t: at_column 0U
-    char@: at_name 0
-    r := lm_graph_check_levels(g, (cast: (c.LmP0Node@) c.lm_p0_document_root(doc)), @ at_line, @ at_column, @ at_name)
-    if: r = 2
-        c.fprintf(c.stderr, "graph: %s:%zu:%zu: a second declaration of the variable '%s' on one level\n", path, at_line, at_column, at_name)
-        c.lm_p0_document_destroy(doc)
-        return: 2
-    ---
-    if: r = 3
-        c.fprintf(c.stderr, "graph: %s:%zu:%zu: an Array has no absent value\n", path, at_line, at_column)
-        c.lm_p0_document_destroy(doc)
-        return: 2
-    ---
-    if: r != 0
-        c.lm_p0_document_destroy(doc)
-        return: r
-    ---
     r := lm_graph_build_root(g, doc, level2, out)
     c.lm_p0_document_destroy(doc)
     return: r

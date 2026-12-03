@@ -5103,6 +5103,23 @@ fn: lmx_graph_occurrence (c.LmxGraph@: g; @: raw; size_t@: index_out; char@@: na
     return: 1
 end: lmx_graph_occurrence
 
+# Return the written ordinal expression and the field name without evaluating either.
+fn: lmx_graph_occurrence_expr (c.LmxGraph@: g; @: raw; char@@: name_out) @
+    c.Lmx@: step (cast: (c.Lmx@) raw)
+    @: group void 0
+    char@: name 0
+    if: name_out = 0 || lmx_graph_kind(g, raw) != 4 || lmx_graph_name_of(g, raw) != 0 || lmx_graph_count(step) != 2U
+        return: 0
+    group := lmx_graph_get_in(g, step, 0U)
+    if: lmx_graph_kind(g, group) != 4 || lmx_graph_name_of(g, group) != 0 || lmx_graph_count((cast: (c.Lmx@) group)) != 1U
+        return: 0
+    name := lmx_graph_word_text(g, lmx_graph_get_in(g, step, 1U))
+    if: name = 0
+        return: 0
+    name_out[0] := name
+    return: lmx_graph_get_in(g, (cast: (c.Lmx@) group), 0U)
+end: lmx_graph_occurrence_expr
+
 # Protect a selector component's exact boundary in the textual graph view.
 fn: lmx_graph_dump_selector_name (char@: text; c.FILE@: f) int
     size_t: i 0U
@@ -5139,6 +5156,13 @@ fn: lmx_graph_dump_selector (c.LmxGraph@: g; @: raw; c.FILE@: f; @@: path) int
         return: lmx_graph_dump_selector_name(name, f)
     if: lmx_graph_occurrence(g, raw, @ index, @ name) != 0
         c.fprintf(f, "[%zu]", index)
+        return: lmx_graph_dump_selector_name(name, f)
+    @: expr void lmx_graph_occurrence_expr(g, raw, @ name)
+    if: expr != 0
+        c.fputc(91, f)
+        if: lmx_graph_dump_token(g, expr, f, path) != 0
+            return: 1
+        c.fputc(93, f)
         return: lmx_graph_dump_selector_name(name, f)
     return: lmx_graph_dump_token(g, raw, f, path)
 end: lmx_graph_dump_selector

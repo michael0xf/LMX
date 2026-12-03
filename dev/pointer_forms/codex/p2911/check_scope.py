@@ -22,7 +22,14 @@ DUPLICATE = re.compile(r"^graph: a second declaration of the variable '([^']+)' 
 AFTER = re.compile(r"^GRAPH-AFTER-BEGIN\n(.*?)^GRAPH-AFTER-END$", re.MULTILINE | re.DOTALL)
 
 
-def cases():
+HEADER_OVERLAP = ROOT / "selfbuild/tests/graph/declaration_site_overlap.lm3"
+
+
+def cases(header_overlap=False):
+    yield HEADER_OVERLAP, "", "x", ["check", "run", "native", "forced"], (), ""
+    if header_overlap:
+        return
+
     pure = ROOT / "tests/lmx_link_revision/src/005_duplicate_variable_rejected.lm3"
     yield pure, "", "", ["check"], ("int: x 1", "int: x 2"), ""
     duplicate = {"R2": "x", "R3": "y", "R4": "z"}
@@ -87,6 +94,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("graph", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--header-overlap", action="store_true",
+                        help="verify the original wide-suite duplicate across one fn header")
     args = parser.parse_args()
     graph = args.graph.resolve(strict=True)
     folder = args.output.resolve()
@@ -95,7 +104,7 @@ def main():
     with (folder / "results.tsv").open("w", encoding="utf-8", newline="") as file:
         rows = csv.writer(file, delimiter="\t", lineterminator="\n")
         rows.writerow(["program", "entry", "operation", "expected", "phase", "duplicate", "seen", "has_L1", "verdict", "source_sha256"])
-        for source, entry, duplicate, operations, fields, seen in cases():
+        for source, entry, duplicate, operations, fields, seen in cases(args.header_overlap):
             digest = hashlib.sha256(source.read_bytes()).hexdigest()
             for operation in operations:
                 phase, names, lines, has_l1 = observe(graph, folder, source, entry, operation)
@@ -105,7 +114,7 @@ def main():
                 elif duplicate:
                     expected = ("run-2 " if operation == "run" else "emit-2 ") + duplicate
                     passed = expected == phase + " " + ",".join(names) and not has_l1
-                    if operation == "run":
+                    if operation == "run" and source != HEADER_OVERLAP:
                         unchanged = "int: seen 0" if entry else "int: a 0"
                         passed = passed and unchanged in lines
                 elif operation == "run" and source.stem == "A8_nil_called":
@@ -117,6 +126,11 @@ def main():
                 else:
                     passed = phase == "ok" and has_l1
                 visible = next((line for line in lines if line.startswith("int: seen ")), "")
+                if source == HEADER_OVERLAP and operation in ("check", "run"):
+                    log = (folder / f"{source.stem}-{operation}.log").read_text(encoding="utf-8")
+                    after = AFTER.search(log)
+                    original_graph = source.with_suffix(".expected").read_text(encoding="utf-8")
+                    passed = passed and after is not None and after[1] == original_graph
                 rows.writerow([source.stem, entry if operation != "check" else "", operation, expected, phase, ",".join(names), visible,
                                int(has_l1), "PASS" if passed else "DIFF", digest])
                 failures += int(not passed)

@@ -8,6 +8,32 @@
 и путь, из которого штатная сборка s5 берёт его содержимое.
 [Пакет шага 5](../p2912/integration-a4e/README.md) · [Карта шести файлов](integration-files.tsv)
 
+<a id="selected-scope"></a>
+## Частная проверка области вызова
+
+Из корня LMX в Git Bash примените [первый](selected-levels.patch) и [второй](selected-call-occurrences.patch) патчи к пяти входам `s5i03`. Контрольный SHA-256 полученного манифеста — `a3a21fbbcd6b42283bb5c68acf8c1a4ccdb6c0d0579b4f51b0ebac1c0360cd43`.
+
+```bash
+set -eu
+base=build2/opus-lw/head-s5i03/tree
+job=$(mktemp -d build2/scope-replay-XXXXXX)
+kit=dev/pointer_forms/codex/p2911
+mkdir -p "$job/overlay/src/l2src" "$job/overlay/tools"
+for file in src/l2src/{l2_graph_build,l2_graph_tool,lmx_graph,lmx_graph_run}.lm2 tools/build.lm2; do
+  cp "$base/$file" "$job/overlay/$file"
+done
+git apply --directory="$job/overlay" "$kit/selected-levels.patch"
+git apply --directory="$job/overlay" "$kit/selected-call-occurrences.patch"
+python -I -B dev/leaf_writer/opus/l1/overlay_tree.py "$PWD" "$base" "$job/tree" "$job/overlay"
+sha256sum "$job/tree/inputs.sha256"
+label="${job##*/}"
+bash dev/leaf_writer/opus/l1/lw_build.sh "$label" "$PWD/$job/tree" s5i03
+```
+
+`python -I -B dev/pointer_forms/codex/p2911/check_scope.py GRAPH NEW_DIR` проверяет один и тот же исходник при построении, вызове и выдаче L1. `GRAPH` — полный путь к `graph_trans-prod.exe`. При ошибке компиляции проверяются имя переменной и отсутствие выходного файла.
+
+`python -I -B dev/pointer_forms/codex/p2911/prepare_occurrence_rows.py GRAPH NEW_DIR` готовит восемь строк для `graph-check`. Ожидания задают конечное значение поля, число вызовов индекса и код отказа при неверном типе или выходе за границу. [Исходник](occurrence_expr.lm3) · [Результаты интерпретации, native и forced](../../../../steps/witnesses/opus-2911-shallow-copy-20261203/occurrence-expression-modes.tsv)
+
 ## Частный повтор
 
 Запускайте в Git Bash из корня LMX на машине с полной стадией `c1data1` и базой S3.

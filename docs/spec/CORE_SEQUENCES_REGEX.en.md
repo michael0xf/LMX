@@ -115,7 +115,7 @@ Sized prefixes are a **DOC_SPEC_ADDITION_ONLY** in this package; production
 P0/translator/runtime acceptance is **NOT_RUN**.
 [Full TYPE forms](TYPE_DECLARATION_FORMS.md#sized-postfix).
 
-A reference to `Struct` is declared as `@Struct: p`. In TYPE a group after `@` is only the depth: `@(2)Struct` is `@@Struct`; a group is never a description of the base. In VALUE, `@Struct` obtains the address. To address a field, write `@D\field` or `(@D\field)`; bare `@(D\field)` now has ordinary compact-declaration reading, not an address exception.
+A reference to `Struct` is declared as `@Struct: p`. In TYPE a group after `@` is only the depth: `@(2)Struct` is `@@Struct`; a group is never a description of the base. In VALUE, `@Struct` obtains the address. `@D\field` takes the address of field `field` in `D`; bare `@(D\field)` now has ordinary compact-declaration reading, not an address exception.
 
 `sys\typeof(value)` returns the canonical TypeRef of the actual consumed value.
 A TYPE result is a reference, not an int containing a type number. Type descriptions

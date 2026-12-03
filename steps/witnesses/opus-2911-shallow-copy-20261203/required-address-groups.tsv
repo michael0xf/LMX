@@ -1,0 +1,15 @@
+stage	graph_sha256	expression	expected_seen	expected_probe_entries	actual_phase	actual_seen	actual_probe_entries	target_executions	verdict
+s5i03	368b2e896232f1fb4f3747bedffae5898ed8a3602e4c17984879858ffa3992e5	probe(@Case\keep)	117	1	ok	117	1	0	PASS
+s5i03	368b2e896232f1fb4f3747bedffae5898ed8a3602e4c17984879858ffa3992e5	probe((@Case\keep))	117	1	run-3	0	1	0	DIFF
+s5i03	368b2e896232f1fb4f3747bedffae5898ed8a3602e4c17984879858ffa3992e5	probe(((@Case\keep)))	117	1	run-3	0	1	0	DIFF
+s5i03	368b2e896232f1fb4f3747bedffae5898ed8a3602e4c17984879858ffa3992e5	Case\keep\marker	17	0	ok	17	0	0	PASS
+s5i03	368b2e896232f1fb4f3747bedffae5898ed8a3602e4c17984879858ffa3992e5	(@Case)\keep\marker	17	0	run-3	0	0	0	DIFF
+s5i03	368b2e896232f1fb4f3747bedffae5898ed8a3602e4c17984879858ffa3992e5	(@Case\keep)\marker	17	0	run-3	0	0	0	DIFF
+s5i03	368b2e896232f1fb4f3747bedffae5898ed8a3602e4c17984879858ffa3992e5	(@Case)\select\marker	31	0	run-3	0	0	0	DIFF
+scscope9	0e7b1b67e2d69381f38e5dccf0a9a3be68f217104c723ac876a5c8946d66b83e	probe(@Case\keep)	117	1	ok	117	1	0	PASS
+scscope9	0e7b1b67e2d69381f38e5dccf0a9a3be68f217104c723ac876a5c8946d66b83e	probe((@Case\keep))	117	1	run-3	0	1	0	DIFF
+scscope9	0e7b1b67e2d69381f38e5dccf0a9a3be68f217104c723ac876a5c8946d66b83e	probe(((@Case\keep)))	117	1	run-3	0	1	0	DIFF
+scscope9	0e7b1b67e2d69381f38e5dccf0a9a3be68f217104c723ac876a5c8946d66b83e	Case\keep\marker	17	0	ok	17	0	0	PASS
+scscope9	0e7b1b67e2d69381f38e5dccf0a9a3be68f217104c723ac876a5c8946d66b83e	(@Case)\keep\marker	17	0	run-3	0	0	0	DIFF
+scscope9	0e7b1b67e2d69381f38e5dccf0a9a3be68f217104c723ac876a5c8946d66b83e	(@Case\keep)\marker	17	0	run-3	0	0	0	DIFF
+scscope9	0e7b1b67e2d69381f38e5dccf0a9a3be68f217104c723ac876a5c8946d66b83e	(@Case)\select\marker	31	0	run-3	0	0	0	DIFF

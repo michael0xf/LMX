@@ -2483,7 +2483,7 @@
     "flags": true,
     "exit": 0,
     "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 D1; Sol, Request ID SOL-CODER-P0-DEPTH-V3-20261128): LMX_grammar.ru.md:61 and :424 keep a non-empty bounded group before `:=` and leave the role to the consumer; a field with an empty head that starts with the two bytes `:=` is the atom `:=`, read as the atom `::` is (the tree of the `::` twin with the text of the atom changed)",
-    "stdout_exact": "structure fields=4 ##\n  structure fields=3 ##\n    atom \"a\" ##\n    atom \"b\" ##\n    atom \"c\" ##\n  atom \":=\" ##\n  frame head=\"f\" body=structure fields=0 ## [SEP SEMICOLON] {COMPACT}\n  frame head=\"g\" body=structure fields=0 ## {COMPACT}\n"
+    "stdout_exact": "structure fields=2 ##\n  structure fields=3 ## [SEMICOLON]\n    structure fields=3 ##\n      atom \"a\" ##\n      atom \"b\" ##\n      atom \"c\" ##\n    atom \":=\" ##\n    frame head=\"f\" body=structure fields=0 ## [SEP] {COMPACT}\n  structure fields=1 ##\n    frame head=\"g\" body=structure fields=0 ## {COMPACT}\n"
   },
   {
     "path": "tests/parser/current/assign_token_first_in_group.lmx",

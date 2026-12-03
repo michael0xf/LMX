@@ -34,6 +34,7 @@ OPERATOR_SHAPE = (*JOINT, "step5-operator-template", "step5-observer-data-addres
 DECLARATION_FORM = (*OPERATOR_SHAPE, "step5-named-declaration-form")
 COORDINATES = (*DECLARATION_FORM, "step5-array-coordinates")
 COORDINATE_PATHS = (*COORDINATES, "step5-structure-index-test-path")
+COMPOUND = (*COORDINATE_PATHS, "step5-structure-index-corpus", "step5-compound-token", "step5-compound-write")
 # Ordered inputs and SHA-256 of the entire resulting manifest, including the test corpus.
 CHECKPOINTS = {
     "local-link": (LOCAL_LINK, "12cb24d54fbde26629d04661a19ead6fc80cb82b746489a0786f7d44f2dd3d74"),
@@ -45,6 +46,9 @@ CHECKPOINTS = {
     "operator-shape": (OPERATOR_SHAPE, "c2da093a3df8c289b514a5642116c78c7be376c2f1a2917635e8dc47250cda08"),
     "declaration-form": (DECLARATION_FORM,
                          "330e26def96fe4d84a839b32953cdb2ffc0e4af48314ef299fcca94c4de3db0c"),
+    "compound-write": (COMPOUND, "29fc98fafe0faf7148a0e480b06e3808598b6e33e08ae6040029e213ddc0d529"),
+    "priority-query": ((*COMPOUND, "step5-priority-query"),
+                       "85b7e049d8ea7fdac23ae40646b4e512e27b9fa0646a479965adcf32c8c108aa"),
     "coordinate-fixtures": ((*COORDINATE_PATHS, "step5-structure-index-corpus"),
                             "8d40fddb8710df8ba601cec0725fad84d93eaf404c63f312bd78c38b1cf7c54f"),
     "coordinate-paths": (COORDINATE_PATHS,

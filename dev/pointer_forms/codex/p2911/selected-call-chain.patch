@@ -1,0 +1,116 @@
+--- a/src/l2src/lmx_graph_run.lm2
++++ b/src/l2src/lmx_graph_run.lm2
+@@ -6629,5 +6629,55 @@
+ end: lmx_graph_call_written_head
+
+-fn: lmx_graph_preflight_scope (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: body; c.Lmx@: data; c.Lmx@: args; int: entry_graph; c.Lmx@@@: calls; size_t@: count; size_t@: cap) int
++# Can evaluating this operand publish a different graph before a nested call?
++# A name read from a deferred local and a computed selector both require the
++# ordinary execution path. The graph inspection here executes neither.
++fn: lmx_graph_call_passive_operand (c.LmxGraph@: g; c.Lmx@: body; c.Lmx@: use; @: raw) int
++    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
++    char@: word c.lmx_graph_word_text(g, raw)
++    char@: head c.lmx_graph_name_of(g, raw)
++    if: c.lmx_graph_kind(g, raw) != 4
++        if: word = 0 || word = state\w_assign || word = state\w_deref || word = state\w_at
++            return: 1
++        return: (cast: (int) (lmx_graph_call_local_pointer(g, body, use, word, 1) != 0 || lmx_graph_call_declared_structure(g, body, word) != 0))
++    if: head = state\w_at
++        return: (cast: (int) (lmx_graph_call_pointer_literal(g, raw, c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U))) != 0))
++    return: lmx_graph_call_passive_path(g, body, use, raw)
++end: lmx_graph_call_passive_operand
++
++# Carry an unchanged external graph through a statically selected call only
++# when its prefix and arguments cannot have changed it. A preceding unknown
++# call, graph write or loop falls back to call-local declaration checks.
++fn: lmx_graph_call_unchanged (c.LmxGraph@: g; c.Lmx@: body; c.Lmx@: use; c.Lmx@: actuals) int
++    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
++    c.Lmx@: part use
++    c.Lmx@: scope 0
++    @: raw void 0
++    char@: head 0
++    size_t: i 0U
++    while: i < c.lmx_graph_count(actuals)
++        raw := c.lmx_graph_get_in(g, actuals, i)
++        if: lmx_graph_call_passive_operand(g, body, use, raw) = 0
++            return: 0
++        i := i + 1U
++    while: part != 0 && part != body
++        scope := (cast: (c.Lmx@) part\parent)
++        if: scope = 0
++            return: 0
++        head := c.lmx_graph_name_of(g, (cast: (@) scope))
++        if: head = state\w_for || head = state\w_while || head = state\w_until
++            return: 0
++        i := 0U
++        while: i < c.lmx_graph_count(scope) && c.lmx_graph_get_in(g, scope, i) != part
++            raw := c.lmx_graph_get_in(g, scope, i)
++            if: lmx_graph_call_passive_operand(g, body, part, raw) = 0
++                return: 0
++            i := i + 1U
++        if: i = c.lmx_graph_count(scope)
++            return: 0
++        part := scope
++    return: (cast: (int) (part = body))
++end: lmx_graph_call_unchanged
++
++fn: lmx_graph_preflight_scope (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: body; c.Lmx@: data; c.Lmx@: args; int: entry_graph; c.Lmx@@@: calls; size_t@: count; size_t@: cap; c.Lmx@@@: unchanged; size_t@: stable_count; size_t@: stable_cap) int
+     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+     c.LmxGraphFrame: frame
+@@ -6717,5 +6767,9 @@
+                     called := (cast: (c.Lmx@) lmx_graph_call_written_head(g, body, current, head_expr, entry_graph))
+                 if: called != 0
+-                    status := c.lmx_graph_scan_add(calls, count, cap, called)
++                    if: entry_graph != 0 && lmx_graph_call_unchanged(g, body, current, actuals) != 0
++                        status := c.lmx_graph_scan_add(unchanged, stable_count, stable_cap, called)
++                    else:
++                        status := c.lmx_graph_scan_add(calls, count, cap, called)
++                    ---
+                     if: status != 0
+                         break
+@@ -6785,20 +6839,33 @@
+
+ # Visit only calls whose targets the selected entry proves. Deduplicate recursive
+-# calls by the exact callable address; dynamic heads are checked on invocation.
++# calls by callable address within each graph state. A later unchanged path can
++# prove a nested target that a path through an earlier side effect could not.
+ fn: lmx_graph_compile_levels (c.LmxGraph@: g; c.Lmx@: data; c.Lmx@: body) int
+     c.Lmx@@: calls 0
++    c.Lmx@@: unchanged 0
+     c.Lmx@: callee body
+     size_t: count 0U
+     size_t: cap 0U
+     size_t: at 0U
++    size_t: stable_at 0U
++    size_t: stable_count 0U
++    size_t: stable_cap 0U
++    int: entry_graph 1
+     int: status 0
+     while: callee != 0 && status = 0
+         status := lmx_graph_call_levels(g, data, body)
+         if: status = 0
+-            status := lmx_graph_preflight_scope(g, callee, body, data, data, (cast: (int) (at = 0U)), @ calls, @ count, @ cap)
+-        if: at >= count
+-            break
+-        callee := calls[at]
+-        at := at + 1U
++            status := lmx_graph_preflight_scope(g, callee, body, data, data, entry_graph, @ calls, @ count, @ cap, @ unchanged, @ stable_count, @ stable_cap)
++        if: stable_at < stable_count
++            callee := unchanged[stable_at]
++            stable_at := stable_at + 1U
++            entry_graph := 1
++        else:
++            if: at >= count
++                break
++            callee := calls[at]
++            at := at + 1U
++            entry_graph := 0
++        ---
+         body := callee
+         data := (cast: (c.Lmx@) callee\parent)
+@@ -6809,4 +6876,5 @@
+     ---
+     c.free((cast: (@) calls))
++    c.free((cast: (@) unchanged))
+     return: status
+ end: lmx_graph_compile_levels

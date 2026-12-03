@@ -1,0 +1,136 @@
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -9906,6 +9906,115 @@
+     return: status
+ end: lmx_graph_actual_sequence
+
++# The three ordinary operator templates use the same graph leaves and modifier
++# record as their written DATA declarations. A root spans the interface query.
++fn: lmx_graph_operator_template_field (c.LmxGraph@: g; c.Lmx@: model; size_t: slot; char@: name; c.Lmx@: description; int: constant) int
++    c.Lmx@: holder model
++    @: leaf void 0
++    if: constant != 0
++        holder := c.lmx_graph_lmx(g, model, 1U)
++        if: holder = 0 || c.lmx_graph_put_in(g, model, slot, (cast: (@) holder)) != 0 || c.lmx_graph_name(g, (cast: (@) holder), "const", 5U) != 0
++            return: 4
++        ---
++        slot := 0U
++    ---
++    if: c.lmx_graph_leaf_write(g, description, 0, @ leaf) != 0 || c.lmx_graph_put_in(g, holder, slot, leaf) != 0 || c.lmx_graph_name_address(g, leaf, name) != 0
++        return: 4
++    ---
++    return: 0
++end: lmx_graph_operator_template_field
++
++fn: lmx_graph_operator_template (c.LmxGraph@: g; c.Lmx@: model; int: sides) int
++    c.Lmx@: pointer c.lmx_types_pointer_of(g\arena, 0, 1U)
++    c.Lmx@: number c.lmx_graph_row_description(g, c.lmx_graph_intern("int", 3U))
++    size_t: slot 0U
++    int: status 0
++    if: (sides & 1) != 0
++        status := lmx_graph_operator_template_field(g, model, slot, c.lmx_graph_intern("left", 4U), pointer, 0)
++        slot := slot + 1U
++    ---
++    if: status = 0
++        status := lmx_graph_operator_template_field(g, model, slot, c.lmx_graph_intern("depth", 5U), number, 0)
++        slot := slot + 1U
++    ---
++    if: status = 0 && (sides & 2) != 0
++        status := lmx_graph_operator_template_field(g, model, slot, c.lmx_graph_intern("right", 5U), pointer, 0)
++        slot := slot + 1U
++    ---
++    if: status = 0
++        status := lmx_graph_operator_template_field(g, model, slot, c.lmx_graph_intern("PRIORITY", 8U), number, 1)
++    ---
++    return: status
++end: lmx_graph_operator_template
++
++# Test bilateral, right-only and left-only in that order. Unknown field facts
++# do not prove a shape. Priority comes from the existing ready constant.
++fn: lmx_graph_operator_role (c.LmxGraph@: g; c.Lmx@: target; int@: sides; int@: priority) int
++    c.Lmx@: data lmx_graph_callee_data(g, target, 0)
++    c.LmxExecutionRoots: target_root
++    c.LmxExecutionRoots: model_root
++    c.LmxExecutionRoots@: outer 0
++    c.LmxExecutionRoots@: mark 0
++    c.Lmx@: model 0
++    @: raw void 0
++    @: leaf void 0
++    size_t: count c.lmx_graph_count(data)
++    size_t: slot c.lmx_graph_named(g, data, c.lmx_graph_intern("PRIORITY", 8U))
++    size_t: width 3U
++    int: available 0
++    int: mask 3
++    int: answer 0
++    int: modifier 0
++    int: status 0
++    sides[0] := 0
++    priority[0] := 0
++    if: slot >= count || c.lmx_graph_named(g, data, c.lmx_graph_intern("depth", 5U)) >= count
++        return: 0
++    ---
++    if: c.lmx_graph_named(g, data, c.lmx_graph_intern("left", 4U)) < count
++        available := available | 1
++    ---
++    if: c.lmx_graph_named(g, data, c.lmx_graph_intern("right", 5U)) < count
++        available := available | 2
++    ---
++    if: available = 0
++        return: 0
++    ---
++    outer := c.lmx_execution_roots_mark(g\arena)
++    c.lmx_execution_roots_push(g\arena, @ target_root, 0, 0U, 0, 0U, (cast: (@) target), 0)
++    mark := c.lmx_execution_roots_mark(g\arena)
++    while: status = 0 && sides[0] = 0 && mask != 0
++        if: (available & mask) = mask
++            width := 3U
++            if: mask = 3
++                width := 4U
++            ---
++            model := c.lmx_graph_lmx(g, 0, width)
++            if: model = 0
++                status := 4
++            else:
++                c.lmx_execution_roots_push(g\arena, @ model_root, 0, 0U, 0, 0U, (cast: (@) model), 0)
++                status := lmx_graph_operator_template(g, model, mask)
++                if: status = 0 && lmx_graph_source_interface(g, data, model, @ answer) != c.LMX_WALK_OK
++                    status := 4
++                ---
++                if: status = 0 && answer = c.LMX_IMPLEMENTS_YES
++                    raw := c.lmx_graph_get_in(g, data, slot)
++                    if: c.lmx_graph_receiving_view(g, raw, @ leaf, @ modifier) != 0 || c.lmx_graph_int_value(g, leaf, priority) != 0
++                        status := 4
++                    else:
++                        sides[0] := mask
++                    ---
++                ---
++                c.lmx_execution_roots_restore(g\arena, mark)
++            ---
++        ---
++        mask := mask - 1
++    ---
++    c.lmx_execution_roots_restore(g\arena, outer)
++    return: status
++end: lmx_graph_operator_role
++
+ fn: lmx_graph_actual_receive (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@: data; @: raw; c.LmxGraphActuals@: actuals; c.LmxGraphActualSource@: path; char@@: pending) int
+     size_t: p actuals\used
+     size_t: slot 0U
+@@ -9946,10 +10055,13 @@
+         ---
+         target := lmx_graph_actual_link(g, raw, @ value)
+         if: target != 0
+-            # An executable operator requires a ready PRIORITY in its declaring DATA and
+-            # depth plus at least one side. Never open such a body as the fields of data.
+-            c.Lmx@: owner (cast: (c.Lmx@) target\parent)
+-            if: owner != 0 && c.lmx_graph_part(g, (cast: (@) owner), c.lmx_graph_intern("PRIORITY", 8U)) != 0 && c.lmx_graph_part(g, (cast: (@) owner), c.lmx_graph_intern("depth", 5U)) != 0
++            int: sides 0
++            int: priority 0
++            status := lmx_graph_operator_role(g, target, @ sides, @ priority)
++            if: status != 0
++                return: status
++            ---
++            if: sides != 0
+                 return: 4
+             ---
+             return: lmx_graph_actual_sequence(g, target, code, data, target, actuals, path, pending)

@@ -10,6 +10,7 @@
     python -I -B prepare_graph_rows.py --operators GRAPH_C5DIR2 NEW_DIR
     python -I -B prepare_graph_rows.py --operator-shapes GRAPH_C5STREAM3 NEW_DIR
     python -I -B prepare_graph_rows.py --operator-priority GRAPH_C5STREAM3 NEW_DIR
+    python -I -B prepare_graph_rows.py --operator-consumption GRAPH_C5JOINT2 NEW_DIR
     python -I -B prepare_graph_rows.py --declaration-forms GRAPH MIGRATED_SOURCE NEW_DIR
     python -I -B prepare_graph_rows.py --deref-places GRAPH_C5DIR2 NEW_DIR
     python -I -B prepare_graph_rows.py --deref-addresses GRAPH_C5FORM1 GRAPH_C5ARR1 NEW_DIR
@@ -365,6 +366,12 @@ if __name__ == "__main__":
         cases = [(name, code, values) for name, (code, values) in STREAM_SCOPE.items()]
         prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(), "link_stream_scope",
                              "link_scope_", ("seen", "calls"), cases)
+    elif len(sys.argv) == 4 and sys.argv[1] == "--operator-consumption":
+        cases = [("explicit", 0, (9, 1, 0, 9)), ("unused", 0, (3, 1, 0, 0)),
+                 ("twice", 0, (14, 1, 1, 0)), ("destination", 0, (9, 1, 0, 9)),
+                 ("argument", 0, (9, 1, 0, 9)), ("skipped", 0, (0, 0, 0, 0))]
+        prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(), "link_operator_consumption",
+                             "link_consumption_", ("seen", "calls", "reads", "place"), cases)
     elif len(sys.argv) == 4 and sys.argv[1] == "--operator-priority":
         outcomes = {"lower": (14, 1, 0), "higher": (20, 1, 0), "right": (14, 1, 0),
                     "left": (20, 1, 0), "computed": (20, 1, 1), "lazy": (0, 0, 0), "ordinary": (14, 0, 0)}

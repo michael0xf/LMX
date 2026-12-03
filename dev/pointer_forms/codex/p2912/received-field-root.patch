@@ -1,0 +1,9 @@
+--- a/dev/pointer_forms/sonnet/s5/tests/graph/received_field_read_refused.expected
++++ b/dev/pointer_forms/sonnet/s5/tests/graph/received_field_read_refused.expected
+@@ -10,5 +10,3 @@
+ end: touch
+-Holder:
+-    int: p (touch)
+-end: Holder
++@: Holder ((int p (touch)))
+ int: before 0

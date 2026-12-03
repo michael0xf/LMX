@@ -1,0 +1,8 @@
+Model:
+    int: x 9
+end: Model
+Observed:
+    @: first @Model
+    @: second @Model
+    int: seen 9
+end: Observed

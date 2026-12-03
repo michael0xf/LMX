@@ -1,0 +1,40 @@
+--- a/src/l2src/lmx_graph.lm2
++++ b/src/l2src/lmx_graph.lm2
+@@ -5561,6 +5561,28 @@
+     return: (cast: (int) (word = state\w_if || word = state\w_else || word = state\w_while || word = state\w_for || word = state\w_until || word = state\w_finally || word = state\w_return || word = state\w_call || word = state\w_break || word = state\w_continue || word = state\w_redo || word = state\w_merge))
+ end: lmx_graph_dump_statement_word
+
++# A pointer place initialized by a group of receiver records has the same printed
++# layout before and after the initializer can be folded. Inspect its written fields.
++fn: lmx_graph_dump_group_place (c.LmxGraph@: g; @: value) int
++    c.LmxGraphState@: state lmx_graph_state()
++    c.Lmx@: decl (cast: (c.Lmx@) value)
++    c.Lmx@: group 0
++    @: field void 0
++    size_t: i 0U
++    if: state = 0 || lmx_graph_name_of(g, value) != state\w_at || lmx_graph_count(decl) != 2U
++        return: 0
++    group := (cast: (c.Lmx@) lmx_graph_get_in(g, decl, 1U))
++    if: lmx_graph_kind(g, (cast: (@) group)) != 4 || lmx_graph_name_of(g, (cast: (@) group)) != 0
++        return: 0
++    while: i < lmx_graph_count(group)
++        field := lmx_graph_get_in(g, group, i)
++        if: lmx_graph_kind(g, field) = 4 && lmx_graph_language_receiver(lmx_graph_name_of(g, field)) != 0
++            return: 1
++        i := i + 1U
++    ---
++    return: 0
++end: lmx_graph_dump_group_place
++
+ # Whether the named Frame inner prints as its block `head:` ... `end: head`: it is no statement of the language, and a
+ # field of it is a place or a statement of the language, two of its fields are Frames, or its Frame field prints as a
+ # block itself (a data block holding another, `Holder:` `Inner:`) -- a Frame on the path of the print (path, with inner
+@@ -5583,7 +5605,7 @@
+         if: kind = 0 && lmx_graph_typed_place(g, field) != 0
+             return: 1
+         if: kind = 4 && lmx_graph_name_of(g, field) != 0
+-            if: lmx_graph_dump_statement_word(lmx_graph_name_of(g, field)) != 0
++            if: lmx_graph_dump_group_place(g, field) != 0 || lmx_graph_dump_statement_word(lmx_graph_name_of(g, field)) != 0
+                 return: 1
+             frames := frames + 1U
+             if: frames >= 2U

@@ -23,6 +23,8 @@ FILES = (
     "tools/build.lm2",
 )
 CHECKPOINTS = {
+    "layout": (("shallow-receiver.patch", "composition-demand.patch", "group-place-print.patch"),
+               "37b79094f46e58e0d485b802992b24a4b2d7a3ac6bfc07c8b4e376dc8da89f9c"),
     "demand": (("shallow-receiver.patch", "composition-demand.patch"),
                "53b0cecc743cb099b0bcc4f08c9b3aea40224d0e1da65f0d7e00e340359a8f8b"),
     "receiver": (("shallow-receiver.patch",),

@@ -1,0 +1,51 @@
+Owner:
+    int: x 11
+    7
+    int: x 22
+    7
+IndexBag:
+    size_t: n 0
+    size_t: n 1
+Actions:
+    return: int
+    act:
+        return: 11
+    act:
+        return: 22
+    end: act
+Counter:
+    return: size_t
+    size_t: ordinal 1
+    int: calls 0
+    next:
+        data\calls := data\calls + 1
+        return: data\ordinal
+    end: next
+Case:
+    int: seen 0
+    read_at:
+        size_t: i 1
+        data\seen := Owner\[i]x
+    write_at:
+        size_t: i 1
+        Owner\[i]x := 33
+        data\seen := Owner\[1]x
+    choose_body:
+        size_t: i 1
+        data\seen := Actions\[i]act()
+    effect_once:
+        data\seen := Owner\[Counter\next()]x
+        data\seen := data\seen + Counter\calls * 100
+    nested_index:
+        size_t: i 1
+        data\seen := Owner\[IndexBag\[i]n]x
+    skipped:
+        if: 0
+            data\seen := Owner\[Counter\next()]x
+        data\seen := Counter\calls
+    outside:
+        size_t: i 2
+        data\seen := Owner\[i]x
+    wrong_type:
+        int: i 1
+        data\seen := Owner\[i]x

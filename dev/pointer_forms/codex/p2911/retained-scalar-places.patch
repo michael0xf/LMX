@@ -1,6 +1,6 @@
 --- a/src/l2src/lmx_graph_run.lm2
 +++ b/src/l2src/lmx_graph_run.lm2
-@@ -1993,6 +1993,77 @@
+@@ -1993,6 +1993,83 @@
      return
  end: lmx_graph_retain_place
 -
@@ -15,7 +15,9 @@
 +    int: known 0
 +    size_t: width 0U
 +    raw := c.lmx_graph_binding_leaf(g, raw)
-+    if: c.lmx_graph_leaf_read(g, raw, @ held, @ width) = 0
++    if: c.lmx_graph_kind(g, raw) = 10
++        if: c.lmx_graph_leaf_read(g, raw, @ held, @ width) != 0
++            return: 0
 +        if: c.lmx_graph_leaf_absent(held) != 0
 +            held := c.lmx_types_absent_of(held)
 +        ---
@@ -42,7 +44,9 @@
 +    size_t: target_size 0U
 +    c.LmxPool@: pool 0
 +    const: (c.LmxScalarABI@: abi c.lmx_primitive_profile_scalar(c.lmx_types_row_of(wanted)))
-+    if: abi = 0 || abi\copy = 0 || c.lmx_graph_leaf_read(g, row\cell, @ given, @ source_size) != 0
++    if: abi = 0 || abi\copy = 0 || c.lmx_graph_kind(g, row\cell) != 10
++        return: 4
++    if: c.lmx_graph_leaf_read(g, row\cell, @ given, @ source_size) != 0
 +        return: 4
 +    if: lmx_graph_retained_scalar_type(g, (cast: (@) owner\cell)) != wanted
 +        return: 4
@@ -50,7 +54,9 @@
 +        return: 4
 +    if: given = wanted && source_size != abi\size
 +        return: 4
-+    if: c.lmx_graph_leaf_read(g, owner\cell, @ held, @ target_size) = 0
++    if: c.lmx_graph_kind(g, owner\cell) = 10
++        if: c.lmx_graph_leaf_read(g, owner\cell, @ held, @ target_size) != 0
++            return: 4
 +        pool := c.lmx_range_cell_pool(g\arena, owner\cell)
 +        if: pool = 0 || pool\kind != c.LMX_KIND_PRIMITIVE || pool\type != c.LMX_TYPE_LEAF || pool\type_ref != (cast: (@) wanted)
 +            return: 4
@@ -79,7 +85,7 @@
  # A supplied pointer has already passed ordinary admission into a temporary frame leaf. Transfer that state to
  # the owning frame leaf at its original value address. Both records must represent the same pointer TypeRef.
  # The pool check ensures that even the absent destination owns room for a pointer. Nothing computes or allocates
-@@ -2052,7 +2123,7 @@
+@@ -2052,7 +2129,7 @@
 -
 +
  # Complete all admissions and physical destination checks before installing the first update. Bit 128 is local
@@ -89,7 +95,7 @@
      c.LmxGraphWork@: row 0
      c.LmxGraphWork@: owner 0
      size_t: i 0U
-@@ -2067,7 +2138,12 @@
+@@ -2067,7 +2144,12 @@
              owner := lmx_graph_work_target(outer\rows + at)
              if: owner = 0
                  return: 4
@@ -103,7 +109,7 @@
              if: status != 0
                  return: status
              if: install != 0
-@@ -2076,7 +2152,7 @@
+@@ -2076,7 +2158,7 @@
              ---
          i := i + 1U
      return: 0
@@ -113,7 +119,7 @@
 +
  # One working row of the data of a call: raw is the declaration the field index of data stands for -- the field read through
  # lmx_graph_binding_leaf, or one of the declarations given to its modifiers. The row keeps the field as written as the record
-@@ -2145,7 +2221,11 @@
+@@ -2145,7 +2227,11 @@
      size_t: retained_at 0U
      c.LmxGraphWork@: owner 0
      c.Lmx@: pointer_type lmx_graph_formal_pointer_type(g, raw)
@@ -126,7 +132,7 @@
          retained_at := lmx_graph_retained_index(retained, row, frame\count)
          if: retained_at < retained\count
              owner := lmx_graph_work_target(retained\rows + retained_at)
-@@ -2170,12 +2250,28 @@
+@@ -2170,12 +2256,28 @@
          ---
      ---
      if: owner != 0
@@ -156,7 +162,7 @@
      ---
      if: pointer_type != 0 && supplied != 0
          # Supply suppresses a written default, including a computed one. Build the row's own prepared pointer
-@@ -2217,7 +2313,7 @@
+@@ -2217,7 +2319,7 @@
      # formal answers absence (5) until a write establishes it (Fable 21). A required formal
      # is not given a value: the refusal is the required marker's, before any effect.
      if: (row\loaded & 32) != 0 && supplied != 0 && supplied\present = 0
@@ -165,7 +171,7 @@
              return: 5
          status := lmx_graph_work_snapshot(g, row, raw)
          if: status = 0
-@@ -2524,9 +2620,9 @@
+@@ -2524,9 +2626,9 @@
          ---
      ---
      if: status = 0 && retained != 0

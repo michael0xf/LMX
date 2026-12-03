@@ -9,9 +9,16 @@ function startNavigation(root) {
   const halfPageDownButton = form.querySelector("[data-half-page-down]");
   const nextPageButton = form.querySelector("[data-next-page]");
   const pages = [root.querySelector(".doc-page")];
+  const searchNotice = document.createElement("div");
+  searchNotice.className = "search-notice";
+  searchNotice.setAttribute("role", "status");
+  searchNotice.setAttribute("aria-live", "polite");
+  searchNotice.hidden = true;
+  form.after(searchNotice);
   let lastQuery = "";
   let lastMatch = null;
   let scrollHashTimer = 0;
+  let searchNoticeTimer = 0;
 
   const normalize = (value) => value.toLocaleLowerCase();
   const toolbarOffset = () => Math.ceil(document.querySelector(".toolbar-row").getBoundingClientRect().height) + 4;
@@ -118,6 +125,18 @@ function startNavigation(root) {
     selection.addRange(range);
     centerTarget(target);
     window.requestAnimationFrame(() => centerTarget(target));
+  };
+
+  const hideSearchNotice = () => {
+    window.clearTimeout(searchNoticeTimer);
+    searchNotice.hidden = true;
+  };
+
+  const showSearchNotice = (query) => {
+    window.clearTimeout(searchNoticeTimer);
+    searchNotice.textContent = `"${query}" not found`;
+    searchNotice.hidden = false;
+    searchNoticeTimer = window.setTimeout(hideSearchNotice, 3000);
   };
 
   const selectMatch = (query, node, start) => {
@@ -243,15 +262,18 @@ function startNavigation(root) {
     input.blur();
     lastQuery = normalizedQuery;
     if (match) {
+      hideSearchNotice();
       selectMatch(query, match.node, match.start);
     } else {
       lastMatch = null;
+      showSearchNotice(query);
     }
   };
 
   const resetSearch = () => {
     lastQuery = "";
     lastMatch = null;
+    hideSearchNotice();
   };
 
   const currentPageIndex = () => {

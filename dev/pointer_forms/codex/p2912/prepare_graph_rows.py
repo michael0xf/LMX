@@ -1,10 +1,10 @@
 """Prepare graph-check fixtures from a baseline probes.py run, before running the candidate.
 
-    python -I -B prepare_graph_rows.py BASELINE_RESULTS_DIR NEW_DIR retained|result
+    python -I -B prepare_graph_rows.py BASELINE_RESULTS_DIR NEW_DIR retained|result|result-types|for|word|model
 
 The unexecuted GRAPH-BEFORE supplies the declarations. Each program writes the global seen
-observation. The link-result controls also increment calls exactly once in every demanded
-producer, including one whose return fails admission. The skipped producer leaves calls zero.
+observation. Result and model controls increment calls on entry to the producer or receiving method.
+The skipped producer and the rejected typed actual leave calls zero.
 """
 import csv
 import hashlib
@@ -17,6 +17,10 @@ CONTROLS = Path(__file__).resolve().parent / "controls"
 FAMILIES = {
     "retained": {"retained_pointer", "retained_pointer_identity", "retained_pointer_forms", "retained_pointer_untyped"},
     "result": {"link_result"},
+    "result-types": {"link_result_types"},
+    "for": {"for_header"},
+    "word": {"code_word"},
+    "model": {"formal_model"},
 }
 
 
@@ -46,8 +50,8 @@ def prepare(baseline, out, family):
             if before is None:
                 raise ValueError(f"missing initial graph for {stem} {short}")
             expected = set_observation(before[1], "seen", row["expected_seen"])
-            if family == "result":
-                expected = set_observation(expected, "calls", 0 if short == "skip" else 1)
+            if family in {"result", "result-types", "model"}:
+                expected = set_observation(expected, "calls", 0 if short in {"skip", "typed_wrong"} else 1)
             phase = row["expected_phase"]
             if phase == "ok":
                 pin = "0 1 0"

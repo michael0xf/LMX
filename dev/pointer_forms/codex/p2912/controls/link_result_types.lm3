@@ -1,0 +1,55 @@
+Parts: 2 7
+Observed:
+    int: calls 0
+    int: seen 0
+Objects:
+    []int: values
+Factory:
+    return: lmx
+    produce:
+        Observed\calls := Observed\calls + 1
+        return: @Parts
+    relay:
+        return: Factory\produce()
+    zero:
+        Observed\calls := Observed\calls + 1
+        return: 0
+    array_address:
+        Observed\calls := Observed\calls + 1
+        return: @(Objects\values)
+    pointer_address:
+        Observed\calls := Observed\calls + 1
+        @int: p @(Observed\seen)
+        return: @p
+    end: pointer_address
+
+Plain:
+    return: @
+    array_address:
+        Observed\calls := Observed\calls + 1
+        return: @(Objects\values)
+    pointer_address:
+        Observed\calls := Observed\calls + 1
+        @int: p @(Observed\seen)
+        return: @p
+    end: pointer_address
+
+Case:
+    relay:
+        Factory\relay()
+        Observed\seen := Observed\calls
+    zero:
+        Factory\zero()
+        Observed\seen := 9
+    array_address:
+        Factory\array_address()
+        Observed\seen := 9
+    pointer_address:
+        Factory\pointer_address()
+        Observed\seen := 9
+    plain_array:
+        Plain\array_address()
+        Observed\seen := Observed\calls
+    plain_pointer:
+        Plain\pointer_address()
+        Observed\seen := Observed\calls

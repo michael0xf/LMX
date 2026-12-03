@@ -1,0 +1,69 @@
+"""Recreate a private 29.12 candidate tree from the accepted a4e inputs and reviewed patches."""
+import argparse
+import hashlib
+import subprocess
+import sys
+from pathlib import Path
+
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+PRODUCERS = ROOT / "dev/leaf_writer/opus/l1"
+BASE_COMMIT = "6ca4e69403e84beb413daba9fe7d32b5278561fc"
+SONNET = "dev/pointer_forms/sonnet/s5"
+HELPER = "dev/pointer_forms/helper/s5"
+FILES = {
+    "tools/build.lm2": SONNET,
+    "src/l2src/lmx_types.lm2": SONNET,
+    "src/l2src/lmx_graph.lm2": SONNET,
+    "src/l2src/l2_graph_tool.lm2": SONNET,
+    "src/l2src/l2_graph_build.lm2": SONNET,
+    "src/l2src/lmx_graph_run.lm2": HELPER,
+}
+PATCHES = (
+    "step5-structure-address", "step4-retained-pointer", "step4-model-formal",
+    "step4-code-word", "step4-for-header", "step5-link-result",
+    "step5-returned-link-address", "step4-bare-flow", "step5-local-link", "step5-link-array",
+)
+# Last patch and SHA-256 of the entire resulting inputs.sha256, including the test corpus.
+CHECKPOINTS = {
+    "local-link": ("step5-local-link", "12cb24d54fbde26629d04661a19ead6fc80cb82b746489a0786f7d44f2dd3d74"),
+    "link-array": ("step5-link-array", "21ab3ac37454e70da9700c984978cc68c7ce0876f6fa83dfd79d1cb40b46b2e3"),
+}
+
+
+def replay(checkpoint, out):
+    base = PRODUCERS / "tree-a4e"
+    accepted = ROOT / "build2/opus-lw/stage-a4e/inputs.sha256"
+    if (base / "inputs.sha256").read_bytes() != accepted.read_bytes():
+        raise ValueError("the a4e tree and accepted stage manifests differ")
+    out.mkdir(parents=True, exist_ok=False)
+    for name, owner in FILES.items():
+        rel = f"{owner}/{name}"
+        path = out / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(subprocess.check_output(["git", "show", f"{BASE_COMMIT}:{rel}"], cwd=ROOT))
+    final, expected = CHECKPOINTS[checkpoint]
+    for name in PATCHES[: PATCHES.index(final) + 1]:
+        subprocess.run(["git", "apply", "--no-index", "--whitespace=error", HERE / (name + ".patch")],
+                       cwd=out, check=True)
+    kernel = out / "kernel"
+    for name, owner in FILES.items():
+        dest = kernel / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes((out / owner / name).read_bytes())
+    tree = out / "tree"
+    subprocess.run([sys.executable, "-I", "-B", PRODUCERS / "overlay_tree.py", ROOT, base, tree, kernel],
+                   check=True)
+    digest = hashlib.sha256((tree / "inputs.sha256").read_bytes()).hexdigest()
+    if digest != expected:
+        raise ValueError(f"{checkpoint}: expected {expected}, obtained {digest}")
+    print(f"{tree}\ninputs.sha256 {digest}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("checkpoint", choices=CHECKPOINTS)
+    parser.add_argument("new_directory", type=Path)
+    args = parser.parse_args()
+    replay(args.checkpoint, args.new_directory.resolve())

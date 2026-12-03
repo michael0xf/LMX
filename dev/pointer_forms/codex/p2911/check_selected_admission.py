@@ -16,11 +16,11 @@ sys.path.insert(0, str(KIT))
 from check_scope import observe
 
 
-def corrected(source, folder, old, new):
+def variant(source, folder, old, new, suffix="valid"):
     text = source.read_text(encoding="utf-8")
     if text.count(old) != 1:
         raise ValueError(f"{source.name}: expected one occurrence of {old!r}")
-    result = folder / (source.stem + "_valid.lm3")
+    result = folder / f"{source.stem}_{suffix}.lm3"
     result.write_text(text.replace(old, new), encoding="utf-8", newline="\n")
     return result
 
@@ -31,20 +31,29 @@ def cases(folder):
     yield method, ("(extra ())", "(fn good ", "int: seen 0"), {
         "keep": (0, ("int: seen 42",)), "good": (0, ("int: seen 7",)), "bad": (5, ()),
     }
-    yield corrected(method, folder, "; extra: ()", ""), ("(fn bad ", "(fn good ", "int: seen 0"), {
+    yield variant(method, folder, "; extra: ()", ""), ("(fn bad ", "(fn good ", "int: seen 0"), {
         "keep": (0, ("int: seen 42",)), "good": (0, ("int: seen 7",)), "bad": (0, ("int: seen 4",)),
     }
     yield typed, ("char: missing", "(@ held Model Value)", "int: seen 0"), {
         "keep": (0, ("int: seen 42",)), "select": (4, ("int: seen 0",)),
     }
-    yield corrected(typed, folder, "char: missing", "int: x"), ("int: x", "(@ held Model Value)", "int: seen 0"), {
+    yield variant(typed, folder, "char: missing", "int: x"), ("int: x", "(@ held Model Value)", "int: seen 0"), {
         "keep": (0, ("int: seen 42",)), "select": (0, ("int: seen 7",)),
     }
     repaired = KIT / "repaired_reference_admission.lm3"
-    yield repaired, ("char: missing", "(@ held Model Value)", "int: seen 0"), {
+    repaired_entries = {
         "keep": (0, ("int: seen 42", "char: missing")),
         "select": (4, ("int: seen 0", "char: missing")),
         "repair": (0, ("int: seen 7", "Model:\nint: x 0\nend: Model")),
+    }
+    yield repaired, ("char: missing", "(@ held Model Value)", "int: seen 0"), repaired_entries
+    model = variant(repaired, folder, "@: held Model Value", "@Model: held @Value", "model_head")
+    yield model, ("char: missing", "int: seen 0"), repaired_entries
+    alias = variant(model, folder, "data\\seen := 7",
+                    "held\\x := held\\x + 1\n        data\\seen := held\\x", "alias")
+    yield alias, ("char: missing", "int: seen 0"), {
+        **repaired_entries,
+        "repair": (0, ("int: seen 12", "Model:\nint: x 0\nend: Model", "Value:\nint: x 12\nend: Value")),
     }
 
 

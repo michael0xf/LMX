@@ -1,0 +1,28 @@
+Observed:
+    int: seen 0
+    int: calls 0
+Producer:
+    return: int
+    rhs:
+        Observed\calls := Observed\calls + 1
+        return: 8
+    end: rhs
+
+Case:
+    inner_open:
+        [2][]int: a [7 3; 5 9]
+        Observed\seen := a[1][0]
+    ambiguous:
+        [][]int: a [7 3; 5 9]
+        Observed\seen := a[1][0]
+    partial:
+        [2][2][2]int: a [0 1 2 3 4 5 6 7]
+        Observed\seen := a[1][0]
+    flat_write:
+        [2][2]int: a [7 3; 5 9]
+        a[2] := Producer\rhs()
+        Observed\seen := a[2]
+    refused_write:
+        [2][2]int: a [7 3; 5 9]
+        a[2][0] := Producer\rhs()
+        Observed\seen := a[2]

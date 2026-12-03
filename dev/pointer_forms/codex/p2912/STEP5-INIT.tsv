@@ -154,9 +154,9 @@ wide	reference_alias	7c12a9195caaf13f09b9455a5dda284b24589fd939132fd6154d3978b0d
 wide	reference_alias	7c12a9195caaf13f09b9455a5dda284b24589fd939132fd6154d3978b0d25932	32	15	observed_P	main\data\P	keep-pointer	exit 1; interp:ok native:ok forced:ok
 wide	reference_work	feac6f719173190114f82bcd6ba854d5b23104d831441ac3ab43ea51ee025dfb	7	10	p	A	review	exit 1; interp:ans3 native:stop forced:stop
 wide	reference_work	feac6f719173190114f82bcd6ba854d5b23104d831441ac3ab43ea51ee025dfb	20	16	pending	A	review	exit 1; interp:ans3 native:stop forced:stop
-wide	select_nested_carried	f9a2f320f0ea38ce74601a5147ca93e208ba6c3d46cfcde60c55b1118dd0e153	15	13	s	Model	legacy-model-formal	exit 1; interp:ok native:ok forced:ok
-wide	select_nested_carried	f9a2f320f0ea38ce74601a5147ca93e208ba6c3d46cfcde60c55b1118dd0e153	19	13	s	Model	legacy-model-formal	exit 1; interp:ok native:ok forced:ok
-wide	select_nested_carried	f9a2f320f0ea38ce74601a5147ca93e208ba6c3d46cfcde60c55b1118dd0e153	23	13	s	Model	legacy-model-formal	exit 1; interp:ok native:ok forced:ok
+wide	select_nested_carried	f9a2f320f0ea38ce74601a5147ca93e208ba6c3d46cfcde60c55b1118dd0e153	15	13	s	Model	typed-model-formal	exit 1; interp:ok native:ok forced:ok
+wide	select_nested_carried	f9a2f320f0ea38ce74601a5147ca93e208ba6c3d46cfcde60c55b1118dd0e153	19	13	s	Model	typed-model-formal	exit 1; interp:ok native:ok forced:ok
+wide	select_nested_carried	f9a2f320f0ea38ce74601a5147ca93e208ba6c3d46cfcde60c55b1118dd0e153	23	13	s	Model	typed-model-formal	exit 1; interp:ok native:ok forced:ok
 wide	select_receiver_sole_ref	be6274d14591f35459861a036e695cbb177a86c7add1637fdb197feb6e77a198	8	13	s	Model	review	exit 1; interp:ans3 native:stop forced:stop
 wide	selector_admission	5460e6a47dbcef73f2be7c1301a1f47ec83dc67f96c2d216c91044c6b9f6e6f5	10	20	value	Model	review	exit 1; interp:? native:? forced:?
 wide	selector_collision	250a90fe1901444866531f16cbefd3d3a388ad9f8cf3b3ed98040e9992b370e7	16	10	Alias	S	review	exit 1; interp:? native:? forced:?

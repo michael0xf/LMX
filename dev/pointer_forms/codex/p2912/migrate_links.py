@@ -4,7 +4,7 @@
 
 The output has wide/tests/graph for the s5 fixture overlay and controls/programs
 for the declaration controls. STEP5-INIT.tsv pins the edited source bytes and coordinates.
-STEP5-GOLDENS.tsv pins the reviewed full-line changes to graph oracles.
+STEP5-GOLDENS.tsv pins the reviewed full-line changes to graph oracles. An empty replacement removes its line.
 """
 import csv
 import hashlib
@@ -20,7 +20,7 @@ def migrate(stage, out):
     changes = defaultdict(list)
     with (HERE / "STEP5-INIT.tsv").open(encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f, delimiter="\t"):
-            if row["action"] in {"address", "address-path", "address-assignment"}:
+            if row["action"] in {"address", "address-path", "address-assignment", "typed-model-formal"}:
                 changes[row["suite"], row["name"]].append(row)
     outputs = {}
     for (suite, name), rows in changes.items():
@@ -36,9 +36,15 @@ def migrate(stage, out):
         for row in sorted(rows, key=lambda r: (int(r["line"]), int(r["column"])), reverse=True):
             pos, at = int(row["line"]) - 1, int(row["column"]) - 1
             old = row["rhs"]
-            if row["sha256"] != source_hash or lines[pos][at:at + len(old)] != old:
+            if row["action"] == "typed-model-formal":
+                prefix = "@: " + row["place"] + " "
+                new = "@" + old + ": " + row["place"]
+                at -= len(prefix)
+                old = prefix + old
+            else:
+                new = "@(" + old + ")" if row["action"] == "address-path" else "@" + old
+            if at < 0 or row["sha256"] != source_hash or lines[pos][at:at + len(old)] != old:
                 raise ValueError(f"source or occurrence changed: {name} at {pos + 1}:{at + 1}")
-            new = "@(" + old + ")" if row["action"] == "address-path" else "@" + old
             lines[pos] = lines[pos][:at] + new + lines[pos][at + len(old):]
         outputs[out / suite / rel] = "".join(lines).encode("utf-8")
     goldens = defaultdict(list)
@@ -56,7 +62,10 @@ def migrate(stage, out):
             if row["sha256"] != digest or len(matches) != 1:
                 raise ValueError(f"oracle or expected line changed: {name}")
             i = matches[0]
-            lines[i] = row["new_line"].encode("utf-8") + lines[i][len(old):]
+            if row["new_line"]:
+                lines[i] = row["new_line"].encode("utf-8") + lines[i][len(old):]
+            else:
+                del lines[i]
         outputs[out / "wide" / relative] = b"".join(lines)
     out.mkdir(parents=True, exist_ok=False)
     for dest, data in outputs.items():

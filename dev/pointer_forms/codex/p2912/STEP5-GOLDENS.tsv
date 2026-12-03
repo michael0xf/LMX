@@ -6,3 +6,8 @@ copy_binding_walk	48e0001c9fd07268a60fe1c44541e87f05765b41d6e1ec44be77b9baf163c5
 path_context_alias_reassigned	eddd34079c687764142d12f4e35b8279ca9c0b37054a8a55401339046f8c6c07	        @: w (shared \ First)	        @: w (@ (shared \ First))	The initial pointer targets the actual First Structure.
 path_context_alias_reassigned	eddd34079c687764142d12f4e35b8279ca9c0b37054a8a55401339046f8c6c07	        :=: w (shared \ Second)	        :=: w (@ (shared \ Second))	Rebinding chooses Second, so the later write leaves First.x at 1 and sets Second.x to 9.
 construction_shape_runtime_guard	6e9cf2b2dd1efb1620947fd5131ffa53116c4e607196ae68138d8e0dea3ccbf8	    @: held opaque	    @: held (@ opaque)	Take the address of the original callable before testing its return contract.
+select_nested_carried	e2ba77b8dfc8218b4d6413529abd8a37ca4129e29a555ba55e3a95bc10ceb2d8	Model:	@: Model ()	The model is declared as a pointer to its written empty group.
+select_nested_carried	e2ba77b8dfc8218b4d6413529abd8a37ca4129e29a555ba55e3a95bc10ceb2d8	end: Model		The pointer declaration prints on one line.
+select_nested_carried	e2ba77b8dfc8218b4d6413529abd8a37ca4129e29a555ba55e3a95bc10ceb2d8	fn: k (@: s Model) int	fn: k (@Model(s)) int	The model overload declares a typed pointer formal.
+select_nested_carried	e2ba77b8dfc8218b4d6413529abd8a37ca4129e29a555ba55e3a95bc10ceb2d8	fn: h (@: s Model) int	fn: h (@Model(s)) int	The model overload declares a typed pointer formal.
+select_nested_carried	e2ba77b8dfc8218b4d6413529abd8a37ca4129e29a555ba55e3a95bc10ceb2d8	fn: g (@: s Model) int	fn: g (@Model(s)) int	The model overload declares a typed pointer formal.

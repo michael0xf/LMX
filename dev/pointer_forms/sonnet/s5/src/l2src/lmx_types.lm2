@@ -1173,6 +1173,10 @@ fn: lmx_types_ref_description (@c.LmxArena: arena; int: ctor; size_t: depth; con
         label := "uninit:@"
         count := 6U
     ---
+    if: ctor = c.LMX_TYPE_CTOR_LINK
+        label := "lmx"
+        count := 6U
+    ---
     if: ctor = c.LMX_TYPE_CTOR_COMPUTED
         label := "computed TYPE"
         count := 5U
@@ -1204,7 +1208,7 @@ fn: lmx_types_ref_description (@c.LmxArena: arena; int: ctor; size_t: depth; con
     size_t: align sizeof(@)
     size_t: kind 3U
     # an object pointer is aligned to its size on the supported targets
-    if: ctor = c.LMX_TYPE_CTOR_POINTER
+    if: ctor = c.LMX_TYPE_CTOR_POINTER || ctor = c.LMX_TYPE_CTOR_LINK
         width := sizeof(@)
         kind := 2U
     ---
@@ -1219,7 +1223,7 @@ fn: lmx_types_ref_description (@c.LmxArena: arena; int: ctor; size_t: depth; con
     if: lmx_types_head(arena, slots, description, width, align, kind) != 0
         return: 0
     ---
-    if: ctor = c.LMX_TYPE_CTOR_COMPUTED
+    if: ctor = c.LMX_TYPE_CTOR_COMPUTED || ctor = c.LMX_TYPE_CTOR_LINK
         return: description
     ---
     if: ctor = c.LMX_TYPE_CTOR_SQUARE
@@ -1719,7 +1723,7 @@ fn: lmx_types_absent_pointer (@c.LmxArena: arena; @c.Lmx: pointer) c.Lmx@
     if: ctx != 0
         row := lmx_types_ref_of(ctx, pointer)
     ---
-    if: row != 0 && row\ctor = c.LMX_TYPE_CTOR_POINTER
+    if: row != 0 && (row\ctor = c.LMX_TYPE_CTOR_POINTER || row\ctor = c.LMX_TYPE_CTOR_LINK)
         row := lmx_types_ref_intern(ctx, c.LMX_TYPE_CTOR_UNINIT, 0U, 0, 0U, pointer)
         if: row != 0
             if: lmx_types_ref_visible(ctx, arena, (cast: (@c.Lmx) row\description)) = 0
@@ -1753,6 +1757,11 @@ fn: lmx_types_kind_description (@c.LmxArena: arena; int: ctor; @c.Lmx: head) c.L
     return: result
 end: lmx_types_kind_description
 
+# A link carries one address. Its own canonical description distinguishes it from every pointer.
+fn: lmx_types_link (@c.LmxArena: arena) c.Lmx@
+    return: lmx_types_kind_description(arena, c.LMX_TYPE_CTOR_LINK, 0)
+end: lmx_types_link
+
 # The description of a computed TYPE record.
 fn: lmx_types_computed_type (@c.LmxArena: arena) c.Lmx@
     return: lmx_types_kind_description(arena, c.LMX_TYPE_CTOR_COMPUTED, 0)
@@ -1772,6 +1781,20 @@ fn: lmx_types_square (@c.LmxArena: arena) c.Lmx@
     ---
     return: lmx_types_kind_description(arena, c.LMX_TYPE_CTOR_SQUARE, references)
 end: lmx_types_square
+
+# An LMX Structure exposes its slots through the open, one-dimensional Array of raw addresses.
+fn: lmx_types_raw_address_array (@c.LmxArena: arena; @c.Lmx: reference) int
+    int: ctor 0
+    size_t: count 0U
+    @size_t: axes 0
+    @c.Lmx: element 0
+    @c.Lmx: target 0
+    if: lmx_types_level(arena, reference, @ ctor, @ count, @ axes, @ element) = 0 || ctor != c.LMX_TYPE_CTOR_ARRAY || count != 1U || axes = 0 || axes[0] != (cast: (size_t) -1)
+        return: 0
+    if: lmx_types_level(arena, element, @ ctor, @ count, 0, @ target) = 0
+        return: 0
+    return: (cast: (int) (ctor = c.LMX_TYPE_CTOR_POINTER && count = 1U && target = 0))
+end: lmx_types_raw_address_array
 
 # 1 when the requirement want admits a value of the type have (the author 1 December: a more general type admits a less
 # general one, no type changes, the reverse is not admitted; ARRAY_STORAGE #array-admission), else 0 -- a decision of
@@ -1806,6 +1829,8 @@ fn: lmx_types_admits (@c.LmxArena: arena; @c.Lmx: want; @c.Lmx: have) int
         @@: b void (cast: (@@) offered\data)
         return: (cast: (int) (a[3] = b[3]))
     ---
+    if: given = c.LMX_TYPE_CTOR_LINK && ctor = c.LMX_TYPE_CTOR_ARRAY
+        return: lmx_types_raw_address_array(arena, want)
     if: ctor != given
         return: 0
     ---
@@ -1816,6 +1841,8 @@ fn: lmx_types_admits (@c.LmxArena: arena; @c.Lmx: want; @c.Lmx: have) int
         if: count != other || under = 0
             return: 0
         ---
+        if: count = 1U && lmx_types_raw_address_array(arena, element) != 0 && lmx_types_level(arena, under, @ given, 0, 0, 0) != 0 && given = c.LMX_TYPE_CTOR_MODEL
+            return: 1
         return: lmx_types_admits(arena, element, under)
     ---
     if: ctor != c.LMX_TYPE_CTOR_ARRAY || axes = 0 || actual = 0

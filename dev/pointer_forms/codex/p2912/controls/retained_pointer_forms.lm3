@@ -1,0 +1,78 @@
+Observed:
+    int: seen 0
+Values:
+    int: left 7
+    int: right 9
+Relay:
+    @: callback
+    forward:
+        callback(@(Values\right))
+    end: forward
+
+Separate:
+    @int: p
+    read:
+        Observed\seen := Observed\seen * 10 + (\p)
+    end: read
+
+Shared:
+    @int: p
+    deeper:
+        Observed\seen := \p
+        Relay\forward(@(Shared\inner))
+        Observed\seen := Observed\seen * 10 + (\p)
+    from_null:
+        @@int: saved @p
+        Shared\inner(@(Values\right))
+        Observed\seen := Observed\seen * 10 + (\(\saved))
+    separate:
+        Observed\seen := \p
+        Separate\read(@(Values\right))
+        Observed\seen := Observed\seen * 10 + (\p)
+    inner:
+        Observed\seen := Observed\seen * 10 + (\p)
+    end: inner
+
+Defaults:
+    @int: p @(Values\left)
+    outer:
+        @@int: saved @p
+        Observed\seen := \(\saved)
+        Defaults\inner(@(Values\right))
+        Observed\seen := Observed\seen * 10 + (\(\saved))
+    replace_new:
+        Defaults\inner(@(Values\right))
+        Observed\seen := Observed\seen * 10 + (\p)
+    inner:
+        Observed\seen := Observed\seen * 10 + (\p)
+    end: inner
+
+Pair:
+    @int: p
+    @int: q
+    outer:
+        @@int: saved @p
+        Pair\set(@(Values\right); @(Values\left))
+        Observed\seen := Observed\seen * 100 + (\(\saved)) * 10 + (\q)
+    rejected:
+        Observed\seen := \p
+        Pair\set(@(Values\right); 1)
+    set:
+        Observed\seen := (\p) * 10 + (\q)
+    end: set
+
+Case:
+    deeper:
+        Shared\deeper(@(Values\left))
+    separate:
+        Shared\separate(@(Values\left))
+    computed:
+        Defaults\outer()
+    pair:
+        Pair\outer(@(Values\left); @(Values\right))
+    replace_new:
+        Defaults\replace_new()
+    from_null:
+        Shared\from_null(0)
+    rejected:
+        Pair\rejected(@(Values\left); @(Values\right))

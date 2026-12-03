@@ -1,0 +1,46 @@
+Observed:
+    int: seen 0
+Values:
+    int: left 7
+    int: right 9
+Loose:
+    @: p
+    outer:
+        Observed\seen := \p
+        Loose\set(@(Values\right))
+        Observed\seen := Observed\seen * 10 + (\p)
+    set:
+        Observed\seen := Observed\seen * 10 + (\p)
+    end: set
+
+Deferred:
+    @: p @(Values\left)
+    outer:
+        Observed\seen := \p
+        Deferred\set(@(Values\right))
+        Observed\seen := Observed\seen * 10 + (\p)
+    set:
+        Observed\seen := Observed\seen * 10 + (\p)
+    end: set
+
+Nested:
+    @int: p
+    Intermediary:
+        forward:
+            Nested\set(@(Values\right))
+        end: forward
+    outer:
+        Observed\seen := \p
+        Nested\Intermediary\forward()
+        Observed\seen := Observed\seen * 10 + (\p)
+    set:
+        Observed\seen := Observed\seen * 10 + (\p)
+    end: set
+
+Case:
+    loose:
+        Loose\outer(@(Values\left))
+    deferred:
+        Deferred\outer()
+    cross:
+        Nested\outer(@(Values\left))

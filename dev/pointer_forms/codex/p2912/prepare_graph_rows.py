@@ -6,6 +6,7 @@
     python -I -B prepare_graph_rows.py --live-addresses GRAPH_C5FORM1 GRAPH_C5ARR1 NEW_DIR
     python -I -B prepare_graph_rows.py --stream GRAPH_C5LOCAL5 NEW_DIR
     python -I -B prepare_graph_rows.py --stream-edges GRAPH_C5DIR2 NEW_DIR
+    python -I -B prepare_graph_rows.py --operators GRAPH_C5DIR2 NEW_DIR
     python -I -B prepare_graph_rows.py --deref-places GRAPH_C5DIR2 NEW_DIR
     python -I -B prepare_graph_rows.py --deref-addresses GRAPH_C5FORM1 GRAPH_C5ARR1 NEW_DIR
 
@@ -76,6 +77,12 @@ STREAM_EDGES = {
     "held": (0, 1274), "repeated": (0, 2727), "scope": (0, 1274),
     "address": (0, 2), "pointer": (0, 2), "suffix": (0, 1274), "empty_named": (0, 1274),
     "unknown": (5, 0), "duplicate": (5, 0), "displaced": (5, 0),
+}
+
+OPERATOR_CASES = {
+    "explicit": (5, 1, 0), "literal": (5, 1, 0), "computed": (5, 1, 1),
+    "prefix": (-3, 1, 0), "suffix": (8, 1, 0), "precedence": (14, 1, 0),
+    "right_group": (234, 1, 0), "builtin": (14, 0, 0), "skipped": (1, 0, 0),
 }
 
 # Run diagnostic, observation, RHS calls, Model.x, and whether Box.p was rebound to Other.x.
@@ -170,17 +177,18 @@ def unexecuted_graph(run_graph, tool, work, stem, data):
 
 
 def prepare_stream(tool, out, *, edges=False):
+    if edges:
+        cases = [(name, code, (seen, 0)) for name, (code, seen) in STREAM_EDGES.items()]
+        prepare_observations(tool, out, "link_stream_edges", "link_stream_edge_", ("seen", "calls"), cases)
+    else:
+        cases = [(name, 0, values) for name, values in STREAM_CASES.items()]
+        prepare_observations(tool, out, "link_stream", "link_stream_", ("seen", "order", "calls"), cases)
+
+
+def prepare_observations(tool, out, source, prefix, fields, cases):
     run_graph = runpy.run_path(str(CONTROLS.parent / "probes.py"))["run_graph"]
     work = out / "baseline"
     work.mkdir(parents=True)
-    if edges:
-        source, prefix = "link_stream_edges", "link_stream_edge_"
-        fields = ("seen", "calls")
-        cases = [(name, code, (seen, 0)) for name, (code, seen) in STREAM_EDGES.items()]
-    else:
-        source, prefix = "link_stream", "link_stream_"
-        fields = ("seen", "order", "calls")
-        cases = [(name, 0, values) for name, values in STREAM_CASES.items()]
     data = (CONTROLS / (source + ".lm3")).read_bytes()
     before = unexecuted_graph(run_graph, tool, work, source, data)
     entries = []
@@ -311,6 +319,10 @@ def prepare_typed_links(early, local, out):
 if __name__ == "__main__":
     if len(sys.argv) == 5 and sys.argv[1] == "--typed-links":
         prepare_typed_links(*(Path(value).resolve() for value in sys.argv[2:]))
+    elif len(sys.argv) == 4 and sys.argv[1] == "--operators":
+        cases = [(name, 0, values) for name, values in OPERATOR_CASES.items()]
+        prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(), "link_operator", "link_operator_",
+                             ("seen", "calls", "made"), cases)
     elif len(sys.argv) == 4 and sys.argv[1] == "--deref-places":
         prepare_deref_places(*(Path(value).resolve() for value in sys.argv[2:]))
     elif len(sys.argv) == 5 and sys.argv[1] in {"--raw-addresses", "--live-addresses", "--deref-addresses"}:

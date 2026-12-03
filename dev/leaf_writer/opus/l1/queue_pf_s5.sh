@@ -7,16 +7,38 @@ if [[ $# -ne 2 ]] && [[ $# -ne 4 || ${3:-} != --quick ]]; then
 fi
 prev=$1; shift
 for label in "$prev" "$1" "${3:-$prev}"; do [[ $label =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]] || exit 2; done
-out=C:/Nyasha_Planet/LMX/build2/opus-lw
+root=C:/Nyasha_Planet/LMX
+out=$root/build2/opus-lw
 parts=$out/chain-$prev-parts.out
+head=$out/head-$prev
+logs=("$out/$prev-build.out" "$out/$prev-overlay.out" "$out/$prev-selftests.out" "$parts")
+failed="^(LW-(STOPPED|REFUSED)|QUICK-REFUSED|(ARCHIVE|OVERLAY|DEDENT) FAILED|kernel self-tests: exit [1-9][0-9]*|SELFTESTS-REFUSED|$prev-part[1-4] rc [1-9][0-9]* )"
 while true; do
-  if [[ -f $parts ]]; then
-    grep -Fq "$prev chain done " "$parts" && break
-  elif [[ -f $out/head-$prev/quick.exit ]]; then
-    read -r rc < "$out/head-$prev/quick.exit"
-    [[ $rc == 0 ]] || { echo "previous quick build $prev exited $rc" >&2; exit 3; }
-    break
+  if [[ -f $head/full.status ]]; then
+    read -r rc < "$head/full.status"
+    rc=${rc%$'\r'}
+    case "$rc" in
+      0) break ;;
+      running) ;;
+      *) echo "previous full build $prev exited $rc" >&2; exit 3 ;;
+    esac
+  else
+    if [[ -f $head/quick.exit ]]; then
+      read -r rc < "$head/quick.exit"
+      rc=${rc%$'\r'}
+      [[ $rc == 0 ]] || { echo "previous quick build $prev exited $rc" >&2; exit 3; }
+      [[ -f $parts ]] || break
+    fi
+    # Full runs from before full.status and standalone wide runs have phase logs.
+    for log in "${logs[@]}"; do
+      [[ -f $log ]] || continue
+      if reason=$(grep -E -m 1 "$failed" "$log"); then
+        printf 'previous run %s failed (%s)\n%s\n' "$prev" "$log" "$reason" >&2
+        exit 3
+      fi
+    done
+    if [[ -f $parts ]] && grep -Eq "^$prev chain done " "$parts"; then break; fi
   fi
-  sleep 5
+  sleep 2
 done
-exec bash C:/Nyasha_Planet/LMX/dev/leaf_writer/opus/l1/start_pf_s5.sh "$@"
+exec bash "$root/dev/leaf_writer/opus/l1/start_pf_s5.sh" "$@"

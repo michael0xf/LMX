@@ -29,16 +29,20 @@ cd $R || exit 2
 for path in "$D/tree-$L" "$O/stage-$L" "$O/$L" "$X" "${X}-s5" "$O/$L-overlay.out"; do
   [[ ! -e $path ]] || { echo "label $L already used: $path" >&2; exit 4; }
 done
-until [ ! -e "$LOCK" ]; do sleep 20; done
+until [ ! -e "$LOCK" ]; do sleep 2; done
 SECONDS=0
 mkdir "$X" || exit 4
-if [[ -n $REF ]]; then
-  quick_exit() {
-    local rc=$?
-    printf '%s\n' "$rc" > "$X/quick.exit.tmp" && mv "$X/quick.exit.tmp" "$X/quick.exit"
-  }
-  trap quick_exit EXIT
+# A full run also has a terminal result if overlay, build or checks stop early.
+receipt="$X/quick.exit"
+if [[ -z $REF ]]; then
+  receipt="$X/full.status"
+  printf 'running\n' > "$receipt.tmp" && mv "$receipt.tmp" "$receipt" || exit 4
 fi
+record_exit() {
+  local rc=$?
+  printf '%s\n' "$rc" > "$receipt.tmp" && mv "$receipt.tmp" "$receipt"
+}
+trap record_exit EXIT
 REV=$(git rev-parse --verify HEAD) || exit 4
 echo "HEAD $REV" > $O/$L-overlay.out
 PF=""; for e in sonnet helper haiku; do for d in src tools; do git cat-file -e "$REV:dev/pointer_forms/$e/$d" 2>/dev/null && PF="$PF dev/pointer_forms/$e/$d"; done; done

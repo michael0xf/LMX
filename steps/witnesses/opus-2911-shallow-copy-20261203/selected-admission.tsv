@@ -1,0 +1,35 @@
+source	sha256	entry	operation	expected_phase	expected_fields	scscope9_phase	scscope9_L1	scscope9_verdict
+selected_fn_admission	a299bc448970ce8d3cbfad290fc39203d8c2ccfd28672643a34d05d9e09d2bc1		check	ok	(extra ()) | (fn good  | int: seen 0	build-5	0	FAIL
+selected_fn_admission	a299bc448970ce8d3cbfad290fc39203d8c2ccfd28672643a34d05d9e09d2bc1	Case\keep	run	ok	int: seen 42	build-5	0	FAIL
+selected_fn_admission	a299bc448970ce8d3cbfad290fc39203d8c2ccfd28672643a34d05d9e09d2bc1	Case\keep	native	ok		build-5	0	FAIL
+selected_fn_admission	a299bc448970ce8d3cbfad290fc39203d8c2ccfd28672643a34d05d9e09d2bc1	Case\keep	forced	ok		build-5	0	FAIL
+selected_fn_admission	a299bc448970ce8d3cbfad290fc39203d8c2ccfd28672643a34d05d9e09d2bc1	Case\good	run	ok	int: seen 7	build-5	0	FAIL
+selected_fn_admission	a299bc448970ce8d3cbfad290fc39203d8c2ccfd28672643a34d05d9e09d2bc1	Case\good	native	ok		build-5	0	FAIL
+selected_fn_admission	a299bc448970ce8d3cbfad290fc39203d8c2ccfd28672643a34d05d9e09d2bc1	Case\good	forced	ok		build-5	0	FAIL
+selected_fn_admission	a299bc448970ce8d3cbfad290fc39203d8c2ccfd28672643a34d05d9e09d2bc1	Case\bad	run	run-5		build-5	0	FAIL
+selected_fn_admission	a299bc448970ce8d3cbfad290fc39203d8c2ccfd28672643a34d05d9e09d2bc1	Case\bad	native	emit-5		build-5	0	FAIL
+selected_fn_admission	a299bc448970ce8d3cbfad290fc39203d8c2ccfd28672643a34d05d9e09d2bc1	Case\bad	forced	emit-5		build-5	0	FAIL
+selected_fn_admission_valid	5277683918aa1bec5cf2e3e8cf92a859b706c3aafff210026e3d988e85cb617f		check	ok	(fn bad  | (fn good  | int: seen 0	ok	0	PASS
+selected_fn_admission_valid	5277683918aa1bec5cf2e3e8cf92a859b706c3aafff210026e3d988e85cb617f	Case\keep	run	ok	int: seen 42	ok	0	PASS
+selected_fn_admission_valid	5277683918aa1bec5cf2e3e8cf92a859b706c3aafff210026e3d988e85cb617f	Case\keep	native	ok		ok	1	PASS
+selected_fn_admission_valid	5277683918aa1bec5cf2e3e8cf92a859b706c3aafff210026e3d988e85cb617f	Case\keep	forced	ok		ok	1	PASS
+selected_fn_admission_valid	5277683918aa1bec5cf2e3e8cf92a859b706c3aafff210026e3d988e85cb617f	Case\good	run	ok	int: seen 7	ok	0	PASS
+selected_fn_admission_valid	5277683918aa1bec5cf2e3e8cf92a859b706c3aafff210026e3d988e85cb617f	Case\good	native	ok		ok	1	PASS
+selected_fn_admission_valid	5277683918aa1bec5cf2e3e8cf92a859b706c3aafff210026e3d988e85cb617f	Case\good	forced	ok		ok	1	PASS
+selected_fn_admission_valid	5277683918aa1bec5cf2e3e8cf92a859b706c3aafff210026e3d988e85cb617f	Case\bad	run	ok	int: seen 4	ok	0	PASS
+selected_fn_admission_valid	5277683918aa1bec5cf2e3e8cf92a859b706c3aafff210026e3d988e85cb617f	Case\bad	native	ok		ok	1	PASS
+selected_fn_admission_valid	5277683918aa1bec5cf2e3e8cf92a859b706c3aafff210026e3d988e85cb617f	Case\bad	forced	ok		ok	1	PASS
+selected_reference_admission	e8b6278b536d56f8415839533a1a04d90af746e87052e1f125b3b01e4dcbd232		check	ok	char: missing | (@ held Model Value) | int: seen 0	build-4	0	FAIL
+selected_reference_admission	e8b6278b536d56f8415839533a1a04d90af746e87052e1f125b3b01e4dcbd232	Case\keep	run	ok	int: seen 42	build-4	0	FAIL
+selected_reference_admission	e8b6278b536d56f8415839533a1a04d90af746e87052e1f125b3b01e4dcbd232	Case\keep	native	ok		build-4	0	FAIL
+selected_reference_admission	e8b6278b536d56f8415839533a1a04d90af746e87052e1f125b3b01e4dcbd232	Case\keep	forced	ok		build-4	0	FAIL
+selected_reference_admission	e8b6278b536d56f8415839533a1a04d90af746e87052e1f125b3b01e4dcbd232	Case\select	run	run-4		build-4	0	FAIL
+selected_reference_admission	e8b6278b536d56f8415839533a1a04d90af746e87052e1f125b3b01e4dcbd232	Case\select	native	emit-4		build-4	0	FAIL
+selected_reference_admission	e8b6278b536d56f8415839533a1a04d90af746e87052e1f125b3b01e4dcbd232	Case\select	forced	emit-4		build-4	0	FAIL
+selected_reference_admission_valid	4ef7e03a0fa71c7f9f98befdb213c3e07c7868348b4d2b47f03c7c526b2b3a91		check	ok	int: x | (@ held Model Value) | int: seen 0	ok	0	PASS
+selected_reference_admission_valid	4ef7e03a0fa71c7f9f98befdb213c3e07c7868348b4d2b47f03c7c526b2b3a91	Case\keep	run	ok	int: seen 42	ok	0	PASS
+selected_reference_admission_valid	4ef7e03a0fa71c7f9f98befdb213c3e07c7868348b4d2b47f03c7c526b2b3a91	Case\keep	native	ok		ok	1	PASS
+selected_reference_admission_valid	4ef7e03a0fa71c7f9f98befdb213c3e07c7868348b4d2b47f03c7c526b2b3a91	Case\keep	forced	ok		ok	1	PASS
+selected_reference_admission_valid	4ef7e03a0fa71c7f9f98befdb213c3e07c7868348b4d2b47f03c7c526b2b3a91	Case\select	run	ok	int: seen 7	ok	0	PASS
+selected_reference_admission_valid	4ef7e03a0fa71c7f9f98befdb213c3e07c7868348b4d2b47f03c7c526b2b3a91	Case\select	native	ok		ok	1	PASS
+selected_reference_admission_valid	4ef7e03a0fa71c7f9f98befdb213c3e07c7868348b4d2b47f03c7c526b2b3a91	Case\select	forced	ok		ok	1	PASS

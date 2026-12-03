@@ -43,6 +43,8 @@ bash dev/leaf_writer/opus/l1/lw_selftests.sh "$label" s5i03
 
 `python -I -B dev/pointer_forms/codex/p2911/prepare_occurrence_rows.py --chain GRAPH NEW_DIR` готовит четыре положительных входа через `Relay`. Для каждого сохраняется полный ожидаемый граф, включая замену поля в `D` у `Use\replace_field`.
 
+`python -I -B dev/pointer_forms/codex/p2911/check_selected_admission.py GRAPH NEW_DIR` сначала сверяет содержимое чистого графа, затем запускает разные входы и проверяет выдачу L1 в обоих режимах. Для положительных контролей скрипт убирает лишнее поле у `fn` либо заменяет единственное требование модели. [Описание метода](selected_fn_admission.lm3) · [Типизированная связь](selected_reference_admission.lm3) · [Результаты](../../../../steps/witnesses/opus-2911-shallow-copy-20261203/selected-admission.tsv)
+
 ## Частный повтор
 
 Запускайте в Git Bash из корня LMX на машине с полной стадией `c1data1` и базой S3.

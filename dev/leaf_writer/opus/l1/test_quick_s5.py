@@ -84,6 +84,24 @@ class QuickBuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "frontend bundle"):
             self.plan(self.root / "stage-bad", self.kernel)
 
+    def test_direct_full_build_requires_every_successful_guard(self):
+        (self.root / "base-build.out").unlink()
+        receipts = self.root / "base"
+        receipts.mkdir()
+        for phase in ("self", "rt01", "feh01", "rt02"):
+            (receipts / f"build-{phase}.log.guard").write_text("exit 0 at 12:00:00; minutes 1.0\n")
+        final = receipts / "build-graph02.log.guard"
+        for i, incomplete in enumerate((None, "start 12:00:00\n", "exit 1 at 12:01:00; minutes 1.0\n")):
+            if incomplete is not None:
+                final.write_text(incomplete)
+            with self.assertRaisesRegex(ValueError, "completed full build"):
+                self.plan(self.root / f"stage-incomplete-{i}", self.kernel)
+        final.write_text("start 12:00:00\nexit 0 at 12:01:00; minutes 1.0\n")
+        self.assertEqual(self.plan(self.root / "stage-direct", self.kernel), "quick reuse build build")
+        (self.root / "base-build.out").write_text("LW-QUICK-BUILT 12:01:00\n")
+        with self.assertRaisesRegex(ValueError, "completed full build"):
+            self.plan(self.root / "stage-partial", self.kernel)
+
     def test_host_compiler_change_invalidates_reuse(self):
         (self.root / "gcc.exe").write_bytes(b"changed")
         self.assertEqual(self.plan(self.root / "stage-new-compiler", self.kernel), "full build build build")

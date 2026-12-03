@@ -61,12 +61,26 @@ def checked_copy(source, destination, digest):
     destination.write_bytes(data)
 
 
+def completed_full_build(directory, label):
+    summary = directory / f"{label}-build.out"
+    if summary.is_file():
+        return re.search(r"^LW-BUILT ", summary.read_text(encoding="utf-8"), re.MULTILINE) is not None
+    # A direct lw_build.sh invocation can write its stdout to a terminal. Only
+    # the full recipe runs both runtime generations and the hosted frontend.
+    for phase in ("self", "rt01", "feh01", "rt02", "graph02"):
+        guard = directory / label / f"build-{phase}.log.guard"
+        if not guard.is_file():
+            return False
+        if not re.search(r"^exit 0 at [^\n]+\s*\Z", guard.read_text(encoding="utf-8-sig"), re.MULTILINE):
+            return False
+    return True
+
+
 def prepare(previous, stage):
     previous, stage = previous.resolve(), stage.resolve()
     old = previous.name.removeprefix("stage-")
     new = stage.name.removeprefix("stage-")
-    build_log = (previous.parent / f"{old}-build.out").read_text(encoding="utf-8")
-    if not re.search(r"^LW-BUILT ", build_log, re.MULTILINE):
+    if not completed_full_build(previous.parent, old):
         raise ValueError(f"expected a completed full build for the reference: {old}")
 
     before, after = manifest(previous), manifest(stage)

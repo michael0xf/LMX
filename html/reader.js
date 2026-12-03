@@ -14,8 +14,14 @@
     introduction: ["index.html", "html/introduction", "Introduction", "Введение"],
     catalog: ["html/catalog.html", "html/catalog", "Catalog", "Каталог"],
     patterns: ["html/patterns.html", "html/patterns", "Design pattern comparisons", "Сравнительные примеры шаблонов проектирования"],
-    semantics: ["html/read.html", "docs/spec/LMX_semantics", "Semantics", "Семантика"],
-    grammar: ["html/read.html", "docs/spec/LMX_grammar", "Grammar", "Грамматика"]
+    semantics: ["html/read.html", "html/LMX_semantics", "Semantics", "Семантика"],
+    grammar: ["html/read.html", "html/LMX_grammar", "Grammar", "Грамматика"],
+    guide: ["html/read.html", "html/LMX_semantics_guide", "Semantics through examples", "Семантика на примерах"]
+  };
+  const canonicalSources = {
+    semantics: "docs/spec/LMX_semantics",
+    grammar: "docs/spec/LMX_grammar",
+    guide: "docs/spec/LMX_semantics_guide"
   };
   const known = Object.hasOwn(entries, key);
   let preference;
@@ -29,7 +35,7 @@
 
   function entryUrl(name, language) {
     const url = new URL(entries[name][0], site);
-    if (name === "grammar" || name === "semantics") url.searchParams.set("doc", name);
+    if (entries[name][0] === "html/read.html") url.searchParams.set("doc", name);
     url.searchParams.set("lang", language);
     return url;
   }
@@ -93,7 +99,7 @@
   const time = document.querySelector("time");
   section.textContent = t("Loading document…", "Загрузка документа…");
   const md = window.markdownit({ html: false });
-  // The canonical specifications use explicit ASCII anchors shared by their translations.
+  // Document editions and translations share explicit ASCII anchors.
   md.inline.ruler.before("html_inline", "lmx_anchor", (state, silent) => {
     if (state.src[state.pos] !== "<") return false;
     const match = /^<a (?:id|name)=["']([\w.-]+)["']><\/a>/i.exec(state.src.slice(state.pos));
@@ -147,8 +153,8 @@
       "Lingvamyxa (LMX) — самоприменимый акторный язык для программирования в ходе исполнения. Введение в модель данных, грамматику языка и примеры реализации шаблонов."
     ],
     "catalog": [
-      "Documentation for Lingvamyxa (LMX): the language introduction, semantics, grammar and design pattern comparisons in English and Russian.",
-      "Документация Lingvamyxa (LMX) на русском и английском языках. Введение, семантика, грамматика и сравнение реализаций шаблонов проектирования."
+      "Documentation for Lingvamyxa (LMX): introduction, grammar, semantics and a practical guide in English and Russian.",
+      "Документация Lingvamyxa (LMX) на русском и английском языках: введение, грамматика, семантика и руководство с примерами."
     ],
     "patterns": [
       "Compare implementations of 131 design patterns and algorithms in Lingvamyxa (LMX) and other languages, with code listings and comparison tables.",
@@ -159,8 +165,12 @@
       "Семантика LMX: представление данных и кода, поиск имён и правила вычисления выражений."
     ],
     "grammar": [
-      "The LMX grammar specification covers fields, literals, comments, expressions and the notation for nested structures.",
-      "Спецификация грамматики LMX: поля, литералы, комментарии, выражения и запись вложенных структур."
+      "Learn LMX notation through examples: tree and table data, Mix markup, fields, literals, expressions and nested structures.",
+      "Грамматика LMX на примерах: деревья и таблицы данных, разметка Mix, поля, литералы, выражения и вложенные структуры."
+    ],
+    "guide": [
+      "Learn LMX semantics through examples of declarations, calls, arguments, arrays, composition and changes to a running program.",
+      "Семантика LMX на примерах: объявления, вызовы, аргументы, массивы, композиция и изменение работающей программы."
     ]
   };
 
@@ -207,7 +217,8 @@
     if (!url.href.startsWith(site.href)) return url.href;
     for (const [name, entry] of Object.entries(entries)) {
       for (const language of ["en", "ru"]) {
-        if (url.pathname === new URL(entry[1] + "." + language + ".md", site).pathname) {
+        const sources = [entry[1], canonicalSources[name]].filter(Boolean);
+        if (sources.some(base => url.pathname === new URL(base + "." + language + ".md", site).pathname)) {
           const dest = entryUrl(name, language);
           dest.hash = url.hash;
           return dest.href;

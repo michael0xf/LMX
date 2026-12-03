@@ -21,4 +21,4 @@ Unlike traditional languages, where brevity comes at the cost of control, LMX co
 
 [Comparative examples of design pattern implementations in LMX](patterns.en.md)
 
-[Project repository](https://github.com/michael0xf/LMX)
+[Project documents](catalog.html?lang=en)

@@ -21,4 +21,4 @@
 
 [Сравнительные примеры реализации на LMX шаблонов проектирования](patterns.ru.md)
 
-[Репозиторий проекта](https://github.com/michael0xf/LMX)
+[Документы проекта](catalog.html?lang=ru)

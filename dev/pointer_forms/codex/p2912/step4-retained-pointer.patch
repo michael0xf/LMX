@@ -1,0 +1,306 @@
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -1573,2 +1573,157 @@
+
++# The pointer TYPE declared by a physical leaf or a composed declaration record. Reading the head of a computed
++# declaration never evaluates its default. A legacy non-pointer receiver keeps its own admission.
++fn: lmx_graph_formal_pointer_type (c.LmxGraph@: g; @: raw) c.Lmx@
++    c.Lmx@: held 0
++    c.Lmx@: leaf 0
++    c.Lmx@: candidate 0
++    @: address void 0
++    int: presence 0
++    int: known 0
++    int: status 0
++    if: c.lmx_graph_kind(g, raw) = 10
++        status := c.lmx_graph_pointer_read(g, raw, @ held, @ address)
++        if: status = 0
++            return: held
++        if: status = 1
++            return: c.lmx_types_absent_of(held)
++        return: 0
++    if: c.lmx_graph_record_class(g, raw) = c.LMX_TYPE_CTOR_DECLARATION
++        c.lmx_graph_declaration_parts(g, raw, @ leaf, @ held, @ candidate, @ presence, @ known)
++        if: held != 0 && c.lmx_graph_leaf_kind(held) = 2
++            return: held
++        ---
++    return: 0
++end: lmx_graph_formal_pointer_type
++
++# Find an earlier structural activation whose actual DATA is this same graph object. A representative follows its
++# lexical owner. A namespace opened while executing CODE is not the DATA activation.
++fn: lmx_graph_retained_frame (c.LmxGraphFrame@: frame) c.LmxGraphFrame@
++    c.LmxActivation@: active c.lmx_activation_next((cast: (c.LmxActivation@) frame\activation))
++    c.LmxGraphFrame@: outer 0
++    while: active != 0
++        outer := (cast: (c.LmxGraphFrame@) active\frame)
++        while: outer != 0
++            if: outer\data = frame\data && outer\body = outer\code && outer\body != outer\data
++                return: outer
++            outer := (cast: (c.LmxGraphFrame@) outer\prior)
++        active := c.lmx_activation_next(active)
++    return: 0
++end: lmx_graph_retained_frame
++
++# Input rows of the same DATA open in declaration order. A changed input layout still has to match the written field,
++# its slot and the declared name (one modifier may carry several names). CODE locals never satisfy this identity.
++fn: lmx_graph_retained_index (c.LmxGraphFrame@: outer; c.LmxGraphWork@: row; size_t: ordinal) size_t
++    c.LmxGraphWork@: prior 0
++    size_t: i ordinal
++    size_t: checked 0U
++    while: checked < outer\count
++        if: i >= outer\count
++            i := 0U
++        prior := outer\rows + i
++        if: prior\scope = 0 && prior\declared = row\declared && prior\slot = row\slot && prior\name = row\name
++            return: i
++        i := i + 1U
++        checked := checked + 1U
++    return: outer\count
++end: lmx_graph_retained_index
++
++# A local view names the retained row by frame and index, including across a realloc of the outer rows.
++sub: lmx_graph_retain_place (c.LmxGraphWork@: row; c.LmxGraphFrame@: outer; size_t: at)
++    c.LmxGraphWork@: owner lmx_graph_work_target(outer\rows + at)
++    c.LmxWalkValue@: link (cast: (c.LmxWalkValue@) (@ row\value))
++    row\cell := owner\cell
++    row\expected_kind := owner\expected_kind
++    c.memset((cast: (@) link), 0, c.sizeof(c.LmxWalkValue))
++    link\kind := c.LMX_WALK_VALUE_PLACE
++    link\ref := (cast: (@) outer)
++    link\wide := at
++    return
++end: lmx_graph_retain_place
++
++# A supplied pointer has already passed ordinary admission into a temporary frame leaf. Transfer that state to
++# the owning frame leaf at its original value address. Both records must represent the same pointer TypeRef.
++# The pool check ensures that even the absent destination owns room for a pointer. Nothing computes or allocates
++# between validation and installation; the only state copied is the pointer's address, presence and admitted Value.
++fn: lmx_graph_retained_pointer_copy (c.LmxGraph@: g; c.LmxGraphWork@: owner; c.LmxGraphWork@: row; int: install) int
++    c.Lmx@: held 0
++    c.Lmx@: given 0
++    c.Lmx@: requirement 0
++    c.Lmx@: actual 0
++    @: former void 0
++    @: target void 0
++    c.LmxPool@: pool 0
++    int: before c.lmx_graph_pointer_read(g, owner\cell, @ held, @ former)
++    int: after c.lmx_graph_pointer_read(g, row\cell, @ given, @ target)
++    if: after > 1
++        return: 4
++    actual := given
++    if: after = 1
++        actual := c.lmx_types_absent_of(given)
++    if: before > 1
++        # A never-opened default has no physical frame leaf yet. An explicit actual establishes one without running
++        # the default. Taking the address or reading it previously would already have opened the owning row.
++        if: lmx_graph_formal_pointer_type(g, (cast: (@) owner\cell)) != actual
++            return: 4
++        if: install != 0
++            owner\cell := (cast: (@) row\cell)
++        ---
++    else:
++        requirement := held
++        if: before = 1
++            requirement := c.lmx_types_absent_of(held)
++        if: requirement = 0 || actual != requirement
++            return: 4
++        if: before != after
++            pool := c.lmx_range_cell_pool(g\arena, owner\cell)
++            if: pool = 0 || pool\kind != c.LMX_KIND_PRIMITIVE || pool\type != c.LMX_TYPE_LEAF || pool\type_ref != (cast: (@) requirement)
++                return: 4
++            ---
++        if: install != 0 && (before = 0 || after = 0)
++            c.Lmx@@: prefix (cast: (c.Lmx@@) ((cast: (char@) owner\cell) - sizeof(@)))
++            if: before = 1
++                prefix[0] := actual
++            if: c.lmx_graph_pointer_set(g, owner\cell, target) != 0
++                prefix[0] := held
++                return: 4
++            if: after = 1
++                prefix[0] := given
++            ---
++        ---
++    ---
++    if: install != 0
++        c.memcpy((cast: (@) (@ owner\value)), (cast: (const: @) (@ row\value)), c.sizeof(c.LmxWalkValue))
++        owner\expected_kind := row\expected_kind
++        owner\loaded := (owner\loaded & -2) | (row\loaded & 1)
++    return: 0
++end: lmx_graph_retained_pointer_copy
++
++# Complete all admissions and physical destination checks before installing the first update. Bit 128 is local
++# to the pair of passes on a newly opened frame. It is cleared as the prepared row becomes a transparent view.
++fn: lmx_graph_retained_pointers (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.LmxGraphFrame@: outer; int: install) int
++    c.LmxGraphWork@: row 0
++    c.LmxGraphWork@: owner 0
++    size_t: i 0U
++    size_t: at 0U
++    int: status 0
++    while: i < frame\count
++        row := frame\rows + i
++        if: (row\loaded & 128) != 0
++            at := lmx_graph_retained_index(outer, row, i)
++            if: at = outer\count
++                return: 4
++            owner := lmx_graph_work_target(outer\rows + at)
++            if: owner = 0
++                return: 4
++            status := lmx_graph_retained_pointer_copy(g, owner, row, install)
++            if: status != 0
++                return: status
++            if: install != 0
++                row\loaded := row\loaded & -129
++                lmx_graph_retain_place(row, outer, at)
++            ---
++        i := i + 1U
++    return: 0
++end: lmx_graph_retained_pointers
++
+ # One working row of the data of a call: raw is the declaration the field index of data stands for -- the field read through
+@@ -1577,3 +1732,3 @@
+ # snapshot.
+-fn: lmx_graph_work_open_row (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.Lmx@: data; c.Lmx@: body; size_t: index; @: raw; int: supply; size_t: ordinal) int
++fn: lmx_graph_work_open_row (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.Lmx@: data; c.Lmx@: body; size_t: index; @: raw; int: supply; size_t: ordinal; c.LmxGraphFrame@: retained) int
+     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+@@ -1612,2 +1767,11 @@
+         row\scope := body
++    size_t: retained_at 0U
++    c.LmxGraphWork@: owner 0
++    c.Lmx@: pointer_type lmx_graph_formal_pointer_type(g, raw)
++    if: retained != 0 && pointer_type != 0
++        retained_at := lmx_graph_retained_index(retained, row, frame\count)
++        if: retained_at < retained\count
++            owner := lmx_graph_work_target(retained\rows + retained_at)
++        ---
++    ---
+     expected := lmx_graph_own_kind(g, raw)
+@@ -1629,2 +1793,38 @@
+         ---
++    ---
++    if: owner != 0
++        if: (row\loaded & 32) = 0 && c.lmx_graph_is_nil(g, owner\cell) = 0
++            lmx_graph_retain_place(row, retained, retained_at)
++            frame\count := frame\count + 1U
++            return: 0
++        ---
++        row\loaded := row\loaded | 128
++    ---
++    if: pointer_type != 0 && supplied != 0
++        # Supply suppresses a written default, including a computed one. Build the row's own prepared pointer
++        # from the already admitted actual. An explicit absence stays distinct from a present null.
++        @: made void 0
++        if: supplied\present != 0
++            status := c.lmx_graph_leaf_with_value(g, pointer_type, supplied, @ made)
++        else:
++            if: lmx_graph_formal_required(g, data, ordinal) != 0
++                return: 5
++            status := c.lmx_graph_leaf_write(g, pointer_type, 0, @ made)
++        ---
++        if: status != 0
++            return: status
++        row\cell := made
++        row\expected_kind := lmx_graph_own_kind(g, made)
++        status := lmx_graph_frame_leaf_value(g, row)
++        if: status = 0
++            admitted := (cast: (c.LmxWalkValue@) (@ row\value))
++            c.lmx_value_context_copy(admitted, supplied)
++            admitted\physical_profile := supplied\physical_profile
++            if: supplied\source_type != 0
++                admitted\source_type := supplied\source_type
++            if: supplied\scalar_abi != 0
++                admitted\scalar_abi := supplied\scalar_abi
++            ---
++        frame\count := frame\count + 1U
++        return: status
+     ---
+@@ -1721,3 +1921,3 @@
+         if: status = 0
+-            status := lmx_graph_work_open_row(g, frame, data, body, index, c.lmx_graph_get_in(g, inner, at), 1, ordinal + j)
++            status := lmx_graph_work_open_row(g, frame, data, body, index, c.lmx_graph_get_in(g, inner, at), 1, ordinal + j, 0)
+         j := j + 1U
+@@ -1905,3 +2105,5 @@
+     view := (cast: (int) (body = code && data != code))
++    c.LmxGraphFrame@: retained 0
+     if: view != 0
++        retained := lmx_graph_retained_frame(frame)
+         # A structural launch opens its rows by the one pass over the inputs (lmx_graph_input_next): a field that is no
+@@ -1917,3 +2119,3 @@
+             if: next = 1
+-                status := lmx_graph_work_open_row(g, frame, data, body, input\slot, (cast: (@) input\declared), 1, input\formal)
++                status := lmx_graph_work_open_row(g, frame, data, body, input\slot, (cast: (@) input\declared), 1, input\formal, retained)
+             ---
+@@ -1930,5 +2132,11 @@
+             if: marked = 0U
+-                status := lmx_graph_work_open_row(g, frame, data, body, i, c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, data, i)), 1, ordinal)
++                status := lmx_graph_work_open_row(g, frame, data, body, i, c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, data, i)), 1, ordinal, 0)
+                 ordinal := ordinal + 1U
+             i := i + 1U
++        ---
++    ---
++    if: status = 0 && retained != 0
++        status := lmx_graph_retained_pointers(g, frame, retained, 0)
++        if: status = 0
++            status := lmx_graph_retained_pointers(g, frame, retained, 1)
+         ---
+@@ -5859,2 +6067,3 @@
+     int: status 0
++    c.Lmx@: pointer_type lmx_graph_formal_pointer_type(g, formal)
+     int: branch 0
+@@ -5878,3 +6087,4 @@
+         ---
+-        if: c.lmx_graph_leaf_read(g, formal, @ formal_description, @ formal_size) != 0
++        formal_description := pointer_type
++        if: formal_description = 0 && c.lmx_graph_leaf_read(g, formal, @ formal_description, @ formal_size) != 0
+             return: 5
+@@ -5895,2 +6105,21 @@
+         c.memcpy((cast: (@) out), (cast: (const: @) actual), c.sizeof(c.LmxWalkValue))
++    if: pointer_type != 0
++        # Keep the source context even when the caller supplies the same buffer for actual and out.
++        c.LmxWalkValue: converted
++        @: made void 0
++        status := c.lmx_graph_leaf_with_value(g, pointer_type, actual, @ made)
++        if: status != 0
++            return: status
++        status := c.lmx_graph_leaf_walk_value(g, made, @ converted)
++        if: status != 0
++            return: status
++        c.lmx_value_context_copy(@ converted, actual)
++        converted\physical_profile := actual\physical_profile
++        if: actual\source_type != 0
++            converted\source_type := actual\source_type
++        if: actual\scalar_abi != 0
++            converted\scalar_abi := actual\scalar_abi
++        c.memcpy((cast: (@) out), (cast: (const: @) (@ converted)), c.sizeof(c.LmxWalkValue))
++        return: 0
++    ---
+     # An Array formal admits an Array actual by its shape (plan 29.12 step 3); the elements go into the formal's own storage where the row is opened (lmx_graph_work_open_row).
+@@ -5916,28 +6145,2 @@
+             held_description := c.lmx_types_absent_of(held_description)
+-        ---
+-        # s5: a POINTER formal (a description whose payload kind is an address) admits a pointer value by its
+-        # requirement -- the leaf is made WITH the value by the one graph-side entry (pointer_new + the address
+-        # admitted by the description and the value's own description), and its walk goes to the frame. The
+-        # leaf arm below compares row descriptions and answered 4 for every pointer actual (gdb on
+-        # graph_scalar_working: lmx_graph_value_description_in of a reference value is 0); the pointer arm of
+-        # item 10 further down served the old reference cells only.
+-        if: c.lmx_graph_leaf_kind(held_description) = 2
+-            @: made void 0
+-            status := c.lmx_graph_leaf_with_value(g, held_description, out, @ made)
+-            if: status != 0
+-                return: status
+-            status := c.lmx_graph_leaf_walk_value(g, made, out)
+-            if: status != 0
+-                return: status
+-            out\model := actual\model
+-            out\references := actual\references
+-            out\referent := actual\referent
+-            out\physical_profile := actual\physical_profile
+-            if: actual\source_type != 0
+-                out\source_type := actual\source_type
+-            ---
+-            if: actual\scalar_abi != 0
+-                out\scalar_abi := actual\scalar_abi
+-            ---
+-            return: 0
+         ---

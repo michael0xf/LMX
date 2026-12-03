@@ -1,0 +1,41 @@
+Parts: 2 7
+Observed:
+    int: calls 0
+    int: seen 0
+Factory:
+    return: lmx
+    produce:
+        Observed\calls := Observed\calls + 1
+        return: @Parts
+    bad:
+        Observed\calls := Observed\calls + 1
+        return: 7
+    scalar_address:
+        Observed\calls := Observed\calls + 1
+        return: @(Observed\seen)
+    end: scalar_address
+
+Sink:
+    int: first
+    int: second
+    return: int
+    sum:
+        return: first + second
+    end: sum
+
+Case:
+    discard:
+        Factory\produce()
+        Observed\seen := Observed\calls
+    bad:
+        Factory\bad()
+        Observed\seen := 90
+    scalar_address:
+        Factory\scalar_address()
+        Observed\seen := 90
+    once:
+        int: total Sink\sum(Factory\produce())
+        Observed\seen := total * 10 + Observed\calls
+    skip:
+        int: skipped 0 && Factory\produce()
+        Observed\seen := Observed\calls

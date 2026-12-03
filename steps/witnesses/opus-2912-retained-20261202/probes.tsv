@@ -1,0 +1,17 @@
+source	entry	expected_phase	expected_seen	source_sha256	a4e_phase	a4e_seen	a4e_verdict	c4only1_phase	c4only1_seen	c4only1_verdict	c4ret3_phase	c4ret3_seen	c4ret3_verdict
+retained_pointer	Case\start	ok	799	22b917dcc29718e3de9e4d278da8b3b64a42e8cf07ad0a63c8146789e849e370	ok	797	DIFF	ok	799	PASS	ok	799	PASS
+retained_pointer	Case\omit	ok	7	22b917dcc29718e3de9e4d278da8b3b64a42e8cf07ad0a63c8146789e849e370	ok	7	PASS	ok	7	PASS	ok	7	PASS
+retained_pointer	Case\bad	run-4	0	22b917dcc29718e3de9e4d278da8b3b64a42e8cf07ad0a63c8146789e849e370	run-4	0	PASS	run-4	0	PASS	run-4	0	PASS
+retained_pointer_identity	Case\address	ok	799	de309ece8769e20501e549c29cb234ee7d8c88005d1e9c47e88fdf2ad05036ec	ok	797	DIFF	ok	799	PASS	ok	799	PASS
+retained_pointer_identity	Case\write	ok	9	de309ece8769e20501e549c29cb234ee7d8c88005d1e9c47e88fdf2ad05036ec	ok	7	DIFF	ok	9	PASS	ok	9	PASS
+retained_pointer_identity	Case\fresh	run-5	9	de309ece8769e20501e549c29cb234ee7d8c88005d1e9c47e88fdf2ad05036ec	run-5	9	PASS	run-5	9	PASS	run-5	9	PASS
+retained_pointer_forms	Case\deeper	ok	799	4fd2422e9e69866c7bb12f614f2cda036ab401b6323afdb6654229900cf86add	run-4	7	DIFF	run-4	7	DIFF	ok	799	PASS
+retained_pointer_forms	Case\separate	ok	797	4fd2422e9e69866c7bb12f614f2cda036ab401b6323afdb6654229900cf86add	ok	797	PASS	ok	797	PASS	ok	797	PASS
+retained_pointer_forms	Case\computed	ok	799	4fd2422e9e69866c7bb12f614f2cda036ab401b6323afdb6654229900cf86add	run-4	7	DIFF	ok	799	PASS	ok	799	PASS
+retained_pointer_forms	Case\replace_new	ok	99	4fd2422e9e69866c7bb12f614f2cda036ab401b6323afdb6654229900cf86add	run-4	0	DIFF	ok	99	PASS	ok	99	PASS
+retained_pointer_forms	Case\from_null	ok	99	4fd2422e9e69866c7bb12f614f2cda036ab401b6323afdb6654229900cf86add	run-2	9	DIFF	ok	99	PASS	ok	99	PASS
+retained_pointer_forms	Case\pair	ok	9797	4fd2422e9e69866c7bb12f614f2cda036ab401b6323afdb6654229900cf86add	ok	9779	DIFF	ok	9797	PASS	ok	9797	PASS
+retained_pointer_forms	Case\rejected	run-4	7	4fd2422e9e69866c7bb12f614f2cda036ab401b6323afdb6654229900cf86add	run-4	7	PASS	run-4	7	PASS	run-4	7	PASS
+retained_pointer_untyped	Case\loose	ok	799	275dd462c406015330884db91ab485157703d2f7e8baa5a3acfeaf64ec2f5748	ok	797	DIFF	ok	799	PASS	ok	799	PASS
+retained_pointer_untyped	Case\deferred	ok	799	275dd462c406015330884db91ab485157703d2f7e8baa5a3acfeaf64ec2f5748	run-4	7	DIFF	ok	799	PASS	ok	799	PASS
+retained_pointer_untyped	Case\cross	ok	799	275dd462c406015330884db91ab485157703d2f7e8baa5a3acfeaf64ec2f5748	ok	797	DIFF	ok	799	PASS	ok	799	PASS

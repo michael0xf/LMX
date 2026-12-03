@@ -2603,7 +2603,7 @@ For a selected Thread, add a same-platform restart case for its serializable cal
 
 **Kind:** source fixture observation; use G01. **Sources:** [SEM] §12, `computed-field-address`; [L2] §11.
 
-In one active call to `ComputedInput\changeLocal`, obtain `@value`; separately obtain `(@ComputedInput\value)` from an external inspection call before executing the producer.
+In one active call to `ComputedInput\changeLocal`, obtain `@value`; separately obtain `@ComputedInput\value` from an external inspection call before executing the producer.
 
 **Expected:** under the [numeric-address rule](../LMX_semantics.en.md#method-reference-assignment) the explicit `@` operation produces a numeric address. In the first observation that address identifies the selected activation-local integer place, obtaining its value under the ordinary demand rules. In the second it identifies the written source declaration, not the result of `ReadSource\next()`, and does not run that producer. These address observations must not be relabelled as implicit ordinary reference construction. A native local is tested through its declared place/type contract; do not inspect four bytes before an arbitrary C local as if it were an arena record.
 

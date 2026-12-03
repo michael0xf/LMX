@@ -221,7 +221,7 @@ padding; uninit has only the eight-byte TypeRef in that example.
 
 No T-payload address exists for uninit. Native locals and dense numeric Array cells
 have no individual graph tag; obtain their types through their call/place/element
-contracts. `(@D\field)` can address a genuine ready graph place, while a bare field
+contracts. `@D\field` can address a genuine ready graph place, while a bare field
 expression, reference-variable cell or computed declaration has its ordinary separate
 meaning. Never subtract a prefix width from an arbitrary foreign pointer or local.
 
@@ -440,8 +440,8 @@ The result has no native/capacity fields. The address of S.parent may numericall
 extends lifetime nor transfers ownership.
 
 `@x` addresses the selected logical place: the current activation's own cell or a transparent
-caller place. `(@D\x)` addresses an explicitly selected ready graph field. A computed declaration
-`int: x getValue()` is the Structure `int`: the path `(@D\int)` addresses the declaration record and
+caller place. `@D\x` addresses an explicitly selected ready graph field. A computed declaration
+`int: x getValue()` is the Structure `int`: the path `@D\int` addresses the declaration record and
 does not execute getValue. By contrast, addressing an own computed input obtains the value under
 its normal consumption rule and uses its local result cell. `node` is the lexical operation; it
 is not a substitute spelling for every explicit DATA path. [L2 addresses](L2_spec_en.md#lowlevel-address).
@@ -1257,7 +1257,7 @@ then `D\x := 9`. The declared input x gives the call an own place:
 | After `D\x := 9` | 2 | 9 |
 | After return | Activation ended | 9 |
 
-`@x` addresses the local column; `(@D\x)` the source column. Return does not copy 2 into D.
+`@x` addresses the local column; `@D\x` the source column. Return does not copy 2 into D.
 The explicit D\x assignment replaces that field's graph fragment; the table records the value found by
 each subsequent lookup, not a promise that a raw pointer to the previous fragment now denotes the replacement.
 Under the common source-overlay rule, the same observed starting number can reside in places

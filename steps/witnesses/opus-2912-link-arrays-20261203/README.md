@@ -309,3 +309,19 @@ python -I -B dev/pointer_forms/codex/p2912/replay_step5.py array-result NEW_TREE
 python -I -B dev/pointer_forms/codex/p2912/prepare_graph_rows.py --group-data GRAPH NEW_GROUP_DIR
 python -I -B dev/pointer_forms/codex/p2912/prepare_graph_rows.py --array-result-discard GRAPH NEW_DISCARD_DIR
 ```
+
+## Чтение группы в теле оператора
+
+На частной полной сборке `c5slot1` явный вызов тела `009` дал 234 за один вход во всех трёх режимах. Это верно для именованной группы `@Pair`, раздельной записи `@ (3 4)` и компактной `@(3 4)`. Группа содержит два элемента. Чтение `\Pair[0]` и `\Pair[1]` дало 3 и 4, индекс 2 вернул ответ 7. Интерпретатор разыменовал зарегистрированную ссылку на исходный элемент. Построитель сохранил элементы компактной записи в одной анонимной Structure. [Исходник восьми программ](../../../dev/pointer_forms/codex/p2912/controls/operator_group_data.lm3) · [Разыменование элемента](../../../dev/pointer_forms/codex/p2912/step5-structure-slot-deref.patch) · [Построение компактной группы](../../../dev/pointer_forms/codex/p2912/step5-compact-group-address.patch)
+
+Для договора `[]char` ядро проверяет вид полученного значения, его TYPE и заголовок Array перед допуском TypeRef. При возвращённом указателе тело один раз достигло `return`, интерпретатор дал ответ 4 и следующая запись в вызывающем коде не выполнилась. Действительный Array достиг следующей записи и оставил значение 9. Все 64 программы совпали в интерпретаторе, native и forced. Самопроверки ядра прошли все 19 строк. В широких прикладных контролях те же 86 из 88 наблюдений и те же 195 из 236 объявлений, что на `c5value1`. Все три цикла печати и чтения DATA прошли. [192 поимённых исхода](group-data-c5slot1.tsv) · [Проверка значения на границе метода](../../../dev/pointer_forms/codex/p2912/step5-array-result-transport.patch)
+
+Для применения метода по операторной записи отдельно закреплены шесть канонических программ. Ещё семь контролей различают раскрытие одного поля, вложенной или пустой Structure, вычисленного поля-оператора и пропуск производителя. На `c5slot1` из этих семи совпала пропущенная ветвь. [Манифест ожиданий и исходов](operator-occurrences-before.tsv) · [Программы со ссылками](../../../dev/pointer_forms/codex/p2912/controls/operator_link_occurrence.lm3)
+
+Манифест 1939 входов `c5slot1` имеет SHA-256 `02592eeba7da9049853b406e6546e4fe32cef3e03632d81ff000141c9f39d9b7`. Из корня LMX можно восстановить дерево и подготовить два целевых набора.
+
+```text
+python -I -B dev/pointer_forms/codex/p2912/replay_step5.py group-data NEW_TREE_DIR
+python -I -B dev/pointer_forms/codex/p2912/prepare_graph_rows.py --canonical-links GRAPH NEW_CANONICAL_DIR
+python -I -B dev/pointer_forms/codex/p2912/prepare_graph_rows.py --operator-links GRAPH NEW_OPERATOR_DIR
+```

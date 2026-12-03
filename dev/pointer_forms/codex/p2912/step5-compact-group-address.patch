@@ -1,0 +1,23 @@
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2
+@@ -591,6 +591,20 @@
+             count := count + 1U
+         ---
+     ---
++    # The compact address operator has one operand. Several normalized fields
++    # inside its parentheses form one anonymous Structure at that position.
++    if: status = 0 && lead != 0 && c.lmx_graph_word_text(g, lead) = state\w_at && count > 2U
++        c.Lmx@: group c.lmx_graph_lmx(g, 0, count - 1U)
++        size_t: element 1U
++        if: group = 0
++            status := 1
++        while: status = 0 && element < count
++            status := lm_graph_build_put(g, group, element - 1U, items[element])
++            element := element + 1U
++        ---
++        items[1U] := (cast: (@) group)
++        count := 2U
++    ---
+     if: status = 0 && callable != 0 && absorbed = 0 && lm_graph_return_tail(tail) != 0U
+         status := lm_graph_build_return_body(g, tail, described, @ items[count])
+         count := count + 1U

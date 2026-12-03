@@ -11,8 +11,10 @@
     python -I -B prepare_graph_rows.py --operator-shapes GRAPH_C5STREAM3 NEW_DIR
     python -I -B prepare_graph_rows.py --operator-priority GRAPH_C5STREAM3 NEW_DIR
     python -I -B prepare_graph_rows.py --operator-consumption GRAPH_C5JOINT2 NEW_DIR
+    python -I -B prepare_graph_rows.py --operator-links GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --coordinates GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --canonical-splice GRAPH NEW_DIR
+    python -I -B prepare_graph_rows.py --canonical-links GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --compound-numeric GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --priority-query GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --array-result GRAPH NEW_DIR
@@ -221,6 +223,27 @@ def prepare_coordinates(tool, out):
                     raise ValueError(f"{stem}: expected one initialized physical Array")
                 expected = expected.replace(old, "[7 3 8 9]")
             entries.append((stem, "Case\\" + name, f"1 1 {code}" if code else "0 1 0", data, expected))
+    write_fixtures(out, entries)
+
+
+def prepare_canonical_links(tool, out):
+    probes = runpy.run_path(str(CONTROLS.parent / "probes.py"))
+    directory = probes["LINKS"]
+    cases = json.loads((directory / "expectations.pending.json").read_text(encoding="utf-8"))["cases"]
+    by_id = {case["id"].split("_", 1)[0]: case for case in cases}
+    calls = {"002": 1, "003": 1, "010": 0}
+    work = out / "baseline"
+    work.mkdir(parents=True, exist_ok=False)
+    entries = []
+    for number in ("001", "002", "003", "004", "009", "010"):
+        case = by_id[number]
+        name = "canonical_link_" + number
+        source = probes["capture_result"](directory / case["source"], case["expected"]["entry"])
+        graph = unexecuted_graph(probes["run_graph"], tool, work, name, source)
+        expected = set_observation(graph, "seen", case["expected"]["result"], initial=99)
+        if number in calls:
+            expected = set_observation(expected, "calls", calls[number])
+        entries.append((name, r"Observed\capture", "0 1 0", source, expected))
     write_fixtures(out, entries)
 
 
@@ -499,6 +522,8 @@ if __name__ == "__main__":
         prepare_coordinates(*(Path(value).resolve() for value in sys.argv[2:]))
     elif len(sys.argv) == 4 and sys.argv[1] == "--canonical-splice":
         prepare_canonical_splice(*(Path(value).resolve() for value in sys.argv[2:]))
+    elif len(sys.argv) == 4 and sys.argv[1] == "--canonical-links":
+        prepare_canonical_links(*(Path(value).resolve() for value in sys.argv[2:]))
     elif len(sys.argv) == 4 and sys.argv[1] == "--compound-numeric":
         prepare_compound_numeric(*(Path(value).resolve() for value in sys.argv[2:]))
     elif len(sys.argv) == 4 and sys.argv[1] == "--compound-places":
@@ -509,6 +534,12 @@ if __name__ == "__main__":
                  ("argument", 0, (9, 1, 0, 9)), ("skipped", 0, (0, 0, 0, 0))]
         prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(), "link_operator_consumption",
                              "link_consumption_", ("seen", "calls", "reads", "place"), cases)
+    elif len(sys.argv) == 4 and sys.argv[1] == "--operator-links":
+        cases = [("static", 0, (5, 1, 0)), ("nested", 0, (5, 1, 0)), ("empty", 0, (5, 1, 0)),
+                 ("computed_value", 0, (5, 1, 1)), ("computed_operator_field", 0, (5, 1, 1)),
+                 ("unused", 0, (2, 1, 0)), ("skipped", 0, (0, 0, 0))]
+        prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(), "operator_link_occurrence",
+                             "operator_link_", ("seen", "calls", "made"), cases)
     elif len(sys.argv) == 4 and sys.argv[1] == "--group-data":
         cases = [
             ("named", 0, (234, 1)), ("spaced", 0, (234, 1)), ("compact", 0, (234, 1)),

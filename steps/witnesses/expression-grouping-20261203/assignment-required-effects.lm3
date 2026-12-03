@@ -1,0 +1,46 @@
+Observed:
+    int: seen 0
+    int: caller 0
+    int: effects 0
+    int: entered 0
+
+fn: tick () int
+    Observed\effects := Observed\effects + 1
+    return: 1
+end: tick
+
+fn: same (int: v) int
+    return: v
+end: same
+
+fn: counted (int: x; required: int: v) int
+    Observed\entered := Observed\entered + 1
+    return: x * 1000 + v
+end: counted
+
+Trial:
+    and_reached:
+        int: v 88
+        Observed\seen := counted(1 && (v := 3))
+        Observed\caller := v
+    effect_then_skipped:
+        int: v 88
+        Observed\seen := counted(tick() || (v := 3))
+        Observed\caller := v
+    other_name:
+        int: v 88
+        int: w 0
+        Observed\seen := counted(tick() + (w := 3))
+        Observed\caller := v
+    inner_call:
+        int: v 88
+        Observed\seen := counted(tick() + same(v := 3))
+        Observed\caller := v
+    index_free:
+        int: v 88
+        Observed\seen := counted(tick())
+        Observed\caller := v
+    grouped_deep:
+        int: v 88
+        Observed\seen := counted(1 + (2 * (v := 4)))
+        Observed\caller := v

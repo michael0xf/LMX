@@ -1,0 +1,25 @@
+(
+    Observed:
+        int: result 0
+        int: caller 0
+        int: reads 0
+)
+
+fn: seed () int
+    @: shared node[0]
+    shared\Observed\reads := shared\Observed\reads + 1
+    return: 3
+end: seed
+
+fn: probe (int: x; required: int: v) int
+    return: x * 1000 + v
+end: probe
+
+sub: main ()
+    @: shared node[0]
+    int: v 88
+    shared\Observed\result := probe(1 + (v := seed()))
+    shared\Observed\caller := v
+end: main
+
+main()

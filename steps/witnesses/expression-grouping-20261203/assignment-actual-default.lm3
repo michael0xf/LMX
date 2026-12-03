@@ -1,0 +1,21 @@
+Observed:
+    int: seen 0
+    int: read_u 0
+    int: observed_u 0
+    int: caller 0
+
+fn: seed () int
+    Observed\read_u := Observed\read_u + 1
+    return: 100
+end: seed
+
+fn: probe (int: x; int: u seed(); int: v u + 1) int
+    Observed\observed_u := u
+    return: x * 1000 + v
+end: probe
+
+Trial:
+    computed:
+        int: v 88
+        Observed\seen := probe(1 + (v += 2))
+        Observed\caller := v

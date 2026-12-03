@@ -1,0 +1,37 @@
+[]int: items [10 20 30]
+Observed:
+    int: seen 0
+    int: after 0
+    int: caller 0
+
+fn: probe (int: x; required: int: v) int
+    return: x * 1000 + v
+end: probe
+
+fn: with_default (int: x; int: v 100) int
+    return: x * 1000 + v
+end: with_default
+
+Trial:
+    index_update:
+        int: v 88
+        Observed\seen := probe(items[(v := 1)]++)
+        Observed\after := items[1]
+        Observed\caller := v
+    index_read:
+        int: v 88
+        Observed\seen := probe(items[(v := 1)])
+        Observed\after := items[1]
+        Observed\caller := v
+    negation:
+        int: v 88
+        Observed\seen := probe(-(v := 3))
+        Observed\caller := v
+    postfix:
+        int: v 88
+        Observed\seen := with_default(v++)
+        Observed\caller := v
+    prefix:
+        int: v 88
+        Observed\seen := with_default(++v)
+        Observed\caller := v

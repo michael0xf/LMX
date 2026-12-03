@@ -1,0 +1,54 @@
+[]int: items [10 20 30]
+Observed:
+    int: result 0
+    int: stored 0
+    int: calls 0
+    int: iterations 0
+
+fn: next () int
+    Observed\calls := Observed\calls + 1
+    return: 1
+end: next
+
+fn: read () int
+    Observed\calls := Observed\calls + 1
+    if: Observed\calls = 3
+        return: -1
+    ---
+    return: 44
+end: read
+
+Trial:
+    one:
+        int: x 5
+        Observed\result := (x := 7)
+        Observed\stored := x
+    chained:
+        int: x 5
+        int: y 3
+        Observed\result := (x := y := 7)
+        Observed\stored := x * 100 + y
+    two_writes:
+        int: x 5
+        Observed\result := (x := 7) * 10 + (x := 9)
+        Observed\stored := x
+    field:
+        Observed\result := (Observed\stored := 37) + 1
+    index:
+        Observed\result := (items[next()] := 8) + 1
+        Observed\stored := items[1]
+    pointer:
+        int: x 5
+        @int: place @x
+        Observed\result := (\place := 8) + 1
+        Observed\stored := x
+    skipped:
+        int: x 5
+        Observed\result := 1 || (x := 7)
+        Observed\stored := x
+    looping:
+        int: c 0
+        while: (c := read()) != -1
+            Observed\iterations := Observed\iterations + 1
+        ---
+        Observed\stored := c

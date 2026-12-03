@@ -3649,6 +3649,15 @@ fn: lm_p0_is_depth_operator_byte (char: value) int
     return: value = '+' || value = '-' || value = '*' || value = '/' || value = '%' || value = '=' || value = '!' || value = '<' || value = '>' || value = '&' || value = '|' || value = '^' || value = '~'
 end: lm_p0_is_depth_operator_byte
 
+# An operator symbol right before the opening parenthesis of a compact call is not a bare identifier (LMX_grammar, operators:
+# the method call uses its exact key, `+`(a, b)). Such a parenthesis opens an ordinary group and the operator stays a field:
+# `x+(y)` is the fields `x`, `+` and the group `(y)`, not a call whose head is `x+`. 1 when that byte is an operator symbol.
+fn: lm_p0_head_ends_operator (const: (char@: text); size_t: start; size_t: head_end) int
+    if: head_end <= start
+        return: 0
+    return: lm_p0_is_depth_operator_byte(text[head_end - 1U])
+end: lm_p0_head_ends_operator
+
 # A general boundary predicate of the dot at index, 1 or 0. Two kinds of dot end the text before them:
 # - the entry of the depth modifier: the dot immediately before `(` (LMX_grammar section 15, OPERATOR_DEPTH);
 # - a boundary marker: the dot before `::`, before a backquoted exact name, before a word byte that does not start a number,
@@ -4684,7 +4693,7 @@ fn: lm_p0_parse_fields_until_with_layout (c.LmP0Document@: document; c.LmP0Inden
                         restart_parse_context := 1
                         break
                     else:
-                        if: (((i < byte_count) && (text[i] = '(')) && (head_end > start) && (lm_p0_dot_operator_at(text, byte_count, start) = 0))
+                        if: (((i < byte_count) && (text[i] = '(')) && (head_end > start) && (lm_p0_dot_operator_at(text, byte_count, start) = 0) && (lm_p0_head_ends_operator(text, start, head_end) = 0))
                             # Operators before a compact call remain fields;
                             # the complete receiver path owns the argument list.
                             # Index expressions are part of that path, so their

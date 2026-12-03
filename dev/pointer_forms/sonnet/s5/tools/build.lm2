@@ -2402,8 +2402,8 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     char@@: checks_names c.calloc(5U, sizeof(char@))
     char@@: convert_impl_names c.calloc(72U, sizeof(char@))
     char@@: language_names c.calloc(3U, sizeof(char@))
-    char@@: graph_names c.calloc(168U, sizeof(char@))
-    char@@: graph_run_names c.calloc(107U, sizeof(char@))
+    char@@: graph_names c.calloc(170U, sizeof(char@))
+    char@@: graph_run_names c.calloc(108U, sizeof(char@))
     char@: src txt_path(stage, "src")
     if: list_names = 0 || range_names = 0 || pool_names = 0 || block_names = 0 || arena_names = 0 || src = 0
         return: 1
@@ -2508,6 +2508,8 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     graph_names[165] := "lmx_graph_index_base"
     graph_names[166] := "lmx_graph_separator_after"
     graph_names[167] := "lmx_graph_mark_separator"
+    graph_names[168] := "lmx_expr_update_form"
+    graph_names[169] := "lmx_expr_conditional_form"
     graph_names[58] := "lmx_graph_index_form"
     graph_names[59] := "lmx_graph_index"
     graph_names[60] := "lmx_graph_index_write"
@@ -2778,6 +2780,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     graph_run_names[104] := "lmx_graph_step_in"
     graph_run_names[105] := "lmx_graph_step_place_in"
     graph_run_names[106] := "lmx_graph_compile_levels"
+    graph_run_names[107] := "lmx_graph_eval_application_value"
     clock_names[0] := "lmx_clock_now"
     clock_names[1] := "lmx_clock_ticks"
     clock_names[2] := "lmx_clock_since"
@@ -3676,9 +3679,9 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     language_names[2] := "lmx_language_call_word"
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_language_words", language_names, 3, 1) != 0
         return: 1
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 168, 1) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 170, 1) != 0
         return: 1
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 107, 1) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 108, 1) != 0
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_ids", ids_names, 6, 0) != 0
         return: 1

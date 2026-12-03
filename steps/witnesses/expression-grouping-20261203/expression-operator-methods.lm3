@@ -1,0 +1,50 @@
+(
+    Observed:
+        int: false_value 0
+        int: true_value 0
+        int: condition 0
+        int: left 0
+        int: right 0
+        int: previous 0
+        int: updated 0
+        int: final_value 0
+)
+
+fn: test () int
+    @: shared node[0]
+    shared\Observed\condition := shared\Observed\condition + 1
+    return: 0
+end: test
+
+fn: yes () int
+    @: shared node[0]
+    shared\Observed\left := shared\Observed\left + 1
+    return: 7
+end: yes
+
+fn: no () int
+    @: shared node[0]
+    shared\Observed\right := shared\Observed\right + 1
+    return: 8
+end: no
+
+fn: choose (int: flag) int
+    return: flag ? yes() : no()
+end: choose
+
+fn: update (int: x) int
+    @: shared node[0]
+    shared\Observed\previous := x++
+    shared\Observed\updated := ++x
+    x--
+    return: x
+end: update
+
+sub: main ()
+    @: shared node[0]
+    shared\Observed\false_value := choose(test())
+    shared\Observed\true_value := choose(1)
+    shared\Observed\final_value := update(5)
+end: main
+
+main()

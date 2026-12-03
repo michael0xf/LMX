@@ -800,7 +800,7 @@ fn: lm_graph_emit_operand (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: ho
     if: c.lmx_graph_mixed_region(g, scope, raw, 0, @ grouped) = 0 && grouped != 0
         return: lm_graph_emit_evaluated(g, f, scope, (cast: (c.Lmx@) raw), temps, 2, temp)
     ---
-    if: type_form = 2 || type_form = 4 || (kind = 4 && c.lmx_graph_name_of(g, raw) = state\w_nil)
+    if: type_form = 2 || type_form = 4 || c.lmx_expr_conditional_form(g, raw) != 0 || (kind = 4 && c.lmx_graph_name_of(g, raw) = state\w_nil)
         return: lm_graph_emit_evaluated_operand(g, f, scope, holder, index, temps, leave_failure, temp)
     ---
     if: kind = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_count((cast: (c.Lmx@) raw)) = 3U && c.lmx_expr_compound_base(c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U))) != 0
@@ -1217,6 +1217,29 @@ fn: lm_graph_emit_tree (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; size_t@: tn; 
             c.fprintf(f, "        l2_t%d: (0 - 1) - l2_t%d\n", left, left)
         temp[0] := left
         return: 0
+    if: tn[3] = 4U
+        size_t@: raw (cast: (size_t@) tn[5U])
+        c.Lmx@: branches 0
+        int: otherwise temps[0]
+        if: raw = 0 || raw[0] != 0U
+            return: 2
+        branches := (cast: (c.Lmx@) c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw[3U]), raw[1U]))
+        if: c.lmx_graph_count(branches) != 2U || c.lmx_graph_separator_after(g, branches, 0U) = 0
+            return: 2
+        finish := otherwise + 1
+        temps[0] := finish + 1
+        c.fprintf(f, "        if: l2_t%d = 0\n            goto: l2_label%d\n", left, otherwise)
+        status := lm_graph_emit_number(g, f, scope, branches, 0U, temps, decl_names, decl_slots, decl_n, @ right)
+        if: status != 0
+            return: status
+        c.fprintf(f, "        l2_t%d: l2_t%d\n        goto: l2_label%d\n        l2_label%d:\n", left, right, finish, otherwise)
+        status := lm_graph_emit_number(g, f, scope, branches, 1U, temps, decl_names, decl_slots, decl_n, @ right)
+        if: status != 0
+            return: status
+        c.fprintf(f, "        l2_t%d: l2_t%d\n        l2_label%d:\n", left, right, finish)
+        temp[0] := left
+        return: 0
+    ---
     if: tn[3] = 2U
         finish := temps[0]
         temps[0] := temps[0] + 1
@@ -5518,6 +5541,12 @@ fn: lm_graph_emit_application (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@
     # the image does not prepare it yet (fable's answer Q6 (b); the call tables are OPEN).
     if: name != 0 && c.lmx_graph_call_selects(g, scope, name, actuals) != 0
         return: lm_graph_emit_selected_call(g, f, scope, application, actuals, temps, want_result, temp)
+    if: want_result = 0 && c.lmx_expr_update_form(g, (cast: (@) application), 0) != 0
+        c.fputs("        if: lmx_graph_eval_application_value(l2_g, lmx_call_code, ", f)
+        status := lm_graph_emit_address(g, f, scope, application)
+        c.fprintf(f, ", 0, 0) != 0\n            %s\n", leave_failure)
+        return: status
+    ---
     # A consumed value whose head is not an ordinary fn proven here (lm_graph_head_proven_fn) is read by the common
     # evaluator when the code runs (lm_graph_emit_evaluated): nothing of the head is evaluated before it, so no head is
     # evaluated twice. A statement (want_result 0) keeps both routes written below.

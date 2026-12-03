@@ -59,6 +59,8 @@ CHECKPOINTS = {
                    "02592eeba7da9049853b406e6546e4fe32cef3e03632d81ff000141c9f39d9b7"),
     "selected-operators": (SELECTED_OPERATORS,
                            "ce38f3ae0d98df50d44d30e4d31f776d2d061babfcdbb6e76267b4bad09af0e9"),
+    "one-sided-operators": ((*SELECTED_OPERATORS, "step5-unary-operator-assignment"),
+                            "6d9dca9787ea763e5ccfc8427a73cdc01000d6edc6b892fb105295bba4a00329"),
     "coordinate-fixtures": ((*COORDINATE_PATHS, "step5-structure-index-corpus"),
                             "8d40fddb8710df8ba601cec0725fad84d93eaf404c63f312bd78c38b1cf7c54f"),
     "coordinate-paths": (COORDINATE_PATHS,

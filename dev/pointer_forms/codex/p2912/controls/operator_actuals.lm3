@@ -1,0 +1,52 @@
+Observed:
+    int: seen 0
+    int: calls 0
+    int: made 0
+Ops:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY 100
+    return: int
+    add:
+        Observed\calls := Observed\calls + 1
+        return: \left + \right
+    end: add
+Fields: 2 Ops\add 3
+Factory:
+    return: lmx
+    operation:
+        Observed\made := Observed\made + 1
+        return: @Ops\add
+    end: operation
+One:
+    int: value
+    save:
+        Observed\seen := value
+    end: save
+Three:
+    int: a
+    int: b
+    int: c
+    save:
+        Observed\seen := a * 100 + b * 10 + c
+    end: save
+Case:
+    single:
+        One\save(2 Ops\add 3)
+    grouped:
+        One\save((2 Ops\add 3))
+    middle:
+        Three\save(7; 2 Ops\add 3; 9)
+    named:
+        Three\save(7; b := (2 Ops\add 3); 9)
+    from_link:
+        One\save(Fields)
+    computed:
+        One\save(2 Factory\operation() 3)
+    unknown:
+        One\save(unknown := (2 Factory\operation() 3))
+    skipped:
+        if: 0
+            One\save(2 Factory\operation() 3)
+        ---

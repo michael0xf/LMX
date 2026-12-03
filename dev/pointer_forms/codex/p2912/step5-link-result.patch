@@ -1,0 +1,72 @@
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -6211,7 +6211,16 @@
+
+-# Is the result of the launch of code a reference -- `return: @` in the data of a structural launch (the book,
+-# #operand-storage: a method with `return: @` produces a reference)? The live launch answers by the word its frame was
+-# opened with; code asked outside its own launch by what it is. 1 or 0.
++# Result words of a structural launch. A plain pointer and an lmx-link are distinct even when they carry the same
++# address. Interned words are compared by their canonical spelling address, as at other declaration consumers.
++fn: lmx_graph_reference_result_word (c.LmxGraph@: g; char@: word) int
++    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
++    if: state = 0 || word = 0
++        return: 0
++    if: word = state\w_at
++        return: 1
++    if: word = c.lmx_graph_intern("lmx", 3U)
++        return: 2
++    return: 0
++end: lmx_graph_reference_result_word
++
+ fn: lmx_graph_result_reference (c.LmxGraph@: g; c.Lmx@: code) int
+-    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+     c.LmxActivation@: active (cast: (c.LmxActivation@) g\arena\activation)
+@@ -6219,4 +6228,2 @@
+     char@: word 0
+-    if: state = 0
+-        return: 0
+     if: active != 0 && active\code = code && active\frame != 0
+@@ -6227,3 +6234,3 @@
+     ---
+-    return: (cast: (int) (word = state\w_at))
++    return: lmx_graph_reference_result_word(g, word)
+ end: lmx_graph_result_reference
+@@ -6357,3 +6364,27 @@
+     int: ty 0
+-    if: lmx_graph_result_reference(g, code) != 0
++    int: reference_result lmx_graph_result_reference(g, code)
++    if: reference_result = 2
++        # A link result must designate a live Structure. A pointer result can supply that target only when the
++        # pointer's own TYPE identifies a model at depth one. A numeric address, void pointer, Array, pointer place
++        # or scalar address has no such proof. The returned link carries the original target.
++        if: value = 0 || value\present = 0 || value\kind != c.LMX_WALK_VALUE_REFERENCE || value\ref = 0
++            return: 4
++        if: c.lmx_range_classify(g\arena, value\ref) != c.LMX_KIND_STRUCT || c.lmx_graph_kind(g, value\ref) != 4 || c.lmx_graph_dense_array(g, value\ref) != 0
++            return: 4
++        if: c.lmx_type_base(value\type) != c.LMX_TYPE_LMX
++            c.Lmx@: element 0
++            int: ctor 0
++            size_t: depth 0U
++            if: value\source_type = 0 || c.lmx_types_level(g\arena, (cast: (c.Lmx@) value\source_type), @ ctor, @ depth, 0, @ element) = 0 || ctor != c.LMX_TYPE_CTOR_POINTER || depth != 1U || element = 0
++                return: 4
++            if: c.lmx_types_level(g\arena, element, @ ctor, 0, 0, 0) = 0 || ctor != c.LMX_TYPE_CTOR_MODEL
++                return: 4
++            ---
++        ---
++        if: c.lmx_walk_value_receive_graph(g\arena, value, value) != c.LMX_WALK_OK
++            return: 4
++        value\source_type := 0
++        value\scalar_abi := 0
++        return: 0
++    if: reference_result = 1
+         # A reference result takes any reference, the null reference included; a number or a foreign scalar is the
+@@ -7292,3 +7323,3 @@
+         # ordinary Structure executed as code over a data that is not itself. A callable of the FN pool still declares a scalar.
+-        if: result = state\w_at
++        if: lmx_graph_reference_result_word(g, result) != 0
+             if: body != code || data = code
+@@ -9515,3 +9546,3 @@
+     result[0] := lmx_graph_data_result(g, data)
+-    if: result[0] != 0 && result[0] != state\w_at && c.lmx_graph_scalar_binding(result[0], @ description) = 0
++    if: result[0] != 0 && lmx_graph_reference_result_word(g, result[0]) = 0 && c.lmx_graph_scalar_binding(result[0], @ description) = 0
+         result[0] := 0

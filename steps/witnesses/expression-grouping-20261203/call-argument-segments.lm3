@@ -1,0 +1,16 @@
+Observed:
+    int: value 0
+Args:
+    7
+D:
+    int: x
+    use:
+        Observed\value := x
+    end: use
+Case:
+    comma:
+        @: Code @D\use
+        call(Args, Code)
+    semicolon:
+        @: Code @D\use
+        call(Args; Code)

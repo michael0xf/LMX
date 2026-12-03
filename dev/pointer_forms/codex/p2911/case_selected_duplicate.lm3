@@ -1,0 +1,8 @@
+Case:
+    int: seen 0
+    keep:
+        data\seen := 42
+    select:
+        int: v 1
+        int: v 2
+        data\seen := v

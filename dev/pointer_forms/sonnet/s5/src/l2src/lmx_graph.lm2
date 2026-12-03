@@ -6496,16 +6496,6 @@ fn: lmx_expr_get (c.LmxGraph@: g; size_t@: fl; size_t: p) @
 fn: lmx_expr_word_at (c.LmxGraph@: g; size_t@: fl; size_t: p) char@
     return: lmx_graph_word_text(g, lmx_expr_get(g, fl, p))
 
-# 1 when field p of the list is an infix operator word, 0 for anything else.
-fn: lmx_expr_infix_at (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; size_t: p) int
-    if: roles != 0
-        c.LmxGraphExprRole@: role roles + p
-        if: role\target != 0
-            return: role\sides & 1
-        ---
-    ---
-    return: lmx_expr_infix_word(lmx_expr_word_at(g, fl, p))
-
 # 1 when raw is an unnamed Lmx that the interpreter and the translator read as an operation, on the shapes they read today (step a1; the chains and the short forms of the book join with
 # the builder of step a2): [op x] for a word with a unary role (+ - !), [x op y] for an infix word.
 fn: lmx_expr_is_chain (c.LmxGraph@: g; @: raw) int
@@ -6534,70 +6524,45 @@ fn: lmx_expr_free (size_t@: tn) int
     c.free((cast: (@) tn))
     return: 0
 
-# A node: a field (kind 0, index a, holder in mode) or an operation with the arguments args[0 .. count) (kind 1, the word a, the mode as in the header). The arguments pass to the node;
-# 0 without memory.
-fn: lmx_expr_node (size_t: kind; size_t: a; size_t: mode; size_t@: args; size_t: count) size_t@
+# Allocate a leaf with its two source slots, or an operator with count child slots.
+fn: lmx_expr_node (size_t: kind; size_t: a; size_t: mode; size_t: count) size_t@
     size_t@: tn (cast: (size_t@) c.calloc(4U + count + 2U * (cast: (size_t) (kind = 0U)), sizeof(size_t)))
-    size_t: i 0U
     if: tn = 0
         return: 0
     tn[0] := kind
     tn[1] := a
     tn[2] := count
     tn[3] := mode
-    while: args != 0 && i < count
-        tn[4U + i] := args[i]
-        i := i + 1U
     return: tn
 
-# Free the arguments args[0 .. count) of an operation that was not made, and the array.
-sub: lmx_expr_drop (size_t@: args; size_t: count)
-    size_t: i 0U
-    while: i < count
-        lmx_expr_free((cast: (size_t@) args[i]))
-        i := i + 1U
-    c.free((cast: (@) args))
-    return
-
-# Operands that follow without an operator between them are more arguments of the same receiver: (1 + 2 3 4) is (1 + 2 + 3 + 4). Read them at the priority minp into args after count.
-fn: lmx_expr_more (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; size_t@: pos; llong: minp; size_t@: args; size_t@: count) int
-    size_t@: child 0
+# Read the single right operand of a kernel operator at its declared precedence.
+# A binary node owns its left operand on entry. Failure releases every completed operand.
+fn: lmx_expr_builtin (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; size_t@: pos; size_t@: left; char@: word; llong: limit; size_t: mode; size_t@@: out) int
+    size_t@: right 0
+    size_t@: node 0
+    size_t: count 1U
     int: status 0
-    while: pos[0] < fl[0] && lmx_expr_infix_at(g, fl, roles, pos[0]) = 0
-        status := lmx_expr_climb(g, fl, roles, pos, minp, @ child)
-        if: status != 0
-            return: status
-        args[count[0]] := (cast: (size_t) child)
-        count[0] := count[0] + 1U
-    return: 0
-
-# The unary form of an operator word (its word is already passed): one argument of the priority argument; a + or - whose argument is followed by an operand is a receiver with many
-# arguments instead: (+ 1 2 3 4). args, count and mode are the caller's.
-fn: lmx_expr_unary_form (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; size_t@: pos; int: infix; llong: minp; int: argument; size_t@: args; size_t@: count; size_t@: mode) int
-    size_t@: child 0
-    int: status lmx_expr_climb(g, fl, roles, pos, (cast: (llong) argument), @ child)
-    if: status != 0
-        return: status
-    args[0] := (cast: (size_t) child)
-    count[0] := 1U
-    mode[0] := 1U
-    if: infix != 0 && pos[0] < fl[0] && lmx_expr_infix_at(g, fl, roles, pos[0]) = 0
-        mode[0] := 0U
-        return: lmx_expr_more(g, fl, roles, pos, minp, args, count)
-    return: 0
-
-# The head of a receiver with arguments, (* 2 2): the arguments follow the word, at least two.
-fn: lmx_expr_head_form (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; size_t@: pos; llong: minp; size_t@: args; size_t@: count) int
-    size_t@: child 0
-    int: status lmx_expr_climb(g, fl, roles, pos, minp, @ child)
-    if: status != 0
-        return: status
-    args[0] := (cast: (size_t) child)
-    count[0] := 1U
-    status := lmx_expr_more(g, fl, roles, pos, minp, args, count)
-    if: status = 0 && count[0] < 2U
+    out[0] := 0
+    if: pos[0] >= fl[0]
+        lmx_expr_free(left)
         return: 2
-    return: status
+    status := lmx_expr_climb(g, fl, roles, pos, limit, @ right)
+    if: status != 0
+        lmx_expr_free(left)
+        return: status
+    if: left != 0
+        count := 2U
+    node := lmx_expr_node(1U, (cast: (size_t) word), mode, count)
+    if: node = 0
+        lmx_expr_free(left)
+        lmx_expr_free(right)
+        return: 4
+    if: left != 0
+        node[4U] := (cast: (size_t) left)
+    node[3U + count] := (cast: (size_t) right)
+    out[0] := node
+    return: 0
+end: lmx_expr_builtin
 
 # Consume the selected role with exactly its declared sides. The two children keep
 # their holder/index origins; the caller decides how to consume each one.
@@ -6625,7 +6590,7 @@ fn: lmx_expr_selected (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; 
         ---
         count := count + 1U
     ---
-    tn := lmx_expr_node(2U, (cast: (size_t) role\target), (cast: (size_t) role\sides), 0, count)
+    tn := lmx_expr_node(2U, (cast: (size_t) role\target), (cast: (size_t) role\sides), count)
     if: tn = 0
         lmx_expr_free(left)
         lmx_expr_free(right)
@@ -6639,22 +6604,16 @@ fn: lmx_expr_selected (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; 
     return: 0
 end: lmx_expr_selected
 
-# An operand: a field that is no operator word, or an operator word in the operand position (the unary form, or the head of a receiver with arguments). The tree in out; pos moves past what
-# was read. 0, 2 (the fields do not read as an expression), 4 (no memory).
+# Read one field, a selected right-only method or a kernel unary operator.
 fn: lmx_expr_operand (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; size_t@: pos; size_t@@: out) int
     char@: word lmx_expr_word_at(g, fl, pos[0])
-    size_t@: args 0
     size_t@: tn 0
     size_t: at pos[0]
-    size_t: count 0U
-    size_t: mode 0U
     int: priority 0
     int: infix 0
     int: unary 0
     int: lazy 0
     int: argument 0
-    llong: minp 0
-    int: status 0
     out[0] := 0
     if: roles != 0
         c.LmxGraphExprRole@: role roles + at
@@ -6665,7 +6624,7 @@ fn: lmx_expr_operand (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; s
         ---
     ---
     if: lmx_expr_row(word, @ priority, @ infix, @ unary, @ lazy, @ argument) = 0
-        tn := lmx_expr_node(0U, fl[2U + 2U * at], fl[1U + 2U * at], 0, 0U)
+        tn := lmx_expr_node(0U, fl[2U + 2U * at], fl[1U + 2U * at], 0U)
         if: tn = 0
             return: 4
         if: roles != 0
@@ -6676,64 +6635,13 @@ fn: lmx_expr_operand (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; s
         pos[0] := at + 1U
         out[0] := tn
         return: 0
-    if: at + 1U >= fl[0] || (unary = 0 && infix = 0)
-        return: 2
-    args := (cast: (size_t@) c.calloc(fl[0] + 1U, sizeof(size_t)))
-    if: args = 0
-        return: 4
-    minp := (cast: (llong) priority) + 1
-    pos[0] := at + 1U
-    if: unary != 0
-        status := lmx_expr_unary_form(g, fl, roles, pos, infix, minp, argument, args, @ count, @ mode)
     if: unary = 0
-        status := lmx_expr_head_form(g, fl, roles, pos, minp, args, @ count)
-    if: status != 0
-        lmx_expr_drop(args, count)
-        return: status
-    tn := lmx_expr_node(1U, (cast: (size_t) word), mode, args, count)
-    if: tn = 0
-        lmx_expr_drop(args, count)
-        return: 4
-    c.free((cast: (@) args))
-    out[0] := tn
-    return: 0
-
-# The infix operator word just passed, with the tree left on its left: the right operand (read above the priority of the operator) and the operands that
-# follow it without an operator. left passes to the node (it is freed when the node is not made). The node in out. 0, 2, 4.
-fn: lmx_expr_infix (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; size_t@: pos; size_t@: left; char@: word; int: lazy; llong: upper; size_t@@: out) int
-    size_t@: right 0
-    size_t@: args (cast: (size_t@) c.calloc(fl[0] + 1U, sizeof(size_t)))
-    size_t@: tn 0
-    size_t: count 1U
-    size_t: mode 0U
-    int: status 0
-    out[0] := 0
-    if: args = 0
-        lmx_expr_free(left)
-        return: 4
-    args[0] := (cast: (size_t) left)
-    if: pos[0] >= fl[0]
-        lmx_expr_drop(args, count)
         return: 2
-    status := lmx_expr_climb(g, fl, roles, pos, upper, @ right)
-    if: status = 0
-        args[1] := (cast: (size_t) right)
-        count := 2U
-        status := lmx_expr_more(g, fl, roles, pos, upper, args, @ count)
-    if: status != 0
-        lmx_expr_drop(args, count)
-        return: status
-    if: lazy != 0
-        mode := 2U
-    tn := lmx_expr_node(1U, (cast: (size_t) word), mode, args, count)
-    if: tn = 0
-        lmx_expr_drop(args, count)
-        return: 4
-    c.free((cast: (@) args))
-    out[0] := tn
-    return: 0
+    pos[0] := at + 1U
+    return: lmx_expr_builtin(g, fl, roles, pos, 0, word, (cast: (llong) argument), 1U, out)
+end: lmx_expr_operand
 
-# Precedence climbing over the fields of chain from pos: an operand, then infix operators of the priority minp and above, each with its arguments (lmx_expr_infix). The tree in out. 0, 2, 4.
+# Precedence climbing over the fields of chain from pos: an operand, then binary operators of priority minp and above, each with one right operand. The tree in out. 0, 2, 4.
 fn: lmx_expr_climb (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; size_t@: pos; llong: minp; size_t@@: out) int
     size_t@: left 0
     char@: word 0
@@ -6766,7 +6674,7 @@ fn: lmx_expr_climb (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; siz
         upper := (cast: (llong) priority) + 1
         if: word = lmx_graph_intern("**", 2U)
             upper := (cast: (llong) priority)
-        status := lmx_expr_infix(g, fl, roles, pos, left, word, lazy, upper, @ left)
+        status := lmx_expr_builtin(g, fl, roles, pos, left, word, upper, (cast: (size_t) lazy) * 2U, @ left)
         if: status != 0
             return: status
     ---

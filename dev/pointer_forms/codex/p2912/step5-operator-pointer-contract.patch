@@ -1,0 +1,56 @@
+--- a/selfbuild/src/l2src/lmx_implements.lm2
++++ b/selfbuild/src/l2src/lmx_implements.lm2
+@@ -2,6 +2,7 @@
+ # The C ABI records are printed as L1 by the ordinary L3 recipe; all state stays in
+ # explicit arena/operation arguments. This port does not add an admission rule.
+ predef: "l2src/lmx_implements.h.lm1"
++predef: "l2src/lmx_types.h.lm1"
+ predef: "l2src/lmx_range.lm1"
+ predef: "l2src/lmx_arena_refs.h.lm1"
+ predef: "l2src/lmx_pool.h.lm1"
+@@ -1597,16 +1598,28 @@
+
+ # Exact source descriptions are independent of physical pool types and C ABI
+ # bindings. No alias/converter follows merely from an equal spelling or width.
+-fn: lmx_implements_declared_match (c.LmxImplContractFact@: value; c.LmxImplContractFact@: req) int
++fn: lmx_implements_declared_match (c.LmxArena@: arena; c.LmxImplContractFact@: value; c.LmxImplContractFact@: req) int
+     size_t: i 0U
++    int: ctor 0
++    size_t: depth 0U
++    c.Lmx@: element 0
+     if: value\declared != 1 || req\declared != 1 || value\declared_type = 0 || req\declared_type = 0
+         return: c.LMX_IMPLEMENTS_UNKNOWN
+-    if: value\declared_type != req\declared_type || value\declared_count != req\declared_count
++    if: value\declared_count != req\declared_count
+         return: c.LMX_IMPLEMENTS_UNKNOWN
+     while: i < req\declared_count
+         if: value\declared_chain[i] != req\declared_chain[i]
+             return: c.LMX_IMPLEMENTS_UNKNOWN
+         i := i + 1U
++    if: value\declared_type != req\declared_type
++        # A bare pointer requirement admits the candidate's ordinary pointer description.
++        # This is a proof over descriptions. No source place or operand is read.
++        if: c.lmx_types_level(arena, (cast: (c.Lmx@) req\declared_type), @ ctor, @ depth, 0, @ element) = 0 || ctor != c.LMX_TYPE_CTOR_POINTER || depth != 1U || element != 0
++            return: c.LMX_IMPLEMENTS_UNKNOWN
++        if: c.lmx_types_admits(arena, (cast: (c.Lmx@) req\declared_type), (cast: (c.Lmx@) value\declared_type)) = 0
++            return: c.LMX_IMPLEMENTS_UNKNOWN
++        ---
++    ---
+     return: c.LMX_IMPLEMENTS_YES
+
+ fn: lmx_implements_contract_append (c.LmxImplContract@: contract; c.LmxImplContractFact@: fact) int
+@@ -3382,12 +3395,12 @@
+             # never a physical Structure or permission to read a ref payload.
+             if: resolver\source_reader != 0 && (required\declared != 0 || actualA\declared != 0 || actualB\declared != 0)
+                 if: availableA != 0
+-                    field_answer := lmx_implements_declared_match(@ actualA, @ required)
++                    field_answer := lmx_implements_declared_match(arena, @ actualA, @ required)
+                     if: field_answer != c.LMX_IMPLEMENTS_YES
+                         uncertain := 1
+                 ---
+                 if: availableB != 0
+-                    field_answer := lmx_implements_declared_match(@ actualB, @ required)
++                    field_answer := lmx_implements_declared_match(arena, @ actualB, @ required)
+                     if: field_answer != c.LMX_IMPLEMENTS_YES
+                         uncertain := 1
+                 ---

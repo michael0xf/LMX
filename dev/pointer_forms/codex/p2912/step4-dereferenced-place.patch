@@ -17,14 +17,12 @@
      graph_names[58] := "lmx_graph_index_form"
      graph_names[59] := "lmx_graph_index"
      graph_names[60] := "lmx_graph_index_write"
-@@ -3660,7 +3661,7 @@
+@@ -3660,5 +3661,5 @@
      language_names[2] := "lmx_language_call_word"
      if: bld_machine_module(rec, fe, src, base, out, res, "lmx_language_words", language_names, 3, 1) != 0
          return: 1
 -    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 157, 1) != 0
 +    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 158, 1) != 0
-         return: 1
-     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 102, 1) != 0
          return: 1
 --- a/dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2
 +++ b/dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2

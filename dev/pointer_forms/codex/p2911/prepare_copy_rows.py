@@ -79,7 +79,7 @@ SUITES = {
     "--retained": ("copy_retained_data", "x", 3, "copy_retained_", (
         ("control", 0, 3, 799, 0),
         ("nested", 0, 3, 799, 1),
-        ("independent", 0, 3, 38, 2),
+        ("separate", 0, 3, 38, 2),
         ("pointer_control", 0, 3, 799, 0),
         ("pointer", 0, 3, 799, 1),
     )),

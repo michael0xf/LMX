@@ -7203,6 +7203,8 @@ end: lmx_graph_launch_actual
 # in the common receiving-value reader; any expression uses its existing reader.
 # 0 and the value in out, or the answer of the evaluation.
 fn: lmx_graph_launch_operand (c.LmxGraph@: g; c.Lmx@: scope; @: raw; @@: out) int
+    while: lmx_graph_grouped_name(g, raw) != 0
+        raw := c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U)
     return: lmx_graph_read_received_value(g, scope, raw, 2, out)
 end: lmx_graph_launch_operand
 

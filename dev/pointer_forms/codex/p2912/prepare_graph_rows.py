@@ -5,6 +5,7 @@
     python -I -B prepare_graph_rows.py --raw-addresses GRAPH_C5FORM1 GRAPH_C5ARR1 NEW_DIR
     python -I -B prepare_graph_rows.py --live-addresses GRAPH_C5FORM1 GRAPH_C5ARR1 NEW_DIR
     python -I -B prepare_graph_rows.py --stream GRAPH_C5LOCAL5 NEW_DIR
+    python -I -B prepare_graph_rows.py --stream-edges GRAPH_C5DIR2 NEW_DIR
 
 The unexecuted GRAPH-BEFORE supplies the declarations. Each program writes the global seen
 observation. Result and model controls increment calls on entry to the producer or receiving method.
@@ -66,6 +67,13 @@ STREAM_CASES = {
     "plain": (1274, 0, 0), "middle": (1274, 0, 0), "computed": (1274, 2, 1),
     "ordered": (1274, 123, 1), "nested": (1274, 0, 0), "empty": (1274, 0, 0),
     "twice": (2727, 22, 2), "named": (1274, 0, 0), "skipped": (1, 0, 0),
+}
+
+# Each tuple is the required run diagnostic and the final seen value. No producer is called.
+STREAM_EDGES = {
+    "held": (0, 1274), "repeated": (0, 2727), "scope": (0, 1274),
+    "address": (0, 2), "pointer": (0, 2), "suffix": (0, 1274), "empty_named": (0, 1274),
+    "unknown": (5, 0), "duplicate": (5, 0), "displaced": (5, 0),
 }
 
 
@@ -151,18 +159,27 @@ def unexecuted_graph(run_graph, tool, work, stem, data):
     return before[1]
 
 
-def prepare_stream(tool, out):
+def prepare_stream(tool, out, *, edges=False):
     run_graph = runpy.run_path(str(CONTROLS.parent / "probes.py"))["run_graph"]
     work = out / "baseline"
     work.mkdir(parents=True)
-    data = (CONTROLS / "link_stream.lm3").read_bytes()
-    before = unexecuted_graph(run_graph, tool, work, "link_stream", data)
+    if edges:
+        source, prefix = "link_stream_edges", "link_stream_edge_"
+        fields = ("seen", "calls")
+        cases = [(name, code, (seen, 0)) for name, (code, seen) in STREAM_EDGES.items()]
+    else:
+        source, prefix = "link_stream", "link_stream_"
+        fields = ("seen", "order", "calls")
+        cases = [(name, 0, values) for name, values in STREAM_CASES.items()]
+    data = (CONTROLS / (source + ".lm3")).read_bytes()
+    before = unexecuted_graph(run_graph, tool, work, source, data)
     entries = []
-    for name, values in STREAM_CASES.items():
+    for name, code, values in cases:
         expected = before
-        for field, value in zip(("seen", "order", "calls"), values, strict=True):
+        for field, value in zip(fields, values, strict=True):
             expected = set_observation(expected, field, value)
-        entries.append(("link_stream_" + name, "Case\\" + name, "0 1 0", data, expected))
+        pin = f"1 1 {code}" if code else "0 1 0"
+        entries.append((prefix + name, "Case\\" + name, pin, data, expected))
     write_fixtures(out, entries)
 
 
@@ -244,8 +261,8 @@ if __name__ == "__main__":
         prepare_typed_links(*(Path(value).resolve() for value in sys.argv[2:]))
     elif len(sys.argv) == 5 and sys.argv[1] in {"--raw-addresses", "--live-addresses"}:
         prepare_raw_arrays(*(Path(value).resolve() for value in sys.argv[2:]), deferred=sys.argv[1] == "--live-addresses")
-    elif len(sys.argv) == 4 and sys.argv[1] == "--stream":
-        prepare_stream(*(Path(value).resolve() for value in sys.argv[2:]))
+    elif len(sys.argv) == 4 and sys.argv[1] in {"--stream", "--stream-edges"}:
+        prepare_stream(*(Path(value).resolve() for value in sys.argv[2:]), edges=sys.argv[1] == "--stream-edges")
     elif len(sys.argv) == 4 and sys.argv[3] in FAMILIES:
         prepare(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3])
     else:

@@ -1,0 +1,56 @@
+Parts: 2 7
+Empty:
+Shelf:
+    int: first 2
+    int: second 7
+    Pair: first second
+Observed:
+    int: seen 0
+    int: calls 0
+Factory:
+    return: lmx
+    get:
+        Observed\calls := Observed\calls + 1
+        return: @Parts
+    end: get
+
+Sink:
+    int: a
+    int: b
+    int: c
+    int: d
+    take:
+        Observed\seen := a * 1000 + b * 100 + c * 10 + d
+    end: take
+
+Whole:
+    @: arg
+    read:
+        Observed\seen := length(arg)
+    end: read
+
+Case:
+    held:
+        lmx: local @Parts
+        Sink\take(1; local; 4)
+    repeated:
+        Sink\take(Parts; Parts)
+    scope:
+        int: first 9
+        int: second 8
+        Sink\take(1; Shelf\Pair; 4)
+    address:
+        Whole\read(@Parts)
+    pointer:
+        @: kept @Parts
+        Whole\read(kept)
+    suffix:
+        Sink\take(1; 2; 7; 4; Empty)
+    empty_named:
+        Sink\take(Empty; a := 1; Parts; d := 4)
+    unknown:
+        Sink\take(unknown := Factory\get())
+    duplicate:
+        Sink\take(a := 1; a := Factory\get())
+    displaced:
+        Sink\take(d := 4; 1)

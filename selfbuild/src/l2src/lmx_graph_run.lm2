@@ -3303,7 +3303,7 @@ end: lmx_graph_call_shape
 # An anonymous value keeps its own fields unless it denotes an expression.
 # Operations are already nested Lmx values; this reads their ordinary words,
 # without parsing precedence or changing the source graph. A grouped name or
-# application still evaluates, while a scalar field or nested data stays data.
+# application and a single unnamed atom evaluate in value context. A whole-input contract keeps the written group.
 fn: lmx_graph_group_expression (c.LmxGraph@: g; c.Lmx@: scope; @: raw) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     c.Lmx@: value (cast: (c.Lmx@) raw)
@@ -3317,10 +3317,9 @@ fn: lmx_graph_group_expression (c.LmxGraph@: g; c.Lmx@: scope; @: raw) int
     if: count = 1U
         child := c.lmx_graph_get_in(g, value, 0U)
         kind := c.lmx_graph_kind(g, child)
-        if: kind = 2
-            return: (cast: (int) (c.lmx_graph_name_of(g, child) = 0))
         if: kind != 4
-            return: 0
+            # An anonymous atom is a complete operand of a one-field value group.
+            return: (cast: (int) (kind != 0 && c.lmx_graph_name_of(g, child) = 0))
         word := c.lmx_graph_name_of(g, child)
         # A declaration form is DATA material, kept by the contract of its head (kernel rules §6.4), not an expression:
         # the content of a group decides how it is read (the second physical-write design, 2.3; Fable 9.19).

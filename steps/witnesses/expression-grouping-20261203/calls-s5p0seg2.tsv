@@ -1,0 +1,9 @@
+expression	phase	entered	leftSeen	rightSeen	firstCount	secondCount	orderSeen	result	verdict	interp	native	forced
+f(1;2)	ok	1	1	2	0	0	0	12	PASS	PASS	PASS	PASS
+f(first();second())	ok	1	1	2	1	1	12	12	PASS	PASS	PASS	PASS
+f((1) (2))	ok	1	1	2	0	0	0	12	PASS	PASS	PASS	PASS
+f((first()) (second()))	ok	1	1	2	1	1	12	12	PASS	PASS	PASS	PASS
+f((1), (2))	ok	1	1	2	0	0	0	12	PASS	PASS	PASS	PASS
+f((first()), (second()))	ok	1	1	2	1	1	12	12	PASS	PASS	PASS	PASS
+f(1,2)	ok	1	1	2	0	0	0	12	PASS	PASS	PASS	PASS
+f(first(),second())	ok	1	1	2	1	1	12	12	PASS	PASS	PASS	PASS

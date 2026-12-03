@@ -2811,6 +2811,52 @@ fn: lm_p0_index_has_deeper_event (const: (char@: text); size_t: open_index; size
     return: 0
 end: lm_p0_index_has_deeper_event
 
+# Append the parsed field chain without allocating new nodes or changing their spans.
+sub: lm_p0_append_field_chain (c.LmP0Structure@: destination; c.LmP0Structure@: source)
+    if: source\first_field != 0
+        if: destination\last_field = 0
+            destination\first_field := source\first_field
+        else:
+            destination\last_field\next := source\first_field
+        ---
+        destination\last_field := source\last_field
+        destination\field_count := destination\field_count + source\field_count
+    ---
+end: lm_p0_append_field_chain
+
+# The square parser owns slice colons. Finish each expression between them through the common segmenter.
+fn: lm_p0_group_index_fields (c.LmP0Document@: document; c.LmP0Structure@: structure; size_t: separators) int
+    c.LmP0Field@: field structure\first_field
+    c.LmP0Field@: following 0
+    c.LmP0Structure: part
+    if: separators = 0U
+        return: lm_p0_group_segments(document, structure)
+    ---
+    structure\first_field := 0
+    structure\last_field := 0
+    structure\field_count := 0U
+    while: field != 0
+        c.memset(@ part, 0, c.sizeof(c.LmP0Structure))
+        while: field != 0 && (field\value\flags & c.LM_P0_NODE_SLICE_SEPARATOR) = 0U
+            following := field\next
+            field\next := 0
+            lm_p0_link_field(@ part, field)
+            field := following
+        ---
+        if: lm_p0_group_segments(document, @ part) = 0
+            return: 0
+        ---
+        lm_p0_append_field_chain(structure, @ part)
+        if: field != 0
+            following := field\next
+            field\next := 0
+            lm_p0_link_field(structure, field)
+            field := following
+        ---
+    ---
+    return: 1
+end: lm_p0_group_index_fields
+
 # The index `[...]` after a head (LMX_grammar section 30, slices) is its own bounded level, parsed with LM_P0_FIELD_PARSE_INDEX_SUFFIX:
 # a colon there is never a frame colon. A colon with no open question is a slice separator (LM_P0_NODE_SLICE_SEPARATOR, dumped as
 # SliceSeparator); `::` is two of them; a third one is refused. An index with no separator and no question is spliced flat into the
@@ -2825,6 +2871,7 @@ fn: lm_p0_index_content (c.LmP0Document@: document; c.LmP0Structure@: structure;
     size_t: separators
     int: pending
     int: marked
+    int: has_semicolon 0
     unsigned: index_flags
     int: document_index
     int: multiline
@@ -2864,6 +2911,7 @@ fn: lm_p0_index_content (c.LmP0Document@: document; c.LmP0Structure@: structure;
         if: lm_p0_active_node(value) != 0
             if: (value\flags & c.LM_P0_NODE_SEMICOLON_AFTER) != 0U
                 marked := 1
+                has_semicolon := 1
             ---
             if: document_index != 0
                 field := field\next
@@ -2896,16 +2944,11 @@ fn: lm_p0_index_content (c.LmP0Document@: document; c.LmP0Structure@: structure;
     ---
     if: marked = 0 && index_structure\trailer = 0
         # The flat splice relinks the index's own field list (no new field records, no re-parse): the count and the spans stay.
-        if: index_structure\first_field != 0
-            if: structure\last_field = 0
-                structure\first_field := index_structure\first_field
-            else:
-                structure\last_field\next := index_structure\first_field
-            ---
-            structure\last_field := index_structure\last_field
-            structure\field_count := structure\field_count + index_structure\field_count
-        ---
+        lm_p0_append_field_chain(structure, index_structure)
         return: 1
+    ---
+    if: has_semicolon != 0 && lm_p0_group_index_fields(document, index_structure, separators) = 0
+        return: 0
     ---
     index_node := lm_p0_new_node(document, c.LM_P0_NODE_STRUCTURE)
     if: index_node = 0
@@ -2925,6 +2968,9 @@ fn: lm_p0_append_prefix_group (c.LmP0Document@: document; c.LmP0Structure@: stru
     c.LmP0Node@: group_node
     group_structure := 0
     if: (lm_p0_parse_group(document, text, byte_count, line, column, open_index, close_index, c.LM_P0_FIELD_PARSE_ALLOW_EMPTY_FIELDS, @ group_structure) = 0)
+        return: 0
+    ---
+    if: lm_p0_group_segments(document, group_structure) = 0
         return: 0
     ---
     group_node := lm_p0_new_node(document, c.LM_P0_NODE_STRUCTURE)

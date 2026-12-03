@@ -34,8 +34,10 @@ structure fields=4 ##
         atom "values" ##
         atom "[" ##
         structure fields=2 ##
-          atom "1" ## [SEP SEMICOLON]
-          atom "2" ##
+          structure fields=1 ## [SEMICOLON]
+            atom "1" ## [SEP]
+          structure fields=1 ##
+            atom "2" ##
         atom "]" ##
         atom "4" ## [SEP]
       structure fields=2 ##

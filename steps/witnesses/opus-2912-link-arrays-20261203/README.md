@@ -325,3 +325,7 @@ python -I -B dev/pointer_forms/codex/p2912/replay_step5.py group-data NEW_TREE_D
 python -I -B dev/pointer_forms/codex/p2912/prepare_graph_rows.py --canonical-links GRAPH NEW_CANONICAL_DIR
 python -I -B dev/pointer_forms/codex/p2912/prepare_graph_rows.py --operator-links GRAPH NEW_OPERATOR_DIR
 ```
+
+## Область видимости и востребованность операндов-ссылок
+
+Семь программ проверяют одноимённое поле у вызывающего кода, два вхождения одной ссылки, цепочку из пяти сложений, два независимых вызова производителя и пропуск левого или правого производителя. Для выражения с локальным `item = 9` ссылка `Shelf\Tail` читает исходное поле `Shelf\item = 3`. Ожидаемый итог — 5. Оба вхождения `Factory\tail()` вместе должны дать 6 за два вызова. У невостребованной стороны ожидается ноль вызовов. На `c5slot1` прошла короткозамкнутая ветвь. Шесть достигнутых выражений ответили 11 до входа в оператор. [Исходник](../../../dev/pointer_forms/codex/p2912/controls/operator_link_boundaries.lm3) · [Фазы, значения, счётчики и SHA-256](operator-boundaries-before.tsv)

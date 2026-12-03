@@ -1,0 +1,200 @@
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -4890,9 +4890,115 @@
+     return: lmx_graph_ready_path_in(g, scope, raw, 0)
+ end: lmx_graph_ready_path
+
++# A straight-line scalar update cannot change a returned Structure or its
++# fields. This query only inspects existing numeric places and builtin scalar
++# expressions. Calls, declarations and computed stores keep the continuation.
++fn: lmx_graph_scalar_terms (c.LmxGraph@: g; c.Lmx@: scope; @: raw; c.LmxGraphActualSource@: prior) int
++    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
++    c.LmxGraphActualSource: current
++    c.LmxGraphActualSource@: cursor prior
++    c.Lmx@: expr (cast: (c.Lmx@) raw)
++    char@: word 0
++    if: c.lmx_graph_target_kind(g, raw) = 1 || c.lmx_graph_target_kind(g, lmx_graph_ready_path(g, scope, raw)) = 1
++        return: 1
++    if: c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_name_of(g, raw) != 0 || c.lmx_graph_count(expr) != 3U
++        return: 0
++    word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, expr, 1U))
++    if: word != state\w_plus && word != state\w_minus && word != state\w_star
++        return: 0
++    while: cursor != 0
++        if: cursor\target = expr
++            return: 0
++        cursor := cursor\prior
++    ---
++    current\target := expr
++    current\prior := prior
++    return: (cast: (int) (lmx_graph_scalar_terms(g, scope, c.lmx_graph_get_in(g, expr, 0U), @ current) != 0 && lmx_graph_scalar_terms(g, scope, c.lmx_graph_get_in(g, expr, 2U), @ current) != 0))
++end: lmx_graph_scalar_terms
++
++# If every statement before a direct return is a scalar store, its named
++# target and leading literal are available without invoking the producer.
++# For an empty source the next physical occurrence must supply that boundary.
++fn: lmx_graph_returns_boundary (c.LmxGraph@: g; c.Lmx@: code; @: after) int
++    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
++    size_t: count c.lmx_graph_count(code)
++    size_t: i 0U
++    size_t: start 0U
++    c.Lmx@: statement 0
++    c.Lmx@: expression 0
++    c.Lmx@: target 0
++    char@: word 0
++    int: sides 0
++    int: priority 0
++    if: code = 0 || count = 0U || c.lmx_graph_method(g, code) != 0
++        return: 0
++    while: i + 1U < count
++        statement := (cast: (c.Lmx@) c.lmx_graph_get_in(g, code, i))
++        if: c.lmx_graph_kind(g, (cast: (@) statement)) != 4
++            return: 0
++        word := c.lmx_graph_name_of(g, (cast: (@) statement))
++        start := 0U
++        if: word = 0
++            word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, statement, 0U))
++            start := 1U
++        ---
++        if: word != state\w_assign || c.lmx_graph_count(statement) != start + 2U
++            return: 0
++        if: c.lmx_graph_target_kind(g, lmx_graph_ready_path(g, code, c.lmx_graph_get_in(g, statement, start))) != 1 || lmx_graph_scalar_terms(g, code, c.lmx_graph_get_in(g, statement, start + 1U), 0) = 0
++            return: 0
++        i := i + 1U
++    ---
++    statement := (cast: (c.Lmx@) c.lmx_graph_get_in(g, code, i))
++    if: c.lmx_graph_kind(g, (cast: (@) statement)) != 4 || c.lmx_graph_name_of(g, (cast: (@) statement)) != state\w_return || c.lmx_graph_count(statement) != 1U
++        return: 0
++    expression := (cast: (c.Lmx@) c.lmx_graph_get_in(g, statement, 0U))
++    if: c.lmx_graph_kind(g, (cast: (@) expression)) != 4 || c.lmx_graph_count(expression) != 2U || c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, expression, 0U)) != state\w_at
++        return: 0
++    word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, expression, 1U))
++    if: word = 0
++        return: 0
++    target := (cast: (c.Lmx@) lmx_graph_resolve(g, code, word))
++    if: c.lmx_graph_kind(g, (cast: (@) target)) != 4 || c.lmx_graph_name_of(g, (cast: (@) target)) != word
++        return: 0
++    if: lmx_graph_operator_role(g, target, @ sides, @ priority) != 0 || sides != 0
++        return: 0
++    if: c.lmx_graph_count(target) != 0U
++        after := c.lmx_graph_get_in(g, target, 0U)
++    return: (cast: (int) (c.lmx_graph_target_kind(g, after) = 1))
++end: lmx_graph_returns_boundary
++
++# The element TypeRef determines whether an index will produce a link. Follow
++# only the written base and its already available type. Coordinates run at the
++# ordinary indexed read, once the returned link is demanded.
++fn: lmx_graph_index_returns_link (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: index; c.LmxGraphActualSource@: prior) int
++    c.LmxGraphActualSource: current
++    c.LmxGraphActualSource@: cursor prior
++    @: base void c.lmx_graph_get_in(g, index, 0U)
++    c.Lmx@: reference 0
++    c.Lmx@: element 0
++    int: ctor 0
++    while: cursor != 0
++        if: cursor\target = index
++            return: 0
++        cursor := cursor\prior
++    ---
++    if: c.lmx_graph_index_form(g, base) != 0
++        current\target := index
++        current\prior := prior
++        return: lmx_graph_index_returns_link(g, scope, (cast: (c.Lmx@) base), @ current)
++    ---
++    base := lmx_graph_ready_path(g, scope, base)
++    if: base = 0
++        return: 0
++    reference := c.lmx_types_record_reference((cast: (c.LmxArena@) g\arena), base)
++    if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), reference, @ ctor, 0, 0, @ element) = 0 || ctor != c.LMX_TYPE_CTOR_ARRAY
++        return: 0
++    return: (cast: (int) (c.lmx_types_level((cast: (c.LmxArena@) g\arena), element, @ ctor, 0, 0, 0) != 0 && ctor = c.LMX_TYPE_CTOR_LINK))
++end: lmx_graph_index_returns_link
++
+ # Classify a written name or exact path from its original holder. Reading the
+ # callable's result declaration does not execute the callable or any operand.
+-fn: lmx_graph_written_role (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: holder; size_t: slot; c.LmxGraphExprRole@: role; int@: pending) int
++fn: lmx_graph_written_role (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: holder; size_t: slot; c.LmxGraphExprRole@: role; int@: pending; c.Lmx@@: producer) int
+     @: raw void c.lmx_graph_get_in(g, holder, slot)
+     @: head void 0
+     @: selected void 0
+@@ -4906,8 +5012,14 @@
+     int: sides 0
+     int: priority 0
+     int: status 0
++    if: producer != 0
++        producer[0] := 0
+     pending[0] := 0
+     c.memset((cast: (@) role), 0, c.sizeof(c.LmxGraphExprRole))
++    if: c.lmx_graph_index_form(g, raw) != 0
++        pending[0] := lmx_graph_index_returns_link(g, scope, (cast: (c.Lmx@) raw), 0)
++        return: 0
++    ---
+     if: application != 0
+         if: name != 0
+             selected := lmx_graph_resolve(g, scope, name)
+@@ -4924,6 +5036,9 @@
+         lmx_graph_structure_result(g, data, @ result, @ described)
+         if: lmx_graph_reference_result_word(g, result) = 2
+             pending[0] := 1
++            if: producer != 0 && c.lmx_graph_count(args) = 0U
++                producer[0] := (cast: (c.Lmx@) selected)
++            ---
+         return: 0
+     ---
+     selected := lmx_graph_ready_path(g, scope, raw)
+@@ -5005,7 +5120,7 @@
+         return: 0
+     ---
+     if: used = stream\next && at + 1U < stop
+-        status := lmx_graph_written_role(g, scope, holder, at + 1U, @ following, @ pending)
++        status := lmx_graph_written_role(g, scope, holder, at + 1U, @ following, @ pending, 0)
+         if: status = 0 && following\target != 0 && (following\sides & 1) != 0
+             chosen[0] := 1
+         ---
+@@ -5028,6 +5143,9 @@
+     c.LmxGraphExprRole: role
+     c.LmxWalkValue: obtained
+     c.Lmx@: target 0
++    c.Lmx@: producer 0
++    @: after void 0
++    int: finish 0
+     int: pending 0
+     int: sides 0
+     int: chosen 0
+@@ -5073,7 +5191,7 @@
+         if: (stream != 0 || inspect != 0) && c.lmx_expr_is_chain(g, raw) != 0
+             status := lmx_graph_stream_fields(g, scope, (cast: (c.Lmx@) raw), 0U, c.lmx_graph_count((cast: (c.Lmx@) raw)), origin, @ current, stream, inspect, matched)
+         else:
+-            status := lmx_graph_written_role(g, scope, holder, first, @ role, @ pending)
++            status := lmx_graph_written_role(g, scope, holder, first, @ role, @ pending, @ producer)
+             if: status = 0 && pending != 0
+                 matched[0] := matched[0] | 2
+                 if: stream != 0
+@@ -5081,7 +5199,17 @@
+                     role\deferred := chosen
+                 ---
+                 if: status = 0 && stream != 0 && chosen = 0
+-                    status := lmx_graph_drain_actuals(g, stream, 0)
++                    finish := 0
++                    if: stream\consumer != 0 && stream\next < stream\count && producer != 0
++                        after := 0
++                        if: first + 1U < stop
++                            after := c.lmx_graph_get_in(g, holder, first + 1U)
++                        ---
++                        if: lmx_graph_returns_boundary(g, producer, after) != 0
++                            finish := 2
++                        ---
++                    ---
++                    status := lmx_graph_drain_actuals(g, stream, finish)
+                 ---
+                 if: status = 0 && stream != 0 && chosen = 0
+                     c.lmx_walk_value_clear(@ obtained)
+@@ -10780,7 +10908,7 @@
+     while: status = 0 && stream\next < stream\count
+         stop := stream\next
+         status := c.lmx_expr_unit_ready(g, (cast: (size_t@) stream\fields), (cast: (c.LmxGraphExprRole@) stream\roles), @ stop, @ tree)
+-        if: finish = 0 && (status = 2 || (status = 0 && stop = stream\count))
++        if: (finish != 1 && status = 2) || (finish = 0 && status = 0 && stop = stream\count)
+             status := 0
+             break
+         ---

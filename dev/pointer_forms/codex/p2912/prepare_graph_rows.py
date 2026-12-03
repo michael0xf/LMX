@@ -11,6 +11,7 @@
     python -I -B prepare_graph_rows.py --operator-shapes GRAPH_C5STREAM3 NEW_DIR
     python -I -B prepare_graph_rows.py --operator-priority GRAPH_C5STREAM3 NEW_DIR
     python -I -B prepare_graph_rows.py --operator-consumption GRAPH_C5JOINT2 NEW_DIR
+    python -I -B prepare_graph_rows.py --coordinates GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --declaration-forms GRAPH MIGRATED_SOURCE NEW_DIR
     python -I -B prepare_graph_rows.py --deref-places GRAPH_C5DIR2 NEW_DIR
     python -I -B prepare_graph_rows.py --deref-addresses GRAPH_C5FORM1 GRAPH_C5ARR1 NEW_DIR
@@ -183,6 +184,36 @@ def unexecuted_graph(run_graph, tool, work, stem, data):
     if phase != "ok" or before is None:
         raise ValueError(f"{stem}: baseline graph check returned {phase}")
     return before[1]
+
+
+def prepare_coordinates(tool, out):
+    run_graph = runpy.run_path(str(CONTROLS.parent / "probes.py"))["run_graph"]
+    work = out / "baseline"
+    work.mkdir(parents=True, exist_ok=False)
+    entries = []
+    vectors = {
+        "rank_two": (0, 5, 0), "rank_three": (0, 5, 0), "linear": (0, 5, 0),
+        "residual": (0, 5, 0), "write": (0, 8, 0), "effects": (0, 5, 12),
+        "carry": (0, 5, 0), "negative": (7, 0, 0), "cross_negative": (0, 3, 0),
+        "beyond": (7, 0, 0), "overflow": (7, 0, 0),
+    }
+    shapes = {
+        "inner_open": (0, 5, 0), "ambiguous": (4, 0, 0), "partial": (4, 0, 0),
+        "flat_write": (0, 8, 1), "refused_write": (7, 0, 0),
+    }
+    for family, effects, cases in (("rect_indices", "order", vectors), ("rect_index_shapes", "calls", shapes)):
+        for name, data in split_programs(family + ".lm3", cases):
+            stem = "coordinate_" + name
+            before = unexecuted_graph(run_graph, tool, work, stem, data)
+            code, seen, count = cases[name]
+            expected = set_observation(set_observation(before, "seen", seen), effects, count)
+            if name in {"write", "flat_write"}:
+                old = "[7 3 5 9]"
+                if expected.count(old) != 1:
+                    raise ValueError(f"{stem}: expected one initialized physical Array")
+                expected = expected.replace(old, "[7 3 8 9]")
+            entries.append((stem, "Case\\" + name, f"1 1 {code}" if code else "0 1 0", data, expected))
+    write_fixtures(out, entries)
 
 
 def prepare_declaration_forms(tool, migrated, out):
@@ -366,6 +397,8 @@ if __name__ == "__main__":
         cases = [(name, code, values) for name, (code, values) in STREAM_SCOPE.items()]
         prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(), "link_stream_scope",
                              "link_scope_", ("seen", "calls"), cases)
+    elif len(sys.argv) == 4 and sys.argv[1] == "--coordinates":
+        prepare_coordinates(*(Path(value).resolve() for value in sys.argv[2:]))
     elif len(sys.argv) == 4 and sys.argv[1] == "--operator-consumption":
         cases = [("explicit", 0, (9, 1, 0, 9)), ("unused", 0, (3, 1, 0, 0)),
                  ("twice", 0, (14, 1, 1, 0)), ("destination", 0, (9, 1, 0, 9)),

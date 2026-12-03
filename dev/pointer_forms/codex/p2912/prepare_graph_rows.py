@@ -1,6 +1,7 @@
 """Prepare graph-check fixtures from a baseline probes.py run, before running the candidate.
 
     python -I -B prepare_graph_rows.py BASELINE_RESULTS_DIR NEW_DIR FAMILY
+    python -I -B prepare_graph_rows.py --typed-links GRAPH_C5INT4 GRAPH_C5LOCAL5 NEW_DIR
 
 The unexecuted GRAPH-BEFORE supplies the declarations. Each program writes the global seen
 observation. Result and model controls increment calls on entry to the producer or receiving method.
@@ -9,6 +10,7 @@ The skipped producer and the rejected typed actual leave calls zero. Two separat
 import csv
 import hashlib
 import re
+import runpy
 import sys
 from pathlib import Path
 
@@ -29,6 +31,23 @@ FAMILIES = {
 ADDRESS_RESULT_CALLS = {
     "direct": 0, "immediate": 1, "relay": 1, "twice": 2,
     "pointer_cell": 0, "skip": 0, "local": 0, "returned": 1,
+}
+
+# Phase, final seen, receiver/producer calls, and (for formals) separate producer calls.
+ARRAY_CASES = {
+    "pair": ("ok", 3, 0), "from_calls": ("ok", 3, 2), "skipped": ("ok", 1, 0),
+    "wrong_element": ("run-4", 0, 1), "wrong_count": ("run-4", 0, 0),
+    "empty": ("ok", 37, 0), "fixed": ("ok", 37, 0), "set": ("ok", 7, 0),
+    "mixed": ("ok", 3, 1), "rect": ("ok", 3, 0), "ragged": ("run-4", 0, 0),
+    "skip_invalid": ("ok", 1, 0),
+}
+
+FORMAL_CASES = {
+    "explicit": ("ok", 7, 1, 0), "held": ("ok", 7, 1, 0), "computed": ("ok", 7, 1, 1),
+    "zero": ("run-4", 0, 0, 0), "invalid": ("run-4", 0, 0, 0),
+    "named": ("ok", 7, 1, 0), "ordinary": ("run-4", 0, 0, 0),
+    "fallback": ("ok", 7, 0, 0), "default_supplied": ("ok", 7, 0, 0),
+    "default_computed": ("ok", 7, 0, 1), "default_replaced": ("ok", 7, 0, 0),
 }
 
 
@@ -72,9 +91,13 @@ def prepare(baseline, out, family):
             else:
                 raise ValueError(f"unsupported graph-check phase: {phase}")
             entries.append((stem + "_" + short, row["entry"], pin, data, expected))
+    out.mkdir(parents=True, exist_ok=False)
+    write_fixtures(out, entries)
+
+
+def write_fixtures(out, entries):
     if not entries or len({item[0] for item in entries}) != len(entries):
         raise ValueError("missing or duplicate graph-check entries")
-    out.mkdir(parents=True, exist_ok=False)
     fixtures = out / "fixtures"
     fixtures.mkdir()
     with (out / "selected.tsv").open("w", encoding="utf-8", newline="") as manifest:
@@ -87,7 +110,59 @@ def prepare(baseline, out, family):
     print(f"{len(entries)} graph-check fixtures in {out}")
 
 
+def array_programs():
+    # One rejected declaration at build time must not hide another case.
+    text = (CONTROLS / "link_array.lm3").read_text(encoding="utf-8")
+    prefix, body = text.split("\nCase:\n")
+    methods = list(re.finditer(r"^    ([a-z_]+):\n", body, re.M))
+    if [method[1] for method in methods] != list(ARRAY_CASES):
+        raise ValueError("array cases and expectations differ")
+    for i, method in enumerate(methods):
+        end = methods[i + 1].start() if i + 1 < len(methods) else len(body)
+        yield method[1], (prefix + "\nCase:\n" + body[method.start():end]).encode("utf-8")
+
+
+def prepare_typed_links(early, local, out):
+    run_graph = runpy.run_path(str(CONTROLS.parent / "probes.py"))["run_graph"]
+    out.mkdir(parents=True, exist_ok=False)
+    work = out / "baseline"
+    work.mkdir()
+    entries = []
+    # c5int4 retains the written link literal. c5local5 prints the physical fixed/empty
+    # Array descriptor and typed DATA formals. Only the unexecuted graph supplies the layout.
+    programs = [
+        ("link_array", name, data, local if name in {"fixed", "empty", "set"} else early, ARRAY_CASES[name])
+        for name, data in array_programs()
+    ]
+    formal = (CONTROLS / "link_formal.lm3").read_bytes()
+    programs.extend(("link_formal", name, formal, local, expected) for name, expected in FORMAL_CASES.items())
+    for family, name, data, graph, (phase, *values) in programs:
+        stem = family + "_" + name
+        source = work / (stem + ".lm3")
+        source.write_bytes(data)
+        log, actual, _ = run_graph(graph, work, "check", source, "")
+        (work / (stem + ".log")).write_bytes(log.encode("utf-8"))
+        before = re.search(r"^GRAPH-BEFORE-BEGIN\n(.*?)^GRAPH-BEFORE-END$", log, re.M | re.S)
+        if actual != "ok" or before is None:
+            raise ValueError(f"{stem}: baseline graph check returned {actual}")
+        expected = before[1]
+        fields = ("seen", "calls", "made") if family == "link_formal" else ("seen", "calls")
+        for field, value in zip(fields, values, strict=True):
+            expected = set_observation(expected, field, value)
+        if family == "link_array" and name == "set":
+            # The indexed store updates this physical element as well as the observation.
+            if expected.count("refs [0]") != 1:
+                raise ValueError(f"{stem}: missing baseline element")
+            expected = expected.replace("refs [0]", "refs [@First]")
+        pin = "0 1 0" if phase == "ok" else "1 1 " + phase.removeprefix("run-")
+        entries.append((stem, "Case\\" + name, pin, data, expected))
+    write_fixtures(out, entries)
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 4 or sys.argv[3] not in FAMILIES:
+    if len(sys.argv) == 5 and sys.argv[1] == "--typed-links":
+        prepare_typed_links(*(Path(value).resolve() for value in sys.argv[2:]))
+    elif len(sys.argv) == 4 and sys.argv[3] in FAMILIES:
+        prepare(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3])
+    else:
         sys.exit(__doc__)
-    prepare(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3])

@@ -1,0 +1,66 @@
+First:
+    int: x 7
+Second:
+    int: x 3
+Observed:
+    int: seen 0
+    int: calls 0
+Factory:
+    return: lmx
+    pick:
+        Observed\calls := Observed\calls + 1
+        return: @Second
+    end: pick
+
+Case:
+    pair:
+        []lmx: refs [@First @Second]
+        lmx: selected refs[1]
+        @: p @selected
+        Observed\seen := p\x
+    from_calls:
+        []lmx: refs [Factory\pick() Factory\pick()]
+        lmx: selected refs[0]
+        @: p @selected
+        Observed\seen := p\x
+    skipped:
+        if: 0
+            []lmx: refs [Factory\pick()]
+        ---
+        Observed\seen := 1
+    wrong_element:
+        []lmx: refs [Factory\pick() @(First\x)]
+        Observed\seen := 1
+    wrong_count:
+        [3]lmx: refs [Factory\pick() @First]
+        Observed\seen := 1
+    empty:
+        []lmx: refs
+        Observed\seen := length(refs) + 37
+    fixed:
+        [2]lmx: refs
+        Observed\seen := length(refs) + 35
+    set:
+        [1]lmx: refs
+        refs[0] := @First
+        lmx: selected refs[0]
+        @: p @selected
+        Observed\seen := p\x
+    mixed:
+        []lmx: refs [Factory\pick() @First]
+        lmx: selected refs[0]
+        @: p @selected
+        Observed\seen := p\x
+    rect:
+        [2][2]lmx: refs [@First @Second; @Second @First]
+        lmx: selected refs[1][0]
+        @: p @selected
+        Observed\seen := p\x
+    ragged:
+        [2][2]lmx: refs [Factory\pick() @Second; @First]
+        Observed\seen := 1
+    skip_invalid:
+        if: 0
+            []lmx: refs [Factory\pick() @(First\x)]
+        ---
+        Observed\seen := 1

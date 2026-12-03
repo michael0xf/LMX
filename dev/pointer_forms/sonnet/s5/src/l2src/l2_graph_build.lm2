@@ -369,10 +369,106 @@ fn: lm_graph_build_occurrence (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Field@: item
     return: 0
 end: lm_graph_build_occurrence
 
+# The attached updates `++x`, `x++`, `--x`, `x--` (OPERATION_FORMS.md §§7-8) are the applications their receiver forms
+# build: `++var`(x), `var++`(x), `--var`(x), `var--`(x) -- a record named by the operation holding the one place operand
+# (a name, a path, an index). minus selects `--`, suffix the form after the place. Nothing is read or written here. 0 and
+# the record in out; 1 without memory.
+fn: lm_graph_build_update (c.LmxGraph@: g; c.Lmx@: parent; int: minus; int: suffix; @: operand; @@: out) int
+    char@: name 0
+    c.Lmx@: record c.lmx_graph_lmx(g, parent, 1U)
+    if: minus = 0 && suffix = 0
+        name := c.lmx_graph_intern("++var", 5U)
+    if: minus = 0 && suffix != 0
+        name := c.lmx_graph_intern("var++", 5U)
+    if: minus != 0 && suffix = 0
+        name := c.lmx_graph_intern("--var", 5U)
+    if: minus != 0 && suffix != 0
+        name := c.lmx_graph_intern("var--", 5U)
+    if: name = 0 || record = 0 || c.lmx_graph_name_address(g, (cast: (@) record), name) != 0 || lm_graph_build_put(g, record, 0U, operand) != 0
+        return: 1
+    out[0] := (cast: (@) record)
+    return: 0
+end: lm_graph_build_update
+
+# After an operand `++` and `--` are its suffix, except when the token is written apart from that operand and against the
+# following one (`x ++y`): then it begins the next expression. first is the first field of the expression being read,
+# mark the field of the token; both stand in one list. 1 when the token is left to the next expression, else 0.
+fn: lm_graph_update_yields (c.LmP0Field@: first; c.LmP0Field@: mark) int
+    c.LmP0Field@: before first
+    c.LmP0Field@: after lm_graph_next_active(lm_graph_p0_next(mark))
+    c.LmP0Node@: token lm_graph_p0_value(mark)
+    c.LmP0Node@: left 0
+    c.LmP0Node@: right 0
+    while: before != 0 && lm_graph_next_active(lm_graph_p0_next(before)) != mark
+        before := lm_graph_next_active(lm_graph_p0_next(before))
+    ---
+    if: before = 0 || after = 0 || (token\flags & c.LM_P0_NODE_SEPARATOR_AFTER) != 0U
+        return: 0
+    left := lm_graph_p0_value(before)
+    right := lm_graph_p0_value(after)
+    return: (cast: (int) (left\span\offset + left\span\length != token\span\offset && token\span\offset + token\span\length = right\span\offset))
+end: lm_graph_update_yields
+
+# The one prepared representation of the conditional operation `?:` (TERNARY_AND_SLICES.ru.md #conditional): the form of
+# every binary operator, [condition, ?:, branches], where branches is ONE group of the two raw occurrences yes and no,
+# kept apart by a separator so that no reader takes them as one expression. Nothing is evaluated. The infix reading
+# calls it; the receiver form of `?:` can give the same three parts to it. 0 and the record in out; 1 without memory.
+fn: lm_graph_build_choice (c.LmxGraph@: g; @: condition; @: yes; @: no; @@: out) int
+    c.Lmx@: branches c.lmx_graph_lmx(g, 0, 2U)
+    c.Lmx@: expression c.lmx_graph_lmx(g, 0, 3U)
+    @: operator void c.lmx_graph_word(g, "?:", 2U)
+    if: branches = 0 || expression = 0 || operator = 0
+        return: 1
+    if: lm_graph_build_item(g, branches, 0U, yes, 1) != 0 || lm_graph_build_item(g, branches, 1U, no, 0) != 0
+        return: 1
+    if: lm_graph_build_put(g, expression, 0U, condition) != 0 || lm_graph_build_put(g, expression, 1U, operator) != 0 || lm_graph_build_put(g, expression, 2U, (cast: (@) branches)) != 0
+        return: 1
+    out[0] := (cast: (@) expression)
+    return: 0
+end: lm_graph_build_choice
+
+# A refusal of the conditional's shape at the mark it is told by. 2.
+fn: lm_graph_choice_refused (c.LmP0Node@: mark; const: (char@: said)) int
+    c.fprintf(c.stderr, "graph: %zu:%zu: conditional expression: %s\n", (cast: (size_t) mark\span\line), (cast: (size_t) mark\span\column), said)
+    return: 2
+end: lm_graph_choice_refused
+
+# The infix form after its condition; question is the field of `?`. P0 pairs a colon with the nearest open question of
+# its level, so the first branch is read as a whole expression, nested conditionals included, up to that colon; the last
+# branch is read at the conditional's own priority, which binds the conditional to the right and keeps `||` inside it.
+# A separator or the end of the source between the marks leaves no branch: refused where it stands (P0 refuses most such
+# texts; a comma between the marks of a call's actuals reaches here). 0 with the record in out.
+fn: lm_graph_build_conditional (c.LmxGraph@: g; c.Lmx@: scope; @: condition; c.LmP0Field@: question; c.LmP0Field@@: cursor; int: priority; int@: boundary; int: described; @@: out) int
+    c.LmP0Node@: asked lm_graph_p0_value(question)
+    c.LmP0Node@: parted 0
+    c.LmP0Field@: colon 0
+    @: yes void 0
+    @: no void 0
+    int: status 0
+    cursor[0] := lm_graph_next_active(lm_graph_p0_next(question))
+    if: (asked\flags & c.LM_P0_NODE_SEPARATOR_AFTER) != 0U || cursor[0] = 0
+        return: lm_graph_choice_refused(asked, "no branch follows '?'")
+    status := lm_graph_build_expression(g, scope, cursor, 1, boundary, described, @ yes)
+    if: status != 0
+        return: status
+    colon := cursor[0]
+    if: boundary[0] != 0 || lm_graph_build_atom_is(colon, 58) = 0
+        return: lm_graph_choice_refused(asked, "no ':' of its own follows the first branch of this '?'")
+    parted := lm_graph_p0_value(colon)
+    cursor[0] := lm_graph_next_active(lm_graph_p0_next(colon))
+    if: (parted\flags & c.LM_P0_NODE_SEPARATOR_AFTER) != 0U || cursor[0] = 0
+        return: lm_graph_choice_refused(parted, "no branch follows ':'")
+    status := lm_graph_build_expression(g, scope, cursor, priority, boundary, described, @ no)
+    if: status != 0
+        return: status
+    return: lm_graph_build_choice(g, condition, yes, no, out)
+end: lm_graph_build_conditional
+
 # boundary is 1 for a P0 separator and 2 for a closed short frame on a new line.
 fn: lm_graph_build_expression (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Field@@: cursor; int: least; int@: boundary; int: described; @@: out) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     c.LmP0Field@: item cursor[0]
+    c.LmP0Field@: first cursor[0]
     c.LmP0Node@: nd 0
     c.LmP0Text@: token 0
     char@: word 0
@@ -380,6 +476,8 @@ fn: lm_graph_build_expression (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Field@@: cur
     @: right void 0
     @: operator void 0
     c.Lmx@: expression 0
+    char@: plus_two c.lmx_graph_intern("++", 2U)
+    char@: minus_two c.lmx_graph_intern("--", 2U)
     # The atoms P0 makes of the brackets of an attached index `base[index]` (grammar §22).
     char@: index_open c.lmx_graph_intern("[", 1U)
     char@: index_close c.lmx_graph_intern("]", 1U)
@@ -400,13 +498,27 @@ fn: lm_graph_build_expression (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Field@@: cur
         token := lm_graph_p0_atom(nd)
         word := c.lmx_graph_intern(lm_graph_p0_data(token), lm_graph_p0_length(token))
     ---
+    int: updating 0
+    if: word != 0 && (word = plus_two || word = minus_two)
+        updating := 1
     if: word = state\w_deref || word = state\w_at
         unary := 1
         argument := 130
     else:
         c.lmx_expr_row(word, @ priority, @ infix, @ unary, @ lazy, @ argument)
     ---
-    if: unary != 0
+    if: updating != 0
+        if: boundary[0] != 0 || cursor[0] = 0
+            return: 2
+        status := lm_graph_build_expression(g, scope, cursor, 140, boundary, described, @ right)
+        if: status != 0
+            return: status
+        status := lm_graph_build_update(g, 0, (cast: (int) (word = minus_two)), 0, right, @ left)
+        if: status != 0
+            return: status
+        ---
+    ---
+    if: updating = 0 && unary != 0
         if: boundary[0] != 0
             return: 2
         status := lm_graph_build_expression(g, scope, cursor, argument, boundary, described, @ right)
@@ -417,7 +529,8 @@ fn: lm_graph_build_expression (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Field@@: cur
         if: expression = 0 || operator = 0 || lm_graph_build_put(g, expression, 0U, operator) != 0 || lm_graph_build_put(g, expression, 1U, right) != 0
             return: 1
         left := (cast: (@) expression)
-    else:
+    ---
+    if: updating = 0 && unary = 0
         status := lm_graph_build_node(g, 0, scope, nd, described, @ left)
         if: status != 0
             return: status
@@ -468,6 +581,27 @@ fn: lm_graph_build_expression (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Field@@: cur
             if: expression = 0 || operator = 0 || lm_graph_build_put(g, expression, 0U, left) != 0 || lm_graph_build_put(g, expression, 1U, operator) != 0 || lm_graph_build_put(g, expression, 2U, right) != 0
                 return: 1
             left := (cast: (@) expression)
+            continue
+        # `x++`, `x--`: the suffix takes the whole place read so far; in `a\b++` the path step reads `b` above its level.
+        if: word = plus_two || word = minus_two
+            if: 150 < least || lm_graph_update_yields(first, item) != 0
+                break
+            boundary[0] := (cast: (int) ((nd\flags & c.LM_P0_NODE_SEPARATOR_AFTER) != 0U))
+            cursor[0] := lm_graph_next_active(lm_graph_p0_next(item))
+            status := lm_graph_build_update(g, 0, (cast: (int) (word = minus_two)), 1, left, @ left)
+            if: status != 0
+                return: status
+            continue
+        # The conditional binds weaker than `||` and stronger than assignments.
+        # Its binding level is read from the common table.
+        if: word = c.lmx_graph_intern("?", 1U)
+            char@: choice c.lmx_graph_intern("?:", 2U)
+            c.lmx_expr_row(choice, @ priority, @ infix, @ unary, @ lazy, @ argument)
+            if: priority < least
+                break
+            status := lm_graph_build_conditional(g, scope, left, item, cursor, priority, boundary, described, @ left)
+            if: status != 0
+                return: status
             continue
         # The occurrence step is a structural unit after the path operator, not an encoded name.
         if: word = state\w_deref && 150 >= least
@@ -1945,6 +2079,31 @@ fn: lm_graph_build_node (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.LmP0No
                 return: 1
             out[0] := (cast: (@) block)
             return: 0
+        ---
+        # `++(x)` and `--(x)` are the prefix updates of one place. The bytes as written decide: a backquoted head is a name.
+        if: (frame\flags & c.LM_P0_FRAME_COLON) = 0U && lm_graph_p0_length(text) = 2U && ((written[0] = '+' && written[1] = '+') || (written[0] = '-' && written[1] = '-'))
+            status := lm_graph_build_sequence(g, 0, scope, lm_graph_p0_body(frame), 0, 0, (cast: (c.LmP0Trailer@) frame\trailer), described, 0, @ value)
+            if: status != 0
+                return: status
+            if: c.lmx_graph_count((cast: (c.Lmx@) value)) != 1U
+                c.fprintf(c.stderr, "graph: %zu:%zu: an update takes one place operand\n", (cast: (size_t) nd\span\line), (cast: (size_t) nd\span\column))
+                return: 2
+            return: lm_graph_build_update(g, parent, (cast: (int) (written[0] = '-')), 0, c.lmx_graph_get_in(g, value, 0U), out)
+        ---
+        # The exact receiver spells the same operation and supplies its three raw operands.
+        if: head = c.lmx_graph_intern("?:", 2U)
+            @: arguments void 0
+            status := lm_graph_build_sequence(g, 0, scope, lm_graph_p0_body(frame), 0, 0, (cast: (c.LmP0Trailer@) frame\trailer), described, 0, @ arguments)
+            if: status != 0
+                return: status
+            if: c.lmx_graph_count((cast: (c.Lmx@) arguments)) != 3U
+                return: lm_graph_choice_refused(nd, "expected a condition and two branches")
+            @: condition void c.lmx_graph_get_in(g, (cast: (c.Lmx@) arguments), 0U)
+            @: yes void c.lmx_graph_get_in(g, (cast: (c.Lmx@) arguments), 1U)
+            @: no void c.lmx_graph_get_in(g, (cast: (c.Lmx@) arguments), 2U)
+            if: condition = 0 || yes = 0 || no = 0
+                return: lm_graph_choice_refused(nd, "expected a condition and two branches")
+            return: lm_graph_build_choice(g, condition, yes, no, out)
         ---
         # A prefix operator applied in the compact form `-(2 + 3)` is that operation, as everywhere in an expression
         # (§3.3): the operator word and its operand, not a Frame named by a receiver. `@: name T` declares a reference.

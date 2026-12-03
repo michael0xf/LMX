@@ -3934,7 +3934,7 @@ end: lmx_graph_eval_deref_write
 
 # The destination has already been selected. Snapshot its value before the RHS and write
 # through that same frame token, graph field, pointer target or dense element on success.
-fn: lmx_graph_compound_write (c.LmxGraph@: g; c.Lmx@: scope; char@: op; @: rhs; @: cell; c.LmxWalkPlace@: element; size_t: token; c.Lmx@: owner; size_t: slot; c.LmxWalkValue@: out) int
+fn: lmx_graph_update_write (c.LmxGraph@: g; c.Lmx@: scope; char@: op; @: rhs; int: suffix; @: cell; c.LmxWalkPlace@: element; size_t: token; c.Lmx@: owner; size_t: slot; c.LmxWalkValue@: out) int
     c.LmxWalkValue: old
     c.LmxWalkValue: supplied
     c.LmxWalkValue: result
@@ -3953,7 +3953,13 @@ fn: lmx_graph_compound_write (c.LmxGraph@: g; c.Lmx@: scope; char@: op; @: rhs; 
     ---
     if: old\present = 0
         return: 5
-    status := lmx_graph_eval_record(g, scope, rhs, @ supplied)
+    if: suffix != 0 && out != 0 && c.lmx_walk_scalar_snapshot(g\arena, @ old) != c.LMX_WALK_OK
+        return: 4
+    if: rhs = 0
+        status := c.lmx_expr_make_int(1, @ supplied)
+    else:
+        status := lmx_graph_eval_record(g, scope, rhs, @ supplied)
+    ---
     if: status != 0
         return: status
     status := c.lmx_expr_apply(op, @ old, @ supplied, @ result)
@@ -3978,13 +3984,15 @@ fn: lmx_graph_compound_write (c.LmxGraph@: g; c.Lmx@: scope; char@: op; @: rhs; 
         ---
     ---
     if: status = 0 && out != 0
-        c.memcpy((cast: (@) out), (cast: (const: @) (@ result)), c.sizeof(c.LmxWalkValue))
+        c.LmxWalkValue@: captured @ result
+        if: suffix != 0
+            captured := @ old
+        c.memcpy((cast: (@) out), (cast: (const: @) captured), c.sizeof(c.LmxWalkValue))
     return: status
-end: lmx_graph_compound_write
+end: lmx_graph_update_write
 
-fn: lmx_graph_eval_compound (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: expression; char@: op; int: mode; c.LmxWalkValue@: out) int
-    @: left void lmx_graph_ungroup(g, c.lmx_graph_get_in(g, expression, 1U))
-    @: rhs void c.lmx_graph_get_in(g, expression, 2U)
+fn: lmx_graph_eval_update (c.LmxGraph@: g; c.Lmx@: scope; @: place; @: rhs; char@: op; int: suffix; int: mode; c.LmxWalkValue@: out) int
+    @: left void lmx_graph_ungroup(g, place)
     char@: name c.lmx_graph_word_text(g, left)
     c.LmxActivation@: active (cast: (c.LmxActivation@) g\arena\activation)
     c.LmxGraphWork@: row 0
@@ -4058,10 +4066,23 @@ fn: lmx_graph_eval_compound (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: expression; 
         return: status
     mark := c.lmx_execution_roots_mark(g\arena)
     c.lmx_execution_roots_push(g\arena, @ roots, 0, 0U, 0, 0U, base, cell)
-    status := lmx_graph_compound_write(g, scope, op, rhs, cell, element, token, owner, slot, out)
+    status := lmx_graph_update_write(g, scope, op, rhs, suffix, cell, element, token, owner, slot, out)
     c.lmx_execution_roots_restore(g\arena, mark)
     return: status
+end: lmx_graph_eval_update
+
+fn: lmx_graph_eval_compound (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: expression; char@: op; int: mode; c.LmxWalkValue@: out) int
+    @: left void c.lmx_graph_get_in(g, expression, 1U)
+    @: rhs void c.lmx_graph_get_in(g, expression, 2U)
+    if: rhs = 0
+        return: 2
+    return: lmx_graph_eval_update(g, scope, left, rhs, op, 0, mode, out)
 end: lmx_graph_eval_compound
+
+fn: lmx_graph_eval_unary_update (c.LmxGraph@: g; c.Lmx@: scope; @: raw; char@: op; int: suffix; c.LmxWalkValue@: out) int
+    @: place void c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U)
+    return: lmx_graph_eval_update(g, scope, place, 0, op, suffix, -1, out)
+end: lmx_graph_eval_unary_update
 
 fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; int: mode) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
@@ -5838,7 +5859,7 @@ fn: lmx_graph_mixed_region (c.LmxGraph@: g; c.Lmx@: scope; @: raw; c.LmxWalkValu
     if: scope = 0 || state = 0 || c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_name_of(g, raw) != 0
         return: 0
     n := c.lmx_graph_count(group)
-    if: n < 2U || c.lmx_expr_is_chain(g, raw) != 0 || c.lmx_graph_application_parts(g, raw, 0, 0, 0) != 0
+    if: n < 2U || c.lmx_expr_is_chain(g, raw) != 0 || c.lmx_expr_update_form(g, raw, 0) != 0 || c.lmx_graph_application_parts(g, raw, 0, 0, 0) != 0
         return: 0
     word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, group, 0U))
     if: word = state\w_at || word = state\w_deref || word = state\w_assign || c.lmx_expr_compound_base(word) != 0
@@ -5880,6 +5901,8 @@ fn: lmx_graph_group_expression (c.LmxGraph@: g; c.Lmx@: scope; @: raw) int
         if: word != 0 && c.lmx_graph_declaration_place_name(g, child) != 0
             return: 0
         if: word != 0
+            if: c.lmx_expr_update_form(g, child, 0) != 0
+                return: 1
             # A language application still belongs to its existing receiver,
             # including a receiver this subset must explicitly refuse.
             # A structural callable is as much an expression under parentheses
@@ -9787,6 +9810,8 @@ fn: lmx_graph_eval_record (c.LmxGraph@: g; c.Lmx@: scope; @: raw; c.LmxWalkValue
     int: grouped 0
     if: g = 0 || out = 0
         return: 4
+    if: c.lmx_expr_conditional_form(g, raw) != 0
+        return: lmx_graph_eval_chain_value(g, scope, (cast: (c.Lmx@) raw), out)
     status := lmx_graph_mixed_region(g, scope, raw, out, @ grouped)
     if: status != 0 || grouped != 0
         return: status
@@ -10559,6 +10584,11 @@ fn: lmx_graph_eval_value (c.LmxGraph@: g; c.Lmx@: scope; @: raw; @@: out) int
         return: 2
     raw := value
     int: grouped 0
+    if: c.lmx_expr_conditional_form(g, raw) != 0
+        status := lmx_graph_eval_chain_value(g, scope, (cast: (c.Lmx@) raw), @ result)
+        if: status != 0
+            return: status
+        return: lmx_graph_result_cell(g, @ result, out)
     if: lmx_graph_composition_field(g, raw) = 1
         return: lmx_graph_copy_group(g, scope, (cast: (c.Lmx@) raw), 1, out)
     ---
@@ -10826,6 +10856,42 @@ fn: lmx_graph_apply_selected (c.LmxGraph@: g; c.Lmx@: scope; size_t@: tree; c.Lm
     return: status
 end: lmx_graph_apply_selected
 
+# The right occurrence supplies one group of two branches. Consume only
+# the chosen field with the lexical context of the original occurrence.
+fn: lmx_graph_eval_choice (c.LmxGraph@: g; c.Lmx@: scope; size_t@: right; int: truth; c.LmxWalkValue@: out) int
+    c.LmxActivation@: active (cast: (c.LmxActivation@) g\arena\activation)
+    c.LmxGraphFrame@: frame 0
+    c.Lmx@: holder 0
+    c.Lmx@: origin 0
+    @: raw void 0
+    int: previous 0
+    int: status 0
+    if: right = 0 || right[0] != 0U || right[5U] != 0U
+        return: 2
+    raw := c.lmx_graph_get_in(g, (cast: (c.Lmx@) right[3]), right[1U])
+    if: c.lmx_graph_kind(g, raw) != 4
+        return: 2
+    holder := (cast: (c.Lmx@) raw)
+    if: c.lmx_graph_count(holder) != 2U || c.lmx_graph_separator_after(g, holder, 0U) = 0
+        return: 2
+    raw := c.lmx_graph_get_in(g, holder, (cast: (size_t) (truth = 0)))
+    if: raw = 0
+        return: 2
+    origin := (cast: (c.Lmx@) right[4U])
+    if: origin != 0
+        scope := origin
+        if: active != 0 && active\frame != 0
+            frame := (cast: (c.LmxGraphFrame@) active\frame)
+            previous := frame\reading_link_fields
+            frame\reading_link_fields := 1
+        ---
+    ---
+    status := lmx_graph_eval_record(g, scope, raw, out)
+    if: frame != 0
+        frame\reading_link_fields := previous
+    return: status
+end: lmx_graph_eval_choice
+
 fn: lmx_graph_eval_tree (c.LmxGraph@: g; c.Lmx@: scope; size_t@: tn; c.LmxWalkValue@: out) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     char@: word 0
@@ -10850,6 +10916,11 @@ fn: lmx_graph_eval_tree (c.LmxGraph@: g; c.Lmx@: scope; size_t@: tn; c.LmxWalkVa
         return: status
     if: tn[3] = 1U
         return: c.lmx_expr_apply_unary(word, @ acc, out)
+    if: tn[3] = 4U
+        status := c.lmx_expr_truth(@ acc, @ truth)
+        if: status != 0
+            return: status
+        return: lmx_graph_eval_choice(g, scope, (cast: (size_t@) tn[5U]), truth, out)
     if: tn[3] = 2U
         status := c.lmx_expr_truth(@ acc, @ truth)
         if: status != 0
@@ -10893,7 +10964,7 @@ fn: lmx_graph_eval_chain (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: chain; int@: ou
     int: status lmx_graph_eval_chain_value(g, scope, chain, @ value)
     if: status != 0
         return: status
-    return: c.lmx_expr_int_of(@ value, out)
+    return: lmx_graph_result_int(g, @ value, out)
 
 # Consume the nested expression itself. No precedence parser or saved expression plan exists in either consumer.
 fn: lmx_graph_eval_number (c.LmxGraph@: g; c.Lmx@: scope; @: raw; int@: out) int
@@ -12447,6 +12518,23 @@ fn: lmx_graph_eval_application_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: app
             return: status
         status := 0
     status := lmx_graph_application_head(g, scope, name, head, @ target, @ bound)
+    if: status = 3 && name != 0
+        int: suffix 0
+        char@: update c.lmx_expr_update_form(g, (cast: (@) application), @ suffix)
+        if: update != 0
+            c.LmxGraphWork@: selected 0
+            c.LmxWalkValue@: held 0
+            @: declared void 0
+            int: answer 0
+            @: written void lmx_graph_select_binding(g, scope, name, @ selected, @ held, @ declared, 0, @ answer)
+            if: answer = 0 && written = 0 && selected = 0 && held = 0 && declared = 0
+                c.LmxWalkValue@: output out
+                if: want_result = 0
+                    output := 0
+                return: lmx_graph_eval_unary_update(g, scope, (cast: (@) application), update, suffix, output)
+            ---
+        ---
+    ---
     if: status != 0
         return: status
     if: c.lmx_graph_fn_result(g, target) != 0
@@ -16572,6 +16660,8 @@ fn: lmx_graph_computed_structure (c.LmxGraph@: g; c.Lmx@: scope; @: raw) int
 
 # Identify an ordinary expression of the shared operator table for static admission.
 fn: lmx_graph_primitive_operator (c.LmxGraph@: g; @: raw) int
+    if: c.lmx_expr_conditional_form(g, raw) != 0
+        return: 0
     return: c.lmx_expr_is_chain(g, raw)
 end: lmx_graph_primitive_operator
 

@@ -6462,6 +6462,47 @@ fn: lmx_expr_compound_base (char@: word) char@
     return: 0
 end: lmx_expr_compound_base
 
+# The two forms of each unary update have the same arithmetic base.
+# Suffix forms return the value captured before the write.
+fn: lmx_expr_update_base (char@: word; int@: suffix) char@
+    c.LmxGraphState@: state lmx_graph_state()
+    if: state = 0
+        return: 0
+    if: suffix != 0
+        suffix[0] := 0
+    if: word = lmx_graph_intern("++var", 5U)
+        return: state\w_plus
+    if: word = lmx_graph_intern("--var", 5U)
+        return: state\w_minus
+    if: word = lmx_graph_intern("var++", 5U)
+        if: suffix != 0
+            suffix[0] := 1
+        return: state\w_plus
+    if: word = lmx_graph_intern("var--", 5U)
+        if: suffix != 0
+            suffix[0] := 1
+        return: state\w_minus
+    return: 0
+end: lmx_expr_update_base
+
+fn: lmx_expr_update_form (c.LmxGraph@: g; @: raw; int@: suffix) char@
+    c.Lmx@: form (cast: (c.Lmx@) raw)
+    if: lmx_graph_kind(g, raw) != 4 || lmx_graph_count(form) != 1U
+        return: 0
+    return: lmx_expr_update_base(lmx_graph_name_of(g, raw), suffix)
+end: lmx_expr_update_form
+
+# One conditional value is the full value of the selected raw branch.
+fn: lmx_expr_conditional_form (c.LmxGraph@: g; @: raw) int
+    if: c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_name_of(g, raw) != 0
+        return: 0
+    c.Lmx@: choice (cast: (c.Lmx@) raw)
+    if: c.lmx_graph_count(choice) != 3U
+        return: 0
+    char@: operator c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, choice, 1U))
+    return: (cast: (int) (operator = c.lmx_graph_intern("?:", 2U)))
+end: lmx_expr_conditional_form
+
 # The builtin row of word: its priority (the scale of the PLAN, R2: multiples of 10), the roles infix, unary and lazy, and the priority of the
 # argument of its unary form. 1 for an operator word; 0 for any other word (the out values are then 0).
 fn: lmx_expr_row (char@: word; int@: priority; int@: infix; int@: unary; int@: lazy; int@: argument) int
@@ -6476,6 +6517,11 @@ fn: lmx_expr_row (char@: word; int@: priority; int@: infix; int@: unary; int@: l
     if: word = lmx_graph_intern("**", 2U)
         priority[0] := 131
         infix[0] := 1
+        return: 1
+    if: word = lmx_graph_intern("?:", 2U)
+        priority[0] := 10
+        infix[0] := 1
+        lazy[0] := 2
         return: 1
     if: word = state\w_or
         priority[0] := 20
@@ -6730,7 +6776,7 @@ fn: lmx_expr_climb (c.LmxGraph@: g; size_t@: fl; c.LmxGraphExprRole@: roles; siz
             break
         pos[0] := pos[0] + 1U
         upper := (cast: (llong) priority) + 1
-        if: word = lmx_graph_intern("**", 2U)
+        if: word = lmx_graph_intern("**", 2U) || word = lmx_graph_intern("?:", 2U)
             upper := (cast: (llong) priority)
         status := lmx_expr_builtin(g, fl, roles, pos, left, word, upper, (cast: (size_t) lazy) * 2U, @ left)
         if: status != 0

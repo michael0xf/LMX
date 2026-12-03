@@ -28,8 +28,11 @@ SOURCES = (*LAYOUT, "composition-sources.patch")
 DATA = (*SOURCES, "received-data.patch")
 CALLS = (*DATA, "nested-source-and-call.patch")
 MERGE_NAMES = (*CALLS, "merge-lexical-names.patch")
+SCALARS = (*MERGE_NAMES, "retained-scalar-places.patch")
 CHECKPOINTS = {
-    "retained-scalars": ((*MERGE_NAMES, "retained-scalar-places.patch"),
+    "presence": ((*SCALARS, "admitted-absence.patch"),
+                 "91d350fe1c12827c08f69b7c3c6452a46aea467ce3a6c4fe2f84e671dfb7aa10"),
+    "retained-scalars": (SCALARS,
                          "3341d746502896974a8532b211a54405a0abc1f562f36b53e7d033fce75f4f85"),
     "merge-names": (MERGE_NAMES,
                     "73b8db45a6413862d1da72cd3e80f09b66fc75ebdaae7d995ca8a126a1e2a619"),

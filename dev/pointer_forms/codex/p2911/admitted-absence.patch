@@ -1,0 +1,19 @@
+--- a/src/l2src/lmx_graph_run.lm2
++++ b/src/l2src/lmx_graph_run.lm2
+@@ -8895,12 +8895,14 @@
+             status := 5
+         else:
+             item := values + slot
+-            if: item\kind != 0 || (supplied = 0 && (actuals = 0 || actuals[i] = 0))
++            if: item\kind != 0 || item\source_type != 0 || (supplied = 0 && (actuals = 0 || actuals[i] = 0))
+                 status := 5
+             else:
+                 if: supplied != 0
+                     c.memcpy((cast: (@) item), (cast: (const: @) (supplied + i)), c.sizeof(c.LmxWalkValue))
+-                    if: item\kind = 0
++                    # A supplied typed absence has no payload kind. Its registered absence description
++                    # identifies the admitted actual and distinguishes it from an unfilled input slot.
++                    if: item\kind = 0 && (item\present != 0 || c.lmx_types_absent_of((cast: (c.Lmx@) item\source_type)) = 0)
+                         status := 5
+                     ---
+                 else:

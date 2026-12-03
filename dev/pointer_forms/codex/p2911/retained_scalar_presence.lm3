@@ -1,0 +1,49 @@
+Observed:
+    int: seen 0
+    int: calls 0
+Values:
+    int: seed 5
+    int: missing
+Shared:
+    int: value 5
+    set_value:
+        Observed\calls := Observed\calls + 1
+        value := 9
+    end: set_value
+    inspect:
+        Observed\calls := Observed\calls + 1
+        Observed\seen := 10 + value
+    end: inspect
+    clear_then_write:
+        @int: saved @value
+        Shared\set_value(Values\missing)
+        Observed\seen := \saved
+    end: clear_then_write
+    clear_then_read:
+        Shared\inspect(Values\missing)
+    end: clear_then_read
+    supply_zero:
+        @int: saved @value
+        Shared\inspect(0)
+        Observed\seen := Observed\seen * 10 + (\saved)
+    end: supply_zero
+Pair:
+    int: left 5
+    int: right 7
+    enter:
+        Observed\calls := Observed\calls + 1
+    end: enter
+    reject:
+        Observed\seen := left * 10 + right
+        Pair\enter(2; "wrong")
+        Observed\seen := 99
+    end: reject
+Case:
+    clear_write:
+        Shared\clear_then_write()
+    clear_read:
+        Shared\clear_then_read()
+    zero:
+        Shared\supply_zero()
+    rejected:
+        Pair\reject()

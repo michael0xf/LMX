@@ -1,6 +1,6 @@
 """Prepare 29.11.2 graph rows before executing the first copy candidate.
 
-    python -I -B dev/pointer_forms/codex/p2911/prepare_copy_rows.py [--scalar-places | --namespace | --data-arguments | --sources | --nested-sources | --graph-sources | --merge-targets | --parent | --lifetime | --data-result | --explicit-call | --retained | --book-retained] GRAPH NEW_DIRECTORY
+    python -I -B dev/pointer_forms/codex/p2911/prepare_copy_rows.py [--scalar-presence | --scalar-places | --namespace | --data-arguments | --sources | --nested-sources | --graph-sources | --merge-targets | --parent | --lifetime | --data-result | --explicit-call | --retained | --book-retained] GRAPH NEW_DIRECTORY
 """
 import json
 from pathlib import Path
@@ -85,6 +85,12 @@ SUITES = {
         ("separate", 0, 3, 38, 2),
         ("pointer_control", 0, 3, 799, 0),
         ("pointer", 0, 3, 799, 1),
+    )),
+    "--scalar-presence": ("retained_scalar_presence", "seed", 5, "retained_presence_", (
+        ("clear_write", 0, 5, 9, 1),
+        ("clear_read", 5, 5, 0, 1),
+        ("zero", 0, 5, 100, 1),
+        ("rejected", 4, 5, 57, 0),
     )),
     "--scalar-places": ("retained_scalar_places", "seed", 5, "retained_scalar_", (
         ("address", 0, 5, 799, 0),

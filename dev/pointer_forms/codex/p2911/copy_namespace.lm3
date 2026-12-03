@@ -1,0 +1,58 @@
+A:
+    int: left 2
+B:
+    int: right 7
+Model:
+    int: seed 5
+    Child:
+        read:
+            Observed\seen := seed
+        end: read
+    end: Child
+Alternate:
+    int: different 9
+Observed:
+    int: seen 0
+    int: calls 0
+Factory:
+    return: @
+    source:
+        Observed\calls := Observed\calls + 1
+        return: @A
+    end: source
+Copied:
+    copy(@A)
+    read:
+        Observed\seen := left
+    end: read
+Produced:
+    copy(Factory\source())
+    read:
+        Observed\seen := left
+    end: read
+Case:
+    grouped:
+        @: group (copy(@A) copy(@B))
+        Observed\seen := group\left * 10 + group\right
+    independent_names:
+        @: group (copy(@A) copy(@B))
+        group[1] := @(group\left)
+        group\right := 9
+        Observed\seen := A\left * 10 + B\right
+    parent:
+        @: whole (copy(@Model))
+        whole[0] := @(Alternate\different)
+        whole\Child\read()
+    from_data:
+        Copied\read()
+    produced:
+        Produced\read()
+    skipped:
+        if: 0
+            Produced\read()
+        ---
+        Observed\seen := A\left
+    deep:
+        @: whole (merge(@A @B))
+        whole\left := 9
+        Observed\seen := A\left * 10 + whole\left

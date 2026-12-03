@@ -14,6 +14,7 @@
     python -I -B prepare_graph_rows.py --operator-links GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --operator-link-boundaries GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --operator-actuals GRAPH NEW_DIR
+    python -I -B prepare_graph_rows.py --operator-actual-boundaries GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --coordinates GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --canonical-splice GRAPH NEW_DIR
     python -I -B prepare_graph_rows.py --canonical-links GRAPH NEW_DIR
@@ -560,6 +561,14 @@ if __name__ == "__main__":
         ]
         prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(),
                              "operator_actuals", "operator_actual_", ("seen", "calls", "made"), cases)
+    elif len(sys.argv) == 4 and sys.argv[1] == "--operator-actual-boundaries":
+        cases = [
+            ("prior_refusal", 4, (0, 0, 0)), ("unknown_tail", 5, (0, 1, 0)),
+            ("named_source", 0, (759, 0, 1)), ("mixed_source", 0, (759, 1, 1)),
+            ("plain", 0, (759, 0, 0)),
+        ]
+        prepare_observations(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(),
+                             "operator_actual_boundaries", "actual_boundary_", ("seen", "calls", "made"), cases)
     elif len(sys.argv) == 4 and sys.argv[1] == "--group-data":
         cases = [
             ("named", 0, (234, 1)), ("spaced", 0, (234, 1)), ("compact", 0, (234, 1)),

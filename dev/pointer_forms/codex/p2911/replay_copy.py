@@ -26,8 +26,11 @@ FILES = (
 LAYOUT = ("shallow-receiver.patch", "composition-demand.patch", "group-place-print.patch")
 SOURCES = (*LAYOUT, "composition-sources.patch")
 DATA = (*SOURCES, "received-data.patch")
+CALLS = (*DATA, "nested-source-and-call.patch")
 CHECKPOINTS = {
-    "calls": ((*DATA, "nested-source-and-call.patch"),
+    "merge-names": ((*CALLS, "merge-lexical-names.patch"),
+                    "73b8db45a6413862d1da72cd3e80f09b66fc75ebdaae7d995ca8a126a1e2a619"),
+    "calls": (CALLS,
               "dff6c45769f4ef419c57df30f228551ee2ab0b80b5e7dcdb192299de8a1dc6b4"),
     "sources": (SOURCES, "36890b05f6c1222c0a0cc00199665434ced7103e2099dfa3750ac4013a8de89c"),
     "data": (DATA,

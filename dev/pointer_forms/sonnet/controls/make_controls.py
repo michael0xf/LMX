@@ -412,8 +412,10 @@ case("A6_axes_without_lengths", "[](2)int: a", "instance", [], ["[](2)int: a", "
      "axes without lengths: dynamic, length 0")
 case("A7_pointer_absent", "@[]int: p", "absent", [], ["@[]int: p", "if: p = nil", "    data" + BS + "seen := 42"], "exit 0", "int: seen 42", ARR + "; a pointer keeps its typed absence",
      "an Array pointer without a value is still absent: no instance of its target")
-raw("A8_nil_refused", "[]int: a nil", "refusal", ["[]int: a nil"] + OK_EARLY, "refusal", "", ARR + "; design STEP2 section 5",
-    "an Array has no absent value: `T: name nil` of an Array TYPE is a build refusal (answer 2, 'an Array has no absent value')")
+raw("A8_nil_refused", "[]int: a nil", "accept", ["[]int: a nil"] + OK_EARLY, "exit 0", "int: seen 42", ARR,
+    "Case's run uses its own DATA; the unused root field stores its written value")
+case("A8_nil_called", "[]int: a nil in CODE", "refusal", [], ["[]int: a nil", "data" + BS + "seen := 42"],
+     "call refusal", "", ARR, "executing the Array declaration with nil refuses the call")
 # The void Array: the element description is VOID as written, never the universal pointer (TYPE_DECLARATION_FORMS.md:193; ARRAY_STORAGE.en.md:69-73: "the generic
 # void form does not invent an element layout, machine size or zero values. A void Array requirement is not `[]@`"). No layout to size it by: dynamic and empty.
 VOIDARR = ARR + "; TYPE_DECLARATION_FORMS.md:193 and ARRAY_STORAGE.en.md:69-73 (the void Array has no element layout; it is not []@)"
@@ -424,32 +426,30 @@ case("A10_void_zero_fixed", "[0]: a", "instance", [], ["[0]: a", "data" + BS + "
 case("A11_void_dynamic_empty", "[]: a", "instance", [], ["[]: a", "data" + BS + "seen := length(a) + 42"], "exit 0", "int: seen 42", VOIDARR,
      "a dynamic void Array is an empty instance: length 0, no storage, reserve 0 (no layout to size it by)")
 
-# Plan 29.11, step 1 (design/revision-20261201/STEP1-REDECLARATION.md): two declarations of a variable of one name on one level are refused
-# at the graph build. The expectations are written from the book (#shadowing-levels) before the build; the accepting rows must pass for the
-# refusals to mean anything.
+# The graph retains every occurrence. Check same-level declarations in the DATA and CODE of Case's run.
 SHADOW = "LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1"
 OK = ["Case:", "    int: seen 0", "    run:", "        data" + BS + "seen := 42"]
-raw("R1_root_two", "int: x 1 / int: x 2 at the root", "refusal",
-    ["int: x 1", "int: x 2"] + OK, "refusal", "", SHADOW, "two variables of one name at the root level are refused")
+raw("R1_root_two", "int: x 1 / int: x 2 at the root", "accept",
+    ["int: x 1", "int: x 2"] + OK, "exit 0", "int: seen 42", SHADOW, "both root fields can coexist while Case runs on its own DATA")
 raw("R1_root_one", "int: x 1 at the root", "accept",
     ["int: x 1"] + OK, "exit 0", "int: seen 42", SHADOW, "one variable at the root is accepted")
 raw("R2_data_two", "int: x 1 / int: x 2 in DATA", "refusal",
-    ["Case:", "    int: seen 0", "    int: x 1", "    int: x 2", "    run:", "        data" + BS + "seen := 42"], "refusal", "", SHADOW,
+    ["Case:", "    int: seen 0", "    int: x 1", "    int: x 2", "    run:", "        data" + BS + "seen := 42"], "call refusal", "", SHADOW,
     "two variables of one name in DATA are refused")
 raw("R2_data_type_differs", "int: x 1 / char: x 65 in DATA", "refusal",
-    ["Case:", "    int: seen 0", "    int: x 1", "    char: x 65", "    run:", "        data" + BS + "seen := 42"], "refusal", "", SHADOW,
+    ["Case:", "    int: seen 0", "    int: x 1", "    char: x 65", "    run:", "        data" + BS + "seen := 42"], "call refusal", "", SHADOW,
     "the types do not matter: the second declaration of the name is refused")
 raw("R2_data_no_value", "int: x 1 / int: x in DATA", "refusal",
-    ["Case:", "    int: seen 0", "    int: x 1", "    int: x", "    run:", "        data" + BS + "seen := 42"], "refusal", "", SHADOW,
+    ["Case:", "    int: seen 0", "    int: x 1", "    int: x", "    run:", "        data" + BS + "seen := 42"], "call refusal", "", SHADOW,
     "a second declaration without a value is refused as well")
 raw("R3_code_two", "int: y 1 / int: y 2 in CODE", "refusal",
-    ["Case:", "    int: seen 0", "    run:", "        int: y 1", "        int: y 2", "        data" + BS + "seen := 42"], "refusal", "", SHADOW,
+    ["Case:", "    int: seen 0", "    run:", "        int: y 1", "        int: y 2", "        data" + BS + "seen := 42"], "call refusal", "", SHADOW,
     "two variables of one name in CODE are refused")
 raw("R3_code_computed", "int: y 1 / int: y data" + BS + "seen in CODE", "refusal",
-    ["Case:", "    int: seen 0", "    run:", "        int: y 1", "        int: y data" + BS + "seen", "        data" + BS + "seen := 42"], "refusal", "", SHADOW,
+    ["Case:", "    int: seen 0", "    run:", "        int: y 1", "        int: y data" + BS + "seen", "        data" + BS + "seen := 42"], "call refusal", "", SHADOW,
     "a computed declaration and a literal one of one name are refused")
 raw("R4_block_two", "int: z 1 / int: z 2 in a block of if", "refusal",
-    ["Case:", "    int: seen 0", "    run:", "        if: 1", "            int: z 1", "            int: z 2", "        data" + BS + "seen := 42"], "refusal", "", SHADOW,
+    ["Case:", "    int: seen 0", "    run:", "        if: 1", "            int: z 1", "            int: z 2", "        data" + BS + "seen := 42"], "call refusal", "", SHADOW,
     "two variables of one name in the block of an if are refused")
 raw("R5_shadow_data", "int: seen 7 in CODE over the field seen of DATA", "accept",
     ["Case:", "    int: seen 0", "    int: x 5", "    run:", "        int: x 6", "        data" + BS + "seen := x + 36"], "exit 0", "int: seen 42", SHADOW,
@@ -464,10 +464,13 @@ raw("R7_two_structures", "Same: twice at the root", "accept",
     ["Same:", "    int: v 1", "Same:", "    int: v 2"] + OK, "exit 0", "int: seen 42", SHADOW,
     "same-named definitions of Structures are no variables: no refusal at the build")
 
-raw("R8_author_005_owner", "Owner: with int: x 1, int: x 2 (tests/lmx_link_revision/src/005_duplicate_variable_rejected.lm3)", "refusal",
-    ["Owner:", "    int: x 1", "    int: x 2"] + OK, "refusal", "",
-    SHADOW + "; the author's case 005_duplicate_variable_rejected: diagnostic 'duplicate variable declaration x at the same level'",
-    "the author's own case: two variables of one name in one Structure are refused (answer 2 at the build)")
+raw("R8_author_005_owner", "Owner: with int: x 1, int: x 2 (tests/lmx_link_revision/src/005_duplicate_variable_rejected.lm3)", "accept",
+    ["Owner:", "    int: x 1", "    int: x 2"] + OK, "exit 0", "int: seen 42", SHADOW,
+    "the call uses Case's DATA; both occurrences remain in Owner")
+raw("R9_indexed_occurrence", "Owner" + BS + "[i]x with a size_t index", "read",
+    ["Owner:", "    int: x 1", "    7", "    int: x 2", "    7", "Case:", "    int: seen 0", "    run:",
+     "        size_t: i 1", "        data" + BS + "seen := Owner" + BS + "[i]x"],
+    "exit 0", "int: seen 2", SHADOW, "the index selects the second field named x among the stored occurrences")
 
 # ---- Plan 29.12 step 4: the pointer assignment chooses its branch by the TYPE of the RHS obtained once (design/revision-20261202/STEP4-POINTER-ASSIGN.md) ----
 # Written before the build, by the rule: (a) a pointer RHS is admitted by TYPE and rebinds; (b) a numeric RHS is an address candidate (0 admitted, bare `@` takes any address, a typed pointer reads the

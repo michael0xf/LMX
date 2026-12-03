@@ -1,0 +1,17 @@
+program	source_sha256	expected_for_call	observed_in_s5i03	verdict
+A8_nil_refused	55acb3cd55779fb878ee1dbe59cde460a55cba6c6ee23d12788f29a0b760d73f	exit 0, int: seen 42	build answered 2	DIFF
+A8_nil_called	3d543e74cf17d84c6a24936abafdb1f5a7cf1c39387ded4cd9908a2eceb5be8e	call refusal	build answered 2	DIFF
+R1_root_two	1ccf2fa09b2f9a6b0019d1734e3719b46708e3650f41ad2e081d687c90c8a5d5	exit 0, int: seen 42	build answered 2	DIFF
+R1_root_one	cf172330c085acd81f8228a631b3977bc2124d18dae64455e590545b7b6686af	exit 0, int: seen 42	exit 0, int: seen 42	PASS
+R2_data_two	41e6bf20493506aed2b2bb17dbff71527c9b7368fa8e362165acd239b941b267	call refusal	build answered 2	DIFF
+R2_data_type_differs	ef0551a90612604ecc963623153026e54fd0b8867da2e2f6b1bb2703c4c4d79e	call refusal	build answered 2	DIFF
+R2_data_no_value	8f6ff17cd93ac701b986f7687145294963aa1066ea4d0e8f9db4c714bcb083fe	call refusal	build answered 2	DIFF
+R3_code_two	28fc9b5c7337a36228eef77b3ec175fec30c67dfd130ccb4c6cc22a18035a2e9	call refusal	build answered 2	DIFF
+R3_code_computed	cf8702a9547e11516bca071005ab970fe4e95eb4f5c8a8e3653ad71e51b3a331	call refusal	build answered 2	DIFF
+R4_block_two	72d24ac38ab319b92486f3108b84911813d6212082e93eca40f4979613cfa01a	call refusal	build answered 2	DIFF
+R5_shadow_data	82ebab5d18ee5dfa9ebc370163a7698922876de0587d6dfc53d218baaa7a04a3	exit 0, int: seen 42	exit 0, int: seen 42	PASS
+R5_shadow_block	1afcdd6d6e166d4726e402bf7847ae692e823bd3b22fc7d58eca9ac2dd921277	exit 0, int: seen 42	exit 0, int: seen 42	PASS
+R6_loop_once	a3a1e4cd9bda2e115038b553e4559e920966f6ff31758b765023811105eb9350	exit 0, int: seen 42	exit 0, int: seen 42	PASS
+R7_two_structures	66c4e0b65aaf143de9b31229863782d5d720a7302b2a78e0744dbd5b6906b6e2	exit 0, int: seen 42	exit 0, int: seen 42	PASS
+R8_author_005_owner	c3034eac48db23f3443a748a57714dfba4a903f94e890d2a50f9142d6cb9334e	exit 0, int: seen 42	build answered 2	DIFF
+R9_indexed_occurrence	85975b4bb2054ccfa722706fcafa9dbb5cb7d5cba7c28500d4c63d14926b26fc	exit 0, int: seen 2	build answered 2	DIFF

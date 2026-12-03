@@ -5,7 +5,7 @@
 TOOL is a graph_trans-prod.exe, LABEL its name. Interp only, `run FILE 1 Case\\run`, in the lmx-dev sandbox-build slot.
 A row `exit N` is met by that exit code and the expected line, as a whole line, in the graph printed after the run. A
 row `refusal` is met by a `run N` or `build answered N` answer; it means something only when the accepting control of
-the same form passes. Writes candidate-LABEL/RESULTS.md and candidate-LABEL/logs/<program>.log. Exit 0 when all rows
+the same form passes. A row `call refusal` requires a positive Graph answer from the run phase. Writes candidate-LABEL/RESULTS.md and candidate-LABEL/logs/<program>.log. Exit 0 when all rows
 are as expected, else 1.
 """
 from pathlib import Path
@@ -78,7 +78,9 @@ def main():
         found = re.search(r"GRAPH-AFTER-BEGIN\n(.*?)GRAPH-AFTER-END", said or "", re.S)
         printed = [text.strip() for text in found.group(1).split("\n")] if found else []
         seen = next((text for text in printed if text.startswith("int: seen")), "")
-        if row["expected"] == "refusal":
+        if row["expected"] == "call refusal":
+            same = re.fullmatch(r"run [1-9][0-9]*", result) is not None
+        elif row["expected"] == "refusal":
             same = result.startswith("run ") or result.startswith("build answered ")
             # A refusal row with a printed line also says what the graph holds after the refusal (no partial write): the line must stand in it.
             if same and line and result.startswith("run "):

@@ -1,0 +1,13 @@
+# R9_indexed_occurrence: the index selects the second field named x among the stored occurrences
+# Form: Owner\[i]x with a size_t index
+# Norm: LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
+Owner:
+    int: x 1
+    7
+    int: x 2
+    7
+Case:
+    int: seen 0
+    run:
+        size_t: i 1
+        data\seen := Owner\[i]x

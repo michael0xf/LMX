@@ -1,0 +1,10 @@
+# s1_g04 — case G04 of docs/spec/validation/signature_expression_cases_20261124.json (helper, 4 Dec 2026)
+# Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1, section G.
+# Fragment (verbatim): fNested :: int -> (int -> int)
+# Norm: the whole inner Expression is ONE TYPE; do not expand the returned descriptor;
+# one input int and one nested callable result (int -> int).
+Case:
+    int: seen 0
+    run:
+        fNested :: int -> (int -> int)
+        data\seen := 42

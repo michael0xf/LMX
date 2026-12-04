@@ -1,0 +1,10 @@
+# c_op_infix, 4 Dec 2026 (helper, Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1):
+# the operator record `x + 1` (unnamed, the expression builder's [left op right]) as a statement,
+# `x` a declared place. Expected by the kernel reading: no application, no call check; the run
+# evaluates the expression and discards the value (answer 0, seen 42).
+Case:
+    int: x 0
+    int: seen 0
+    run:
+        x + 1
+        data\seen := 42

@@ -1,0 +1,8 @@
+# s1_cast1, 4 Dec 2026 (helper, Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1):
+# the system receiver `cast` with ONE operand (`int: v cast(5)` -- the target type word is missing).
+# Norm: cast: int takes the value and the target type; one actual is short.
+Case:
+    int: seen 0
+    run:
+        int: v cast(5)
+        data\seen := 42

@@ -1,0 +1,20 @@
+# s1_c08 — consumer guard C08 of docs/spec/validation/signature_expression_cases_20261124.json (helper, 4 Dec 2026)
+# Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1, section G.
+# Fragment (verbatim): (tick())
+# Adaptation: the precondition "tick is an available ordinary callable" is met by the tick method below;
+# the Case field ticks counts the body runs (node\ticks += 1).
+# Norm: execute the anonymous group in place; the explicit tick call remains a call, but the group itself
+# is not invoked and creates no new call activation (ticks must move exactly once).
+Case:
+    int: seen 0
+    int: ticks 0
+    tick:
+        return: int
+        run:
+            node\ticks += 1
+            return: 1
+        end: run
+    end: tick
+    run:
+        (tick())
+        data\seen := 42

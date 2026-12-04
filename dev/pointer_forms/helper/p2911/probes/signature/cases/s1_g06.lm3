@@ -1,0 +1,14 @@
+# s1_g06 — case G06 of docs/spec/validation/signature_expression_cases_20261124.json (helper, 4 Dec 2026)
+# Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1, section G.
+# Fragment (verbatim): fModel :: int -> Model
+# Adaptation: the precondition "Model is an available valid full structural requirement" is met by
+# declaring the Model structure at Case level before the run.
+# Norm: the complete named model is ONE TYPE; never enumerate its fields as TYPE tokens;
+# signature = one input int, result = the whole Model.
+Case:
+    int: seen 0
+    Model:
+        int: v
+    run:
+        fModel :: int -> Model
+        data\seen := 42

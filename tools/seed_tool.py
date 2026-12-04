@@ -23,14 +23,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 import os
-# The seed of the Windows target is seed/ itself; another target (LMX_SEED_TARGET=linux) is the folder seed/TARGET with its own manifest.
-# The base stage (seed/base) is one for all targets.
+# The seed of the Windows target is seed/ itself; another target (LMX_SEED_TARGET=linux) is the folder seed/TARGET with
+# its own manifest. Each target has its own base stage: seed/base (win), seed/<target>/base (another target, made by
+# refresh_probe) — a base stage of another generation does not fit the target's runtime.
 TARGET = os.environ.get("LMX_SEED_TARGET", "win")
 SEED_ALL = ROOT / "seed"
 SEED = SEED_ALL if TARGET == "win" else SEED_ALL / TARGET
 MANIFEST = SEED / "MANIFEST.tsv"
 TARGET_FOLDERS = {"linux"}
 NOT_LISTED = {"MANIFEST.tsv", "README.md"}  # the manifest cannot list itself; the README is prose
+# The extra overlay of start_pf_s5.sh on another host (kept in sync with its LW_EXTRA_OVERLAY default): the files of
+# the target's delivery that the build overlay holds at HEAD, so the seed's base does not store them (HELD.txt).
+EXTRA_OVERLAY_ROOTS = {"linux": ("dev/linux_bootstrap/sonnet/astra_port",)}
 
 # Where each generated C file of a stage lives, and where the seed keeps it. The five C files are every C file the
 # four recipes (tool, frontend bundle, runtime objects) compile; graph_trans.c is not here because nothing that
@@ -91,12 +95,14 @@ def tracked_files():
     return [p.decode("utf-8") for p in out.split(b"\0") if p]
 
 
-def overlay_held(tracked):
-    """Tree-relative paths that start_pf_s5.sh's overlay holds at HEAD: tree1c (the base tree) and the executors' folders."""
+def overlay_held(tracked, extra_roots=()):
+    """Tree-relative paths that start_pf_s5.sh's overlay holds at HEAD: tree1c (the base tree), the executors' folders,
+    and, on another target, its delivery folder (EXTRA_OVERLAY_ROOTS)."""
     roots = ["dev/leaf_writer/opus/l1/tree1c"]
     for e in ("sonnet", "helper", "haiku"):
         roots += ["dev/leaf_writer/%s/l1_3" % e, "dev/pointer_forms/%s/src" % e, "dev/pointer_forms/%s/tools" % e,
                   "dev/pointer_forms/%s/s5" % e]
+    roots += list(extra_roots)
     held = set()
     for p in tracked:
         for r in roots:
@@ -281,15 +287,21 @@ def verify():
 
 
 def assemble_base(out):
-    """The base stage of lw_build.sh (src, tools, tests, inputs.*): the seed's base/ plus the files git holds unchanged."""
+    """The base stage of lw_build.sh (src, tools, tests, inputs.*): the seed's base/ plus the files git holds unchanged.
+    Each target assembles its own base: the win seed from seed/base, another target from seed/<target>/base (a base of
+    another generation does not fit the target's runtime, see refresh_probe)."""
     out = Path(out)
-    inputs = base_rows(SEED_ALL / "base")
-    extras = [tuple(l.split("  ", 1)) for l in (SEED_ALL / "base" / "EXTRAS.sha256").read_text(encoding="utf-8").splitlines() if l.strip()]
-    held = {l for l in (SEED_ALL / "base" / "HELD.txt").read_text(encoding="utf-8").splitlines() if l}
+    base_seed = SEED_ALL / "base" if TARGET == "win" else SEED / "base"
+    if not (base_seed / "inputs.sha256").is_file():
+        sys.exit("SEED-BASE-REFUSED: the %s seed holds no base stage of its own (run refresh-probe again on the machine"
+                 " that holds the probe stage)" % TARGET)
+    inputs = base_rows(base_seed)
+    extras = [tuple(l.split("  ", 1)) for l in (base_seed / "EXTRAS.sha256").read_text(encoding="utf-8").splitlines() if l.strip()]
+    held = {l for l in (base_seed / "HELD.txt").read_text(encoding="utf-8").splitlines() if l}
     out.mkdir(parents=True, exist_ok=True)
     unresolved = []
     for digest, rel in inputs + extras:
-        for origin in (SEED_ALL / "base" / rel, ROOT / "selfbuild" / rel):
+        for origin in (base_seed / rel, ROOT / "selfbuild" / rel):
             if origin.is_file() and sha(origin.read_bytes()) == digest:
                 (out / rel).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(origin, out / rel)
@@ -298,14 +310,15 @@ def assemble_base(out):
             if rel not in held:
                 unresolved.append(rel)
     if unresolved:
-        print("SEED-BASE-FAILED: %d base files are neither in seed/base nor unchanged in selfbuild/ (git moved on):"
-              % len(unresolved), file=sys.stderr)
+        print("SEED-BASE-FAILED: %d base files are neither in the %s seed's base nor unchanged in selfbuild/ (git moved on):"
+              % (len(unresolved), base_seed.relative_to(ROOT).as_posix()), file=sys.stderr)
         for rel in unresolved[:20]:
             print("  " + rel, file=sys.stderr)
-        print("  run tools/seed_refresh.sh from a machine that holds the base stage", file=sys.stderr)
+        print("  run tools/seed_refresh.sh (or, for another target, seed_tool.py refresh-probe) from a machine that holds"
+              " the stage", file=sys.stderr)
         return 1
-    shutil.copyfile(SEED_ALL / "base" / "inputs.sha256", out / "inputs.sha256")
-    listing = SEED_ALL / "base" / "inputs.list"
+    shutil.copyfile(base_seed / "inputs.sha256", out / "inputs.sha256")
+    listing = base_seed / "inputs.list"
     if listing.is_file():
         shutil.copyfile(listing, out / "inputs.list")
     else:
@@ -341,7 +354,13 @@ def compare(out):
 def refresh_probe(stage, suffix, label):
     """A seed of another target (LMX_SEED_TARGET=linux: seed/linux) from the folders that the cross-target probe left in a stage:
     the C that the Windows chain generated with L2_OS_TARGET=default (dev/linux_bootstrap/sonnet/WSL-BUILD.md). Its runtime is
-    its own RT0 (no older runtime), and there are no accepted products to compare with."""
+    its own RT0 (no older runtime), and there are no accepted products to compare with.
+    The stage itself is also the material of the target's own base stage (helper, 4 Dec 2026): its headers/ and *.h.lm1 are of
+    the generation the seed C was compiled against, and a build from this seed must compile the new tool against them — a base
+    stage of the win generation under a runtime of this generation is the mismatch that aborts the tool in build-runtime (the
+    rule of `refresh`: a newer runtime does not fit the base stage's headers; on Linux it is an instant `lmx: walk error:
+    INVALID`). The files that the overlay holds at HEAD (the executors' folders, and EXTRA_OVERLAY_ROOTS on this target) are
+    not stored; base/HELD.txt lists them. base/inputs.sha256 and base/inputs.list come from the stage as they are."""
     if TARGET == "win":
         sys.exit("SEED-REFRESH-REFUSED: refresh-probe makes the seed of another target; set LMX_SEED_TARGET=linux")
     stage = Path(stage)
@@ -357,7 +376,50 @@ def refresh_probe(stage, suffix, label):
     for h in sorted(include_closure([v[0] for v in plan.values()], stage / "headers")):
         f = stage / "headers" / h
         plan["headers/" + h] = (f.read_bytes(), rel_to_root(f), label)
-    for name in ("c", "headers", "rt0"):
+    # base/ (the same rule as refresh, over the probe stage; no RT0 stage and no products on another target).
+    # The probe stage may hold files its inputs.sha256 does not describe any more (the delivery merge rewrote them after
+    # the stage was copied): a held file is the overlay's, never stored, and is not checked; a file that is stored must
+    # be the input the list declares.
+    held = overlay_held(tracked_files(), EXTRA_OVERLAY_ROOTS.get(TARGET, ()))
+    held_left = []
+    inputs = base_rows(stage)
+    listed = {rel for _d, rel in inputs}
+    stored = 0
+    for digest, rel in inputs:
+        if rel in held:
+            held_left.append(rel)
+            continue   # the overlay of start_pf_s5.sh provides it
+        f = stage / rel
+        if not f.is_file():
+            sys.exit("SEED-REFRESH-REFUSED: the probe stage lacks the input %s" % f)
+        data = f.read_bytes()
+        sb = ROOT / "selfbuild" / rel
+        if sb.is_file() and sha(sb.read_bytes()) == digest:
+            continue   # git holds it unchanged
+        if sha(data) != digest:
+            sys.exit("SEED-REFRESH-REFUSED: the probe stage file %s is not what its inputs.sha256 says" % f)
+        plan["base/" + rel] = (data, rel_to_root(f), label)
+        stored += 1
+    plan["base/inputs.sha256"] = ((stage / "inputs.sha256").read_bytes(), rel_to_root(stage / "inputs.sha256"), label)
+    extras = []
+    for sub in ("src", "headers"):
+        for f in sorted((stage / sub).rglob("*")):
+            rel = f.relative_to(stage).as_posix()
+            if f.is_file() and rel not in listed and not f.name.startswith("lmx_unit_") and (sub == "headers" or rel.endswith(".h.lm1")):
+                data = f.read_bytes()
+                extras.append("%s  %s" % (sha(data), rel))
+                sb = ROOT / "selfbuild" / rel
+                if not (sb.is_file() and sha(sb.read_bytes()) == sha(data)):
+                    plan["base/" + rel] = (data, rel_to_root(f), label)
+                    stored += 1
+    plan["base/EXTRAS.sha256"] = (("\n".join(extras) + "\n").encode("utf-8"), rel_to_root(stage), label)
+    listing = (stage / "inputs.list").read_bytes()
+    derived = ("\n".join(rel for _d, rel in inputs) + "\n").encode("utf-8")
+    if listing != derived:
+        plan["base/inputs.list"] = (listing, rel_to_root(stage / "inputs.list"), label)
+    plan["base/HELD.txt"] = (("\n".join(sorted(held_left)) + "\n").encode("utf-8") if held_left else b"",
+                             "git ls-files at HEAD (start_pf_s5.sh overlay roots)", label)
+    for name in ("c", "headers", "rt0", "base"):
         if (SEED / name).exists():
             shutil.rmtree(SEED / name)
     SEED.mkdir(parents=True, exist_ok=True)
@@ -369,6 +431,8 @@ def refresh_probe(stage, suffix, label):
         manifest.append("%s\t%s\t%d\t%s\t%s" % (path, sha(data), len(data), source, lab))
     MANIFEST.write_bytes(("\n".join(manifest) + "\n").encode("utf-8"))
     print("seed/%s refreshed from %s (suffix %s): %d files, %d bytes" % (TARGET, stage, suffix, len(plan), sum(len(v[0]) for v in plan.values())))
+    print("  base: %d files stored (equal to selfbuild/ in git and held by the overlay are not), %d held, %d extras"
+          % (stored, len(held_left), len(extras)))
     return 0
 
 

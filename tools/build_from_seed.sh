@@ -25,7 +25,8 @@ HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 R=$(cd "$HERE/.." && { pwd -W 2>/dev/null || pwd; })
 [[ $R != *" "* ]] || { say "SEED-REFUSED: the root path holds a space: $R"; exit 2; }
 # One rule per platform (the old project's principle: one description, the host picks the platform; no case per file).
-# TARGET names the seed: win = seed/, linux = seed/linux/ (its own C, headers and manifest; the base stage seed/base is shared).
+# TARGET names the seed: win = seed/, linux = seed/linux/ (its own C, headers, manifest and base stage seed/linux/base;
+# refresh-probe makes all of them from the cross-target probe stage).
 TARGET=${LMX_SEED_TARGET:-}
 if [[ -z $TARGET ]]; then
   case "$(uname -s 2>/dev/null)" in

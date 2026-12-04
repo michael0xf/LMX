@@ -1,0 +1,485 @@
+include: "<stddef.h>"
+
+define: LM_UNUSED(x) ((void)(x))
+end: define
+define: LM_P0_NODE_STRUCTURE 1
+define: LM_P0_NODE_FRAME 2
+define: LM_P0_NODE_ATOM 3
+define: LM_P0_NODE_DISABLED 4
+define: LM_P0_FRAME_COLON 1U
+define: LM_P0_FRAME_COMPACT 2U
+define: LM_P0_FRAME_INLINE_BODY 4U
+define: LM_P0_FRAME_SEPARATOR_CLOSED 8U
+define: LM_P0_FRAME_DELIMITER_CLOSED 16U
+# The operator `:=` (the author, 2026-11-07): a Frame of its left side and its right side, no colon head.
+define: LM_P0_FRAME_ASSIGN 32U
+define: LM_P0_FRAME_SOLE_GROUP 64U
+define: LM_P0_FRAME_DEPTH 128U
+define: LM_P0_NODE_INACTIVE 1U
+define: LM_P0_NODE_MIX 2U
+define: LM_P0_NODE_POSITIONAL_SKIP 4U
+# A field separator (`,` or `;`) follows this field in its Structure: an operand never continues past it.
+define: LM_P0_NODE_SEPARATOR_AFTER 8U
+# A root field of a nested document, such as the content of a Mix mark: that document post-processed its own
+# tree, and the passes of the outer document pass the node by (the author, 2026-11-11).
+define: LM_P0_NODE_DOCUMENT 16U
+# A mark inside a string atom, kept in the Structure marks of that atom: atom_char is the number of the atom's
+# characters that stand before the mark (the author, 2026-11-11).
+define: LM_P0_NODE_STRING_MARK 32U
+define: LM_P0_NODE_SQUARE 64U
+define: LM_P0_NODE_POSTFIX 128U
+define: LM_P0_TYPE_ADDRESS 1
+define: LM_P0_TYPE_OPEN 2
+define: LM_P0_TYPE_RANK 3
+define: LM_P0_TYPE_SIZE 4
+define: LM_P0_NODE_SLICE_SEPARATOR 256U
+# A semicolon closes a segment at this level, independently of the field separator.
+define: LM_P0_NODE_SEMICOLON_AFTER 512U
+# Private stream boundary consumed while assembling the block at this level.
+define: LM_P0_NODE_BLANK_AFTER 1024U
+define: LM_P0_TRAILER_TAIL_CUTTER 1U
+define: LM_P0_TRAILER_COLON 2U
+define: LM_P0_TRAILER_DELIMITER_CLOSED 4U
+define: LM_P0_TRAILER_SOLE_GROUP 8U
+define: LM_P0_STREAM_EVENT_ITEM 1
+define: LM_P0_STREAM_EVENT_DELIM 2
+define: LM_P0_STREAM_EVENT_BLOCK_STRING 3
+define: LM_P0_STREAM_EVENT_DISABLED_BLOCK 4
+define: LM_P0_STREAM_EVENT_MIX 5
+define: LM_P0_STREAM_EVENT_BLANK 6
+define: LM_P0_TRAILER_ROLE_NONE 0
+define: LM_P0_TRAILER_ROLE_DASH_CUTTER 1
+define: LM_P0_TRAILER_ROLE_END 2
+define: LM_P0_TRAILER_ROLE_RETURN 3
+define: LM_P0_TRAILER_ROLE_UNTIL 4
+define: LM_P0_DASH_FENCE_NONE 0
+define: LM_P0_DASH_FENCE_VALID 1
+define: LM_P0_DASH_FENCE_TOO_LONG 2
+define: LM_P0_DASH_FENCE_TRAILING_TEXT 3
+define: LM_P0_FIELD_PARSE_STOP_ON_SEMICOLON 1U
+define: LM_P0_FIELD_PARSE_STOP_ON_SOURCE_LEVEL 2U
+define: LM_P0_FIELD_PARSE_REQUIRE_BOUNDED_SOURCE_LEVEL 4U
+define: LM_P0_FIELD_PARSE_ALLOW_EMPTY_FIELDS 8U
+define: LM_P0_FIELD_PARSE_ALLOW_HEADLESS_AFTER_SEPARATOR 16U
+define: LM_P0_FIELD_PARSE_INDEX_SUFFIX 32U
+define: LM_P0_MAX_FENCE_LENGTH 80U
+define: LM_P0_LAYOUT_DELIMITER_STACK_LIMIT 256U
+define: LM_P0_STREAM_NEED_MORE 3
+define: LM_P0_STREAM_PHASE_TOP 0
+define: LM_P0_STREAM_PHASE_LAYOUT 1
+define: LM_P0_STREAM_PHASE_FENCE 2
+define: LM_P0_STREAM_PHASE_DISABLED 3
+define: LM_P0_LAYOUT_REGION_LINE 0
+define: LM_P0_LAYOUT_REGION_MARK 1
+define: LM_P0_LAYOUT_TOKEN_NONE 0
+define: LM_P0_LAYOUT_TOKEN_PYTHON 1
+define: LM_P0_LAYOUT_TOKEN_C_QUOTED 2
+define: LM_P0_LAYOUT_TOKEN_QUOTED 3
+define: LM_P0_LAYOUT_TOKEN_COMMENT 4
+define: LM_P0_LAYOUT_TOKEN_FENCE 5
+define: LM_P0_FENCE_OPENER 1
+define: LM_P0_FENCE_SEARCH 2
+define: LM_P0_FENCE_RAW_COMMENT 1
+define: LM_P0_FENCE_BLOCK_STRING 2
+define: LM_P0_DISABLED_SUB_BOUNDARY 0
+define: LM_P0_DISABLED_SUB_LAYOUT 1
+define: LM_P0_DISABLED_SUB_FENCE 2
+define: LM_P0_FIELD_PARSE_LOOP_HEADLESS_GROUP 0
+define: LM_P0_FIELD_PARSE_LOOP_COLON_FRAME_BODY 1
+define: LM_P0_FIELD_PARSE_LOOP_BOUNDED_STRUCTURE 2
+define: LM_P0_FIELD_PARSE_LOOP_COMPACT_FRAME_BODY 3
+# The body of a call on one line: the region stops before its closing parenthesis, leaves it to the owner and returns.
+define: LM_P0_FIELD_PARSE_LOOP_RETURNED_BODY 4
+define: LM_P0_POSTPROCESS_NODE 1
+define: LM_P0_POSTPROCESS_STRUCTURE 2
+define: LM_P0_POSTPROCESS_TRAILER 3
+define: LM_P0_POSTPROCESS_FRAME_WRAP 4
+define: LM_P0_DUMP_NODE 1
+define: LM_P0_DUMP_STRUCTURE 2
+define: LM_P0_DUMP_TRAILER 3
+
+type: uchar unsigned char
+type: LmP0NodeKind int
+type: LmP0FrameFlags unsigned
+type: LmP0NodeFlags unsigned
+type: LmP0TrailerFlags unsigned
+type: LmP0StreamEventKind int
+type: LmP0TrailerRole int
+type: LmP0DashFenceStatus int
+type: LmP0FieldParseFlags unsigned
+type: LmP0FieldParseLoopContinuation int
+
+fnptr: LmOwnDestroyFields (@: void object) void
+fnptr: LmOwnDelete (@: void object) void
+
+struct: LmOwnPtrStack
+    @@: void items
+    size_t: count
+    size_t: capacity
+    LmOwnDelete: delete_item
+end: LmOwnPtrStack
+
+struct: LmOwnArena
+    @: LmOwnPtrStack allocations
+    int: frozen
+end: LmOwnArena
+
+struct: LmP0Text
+    const: @: char data
+    size_t: length
+end: LmP0Text
+
+struct: LmP0Span
+    size_t: line
+    size_t: column
+    size_t: offset
+    size_t: length
+end: LmP0Span
+
+struct: LmP0Diagnostic
+    int: code
+    size_t: line
+    size_t: column
+    []: char message 256
+end: LmP0Diagnostic
+
+struct: LmP0Structure
+    @: LmP0Field first_field
+    @: LmP0Field last_field
+    size_t: field_count
+    @: LmP0Trailer trailer
+end: LmP0Structure
+
+struct: LmP0Trailer
+    @: LmP0Text spelling
+    unsigned: flags
+    @: LmP0Structure body
+end: LmP0Trailer
+
+struct: LmP0Frame
+    @: LmP0Text head
+    unsigned: flags
+    @: LmP0Structure body
+    @: LmP0Trailer trailer
+end: LmP0Frame
+
+struct: LmP0NodeAs
+    @: LmP0Structure structure
+    @: LmP0Frame frame
+    @: LmP0Text atom
+end: LmP0NodeAs
+
+struct: LmP0Node
+    LmP0NodeKind: kind
+    unsigned: flags
+    @: LmP0Span span
+    @: LmP0NodeAs as
+    # The marks inside a string atom (lm_p0_scan_string_marks in p0_parser.lm2): a Structure of MIX nodes, one for
+    # each correct mark of the string in the order of the text, or 0. A node kept there has the flag
+    # LM_P0_NODE_STRING_MARK and, in atom_char, the number of the atom's characters -- not bytes -- before the mark.
+    @: LmP0Structure marks
+    size_t: atom_char
+end: LmP0Node
+
+struct: LmP0Field
+    @: LmP0Node value
+    @: LmP0Field next
+end: LmP0Field
+
+struct: LmP0StreamEvent
+    LmP0StreamEventKind: kind
+    unsigned: node_flags
+    size_t: level
+    const: @: char text
+    size_t: text_length
+    size_t: line
+    size_t: column
+    size_t: offset
+end: LmP0StreamEvent
+
+struct: LmP0BoundaryRow
+    # One bounded form of a parse as the observation of the parser records it (lm_p0_probe_* in p0_parser.lm2).
+    # kind is 1 for a round form, 2 for a square form and 3 for a Mix mark. route is how the body was read: 1 in a
+    # context of the loop of fields, 2 as a nested document, 3 as the content of an atom, 4 as the body of a depth
+    # designator, 0 for a Mix mark. how is 1 while the closing delimiter comes from a pre-scan of the source, and 2
+    # when the region stopped before it, left it to its owner and returned (the body of a call on one line,
+    # LM_P0_FIELD_PARSE_LOOP_RETURNED_BODY): the row opens at the entry, before the delimiter is known.
+    # The offsets are bytes of the source of the ROOT document, written there once: open_at is the opening delimiter,
+    # close_at the closing delimiter its owner met, next_at the position its owner continued from ((size_t) -1
+    # until the owner resumes), token_at the byte the owner finds its row by when it resumes (the delimiter, or
+    # the last byte of the designator of a depth form), anchor_at the item a leading Mix mark really continues in
+    # ((size_t) -1 otherwise).
+    int: kind
+    int: route
+    int: how
+    size_t: open_at
+    size_t: close_at
+    size_t: next_at
+    size_t: token_at
+    size_t: anchor_at
+end: LmP0BoundaryRow
+
+struct: LmP0BoundaryProbe
+    # The ledger of the observation. The consumer that asked for it owns it (lm_p0_parse_file_observed) and frees
+    # its rows; no document owns it. An ordinary document holds 0 there and keeps no row and no memory.
+    @: LmP0BoundaryRow rows
+    size_t: count
+    size_t: capacity
+    int: failed
+end: LmP0BoundaryProbe
+
+struct: LmP0PendingDelimiter
+    int: active
+    @: LmP0StreamEvent event
+end: LmP0PendingDelimiter
+
+struct: LmP0PendingMix
+    @: LmP0StreamEvent events
+    size_t: count
+    size_t: capacity
+end: LmP0PendingMix
+
+struct: LmP0IndentStack
+    @: size_t columns
+    size_t: count
+    size_t: capacity
+end: LmP0IndentStack
+
+struct: LmP0DisabledState
+    int: body_started
+    int: pending_item
+    size_t: base_level
+    size_t: top_level
+    size_t: pending_level
+end: LmP0DisabledState
+
+struct: LmP0Stack
+    @@: LmP0Structure parents
+    @@: LmP0Node owners
+    @: uchar hard
+    size_t: capacity
+end: LmP0Stack
+
+struct: LmP0StreamState
+    # The state of the stream automaton at a returned boundary (lm_p0_parse_stream_step): the place in the source, the
+    # line, the stacks, what is pending and the flags that were the locals of lm_p0_parse_stream.
+    size_t: offset
+    size_t: line
+    @: LmP0IndentStack indent_stack
+    @: LmP0Stack stack
+    @: LmP0PendingDelimiter pending
+    @: LmP0PendingMix pending_mix
+    @: LmP0StreamEvent event
+    int: has_last_physical_level
+    int: group_base_set
+    size_t: last_physical_level
+    # The sequential input (the slice P0/MIX A2). phase is 0 at the top of the loop and 1, 2 or 3 while the step waits
+    # in a layout line, a fence block or a disabled block; need_offset is the length of the source at the last `need
+    # more`; layout, fence and disabled are the records of those measurements (disabled is made at the first disabled
+    # block of the stream).
+    int: phase
+    size_t: need_offset
+    @: LmP0LayoutScan layout
+    @: LmP0FenceScan fence
+    @: LmP0DisabledScan disabled
+end: LmP0StreamState
+
+struct: LmP0LayoutScan
+    # The state of the scan of a layout line (lm_p0_layout_scan_start, lm_p0_layout_scan_run in p0_parser.lm2).
+    # scan_index is the position; depth counts the brackets opened on the line and not closed; current_line_indent
+    # and current_line_dot_level are the indent and the dots of the line the scan is on; the three stacks hold, for
+    # each open bracket, the indent and the dots of the line it was opened on and the bracket itself. With a source
+    # that arrives in parts the scan also keeps what it is inside: region is 0 on the line and 1 inside a brace mark
+    # (mark_depth its braces not yet closed, mark_open the opening one); token is 0 or one of
+    # LM_P0_LAYOUT_TOKEN_*: a Python string, a character or a prefixed quote (token_prefixed; token_start its
+    # quote), a quoted token of a double quote or of backticks (token_quote), a line comment, or a fence block at a
+    # line start inside a mark (token_stage, fence_char, fence_count, token_start, token_line). prefix_done is 1
+    # once the indent and the dots of the line the scan starts on are read: with a source that is not complete
+    # that is the first byte of the line that is no space and no level dot (lm_p0_layout_scan_run).
+    size_t: scan_index
+    size_t: depth
+    size_t: current_line_indent
+    size_t: current_line_dot_level
+    []: size_t delimiter_indent_stack c.LM_P0_LAYOUT_DELIMITER_STACK_LIMIT
+    []: size_t delimiter_dot_stack c.LM_P0_LAYOUT_DELIMITER_STACK_LIMIT
+    []: char delimiter_stack c.LM_P0_LAYOUT_DELIMITER_STACK_LIMIT
+    int: region
+    size_t: mark_depth
+    size_t: mark_open
+    int: token
+    int: token_prefixed
+    int: token_stage
+    char: token_quote
+    char: fence_char
+    size_t: token_start
+    size_t: token_line
+    size_t: fence_count
+    int: prefix_done
+    # The scan of the prefix of a line while it is measured (lm_p0_prefix_scan_step): prefix_from is the start of
+    # the prefix measured -- the same start goes on, another start begins another measurement; prefix_offset is the
+    # next unread byte; prefix_indent and prefix_dots are counted so far; prefix_stage is 0 when the result stands in
+    # the three fields (the content offset, the indent, the dots), 1 in the indent, 2 at a dot, 3 in the space after
+    # a level dot. A dot that is the last arrived byte of a source that is not complete stays undecided in stage 2.
+    size_t: prefix_from
+    size_t: prefix_offset
+    size_t: prefix_indent
+    size_t: prefix_dots
+    int: prefix_stage
+end: LmP0LayoutScan
+struct: LmP0FenceScan
+    # The state of the scan of a fence block of the stream (lm_p0_fence_scan_start, lm_p0_fence_scan_run in
+    # p0_parser.lm2): a raw comment block (kind 1) or a block string (kind 2) whose fence line starts at line_start
+    # on line line. stage is 1 while the fence line is read and 2 while its closing fence line is searched;
+    # fence_count is the length of the fence. In the search scan_start is the start of the physical line examined,
+    # scan_index the position examined up to, scan_line its line number, and content_start and content_end the
+    # content of a block string.
+    int: kind
+    int: stage
+    size_t: line_start
+    size_t: line
+    size_t: fence_count
+    size_t: scan_start
+    size_t: scan_index
+    size_t: scan_line
+    size_t: content_start
+    size_t: content_end
+end: LmP0FenceScan
+struct: LmP0DisabledScan
+    # The measurement of a disabled block of the stream (lm_p0_disabled_scan_* in p0_parser.lm2). offset and line
+    # are the boundary of the event of the lines of the block the scan goes on from; indent is the clone of the
+    # indent stack, state the state of the block, event its event; subphase is 0 at that boundary, 1 inside the
+    # layout line of the event and 2 inside a fence block, read through layout and fence -- the two scan records of
+    # the stream state, borrowed. group_base_set is what the levels of its lines keep. The facts of the line of the
+    # marker make the event of the block: base_level (its level), header_line, header_column, header_offset and
+    # header_length (its text), node_flags.
+    @: LmP0IndentStack indent
+    @: LmP0DisabledState state
+    @: LmP0StreamEvent event
+    @: LmP0LayoutScan layout
+    @: LmP0FenceScan fence
+    int: subphase
+    size_t: offset
+    size_t: line
+    int: group_base_set
+    size_t: base_level
+    size_t: header_line
+    size_t: header_column
+    size_t: header_offset
+    size_t: header_length
+    unsigned: node_flags
+end: LmP0DisabledScan
+struct: LmP0Document
+    @: char source
+    size_t: source_length
+    @: LmP0Node root
+    @: LmP0Diagnostic diagnostic
+    @: LmOwnArena source_owner
+    @: LmOwnArena token_arena
+    @: LmOwnArena tree_arena
+    @: LmOwnArena diagnostic_arena
+    int: owners_initialized
+    int: frozen
+    # A nested document that holds the content of a multi-line bracket group (lm_p0_parse_group in
+    # p0_parser.lm2): group is 1 there, group_item_flags are the field flags of the group's own items, and
+    # group_indent and group_dots are the indent and the dots of the line the bracket stands on. All four are
+    # zero in the document of a file and of a mark.
+    int: group
+    unsigned: group_item_flags
+    size_t: group_indent
+    size_t: group_dots
+    # The optional observation of the bounded forms of this parse (0 in an ordinary document), and the offset of
+    # the source of this document in the source of the root document: a row is written in root bytes at once.
+    @: LmP0BoundaryProbe probe
+    size_t: probe_base
+    # The source that arrives in parts (lm_p0_parse_begin, lm_p0_parse_append, lm_p0_parse_continue in
+    # p0_parser.lm2). source_incomplete is 0 while the source ends at source_length (a file, a buffer, a nested
+    # document) and 1 while a reader may append bytes; source_capacity is what the block of the source holds;
+    # stream is the state of the stream between two answers `need more` (0 otherwise).
+    size_t: source_capacity
+    int: source_incomplete
+    @: LmP0StreamState stream
+end: LmP0Document
+
+struct: LmP0Dump
+    @: char data
+    size_t: length
+    size_t: capacity
+    int: failed
+end: LmP0Dump
+
+struct: LmP0DumpFrame
+    int: phase
+    const: @: LmP0Node node
+    const: @: LmP0Structure structure
+    const: @: LmP0Trailer trailer
+    const: @: LmP0Field field
+    size_t: indent
+end: LmP0DumpFrame
+
+struct: LmP0FieldParseLoopFrame
+    @: LmP0IndentStack indent_stack
+    @: LmP0Structure structure
+    const: @: char text
+    size_t: length
+    size_t: line
+    size_t: column
+    size_t: offset
+    unsigned: flags
+    size_t: short_source_level
+    size_t: layout_base_level
+    size_t: i
+    size_t: current_source_level
+    int: allow_empty_fields
+    int: expect_field
+    int: headless_group_after_separator
+    int: indent_stack_owned
+    LmP0FieldParseLoopContinuation: continuation
+    @: LmP0Node node
+    size_t: start
+    size_t: close_index
+    # The context pushed: the first index of its text from which lm_p0_count_line_breaks counts nothing to the end
+    # ((size_t) -1: not looked for yet). The owner: the same for its own text, to hold while the context runs.
+    # The row of the observation opened at the entry of a body that returns ((size_t) -1: none).
+    size_t: single_line_from
+    size_t: probe_row
+end: LmP0FieldParseLoopFrame
+
+struct: LmP0PostprocessFrame
+    int: phase
+    @: LmP0Node node
+    @: LmP0Structure structure
+    @: LmP0Trailer trailer
+    @: LmP0Field field
+end: LmP0PostprocessFrame
+
+prototype:
+    fn: lm_p0_parse_string (const: @(char source); @@: LmP0Document out_document) int
+    fn: lm_p0_parse_bytes (const: @(char source); size_t: source_length; @@: LmP0Document out_document) int
+    fn: lm_p0_type_head (const: @(char source); size_t: source_length; @@: LmP0Document out_document) int
+    fn: lm_p0_type_level (@: LmP0Field field; @: int array_chain; @: int kind; @: size_t depth; @@: LmP0Node operand; @@: LmP0Field next) int
+    fn: lm_p0_parse_file (const: @(char path); @@: LmP0Document out_document) int
+    fn: lm_p0_document_destroy (@: LmP0Document document) void
+    fn: lm_p0_document_root (const: @(LmP0Document document)) const: @: LmP0Node
+    fn: lm_p0_document_mutable_root (@: LmP0Document document) @: LmP0Node
+    fn: lm_p0_document_diagnostic (const: @(LmP0Document document)) const: @: LmP0Diagnostic
+    fn: lm_p0_node_structure (const: @(LmP0Node node)) const: @: LmP0Structure
+    fn: lm_p0_node_frame (const: @(LmP0Node node)) const: @: LmP0Frame
+    fn: lm_p0_node_atom (const: @(LmP0Node node)) const: @: LmP0Text
+    fn: lm_p0_structure_trailer (const: @(LmP0Structure structure)) const: @: LmP0Trailer
+    fn: lm_p0_frame_head (const: @(LmP0Frame frame)) const: @: LmP0Text
+    fn: lm_p0_frame_body (const: @(LmP0Frame frame)) const: @: LmP0Structure
+    fn: lm_p0_frame_trailer (const: @(LmP0Frame frame)) const: @: LmP0Trailer
+    fn: lm_p0_trailer_spelling (const: @(LmP0Trailer trailer)) const: @: LmP0Text
+    fn: lm_p0_trailer_body (const: @(LmP0Trailer trailer)) const: @: LmP0Structure
+    fn: lm_p0_node_kind_class_name (LmP0NodeKind: kind) const: @: char
+    fn: lm_p0_dump_alloc (const: @(LmP0Document document)) @: char
+    fn: lm_p0_free (@: void ptr) void
+end: prototype
+struct: LmP0DumpScratch
+    []: char buffer 32
+end: LmP0DumpScratch
+
+struct: LmP0FileScratch
+    long: file_size
+end: LmP0FileScratch
+

@@ -7043,15 +7043,29 @@ fn: lmx_expr_apply (char@: word; c.LmxWalkValue@: left; c.LmxWalkValue@: right; 
     c.LmxGraphState@: state lmx_graph_state()
     if: state = 0 || (word != state\w_eq && word != state\w_ne && word != state\w_lt && word != state\w_le && word != state\w_gt && word != state\w_ge)
         return: 2
-    status := lmx_expr_int_of(left, @ a)
-    if: status != 0
-        return: status
-    status := lmx_expr_int_of(right, @ b)
-    if: status != 0
-        return: status
-    status := lmx_expr_apply_int(word, a, b, @ r)
-    if: status != 0
-        return: status
+    if: lmx_expr_int_of(left, @ a) = 0 && lmx_expr_int_of(right, @ b) = 0
+        status := lmx_expr_apply_int(word, a, b, @ r)
+        if: status != 0
+            return: status
+        return: lmx_expr_make_int(r, out)
+    ---
+    if: left = 0 || right = 0 || left\kind != c.LMX_WALK_VALUE_NUMBER || right\kind != c.LMX_WALK_VALUE_NUMBER
+        return: 4
+    opcode := c.LMX_WALK_OP_LT
+    if: word = state\w_eq || word = state\w_ne
+        opcode := c.LMX_WALK_OP_EQ
+    ---
+    if: word = state\w_gt || word = state\w_le
+        status := c.lmx_walk_value_bin(opcode, right, left, @ result)
+    else:
+        status := c.lmx_walk_value_bin(opcode, left, right, @ result)
+    ---
+    if: status != c.LMX_WALK_OK
+        return: 4
+    r := result\number
+    if: word = state\w_ne || word = state\w_ge || word = state\w_le
+        r := (cast: (int) (r = 0))
+    ---
     return: lmx_expr_make_int(r, out)
 
 # The unary operation on an int: + keeps it, - negates it, ! is 1 for zero.

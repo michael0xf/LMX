@@ -896,6 +896,8 @@ fn: lm_graph_emit_operand (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: ho
         # reader of the interpreter, the operand obtained once.
         if: count = 2U && word = state\w_deref
             return: lm_graph_emit_evaluated_operand(g, f, scope, holder, index, temps, leave_failure, temp)
+        if: c.lmx_expr_is_chain(g, raw) != 0
+            return: lm_graph_emit_evaluated_operand(g, f, scope, holder, index, temps, leave_failure, temp)
         status := lm_graph_emit_number(g, f, scope, holder, index, temps, decl_names, decl_slots, decl_n, @ number)
         if: status != 0
             return: status
@@ -1096,7 +1098,7 @@ fn: lm_graph_emit_number (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: hol
             ---
         ---
         if: c.lmx_expr_is_chain(g, raw) != 0
-            return: lm_graph_emit_chain(g, f, scope, expression, temps, decl_names, decl_slots, decl_n, temp)
+            return: lm_graph_emit_chain(g, f, scope, holder, index, expression, temps, decl_names, decl_slots, decl_n, temp)
         word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, expression, 0U))
         if: count = 2U && word = state\w_deref
             status := lm_graph_emit_operand(g, f, scope, expression, 1U, temps, decl_names, decl_slots, decl_n, @ value)
@@ -1295,16 +1297,40 @@ fn: lm_graph_emit_tree (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; size_t@: tn; 
 
 # An expression the fields of chain are, compiled: the tree of the common analysis, emitted by lm_graph_emit_tree and released. Fields that do not read as an expression are compiled
 # as a refusal that the code gives when it runs, as for any shape without a numeric reading.
-fn: lm_graph_emit_chain (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: chain; int@: temps; char@@: decl_names; size_t@: decl_slots; size_t: decl_n; int@: temp) int
+# A tree of immediate int literals can use the native int emitter.
+# Bindings and other computed operands use the common runtime operator reader.
+fn: lm_graph_literal_int_tree (c.LmxGraph@: g; size_t@: operand) int
+    @: raw void 0
+    size_t: i 0U
+    if: operand[0] = 0U && operand[5U] = 0U
+        raw := c.lmx_graph_get_in(g, (cast: (c.Lmx@) operand[3U]), operand[1U])
+        return: (cast: (int) (c.lmx_graph_kind(g, raw) = 1 && c.lmx_graph_name_of(g, raw) = 0))
+    if: operand[0] != 1U || operand[3U] = 4U
+        return: 0
+    while: i < operand[2U]
+        if: lm_graph_literal_int_tree(g, (cast: (size_t@) operand[4U + i])) = 0
+            return: 0
+        ---
+        i := i + 1U
+    ---
+    return: 1
+end: lm_graph_literal_int_tree
+
+fn: lm_graph_emit_chain (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: holder; size_t: index; c.Lmx@: chain; int@: temps; char@@: decl_names; size_t@: decl_slots; size_t: decl_n; int@: temp) int
     size_t@: tree 0
     int: status c.lmx_expr_tree(g, chain, @ tree)
     if: status = 2
         return: lm_graph_emit_number_refused(f, temps, temp)
     if: status != 0
         return: status
+    if: lm_graph_literal_int_tree(g, tree) = 0
+        c.lmx_expr_free(tree)
+        return: lm_graph_emit_runtime_expr(g, f, scope, holder, index, index + 1U, temps, temp)
+    ---
     status := lm_graph_emit_tree(g, f, scope, tree, temps, decl_names, decl_slots, decl_n, temp)
     c.lmx_expr_free(tree)
     return: status
+end: lm_graph_emit_chain
 
 fn: lm_graph_emit_expr (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: root; c.Lmx@: expr; size_t: from; size_t: to; int@: temps; char@@: decl_names; size_t@: decl_slots; size_t: decl_n; int@: temp) int
     if: to != from + 1U

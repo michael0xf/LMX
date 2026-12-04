@@ -1,0 +1,43 @@
+Observed:
+    unsigned: value 0U
+    int: truth_value 0
+    int: calls 0
+
+D:
+    unsigned: x 3U
+
+[]unsigned: items [0U]
+
+fn: provide () unsigned
+    Observed\calls := Observed\calls + 1
+    unsigned: value 3U
+    return: value
+end: provide
+
+Trial:
+    grouped_literal:
+        unsigned: u 3U
+        Observed\value := u + ((1))
+    grouped_name:
+        unsigned: u 3U
+        Observed\value := ((u)) + 1
+    suffix:
+        unsigned: u 3U
+        Observed\value := u + 1U
+    path_value:
+        Observed\value := D\x + 1
+    index_value:
+        items[0] := 3U
+        Observed\value := items[0] + 1
+    dereferenced:
+        unsigned: u 3U
+        @unsigned: p @u
+        Observed\value := \p + 1
+    call_value:
+        Observed\value := provide() + 1
+    comparison:
+        unsigned: u 3U
+        Observed\truth_value := (u = 3) && (u < 4) && (4 > u) && (u <= 3) && (3 >= u) && (u != 4)
+    truth:
+        unsigned: u 3U
+        Observed\truth_value := u || provide()

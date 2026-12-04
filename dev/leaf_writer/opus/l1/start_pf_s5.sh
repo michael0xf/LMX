@@ -14,7 +14,7 @@ L=$1
 REF=${3:-}
 [[ $L =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]] || { echo "invalid label: $L" >&2; exit 2; }
 if [[ $# == 3 && ! $REF =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]]; then echo "invalid reference label" >&2; exit 2; fi
-R=C:/Nyasha_Planet/LMX
+. "$(dirname "${BASH_SOURCE[0]}")/host.sh"   # R (this checkout), LW_HOST, PYBIN, LW_GUARD: the host-dependent parts (host.sh)
 D=$R/dev/leaf_writer/opus/l1
 O=$R/build2/opus-lw
 X=$O/head-$L
@@ -56,6 +56,17 @@ Y=${X}-s5; mkdir -p $Y || exit 4
 S5=""; for e in sonnet helper haiku; do git cat-file -e "$REV:dev/pointer_forms/$e/s5" 2>/dev/null && S5="$S5 dev/pointer_forms/$e/s5"; done
 echo "S5:$S5" >> $O/$L-overlay.out
 [ -n "$S5" ] && { git archive "$REV" $S5 | tar -x -C $Y || { echo "S5 ARCHIVE FAILED" >> $O/$L-overlay.out; exit 4; }; }
+# sonnet, 4 Dec 2026: on Linux the s5 sources (the base stage s3-01 under them) have no POSIX branch in the kernel clock, deadline and manager, and the
+# recipe has no compiler choice; Astra's Linux delivery merged into them (dev/linux_bootstrap/sonnet/WSL-BUILD.md) is laid on top as one more overlay,
+# taken from HEAD like the others. LW_EXTRA_OVERLAY (repo-relative folders, blank-separated, laid last) names such overlays: it defaults to that folder
+# on Linux and to nothing on Windows; LW_EXTRA_OVERLAY= (empty) lays none.
+if [[ -z ${LW_EXTRA_OVERLAY+x} && $LW_HOST == linux ]]; then LW_EXTRA_OVERLAY=dev/linux_bootstrap/sonnet/astra_port; fi
+EXTRA_ARGS=""
+for d in ${LW_EXTRA_OVERLAY:-}; do
+  git archive "$REV" "$d" | tar -x -C $X || { echo "EXTRA ARCHIVE FAILED $d" >> $O/$L-overlay.out; exit 4; }
+  EXTRA_ARGS="$EXTRA_ARGS $X/$d"
+done
+echo "EXTRA:${LW_EXTRA_OVERLAY:-}" >> $O/$L-overlay.out
 # opus, 2026-12-04 (seed/README.md): when the base stage of build2/ is missing, or LW_SEED_ONLY=1, the base stage and the
 # other build2 inputs come from the seed build (tools/build_from_seed.sh; LW_SEED_ONLY=1 or a list such as FE0,T1,BASE names
 # the inputs taken from it even where build2 holds them); lw_build.sh and lw_selftests.sh get its seed.env
@@ -72,9 +83,9 @@ if [[ ",${LW_SEED_ONLY:-}," == *,1,* || ",${LW_SEED_ONLY:-}," == *,BASE,* || ( -
   export LW_BASE_STAGE=$LW_SEED_BASE
   echo "SEED $LW_SEED_ENV" >> $O/$L-overlay.out
 fi
-python -I $D/overlay_tree.py $R $X/dev/leaf_writer/opus/l1/tree1c "$TREE" $X/dev/leaf_writer/sonnet/l1_3 $X/dev/leaf_writer/helper/l1_3 \
-  $X/dev/leaf_writer/haiku/l1_3 $(for e in sonnet helper haiku; do [ -d $X/dev/pointer_forms/$e ] && echo $X/dev/pointer_forms/$e; done) $(for e in sonnet helper haiku; do [ -d $Y/dev/pointer_forms/$e/s5 ] && echo $Y/dev/pointer_forms/$e/s5; done) >> $O/$L-overlay.out 2>&1 || { echo "OVERLAY FAILED" >> $O/$L-overlay.out; exit 4; }
-python -I $D/check_dedent.py $(find "$TREE" -name "*.lm2") >> $O/$L-overlay.out 2>&1 \
+$PYBIN -I $D/overlay_tree.py $R $X/dev/leaf_writer/opus/l1/tree1c "$TREE" $X/dev/leaf_writer/sonnet/l1_3 $X/dev/leaf_writer/helper/l1_3 \
+  $X/dev/leaf_writer/haiku/l1_3 $(for e in sonnet helper haiku; do [ -d $X/dev/pointer_forms/$e ] && echo $X/dev/pointer_forms/$e; done) $(for e in sonnet helper haiku; do [ -d $Y/dev/pointer_forms/$e/s5 ] && echo $Y/dev/pointer_forms/$e/s5; done) $EXTRA_ARGS >> $O/$L-overlay.out 2>&1 || { echo "OVERLAY FAILED" >> $O/$L-overlay.out; exit 4; }
+$PYBIN -I $D/check_dedent.py $(find "$TREE" -name "*.lm2") >> $O/$L-overlay.out 2>&1 \
   || { echo "DEDENT FAILED" >> $O/$L-overlay.out; exit 4; }
 for f in src/l2src/lmx_graph.lm2 src/l2src/lmx_graph_run.lm2 src/l2src/lmx_walk_values.lm2 src/l2src/l2_graph_tool.lm2; do
   echo "$f $(sha256sum "$TREE/$f" | cut -c1-16)" >> $O/$L-overlay.out
@@ -99,7 +110,11 @@ fi
 bash "$D/lw_build.sh" "$L" "$TREE" > "$O/$L-build.out" 2>&1 || exit 3
 bash "$D/lw_selftests.sh" "$L" > "$O/$L-selftests.out" 2>&1
 SELF_RC=$?
-bash $D/run_lw_parts.sh $L > $O/chain-$L-parts.out 2>&1
-PARTS_RC=$?
+if [[ -n ${LW_SKIP_PARTS:-} ]]; then   # sonnet, 4 Dec 2026: a build and its kernel self-tests only, without the wide graph set
+  PARTS_RC=0; echo "parts skipped (LW_SKIP_PARTS)" > $O/chain-$L-parts.out
+else
+  bash $D/run_lw_parts.sh $L > $O/chain-$L-parts.out 2>&1
+  PARTS_RC=$?
+fi
 (( SELF_RC == 0 )) || exit "$SELF_RC"
 exit "$PARTS_RC"

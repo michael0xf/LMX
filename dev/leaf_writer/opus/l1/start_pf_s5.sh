@@ -19,7 +19,7 @@ D=$R/dev/leaf_writer/opus/l1
 O=$R/build2/opus-lw
 X=$O/head-$L
 # opus, 2026-12-04: the generated overlay tree is a build output (the author's rule of 4 Dec: no development work in
-# build2/, no build output in dev/): build2/opus-lw/tree-src-LABEL. The old place dev/.../l1/tree-LABEL still counts as a used label.
+# build2/, no build output in dev/): build2/opus-lw/tree-src-LABEL.
 TREE=$O/tree-src-$L
 if [[ -n $REF ]]; then
   SEED=$O/stage-$REF/opus-$REF-feh01/l2trans.exe
@@ -28,7 +28,7 @@ if [[ -n $REF ]]; then
 fi
 LOCK=$R/build2/codex_fix250generationchain01/runs/fable-m10-call-forms-20261116-01/fable/tz-20261121/machine.lock.d
 cd $R || exit 2
-for path in "$D/tree-$L" "$O/tree-src-$L" "$O/stage-$L" "$O/$L" "$X" "${X}-s5" "$O/$L-overlay.out"; do
+for path in "$O/tree-src-$L" "$O/stage-$L" "$O/$L" "$X" "${X}-s5" "$O/$L-overlay.out"; do
   [[ ! -e $path ]] || { echo "label $L already used: $path" >&2; exit 4; }
 done
 until [ ! -e "$LOCK" ]; do sleep 2; done

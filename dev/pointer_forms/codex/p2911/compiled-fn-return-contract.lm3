@@ -1,0 +1,30 @@
+Seen:
+    size_t: before 0U
+    size_t: after 0U
+    int: edited 0
+end: Seen
+Wide:
+    size_t: n 3000000000U
+end: Wide
+fn: physical () size_t
+    return: Wide\n
+end: physical
+fn: narrow () int
+    return: 1
+end: narrow
+Trial:
+    Seen\before := physical()
+    physical[1] := narrow[1]
+    Seen\edited := 1
+    Seen\after := physical()
+end: Trial
+fn: drive () int
+    Seen\before := physical()
+    physical[1] := narrow[1]
+    Seen\edited := 1
+    Seen\after := physical()
+    return: 0
+end: drive
+Nested:
+    drive()
+end: Nested

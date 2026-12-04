@@ -2886,6 +2886,14 @@ fn: lmx_graph_work_open_parts (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; c.Lmx
     return: lmx_graph_work_open_chosen(g, code, data, body, result, result_description, frame, 0)
 end: lmx_graph_work_open_parts
 
+# The generated adapter supplies its result contract. Only CODE and DATA are live occurrences.
+fn: lmx_graph_work_open_compiled (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; char@: result; c.LmxGraphFrame@: frame) int
+    c.Lmx@: body code
+    if: c.lmx_graph_method(g, code) != 0
+        body := c.lmx_graph_method_code(g, code)
+    return: lmx_graph_work_open_parts(g, code, data, body, result, 0, frame)
+end: lmx_graph_work_open_compiled
+
 # The launch of code over data by the parts code itself carries: a callable has data, code and result
 # description; an ordinary Structure is its own body and receives the result
 # contract of its DATA. Both use the same body scan and data map. A child named
@@ -6832,6 +6840,14 @@ fn: lmx_graph_bind_call (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@: ex
     return: lmx_graph_bind_call_mode(g, code, expression, bindings, 0)
 end: lmx_graph_bind_call
 
+fn: lmx_graph_bind_call_variant (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@: expression; size_t@: bindings; c.Lmx@: variant) int
+    if: variant = 0
+        return: lmx_graph_bind_call(g, scope, code, expression, bindings)
+    if: bindings != 0
+        bindings[c.lmx_graph_count(expression)] := 0U
+    return: lmx_graph_bind_call_mode(g, code, expression, bindings, 1)
+end: lmx_graph_bind_call_variant
+
 # A source-local F, proved by its exact written declaration and the current namespace.
 # Formals, data places and pending constructors remain runtime-selected.
 fn: lmx_graph_preflight_written (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; char@: name) c.Lmx@
@@ -10069,7 +10085,42 @@ end: lmx_graph_method_run_value
 # private places. Native and interpretation share the ordinary activation ABI; the signature graph remains intact.
 # data 0 is a launch without DATA, as the root is (the book #null-parent): an ordinary Structure executed over no
 # parent (lmx_graph_call_explicit); a callable keeps its data.
-fn: lmx_graph_invoke_selected (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; c.Lmx@: body; char@: result; c.Lmx@: result_description; @@: actuals; c.LmxWalkValue@: supplied; size_t: count; size_t@: bindings; c.LmxWalkValue@: out; c.LmxGraphOperatorCall@: selection) int
+# The physical result header can be present independently of the argument
+# header. The source spelling and witness must describe the same ABI.
+fn: lmx_graph_variant_result (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: variant) char@
+    if: variant = 0
+        return: 0
+    c.LmxArena@: owner c.lmx_range_home(g\arena, (cast: (@) code))
+    if: owner = 0 || owner\graph_metadata = 0
+        return: 0
+    c.LmxGraph@: home (cast: (c.LmxGraph@) owner\graph_metadata)
+    c.Lmx@: signature (cast: (c.Lmx@) c.lmx_graph_value_in(owner, variant, 0U))
+    c.Lmx@: args 0
+    c.Lmx@: returns 0
+    int: answer 0
+    @: source void 0
+    @: witness void 0
+    @: description void 0
+    if: c.lmx_callable_headers_at(owner, signature, 0U, 1U, @ args, @ returns, @ answer) != c.LMX_WALK_OK || c.lmx_graph_count(returns) != 1U
+        return: 0
+    if: c.lmx_callable_entry(owner, returns, 0U, @ source, @ witness) != 0
+        return: 0
+    char@: word c.lmx_graph_word_text(home, source)
+    const: (c.LmxScalarABI@: abi c.lmx_graph_scalar_binding(word, @ description))
+    c.LmxPool@: pool lmx_graph_scalar_pool(home, witness)
+    if: abi = 0 || pool = 0 || pool\scalar_abi != abi
+        return: 0
+    return: word
+end: lmx_graph_variant_result
+
+fn: lmx_graph_native_result_variant (c.LmxGraph@: g; c.Lmx@: code) c.Lmx@
+    c.Lmx@: variant c.lmx_native_variant(g\arena, code)
+    if: lmx_graph_variant_result(g, code, variant) = 0
+        return: 0
+    return: variant
+end: lmx_graph_native_result_variant
+
+fn: lmx_graph_invoke_selected (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; c.Lmx@: body; char@: result; c.Lmx@: result_description; @@: actuals; c.LmxWalkValue@: supplied; size_t: count; size_t@: bindings; c.LmxWalkValue@: out; c.LmxGraphOperatorCall@: selection; c.Lmx@@: chosen) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     c.Lmx@: statement 0
     @@: refs void 0
@@ -10116,9 +10167,22 @@ fn: lmx_graph_invoke_selected (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; c.Lmx
     if: status != 0
         return: status
     # A method's entry executes its own CODE part. Explicit call(F) chooses F itself.
-    # A place-demanding operator and structural results still use the interpreter here.
-    if: selection = 0 && (c.lmx_graph_method(g, code) = 0 || body = c.lmx_graph_method_code(g, code)) && ((result = 0 && result_description = 0) || c.lmx_graph_method(g, code) != 0)
-        variant := c.lmx_native_variant(g\arena, code)
+    if: selection = 0 && (c.lmx_graph_method(g, code) = 0 || body = c.lmx_graph_method_code(g, code))
+        if: chosen = 0
+            variant := c.lmx_native_variant(g\arena, code)
+        else:
+            variant := chosen[0]
+        ---
+    ---
+    char@: compiled_result lmx_graph_variant_result(g, code, variant)
+    if: compiled_result != 0
+        result := compiled_result
+        result_description := 0
+    else:
+        if: c.lmx_graph_method(g, code) = 0 && (result != 0 || result_description != 0)
+            variant := 0
+        ---
+    ---
     c.lmx_walk_value_clear(@ result_value)
     c.lmx_walk_value_clear(@ destination_value)
     width := lmx_graph_formal_width(g, data)
@@ -10249,7 +10313,7 @@ fn: lmx_graph_invoke_selected (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; c.Lmx
 end: lmx_graph_invoke_selected
 
 fn: lmx_graph_invoke_data_value (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; c.Lmx@: body; char@: result; c.Lmx@: result_description; @@: actuals; c.LmxWalkValue@: supplied; size_t: count; size_t@: bindings; c.LmxWalkValue@: out) int
-    return: lmx_graph_invoke_selected(g, code, data, body, result, result_description, actuals, supplied, count, bindings, out, 0)
+    return: lmx_graph_invoke_selected(g, code, data, body, result, result_description, actuals, supplied, count, bindings, out, 0, 0)
 end: lmx_graph_invoke_data_value
 
 fn: lmx_graph_invoke_value (c.LmxGraph@: g; c.Lmx@: code; @@: actuals; size_t: count; c.LmxWalkValue@: out) int
@@ -10266,6 +10330,14 @@ fn: lmx_graph_invoke_values (c.LmxGraph@: g; c.Lmx@: code; c.LmxWalkValue@: actu
         return: 5
     return: lmx_graph_invoke_data_value(g, code, c.lmx_graph_method_data(g, code), c.lmx_graph_method_code(g, code), c.lmx_graph_word_text(g, c.lmx_graph_method_return(g, code)), 0, 0, actuals, count, bindings, out)
 end: lmx_graph_invoke_values
+
+fn: lmx_graph_invoke_values_variant (c.LmxGraph@: g; c.Lmx@: code; c.LmxWalkValue@: actuals; size_t: count; size_t@: bindings; c.LmxWalkValue@: out; c.Lmx@: variant) int
+    if: variant = 0
+        return: lmx_graph_invoke_values(g, code, actuals, count, bindings, out)
+    if: count != 0U && actuals = 0
+        return: 5
+    return: lmx_graph_invoke_selected(g, code, c.lmx_graph_method_data(g, code), c.lmx_graph_method_code(g, code), 0, 0, 0, actuals, count, bindings, out, 0, @ variant)
+end: lmx_graph_invoke_values_variant
 
 fn: lmx_graph_invoke (c.LmxGraph@: g; c.Lmx@: code; @@: actuals; size_t: count; int@: out) int
     c.LmxWalkValue: result
@@ -10407,11 +10479,15 @@ fn: lmx_graph_call_single (c.LmxGraph@: g; c.Lmx@: code; @: given; int@: out) in
     return: status
 end: lmx_graph_call_single
 
-fn: lmx_graph_eval_call_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: expression; c.Lmx@: code; c.LmxWalkValue@: out) int
+fn: lmx_graph_eval_call_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: expression; c.Lmx@: code; int: want_result; c.LmxWalkValue@: out) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     size_t: count (cast: (size_t) c.lmx_graph_count(expression))
     size_t: i 0U
     c.Lmx@: data c.lmx_graph_method_data(g, code)
+    c.Lmx@: variant lmx_graph_native_result_variant(g, code)
+    if: want_result != 0 && variant = 0 && c.lmx_graph_has_result(g, code) = 0
+        return: 5
+    c.LmxArena@: variant_owner 0
     size_t: width lmx_graph_formal_width(g, data)
     if: width < count
         width := count
@@ -10422,13 +10498,17 @@ fn: lmx_graph_eval_call_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: expression
     c.LmxExecutionRoots: actual_roots
     c.LmxExecutionRoots: scope_roots
     c.LmxExecutionRoots: write_roots
+    c.LmxExecutionRoots: variant_roots
     c.LmxExecutionRoots@: roots_mark c.lmx_execution_roots_mark(g\arena)
     # Earlier actuals remain live while a later actual calls arbitrary code.
     # The calloc span starts empty; admission fills each existing slot once.
     c.lmx_execution_roots_push(g\arena, @ scope_roots, 0, 0U, 0, 0U, (cast: (@) scope), 0)
     c.lmx_execution_roots_push(g\arena, @ actual_roots, (cast: (@) values), width, 0, 0U, (cast: (@) code), 0)
+    if: variant != 0
+        variant_owner := c.lmx_range_home(g\arena, (cast: (@) code))
+        c.lmx_execution_roots_push(variant_owner, @ variant_roots, 0, 0U, 0, 0U, (cast: (@) variant), 0)
     if: values != 0 && bindings != 0
-        status := lmx_graph_bind_call(g, scope, code, expression, bindings)
+        status := lmx_graph_bind_call_variant(g, scope, code, expression, bindings, variant)
     c.LmxGraphActualWrites: writes
     @: prior void (cast: (@) g\actual_writes)
     c.memset((cast: (@) (@ writes)), 0, c.sizeof(c.LmxGraphActualWrites))
@@ -10452,7 +10532,9 @@ fn: lmx_graph_eval_call_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: expression
         ---
     ---
     if: status = 0
-        status := lmx_graph_invoke_values(g, code, values, count, bindings, out)
+        status := lmx_graph_invoke_values_variant(g, code, values, count, bindings, out, variant)
+    if: variant_owner != 0
+        c.lmx_execution_roots_remove(variant_owner, @ variant_roots)
     c.lmx_execution_roots_restore(g\arena, roots_mark)
     c.free((cast: (@) values))
     c.free((cast: (@) bindings))
@@ -11650,7 +11732,7 @@ fn: lmx_graph_apply_selected (c.LmxGraph@: g; c.Lmx@: scope; size_t@: tree; c.Lm
         right_side\caller := active
     ---
     c.lmx_walk_value_clear(out)
-    status := lmx_graph_invoke_selected(g, code, data, code, result, described, 0, 0, 0U, 0, out, @ selection)
+    status := lmx_graph_invoke_selected(g, code, data, code, result, described, 0, 0, 0U, 0, out, @ selection, 0)
     if: status = 0 && out\present = 0
         return: 5
     return: status
@@ -12557,6 +12639,40 @@ fn: lmx_graph_structure_result (c.LmxGraph@: g; c.Lmx@: data; char@@: result; c.
     ---
     return: 0
 
+# The lowering reads the result from the selected occurrence once. Only a
+# scalar contract has a physical result witness in this producer.
+fn: lmx_graph_compile_return_word (c.LmxGraph@: g; c.Lmx@: code) char@
+    char@: word 0
+    @: description void 0
+    if: c.lmx_graph_method(g, code) != 0
+        word := c.lmx_graph_word_text(g, c.lmx_graph_method_return(g, code))
+    else:
+        word := lmx_graph_data_result(g, (cast: (c.Lmx@) code\parent))
+    ---
+    if: c.lmx_graph_scalar_binding(word, @ description) = 0
+        return: 0
+    return: word
+end: lmx_graph_compile_return_word
+
+# The result builder consumes the spelling emitted by the translator. It
+# never consults the callable's live return slot, even at installation time.
+fn: lmx_graph_compiled_signature (c.LmxGraph@: g; char@: word) c.Lmx@
+    @: description void 0
+    const: (c.LmxScalarABI@: abi c.lmx_graph_scalar_binding(word, @ description))
+    if: abi = 0
+        return: 0
+    c.Lmx@: signature c.lmx_graph_lmx(g, 0, 2U)
+    c.Lmx@: returns c.lmx_graph_lmx(g, signature, 1U)
+    c.Lmx@: row c.lmx_graph_lmx(g, returns, 2U)
+    @: source void c.lmx_graph_word_of(g, word)
+    @: witness void c.lmx_arena_scalar_cells_profiled(g\arena, c.LMX_TYPE_FOREIGN, 0, abi, 1U)
+    if: signature = 0 || returns = 0 || row = 0 || source = 0 || witness = 0
+        return: 0
+    if: c.lmx_graph_put_in(g, row, 0U, source) != 0 || c.lmx_graph_put_in(g, row, 1U, witness) != 0 || c.lmx_graph_put_in(g, returns, 0U, (cast: (@) row)) != 0 || c.lmx_graph_put_in(g, signature, 1U, (cast: (@) returns)) != 0
+        return: 0
+    return: signature
+end: lmx_graph_compiled_signature
+
 # A program link is a typed computed value or a bare reference to a named Structure.
 # The internal LMX carrier is shared with anonymous groups, which keep their own boundary.
 fn: lmx_graph_actual_link (c.LmxGraph@: g; @: raw; c.LmxWalkValue@: value) c.Lmx@
@@ -13142,6 +13258,18 @@ end: lmx_graph_eval_structural
 # Written actual fields have their own scope. Their receiving places are those
 # of the already chosen DATA, and their CODE identity is fixed before a field runs.
 fn: lmx_graph_eval_structural_fields (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@: data; c.Lmx@: expression; int: want_result; c.LmxWalkValue@: out) int
+    c.Lmx@: variant lmx_graph_native_result_variant(g, code)
+    if: variant = 0
+        return: lmx_graph_eval_structural_fields_in(g, scope, code, data, expression, want_result, out, 0)
+    c.LmxArena@: owner c.lmx_range_home(g\arena, (cast: (@) code))
+    c.LmxExecutionRoots: roots
+    c.lmx_execution_roots_push(owner, @ roots, 0, 0U, 0, 0U, (cast: (@) variant), 0)
+    int: status lmx_graph_eval_structural_fields_in(g, scope, code, data, expression, want_result, out, variant)
+    c.lmx_execution_roots_remove(owner, @ roots)
+    return: status
+end: lmx_graph_eval_structural_fields
+
+fn: lmx_graph_eval_structural_fields_in (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@: data; c.Lmx@: expression; int: want_result; c.LmxWalkValue@: out; c.Lmx@: variant) int
     char@: result 0
     c.Lmx@: described 0
     c.LmxGraphActuals: storage
@@ -13163,7 +13291,9 @@ fn: lmx_graph_eval_structural_fields (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: cod
     status := lmx_graph_receive_data(g, data, @ received, @ received_roots)
     if: status != 0
         return: status
-    lmx_graph_structure_result(g, data, @ result, @ described)
+    result := lmx_graph_variant_result(g, code, variant)
+    if: result = 0
+        lmx_graph_structure_result(g, data, @ result, @ described)
     if: want_result != 0 && result = 0 && described = 0
         lmx_graph_release_data(g, @ received)
         return: 5
@@ -13210,7 +13340,7 @@ fn: lmx_graph_eval_structural_fields (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: cod
             actuals\used := lmx_graph_collect_actual_values(@ writes, (cast: (c.LmxWalkValue@) actuals\values), (cast: (size_t@) actuals\bindings))
         ---
         if: status = 0
-            status := lmx_graph_run_prepared(g, code, data, (cast: (c.LmxWalkValue@) actuals\values), (cast: (size_t) actuals\used), (cast: (size_t@) actuals\bindings), want_result, out)
+            status := lmx_graph_run_prepared(g, code, data, (cast: (c.LmxWalkValue@) actuals\values), (cast: (size_t) actuals\used), (cast: (size_t@) actuals\bindings), want_result, out, variant)
         ---
     ---
     c.lmx_execution_roots_restore(g\arena, mark)
@@ -13221,7 +13351,7 @@ fn: lmx_graph_eval_structural_fields (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: cod
     lmx_graph_dispose_actual_writes(@ writes)
     lmx_graph_release_data(g, @ received)
     return: status
-end: lmx_graph_eval_structural_fields
+end: lmx_graph_eval_structural_fields_in
 
 # The same selected head uses the existing callable binder/admission, or the
 # ordinary launch contract. A value context requires a declared result before
@@ -13275,9 +13405,7 @@ fn: lmx_graph_eval_application_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: app
     if: status != 0
         return: status
     if: c.lmx_graph_fn_result(g, target) != 0
-        if: want_result != 0 && c.lmx_graph_has_result(g, (cast: (c.Lmx@) target)) = 0
-            return: 5
-        return: lmx_graph_eval_call_value(g, scope, args, (cast: (c.Lmx@) target), out)
+        return: lmx_graph_eval_call_value(g, scope, args, (cast: (c.Lmx@) target), want_result, out)
     return: lmx_graph_eval_structural(g, scope, (cast: (c.Lmx@) target), (cast: (c.Lmx@) args), want_result, out, bound)
 end: lmx_graph_eval_application_value
 
@@ -13670,26 +13798,38 @@ end: lmx_graph_launch_structure_values
 fn: lmx_graph_launch_prepared (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; c.LmxWalkValue@: supplied; size_t: count; size_t@: bindings; int: want_result; c.LmxWalkValue@: out) int
     c.LmxGraphReceivedData: view
     c.LmxExecutionRoots: roots
+    c.LmxExecutionRoots: variant_roots
+    c.Lmx@: variant lmx_graph_native_result_variant(g, code)
+    c.LmxArena@: owner 0
+    if: variant != 0
+        owner := c.lmx_range_home(g\arena, (cast: (@) code))
+        c.lmx_execution_roots_push(owner, @ variant_roots, 0, 0U, 0, 0U, (cast: (@) variant), 0)
     int: status lmx_graph_receive_data(g, data, @ view, @ roots)
-    if: status != 0
-        return: status
-    status := lmx_graph_run_prepared(g, code, data, supplied, count, bindings, want_result, out)
-    lmx_graph_release_data(g, @ view)
+    if: status = 0
+        status := lmx_graph_run_prepared(g, code, data, supplied, count, bindings, want_result, out, variant)
+        lmx_graph_release_data(g, @ view)
+    ---
+    if: owner != 0
+        c.lmx_execution_roots_remove(owner, @ variant_roots)
     return: status
 end: lmx_graph_launch_prepared
 
-fn: lmx_graph_run_prepared (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; c.LmxWalkValue@: supplied; size_t: count; size_t@: bindings; int: want_result; c.LmxWalkValue@: out) int
+fn: lmx_graph_run_prepared (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; c.LmxWalkValue@: supplied; size_t: count; size_t@: bindings; int: want_result; c.LmxWalkValue@: out; c.Lmx@: variant) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     c.Lmx@: described 0
     char@: result 0
     int: status 0
     if: state = 0
         return: 5
-    lmx_graph_structure_result(g, data, @ result, @ described)
+    if: variant = 0
+        variant := c.lmx_native_variant(g\arena, code)
+    result := lmx_graph_variant_result(g, code, variant)
+    if: result = 0
+        lmx_graph_structure_result(g, data, @ result, @ described)
     # A consumed value with no described result is refused before any effect.
     if: want_result != 0 && result = 0 && described = 0
         return: 5
-    status := lmx_graph_invoke_data_value(g, code, data, code, result, described, 0, supplied, count, bindings, out)
+    status := lmx_graph_invoke_selected(g, code, data, code, result, described, 0, supplied, count, bindings, out, 0, @ variant)
     if: status != 0
         return: status
     if: want_result = 0
@@ -13760,7 +13900,7 @@ fn: lmx_graph_call_explicit (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: chosen; int:
             ---
         ---
         if: status = 0
-            status := lmx_graph_run_prepared(g, chosen, data, values, count, bindings, want_result, out)
+            status := lmx_graph_run_prepared(g, chosen, data, values, count, bindings, want_result, out, 0)
         c.lmx_execution_roots_restore(g\arena, roots_mark)
     ---
     c.free((cast: (@) values))

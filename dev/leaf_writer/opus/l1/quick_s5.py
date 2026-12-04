@@ -61,6 +61,10 @@ def checked_copy(source, destination, digest):
         raise ValueError(f"reference file differs from its build record: {source}")
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_bytes(data)
+    # coder, 2026-12-04: a reused executable must stay executable -- lw_build.sh asks `-x` of the copied tool, and on
+    # POSIX a file written anew has no execute bit (linux-s5-06 stopped with "no new tool" after "quick reuse reuse
+    # reuse"). On Windows the mode carries nothing.
+    destination.chmod(source.stat().st_mode & 0o777)
 
 
 def phase_exit(directory, label, phase):

@@ -445,6 +445,8 @@ fn: l1_binds_native (char@: path; char@: name) int
             # The native binding of the occurrence is its explicit installation, written in its own section.
             if: (cast: (char@) (c.strstr(sec, "lmx_native_install(l2_program_arena, l2_entry_leaf, "))) != 0
                 r := 1
+            if: (cast: (char@) (c.strstr(sec, "lmx_native_install_spec(l2_program_arena, l2_entry_leaf, "))) != 0
+                r := 1
             if: next != 0
                 next[0] := (cast: (char) 108)
             sec := c.strstr(sec + 1, head)
@@ -2402,7 +2404,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     char@@: checks_names c.calloc(5U, sizeof(char@))
     char@@: convert_impl_names c.calloc(72U, sizeof(char@))
     char@@: language_names c.calloc(3U, sizeof(char@))
-    char@@: graph_names c.calloc(171U, sizeof(char@))
+    char@@: graph_names c.calloc(172U, sizeof(char@))
     char@@: graph_run_names c.calloc(121U, sizeof(char@))
     char@: src txt_path(stage, "src")
     if: list_names = 0 || range_names = 0 || pool_names = 0 || block_names = 0 || arena_names = 0 || src = 0
@@ -2511,6 +2513,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     graph_names[168] := "lmx_expr_update_form"
     graph_names[169] := "lmx_expr_conditional_form"
     graph_names[170] := "lmx_graph_variant_place_spec"
+    graph_names[171] := "lmx_native_install_spec"
     graph_names[58] := "lmx_graph_index_form"
     graph_names[59] := "lmx_graph_index"
     graph_names[60] := "lmx_graph_index_write"
@@ -3699,7 +3702,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     language_names[2] := "lmx_language_call_word"
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_language_words", language_names, 3, 1) != 0
         return: 1
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 171, 1) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 172, 1) != 0
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 121, 1) != 0
         return: 1

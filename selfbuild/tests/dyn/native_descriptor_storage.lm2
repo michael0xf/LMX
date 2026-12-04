@@ -53,7 +53,7 @@ fn: nd_copy () int
         return: 103
     if: c.lmx_native_descriptor(@ source, code) != 0 || c.lmx_native_entry(@ source, code) != 0
         return: 104
-    if: c.lmx_native_install(@ source, code, (cast: (c.LmxPrimitiveEntry) c.nd_entry), code, "linked-test", "nd_entry", "native_descriptor_storage.lm1", 0, 0) != 0
+    if: c.lmx_native_install(@ source, code, (cast: (c.LmxPrimitiveEntry) c.nd_entry), code, "linked-test", "nd_entry", "native_descriptor_storage.lm1", 0) != 0
         return: 105
     @: description c.Lmx c.lmx_native_descriptor(@ source, code)
     if: description = 0 || description = code || description != c.lmx_native_descriptor(@ source, code) || description\parent != 0 || c.lmx_graph_count(code) != 1U || c.lmx_graph_get_in(gs, code, 0U) != payload || c.lmx_graph_call(gs, code) != 77
@@ -74,7 +74,7 @@ fn: nd_copy () int
         return: 111
     if: nd_text_is(@ destination, (cast: (@: c.Lmx) c.lmx_graph_get_in(gd, variant, 2U)), "linked-test") = 0 || nd_text_is(@ destination, (cast: (@: c.Lmx) c.lmx_graph_get_in(gd, variant, 3U)), "nd_entry") = 0 || nd_text_is(@ destination, (cast: (@: c.Lmx) c.lmx_graph_get_in(gd, variant, 4U)), "native_descriptor_storage.lm1") = 0 || c.lmx_graph_get_in(gd, variant, 5U) != 0
         return: 115
-    if: c.lmx_native_install(@ receiver, existing, (cast: (c.LmxPrimitiveEntry) c.nd_entry), 0, 0, 0, 0, 0, 0) != 0 || c.lmx_arena_attach(@ receiver, @ destination) != 0
+    if: c.lmx_native_install(@ receiver, existing, (cast: (c.LmxPrimitiveEntry) c.nd_entry), 0, 0, 0, 0, 0) != 0 || c.lmx_arena_attach(@ receiver, @ destination) != 0
         return: 112
     if: c.lmx_arena_release(@ destination) != 0 || c.lmx_native_descriptor(@ receiver, copied_code) != copied_description || c.lmx_graph_call(gr, copied_code) != 77 || c.lmx_native_entry(@ receiver, existing) != (cast: (c.LmxPrimitiveEntry) c.nd_entry)
         return: 113
@@ -173,7 +173,7 @@ fn: nd_failed_copy () int
     @: opaque void c.malloc(1U)
     if: root = 0 || bad = 0 || good = 0 || existing = 0 || opaque = 0 || c.lmx_graph_put_in(gs, root, 0U, (cast: (@: void) bad)) != 0 || c.lmx_graph_put_in(gs, root, 1U, (cast: (@: void) good)) != 0
         return: 142
-    if: c.lmx_native_install(@ source, bad, (cast: (c.LmxPrimitiveEntry) c.nd_entry), 0, 0, 0, 0, 0, 0) != 0 || c.lmx_native_install(@ source, good, (cast: (c.LmxPrimitiveEntry) c.nd_entry), 0, 0, 0, 0, 0, 0) != 0 || c.lmx_native_install(@ destination, existing, (cast: (c.LmxPrimitiveEntry) c.nd_entry), 0, 0, 0, 0, 0, 0) != 0
+    if: c.lmx_native_install(@ source, bad, (cast: (c.LmxPrimitiveEntry) c.nd_entry), 0, 0, 0, 0, 0) != 0 || c.lmx_native_install(@ source, good, (cast: (c.LmxPrimitiveEntry) c.nd_entry), 0, 0, 0, 0, 0) != 0 || c.lmx_native_install(@ destination, existing, (cast: (c.LmxPrimitiveEntry) c.nd_entry), 0, 0, 0, 0, 0) != 0
         return: 143
     @: description c.Lmx c.lmx_native_descriptor(@ source, bad)
     @: variant c.Lmx nd_variant(@ source, description)
@@ -217,7 +217,7 @@ fn: nd_selected_merge () int
         return: 152
     if: c.lmx_graph_put_in(gs, first_parent, 0U, (cast: (@: void) first)) != 0 || c.lmx_graph_put_in(gs, later_parent, 0U, (cast: (@: void) later)) != 0 || c.lmx_graph_put_in(gs, first_parent, 1U, c.lmx_graph_int(gs, 1234)) != 0 || c.lmx_graph_put_in(gs, later_parent, 1U, c.lmx_graph_int(gs, 5678)) != 0 || c.lmx_graph_put_in(gs, first, 0U, c.lmx_graph_int(gs, 31)) != 0 || c.lmx_graph_put_in(gs, later, 0U, c.lmx_graph_int(gs, 41)) != 0 || c.lmx_graph_put_in(gs, later, 1U, c.lmx_graph_int(gs, 42)) != 0
         return: 153
-    if: c.lmx_native_install(@ source, first, (cast: (c.LmxPrimitiveEntry) c.nd_entry), first, 0, 0, 0, 0, 0) != 0 || c.lmx_native_install(@ source, later, (cast: (c.LmxPrimitiveEntry) c.nd_entry), later, 0, 0, 0, 0, 0) != 0
+    if: c.lmx_native_install(@ source, first, (cast: (c.LmxPrimitiveEntry) c.nd_entry), first, 0, 0, 0, 0) != 0 || c.lmx_native_install(@ source, later, (cast: (c.LmxPrimitiveEntry) c.nd_entry), later, 0, 0, 0, 0) != 0
         return: 154
     @: description c.Lmx c.lmx_native_descriptor(@ source, later)
     @: variant c.Lmx nd_variant(@ source, description)
@@ -282,7 +282,7 @@ fn: nd_changed_leaf () int
     @: number void c.lmx_graph_int(g, 3)
     if: g = 0 || code = 0 || wrong = 0 || number = 0
         return: 171
-    if: c.lmx_native_install(@ arena, code, (cast: (c.LmxPrimitiveEntry) c.nd_entry), 0, 0, 0, 0, 0, 0) != 0
+    if: c.lmx_native_install(@ arena, code, (cast: (c.LmxPrimitiveEntry) c.nd_entry), 0, 0, 0, 0, 0) != 0
         return: 172
     @: description c.Lmx c.lmx_native_descriptor(@ arena, code)
     @: variant c.Lmx nd_variant(@ arena, description)
@@ -334,7 +334,7 @@ fn: nd_qualified_preflight () int
     qprofile := c.lmx_node_new_profiled(@ arena, qhold)
     if: qprofile = 0 || c.lmx_graph_put_in(g, code, 0U, c.lmx_graph_int(g, 19)) != 0 || c.lmx_graph_put_in(g, root, 0U, c.lmx_graph_int(g, 23)) != 0 || c.lmx_graph_put_in(g, root, 1U, (cast: (@: void) code)) != 0
         return: 183
-    if: c.lmx_native_install(@ arena, code, (cast: (c.LmxPrimitiveEntry) c.nd_entry), code, "linked-test", "nd_entry", "native_descriptor_storage.lm1", 0, 0) != 0
+    if: c.lmx_native_install(@ arena, code, (cast: (c.LmxPrimitiveEntry) c.nd_entry), code, "linked-test", "nd_entry", "native_descriptor_storage.lm1", 0) != 0
         return: 184
     @: description c.Lmx c.lmx_native_descriptor(@ arena, code)
     if: description = 0 || c.lmx_range_profile(@ arena, (cast: (@: void) description)) != 0
@@ -387,7 +387,7 @@ fn: nd_qualified_alias () int
     qprofile := c.lmx_node_new_profiled(@ arena, qhold)
     if: qprofile = 0 || c.lmx_graph_put_in(g, code, 0U, c.lmx_graph_int(g, 19)) != 0 || c.lmx_graph_put_in(g, root, 0U, c.lmx_graph_int(g, 23)) != 0 || c.lmx_graph_put_in(g, root, 1U, (cast: (@: void) code)) != 0
         return: 203
-    if: c.lmx_native_install(@ arena, code, (cast: (c.LmxPrimitiveEntry) c.nd_entry), code, "linked-test", "nd_entry", "native_descriptor_storage.lm1", 0, 0) != 0
+    if: c.lmx_native_install(@ arena, code, (cast: (c.LmxPrimitiveEntry) c.nd_entry), code, "linked-test", "nd_entry", "native_descriptor_storage.lm1", 0) != 0
         return: 204
     @: description c.Lmx c.lmx_native_descriptor(@ arena, code)
     if: description = 0 || c.lmx_graph_put_in(g, root, 2U, (cast: (@: void) description)) != 0

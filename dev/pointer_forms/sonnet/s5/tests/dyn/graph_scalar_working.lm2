@@ -283,7 +283,7 @@ fn: gs_pending_actuals () int
     if: pending = 0 || anchor = 0 || c.lmx_graph_reference_kind(g, anchor) != 5 || c.lmx_graph_kind(g, target) != 10
         c.fprintf(c.stderr, "pending setup Pending=%p target=%p kind=%d anchor=%p\n", (cast: (@: void) pending), target, c.lmx_graph_kind(g, target), anchor)
         return: 125
-    if: c.lmx_native_install(@arena, collect, (cast: (c.LmxPrimitiveEntry) c.gs_pending_collect), 0, 0, 0, 0, 0, 0) != 0
+    if: c.lmx_native_install(@arena, collect, (cast: (c.LmxPrimitiveEntry) c.gs_pending_collect), 0, 0, 0, 0, 0) != 0
         return: 1
     roots_before := c.lmx_execution_roots_mark(@ arena)
     c.lmx_execution_roots_push(@ arena, @ anchor_roots, 0, 0U, (cast: (@@: void) (@ anchor)), 1U, 0, 0)
@@ -493,7 +493,7 @@ fn: gs_working_check () int
     held_codes[4] := (cast: (@: void) forward_hold_code)
     roots_before := c.lmx_execution_roots_mark(@ arena)
     c.lmx_execution_roots_push(@ arena, @ code_roots, 0, 0U, held_codes, 5U, (cast: (@: void) root), 0)
-    if: c.lmx_native_install(@arena, touch_code, (cast: (c.LmxPrimitiveEntry) c.gs_touch), 0, 0, 0, 0, 0, 0) != 0
+    if: c.lmx_native_install(@arena, touch_code, (cast: (c.LmxPrimitiveEntry) c.gs_touch), 0, 0, 0, 0, 0) != 0
         return: 1
     status := c.lmx_graph_launch_value(g, 0, data, c.lmx_graph_intern("double", 6U), snapshot_code, @ returned)
     if: status != 0

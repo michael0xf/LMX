@@ -95,7 +95,7 @@ fn: nd_weak_key () int
     @: other c.LmxGraph c.lmx_graph_open(@ donor)
     @: physical_profile c.Lmx c.lmx_node_new_owned(@ arena)
     @: code c.Lmx c.lmx_node_new_profiled(@ arena, physical_profile)
-    @: description c.Lmx c.lmx_graph_native_descriptor(other, (cast: (c.LmxPrimitiveEntry) c.nd_entry), 0, 0, 0, 0, 0)
+    @: description c.Lmx c.lmx_graph_native_descriptor(other, (cast: (c.LmxPrimitiveEntry) c.nd_entry), 0, 0, 0, 0, 0, 0)
     if: g = 0 || other = 0 || physical_profile = 0 || code = 0 || description = 0 || c.lmx_arena_attach(@ arena, @ donor) != 0 || c.lmx_arena_release(@ donor) != 0
         return: 122
     if: c.lmx_native_bind(@ arena, code, description) != 0
@@ -121,7 +121,7 @@ fn: nd_table_growth () int
     if: c.lmx_arena_open(@ arena) != 0
         return: 131
     @: g c.LmxGraph c.lmx_graph_open(@ arena)
-    @: description c.Lmx c.lmx_graph_native_descriptor(g, (cast: (c.LmxPrimitiveEntry) c.nd_entry), 0, 0, 0, 0, 0)
+    @: description c.Lmx c.lmx_graph_native_descriptor(g, (cast: (c.LmxPrimitiveEntry) c.nd_entry), 0, 0, 0, 0, 0, 0)
     @@: codes c.Lmx (cast: (@@: c.Lmx) c.calloc(96U, sizeof(@)))
     size_t: i 0U
     if: g = 0 || description = 0 || codes = 0

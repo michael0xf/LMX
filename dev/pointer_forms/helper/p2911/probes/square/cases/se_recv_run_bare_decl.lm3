@@ -1,0 +1,16 @@
+# SE control: the bare empty-square head `[]: v` -- what does the same route answer?
+(
+    Observed:
+        int: done 0
+)
+sub: main () (
+    []: v
+    int: done 0
+)
+    main\data\done := 1
+main()
+int: done main\data\done
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\done := done
+observe()

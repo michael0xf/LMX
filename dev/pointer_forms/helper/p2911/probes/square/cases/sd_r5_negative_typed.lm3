@@ -1,0 +1,16 @@
+# SD D5: the negative index on a properly declared Array (the norm's v[-1] vs v[-1:] pair, section 10).
+(
+    Observed:
+        int: taken 0
+)
+sub: main () (
+    [3]int: v [7 8 9]
+    int: taken 0
+)
+    data\taken := v[-1]
+main()
+int: taken main\data\taken
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\taken := taken
+observe()

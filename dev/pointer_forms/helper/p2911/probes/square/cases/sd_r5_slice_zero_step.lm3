@@ -1,0 +1,16 @@
+# SD D5: a written slice with a zero step -- the parse must succeed, the consumer refuses the zero step.
+(
+    Observed:
+        int: done 0
+)
+sub: main () (
+    v: [3]int 7 8 9
+    int: done 0
+)
+    data\done := v[0:3:0]
+main()
+int: done main\data\done
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\done := done
+observe()

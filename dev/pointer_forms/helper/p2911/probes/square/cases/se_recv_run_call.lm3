@@ -1,0 +1,15 @@
+# SE: the explicit receiver call `[]`(items := ()) -- the norm's empty-Array constructor pair.
+(
+    Observed:
+        int: done 0
+)
+sub: main () (
+    int: done 0
+)
+    data\done := `[]`(items := ())
+main()
+int: done main\data\done
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\done := done
+observe()

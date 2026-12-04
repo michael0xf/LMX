@@ -1,0 +1,15 @@
+# SD D2: the written settings of the compact operation (axis rule + named option) in an Expression.
+(
+    Observed:
+        int: done 0
+)
+sub: main () (
+    int: done 0
+)
+    data\done := (1 [* 1:0; reduce := @min] 2)
+main()
+int: done main\data\done
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\done := done
+observe()

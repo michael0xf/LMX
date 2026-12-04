@@ -1,0 +1,9 @@
+# s1_adopt, 4 Dec 2026 (helper, Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1):
+# the word `adopt` used as a receiver (a minimal call `adopt: int 5`); the kernel has no
+# implementation of an `adopt` receiver.
+# Norm: the norm is silent about `adopt` as a receiver.
+Case:
+    int: seen 0
+    run:
+        adopt: int 5
+        data\seen := 42

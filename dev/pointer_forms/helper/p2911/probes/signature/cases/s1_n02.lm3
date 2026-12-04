@@ -1,0 +1,9 @@
+# s1_n02 — negative case N02 of docs/spec/validation/signature_expression_cases_20261124.json (helper, 4 Dec 2026)
+# Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1, section G.
+# Fragment (verbatim): `->`()
+# Norm: expected failure FxArity at the signature_constructor stage — no complete TYPE tokens at all.
+Case:
+    int: seen 0
+    run:
+        `->`()
+        data\seen := 42

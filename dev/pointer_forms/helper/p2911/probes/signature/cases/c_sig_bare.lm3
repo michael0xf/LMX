@@ -1,0 +1,8 @@
+# c_sig_bare, 4 Dec 2026 (helper, Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1):
+# the written `f :: int -> (int int)` alone, `f` NOT declared -- which answer does the kernel give,
+# and (from c_sig_fn) which name does it resolve: `f` or `::`.
+Case:
+    int: seen 0
+    run:
+        f :: int -> (int int)
+        data\seen := 42

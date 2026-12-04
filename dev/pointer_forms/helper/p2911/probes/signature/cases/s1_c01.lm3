@@ -1,0 +1,20 @@
+# s1_c01 — consumer guard C01 of docs/spec/validation/signature_expression_cases_20261124.json (helper, 4 Dec 2026)
+# Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1, section G.
+# Fragment (verbatim): S :: (int: x touch(); return: int)
+# Adaptation: the precondition "touch is an available effectful default expression" is met by the touch
+# method below, which raises the Case field touched when its body runs.
+# Norm: the DATA-only signature contract reads the formal declarations through the common immediate-field
+# mechanism; it does NOT execute touch or a body (initializer_executions 0) — touched must stay 0.
+Case:
+    int: seen 0
+    int: touched 0
+    touch:
+        return: int
+        run:
+            node\touched += 1
+            return: 1
+        end: run
+    end: touch
+    run:
+        S :: (int: x touch(); return: int)
+        data\seen := 42

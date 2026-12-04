@@ -1,0 +1,10 @@
+# c_sig_fn, 4 Dec 2026 (helper, Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1):
+# the same written `f :: int -> (int int)` with a user method `f` DECLARED. If the refusal of
+# c_sig_bare disappears here, the kernel resolved the name `f` (not `::`); if it stays, it resolved `::`.
+Case:
+    int: seen 0
+    fn: f (int: a) int
+        return: a
+    run:
+        f :: int -> (int int)
+        data\seen := 42

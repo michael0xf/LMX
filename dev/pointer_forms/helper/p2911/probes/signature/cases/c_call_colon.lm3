@@ -1,0 +1,11 @@
+# c_call_colon, 4 Dec 2026 (helper, Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1):
+# the same tokens written as the record form `x: + 1` (a NAMED record, head `x`, fields + 1):
+# the application shape of a call (lmx_graph_application_parts name branch). `x` is a declared
+# place, not a method -- the kernel reading says the call check and the run's application
+# evaluation must refuse it; this probe records which code.
+Case:
+    int: x 0
+    int: seen 0
+    run:
+        x: + 1
+        data\seen := 42

@@ -1,0 +1,10 @@
+# s1_g05 — case G05 of docs/spec/validation/signature_expression_cases_20261124.json (helper, 4 Dec 2026)
+# Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1, section G.
+# Fragment (verbatim): f0 :: `->`(int)
+# Norm: the quoted -> receiver with ONE complete result TYPE is the documented nullary form;
+# signature = no inputs, result int.
+Case:
+    int: seen 0
+    run:
+        f0 :: `->`(int)
+        data\seen := 42

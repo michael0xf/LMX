@@ -1,0 +1,12 @@
+# s1_redecl, 4 Dec 2026 (helper, Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1):
+# redeclaration of one variable on one level (`int: x 0` twice), an assignment in the run body.
+# The author was asked whether the run answer is 3 or 2; this probe records the OBSERVED code.
+# Norm: docs/spec/LMX_semantics.ru.md (the redeclaration rule; the answer code is what we record).
+# Expected by the norm: a refusal of the second declaration on one level.
+Case:
+    int: x 0
+    int: x 5
+    int: seen 0
+    run:
+        data\x := 42
+        data\seen := 42

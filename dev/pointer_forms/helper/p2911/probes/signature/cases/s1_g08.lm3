@@ -1,0 +1,22 @@
+# s1_g08 — case G08 of docs/spec/validation/signature_expression_cases_20261124.json (helper, 4 Dec 2026)
+# Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1, section G.
+# Fragment (verbatim): fFromCallable :: signature(Existing\run)
+# Adaptation: the precondition "Existing\run is an ordinary callable with exactly two int inputs and an
+# int result" is met by the Existing method below (DATA a,b; result int; body adds them once).
+# Norm: signature reflects the callable; the expression producer evaluates ONCE, the candidate body zero times;
+# signature = inputs int,int, result int.
+Case:
+    int: seen 0
+    int: body_runs 0
+    Existing:
+        int: a
+        int: b
+        return: int
+        run:
+            node\body_runs += 1
+            return: a + b
+        end: run
+    end: Existing
+    run:
+        fFromCallable :: signature(Existing\run)
+        data\seen := 42

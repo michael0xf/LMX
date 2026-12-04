@@ -1,0 +1,11 @@
+# s1_g01 — case G01 of docs/spec/validation/signature_expression_cases_20261124.json (helper, 4 Dec 2026)
+# Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1, section G.
+# Fragment (verbatim): f :: (int -> int int)
+# Norm: LMX_semantics.ru.md #fn-signature :1313-1338, #signature-arrow :3305-3323, #signature-grouping :3325-3363
+# Norm expectation: one constructor Expression supplies one descriptor; the written group stays in P0;
+# signature = inputs int,int, result int.
+Case:
+    int: seen 0
+    run:
+        f :: (int -> int int)
+        data\seen := 42

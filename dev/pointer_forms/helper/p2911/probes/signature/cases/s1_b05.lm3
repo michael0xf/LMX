@@ -1,0 +1,10 @@
+# s1_b05 — shape guard B05 of docs/spec/validation/signature_expression_cases_20261124.json (helper, 4 Dec 2026)
+# Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1, section G.
+# Fragment (verbatim): int -> (int int) int
+# Norm: TWO right occurrences — the group (int int) stays one occurrence among ordinary right arguments;
+# the arrow does not merge them.
+Case:
+    int: seen 0
+    run:
+        int -> (int int) int
+        data\seen := 42

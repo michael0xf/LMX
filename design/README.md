@@ -17,6 +17,7 @@ executors (code copies, controls, counters, inventories, OUTCOMES) stay under `d
 | Explicit compilation, step 404 (plan M14, item 8) | [explicit-compilation](explicit-compilation/) | coder: [the place_spec design of the selected variant](explicit-compilation/DESIGN-PLACE-SPEC.md) (4 Dec) |
 | The first task of the plan: strings and repeatable delimiters 3–80 (D-96) | [strings-delimiters](strings-delimiters/) | coder: [the design](strings-delimiters/DESIGN-STRINGS-DELIMITERS.md) (4 Dec) |
 | `cast` bugfix D-97 (one form `cast: T value`) | [cast-form](cast-form/) | coder: [the design](cast-form/DESIGN-CAST-FORM.md) (4 Dec); helper's inventory is in dev/pointer_forms/helper/p2911 |
+| Signature constructors `::` and `->` (the grammar step of plan 28.2, 28.3) | [signature-constructors](signature-constructors/) | coder: [the design](signature-constructors/DESIGN-SIGNATURE-CONSTRUCTORS.md) (4 Dec); helper's inventory SIGNATURE-CONSTRUCTOR-INVENTORY.md is in dev/pointer_forms/helper/p2911 |
 | The author's revision of 1 Dec (plan 29.11) | [revision-20261201](revision-20261201/) | the set rows whose expectation the revision changes; step 1 (redeclaration refused) |
 | The author's revision of 2 Dec (plan 29.12) | [revision-20261202](revision-20261202/) | step 2 (Array instance at declaration), step 3 (assignment into existing storage), step 4 (pointer assignment by the RHS obtained), [step 5 (lmx-link and the target Structure address)](revision-20261202/STEP5-LMX-LINK.md) |
 

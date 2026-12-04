@@ -1,0 +1,12 @@
+# gw_dynamic_place, 4 Dec 2026 (coder): the modifier `dynamic` as the head of a place declaration reached in CODE.
+# Form: `dynamic: int: x 5` inside Case\run, then the declared place is read.
+# Norm: docs/spec/LMX_semantics.ru.md :645 («Модификаторы `dynamic`, `required`, `const`, `immutable` и `independent`
+# применяют свои контракты через тот же механизм»); TYPE_DECLARATION_FORMS.md: `dynamic: int: x` is an ordinary explicit
+# int declaration with receiving permission. The author, 4 Dec: a modifier receiver in the data role consumes its
+# arguments and is never counted a call.
+# Expected by the norm: no refusal; `int: seen 5`.
+Case:
+    int: seen 0
+    run:
+        dynamic: int: x 5
+        data\seen := x

@@ -1,0 +1,23 @@
+Trial: walker refused; both ordinary machine calls returned 3000000000
+NoReturn: walker refused; both ordinary machine calls returned 3000000000
+Translated L1 SHA-256 cb51cf1b8454a5733aa7c770d96cfa1d9402bc502c01186dd0ebb702e572f368
+Trial: both calls used the compiled fn entry across the live return edit
+Nested: both calls used the compiled fn entry across the live return edit
+compiled-structural-argument-contract/Named: two machine entries, 3000000000 then 3000000000
+compiled-structural-argument-contract/Explicit: two machine entries, 3000000000 then 3000000000
+compiled-structural-argument-contract/Default: two machine entries, 11 then 23
+compiled-fn-argument-contract/Named: two machine entries, 3000000000 then 3000000000
+compiled-fn-argument-contract/Nested: two machine entries, 3000000000 then 3000000000
+compiled-fn-argument-contract/Default: two machine entries, 11 then 23
+compiled-pointer-argument-contract/Trial: 2 machine entries, 7 then 13
+compiled-pointer-argument-contract/Named: 2 machine entries, 7 then 13
+compiled-pointer-argument-contract/Default: 2 machine entries, 7 then 13
+compiled-pointer-argument-contract/Incompatible: 1 machine entries, 7 then 0
+compiled-pointer-argument-contract/Mixed: 2 machine entries, 7 then 17
+compiled-pointer-argument-contract/Shape: 2 machine entries, 7 then 13
+Trial: two nested producers and two machine receivers in order, result 3000000000
+Both: two nested producers and two machine receivers in order, result 3000000000
+During: two nested producers and two machine receivers in order, result 3000000000
+Grouped: two nested producers and two machine receivers in order, result 3000000000
+Removed: two nested producers and two machine receivers in order, result 3000000000
+Replacement: the original nested and outer entries survived the sweep and both ran

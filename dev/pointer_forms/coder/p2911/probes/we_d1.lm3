@@ -1,0 +1,20 @@
+# whole_empty, 4 Dec 2026: one line only -- `int: d1 defaults(zero\data)`, a call that hands another DATA to a formal.
+# Norm: docs/spec/LMX_semantics.ru.md :628 («Вызов не может подменить другую DATA»), :1599 (one actual by the contract of
+# the chosen place: the formal `int: c` receives what the path `zero\data` reads).
+# Expected by the norm: decided by the general admission of what the path reads to `int: c`.
+(
+    Observed:
+        int: d1 0
+)
+fn: zero () int
+    return: 7
+end: zero
+fn: defaults (int: c 3) int
+    return: c
+end: defaults
+int: d1 defaults(zero\data)
+
+sub: main ()
+    @: shared node[0]
+    shared\Observed\d1 := d1
+main()

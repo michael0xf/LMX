@@ -12423,7 +12423,7 @@ fn: lm_compiler_emit_call_arguments_full (const: (c.LmP0Node@: source_node); int
         return: 1
     ---
     # A callable's place holds what a free holder wrote, and that may be no callable (CALLABLE-PLACE-FREE-NONCALLABLE): the selected call's admission, the same as the `call` receiver's.
-    if: sel = 1 && (c.fprintf(out_cell[0], "%sif: lmx_implements_unary_admission(l2_program_arena, l2_c%d) = c.LMX_IMPLEMENTS_NO\n", ind, self_t) < 0 || c.lm_compiler_emit_implicit_throw(mi, "call", ind) != 0)
+    if: sel = 1 && (c.fprintf(out_cell[0], "%sif: lmx_call_unary_admission(l2_program_arena, l2_c%d) = c.LMX_IMPLEMENTS_NO\n", ind, self_t) < 0 || c.lm_compiler_emit_implicit_throw(mi, "call", ind) != 0)
         return: 1
     ---
     # S2a (steps/merge-callable-r48.md §4): a merge result (l2_pap_on) has native 0, and its C function is no body of

@@ -1,0 +1,14 @@
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -7800,7 +7800,10 @@
+         ---
+         op := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, current, 1U))
+         i := 0U
+-        if: head = state\w_int || head = state\w_at
++        # A written declaration skips its name slot under any TYPE head: the same record-level
++        # test as the block_body dispatch (:9843) — `int: x 5`, `@: p`, `@int: p @i`, `[]T:`, `[N]T:`
++        # all start their operand walk at the value, never at the name (element 0).
++        if: head = state\w_int || head = state\w_at || c.lmx_graph_record_class(g, (cast: (@) current)) = c.LMX_TYPE_CTOR_DECLARATION
+             i := 1U
+         while: i < n && status = 0
+             raw := c.lmx_graph_get_in(g, current, i)

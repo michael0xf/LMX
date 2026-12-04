@@ -1,0 +1,17 @@
+# nh_02c — control for nh_02: the same shape with plain names only (helper, 4 Dec 2026)
+# Request CODER-HELPER-S2-NAMES-KEYS-20261204-S2, section H. Pins whether the run route can read a field of a
+# local structure-array element at all; plain names keep the names question out.
+Observed:
+    int: seen 0
+M:
+    int: x 11
+    int: y 22
+end: M
+Probe:
+    int: seen 0
+    run:
+        [1]M: pair
+        Observed\seen := pair[0]\x
+        data\seen := pair[0]\y
+    end: run
+end: Probe

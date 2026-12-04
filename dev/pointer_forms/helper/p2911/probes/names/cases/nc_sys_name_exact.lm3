@@ -1,0 +1,7 @@
+# nc_sys_name_exact: sys\name(`x`) on an UNDECLARED exact name.
+# Norm: semantics #string-identifier -- []char of three bytes 60 78 60.
+Case:
+    int: seen 0
+    run:
+        @: t sys\name(`x`)
+        data\seen := length(t)

@@ -1,0 +1,30 @@
+# nh_01 — acceptance check 1, P0 boundaries (projects/graph-input.md #names-acceptance :24) (helper, 4 Dec 2026)
+# Request CODER-HELPER-S2-NAMES-KEYS-20261204-S2, section H.
+# Norm: docs/spec/LMX_grammar.ru.md #identifiers :127 (an exact token keeps spaces, line breaks, #, dots,
+# brackets, path separators, inner backquote pairs; an unterminated token and NUL inside are a source error);
+# docs/spec/reference/field-name-keys.md :7-18 (the byte table).
+# Expected by the norm: every exact token below stays ONE token; the declaration after a closed token reads
+# normally; the negative fragments nh_01_unterminated.lm3 and nh_01_nul.lm3 are refused with a diagnosis.
+# Route: p0 tree -> names-cases/nh-p0-01.txt (+ nh-p0-01-bounds.txt); run/check -> names-cases/nh-*.log.
+Observed:
+    int: seen 0
+    int: tokens 0
+Case:
+    int: seen 0
+    run:
+        data\seen := 42
+    end: run
+end: Case
+T:
+    int: x 11
+    int: `x` 22
+    int: `a``b` 33
+    int: `` 44
+    int: `a b` 55
+    int: `a
+b` 66
+    int: `a#b` 77
+    int: `a.b` 88
+    int: `a(b)` 99
+    int: `a\b` 111
+    int: plain 222

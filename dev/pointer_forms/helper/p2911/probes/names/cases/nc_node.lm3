@@ -1,0 +1,9 @@
+# nc_node: the exact head `node` as a written record (acceptance check 6; CODER-HELPER-S2-NAMES-KEYS-20261204-S2)
+# Norm: grammar #identifiers -- `node` is a DIFFERENT key from node; check 6: the declaration of `node`
+# where a user name is allowed is read by its own key.
+Case:
+    int: seen 0
+    `node`:
+        int: probe 7
+    run:
+        data\seen := `node`\probe

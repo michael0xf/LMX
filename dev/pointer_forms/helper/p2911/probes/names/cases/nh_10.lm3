@@ -1,0 +1,15 @@
+# nh_10 — acceptance check 10, route agreement (projects/graph-input.md :33) (helper, 4 Dec 2026)
+# Request CODER-HELPER-S2-NAMES-KEYS-20261204-S2, section H.
+# Norm: projects/graph-input.md :33 (interpreter, forced walk and ordinary native translation agree on one
+# modern example; a statically unambiguous direct call keeps the prepared call in the generated code).
+# Expected by the norm: run answers 8; the native and forced emissions of the same file both answer 8 and keep
+# the direct prepared call of f(7) (checked in the emitted .lm1 of the runs directory).
+Observed:
+    int: seen 0
+fn: f (int: v) int
+    return: v + 1
+end: f
+Case:
+    int: seen 0
+    run:
+        data\seen := f(7)

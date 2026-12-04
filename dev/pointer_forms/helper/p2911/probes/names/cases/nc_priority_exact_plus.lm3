@@ -1,0 +1,6 @@
+# nc_priority_exact_plus: sys\priority("`+`") -- the norm: the three-byte key 60 2B 60 is ANOTHER name and
+# goes through ordinary resolution.
+Case:
+    int: seen 0
+    run:
+        data\seen := sys\priority("`+`")

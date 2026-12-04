@@ -1,0 +1,22 @@
+# nh_05a — check 5 bisection: the data half without the root fn call (helper, 4 Dec 2026)
+# Request CODER-HELPER-S2-NAMES-KEYS-20261204-S2, section H. Isolates which nh_05 statement the run route refuses.
+Observed:
+    int: seen 0
+    int: n1 0
+    int: n2 0
+Case:
+    int: seen 0
+    run:
+        const: (@ (char s1)) "a+b"
+        const: (@ (char s2)) "a+b"
+        int: n 0
+        while: s1[n] != 0
+            n := n + 1
+        Observed\n1 := n
+        n := 0
+        while: s2[n] != 0
+            n := n + 1
+        Observed\n2 := n
+        data\seen := n
+    end: run
+end: Case

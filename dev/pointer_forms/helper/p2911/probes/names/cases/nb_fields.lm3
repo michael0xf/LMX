@@ -1,0 +1,36 @@
+# NB (names-keys B): one Structure holds the two names of the byte table (field-name-keys.md): x (78) and `x` (60 78 60).
+# Norm: S\x reads 11, S\`x` reads 22; writing 33 into the second leaves the first at 11 (acceptance check 2).
+# S is declared in the DATA of main (the paren group); the code follows the closing paren.
+(
+    Observed:
+        int: bare 0
+        int: exact 0
+        int: exact_after 0
+        int: bare_after 0
+)
+sub: main () (
+    S:
+        int: x 11
+        int: `x` 22
+    int: bare 0
+    int: exact 0
+    int: exact_after 0
+    int: bare_after 0
+)
+    data\bare := S\x
+    data\exact := S\`x`
+    S\`x` := 33
+    data\exact_after := S\`x`
+    data\bare_after := S\x
+main()
+int: bare main\data\bare
+int: exact main\data\exact
+int: exact_after main\data\exact_after
+int: bare_after main\data\bare_after
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\bare := bare
+    shared\Observed\exact := exact
+    shared\Observed\exact_after := exact_after
+    shared\Observed\bare_after := bare_after
+observe()

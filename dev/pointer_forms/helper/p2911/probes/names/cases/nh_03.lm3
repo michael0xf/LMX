@@ -1,0 +1,28 @@
+# nh_03 — acceptance check 3, real duplicates (projects/graph-input.md #names-acceptance :26) (helper, 4 Dec 2026)
+# Request CODER-HELPER-S2-NAMES-KEYS-20261204-S2, section H.
+# Norm: projects/graph-input.md :26; docs/spec/LMX_semantics.ru.md #fields :344 (occurrence index S\[n]field is
+# mandatory at several entries; a DATA search without an index reports ambiguity), field-name-keys.md :39.
+# Expected by the norm: two x coexist in DATA; "x" without an index reports ambiguity; occurrences 0 and 1 are
+# readable separately; the three-byte key keeps selecting its own field.
+# Today: the same-name declaration on one level is refused before any occurrence path can be taken
+# (docs/spec/LMX_semantics.ru.md :344 sentence); the string-key search mechanism is absent (norm silent -> the
+# refusal is recorded, the ambiguity report is not executable).
+Observed:
+    int: seen 0
+Case:
+    int: seen 0
+    run:
+        data\seen := 42
+    end: run
+end: Case
+M:
+    int: x 11
+    int: x 22
+end: M
+Probe:
+    int: seen 0
+    run:
+        [1]M: pair
+        data\seen := pair[0]\[0]x + pair[0]\[1]x
+    end: run
+end: Probe

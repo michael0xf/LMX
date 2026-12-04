@@ -1,0 +1,5 @@
+# nc_priority_coloncolon: sys\priority("::") -- the written name of the declaration-form operation.
+Case:
+    int: seen 0
+    run:
+        data\seen := sys\priority("::")

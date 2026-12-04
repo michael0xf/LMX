@@ -1,0 +1,12 @@
+# The emitter and the runtime share the same graph and call ABI.
+include: "<stddef.h>" "<stdio.h>"
+predef: "l2src/lmx_arena.h.lm1"
+predef: "l2src/lmx_types.h.lm1"
+predef: "l2src/lmx_graph.h.lm1"
+
+prototype:
+    fn: lm_graph_emit_program (@: LmxGraph g; @: Lmx root; const: @(char out_path); int: forced; int: check_root; int: runs; const: @(char entry)) int
+    fn: lm_graph_translate_body (@: LmxGraph g; @: Lmx target; @@: Lmx methods; size_t: count; @@: char text; @: int resource) int
+    sub: lm_graph_emit_quoted_bytes (@: FILE f; @: char text; size_t: count; int: single_line)
+    fn: lm_graph_dump_text (@: LmxGraph g; @: Lmx root) @: char
+end: prototype

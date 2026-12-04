@@ -17,50 +17,88 @@ STOPS THE PART: a row that was not stopped is not a result.
 
 Exit 1 when no row was run (a row that fails its expectation is the normal result for a caught mutant).
 """
-import ctypes
-from ctypes import wintypes
 import hashlib
 import io
 import os
 import re
+import signal
 import subprocess
 import sys
 import time
 
-CF = "C:/Nyasha_Planet/LMX/build2/codex_fix250generationchain01"
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
+CF = REPO + "/build2/codex_fix250generationchain01"
 BASE = CF + "/cold-candidate48/full48/g2/frontend"
-REPO = "C:/Nyasha_Planet/LMX"
 PARTS = (("interp", "interp.log"), ("native", "native/run.log"), ("forced", "forced/run.log"))
 LIMIT = 900
 WAIT_AFTER_STOP = 60
 
-KERNEL = ctypes.WinDLL("kernel32", use_last_error=True)
-TH32CS_SNAPPROCESS = 0x2
-PROCESS_TERMINATE = 0x1
-SYNCHRONIZE = 0x100000
-WAIT_TIMEOUT = 0x102
+IS_WIN = sys.platform == "win32"
+if IS_WIN:
+    import ctypes
+    from ctypes import wintypes
+
+    KERNEL = ctypes.WinDLL("kernel32", use_last_error=True)
+    TH32CS_SNAPPROCESS = 0x2
+    PROCESS_TERMINATE = 0x1
+    SYNCHRONIZE = 0x100000
+    WAIT_TIMEOUT = 0x102
 
 
-class ENTRY(ctypes.Structure):
-    _fields_ = [("dwSize", wintypes.DWORD), ("cntUsage", wintypes.DWORD), ("th32ProcessID", wintypes.DWORD),
-                ("th32DefaultHeapID", ctypes.POINTER(ctypes.c_ulong)), ("th32ModuleID", wintypes.DWORD),
-                ("cntThreads", wintypes.DWORD), ("th32ParentProcessID", wintypes.DWORD), ("pcPriClassBase", ctypes.c_long),
-                ("dwFlags", wintypes.DWORD), ("szExeFile", wintypes.WCHAR * 260)]
+    class ENTRY(ctypes.Structure):
+        _fields_ = [("dwSize", wintypes.DWORD), ("cntUsage", wintypes.DWORD), ("th32ProcessID", wintypes.DWORD),
+                    ("th32DefaultHeapID", ctypes.POINTER(ctypes.c_ulong)), ("th32ModuleID", wintypes.DWORD),
+                    ("cntThreads", wintypes.DWORD), ("th32ParentProcessID", wintypes.DWORD), ("pcPriClassBase", ctypes.c_long),
+                    ("dwFlags", wintypes.DWORD), ("szExeFile", wintypes.WCHAR * 260)]
 
 
-def processes():
-    snapshot = KERNEL.CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0)
-    if snapshot == ctypes.c_void_p(-1).value:
-        raise OSError(ctypes.get_last_error(), "CreateToolhelp32Snapshot")
-    entry = ENTRY()
-    entry.dwSize = ctypes.sizeof(entry)
-    rows = []
-    more = KERNEL.Process32FirstW(snapshot, ctypes.byref(entry))
-    while more:
-        rows.append((int(entry.th32ProcessID), int(entry.th32ParentProcessID)))
-        more = KERNEL.Process32NextW(snapshot, ctypes.byref(entry))
-    KERNEL.CloseHandle(snapshot)
-    return rows
+    def processes():
+        snapshot = KERNEL.CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0)
+        if snapshot == ctypes.c_void_p(-1).value:
+            raise OSError(ctypes.get_last_error(), "CreateToolhelp32Snapshot")
+        entry = ENTRY()
+        entry.dwSize = ctypes.sizeof(entry)
+        rows = []
+        more = KERNEL.Process32FirstW(snapshot, ctypes.byref(entry))
+        while more:
+            rows.append((int(entry.th32ProcessID), int(entry.th32ParentProcessID)))
+            more = KERNEL.Process32NextW(snapshot, ctypes.byref(entry))
+        KERNEL.CloseHandle(snapshot)
+        return rows
+else:
+    def processes():
+        rows = []
+        for name in os.listdir("/proc"):
+            if not name.isdigit():
+                continue
+            try:
+                with io.open("/proc/%s/stat" % name, encoding="ascii", errors="replace") as handle:
+                    stat = handle.read()
+                rows.append((int(name), int(stat[stat.rfind(")") + 2:].split()[1])))
+            except (OSError, ValueError, IndexError):
+                continue
+        return rows
+
+    def alive(pid):
+        try:
+            os.kill(pid, 0)
+            return True
+        except OSError:
+            return False
+
+    def terminate(pid):
+        # The runner spawns the tool with start_new_session: the pid leads its own
+        # group, so the group kill ends the tool's family with it.
+        try:
+            os.killpg(pid, signal.SIGKILL)
+            return True
+        except OSError:
+            pass
+        try:
+            os.kill(pid, signal.SIGKILL)
+            return True
+        except OSError:
+            return False
 
 
 def family(root):
@@ -74,24 +112,6 @@ def family(root):
             found.append(pid)
             stack.append(pid)
     return found
-
-
-def alive(pid):
-    handle = KERNEL.OpenProcess(SYNCHRONIZE, False, pid)
-    if not handle:
-        return False
-    state = KERNEL.WaitForSingleObject(handle, 0)
-    KERNEL.CloseHandle(handle)
-    return state == WAIT_TIMEOUT
-
-
-def terminate(pid):
-    handle = KERNEL.OpenProcess(PROCESS_TERMINATE, False, pid)
-    if not handle:
-        return False
-    done = KERNEL.TerminateProcess(handle, 1)
-    KERNEL.CloseHandle(handle)
-    return bool(done)
 
 
 def stop_tree(root):
@@ -129,6 +149,9 @@ def answer(text):
 
 def main():
     list_path, out, stage, tool, frontend, runtime, graph, fixtures = sys.argv[1:9]
+    # The frontend-bundle argument B: on Windows the pinned cold candidate; on another host
+    # the bundle the caller passes is the frontend's own directory (tools/build_from_seed.sh).
+    base = BASE if IS_WIN else os.path.dirname(os.path.abspath(frontend))
     os.makedirs(out, exist_ok=True)
     done = 0
     failed = 0
@@ -143,9 +166,10 @@ def main():
         source_file = "%s/%s.lm3" % (fixtures, name)
         if not os.path.isfile(source_file):
             source_file = "%s/%s.lm2" % (fixtures, name)
-        command = [tool, "0", "entry", "0", "--", "graph-check", REPO, stage, BASE, frontend, runtime, graph, row,
+        command = [tool, "0", "entry", "0", "--", "graph-check", REPO, stage, base, frontend, runtime, graph, row,
                    source_file, "%s/%s.expected" % (fixtures, name)] + pin.split() + ([entry] if entry else [])
-        process = subprocess.Popen(command, cwd=stage, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace")
+        process = subprocess.Popen(command, cwd=stage, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace",
+                                   start_new_session=not IS_WIN)
         timed_out = False
         note = ""
         try:

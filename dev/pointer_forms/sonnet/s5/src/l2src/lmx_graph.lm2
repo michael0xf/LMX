@@ -3972,7 +3972,7 @@ fn: lmx_graph_declaration_receiver (char@: head) int
     size_t: i 0U
     if: head = 0 || head[0] = 0
         return: 0
-    if: head = lmx_graph_intern("const", 5U) || head = lmx_graph_intern("immutable", 9U) || head = lmx_graph_intern("independent", 11U) || head = lmx_graph_intern("private", 7U) || head = lmx_graph_intern("required", 8U)
+    if: head = lmx_graph_intern("const", 5U) || head = lmx_graph_intern("dynamic", 7U) || head = lmx_graph_intern("immutable", 9U) || head = lmx_graph_intern("independent", 11U) || head = lmx_graph_intern("private", 7U) || head = lmx_graph_intern("required", 8U)
         return: 3
     if: head[0] = 64
         while: head[i] = 64

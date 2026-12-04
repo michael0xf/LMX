@@ -1,0 +1,7 @@
+# fe_cr3: a plain char literal.
+fn: fe_cr3 (const: (char@: source); size_t: p) int
+    if: source[p] = 'a'
+        return: 1
+    ---
+    return: 0
+end: fe_cr3

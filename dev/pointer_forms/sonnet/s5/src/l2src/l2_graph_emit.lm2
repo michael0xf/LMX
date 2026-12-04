@@ -626,13 +626,13 @@ fn: lm_graph_emit_call_selected (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lm
         # A written group and a form (a declaration among the actuals: a Frame of a declaring receiver, or the named leaf of a
         # literal form) are read by the reader of the runtime, as the interpreter reads them: nothing of a form is compiled or run here.
         if: c.lmx_graph_written_group(g, actual) != 0 || (c.lmx_graph_kind(g, actual) = 4 && c.lmx_graph_declaration_name(g, actual) != 0) || (c.lmx_graph_kind(g, actual) = 10 && c.lmx_graph_name_of(g, actual) != 0)
-            c.fprintf(f, "        if: lmx_graph_read_actual_value(l2_g, lmx_call_code, l2_call%d, l2_binding%d[%zuU], lmx_graph_get_in(l2_g, ", call_id, call_id, i)
+            c.fprintf(f, "        if: lmx_graph_read_actual_value_variant(l2_g, lmx_call_code, l2_call%d, l2_binding%d[%zuU], lmx_graph_get_in(l2_g, ", call_id, call_id, i)
             status := lm_graph_emit_address(g, f, scope, holder)
-            c.fprintf(f, ", %zuU), @ l2_av%d[%zuU]) != 0\n            %s\n", at, call_id, i, leave_failure)
+            c.fprintf(f, ", %zuU), @ l2_av%d[%zuU], l2_abi%d) != 0\n            %s\n", at, call_id, i, call_id, leave_failure)
         else:
             status := lm_graph_emit_record(g, f, scope, holder, at, temps, decl_names, decl_slots, decl_n, @ value)
             c.fprintf(f, "        c.memcpy((cast: (@: void) (@ l2_av%d[%zuU])), (cast: (const: @: void) (@ l2_cv%d)), c.sizeof(LmxWalkValue))\n", call_id, i, value)
-            c.fprintf(f, "        if: lmx_graph_admit_value(l2_g, l2_call%d, lmx_graph_method_data(l2_g, l2_call%d), l2_binding%d[%zuU], @ l2_av%d[%zuU], @ l2_av%d[%zuU]) != 0\n            %s\n", call_id, call_id, call_id, i, call_id, i, call_id, i, leave_failure)
+            c.fprintf(f, "        if: lmx_graph_admit_actual_value_variant(l2_g, l2_call%d, l2_binding%d[%zuU], @ l2_av%d[%zuU], l2_abi%d) != 0\n            %s\n", call_id, call_id, i, call_id, i, call_id, leave_failure)
         i := i + 1U
     ---
     c.fprintf(f, "        if: lmx_graph_invoke_values_variant(l2_g, l2_call%d, l2_av%d, %zuU, l2_binding%d, @ l2_cv%d, l2_abi%d) != 0\n            %s\n", call_id, call_id, count, call_id, call_id, call_id, leave_failure)
@@ -2883,6 +2883,49 @@ fn: lm_graph_emit_native_install (c.FILE@: f; const: (char@: place); const: (cha
     c.fputs(", 0) != 0\n            return: 1\n", f)
     return: (cast: (int) (c.ferror(f) != 0))
 end: lm_graph_emit_native_install
+
+fn: lm_graph_emit_signature (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: current; int: label; char@: result) int
+    c.Lmx@: data (cast: (c.Lmx@) current\parent)
+    int: structural (cast: (int) (c.lmx_graph_method(g, current) = 0))
+    char@: name 0
+    char@: word 0
+    size_t: count 0U
+    size_t: slot 0U
+    int: kind 0
+    if: structural = 0
+        data := c.lmx_graph_method_data(g, current)
+    size_t: width c.lmx_graph_count(data)
+    while: slot < width && kind != 2
+        kind := c.lmx_graph_compile_argument(g, data, slot, structural, @ name, @ word)
+        if: kind = 1
+            count := count + 1U
+        slot := slot + 1U
+    ---
+    c.fprintf(f, "external:\n    fn: lm_graph_signature%d (@: LmxGraph l2_g) @: Lmx\n        @: Lmx l2_signature lmx_graph_compiled_signature(l2_g, ", label)
+    lm_graph_emit_quoted_word(f, result)
+    c.fputs(")\n", f)
+    if: kind != 2
+        size_t: physical 0U
+        if: count != 0U
+            physical := width
+        c.fprintf(f, "        @: Lmx l2_arguments lmx_graph_compiled_arguments(l2_g, l2_signature, %zuU)\n        if: l2_arguments = 0\n            return: 0\n", physical)
+        slot := 0U
+        while: slot < width
+            if: c.lmx_graph_compile_argument(g, data, slot, structural, @ name, @ word) = 1
+                c.fprintf(f, "        if: lmx_graph_compiled_argument(l2_g, l2_arguments, %zuU, ", slot)
+                lm_graph_emit_quoted_word(f, name)
+                c.fputs(", ", f)
+                lm_graph_emit_quoted_word(f, word)
+                c.fputs(") != 0\n            return: 0\n", f)
+            ---
+            slot := slot + 1U
+        ---
+        c.fprintf(f, "        if: lmx_graph_project_compiled_arguments(l2_g, l2_arguments, %zuU) != 0\n            return: 0\n", count)
+    ---
+    c.fprintf(f, "        return: l2_signature\n    end: lm_graph_signature%d\nend: external\n\n", label)
+    return: (cast: (int) (c.ferror(f) != 0))
+end: lm_graph_emit_signature
+
 # Emit the ordinary activation adapter. CLI entries also accept a source
 # declaration (0). Addressed entries use their native body (1) or the walker (-1).
 fn: lm_graph_emit_compiled (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: current; int: label; int: direct) int
@@ -2901,10 +2944,8 @@ fn: lm_graph_emit_compiled (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: current; int: la
         status := lm_graph_emit_method_body(g, f, current, temps)
         c.fprintf(f, "    end: lm_graph_body%d\nend: external\n\n", label)
     ---
-    if: word != 0
-        c.fprintf(f, "external:\n    fn: lm_graph_signature%d (@: LmxGraph l2_g) @: Lmx\n        return: lmx_graph_compiled_signature(l2_g, ", label)
-        lm_graph_emit_quoted_word(f, word)
-        c.fprintf(f, ")\n    end: lm_graph_signature%d\nend: external\n\n", label)
+    if: word != 0 && status = 0
+        status := lm_graph_emit_signature(g, f, current, label, word)
     ---
     c.fprintf(f, "external:\n    fn: lm_graph_method%d (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code; @: LmxWalkValue input; @: LmxWalkValue result) int\n        @: LmxGraph l2_g lmx_call_arena\\graph_metadata\n        LmxGraphFrame: l2_frame\n        LmxWalkValue: l2_frame_value\n        int: l2_status 0\n        if: l2_g = 0 || result = 0\n            return: 1\n", label)
     if: word != 0

@@ -673,7 +673,9 @@ fn: lmx_call_prim_values_variant (c.LmxArena@: arena; c.Lmx@: code; c.Lmx@: data
     c.LmxActivation: act
     if: entry != 0
         # The native activation's record (slice 254): its inputs are the arrays the entry receives.
-        lmx_activation_push(arena, @ act, 2, code, refs, (cast: (@) lmx_input_values), nargs, 0)
+        c.LmxActivation@: active @ act
+        lmx_activation_push(arena, active, 2, code, refs, (cast: (@) lmx_input_values), nargs, 0)
+        active\native_variant := variant
         lmx_activation_origins(arena, origins, private_flags, origin_count)
         status := entry((cast: (@) data), refs, nargs, dest, out, arena, code, lmx_input_values, @ result_context)
         # The entry's stack Values have ended. Drop its typed borrows before

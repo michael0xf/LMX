@@ -1,0 +1,7 @@
+# fe_lit_esc_b: the character constant '\b' in a comparison.
+fn: fe_lit_esc_b (const: (char@: source); size_t: p) int
+    if: source[p] = '\b'
+        return: 1
+    ---
+    return: 0
+end: fe_lit_esc_b

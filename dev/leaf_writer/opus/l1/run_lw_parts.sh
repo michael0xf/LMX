@@ -25,9 +25,12 @@ step() {
 part_runner=$(mktemp "$A/$L/lw_graph_part.sh.XXXXXX") || exit 2
 cat "$D/lw_graph_part.sh" > "$part_runner" || exit 2
 sha256sum "$part_runner" || exit 2
-# The fixtures come from the checkout itself: a stage holds the set it was built with, and a
-# seed-built stage holds only the old tests (helper, 4 Dec 2026).
-export FIXTURES=$R/selfbuild/tests/graph
+# The fixtures are the stage's own tests (the default of lw_graph_part.sh): an s5 stage holds the texts of its
+# line, and the checkout's selfbuild/tests/graph lags behind them. linux-s5-07 read the checkout's set (coder,
+# 4 Dec 2026): 96 programs and 2 expectations were other texts, and the 101 verdict differences against
+# seed-e1-20261204 were all theirs -- of the 565 rows whose program was the same text, 563 verdicts are identical
+# and 2 differ only by the expectation file read from the checkout. A stage built from the seed holds only the
+# old tests: such a caller exports FIXTURES=$R/selfbuild/tests/graph before this script.
 for p in 1 2 3 4; do
   step "$L-part$p" "$A/$L-part$p.out" bash "$part_runner" "$L" "$p" "graph-part$p" "$R" || exit 1
 done

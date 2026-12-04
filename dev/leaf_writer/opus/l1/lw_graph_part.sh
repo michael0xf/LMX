@@ -26,8 +26,9 @@ LOCK=$TZ/machine.lock.d
 ROWS=$R/steps/handoff/coder-20261129/coder-tools-20261129/rows_set.py
 L=$R/dev/acceptance/a4-wide   # the published lists: rows a, b and c keep their pins (second design)
 S=$R/build2/opus-lw/stage-$LABEL
-# The fixtures: a stage built from the seed holds only the old tests; another host points
-# FIXTURES at the checkout's own set (FIXTURES=$R/selfbuild/tests/graph).
+# The fixtures are the stage's own tests: the texts the stage was built with. A stage built from the seed holds
+# only the old tests; that caller exports FIXTURES=$R/selfbuild/tests/graph. The checkout's set is not the default
+# of an s5 stage: it lags behind the line (coder, 4 Dec 2026, see run_lw_parts.sh).
 FIXTURES=${FIXTURES:-$S/tests/graph}
 TAG=opus-$LABEL
 TOOL=$S/$TAG-tool01/lmxtool-tool.exe

@@ -1,0 +1,10 @@
+# sig_tree_e, 4 Dec 2026 (coder): what P0 does with a block written after `::` on the next line (the norm shows only inline groups; this probe only records the tree).
+SumSignature ::
+    int: a
+    int: b
+    return: int
+
+Case:
+    int: seen 0
+    run:
+        data\seen := 42

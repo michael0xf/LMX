@@ -1,0 +1,15 @@
+# sig_tree_b, 4 Dec 2026 (coder): how P0 holds an operator statement with a known operator next to `::` and `->`.
+Case:
+    int: x 0
+    int: y 0
+    int: z 0
+    run:
+        x + 1
+        x and y
+        x = y
+        x -> y
+        x :: y
+        x + y * z
+        x - > y
+        call(@(Self\code))
+        data\x := 42

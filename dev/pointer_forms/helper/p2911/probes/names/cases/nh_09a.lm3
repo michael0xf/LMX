@@ -1,0 +1,11 @@
+# nh_09a — check 9 bisection: length on a string value alone (helper, 4 Dec 2026)
+# Request CODER-HELPER-S2-NAMES-KEYS-20261204-S2, section H. Separates the length call from sys\toLmx.
+Observed:
+    int: seen 0
+Case:
+    int: seen 0
+    run:
+        const: (@ (char s)) "abc"
+        data\seen := length(s)
+    end: run
+end: Case

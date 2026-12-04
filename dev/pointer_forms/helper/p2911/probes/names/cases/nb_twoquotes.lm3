@@ -1,0 +1,18 @@
+# NB: the two-backquote name (norm key 60 60) and the inner-pair token (norm key 60 61 60 60 62 60).
+(
+    Observed:
+        int: done 0
+)
+sub: main () (
+    T:
+        int: `` 44
+        int: `a``b` 5
+        int: x 1
+    int: done 0
+)
+    data\done := 1
+main()
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\done := main\data\done
+observe()

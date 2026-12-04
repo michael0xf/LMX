@@ -1,0 +1,26 @@
+# nh_05 — acceptance check 5, a string and a name (projects/graph-input.md :28) (helper, 4 Dec 2026)
+# Request CODER-HELPER-S2-NAMES-KEYS-20261204-S2, section H.
+# Norm: projects/graph-input.md :28; docs/spec/LMX_semantics.ru.md #field-name-keys :328; field-name-keys.md :9,
+# :45 (two strings from different cells with equal content give one query result; a dynamic query calls the
+# provider once; an ordinary argument stays []char; a string with NUL inside does not select by a prefix).
+# Expected by the norm: the query part needs the string-key selection receiver (absent today -> not executable,
+# norm line field-name-keys.md :45). The executable part below is the DATA half: two independently declared
+# cells with equal content carry equal bytes and keep their []char data role through a call.
+Observed:
+    int: seen 0
+    int: n1 0
+    int: n2 0
+fn: take (const: @(char v)) int
+    int: n 0
+    while: v[n] != 0
+        n := n + 1
+    return: n
+end: take
+Case:
+    int: seen 0
+    run:
+        const: @(char s1) "a+b"
+        const: @(char s2) "a+b"
+        Observed\n1 := take(s1)
+        Observed\n2 := take(s2)
+        data\seen := Observed\n2

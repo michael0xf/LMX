@@ -1,0 +1,8 @@
+# nc_if: the exact head `if` as a written record; if is a control word, so a bare head would be a call;
+# the norm: `if` is another key (check 6).
+Case:
+    int: seen 0
+    `if`:
+        int: probe 7
+    run:
+        data\seen := `if`\probe

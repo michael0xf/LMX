@@ -1,0 +1,18 @@
+# nh_09 — acceptance check 9, the round trip fromLmx(toLmx(S)) (projects/graph-input.md :32) (helper, 4 Dec 2026)
+# Request CODER-HELPER-S2-NAMES-KEYS-20261204-S2, section H.
+# Norm: projects/graph-input.md :32; docs/spec/LMX_semantics.ru.md #source-codec (the round trip restores the
+# same lengths, bytes, occurrence order, absence of a name and the shared target).
+# Expected by the norm: a graph carrying both x keys, an external a+b, an empty name, a two-backquote name, an
+# unnamed field and two references to one target survives toLmx -> fromLmx unchanged. Today: no test in the
+# corpus calls the receivers, the fromLmx catalogue entry is IMPLEMENTATION_NOT_VERIFIED
+# (projects/graph-input.md :41), and the needed names are not writable (nh_02/nh_04 refusals). The probe asks
+# for sys\toLmx on a plain graph and records the answer or the refusal.
+Observed:
+    int: seen 0
+M:
+    int: x 11
+Case:
+    int: seen 0
+    run:
+        [1]M: pair
+        data\seen := length(sys\toLmx(pair[0]))

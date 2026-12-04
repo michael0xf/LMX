@@ -1,0 +1,32 @@
+# nh_02 — acceptance check 2, two names in one Structure (projects/graph-input.md #names-acceptance :25) (helper, 4 Dec 2026)
+# Request CODER-HELPER-S2-NAMES-KEYS-20261204-S2, section H.
+# Norm: docs/spec/reference/field-name-keys.md :24-32 (x reads 11, `x` reads 22, 33 written through the second
+# keeps the first at 11); docs/spec/LMX_semantics.ru.md #fields :323, :336.
+# Expected by the norm: both fields coexist; S\x = 11, S\`x` = 22 -> 33 after the write.
+# Today (section F): the hosted frontend refuses every exact identifier as a binding name
+# (l2_frontend_lower.lm2:595 "an exact identifier cannot name a binding yet") — the check records the refusal.
+Observed:
+    int: seen 0
+    int: first 0
+    int: second 0
+Case:
+    int: seen 0
+    run:
+        data\seen := 42
+    end: run
+end: Case
+M:
+    int: x 11
+    int: `x` 22
+end: M
+Probe:
+    int: seen 0
+    run:
+        Observed\first := M\x
+        Observed\second := M\`x`
+        M\`x` := 33
+        Observed\first := M\x
+        Observed\second := M\`x`
+        data\seen := Observed\second
+    end: run
+end: Probe

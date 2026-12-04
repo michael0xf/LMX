@@ -1,0 +1,8 @@
+# nc_sys_name_plain: sys\name(x) on an UNDECLARED bare name.
+# Norm: semantics #string-identifier -- []char of one byte 78; the variable, its initializer and a
+# same-named method are not executed.
+Case:
+    int: seen 0
+    run:
+        @: t sys\name(x)
+        data\seen := length(t)

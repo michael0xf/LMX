@@ -1,0 +1,12 @@
+# nh_06b — check 6, the bare node keeps the service role (projects/graph-input.md :29) (helper, 4 Dec 2026)
+# Request CODER-HELPER-S2-NAMES-KEYS-20261204-S2, section H.
+# Norm: docs/spec/LMX_grammar.ru.md :131; LMX_semantics :351 (the bare node is the lexical space over the method).
+# Expected by the norm: the bare node head works as the service operation in CODE.
+Observed:
+    int: seen 0
+Case:
+    int: seen 0
+    run:
+        node: probe 7
+        int: probe2 8
+        data\seen := 42

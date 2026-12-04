@@ -82,3 +82,8 @@ steps/witnesses/fix301-20261107/records/pins/boot163a-detached.terminal.txt -tex
 # Script ports keep the line ends their porters gave them, byte for byte: 17 files of haiku's ports carry CRLF on
 # purpose, and their SHA-256 are named in the port receipts (sonnet, OPUS-SONNET-DEV-LAYOUT-20261129-10).
 dev/script_ports/** -text
+
+# Byte-pinned raw inputs of the 20 Oct used-scope witness (receipt01): tracked byte for byte, never
+# normalized (until 4 Dec they were hidden by a local .git/info/exclude; the author's rule: authored files are in git).
+/steps/witnesses/used-scope-20261020/physical-cell131-probe.lm2 -text
+/steps/witnesses/used-scope-20261020/physical-cell131-test.c -text

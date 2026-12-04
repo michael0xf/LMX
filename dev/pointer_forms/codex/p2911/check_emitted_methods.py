@@ -11,26 +11,42 @@ from check_scope import observe
 
 SOURCE = Path(__file__).with_name("selected_emit_methods.lm3")
 BODY = re.compile(r"^\s*fn: lm_graph_body(\d+) \(", re.MULTILINE)
-INSTALL = re.compile(r'lmx_native_install\(arena, l2_method, .*?"lm_graph_method(\d+)"')
+INSTALL = re.compile(r'lmx_native_install\(arena, l2_method, \(cast: \(LmxPrimitiveEntry\) '
+                     r'lm_graph_method(\d+)\), (0|l2_signature), 0, "lm_graph_method\1"')
+SIGNATURE = re.compile(r"^\s*fn: lm_graph_signature(\d+) \(", re.MULTILINE)
 SLOT = re.compile(r'l2_method: .*lmx_graph_get_in\(l2_g, lmx_call_code, (\d+)U\)\)')
 
 
 def installed_methods(l1, names):
     """Associate each native body with the top-level source slot used for its installation."""
     symbols = BODY.findall(l1)
+    signatures = SIGNATURE.findall(l1)
     slots = []
     installed = []
+    installed_signatures = []
     lines = l1.splitlines()
     for index, line in enumerate(lines):
         match = INSTALL.search(line)
+        if not match and "lmx_native_install(arena, l2_method," in line:
+            raise ValueError(f"Unrecognized method installation: {line.strip()}")
         if match:
-            slot = SLOT.search(lines[index - 1]) if index else None
+            source_line = index - 1
+            if match[2] == "l2_signature":
+                initializer = [f"l2_signature: lm_graph_signature{match[1]}(l2_g)",
+                               "if: l2_signature = 0", "return: 1"]
+                if [line.strip() for line in lines[index - 3:index]] != initializer:
+                    raise ValueError(f"Unexpected signature installation for method {match[1]}")
+                installed_signatures.append(match[1])
+                source_line -= len(initializer)
+            slot = SLOT.search(lines[source_line]) if source_line >= 0 else None
             if not slot or int(slot[1]) >= len(names):
                 raise ValueError(f"Unknown source slot for method {match[1]}")
             slots.append(names[int(slot[1])])
             installed.append(match[1])
     if sorted(symbols) != sorted(installed) or len(symbols) != len(set(symbols)):
         raise ValueError(f"Defined bodies {symbols} differ from installations {installed}")
+    if sorted(signatures) != sorted(installed_signatures):
+        raise ValueError(f"Defined signatures {signatures} differ from installations {installed_signatures}")
     return sorted(slots)
 
 

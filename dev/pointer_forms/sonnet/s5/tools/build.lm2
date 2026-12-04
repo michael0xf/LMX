@@ -2403,7 +2403,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     char@@: convert_impl_names c.calloc(72U, sizeof(char@))
     char@@: language_names c.calloc(3U, sizeof(char@))
     char@@: graph_names c.calloc(170U, sizeof(char@))
-    char@@: graph_run_names c.calloc(108U, sizeof(char@))
+    char@@: graph_run_names c.calloc(114U, sizeof(char@))
     char@: src txt_path(stage, "src")
     if: list_names = 0 || range_names = 0 || pool_names = 0 || block_names = 0 || arena_names = 0 || src = 0
         return: 1
@@ -2781,6 +2781,12 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     graph_run_names[105] := "lmx_graph_step_place_in"
     graph_run_names[106] := "lmx_graph_compile_levels"
     graph_run_names[107] := "lmx_graph_eval_application_value"
+    graph_run_names[108] := "lmx_graph_work_open_compiled"
+    graph_run_names[109] := "lmx_graph_compile_return_word"
+    graph_run_names[110] := "lmx_graph_compiled_signature"
+    graph_run_names[111] := "lmx_graph_native_result_variant"
+    graph_run_names[112] := "lmx_graph_bind_call_variant"
+    graph_run_names[113] := "lmx_graph_invoke_values_variant"
     clock_names[0] := "lmx_clock_now"
     clock_names[1] := "lmx_clock_ticks"
     clock_names[2] := "lmx_clock_since"
@@ -3683,7 +3689,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 170, 1) != 0
         return: 1
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 108, 1) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 114, 1) != 0
         return: 1
     # The emitter of a program over the clean graph, shared by the graph tool and `sys\translate`: part of the runtime
     # object. Its header l2_graph_emit.h.lm1 is maintained beside it, not generated (header 0).

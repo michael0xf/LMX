@@ -6837,7 +6837,7 @@ edges от входа; NUMBER с уже доказанным exact scalar ABI п
    Динамический call выбирает вариант из таблиц; известные native-вызовы остаются прямыми C.
    **Связанный шаг404 (OPEN).** Entry и compiled signature выбираются одной парой до binding actuals
    и выделения result dest. ABI скомпилированного входа не перечитывается из изменяемого code.
-   Сейчас ordinary native хранит только function word, Walk берёт live return witness, а C-trampoline
+   В путях с неперенесённым ABI Walk берёт live return witness, а C-trampoline
    пишет фиксированную при компиляции ширину. Поэтому удаление reset до переноса этой authority может
    дать INT-sized dest старому size_t/ulong входу. Сначала провести выбранный compiled contract через
    общие signature/header readers и binder/result helpers, затем снять обе freshness системы целиком.
@@ -6848,8 +6848,10 @@ edges от входа; NUMBER с уже доказанным exact scalar ABI п
    SOURCE-проекцию; физический PRIM ABI не переводить в SOURCE-координаты и не подставлять fake receiver.
    В Graph выбранный вариант удерживается в арене владельца на время подготовки вызова и передаётся
    общему диспетчеру. Стенд проверяет старый вариант после замены регистрации и сборки мусора.
-   Формирование сигнатуры компилятором и её применение до привязки написанных аргументов
-   остаются в шаге404. [Проверка удержания варианта](steps/witnesses/expression-grouping-20261203/README.md#held-native-variant)
+   Генератор Graph записывает скалярный результат в физический заголовок `returns`. Диспетчер
+   выбирает место результата по этому заголовку, а машинный кадр открывается со скомпилированным типом.
+   Заголовок аргументов, структурные результаты и статические требования к DATA остаются открыты.
+   [Проверка сохранённого варианта](steps/witnesses/expression-grouping-20261203/README.md#held-native-variant) · [Проверка результата после правки](steps/witnesses/expression-grouping-20261203/README.md#compiled-result-abi)
    У выбранного варианта удерживать также его существующий static place_spec и передавать его явно
    в LmxCallPlaces.requirements до DATA admission. SourceName.place_spec по одному адресу code не
    представляет несколько бинарных вариантов; null spec выбранного native не означает live fallback.

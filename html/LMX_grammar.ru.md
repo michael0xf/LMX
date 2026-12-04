@@ -96,7 +96,7 @@ end: dataset
 
 **Frame** — форма с **головой** и **телом**, которое является структурой полей. В `print(1 2 3)` голова — `print`, а тело содержит три поля. Голова хранится отдельно от полей тела.
 
-Одни и те же формы позволяют записать модель, выражение, запрос или конфигурацию. Разбор сохраняет их структуру независимо от дальнейшего назначения. В [справочнике парсера](#graph-records-and-execution) описан сохраняемый результат.
+Одни и те же формы позволяют записать модель, выражение, запрос или конфигурацию. Разбор сохраняет их структуру независимо от дальнейшего назначения. Подробнее — в [разделе о сохранённой структуре](#graph-records-and-execution).
 
 <a id="atoms"></a>
 <a id="identifiers"></a>
@@ -117,7 +117,9 @@ plainName
 `++counter`
 ```
 
-Именем является весь **токен** — записанная последовательность байтов вместе с обеими внешними обратными кавычками. Удвоенная внутренняя кавычка также сохраняет оба байта. Поэтому голое `x` и точное `` `x` `` — разные имена. Две обратные кавычки без содержимого образуют двухбайтовое имя. Сканер сохраняет регистр, исходную запись Unicode, пробелы, отступы, переводы строк и обратные косые черты внутри точного токена. Обратная косая черта не экранирует символы; содержимое не разбирается повторно. Незавершённый токен или нулевой байт NUL внутри него — ошибка.
+В имя входит весь **токен**, включая внешние обратные кавычки. Поэтому голое `x` и точное `` `x` `` — разные имена, а две кавычки без содержимого образуют двухбайтовое имя. Удвоенная внутренняя кавычка также сохраняет оба знака.
+
+Регистр, Unicode, пробелы и переводы строк сохраняются как записаны. Обратная косая черта внутри имени — обычный символ. Закрывающая кавычка обязательна; символ с кодом 0 в имени недопустим.
 
 Зарезервированных имён в структурной грамматике нет: `node` разбирается так же, как `field`. Значение имени при исполнении определяется семантикой; его написание и границы определяются правилами этого раздела.
 
@@ -163,22 +165,41 @@ L"wide text"
 line break"
 ```
 
-За обычной закрывающей кавычкой нужна граница поля: горизонтальный пробельный символ, перевод строки, запятая, точка с запятой, `(`, `)` или конец элемента. Иначе в исходнике пропущен разделитель. Соседние строковые литералы остаются разными полями и не склеиваются неявно, как в C.
+За закрывающей обычной кавычкой нужна граница поля. Соседние обычные строковые литералы разделяются пробелом и остаются разными полями. Объединять их может только потребитель:
+
+```lmx
+str := "должен" "стоять" "пробел" ",не как в Си"
+```
 
 <a id="raw-quotes"></a>
-#### 1.4.2 Тройные кавычки
+#### 1.4.2 Многострочный текст в кавычках
 
-Три двойные или три одинарные кавычки открывают сырой текст; длина ограничителя здесь N = 3. Непрерывная серия ровно из трёх кавычек того же вида закрывает литерал. Одна или две входят в содержимое; серия длины M > 3 остаётся внутри литерала и даёт M − 1 кавычек в значении. Кавычка другого вида всегда является обычным содержимым.
+Текст ограничивается сериями из N одинаковых двойных (`"`) или одинарных (`'`) кавычек, где 3 ≤ N ≤ 80. Вся открывающая серия задаёт N; ровно столько же кавычек того же вида закрывают текст.
+
+Литерал начинается на обычном месте поля. Внутри любые символы, включая символ с кодом 0, записываются как есть. Обратная косая черта — обычный символ; отступы и переводы строк входят в текст и не задают уровней.
+
+Если внутренняя серия из M кавычек выбранного вида длиннее N, из неё удаляется одна кавычка: остаётся M − 1, и серия остаётся содержимым. Более короткие серии сохраняются целиком.
+
+Например, здесь N = 4, а значение — `hello`:
+
+```lmx
+text: """"hello""""
+```
+
+Если текст должен начинаться с кавычек того же вида, выбирают другой ограничитель: иначе эти кавычки войдут в открывающую серию. Обе формы позволяют свободно писать кавычки другого вида:
+
+```lmx
+"""''''text"""
+'''text""'''
+```
+
+Пример с N = 3 и несколькими строками:
 
 ```lmx
 text: """line one
 line two # not a comment
 line three: not a Frame"""
 ```
-
-Обратная косая черта не экранирует символы. Здесь нет escape-последовательностей C, склейки физических строк или неявного объединения литералов. Переводы строк, NUL, скобки и текст, похожий на комментарии, допустимы: значение хранит свою длину. После закрытия следующее поле может начинаться за пробелом, переводом строки, `,`, `;`, `(`, `)`, `[` или `]`; также допустим конец элемента.
-
-Парсер сохраняет записанные разделители и содержимое. Укорочение серий кавычек и нормализация переводов строк значения происходят при декодировании. Многострочный литерал по-прежнему требует обычного дочернего уровня внутри вертикального тела; его внутренние строки не образуют отдельный блок.
 
 <a id="block-text"></a>
 #### 1.4.3 Блочный текст
@@ -192,7 +213,7 @@ line two
 ===
 ```
 
-Если слово внутри блока состоит из M знаков ограничителя и M > N, из него удаляется один знак: в значение попадают M − 1 знаков. Так можно включить в текст сам ограничитель, написав на один знак больше. Например, при N = 3:
+Внутри допустимы любые символы, включая символ с кодом 0. Из слова длиной M > N, состоящего из знаков ограничителя, удаляется один знак: остаётся M − 1. Например, при N = 3:
 
 ```lmx
 ===
@@ -201,15 +222,12 @@ line two
 ===
 ```
 
-Значение содержит две строки: `===` и `====`. Слова короче N сохраняются целиком. Ровно N знаков закрывают блок только на чистой строке в нулевой колонке; в остальных позициях они входят в содержимое. Ограды не вкладываются, а отсутствие закрывающей ограды — ошибка.
-
-Остальное содержимое сохраняется с явной длиной, включая NUL. Обратные косые черты ничего не экранируют, кавычки остаются обычными символами. Межстрочные границы значения сохраняются после нормализации переводов строк. Ограда не меняет исходный уровень: она передаёт одно значение текущему телу, в том числе открытому короткому Frame.
-
+В значении останутся строки `===` и `====`. Закрывающая ограда обязательна; ограды не вкладываются.
 
 <a id="source-forms"></a>
 ## 2. Способы записи структур
 
-**Структурный парсер P0** читает атомы и их границы, строя записанное дерево. Для всех голов действует один набор правил. У структуры четыре формы записи: круглые скобки, короткая форма, блочная форма и квадратные скобки. Первые три разобраны ниже, а квадратные формы — в [главе 5](#array-rank-and-values).
+У структуры четыре формы записи: круглые скобки, короткая форма, блочная форма и квадратные скобки. Для всех голов действуют одни правила вложенности. Первые три формы разобраны ниже, а квадратные — в [главе 5](#array-rank-and-values).
 
 <a id="frames"></a>
 ### 2.1 Компактная, короткая и вертикальная формы
@@ -277,7 +295,7 @@ head: arg0; arg1
 f(1; 2)
 ```
 
-В обоих случаях скобочная область содержит две безымянные структуры: `(1)` и `(2)`. Во второй строке эта область является телом `f`. Та же сегментация действует в вертикальном теле и квадратных областях общего парсера. Примеры таких границ внутри квадратных скобок приведены [ниже](#array-rank-and-values).
+В обоих случаях скобочная область содержит две безымянные структуры: `(1)` и `(2)`. Во второй строке эта область является телом `f`. То же правило действует в вертикальном теле, квадратных скобках и корне документа, в том числе локального документа Mix. Примеры таких границ внутри квадратных скобок приведены [ниже](#array-rank-and-values).
 
 Последовательность полей можно записать через пробелы или запятые: `f(a b)` и `f(a, b)`. Запись с `:=` открывает короткую форму правой части. В `f(a := 1; b := 2)` точка с запятой закрывает её перед `b := 2`; запятая оставила бы её открытой.
 
@@ -288,7 +306,7 @@ f(1; 2)
 
 **Исходный уровень** — глубина в записываемом дереве. У вертикальной композиции одна модель уровней дерева и две формы записи.
 
-В канонической записи считаются точки ведущей зоны; пробелы и табуляции уровень не меняют. В свободной записи стек отступов сопоставляет колонки тем же уровням. Первая более глубокая колонка открывает ровно один следующий уровень независимо от числа добавленных пробелов. Уменьшение отступа возвращает к известной колонке. Точечные разделители доступны и при записи отступами.
+В точечной записи уровень задают ведущие точки; пробелы и табуляции между ними его не меняют. При записи отступами каждый новый, более глубокий отступ открывает один уровень независимо от числа пробелов. Уменьшение отступа возвращает к одному из уже заданных уровней. Точечные разделители можно использовать и при записи отступами.
 
 ```lmx
 Point:
@@ -315,7 +333,7 @@ Point:
 
 Скаляр не становится именованной головой только потому, что за ним идёт более глубокая строка: увеличение открывает анонимное поле-структуру. Уменьшение на один уровень закрывает предыдущий блок без отдельного закрывающего слова. Следующий элемент затем читается обычным образом на своём уровне.
 
-После перевода строки счётчик возвращается к уровню завершённой физической строки, а не к самой глубокой строчной голове внутри неё. Дополнительные двоеточия не позволяют перескочить видимый уровень на следующей строке.
+Вложенные формы в одной строке не меняют уровень самой строки. Следующий отступ отсчитывается от этого уровня, поэтому дополнительные двоеточия не позволяют пропустить уровень вложенности.
 
 ```lmx
 r:
@@ -465,8 +483,6 @@ Next:
 
 Полное завершение не подставляет отсутствующие `)` или `]`: незакрытая скобочная пара на этой границе является ошибкой. Внутри Mix пустая строка закрывает блоки до локального корня Mix и сбрасывает его уровень на 0; внешней оболочке по-прежнему нужна `}`. Ожидающая привязки разметка прикрепляется к текущему документу до сброса и не переходит в следующий блок.
 
-LF, CRLF и одиночный CR дают одинаковые границы. Это правило сохраняется при поступлении входа частями и при повторном разборе напечатанного исходника. Поэтому пустую строку используют там, где требуется полное завершение блоков.
-
 <a id="comments"></a>
 ### 2.7 Комментарии и отключённый исходник
 
@@ -477,9 +493,9 @@ print: count # current count
 # a comment-only line is not a blank line
 ```
 
-`%` в начале элемента после зоны отступа отключает этот элемент и его вертикальное тело. Пробел после `%` необязателен и не меняет уровень. P0 сохраняет неактивное место и проверяет уровни, разрешённые закрытия, парные области и завершённость литералов. Отключённый фрагмент сохраняет признак неактивности.
+`%` после отступа отключает элемент и его вертикальное тело, сохраняя их в графе. Пробел после `%` необязателен. Отключённый фрагмент должен оставаться грамматически правильным: уровни, скобки и литералы проверяются по обычным правилам.
 
-Чистая строка из 3–80 звёздочек в нулевой колонке открывает сырой файловый комментарий; такая же по длине строка закрывает его. После оград допустимы только пробелы и табуляции. Внутренние строки сохраняются, но не разбираются как код, поэтому ошибочные скобки или уровни внутри безвредны. Ограды не вкладываются; серия другой длины является содержимым; отсутствие закрывающей ограды — ошибка.
+Чистая строка из N звёздочек, где 3 ≤ N ≤ 80, в нулевой колонке открывает сырой файловый комментарий; такая же по длине строка закрывает его. После оград допустимы только пробелы и табуляции. Внутри допустимы любые символы, включая символ с кодом 0; скобки и отступы остаются текстом. Из слова длиной M > N, состоящего из звёздочек, удаляется один знак: остаётся M − 1, и слово остаётся содержимым. Более короткие серии сохраняются целиком. Ограды не вкладываются; закрывающая ограда обязательна.
 
 В Mix-документе закрывающая `}` заканчивает строчный комментарий. Поэтому `{#)}` допустимо: `)` является текстом комментария, а `}` закрывает локальный документ.
 
@@ -488,7 +504,7 @@ print: count # current count
 
 #### 2.8.1 Локальный исходник и привязка
 
-Mix добавляет метки рядом с обычными полями. Фигурные скобки входят в тот же парсер с новым локальным корнем уровня ноль независимо от колонки открывающей скобки. Кавычки, комментарии, вложенные формы и уровни сохраняют общие правила.
+Mix добавляет метки рядом с обычными полями. Внутри фигурных скобок уровни начинаются с нуля независимо от положения открывающей скобки. Кавычки, комментарии и вложенные формы подчиняются общим правилам.
 
 Каждая форма `{...}` разбирается как самостоятельный документ. В `{end: blue}` парсер сохраняет отдельную структуру с головой `end` и полем `blue`. Затем семантика Mix соединяет такие документы в разметку и использует `blue` как значение закрытия диапазона.
 
@@ -500,7 +516,7 @@ item: value {color: red}
 
 Встроенные и хвостовые метки принадлежат текущей последовательности полей. Ведущая метка помещается перед обычным элементом на его уровне. При записи отступами ширина префикса может занять часть отступа; в точечной записи уровень по-прежнему задают точки.
 
-Строки нулевой колонки, содержащие только Mix, становятся очередью для следующего обычного элемента. На границе пустой строки или EOF они привязываются к текущему либо конечному контексту до его закрытия. Другие отдельные строки Mix следуют обычным уровням.
+Метки на отдельных строках без отступа относятся к следующему обычному элементу. Если раньше встретится пустая строка или конец документа, метки останутся в текущем блоке. Отдельные строки Mix с отступом следуют обычным уровням.
 
 Фигурные скобки содержат разбираемый исходник. Ошибочные метки вне строк являются ошибками, а разделитель внутри метки не совпадает с внешним открывающим. Внутренние переводы строк не становятся внешними событиями уровня. Пустая строка завершает текущий локальный блок, не закрывая оболочку Mix или объемлющую внешнюю форму. Защищённая `}` внутри литерала остаётся содержимым.
 
@@ -521,7 +537,7 @@ text
 
 #### 2.8.3 Метки внутри строк
 
-После определения границ строкового содержимого его можно просканировать на метки Mix в отдельном контексте. Это не меняет границу строки и не удаляет текст меток из её значения. Допустимые метки дают связанные деревья Mix с позициями отображаемых символов; например, 🙂 считается одним символом, а не двумя единицами UTF-16.
+Метки Mix внутри строки принадлежат этой строке и сохраняются в её тексте. Их позиции отсчитываются по символам: например, 🙂 занимает одну позицию.
 
 Ошибочный кандидат внутри строки не становится меткой, но не делает строку ошибочной:
 
@@ -784,7 +800,7 @@ a .(2)[*] b
 | `A [/ 0=0] B` | Пара `0=0` |
 | `[+ 1:] A` | Пара с пропущенной правой частью |
 
-Пустая группа `()` и отсутствие группы сохраняются раздельно. Выходная часть `->` и поля настроек не подставляют вместо отсутствующей группы пустую. Вложенные выражения и настройки разбираются общим парсером.
+Пустая группа `()` и отсутствие группы сохраняются раздельно. Выходная часть `->` и поля настроек не подставляют вместо отсутствующей группы пустую. Вложенные выражения и настройки подчиняются тем же правилам записи.
 
 Точное `` `[* 1:0]` `` — один идентификатор, включающий обратные кавычки; квадратные символы внутри него не создают отдельной области. Действие компактных квадратных операций описано в [разделе о квадратных операциях](LMX_semantics.ru.md#whole-indexed-square-operations).
 
@@ -836,40 +852,26 @@ matrix[:][:] .: row
 <a id="grammar-reference"></a>
 ## 7. Справочник структурной грамматики
 
-Следующие детали описывают парсер и его результат. Они позволяют инструментам исходника, пошаговому чтению и точному циклу печати и разбора следовать тем же правилам, что обычное чтение.
-
 <a id="positions"></a>
-### 7.1 Координаты исходника
+### 7.1 Unicode и переводы строк
 
-Диапазоны исходника ссылаются на исходные байты. CRLF — один логический перевод строки шириной два байта; LF и одиночный CR занимают по одному. Входной буфер не переписывается ради нормализации. Если нумеровать строки и колонки от 1, в последовательности `a`, CR, LF, `b` байт `b` имеет смещение 3 от начала и координаты 2:1 — строка 2, колонка 1. Позиция на LF пары CRLF имеет координаты после её CR.
-
-Срез исходного текста задаёт диапазон байтов, не включающий свою конечную границу. Если срез заканчивается между CR и LF, последний CR считается одиночным внутри этого среза. Декодирование строкового значения и нормализация его переводов строк не меняют координат исходника. Сгенерированный текст использует LF; вход может сохранять все три формы перевода строки.
-
-Байтовое смещение, позиция скаляра Unicode в записанном токене и позиция символа отображаемого текста отвечают на разные вопросы. Строковые метки Mix используют отображаемые символы. Сохранённое состояние парсера удерживает нужные диапазоны и границы, не смешивая эти системы координат.
+Unicode принимается. CRLF не нормализуется; принимаются как LF, так и CRLF.
 
 <a id="automaton"></a>
-### 7.2 Один автомат исходных событий
+### 7.2 Общие правила вложенности
 
-P0 — один рекурсивный парсер. Полное чтение и продолжение из сохранённого состояния используют одни правила. Состояние включает позицию исходника, лексический режим, текущий уровень, стек открытых форм и место вставки следующего поля. Краткая запись — `P0 = (S, E, delta, O)`: состояние S обрабатывает события E переходами delta и создаёт результат O.
+Внутри круглых, квадратных и фигурных скобок действуют те же правила атомов, разделителей и уровней. Каждая скобочная область заканчивается своей парной скобкой; затем продолжается содержащая её структура.
 
-Лексический режим определяет, как читать очередные символы: как обычный исходник, строковый литерал C, точный идентификатор, сырой текст в тройных кавычках, блочный текст либо комментарий. Внутри защищённого содержимого скобки, двоеточия и разделители сохраняются как текст до конца соответствующего режима. Строчный комментарий заканчивается на переводе строки или границе своего документа, включая Mix `}`.
+Внутри литералов и сырых комментариев скобки и знаки разметки являются содержимым. Пустая строка закрывает блоки только вне такого содержимого, как описано в [правилах трейлеров](#blank-line-boundary).
 
-Стек форм хранит локальный корень уровня 0, вертикальные и короткие формы, скобочные области и Mix с собственным локальным корнем. События — это атом, голова, двоеточие, знак `?`, разделитель, парная скобка, смена уровня, трейлер, пустая строка и конец входа. Физическая строка включена в общие правила уровней и завершения.
-
-Каждая структурная `[` входит в один квадратный компонент парсера. Он читает форму области и её разделители, а вложенные группы, литералы и другие формы передаёт тому же P0. После вложенной области чтение продолжается сразу за её закрывающей границей. Завершённая квадратная форма возвращает позицию непосредственно после своей `]`. Все квадратные формы поэтому сохраняют общие правила вложенности.
-
-Пустая физическая строка обнаруживается по исходной строке и лексическому режиму до удаления пробелов или комментариев. Парсер завершает все блоки до локального корня, привязывает ожидающую разметку Mix и сбрасывает уровень на 0. Новое поле при этом не создаётся. Незакрытая внутренняя пара скобок даёт ошибку на этой границе; оболочка самого документа Mix сохраняется до своей `}`. Отключённое тело `%` проходит такую же проверку границ.
-
-EOF завершает формы, допускающие окончание входом, и корень документа. Незавершённые скобочные формы и защищённые литералы остаются ошибками. При продолжении чтения Mix сохраняются диапазоны исходника, границы вложенного документа и состояние незаконченного токена. Подробное взаимодействие областей описано в [спецификации квадратного парсера](../docs/spec/BRACKET_SUBPARSER.ru.md).
+Конец документа завершает короткие и вертикальные формы. Открытые скобки, кавычки и парные ограды текста или комментария должны быть закрыты.
 
 <a id="graph-records-and-execution"></a>
 #### 7.2.1 Сохранённый результат
 
-Результат разбора сохраняет структуры, головы и тела Frame, атомы, группы, префиксы, суффиксы, операторные знаки, разметку Mix, комментарии и диапазоны исходника. Каждая записанная граница остаётся доступной для дальнейшего чтения и восстановления текста.
+После разбора сохраняются порядок полей, вложенность, головы, записанные границы, комментарии и разметка Mix. По этому представлению можно восстановить исходную форму.
 
 Это относится и к конечным примитивным данным. Например, у `int: value 5` сохраняются имя `value`, описание `int` и число `5`, хотя их представление может быть компактнее обычной вложенной структуры. У `int: value other` сохраняется полная структурная форма. Устройство компактной записи описано в [разделе о представлении значений](LMX_semantics.ru.md#type-reference-layout).
-
-При печати исходника метки Mix размещаются по сохранённым привязкам, а вложенные формы получают границы, восстанавливающие то же дерево. Для пустых строк действует общее правило трейлера: вставка такой строки означает полное завершение текущих блоков.
 
 <a id="foreign"></a>
 ### 7.3 Компактные головы с точками
@@ -881,373 +883,35 @@ c.sqrt(9)
 py.math.sqrt(9)
 ```
 
-Первая голова — `c.sqrt`, вторая — `py.math.sqrt`; у каждой одно тело с атомом `9`. Полная голова сохраняется без разбора отдельных имён по каталогу. Скобки после неё используют обычные правила Frame и суффиксов.
+Первая голова — `c.sqrt`, вторая — `py.math.sqrt`; у каждой одно тело с атомом `9`. Точки входят в голову целиком. Скобки после неё используют обычные правила Frame и суффиксов.
 
 Точное `` `py.abs` `` — обычный точный идентификатор, включая обратные кавычки. Его точка находится внутри защищённого токена. Использование голов `c.` и `py.` для внешних сред разобрано в семантике [C](LMX_semantics.ru.md#c-boundary) и [Python](LMX_semantics.ru.md#python-gateway).
 
 <a id="ebnf"></a>
-### 7.4 Формальная проекция
+### 7.4 Сводка исходных форм
 
 #### 7.4.1 Формы исходной записи
 
-EBNF ниже компактно записывает правила описанного парсера. Знак `::=` вводит правило, `|` разделяет варианты, квадратные скобки без кавычек означают необязательную часть, а фигурные — повторение. Суффиксы `*` и `+` означают соответственно ноль или больше и одно или больше повторений. Символы самого LMX заключены в кавычки; текст между `? … ?` поясняет условие словами.
+| Форма | Пример | Что она задаёт |
+|---|---|---|
+| Атом | `name`, `5`, `"text"` | Одно поле |
+| Frame | `f(a b)`, `f: a b` | Голову `f` и тело с полями `a`, `b` |
+| Безымянная группа | `(a b)`, `[a b]` | Одно поле, содержащее два вложенных поля |
+| Составная голова | `[][3]int: matrix` | Голова целиком находится перед двоеточием |
+| Суффикс | `values[i]` | Квадратную область, прикреплённую к `values` |
+| Mix | `{color: red}` | Отдельный документ разметки |
 
-Правила читаются вместе с описанными выше лексическими режимами и уровнями. `name`, `atom_or_value`, `symbolic_head` обозначают уже разобранные виды элементов. Комментарии поясняют грамматику. В частности, `newline/source-level composition` требует правил перехода между уровнями: пустая физическая строка завершает блок до локального корня ещё до пропуска пробельных символов.
-
-Каждая безымянная группа сохраняется. У пустых `f()`, `f:` и вертикальной формы одинаковое пустое тело; `f: ()` содержит одно поле — пустую структуру. Голый идентификатор остаётся атомом. Имена правил ниже описывают расположение частей исходника: например, PREFIX — квадратная область в префиксе, GROUP — отдельная группа, INDEX — прикреплённый суффикс. Это структурные позиции, а не назначенные данным роли исполнения.
-
-Правило `expression ::= source_region` даёт описательное имя обычной структурной области, рассматриваемой как Expression. Все четыре формы сохраняют общие свойства структуры; их назначение в выражении пояснено в [главе 3](#expression).
-
-```ebnf
-    program             ::= { empty_line | physical_item }
-
-    physical_item       ::= raw_file_comment_block
-                          | block_string_literal
-                          | logical_line
-
-    raw_file_comment_block
-                        ::= raw_comment_fence(N) trailing_horizontal_space newline
-                              raw_ignored_line*
-                            raw_comment_fence(N) trailing_horizontal_space newline
-                            where 3 <= N <= 80
-
-    raw_comment_fence(N)
-                        ::= exactly N "*" characters at column 0
-
-    block_string_literal
-                        ::= block_string_fence(N) trailing_horizontal_space newline
-                              block_string_content_line*
-                            block_string_fence(N) trailing_horizontal_space newline
-                            where 3 <= N <= 80
-
-    block_string_fence(N)
-                        ::= exactly N "=" characters at column 0
-
-    trailing_horizontal_space
-                        ::= { " " | tab }
-
-    horizontal_space    ::= " " | tab
-
-    logical_line        ::= source_level line_content (newline | EOF)
-
-    indentation         ::= { "." | " " | tab }
-
-    source_level        ::= integer source level assigned by the
-                            source-level normalization prepass
-
-    source-level normalization prepass:
-                            maps the physical source spelling to source-level
-                            item/level events
-                            before the structural grammar consumes it;
-                            in canonical dotted notation, source_level is the
-                            count of leading dot characters, stopping before .(;
-                            in relaxed indentation notation, source_level is
-                            computed by the indentation-stack rule.
-
-    empty_line          ::= trailing_horizontal_space newline
-                            BLANK_LINE: complete all blocks to this document's root
-                            and reset the source level to 0; emit no field;
-                            retain lexical shielding and reject unmatched
-                            internal bracket pairs
-
-    line_content        ::= dot_only_marker [ comment_body ]
-                          | comment_body
-                          | disabled_body [ comment_body ]
-                          | line_item_sequence [ comment_body ]
-
-    dot_only_marker     ::= empty content after indentation
-                            valid only if source_level > 0;
-                            may delimit/open an anonymous Structure at that level
-
-    comment_body        ::= "#" ignored_until_newline_or_document_end
-
-    disabled_body       ::= "%" enabled_line_body
-
-    enabled_line_body   ::= line_item_sequence
-
-    compact_frame       ::= head "(" [ field_list ] ")"
-
-    line_frame          ::= source_level line_item_sequence newline
-
-    line_item_sequence  ::= retained_field_sequence
-                            { semicolon_segment_separator retained_field_sequence }
-                            [ semicolon_segment_separator ]
-
-    retained_field_sequence
-                        ::= source_item { field_boundary source_item }
-                            [ comma_field_separator ]
-
-    field_boundary      ::= horizontal_space+
-                          | comma_field_separator
-                          | lexical_token_boundary
-
-    lexical_token_boundary
-                        ::= ? a scanner boundary between adjacent tokens,
-                            as between 1, + and 2 in the source 1+2 ?
-
-    source_item         ::= colon_frame_body
-                          | bare_atom_body
-                          | structural_value
-
-    colon_frame_body    ::= head ":" [ line_fields ]
-                            inline tail and following vertical children at
-                            N+1 together form the assembled body; zero fields
-                            give the same empty Frame-body as name(). A blank
-                            physical line completes the entire current block.
-
-    semicolon_segment_separator
-                         ::= ";"
-
-    // At the current scan depth, semicolon closes an open short form.
-    // Otherwise it separates anonymous Structure segments in the surrounding
-    // bounded or vertical body. This includes compact_frame bodies and
-    // square regions handled by the common parser. Comma separates fields
-    // within the current form, including an open short form.
-
-    head                ::= { prefix_form } head_base
-                          | prefix_form { prefix_form }
-                          | common_composed_head
-
-    head_base           ::= bare_identifier | exact_identifier | foreign_head
-                          | symbolic_head | square_form(HEAD)
-                          | bounded_structure
-
-    foreign_head        ::= ("c." | "py.") compact_foreign_tail
-    compact_foreign_tail ::= ? nonempty foreign spelling up to the common LMX boundary in §7.3 ?
-
-    prefix_form         ::= square_prefix | attached_square_prefix
-                          | at_prefix | attached_at_prefix
-    square_prefix       ::= square_form(PREFIX)
-    attached_square_prefix ::= square_form(EMPTY_PREFIX) bounded_structure
-    at_prefix           ::= "@"
-    attached_at_prefix  ::= "@" bounded_structure
-    // Prefixes and their attached groups are retained as written.
-    // The base after a prefix may be absent. Each nested region uses
-    // the common parser. A bounded head retains its complete group.
-
-    common_composed_head
-                        ::= ? a complete retained head with its written
-                            prefixes, base, path steps and index suffixes ?
-
-    bare_atom_body      ::= name
-                            one ordinary atom with no attached body
-
-    line_fields         ::= short_tail
-
-    short_tail          ::= short_field
-                            { short_tail_field_separator short_field }
-                            [ "," ]
-
-    short_tail_field_separator
-                         ::= horizontal_space+
-                          | ","
-                          | lexical_token_boundary
-
-    short_field         ::= colon_frame_body
-                          | structural_value
-
-    // In ordinary physical short-line form, comma separates fields in the
-    // current short form. Semicolon is not a short-tail field separator: it
-    // terminates the current short form and exposes the following segment at
-    // the surrounding scan depth.
-    // Physical newline is not a short-form trailer; after newline, the next
-    // source-level event decides whether the open frame receives more fields
-    // or is completed by level rules. A blank physical line is a distinct
-    // complete boundary that resets the level to 0.
-    // The token :: remains one symbol between source fields; it is
-    // not two colon_frame_body separators and preserves group boundaries.
-
-    field_list          ::= bounded_item_sequence
-
-    bounded_item_sequence
-                         ::= bounded_item { bounded_item_separator bounded_item }
-                             [ bounded_item_separator ]
-
-    bounded_item_separator
-                         ::= horizontal_space+
-                          | comma_field_separator
-                          | semicolon_segment_separator
-                          | lexical_token_boundary
-                          | newline/source-level composition
-
-    comma_field_separator
-                         ::= ","
-
-    bounded_item        ::= colon_frame_body
-                          | bare_atom_body
-                          | structural_value
-
-    // Inside bounded Structures, short colon-forms may appear inline.
-    // Horizontal whitespace separates simple bounded fields only when no
-    // short colon-form is open. Inside an open short colon-form it remains
-    // the short-tail field separator. Comma is also a short-tail field
-    // separator within that form. Semicolon closes the open short form.
-    // With no short form open at that depth, semicolon delimits anonymous
-    // Structure segments inside the bounded body. compact_frame and
-    // bounded_structure bodies follow this same rule.
-    // Newline/source-level composition is not a short-form
-    // trailer by itself; the following source level determines continuation
-    // or closure. Inside a bounded form that continues across a physical
-    // newline, the next physical line must remain inside that bounded form:
-    // it must be at the corresponding deeper dotted source level or, in
-    // relaxed notation, at an indentation column deeper than the line that
-    // opened the bounded form. A line whose next source token is the matching
-    // RPAREN/RBRACKET is the closing line and may return to the opener level.
-    // The matching RPAREN/RBRACKET closes the bounded Structure; if a short
-    // form is still open inside it, that short form is completed as part of
-    // closing the bounded context.
-
-    bounded_structure   ::= "(" [ field_list | vertical_field_list ] ")"
-
-    source_fragment     ::= P0 source parsed in a local level-0 context
-
-    mix_structure       ::= "{" source_fragment "}"
-                            parsed by the same P0 source/token rules in a
-                            local level-0 context and stored as a Mix-flagged
-                            Structure node
-
-    access_suffix       ::= index_access_suffix | path_step
-                            attached to the preceding source item
-    index_access_suffix ::= square_form(INDEX)
-    path_step           ::= "\" name
-                          | "\" square_form(INDEX)
-                          | "\" square_form(OCCURRENCE) name
-    // A backslash separates path steps. The name following an occurrence
-    // region belongs to that same step, rather than to the next field.
-
-    square_form(context) ::= "[" square_body(context) "]"
-    // Every structural [ enters this same subparser. The common P0
-    // validates the recognized production against the enclosing position.
-    // Recognize the full compact operation production first; a leading
-    // sign alone is insufficient. Whitespace before the designator keeps
-    // the ordinary group production. The helper owns its final ] and
-    // delegates each source_region and nested region to the common P0.
-    square_body(PREFIX)           ::= [ source_region ]
-    square_body(EMPTY_PREFIX)     ::= empty
-    square_body(HEAD)             ::= empty
-    square_body(GROUP)            ::= [ field_list | vertical_field_list ]
-    square_body(INDEX)             ::= index_body
-    square_body(OCCURRENCE)        ::= source_region
-    square_body(OPERATION)         ::= square_operation_body
-
-    index_body          ::= source_region
-                          | [ source_region ] ":" [ source_region ]
-                            [ ":" [ source_region ] ]
-    // A pending conditional consumes its own colon first. At the current
-    // INDEX level :: is two slice separators; nested :: remains one operator token.
-    // := and .: are complete tokens, never split into these colons.
-
-    square_operation_body ::= operation_designator
-                              [ explicit_axis_rules ]
-                              [ output_permutation ] { ordinary_option }
-    // An absent list and a written empty () remain distinct. An option
-    // or -> part adds no implicit list. Nested fields use the common P0.
-
-    vertical_field_list
-                         ::= newline source_line { source_line }
-                            where each contained source_line follows the same
-                            source-level rules as ordinary vertical composition
-
-    structural_value
-                         ::= compact_frame
-                          | bounded_structure
-                          | square_form(GROUP)
-                          | square_form(OPERATION)
-                          | item_with_suffixes
-                          | mix_structure
-                          | atom_or_value
-
-    item_with_suffixes  ::= preceding_item access_suffix
-                            { access_suffix }
-
-    preceding_item      ::= ? the source item immediately before an attached
-                            suffix, with its complete groups and prefixes ?
-
-    source_region       ::= line_item_sequence
-    // One common parser retains the bounded region and its groups.
-    // Source-region labels describe retained fields, not a distinct graph kind.
-
-    expression          ::= source_region
-    // A descriptive name for the same Structure considered as an Expression.
-    // The common structural parser retains all four written forms.
-    // Square forms recursively admit the other forms through the same parser.
-```
+Вертикальная запись задаёт ту же структуру через [уровни вложенности](#levels). Полная формальная запись приведена в [канонической грамматике](https://github.com/michael0xf/LMX/blob/main/docs/spec/LMX_grammar.ru.md#ebnf).
 
 <a id="normal-form"></a>
-#### 7.4.2 Структурный результат
+#### 7.4.2 Границы структуры
 
-В проекции ниже `Structure(...)` и `Frame(...)` обозначают построение результата разбора. Frame отдельно сохраняет голову, тело и причину завершения. Запятая разделяет поля. Точка с запятой закрывает открытую короткую форму на своей глубине; в остальных случаях она разделяет скобочное или вертикальное тело на безымянные структуры, включая тело компактного Frame. Парная закрывающая скобка, обычное уменьшение уровня, граница пустой строки, EOF и разрешённое именованное либо терминальное закрытие сохраняют разные причины завершения. Обычный следующий элемент остаётся обычным после окончания предыдущей формы.
-
-```ebnf
-    SourceFile
-        ::= RootBlock
-
-    RootBlock
-        ::= Block(0)
-
-    Block(K)
-        ::= Structure({ BlockElement(K) })
-
-    BlockElement(K)
-        ::= FrameElement(K)
-         |  AtomElement(K)
-         |  BoundedStructure
-         |  AnonymousStructure(K)
-         |  ComposedForm
-         |  MixStructure
-
-    FrameElement(K)
-        ::= Frame(Head, BodyStructure, FrameTrailer)
-
-    Head
-        ::= BareIdentifier
-         |  ExactIdentifier
-         |  SymbolicHead
-         |  CompactDottedHead
-         |  RetainedComposedHeadForm
-
-    BodyStructure
-        ::= Structure({ BlockElement(current) })
-
-    AtomElement(K)
-        ::= NumericLiteral
-         |  StringLiteral
-         |  BareIdentifier
-         |  ExactIdentifier
-         |  OperatorToken
-
-    BoundedStructure
-        ::= Structure({ BlockElement(bounded) },
-                      RPAREN_BOUNDED | RBRACKET_BOUNDED)
-
-    AnonymousStructure(K)
-        ::= Structure({ BlockElement(K + 1) })
-
-    ComposedForm
-        ::= RetainedPrefixesAndBase
-         |  RetainedItemWithSuffixes
-         |  RetainedSquareOperation
-         |  RetainedModifiedForm
-
-    MixStructure
-        ::= Structure(LocalRootBlock, MIX_BRACES)
-
-    FrameTrailer
-        ::= SEMICOLON_SHORT
-         |  RPAREN_BOUNDED
-         |  RBRACKET_BOUNDED
-         |  LEVEL_DECREASE
-         |  LEVEL_MARKER
-         |  NAMED_TRAILER
-         |  TERMINAL_TRAILER
-         |  BLANK_LINE_TO_ROOT
-         |  EOF
-```
+Голова, поля тела и трейлер различаются по положению. Вложенная группа занимает одно поле; отсутствие поля и пустая группа различаются. Запятая разделяет поля, а `;` закрывает короткую форму либо создаёт границу безымянных структур — по [правилу разделителей](#separators). Эти различия сохраняются независимо от того, как данные будут использованы.
 
 <a id="fixtures"></a>
 ### 7.5 Чтение защищённых границ
 
-Следующие примеры соединяют правила литералов. Скобки и `#` внутри сырого текста являются содержимым; серия из четырёх кавычек даёт три кавычки, не закрывая литерал:
+Следующие примеры соединяют правила литералов. В примере с N = 3 скобки и `#` внутри сырого текста являются содержимым; серия из четырёх кавычек даёт три кавычки, не закрывая литерал:
 
 ```lmx
 f("""a
@@ -1271,7 +935,7 @@ beta
 end: doc
 ```
 
-Ограда передаёт `doc` одно значение; её нулевая колонка не открывает отдельного исходного уровня. Это применения общих лексических и структурных правил, включая защищённые переводы строк и парные разделители.
+Весь текст между оградами составляет одно поле `doc`. Хотя ограды стоят без отступа, значение остаётся внутри `doc`.
 
 [Пример фабрики](LMX_semantics_guide.ru.md#factory-result) также показывает принадлежность блоков: `Product`, `Factory` и `Demo` остаются тремя корневыми структурами, разделёнными пустыми строками. Замена каждой такой границы оградой `---` на уровне 0 сохраняет дерево.
 

@@ -9,7 +9,7 @@ Building the pure graph is a grammatical operation. All written Structures and l
 - [4. Numeric literals](#numbers)
 - [5. Bare and exact identifiers](#identifiers)
 - [6. Ordinary strings and character constants](#c-strings)
-- [7. Triple quotes](#raw-quotes)
+- [7. Multiline quoted text](#raw-quotes)
 - [8. Block text and encodings](#block-text)
 - [9. Comments and disabled blocks](#comments)
 - [10. Compact, short, and vertical forms](#frames)
@@ -152,7 +152,11 @@ Double-quoted strings and single-quoted character constants follow ANSI C/C99, i
 
 An octal escape consumes up to three digits, `\x` consumes following hexadecimal digits under the C rule, and `\uXXXX` and `\UXXXXXXXX` are universal character names. A character constant has a numeric value; multicharacter and wide constants follow the selected C profile.
 
-A closing quote must be followed by a field boundary: horizontal space, newline, comma, semicolon, `(`, `)`, or the end of the item. Another character is a missing-separator error. Adjacent string literals are separate fields, not implicit C concatenation. A string and an exact identifier are distinct.
+A closing ordinary quote must be followed by a field boundary. Adjacent ordinary string literals are separated by a space and remain distinct fields. Only their consumer can combine them:
+
+```lmx
+str := "должен" "стоять" "пробел" ",не как в Си"
+```
 
 **Source excerpt** — `Lingvamyxa_spec.txt`, 2365–2376.
 
@@ -180,15 +184,28 @@ line break"
 
 <a id="raw-quotes"></a>
 
-## 7. Triple quotes
+## 7. Multiline quoted text
 
 Source: §3.4.4.1.
 
-Three double quotes or three single quotes in token position open a raw string literal; the delimiter length here is N = 3. It closes at a continuous run of exactly three matching quotes. A run of length M > 3 remains content and contributes M − 1 quotes to the value; one or two are ordinary content. The opposite quote character is always ordinary. Backslash does not escape; there are no C escapes, line splicing, or implicit concatenation.
+Text is enclosed by runs of N identical double (`"`) or single (`'`) quotes, where 3 ≤ N ≤ 80. The entire opening run sets N; exactly N matching quotes close the text.
 
-Newlines, NUL, comment-looking text, brackets, and colons inside are content of a length-bearing literal. Its internal lines do not produce outer level events. After closure, the field sequence continues on the same line when separated by space, newline, `,`, `;`, `(`, `)`, `[`, `]`, or item end.
+The literal begins in the usual position of a field. Inside, any characters, including the character with code 0, are written as they are. A backslash is an ordinary character; indentation and line breaks belong to the text and do not set nesting levels.
 
-P0 preserves the source spelling including triple delimiters. Quote-run shortening and value-newline normalization belong to decoding. A multiline literal is one atom, not a source-level block of its own; it needs the ordinary child level within a vertical body.
+An interior run of M quotes of the chosen kind, where M > N, loses one quote: M − 1 remain, and the run stays content. Shorter runs are kept in full.
+
+For example, here N = 4 and the value is `hello`:
+
+```lmx
+text: """"hello""""
+```
+
+To begin the text with quotes of the same kind, choose a different delimiter; otherwise those quotes become part of the opening run. Both forms allow quotes of the other kind to be written freely:
+
+```lmx
+"""''''text"""
+'''text""'''
+```
 
 **Source excerpt** — `Lingvamyxa_spec.txt`, 2422–2423.
 
@@ -220,7 +237,7 @@ line two
 ===
 ```
 
-If a word inside the block consists of M delimiter characters and M > N, one character is removed: it contributes M − 1 characters to the value. This lets the text include the delimiter itself by writing one extra character. For example, with N = 3:
+The text may contain any characters, including the character with code 0. A word of M delimiter characters, where M > N, loses one character, leaving M − 1. For example, with N = 3:
 
 ```lmx
 ===
@@ -229,9 +246,7 @@ If a word inside the block consists of M delimiter characters and M > N, one cha
 ===
 ```
 
-The value contains two lines: `===` and `====`. Words shorter than N are preserved in full. Exactly N characters close the block only on a pure line at column zero; in other positions they are content. Fences do not nest, and a missing closing fence is an error.
-
-The remaining contents are preserved with an explicit length, including NUL. Backslashes have no escape meaning, and quotes remain ordinary characters. Interline value breaks are preserved after newline normalization. The fence does not change the current source level; it supplies one value to the current body, including an open short Frame.
+The value contains the lines `===` and `====`. A closing fence is required; fences do not nest.
 
 All three raw forms can carry bytes of a selected text representation. `utf8`, `utf16`, `utf32`, and width markers are ordinary data/methods, not special P0 rules. Encoding validation and transcoding belong to the consumer.
 
@@ -259,7 +274,7 @@ Source: §4.10.
 
 Outside a shielded literal, `#` starts a comment through the end of the physical line or of the document; preceding code is parsed normally. A parsed comment is retained in the clean graph and is available when [emitting LMX text](LMX_semantics.en.md#source-codec). The comment text does not execute. `%` at the start of an item after its indentation zone disables that item and its vertical body. Space after `%` is optional; the marker does not affect the level. P0 retains an inactive placeholder rather than the body's ordinary subtree. Lightweight validation still checks levels, admitted closers, balanced bounded forms, and literal closure. Ordinary semantic processing and definition registration are not performed for the disabled body.
 
-A raw file-comment fence is a column-0 line of 3–80 `*` characters with only optional trailing spaces/tabs. Its closing fence must have the same length. Interior lines are not parsed as code, including malformed syntax; levels and closers are not checked. Ignoring a comment during parsing does not discard its text from the retained representation; a comment is not an executable operator. Fences do not nest; a different-length run is content. A missing closing fence is a file error. A title or `#` comment cannot be added to such a fence.
+A raw file-comment fence is a column-zero line of N `*` characters, where 3 ≤ N ≤ 80, with only optional trailing spaces and tabs. Its closing fence must have the same length. Inside, any characters are allowed, including the character with code 0; brackets and indentation remain text. A word of M asterisks, where M > N, loses one character: M − 1 remain, and the word stays content. Shorter runs are kept in full. The comment text is retained in the graph. Fences do not nest; a closing fence is required.
 
 A comment `#` acts through the end of the physical line or of the current document, whichever comes first. The main document ends at input end; a Mix document ends at its closing `}` ([§19](#mix)). Thus `x: a {#)} b` ends the comment at `}` and closes the mark without a lost-parenthesis error. A physical line containing `#` is not a blank-line boundary, even if comment stripping would leave whitespace. Implementation status remains separate from this normative grammar; the [implementation notes](implementation-notes.en.md) are not evidence that every current requirement has been tested.
 

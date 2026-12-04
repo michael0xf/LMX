@@ -245,7 +245,7 @@ LMX precedence extends C: every operation with a C counterpart keeps that operat
 | `-2 ** 2` | `-(2 ** 2)` = −4 |
 | `2 ** -2` | `2 ** (-2)`; the numeric method determines the admitted result |
 
-The power priority is 131, the least integer above multiplication's 110 and the prefix-sign threshold 130. Its right side admits an equal-priority power, which produces right association. The depth form `.(depth)**` and Array form `[**]` retain this grouping; `**=` keeps assignment priority.
+The power priority is 131. The depth form `.(depth)**` and Array form `[**]` retain the same grouping; `**=` keeps assignment priority.
 
 <a id="operand-templates"></a>
 <a id="operand-values"></a>
@@ -319,7 +319,7 @@ Producer:
         return: @S
 ```
 
-The return supplies the address of S. In `10 * Producer\make()`, make runs once, after which its result is grouped as S: `10 * (2 + 3)` gives 50. The reference is needed first, then the numeric value of its group. That demand runs the producer; when its result is unused, determining future argument roles does not by itself call it.
+The return supplies the address of S. In `10 * Producer\make()`, make runs once, then the returned reference is used as group S: `10 * (2 + 3)` gives 50. Determining argument roles does not by itself call make.
 
 Structural data are non-primitive values: functions, Structures and Arrays. A typed pointer supports its target's operations: it can be used to call a function, select a Structure field or access an Array element. Pointer assignment has the separate rules in [§6.1](#guide-storage). Explicit `@S` supplies the address of Structure S as one argument. An explicit group remains one occurrence until the method requests its contents; an ordinary Array is likewise processed as required by the receiving operation.
 
@@ -338,7 +338,7 @@ items[next()]++
 
 The increment determines its indexed place once, updates it and returns the previous value. Prefix `++var` returns the new value. Here var marks the sole argument position in the operation name. The exact name `` `++counter` `` is one identifier; it is not split into an increment of counter. Address-taking uses `@` without backticks.
 
-`sys\name(identifier)` reads the written identifier itself in the NAME role and returns its bytes. Supplying the name of a pointer variable therefore yields the variable's name, not its target's name. `sys\priority` reads the ready priority of the resolved operation without calling it. Both queries use existing descriptions.
+`sys\name(identifier)` returns the bytes of the written identifier. For the name of a pointer variable, this is the variable’s own name. `sys\priority` returns the resolved operation’s priority without calling it.
 <a id="guide-calls"></a>
 <a id="calls-and-data"></a>
 <a id="callable-description"></a>
@@ -636,7 +636,7 @@ The arrow can also be called by its exact name: `` `->`(tokens := (int int int))
 
 The priority of `::` equals assignment priority, while the arrow has addition priority. The arrow signature therefore forms first in fFlat, allowing the outer parentheses to be omitted. A DATA template supplies the same kind of requirements: `int: x f()` contributes int without calling f, and an ordinary nested Structure adds no input. Names and defaults are not part of signature identity.
 
-Both signature descriptions—DATA and type sequences—use the same positional compatibility rule. It applies to storage, argument supply, return, satisfies, signature inspection and constructing adapter methods. A compatible method retains its ordinary calling behavior. Signature names, when present, denote input positions; automatically generated labels such as p0 serve only as a representation. [Signature forms](LMX_semantics.en.md#fn-forms-equivalent)
+Both signature descriptions—DATA and type sequences—use the same positional compatibility rule. It applies to storage, argument supply, return, satisfies, signature inspection and constructing adapter methods. A compatible method retains its ordinary calling behavior; signature names denote its input positions. [Signature forms](LMX_semantics.en.md#fn-forms-equivalent)
 
 <a id="removed-builtins"></a>
 <a id="shadowing-levels"></a>
@@ -694,7 +694,7 @@ Suppose A calls B, and B calls C. For C to look up a name along that chain, its 
 
 <a id="private-binding"></a>
 <a id="private-examples"></a>
-This lookup selects a place while retaining separate namespaces and physical parent links. If writing the selected place is forbidden, the operation fails rather than searching for another place or deferring a copy until return. Type, const/immutable, initialization and lifetime rules apply. Internal locals in a native transition do not form another language-level caller.
+This lookup selects a place while retaining separate namespaces and physical parent links. A write follows type, const/immutable, initialization and lifetime requirements. If the write is forbidden, the operation fails without selecting a different place to write.
 
 For computed-type `dynamic: x`, the received typed record carries its actual type. A statically known incompatible use is rejected. The interpreter checks reached operations; native L3 checks outstanding requirements before use. Native L2 uses the actual type information needed by its method core without a mandatory check at every operation. The explicit satisfies predicate remains an ordinary executable check.
 
@@ -794,7 +794,7 @@ The first assignment checks address 16384 against the pointer requirement. It do
 
 The right side is obtained once. A failed address admission is not retried as assignment to the pointee. To write a scalar target, explicitly select its dereferenced place. An Array right side through a pointer-to-Array instead copies elements into that existing target's storage under the Array assignment contract.
 
-Address-taking differs for an lmx reference and an ordinary pointer variable. `@link` gives an ordinary pointer to the same Structure as link; the result has pointer type and pointer translation. For a pointer variable p, by contrast, `@p` gives the address of p's cell, while reading p obtains the target address stored there. Thus `p := @link` assigns the Structure's address without copying its header or adding another pointer level.
+Address-taking differs for an lmx reference and a pointer variable. `@link` gives an ordinary pointer to the same Structure as link. For a pointer variable p, `@p` gives the address of p’s cell, while reading p obtains the target address stored there. Thus `p := @link` assigns the Structure’s address without copying its contents or adding another pointer level.
 
 To take a graph field's address, write `@node\x`. Parentheses immediately after `@` give the contents of a Structure named `@`: for example, `@(ptr)` and `@: ptr` write the same Structure. Executed as CODE, that form declares pointer ptr. Thus `@(node\x)` is not parenthesized address-taking for the field.
 
@@ -867,13 +867,13 @@ The similar-looking write has a different receiving role:
 Struct[2]:= [a b]
 ```
 
-Here Struct denotes an existing indexable value: the statement changes its third element. The single token `:=` selects assignment, whereas a sized-type declaration would use the colon form. The TYPE or VALUE/PLACE role is therefore known before evaluation; no trial indexing is needed to determine it.
+Here Struct denotes an existing indexable value: the statement changes its third element. The single token `:=` specifies assignment; a declaration uses a colon.
 
 ### 6.3 Storage, length and indexing
 
-A constructed Array has its own descriptor, a record describing its storage. If all dimensions are specified, including zero dimensions, storage is allocated immediately and remains fixed; it has no separate capacity. With at least one unspecified axis, the Array is dynamic. Its storage reserve is proportional to the written axes, but the language does not prescribe a numeric multiplier.
+A constructed Array has its own descriptor, a record describing its storage. If all dimensions are specified, including zero dimensions, storage is allocated immediately and remains fixed. With at least one unspecified axis, the Array is dynamic and can be resized within its written constraints.
 
-**Capacity** is the number of elements for which a dynamic Array already has reserved storage. When it equals the length, the separate reserve record may be absent and `sys\capacity` returns length. A larger reserve uses an optional capacity record. The query does not apply to a fixed Array.
+**Capacity** is the number of elements for which a dynamic Array has reserved memory; it is at least the Array’s current length. `sys\capacity` returns this number. A fixed Array has no separate capacity, and the query does not apply to it.
 
 Here S denotes the supplied Array or an already obtained reference to it. `sys\resize(S,n)` changes a dynamic Array's size under its original type and written axis constraints. `sys\reserve(S,n)` changes reserve. Storage may move while descriptor identity and TypeRef remain. A saved raw L2 storage address is not repaired by that move; an L3 element reference retains the Array descriptor and index instead.
 
@@ -893,7 +893,7 @@ Pointwise assignment `:=` and **slice assignment with broadcasting**, `.:`, rema
 <a id="header-receivers"></a>
 ### 6.4 Inspecting a value
 
-An Lmx Array or Structure has a primary header: **parent** stores its parent, **length** its element count, and **storage** the address of its element storage. The methods below read these properties. Native implementation data and an optional dynamic Array reserve are stored in separate tables. In the forms below, S denotes a supplied Array value or an already obtained Structure reference.
+The header of an Lmx Array or Structure contains **parent**, its parent; **length**, its element count; and **storage**, the address of its element storage. The following methods read these properties and query the native implementation and capacity. Here S is a supplied Array or a Structure reference.
 
 | Method | Result |
 | --- | --- |
@@ -901,14 +901,14 @@ An Lmx Array or Structure has a primary header: **parent** stores its parent, **
 | `length(S)` | Current element count |
 | `sys\storage(S)` | Storage address |
 | `sys\native(S)` | Registered native implementation descriptor, or 0 |
-| `sys\capacity(S)` | Dynamic capacity, or length when its reserve entry is absent |
+| `sys\capacity(S)` | Dynamic Array capacity |
 
-All five no-argument forms select the current call's DATA, including inside control bodies. CODE needs an explicit argument. These resolved methods keep their contracts in DATA and CODE; simply storing their source forms does not execute them. Reading metadata neither compiles nor invokes native code.
+All five no-argument forms select the current call’s DATA, including inside control bodies. To query CODE, supply it explicitly. These queries neither compile nor invoke native code.
 
-`D\length` selects the user field named length in D, while `length()` returns the element count stored in the current DATA header. The method reads that stored length field directly. All lmx links to one target refer to the same header.
+`D\length` selects the user field named length in D, while `length()` returns the current DATA’s element count. All lmx links to one Structure refer to its same header.
 
 <a id="get-descriptor"></a>
-For an ordinary Array or Structure S, `sys\descriptor(S)` returns a Structure containing the addresses of the three header fields. In C terms, their types are `Lmx **`, `size_t *` and `void **`: the addresses of parent, length and storage respectively. Omitting S selects current DATA. The result refers to S's actual header; type, shape, native implementation and reserve information remain in their separate descriptions.
+For an Array or Structure S, `sys\descriptor(S)` returns a Structure containing the addresses of parent, length and storage, in that order. Omitting S selects current DATA. These are the actual header fields’ addresses, through which their values can be read or changed. [Full contract](LMX_semantics.en.md#get-descriptor)
 
 Let d hold that result, n be a new length, and p another address of a length field. Then `\(d\length) := n` follows the stored address and changes S's length. In `d\length := p`, the pointer in d itself changes. Writing the length directly allocates no memory: it must preserve type, fixed-size or dynamic-capacity constraints. `sys\resize` provides a coordinated change to dynamic storage.
 
@@ -928,18 +928,18 @@ Let d hold that result, n be a new length, and p another address of a length fie
 
 Here `valueFields` contains addresses of the ordinary obj's header fields. `savedType` already points to its canonical type description, so `typeInfo` and `currentTypeInfo` denote that same description. It provides primitive or element storage information, Array rank, declared axis constraints and type compatibility.
 
-The type-description branch of `sys\descriptor` is selected for a system TYPE object. A similar name, capitalization or set of fields does not turn a user Structure into such a description, and an arbitrary integer is not a TypeRef. The query retains the type's declared constraints: unspecified axes remain unspecified.
+For a system TYPE, the method returns its immutable description. An ordinary user Structure remains a value even when its fields resemble a type description. The query preserves the written constraints: unspecified axes remain unspecified.
 
-When an Array requirement is used as TYPE during compilation or execution of an affected call, normalization obtains its canonical description. This includes a pointer's target type, as in `@[]int`. The pure graph can simply store such a requirement; writing it does not run normalization or dimension expressions. Obtaining a pointer type description also neither constructs the target Array nor runs its initializer. Admissible finite rank and pointer depth are retained in full.
+A type description is obtained when its requirement is used during compilation or execution of a call. Simply storing the requirement in the pure graph does not evaluate dimension expressions. A pointer type description, such as `@[]int`, also neither creates the target Array nor runs its initializer.
 
-Admissible reserve and resize operations retain the Array's type, so a saved TypeRef agrees with a fresh query. Rebinding a pointer or replacing a graph value may select another value for a new query; the old type description remains unchanged. Address and reference-place queries follow their own rules without automatically following an entire pointer chain. System TYPE objects have a finite description of their own type: `typeof(typeof(obj))` uses those ordinary links and permitted graph cycles rather than creating an endless chain of new descriptions.
+Reserve and admissible resize operations preserve an Array’s type, so a saved TypeRef agrees with a fresh query. If a pointer is rebound or a graph value replaced, a new query describes the newly selected value; the old type description remains unchanged. The description itself also has a type, available through `typeof(typeof(obj))`. [Type description](LMX_semantics.en.md#get-type-descriptor)
 
 <a id="system-indexof"></a>
 ### 6.6 An index, an occurrence and a name
 
 In `sys\indexof(field parent)`, field is the reference to find, and parent is the container to search. The method returns the physical position of its sole immediate occurrence. No occurrence or several occurrences make that request invalid. The form `sys\indexof(field index parent)` additionally specifies which occurrence to select, counting from zero.
 
-If one reference appears at physical positions 2 and 5, occurrence 1 gives physical index 5. Both forms require parent explicitly; there is no zero-argument form. Lookup uses reference identity, not equal names or primitive values, and follows no nested links. Structure and a raw pointer Array use the same immediate-element access; no additional reverse-index table is required.
+If one reference appears at physical positions 2 and 5, occurrence 1 gives physical index 5. Both forms require an explicit parent. Lookup compares the references themselves among the immediate elements of a Structure or pointer Array; names, values and nested fields do not participate in that comparison.
 
 A system method can obtain a name from a known address. Reverse lookup needs a scope and, for repeated names, an occurrence choice. During compilation, the graph's occurrences are catalogued in a database, where name search returns all matches. `sys\name(NAME)` remains the separate operation that returns the written identifier token.
 
@@ -1029,7 +1029,7 @@ A copied method pointer still calls the original target with its actual DATA own
 <a id="factory-result"></a>
 ### 7.2 Building independent results
 
-`merge` creates an independent copy of the used graph while retaining its relationships. One shared map records the copied node corresponding to each source node. Two references to the same target therefore lead to one copy in the result, and a cycle remains a cycle. Required lexical owners are copied through the same map. Model fields retain their order; a later compatible source can replace a value in a model field. The source graph is preserved.
+`merge` creates an independent copy of the used graph, including the required lexical owners. Shared references and cycles are preserved: two references to one source node lead to one copy of it. Model fields keep their order; a later compatible source can replace a value in a model field. The source graph remains unchanged.
 
 ```lmx
 Product:
@@ -1054,7 +1054,7 @@ Demo:
         return: first\read() + second\read()
 ```
 
-Demo\run returns 30. The two merges have separate maps: first reads its own 10 and second its own 20. The later source write of 99 changes neither result. A shallow copy would retain the original records and would not establish this independence.
+Demo\run returns 30: first reads its own 10, and second its own 20. The later source write of 99 changes neither result. A shallow copy would retain the shared source records.
 
 In each result, the copied read uses its own copied DATA owner, whose payload is 10 or 20. The outer result group only holds references in its own cells. It neither repeats the deep copy nor becomes those methods' parent.
 
@@ -1187,11 +1187,9 @@ An explicit graph write changes the addressed record immediately. A subsequent d
 <a id="binding-executors"></a>
 ### 9.1 One call model across execution paths
 
-**Native execution** runs compiled machine code; **interpretation** reads the graph. Calls can cross between them in any direction: native → native, native → interpreter, interpreter → native or interpreter → interpreter. Each path retains the selected places and observable actions. Entering a call does not require copying its body or environment.
+**Native execution** runs compiled machine code; **interpretation** reads the graph. Calls can freely cross between them while retaining the selected places and the program’s observable actions. Entering a call does not require copying its body or environment.
 
-A call's own value can be passed as an ordinary machine parameter of the required type. **Transparent binding**, meaning direct access to the caller's place, passes the address of its actual cell. A fallback source without an active owner instead creates a separate working place for the call, while applicable active DATA supplies an existing one.
-
-Native code retains these distinctions. Machine locals do not need an arena record `{type value}` for this purpose. Different input and binding contracts can produce different C signatures, and known native methods can call one another directly in C.
+**Transparent binding** gives direct access to the caller’s place. Applicable active DATA also provides an existing place. A fallback source without an active owner creates the call’s own working value. These rules are the same in interpreted and native execution.
 
 A transparent reference is valid only for its selected place's lifetime. Suspension through yield retains that binding; resumption does not select a same-named place in another caller. Writes to own locals remain local, while an admissible transparent write changes the caller's place immediately.
 
@@ -1200,7 +1198,7 @@ A transparent reference is valid only for its selected place's lifetime. Suspens
 
 Explicit operations change the source graph. Working values and namespace bindings belong to their execution context, so return and the end of a turn do not copy locals into the graph. A later pass over the same expression obtains values again on demand. Previously established admission results apply only while their checking conditions remain valid, as described next. A changed graph is compiled by the explicit call in §9.3.
 
-The complete program is the clean graph together with its compiled binary. The graph's parent and length are actual stored values derived from source relationships, not values reconstructed at every read. R0's compiled C method holds a local pointer to its graph; interpreted execution also uses that native R0 entry. These representations preserve the same root-entry contract.
+The complete program consists of the clean graph and its compiled binary. Native execution and interpretation use this graph and preserve the R0 root-entry contract described in §8.1.
 
 <a id="admission-stages"></a>
 ### 9.2 Checking without running the application
@@ -1215,9 +1213,9 @@ When compiling an affected call, static analysis can establish an interface matc
 | Explicit satisfies | Executes the written operation in native and interpreted code |
 | A required check returns 0 | Stops that admission immediately; later checks do not execute |
 
-For operations on dynamic values, the interpreter in either profile and native L3 use a checked sys method: its wrapper performs the required satisfies checks and propagates specified failures through throws. Native L2 calls the method's core without that wrapper, using the value's actual type information. Mandatory conversions remain in both cases. Established interface compatibility does not replace requirements on a particular value; checks concern the values and operations to which the requirement applies.
+For operations on dynamic values, the interpreter in either profile and native L3 perform the required satisfies checks and propagate specified failures through throws. Native L2 uses the actual value type without mandatory checks at every operation. Required conversions remain in every case. Interface compatibility does not remove requirements on a particular value.
 
-The core can retain a completed type-pair check in a table: “this actual TYPE satisfies this receiving TYPE.” Direction matters; the reverse check is a different pair. A result for stable complete requirements can be reused, including across calls, while the same type and conversion context remains applicable. It neither stores a concrete field map nor replaces range, value, lifetime or access checks. A recursive pair check that is still in progress cannot yet count as successful.
+An established type match can be reused while the requirements and conversion context remain applicable. It does not replace checks on a particular value, range, access or lifetime.
 
 ### 9.3 Compiling a changed graph
 
@@ -1233,9 +1231,9 @@ The interpreted build/test phase follows the ordinary contracts of its reached m
 <a id="native-merge"></a>
 ### 9.4 Selecting the new implementation
 
-Native implementation descriptors live in an arena table keyed by Structure address. Compilation adds no native field to the Structure. A named signature description creates no entry in that table.
+A native implementation is associated with a particular Structure and can be queried through `sys\native`. Declaring a signature describes an interface but does not create an executable implementation.
 
-`copy` and merge may retain permitted reusable machine references, but do not implicitly compile an implementation or register a new call-table binding. Explicit compilation or restoration supplies that binding. A shared machine address also does not replace a callable occurrence's own lexical links and DATA owner.
+`copy` and merge can retain references to a reusable machine implementation but do not compile a new one. Explicit compilation or restoration establishes a new binding. Even with shared machine code, each callable occurrence retains its own lexical links and DATA owner.
 
 A graph write leaves the existing native implementation in place, without automatic invalidation or change tracking. For example, suppose compiled method A directly calls compiled method B. To guarantee an updated call, compile a unit containing the relevant code of both methods. Recompiling B alone does not guarantee a change to the direct call already emitted in A.
 
@@ -1245,7 +1243,7 @@ Successful explicit compilation followed by the boundary guarantees the updated 
 
 ### 9.5 Saving state and finding source fields
 
-If S names the selected Thread, `sys\toLmx(@S)` saves it and the serializable contents of its arena tables, including native and call tables. On a same-platform restart, saved module and entry identifiers allow ready binaries to be reused without translation. The operation does not silently add those tables to an arbitrary Structure. R0 is one possible saved Thread, not the only persistent root.
+If S names the selected Thread, `sys\toLmx(@S)` saves its graph and the serializable data in its arena, including native-implementation information. A restart on the same platform can reuse the saved binary without translating it again. Any selected Thread can be saved this way, including the root R0.
 
 Names can repeat, so a text query needs a scope and, when necessary, an occurrence choice. Compilation catalogues graph occurrences in the database; a name search can return every matching occurrence. A known address instead permits a direct name query, as described in [§6.6](#system-indexof). The catalogue does not turn names into globally unique addresses.
 
@@ -1258,6 +1256,6 @@ A **Table** is data read by a selected method. For example, `u8 → "uint8_t"` m
 
 ### 9.7 Shared source-processing rules
 
-Every execution path uses the same parsing of the source form. The main LMX parser contains a square-bracket subparser, which delegates expressions and `{...}` regions to the main parser and resumes at its returned position. After parsing, one shared semantic grouper determines how expressions are composed. Machine-code generation and call-argument preparation both use its result, preserving the same grouping and argument boundaries. [Parser and grouper](../docs/spec/EXPRESSION_ALGORITHM.md#single-parser-and-grouper)
+Interpretation and native execution use the same parsing and grouping rules: expressions and argument boundaries keep the same meaning. [Expression grouping](LMX_semantics.en.md#assignment-inside-expression)
 
 For the full language contracts, continue with [semantics](LMX_semantics.en.md). The [grammar](LMX_grammar.en.md) gives the source forms, and the [comparative pattern examples](patterns.en.md) apply them in larger programs.

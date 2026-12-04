@@ -2,6 +2,8 @@
 
 `current/expectations.json` retains 531 exact historical P0 records for unchanged inputs. These are expected observations, not a new passing run. Changed inputs and removed lowering rules were taken out of that exact-output selection; no new stdout tree or diagnostic was guessed.
 
+**Quoted blocks.** Under the [current grammar](../../docs/spec/LMX_grammar.en.md#raw-quotes), the full opening run of N double or N single quotes determines the delimiter length, with 3 ≤ N ≤ 80. Exactly N matching quotes close the block; an internal run of M > N loses one character, leaving M − 1. Any characters are allowed inside, including code 0; internal indentation and newlines do not change outer levels. Historical fixture names `Q_triple_*` and descriptions of their earlier results do not restrict this rule to N = 3. Their sources and goldens are preserved; checking the current contract requires a separate actual run.
+
 Current pending cohorts:
 
 - `current/call_data_revision/pending.json`: structural DATA/CODE replacements and an explicitly retired receiver-specific negative.

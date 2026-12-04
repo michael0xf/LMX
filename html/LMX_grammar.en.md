@@ -96,7 +96,7 @@ Each field position is a separate **occurrence**, even when its name or value is
 
 A **Frame** is a form with a **head** and a **body**, which is a Structure of fields. In `print(1 2 3)`, `print` is the head and the body contains three fields. The head is stored separately from the body fields.
 
-The same forms can describe a model, expression, query or configuration. Parsing preserves their structure independently of their later use. The [parser reference](#graph-records-and-execution) describes the retained result.
+The same forms can describe a model, expression, query or configuration. Parsing preserves their structure independently of their later use. See [the retained Structure](#graph-records-and-execution) for details.
 
 <a id="atoms"></a>
 <a id="identifiers"></a>
@@ -117,7 +117,9 @@ plainName
 `++counter`
 ```
 
-The name is the complete **token**: the written byte sequence, including both enclosing backticks. A doubled internal backtick also retains both bytes. Thus bare `x` and exact `` `x` `` are different names. Two backticks alone form a two-byte name. The scanner preserves case, Unicode spelling, spaces, indentation, line breaks and backslashes inside an exact token. A backslash introduces no escape, and the contents are not parsed again. An unfinished token or a zero byte, NUL, inside it is an error.
+The name includes the entire **token**, including its enclosing backticks. Thus bare `x` and exact `` `x` `` are different names, and two backticks alone form a two-byte name. A doubled internal backtick also retains both characters.
+
+Case, Unicode, spaces and line breaks remain as written. A backslash inside the name is an ordinary character. The closing backtick is required; the character with code 0 is not allowed in a name.
 
 The structural grammar has no reserved names: `node` is parsed in the same way as `field`. Semantics determines a name's meaning during execution; this section determines its spelling and boundaries.
 
@@ -163,22 +165,41 @@ A backslash immediately followed by a physical line ending splices that ending o
 line break"
 ```
 
-After a closing ordinary quote, a field boundary is required: horizontal space, newline, comma, semicolon, `(`, `)` or item end. Otherwise the source is missing a separator. Adjacent string literals remain separate fields; they are not implicitly concatenated as in C.
+A closing ordinary quote must be followed by a field boundary. Adjacent ordinary string literals are separated by a space and remain distinct fields. Only their consumer can combine them:
+
+```lmx
+str := "должен" "стоять" "пробел" ",не как в Си"
+```
 
 <a id="raw-quotes"></a>
-#### 1.4.2 Triple quotes
+#### 1.4.2 Multiline quoted text
 
-Three double quotes or three single quotes open raw text; the delimiter length here is N = 3. A continuous run of exactly three matching quotes closes the literal. One or two matching quotes are content; a run of length M > 3 stays inside the literal and contributes M − 1 quotes to the value. The other quote character is always ordinary content.
+Text is enclosed by runs of N identical double (`"`) or single (`'`) quotes, where 3 ≤ N ≤ 80. The entire opening run sets N; exactly N matching quotes close the text.
+
+The literal begins in the usual position of a field. Inside, any characters, including the character with code 0, are written as they are. A backslash is an ordinary character; indentation and line breaks belong to the text and do not set nesting levels.
+
+An interior run of M quotes of the chosen kind, where M > N, loses one quote: M − 1 remain, and the run stays content. Shorter runs are kept in full.
+
+For example, here N = 4 and the value is `hello`:
+
+```lmx
+text: """"hello""""
+```
+
+To begin the text with quotes of the same kind, choose a different delimiter; otherwise those quotes become part of the opening run. Both forms allow quotes of the other kind to be written freely:
+
+```lmx
+"""''''text"""
+'''text""'''
+```
+
+An example with N = 3 spanning several lines:
 
 ```lmx
 text: """line one
 line two # not a comment
 line three: not a Frame"""
 ```
-
-Backslashes do not escape, and no C escapes, line splicing or implicit concatenation occur. Newlines, NUL, brackets and comment-looking text can be included because the value carries its length. After closure, the next field may follow space, newline, `,`, `;`, `(`, `)`, `[` or `]`, or the item may end.
-
-The parser retains the written delimiters and contents. Quote-run shortening and value-newline normalization happen when the value is decoded. A multiline literal still needs the ordinary child level when placed in a vertical body; its internal lines are not a separate block.
 
 <a id="block-text"></a>
 #### 1.4.3 Block text
@@ -192,7 +213,7 @@ line two
 ===
 ```
 
-If a word inside the block consists of M delimiter characters and M > N, one character is removed: it contributes M − 1 characters to the value. This lets the text include the delimiter itself by writing one extra character. For example, with N = 3:
+The text may contain any characters, including the character with code 0. A word of M delimiter characters, where M > N, loses one character, leaving M − 1. For example, with N = 3:
 
 ```lmx
 ===
@@ -201,15 +222,12 @@ If a word inside the block consists of M delimiter characters and M > N, one cha
 ===
 ```
 
-The value contains two lines: `===` and `====`. Words shorter than N are preserved in full. Exactly N characters close the block only on a pure line at column zero; in other positions they are content. Fences do not nest, and a missing closing fence is an error.
-
-The remaining contents are preserved with an explicit length, including NUL. Backslashes have no escape meaning, and quotes remain ordinary characters. Interline value breaks are preserved after newline normalization. The fence does not change the current source level; it supplies one value to the current body, including an open short Frame.
-
+The value contains the lines `===` and `====`. A closing fence is required; fences do not nest.
 
 <a id="source-forms"></a>
 ## 2. Writing structures
 
-The **structural parser**, called **P0**, reads these atoms and their boundaries into the written tree. It uses one set of rules for every head. A Structure has four written forms: parentheses, short form, block form and square brackets. The first three are covered below; square forms are covered in [chapter 5](#array-rank-and-values).
+A Structure has four written forms: parentheses, short form, block form and square brackets. The same nesting rules apply to every head. The first three forms are covered below; square forms are covered in [chapter 5](#array-rank-and-values).
 
 <a id="frames"></a>
 ### 2.1 Compact, short and vertical forms
@@ -277,7 +295,7 @@ A compact Frame's body follows the same rule:
 f(1; 2)
 ```
 
-In both cases the parenthesized region contains two anonymous Structures, `(1)` and `(2)`. In the second line that region is the body of `f`. The same segmentation applies in vertical bodies and square regions handled by the common parser. Examples of these boundaries inside square brackets appear [below](#array-rank-and-values).
+In both cases the parenthesized region contains two anonymous Structures, `(1)` and `(2)`. In the second line that region is the body of `f`. The same rule applies in vertical bodies, square brackets and the document root, including a local Mix document. Examples of these boundaries inside square brackets appear [below](#array-rank-and-values).
 
 A sequence of fields can be written with spaces or commas: `f(a b)` and `f(a, b)`. A form using `:=` opens a short right-side form. In `f(a := 1; b := 2)`, the semicolon closes it before `b := 2`; a comma would leave it open.
 
@@ -288,7 +306,7 @@ Separators inside a nested region belong to that region. One trailing separator 
 
 A **source level** is depth in the tree being written. Vertical composition has one source-level tree model and two surface notations.
 
-In canonical notation, count dots in the leading zone; spaces and tabs do not change the level. In relaxed notation, an indentation stack maps columns to the same levels. The first deeper column opens exactly one next level, however many spaces were added. A dedent returns to a known column. Dotted delimiters remain available in relaxed notation.
+In dotted notation, leading dots set the level; spaces and tabs between them do not change it. In indented notation, each new, deeper indentation opens one level regardless of the number of spaces. A dedent returns to one of the established levels. Dotted delimiters can also be used with indented notation.
 
 ```lmx
 Point:
@@ -315,7 +333,7 @@ Both forms put two fields in the body of `Point`: `int: x 4` and `int: y 5`. One
 
 A scalar does not become a named head merely because a deeper line follows it; the increase opens an anonymous Structure field. A one-level cut closes the preceding block without a separate closing word. The next item is then read normally at its own level.
 
-After a newline, the level counter returns to the level of the physical line that ended, not to the deepest inline head on it. Extra colons do not allow a jump over a visible level on the next line.
+Nested forms within a line do not change that line’s own level. The next indentation is relative to that level, so extra colons do not allow a nesting level to be skipped.
 
 ```lmx
 r:
@@ -465,8 +483,6 @@ Blankness is determined from physical source before comments are removed. A line
 
 Complete block closure does not supply missing `)` or `]` characters: an unmatched bracket pair is an error at that boundary. Inside Mix, a blank line closes blocks to the local Mix root and resets its level to 0; the outer wrapper still needs its `}`. Pending markup is attached to the current document before the reset and cannot move into the next block.
 
-LF, CRLF and lone CR create the same boundaries. This rule also applies to input arriving in portions and to reparsing printed source. Use blank lines where complete block closure is intended.
-
 <a id="comments"></a>
 ### 2.7 Comments and disabled source
 
@@ -477,9 +493,9 @@ print: count # current count
 # a comment-only line is not a blank line
 ```
 
-`%` at the start of an item, after its indentation zone, disables that item and its vertical body. Space after `%` is optional and does not change its level. P0 retains an inactive placeholder and checks levels, admitted closers, paired regions and literal closure. The disabled fragment retains its inactive flag.
+`%` after indentation disables an item and its vertical body while retaining them in the graph. Space after `%` is optional. The disabled fragment must remain grammatically valid: levels, brackets and literals follow the ordinary rules.
 
-A pure column-zero line of 3–80 asterisks opens a raw file comment; an equally long pure line closes it. Only trailing spaces or tabs are allowed on those fences. Interior lines are retained but not parsed as code, so malformed brackets or levels inside them are harmless. Fences do not nest, a different-length run is content, and a missing closing fence is an error.
+A pure column-zero line of N asterisks, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it. Only trailing spaces or tabs are allowed on those fences. Inside, any characters are allowed, including the character with code 0; brackets and indentation remain text. A word of M asterisks, where M > N, loses one character: M − 1 remain, and the word stays content. Shorter runs are kept in full. Fences do not nest; a closing fence is required.
 
 Within a Mix document, the closing `}` ends a line comment. Consequently `{#)}` is valid: the `)` is comment text and `}` closes the local document.
 
@@ -488,7 +504,7 @@ Within a Mix document, the closing `}` ends a line comment. Consequently `{#)}` 
 
 #### 2.8.1 Local source and attachment
 
-Mix adds marks alongside the ordinary fields. Braces enter the same parser with a fresh local level-zero root, independent of the opening brace's column. Quotes, comments, nested forms and levels keep their normal rules.
+Mix adds marks alongside ordinary fields. Levels inside braces begin at zero regardless of the opening brace’s position. Quotes, comments and nested forms follow the common rules.
 
 Each `{...}` form is parsed as a separate document. In `{end: blue}`, the parser retains a separate Structure headed by `end` with the field `blue`. Mix semantics then connects such documents into markup and uses `blue` as the range's closing value.
 
@@ -500,7 +516,7 @@ item: value {color: red}
 
 Inline and trailing marks belong to the current field sequence. A leading mark is placed before the ordinary item at that item's level. In relaxed notation its prefix width may occupy part of the indentation; in dotted notation the dots still determine the level.
 
-Column-zero lines containing only Mix forms are queued in source order for the next ordinary item. At a blank-line boundary or EOF they are attached to the current/end context before that context closes. Other standalone Mix lines follow ordinary levels.
+Marks on separate, unindented lines belong to the next ordinary item. If a blank line or the document end comes first, they remain in the current block. Indented standalone Mix lines follow the ordinary levels.
 
 Braces are parsed source. Malformed marks outside strings are errors, and a delimiter inside a mark cannot match an outer opener. Internal line endings do not become outer level events. A blank line completes the current local block without closing the Mix wrapper or the enclosing outer form. A protected `}` inside a literal is content.
 
@@ -521,7 +537,7 @@ Closing `red` leaves `green` active, so the intervals intersect. Repeated closin
 
 #### 2.8.3 Marks inside strings
 
-Once a string's payload has been delimited, its text can be scanned for Mix marks in a separate context. This neither changes the string boundary nor removes mark text from the string value. Valid marks produce associated Mix trees at displayed-character positions; a character such as 🙂 counts as one, not as two UTF-16 units.
+Mix marks inside a string belong to that string and remain in its text. Their positions are counted in characters: for example, 🙂 occupies one position.
 
 A malformed candidate inside a string is ignored as a mark without invalidating the string:
 
@@ -784,7 +800,7 @@ The form `[op …]` begins with an operator symbol immediately after its opening
 | `A [/ 0=0] B` | The pair `0=0` |
 | `[+ 1:] A` | A pair with its right part omitted |
 
-An empty group `()` and an absent group are retained separately. An output part `->` or setting field does not supply an empty group in place of an absent one. Nested expressions and settings use the common parser.
+An empty group `()` and an absent group are retained separately. An output part `->` or setting field does not supply an empty group in place of an absent one. Nested expressions and options follow the same notation rules.
 
 Exact `` `[* 1:0]` `` is one identifier, including its backticks; its square characters create no separate region. The behavior of compact square operations is described in the [section on square operations](LMX_semantics.en.md#whole-indexed-square-operations).
 
@@ -836,40 +852,26 @@ The first two lines have a separately bounded group on each side. In the remaini
 <a id="grammar-reference"></a>
 ## 7. Structural grammar reference
 
-The following details describe the parser and its result. They make source tools, incremental reading and exact roundtrips follow the same rules as ordinary reading.
-
 <a id="positions"></a>
-### 7.1 Source coordinates
+### 7.1 Unicode and line endings
 
-Source spans refer to the original bytes. CRLF is one logical line ending occupying two bytes; LF and lone CR each occupy one. The input buffer is not rewritten to normalize them. With line and column numbers starting at 1, in `a`, CR, LF, `b` the byte `b` has offset 3 from the start and coordinates 2:1: line 2, column 1. A position on the LF of a CRLF pair has the coordinates after its CR.
-
-A source slice is a byte range whose end is exclusive. If a slice ends between CR and LF, its final CR counts as a lone CR within that slice. String-value decoding and newline normalization are separate from these source coordinates. Generated text uses LF; input can retain all three line-ending forms.
-
-A byte offset, a Unicode scalar position in a written token and a character position in displayed text answer different questions. Mix string marks use displayed-character positions. Saved parser state retains the appropriate spans and boundaries without confusing these coordinate systems.
+Unicode is accepted. CRLF is not normalized; both LF and CRLF are accepted.
 
 <a id="automaton"></a>
-### 7.2 One source-event automaton
+### 7.2 Common nesting rules
 
-P0 is one recursive parser. A complete read and continuation from saved state use the same rules. Its state includes the source position, lexical mode, current level, stack of open forms and insertion point for the next field. The compact notation is `P0 = (S, E, delta, O)`: state S processes events E through transitions delta and produces output O.
+Parentheses, square brackets and braces use the same rules for atoms, separators and levels. Each bracketed region ends with its matching bracket; the enclosing Structure then continues.
 
-The lexical mode determines how to read the next characters: as ordinary source, a C string literal, an exact identifier, triple-quoted raw text, block text or a comment. Within protected contents, brackets, colons and separators remain text until that mode ends. A line comment ends at a newline or its document boundary, including Mix `}`.
+Inside literals and raw comments, brackets and markup signs are contents. A blank line closes blocks only outside such contents, as described in the [trailer rules](#blank-line-boundary).
 
-The form stack retains the local level-0 root, vertical and short forms, bounded regions and Mix with its own local root. Events include an atom, head, colon, `?`, separator, paired bracket, level change, trailer, blank line and end of input. Physical lines participate in the common level and completion rules.
-
-Every structural `[` enters one square component of the parser. It reads the region's form and separators, delegating nested groups, literals and other forms to the same P0. Reading resumes immediately after each nested region's closing boundary. A completed square form returns the position immediately after its own `]`. All square forms therefore retain the common nesting rules.
-
-A blank physical line is detected from the source line and lexical mode before whitespace or comments are removed. The parser completes all blocks to the local root, attaches pending Mix markup and resets the level to 0. This adds no field. An unmatched internal bracket pair is an error at that boundary; the Mix document's own wrapper remains open until its `}`. A disabled `%` body undergoes the same boundary checks.
-
-EOF completes forms that allow end-of-input closure and the document root. Unfinished bounded forms and protected literals remain errors. Continuing a Mix read retains source spans, nested-document boundaries and the state of an unfinished token. Region interaction is detailed in the [square-parser specification](../docs/spec/BRACKET_SUBPARSER.en.md).
+The document end completes short and vertical forms. Open brackets, quotes, and paired text or comment fences must still be closed.
 
 <a id="graph-records-and-execution"></a>
 #### 7.2.1 The retained result
 
-The parse result retains Structures, Frame heads and bodies, atoms, groups, prefixes, suffixes, operator symbols, Mix markup, comments and source spans. Every written boundary remains available for subsequent reading and source reconstruction.
+Parsing retains field order, nesting, heads, written boundaries, comments and Mix markup. This representation can be used to reconstruct the source form.
 
 This also applies to terminal primitive data. For example, `int: value 5` retains the name `value`, the description `int` and the number `5`, although their representation can be more compact than an ordinary nested Structure. `int: value other` retains its full structural form. The compact representation is described under [value representation](LMX_semantics.en.md#type-reference-layout).
-
-When source is printed, Mix marks are placed at their retained attachment points, and nested forms receive boundaries that reproduce the same tree. Blank lines follow the common trailer rule: inserting such a line means completing all current blocks.
 
 <a id="foreign"></a>
 ### 7.3 Compact heads with dots
@@ -881,373 +883,35 @@ c.sqrt(9)
 py.math.sqrt(9)
 ```
 
-The first head is `c.sqrt`, the second is `py.math.sqrt`; each has one body containing the atom `9`. The entire head is retained without looking up its individual names in a catalogue. Brackets following it use the ordinary Frame and suffix rules.
+The first head is `c.sqrt`, the second is `py.math.sqrt`; each has one body containing the atom `9`. The dots remain part of the complete head. Brackets following it use the ordinary Frame and suffix rules.
 
 Exact `` `py.abs` `` is an ordinary exact identifier, including its backticks. Its dot belongs to the protected token. The use of `c.` and `py.` heads for external environments is explained in the semantics of [C](LMX_semantics.en.md#c-boundary) and [Python](LMX_semantics.en.md#python-gateway).
 
 <a id="ebnf"></a>
-### 7.4 Formal projection
+### 7.4 Summary of source forms
 
-#### 7.4.1 Surface forms
+#### 7.4.1 Written forms
 
-The EBNF below writes the parser's rules compactly. `::=` introduces a rule, `|` separates alternatives, unquoted square brackets mark an optional part, and braces mark repetition. Suffixes `*` and `+` mean zero or more and one or more repetitions respectively. LMX characters are quoted; text between `? … ?` states a condition in words.
+| Form | Example | What it describes |
+|---|---|---|
+| Atom | `name`, `5`, `"text"` | One field |
+| Frame | `f(a b)`, `f: a b` | Head `f` and a body with fields `a`, `b` |
+| Anonymous group | `(a b)`, `[a b]` | One field containing two nested fields |
+| Composite head | `[][3]int: matrix` | The entire head stands before the colon |
+| Suffix | `values[i]` | A square region attached to `values` |
+| Mix | `{color: red}` | A separate markup document |
 
-Read these rules together with the lexical modes and source levels above. `name`, `atom_or_value` and `symbolic_head` refer to the kinds of items already explained. Comments explain the grammar. In particular, `newline/source-level composition` follows the level-transition rules: a blank physical line completes the block to its local root before whitespace is skipped.
-
-Every anonymous group is retained. Empty `f()`, `f:` and an empty vertical form have the same empty body; `f: ()` has one empty Structure field. A bare identifier remains an atom. The rule names below describe source positions: for example, PREFIX is a square region in a prefix, GROUP is a standalone group and INDEX is an attached suffix. These are structural positions rather than execution roles assigned to the data.
-
-The rule `expression ::= source_region` gives a descriptive name to an ordinary structural region considered as an Expression. All four forms retain the common properties of a Structure; their roles in an expression are explained in [chapter 3](#expression).
-
-```ebnf
-    program             ::= { empty_line | physical_item }
-
-    physical_item       ::= raw_file_comment_block
-                          | block_string_literal
-                          | logical_line
-
-    raw_file_comment_block
-                        ::= raw_comment_fence(N) trailing_horizontal_space newline
-                              raw_ignored_line*
-                            raw_comment_fence(N) trailing_horizontal_space newline
-                            where 3 <= N <= 80
-
-    raw_comment_fence(N)
-                        ::= exactly N "*" characters at column 0
-
-    block_string_literal
-                        ::= block_string_fence(N) trailing_horizontal_space newline
-                              block_string_content_line*
-                            block_string_fence(N) trailing_horizontal_space newline
-                            where 3 <= N <= 80
-
-    block_string_fence(N)
-                        ::= exactly N "=" characters at column 0
-
-    trailing_horizontal_space
-                        ::= { " " | tab }
-
-    horizontal_space    ::= " " | tab
-
-    logical_line        ::= source_level line_content (newline | EOF)
-
-    indentation         ::= { "." | " " | tab }
-
-    source_level        ::= integer source level assigned by the
-                            source-level normalization prepass
-
-    source-level normalization prepass:
-                            maps the physical source spelling to source-level
-                            item/level events
-                            before the structural grammar consumes it;
-                            in canonical dotted notation, source_level is the
-                            count of leading dot characters, stopping before .(;
-                            in relaxed indentation notation, source_level is
-                            computed by the indentation-stack rule.
-
-    empty_line          ::= trailing_horizontal_space newline
-                            BLANK_LINE: complete all blocks to this document's root
-                            and reset the source level to 0; emit no field;
-                            retain lexical shielding and reject unmatched
-                            internal bracket pairs
-
-    line_content        ::= dot_only_marker [ comment_body ]
-                          | comment_body
-                          | disabled_body [ comment_body ]
-                          | line_item_sequence [ comment_body ]
-
-    dot_only_marker     ::= empty content after indentation
-                            valid only if source_level > 0;
-                            may delimit/open an anonymous Structure at that level
-
-    comment_body        ::= "#" ignored_until_newline_or_document_end
-
-    disabled_body       ::= "%" enabled_line_body
-
-    enabled_line_body   ::= line_item_sequence
-
-    compact_frame       ::= head "(" [ field_list ] ")"
-
-    line_frame          ::= source_level line_item_sequence newline
-
-    line_item_sequence  ::= retained_field_sequence
-                            { semicolon_segment_separator retained_field_sequence }
-                            [ semicolon_segment_separator ]
-
-    retained_field_sequence
-                        ::= source_item { field_boundary source_item }
-                            [ comma_field_separator ]
-
-    field_boundary      ::= horizontal_space+
-                          | comma_field_separator
-                          | lexical_token_boundary
-
-    lexical_token_boundary
-                        ::= ? a scanner boundary between adjacent tokens,
-                            as between 1, + and 2 in the source 1+2 ?
-
-    source_item         ::= colon_frame_body
-                          | bare_atom_body
-                          | structural_value
-
-    colon_frame_body    ::= head ":" [ line_fields ]
-                            inline tail and following vertical children at
-                            N+1 together form the assembled body; zero fields
-                            give the same empty Frame-body as name(). A blank
-                            physical line completes the entire current block.
-
-    semicolon_segment_separator
-                         ::= ";"
-
-    // At the current scan depth, semicolon closes an open short form.
-    // Otherwise it separates anonymous Structure segments in the surrounding
-    // bounded or vertical body. This includes compact_frame bodies and
-    // square regions handled by the common parser. Comma separates fields
-    // within the current form, including an open short form.
-
-    head                ::= { prefix_form } head_base
-                          | prefix_form { prefix_form }
-                          | common_composed_head
-
-    head_base           ::= bare_identifier | exact_identifier | foreign_head
-                          | symbolic_head | square_form(HEAD)
-                          | bounded_structure
-
-    foreign_head        ::= ("c." | "py.") compact_foreign_tail
-    compact_foreign_tail ::= ? nonempty foreign spelling up to the common LMX boundary in §7.3 ?
-
-    prefix_form         ::= square_prefix | attached_square_prefix
-                          | at_prefix | attached_at_prefix
-    square_prefix       ::= square_form(PREFIX)
-    attached_square_prefix ::= square_form(EMPTY_PREFIX) bounded_structure
-    at_prefix           ::= "@"
-    attached_at_prefix  ::= "@" bounded_structure
-    // Prefixes and their attached groups are retained as written.
-    // The base after a prefix may be absent. Each nested region uses
-    // the common parser. A bounded head retains its complete group.
-
-    common_composed_head
-                        ::= ? a complete retained head with its written
-                            prefixes, base, path steps and index suffixes ?
-
-    bare_atom_body      ::= name
-                            one ordinary atom with no attached body
-
-    line_fields         ::= short_tail
-
-    short_tail          ::= short_field
-                            { short_tail_field_separator short_field }
-                            [ "," ]
-
-    short_tail_field_separator
-                         ::= horizontal_space+
-                          | ","
-                          | lexical_token_boundary
-
-    short_field         ::= colon_frame_body
-                          | structural_value
-
-    // In ordinary physical short-line form, comma separates fields in the
-    // current short form. Semicolon is not a short-tail field separator: it
-    // terminates the current short form and exposes the following segment at
-    // the surrounding scan depth.
-    // Physical newline is not a short-form trailer; after newline, the next
-    // source-level event decides whether the open frame receives more fields
-    // or is completed by level rules. A blank physical line is a distinct
-    // complete boundary that resets the level to 0.
-    // The token :: remains one symbol between source fields; it is
-    // not two colon_frame_body separators and preserves group boundaries.
-
-    field_list          ::= bounded_item_sequence
-
-    bounded_item_sequence
-                         ::= bounded_item { bounded_item_separator bounded_item }
-                             [ bounded_item_separator ]
-
-    bounded_item_separator
-                         ::= horizontal_space+
-                          | comma_field_separator
-                          | semicolon_segment_separator
-                          | lexical_token_boundary
-                          | newline/source-level composition
-
-    comma_field_separator
-                         ::= ","
-
-    bounded_item        ::= colon_frame_body
-                          | bare_atom_body
-                          | structural_value
-
-    // Inside bounded Structures, short colon-forms may appear inline.
-    // Horizontal whitespace separates simple bounded fields only when no
-    // short colon-form is open. Inside an open short colon-form it remains
-    // the short-tail field separator. Comma is also a short-tail field
-    // separator within that form. Semicolon closes the open short form.
-    // With no short form open at that depth, semicolon delimits anonymous
-    // Structure segments inside the bounded body. compact_frame and
-    // bounded_structure bodies follow this same rule.
-    // Newline/source-level composition is not a short-form
-    // trailer by itself; the following source level determines continuation
-    // or closure. Inside a bounded form that continues across a physical
-    // newline, the next physical line must remain inside that bounded form:
-    // it must be at the corresponding deeper dotted source level or, in
-    // relaxed notation, at an indentation column deeper than the line that
-    // opened the bounded form. A line whose next source token is the matching
-    // RPAREN/RBRACKET is the closing line and may return to the opener level.
-    // The matching RPAREN/RBRACKET closes the bounded Structure; if a short
-    // form is still open inside it, that short form is completed as part of
-    // closing the bounded context.
-
-    bounded_structure   ::= "(" [ field_list | vertical_field_list ] ")"
-
-    source_fragment     ::= P0 source parsed in a local level-0 context
-
-    mix_structure       ::= "{" source_fragment "}"
-                            parsed by the same P0 source/token rules in a
-                            local level-0 context and stored as a Mix-flagged
-                            Structure node
-
-    access_suffix       ::= index_access_suffix | path_step
-                            attached to the preceding source item
-    index_access_suffix ::= square_form(INDEX)
-    path_step           ::= "\" name
-                          | "\" square_form(INDEX)
-                          | "\" square_form(OCCURRENCE) name
-    // A backslash separates path steps. The name following an occurrence
-    // region belongs to that same step, rather than to the next field.
-
-    square_form(context) ::= "[" square_body(context) "]"
-    // Every structural [ enters this same subparser. The common P0
-    // validates the recognized production against the enclosing position.
-    // Recognize the full compact operation production first; a leading
-    // sign alone is insufficient. Whitespace before the designator keeps
-    // the ordinary group production. The helper owns its final ] and
-    // delegates each source_region and nested region to the common P0.
-    square_body(PREFIX)           ::= [ source_region ]
-    square_body(EMPTY_PREFIX)     ::= empty
-    square_body(HEAD)             ::= empty
-    square_body(GROUP)            ::= [ field_list | vertical_field_list ]
-    square_body(INDEX)             ::= index_body
-    square_body(OCCURRENCE)        ::= source_region
-    square_body(OPERATION)         ::= square_operation_body
-
-    index_body          ::= source_region
-                          | [ source_region ] ":" [ source_region ]
-                            [ ":" [ source_region ] ]
-    // A pending conditional consumes its own colon first. At the current
-    // INDEX level :: is two slice separators; nested :: remains one operator token.
-    // := and .: are complete tokens, never split into these colons.
-
-    square_operation_body ::= operation_designator
-                              [ explicit_axis_rules ]
-                              [ output_permutation ] { ordinary_option }
-    // An absent list and a written empty () remain distinct. An option
-    // or -> part adds no implicit list. Nested fields use the common P0.
-
-    vertical_field_list
-                         ::= newline source_line { source_line }
-                            where each contained source_line follows the same
-                            source-level rules as ordinary vertical composition
-
-    structural_value
-                         ::= compact_frame
-                          | bounded_structure
-                          | square_form(GROUP)
-                          | square_form(OPERATION)
-                          | item_with_suffixes
-                          | mix_structure
-                          | atom_or_value
-
-    item_with_suffixes  ::= preceding_item access_suffix
-                            { access_suffix }
-
-    preceding_item      ::= ? the source item immediately before an attached
-                            suffix, with its complete groups and prefixes ?
-
-    source_region       ::= line_item_sequence
-    // One common parser retains the bounded region and its groups.
-    // Source-region labels describe retained fields, not a distinct graph kind.
-
-    expression          ::= source_region
-    // A descriptive name for the same Structure considered as an Expression.
-    // The common structural parser retains all four written forms.
-    // Square forms recursively admit the other forms through the same parser.
-```
+Vertical notation describes the same Structure through [nesting levels](#levels). The full formal notation is given in the [canonical grammar](https://github.com/michael0xf/LMX/blob/main/docs/spec/LMX_grammar.en.md#ebnf).
 
 <a id="normal-form"></a>
-#### 7.4.2 The structural result
+#### 7.4.2 Structural boundaries
 
-In the projection below, `Structure(...)` and `Frame(...)` denote construction of the parse result. A Frame keeps its head, body and completion reason separately. Comma separates fields. Semicolon closes an open short form at its scan depth; otherwise it divides the bounded or vertical body into anonymous Structures, including the body of a compact Frame. A matching bounded closer, an ordinary level cut, a blank-line boundary, EOF and an admitted named or terminal close retain their distinct reasons. An ordinary next item stays ordinary after the previous form ends.
-
-```ebnf
-    SourceFile
-        ::= RootBlock
-
-    RootBlock
-        ::= Block(0)
-
-    Block(K)
-        ::= Structure({ BlockElement(K) })
-
-    BlockElement(K)
-        ::= FrameElement(K)
-         |  AtomElement(K)
-         |  BoundedStructure
-         |  AnonymousStructure(K)
-         |  ComposedForm
-         |  MixStructure
-
-    FrameElement(K)
-        ::= Frame(Head, BodyStructure, FrameTrailer)
-
-    Head
-        ::= BareIdentifier
-         |  ExactIdentifier
-         |  SymbolicHead
-         |  CompactDottedHead
-         |  RetainedComposedHeadForm
-
-    BodyStructure
-        ::= Structure({ BlockElement(current) })
-
-    AtomElement(K)
-        ::= NumericLiteral
-         |  StringLiteral
-         |  BareIdentifier
-         |  ExactIdentifier
-         |  OperatorToken
-
-    BoundedStructure
-        ::= Structure({ BlockElement(bounded) },
-                      RPAREN_BOUNDED | RBRACKET_BOUNDED)
-
-    AnonymousStructure(K)
-        ::= Structure({ BlockElement(K + 1) })
-
-    ComposedForm
-        ::= RetainedPrefixesAndBase
-         |  RetainedItemWithSuffixes
-         |  RetainedSquareOperation
-         |  RetainedModifiedForm
-
-    MixStructure
-        ::= Structure(LocalRootBlock, MIX_BRACES)
-
-    FrameTrailer
-        ::= SEMICOLON_SHORT
-         |  RPAREN_BOUNDED
-         |  RBRACKET_BOUNDED
-         |  LEVEL_DECREASE
-         |  LEVEL_MARKER
-         |  NAMED_TRAILER
-         |  TERMINAL_TRAILER
-         |  BLANK_LINE_TO_ROOT
-         |  EOF
-```
+The head, body fields and trailer are distinguished by position. A nested group occupies one field; an absent field and an empty group are different. A comma separates fields, while `;` closes a short form or creates a boundary between anonymous Structures under the [separator rule](#separators). These distinctions remain regardless of how the data will be used.
 
 <a id="fixtures"></a>
 ### 7.5 Reading protected boundaries
 
-The following examples combine the literal rules. Parentheses and `#` within raw text are contents; a four-quote run contributes three quotes without closing the literal:
+The following examples combine the literal rules. In this example with N = 3, parentheses and `#` within raw text are contents; a four-quote run contributes three quotes without closing the literal:
 
 ```lmx
 f("""a
@@ -1271,7 +935,7 @@ beta
 end: doc
 ```
 
-The fence supplies one value to `doc`; its column-zero position does not open a separate source level. These are applications of the common lexical and structural rules, including protected newlines and matched delimiters.
+All text between the fences forms one field of `doc`. Although the fences are unindented, the value remains inside `doc`.
 
 The [factory example](LMX_semantics_guide.en.md#factory-result) also shows block ownership: `Product`, `Factory` and `Demo` remain three root Structures separated by blank lines. Replacing each such boundary with a `---` fence at level 0 preserves the tree.
 

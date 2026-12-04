@@ -345,7 +345,7 @@ D: (
 )
 ```
 
-The body contains `a`, `b`, an anonymous Structure containing `c`, and `d`. The deeper line is a real structural increase, not merely visual continuation. A dot after relaxed indentation spaces is an ordinary `.` atom; dots in the canonical leading zone give levels. An immediate `.(` is recognized first as a modifier.
+The body has four fields: `a`, `b`, an anonymous Structure containing `c`, and the separate field `d`. The deeper line is a real structural increase, not merely visual continuation. A dot after relaxed indentation spaces is an ordinary `.` atom; dots in the canonical leading zone give levels. An immediate `.(` is recognized first as a modifier.
 
 Empty `()` is a bounded Structure. `(): value` instead has the distinct head `()` and a body containing `value`, just as `[]: value` has a symbolic head. A nonempty bounded group can also be a complete head before a colon, as in `(Model): p`; its method decides whether that head is admissible.
 
@@ -517,14 +517,14 @@ An **Expression** is a Structure consumed as an expression. Its evaluation belon
 
 Methods are ordinary Structures declared in DATA. Let `C` be the selected executable Structure. Its actual parent, `parent(C)`, serves as DATA: it describes the input variables and result. A reference or path used to find `C` preserves that parent.
 
-`call(@C)` calls `C` without a separate argument Structure. In `call(@A @C)`, Structure `A` contains the actual arguments; `C()` and `C(args)` express the corresponding calls by name. Error handlers in `catch` use the same organization: shared DATA and nested named CODE bodies whose actual parent is that DATA. The [semantics of calls](LMX_semantics.en.md#call-receivers) and [handlers](LMX_semantics.en.md#catch-common-model) explains execution.
+`call(@C)` calls `C` without a separate argument Structure. In `call(@A @C)`, Structure `A` contains the actual arguments; `C()` and `C(args)` express the corresponding calls by name. Error handlers in `catch` use the same organization: shared DATA and nested named CODE bodies whose actual parent is that DATA. Execution is explained under [calls](LMX_semantics.en.md#call-receivers) and [handlers](LMX_semantics.en.md#catch-common-model).
 
-P0 preserves CODE nesting and bare names as parts of the source graph. Using these Structures in CODE/Expression follows ordinary method resolution and the [actual-parent guard](LMX_semantics.en.md#expression-structure-parent-guard).
+P0 preserves CODE nesting and bare names as parts of the source graph. Using these Structures in CODE/Expression follows ordinary method resolution and the [check of the actual parent](LMX_semantics.en.md#expression-structure-parent-guard).
 
 <a id="no-inference"></a>
 #### 3.1.1 Write every argument boundary
 
-Whitespace separates fields; it does not infer a call from a method's arity. Let `A` and `C` be existing Structures. In `b: merge A C`, the body contains three neighboring atoms, `merge`, `A`, and `C`. To give `merge` a body and pass the whole Structures, write `merge(@A @C)`, `merge: @A @C`, or a vertical Frame. Likewise, `print: getTypedValue values[i]` does not invent a nested `getTypedValue(values[i])`.
+Whitespace separates fields; it does not infer a call from the number of arguments a method expects. Let `A` and `C` be existing Structures. In `b: merge A C`, the body contains three neighboring atoms, `merge`, `A`, and `C`. To give `merge` a body and pass the whole Structures, write `merge(@A @C)`, `merge: @A @C`, or a vertical Frame. Likewise, `print: getTypedValue values[i]` does not invent a nested `getTypedValue(values[i])`.
 
 The rule is the same for every head: source notation determines nesting. For example, `args: int(v, j)` and `args: (int: v j)` explicitly place the `int` Frame inside `args`. In this declaration, `v` is the variable name and `j` its initializer.
 
@@ -541,7 +541,7 @@ S2: 5
 
 Both Structures are grammatically valid. Using S1 numerically in `1 + 2 + S1 S2 + 4` reveals the missing right operand inside S1. S2 begins the separate expression `S2 + 4` and does not complete the contents of S1.
 
-To pass a whole named Structure explicitly, use `@S`; [address forms](#paths) distinguish this pointer from a bare link. The selected method determines whether it receives a whole value or reads the group's fields. Its source-count rules remain in force; grouping does not choose another target or reinterpret the same arguments to satisfy a different arity.
+To pass a whole named Structure explicitly, use `@S`; [address forms](#paths) distinguish this pointer from a bare link. The selected method determines whether it receives a whole value or reads the group's fields. Grouping preserves the selected method and its requirements for the number of written arguments.
 
 ```lmx
 Struct:
@@ -684,7 +684,7 @@ The language distinguishes **L3**, the checked high-level profile, and **L2**, L
 
 ### 4.2 The role determines the reading
 
-A type requirement describes what an accepted value must satisfy. The parser retains its written form. When a call needs TYPE, the receiving method checks the description and maps equal requirements to one shared immutable type Structure. This is the **canonical description**, and a reference to it is called a **TypeRef**.
+A type requirement describes what an accepted value must satisfy. The parser retains its written form. When a call needs TYPE, the receiving method checks the description and **interns** it: equal requirements share one immutable type Structure. This is the **canonical description**, and a reference to it is called a **TypeRef**.
 
 A complete constructor can return that type without a colon. Adding `: name` starts an ordinary declaration Frame: the constructed type becomes the head, and `name` names the declared place.
 
@@ -745,7 +745,7 @@ When a method consumes a standalone square group in VALUE position, it construct
 [arr2]
 ```
 
-The first has three elements, the second is a present empty Array, and the third has one whole element, `arr2`. Each form supplies the receiving method with one Array value containing the written elements. This uses an unrestricted VALUE constructor, as in `[]@: [items]`, where `items` stands for the written elements. In TYPE position, empty `[]` describes byte storage; that distinct role is explained below.
+The first has three elements, the second is a present empty Array, and the third holds `arr2` as one element. Each form supplies the receiving method with one Array value containing the written elements. This uses an unrestricted VALUE constructor, as in `[]@: [items]`, where `items` stands for the written elements. In TYPE position, empty `[]` describes byte storage; that distinct role is explained below.
 
 A typed declaration reads its square initializer with the declared element requirement. It need not construct an intermediate universal Array merely to convert it. In ordinary DATA, anonymous square and round fields have the same structural meaning; in VALUE, the square constructor remains distinct from a round group. An index suffix and a TYPE prefix also keep their separate receiving roles.
 
@@ -771,7 +771,9 @@ An extent is a full ordinary expression, not a digits-only constant. Its inner n
 
 The outer region is TYPE; the inner `sizes[axis]` is a VALUE index. Each written extent is obtained once, left to right, before initializer elements are admitted. Nested separators belong to their own regions. The result must be one finite nonnegative integer: zero is valid, while a negative, noninteger, multiple or absent result is a diagnostic. Checked size arithmetic cannot overflow into an apparently valid smaller count. Compilation diagnoses known violations when the requirement is used by a call; execution checks dynamically obtained extents under that call's contract. Merely retaining the expression in the pure graph performs neither check.
 
-The same rule works with a structural element requirement. `[2]Struct: var [a b]` declares a named Array, and `[2]Struct: [a b]` makes an anonymous value; each element must satisfy `Struct`. Consuming the declaration without an initializer still creates an instance descriptor—the record describing that Array's storage—and, with fully specified sizes, fixed storage. Parsing the declaration alone does not allocate that instance. Primitive elements need not already have initialized values.
+The same rule works with a structural element requirement. `[2]Struct: var [a b]` declares a named Array, and `[2]Struct: [a b]` makes an anonymous value; each element must satisfy `Struct`.
+
+An Array's descriptor is a record describing its instance and storage. Executing an Array declaration always creates its descriptor, even when no initializer is given. Individual primitive elements may remain uninitialized. If all sizes are specified, fixed storage is also allocated immediately. Parsing source alone only retains the declaration in the graph.
 
 <a id="dynamic-type-postfix"></a>
 ### 5.3 Calculated counts and untyped storage
@@ -843,7 +845,7 @@ Zero-sized shapes retain the same rule. `[0][]int: []` and `[][0]int: []` are va
 
 #### 5.4.3 Type and storage are separate
 
-The Array's length is its current number of elements; a dynamic Array's capacity is room reserved for growth. When semantically consumed, an Array declaration creates a real instance descriptor, even without an initializer. If every extent is fixed, including zero, storage is allocated with fixed immutable size and no capacity. Any unspecified extent selects dynamic storage. Its reserve is proportional to specified axes, with no universal numeric multiplier. Only a dynamic Array whose capacity equals length may omit the separate reserve entry.
+An Array's length is its current number of elements; a dynamic Array's capacity is the number of elements for which storage is reserved. Executing the declaration creates an instance descriptor, even without an initializer. If every extent is fixed, including zero, storage is allocated with fixed immutable size and no capacity. Any unspecified extent selects dynamic storage. Its reserve is proportional to specified axes, with no universal numeric multiplier. Only a dynamic Array whose capacity equals length may omit the separate reserve entry.
 
 The canonical TYPE stores the full requirement. Equal requirements share a TypeRef. Names, initializer rows, current length and reserve do not participate in that identity. A TYPE consumer interns a requirement when a call uses it, including a requirement behind a pointer type; merely mentioning it in stored data performs no interning. Consuming a pointer declaration does not allocate the target Array.
 
@@ -898,7 +900,7 @@ For standard Array traversal, explicit **depth 0 means maximum traversal**. A ra
 
 The base method receives each selected cell without automatically mapping over it again. This elementwise mapping is called Map. On a matrix, depth 1 supplies rows; scalar `+` rejects them unless a suitable whole-row body is defined. Depth 2 or 0 supplies scalar elements. A custom row method can explicitly perform further Array operations itself.
 
-Absent depth keeps the selected method's default. Ordinary elementwise arithmetic defaults to maximum traversal, so absence and explicit 0 agree there. Whole square operations, reductions and DATA/TYPE/RAW consumers keep their own defaults. `A [*] B` may receive whole Arrays; `A .(0)[*] B` first selects their elements and must satisfy the selected base contract.
+Absent depth keeps the selected method's default. Ordinary elementwise arithmetic defaults to maximum traversal, so absence and explicit 0 agree there. Square operations on whole Arrays, reductions and DATA/TYPE/RAW consumers keep their own defaults. `A [*] B` may receive whole Arrays; `A .(0)[*] B` first selects their elements and must satisfy the selected base contract.
 
 An operation uses the input order left, depth, right according to its unary or binary form. Each declared side receives one occurrence, while depth receives the modifier value. Where admitted, an exact method call can give it by name, as in `` `+`(a, b, depth := 1) ``. An ordinary function's own argument named `depth` stays distinct from an outer modifier; direct custom-operand calls preserve declared named actuals.
 
@@ -984,7 +986,7 @@ A group of writable places can be the left side of assignment. Here `a`, `b` and
 (a b) := (copy(@Pair))
 ```
 
-The right-side values are obtained before the first write. The first example rotates values without overwriting a value still needed. The second passes one written RHS group; `@Pair` supplies the whole named source to `copy`, and assignment consumes the returned value's elements under its own contract. Returning an lmx does not itself insert new outer arguments. Removing the group is not a universal equivalence.
+The right-side values are obtained before the first write. The first example rotates values without overwriting a value still needed. The second passes one written group on the right; `@Pair` supplies the whole named source to `copy`, and assignment consumes the returned value's elements under its own contract. Returning an lmx does not itself insert new outer arguments. Removing the group is not a universal equivalence.
 
 Slice assignment follows the same preservation of source values:
 
@@ -994,7 +996,7 @@ values[:] := 0
 matrix[:][:] .: row
 ```
 
-`:=` performs corresponding-element assignment or admitted scalar fill. The separate method `.:` performs **slice assignment with broadcasting**: RHS axes align with the destination from the right, and each extent must match or be 1. The destination shape stays fixed; see the [detailed slice contract](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values).
+`:=` performs corresponding-element assignment or admitted scalar fill. The separate method `.:` performs **slice assignment with broadcasting**: the right-hand value's axes align with the destination from the right, and each extent must match or be 1. The destination shape stays fixed; see the [detailed slice contract](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values).
 <a id="grammar-reference"></a>
 ## 7. Structural grammar reference
 
@@ -1005,7 +1007,7 @@ The following details describe the parser and its result. They make source tools
 
 Source spans refer to the original bytes. CRLF is one logical line ending occupying two bytes; LF and lone CR each occupy one. The input buffer is not rewritten to normalize them. With line and column numbers starting at 1, in `a`, CR, LF, `b` the byte `b` has offset 3 from the start and coordinates 2:1: line 2, column 1. A position on the LF of a CRLF pair has the coordinates after its CR.
 
-Slice endpoints are exclusive. If a slice ends between CR and LF, its final CR counts as a lone CR within that slice. String-value decoding and newline normalization are separate from these source coordinates. Generated text uses LF; input can retain all three line-ending forms.
+A source slice is a byte range whose end is exclusive. If a slice ends between CR and LF, its final CR counts as a lone CR within that slice. String-value decoding and newline normalization are separate from these source coordinates. Generated text uses LF; input can retain all three line-ending forms.
 
 A byte offset, a Unicode scalar position in a written token and a character position in displayed text answer different questions. Mix string marks use displayed-character positions. Saved parser state retains the appropriate spans and boundaries without confusing these coordinate systems.
 
@@ -1029,7 +1031,9 @@ EOF finishes forms that admit EOF completion and then the root. It needs no fina
 
 P0 retains Structures, complete Frame heads, ordinary atoms, groups, expressions, Mix flags, comments and source spans. Operators, modifiers, method bodies and square contents remain written LMX graph Structures. The parser does not execute initializers, intern types, allocate Array instances, resolve functions or prepare a namespace. Contracts supply those meanings when compiling or executing calls that use the data. The source graph is preserved, including unrelated data that those calls do not use.
 
-Primitive values are stored as `{type value}` records in the graph's shared memory region, its **arena**. Lmx cells contain the addresses of those records. An uninitialized primitive contains its TypeRef and zero payload bytes; it is not an initialized numeric zero. Nonterminal declarations with calls or expressions retain their written Structures instead of being computed eagerly.
+Primitive values are stored in the graph's shared memory region, its **arena**. We write their memory representation as `{type value}`: `type` is a TypeRef, a reference to the canonical type description, and `value` is the value's bytes. For an initialized value, the Lmx cell contains the address of the first `value` byte, with the TypeRef immediately before it.
+
+For an uninitialized primitive, `type` refers to an absence description and `value` occupies zero bytes, with no space reserved for a future value. Numeric zero is stored as an initialized value of its numeric type. Declarations containing calls or computed expressions remain written Structures.
 
 Explicit graph assignment can replace written fragments. Ordinary graph reads and writes through `\` and `[]` obey the Structure/Array rules; a semantic role alone adds no prohibition. When source is printed, retained `{#MIX}` marks are placed at their anchors. With no marks, that placement step has nothing to add. [Graph representation](LMX_semantics.en.md#program-representation) and [graph assignment](LMX_semantics.en.md#graph-fragment-assignment) describe the corresponding execution contracts.
 
@@ -1069,7 +1073,7 @@ The EBNF below writes the parser's rules compactly. `::=` introduces a rule, `|`
 
 Read these rules together with the lexical modes and source levels above. `name`, `atom_or_value` and `symbolic_head` refer to the kinds of items already explained. Comments explain the grammar. In particular, `newline/source-level composition` follows the level-transition rules: a blank physical line completes the block to its local root before whitespace is skipped.
 
-Every anonymous group is retained. Empty `f()`, `f:` and an empty vertical form have the same body; `f: ()` has one empty Structure field. A bare identifier remains an atom. Availability, role, arity and operand discovery are checked by the semantic consumer when the data participate in compiling or executing calls, not as a condition for storing the graph. The square productions share one delegated component and keep their position constraints.
+Every anonymous group is retained. Empty `f()`, `f:` and an empty vertical form have the same body; `f: ()` has one empty Structure field. A bare identifier remains an atom. Availability, role, argument count and operand discovery are checked by the semantic consumer when the data participate in compiling or executing calls, not as a condition for storing the graph. The square productions share one delegated component and keep their position constraints.
 
 ```ebnf
     program             ::= { empty_line | physical_item }
@@ -1430,7 +1434,7 @@ end: doc
 
 The fence supplies one value to `doc`; its column-zero position does not open a separate source level. These are applications of the common lexical and structural rules, including protected newlines and matched delimiters.
 
-The [factory example](LMX_semantics_guide.en.md#factory-result) also shows block ownership: `Product`, `Factory` and `Demo` remain three root declarations separated by blank lines. Replacing those boundaries with correctly positioned admitted fences preserves the tree and behavior. In this example, two deep merges produce independent payloads 10 and 20, and `Demo\run()` returns 30.
+The [factory example](LMX_semantics_guide.en.md#factory-result) also shows block ownership: `Product`, `Factory` and `Demo` remain three root declarations separated by blank lines. Replacing those boundaries with correctly positioned admitted fences preserves the tree and behavior. In this example, two `merge` calls create independent deep copies whose `payload` fields hold 10 and 20 respectively; `Demo\run()` returns 30.
 
 ### Reading further
 

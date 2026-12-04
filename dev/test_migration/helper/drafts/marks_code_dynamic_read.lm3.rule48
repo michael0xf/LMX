@@ -1,0 +1,24 @@
+# Witness: the declarations given to const, required, immutable and independent as their arguments in code -- a callable reads them (пин: seen 1234567).
+# Перевод (правило 48): помеченные объявления в DATA main_case; peek читает свободные имена.
+@: Observed (
+    int: seen 0
+)
+@: PeekArea (
+    return: int
+    peek(
+        return: a * 1000000 + b * 100000 + c * 10000 + d * 1000 + e * 100 + f * 10 + g
+    )
+)
+@: main_case (
+    const: int: a 1; int: b 2
+    required(int: c 3; int: d 4)
+    immutable:
+        int: e 5
+        int: f 6
+    independent: int: g 7
+    main:
+        int: k 0
+        Observed\seen := PeekArea\peek()
+    end: main
+)
+main_case\main()

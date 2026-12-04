@@ -1,0 +1,111 @@
+--- a/src/l2src/lmx_graph_run.lm2
++++ b/src/l2src/lmx_graph_run.lm2
+@@ -640,6 +640,73 @@
+ 
+ # Each leaf keeps the lexical scope of the link that supplied it. A DATA group
+ # handed to a selected pointer keeps its address; a number reader requests VALUE.
++# An operand, behind its groups of one, whose int reading drops the type: 1 a path or an index, 2 an ordinary call, else 0.
++# The unary read `\p` (two fields) is none of them: it stays the conversion into int (lmx_graph_deref_as_int).
++fn: lmx_graph_typed_form (c.LmxGraph@: g; @: raw; @@: inner) int
++    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
++    c.Lmx@: record 0
++    @: held void raw
++    char@: name 0
++    char@: word 0
++    while: c.lmx_graph_kind(g, held) = 4 && c.lmx_graph_name_of(g, held) = 0 && c.lmx_graph_count((cast: (c.Lmx@) held)) = 1U && c.lmx_graph_get_in(g, (cast: (c.Lmx@) held), 0U) != held
++        held := c.lmx_graph_get_in(g, (cast: (c.Lmx@) held), 0U)
++    ---
++    inner[0] := held
++    if: state = 0 || c.lmx_graph_kind(g, held) != 4 || c.lmx_graph_record_class(g, held) = c.LMX_TYPE_CTOR_DECLARATION
++        return: 0
++    record := (cast: (c.Lmx@) held)
++    name := c.lmx_graph_name_of(g, held)
++    if: c.lmx_graph_application_parts(g, held, 0, 0, 0) != 0
++        if: name != 0 && (name = state\w_typeof || name = state\w_length || name = state\w_fncall || name = state\w_call || name = state\w_merge || lmx_graph_language_word(state, name) != 0)
++            return: 0
++        return: 2
++    if: name = 0 && c.lmx_graph_count(record) = 3U
++        word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, record, 1U))
++        if: word = state\w_deref || word = state\w_index
++            return: 1
++    ---
++    return: 0
++end: lmx_graph_typed_form
++
++# Its one evaluation. A number of a type the shared arithmetic takes keeps that type; anything else is received as int
++# from the SAME cell or Value, as before, so nothing is evaluated again, on a refusal included.
++fn: lmx_graph_typed_form_value (c.LmxGraph@: g; c.Lmx@: scope; @: raw; int: form; c.LmxWalkValue@: out) int
++    c.LmxWalkValue: value
++    @: cell void 0
++    int: number 0
++    int: grouped 0
++    int: status 0
++    c.lmx_walk_value_clear(@ value)
++    status := lmx_graph_mixed_region(g, scope, raw, @ value, @ grouped)
++    if: status != 0
++        return: status
++    if: grouped = 0 && form = 2
++        status := lmx_graph_eval_application_value(g, scope, (cast: (c.Lmx@) raw), 1, @ value)
++        if: status != 0
++            return: status
++        ---
++    ---
++    if: grouped = 0 && form = 1
++        status := lmx_graph_eval_value(g, scope, raw, @ cell)
++        if: status != 0
++            return: status
++        if: lmx_graph_store_source(g, cell, @ value) = 0 && value\present != 0 && value\kind = c.LMX_WALK_VALUE_NUMBER && c.lmx_walk_value_numeric(@ value) = c.LMX_WALK_OK
++            c.memcpy((cast: (@) out), (cast: (const: @) (@ value)), c.sizeof(c.LmxWalkValue))
++            return: 0
++        status := c.lmx_graph_int_value(g, cell, @ number)
++        if: status != 0
++            return: status
++        return: c.lmx_expr_make_int(number, out)
++    ---
++    if: value\present != 0 && value\kind = c.LMX_WALK_VALUE_NUMBER && c.lmx_walk_value_numeric(@ value) = c.LMX_WALK_OK
++        c.memcpy((cast: (@) out), (cast: (const: @) (@ value)), c.sizeof(c.LmxWalkValue))
++        return: 0
++    status := lmx_graph_result_int(g, @ value, @ number)
++    if: status != 0
++        return: status
++    return: c.lmx_expr_make_int(number, out)
++end: lmx_graph_typed_form_value
++
+ fn: lmx_graph_occurrence_leaf (c.LmxGraph@: g; c.Lmx@: scope; size_t@: tree; @@: place; int@: number; c.LmxWalkValue@: numeric) int
+     c.Lmx@: origin (cast: (c.Lmx@) tree[4U])
+     c.LmxActivation@: active (cast: (c.LmxActivation@) g\arena\activation)
+@@ -647,6 +714,8 @@
+     @: raw void c.lmx_graph_get_in(g, (cast: (c.Lmx@) tree[3]), tree[1])
+     char@: name 0
+     int: temporary 0
++    @: inner void 0
++    int: form 0
+     int: prior_reading 0
+     int: status 0
+     if: numeric != 0
+@@ -677,15 +746,21 @@
+                     status := lmx_graph_eval_value(g, scope, raw, place)
+                 ---
+             else:
+-                if: scope != 0
+-                    status := lmx_graph_eval(g, scope, (cast: (c.Lmx@) tree[3]), tree[1], tree[1] + 1U, number)
++                if: numeric != 0 && scope != 0
++                    form := lmx_graph_typed_form(g, raw, @ inner)
++                if: form != 0
++                    status := lmx_graph_typed_form_value(g, scope, inner, form, numeric)
+                 else:
+-                    status := lmx_graph_eval_number(g, scope, c.lmx_graph_get_in(g, (cast: (c.Lmx@) tree[3]), tree[1]), number)
++                    if: scope != 0
++                        status := lmx_graph_eval(g, scope, (cast: (c.Lmx@) tree[3]), tree[1], tree[1] + 1U, number)
++                    else:
++                        status := lmx_graph_eval_number(g, scope, c.lmx_graph_get_in(g, (cast: (c.Lmx@) tree[3]), tree[1]), number)
++                    ---
+                 ---
+             ---
+         ---
+     ---
+-    if: status = 0 && numeric != 0 && name = 0
++    if: status = 0 && numeric != 0 && name = 0 && form = 0
+         status := c.lmx_expr_make_int(temporary, numeric)
+     ---
+     if: frame != 0

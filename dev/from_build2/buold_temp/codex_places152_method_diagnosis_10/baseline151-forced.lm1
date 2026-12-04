@@ -1,0 +1,1744 @@
+predef: "l2src/lmx_array_owned.h.lm1"
+predef: "l2src/lmx_array_ref_owned.h.lm1"
+predef: "l2src/lmx_graph_copy_owned.h.lm1"
+predef: "l2src/lmx_source_names.h.lm1" "l2src/lmx_array_owned.h.lm1" "l2src/lmx_chars.h.lm1"
+predef: "l2src/lmx_implements.h.lm1"
+predef: "l2src/lmx_pool.h.lm1"
+predef: "l2src/lmx_walk.h.lm1" "l2src/lmx_primitive.h.lm1" "l2src/lmx_child.h.lm1" "l2src/lmx_list_owned.h.lm1"
+predef: "l2src/lmx_arena_refs.h.lm1" "l2src/lmx_value_owned.h.lm1" "l2src/lmx.h.lm1" "l2src/lmx_message.h.lm1" "l2src/lmx_root.h.lm1" "l2src/lmx_call.h.lm1" "l2src/lmx_clock.h.lm1"
+include: "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+prototype:
+    fn: l2_u78C6D28501AF8A0E_pc0_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc1_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc2_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc3_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc4_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc5_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc6_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc7_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc8_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc9_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc10_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc11_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc12_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc13_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc14_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc15_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc16_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc17_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc18_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc19_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc20_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc21_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc22_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc23_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc24_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc25_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc26_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc27_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc28_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc29_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc30_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc31_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc32_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc33_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc34_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc35_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc36_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc37_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc38_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc39_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc40_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc41_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc42_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc43_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc44_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc45_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc46_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc47_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc48_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc49_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc50_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc51_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc52_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc53_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc54_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc55_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc56_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc57_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc58_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc59_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc60_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc61_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc62_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc63_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc64_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc65_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc66_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc67_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc68_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc69_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc70_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc71_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc72_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc73_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc74_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc75_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc76_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc77_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc78_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc79_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc80_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc81_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc82_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc83_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc84_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc85_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc86_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc87_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc88_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc89_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc90_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc91_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc92_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc93_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc94_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc95_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc96_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc97_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc98_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc99_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc100_write (@: void cell; @: void value) int
+    fn: l2_u78C6D28501AF8A0E_pc101_write (@: void cell; @: void value) int
+
+@: LmxArena l2_program_arena 0
+@: Lmx l2_program_unit 0
+int: l2_program_result 0
+int: l2_program_done 0
+[]: char l2_layout_tokens 1
+
+fn: l2_program_graph () @: Lmx
+return: l2_program_unit
+
+fn: l2_program_completed () int
+return: l2_program_done
+
+fn: l2_program_qualified_count () size_t
+return: 0U
+
+fn: l2_program_qualified_at (size_t: index) @: Lmx
+return: 0
+
+# entry statements: 2
+# interned contract: rec.sig is translator intern id of the full canonical contract.
+# L2_SIG_V0 schema plus return type, declared throw/Message ABI, arity and exact ordered source formal names/types (int, char, size_t, const char*, const LmP0Text* const-pointee, LmP0Text* mutable pointee, size_t* mutable out-param). No varargs. Method name is not interned.
+# Hidden DynRequired names, when present, are interned after declared formals, sorted by source-name bytes then type; declared arity is unchanged. Empty DynRequired keeps the declared-only intern.
+# Mapping: id 1 := first interned contract of this unit. The comment-only l2_sig_f0/f1 diagnostics are method 0's first two source names (empty if arity is below that).
+# Linked-program intern only, not inter-module canonicalization. One intern table for the unit, not reset per method.
+# Runtime: no memcmp; closed-unit devirtualization. Formal names are the intern entry for rec.sig. const pointee forbids stores through the pointee; mutable pointee stores address the referent fields, not a cache.
+# Diagnostic evidence only; no runtime storage or global table.
+# const: @(char l2_sig_f0) ""
+# const: @(char l2_sig_f1) ""
+# unsigned: l2_intern_id 1U
+# unsigned: l2_intern_again 1U
+# unsigned: l2_intern_swap 0U
+# unsigned: l2_intern_probe 4U
+# const: @(char l2_own0) "cell"
+# const: @(char l2_own1) "target"
+# const: @(char l2_own2) "replacement"
+# const: @(char l2_own3) "check"
+
+prototype:
+    fn: l2_m0 (@: Lmx node; @: Lmx self; @: LmxArena l2_call_arena; @: Lmx l2_call_code; @: LmxWalkValue l2_input_values; @: LmxWalkValue l2_result_context; @: int l2_out_result; @@: Lmx l2_out_throw) int
+    fn: l2_m1 (@: Lmx node; @: Lmx self; @: LmxArena l2_call_arena; @: Lmx l2_call_code; @: LmxWalkValue l2_input_values; @: LmxWalkValue l2_result_context; @: int l2_out_result; @@: Lmx l2_out_throw) int
+    fn: l2_m2 (@: Lmx node; @: Lmx self; @: LmxArena l2_call_arena; @: Lmx l2_call_code; @: LmxWalkValue l2_input_values; @: LmxWalkValue l2_result_context; @: int l2_out_result; @@: Lmx l2_out_throw) int
+    fn: l2_m3 (@: Lmx node; @: Lmx self; @: LmxArena l2_call_arena; @: Lmx l2_call_code; @: LmxWalkValue l2_input_values; @: LmxWalkValue l2_result_context; @@: Lmx l2_out_throw) int
+    fn: l2_m0_tr (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context) int
+    fn: l2_m1_tr (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context) int
+    fn: l2_m2_tr (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context) int
+    fn: l2_m3_tr (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context) int
+    fn: l2_msend0 (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context) int
+end: prototype
+
+# Backend method symbols are l2_m{i}; intern and find_method keep source names. c.malloc stays the foreign door.
+# Publication: write tmp; if dest.bak exists pick dest.bak.N; rename dest to that bak; rename tmp to dest; on fail restore bak or report its path. Not atomic. No recursive FS. Foreign bak is not deleted.
+# A method's own field used by a bare name has a working value l2_qN, loaded at entry from its cell in the selected occurrence `self` (slot handle l2_qN_from); a write changes l2_qN and sets l2_qN_dirty; a call, a c.* call, a copying receiver, sendMessage and every exit first publish the marked fields in field order and unmark them; a clean one is not written back and nothing is reloaded after a call (book section 12, 14; Lingvamyxa spec 21.5, 21.6). An explicit path and @x of an own field are its cell. Source-visible `node` is the fixed lexical space above the method for the whole activation; explicit node\name reads and writes that graph. Every mutable numeric field, including char, has a distinct owned cell of its declared C type (no interned shared size_t, no int narrowing).
+# Lmx structural access stays child-index. Foreign C is spelled c.name and emitted as written; the C compiler checks it. A bare name is an L2 value; a callable is invoked only by an explicit call Frame. Body reference declarations designate real typed pointer-value cells. Pointer results pass their stored reference; sub: is void. Native @ of a Structure or nonprimitive formal forwards its descriptor; @ of an explicit pointer binding addresses its typed pointer-value cell. Primitive formals address their local parameter cells, not graph fields. Nonprimitive signature descriptions never address the hidden machine parameter transporting the descriptor. A declaration of a formal's name without an initializer takes the argument into its cell. Executable if/else/while/for bodies are graph Structures; their own fields are cells of their exact host. &&/|| use guarded evaluation through the common expression path; skipped RHS neither prepares actuals nor reads fields or Array elements.
+
+fn: l2_m0 (@: Lmx node; @: Lmx self; @: LmxArena l2_call_arena; @: Lmx l2_call_code; @: LmxWalkValue l2_input_values; @: LmxWalkValue l2_result_context; @: int l2_out_result; @@: Lmx l2_out_throw) int
+    if: self = 0
+        c.fprintf(c.stderr, "lmx: invariant: a method was entered without its occurrence\n")
+        c.abort()
+    @: LmxArena l2_program_arena l2_call_arena
+    []: @(Lmx) l2_mops 0
+    []: @(Lmx) l2_mprofiles 0
+    int: l2_mstatus 0
+    @: Lmx l2_mresult 0
+    @: Lmx l2_mbody 0
+    @@: void l2_mxp 0
+    @: Lmx l2_mqprofile 0
+    @: Lmx l2_mqhold 0
+    @: Lmx l2_mqcopy 0
+    LmxCopyMap: l2_mqpending
+    []: int l2_mqopaque 3
+    []: @(Lmx) l2_mqleaves 1
+    if: lmx_msg_poll_escape() != 0
+        return: 0
+    @: Lmx l2_program_unit node
+    @@: void l2_xp 0
+    @: Lmx l2_pst 0
+    @@: void l2_pxp 0
+    @: Lmx l2_cp0 0
+    l2_cp0: lmx_arena_ref_struct(l2_call_code, lmx_implements_exec_index(l2_call_arena, l2_call_code, 3U))
+    if: l2_cp0 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp0)) != c.LMX_KIND_STRUCT
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    @: Lmx l2_cp1 0
+    l2_cp1: lmx_arena_ref_struct(l2_cp0, 0U)
+    if: l2_cp1 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp1)) != c.LMX_KIND_STRUCT
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    @: Lmx l2_cp2 0
+    l2_cp2: lmx_arena_ref_struct(l2_cp1, 1U)
+    if: l2_cp2 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp2)) != c.LMX_KIND_STRUCT
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    LmxWalkValue: l2_lv3
+    if: lmx_walk_native_numeric_lit(l2_call_arena, l2_cp2, c.LMX_TYPE_INT, @ l2_lv3) != c.LMX_WALK_OK
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    if: lmx_msg_poll_escape() != 0
+        return: 0
+    l2_out_result[0]: (l2_lv3.number)
+    return: 0
+end: l2_m0
+
+fn: l2_m1 (@: Lmx node; @: Lmx self; @: LmxArena l2_call_arena; @: Lmx l2_call_code; @: LmxWalkValue l2_input_values; @: LmxWalkValue l2_result_context; @: int l2_out_result; @@: Lmx l2_out_throw) int
+    if: self = 0
+        c.fprintf(c.stderr, "lmx: invariant: a method was entered without its occurrence\n")
+        c.abort()
+    @: LmxArena l2_program_arena l2_call_arena
+    []: @(Lmx) l2_mops 0
+    []: @(Lmx) l2_mprofiles 0
+    int: l2_mstatus 0
+    @: Lmx l2_mresult 0
+    @: Lmx l2_mbody 0
+    @@: void l2_mxp 0
+    @: Lmx l2_mqprofile 0
+    @: Lmx l2_mqhold 0
+    @: Lmx l2_mqcopy 0
+    LmxCopyMap: l2_mqpending
+    []: int l2_mqopaque 3
+    []: @(Lmx) l2_mqleaves 1
+    if: lmx_msg_poll_escape() != 0
+        return: 0
+    @: Lmx l2_program_unit node
+    @@: void l2_xp 0
+    @: Lmx l2_pst 0
+    @@: void l2_pxp 0
+    @: Lmx l2_cp0 0
+    l2_cp0: lmx_arena_ref_struct(l2_call_code, lmx_implements_exec_index(l2_call_arena, l2_call_code, 3U))
+    if: l2_cp0 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp0)) != c.LMX_KIND_STRUCT
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    @: Lmx l2_cp1 0
+    l2_cp1: lmx_arena_ref_struct(l2_cp0, 0U)
+    if: l2_cp1 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp1)) != c.LMX_KIND_STRUCT
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    @: Lmx l2_cp2 0
+    l2_cp2: lmx_arena_ref_struct(l2_cp1, 1U)
+    if: l2_cp2 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp2)) != c.LMX_KIND_STRUCT
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    LmxWalkValue: l2_lv3
+    if: lmx_walk_native_numeric_lit(l2_call_arena, l2_cp2, c.LMX_TYPE_INT, @ l2_lv3) != c.LMX_WALK_OK
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    if: lmx_msg_poll_escape() != 0
+        return: 0
+    l2_out_result[0]: (l2_lv3.number)
+    return: 0
+end: l2_m1
+
+fn: l2_m2 (@: Lmx node; @: Lmx self; @: LmxArena l2_call_arena; @: Lmx l2_call_code; @: LmxWalkValue l2_input_values; @: LmxWalkValue l2_result_context; @: int l2_out_result; @@: Lmx l2_out_throw) int
+    if: self = 0
+        c.fprintf(c.stderr, "lmx: invariant: a method was entered without its occurrence\n")
+        c.abort()
+    @: LmxArena l2_program_arena l2_call_arena
+    []: @(Lmx) l2_mops 0
+    []: @(Lmx) l2_mprofiles 0
+    int: l2_mstatus 0
+    @: Lmx l2_mresult 0
+    @: Lmx l2_mbody 0
+    @@: void l2_mxp 0
+    @: Lmx l2_mqprofile 0
+    @: Lmx l2_mqhold 0
+    @: Lmx l2_mqcopy 0
+    LmxCopyMap: l2_mqpending
+    []: int l2_mqopaque 3
+    []: @(Lmx) l2_mqleaves 1
+    if: lmx_msg_poll_escape() != 0
+        return: 0
+    @: Lmx l2_program_unit node
+    @: Lmx l2_gp42 0
+    l2_gp42: lmx_arena_ref_struct(l2_call_code, lmx_implements_exec_index(l2_call_arena, l2_call_code, 3U))
+    if: l2_gp42 = 0
+        c.fprintf(c.stderr, "lmx: invariant: a body has no containing graph Structure\n")
+        c.abort()
+    @: Lmx l2_gp43 0
+    l2_gp43: lmx_arena_ref_struct(l2_gp42, 5U)
+    if: l2_gp43 = 0
+        c.fprintf(c.stderr, "lmx: invariant: a body has no containing graph Structure\n")
+        c.abort()
+    @: Lmx l2_gp44 0
+    l2_gp44: lmx_arena_ref_struct(l2_gp43, 2U)
+    if: l2_gp44 = 0
+        c.fprintf(c.stderr, "lmx: invariant: a body has no containing graph Structure\n")
+        c.abort()
+    @: Lmx l2_gp45 0
+    l2_gp45: lmx_arena_ref_struct(l2_gp42, 4U)
+    if: l2_gp45 = 0
+        c.fprintf(c.stderr, "lmx: invariant: a body has no containing graph Structure\n")
+        c.abort()
+    @: Lmx l2_gp46 0
+    l2_gp46: lmx_arena_ref_struct(l2_gp45, 2U)
+    if: l2_gp46 = 0
+        c.fprintf(c.stderr, "lmx: invariant: a body has no containing graph Structure\n")
+        c.abort()
+    @: Lmx l2_gp47 0
+    l2_gp47: lmx_arena_ref_struct(l2_gp42, 2U)
+    if: l2_gp47 = 0
+        c.fprintf(c.stderr, "lmx: invariant: a body has no containing graph Structure\n")
+        c.abort()
+    @: Lmx l2_gp48 0
+    l2_gp48: lmx_arena_ref_struct(l2_gp47, 2U)
+    if: l2_gp48 = 0
+        c.fprintf(c.stderr, "lmx: invariant: a body has no containing graph Structure\n")
+        c.abort()
+    @: Lmx l2_h0 l2_gp48
+    @: Lmx l2_h1 l2_gp46
+    @: Lmx l2_h2 l2_gp44
+    @@: void l2_q0_from 0
+    l2_q0_from: lmx_arena_ref_cell(l2_gp42, 0U)
+    if: l2_q0_from = 0
+        c.fprintf(c.stderr, "lmx: invariant: own field 0 has no cell\n")
+        c.abort()
+    @@: void l2_q1_from 0
+    l2_q1_from: lmx_arena_ref_cell(node, 0U)
+    if: l2_q1_from = 0
+        c.fprintf(c.stderr, "lmx: invariant: own field 1 has no cell\n")
+        c.abort()
+    @@: void l2_q0
+    l2_q0: (cast: (@@: void) lmx_pointer_value_promised(l2_program_arena, l2_q0_from[0], c.LMX_TYPE_POINTER_BASE + 100))
+    int: l2_q0_dirty 0
+    LmxWalkValue: l2_wv0
+    lmx_walk_value_clear(@ l2_wv0)
+    lmx_value_context_copy(@ l2_wv0, lmx_pointer_cell_context(l2_program_arena, l2_q0_from[0]))
+    @@: void l2_xp 0
+    @: Lmx l2_pst 0
+    @@: void l2_pxp 0
+    if: lmx_value_cell_store(l2_program_arena, (cast: (@: void) ((@ l2_q0))), (@ l2_wv0), (cast: (@: void) (lmx_arena_ref_cell(node, 0U))), 0, l2_u78C6D28501AF8A0E_pc100_write) != 0
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    ---
+    l2_q0_dirty: 1
+    @@: void l2_t0 l2_q0
+    LmxWalkValue: l2_cv0
+    lmx_walk_value_clear(@ l2_cv0)
+    lmx_value_context_copy(@ l2_cv0, @ l2_wv0)
+    @@: void l2_t1 l2_t0
+    LmxWalkValue: l2_cv1
+    lmx_walk_value_ref_context(@ l2_cv1, c.LMX_TYPE_POINTER_BASE + 100, (cast: (@: void) l2_t1), (@ l2_cv0))
+    LmxWalkValue: l2_cv2
+    lmx_walk_value_clear(@ l2_cv2)
+    lmx_value_context_copy(@ l2_cv2, lmx_value_address_context(l2_program_arena, (cast: (@: void) l2_t1), @ l2_cv1))
+    @: void l2_t2 \l2_t1
+    lmx_walk_value_ref_context(@ l2_cv2, c.LMX_TYPE_POINTER_BASE + 101, (cast: (@: void) l2_t2), @ l2_cv2)
+    if: l2_t2 != lmx_arena_ref_struct(node, 0U)
+        @: Lmx l2_cp3 0
+        l2_cp3: lmx_arena_ref_struct(l2_call_code, lmx_implements_exec_index(l2_call_arena, l2_call_code, 3U))
+        if: l2_cp3 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp3)) != c.LMX_KIND_STRUCT
+            lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+        @: Lmx l2_cp4 0
+        l2_cp4: lmx_arena_ref_struct(l2_cp3, 2U)
+        if: l2_cp4 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp4)) != c.LMX_KIND_STRUCT
+            lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+        @: Lmx l2_cp5 0
+        l2_cp5: lmx_arena_ref_struct(l2_cp4, 2U)
+        if: l2_cp5 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp5)) != c.LMX_KIND_STRUCT
+            lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+        @: Lmx l2_cp6 0
+        l2_cp6: lmx_arena_ref_struct(l2_cp5, 0U)
+        if: l2_cp6 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp6)) != c.LMX_KIND_STRUCT
+            lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+        @: Lmx l2_cp7 0
+        l2_cp7: lmx_arena_ref_struct(l2_cp6, 1U)
+        if: l2_cp7 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp7)) != c.LMX_KIND_STRUCT
+            lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+        LmxWalkValue: l2_lv8
+        if: lmx_walk_native_numeric_lit(l2_call_arena, l2_cp7, c.LMX_TYPE_INT, @ l2_lv8) != c.LMX_WALK_OK
+            lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+        if: l2_q0_dirty != 0
+            if: l2_q0_from = 0
+                l2_q0_from: lmx_arena_ref_cell(l2_gp42, 0U)
+            if: l2_q0_from = 0
+                c.fprintf(c.stderr, "lmx: invariant: own field 0 has no cell\n")
+                c.abort()
+            if: lmx_pointer_store_context_in(l2_program_arena, l2_q0_from[0], (cast: (@: void) (l2_q0)), (@ l2_wv0)) != 0
+                c.fprintf(c.stderr, "lmx: invariant: own field 0 store failed\n")
+                c.abort()
+            ---
+            l2_q0_dirty: 0
+        ---
+        if: lmx_msg_poll_escape() != 0
+            if: l2_q0_dirty != 0
+                if: l2_q0_from = 0
+                    l2_q0_from: lmx_arena_ref_cell(l2_gp42, 0U)
+                if: l2_q0_from = 0
+                    c.fprintf(c.stderr, "lmx: invariant: own field 0 has no cell\n")
+                    c.abort()
+                if: lmx_pointer_store_context_in(l2_program_arena, l2_q0_from[0], (cast: (@: void) (l2_q0)), (@ l2_wv0)) != 0
+                    c.fprintf(c.stderr, "lmx: invariant: own field 0 store failed\n")
+                    c.abort()
+                ---
+                l2_q0_dirty: 0
+            ---
+            return: 0
+        l2_out_result[0]: (l2_lv8.number)
+        return: 0
+        ---
+    @@: void l2_t9 l2_q0
+    LmxWalkValue: l2_cv9
+    lmx_walk_value_clear(@ l2_cv9)
+    lmx_value_context_copy(@ l2_cv9, @ l2_wv0)
+    @@: void l2_t10 l2_t9
+    LmxWalkValue: l2_cv10
+    lmx_walk_value_ref_context(@ l2_cv10, c.LMX_TYPE_POINTER_BASE + 100, (cast: (@: void) l2_t10), (@ l2_cv9))
+    @: LmxWalkValue l2_place11_owner lmx_value_address_context(l2_program_arena, (cast: (@: void) l2_t10), (@ l2_cv10))
+    if: lmx_value_cell_store(l2_program_arena, (cast: (@: void) (l2_t10)), l2_place11_owner, (cast: (@: void) (lmx_arena_ref_struct(node, 1U))), 0, l2_u78C6D28501AF8A0E_pc101_write) != 0
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    ---
+    int: l2_t12
+    @@: void l2_t13 l2_q0
+    LmxWalkValue: l2_cv13
+    lmx_walk_value_clear(@ l2_cv13)
+    lmx_value_context_copy(@ l2_cv13, @ l2_wv0)
+    @@: void l2_t14 l2_t13
+    LmxWalkValue: l2_cv14
+    lmx_walk_value_ref_context(@ l2_cv14, c.LMX_TYPE_POINTER_BASE + 100, (cast: (@: void) l2_t14), (@ l2_cv13))
+    LmxWalkValue: l2_cv15
+    lmx_walk_value_clear(@ l2_cv15)
+    lmx_value_context_copy(@ l2_cv15, lmx_value_address_context(l2_program_arena, (cast: (@: void) l2_t14), @ l2_cv14))
+    @: void l2_t15 \l2_t14
+    lmx_walk_value_ref_context(@ l2_cv15, c.LMX_TYPE_POINTER_BASE + 101, (cast: (@: void) l2_t15), @ l2_cv15)
+    l2_t12: (l2_t15 != lmx_arena_ref_struct(node, 1U)) != 0
+    if: l2_t12 = 0
+        l2_t12: (lmx_arena_ref_struct(node, 0U) != lmx_arena_ref_struct(node, 1U)) != 0
+    if: l2_t12
+        @: Lmx l2_cp16 0
+        l2_cp16: lmx_arena_ref_struct(l2_call_code, lmx_implements_exec_index(l2_call_arena, l2_call_code, 3U))
+        if: l2_cp16 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp16)) != c.LMX_KIND_STRUCT
+            lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+        @: Lmx l2_cp17 0
+        l2_cp17: lmx_arena_ref_struct(l2_cp16, 4U)
+        if: l2_cp17 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp17)) != c.LMX_KIND_STRUCT
+            lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+        @: Lmx l2_cp18 0
+        l2_cp18: lmx_arena_ref_struct(l2_cp17, 2U)
+        if: l2_cp18 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp18)) != c.LMX_KIND_STRUCT
+            lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+        @: Lmx l2_cp19 0
+        l2_cp19: lmx_arena_ref_struct(l2_cp18, 0U)
+        if: l2_cp19 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp19)) != c.LMX_KIND_STRUCT
+            lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+        @: Lmx l2_cp20 0
+        l2_cp20: lmx_arena_ref_struct(l2_cp19, 1U)
+        if: l2_cp20 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp20)) != c.LMX_KIND_STRUCT
+            lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+        LmxWalkValue: l2_lv21
+        if: lmx_walk_native_numeric_lit(l2_call_arena, l2_cp20, c.LMX_TYPE_INT, @ l2_lv21) != c.LMX_WALK_OK
+            lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+        if: l2_q0_dirty != 0
+            if: l2_q0_from = 0
+                l2_q0_from: lmx_arena_ref_cell(l2_gp42, 0U)
+            if: l2_q0_from = 0
+                c.fprintf(c.stderr, "lmx: invariant: own field 0 has no cell\n")
+                c.abort()
+            if: lmx_pointer_store_context_in(l2_program_arena, l2_q0_from[0], (cast: (@: void) (l2_q0)), (@ l2_wv0)) != 0
+                c.fprintf(c.stderr, "lmx: invariant: own field 0 store failed\n")
+                c.abort()
+            ---
+            l2_q0_dirty: 0
+        ---
+        if: lmx_msg_poll_escape() != 0
+            if: l2_q0_dirty != 0
+                if: l2_q0_from = 0
+                    l2_q0_from: lmx_arena_ref_cell(l2_gp42, 0U)
+                if: l2_q0_from = 0
+                    c.fprintf(c.stderr, "lmx: invariant: own field 0 has no cell\n")
+                    c.abort()
+                if: lmx_pointer_store_context_in(l2_program_arena, l2_q0_from[0], (cast: (@: void) (l2_q0)), (@ l2_wv0)) != 0
+                    c.fprintf(c.stderr, "lmx: invariant: own field 0 store failed\n")
+                    c.abort()
+                ---
+                l2_q0_dirty: 0
+            ---
+            return: 0
+        l2_out_result[0]: (l2_lv21.number)
+        return: 0
+        ---
+    @: Lmx l2_cp22 0
+    l2_cp22: lmx_arena_ref_struct(l2_call_code, lmx_implements_exec_index(l2_call_arena, l2_call_code, 3U))
+    if: l2_cp22 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp22)) != c.LMX_KIND_STRUCT
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    @: Lmx l2_cp23 0
+    l2_cp23: lmx_arena_ref_struct(l2_cp22, 5U)
+    if: l2_cp23 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp23)) != c.LMX_KIND_STRUCT
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    @: Lmx l2_cp24 0
+    l2_cp24: lmx_arena_ref_struct(l2_cp23, 1U)
+    if: l2_cp24 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp24)) != c.LMX_KIND_STRUCT
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    int: l2_no25 0
+    if: lmx_walk_native_int_bin_check(l2_call_arena, l2_cp24, @ l2_no25) != c.LMX_WALK_OK
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    @: Lmx l2_cp26 lmx_arena_ref_struct(l2_cp24, 1U)
+    @: Lmx l2_cp27 lmx_arena_ref_struct(l2_cp24, 2U)
+    if: l2_cp26 = 0 || l2_cp27 = 0
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    LmxWalkValue: l2_lv28
+    if: lmx_walk_native_numeric_lit(l2_call_arena, l2_cp26, c.LMX_TYPE_INT, @ l2_lv28) != c.LMX_WALK_OK
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    int: l2_no29 0
+    if: lmx_walk_native_int_bin_check(l2_call_arena, l2_cp27, @ l2_no29) != c.LMX_WALK_OK
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    @: Lmx l2_c30 lmx_arena_ref_struct(node, 0U)
+    int: l2_t31
+    int: l2_ts31 0
+    @: Lmx l2_te31 0
+    if: l2_q0_dirty != 0
+        if: l2_q0_from = 0
+            l2_q0_from: lmx_arena_ref_cell(l2_gp42, 0U)
+        if: l2_q0_from = 0
+            c.fprintf(c.stderr, "lmx: invariant: own field 0 has no cell\n")
+            c.abort()
+        if: lmx_pointer_store_context_in(l2_program_arena, l2_q0_from[0], (cast: (@: void) (l2_q0)), (@ l2_wv0)) != 0
+            c.fprintf(c.stderr, "lmx: invariant: own field 0 store failed\n")
+            c.abort()
+        ---
+        l2_q0_dirty: 0
+    ---
+    @: void l2_o31 0
+    l2_ts31: lmx_call_prim_values(l2_call_arena, l2_c30, lmx_call_unary_data(l2_call_arena, l2_c30), 0, 0U, (cast: (@: void) (@ l2_t31)), @ l2_o31, 0, 0)
+    if: l2_ts31 != 0
+        l2_te31: (cast: (@: Lmx) l2_o31)
+    if: lmx_msg_poll_escape() != 0
+        if: l2_q0_dirty != 0
+            if: l2_q0_from = 0
+                l2_q0_from: lmx_arena_ref_cell(l2_gp42, 0U)
+            if: l2_q0_from = 0
+                c.fprintf(c.stderr, "lmx: invariant: own field 0 has no cell\n")
+                c.abort()
+            if: lmx_pointer_store_context_in(l2_program_arena, l2_q0_from[0], (cast: (@: void) (l2_q0)), (@ l2_wv0)) != 0
+                c.fprintf(c.stderr, "lmx: invariant: own field 0 store failed\n")
+                c.abort()
+            ---
+            l2_q0_dirty: 0
+        ---
+        return: 0
+    if: l2_ts31 != 0
+        l2_out_throw[0]: l2_te31
+        return: l2_ts31
+    int: l2_nv32 l2_t31
+    @: Lmx l2_cp33 0
+    l2_cp33: lmx_arena_ref_struct(l2_call_code, lmx_implements_exec_index(l2_call_arena, l2_call_code, 3U))
+    if: l2_cp33 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp33)) != c.LMX_KIND_STRUCT
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    @: Lmx l2_cp34 0
+    l2_cp34: lmx_arena_ref_struct(l2_cp33, 5U)
+    if: l2_cp34 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp34)) != c.LMX_KIND_STRUCT
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    @: Lmx l2_cp35 0
+    l2_cp35: lmx_arena_ref_struct(l2_cp34, 1U)
+    if: l2_cp35 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp35)) != c.LMX_KIND_STRUCT
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    @: Lmx l2_cp36 0
+    l2_cp36: lmx_arena_ref_struct(l2_cp35, 2U)
+    if: l2_cp36 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp36)) != c.LMX_KIND_STRUCT
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    @: Lmx l2_cp37 0
+    l2_cp37: lmx_arena_ref_struct(l2_cp36, 2U)
+    if: l2_cp37 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp37)) != c.LMX_KIND_STRUCT
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    LmxWalkValue: l2_lv38
+    if: lmx_walk_native_numeric_lit(l2_call_arena, l2_cp37, c.LMX_TYPE_INT, @ l2_lv38) != c.LMX_WALK_OK
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    int: l2_nv39 (l2_lv38.number)
+    int: l2_nb40 0
+    int: l2_ns41 lmx_walk_native_int_bin_apply(l2_no29, l2_nv32, l2_nv39, @ l2_nb40)
+    if: l2_ns41 = c.LMX_WALK_THROWN + c.LMX_WALK_NAME_INTERPRETER
+        if: l2_q0_dirty != 0
+            if: l2_q0_from = 0
+                l2_q0_from: lmx_arena_ref_cell(l2_gp42, 0U)
+            if: l2_q0_from = 0
+                c.fprintf(c.stderr, "lmx: invariant: own field 0 has no cell\n")
+                c.abort()
+            if: lmx_pointer_store_context_in(l2_program_arena, l2_q0_from[0], (cast: (@: void) (l2_q0)), (@ l2_wv0)) != 0
+                c.fprintf(c.stderr, "lmx: invariant: own field 0 store failed\n")
+                c.abort()
+            ---
+            l2_q0_dirty: 0
+        ---
+        l2_out_throw[0]: 0
+        return: 4
+    if: l2_ns41 != c.LMX_WALK_OK
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    int: l2_nb42 0
+    int: l2_ns43 lmx_walk_native_int_bin_apply(l2_no25, (cast: (int) l2_lv28.number), l2_nb40, @ l2_nb42)
+    if: l2_ns43 = c.LMX_WALK_THROWN + c.LMX_WALK_NAME_INTERPRETER
+        if: l2_q0_dirty != 0
+            if: l2_q0_from = 0
+                l2_q0_from: lmx_arena_ref_cell(l2_gp42, 0U)
+            if: l2_q0_from = 0
+                c.fprintf(c.stderr, "lmx: invariant: own field 0 has no cell\n")
+                c.abort()
+            if: lmx_pointer_store_context_in(l2_program_arena, l2_q0_from[0], (cast: (@: void) (l2_q0)), (@ l2_wv0)) != 0
+                c.fprintf(c.stderr, "lmx: invariant: own field 0 store failed\n")
+                c.abort()
+            ---
+            l2_q0_dirty: 0
+        ---
+        l2_out_throw[0]: 0
+        return: 4
+    if: l2_ns43 != c.LMX_WALK_OK
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    if: l2_nb42
+        @: Lmx l2_cp44 0
+        l2_cp44: lmx_arena_ref_struct(l2_call_code, lmx_implements_exec_index(l2_call_arena, l2_call_code, 3U))
+        if: l2_cp44 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp44)) != c.LMX_KIND_STRUCT
+            lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+        @: Lmx l2_cp45 0
+        l2_cp45: lmx_arena_ref_struct(l2_cp44, 5U)
+        if: l2_cp45 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp45)) != c.LMX_KIND_STRUCT
+            lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+        @: Lmx l2_cp46 0
+        l2_cp46: lmx_arena_ref_struct(l2_cp45, 2U)
+        if: l2_cp46 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp46)) != c.LMX_KIND_STRUCT
+            lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+        @: Lmx l2_cp47 0
+        l2_cp47: lmx_arena_ref_struct(l2_cp46, 0U)
+        if: l2_cp47 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp47)) != c.LMX_KIND_STRUCT
+            lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+        @: Lmx l2_cp48 0
+        l2_cp48: lmx_arena_ref_struct(l2_cp47, 1U)
+        if: l2_cp48 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp48)) != c.LMX_KIND_STRUCT
+            lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+        LmxWalkValue: l2_lv49
+        if: lmx_walk_native_numeric_lit(l2_call_arena, l2_cp48, c.LMX_TYPE_INT, @ l2_lv49) != c.LMX_WALK_OK
+            lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+        if: l2_q0_dirty != 0
+            if: l2_q0_from = 0
+                l2_q0_from: lmx_arena_ref_cell(l2_gp42, 0U)
+            if: l2_q0_from = 0
+                c.fprintf(c.stderr, "lmx: invariant: own field 0 has no cell\n")
+                c.abort()
+            if: lmx_pointer_store_context_in(l2_program_arena, l2_q0_from[0], (cast: (@: void) (l2_q0)), (@ l2_wv0)) != 0
+                c.fprintf(c.stderr, "lmx: invariant: own field 0 store failed\n")
+                c.abort()
+            ---
+            l2_q0_dirty: 0
+        ---
+        if: lmx_msg_poll_escape() != 0
+            if: l2_q0_dirty != 0
+                if: l2_q0_from = 0
+                    l2_q0_from: lmx_arena_ref_cell(l2_gp42, 0U)
+                if: l2_q0_from = 0
+                    c.fprintf(c.stderr, "lmx: invariant: own field 0 has no cell\n")
+                    c.abort()
+                if: lmx_pointer_store_context_in(l2_program_arena, l2_q0_from[0], (cast: (@: void) (l2_q0)), (@ l2_wv0)) != 0
+                    c.fprintf(c.stderr, "lmx: invariant: own field 0 store failed\n")
+                    c.abort()
+                ---
+                l2_q0_dirty: 0
+            ---
+            return: 0
+        l2_out_result[0]: (l2_lv49.number)
+        return: 0
+        ---
+    ---
+    @: Lmx l2_cp50 0
+    l2_cp50: lmx_arena_ref_struct(l2_call_code, lmx_implements_exec_index(l2_call_arena, l2_call_code, 3U))
+    if: l2_cp50 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp50)) != c.LMX_KIND_STRUCT
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    @: Lmx l2_cp51 0
+    l2_cp51: lmx_arena_ref_struct(l2_cp50, 6U)
+    if: l2_cp51 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp51)) != c.LMX_KIND_STRUCT
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    @: Lmx l2_cp52 0
+    l2_cp52: lmx_arena_ref_struct(l2_cp51, 1U)
+    if: l2_cp52 = 0 || lmx_domain_kind(l2_call_arena, (cast: (@: void) l2_cp52)) != c.LMX_KIND_STRUCT
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    LmxWalkValue: l2_lv53
+    if: lmx_walk_native_numeric_lit(l2_call_arena, l2_cp52, c.LMX_TYPE_INT, @ l2_lv53) != c.LMX_WALK_OK
+        lmx_call_note_walk_fail(c.LMX_WALK_INVALID)
+    if: l2_q0_dirty != 0
+        if: l2_q0_from = 0
+            l2_q0_from: lmx_arena_ref_cell(l2_gp42, 0U)
+        if: l2_q0_from = 0
+            c.fprintf(c.stderr, "lmx: invariant: own field 0 has no cell\n")
+            c.abort()
+        if: lmx_pointer_store_context_in(l2_program_arena, l2_q0_from[0], (cast: (@: void) (l2_q0)), (@ l2_wv0)) != 0
+            c.fprintf(c.stderr, "lmx: invariant: own field 0 store failed\n")
+            c.abort()
+        ---
+        l2_q0_dirty: 0
+    ---
+    if: lmx_msg_poll_escape() != 0
+        if: l2_q0_dirty != 0
+            if: l2_q0_from = 0
+                l2_q0_from: lmx_arena_ref_cell(l2_gp42, 0U)
+            if: l2_q0_from = 0
+                c.fprintf(c.stderr, "lmx: invariant: own field 0 has no cell\n")
+                c.abort()
+            if: lmx_pointer_store_context_in(l2_program_arena, l2_q0_from[0], (cast: (@: void) (l2_q0)), (@ l2_wv0)) != 0
+                c.fprintf(c.stderr, "lmx: invariant: own field 0 store failed\n")
+                c.abort()
+            ---
+            l2_q0_dirty: 0
+        ---
+        return: 0
+    l2_out_result[0]: (l2_lv53.number)
+    return: 0
+    ---
+    if: l2_q0_dirty != 0
+        if: l2_q0_from = 0
+            l2_q0_from: lmx_arena_ref_cell(l2_gp42, 0U)
+        if: l2_q0_from = 0
+            c.fprintf(c.stderr, "lmx: invariant: own field 0 has no cell\n")
+            c.abort()
+        if: lmx_pointer_store_context_in(l2_program_arena, l2_q0_from[0], (cast: (@: void) (l2_q0)), (@ l2_wv0)) != 0
+            c.fprintf(c.stderr, "lmx: invariant: own field 0 store failed\n")
+            c.abort()
+        ---
+        l2_q0_dirty: 0
+    ---
+end: l2_m2
+
+fn: l2_m3 (@: Lmx node; @: Lmx self; @: LmxArena l2_call_arena; @: Lmx l2_call_code; @: LmxWalkValue l2_input_values; @: LmxWalkValue l2_result_context; @@: Lmx l2_out_throw) int
+    if: self = 0
+        c.fprintf(c.stderr, "lmx: invariant: a method was entered without its occurrence\n")
+        c.abort()
+    @: LmxArena l2_program_arena l2_call_arena
+    []: @(Lmx) l2_mops 0
+    []: @(Lmx) l2_mprofiles 0
+    int: l2_mstatus 0
+    @: Lmx l2_mresult 0
+    @: Lmx l2_mbody 0
+    @@: void l2_mxp 0
+    @: Lmx l2_mqprofile 0
+    @: Lmx l2_mqhold 0
+    @: Lmx l2_mqcopy 0
+    LmxCopyMap: l2_mqpending
+    []: int l2_mqopaque 3
+    []: @(Lmx) l2_mqleaves 1
+    if: lmx_msg_poll_escape() != 0
+        return: 0
+    @: Lmx l2_program_unit self
+    @: Lmx l2_gp54 0
+    l2_gp54: lmx_arena_ref_struct(self, lmx_implements_code_index(l2_call_arena, self, l2_call_code, 3U))
+    if: l2_gp54 = 0
+        c.fprintf(c.stderr, "lmx: invariant: a body has no containing graph Structure\n")
+        c.abort()
+    @@: void l2_q1_from 0
+    l2_q1_from: lmx_arena_ref_cell(self, lmx_implements_code_index(l2_call_arena, self, l2_call_code, 0U))
+    if: l2_q1_from = 0
+        c.fprintf(c.stderr, "lmx: invariant: own field 1 has no cell\n")
+        c.abort()
+    @@: void l2_q2_from 0
+    l2_q2_from: lmx_arena_ref_cell(self, lmx_implements_code_index(l2_call_arena, self, l2_call_code, 1U))
+    if: l2_q2_from = 0
+        c.fprintf(c.stderr, "lmx: invariant: own field 2 has no cell\n")
+        c.abort()
+    @@: void l2_q3_from 0
+    l2_q3_from: lmx_arena_ref_cell(self, lmx_implements_code_index(l2_call_arena, self, l2_call_code, 2U))
+    if: l2_q3_from = 0
+        c.fprintf(c.stderr, "lmx: invariant: own field 3 has no cell\n")
+        c.abort()
+    @@: void l2_xp 0
+    @: Lmx l2_pst 0
+    @@: void l2_pxp 0
+    []: @(void) l2_msr0 3
+    @: Lmx l2_c0 lmx_arena_ref_struct(self, 2U)
+    int: l2_t1
+    int: l2_ts1 0
+    @: Lmx l2_te1 0
+    @: void l2_o1 0
+    l2_ts1: lmx_call_prim_values(l2_call_arena, l2_c0, lmx_call_unary_data(l2_call_arena, l2_c0), 0, 0U, (cast: (@: void) (@ l2_t1)), @ l2_o1, 0, 0)
+    if: l2_ts1 != 0
+        l2_te1: (cast: (@: Lmx) l2_o1)
+    if: lmx_msg_poll_escape() != 0
+        return: 0
+    if: l2_ts1 != 0
+        l2_out_throw[0]: l2_te1
+        return: l2_ts1
+    int: l2_msf0_0 l2_t1
+    l2_msr0[0]: @ l2_msf0_0
+    @: Lmx l2_msfield0_1 lmx_arena_ref_struct(l2_gp54, 4U)
+    @: void l2_mspayload0_1 0
+    @: LmxArray l2_mstext0_1 0
+    if: l2_msfield0_1 = 0
+        c.fprintf(c.stderr, "lmx: invariant: a send field is absent from the selected graph\n")
+        c.abort()
+    l2_mspayload0_1: lmx_arena_ref_value(l2_msfield0_1, 2U)
+    if: l2_mspayload0_1 = 0 || lmx_domain_kind(l2_call_arena, l2_mspayload0_1) != c.LMX_KIND_ARRAY || lmx_domain_type(l2_call_arena, l2_mspayload0_1) != c.LMX_TYPE_ARRAY_OF_CHAR
+        c.fprintf(c.stderr, "lmx: invariant: a send text is not an Array of Char\n")
+        c.abort()
+    l2_mstext0_1: (cast: (@: LmxArray) l2_mspayload0_1)
+    l2_msr0[1]: (cast: (@: void) (@ l2_mstext0_1))
+    @: Lmx l2_msfield0_2 lmx_arena_ref_struct(l2_gp54, 5U)
+    @: void l2_mspayload0_2 0
+    @: LmxArray l2_mstext0_2 0
+    if: l2_msfield0_2 = 0
+        c.fprintf(c.stderr, "lmx: invariant: a send field is absent from the selected graph\n")
+        c.abort()
+    l2_mspayload0_2: lmx_arena_ref_value(l2_msfield0_2, 2U)
+    if: l2_mspayload0_2 = 0 || lmx_domain_kind(l2_call_arena, l2_mspayload0_2) != c.LMX_KIND_ARRAY || lmx_domain_type(l2_call_arena, l2_mspayload0_2) != c.LMX_TYPE_ARRAY_OF_CHAR
+        c.fprintf(c.stderr, "lmx: invariant: a send text is not an Array of Char\n")
+        c.abort()
+    l2_mstext0_2: (cast: (@: LmxArray) l2_mspayload0_2)
+    l2_msr0[2]: (cast: (@: void) (@ l2_mstext0_2))
+    if: l2_msend0(0, l2_msr0, 3U, 0, 0, l2_call_arena, l2_call_code, 0, 0) != 0
+        c.fprintf(c.stderr, "lmx: invariant: sendMessage failed\n")
+        c.abort()
+    ---
+    if: lmx_msg_poll_escape() != 0
+        return: 0
+    return: 0
+    return: 0
+end: l2_m3
+
+fn: l2_m0_tr (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context) int
+    @: Lmx l2_self (cast: (@: Lmx) owner)
+    if: nargs != 0U || out = 0 || dest = 0
+        c.fprintf(c.stderr, "lmx: invariant: a trampoline was called outside its method's signature\n")
+        c.abort()
+    \out: 0
+    int: l2_tv
+    @: Lmx l2_tt 0
+    int: l2_ts 0
+    l2_ts: l2_m0(lmx_call_code\parent, l2_self, lmx_call_arena, lmx_call_code, lmx_input_values, lmx_result_context, @ l2_tv, @ l2_tt)
+    if: lmx_msg_poll_escape() != 0
+        return: 0
+    if: l2_ts != 0
+        \out: (cast: (@: void) l2_tt)
+        return: l2_ts
+    lmx_int_store_known(dest, l2_tv)
+    \out: dest
+    return: 0
+end: l2_m0_tr
+
+fn: l2_m1_tr (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context) int
+    @: Lmx l2_self (cast: (@: Lmx) owner)
+    if: nargs != 0U || out = 0 || dest = 0
+        c.fprintf(c.stderr, "lmx: invariant: a trampoline was called outside its method's signature\n")
+        c.abort()
+    \out: 0
+    int: l2_tv
+    @: Lmx l2_tt 0
+    int: l2_ts 0
+    l2_ts: l2_m1(lmx_call_code\parent, l2_self, lmx_call_arena, lmx_call_code, lmx_input_values, lmx_result_context, @ l2_tv, @ l2_tt)
+    if: lmx_msg_poll_escape() != 0
+        return: 0
+    if: l2_ts != 0
+        \out: (cast: (@: void) l2_tt)
+        return: l2_ts
+    lmx_int_store_known(dest, l2_tv)
+    \out: dest
+    return: 0
+end: l2_m1_tr
+
+fn: l2_m2_tr (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context) int
+    @: Lmx l2_self (cast: (@: Lmx) owner)
+    if: nargs != 0U || out = 0 || dest = 0
+        c.fprintf(c.stderr, "lmx: invariant: a trampoline was called outside its method's signature\n")
+        c.abort()
+    \out: 0
+    int: l2_tv
+    @: Lmx l2_tt 0
+    int: l2_ts 0
+    l2_ts: l2_m2(lmx_call_code\parent, l2_self, lmx_call_arena, lmx_call_code, lmx_input_values, lmx_result_context, @ l2_tv, @ l2_tt)
+    if: lmx_msg_poll_escape() != 0
+        return: 0
+    if: l2_ts != 0
+        \out: (cast: (@: void) l2_tt)
+        return: l2_ts
+    lmx_int_store_known(dest, l2_tv)
+    \out: dest
+    return: 0
+end: l2_m2_tr
+
+fn: l2_m3_tr (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context) int
+    @: Lmx l2_self (cast: (@: Lmx) owner)
+    if: nargs != 0U || out = 0
+        c.fprintf(c.stderr, "lmx: invariant: a trampoline was called outside its method's signature\n")
+        c.abort()
+    \out: 0
+    @: Lmx l2_tt 0
+    int: l2_ts 0
+    l2_ts: l2_m3(lmx_call_code\parent, l2_self, lmx_call_arena, lmx_call_code, lmx_input_values, lmx_result_context, @ l2_tt)
+    if: lmx_msg_poll_escape() != 0
+        return: 0
+    if: l2_ts != 0
+        \out: (cast: (@: void) l2_tt)
+        return: l2_ts
+    return: 0
+end: l2_m3_tr
+
+sub: l2_send_fail ()
+    c.fprintf(c.stderr, "lmx: invariant: sendMessage failed\n")
+    c.abort()
+end: l2_send_fail
+
+fn: l2_msend0 (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context) int
+    @: LmxThread t lmx_thread_current()
+    @: LmxArena a (cast: (@: LmxArena) calloc(1U, c.sizeof(c.LmxArena)))
+    @: LmxMsg m 0
+    @: Lmx g 0
+    @: Lmx p 0
+    @: void cell 0
+    @: LmxArray text 0
+    @: LmxArray source_text 0
+    if: t = 0 || a = 0 || lmx_arena_open(a) != 0
+        l2_send_fail()
+    if: nargs != 3U || (nargs != 0U && refs = 0)
+        l2_send_fail()
+    m: (cast: (@: LmxMsg) lmx_arena_take(a, c.sizeof(c.LmxMsg), c.LMX_DOMAIN_KIND_MSG_RECORD, c.LMX_DOMAIN_MSG_RECORD))
+    g: lmx_node_new_owned(a)
+    p: lmx_node_new_owned(a)
+    if: m = 0 || g = 0 || p = 0 || lmx_arena_refs_open_owned(a, g, 2U) != 0 || lmx_arena_refs_open_owned(a, p, 3U) != 0
+        l2_send_fail()
+    cell: lmx_int_new_owned(a)
+    if: cell = 0 || refs[0] = 0 || lmx_int_store_known(cell, lmx_int_value_known(refs[0])) != 0 || lmx_arena_ref_store(p, 0U, cell) != 0
+        l2_send_fail()
+    if: refs[1] = 0
+        l2_send_fail()
+    source_text: (cast: (@: LmxArray) lmx_pointer_value_known(refs[1]))
+    if: source_text = 0 || lmx_domain_kind(lmx_call_arena, (cast: (@: void) source_text)) != c.LMX_KIND_ARRAY || lmx_domain_type(lmx_call_arena, (cast: (@: void) source_text)) != c.LMX_TYPE_ARRAY_OF_CHAR || (source_text\array.size != 0U && source_text\array.data = 0)
+        l2_send_fail()
+    text: lmx_array_new_child_profiled(p, c.LMX_TYPE_ARRAY_OF_CHAR, (source_text\array.size), a, 0)
+    if: text = 0 || lmx_arena_ref_store(p, 1U, (cast: (@: void) text)) != 0
+        l2_send_fail()
+    if: source_text\array.size != 0U
+        memcpy((text\array.data), (source_text\array.data), (source_text\array.size))
+    ---
+    if: refs[2] = 0
+        l2_send_fail()
+    source_text: (cast: (@: LmxArray) lmx_pointer_value_known(refs[2]))
+    if: source_text = 0 || lmx_domain_kind(lmx_call_arena, (cast: (@: void) source_text)) != c.LMX_KIND_ARRAY || lmx_domain_type(lmx_call_arena, (cast: (@: void) source_text)) != c.LMX_TYPE_ARRAY_OF_CHAR || (source_text\array.size != 0U && source_text\array.data = 0)
+        l2_send_fail()
+    text: lmx_array_new_child_profiled(p, c.LMX_TYPE_ARRAY_OF_CHAR, (source_text\array.size), a, 0)
+    if: text = 0 || lmx_arena_ref_store(p, 2U, (cast: (@: void) text)) != 0
+        l2_send_fail()
+    if: source_text\array.size != 0U
+        memcpy((text\array.data), (source_text\array.data), (source_text\array.size))
+    ---
+    cell: lmx_pointer_new_owned(c.LMX_TYPE_MSG_REF, a)
+    if: cell = 0 || lmx_pointer_store_known(cell, (cast: (@: void) lmx_thread_message(t))) != 0 || lmx_arena_ref_store(g, 0U, cell) != 0 || lmx_arena_ref_store(g, 1U, (cast: (@: void) p)) != 0
+        l2_send_fail()
+    m\running: 1
+    m\success: 0
+    m\handoff_ready: 0
+    m\graph: g
+    if: lmx_service_post(lmx_child_service(t), (cast: (@: void) lmx_thread_parent(t)), m, a) != c.LMX_SERVICE_OK
+        l2_send_fail()
+    return: 0
+end: l2_msend0
+
+external:
+    # R0's program: the host calls it right after it reserved R0; R0's turn walks the unit.
+    fn: l2_program_build (@: LmxArena arena; @: Lmx graph; @: Lmx settings) int
+        @: Lmx l2_entry_unit 0
+        @: Lmx l2_entry_leaf 0
+        @@: void l2_entry_slot 0
+        @: Lmx l2_ebr 0
+        @: Lmx l2_fkid 0
+        @: Lmx l2_pst 0
+        @@: void l2_pxp 0
+        @: LmxThread l2_current 0
+        @: LmxMsg l2_message 0
+        @: LmxPool l2_profile_pool 0
+        @: LmxRange l2_profile_range 0
+        size_t: l2_profile_index 0U
+        @: void l2_profile_refs 0
+        @: LmxArray l2_profile_array 0
+        @: char l2_profile_char 0
+        ulong: l2_ulong_probe 0U
+        int: l2_qual_status 0
+        @: Lmx l2_b0 0
+        @: Lmx l2_b1 0
+        @: Lmx l2_b2 0
+        l2_program_arena: arena
+        l2_entry_unit: graph
+        if: l2_program_arena = 0 || l2_entry_unit = 0 || l2_entry_unit\array.size != 5U
+            return: 1
+        # DEBT: message set-graph act removed; graph is arena-owned via l2_program_arena.
+        l2_entry_leaf: lmx_struct_new_role_profiled(l2_entry_unit, l2_program_arena, 0, c.LMX_POOL_ROLE_FN)
+        if: l2_entry_leaf = 0
+            return: 1
+        if: lmx_arena_refs_open_owned(l2_program_arena, l2_entry_leaf, 4U) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_entry_unit, 0U, (cast: (@: void) l2_entry_leaf)) != 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_cell(l2_entry_unit, 0U)), "target", 6U) != 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) l2_entry_leaf), "fn", 2U) != 0
+            return: 1
+        l2_entry_leaf: lmx_struct_new_role_profiled(l2_entry_unit, l2_program_arena, 0, c.LMX_POOL_ROLE_FN)
+        if: l2_entry_leaf = 0
+            return: 1
+        if: lmx_arena_refs_open_owned(l2_program_arena, l2_entry_leaf, 4U) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_entry_unit, 1U, (cast: (@: void) l2_entry_leaf)) != 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_cell(l2_entry_unit, 1U)), "replacement", 11U) != 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) l2_entry_leaf), "fn", 2U) != 0
+            return: 1
+        l2_entry_leaf: lmx_struct_new_role_profiled(l2_entry_unit, l2_program_arena, 0, c.LMX_POOL_ROLE_FN)
+        if: l2_entry_leaf = 0
+            return: 1
+        if: lmx_arena_refs_open_owned(l2_program_arena, l2_entry_leaf, 4U) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_entry_unit, 2U, (cast: (@: void) l2_entry_leaf)) != 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_cell(l2_entry_unit, 2U)), "check", 5U) != 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) l2_entry_leaf), "fn", 2U) != 0
+            return: 1
+        l2_entry_leaf: l2_entry_unit
+        @: Lmx l2_sc12 l2_entry_leaf
+        l2_entry_leaf: lmx_arena_ref_struct(l2_entry_unit, 2U)
+        @: Lmx l2_sc6 l2_entry_leaf
+        @: Lmx l2_sc11 lmx_struct_new_profiled(l2_sc6, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_sc6)))
+        if: l2_sc11 = 0
+            return: 1
+        if: lmx_arena_refs_open_profiled(l2_program_arena, l2_sc11, 1U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_sc11))) != 0
+            return: 1
+        l2_b2: l2_sc11
+        @: Lmx l2_sc10 lmx_struct_new_profiled(l2_sc6, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_sc6)))
+        if: l2_sc10 = 0
+            return: 1
+        if: lmx_arena_refs_open_profiled(l2_program_arena, l2_sc10, 1U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_sc10))) != 0
+            return: 1
+        l2_b1: l2_sc10
+        @: Lmx l2_sc9 lmx_struct_new_profiled(l2_sc6, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_sc6)))
+        if: l2_sc9 = 0
+            return: 1
+        if: lmx_arena_refs_open_profiled(l2_program_arena, l2_sc9, 1U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_sc9))) != 0
+            return: 1
+        l2_b0: l2_sc9
+        @: Lmx l2_sc8 lmx_struct_new_profiled(l2_sc6, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_sc6)))
+        if: l2_sc8 = 0
+            return: 1
+        if: lmx_arena_refs_open_profiled(l2_program_arena, l2_sc8, 7U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_sc8))) != 0
+            return: 1
+        @: Lmx l2_sc7 lmx_struct_new_profiled(l2_sc6, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_sc6)))
+        if: l2_sc7 = 0
+            return: 1
+        l2_entry_leaf: lmx_arena_ref_struct(l2_entry_unit, 1U)
+        @: Lmx l2_sc3 l2_entry_leaf
+        @: Lmx l2_sc5 lmx_struct_new_profiled(l2_sc3, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_sc3)))
+        if: l2_sc5 = 0
+            return: 1
+        if: lmx_arena_refs_open_profiled(l2_program_arena, l2_sc5, 1U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_sc5))) != 0
+            return: 1
+        @: Lmx l2_sc4 lmx_struct_new_profiled(l2_sc3, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_sc3)))
+        if: l2_sc4 = 0
+            return: 1
+        l2_entry_leaf: lmx_arena_ref_struct(l2_entry_unit, 0U)
+        @: Lmx l2_sc0 l2_entry_leaf
+        @: Lmx l2_sc2 lmx_struct_new_profiled(l2_sc0, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_sc0)))
+        if: l2_sc2 = 0
+            return: 1
+        if: lmx_arena_refs_open_profiled(l2_program_arena, l2_sc2, 1U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_sc2))) != 0
+            return: 1
+        @: Lmx l2_sc1 lmx_struct_new_profiled(l2_sc0, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_sc0)))
+        if: l2_sc1 = 0
+            return: 1
+        l2_entry_slot: lmx_arena_ref_cell(l2_sc8, 0U)
+        if: l2_entry_slot = 0
+            return: 1
+        l2_entry_slot[0]: lmx_pointer_new_profiled(c.LMX_TYPE_POINTER_BASE + 100, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_slot)))
+        if: l2_entry_slot[0] = 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) l2_entry_slot[0]), "cell", 4U) != 0
+            return: 1
+        @: Lmx l2_rw_roles lmx_walk_roles_open_profiled(l2_program_arena, l2_entry_unit)
+        if: l2_rw_roles = 0
+            return: 1
+        lmx_walk_program_bind(l2_rw_roles)
+        @: Lmx l2_rw142 lmx_arena_ref_struct(l2_entry_unit, 0U)
+        if: l2_rw142 = 0
+            return: 1
+        @: Lmx l2_rw143 l2_sc1
+        l2_rw143\parent: l2_rw142
+        if: lmx_arena_ref_store(l2_rw142, 2U, (cast: (@: void) l2_rw143)) != 0
+            return: 1
+        @: Lmx l2_rw144 l2_sc2
+        l2_rw144\parent: l2_rw142
+        @: Lmx l2_rw145 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw144, c.LMX_WALK_OP_RET, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw144)))
+        if: l2_rw145 = 0
+            return: 1
+        @: Lmx l2_rw146 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw145, c.LMX_WALK_OP_LIT, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw145)))
+        if: l2_rw146 = 0
+            return: 1
+        if: lmx_walk_store_int(l2_program_arena, l2_rw146, 1U, 7) != c.LMX_WALK_OK
+            return: 1
+        if: lmx_arena_ref_store(l2_rw145, 1U, (cast: (@: void) l2_rw146)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw144, 0U, (cast: (@: void) l2_rw145)) != 0
+            return: 1
+        if: lmx_range_classify(l2_program_arena, lmx_arena_ref_value(l2_rw144, 0U)) != c.LMX_KIND_STRUCT
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_struct(l2_rw144, 0U)), "return", 6U) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw142, 3U, (cast: (@: void) l2_rw144)) != 0
+            return: 1
+        @: Lmx l2_rw147 lmx_arena_ref_struct(l2_entry_unit, 1U)
+        if: l2_rw147 = 0
+            return: 1
+        @: Lmx l2_rw148 l2_sc4
+        l2_rw148\parent: l2_rw147
+        if: lmx_arena_ref_store(l2_rw147, 2U, (cast: (@: void) l2_rw148)) != 0
+            return: 1
+        @: Lmx l2_rw149 l2_sc5
+        l2_rw149\parent: l2_rw147
+        @: Lmx l2_rw150 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw149, c.LMX_WALK_OP_RET, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw149)))
+        if: l2_rw150 = 0
+            return: 1
+        @: Lmx l2_rw151 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw150, c.LMX_WALK_OP_LIT, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw150)))
+        if: l2_rw151 = 0
+            return: 1
+        if: lmx_walk_store_int(l2_program_arena, l2_rw151, 1U, 9) != c.LMX_WALK_OK
+            return: 1
+        if: lmx_arena_ref_store(l2_rw150, 1U, (cast: (@: void) l2_rw151)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw149, 0U, (cast: (@: void) l2_rw150)) != 0
+            return: 1
+        if: lmx_range_classify(l2_program_arena, lmx_arena_ref_value(l2_rw149, 0U)) != c.LMX_KIND_STRUCT
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_struct(l2_rw149, 0U)), "return", 6U) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw147, 3U, (cast: (@: void) l2_rw149)) != 0
+            return: 1
+        @: Lmx l2_rw152 lmx_arena_ref_struct(l2_entry_unit, 2U)
+        if: l2_rw152 = 0
+            return: 1
+        @: Lmx l2_rw153 l2_sc7
+        l2_rw153\parent: l2_rw152
+        if: lmx_arena_ref_store(l2_rw152, 2U, (cast: (@: void) l2_rw153)) != 0
+            return: 1
+        @: Lmx l2_rw154 l2_sc8
+        l2_rw154\parent: l2_rw152
+        @: Lmx l2_rw155 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw154, c.LMX_WALK_OP_SET, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw154)))
+        if: l2_rw155 = 0
+            return: 1
+        @: Lmx l2_rw156 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw155, c.LMX_WALK_OP_OWN, 4U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw155)))
+        if: l2_rw156 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw156, 1U, (cast: (@: void) l2_sc8)) != 0 || lmx_walk_store_size(l2_program_arena, l2_rw156, 2U, 0U) != c.LMX_WALK_OK
+            return: 1
+        l2_entry_slot: lmx_arena_ref_cell(l2_rw156, 3U)
+        if: l2_entry_slot = 0
+            return: 1
+        l2_entry_slot[0]: lmx_pointer_new_profiled(c.LMX_TYPE_POINTER_BASE + 100, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_slot)))
+        if: l2_entry_slot[0] = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw155, 1U, (cast: (@: void) l2_rw156)) != 0
+            return: 1
+        @: Lmx l2_rw157 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw155, c.LMX_WALK_OP_ADDRESS, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw155)))
+        if: l2_rw157 = 0
+            return: 1
+        l2_entry_slot: lmx_arena_ref_cell(l2_rw157, 2U)
+        if: l2_entry_slot = 0
+            return: 1
+        l2_entry_slot[0]: lmx_pointer_new_profiled(c.LMX_TYPE_POINTER_BASE + 100, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_slot)))
+        if: l2_entry_slot[0] = 0
+            return: 1
+        @: Lmx l2_rw158 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw157, c.LMX_WALK_OP_AT, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw157)))
+        if: l2_rw158 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw158, 1U, (cast: (@: void) l2_entry_unit)) != 0 || lmx_walk_store_size(l2_program_arena, l2_rw158, 2U, 0U) != c.LMX_WALK_OK
+            return: 1
+        if: lmx_arena_ref_store(l2_rw157, 1U, (cast: (@: void) l2_rw158)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw155, 2U, (cast: (@: void) l2_rw157)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw154, 1U, (cast: (@: void) l2_rw155)) != 0
+            return: 1
+        if: lmx_walk_source_mark(l2_program_arena, l2_rw_roles, lmx_arena_ref_struct(l2_rw154, 1U), 1) != 0
+            return: 1
+        if: lmx_range_classify(l2_program_arena, lmx_arena_ref_value(l2_rw154, 1U)) != c.LMX_KIND_STRUCT
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_struct(l2_rw154, 1U)), "@@", 2U) != 0
+            return: 1
+        @: Lmx l2_rw159 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw154, c.LMX_WALK_OP_IF, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw154)))
+        if: l2_rw159 = 0
+            return: 1
+        @: Lmx l2_rw160 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw159, c.LMX_WALK_OP_SUB, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw159)))
+        if: l2_rw160 = 0
+            return: 1
+        @: Lmx l2_rw161 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw160, c.LMX_WALK_OP_LIT, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw160)))
+        if: l2_rw161 = 0
+            return: 1
+        if: lmx_walk_store_int(l2_program_arena, l2_rw161, 1U, 1) != c.LMX_WALK_OK
+            return: 1
+        if: lmx_arena_ref_store(l2_rw160, 1U, (cast: (@: void) l2_rw161)) != 0
+            return: 1
+        @: Lmx l2_rw162 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw160, c.LMX_WALK_OP_EQ, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw160)))
+        if: l2_rw162 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw160, 2U, (cast: (@: void) l2_rw162)) != 0
+            return: 1
+        @: Lmx l2_rw163 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw162, c.LMX_WALK_OP_DEREF, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw162)))
+        if: l2_rw163 = 0
+            return: 1
+        l2_entry_slot: lmx_arena_ref_cell(l2_rw163, 2U)
+        if: l2_entry_slot = 0
+            return: 1
+        l2_entry_slot[0]: lmx_pointer_new_profiled(c.LMX_TYPE_POINTER_BASE + 101, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_slot)))
+        if: l2_entry_slot[0] = 0
+            return: 1
+        if: lmx_pointer_store_known(l2_entry_slot[0], (cast: (@: void) l2_rw163)) != 0
+            return: 1
+        @: Lmx l2_rw164 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw163, c.LMX_WALK_OP_OWN, 4U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw163)))
+        if: l2_rw164 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw164, 1U, (cast: (@: void) l2_sc8)) != 0 || lmx_walk_store_size(l2_program_arena, l2_rw164, 2U, 0U) != c.LMX_WALK_OK
+            return: 1
+        l2_entry_slot: lmx_arena_ref_cell(l2_rw164, 3U)
+        if: l2_entry_slot = 0
+            return: 1
+        l2_entry_slot[0]: lmx_pointer_new_profiled(c.LMX_TYPE_POINTER_BASE + 100, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_slot)))
+        if: l2_entry_slot[0] = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw163, 1U, (cast: (@: void) l2_rw164)) != 0
+            return: 1
+        @: Lmx l2_rw165 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw162, c.LMX_WALK_OP_AT, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw162)))
+        if: l2_rw165 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw165, 1U, (cast: (@: void) l2_entry_unit)) != 0 || lmx_walk_store_size(l2_program_arena, l2_rw165, 2U, 0U) != c.LMX_WALK_OK
+            return: 1
+        if: lmx_arena_ref_store(l2_rw162, 1U, (cast: (@: void) l2_rw163)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw162, 2U, (cast: (@: void) l2_rw165)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw159, 1U, (cast: (@: void) l2_rw160)) != 0
+            return: 1
+        @: Lmx l2_rw166 l2_sc9
+        l2_rw166\parent: l2_rw159
+        @: Lmx l2_rw167 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw166, c.LMX_WALK_OP_RET, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw166)))
+        if: l2_rw167 = 0
+            return: 1
+        @: Lmx l2_rw168 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw167, c.LMX_WALK_OP_LIT, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw167)))
+        if: l2_rw168 = 0
+            return: 1
+        if: lmx_walk_store_int(l2_program_arena, l2_rw168, 1U, 91) != c.LMX_WALK_OK
+            return: 1
+        if: lmx_arena_ref_store(l2_rw167, 1U, (cast: (@: void) l2_rw168)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw166, 0U, (cast: (@: void) l2_rw167)) != 0
+            return: 1
+        if: lmx_range_classify(l2_program_arena, lmx_arena_ref_value(l2_rw166, 0U)) != c.LMX_KIND_STRUCT
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_struct(l2_rw166, 0U)), "return", 6U) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw159, 2U, (cast: (@: void) l2_rw166)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw154, 2U, (cast: (@: void) l2_rw159)) != 0
+            return: 1
+        if: lmx_range_classify(l2_program_arena, lmx_arena_ref_value(l2_rw154, 2U)) != c.LMX_KIND_STRUCT
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_struct(l2_rw154, 2U)), "if", 2U) != 0
+            return: 1
+        @: Lmx l2_rw169 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw154, c.LMX_WALK_OP_PUT, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw154)))
+        if: l2_rw169 = 0
+            return: 1
+        @: Lmx l2_rw170 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw169, c.LMX_WALK_OP_DEREF, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw169)))
+        if: l2_rw170 = 0
+            return: 1
+        l2_entry_slot: lmx_arena_ref_cell(l2_rw170, 2U)
+        if: l2_entry_slot = 0
+            return: 1
+        l2_entry_slot[0]: lmx_pointer_new_profiled(c.LMX_TYPE_POINTER_BASE + 101, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_slot)))
+        if: l2_entry_slot[0] = 0
+            return: 1
+        if: lmx_pointer_store_known(l2_entry_slot[0], (cast: (@: void) l2_rw170)) != 0
+            return: 1
+        @: Lmx l2_rw171 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw170, c.LMX_WALK_OP_OWN, 4U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw170)))
+        if: l2_rw171 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw171, 1U, (cast: (@: void) l2_sc8)) != 0 || lmx_walk_store_size(l2_program_arena, l2_rw171, 2U, 0U) != c.LMX_WALK_OK
+            return: 1
+        l2_entry_slot: lmx_arena_ref_cell(l2_rw171, 3U)
+        if: l2_entry_slot = 0
+            return: 1
+        l2_entry_slot[0]: lmx_pointer_new_profiled(c.LMX_TYPE_POINTER_BASE + 100, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_slot)))
+        if: l2_entry_slot[0] = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw170, 1U, (cast: (@: void) l2_rw171)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw169, 1U, (cast: (@: void) l2_rw170)) != 0
+            return: 1
+        @: Lmx l2_rw172 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw169, c.LMX_WALK_OP_AT, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw169)))
+        if: l2_rw172 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw172, 1U, (cast: (@: void) l2_entry_unit)) != 0 || lmx_walk_store_size(l2_program_arena, l2_rw172, 2U, 1U) != c.LMX_WALK_OK
+            return: 1
+        if: lmx_arena_ref_store(l2_rw169, 2U, (cast: (@: void) l2_rw172)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw154, 3U, (cast: (@: void) l2_rw169)) != 0
+            return: 1
+        if: lmx_range_classify(l2_program_arena, lmx_arena_ref_value(l2_rw154, 3U)) != c.LMX_KIND_STRUCT
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_struct(l2_rw154, 3U)), "\\cell", 5U) != 0
+            return: 1
+        @: Lmx l2_rw173 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw154, c.LMX_WALK_OP_IF, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw154)))
+        if: l2_rw173 = 0
+            return: 1
+        @: Lmx l2_rw174 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw173, c.LMX_WALK_OP_OR, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw173)))
+        if: l2_rw174 = 0
+            return: 1
+        @: Lmx l2_rw175 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw174, c.LMX_WALK_OP_SUB, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw174)))
+        if: l2_rw175 = 0
+            return: 1
+        @: Lmx l2_rw176 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw175, c.LMX_WALK_OP_LIT, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw175)))
+        if: l2_rw176 = 0
+            return: 1
+        if: lmx_walk_store_int(l2_program_arena, l2_rw176, 1U, 1) != c.LMX_WALK_OK
+            return: 1
+        if: lmx_arena_ref_store(l2_rw175, 1U, (cast: (@: void) l2_rw176)) != 0
+            return: 1
+        @: Lmx l2_rw177 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw175, c.LMX_WALK_OP_EQ, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw175)))
+        if: l2_rw177 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw175, 2U, (cast: (@: void) l2_rw177)) != 0
+            return: 1
+        @: Lmx l2_rw178 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw177, c.LMX_WALK_OP_DEREF, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw177)))
+        if: l2_rw178 = 0
+            return: 1
+        l2_entry_slot: lmx_arena_ref_cell(l2_rw178, 2U)
+        if: l2_entry_slot = 0
+            return: 1
+        l2_entry_slot[0]: lmx_pointer_new_profiled(c.LMX_TYPE_POINTER_BASE + 101, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_slot)))
+        if: l2_entry_slot[0] = 0
+            return: 1
+        if: lmx_pointer_store_known(l2_entry_slot[0], (cast: (@: void) l2_rw178)) != 0
+            return: 1
+        @: Lmx l2_rw179 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw178, c.LMX_WALK_OP_OWN, 4U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw178)))
+        if: l2_rw179 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw179, 1U, (cast: (@: void) l2_sc8)) != 0 || lmx_walk_store_size(l2_program_arena, l2_rw179, 2U, 0U) != c.LMX_WALK_OK
+            return: 1
+        l2_entry_slot: lmx_arena_ref_cell(l2_rw179, 3U)
+        if: l2_entry_slot = 0
+            return: 1
+        l2_entry_slot[0]: lmx_pointer_new_profiled(c.LMX_TYPE_POINTER_BASE + 100, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_slot)))
+        if: l2_entry_slot[0] = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw178, 1U, (cast: (@: void) l2_rw179)) != 0
+            return: 1
+        @: Lmx l2_rw180 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw177, c.LMX_WALK_OP_AT, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw177)))
+        if: l2_rw180 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw180, 1U, (cast: (@: void) l2_entry_unit)) != 0 || lmx_walk_store_size(l2_program_arena, l2_rw180, 2U, 1U) != c.LMX_WALK_OK
+            return: 1
+        if: lmx_arena_ref_store(l2_rw177, 1U, (cast: (@: void) l2_rw178)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw177, 2U, (cast: (@: void) l2_rw180)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw174, 1U, (cast: (@: void) l2_rw175)) != 0
+            return: 1
+        @: Lmx l2_rw181 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw174, c.LMX_WALK_OP_SUB, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw174)))
+        if: l2_rw181 = 0
+            return: 1
+        @: Lmx l2_rw182 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw181, c.LMX_WALK_OP_LIT, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw181)))
+        if: l2_rw182 = 0
+            return: 1
+        if: lmx_walk_store_int(l2_program_arena, l2_rw182, 1U, 1) != c.LMX_WALK_OK
+            return: 1
+        if: lmx_arena_ref_store(l2_rw181, 1U, (cast: (@: void) l2_rw182)) != 0
+            return: 1
+        @: Lmx l2_rw183 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw181, c.LMX_WALK_OP_EQ, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw181)))
+        if: l2_rw183 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw181, 2U, (cast: (@: void) l2_rw183)) != 0
+            return: 1
+        @: Lmx l2_rw184 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw183, c.LMX_WALK_OP_AT, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw183)))
+        if: l2_rw184 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw184, 1U, (cast: (@: void) l2_entry_unit)) != 0 || lmx_walk_store_size(l2_program_arena, l2_rw184, 2U, 0U) != c.LMX_WALK_OK
+            return: 1
+        @: Lmx l2_rw185 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw183, c.LMX_WALK_OP_AT, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw183)))
+        if: l2_rw185 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw185, 1U, (cast: (@: void) l2_entry_unit)) != 0 || lmx_walk_store_size(l2_program_arena, l2_rw185, 2U, 1U) != c.LMX_WALK_OK
+            return: 1
+        if: lmx_arena_ref_store(l2_rw183, 1U, (cast: (@: void) l2_rw184)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw183, 2U, (cast: (@: void) l2_rw185)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw174, 2U, (cast: (@: void) l2_rw181)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw173, 1U, (cast: (@: void) l2_rw174)) != 0
+            return: 1
+        @: Lmx l2_rw186 l2_sc10
+        l2_rw186\parent: l2_rw173
+        @: Lmx l2_rw187 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw186, c.LMX_WALK_OP_RET, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw186)))
+        if: l2_rw187 = 0
+            return: 1
+        @: Lmx l2_rw188 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw187, c.LMX_WALK_OP_LIT, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw187)))
+        if: l2_rw188 = 0
+            return: 1
+        if: lmx_walk_store_int(l2_program_arena, l2_rw188, 1U, 92) != c.LMX_WALK_OK
+            return: 1
+        if: lmx_arena_ref_store(l2_rw187, 1U, (cast: (@: void) l2_rw188)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw186, 0U, (cast: (@: void) l2_rw187)) != 0
+            return: 1
+        if: lmx_range_classify(l2_program_arena, lmx_arena_ref_value(l2_rw186, 0U)) != c.LMX_KIND_STRUCT
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_struct(l2_rw186, 0U)), "return", 6U) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw173, 2U, (cast: (@: void) l2_rw186)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw154, 4U, (cast: (@: void) l2_rw173)) != 0
+            return: 1
+        if: lmx_range_classify(l2_program_arena, lmx_arena_ref_value(l2_rw154, 4U)) != c.LMX_KIND_STRUCT
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_struct(l2_rw154, 4U)), "if", 2U) != 0
+            return: 1
+        @: Lmx l2_rw189 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw154, c.LMX_WALK_OP_IF, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw154)))
+        if: l2_rw189 = 0
+            return: 1
+        @: Lmx l2_rw190 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw189, c.LMX_WALK_OP_SUB, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw189)))
+        if: l2_rw190 = 0
+            return: 1
+        @: Lmx l2_rw191 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw190, c.LMX_WALK_OP_LIT, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw190)))
+        if: l2_rw191 = 0
+            return: 1
+        if: lmx_walk_store_int(l2_program_arena, l2_rw191, 1U, 1) != c.LMX_WALK_OK
+            return: 1
+        if: lmx_arena_ref_store(l2_rw190, 1U, (cast: (@: void) l2_rw191)) != 0
+            return: 1
+        @: Lmx l2_rw192 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw190, c.LMX_WALK_OP_EQ, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw190)))
+        if: l2_rw192 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw190, 2U, (cast: (@: void) l2_rw192)) != 0
+            return: 1
+        @: Lmx l2_rw193 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw192, c.LMX_WALK_OP_CALL, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw192)))
+        if: l2_rw193 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw193, 1U, (cast: (@: void) lmx_arena_ref_struct(l2_entry_unit, 0U))) != 0
+            return: 1
+        @: Lmx l2_rw194 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw192, c.LMX_WALK_OP_LIT, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw192)))
+        if: l2_rw194 = 0
+            return: 1
+        if: lmx_walk_store_int(l2_program_arena, l2_rw194, 1U, 9) != c.LMX_WALK_OK
+            return: 1
+        if: lmx_arena_ref_store(l2_rw192, 1U, (cast: (@: void) l2_rw193)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw192, 2U, (cast: (@: void) l2_rw194)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw189, 1U, (cast: (@: void) l2_rw190)) != 0
+            return: 1
+        @: Lmx l2_rw195 l2_sc11
+        l2_rw195\parent: l2_rw189
+        @: Lmx l2_rw196 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw195, c.LMX_WALK_OP_RET, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw195)))
+        if: l2_rw196 = 0
+            return: 1
+        @: Lmx l2_rw197 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw196, c.LMX_WALK_OP_LIT, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw196)))
+        if: l2_rw197 = 0
+            return: 1
+        if: lmx_walk_store_int(l2_program_arena, l2_rw197, 1U, 93) != c.LMX_WALK_OK
+            return: 1
+        if: lmx_arena_ref_store(l2_rw196, 1U, (cast: (@: void) l2_rw197)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw195, 0U, (cast: (@: void) l2_rw196)) != 0
+            return: 1
+        if: lmx_range_classify(l2_program_arena, lmx_arena_ref_value(l2_rw195, 0U)) != c.LMX_KIND_STRUCT
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_struct(l2_rw195, 0U)), "return", 6U) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw189, 2U, (cast: (@: void) l2_rw195)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw154, 5U, (cast: (@: void) l2_rw189)) != 0
+            return: 1
+        if: lmx_range_classify(l2_program_arena, lmx_arena_ref_value(l2_rw154, 5U)) != c.LMX_KIND_STRUCT
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_struct(l2_rw154, 5U)), "if", 2U) != 0
+            return: 1
+        @: Lmx l2_rw198 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw154, c.LMX_WALK_OP_RET, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw154)))
+        if: l2_rw198 = 0
+            return: 1
+        @: Lmx l2_rw199 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw198, c.LMX_WALK_OP_LIT, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw198)))
+        if: l2_rw199 = 0
+            return: 1
+        if: lmx_walk_store_int(l2_program_arena, l2_rw199, 1U, 7) != c.LMX_WALK_OK
+            return: 1
+        if: lmx_arena_ref_store(l2_rw198, 1U, (cast: (@: void) l2_rw199)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw154, 6U, (cast: (@: void) l2_rw198)) != 0
+            return: 1
+        if: lmx_range_classify(l2_program_arena, lmx_arena_ref_value(l2_rw154, 6U)) != c.LMX_KIND_STRUCT
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_struct(l2_rw154, 6U)), "return", 6U) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw152, 3U, (cast: (@: void) l2_rw154)) != 0
+            return: 1
+        @: Lmx l2_rw200 l2_entry_unit
+        if: l2_rw200 = 0
+            return: 1
+        @: Lmx l2_rw201 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw200, c.LMX_WALK_OP_PRIM_PUB, 6U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw200)))
+        if: l2_rw201 = 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) l2_rw201), "sendMessage", 11U) != 0
+            return: 1
+        @: LmxPrimitive l2_rwp201 (cast: (@: LmxPrimitive) lmx_arena_take_profiled(l2_program_arena, c.sizeof(c.LmxPrimitive), c.LMX_DOMAIN_KIND_PRIMITIVE, c.LMX_DOMAIN_PRIMITIVE, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw201))))
+        if: l2_rwp201 = 0
+            return: 1
+        l2_rwp201\fn: l2_msend0
+        l2_rwp201\signature: 0
+        l2_rwp201\owner: (cast: (@: Lmx) l2_program_arena)
+        if: lmx_arena_ref_store(l2_rw201, 1U, (cast: (@: void) l2_rwp201)) != 0
+            return: 1
+        @: Lmx l2_rw202 lmx_walk_plain_profiled(l2_program_arena, l2_rw201, 1U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw201)))
+        if: l2_rw202 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw201, 2U, (cast: (@: void) l2_rw202)) != 0
+            return: 1
+        @: Lmx l2_rw203 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw202, c.LMX_WALK_OP_SOURCE_INERT, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw202)))
+        if: l2_rw203 = 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) l2_rw203), "exit", 4U) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw202, 0U, (cast: (@: void) l2_rw203)) != 0
+            return: 1
+        @: Lmx l2_rw204 lmx_walk_plain_profiled(l2_program_arena, l2_rw203, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw203)))
+        if: l2_rw204 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw203, 1U, (cast: (@: void) l2_rw204)) != 0
+            return: 1
+        @: Lmx l2_rw205 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw204, c.LMX_WALK_OP_NAMED, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw204)))
+        if: l2_rw205 = 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) l2_rw205), "exit_code", 9U) != 0
+            return: 1
+        if: lmx_walk_store_size(l2_program_arena, l2_rw205, 1U, 0U) != c.LMX_WALK_OK
+            return: 1
+        if: lmx_arena_ref_store(l2_rw204, 0U, (cast: (@: void) l2_rw205)) != 0
+            return: 1
+        @: Lmx l2_rw206 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw205, c.LMX_WALK_OP_CALL, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw205)))
+        if: l2_rw206 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw206, 1U, (cast: (@: void) lmx_arena_ref_struct(l2_entry_unit, 2U))) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw205, 2U, (cast: (@: void) l2_rw206)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw201, 3U, (cast: (@: void) l2_rw205)) != 0
+            return: 1
+        @: Lmx l2_rw207 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw204, c.LMX_WALK_OP_NAMED, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw204)))
+        if: l2_rw207 = 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) l2_rw207), "stdout", 6U) != 0
+            return: 1
+        if: lmx_walk_store_size(l2_program_arena, l2_rw207, 1U, 1U) != c.LMX_WALK_OK
+            return: 1
+        if: lmx_arena_ref_store(l2_rw204, 1U, (cast: (@: void) l2_rw207)) != 0
+            return: 1
+        @: void l2_rw208 0
+        @: LmxArray l2_source_text0 lmx_array_new_child_profiled(l2_rw207, c.LMX_TYPE_ARRAY_OF_CHAR, c.sizeof("") - 1U, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw207)))
+        if: l2_source_text0 = 0
+            return: 1
+        if: lmx_chars_init(l2_program_arena) != 0 && lmx_arena_find(l2_program_arena, c.LMX_KIND_PRIMITIVE, c.LMX_TYPE_CHAR) = 0
+            return: 1
+        if: l2_source_text0\array.size != 0U
+            memcpy((l2_source_text0\array.data), (cast: (@: void) ""), (l2_source_text0\array.size))
+        ---
+        l2_rw208: (cast: (@: void) l2_source_text0)
+        if: lmx_arena_ref_store(l2_rw207, 2U, (cast: (@: void) l2_rw208)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw201, 4U, (cast: (@: void) l2_rw207)) != 0
+            return: 1
+        @: Lmx l2_rw209 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw204, c.LMX_WALK_OP_NAMED, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw204)))
+        if: l2_rw209 = 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) l2_rw209), "stderr", 6U) != 0
+            return: 1
+        if: lmx_walk_store_size(l2_program_arena, l2_rw209, 1U, 2U) != c.LMX_WALK_OK
+            return: 1
+        if: lmx_arena_ref_store(l2_rw204, 2U, (cast: (@: void) l2_rw209)) != 0
+            return: 1
+        @: void l2_rw210 0
+        @: LmxArray l2_source_text1 lmx_array_new_child_profiled(l2_rw209, c.LMX_TYPE_ARRAY_OF_CHAR, c.sizeof("") - 1U, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw209)))
+        if: l2_source_text1 = 0
+            return: 1
+        if: lmx_chars_init(l2_program_arena) != 0 && lmx_arena_find(l2_program_arena, c.LMX_KIND_PRIMITIVE, c.LMX_TYPE_CHAR) = 0
+            return: 1
+        if: l2_source_text1\array.size != 0U
+            memcpy((l2_source_text1\array.data), (cast: (@: void) ""), (l2_source_text1\array.size))
+        ---
+        l2_rw210: (cast: (@: void) l2_source_text1)
+        if: lmx_arena_ref_store(l2_rw209, 2U, (cast: (@: void) l2_rw210)) != 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw201, 5U, (cast: (@: void) l2_rw209)) != 0
+            return: 1
+        @: Lmx l2_rw211 lmx_walk_plain_profiled(l2_program_arena, l2_rw201, 2U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw201)))
+        if: l2_rw211 = 0
+            return: 1
+        @: Lmx l2_rw212 lmx_walk_plain_profiled(l2_program_arena, l2_rw211, 3U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw211)))
+        if: l2_rw212 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw211, 0U, (cast: (@: void) l2_rw212)) != 0
+            return: 1
+        @: Lmx l2_rw213 lmx_walk_plain_profiled(l2_program_arena, l2_rw211, 0U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw211)))
+        if: l2_rw213 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw211, 1U, (cast: (@: void) l2_rw213)) != 0
+            return: 1
+        l2_entry_slot: lmx_arena_ref_cell(l2_rw212, 0U)
+        if: l2_entry_slot = 0
+            return: 1
+        l2_entry_slot[0]: lmx_int_new_profiled(l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_slot)))
+        if: l2_entry_slot[0] = 0
+            return: 1
+        l2_entry_slot: lmx_arena_ref_cell(l2_rw212, 1U)
+        if: l2_entry_slot = 0
+            return: 1
+        l2_entry_slot[0]: lmx_array_new_child_profiled(lmx_field_place_new(l2_program_arena, l2_rw212, 1U), c.LMX_TYPE_ARRAY_OF_CHAR, 0U, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_slot)))
+        if: l2_entry_slot[0] = 0
+            return: 1
+        l2_entry_slot: lmx_arena_ref_cell(l2_rw212, 2U)
+        if: l2_entry_slot = 0
+            return: 1
+        l2_entry_slot[0]: lmx_array_new_child_profiled(lmx_field_place_new(l2_program_arena, l2_rw212, 2U), c.LMX_TYPE_ARRAY_OF_CHAR, 0U, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_slot)))
+        if: l2_entry_slot[0] = 0
+            return: 1
+        l2_rwp201\signature: l2_rw211
+        if: lmx_arena_ref_store(l2_rw200, 3U, (cast: (@: void) l2_rw201)) != 0
+            return: 1
+        if: lmx_range_classify(l2_program_arena, lmx_arena_ref_value(l2_rw200, 3U)) != c.LMX_KIND_STRUCT
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_struct(l2_rw200, 3U)), "sendMessage", 11U) != 0
+            return: 1
+        @: Lmx l2_rw214 lmx_walk_frame_profiled(l2_program_arena, l2_rw_roles, l2_rw200, c.LMX_WALK_OP_RET, 1U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_rw200)))
+        if: l2_rw214 = 0
+            return: 1
+        if: lmx_arena_ref_store(l2_rw200, 4U, (cast: (@: void) l2_rw214)) != 0
+            return: 1
+        l2_entry_leaf: lmx_arena_ref_struct(l2_entry_unit, 0U)
+        if: l2_entry_leaf = 0
+            return: 1
+        l2_fkid: lmx_struct_new_profiled(l2_entry_leaf, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_leaf)))
+        if: l2_fkid = 0 || lmx_arena_ref_store(l2_entry_leaf, 0U, (cast: (@: void) l2_fkid)) != 0
+            return: 1
+        l2_fkid: lmx_struct_new_profiled(l2_entry_leaf, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_leaf)))
+        if: l2_fkid = 0 || lmx_arena_ref_store(l2_entry_leaf, 1U, (cast: (@: void) l2_fkid)) != 0
+            return: 1
+        if: lmx_arena_refs_open_profiled(l2_program_arena, l2_fkid, 1U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_fkid))) != 0
+            return: 1
+        l2_entry_slot: lmx_arena_ref_cell(l2_fkid, 0U)
+        if: l2_entry_slot = 0
+            return: 1
+        l2_entry_slot[0]: lmx_int_new_profiled(l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_slot)))
+        if: l2_entry_slot[0] = 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_cell(l2_entry_leaf, 0U)), "args", 4U) != 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_cell(l2_entry_leaf, 1U)), "return", 6U) != 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_cell(l2_entry_leaf, 2U)), "var", 3U) != 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_cell(l2_entry_leaf, 3U)), "body", 4U) != 0
+            return: 1
+        l2_entry_leaf: lmx_arena_ref_struct(l2_entry_unit, 1U)
+        if: l2_entry_leaf = 0
+            return: 1
+        l2_fkid: lmx_struct_new_profiled(l2_entry_leaf, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_leaf)))
+        if: l2_fkid = 0 || lmx_arena_ref_store(l2_entry_leaf, 0U, (cast: (@: void) l2_fkid)) != 0
+            return: 1
+        l2_fkid: lmx_struct_new_profiled(l2_entry_leaf, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_leaf)))
+        if: l2_fkid = 0 || lmx_arena_ref_store(l2_entry_leaf, 1U, (cast: (@: void) l2_fkid)) != 0
+            return: 1
+        if: lmx_arena_refs_open_profiled(l2_program_arena, l2_fkid, 1U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_fkid))) != 0
+            return: 1
+        l2_entry_slot: lmx_arena_ref_cell(l2_fkid, 0U)
+        if: l2_entry_slot = 0
+            return: 1
+        l2_entry_slot[0]: lmx_int_new_profiled(l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_slot)))
+        if: l2_entry_slot[0] = 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_cell(l2_entry_leaf, 0U)), "args", 4U) != 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_cell(l2_entry_leaf, 1U)), "return", 6U) != 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_cell(l2_entry_leaf, 2U)), "var", 3U) != 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_cell(l2_entry_leaf, 3U)), "body", 4U) != 0
+            return: 1
+        l2_entry_leaf: lmx_arena_ref_struct(l2_entry_unit, 2U)
+        if: l2_entry_leaf = 0
+            return: 1
+        l2_fkid: lmx_struct_new_profiled(l2_entry_leaf, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_leaf)))
+        if: l2_fkid = 0 || lmx_arena_ref_store(l2_entry_leaf, 0U, (cast: (@: void) l2_fkid)) != 0
+            return: 1
+        l2_fkid: lmx_struct_new_profiled(l2_entry_leaf, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_leaf)))
+        if: l2_fkid = 0 || lmx_arena_ref_store(l2_entry_leaf, 1U, (cast: (@: void) l2_fkid)) != 0
+            return: 1
+        if: lmx_arena_refs_open_profiled(l2_program_arena, l2_fkid, 1U, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_fkid))) != 0
+            return: 1
+        l2_entry_slot: lmx_arena_ref_cell(l2_fkid, 0U)
+        if: l2_entry_slot = 0
+            return: 1
+        l2_entry_slot[0]: lmx_int_new_profiled(l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_slot)))
+        if: l2_entry_slot[0] = 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_cell(l2_entry_leaf, 0U)), "args", 4U) != 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_cell(l2_entry_leaf, 1U)), "return", 6U) != 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_cell(l2_entry_leaf, 2U)), "var", 3U) != 0
+            return: 1
+        if: lmx_source_name_set(l2_program_arena, (cast: (@: void) lmx_arena_ref_cell(l2_entry_leaf, 3U)), "body", 4U) != 0
+            return: 1
+        l2_entry_leaf: l2_entry_unit
+        if: l2_entry_leaf = 0
+            return: 1
+        l2_entry_leaf\native: (cast: (LmxEntry) l2_m3_tr)
+        l2_profile_index: 0U
+        while: l2_profile_index < lmx_arena_index_len(l2_program_arena)
+            l2_profile_range: lmx_arena_index_data(l2_program_arena) + l2_profile_index
+            l2_profile_pool: l2_profile_range\array
+            if: l2_profile_pool != 0 && l2_profile_pool\profile = l2_entry_unit
+                if: lmx_pool_seal(l2_profile_pool) != 0
+                    return: 1
+            ---
+            l2_profile_index: l2_profile_index + 1U
+        ---
+        if: 1U != 1U
+            return: 1
+        l2_entry_unit\parent: 0
+        l2_program_unit: l2_entry_unit
+        # Closed-unit devirtualization: translator-bound child indices, no graph mutations after construction. Runtime does not memcmp formals. Evaluation order of actuals is materialized into temps before each call boundary. Hidden through-args, when present, follow declared formals in intern name order.
+        return: 0
+    end: l2_program_build
+end: external
+external:
+    fn: main (int: argc; @@: char argv) int
+        LmxRoot: l2_program_root
+        return: lmx_root_launch(@ l2_program_root, argc, argv, l2_program_build, 5U, lmx_root_settings, 5000U, (cast: (@: void) c.stdout), (cast: (@: void) c.stderr))
+    end: main
+end: external
+
+fn: l2_u78C6D28501AF8A0E_pc100_write (@: void cell; @: void value) int
+    @@@: void typed (cast: (@@@: void) cell)
+    \typed: (cast: (@@: void) value)
+return: 0
+
+fn: l2_u78C6D28501AF8A0E_pc101_write (@: void cell; @: void value) int
+    @@: void typed (cast: (@@: void) cell)
+    \typed: (cast: (@: void) value)
+return: 0

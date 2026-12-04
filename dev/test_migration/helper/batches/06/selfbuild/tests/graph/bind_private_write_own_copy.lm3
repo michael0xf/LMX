@@ -1,0 +1,35 @@
+# Запись голым именем при защищённом лексическом private x ложится в собственную копию вызова: inner видит 7, пишет
+# 9 в копию; x функции outer после relay() остаётся 7: seen = 11079 * 10 + 7 = 110797. Норма: книга, #binding-decisions, наблюдение B11;
+# kernel-implementation §3.4: запись в резервную копию меняет копию, а не источник.
+@: Observed (int: seen 0)
+@: InnerArea (
+    return: int
+    inner(
+        int: before x
+        x := before + 2
+        return: before * 10 + x
+    )
+)
+@: RelayArea (
+    return: int
+    relay(
+        int: x 11
+        int: r InnerArea\inner()
+        return: x * 1000 + r
+    )
+)
+@: OuterArea (
+    return: int
+    outer(
+        private: int: x 7
+        int: got RelayArea\relay()
+        return: got * 10 + x
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := OuterArea\outer()
+    )
+)
+MainArea\main()

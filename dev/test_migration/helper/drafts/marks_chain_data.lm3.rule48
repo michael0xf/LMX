@@ -1,0 +1,15 @@
+# Witness: a chain of marks on one declaration gives the declared fields all of the chained marks; the sum is read.
+# Перевод (правило 48): помеченные объявления в DATA main_case; формы цепочек сохранены (пин: seen 123).
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    private: const: int: a 1
+    const: private: int: b 2
+    independent: const: immutable: int: c 3
+    main:
+        int: k 0
+        Observed\seen := a * 100 + b * 10 + c
+    end: main
+)
+main_case\main()

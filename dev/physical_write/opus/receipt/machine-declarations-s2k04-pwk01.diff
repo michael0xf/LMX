@@ -1,0 +1,13 @@
+== lmx_graph.h.lm1
+130d129
+<     fn: lmx_graph_index_store (@: LmxGraph g; @: void value; int: index; @: void source) int
+== lmx_graph_run.h.lm1
+48,52c48,49
+<     fn: lmx_graph_store_path_int (@: LmxGraph g; @: Lmx owner; size_t: slot; int: number) int
+<     fn: lmx_graph_path_int_store (@: LmxGraph g; @: Lmx owner; size_t: slot; int: number) int
+<     fn: lmx_graph_store_path_reference (@: LmxGraph g; @: Lmx owner; size_t: slot; @: void value) int
+<     fn: lmx_graph_path_reference_store (@: LmxGraph g; @: Lmx owner; size_t: slot; int: kind; @: void value) int
+<     fn: lmx_graph_store_path_scalar (@: LmxGraph g; @: Lmx owner; size_t: slot; @: void value) int
+---
+>     fn: lmx_graph_path_write_value (@: LmxGraph g; @: Lmx holder; size_t: index; @: void step; @: void value) int
+>     fn: lmx_graph_path_store_value (@: LmxGraph g; @: Lmx holder; size_t: index; @: void step; @: void value) int

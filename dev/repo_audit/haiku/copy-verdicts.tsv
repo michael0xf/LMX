@@ -1,0 +1,35 @@
+folder	files_in_folder	text_candidates	sample_n	same_as_HEAD	differs_but_in_worktree	lost_candidates_in_sample	estimated_lost_candidates	unmapped	untracked_repo_same
+sonnet-ports-20261129	376743	400264	200	95	0	4	8005	2	0
+helper-ports-20261129	313409	342698	200	24	0	16	27416	0	0
+codex_fix250generationchain01	186770	180016	200	132	0	0	0	46	0
+opus-followup-20261203	103729	94515	200	119	0	2	945	27	0
+haiku-ports-20261129	39794	50071	200	65	0	3	751	22	0
+opus-docreview-20261126	7074	8462	200	43	0	1	42	28	0
+opus-followup-20261202	6837	4846	200	0	0	6	145	61	0
+opus-pf-dry	2531	2531	200	158	0	30	380	0	0
+haiku-pf-novalue-dry	2531	2531	200	162	0	31	392	0	0
+haiku-pf-dry	2531	2531	200	146	0	47	595	0	0
+docs-unified-20261203-codex	2351	2697	200	142	0	1	13	4	0
+astra-doc-review-20261126	2262	2625	200	10	0	0	0	160	0
+application-script-sandbox	978	1086	200	0	0	0	0	116	0
+sol-integration-preflight-djRJAE1t	394	293	200	100	0	0	0	21	0
+sol-published-scope-TJScd7	360	260	200	117	0	0	0	0	0
+sol-integration-preflight-0a831e2c2c23f3a97219bde0ae9a273ef5114bdc	242	192	192	149	0	0	0	0	0
+scope-replay-r9l7CY	157	107	107	0	0	10	10	0	0
+scope-replay-ouZ1QI	157	107	107	0	0	10	10	0	0
+scope-replay-VqXhzx	157	107	107	0	0	10	10	0	0
+sol-published-admission-L3HWMO	156	106	106	0	0	0	0	1	0
+scope-replay-pU9OQm	156	106	106	0	0	10	10	0	0
+sol-published-model-head-rfgpDJ	153	103	103	0	0	0	0	0	0
+opus-2912-replay-wYLYth	151	103	103	0	0	9	9	0	0
+opus-2912-replay-AaI839	151	103	103	0	0	9	9	0	0
+sol-ternary-builder-sonnet	96	95	95	0	0	1	1	94	0
+static-check-build	76	76	76	0	0	0	0	1	0
+reg-slices-build2	76	76	76	0	0	0	0	1	0
+reg-slices-build	76	76	76	0	0	0	0	1	0
+p0-oracle-build	76	76	76	0	0	0	0	1	0
+check-lmx-build	76	76	76	0	0	0	0	1	0
+check-coverage-build	76	76	76	0	0	0	0	1	0
+opus-pw	29	4407	200	0	0	0	0	37	0
+opus-pf-lines.tsv	1	0	MISSING
+haiku-pf-lines.tsv	1	0	MISSING

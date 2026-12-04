@@ -1,0 +1,13 @@
+@: mix_case (
+    int: a
+    @State: state
+    return: int
+    os_mix:
+        int: last 0
+        last := a * 2
+        return: last
+    end: os_mix
+)
+int: r mix_case\os_mix(3, State)
+send: exit(exit_code: r; stdout: ""; stderr: "")
+return

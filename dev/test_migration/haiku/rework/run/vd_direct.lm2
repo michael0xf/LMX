@@ -1,0 +1,7 @@
+@: State (
+    int: last 0
+)
+State\last := 6
+int: s State\last
+send: exit(exit_code: s; stdout: ""; stderr: "")
+return

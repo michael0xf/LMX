@@ -1,0 +1,5 @@
+include: "<stdlib.h>"
+include: "<time.h>"
+define: L2Tm struct tm
+send: exit(exit_code: 7; stdout: ""; stderr: "")
+return

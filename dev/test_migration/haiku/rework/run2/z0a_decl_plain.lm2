@@ -1,0 +1,21 @@
+@: bits_unsigned_case (
+    unsigned: a 0xF0F0F0F0U
+    unsigned: b 0x0FF00FF0U
+    int: n 5
+    return: int
+    bits:
+        unsigned: x a
+        return: 0
+    end: bits
+)
+@: bit_run_case (
+    return: int
+    run:
+        int: r bits_unsigned_case\bits()
+        if: r != 0
+            return: r
+        return: 7
+    end: run
+)
+send: exit(exit_code: bit_run_case\run(); stdout: ""; stderr: "")
+return

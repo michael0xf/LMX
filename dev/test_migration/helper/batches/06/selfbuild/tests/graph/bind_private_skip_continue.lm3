@@ -1,0 +1,32 @@
+# Ближний источник x вызывающего b — private и пропускается; поиск идёт дальше и находит x = 1 у a: seen 1.
+# Норма: книга, #private-binding, наблюдение B17. Снятая обёртка private удалена (правила 13 и 20);
+# без неё ближний источник x = 2 вызывающего b находится: 2 вместо 1 — назначение теста было
+# именно пропускать защищённый ближний источник, по правилу 20 дубль уходит в историю (класс B).
+@: Observed (int: seen 0)
+@: CArea (
+    return: int
+    c(
+        return: x
+    )
+)
+@: BArea (
+    return: int
+    b(
+        int: x 2
+        return: CArea\c()
+    )
+)
+@: FArea (
+    return: int
+    f(
+        int: x 1
+        return: BArea\b()
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := FArea\f()
+    )
+)
+MainArea\main()

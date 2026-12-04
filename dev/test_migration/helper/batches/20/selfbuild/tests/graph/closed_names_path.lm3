@@ -1,0 +1,21 @@
+# Witness: путь по замкнутым ссылкам проходит круг — A\B есть B, A\B\A есть A, A\B\A\B\v = 2;
+# ничего не раскрывается, зацикливания нет.
+# Перевод: данные A/B — поля main_case; публикация через Observed (старый маршрут observe()/node[0]
+# заменён явной записью Observed).
+# Прогон не выполнялся (sonnet-02 п.3): только черновик.
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    A:
+        int: v 1
+        B
+    B:
+        int: v 2
+        A
+    main:
+        int: k 0
+        Observed\seen := A\B\A\B\v
+    end: main
+)
+main_case\main()

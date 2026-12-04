@@ -76,7 +76,7 @@ values[::-1] := values
 values[:] := 0
 ```
 
-In `(a b c) := (b c a)`, the grouper passes the complete left group as left and the complete right group as the single right argument. It does not open a sole group or rebuild a left wrapper. The := method consumes the left elements as places and the right elements according to its value contract, snapshots required RHS values, validates all pairs and then writes. [Group assignment](LMX_semantics.en.md#group-assign).
+In `(a b c) := (b c a)`, the grouper passes the complete left group as left and the complete right group as the single right argument. These multi-field groups remain whole arguments. Expression evaluation removes any additional single-element wrappers under the common rule, without changing the source graph. The := method consumes the left elements as places and the right elements according to its value contract, snapshots required RHS values, validates all pairs and then writes. [Group assignment](LMX_semantics.en.md#group-assign).
 
 For a store through a slice, the source array element type determines each destination type. []int stores integer values directly; []@ stores raw void-pointer values, so an admitted zero is a null address there. An lmx graph slot requires an address of a valid arena value record, checked under its narrower conversion contract; an arbitrary []@ address is not implicitly admitted. Assignment changes the contents of the chosen storage slot, while a named field keeps its declared type and name-to-slot binding. [Graph assignment](LMX_semantics.en.md#receiver-replacement).
 

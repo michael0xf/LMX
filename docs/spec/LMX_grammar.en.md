@@ -307,7 +307,7 @@ The two-field `int: i 5` and typed-head `@Model: ptr Other` use ordinary Frames.
 
 The type requirement in a declaration is entirely before the colon: `@Model: p` and `@int: left` are typed reference declarations; `[]Model: arr` and `[]int: values` are typed array declarations. Array methods accept both a NAME followed by a square initializer and an anonymous square initializer: `[]Model: arr [Model Model]`, `[]Model: [Model Model]`, `[]int: values [1 2 3]`, and `[]int: [1 2 3]`. The square group supplies initializer elements under the method contract; it is not an index attached to an inferred declaration name. These [eight positive forms](TYPE_DECLARATION_FORMS.md#1-eight-author-approved-forms) use the same Frames and preserve the complete head, source group and ordinary element admission.
 
-P0 preserves every written argument boundary: `f()` has no actuals, `f(())` one empty group, `f(a b)` two occurrences and `f((a b))` one group. The consumer processes one ordered actual sequence. The grouper preserves separate Expressions and processes a data link within its own group, including a computed result. Atomic Expression wrappers are simplified; empty and multi-field groups are retained. Whole named structural sources use `@S`; copy/merge/import check their source counts on the resulting sequence under their own contracts. The target is resolved explicitly and no alternative actual reading chooses it. [Current actual contract](LMX_semantics.en.md#whole-arguments).
+P0 preserves every written argument boundary: `f()` has no actuals, `f(())` one empty group, `f(a b)` two occurrences and `f((a b))` one group. The consumer processes one ordered actual sequence. The grouper preserves separate Expressions and processes a data link within its own group, including a computed result. When evaluating an Expression, the runtime removes nested single-element wrappers: `(((1)))` reduces to `1`, while `(((1 2 3)))` reduces to `(1 2 3)`. The second case retains one group containing three elements. An empty group is retained; the source graph remains as written. Whole named structural sources use `@S`; copy/merge/import check their source counts on the resulting sequence under their own contracts. The target is resolved explicitly and no alternative actual reading chooses it. [Current actual contract](LMX_semantics.en.md#whole-arguments).
 
 ```lmx
 Struct:
@@ -404,7 +404,7 @@ Whitespace separates fields. `print: getTypedValue values[i]` does not turn into
 
 Passing the named Structures `A` and `C` whole to a method requires a Frame of its own: short `merge: @A @C`, compact `merge(@A @C)`, or an equivalent vertical form. This rule applies to all heads without name-based exceptions. In `b: merge A C`, the body of Frame `b` contains neighboring atoms `merge`, `A`, `C`, not a nested `merge` Frame. P0 forms the complete written structural model without knowing the head's role or consulting its availability, signature, or category. A bare identifier remains an atom and captures no neighboring fields. Subsequent common resolution and consumption belong to [semantics](LMX_semantics.en.md#resolved-head-consumption), not additional P0 grouping rules.
 
-Expression sequences consist of atoms, groups and operators. `print: a+b c` and `print: a + b c` preserve the same source fields. After P0, the grouper binds a binary operation to one left and one right side: `a + b c` contains separate expressions `a + b` and `c`. A data link S retains its own group; its contents are not inserted into the surrounding sequence. Nested atomic wrappers simplify as `(((1)))` → `1`, without changing the source graph. LMX precedence is a superset of C precedence: every corresponding C operation has identical relative precedence and associativity; additional operations extend the scale. LMX `:=` corresponds to C assignment `=`, and LMX `=` to C equality `==`. Values are demanded according to the selected operation contract. See [common grouping](LMX_semantics.en.md#expression-structural-grouping).
+Expression sequences consist of atoms, groups and operators. `print: a+b c` and `print: a + b c` preserve the same source fields. The following rules concern Expression evaluation semantics. The grouper binds a binary operation to one left and one right side: `a + b c` contains separate expressions `a + b` and `c`. A data link S retains its own group; its contents are not inserted into the surrounding sequence. When evaluating an Expression, the runtime removes nested single-element wrappers: `(((1)))` reduces to `1`, while `(((1 2 3)))` reduces to `(1 2 3)`. The second case retains one group containing three elements. The source graph stores everything as written. LMX precedence is a superset of C precedence: every corresponding C operation has identical relative precedence and associativity; additional operations extend the scale. LMX `:=` corresponds to C assignment `=`, and LMX `=` to C equality `==`. Values are demanded according to the selected operation contract. See [common grouping](LMX_semantics.en.md#expression-structural-grouping).
 
 **Source excerpt** — `Lingvamyxa_spec.txt`, 3105–3105.
 
@@ -747,11 +747,11 @@ end: else
 
 Source: §§4.0.1, 4.1 and 15 of the previous specification; the author's direct correction of 2026-09-23; the author's decision of 2026-11-10.
 
-P0 preserves every written argument boundary: `f()` has no actuals, `f(())` one empty group, `f(a b)` two occurrences and `f((a b))` one group. The consumer processes one ordered actual sequence. The grouper preserves separate Expressions and processes a data link within its own group, including a computed result. Atomic Expression wrappers are simplified; empty and multi-field groups are retained. Whole named structural sources use `@S`; copy/merge/import check their source counts on the resulting sequence under their own contracts. The target is resolved explicitly and no alternative actual reading chooses it. [Current actual contract](LMX_semantics.en.md#whole-arguments).
+P0 preserves every written argument boundary: `f()` has no actuals, `f(())` one empty group, `f(a b)` two occurrences and `f((a b))` one group. The consumer processes one ordered actual sequence. The grouper preserves separate Expressions and processes a data link within its own group, including a computed result. When evaluating an Expression, the runtime removes nested single-element wrappers: `(((1)))` reduces to `1`, while `(((1 2 3)))` reduces to `(1 2 3)`. The second case retains one group containing three elements. An empty group is retained; the source graph remains as written. Whole named structural sources use `@S`; copy/merge/import check their source counts on the resulting sequence under their own contracts. The target is resolved explicitly and no alternative actual reading chooses it. [Current actual contract](LMX_semantics.en.md#whole-arguments).
 
 Parentheses are not a call marker. P0 gives `f()` and an empty `f:` the same Frame without checking whether `f` exists. Only an ordinary user structural form outside Expression takes the DATA declaration role. Expression is CODE; resolved system or special methods retain their own contracts, including declaration actions ([context invariance](LMX_semantics.en.md#receiver-context-invariance)). The callable `C` itself executes over its actual `parent(C)`; the path used to obtain it does not substitute another parent. A head with its own method contract follows that contract. These forms perform no assignment merely because a colon is present. See [construction](LMX_semantics.en.md#construction) and [structural calls](LMX_semantics.en.md#call-receivers).
 
-Written grouping is also significant for field streams:
+The graph retains the full nesting of each written form:
 
 ```lmx
 f(copy(@A))
@@ -759,7 +759,7 @@ f((copy(@A)))
 f(arg0 := (copy(@A)))
 ```
 
-P0 preserves every written argument boundary: `f()` has no actuals, `f(())` one empty group, `f(a b)` two occurrences and `f((a b))` one group. The consumer processes one ordered actual sequence. The grouper preserves separate Expressions and processes a data link within its own group, including a computed result. Atomic Expression wrappers are simplified; empty and multi-field groups are retained. Whole named structural sources use `@S`; copy/merge/import check their source counts on the resulting sequence under their own contracts. The target is resolved explicitly and no alternative actual reading chooses it. [Current actual contract](LMX_semantics.en.md#whole-arguments).
+In the first example, the body of `f` directly contains the `copy` Frame; the second records an anonymous group between them. The graph retains these Structures as written. **When evaluating an Expression**, the runtime removes single-element wrappers under the common rule: `(((1)))` → `1`, `(((1 2 3)))` → `(1 2 3)`. This is execution semantics, not a graph transformation. When the argument is demanded for evaluation, both of the first two forms call `copy(@A)` once; the call itself is not a removable wrapper. Values and group fields are consumed under the [argument contract](LMX_semantics.en.md#whole-arguments).
 
 Bare `f:` without arguments and without a vertical body is the short form without arguments: a Frame with an empty body, like `f()`. Bare `f` is an ordinary admitted atomic expression; P0 retains it as an atom and does not create a call Frame. A whole-value consumer reads a reference under its own contract. In CODE/Expression, the [name/actual-parent guard](LMX_semantics.en.md#expression-structure-parent-guard) distinguishes a group from ordinary method/call handling; P0 itself makes neither decision. Explicit `call: f` and `f()` remain ordinary launch forms. The translator does not distinguish Frame forms by COLON/COMPACT or source spelling. An empty inline tail followed by a nonempty vertical body is valid. Bare `end` remains forbidden.
 
@@ -845,7 +845,7 @@ An **Expression** is an ordinary LMX Structure: ordered fields containing names,
 
 Within an expression, parenthesized, short and block forms are fully equivalent and establish grouping. Square brackets retain array operations in the same structural LMX form; the other forms are recursively allowed inside them. All four forms retain the common properties of a Structure, its nesting and its boundaries.
 
-P0 preserves the written expression graph, groups and token boundaries. The semantic grouper selects occurrences without executing them. Binary infix applications have `left, depth, right`; prefix applications have `depth, right`; suffix applications have `left, depth`. The bilateral template is checked before unilateral templates. `right` is one occurrence, possibly a whole group or Array. `(a b c) op (d e f)` therefore supplies one group on each side after inner operations are resolved. Empty and multi-field groups retain their boundary; the grouper simplifies singleton atomic Expression wrappers.
+P0 preserves the written expression graph, groups and token boundaries. The semantic grouper selects occurrences without executing them. Binary infix applications have `left, depth, right`; prefix applications have `depth, right`; suffix applications have `left, depth`. The bilateral template is checked before unilateral templates. `right` is one occurrence, possibly a whole group or Array. `(a b c) op (d e f)` therefore supplies one group on each side after inner operations are resolved. When evaluating an Expression, the runtime removes nested single-element wrappers: `(((1)))` reduces to `1`, while `(((1 2 3)))` reduces to `(1 2 3)`. The second case retains one group containing three elements. An empty group is retained as well. This is evaluation semantics; the source graph retains every wrapper as written.
 
 An operator symbol is not an ordinary bare identifier. Compact unquoted `a+b*c` is split into its ordinary fields and tokens; exact identifiers preserve their token. The method call uses its published exact key, for example `` `+`(a, b) ``. Colon stays a structural delimiter. Attached updates use the complete variants `++var`, `var++`, `--var`, `var--`; `var` denotes the one argument position. Prefix/suffix role is semantic information, not a second parser.
 
@@ -880,7 +880,7 @@ Power `**` has priority 131: above multiplication 110 and the unary `+`/`-` argu
 <a id="expression-notation"></a>
 ### Ordinary expressions and `linear`
 
-`linear` is an ordinary method using the common written expression graph. It evaluates its region from left to right without priority comparisons at that level; explicit nested groups retain their boundaries. `linear(2 + 3 * 4)` gives 20, while the ordinary expression gives 14. It changes neither argument roles nor short-circuit behavior. The `prefix` and `infix` notation switches have been removed; no special `linear` production, alternative parser or global mode is needed. Prefix/infix/suffix remain names of operator shapes.
+`linear` is an ordinary method using the common written expression graph. It evaluates its region from left to right without priority comparisons at that level; operations inside each group are processed within that region, and single-element wrappers are removed under the common Expression rule. `linear(2 + 3 * 4)` gives 20, while the ordinary expression gives 14. It changes neither argument roles nor short-circuit behavior. The `prefix` and `infix` notation switches have been removed; no special `linear` production, alternative parser or global mode is needed. Prefix/infix/suffix remain names of operator shapes.
 
 <a id="paths"></a>
 
@@ -970,22 +970,18 @@ The square-form component is a delegated part of this same automaton, not a seco
 
 ## 25. Surface-form EBNF
 
-Source: §15.0 of the former specification, revised here to express the current recognition rules. This projection is subordinate to the single automaton and the preceding sections. `name`, `atom_or_value`, `symbolic_head`, and level events use the lexical rules; annotations are explanations, not language tokens. This archive revision concerns the English grammar.
+The EBNF records the forms described above. `::=` introduces a rule, `|` separates alternatives, unquoted square brackets mark an optional part, and braces mark repetition. The suffixes `*` and `+` mean zero or more and one or more repetitions. LMX characters appear in quotes; `? … ?` describes a condition in words.
 
-This EBNF does not replace the automaton. `newline/source-level composition` means the stated transitions, not arbitrary whitespace separation. A blank physical line is a full-document-root completion event; it is recognized before generic whitespace skipping.
+Lexical classes follow the rules for [names](#identifiers), [literals](#c-strings), [raw blocks](#raw-quotes) and [comments](#comments). Line endings outside protected forms follow the common [level rules](#levels): a blank physical line completes blocks to the local root and resets the level to 0.
 
-P0 never unwraps the sole anonymous Structure occupying an argument list ([empty bodies](#empty-colon)). `f()`, `f:`, and an explicitly empty vertical form have the same empty Frame-body; `f: ()` has one empty Structure field. The EBNF below is read with these retained group boundaries.
+The graph retains every written group. Empty `f()`, `f:` and vertical forms have the same empty body; `f: ()` contains one field, an empty Structure. Rule labels PREFIX, GROUP and INDEX identify source positions, not execution roles. The rule `expression ::= source_region` names the same LMX Structure. Removing single-element wrappers during evaluation is described in [Expression semantics](LMX_semantics.en.md#expression-structural-grouping); this grammatical projection unwraps nothing.
 
-Comments stop at newline or document end, including the closing `}` of Mix. Round and square bounded content uses the same source-level rules: a deeper line opens an anonymous Structure, a dot after indentation spaces is an atom unless it starts `.(`, and an unmatched closer is an error. Blank-line full closure follows the local-document and delimiter rules in [§14](#bounded), [§15](#levels), and [§19](#mix).
-
-A bare identifier in `nullary_line_body` remains an atom. Availability, role, arity, and operand discovery are consumer checks after construction of the complete model. P0 performs no registered-nullary-method lookup and does not turn a bare callable reference into a call.
-
-Square productions enter through `square_form`; the common P0 validates position constraints. The [subparser contract](BRACKET_SUBPARSER.en.md) specifies recognition and cursor return.
-
-**Current EBNF projection** — derived from `Lingvamyxa_spec.txt`, 8760–8946, with the accepted corrections incorporated.
-
-````text
+```ebnf
     program             ::= { empty_line | physical_item }
+
+    // Unicode is accepted. Written line endings are retained, not normalized.
+    newline             ::= CRLF | LF | CR
+    // CRLF is one line ending. A protected literal's line endings are content.
 
     physical_item       ::= raw_file_comment_block
                           | block_string_literal
@@ -993,8 +989,9 @@ Square productions enter through `square_form`; the common P0 validates position
 
     raw_file_comment_block
                         ::= raw_comment_fence(N) trailing_horizontal_space newline
-                              raw_ignored_line*
-                            raw_comment_fence(N) trailing_horizontal_space newline
+                              raw_block_content("*", N)
+                            raw_comment_fence(N) trailing_horizontal_space
+                              (newline | EOF)
                             where 3 <= N <= 80
 
     raw_comment_fence(N)
@@ -1002,12 +999,75 @@ Square productions enter through `square_form`; the common P0 validates position
 
     block_string_literal
                         ::= block_string_fence(N) trailing_horizontal_space newline
-                              block_string_content_line*
-                            block_string_fence(N) trailing_horizontal_space newline
+                              raw_block_content("=", N)
+                            block_string_fence(N) trailing_horizontal_space
+                              (newline | EOF)
                             where 3 <= N <= 80
 
     block_string_fence(N)
                         ::= exactly N "=" characters at column 0
+
+    raw_block_content(C, N)
+                        ::= ? all characters before the matching closing fence;
+                            the closing fence itself is excluded ?
+
+    // The closing fence is a pure column-zero line of exactly N characters C,
+    // followed only by optional spaces/tabs and the line or input end.
+    // Fences do not nest. Inside the content, a word made entirely of M
+    // delimiter characters, M > N, contributes M - 1 characters to the value.
+    // Such a longer word stays content; shorter words stay unchanged.
+
+    raw_quoted_literal  ::= quote_run(Q, N) raw_quoted_content(Q, N)
+                            quote_run(Q, N)
+                            where Q is DOUBLE_QUOTE or SINGLE_QUOTE
+                            and 3 <= N <= 80
+
+    quote_run(Q, N)      ::= ? a complete consecutive run of N characters Q ?
+
+    raw_quoted_content(Q, N)
+                        ::= { raw_character_other_than(Q)
+                            | interior_quote_run(Q, N) }
+
+    raw_character_other_than(Q)
+                        ::= ? any character other than the chosen quote Q ?
+
+    interior_quote_run(Q, N)
+                        ::= quote_run(Q, M)
+                            where M != N
+
+    // DOUBLE_QUOTE is U+0022; SINGLE_QUOTE is U+0027.
+    // The entire opening run determines N. Exactly N matching quotes close.
+    // An interior run M > N contributes M - 1 quotes and remains content;
+    // a shorter run contributes all M quotes. No run is split to find a closer.
+    // For text beginning with the chosen quote, use another delimiter.
+    // All raw contents admit any character, including code 0.
+    // A backslash is ordinary. Internal indentation, blank lines and other
+    // source-looking text neither create levels nor close outer Structures.
+    // The written spelling is retained alongside the literal's value rules.
+
+    atom_or_value       ::= numeric_literal
+                          | ordinary_string_literal
+                          | character_literal
+                          | raw_quoted_literal
+                          | bare_identifier
+                          | exact_identifier
+                          | symbolic_head
+
+    numeric_literal     ::= ? a numeric spelling under the number rules ?
+    ordinary_string_literal
+                        ::= ? an ordinary C99 double-quoted literal,
+                            including its optional L prefix and escapes ?
+    character_literal   ::= ? a C99 single-quoted character constant,
+                            including its optional L prefix and escapes ?
+    bare_identifier     ::= ? an unquoted identifier under the name rules ?
+    exact_identifier    ::= ? a complete backtick-delimited identifier ?
+    symbolic_head       ::= ? a complete symbolic token under the lexical rules ?
+    name                ::= bare_identifier | exact_identifier
+
+    // These lexical classes do not reserve names or decide method roles.
+    // Adjacent ordinary string literals require a separator and remain
+    // distinct fields; combining their values belongs to their consumer.
+    // Raw quote runs are recognized as complete runs, before ordinary quotes.
 
     trailing_horizontal_space
                         ::= { " " | tab }
@@ -1018,25 +1078,22 @@ Square productions enter through `square_form`; the common P0 validates position
 
     indentation         ::= { "." | " " | tab }
 
-    source_level        ::= integer source level assigned by the
-                            source-level normalization prepass
+    source_level        ::= ? the level determined by the source notation ?
 
-    source-level normalization prepass:
-                            maps the physical source spelling to source-level
-                            item/level events
-                            before the structural grammar consumes it;
-                            in canonical dotted notation, source_level is the
-                            count of leading dot characters, stopping before .(;
-                            in relaxed indentation notation, source_level is
-                            computed by the indentation-stack rule.
+    // Canonical leading dots give the level; the leading zone stops before .(.
+    // In indented notation, the established indentation columns give levels.
+    // These are the common structural level rules, not fields in the graph.
+    // Protected literal and raw-comment contents produce no outer level events.
 
     empty_line          ::= trailing_horizontal_space newline
-                            BLANK_LINE: full closure at virtual level -1;
-                            completes current short/vertical block to this
-                            document's root; emits no field; preserves lexical
-                            shielding and rejects unmatched internal pairs
+                            BLANK_LINE: complete all blocks to this document's root
+                            and reset the source level to 0; emit no field;
+                            retain lexical shielding and reject unmatched
+                            internal bracket pairs
 
     line_content        ::= dot_only_marker [ comment_body ]
+                          | level_fence [ comment_body ]
+                          | named_trailer [ comment_body ]
                           | comment_body
                           | disabled_body [ comment_body ]
                           | line_item_sequence [ comment_body ]
@@ -1045,74 +1102,100 @@ Square productions enter through `square_form`; the common P0 validates position
                             valid only if source_level > 0;
                             may delimit/open an anonymous Structure at that level
 
+    level_fence         ::= ? a run of N "-" characters after the leading zone,
+                            where 3 <= N <= 80, with the permitted trailing
+                            whitespace, comment and attached Mix markup ?
+
+    named_trailer       ::= "end" ":" closing_head
+
+    closing_head        ::= head
+                            ? the literal head of an open Structure, selected
+                            at the closing line's source level ?
+
+    // A closing target is the complete written head, never a body field:
+    // dataset: harvest closes with end: dataset; []: matrix with end: [].
+    // A named trailer completes the selected open tail but supplies no
+    // missing ) or ]. An isolated end: blue in its own Mix document remains
+    // an ordinary Frame; connecting Mix marks belongs to their semantics.
+    // Bare end and end head do not form this trailer.
+
     comment_body        ::= "#" ignored_until_newline_or_document_end
 
     disabled_body       ::= "%" enabled_line_body
 
     enabled_line_body   ::= line_item_sequence
 
-    compact_frame       ::= name "(" [ argument_list ] ")"
+    compact_frame       ::= head "(" [ field_list ] ")"
 
     line_frame          ::= source_level line_item_sequence newline
 
-    line_item_sequence  ::= source_item
-                            { semicolon_segment_separator source_item }
-                            [ semicolon_segment_separator ]
+    line_item_sequence  ::= retained_field_sequence
+                            { semicolon_boundary retained_field_sequence }
+                            [ semicolon_boundary ]
+
+    retained_field_sequence
+                        ::= source_item { field_boundary source_item }
+                            [ comma_field_separator ]
+
+    field_boundary      ::= horizontal_space+
+                          | comma_field_separator
+                          | lexical_token_boundary
+
+    lexical_token_boundary
+                        ::= ? a scanner boundary between adjacent tokens,
+                            as between 1, + and 2 in the source 1+2 ?
 
     source_item         ::= colon_frame_body
-                          | nullary_line_body
+                          | bare_atom_body
                           | structural_value
 
-    colon_frame_body    ::= head ":" [ line_arguments ]
+    colon_frame_body    ::= head ":" [ line_fields ]
                             inline tail and following vertical children at
                             N+1 together form the assembled body; zero fields
                             give the same empty Frame-body as name(). A blank
                             physical line completes the entire current block.
 
-    semicolon_segment_separator
-                         ::= ";"
+    semicolon_boundary  ::= ";"
+                            ? close the open short form at this depth;
+                            otherwise delimit anonymous Structure segments ?
 
-    // Semicolon terminates the current open short form/source item at the
-    // current scan depth and separates the next source item or argument
-    // segment. Comma is an ordinary field separator and never terminates the
-    // current open short form.
+    // At the current scan depth, semicolon closes an open short form.
+    // Otherwise it separates anonymous Structure segments in the surrounding
+    // bounded or vertical body. This includes compact_frame bodies and
+    // square regions handled by the common parser. Comma separates fields
+    // within the current form, including an open short form.
+    // Repeated comma/semicolon boundaries retain missing positions under
+    // the common separator rule. Repeated spaces alone create no omission.
 
-    head                ::= { type_prefix } head_base
-                          | type_prefix { type_prefix }
+    head                ::= { prefix_form } head_base
+                          | prefix_form { prefix_form }
                           | common_composed_head
 
     head_base           ::= bare_identifier | exact_identifier | foreign_head
-                          | symbolic_head | square_form(DECLARATION_HEAD)
+                          | symbolic_head | square_form(HEAD)
                           | bounded_structure
 
     foreign_head        ::= ("c." | "py.") compact_foreign_tail
-    compact_foreign_tail ::= ? nonempty foreign spelling up to the common LMX boundary in §23 ?
+    compact_foreign_tail ::= ? nonempty foreign spelling up to the common LMX lexical boundary ?
 
-    type_prefix         ::= array_axis_prefix | dynamic_array_rank_prefix
-                          | pointer_prefix | dynamic_pointer_count_prefix
-    array_axis_prefix   ::= square_form(TYPE_AXIS)
-    dynamic_array_rank_prefix ::= square_form(EMPTY_TYPE_AXIS) "(" expression ")"
-    pointer_prefix      ::= "@"
-    dynamic_pointer_count_prefix ::= "@" "(" expression ")"
-    // An explicit base TYPE follows the prefixes; it may also be omitted.
-    // In TYPE an attached (...) after []/@ belongs to the count prefix,
-    // never to head_base. A following base is not the trigger for this role.
-    // An Array TYPE without an element base has a void element requirement;
-    // an explicit terminal @ retains its reference element requirement.
-    // Expressions and bounded heads use the common parser and receiving role.
-    // Compact declaration NAME consumption is retained outside TYPE.
-    // No postfix T[] or T@ alias is introduced.
+    prefix_form         ::= square_prefix | attached_square_prefix
+                          | at_prefix | attached_at_prefix
+    square_prefix       ::= square_form(PREFIX)
+    attached_square_prefix ::= square_form(EMPTY_PREFIX) bounded_structure
+    at_prefix           ::= "@"
+    attached_at_prefix  ::= "@" bounded_structure
+    // Prefixes and their attached groups are retained as written.
+    // The base after a prefix may be absent. Each nested region uses
+    // the common parser. A bounded head retains its complete group.
 
-    // common_composed_head is retained source under the same automaton.
-    // Its validity is resolved by the normal method-head consumer, not
-    // by an array parser, a spelling whitelist, or trial execution.
-    // A bounded description keeps its group; P0 does not normalize it.
+    common_composed_head
+                        ::= ? a complete retained head with its written
+                            prefixes, base, path steps and index suffixes ?
 
-    nullary_line_body   ::= name
-                            an ordinary atom; semantic resolution does not
-                            introduce a P0 call or consume neighboring fields
+    bare_atom_body      ::= name
+                            one ordinary atom with no attached body
 
-    line_arguments      ::= short_tail
+    line_fields         ::= short_tail
 
     short_tail          ::= short_field
                             { short_tail_field_separator short_field }
@@ -1121,6 +1204,7 @@ Square productions enter through `square_form`; the common P0 validates position
     short_tail_field_separator
                          ::= horizontal_space+
                           | ","
+                          | lexical_token_boundary
 
     short_field         ::= colon_frame_body
                           | structural_value
@@ -1132,37 +1216,38 @@ Square productions enter through `square_form`; the common P0 validates position
     // Physical newline is not a short-form trailer; after newline, the next
     // source-level event decides whether the open frame receives more fields
     // or is completed by level rules. A blank physical line is a distinct
-    // full boundary at virtual level -1, not ordinary newline composition.
-    // Operator-token consumption is deferred to a later consumer.
-    // The token :: keeps its left identifier and right DATA fields; it is
-    // not two colon_frame_body separators and does not unwrap a group.
+    // complete boundary that resets the level to 0.
+    // The token :: remains one symbol between source fields; it is
+    // not two colon_frame_body separators and preserves group boundaries.
 
-    argument_list       ::= bounded_item_sequence
+    field_list          ::= bounded_item_sequence
 
     bounded_item_sequence
-                         ::= bounded_item { bounded_item_separator bounded_item }
-                             [ bounded_item_separator ]
+                         ::= bounded_item { bounded_item_boundary bounded_item }
+                             [ bounded_item_boundary ]
 
-    bounded_item_separator
+    bounded_item_boundary
                          ::= horizontal_space+
                           | comma_field_separator
-                          | semicolon_segment_separator
+                          | semicolon_boundary
+                          | lexical_token_boundary
                           | newline/source-level composition
 
     comma_field_separator
                          ::= ","
 
     bounded_item        ::= colon_frame_body
-                          | nullary_line_body
+                          | bare_atom_body
                           | structural_value
 
     // Inside bounded Structures, short colon-forms may appear inline.
     // Horizontal whitespace separates simple bounded fields only when no
     // short colon-form is open. Inside an open short colon-form it remains
     // the short-tail field separator. Comma is also a short-tail field
-    // separator and never closes the short form. Semicolon terminates an open
-    // short form at any scan depth and then separates the following bounded
-    // item/argument segment.
+    // separator within that form. Semicolon closes the open short form.
+    // With no short form open at that depth, semicolon delimits anonymous
+    // Structure segments inside the bounded body. compact_frame and
+    // bounded_structure bodies follow this same rule.
     // Newline/source-level composition is not a short-form
     // trailer by itself; the following source level determines continuation
     // or closure. Inside a bounded form that continues across a physical
@@ -1175,7 +1260,7 @@ Square productions enter through `square_form`; the common P0 validates position
     // form is still open inside it, that short form is completed as part of
     // closing the bounded context.
 
-    bounded_structure   ::= "(" [ argument_list | vertical_argument_list ] ")"
+    bounded_structure   ::= "(" [ field_list | vertical_field_list ] ")"
 
     source_fragment     ::= P0 source parsed in a local level-0 context
 
@@ -1185,13 +1270,13 @@ Square productions enter through `square_form`; the common P0 validates position
                             Structure node
 
     access_suffix       ::= index_access_suffix | path_step
-                            attached to a preceding admitted target
+                            attached to the preceding source item
     index_access_suffix ::= square_form(INDEX)
     path_step           ::= "\" name
                           | "\" square_form(INDEX)
                           | "\" square_form(OCCURRENCE) name
-    // A path step retains its boundary; it does not extend a dense Array
-    // coordinate chain. The name after an occurrence pair stays in its step.
+    // A backslash separates path steps. The name following an occurrence
+    // region belongs to that same step, rather than to the next field.
 
     square_form(context) ::= "[" square_body(context) "]"
     // Every structural [ enters this same subparser. The common P0
@@ -1199,29 +1284,38 @@ Square productions enter through `square_form`; the common P0 validates position
     // Recognize the full compact operation production first; a leading
     // sign alone is insufficient. Whitespace before the designator keeps
     // the ordinary group production. The helper owns its final ] and
-    // delegates each expression and nested region to the common P0.
-    square_body(TYPE_AXIS)         ::= [ expression ]
-    square_body(EMPTY_TYPE_AXIS)   ::= empty
-    square_body(DECLARATION_HEAD)  ::= empty
-    square_body(VALUE_OR_DATA)     ::= [ argument_list | vertical_argument_list ]
+    // delegates each source_region and nested region to the common P0.
+    square_body(PREFIX)           ::= [ source_region ]
+    square_body(EMPTY_PREFIX)     ::= empty
+    square_body(HEAD)             ::= empty
+    square_body(GROUP)            ::= [ field_list | vertical_field_list ]
     square_body(INDEX)             ::= index_body
-    square_body(OCCURRENCE)        ::= expression
+    square_body(OCCURRENCE)        ::= source_region
     square_body(OPERATION)         ::= square_operation_body
 
-    index_body          ::= expression
-                          | [ expression ] ":" [ expression ]
-                            [ ":" [ expression ] ]
+    index_body          ::= source_region
+                          | [ source_region ] ":" [ source_region ]
+                            [ ":" [ source_region ] ]
     // A pending conditional consumes its own colon first. At the current
-    // INDEX level :: is two slice separators; nested :: remains an operand.
+    // INDEX level :: is two slice separators; nested :: remains one operator token.
     // := and .: are complete tokens, never split into these colons.
 
     square_operation_body ::= operation_designator
                               [ explicit_axis_rules ]
                               [ output_permutation ] { ordinary_option }
-    // Axis-list absence differs from present empty (). Options/-> do not
-    // manufacture that list. All rule expressions/options use common P0.
+    // An absent list and a written empty () remain distinct. An option
+    // or -> part adds no implicit list. Nested fields use the common P0.
 
-    vertical_argument_list
+    modified_form       ::= "." bounded_structure source_item
+                            ? the .( region is attached to the following
+                            operator token or Frame head ?
+
+    // The immediate .( is one modifier opening, not a level dot or part
+    // of a number. The attached region uses the same structural parser.
+
+    source_line         ::= empty_line | physical_item
+
+    vertical_field_list
                          ::= newline source_line { source_line }
                             where each contained source_line follows the same
                             source-level rules as ordinary vertical composition
@@ -1229,33 +1323,38 @@ Square productions enter through `square_form`; the common P0 validates position
     structural_value
                          ::= compact_frame
                           | bounded_structure
-                          | square_form(VALUE_OR_DATA)
+                          | square_form(GROUP)
                           | square_form(OPERATION)
-                          | indexed_or_named_occurrence
+                          | item_with_suffixes
+                          | modified_form
                           | mix_structure
                           | atom_or_value
 
-    indexed_or_named_occurrence ::= admitted_target access_suffix
-                                    { access_suffix }
+    item_with_suffixes  ::= preceding_item access_suffix
+                            { access_suffix }
 
-    expression          ::= expression_region
+    preceding_item      ::= ? the source item immediately before an attached
+                            suffix, with its complete groups and prefixes ?
+
+    source_region       ::= line_item_sequence
     // One common parser retains the bounded region and its groups.
-    // Expression describes the same LMX Structure, retaining all four forms.
-    // Square forms recursively admit the other forms through the same parser.
-    // linear(...) is an ordinary method Frame, not a separate grammar mode.
-````
+    // Source-region labels describe retained fields, not a distinct graph kind.
+
+    expression          ::= source_region
+    // A descriptive name for the same Structure considered as an Expression.
+    // Round, short, vertical and square forms retain all written fields
+    // and nesting. Square regions recursively admit the other forms.
+    // Runtime grouping and removal of single-element Expression wrappers
+    // are evaluation semantics, not productions or graph rewrites here.
+```
 
 <a id="normal-form"></a>
 
 ## 26. Structural-result EBNF
 
-Source: §15.1. This describes the parse result, not a second surface grammar or execution semantics. `Structure(...)` and `Frame(...)` denote result construction. This English projection uses the current completion rules; it does not imply an updated parallel translation.
+In this projection, `Structure(...)` and `Frame(...)` describe the parse result. A Frame retains its head, body and completion reason separately. A comma separates fields; `;` closes a short form at its depth or, with no such form open, delimits anonymous Structures. Brackets, level changes, a blank line, EOF and closure by head retain their completion reasons. This describes the stored Structure; semantics determines its later use.
 
-`FrameTrailer` is separate from argument fields. Comma appends/separates tail fields; semicolon first completes the short form at the current depth. A bounded closer closes its matching context; level transitions, blank-line full closure, EOF, closure by head, and valid terminal forms retain their distinct completion reasons. An ordinary item at a smaller level remains ordinary after the preceding form closes; its text does not automatically become a closing method.
-
-**Current structural-result projection** — derived from `Lingvamyxa_spec.txt`, 9051–9109, with the current head, group and completion rules incorporated. This is adapted specification text, not a verbatim quotation.
-
-````text
+```ebnf
     SourceFile
         ::= RootBlock
 
@@ -1267,9 +1366,11 @@ Source: §15.1. This describes the parse result, not a second surface grammar or
 
     BlockElement(K)
         ::= FrameElement(K)
-         |  ValueElement(K)
-         |  ExpressionElement(K)
+         |  AtomElement(K)
+         |  BoundedStructure
          |  AnonymousStructure(K)
+         |  ComposedForm
+         |  MixStructure
 
     FrameElement(K)
         ::= Frame(Head, BodyStructure, FrameTrailer)
@@ -1278,51 +1379,52 @@ Source: §15.1. This describes the parse result, not a second surface grammar or
         ::= BareIdentifier
          |  ExactIdentifier
          |  SymbolicHead
-         |  ProfileHeadPath
+         |  CompactDottedHead
          |  RetainedComposedHeadForm
-             // Complete written groups/prefixes under the same P0 model;
-             // normalization and canonical TypeRef interning occur only in the consumer.
 
     BodyStructure
-        ::= Structure({ Field })
+        ::= Structure({ BlockElement(current) })
 
-    Field
-        ::= FrameElement(current)
-         |  ValueElement(current)
-         |  ExpressionElement(current)
-         |  BoundedStructure
-         |  CompactFrame
-         |  AnonymousStructure(current)
-
-    ValueElement(K)
+    AtomElement(K)
         ::= NumericLiteral
          |  StringLiteral
+         |  CharacterLiteral
          |  BareIdentifier
          |  ExactIdentifier
-
-    ExpressionElement(K)
-        ::= ExpressionStructure
-
-    ExpressionStructure
-        ::= Structure({ Field })
-            // Descriptive alias for the same retained LMX Structure.
-
-    CompactFrame
-        ::= Frame(Head, BoundedBody, RPAREN_BOUNDED)
+         |  OperatorToken
 
     BoundedStructure
-        ::= Structure({ BoundedElement }, RPAREN_BOUNDED | RBRACKET_BOUNDED)
-
-    BoundedElement
-        ::= FrameElement(bounded)
-         |  ValueElement(bounded)
-         |  ExpressionElement(bounded)
-         |  CompactFrame
-         |  BoundedStructure
+        ::= Structure({ BlockElement(bounded) },
+                      RPAREN_BOUNDED | RBRACKET_BOUNDED)
 
     AnonymousStructure(K)
         ::= Structure({ BlockElement(K + 1) })
-````
+
+    ComposedForm
+        ::= RetainedPrefixesAndBase
+         |  RetainedItemWithSuffixes
+         |  RetainedSquareOperation
+         |  RetainedModifiedForm
+
+    MixStructure
+        ::= Structure(LocalRootBlock, MIX_BRACES)
+
+    FrameTrailer
+        ::= SEMICOLON_SHORT
+         |  RPAREN_BOUNDED
+         |  RBRACKET_BOUNDED
+         |  LEVEL_DECREASE
+         |  LEVEL_MARKER
+         |  NAMED_TRAILER
+         |  TERMINAL_TRAILER
+         |  BLANK_LINE_TO_ROOT
+         |  EOF
+
+    // NAMED_TRAILER records closure by the complete written head and level.
+    // It does not use a body's name-like argument as the closing target.
+    // All Structures and literal spellings remain as written; evaluating
+    // an Expression later does not modify this grammatical result.
+```
 
 <a id="fixtures"></a>
 

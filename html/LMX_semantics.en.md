@@ -88,7 +88,7 @@ A **primitive** is a direct value such as an integer, a floating-point number or
 
 A **place** is a storage location that can hold a value. A **type requirement** describes which values a place or method accepts; checking that a value meets it is called **admission**. A complete requirement includes the relevant details, such as an Array's element type and dimensions or a callable's inputs and result. The receiving expression is called **Consumer** when the discussion concerns the fields and operations it actually uses. A more specific compatible requirement can satisfy a more general one, but equal machine representation alone is insufficient. A callable's **signature** states its ordered input and result requirements.
 
-A reference keeps the identity of its target. The special **lmx link** refers to the Array representing a Structure. This Array keeps its boundary when an expression is grouped; the receiving method obtains its value or reads its fields under its contract. An ordinary **pointer** has separate target-passing and assignment rules. `@link` explicitly produces the ordinary target pointer. The full [link and pointer rules](#lmx-link) follow after calls.
+A reference keeps the identity of its target. The special **lmx link** refers to the Array representing a Structure. In an evaluated expression, its contents are grouped within their own region; the receiving method obtains a value or reads fields under its contract. An ordinary **pointer** has separate target-passing and assignment rules. `@link` explicitly produces the ordinary target pointer. The full [link and pointer rules](#lmx-link) follow after calls.
 
 ### 2.1. Values and type descriptions
 
@@ -109,7 +109,7 @@ An empty Structure is a present value, distinct from zero and from absence. In t
 | `f(a b)` | Two occurrences. |
 | `f((a b))` | One group containing two occurrences. |
 
-An empty or multi-field group keeps its boundary even as the only argument. In an expression, nested shells around one atom simplify: `(((1)))` yields `1`; this does not remove a typed Array's dimensions. If a method expects a type description (TYPE), data (DATA) or a whole object (WHOLE), it reads the argument in that role. Only the occurrences it needs are evaluated, without repeating values or effects already obtained.
+During expression evaluation, the grouper removes single-element wrappers until it reaches an atom or the empty or multi-field group itself. Such a group remains one argument. The source graph keeps everything as written, and a typed Array keeps its type and dimensions. If a method expects a type description (TYPE), data (DATA) or a whole object (WHOLE), it reads the argument in that role. Only the occurrences it needs are evaluated, without repeating values or effects already obtained. The [grouping examples](#expression-structural-grouping) show both cases.
 
 `None` is defined by the receiving type. A type without a definition of `None` does not admit it. There is no universal missing-value encoding, and `0` remains numeric zero and logical false. For example, a Boolean profile may use the range −1…1 with `None = −1`, false = 0, and true = 1; that profile does not determine other types' representations.
 
@@ -235,9 +235,9 @@ An uninitialized primitive record contains only a TypeRef to its absence descrip
 <a id="construction"></a>
 ## 4. Written forms and their boundaries
 
-Grammatical parsing builds the written Structure and determines its field boundaries and order. Compact, short and vertical forms express those fields in different ways. The selected method gives them meaning while preserving the boundaries established by the grammar.
+Grammatical parsing builds the written Structure and determines its field boundaries and order. Compact, short and vertical forms express those fields in different ways. The selected method gives them meaning. Simplifying wrappers during Expression evaluation belongs to semantics and does not change the stored Structure.
 
-Parentheses form an ordinary bounded Structure. Its consumer determines whether it serves as data or an executable body. The body of `f()` is empty, while `f(())` contains one empty group. When these forms are consumed as calls, the group boundary is preserved during argument supply.
+Parentheses form an ordinary bounded Structure. Its consumer determines whether it serves as data or an executable body. The body of `f()` is empty, while `f(())` contains one empty group. Calling `f(())` passes that empty group as one argument.
 
 A semicolon follows its common rule inside a bounded body: `(1; 2)` and the body of `f(1; 2)` each contain two unnamed one-element Structures. If a short form is open, `;` closes it. Otherwise it separates unnamed Structures in a block or bounded body. The [separator grammar](LMX_grammar.en.md#separators) describes their construction.
 
@@ -386,7 +386,7 @@ Only `a` is a variable here. `Holder` contains a Structure named `Model`, whose 
 
 `Struct1: Struct2` retains a reference atom to the existing Struct2. It does not identify the two names, copy fields or change Struct2's parent. `Struct1: (Struct2 a b c)` retains one anonymous group; its `a` and the field reached through Struct2 are distinct. Forward and cyclic relationships need ordinary available bases and explicit graph paths: a bare unresolved `B` in an earlier `A: B` does not turn into a reference when B is declared later.
 
-Groups retain exactly the boundary written:
+In DATA, groups retain their written boundaries:
 
 | DATA form | Content of A |
 | --- | --- |
@@ -425,15 +425,17 @@ For a headed form, first identify its boundary and semantic role. Reading ordina
 <a id="assignment-inside-expression"></a>
 ## 6. Expressions and operations
 
-An expression (**Expression**) is an ordinary LMX Structure used to obtain a value or perform operations. The [grammar](LMX_grammar.en.md#expression) describes its four structural written forms.
+An expression (**Expression**) is an LMX Structure used as executable code to obtain a value or perform operations. The [grammar](LMX_grammar.en.md#expression) describes its four structural written forms.
 
 Within an expression, parentheses, short form and block form are **fully equivalent**: they group the same contents. Square brackets hold Array operations in the same structural LMX representation; their contents recursively admit every written form, including nested square brackets.
 
-The parser retains the written occurrences and group boundaries. Expression processing resolves operation heads, their priorities and dependencies. The receiving method determines which selected inputs to evaluate and in what role; inputs that are not needed remain unevaluated.
+The graph stores everything as written: the parser retains occurrences and nested groups. The following rules describe runtime evaluation of Expression, not changes to that graph. The receiving method determines which selected inputs to evaluate and in what role; inputs that are not needed remain unevaluated.
 
 ### 6.1. Expression grouping and demand
 
-**Grouping** associates operations with their arguments by resolving names, applying precedence and determining dependencies between values. Written groups, including nested and square groups, retain their boundaries.
+**Grouping** associates operations with their arguments by resolving names, applying precedence and determining dependencies between values. Each group's inner operations are processed within its own region.
+
+When Expression is evaluated, the grouper removes single-element wrappers: `(((1)))` yields `1`, while `(((1 2 3)))` yields `(1 2 3)`. In the second case, it stops at the multi-field group itself, retaining it as one occurrence. An empty group also remains a separate occurrence. This rule does not turn a typed Array with one element into a scalar.
 
 A binary operator is written between one left and one right operand. `(1 + 2 + 3 + 4)` contains three consecutive binary additions. Each side can be one group or Array, whose contents the selected method consumes under its contract. Separate unary operations keep their own one-operand forms.
 
@@ -536,13 +538,13 @@ The selected operation determines each occurrence's role: VALUE, PLACE, DATA or 
 <a id="expression-structural-grouping"></a>
 #### 6.2.1. Expression and array boundaries
 
-Every group is an LMX Array, whether named or anonymous; parentheses mark its boundary. Grouping preserves the written graph and the boundaries of each expression:
+Every group is an LMX Array, whether named or anonymous; parentheses mark its boundary. During evaluation, the grouper processes expressions without rewriting the source graph:
 
 1. Resolve visible names and paths in their context. An lmx denoting an operator uses its admitted template, priority and argument roles.
-2. An lmx Array used as a value retains its contents as one group. Its internal operations are grouped within that Array.
+2. The internal operations of an lmx Array used as a value are grouped within their own region. They do not capture adjacent occurrences of the outer expression.
 3. When S1 and S2 denote data, the space between them in `1 + 2 + S1 S2 + 4` separates two expressions; the other spaces in this spelling remain inside those expressions. For `S1: 3` and `S2: 5`, their results form two elements of the same LMX group, `(6 9)`. Operators inside S1 or S2 do not join the expressions.
 4. A computed lmx is obtained once and follows the same grouping rule. Retain completed effects; returning the reference does not itself consume its contents.
-5. The selected method determines whether to obtain a value, select a place, read fields or retain an expression. In a numeric expression, grouping `(((1)))` yields the same atom as `1`. Multi-element groups retain their boundaries and occupy their own argument positions.
+5. Single-element wrappers are removed until an atom or an empty or multi-field group is reached: `(((1)))` yields `1`, while `(((1 2 3)))` yields `(1 2 3)`. The remaining group's elements do not become separate outer arguments. The selected method determines whether to obtain a value, select a place, read fields or retain an expression; TYPE, DATA, WHOLE and whole-source contracts still apply.
 
 For `S: 2 + 3`, `10 * S` groups as `10 * (2 + 3)` and yields 50. Likewise, `1 + 2 + S + 4` yields 12. The boundary of S protects the internal addition from the outer multiplication's priority.
 
@@ -562,7 +564,7 @@ Known material can be analyzed before execution. If a role depends on a computed
 <a id="expression-notation"></a>
 #### 6.2.2. `linear`
 
-`linear` evaluates the expression left to right at its own level, without priority comparisons. Explicit nested groups retain their boundaries. Side count, argument roles and short-circuit behavior still belong to the selected operations.
+`linear` evaluates the expression left to right at its own level, without priority comparisons. Each nested group's contents are processed within their own region; single-element wrappers simplify under the common rule. Side count, argument roles and short-circuit behavior still belong to the selected operations.
 
 ```lmx
 int: normal 2 + 3 * 4
@@ -950,21 +952,22 @@ The positional counter follows one rule:
 Unknown explicit names, duplicate supply and excess actuals are errors. For inputs a then b, `f(a := 1; b := 2)` fits the ordinary order, while `f(b := 2; 1)` does not.
 
 <a id="whole-arguments"></a>
-#### 7.6.1. One sequence, with its groups preserved
+#### 7.6.1. Grouping actual arguments
 
-A call supplies no actuals or one ordered Array of actual occurrences. Each actual expression keeps its grouping boundaries. An lmx operator follows its template; an lmx used as a value retains its target's contents as a group. A computed lmx is obtained once. The selected operation determines whether to read a group's or Array's contents.
+A call supplies no actuals or one ordered Array of actual occurrences. The grouper processes each actual expression within its own region and removes single-element wrappers. Empty and multi-field groups remain separate arguments. An lmx operator follows its template; an lmx used as a value follows the same grouping rule. A computed lmx is obtained once. The selected operation determines whether to read a group's or Array's contents.
 
 | Form | Actual material |
 | --- | --- |
 | `f()` | No actuals |
 | `f(())` | One empty group |
 | `f(a b)` | Two written occurrences |
+| `f((1), (2))` | Two arguments: 1 and 2 |
 | `f((a b))` | One group |
 | `f(@S)` | One pointer to the whole Structure S |
-| `f(S)` for nonoperator lmx S | S's contents kept as one group and consumed under the selected input's contract |
+| `f(S)` for nonoperator lmx S | S's contents grouped within their own region and passed to one input under its contract |
 | `f(arg := @S)` | S supplied whole to the selected named input |
 
-Naming an actual selects its receiving place without changing the right-hand grouping. Once the target has been selected, the call processes its arguments within those boundaries. One group remains one argument; the receiving method reads its contents.
+Naming an actual selects its receiving place without changing the right-hand grouping. Once the target has been selected, the call maps the grouping results to receiving places. An empty or multi-field group remains one argument; the receiving method reads its contents.
 
 <a id="two-kinds-of-receivers"></a>
 Argument roles belong to the resolved consumer. Ordinary callables and CODE methods use common sequence processing and each selected VALUE/PLACE/body contract. `::` and modifiers read DATA without executing formal initializers. Copy, merge and import use their explicit source contracts: respectively one, at least two and at least one source. Retained declarations and associated bodies preserve their written form and established context. Placement or the count of written groups creates no separate argument algorithm.
@@ -1078,7 +1081,7 @@ To use a call's result, the receiving operation first reads its description in t
 <a id="structure-result"></a>
 DATA can describe a structural result in a nested return block, for example one with int fields x, y and z. This is a description rather than shared result storage. Constructing the returned value belongs to evaluation of the return expression; transfer itself preserves exact reference identity.
 
-After acquisition, the actual result type and receiving operation determine processing. A computed lmx used as a value retains its group boundary, just as a written reference does. Group assignment can consume that value's elements under its assignment contract without an implicit copy or a special sole-argument rule.
+After acquisition, the actual result type and receiving operation determine processing. A computed lmx used as a value follows the [common grouping rule](#expression-structural-grouping), including the simplification of single-element wrappers. Group assignment can consume that value's elements under its assignment contract without an implicit copy or a special sole-argument rule.
 
 Returning from C ends that invocation, not automatically its whole actor or active outer DATA owners. Cleanup and exit ordering follow [the exit rules](#exits).
 
@@ -1474,13 +1477,13 @@ The distinction matters when passing a structure to an expression:
 
 | Form | Meaning |
 | --- | --- |
-| Bare `link`, or an expression returning `lmx` | An operator follows its template; a linked Array used as a value retains its contents as a group within the current expression. |
+| Bare `link`, or an expression returning `lmx` | An operator follows its template; the linked Array's contents are grouped within their own region, with the ordinary simplification of single-element Expression wrappers. |
 | `@link` | An ordinary pointer to the target Structure, with the same address bits but a different type and translation. It passes the target whole. |
 | `@p`, where `p` is an ordinary pointer variable | The address of `p`'s selected pointer cell. |
 
 Thus `@link` addresses the target rather than the link cell and is not a pointer to a pointer. To rebind an ordinary pointer to the link's target, write `p := @link`. Bare `p := link` groups the RHS value and applies the selected assignment contract.
 
-A bare visible Structure name denotes an `lmx` link; obtaining it does not invoke the Structure. In DATA, `S: Other` retains the reference to `Other` with its original parent. A whole-object consumer can follow it according to its own contract. Named and anonymous groups are LMX Arrays. A reference preserves its target; grouping preserves that Array's boundary and does not join adjacent expressions or discard argument boundaries.
+A bare visible Structure name denotes an `lmx` link; obtaining it does not invoke the Structure. In DATA, `S: Other` retains the reference to `Other` with its original parent. A whole-object consumer can follow it according to its own contract. Named and anonymous groups are LMX Arrays. During evaluation, the grouper removes single-element Expression wrappers while retaining an empty or multi-field group as one occurrence. Adjacent expressions do not join, and the link's target and source graph stay unchanged.
 
 Pointer depth counts successive pointer levels; Array rank counts its axes. A pointer to a pointer has depth two. A matrix has rank two whether it is accessed directly or through a pointer. These counts describe different relationships.
 
@@ -1878,7 +1881,7 @@ Array and slice assignment retain their shape and preflight rules. A scalar fill
 <a id="composition"></a>
 ### 14.3. Composing Structures: `copy` and `merge`
 
-Composition obtains fields from explicit sources. `copy` takes one structural source, `merge` at least two, and `import` at least one. Pass a named Structure whole as a pointer: `copy(@Source)` or `merge(@Model @Values)`. A nonoperator `lmx` retains its group boundary. The selected method consumes each source under its declared contract; grouping does not change the required number of sources.
+Composition obtains fields from explicit sources. `copy` takes one structural source, `merge` at least two, and `import` at least one. Pass a named Structure whole as a pointer: `copy(@Source)` or `merge(@Model @Values)`. The selected method consumes each source whole under its declared contract; simplifying Expression wrappers changes neither that contract nor the required number of sources.
 
 | Operation | Material it supplies | Identity |
 | --- | --- | --- |
@@ -1919,7 +1922,7 @@ This replaces the model's y within one composition. Repeated named fields may ot
 
 Existing destination fields are never an implicit source or model. Two separate merges remain two operations. Source arity and output field count are independent: one empty Structure is still one source for copy; no source or several sources violate copy's arity.
 
-The surrounding consumer determines how supplied fields enter its sequence or namespace. An explicit anonymous group remains one group. A produced lmx preserves its group boundary; the consumer determines how its fields are used. Pass an existing result whole with `@Combined`; a group of pointers can be one argument where the selected operation explicitly consumes that group.
+The surrounding consumer determines how supplied fields enter its sequence or namespace. If the consumer evaluates the resulting group or lmx as an Expression, single-element wrappers are removed, while an empty or multi-field group remains one occurrence. Reading DATA follows the data contract; the graph retains all Structures as written. The consumer determines how its fields are used. Pass an existing result whole with `@Combined`; a group of pointers can be one argument where the selected operation explicitly consumes that group.
 
 <a id="merge-graph-copy"></a>
 #### 14.3.3. Deep copying with one map
@@ -1944,7 +1947,7 @@ Source ownership, protected-branch access, and lifetime remain applicable. Arbit
 A method pointer transferred by copy still uses its original DATA. A method copied by merge uses its copied parent and lexical owner. A later output container becomes neither the method's DATA nor its `node` merely by storing the pointer. Ordinary CODE activations and retained DATA reuse continue to apply.
 
 <a id="factory-reference-result"></a>
-A returned structural or callable pointer preserves its target and lifetime. When the caller consumes an lmx result as a value, it keeps its group boundary within the expression; a callable returned as the established pointer type is invoked explicitly. A copied declaration may supply its actual callable's default, while matching a named signature copies no default from the signature template. Explicit zero remains a supplied value.
+A returned structural or callable pointer preserves its target and lifetime. When the caller consumes an lmx result as a value, common Expression grouping applies, including simplification of single-element wrappers; a callable returned as the established pointer type is invoked explicitly. A copied declaration may supply its actual callable's default, while matching a named signature copies no default from the signature template. Explicit zero remains a supplied value.
 
 Copy and merge do not compile native variants, register machine entries, or extend stack lifetimes. Each method retains its own named failure and access/admission checks; a later refusal does not roll back already completed effects. Import's root-constant filter does not remove mutable fields from copy or merge.
 
@@ -2147,7 +2150,7 @@ Collections preserve distinct element/accumulator/result types, empty sequences,
 
 Local retry, once, lazy, and memoize create no new executing Message. Asynchronous work uses Messages and HTTP where selected; a blocked current turn cannot wait for its own future reply. Posting a whole owning method can run a synchronous helper asynchronously, while cleanup still limits resource lifetime and timeout remains separate from cancellation.
 
-For element-wise assignment, `(a b c) := producer()` lets the selected operation consume the returned Array’s corresponding elements without an extra `copy`. An ordinary Array result is one VALUE; an lmx result keeps its group boundary and is read under the assignment contract. Explicit `copy` is used when new receiving slots should retain the existing value addresses.
+For element-wise assignment, `(a b c) := producer()` lets the selected operation consume the returned Array’s corresponding elements without an extra `copy`. An ordinary Array result is one VALUE; an lmx result undergoes common Expression grouping and is read under the assignment contract. Explicit `copy` is used when new receiving slots should retain the existing value addresses.
 
 <a id="receiver-name-sources"></a>
 Names distinguish the operations: `replaceRange` returns the mutated target, `splice` returns removed elements, and text `replace` returns new text. `runUntil` and `retryCall` are callable operations beside control `until` and `retry`. Each LMX method's contract determines evaluation order, failure handling and resource lifetime.
@@ -2215,7 +2218,7 @@ Prepared-value stage behavior can be compared with a manually written chain. Fla
 <a id="adapter-architecture"></a>
 #### 15.2.4. Generated callables use the ordinary runtime
 
-A generated callable remains an ordinary owner → DATA → CODE structure with actual parent links and Message-owned state. Argument processing preserves the selected target and the grouping boundaries of written and computed values, including lmx results. Demanded effects occur once. If the object is created through text, the generator preserves that structure under the common [boundary rules](LMX_grammar.en.md#levels).
+A generated callable remains an ordinary owner → DATA → CODE structure with actual parent links and Message-owned state. Each argument is read under the selected input role. When it is evaluated as an Expression, the common single-element wrapper rule applies, including to computed lmx; NAME, TYPE, DATA and WHOLE retain their own contracts. Demanded effects occur once. If the object is created through text, the generator preserves that structure under the common [boundary rules](LMX_grammar.en.md#levels).
 
 The call’s working state belongs to its activation. Its local values and bindings retain their ordinary lifetimes and do not become source-graph fields.
 
@@ -2310,7 +2313,7 @@ The three imported root names are `PrioritiesTemplate`, `PrioritySignature`, and
 
 Here `PrioritiesTemplate` is the minimal structural model, `PrioritySignature` is the call signature, and `@PrioritySignature` is the requirement for pointer `selected`. That pointer targets `Priorities\lookup`. By comparison, `@: p @Model` creates an ordinary void pointer to Structure Model: the address is taken explicitly, without a named-signature match.
 
-Sources are consumed in their explicit order. `import(@A @B)` supplies two whole sources. Demanded producers run once. Computed lmx values and written anonymous groups keep their boundaries; import reads the selected sources under its field contract. Repeated named fields of any kind remain graph occurrences selected by index. The duplicate-variable prohibition applies when preparing a call's DATA or compiling or executing its CODE. Import has no last-source-wins or merge-overlay rule.
+Sources are consumed in their explicit order. `import(@A @B)` supplies two whole sources. Demanded producers run once. Import reads computed lmx values and written anonymous groups as whole sources under its field contract. Repeated named fields of any kind remain graph occurrences selected by index. The duplicate-variable prohibition applies when preparing a call's DATA or compiling or executing its CODE. Import has no last-source-wins or merge-overlay rule.
 
 ### 15.4. Messages and serial execution
 
@@ -3130,7 +3133,7 @@ The following cases summarize which value and address an expression observes.
 | Reference reassignment through a transparent binding | Changes the selected reference cell, subject to its write contract. |
 | A nested call or cleanup observes an admitted transparent write | It sees the change immediately. |
 
-Callable selection still resolves one target, preserves expression and group boundaries, and evaluates demanded effects once. Received lmx values follow the same grouping and input contracts. Hidden binding does not select a target or signature. Named signatures compare ordered input/result requirements; an explicitly selected structural template requires its entire described tree, including any method subtree.
+A call resolves one target, uses common Expression grouping and evaluates demanded effects once. Received lmx values follow the same grouping and input contracts. Hidden binding does not select a target or signature. Named signatures compare ordered input/result requirements; an explicitly selected structural template requires its entire described tree, including any method subtree.
 
 <a id="own-default-root-example"></a>
 #### 17.3.9. Two bodies sharing DATA

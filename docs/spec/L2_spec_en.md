@@ -85,7 +85,7 @@ an ordinary pointer to that target, not the address of the link cell and not an
 extra pointer level. Ordinary `@p`, where p is an ordinary pointer variable,
 continues to address p's cell. A consumer that explicitly accepts a link value
 copies that reference without allocating another `parent/length/storage` header.
-In an argument list a data link preserves the boundary of its target group.
+In an argument list, a data link is processed within its own region under [the common Expression rules](EXPRESSION_ALGORITHM.md#expression-data-group).
 `[]lmx` stores lmx-links; `[]@` stores raw void-pointer values and `[]int` stores
 ints directly. Dense elements have no individual `{type value}` prefix.
 Structure storage holds addresses of the value parts of typed arena records.
@@ -554,7 +554,9 @@ The frame already contains the DATA variable places in declaration order before
 actuals fill them. The common grouper first identifies separate Expressions,
 then processes each group within its own region. A data link and a computed
 result retain their occurrence. Every group is an LMX Structure and Array;
-atomic wrappers simplify, while empty and multi-field groups are retained.
+during Expression evaluation, single-element wrappers are removed until an
+atom or the empty or multi-field group itself is reached. The source graph
+stays as written. [Rule and examples](EXPRESSION_ALGORITHM.md#expression-data-group).
 The resulting actuals fill the known DATA places in the established order.
 An operator consumes exactly its declared sides; types, WHOLE and source
 contracts are unchanged. Explicit `@Struct` passes the whole Structure address.
@@ -1121,23 +1123,24 @@ Check the bilateral template first, then the unilateral templates:
 | Prefix | depth, right |
 | Suffix | left, depth |
 
-`right` is one argument, possibly an Array or an operator-free group. When a
-side group has no remaining operators, that whole group goes to the operator,
-which determines how to consume its contents. There is no variadic right tail
+`right` is one argument, possibly an Array or a group. After single-element
+wrappers are simplified, an empty or multi-field group goes to the operator
+as one argument; the operator determines how to consume its contents. There is no variadic right tail
 or `PASS_ARGS_AS_IS` field. `PRIORITY` remains the ordinary ready metadata for
 priority grouping. The `linear` receiver processes from left to right without
 priorities; the former `prefix` and `infix` notation switches have been removed.
 
 Grouping selects source occurrences without executing them. Each operation
 consumes values, places or unevaluated expressions under its contract. A data
-link S retains its own group: with `S: 2 + 3`, `10 * S` means
+link S is grouped within its own region: with `S: 2 + 3`, `10 * S` means
 `10 * (2 + 3)` and yields 50. In `1 + 2 + S1 S2 + 4`, the space between
 S1 and S2 separates two Expressions when S1 and S2 are data, not operators.
 With `S1: 3` and `S2: 5`, their results form the LMX group `(6 9)`.
 Each result occupies one position, even when it is itself an Array.
-Every group is an LMX Structure and Array. The grouper simplifies atomic
-wrappers as `(((1)))` → `1`, preserving empty and multi-field groups and the
-source graph. Known material is analyzed without execution; a computed result
+Every group is an LMX Structure and Array. During runtime Expression
+evaluation, the grouper removes single-element wrappers: `(((1)))` → `1`,
+while `(((1 2 3)))` → `(1 2 3)`. An empty or multi-field group remains
+one occurrence. The source graph stores every Structure as written. Known material is analyzed without execution; a computed result
 retains its occurrence. Unused inputs are not evaluated and completed
 producers are not replayed. Pass a whole Structure address as `@Struct`;
 TYPE, DATA, WHOLE and source contracts are retained.
@@ -1240,8 +1243,8 @@ Explicit `[op …]` rules select an indexed profile. `:=` is pointwise assignmen
 RHS axes align on the right and their extents match the target or are 1.
 `[]@` has raw address elements, `[]lmx` lmx links to Structures, and `[]char`
 character elements; admission uses the actual element contract. A data lmx
-link retains its own Expression group; its contents are not inserted into
-the surrounding stream. Whole-value contracts are retained.
+link is grouped within its own Expression region under the common wrapper
+rule; its fields do not become separate outer arguments. Whole-value contracts are retained.
 
 <a id="operand-depth"></a>
 ### Depth in interpretation and native calls

@@ -119,7 +119,7 @@ an ordinary pointer to that target, not the address of the link cell and not an
 extra pointer level. Ordinary `@p`, where p is an ordinary pointer variable,
 continues to address p's cell. A consumer that explicitly accepts a link value
 copies that reference without allocating another `parent/length/storage` header.
-In an argument list a data link preserves the boundary of its target group.
+In an argument list, a data link is processed within its own region under [the common Expression rules](EXPRESSION_ALGORITHM.md#expression-data-group).
 `[]lmx` stores lmx-links; `[]@` stores raw void-pointer values and `[]int` stores
 ints directly. Dense elements have no individual `{type value}` prefix.
 Structure storage holds addresses of the value parts of typed arena records.
@@ -249,7 +249,10 @@ The frame already contains the DATA variable places in declaration order before
 actuals fill them. The common grouper first identifies separate Expressions,
 then processes each group within its own region. A data link and a computed
 result retain their occurrence. Every group is an LMX Structure and Array;
-atomic wrappers simplify, while empty and multi-field groups are retained.
+during runtime Expression evaluation, single-element wrappers are removed:
+`(((1)))` → `1`, while `(((1 2 3)))` → `(1 2 3)`.
+An empty or multi-field group remains one occurrence; the source graph
+stores every Structure as written.
 The resulting actuals fill the known DATA places in the established order.
 An operator consumes exactly its declared sides; types, WHOLE and source
 contracts are unchanged. Explicit `@Struct` passes the whole Structure address.

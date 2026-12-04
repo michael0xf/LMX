@@ -424,7 +424,7 @@ resolved form. No whole/expanded candidate search selects a declaration.
 
 Prepare C's ordered DATA places, then fill them with the one actual sequence.
 Common grouping preserves each Expression and each data link within its own
-region, including a computed result. Atomic wrappers simplify; empty and multi-field groups remain. A demanded
+region, including a computed result. When evaluating an Expression, the runtime removes single-element wrappers: `(((1)))` → `1`, `(((1 2 3)))` → `(1 2 3)`. The graph retains all Structures as written; nothing is unwrapped in it. Empty and multi-field groups remain single occurrences. A demanded
 argument executes once under the consumer's value/place/raw contract.
 The call does not execute unused defaults. Active DATA is reused under its
 established rule; CODE state remains local to each call.
@@ -966,7 +966,7 @@ Initially each pair of corresponding slots holds the same address. `destinationS
 <a id="stream-grouping"></a>
 ### Groups and sources
 
-Ordinary groups retain their written boundaries. `f((a b))` has one group, while `f(a b)` has two occurrences. A data lmx link, including a computed result, retains one grouped occurrence. Singleton atomic wrappers are simplified; a multi-field group does not become several outer actuals. Use `@Destination` to pass the existing Structure as one pointer. A raw `[]@` is not implicitly narrowed to lmx.
+The source graph retains every written group boundary. `f((a b))` has one group, while `f(a b)` has two occurrences. A data lmx link, including a computed result, retains one grouped occurrence. When evaluating an Expression, the runtime removes single-element wrappers: `(((1)))` → `1`, `(((1 2 3)))` → `(1 2 3)`. The graph retains all Structures as written; nothing is unwrapped in it. A multi-field group remains one outer argument. Use `@Destination` to pass the existing Structure as one pointer. A raw `[]@` is not implicitly narrowed to lmx.
 
 <a id="import-selection"></a>
 ### Names and import
@@ -1080,7 +1080,7 @@ Within an expression, parentheses, short form and block form are **fully equival
 
 The full grouping and execution rules appear in the [expression section](LMX_semantics.en.md#assignment-inside-expression).
 
-The grouper selects source occurrences without executing them and establishes Expression boundaries. A binary operator binds one left and one right side; a unary operator binds its declared side. A data link S retains its group: with `S: 2 + 3`, `10 * S` corresponds to `10 * (2 + 3)` and yields 50. In `1 + 2 + S1 S2 + 4`, the space between S1 and S2 separates two Expressions: `1 + 2 + S1` and `S2 + 4`. Here S1 and S2 are data, not operators. Their evaluated results form an LMX group with two elements: with `S1: 3` and `S2: 5`, the result is `(6 9)`. Each result occupies one position, including a result that is itself an Array. Nested atomic parentheses simplify: `(((1)))` corresponds to `1`. Empty and multi-field groups are retained. Every group is an LMX Structure and Array; parentheses delimit its contents. Grouping does not change source nodes.
+The grouper selects source occurrences without executing them and establishes Expression boundaries. A binary operator binds one left and one right side; a unary operator binds its declared side. A data link S retains its group: with `S: 2 + 3`, `10 * S` corresponds to `10 * (2 + 3)` and yields 50. In `1 + 2 + S1 S2 + 4`, the space between S1 and S2 separates two Expressions: `1 + 2 + S1` and `S2 + 4`. Here S1 and S2 are data, not operators. Their evaluated results form an LMX group with two elements: with `S1: 3` and `S2: 5`, the result is `(6 9)`. Each result occupies one position, including a result that is itself an Array. When evaluating an Expression, the runtime removes single-element wrappers: `(((1)))` → `1`, `(((1 2 3)))` → `(1 2 3)`. The graph retains all Structures as written; nothing is unwrapped in it. Empty and multi-field groups remain single occurrences. Every group is an LMX Structure and Array; parentheses delimit its contents. Grouping does not change source nodes.
 
 An infix receives left/depth/right, a prefix depth/right and a suffix left/depth.
 Right is one argument, which may be a group or Array. `(a b c) := (a c b)`

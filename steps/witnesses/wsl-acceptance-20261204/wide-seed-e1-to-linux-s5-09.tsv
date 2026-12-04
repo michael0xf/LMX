@@ -1,0 +1,10 @@
+RED-CHANGED	same	typeof	tests/graph/typeof.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:? forced:? | interp:5bdd595db746189e native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans11 native:stop forced:stop | interp:5bdd595db746189e native:5bdd595db746189e forced:5bdd595db746189e
+
+IMPROVED	same	saved_address_unfilled	tests/graph/saved_address_unfilled.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:? forced:? | interp:010dcc99bd6c2155 native:- forced:-
+
+	NEW exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:010dcc99bd6c2155 native:010dcc99bd6c2155 forced:010dcc99bd6c2155
+

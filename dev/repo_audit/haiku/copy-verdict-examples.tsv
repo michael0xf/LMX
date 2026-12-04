@@ -1,0 +1,118 @@
+folder	status	build2_path	mapped_repo_path	diff_vs_HEAD
+sonnet-ports-20261129	differs_HEAD_and_worktree_recoverable_from_git_history	build2/sonnet-ports-20261129/p03-matrix-r2/escaped_path/new/tests/parser/current/t236_c02_cast_depth2.lmx	tests/parser/current/t236_c02_cast_depth2.lmx	+1/-1
+sonnet-ports-20261129	differs_HEAD_and_worktree_recoverable_from_git_history	build2/sonnet-ports-20261129/p04-selfcheck/docs/core_catalog/bindings/extras_tiny_regex_c.lm3	docs/core_catalog/bindings/extras_tiny_regex_c.lm3	+1/-41
+sonnet-ports-20261129	differs_HEAD_and_worktree_recoverable_from_git_history	build2/sonnet-ports-20261129/p01-subst/before/docs/core_catalog/reference/orbits_sgp4.md	docs/core_catalog/reference/orbits_sgp4.md	+0/-4
+sonnet-ports-20261129	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/sonnet-ports-20261129/p09-accept-r3/c039/old/docs/spec/examples/expression_slices/README.md	docs/spec/examples/expression_slices/README.md	+9/-8
+sonnet-ports-20261129	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/sonnet-ports-20261129/p09-m2/c009/new/docs/spec/examples/expression_slices/README.md	docs/spec/examples/expression_slices/README.md	+0/-126
+sonnet-ports-20261129	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/sonnet-ports-20261129/p05-m1/c002/new/docs/spec/examples/operator_depth/doc_examples/index.tsv	docs/spec/examples/operator_depth/doc_examples/index.tsv	+5/-5
+helper-ports-20261129	differs_HEAD_and_worktree_recoverable_from_git_history	build2/helper-ports-20261129/p05-m1/c081/old/docs/spec/examples/operator_depth/doc_examples/src/operator_depth__001_nested_values.lm3	docs/spec/examples/operator_depth/doc_examples/src/operator_depth__001_nested_values.lm3	+1/-1
+helper-ports-20261129	differs_HEAD_and_worktree_recoverable_from_git_history	build2/helper-ports-20261129/p09-m12/c019/old/docs/spec/examples/expression_slices/doc_examples/README.md	docs/spec/examples/expression_slices/doc_examples/README.md	+4/-6
+helper-ports-20261129	differs_HEAD_and_worktree_recoverable_from_git_history	build2/helper-ports-20261129/p09-m12/c149/new/docs/spec/tools/operand_depth_reference.py	docs/spec/tools/operand_depth_reference.py	+1/-1
+helper-ports-20261129	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/helper-ports-20261129/p05-m11/c079/old/docs/spec/examples/operator_depth/cases.json	docs/spec/examples/operator_depth/cases.json	+4/-3
+helper-ports-20261129	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/helper-ports-20261129/p05-m1/c049/old/docs/spec/examples/operator_depth/README.md	docs/spec/examples/operator_depth/README.md	+19/-19
+helper-ports-20261129	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/helper-ports-20261129/p05-m7/c010/old/docs/spec/examples/operator_depth/cases.json	docs/spec/examples/operator_depth/cases.json	+2/-2
+helper-ports-20261129	not_in_repo_NOT_in_git_history_LOST	build2/helper-ports-20261129/p05/mtest3/docs/spec/examples/operator_depth/doc_examples/src/operator_depth__001_nested_valuesator.lm3	docs/spec/examples/operator_depth/doc_examples/src/operator_depth__001_nested_valuesator.lm3	
+codex_fix250generationchain01	differs_HEAD_and_worktree_recoverable_from_git_history	build2/codex_fix250generationchain01/wt/opus-graph/steps/witnesses/fix284-20261105/notes.md	steps/witnesses/fix284-20261105/notes.md	+1/-1
+codex_fix250generationchain01	differs_HEAD_and_worktree_recoverable_from_git_history	build2/codex_fix250generationchain01/wt/sol-m8-values-20261113-01/steps/handoff/m11-step5a-inventory-20261111.md	steps/handoff/m11-step5a-inventory-20261111.md	+4/-4
+codex_fix250generationchain01	differs_HEAD_and_worktree_recoverable_from_git_history	build2/codex_fix250generationchain01/wt/opus-base358/selfbuild/tools/text.lm2	selfbuild/tools/text.lm2	+30/-30
+opus-followup-20261203	differs_HEAD_and_worktree_recoverable_from_git_history	build2/opus-followup-20261203/grouping-docs-01/preview/docs/spec/L2_spec_en.md	docs/spec/L2_spec_en.md	+5/-6
+opus-followup-20261203	not_in_repo_NOT_in_git_history_LOST	build2/opus-followup-20261203/copy-roots-stage-c1abs1-01/tests/dyn/graph_copy_received_roots.lm2	tests/dyn/graph_copy_received_roots.lm2	
+opus-followup-20261203	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/opus-followup-20261203/resumed-operator-net-01/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2	dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2	+1012/-4233
+haiku-ports-20261129	differs_HEAD_and_worktree_recoverable_from_git_history	build2/haiku-ports-20261129/p10/full/port/docs/spec/patterns/examples/julia_comparison/J03_comparision.md	docs/spec/patterns/examples/julia_comparison/J03_comparision.md	+6/-6
+haiku-ports-20261129	differs_HEAD_and_worktree_recoverable_from_git_history	build2/haiku-ports-20261129/p02/matrix/undefined/old/docs/com.mtk.map/p0/README.md	docs/com.mtk.map/p0/README.md	+7/-20
+haiku-ports-20261129	differs_HEAD_and_worktree_recoverable_from_git_history	build2/haiku-ports-20261129/p02/matrix/java_changed/old/docs/com.mtk.map/PORT_COVERAGE_TAGS.md	docs/com.mtk.map/PORT_COVERAGE_TAGS.md	+1/-1
+haiku-ports-20261129	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/haiku-ports-20261129/p03/matrix/ctrl_mix_3/new/tests/parser/current/expectations.json	tests/parser/current/expectations.json	+1224/-170
+haiku-ports-20261129	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/haiku-ports-20261129/p02/matrix/java_changed/old/docs/com.mtk.map/java_original/README.md	docs/com.mtk.map/java_original/README.md	+1/-0
+haiku-ports-20261129	not_in_repo_NOT_in_git_history_LOST	build2/haiku-ports-20261129/p10/full/ref/docs/core_catalog/tools/check_lmx_sources.lm2	docs/core_catalog/tools/check_lmx_sources.lm2	
+opus-docreview-20261126	differs_HEAD_and_worktree_recoverable_from_git_history	build2/opus-docreview-20261126/tree3/docs/spec/patterns/LMX_Fn_Receivers/SEQUENCES_IMPLEMENTATION.md	docs/spec/patterns/LMX_Fn_Receivers/SEQUENCES_IMPLEMENTATION.md	+48/-62
+opus-docreview-20261126	differs_HEAD_and_worktree_recoverable_from_git_history	build2/opus-docreview-20261126/tree3/docs/spec/patterns/examples/tools/update_receiver_comparisons.py	docs/spec/patterns/examples/tools/update_receiver_comparisons.py	+4/-12
+opus-docreview-20261126	differs_HEAD_and_worktree_recoverable_from_git_history	build2/opus-docreview-20261126/tree3/docs/spec/reference/operation_forms/translator_reference.py	docs/spec/reference/operation_forms/translator_reference.py	+8/-9
+opus-docreview-20261126	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/opus-docreview-20261126/tree/docs/spec/patterns/LMX_Fn_Receivers/src/public.lmx	docs/spec/patterns/LMX_Fn_Receivers/src/public.lmx	+215/-215
+opus-followup-20261202	not_in_repo_NOT_in_git_history_LOST	build2/opus-followup-20261202/integrated-01/tree/src/l2src/lmx_graph_run.lm2	l2src/lmx_graph_run.lm2	
+opus-followup-20261202	not_in_repo_NOT_in_git_history_LOST	build2/opus-followup-20261202/model-abi-03/tree/tests/graph/known_data_mutable_alias.lm3	tests/graph/known_data_mutable_alias.lm3	
+opus-followup-20261202	not_in_repo_NOT_in_git_history_LOST	build2/opus-followup-20261202/model-01/tree/tests/graph/known_data_mutable_alias.lm3	tests/graph/known_data_mutable_alias.lm3	
+opus-pf-dry	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/opus-pf-dry/selfbuild/src/l2src/lmx_thread.lm2	selfbuild/src/l2src/lmx_thread.lm2	+126/-126
+opus-pf-dry	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/opus-pf-dry/selfbuild/src/l2src/lmx_gc_graph.lm2	selfbuild/src/l2src/lmx_gc_graph.lm2	+124/-124
+opus-pf-dry	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/opus-pf-dry/selfbuild/tests/dyn/types_arena_release.lm2	selfbuild/tests/dyn/types_arena_release.lm2	+5/-5
+opus-pf-dry	differs_HEAD_and_worktree_recoverable_from_git_history	build2/opus-pf-dry/selfbuild/tests/graph/indirect_int.lm3	selfbuild/tests/graph/indirect_int.lm3	+1/-1
+opus-pf-dry	differs_HEAD_and_worktree_recoverable_from_git_history	build2/opus-pf-dry/tests/l2/current/data_frames/src/007_code_local_isolation.lm3	tests/l2/current/data_frames/src/007_code_local_isolation.lm3	+1/-1
+opus-pf-dry	differs_HEAD_and_worktree_recoverable_from_git_history	build2/opus-pf-dry/selfbuild/tests/graph/fn_new_name.lm3	selfbuild/tests/graph/fn_new_name.lm3	+2/-2
+haiku-pf-novalue-dry	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/haiku-pf-novalue-dry/l2src/tests/unit_file_bare_type_refused.lm2	l2src/tests/unit_file_bare_type_refused.lm2	+1/-1
+haiku-pf-novalue-dry	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/haiku-pf-novalue-dry/l2src/parser_python_string.lm2	l2src/parser_python_string.lm2	+4/-4
+haiku-pf-novalue-dry	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/haiku-pf-novalue-dry/selfbuild/tools/os_windows_paths.lm2	selfbuild/tools/os_windows_paths.lm2	+63/-63
+haiku-pf-novalue-dry	differs_HEAD_and_worktree_recoverable_from_git_history	build2/haiku-pf-novalue-dry/tests/l2/current/os/os_requirements.lm2	tests/l2/current/os/os_requirements.lm2	+3/-3
+haiku-pf-novalue-dry	differs_HEAD_and_worktree_recoverable_from_git_history	build2/haiku-pf-novalue-dry/selfbuild/tests/graph/declsel_b10direct.lm3	selfbuild/tests/graph/declsel_b10direct.lm3	+1/-1
+haiku-pf-novalue-dry	differs_HEAD_and_worktree_recoverable_from_git_history	build2/haiku-pf-novalue-dry/selfbuild/tests/graph/bind_place_address_free.lm3	selfbuild/tests/graph/bind_place_address_free.lm3	+1/-1
+haiku-pf-dry	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/haiku-pf-dry/l2src/tests/unit_sz_intp.lm2	l2src/tests/unit_sz_intp.lm2	+1/-1
+haiku-pf-dry	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/haiku-pf-dry/selfbuild/src/l2src/lmx_array_owned.lm2	selfbuild/src/l2src/lmx_array_owned.lm2	+15/-15
+haiku-pf-dry	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/haiku-pf-dry/selfbuild/tests/graph/cdoor_declarations.lm2	selfbuild/tests/graph/cdoor_declarations.lm2	+1/-1
+haiku-pf-dry	differs_HEAD_and_worktree_recoverable_from_git_history	build2/haiku-pf-dry/selfbuild/tests/graph/checks_reference_int_takes_structure.lm3	selfbuild/tests/graph/checks_reference_int_takes_structure.lm3	+1/-1
+haiku-pf-dry	differs_HEAD_and_worktree_recoverable_from_git_history	build2/haiku-pf-dry/selfbuild/tests/graph/declsel_c09_by_name.lm3	selfbuild/tests/graph/declsel_c09_by_name.lm3	+1/-1
+haiku-pf-dry	differs_HEAD_and_worktree_recoverable_from_git_history	build2/haiku-pf-dry/selfbuild/tests/graph/c6_fncall_result.lm3	selfbuild/tests/graph/c6_fncall_result.lm3	+1/-1
+docs-unified-20261203-codex	differs_HEAD_and_worktree_recoverable_from_git_history	build2/docs-unified-20261203-codex/catalogue-base-2597/docs/spec/patterns/04_events_and_consistency/012_event_sourcing_comparision.md	docs/spec/patterns/04_events_and_consistency/012_event_sourcing_comparision.md	+1/-1
+docs-unified-20261203-codex	differs_HEAD_and_worktree_recoverable_from_git_history	build2/docs-unified-20261203-codex/catalogue-base-2597/docs/spec/patterns/examples/julia_comparison/source/lmx/J08.lm3	docs/spec/patterns/examples/julia_comparison/source/lmx/J08.lm3	+1/-1
+docs-unified-20261203-codex	differs_HEAD_and_worktree_recoverable_from_git_history	build2/docs-unified-20261203-codex/catalogue-base-2597/docs/spec/patterns/examples/perl_comparison/source/lmx/P06.lm3	docs/spec/patterns/examples/perl_comparison/source/lmx/P06.lm3	+1/-1
+docs-unified-20261203-codex	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/docs-unified-20261203-codex/package/docs/spec/LMX_semantics.en.md	docs/spec/LMX_semantics.en.md	+134/-139
+astra-doc-review-20261126	differs_HEAD_and_worktree_recoverable_from_git_history	build2/astra-doc-review-20261126/final/generation/docs/spec/patterns/examples/SBCL_comparison/library_comparisons/SI04_comparision.md	docs/spec/patterns/examples/SBCL_comparison/library_comparisons/SI04_comparision.md	+27/-31
+astra-doc-review-20261126	differs_HEAD_and_worktree_recoverable_from_git_history	build2/astra-doc-review-20261126/final/render/docs/spec/LMX_semantics.en.md	docs/spec/LMX_semantics.en.md	+1825/-1336
+astra-doc-review-20261126	differs_HEAD_and_worktree_recoverable_from_git_history	build2/astra-doc-review-20261126/final/generation/docs/spec/patterns/LMX_Fn_Receivers/CORE_PERL_EXAMPLES.md	docs/spec/patterns/LMX_Fn_Receivers/CORE_PERL_EXAMPLES.md	+1/-1
+application-script-sandbox	differs_HEAD_and_worktree_recoverable_from_git_history	build2/application-script-sandbox/sbcl-manifest/1af231054fae/application/src/l2src/convert.lm2	l2src/convert.lm2	+1/-11
+application-script-sandbox	differs_HEAD_and_worktree_recoverable_from_git_history	build2/application-script-sandbox/sbcl-manifest/1af231054fae/core/src/l2src/primitive.lm2	l2src/primitive.lm2	+19/-6
+application-script-sandbox	differs_HEAD_and_worktree_recoverable_from_git_history	build2/application-script-sandbox/sbcl-manifest/5f727fe43b2f/core/src/l2src/convert.lm2	l2src/convert.lm2	+1/-11
+sol-integration-preflight-djRJAE1t	differs_HEAD_and_worktree_recoverable_from_git_history	build2/sol-integration-preflight-djRJAE1t/archive/dev/pointer_forms/sonnet/src/l2src/l2_frontend_resolve.lm2	dev/pointer_forms/sonnet/src/l2src/l2_frontend_resolve.lm2	+6/-20
+sol-integration-preflight-djRJAE1t	differs_HEAD_and_worktree_recoverable_from_git_history	build2/sol-integration-preflight-djRJAE1t/s5/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2	dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2	+909/-3130
+sol-integration-preflight-djRJAE1t	differs_HEAD_and_worktree_recoverable_from_git_history	build2/sol-integration-preflight-djRJAE1t/s5/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2	dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2	+220/-288
+sol-published-scope-TJScd7	differs_HEAD_and_worktree_recoverable_from_git_history	build2/sol-published-scope-TJScd7/base/dev/pointer_forms/sonnet/src/l2src/l2_frontend_resolve.lm2	dev/pointer_forms/sonnet/src/l2src/l2_frontend_resolve.lm2	+6/-20
+sol-published-scope-TJScd7	differs_HEAD_and_worktree_recoverable_from_git_history	build2/sol-published-scope-TJScd7/base/dev/pointer_forms/sonnet/src/l2src/p0_parser.lm2	dev/pointer_forms/sonnet/src/l2src/p0_parser.lm2	+22/-19
+sol-published-scope-TJScd7	differs_HEAD_and_worktree_recoverable_from_git_history	build2/sol-published-scope-TJScd7/s5/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2	dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2	+882/-2709
+sol-integration-preflight-0a831e2c2c23f3a97219bde0ae9a273ef5114bdc	differs_HEAD_and_worktree_recoverable_from_git_history	build2/sol-integration-preflight-0a831e2c2c23f3a97219bde0ae9a273ef5114bdc/archive/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2	dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2	+909/-3130
+sol-integration-preflight-0a831e2c2c23f3a97219bde0ae9a273ef5114bdc	differs_HEAD_and_worktree_recoverable_from_git_history	build2/sol-integration-preflight-0a831e2c2c23f3a97219bde0ae9a273ef5114bdc/archive/dev/pointer_forms/sonnet/s5/NEW-FILES.txt	dev/pointer_forms/sonnet/s5/NEW-FILES.txt	+0/-2
+sol-integration-preflight-0a831e2c2c23f3a97219bde0ae9a273ef5114bdc	differs_HEAD_and_worktree_recoverable_from_git_history	build2/sol-integration-preflight-0a831e2c2c23f3a97219bde0ae9a273ef5114bdc/archive/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2	dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2	+220/-288
+scope-replay-r9l7CY	not_in_repo_NOT_in_git_history_LOST	build2/scope-replay-r9l7CY/overlay/src/l2src/l2_graph_build.lm2	l2src/l2_graph_build.lm2	
+scope-replay-r9l7CY	not_in_repo_NOT_in_git_history_LOST	build2/scope-replay-r9l7CY/overlay/src/l2src/l2_graph_tool.lm2	l2src/l2_graph_tool.lm2	
+scope-replay-r9l7CY	not_in_repo_NOT_in_git_history_LOST	build2/scope-replay-r9l7CY/overlay/src/l2src/lmx_graph.lm2	l2src/lmx_graph.lm2	
+scope-replay-r9l7CY	differs_HEAD_and_worktree_recoverable_from_git_history	build2/scope-replay-r9l7CY/tree/src/l2src/convert_impl.lm2	l2src/convert_impl.lm2	+385/-39
+scope-replay-ouZ1QI	not_in_repo_NOT_in_git_history_LOST	build2/scope-replay-ouZ1QI/overlay/src/l2src/l2_graph_build.lm2	l2src/l2_graph_build.lm2	
+scope-replay-ouZ1QI	not_in_repo_NOT_in_git_history_LOST	build2/scope-replay-ouZ1QI/overlay/src/l2src/l2_graph_tool.lm2	l2src/l2_graph_tool.lm2	
+scope-replay-ouZ1QI	not_in_repo_NOT_in_git_history_LOST	build2/scope-replay-ouZ1QI/overlay/src/l2src/lmx_graph.lm2	l2src/lmx_graph.lm2	
+scope-replay-ouZ1QI	differs_HEAD_and_worktree_recoverable_from_git_history	build2/scope-replay-ouZ1QI/tree/src/l2src/convert_impl.lm2	l2src/convert_impl.lm2	+385/-39
+scope-replay-VqXhzx	not_in_repo_NOT_in_git_history_LOST	build2/scope-replay-VqXhzx/overlay/src/l2src/l2_graph_build.lm2	l2src/l2_graph_build.lm2	
+scope-replay-VqXhzx	not_in_repo_NOT_in_git_history_LOST	build2/scope-replay-VqXhzx/overlay/src/l2src/l2_graph_tool.lm2	l2src/l2_graph_tool.lm2	
+scope-replay-VqXhzx	not_in_repo_NOT_in_git_history_LOST	build2/scope-replay-VqXhzx/overlay/src/l2src/lmx_graph.lm2	l2src/lmx_graph.lm2	
+scope-replay-VqXhzx	differs_HEAD_and_worktree_recoverable_from_git_history	build2/scope-replay-VqXhzx/tree/src/l2src/convert_impl.lm2	l2src/convert_impl.lm2	+385/-39
+sol-published-admission-L3HWMO	differs_HEAD_and_worktree_recoverable_from_git_history	build2/sol-published-admission-L3HWMO/archive/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2	dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2	+846/-2533
+sol-published-admission-L3HWMO	differs_HEAD_and_worktree_recoverable_from_git_history	build2/sol-published-admission-L3HWMO/archive/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2	dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2	+3324/-5
+sol-published-admission-L3HWMO	differs_HEAD_and_worktree_recoverable_from_git_history	build2/sol-published-admission-L3HWMO/tree/src/l2src/convert_impl.lm2	l2src/convert_impl.lm2	+385/-39
+scope-replay-pU9OQm	not_in_repo_NOT_in_git_history_LOST	build2/scope-replay-pU9OQm/overlay/src/l2src/l2_graph_build.lm2	l2src/l2_graph_build.lm2	
+scope-replay-pU9OQm	not_in_repo_NOT_in_git_history_LOST	build2/scope-replay-pU9OQm/overlay/src/l2src/l2_graph_tool.lm2	l2src/l2_graph_tool.lm2	
+scope-replay-pU9OQm	not_in_repo_NOT_in_git_history_LOST	build2/scope-replay-pU9OQm/overlay/src/l2src/lmx_graph.lm2	l2src/lmx_graph.lm2	
+scope-replay-pU9OQm	differs_HEAD_and_worktree_recoverable_from_git_history	build2/scope-replay-pU9OQm/tree/src/l2src/convert_impl.lm2	l2src/convert_impl.lm2	+385/-39
+sol-published-model-head-rfgpDJ	differs_HEAD_and_worktree_recoverable_from_git_history	build2/sol-published-model-head-rfgpDJ/archive/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2	dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2	+838/-2475
+sol-published-model-head-rfgpDJ	differs_HEAD_and_worktree_recoverable_from_git_history	build2/sol-published-model-head-rfgpDJ/tree/src/l2src/convert_impl.lm2	l2src/convert_impl.lm2	+385/-39
+opus-2912-replay-wYLYth	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/opus-2912-replay-wYLYth/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2	dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2	+1292/-5600
+opus-2912-replay-wYLYth	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/opus-2912-replay-wYLYth/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2	dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2	+3287/-7
+opus-2912-replay-wYLYth	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/opus-2912-replay-wYLYth/dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2	dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2	+156/-705
+opus-2912-replay-wYLYth	not_in_repo_NOT_in_git_history_LOST	build2/opus-2912-replay-wYLYth/kernel/src/l2src/l2_graph_tool.lm2	l2src/l2_graph_tool.lm2	
+opus-2912-replay-wYLYth	not_in_repo_NOT_in_git_history_LOST	build2/opus-2912-replay-wYLYth/kernel/src/l2src/lmx_graph.lm2	l2src/lmx_graph.lm2	
+opus-2912-replay-wYLYth	not_in_repo_NOT_in_git_history_LOST	build2/opus-2912-replay-wYLYth/kernel/src/l2src/lmx_graph_run.lm2	l2src/lmx_graph_run.lm2	
+opus-2912-replay-wYLYth	differs_HEAD_and_worktree_recoverable_from_git_history	build2/opus-2912-replay-wYLYth/tree/src/l2src/convert_impl.lm2	l2src/convert_impl.lm2	+385/-39
+opus-2912-replay-AaI839	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/opus-2912-replay-AaI839/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2	dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2	+1302/-5617
+opus-2912-replay-AaI839	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/opus-2912-replay-AaI839/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2	dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2	+3278/-7
+opus-2912-replay-AaI839	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/opus-2912-replay-AaI839/dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2	dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2	+156/-705
+opus-2912-replay-AaI839	not_in_repo_NOT_in_git_history_LOST	build2/opus-2912-replay-AaI839/kernel/src/l2src/l2_graph_tool.lm2	l2src/l2_graph_tool.lm2	
+opus-2912-replay-AaI839	not_in_repo_NOT_in_git_history_LOST	build2/opus-2912-replay-AaI839/kernel/src/l2src/lmx_graph.lm2	l2src/lmx_graph.lm2	
+opus-2912-replay-AaI839	not_in_repo_NOT_in_git_history_LOST	build2/opus-2912-replay-AaI839/kernel/src/l2src/lmx_graph_run.lm2	l2src/lmx_graph_run.lm2	
+opus-2912-replay-AaI839	differs_HEAD_and_worktree_recoverable_from_git_history	build2/opus-2912-replay-AaI839/tree/src/l2src/convert_impl.lm2	l2src/convert_impl.lm2	+385/-39
+sol-ternary-builder-sonnet	differs_HEAD_and_worktree_NOT_in_git_history_LOST	build2/sol-ternary-builder-sonnet/work/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2	dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2	+44/-203
+static-check-build	differs_HEAD_and_worktree_recoverable_from_git_history	build2/static-check-build/src/l2src/convert.lm2	l2src/convert.lm2	+1/-11
+static-check-build	differs_HEAD_and_worktree_recoverable_from_git_history	build2/static-check-build/src/l2src/primitive.lm2	l2src/primitive.lm2	+19/-6
+reg-slices-build2	differs_HEAD_and_worktree_recoverable_from_git_history	build2/reg-slices-build2/src/l2src/convert.lm2	l2src/convert.lm2	+1/-11
+reg-slices-build2	differs_HEAD_and_worktree_recoverable_from_git_history	build2/reg-slices-build2/src/l2src/primitive.lm2	l2src/primitive.lm2	+19/-6
+reg-slices-build	differs_HEAD_and_worktree_recoverable_from_git_history	build2/reg-slices-build/src/l2src/convert.lm2	l2src/convert.lm2	+1/-11
+reg-slices-build	differs_HEAD_and_worktree_recoverable_from_git_history	build2/reg-slices-build/src/l2src/primitive.lm2	l2src/primitive.lm2	+19/-6
+p0-oracle-build	differs_HEAD_and_worktree_recoverable_from_git_history	build2/p0-oracle-build/src/l2src/convert.lm2	l2src/convert.lm2	+1/-11
+p0-oracle-build	differs_HEAD_and_worktree_recoverable_from_git_history	build2/p0-oracle-build/src/l2src/primitive.lm2	l2src/primitive.lm2	+19/-6
+check-lmx-build	differs_HEAD_and_worktree_recoverable_from_git_history	build2/check-lmx-build/src/l2src/convert.lm2	l2src/convert.lm2	+1/-11
+check-lmx-build	differs_HEAD_and_worktree_recoverable_from_git_history	build2/check-lmx-build/src/l2src/primitive.lm2	l2src/primitive.lm2	+19/-6
+check-coverage-build	differs_HEAD_and_worktree_recoverable_from_git_history	build2/check-coverage-build/src/l2src/convert.lm2	l2src/convert.lm2	+1/-11
+check-coverage-build	differs_HEAD_and_worktree_recoverable_from_git_history	build2/check-coverage-build/src/l2src/primitive.lm2	l2src/primitive.lm2	+19/-6

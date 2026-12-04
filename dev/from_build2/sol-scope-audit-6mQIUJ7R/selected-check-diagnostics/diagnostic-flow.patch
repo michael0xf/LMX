@@ -1,0 +1,205 @@
+--- a/src/l2src/lmx_graph_run.lm2
++++ b/src/l2src/lmx_graph_run.lm2
+@@ -1787,9 +1787,13 @@
+ end: lmx_graph_release_data
+ 
+ # One more name of a level. 0, 2 for a second declaration of it (said), 4 without memory.
+-fn: lmx_graph_level_name (c.LmxCopyMap@: names; char@: name; @: holder) int
++fn: lmx_graph_level_name (c.LmxCopyMap@: names; char@: name; @: holder; char@@: duplicate) int
+     if: c.lmx_copy_map_get(names, (cast: (@) name)) != 0
+-        c.fprintf(c.stderr, "graph: a second declaration of the variable '%s' on one level\n", name)
++        if: duplicate = 0
++            c.fprintf(c.stderr, "graph: a second declaration of the variable '%s' on one level\n", name)
++        else:
++            duplicate[0] := name
++        ---
+         return: 2
+     if: c.lmx_copy_map_put(names, (cast: (@) name), holder) != 0
+         return: 4
+@@ -1800,7 +1804,7 @@
+ # expression consumes -- a group of one, the operands of operators, `?:`, an index, the value of an assignment -- and
+ # stops at an application (its actuals are forms or the callee's) and at any other Structure, which is DATA. A form
+ # with no value operand is not counted: `int(k)` reads a known k (lmx_graph_declaration_value). 0, 2 or 4.
+-fn: lmx_graph_operand_declarations (c.LmxGraph@: g; @: raw; c.LmxCopyMap@: names) int
++fn: lmx_graph_operand_declarations (c.LmxGraph@: g; @: raw; c.LmxCopyMap@: names; char@@: duplicate) int
+     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+     c.Lmx@: record (cast: (c.Lmx@) raw)
+     c.Lmx@: branches 0
+@@ -1817,7 +1821,7 @@
+         required := c.lmx_types_absent_of(description)
+         if: (required != 0 && c.lmx_graph_leaf_kind(required) = 1) || c.lmx_graph_leaf_kind(description) != 1
+             return: 0
+-        return: lmx_graph_level_name(names, c.lmx_graph_name_of(g, raw), raw)
++        return: lmx_graph_level_name(names, c.lmx_graph_name_of(g, raw), raw, duplicate)
+     if: state = 0 || c.lmx_graph_kind(g, raw) != 4
+         return: 0
+     count := c.lmx_graph_count(record)
+@@ -1827,33 +1831,33 @@
+         word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, record, 0U))
+         if: word = 0
+             return: 0
+-        status := lmx_graph_level_name(names, word, raw)
++        status := lmx_graph_level_name(names, word, raw, duplicate)
+         if: status = 0 && count = 2U
+-            status := lmx_graph_operand_declarations(g, c.lmx_graph_get_in(g, record, 1U), names)
++            status := lmx_graph_operand_declarations(g, c.lmx_graph_get_in(g, record, 1U), names, duplicate)
+         return: status
+     if: count = 1U
+         if: c.lmx_graph_get_in(g, record, 0U) = raw
+             return: 0
+-        return: lmx_graph_operand_declarations(g, c.lmx_graph_get_in(g, record, 0U), names)
++        return: lmx_graph_operand_declarations(g, c.lmx_graph_get_in(g, record, 0U), names, duplicate)
+     if: c.lmx_expr_conditional_form(g, raw) != 0
+-        status := lmx_graph_operand_declarations(g, c.lmx_graph_get_in(g, record, 0U), names)
++        status := lmx_graph_operand_declarations(g, c.lmx_graph_get_in(g, record, 0U), names, duplicate)
+         branches := (cast: (c.Lmx@) c.lmx_graph_get_in(g, record, 2U))
+         while: status = 0 && i < c.lmx_graph_count(branches)
+-            status := lmx_graph_operand_declarations(g, c.lmx_graph_get_in(g, branches, i), names)
++            status := lmx_graph_operand_declarations(g, c.lmx_graph_get_in(g, branches, i), names, duplicate)
+             i := i + 1U
+         return: status
+     if: count = 3U
+         word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, record, 0U))
+         if: word = state\w_assign || (word != 0 && c.lmx_expr_compound_base(word) != 0)
+             if: c.lmx_graph_index_form(g, c.lmx_graph_get_in(g, record, 1U)) != 0
+-                status := lmx_graph_operand_declarations(g, c.lmx_graph_get_in(g, record, 1U), names)
++                status := lmx_graph_operand_declarations(g, c.lmx_graph_get_in(g, record, 1U), names, duplicate)
+             if: status = 0
+-                status := lmx_graph_operand_declarations(g, c.lmx_graph_get_in(g, record, 2U), names)
++                status := lmx_graph_operand_declarations(g, c.lmx_graph_get_in(g, record, 2U), names, duplicate)
+             return: status
+     ---
+     if: c.lmx_expr_is_chain(g, raw) != 0 || c.lmx_graph_index_form(g, raw) != 0
+         while: status = 0 && i < count
+-            status := lmx_graph_operand_declarations(g, c.lmx_graph_get_in(g, record, i), names)
++            status := lmx_graph_operand_declarations(g, c.lmx_graph_get_in(g, record, i), names, duplicate)
+             i := i + 1U
+         ---
+     ---
+@@ -1863,7 +1867,7 @@
+ # The expressions a statement of a code level consumes itself: an assignment or an operator expression, the condition of
+ # a control receiver, the operand of `return`, the initializer of a declaration. A code body is a level of its own
+ # (lmx_graph_call_levels); a callable, an application and a written Structure are not entered. 0, 2 or 4.
+-fn: lmx_graph_statement_declarations (c.LmxGraph@: g; @: raw; c.LmxCopyMap@: names) int
++fn: lmx_graph_statement_declarations (c.LmxGraph@: g; @: raw; c.LmxCopyMap@: names; char@@: duplicate) int
+     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+     c.Lmx@: statement (cast: (c.Lmx@) raw)
+     c.Lmx@: selected 0
+@@ -1882,22 +1886,22 @@
+         if: count = 3U
+             word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, statement, 0U))
+         if: (word != 0 && (word = state\w_assign || c.lmx_expr_compound_base(word) != 0)) || c.lmx_expr_is_chain(g, raw) != 0 || c.lmx_expr_conditional_form(g, raw) != 0
+-            return: lmx_graph_operand_declarations(g, raw, names)
++            return: lmx_graph_operand_declarations(g, raw, names, duplicate)
+         return: 0
+     if: head = state\w_if || head = state\w_while || head = state\w_until || head = state\w_for || head = state\w_return
+         while: status = 0 && i < count
+             if: lmx_graph_code_body(g, statement, i, @ selected, @ first, @ limit) = 0
+-                status := lmx_graph_operand_declarations(g, c.lmx_graph_get_in(g, statement, i), names)
++                status := lmx_graph_operand_declarations(g, c.lmx_graph_get_in(g, statement, i), names, duplicate)
+             i := i + 1U
+         return: status
+     if: count = 2U && c.lmx_graph_record_class(g, raw) = c.LMX_TYPE_CTOR_DECLARATION && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, statement, 0U)) != 0
+-        return: lmx_graph_operand_declarations(g, c.lmx_graph_get_in(g, statement, 1U), names)
++        return: lmx_graph_operand_declarations(g, c.lmx_graph_get_in(g, statement, 1U), names, duplicate)
+     return: 0
+ end: lmx_graph_statement_declarations
+ 
+ # The names of one level: the places data declares and, for a code level (code 1), what its statements' expressions
+ # declare. 0, 2 or 4.
+-fn: lmx_graph_level_names (c.LmxGraph@: g; c.Lmx@: data; int: code) int
++fn: lmx_graph_level_names (c.LmxGraph@: g; c.Lmx@: data; int: code; char@@: duplicate) int
+     c.LmxGraphInputCursor: cursor
+     c.LmxGraphInput: input
+     c.LmxCopyMap: names
+@@ -1912,12 +1916,12 @@
+         if: next = 2
+             status := 2
+         if: next = 1
+-            status := lmx_graph_level_name(@ names, (cast: (char@) input\name), (cast: (@) input\holder))
++            status := lmx_graph_level_name(@ names, (cast: (char@) input\name), (cast: (@) input\holder), duplicate)
+         ---
+     ---
+     size_t: i 0U
+     while: code != 0 && status = 0 && i < c.lmx_graph_count(data)
+-        status := lmx_graph_statement_declarations(g, c.lmx_graph_get_in(g, data, i), @ names)
++        status := lmx_graph_statement_declarations(g, c.lmx_graph_get_in(g, data, i), @ names, duplicate)
+         i := i + 1U
+     ---
+     c.lmx_copy_map_dispose(@ names)
+@@ -1925,12 +1929,12 @@
+ end: lmx_graph_level_names
+ 
+ fn: lmx_graph_received_names (c.LmxGraph@: g; c.Lmx@: data) int
+-    return: lmx_graph_level_names(g, data, 0)
++    return: lmx_graph_level_names(g, data, 0, 0)
+ end: lmx_graph_received_names
+ 
+ # The caller selects DATA and CODE. Only the bodies of inline control receivers add
+ # lexical levels to this call. A Structure stored among its fields has its own caller.
+-fn: lmx_graph_call_levels (c.LmxGraph@: g; c.Lmx@: data; c.Lmx@: body) int
++fn: lmx_graph_check_levels (c.LmxGraph@: g; c.Lmx@: data; c.Lmx@: body; char@@: duplicate) int
+     c.Lmx@@: levels 0
+     c.Lmx@: level 0
+     c.Lmx@: statement 0
+@@ -1945,13 +1949,13 @@
+     int: role 0
+     int: status 0
+     if: data != 0 && data != body
+-        status := lmx_graph_received_names(g, data)
++        status := lmx_graph_level_names(g, data, 0, duplicate)
+     if: status = 0 && body != 0
+         status := c.lmx_graph_scan_add(@ levels, @ count, @ cap, body)
+     while: at < count && status = 0
+         level := levels[at]
+         at := at + 1U
+-        status := lmx_graph_level_names(g, level, 1)
++        status := lmx_graph_level_names(g, level, 1, duplicate)
+         i := 0U
+         while: i < c.lmx_graph_count(level) && status = 0
+             statement := (cast: (c.Lmx@) c.lmx_graph_get_in(g, level, i))
+@@ -1973,6 +1977,10 @@
+     ---
+     c.free((cast: (@) levels))
+     return: status
++end: lmx_graph_check_levels
++
++fn: lmx_graph_call_levels (c.LmxGraph@: g; c.Lmx@: data; c.Lmx@: body) int
++    return: lmx_graph_check_levels(g, data, body, 0)
+ end: lmx_graph_call_levels
+ 
+ fn: lmx_graph_receive_data (c.LmxGraph@: g; c.Lmx@: data; c.LmxGraphReceivedData@: view; c.LmxExecutionRoots@: roots) int
+@@ -7663,11 +7671,11 @@
+ # calls by callable address within each graph state. A later unchanged path can
+ # prove a nested target that a path through an earlier side effect could not.
+ # When requested, the emitter receives the reachable written method objects.
+-fn: lmx_graph_compile_levels (c.LmxGraph@: g; c.Lmx@: data; c.Lmx@: body; c.Lmx@@@: methods; size_t@: method_count) int
++fn: lmx_graph_compile_from (c.LmxGraph@: g; c.Lmx@: entry_code; c.Lmx@: data; c.Lmx@: body; c.Lmx@@@: methods; size_t@: method_count; char@@: duplicate) int
+     size_t: method_capacity 0U
+     c.Lmx@@: calls 0
+     c.Lmx@@: unchanged 0
+-    c.Lmx@: callee body
++    c.Lmx@: callee entry_code
+     size_t: count 0U
+     size_t: cap 0U
+     size_t: at 0U
+@@ -7680,7 +7688,7 @@
+         if: methods != 0 && c.lmx_graph_method(g, callee) != 0
+             status := c.lmx_graph_scan_add(methods, method_count, @ method_capacity, callee)
+         if: status = 0
+-            status := lmx_graph_call_levels(g, data, body)
++            status := lmx_graph_check_levels(g, data, body, duplicate)
+         if: status = 0
+             status := lmx_graph_preflight_scope(g, callee, body, data, data, entry_graph, @ calls, @ count, @ cap, @ unchanged, @ stable_count, @ stable_cap)
+         if: stable_at < stable_count
+@@ -7704,6 +7712,10 @@
+     c.free((cast: (@) calls))
+     c.free((cast: (@) unchanged))
+     return: status
++end: lmx_graph_compile_from
++
++fn: lmx_graph_compile_levels (c.LmxGraph@: g; c.Lmx@: data; c.Lmx@: body; c.Lmx@@@: methods; size_t@: method_count) int
++    return: lmx_graph_compile_from(g, body, data, body, methods, method_count, 0)
+ end: lmx_graph_compile_levels
+ 
+ # Construction keeps only temporary role queues. Expression operands are not

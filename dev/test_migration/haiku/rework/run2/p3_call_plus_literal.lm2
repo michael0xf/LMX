@@ -1,0 +1,15 @@
+@: os_win_case (
+    return: int
+    os_win_only:
+        return: 4
+    end: os_win_only
+)
+@: os_common_case (
+    return: int
+    os_common:
+        return: 3
+    end: os_common
+)
+int: code (os_win_case\os_win_only() + 3)
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

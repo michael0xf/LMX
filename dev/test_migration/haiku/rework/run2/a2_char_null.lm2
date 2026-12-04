@@ -1,0 +1,10 @@
+include: "<stdlib.h>"
+@: c_strdup_case (
+    return: int
+    run:
+        @char: s 0
+        return: 7
+    end: run
+)
+send: exit(exit_code: c_strdup_case\run(); stdout: ""; stderr: "")
+return

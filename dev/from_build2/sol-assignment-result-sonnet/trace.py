@@ -1,0 +1,40 @@
+"""gdb -batch -nx -x trace.py graph_trans-prod.exe : run prog.lm3 at Trial\run, print each traced entry and return."""
+import gdb
+
+NAMES = [x.strip() for x in open("names.txt").read().split("\n") if x.strip()]
+gdb.execute(r"starti 0 entry 0 -- run prog.lm3 1 Trial\run > run.out 2>&1")
+entry = {}
+for n in NAMES:
+    try:
+        entry[int(gdb.parse_and_eval("(unsigned long long)&%s" % n)) & 0xFFFFFFFFFFFFFFFF] = n
+        gdb.Breakpoint("*%s" % n, internal=True)
+    except gdb.error:
+        print("NOSYM", n)
+pending, log, inferior = {}, [], gdb.selected_inferior()
+
+
+def reg(name):
+    return int(gdb.parse_and_eval("(unsigned long long)$%s" % name)) & 0xFFFFFFFFFFFFFFFF
+
+
+for step in range(200000):
+    try:
+        gdb.execute("continue", to_string=True)
+        pc = reg("pc")
+    except gdb.error:
+        break
+    depth = sum(len(v) for v in pending.values())
+    if pc in entry:
+        ret = int.from_bytes(bytes(inferior.read_memory(reg("rsp"), 8)), "little")
+        log.append("%s> %s" % ("  " * min(depth, 14), entry[pc]))
+        if ret not in pending:
+            pending[ret] = []
+            gdb.Breakpoint("*%d" % ret, internal=True)
+        pending[ret].append(entry[pc])
+    elif pc in pending and pending[pc]:
+        name = pending[pc].pop()
+        depth = sum(len(v) for v in pending.values())
+        log.append("%s< %s = %d" % ("  " * min(depth, 14), name, int(gdb.parse_and_eval("(int)$eax"))))
+print("TRACE-BEGIN")
+print("\n".join(log))
+print("TRACE-END")

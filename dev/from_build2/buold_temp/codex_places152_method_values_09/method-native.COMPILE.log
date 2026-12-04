@@ -1,0 +1,258 @@
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c: In function 'l2_program_qualified_at':
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:139:38: warning: unused parameter 'index' [-Wunused-parameter]
+  139 | Lmx * l2_program_qualified_at(size_t index)
+      |                               ~~~~~~~^~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c: In function 'l2_m0':
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:165:13: warning: unused variable 'l2_pxp' [-Wunused-variable]
+  165 |     void ** l2_pxp = 0;
+      |             ^~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:164:11: warning: unused variable 'l2_pst' [-Wunused-variable]
+  164 |     Lmx * l2_pst = 0;
+      |           ^~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:163:13: warning: unused variable 'l2_xp' [-Wunused-variable]
+  163 |     void ** l2_xp = 0;
+      |             ^~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:162:11: warning: unused variable 'l2_program_unit' [-Wunused-variable]
+  162 |     Lmx * l2_program_unit = node;
+      |           ^~~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:158:16: warning: unused variable 'l2_program_arena' [-Wunused-variable]
+  158 |     LmxArena * l2_program_arena = l2_call_arena;
+      |                ^~~~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:152:96: warning: unused parameter 'l2_input_values' [-Wunused-parameter]
+  152 | int l2_m0(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context)
+      |                                                                                 ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:152:128: warning: unused parameter 'l2_result_context' [-Wunused-parameter]
+  152 | int l2_m0(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context)
+      |                                                                                                                 ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c: In function 'l2_m1':
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:203:13: warning: unused variable 'l2_pxp' [-Wunused-variable]
+  203 |     void ** l2_pxp = 0;
+      |             ^~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:202:11: warning: unused variable 'l2_pst' [-Wunused-variable]
+  202 |     Lmx * l2_pst = 0;
+      |           ^~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:201:13: warning: unused variable 'l2_xp' [-Wunused-variable]
+  201 |     void ** l2_xp = 0;
+      |             ^~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:200:11: warning: unused variable 'l2_program_unit' [-Wunused-variable]
+  200 |     Lmx * l2_program_unit = node;
+      |           ^~~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:196:16: warning: unused variable 'l2_program_arena' [-Wunused-variable]
+  196 |     LmxArena * l2_program_arena = l2_call_arena;
+      |                ^~~~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:190:96: warning: unused parameter 'l2_input_values' [-Wunused-parameter]
+  190 | int l2_m1(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context)
+      |                                                                                 ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:190:128: warning: unused parameter 'l2_result_context' [-Wunused-parameter]
+  190 | int l2_m1(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context)
+      |                                                                                                                 ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c: In function 'l2_m2':
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:316:13: warning: unused variable 'l2_pxp' [-Wunused-variable]
+  316 |     void ** l2_pxp = 0;
+      |             ^~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:315:11: warning: unused variable 'l2_pst' [-Wunused-variable]
+  315 |     Lmx * l2_pst = 0;
+      |           ^~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:314:13: warning: unused variable 'l2_xp' [-Wunused-variable]
+  314 |     void ** l2_xp = 0;
+      |             ^~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:295:11: warning: unused variable 'l2_h2' [-Wunused-variable]
+  295 |     Lmx * l2_h2 = l2_gp44;
+      |           ^~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:294:11: warning: unused variable 'l2_h1' [-Wunused-variable]
+  294 |     Lmx * l2_h1 = l2_gp46;
+      |           ^~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:293:11: warning: unused variable 'l2_h0' [-Wunused-variable]
+  293 |     Lmx * l2_h0 = l2_gp48;
+      |           ^~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:250:11: warning: unused variable 'l2_program_unit' [-Wunused-variable]
+  250 |     Lmx * l2_program_unit = node;
+      |           ^~~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:246:11: warning: unused variable 'l2_mqleaves' [-Wunused-variable]
+  246 |     Lmx * l2_mqleaves[1];
+      |           ^~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:245:9: warning: unused variable 'l2_mqopaque' [-Wunused-variable]
+  245 |     int l2_mqopaque[3];
+      |         ^~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:244:16: warning: unused variable 'l2_mqpending' [-Wunused-variable]
+  244 |     LmxCopyMap l2_mqpending;
+      |                ^~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:243:11: warning: unused variable 'l2_mqcopy' [-Wunused-variable]
+  243 |     Lmx * l2_mqcopy = 0;
+      |           ^~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:242:11: warning: unused variable 'l2_mqhold' [-Wunused-variable]
+  242 |     Lmx * l2_mqhold = 0;
+      |           ^~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:241:11: warning: unused variable 'l2_mqprofile' [-Wunused-variable]
+  241 |     Lmx * l2_mqprofile = 0;
+      |           ^~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:240:13: warning: unused variable 'l2_mxp' [-Wunused-variable]
+  240 |     void ** l2_mxp = 0;
+      |             ^~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:239:11: warning: unused variable 'l2_mbody' [-Wunused-variable]
+  239 |     Lmx * l2_mbody = 0;
+      |           ^~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:238:11: warning: unused variable 'l2_mresult' [-Wunused-variable]
+  238 |     Lmx * l2_mresult = 0;
+      |           ^~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:237:9: warning: unused variable 'l2_mstatus' [-Wunused-variable]
+  237 |     int l2_mstatus = 0;
+      |         ^~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:236:11: warning: unused variable 'l2_mprofiles' [-Wunused-variable]
+  236 |     Lmx * l2_mprofiles[0];
+      |           ^~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:235:11: warning: unused variable 'l2_mops' [-Wunused-variable]
+  235 |     Lmx * l2_mops[0];
+      |           ^~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:228:96: warning: unused parameter 'l2_input_values' [-Wunused-parameter]
+  228 | int l2_m2(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context, int * l2_out_result, Lmx ** l2_out_throw)
+      |                                                                                 ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:228:128: warning: unused parameter 'l2_result_context' [-Wunused-parameter]
+  228 | int l2_m2(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context, int * l2_out_result, Lmx ** l2_out_throw)
+      |                                                                                                                 ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c: In function 'l2_m3':
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:822:13: warning: unused variable 'l2_pxp' [-Wunused-variable]
+  822 |     void ** l2_pxp = 0;
+      |             ^~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:821:11: warning: unused variable 'l2_pst' [-Wunused-variable]
+  821 |     Lmx * l2_pst = 0;
+      |           ^~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:820:13: warning: unused variable 'l2_xp' [-Wunused-variable]
+  820 |     void ** l2_xp = 0;
+      |             ^~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:795:11: warning: unused variable 'l2_program_unit' [-Wunused-variable]
+  795 |     Lmx * l2_program_unit = self;
+      |           ^~~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:791:11: warning: unused variable 'l2_mqleaves' [-Wunused-variable]
+  791 |     Lmx * l2_mqleaves[1];
+      |           ^~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:790:9: warning: unused variable 'l2_mqopaque' [-Wunused-variable]
+  790 |     int l2_mqopaque[3];
+      |         ^~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:789:16: warning: unused variable 'l2_mqpending' [-Wunused-variable]
+  789 |     LmxCopyMap l2_mqpending;
+      |                ^~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:788:11: warning: unused variable 'l2_mqcopy' [-Wunused-variable]
+  788 |     Lmx * l2_mqcopy = 0;
+      |           ^~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:787:11: warning: unused variable 'l2_mqhold' [-Wunused-variable]
+  787 |     Lmx * l2_mqhold = 0;
+      |           ^~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:786:11: warning: unused variable 'l2_mqprofile' [-Wunused-variable]
+  786 |     Lmx * l2_mqprofile = 0;
+      |           ^~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:785:13: warning: unused variable 'l2_mxp' [-Wunused-variable]
+  785 |     void ** l2_mxp = 0;
+      |             ^~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:784:11: warning: unused variable 'l2_mbody' [-Wunused-variable]
+  784 |     Lmx * l2_mbody = 0;
+      |           ^~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:783:11: warning: unused variable 'l2_mresult' [-Wunused-variable]
+  783 |     Lmx * l2_mresult = 0;
+      |           ^~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:782:9: warning: unused variable 'l2_mstatus' [-Wunused-variable]
+  782 |     int l2_mstatus = 0;
+      |         ^~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:781:11: warning: unused variable 'l2_mprofiles' [-Wunused-variable]
+  781 |     Lmx * l2_mprofiles[0];
+      |           ^~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:780:11: warning: unused variable 'l2_mops' [-Wunused-variable]
+  780 |     Lmx * l2_mops[0];
+      |           ^~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:779:16: warning: unused variable 'l2_program_arena' [-Wunused-variable]
+  779 |     LmxArena * l2_program_arena = l2_call_arena;
+      |                ^~~~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:773:17: warning: unused parameter 'node' [-Wunused-parameter]
+  773 | int l2_m3(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context, Lmx ** l2_out_throw)
+      |           ~~~~~~^~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:773:96: warning: unused parameter 'l2_input_values' [-Wunused-parameter]
+  773 | int l2_m3(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context, Lmx ** l2_out_throw)
+      |                                                                                 ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:773:128: warning: unused parameter 'l2_result_context' [-Wunused-parameter]
+  773 | int l2_m3(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context, Lmx ** l2_out_throw)
+      |                                                                                                                 ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c: In function 'l2_m0_tr':
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:880:36: warning: unused parameter 'refs' [-Wunused-parameter]
+  880 | int l2_m0_tr(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                            ~~~~~~~~^~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c: In function 'l2_m1_tr':
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:897:36: warning: unused parameter 'refs' [-Wunused-parameter]
+  897 | int l2_m1_tr(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                            ~~~~~~~~^~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c: In function 'l2_m2_tr':
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:914:36: warning: unused parameter 'refs' [-Wunused-parameter]
+  914 | int l2_m2_tr(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                            ~~~~~~~~^~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c: In function 'l2_m3_tr':
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:937:36: warning: unused parameter 'refs' [-Wunused-parameter]
+  937 | int l2_m3_tr(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                            ~~~~~~~~^~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:937:63: warning: unused parameter 'dest' [-Wunused-parameter]
+  937 | int l2_m3_tr(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                        ~~~~~~~^~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c: In function 'l2_msend0':
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:962:22: warning: unused parameter 'owner' [-Wunused-parameter]
+  962 | int l2_msend0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |               ~~~~~~~^~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:962:64: warning: unused parameter 'dest' [-Wunused-parameter]
+  962 | int l2_msend0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                         ~~~~~~~^~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:962:78: warning: unused parameter 'out' [-Wunused-parameter]
+  962 | int l2_msend0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                                      ~~~~~~~~^~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:962:116: warning: unused parameter 'lmx_call_code' [-Wunused-parameter]
+  962 | int l2_msend0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                                                                              ~~~~~~^~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:962:146: warning: unused parameter 'lmx_input_values' [-Wunused-parameter]
+  962 | int l2_msend0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                                                                                                   ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:962:179: warning: unused parameter 'lmx_result_context' [-Wunused-parameter]
+  962 | int l2_msend0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                                                                                                                                    ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c: In function 'l2_program_build':
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:1105:11: warning: unused variable 'l2_sc12' [-Wunused-variable]
+ 1105 |     Lmx * l2_sc12 = l2_entry_leaf;
+      |           ^~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:1050:11: warning: variable 'l2_b2' set but not used [-Wunused-but-set-variable]
+ 1050 |     Lmx * l2_b2 = 0;
+      |           ^~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:1049:11: warning: variable 'l2_b1' set but not used [-Wunused-but-set-variable]
+ 1049 |     Lmx * l2_b1 = 0;
+      |           ^~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:1048:11: warning: variable 'l2_b0' set but not used [-Wunused-but-set-variable]
+ 1048 |     Lmx * l2_b0 = 0;
+      |           ^~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:1047:9: warning: unused variable 'l2_qual_status' [-Wunused-variable]
+ 1047 |     int l2_qual_status = 0;
+      |         ^~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:1046:19: warning: unused variable 'l2_ulong_probe' [-Wunused-variable]
+ 1046 |     unsigned long l2_ulong_probe = 0U;
+      |                   ^~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:1045:12: warning: unused variable 'l2_profile_char' [-Wunused-variable]
+ 1045 |     char * l2_profile_char = 0;
+      |            ^~~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:1044:16: warning: unused variable 'l2_profile_array' [-Wunused-variable]
+ 1044 |     LmxArray * l2_profile_array = 0;
+      |                ^~~~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:1043:12: warning: unused variable 'l2_profile_refs' [-Wunused-variable]
+ 1043 |     void * l2_profile_refs = 0;
+      |            ^~~~~~~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:1039:14: warning: unused variable 'l2_message' [-Wunused-variable]
+ 1039 |     LmxMsg * l2_message = 0;
+      |              ^~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:1038:17: warning: unused variable 'l2_current' [-Wunused-variable]
+ 1038 |     LmxThread * l2_current = 0;
+      |                 ^~~~~~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:1037:13: warning: unused variable 'l2_pxp' [-Wunused-variable]
+ 1037 |     void ** l2_pxp = 0;
+      |             ^~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:1036:11: warning: unused variable 'l2_pst' [-Wunused-variable]
+ 1036 |     Lmx * l2_pst = 0;
+      |           ^~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:1034:11: warning: unused variable 'l2_ebr' [-Wunused-variable]
+ 1034 |     Lmx * l2_ebr = 0;
+      |           ^~~~~~
+C:/Nyasha_Planet/LMX/build/codex_places152_method_values_09/method-native.c:1029:59: warning: unused parameter 'settings' [-Wunused-parameter]
+ 1029 | int l2_program_build(LmxArena * arena, Lmx * graph, Lmx * settings)
+      |                                                     ~~~~~~^~~~~~~~
+

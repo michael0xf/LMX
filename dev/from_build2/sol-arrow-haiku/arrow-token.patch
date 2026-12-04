@@ -1,0 +1,26 @@
+--- a/selfbuild/src/l2src/p0_scan.lm2
++++ b/selfbuild/src/l2src/p0_scan.lm2
+@@ -27,6 +27,10 @@
+         best := 2U
+     if: text[start] = 60 && text[start + 1U] = 60
+         best := 2U
++    # The signature arrow `->` (LMX_grammar, operators): one token, never `-` followed by `>`. A C member access such as
++    # `c.p->q` is read as one C surface atom before this registry (lm_p0_starts_c_surface_atom), so it is not affected.
++    if: text[start] = 45 && text[start + 1U] = 62
++        best := 2U
+     if: text[start] = 62 && text[start + 1U] = 62
+         best := 2U
+     # The operator `:=` (the author, 2026-11-07; the grammar's operators section): one token, never `:` then `=`.
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/p0_scan.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/p0_scan.lm2
+@@ -29,6 +29,10 @@
+         best := 2U
+     if: text[start] = 60 && text[start + 1U] = 60
+         best := 2U
++    # The signature arrow `->` (LMX_grammar, operators): one token, never `-` followed by `>`. A C member access such as
++    # `c.p->q` is read as one C surface atom before this registry (lm_p0_starts_c_surface_atom), so it is not affected.
++    if: text[start] = 45 && text[start + 1U] = 62
++        best := 2U
+     if: text[start] = 62 && text[start + 1U] = 62
+         best := 2U
+     # The operator `:=` (the author, 2026-11-07; the grammar's operators section): one token, never `:` then `=`.

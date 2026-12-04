@@ -1,0 +1,179 @@
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2
+@@ -6495,6 +6495,29 @@
+         priority[0] := 80
+         infix[0] := 1
+         return: 1
++    # C's shifts bind between the additive and the relational operators; its bitwise & ^ | between equality and &&.
++    if: word = lmx_graph_intern("<<", 2U) || word = lmx_graph_intern(">>", 2U)
++        priority[0] := 90
++        infix[0] := 1
++        return: 1
++    if: word = lmx_graph_intern("&", 1U)
++        priority[0] := 60
++        infix[0] := 1
++        return: 1
++    if: word = lmx_graph_intern("^", 1U)
++        priority[0] := 50
++        infix[0] := 1
++        return: 1
++    if: word = lmx_graph_intern("|", 1U)
++        priority[0] := 40
++        infix[0] := 1
++        return: 1
++    # The complement is a prefix operator that takes a `**` with its operand, as the signs do (argument 130, power 131).
++    if: word = lmx_graph_intern("~", 1U)
++        priority[0] := 120
++        unary[0] := 1
++        argument[0] := 130
++        return: 1
+     if: word = state\w_plus || word = state\w_minus
+         priority[0] := 100
+         infix[0] := 1
+@@ -6872,6 +6895,33 @@
+             return: status
+         return: lmx_expr_int_of(@ result, out)
+     ---
++    int: opcode 0
++    if: word = lmx_graph_intern("<<", 2U)
++        opcode := c.LMX_WALK_OP_SHL
++    if: word = lmx_graph_intern(">>", 2U)
++        opcode := c.LMX_WALK_OP_SHR
++    if: word = lmx_graph_intern("&", 1U)
++        opcode := c.LMX_WALK_OP_BAND
++    if: word = lmx_graph_intern("|", 1U)
++        opcode := c.LMX_WALK_OP_BOR
++    if: word = lmx_graph_intern("^", 1U)
++        opcode := c.LMX_WALK_OP_BXOR
++    if: opcode != 0
++        c.LmxWalkValue: first
++        c.LmxWalkValue: second
++        c.LmxWalkValue: applied
++        int: answered lmx_expr_make_int(left, @ first)
++        if: answered = 0
++            answered := lmx_expr_make_int(right, @ second)
++        if: answered != 0
++            return: answered
++        answered := c.lmx_walk_value_bin(opcode, @ first, @ second, @ applied)
++        if: answered = c.LMX_WALK_THROWN + c.LMX_WALK_NAME_INTERPRETER
++            return: 6
++        if: answered != c.LMX_WALK_OK
++            return: 4
++        return: lmx_expr_int_of(@ applied, out)
++    ---
+     if: word = state\w_plus
+         out[0] := left + right
+     if: word = state\w_minus
+@@ -6977,6 +7027,16 @@
+ fn: lmx_expr_apply_unary (char@: word; c.LmxWalkValue@: value; c.LmxWalkValue@: out) int
+     int: a 0
+     int: r 0
++    if: word = lmx_graph_intern("~", 1U)
++        c.LmxWalkValue: complemented
++        int: walked c.lmx_walk_value_unary(c.LMX_WALK_OP_BNOT, value, @ complemented)
++        if: walked = c.LMX_WALK_THROWN + c.LMX_WALK_NAME_INTERPRETER
++            return: 6
++        if: walked != c.LMX_WALK_OK
++            return: 4
++        c.memcpy((cast: (@) out), (cast: (const: @) (@ complemented)), c.sizeof(c.LmxWalkValue))
++        return: 0
++    ---
+     int: status lmx_expr_int_of(value, @ a)
+     if: status != 0
+         return: status
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2
+@@ -343,7 +343,7 @@
+         token := lm_graph_p0_atom(nd)
+         word := c.lmx_graph_intern(lm_graph_p0_data(token), lm_graph_p0_length(token))
+     ---
+-    if: word != 0 && (word = state\w_plus || word = state\w_minus || word = state\w_deref || word = state\w_at || word = state\w_not)
++    if: word != 0 && (word = state\w_plus || word = state\w_minus || word = state\w_deref || word = state\w_at || word = state\w_not || word = c.lmx_graph_intern("~", 1U))
+         if: boundary[0] != 0
+             return: 2
+         status := lm_graph_build_expression(g, scope, cursor, 130, boundary, described, @ right)
+@@ -1892,7 +1892,7 @@
+         ---
+         # A prefix operator applied in the compact form `-(2 + 3)` is that operation, as everywhere in an expression
+         # (§3.3): the operator word and its operand, not a Frame named by a receiver. `@: name T` declares a reference.
+-        if: (frame\flags & c.LM_P0_FRAME_COLON) = 0U && (head = state\w_plus || head = state\w_minus || head = state\w_deref || head = state\w_at || head = state\w_not)
++        if: (frame\flags & c.LM_P0_FRAME_COLON) = 0U && (head = state\w_plus || head = state\w_minus || head = state\w_deref || head = state\w_at || head = state\w_not || head = c.lmx_graph_intern("~", 1U))
+             value := c.lmx_graph_word_of(g, head)
+             if: value = 0
+                 return: 1
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2
+@@ -1212,6 +1212,9 @@
+             c.fprintf(f, "        l2_t%d: 0 - l2_t%d\n", left, left)
+         if: word = state\w_not
+             c.fprintf(f, "        l2_t%d: (l2_t%d = 0)\n", left, left)
++        # ~x of a two's complement int, exact for every value.
++        if: word = c.lmx_graph_intern("~", 1U)
++            c.fprintf(f, "        l2_t%d: (0 - 1) - l2_t%d\n", left, left)
+         temp[0] := left
+         return: 0
+     if: tn[3] = 2U
+@@ -1225,8 +1228,10 @@
+             return: status
+         if: word = state\w_slash || word = state\w_percent
+             c.fprintf(f, "        if: l2_t%d = 0\n            %s\n", right, leave_failure)
+-        if: word = c.lmx_graph_intern("**", 2U)
+-            c.fprintf(f, "        if: lmx_expr_apply_int(lmx_graph_intern(\"**\", 2U), l2_t%d, l2_t%d, @ l2_t%d) != 0\n            %s\n", left, right, left, leave_failure)
++        # `**`, the shifts and & ^ | go through the one checked application, so a refused count or an unfit result leaves
++        # here exactly where the interpreter refuses.
++        if: word = c.lmx_graph_intern("**", 2U) || word = c.lmx_graph_intern("<<", 2U) || word = c.lmx_graph_intern(">>", 2U) || word = c.lmx_graph_intern("&", 1U) || word = c.lmx_graph_intern("^", 1U) || word = c.lmx_graph_intern("|", 1U)
++            c.fprintf(f, "        if: lmx_expr_apply_int(lmx_graph_intern(\"%s\", %uU), l2_t%d, l2_t%d, @ l2_t%d) != 0\n            %s\n", word, (cast: (unsigned) c.strlen(word)), left, right, left, leave_failure)
+         else:
+             c.fprintf(f, "        l2_t%d: l2_t%d %s l2_t%d\n", left, left, word, right)
+         ---
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -5818,6 +5818,19 @@
+     return: lmx_graph_operator_region(g, scope, group, 0U, n, out, matched)
+ end: lmx_graph_mixed_region
+ 
++# The words of the shifts and of the bitwise operators (infix) and of the complement (prefix): 1 or 0.
++fn: lmx_graph_bit_infix (char@: word) int
++    if: word = 0
++        return: 0
++    if: (word[0] = '<' || word[0] = '>') && word[1] = word[0] && word[2] = 0
++        return: 1
++    return: (cast: (int) ((word[0] = '&' || word[0] = '^' || word[0] = '|') && word[1] = 0))
++end: lmx_graph_bit_infix
++
++fn: lmx_graph_bit_prefix (char@: word) int
++    return: (cast: (int) (word != 0 && word[0] = '~' && word[1] = 0))
++end: lmx_graph_bit_prefix
++
+ fn: lmx_graph_group_expression (c.LmxGraph@: g; c.Lmx@: scope; @: raw) int
+     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+     c.Lmx@: value (cast: (c.Lmx@) raw)
+@@ -5852,11 +5865,13 @@
+         return: lmx_graph_group_expression(g, scope, child)
+     word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, value, 0U))
+     if: count = 2U
+-        return: (cast: (int) (word = state\w_plus || word = state\w_minus || word = state\w_not || word = state\w_deref || word = state\w_at))
++        return: (cast: (int) (word = state\w_plus || word = state\w_minus || word = state\w_not || word = state\w_deref || word = state\w_at || lmx_graph_bit_prefix(word) != 0))
+     if: count = 3U
+         if: word = state\w_assign || c.lmx_expr_compound_base(word) != 0
+             return: 1
+         word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, value, 1U))
++        if: lmx_graph_bit_infix(word) != 0
++            return: 1
+         return: (cast: (int) (word = state\w_apply || word = state\w_deref || word = state\w_index || word = state\w_plus || word = state\w_minus || word = state\w_star || word = state\w_slash || word = state\w_percent || word = state\w_eq || word = state\w_ne || word = state\w_lt || word = state\w_le || word = state\w_gt || word = state\w_ge || word = state\w_and || word = state\w_or))
+ return: 0
+ 
+@@ -16529,10 +16544,12 @@
+         return: 0
+     if: c.lmx_graph_count(value) = 2U
+         word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, value, 0U))
+-        return: (cast: (int) (word = state\w_plus || word = state\w_minus || word = state\w_not))
++        return: (cast: (int) (word = state\w_plus || word = state\w_minus || word = state\w_not || lmx_graph_bit_prefix(word) != 0))
+     if: c.lmx_graph_count(value) != 3U
+         return: 0
+     word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, value, 1U))
++    if: lmx_graph_bit_infix(word) != 0
++        return: 1
+     return: (cast: (int) (word = state\w_plus || word = state\w_minus || word = state\w_star || word = state\w_slash || word = state\w_percent || word = state\w_eq || word = state\w_ne || word = state\w_lt || word = state\w_le || word = state\w_gt || word = state\w_ge || word = state\w_and || word = state\w_or))
+ 
+ # The record a description is read from: a group of one around a record is read through it (a grouped value).

@@ -1,0 +1,86 @@
+folder	category	agent_recommended	a_files	a_bytes	b_files	b_bytes	c_files	c_bytes	total_files	big_files_over5MB	folder_over2000	topic_and_agent_conflict	top_b_reasons	top_c_reasons
+sol-scope-audit-6mQIUJ7R	agent-work	codex	2388	122310033	121039	8942273810	20425	312536880	143852	6	1	structural_call | 	.log:37209, .lm1:9230, dev/script_ports/haiku/p10/publish/docs/tools/tests/normalize_lmx_closers/cases/01_one_level.warnings:8990	(none):10802, .c:4619, .txt:2319
+sol-grammar-base-taj2874w	agent-work	codex	509	22536085	20166	364372000	7512	5836796	28187	8	1	p0_grammar | 	dev/script_ports/haiku/p10/publish/docs/tools/tests/normalize_lmx_closers/cases/01_one_level.warnings:6582, tree:5215, .log:1124	(none):7403, .json:67, .tsv:26
+astra-tensor-20261127	agent-work	astra	1950	40825833	2890	59735947	224	20930663	5064	1	1	misc | 	.png:82, .log:29, tests/doc_examples/retired/src/03_domain_and_persistence__094_find_by_id_implementation_comparision.b01.lm3:6	.json:140, .pdf:21, .xlsx:21
+opus-lw	agent-work	opus	0	0	1557801	125781214294	12	21291	1557813	352	1	misc | 	graph-part1:235645, graph-part2:234416, graph-part3:233819	.txt:9, .json:3
+coder-grammar-20261127	agent-work	coder	173	8638203	99836	5703097574	16445	478357878	116454	21	1	p0_grammar | 	graph-rows:28470, dev/script_ports/haiku/p10/publish/docs/tools/tests/normalize_lmx_closers/cases/01_one_level.warnings:13202, .log:5530	(none):14992, .c:808, .txt:454
+sonnet-callable-20261129	agent-work	sonnet	151	10834987	5072	347981066	131	4912620	5354	0	1	structural_call | 	graph-rows:960, .lm1:854, .log:832	.c:101, .json:13, .tsv:11
+sol-address-array-type-20261127	agent-work	codex	170	6916093	6114	119752965	288	102246175	6572	0	1	pointer_forms | 	.log:3804, .lm1:237, .h:110	.json:132, .txt:118, .c:30
+sonnet-double-20261129	agent-work	sonnet	0	0	2091	65379478	4	54614	2095	0	1	misc | 	render:2043, .lm1:48	.json:4
+opus-s2	agent-work	opus	0	0	178850	14483871053	1659	2841369	180509	12	1	misc | 	graph-rows:25221, graph-part3:24962, graph-part2:24913	.verdict:1330, .txt:232, .c:95
+sonnet-s1base	agent-work	sonnet	182	157398	592	31323715	180	1785173	954	0	0	misc | 	.log:333, .lm1:31, .exe:30	.txt:147, .c:30, .json:3
+sol-opened-admission-haiku	agent-work	haiku	41	1259565	210	130225	4	12554	255	0	0	structural_call | prefix=codex suffix=haiku	runs:210	.tsv:4
+opus-s1	agent-work	opus	20	5142	53016	4384113319	2175	1695347	55211	4	1	misc | 	graph-rows:41355, stage-s1k01:2792, stage-s1k02:2792	.verdict:1995, .txt:136, .c:41
+sonnet-physw	agent-work	sonnet	147	40911	902	1625288	10	45384	1059	0	0	misc | 	.log:848, .lm1:29, logs:25	.txt:10
+sol-expression-update-sonnet	agent-work	sonnet	45	135741	214	91428	4	8301	263	0	0	expressions | prefix=codex suffix=sonnet	logs:214	.txt:3, .tsv:1
+sol-call-segments-20261203-191835	agent-work	codex	1	788590	153	9243417	0	0	154	0	0	structural_call | 	tree:152, .log:1	
+sol-typed-updates-sonnet	agent-work	sonnet	56	854145	104	60870	5	2015	165	0	0	expressions | prefix=codex suffix=sonnet	logs:104	.txt:5
+sonnet-s2	agent-work	sonnet	42	129478	34	274490	46	169843	122	0	0	misc | 	.log:34	.txt:46
+sol-machine-call-assign-20261129	agent-work	codex	12	2646580	328	31307159	8	6005	348	0	0	structural_call | 	.lm1:200, .log:39, .exe:7	.c:7, .json:1
+test_migration	unclear	DECIDE	0	0	6806	9930776	83	160442	6889	0	1	test_migration | 	.log:6805, dev/script_ports/haiku/p10/publish/docs/tools/tests/normalize_lmx_closers/cases/01_one_level.warnings:1	.tsv:81, .txt:2
+sol-static-admission-haiku	agent-work	haiku	16	18676	96	61445	2	7423	114	0	0	structural_call | prefix=codex suffix=haiku	runs:96	.tsv:2
+astra-eight-inputs-deogh5sp	agent-work	astra	78	54300	54	78177	1	2868	133	0	0	misc | 	.log:53, dev/script_ports/haiku/p10/publish/docs/tools/tests/normalize_lmx_closers/cases/01_one_level.warnings:1	.json:1
+sonnet-cdouble-20261129	agent-work	sonnet	8	2643319	292	31172657	5	5845	305	0	0	misc | 	.lm1:194, .log:24, .h:4	.c:4, .json:1
+sol-comma-probes-sonnet	agent-work	sonnet	3	15884	441	63178934	102	3885336	546	0	0	expressions | prefix=codex suffix=sonnet	.log:288, .exe:48, .lm1:48	.txt:51, .c:48, .tsv:3
+sol-c-operators-sonnet	agent-work	sonnet	12	1554013	71	108841	34	13111	117	0	0	expressions | prefix=codex suffix=sonnet	logs:40, .log:31	.txt:33, .tsv:1
+sonnet-s0	agent-work	sonnet	36	6758	441	22271508	47	456165	524	0	0	misc | 	.log:372, .exe:22, .lm1:22	.c:22, .txt:21, .json:3
+sol-sys-operand-sonnet	agent-work	sonnet	6	14389	70	504278	0	0	76	0	0	structural_call | prefix=codex suffix=sonnet	logs:70	
+sol-signature-sonnet	agent-work	sonnet	12	19294	46	40234	0	0	58	0	0	structural_call | prefix=codex suffix=sonnet	logs:46	
+sol-declaration-controls-haiku	agent-work	haiku	8	10456	33	16965	2	3272	43	0	0	structural_call | prefix=codex suffix=haiku	runs:33	.tsv:2
+sol-required-actual-sonnet	agent-work	sonnet	7	861691	34	52944	3	1483	44	0	0	structural_call | prefix=codex suffix=sonnet	logs:33, steps/witnesses/expression-grouping-20261203/assignment-required-effects.lm3:1	.txt:2, .tsv:1
+sol-expression-compact-update-haiku	agent-work	haiku	11	11567	24	455819	1	1175	36	0	0	expressions | prefix=codex suffix=haiku	runs:23, dev/pointer_forms/sonnet/src/l2src/p0_parser.lm2:1	.txt:1
+sol-compile-diagnostics-haiku	agent-work	haiku	4	13571	31	23566	3	2646	38	0	0	misc | prefix=codex suffix=haiku	runs:31	.tsv:2, .txt:1
+sol-compiled-compound-haiku	agent-work	haiku	6	9806	30	19340	0	0	36	0	0	structural_call | prefix=codex suffix=haiku	runs:30	
+sol-typed-expression-tree-sonnet	agent-work	sonnet	23	869138	36	38104	2	1486	61	0	0	expressions | prefix=codex suffix=sonnet	logs:18, .log:18	.txt:1, .tsv:1
+sol-dense-literal-haiku	agent-work	haiku	1	6466	21	5494	1	1247	23	0	0	expressions | prefix=codex suffix=haiku	runs:14, steps/witnesses/expression-grouping-20261203/dense-array/control_int_same_shape.lm3:1, steps/witnesses/expression-grouping-20261203/dense-array/control_no_values.lm3:1	.tsv:1
+sol-sys-compile-haiku	agent-work	haiku	2	10104	29	77266	2	3152	33	0	0	structural_call | prefix=codex suffix=haiku	runs:29	.tsv:2
+sol-scope-inert-sonnet	agent-work	sonnet	19	5584842	0	0	1	477	20	0	0	structural_call | prefix=codex suffix=sonnet		.tsv:1
+sol-opened-admission-sonnet	agent-work	sonnet	17	1783893	0	0	3	1573	20	0	0	structural_call | prefix=codex suffix=sonnet		.tsv:1, .proposed:1, .lines:1
+sol-s5-expression-20261203-191432-acceptance	agent-work	codex	8	4782	1896	74164	1970	480547	3874	0	1	expressions | 	dev/script_ports/haiku/p10/publish/docs/tools/tests/normalize_lmx_closers/cases/01_one_level.warnings:1632, steps/handoff/coder-20261129/p0mix-a4/fixtures/nested_square_index.lmx.check.out:248, .log:16	(none):1964, .tsv:6
+sol-assignment-result-sonnet	agent-work	sonnet	7	16097	15	17056	0	0	22	0	0	expressions | prefix=codex suffix=sonnet	logs:15	
+codex-s2k01-final-trace-i4q42zko	agent-work	codex	6	1290	0	0	6	29959	12	0	0	misc | 		.txt:6
+sol-call-argument-three-modes	agent-work	codex	4	1048	108	14244951	25	284591	137	0	0	structural_call | 	.log:72, .exe:12, .lm1:12	.c:12, .verdict:6, .txt:6
+codex-s2k01-verify-otclk1pm	agent-work	codex	6	18992	12	10244	5	22818	23	0	0	s5_build | 	.log:12	.txt:5
+codex-s1k04-verify-uqq1go01	agent-work	codex	6	12156	0	0	5	33146	11	0	0	s5_build | 		.txt:5
+sol-structural-writes-haiku	agent-work	haiku	3	5711	9	4376	1	887	13	0	0	structural_call | prefix=codex suffix=haiku	runs:9	.tsv:1
+codex-s1-caller-lookup-xd2f3unb	agent-work	codex	5	890	0	0	5	4694	10	0	0	structural_call | 		.txt:5
+sol-expression-update-haiku	agent-work	haiku	9	7995	7	3579	0	0	16	0	0	expressions | prefix=codex suffix=haiku	.log:7	
+sol-call-segments-fixed-numeric	agent-work	codex	8	4782	8	12156	1	406	17	0	0	structural_call | 	.log:8	.tsv:1
+sonnet-diag-20261129	agent-work	sonnet	5	5373764	3	2828270	0	0	8	0	0	misc | 	selfbuild/src/l2src/l2_frontend_core.lm2:1, selfbuild/src/l2src/l2_frontend_emit.lm2:1, steps/handoff/coder-20261129/p0mix-a4/dry/selfbuild/tools/build.lm2:1	
+sol-p0-selfbuild-haiku	agent-work	haiku	8	813976	0	0	0	0	8	0	0	p0_grammar | prefix=codex suffix=haiku		
+sol-compiled-signature-haiku	agent-work	haiku	4	29113	6	2399	0	0	10	0	0	structural_call | prefix=codex suffix=haiku	runs:6	
+sol-arrow-haiku	agent-work	haiku	7	34792	1	22	1	1535	9	0	0	misc | prefix=codex suffix=haiku	tests/doc_examples/src/ARROW_EXAMPLES.b18.lm3:1	.json:1
+sonnet-ptr	agent-work	sonnet	7	775	2	3244	0	0	9	0	0	misc | 	.out:2	
+sonnet-p12	agent-work	sonnet	7	2863147	0	0	0	0	7	0	0	misc | 		
+sol-typed-updates-haiku	agent-work	haiku	6	9012	0	0	1	1278	7	0	0	expressions | prefix=codex suffix=haiku		.tsv:1
+sol-sys-lexical-sonnet	agent-work	sonnet	6	893761	0	0	1	591	7	0	0	structural_call | prefix=codex suffix=sonnet		.tsv:1
+sol-sys-compile-sonnet	agent-work	sonnet	6	1174393	0	0	1	276	7	0	0	structural_call | prefix=codex suffix=sonnet		.tsv:1
+sonnet-s3-20261129	agent-work	sonnet	2	96374	6	2091344	0	0	8	0	0	misc | 	inputs.sha256:2, steps/handoff/coder-20261129/p0mix-a4/dry/selfbuild/tools/build.lm2:1, dev/structural_call/sonnet/s3/to_fable2_fast_build.md:1	
+sol-typed-operand-paths-sonnet	agent-work	sonnet	5	876356	0	0	1	542	6	0	0	expressions | prefix=codex suffix=sonnet		.tsv:1
+sol-static-admission-sonnet	agent-work	sonnet	5	906612	0	0	1	551	6	0	0	structural_call | prefix=codex suffix=sonnet		.tsv:1
+sol-dense-literal-sonnet	agent-work	sonnet	5	307937	0	0	1	256	6	0	0	expressions | prefix=codex suffix=sonnet		.tsv:1
+astra-explicit-refs-20261203-04	agent-work	astra	1	6387	0	0	6	10935606	7	1	0	misc | 		.tsv:3, .txt:2, .json:1
+sonnet-traces-20261129	agent-work	sonnet	1	36	0	0	4	45081	5	0	0	misc | 		.txt:4
+sol-joined-actual-review-sonnet	agent-work	sonnet	4	57046	0	0	1	367	5	0	0	structural_call | prefix=codex suffix=sonnet		.tsv:1
+sol-declaration-scope-sonnet	agent-work	sonnet	4	874602	0	0	1	531	5	0	0	structural_call | prefix=codex suffix=sonnet		.tsv:1
+sol-compiled-carry-haiku	agent-work	haiku	5	8516	0	0	0	0	5	0	0	structural_call | prefix=codex suffix=haiku		
+sol-sys-operand-haiku	agent-work	haiku	4	8298	0	0	0	0	4	0	0	structural_call | prefix=codex suffix=haiku		
+sol-p0-goldens-RrnVHcxk	agent-work	codex	0	0	8	3494	6	334059	14	0	0	p0_grammar | 	dev/script_ports/haiku/p10/publish/docs/tools/tests/normalize_lmx_closers/cases/01_one_level.warnings:3, tests/parser/current/assign_group_call_semicolon.lmx:1, tests/parser/current/semicolon_nested_segments.lmx:1	(none):3, .json:2, .tsv:1
+sol-declaration-native-sonnet	agent-work	sonnet	4	305594	0	0	0	0	4	0	0	structural_call | prefix=codex suffix=sonnet		
+sol-assignment-plan-haiku	agent-work	haiku	4	6154	0	0	0	0	4	0	0	expressions | prefix=codex suffix=haiku		
+p12-baseline-355ez89v	unclear	DECIDE	4	542	8	2200	1	2491	13	0	0	misc | 	.stderr:4, .stdout:4	.json:1
+sol-compiled-carry-sonnet	agent-work	sonnet	2	5761	0	0	1	1629	3	0	0	structural_call | prefix=codex suffix=sonnet		.c:1
+sol-compiled-args-haiku	agent-work	haiku	2	3694	0	0	0	0	2	0	0	structural_call | prefix=codex suffix=haiku		
+opus-s3	agent-work	opus	0	0	2270	47911675	4	26000	2274	0	1	misc | 	stage-s3-01:2236, .log:20, .out:3	.c:2, .txt:2
+codex-s2-null-parent-actual-lmqe93un	agent-work	codex	2	612	3	1953	0	0	5	0	0	structural_call | 	.log:2, .err:1	
+sol-scope-haiku-compile.md	agent-work	MISSING	0	0	0	0	0	0	0	0	0	
+sol-scope-existing-l1-recheck	agent-work	codex	0	0	11	71376	0	0	11	0	0	structural_call | 	.log:6, .lm1:4, steps/witnesses/opus-2911-shallow-copy-20261203/emitted-methods-scscope9.tsv:1	
+sol-native-aot-haiku.md	agent-work	MISSING	0	0	0	0	0	0	0	0	0	
+sol-docmerge-20261129	agent-work	codex	0	0	0	0	4	249730	4	0	0	shallow_copy | 		.json:3, .txt:1
+sol-compiled-compound-sonnet	agent-work	sonnet	1	12818	0	0	0	0	1	0	0	structural_call | prefix=codex suffix=sonnet		
+sol-compiled-args-sonnet	agent-work	sonnet	1	8981	0	0	0	0	1	0	0	structural_call | prefix=codex suffix=sonnet		
+sol-comma-check-sol-comma-20261203-185208	agent-work	codex	0	0	8	21336	1	338	9	0	0	expressions | 	.log:8	.tsv:1
+sol-call-segments-fixed	agent-work	codex	0	0	2	1470	1	81	3	0	0	structural_call | 	.log:2	.tsv:1
+sol-call-segments-baseline	agent-work	codex	0	0	2	1618	1	84	3	0	0	structural_call | 	.log:2	.tsv:1
+helper-28nov2-audit-20261128	agent-work	helper	1	12511	0	0	0	0	1	0	0	misc | 		
+haiku-pf-novalue-lines.tsv	agent-work	MISSING	0	0	0	0	0	0	0	0	0	

@@ -1,0 +1,9 @@
+@: F (
+    unsigned: a 3U
+    return: int
+    body:
+        return: 7
+    end: body
+)
+send: exit(exit_code: F\body(); stdout: ""; stderr: "")
+return

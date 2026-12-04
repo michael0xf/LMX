@@ -1,0 +1,12 @@
+from pathlib import Path
+import sys, shutil
+root=Path.cwd()
+kit=root/'dev/pointer_forms/codex/p2911'
+sys.path.insert(0,str(kit))
+from check_compiled_return_contract import check_nested_replacement
+label='s5-compiled-arguments-v4-20261204-041835'
+stage=root/'build2/opus-lw'/f'stage-{label}'
+prefix=f'opus-{label}'
+out=root/'build2/sol-scope-audit-6mQIUJ7R/nested-replacement-v4'
+cc=[shutil.which('gcc'), '-std=c99', '-I', stage/'headers', '-Werror=implicit-function-declaration']
+check_nested_replacement(stage, stage/f'{prefix}-feh01', stage/f'{prefix}-rt02/driver.o', out, cc, stage/f'{prefix}-graph02/graph_trans-prod.exe')

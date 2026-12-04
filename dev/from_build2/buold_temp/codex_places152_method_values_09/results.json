@@ -1,0 +1,53 @@
+[
+    {
+        "ExpectedBodyEntries":  0,
+        "Case":  "method",
+        "RuntimeSha256":  "C72CD47891E940F8A472A72A8AD17BE26976136430B51730704AFFBAD254DBE1",
+        "ExeSha256":  "5DA71721532593D18BF86D02F07774936C06B22CB3B4A08FEE8C8893609C18D4",
+        "ReusedUnitObject":  false,
+        "ObjectSha256":  "157A180D8E006562CCBAAD3DB1C1C3237FFC1C44290488E2A83D5A26AE68AE53",
+        "FreshUnitCCompile":  true,
+        "Runtime":  "production",
+        "Diagnostic":  "l2_eternal_driver: 13 checks, 0 roots\r\n",
+        "Success":  true,
+        "ActualExit":  0,
+        "ActualBodyEntries":  0,
+        "Mode":  "native",
+        "RootMode":  0,
+        "Exe":  "method-native-production.exe"
+    },
+    {
+        "ExpectedBodyEntries":  0,
+        "Case":  "method",
+        "RuntimeSha256":  "FB4F2E5984A175C0C26C814069D409BFA58FB5072B0D90D78479EA1E96E4B99C",
+        "ExeSha256":  "9B61649D9F1A88F022A5478EDFC33383A81AF19455A5E08D94A0FEE3FFF35570",
+        "ReusedUnitObject":  false,
+        "ObjectSha256":  "157A180D8E006562CCBAAD3DB1C1C3237FFC1C44290488E2A83D5A26AE68AE53",
+        "FreshUnitCCompile":  true,
+        "Runtime":  "observed",
+        "Diagnostic":  "l2_eternal_driver: 13 checks, 0 roots\r\n",
+        "Success":  true,
+        "ActualExit":  0,
+        "ActualBodyEntries":  0,
+        "Mode":  "native",
+        "RootMode":  0,
+        "Exe":  "method-native-observed.exe"
+    },
+    {
+        "ExpectedBodyEntries":  0,
+        "Case":  "method",
+        "RuntimeSha256":  "C72CD47891E940F8A472A72A8AD17BE26976136430B51730704AFFBAD254DBE1",
+        "ExeSha256":  "69D23A7D7216FB21DFC698A13D7295951F6B0FE98B822AE16C162BE64B2C8A61",
+        "ReusedUnitObject":  false,
+        "ObjectSha256":  "FA71FEC3E1F7B1242F3B512432F594A4D509B77A09BDC10B050D14F6A7349FFF",
+        "FreshUnitCCompile":  true,
+        "Runtime":  "production",
+        "Diagnostic":  "lmx: walk error: INVALID\r\n",
+        "Success":  false,
+        "ActualExit":  3,
+        "ActualBodyEntries":  0,
+        "Mode":  "forced",
+        "RootMode":  0,
+        "Exe":  "method-forced-production.exe"
+    }
+]

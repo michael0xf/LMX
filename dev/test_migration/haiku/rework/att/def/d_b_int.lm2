@@ -1,0 +1,4 @@
+include: "<stdlib.h>"
+define: L2Tm int
+send: exit(exit_code: 7; stdout: ""; stderr: "")
+return

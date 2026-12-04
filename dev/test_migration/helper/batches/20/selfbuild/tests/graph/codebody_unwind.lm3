@@ -1,0 +1,45 @@
+# Witness (HG2-A VIS): `late` объявлен до употребления; запись в голое late — локал вызова,
+# finally пишет поле данных явно (data\late := late + 1), после 5 (пин сохранён).
+# Ожидание (вывод из текста): result = 7, held = 4, after = 5, fields = 0
+# (inert\data полей не имеет — ветвь с объявлением не поле данных).
+# Перевод: тела — дочерние delayed:/cleanup:/inert: областей; data\late — явный путь Cleanup\late;
+# локалы CODE (int: late в finally, phantom в ветви) остаются в CODE; публикация через Observed.
+# Прогон не выполнялся (sonnet-02 п.3): только черновик.
+@: Observed (
+    int: result 0
+    int: held 0
+    int: after 0
+    int: fields 0
+)
+@: Delayed (
+    return: int
+    delayed:
+        int: late 0
+        if: 0 ()
+        else: (late := 7)
+        return: late
+)
+@: Cleanup (
+    int: late 0
+    return: int
+    cleanup:
+        late := 4
+        finally: (int: late; Cleanup\late := late + 1)
+        return: late
+)
+@: Inert (
+    inert:
+        if: 0 ()
+        else: ((int: phantom 7; missing()))
+)
+@: main_case (
+    main:
+        int: k 0
+        Observed\result := Delayed\delayed()
+        Observed\held := Cleanup\cleanup()
+        Observed\after := Cleanup\late
+        Inert\inert()
+        Observed\fields := length(Inert)
+    end: main
+)
+main_case\main()

@@ -1,0 +1,20 @@
+# Witness: the declarations of marks_data_dynamic_private without private: a callable reads them as names of its caller (пин: seen 12).
+# Перевод (правило 48): имена в данных main; peek читает свободные имена.
+@: Observed (
+    int: seen 0
+)
+@: PeekArea (
+    return: int
+    peek(
+        return: a * 10 + b
+    )
+)
+@: main_case (
+    int: a 1
+    int: b 2
+    main:
+        int: k 0
+        Observed\seen := PeekArea\peek()
+    end: main
+)
+main_case\main()

@@ -1,0 +1,16 @@
+case	source	entry	expected_answer	answer	expected	actual	verdict
+numeric-name-native-controls	numeric-name-native-controls		ok	ok	{'incremented': 4, 'sum': 6, 'from_right': 4, 'folded': 5}	{'incremented': 4, 'sum': 6, 'from_right': 4, 'folded': 5}	PASS
+numeric-update-native-controls	numeric-update-native-controls		ok	ok	{'prior_unsigned': 3, 'next_unsigned': 5, 'prior_size': 3000000000, 'next_size': 2999999998, 'wide_sum': 3000000000}	{'prior_unsigned': 3, 'next_unsigned': 5, 'prior_size': 3000000000, 'next_size': 2999999998, 'wide_sum': 3000000000}	PASS
+grouped_literal	numeric-operand-shapes	Trial\grouped_literal	ok	ok	{'value': 4, 'truth_value': 0, 'calls': 0}	{'value': 4, 'truth_value': 0, 'calls': 0}	PASS
+grouped_name	numeric-operand-shapes	Trial\grouped_name	ok	ok	{'value': 4, 'truth_value': 0, 'calls': 0}	{'value': 4, 'truth_value': 0, 'calls': 0}	PASS
+suffix	numeric-operand-shapes	Trial\suffix	ok	ok	{'value': 4, 'truth_value': 0, 'calls': 0}	{'value': 4, 'truth_value': 0, 'calls': 0}	PASS
+path_value	numeric-operand-shapes	Trial\path_value	ok	ok	{'value': 4, 'truth_value': 0, 'calls': 0}	{'value': 4, 'truth_value': 0, 'calls': 0}	PASS
+index_value	numeric-operand-shapes	Trial\index_value	ok	ok	{'value': 4, 'truth_value': 0, 'calls': 0}	{'value': 4, 'truth_value': 0, 'calls': 0}	PASS
+dereferenced	numeric-operand-shapes	Trial\dereferenced	ok	ok	{'value': 4, 'truth_value': 0, 'calls': 0}	{'value': 4, 'truth_value': 0, 'calls': 0}	PASS
+call_value	numeric-operand-shapes	Trial\call_value	ok	ok	{'value': 4, 'truth_value': 0, 'calls': 1}	{'value': 4, 'truth_value': 0, 'calls': 1}	PASS
+comparison	numeric-operand-shapes	Trial\comparison	ok	ok	{'value': 0, 'truth_value': 1, 'calls': 0}	{'value': 0, 'truth_value': 1, 'calls': 0}	PASS
+truth	numeric-operand-shapes	Trial\truth	ok	ok	{'value': 0, 'truth_value': 1, 'calls': 0}	{'value': 0, 'truth_value': 1, 'calls': 0}	PASS
+pointer_field	numeric-pointer-contract	Trial\pointer_field	run-1	run-1	{'value': 0}	{'value': 0}	PASS
+explicit_pointer_field	numeric-pointer-contract	Trial\explicit_pointer_field	ok	ok	{'value': 4}	{'value': 4}	PASS
+structure_index	numeric-pointer-contract	Trial\structure_index	run-1	run-1	{'value': 0}	{'value': 0}	PASS
+short_deref	numeric-pointer-contract	Trial\short_deref	ok	ok	{'value': 4}	{'value': 4}	PASS

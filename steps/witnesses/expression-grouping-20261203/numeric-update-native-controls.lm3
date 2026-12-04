@@ -1,0 +1,21 @@
+(
+    Observed:
+        unsigned: prior_unsigned 0U
+        unsigned: next_unsigned 0U
+        size_t: prior_size 0
+        size_t: next_size 0
+        size_t: wide_sum 0
+)
+
+sub: main ()
+    @: shared node[0]
+    unsigned: u 3U
+    size_t: z 3000000000U
+    shared\Observed\prior_unsigned := u++
+    shared\Observed\next_unsigned := ++u
+    shared\Observed\prior_size := z--
+    shared\Observed\next_size := --z
+    shared\Observed\wide_sum := z + 1 + 1
+end: main
+
+main()

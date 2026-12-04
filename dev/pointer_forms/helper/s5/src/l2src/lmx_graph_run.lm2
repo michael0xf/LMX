@@ -638,14 +638,75 @@ fn: lmx_graph_work_open_declaration (c.LmxGraph@: g; c.LmxGraphWork@@: place) in
     return: 0
 end: lmx_graph_work_open_declaration
 
+# A numeric consumer retains the reached operand's type. Declaration
+# operands still receive the source slot, so their writer sees the same place.
+fn: lmx_graph_operator_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: holder; size_t: slot; c.LmxWalkValue@: out) int
+    @: written void c.lmx_graph_get_in(g, holder, slot)
+    @: raw void lmx_graph_ungroup(g, written)
+    @: cell void 0
+    char@: name c.lmx_graph_word_text(g, raw)
+    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+    char@: middle 0
+    int: kind c.lmx_graph_kind(g, raw)
+    int: number 0
+    int: matched 0
+    int: ty 0
+    int: status lmx_graph_declaration_value(g, scope, written, holder, slot, out, @ matched)
+    if: status != 0 || matched != 0
+        return: status
+    if: name != 0
+        return: lmx_graph_numeric_name(g, scope, name, out)
+    if: kind = 4 && c.lmx_graph_count((cast: (c.Lmx@) raw)) = 3U
+        middle := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 1U))
+    ---
+    if: c.lmx_expr_is_chain(g, raw) != 0 && middle != state\w_eq
+        return: lmx_graph_eval_chain_value(g, scope, (cast: (c.Lmx@) raw), out)
+    int: slot_read (cast: (int) (middle = state\w_index || middle = state\w_deref))
+    if: slot_read != 0 || c.lmx_graph_application_parts(g, raw, 0, 0, 0) != 0 || kind = 10 || (kind = 0 && lmx_graph_scalar_pool(g, raw) != 0)
+        if: slot_read != 0
+            status := lmx_graph_eval_value(g, scope, raw, @ cell)
+            if: status != 0
+                return: status
+            # An index of a Structure provides an address. The numeric consumer
+            # can read that slot only when it directly holds a numeric value.
+            status := lmx_graph_store_source(g, cell, out)
+        else:
+            status := lmx_graph_eval_record(g, scope, raw, out)
+        ---
+        if: status != 0
+            return: status
+        if: out\kind = c.LMX_WALK_VALUE_FOREIGN && out\scalar_abi != 0
+            ty := c.lmx_graph_scalar_type((cast: (const: c.LmxScalarABI@) out\scalar_abi))
+            if: ty != c.LMX_TYPE_NONE && ty != c.LMX_TYPE_FOREIGN
+                return: lmx_graph_result_receive_as(g, ty, (cast: (@) out\scalar_abi), out)
+        ---
+        if: c.lmx_walk_value_numeric(out) = c.LMX_WALK_OK
+            return: 0
+        if: slot_read != 0
+            status := c.lmx_graph_int_value(g, cell, @ number)
+        else:
+            status := lmx_graph_result_int(g, out, @ number)
+        ---
+    else:
+        status := lmx_graph_eval_number(g, scope, written, @ number)
+    ---
+    if: status != 0
+        return: status
+    return: c.lmx_expr_make_int(number, out)
+end: lmx_graph_operator_value
+
 # Each leaf keeps the lexical scope of the link that supplied it. A DATA group
 # handed to a selected pointer keeps its address; a number reader requests VALUE.
-fn: lmx_graph_occurrence_leaf (c.LmxGraph@: g; c.Lmx@: scope; size_t@: tree; @@: place; int@: number) int
+fn: lmx_graph_occurrence_leaf (c.LmxGraph@: g; c.Lmx@: scope; size_t@: tree; @@: place; int@: number; c.LmxWalkValue@: numeric) int
     c.Lmx@: origin (cast: (c.Lmx@) tree[4U])
     c.LmxActivation@: active (cast: (c.LmxActivation@) g\arena\activation)
     c.LmxGraphFrame@: frame 0
+    @: raw void c.lmx_graph_get_in(g, (cast: (c.Lmx@) tree[3]), tree[1])
+    int: temporary 0
     int: prior_reading 0
     int: status 0
+    if: numeric != 0
+        number := @ temporary
     if: origin != 0
         scope := origin
         if: active != 0 && active\frame != 0
@@ -654,24 +715,30 @@ fn: lmx_graph_occurrence_leaf (c.LmxGraph@: g; c.Lmx@: scope; size_t@: tree; @@:
             frame\reading_link_fields := 1
         ---
     ---
-    if: tree[5U] != 0U
-        status := lmx_graph_obtain_leaf(g, scope, c.lmx_graph_get_in(g, (cast: (c.Lmx@) tree[3]), tree[1]), place, number)
+    if: tree[5U] = 0U && numeric != 0
+        status := lmx_graph_operator_value(g, scope, (cast: (c.Lmx@) tree[3]), tree[1], numeric)
     else:
-        if: place != 0
-            @: raw void c.lmx_graph_get_in(g, (cast: (c.Lmx@) tree[3]), tree[1])
-            # Preserve a DATA group; an expression or place keeps its ordinary address reading.
-            if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_application_parts(g, raw, 0, 0, 0) = 0 && lmx_graph_group_expression(g, scope, raw) = 0
-                place[0] := lmx_graph_expression_group(g, scope, raw)
-            else:
-                status := lmx_graph_eval_value(g, scope, raw, place)
-            ---
+        if: tree[5U] != 0U
+            status := lmx_graph_obtain_leaf(g, scope, raw, place, number)
         else:
-            if: scope != 0
-                status := lmx_graph_eval(g, scope, (cast: (c.Lmx@) tree[3]), tree[1], tree[1] + 1U, number)
+            if: place != 0
+                # Preserve a DATA group; an expression or place keeps its ordinary address reading.
+                if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_application_parts(g, raw, 0, 0, 0) = 0 && lmx_graph_group_expression(g, scope, raw) = 0
+                    place[0] := lmx_graph_expression_group(g, scope, raw)
+                else:
+                    status := lmx_graph_eval_value(g, scope, raw, place)
+                ---
             else:
-                status := lmx_graph_eval_number(g, scope, c.lmx_graph_get_in(g, (cast: (c.Lmx@) tree[3]), tree[1]), number)
+                if: scope != 0
+                    status := lmx_graph_eval(g, scope, (cast: (c.Lmx@) tree[3]), tree[1], tree[1] + 1U, number)
+                else:
+                    status := lmx_graph_eval_number(g, scope, c.lmx_graph_get_in(g, (cast: (c.Lmx@) tree[3]), tree[1]), number)
+                ---
             ---
         ---
+    ---
+    if: status = 0 && numeric != 0 && tree[5U] != 0U
+        status := c.lmx_expr_make_int(temporary, numeric)
     ---
     if: frame != 0
         frame\reading_link_fields := prior_reading
@@ -704,7 +771,7 @@ fn: lmx_graph_load_side (c.LmxGraph@: g; c.LmxGraphWork@@: place) int
     ---
     if: status = 0
         if: tree[0] = 0U
-            status := lmx_graph_occurrence_leaf(g, (cast: (c.Lmx@) side\scope), tree, @ target, 0)
+            status := lmx_graph_occurrence_leaf(g, (cast: (c.Lmx@) side\scope), tree, @ target, 0, 0)
         else:
             c.lmx_walk_value_clear(@ value)
             status := lmx_graph_eval_tree(g, (cast: (c.Lmx@) side\scope), tree, @ value)
@@ -2865,14 +2932,13 @@ fn: lmx_graph_number_from_group (c.LmxGraph@: g; c.Lmx@: source; int@: out) int
     return: status
 end: lmx_graph_number_from_group
 
-# A bare int name reads the current working value before caller bindings and lexical graph data. Explicit paths
-# read the source graph. Argument operands snapshot the local value before a later actual can change it.
-fn: lmx_graph_named_int (c.LmxGraph@: g; c.Lmx@: scope; char@: name; int@: out) int
+# Read the binding once. A leaf's numeric representation belongs to its
+# primitive type, and a written group keeps its existing demanded reading.
+fn: lmx_graph_numeric_name (c.LmxGraph@: g; c.Lmx@: scope; char@: name; c.LmxWalkValue@: out) int
     c.LmxGraphWork@: row 0
     @: value void 0
-    int: status 0
-    # A read is a use of the name: its binding is chosen now (the book, #binding-fallback, #binding-chain).
-    status := lmx_graph_input_take(g, name)
+    int: number 0
+    int: status lmx_graph_input_take(g, name)
     if: status != 0
         return: status
     value := lmx_graph_resolve_binding_context(g, scope, name, @ row, 1, @ status)
@@ -2882,46 +2948,45 @@ fn: lmx_graph_named_int (c.LmxGraph@: g; c.Lmx@: scope; char@: name; int@: out) 
         status := lmx_graph_work_load(g, @ row)
         if: status != 0
             return: status
-        # L1.3: the row cell of an int declaration is a leaf; the numeric read goes by the
-        # restorer, and the leaf's NUMBER answers.
-        if: c.lmx_graph_kind(g, (cast: (@) row\cell)) = 10
-            c.LmxWalkValue: leaf_value
-            if: c.lmx_graph_leaf_walk_value(g, (cast: (@) row\cell), @ leaf_value) != 0
-                return: 4
-            # L1.3: the read rule -- a read of an absent value refuses 5 at the read.
-            if: leaf_value\present = 0
-                return: 5
-            if: leaf_value\kind != c.LMX_WALK_VALUE_NUMBER
-                if: c.lmx_type_base(leaf_value\type) = c.LMX_TYPE_LMX
-                    return: lmx_graph_result_int(g, @ leaf_value, out)
-                return: 4
-            \out := leaf_value\number
-            return: 0
-        if: c.lmx_graph_kind(g, (cast: (@) row\cell)) = 4
-            return: lmx_graph_number_from_group(g, (cast: (c.Lmx@) row\cell), out)
-        if: lmx_graph_scalar_pool(g, (cast: (@) row\cell)) != 0 || lmx_graph_own_kind(g, (cast: (@) row\cell)) != 1
-            return: 4
-        out[0] := row\number
-        return: 0
+        value := row\cell
+    ---
     if: value = 0
         return: 3
-    # L1.3: a resolved leaf reads by the restorer, as the row route does.
     if: c.lmx_graph_kind(g, value) = 10
-        c.LmxWalkValue: leaf_value
-        if: c.lmx_graph_leaf_walk_value(g, value, @ leaf_value) != 0
-            return: 4
-        # L1.3: the read rule -- a read of an absent value refuses 5 at the read.
-        if: leaf_value\present = 0
+        status := c.lmx_graph_leaf_walk_value(g, value, out)
+        if: status != 0
+            return: status
+        if: out\present = 0
             return: 5
-        if: leaf_value\kind != c.LMX_WALK_VALUE_NUMBER
-            if: c.lmx_type_base(leaf_value\type) = c.LMX_TYPE_LMX
-                return: lmx_graph_result_int(g, @ leaf_value, out)
+        if: out\kind = c.LMX_WALK_VALUE_NUMBER
+            return: 0
+        if: c.lmx_type_base(out\type) != c.LMX_TYPE_LMX
             return: 4
-        \out := leaf_value\number
-        return: 0
-    if: c.lmx_graph_kind(g, value) = 4
-        return: lmx_graph_number_from_group(g, (cast: (c.Lmx@) value), out)
-    return: c.lmx_graph_value_int(g, value, out)
+        status := lmx_graph_result_int(g, out, @ number)
+    else:
+        if: c.lmx_graph_kind(g, value) = 4
+            status := lmx_graph_number_from_group(g, (cast: (c.Lmx@) value), @ number)
+        else:
+            if: row != 0
+                if: lmx_graph_scalar_pool(g, value) != 0 || lmx_graph_own_kind(g, value) != 1
+                    return: 4
+                number := row\number
+            else:
+                status := c.lmx_graph_value_int(g, value, @ number)
+            ---
+        ---
+    ---
+    if: status != 0
+        return: status
+    return: c.lmx_expr_make_int(number, out)
+end: lmx_graph_numeric_name
+
+fn: lmx_graph_named_int (c.LmxGraph@: g; c.Lmx@: scope; char@: name; int@: out) int
+    c.LmxWalkValue: value
+    int: status lmx_graph_numeric_name(g, scope, name, @ value)
+    if: status != 0
+        return: status
+    return: lmx_graph_result_int(g, @ value, out)
 end: lmx_graph_named_int
 
 # A value reader retains refusal status for a deferred place. Classification
@@ -6203,7 +6268,7 @@ fn: lmx_graph_consume_stream (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: holder; siz
     ---
     if: status = 0
         if: tree[0] = 0U && (place != 0 || number != 0)
-            status := lmx_graph_occurrence_leaf(g, scope, tree, place, number)
+            status := lmx_graph_occurrence_leaf(g, scope, tree, place, number, 0)
         else:
             status := lmx_graph_eval_tree(g, scope, tree, out)
             if: status = 0 && place != 0
@@ -11390,9 +11455,20 @@ fn: lmx_graph_eval_value (c.LmxGraph@: g; c.Lmx@: scope; @: raw; @@: out) int
                             out[0] := value
                             return: 0
                         ---
-                        status := lmx_graph_eval_number(g, scope, raw, @ number)
-                        if: status != 0
-                            return: status
+                        word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, expression, 1U))
+                        if: c.lmx_expr_is_chain(g, raw) != 0 && word != state\w_eq
+                            status := lmx_graph_eval_chain_value(g, scope, expression, @ result)
+                            if: status != 0
+                                return: status
+                            if: result\kind != c.LMX_WALK_VALUE_NUMBER || c.lmx_type_base(result\type) != c.LMX_TYPE_INT
+                                return: lmx_graph_result_cell(g, @ result, out)
+                            ---
+                            number := result\number
+                        else:
+                            status := lmx_graph_eval_number(g, scope, raw, @ number)
+                            if: status != 0
+                                return: status
+                        ---
                         value := c.lmx_graph_int(g, number)
                         if: value = 0
                             return: 4
@@ -11494,13 +11570,27 @@ fn: lmx_graph_eval_choice (c.LmxGraph@: g; c.Lmx@: scope; size_t@: right; int: t
     return: status
 end: lmx_graph_eval_choice
 
+# An original integer literal without a suffix can adopt its neighbour's type.
+fn: lmx_graph_contextualize_operand (c.LmxGraph@: g; size_t@: operand; c.LmxWalkValue@: typed; c.LmxWalkValue@: candidate) int
+    @: raw void 0
+    if: operand = 0 || operand[0] != 0U || operand[5U] != 0U || c.lmx_walk_value_numeric(typed) != c.LMX_WALK_OK || c.lmx_type_base(typed\type) = c.LMX_TYPE_INT
+        return: 0
+    if: candidate\kind != c.LMX_WALK_VALUE_NUMBER || c.lmx_type_base(candidate\type) != c.LMX_TYPE_INT || candidate\number < 0
+        return: 0
+    raw := lmx_graph_ungroup(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) operand[3U]), operand[1U]))
+    if: c.lmx_graph_kind(g, raw) = 1 && c.lmx_graph_name_of(g, raw) = 0
+        if: c.lmx_walk_value_lit(candidate, (cast: (ullong) candidate\number), 0, 0) != c.LMX_WALK_OK
+            return: 4
+    ---
+    return: 0
+end: lmx_graph_contextualize_operand
+
 fn: lmx_graph_eval_tree (c.LmxGraph@: g; c.Lmx@: scope; size_t@: tn; c.LmxWalkValue@: out) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     char@: word 0
     c.LmxWalkValue: acc
     c.LmxWalkValue: next
     size_t: i 1U
-    int: number 0
     int: truth 0
     int: status 0
     if: state = 0 || tn = 0
@@ -11508,10 +11598,7 @@ fn: lmx_graph_eval_tree (c.LmxGraph@: g; c.Lmx@: scope; size_t@: tn; c.LmxWalkVa
     if: tn[0] = 2U
         return: lmx_graph_apply_selected(g, scope, tn, out)
     if: tn[0] = 0U
-        status := lmx_graph_occurrence_leaf(g, scope, tn, 0, @ number)
-        if: status != 0
-            return: status
-        return: c.lmx_expr_make_int(number, out)
+        return: lmx_graph_occurrence_leaf(g, scope, tn, 0, 0, out)
     word := (cast: (char@) tn[1])
     status := lmx_graph_eval_tree(g, scope, (cast: (size_t@) tn[4U]), @ acc)
     if: status != 0
@@ -11524,22 +11611,26 @@ fn: lmx_graph_eval_tree (c.LmxGraph@: g; c.Lmx@: scope; size_t@: tn; c.LmxWalkVa
             return: status
         return: lmx_graph_eval_choice(g, scope, (cast: (size_t@) tn[5U]), truth, out)
     if: tn[3] = 2U
-        status := c.lmx_expr_truth(@ acc, @ truth)
-        if: status != 0
-            return: status
+        if: c.lmx_walk_value_truth(@ acc, @ truth) != c.LMX_WALK_OK
+            return: 4
         while: i < tn[2]
             if: (word = state\w_and && truth = 0) || (word = state\w_or && truth != 0)
                 break
             status := lmx_graph_eval_tree(g, scope, (cast: (size_t@) tn[4U + i]), @ next)
             if: status != 0
                 return: status
-            status := c.lmx_expr_truth(@ next, @ truth)
-            if: status != 0
-                return: status
+            if: c.lmx_walk_value_truth(@ next, @ truth) != c.LMX_WALK_OK
+                return: 4
             i := i + 1U
         return: c.lmx_expr_make_int(truth, out)
     while: i < tn[2]
         status := lmx_graph_eval_tree(g, scope, (cast: (size_t@) tn[4U + i]), @ next)
+        if: status != 0
+            return: status
+        status := lmx_graph_contextualize_operand(g, (cast: (size_t@) tn[4U + i]), @ acc, @ next)
+        if: status = 0 && i = 1U
+            status := lmx_graph_contextualize_operand(g, (cast: (size_t@) tn[4U]), @ next, @ acc)
+        ---
         if: status != 0
             return: status
         status := c.lmx_expr_apply(word, @ acc, @ next, @ acc)

@@ -2884,11 +2884,53 @@ fn: lm_graph_emit_native_install (c.FILE@: f; const: (char@: place); const: (cha
     return: (cast: (int) (c.ferror(f) != 0))
 end: lm_graph_emit_native_install
 
+fn: lm_graph_emit_signature_inputs (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: data; int: structural; int: label; size_t: width; size_t: count) int
+    c.LmxCopyMap: types
+    size_t: next 1U
+    size_t: slot 0U
+    size_t: id 0U
+    char@: name 0
+    char@: word 0
+    c.Lmx@: description 0
+    int: status c.lmx_copy_map_init(@ types)
+    if: status != 0
+        return: status
+    c.fprintf(f, "external:\n    fn: lm_graph_signature_inputs%d (@: LmxGraph l2_g; @: Lmx l2_arguments) int\n", label)
+    while: slot < width && status = 0
+        int: kind c.lmx_graph_compile_argument(g, data, slot, structural, @ name, @ word, @ description)
+        if: kind = 1
+            c.fprintf(f, "        if: lmx_graph_compiled_argument(l2_g, l2_arguments, %zuU, ", slot)
+            lm_graph_emit_quoted_word(f, name)
+            c.fputs(", ", f)
+            lm_graph_emit_quoted_word(f, word)
+            c.fputs(") != 0\n            return: 1\n", f)
+        ---
+        if: kind = 3
+            if: next = 1U
+                c.fputs("        @: LmxArena arena l2_g\\arena\n", f)
+            ---
+            status := lm_graph_emit_node(g, f, (cast: (@) description), @ types, @ next, @ id)
+            if: status = 0
+                c.fprintf(f, "        if: lmx_graph_compiled_typed_argument(l2_g, l2_arguments, %zuU, ", slot)
+                lm_graph_emit_quoted_word(f, name)
+                c.fprintf(f, ", (cast: (@: Lmx) l2_gv%zu), l2_gv%zu) != 0\n            return: 1\n", id, id)
+            ---
+        ---
+        slot := slot + 1U
+    ---
+    c.lmx_copy_map_dispose(@ types)
+    if: status != 0
+        return: status
+    c.fprintf(f, "        return: lmx_graph_project_compiled_arguments(l2_g, l2_arguments, %zuU)\n    end: lm_graph_signature_inputs%d\nend: external\n\n", count, label)
+    return: (cast: (int) (c.ferror(f) != 0))
+end: lm_graph_emit_signature_inputs
+
 fn: lm_graph_emit_signature (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: current; int: label; char@: result) int
     c.Lmx@: data (cast: (c.Lmx@) current\parent)
     int: structural (cast: (int) (c.lmx_graph_method(g, current) = 0))
     char@: name 0
     char@: word 0
+    c.Lmx@: description 0
     size_t: count 0U
     size_t: slot 0U
     int: kind 0
@@ -2896,10 +2938,15 @@ fn: lm_graph_emit_signature (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: current; int: l
         data := c.lmx_graph_method_data(g, current)
     size_t: width c.lmx_graph_count(data)
     while: slot < width && kind != 2
-        kind := c.lmx_graph_compile_argument(g, data, slot, structural, @ name, @ word)
-        if: kind = 1
+        kind := c.lmx_graph_compile_argument(g, data, slot, structural, @ name, @ word, @ description)
+        if: kind = 1 || kind = 3
             count := count + 1U
         slot := slot + 1U
+    ---
+    if: kind != 2 && count != 0U
+        if: lm_graph_emit_signature_inputs(g, f, data, structural, label, width, count) != 0
+            return: 1
+        ---
     ---
     c.fprintf(f, "external:\n    fn: lm_graph_signature%d (@: LmxGraph l2_g) @: Lmx\n        @: Lmx l2_signature lmx_graph_compiled_signature(l2_g, ", label)
     lm_graph_emit_quoted_word(f, result)
@@ -2909,18 +2956,9 @@ fn: lm_graph_emit_signature (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: current; int: l
         if: count != 0U
             physical := width
         c.fprintf(f, "        @: Lmx l2_arguments lmx_graph_compiled_arguments(l2_g, l2_signature, %zuU)\n        if: l2_arguments = 0\n            return: 0\n", physical)
-        slot := 0U
-        while: slot < width
-            if: c.lmx_graph_compile_argument(g, data, slot, structural, @ name, @ word) = 1
-                c.fprintf(f, "        if: lmx_graph_compiled_argument(l2_g, l2_arguments, %zuU, ", slot)
-                lm_graph_emit_quoted_word(f, name)
-                c.fputs(", ", f)
-                lm_graph_emit_quoted_word(f, word)
-                c.fputs(") != 0\n            return: 0\n", f)
-            ---
-            slot := slot + 1U
+        if: count != 0U
+            c.fprintf(f, "        if: lm_graph_signature_inputs%d(l2_g, l2_arguments) != 0\n            return: 0\n", label)
         ---
-        c.fprintf(f, "        if: lmx_graph_project_compiled_arguments(l2_g, l2_arguments, %zuU) != 0\n            return: 0\n", count)
     ---
     c.fprintf(f, "        return: l2_signature\n    end: lm_graph_signature%d\nend: external\n\n", label)
     return: (cast: (int) (c.ferror(f) != 0))

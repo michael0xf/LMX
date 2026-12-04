@@ -12,6 +12,7 @@ SOURCE = Path(__file__).with_name("compiled-return-contract.lm3")
 FN_SOURCE = SOURCE.with_name("compiled-fn-return-contract.lm3")
 ARG_SOURCE = SOURCE.with_name("compiled-structural-argument-contract.lm3")
 FN_ARG_SOURCE = SOURCE.with_name("compiled-fn-argument-contract.lm3")
+POINTER_ARG_SOURCE = SOURCE.with_name("compiled-pointer-argument-contract.lm3")
 NESTED_SOURCE = SOURCE.with_name("compiled-nested-call-contract.lm3")
 NESTED_GC_SOURCE = SOURCE.with_name("compiled-nested-call-gc.lm3")
 AFTER = re.compile(r"^GRAPH-AFTER-BEGIN\n(.*?)^GRAPH-AFTER-END$", re.MULTILINE | re.DOTALL)
@@ -61,12 +62,12 @@ def after(log):
     return match[1]
 
 
-def compile_image(stage, frontend, driver, out, cc, *objects):
+def compile_image(stage, frontend, driver, out, cc, *objects, expected=0):
     run(out / "image-l1.log", stage / "src", frontend / "l1trans.exe", out / "image.lm1", out / "image.c")
     run(out / "image-cc.log", out, *cc, "-Dmain=l2_generated_main",
         "-Dlmx_root_launch_tapped=l2_driver_root_launch_tapped", "-c", "image.c", "-o", "image.o")
     run(out / "link.log", out, cc[0], "image.o", *objects, driver, frontend / "l2_libc.o", "-o", "proof.exe")
-    return run(out / "compiled.log", out, out / "proof.exe", 0, "entry", 0, "--")
+    return run(out / "compiled.log", out, out / "proof.exe", 0, "entry", expected, "--")
 
 
 def stamp_method(l1, label, stamp):
@@ -159,9 +160,9 @@ def build_translated(stage, frontend, out, cc, graph, source):
     return library, module
 
 
-def verify_argument_values(log, before, result, entries, ticks):
+def verify_argument_values(log, before, result, entries, ticks, value_type="size_t"):
     snapshot = after(log)
-    expected = [f"size_t: before {before}", f"size_t: after {result}",
+    expected = [f"{value_type}: before {before}", f"{value_type}: after {result}",
                 f"int: entries {entries}", "int: edited 1"]
     if ticks is not None:
         expected.append(f"int: ticks {ticks}")
@@ -201,6 +202,43 @@ def check_argument_trial(stage, frontend, driver, out, cc, graph, source, entry,
         raise RuntimeError("the call did not enter the same emitted method twice")
     verify_argument_values(machine, before, expected, 2, ticks)
     print(f"{source.stem}/{entry}: two machine entries, {before} then {expected}")
+
+
+def check_pointer_argument_trial(stage, frontend, driver, out, cc, graph, entry, slot, walker_status,
+                                 walker_result, machine_result, machine_entries):
+    out.mkdir()
+    walker = run(out / "walker.log", out, graph, 0, "entry", walker_status, "--", "run", POINTER_ARG_SOURCE, 1, entry)
+    if walker_status and f"graph: run answered {walker_status}" not in walker:
+        raise RuntimeError(f"missing walker refusal {walker_status}")
+    verify_argument_values(walker, 7, walker_result, 1 if walker_status else 2, None, "int")
+
+    emitted = out / "image-generated.lm1"
+    run(out / "emit.log", out, graph, 0, "entry", 0, "--", "emit-check", POINTER_ARG_SOURCE, emitted, "native", 1, entry)
+    original = emitted.read_text(encoding="utf-8")
+    label = installed_method(original, slot)
+    header = re.search(rf"    fn: lm_graph_signature_inputs{label} .*?end: lm_graph_signature_inputs{label}$",
+                       original, re.MULTILINE | re.DOTALL)
+    if (not header or 'lmx_types_pointer_of(arena, (cast: (@: Lmx)' not in header[0]
+            or 'lmx_graph_compiled_typed_argument(l2_g, l2_arguments, 0U, lmx_graph_intern("p", 1U)' not in header[0]):
+        raise RuntimeError("the emitted argument header lacks the typed pointer and original name")
+    if (entry == "Mixed"
+            and 'lmx_graph_compiled_argument(l2_g, l2_arguments, 1U, lmx_graph_intern("increment",' not in header[0]):
+        raise RuntimeError("the scalar argument is missing next to the pointer")
+    if entry == "Shape" and "lmx_types_array_of(arena," not in header[0]:
+        raise RuntimeError("the emitted pointer header lost the array's shape")
+    (out / "image.lm1").write_text(stamp_method(original, label, "POINTER-ENTRY"), encoding="utf-8", newline="\n")
+    expect_stop = entry == "Incompatible"
+    machine = compile_image(stage, frontend, driver, out, cc, expected=int(expect_stop))
+    if machine.splitlines().count("POINTER-ENTRY") != machine_entries:
+        raise RuntimeError(f"unexpected count of machine entries, see {out / 'compiled.log'}")
+    verify_argument_values(machine, 7, machine_result, machine_entries, None, "int")
+    targets = ("int: first 7", "int: second 13", "int: item 9", "[2]int: a [1 7]", "[2]int: b [2 13]")
+    snapshot = after(machine)
+    if not all(field in snapshot for field in targets):
+        raise RuntimeError("pointer argument reception changed a target")
+    if expect_stop and "lmx: R0 was stopped" not in machine:
+        raise RuntimeError("incompatible address was not refused before the second machine entry")
+    print(f"{POINTER_ARG_SOURCE.stem}/{entry}: {machine_entries} machine entries, 7 then {machine_result}")
 
 
 def check_nested_trial(stage, frontend, driver, out, cc, graph, entry, refusal, walker_producers):
@@ -314,6 +352,9 @@ def main():
     for entry, refusal in (("Named", 5), ("Nested", 4), ("Default", 0)):
         check_argument_trial(stage, frontend, driver, out / f"argument-fn-{entry}", cc, graph,
                              FN_ARG_SOURCE, entry, refusal)
+    for case in (("Trial", 3, 4, 0, 13, 2), ("Named", 3, 5, 0, 13, 2), ("Default", 5, 0, 13, 13, 2),
+                 ("Incompatible", 7, 0, 7, 0, 1), ("Mixed", 9, 5, 0, 17, 2), ("Shape", 10, 4, 0, 13, 2)):
+        check_pointer_argument_trial(stage, frontend, driver, out / f"argument-pointer-{case[0]}", cc, graph, *case)
     for entry, refusal, producers in (("Trial", 4, 1), ("Both", 4, 2), ("During", 11, 2),
                                       ("Grouped", 4, 2), ("Removed", 5, 1)):
         check_nested_trial(stage, frontend, driver, out / f"nested-{entry}", cc, graph, entry, refusal, producers)

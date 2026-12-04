@@ -2,7 +2,7 @@
 
 131 implementation examples in Lingvamyxa (LMX) and other languages: 23 basic patterns and 108 examples in 11 topic groups. Links to each group’s comparison tables appear before its examples.
 
-The tables compare the sizes of the listings shown. Each document explains its scope, assumptions, and validation status.
+The tables compare the sizes of the listings shown; the corresponding documents explain the conditions of each comparison.
 
 ## Basic patterns
 

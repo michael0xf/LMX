@@ -86,6 +86,15 @@ Graph SHA-256 `368b2e896232f1fb4f3747bedffae5898ed8a3602e4c17984879858ffa3992e5`
 
 На `s5-static-admission-20261204-013748` прошли 37 проверок. Для всех 30 исполняемых случаев совпали конечные графы в `interp`, `native` и `forced`. SHA-256 Graph `895555dd220dab8c3b0a5c38a1922e477c8299b61715e7bb09c82e30ccfefb0f`. SHA-256 манифеста `6fb97239a06bfb9304ead5f45bf4a881de46e05a4991a949c2f62cdd1c19fa35`. [Результаты](static-call-admission.tsv) · [Три режима](static-call-admission-modes.tsv)
 
+<a id="ordinary-call-group-boundary"></a>
+## Граница аргумента в обычном вызове
+
+`group_length((((1 2))))` получает одну группу из двух элементов. `pair(1 2)` получает два аргумента и возвращает 3. У `pair((1 2))` остаётся один аргумент, поэтому обязательный второй вход даёт `5 pair`. [Исходник](../../../dev/pointer_forms/codex/p2911/sys-check-admission.lm3)
+
+Два одноимённых объявления дают `3 pick` при литерале, адресе и вызове производителя. Производитель и оба тела сохраняют нулевой счётчик эффектов. Явные индексы `0` и `1` выбирают тела с результатами 11 и 22. `sys\check` сообщает те же отказы по арности и неоднозначному имени. В обоих режимах трансляции эти отказы происходят до записи L1.
+
+На `s5-ordinary-boundary-20261204-015515` прошли 57 адресных проверок. Во всех 38 исполняемых входах совпали конечные графы в `interp`, `native` и `forced`. SHA-256 Graph `b7d1f5ded60a8c5c855a1897e5bea92ad64cf0d080a9e24baffe8b0a4e2b5c4e`. SHA-256 манифеста `ab541f04516fbfe0ed535b3751f3ada690ee2768af252729ca186ffb3e36c945`. [Аргументы, отказы и эффекты](ordinary-call-group-boundary.tsv) · [Три режима](ordinary-call-group-boundary-modes.tsv)
+
 <a id="compact-signs-and-value-groups"></a>
 ## Компактные знаки и вложенные группы
 

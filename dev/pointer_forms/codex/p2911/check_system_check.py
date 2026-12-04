@@ -43,11 +43,19 @@ def controls():
         "ambiguous": "((3 choose))",
         "method": "((3 missing))",
         "known_prefix": "((4 pair))",
+        "int_variant": "((3 pick))",
+        "address_variant": "((3 pick))",
+        "computed_variant": "((3 pick))",
+        "group_to_pair": "((5 pair))",
     }
     for entry, report in reports.items():
         yield admission, f"Trial\\{entry}", (f"@: issues {report}", "int: effects 0")
-    for entry in ("written", "computed", "int_variant", "address_variant", "shadow"):
+    for entry in ("written", "computed", "shadow", "whole_group", "separate_arguments"):
         yield admission, f"Trial\\{entry}", ("@: issues ()", "int: effects 0", "int: written 99")
+    yield admission, r"Cases\whole_group", ("int: result 2", "int: effects 1")
+    yield admission, r"Cases\separate_arguments", ("int: result 3", "int: effects 0")
+    yield admission, r"Cases\indexed_first", ("int: result 11", "int: effects 0")
+    yield admission, r"Cases\indexed_second", ("int: result 22", "int: effects 0")
     caller = "sys-check-caller-binding"
     yield caller, r"Caller\check", ("int: diagnostics 0", "int: effects 0")
     yield caller, r"Caller\run", ("int: diagnostics 99", "int: effects 1")
@@ -87,13 +95,23 @@ def main():
             total += 1
             failures += not passed
         admission = HERE / "sys-check-admission.lm3"
-        for entry, code in (("unknown_head", 3), ("wrong_type", 4), ("ambiguous", 3)):
+        refusals = (("unknown_head", 3), ("wrong_type", 4), ("ambiguous", 3),
+                    ("int_variant", 3), ("address_variant", 3), ("computed_variant", 3), ("group_to_pair", 5))
+        for entry, code in refusals:
             for operation in ("native", "forced"):
                 selected = f"Cases\\{entry}"
                 phase, _, _, has_l1 = SCOPE.observe(graph, output, admission, selected, operation)
                 passed = phase == f"emit-{code}" and not has_l1
                 results.writerow([admission.stem, selected, f"{operation}/{phase}", f"emit-{code}",
                                   f"L1 written {int(has_l1)}", "PASS" if passed else "DIFF"])
+                total += 1
+                failures += not passed
+            if entry in ("int_variant", "address_variant", "computed_variant", "group_to_pair"):
+                phase, _, lines, _ = SCOPE.observe(graph, output, admission, selected, "run")
+                passed = phase == f"run-{code}" and "int: effects 0" in lines and "int: result 0" in lines
+                results.writerow([admission.stem, selected, f"run/{phase}", f"run-{code}, no effects",
+                                  " | ".join(line for line in lines if line.startswith(("int: effects ", "int: result "))),
+                                  "PASS" if passed else "DIFF"])
                 total += 1
                 failures += not passed
     print(f"{total - failures}/{total} passed")

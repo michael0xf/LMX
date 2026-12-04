@@ -2403,7 +2403,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     char@@: convert_impl_names c.calloc(72U, sizeof(char@))
     char@@: language_names c.calloc(3U, sizeof(char@))
     char@@: graph_names c.calloc(170U, sizeof(char@))
-    char@@: graph_run_names c.calloc(109U, sizeof(char@))
+    char@@: graph_run_names c.calloc(108U, sizeof(char@))
     char@: src txt_path(stage, "src")
     if: list_names = 0 || range_names = 0 || pool_names = 0 || block_names = 0 || arena_names = 0 || src = 0
         return: 1
@@ -2692,7 +2692,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     graph_run_names[16] := "lmx_graph_store_field"
     graph_run_names[17] := "lmx_graph_bind_call"
     graph_run_names[18] := "lmx_graph_invoke_bound"
-    graph_run_names[19] := "lmx_graph_single_candidate"
+    graph_run_names[19] := "lmx_graph_actuals_may_assign"
     graph_run_names[20] := "lmx_graph_call_single"
     graph_run_names[21] := "lmx_graph_merge_literal"
     graph_run_names[22] := "lmx_graph_merge_description"
@@ -2781,7 +2781,6 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     graph_run_names[105] := "lmx_graph_step_place_in"
     graph_run_names[106] := "lmx_graph_compile_levels"
     graph_run_names[107] := "lmx_graph_eval_application_value"
-    graph_run_names[108] := "lmx_graph_actuals_may_assign"
     clock_names[0] := "lmx_clock_now"
     clock_names[1] := "lmx_clock_ticks"
     clock_names[2] := "lmx_clock_since"
@@ -3682,7 +3681,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 170, 1) != 0
         return: 1
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 109, 1) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 108, 1) != 0
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_ids", ids_names, 6, 0) != 0
         return: 1

@@ -5,7 +5,7 @@ L2:
         columns: (class: class) (@char: left)  (@char: right)
         rows:
                  sample        one          None
-    end: `registry.multicolumn.smoke`
+    end: table
     external:
         main:
             return: int

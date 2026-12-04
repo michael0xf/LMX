@@ -1,0 +1,9 @@
+Example:
+    []int: items
+    int: initial
+    return: @
+    run:
+        throws: copy(@FxSum\sum\throws) copy(@record\throws)
+        @: total FxSum\sum(items, (initial record))
+        int: balance \total
+        return: (balance, balance < 0)

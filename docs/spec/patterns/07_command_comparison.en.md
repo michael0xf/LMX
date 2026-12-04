@@ -4,7 +4,7 @@ November 21, 2026 · Aligned with the documentation in docs
 
 ## Task and scope
 
-demo creates a separate CommandState with value = 0. invoke(state) first executes add_two by default, then invoke(state; twice) selects the second command. Both commands change state\value; the result is 4.
+demo creates a separate CommandState with value = 0. invoke(state) first executes add_two by default, then invoke(state; @twice) selects the second command. Both commands change state\value; the result is 4.
 
 **Expected result: 4.**
 
@@ -61,9 +61,9 @@ commands:
 ```
 External invocation: `commands\demo()`. It is excluded from the measurement.
 
-The commands structure groups related methods. The declaration @: command add_two defines an ordinary reference with a default value. demo creates a separate CommandState, and invoke(state; command) passes the same reference to the selected command. add_two and twice change state\value: 0 → 2 → 4. A new demo creates a new state. Simple state passing is expressed through arguments; there are no intermediate dynamic variables here. The shared return:int describes demo's numeric result; action results are not consumed.
+The commands structure groups related methods. The declaration @: command @add_two defines an ordinary reference with a default value. demo creates a separate CommandState, and invoke(state; command) passes the same reference to the selected command. add_two and twice change state\value: 0 → 2 → 4. A new demo creates a new state. Simple state passing is expressed through arguments; there are no intermediate dynamic variables here. The shared return:int describes demo's numeric result; action results are not consumed.
 
-At the start of demo, a CommandState with value = 0 is created. invoke(state) uses add_two and changes state\value to 2. invoke(state; twice) explicitly selects the second command and changes the same field to 4. A repeated demo creates a new state.
+At the start of demo, a CommandState with value = 0 is created. invoke(state) uses add_two and changes state\value to 2. invoke(state; @twice) explicitly selects the second command and changes the same field to 4. A repeated demo creates a new state.
 
 ## 2. Python
 

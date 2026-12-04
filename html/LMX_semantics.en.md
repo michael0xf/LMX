@@ -429,9 +429,11 @@ For a headed form, first identify its boundary and semantic role. Reading ordina
 <a id="assignment-inside-expression"></a>
 ## 6. Expressions and operations
 
-An expression (**Expression**) is an ordinary LMX Structure used to obtain a value or perform operations. It retains all properties of a Structure, including the [four common written forms](LMX_grammar.en.md#expression): parentheses, short form, block form and square brackets. The parser retains the written occurrences and groups; expression processing resolves operation heads, priorities and the values each operation actually needs.
+An expression (**Expression**) is an ordinary LMX Structure used to obtain a value or perform operations. The [grammar](LMX_grammar.en.md#expression) describes its four structural written forms.
 
-The distinction is useful even for arithmetic: a group selects a boundary; an operator decides which of its selected inputs are evaluated and in what role. Skipped inputs remain unexecuted.
+Within an expression, parentheses, short form and block form are **fully equivalent**: they group the same contents. Square brackets hold Array operations in the same structural LMX representation; their contents recursively admit every written form, including nested square brackets.
+
+The parser retains the written occurrences and group boundaries. Expression processing resolves operation heads, their priorities and dependencies. The receiving method determines which selected inputs to evaluate and in what role; inputs that are not needed remain unevaluated.
 
 ### 6.1. Expression grouping and demand
 
@@ -2528,7 +2530,7 @@ Mix attaches active marks and intervals to document positions. It is an overlay,
 
 `{…}` contains the Structure describing a mark. The grammar defines its local parsing, strings, comments and attachment to the text. A method that needs only ordinary structural data may ignore Mix-marked nodes. A document method reads them as a layer of active marks and decides how to combine conflicting attributes.
 
-`{color: red}` opens an entry headed color with close name/value red. `{end}` closes the latest still-active explicit entry. `{end: red}` closes the latest active entry whose close value is red, regardless of head. Thus with `{style: red}` followed by `{color: red}`, the named close removes the color entry.
+The contents of each `{…}` region form a separate LMX document. Mix semantics connects these documents into an overlay of active marks and intervals. `{color: red}` opens an entry headed color with close name/value red. `{end}` closes the latest still-active explicit entry. `{end: red}` closes the latest active entry whose close value is red, regardless of head. Thus with `{style: red}` followed by `{color: red}`, the named close removes the color entry.
 
 ```text
 {color: red}

@@ -66,7 +66,7 @@ def main():
     check(by[83]['lmx_variants']['functional']['code'].count('return: more(')==1,'083 functional: one shared step body')
     trampoline=by[83]['lmx_variants']['functional']['code']
     check('    lib:\n        int: x\n        int: n\n        @: next\n        f:\n' in trampoline
-          and 'return: lib\\f(1; n; oddStep)' in trampoline and 'return: lib\\f(0; n; evenStep)' in trampoline
+          and 'return: lib\\f(1; n; @oddStep)' in trampoline and 'return: lib\\f(0; n; @evenStep)' in trampoline
           and 'int: x 1' not in trampoline and 'int: x 0' not in trampoline,
           '083 functional: x, n and next are explicit arguments to the single shared lib/f body')
     check(trampoline.startswith('Trampoline:\n') and '    evenStep:\n' in trampoline
@@ -77,9 +77,9 @@ def main():
     check('Trampoline\\Throws' in (ROOT/'FAILURE_BOUNDARIES.md').read_text()
           and 'Steps\\Throws' not in (ROOT/'FAILURE_BOUNDARIES.md').read_text(),
           '083 failure boundary: current Trampoline namespace')
-    check(' bind half bind half' in by[82]['lmx_variants']['functional']['code'],'082 functional: compact bind chain')
+    check(' bind @half bind @half' in by[82]['lmx_variants']['functional']['code'],'082 functional: compact bind chain')
     check('if: result\\present = 0' in by[82]['lmx_variants']['procedural']['code'],'082 procedural: explicit absence branch')
-    check('curry(Addition\\apply)' in by[85]['lmx_variants']['functional']['code'],'085 functional: common curry')
+    check('curry(@Addition\\apply)' in by[85]['lmx_variants']['functional']['code'],'085 functional: common curry')
     check('CapturePrototype:' in by[85]['lmx_variants']['procedural']['code'],'085 procedural: complete direct capture environment')
     cases=json.loads((ROOT/'acceptance_cases.json').read_text())['cases']
     check(all(c['status']=='NOT_RUN' for c in cases),'acceptance specifications do not claim LMX execution')

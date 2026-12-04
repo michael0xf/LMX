@@ -4,7 +4,7 @@ Maybe: explicit checks of intermediate results and a compact bind chain.
 
 ## Common scenario
 
-Execute some(x) bind half bind half. The value is stored with its actual type; half receives it through an ordinary call. On None, subsequent continuations are skipped. The checks remain 8, 6, 3, with an additional 0.
+Execute some(x) bind @half bind @half. The value is stored with its actual type; half receives it through an ordinary call. On None, subsequent continuations are skipped. The checks remain 8, 6, 3, with an additional 0.
 
 **Expected:** 8 → present 2; 6 → absence after the second half; 3 → absence after the first half, with the second half not called. A ready reference to half is not itself a call.
 
@@ -107,7 +107,7 @@ Parity is a specific task over int; the library constructors and bind are not li
 
 Maybe: explicit intermediate branching and a compact bind chain.
 
-**Scenario.** Evaluate some(x) bind half bind half. The payload keeps its actual type and half receives it through ordinary admission. None skips subsequent continuations. The probes include 8, 6, 3 and 0.
+**Scenario.** Evaluate some(x) bind @half bind @half. The payload keeps its actual type and half receives it through ordinary admission. None skips subsequent continuations. The probes include 8, 6, 3 and 0.
 
 **Expected.** 8 yields present 2; 6 yields absence after the second half; 3 yields absence after the first half and skips the second. A prepared reference to half is not itself a call.
 

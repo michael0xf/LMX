@@ -56,7 +56,7 @@ requests:
 ```
 External invocation: `requests\demo()`. It is excluded from the measurement.
 
-request(-3) through proxy returns 0 without calling real. request(7) delegates and produces 14. After request := real, the same negative request returns −6. The demo total is 0 + 14 − 6 = 8.
+request(-3) through proxy returns 0 without calling real. request(7) delegates and produces 14. After request := @real, the same negative request returns −6. The demo total is 0 + 14 − 6 = 8.
 
 ## 2. Python
 

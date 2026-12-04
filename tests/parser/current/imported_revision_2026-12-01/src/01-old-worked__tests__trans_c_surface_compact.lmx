@@ -5,7 +5,7 @@ L2:
         columns: (class: class) (class: kind)
         rows:
             LmRawBox  primitive
-    end: class
+    end: table
 .
     table:
         source
@@ -13,7 +13,7 @@ L2:
         columns: (class: class) (class: `field.class`) (size_t: `field.index`) (size_t: `field.address-depth`)
         rows:
             value  int  0  0
-    end: LmRawBox
+    end: table
 .
     table:
         source
@@ -21,7 +21,7 @@ L2:
         columns: (class: class) (class: backend)
         rows:
             LmRawBox  c.struct
-    end: `layout.backend`
+    end: table
 .
     layout
 .

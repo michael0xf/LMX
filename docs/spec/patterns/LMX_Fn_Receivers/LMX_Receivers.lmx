@@ -4875,7 +4875,7 @@ RxCaptureLatest:
 # external engine/config/state references. Plain copy would retain the old owner.
 # A real owner -> Call DATA -> open CODE. The configuration is an ordinary
 # enclosing Structure, not an argument of Pattern or a copied native local.
-# Returning owner\Call\open retains this explicit graph owner, not the factory's
+# Returning @owner\Call\open retains this explicit graph owner, not the factory's
 # CODE-local places or its completed call frame. The ordinary active-DATA reuse
 # rule governs Call formals; separate CODE entries have separate local places.
 RxPatternOwner:

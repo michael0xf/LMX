@@ -26,7 +26,7 @@ The order follows the companion files and serves navigation, rather than ranking
 
 **Structures group data and methods.** An executed structure uses its actual parent as DATA. Several methods can therefore share declarations of inputs, state, references, and `return`. Each method uses the fields it needs; this does not require an artificial container for `demo`. Working places belong to individual activations. A method invoked only for effects need not manufacture a numeric result merely because the group's DATA also describes the result used by another method. Its caller does not consume a result. [Calls and binding](../LMX_semantics.en.md#structural-call)
 
-**References are ordinary values.** `@: selected twice` initializes a reference with the method value `twice`; it does not call it. `selected := thrice` changes that reference. Normal call admission and the selected method's DATA still govern invocation. `Name :: Data` remains available for an explicitly requested standalone signature requirement. None of these nine programs needs that additional contract.
+**References are ordinary values.** `@: selected @twice` initializes a reference with the method value `twice`; it does not call it. `selected := @thrice` changes that reference. Normal call admission and the selected method's DATA still govern invocation. `Name :: Data` remains available for an explicitly requested standalone signature requirement. None of these nine programs needs that additional contract.
 
 **Receiver-side dynamic binding.** An unmarked declaration uses its ordinary own or lexical context. Only a receiving `dynamic` declaration enables same-named caller fields to take precedence over lexical sources; reading and autofill need no modifier on the caller field. A dynamic write to the selected caller place additionally requires that source field to be declared `dynamic` and must satisfy the ordinary write, admission, const/immutable and lifetime rules for that selected place. This permission neither changes an own place into an alias nor adds copy-back; explicit paths/references retain ordinary access rules. `dynamic: int: x` declares a typed input or local, and `dynamic: x` is a full declaration with a computed type. There is no separate unmarked declaration form with a computed type. In a callable's DATA either form contributes an ordinary formal argument; in CODE it creates an own local place. An own place receives an explicit actual, its ready/default description, or permitted autofill without becoming an alias. An external reference to a dynamic declaration in a lexical ancestor retains the ordinary caller-place and transitive-fallback rules. Ready own defaults are retained unless explicitly replaced. These examples pass ordinary helper inputs and mutable state explicitly; Visitor deliberately demonstrates receiving contextual declarations. [The common binding rule](../LMX_semantics.en.md#dynamic-lexical-overlay)
 
@@ -111,9 +111,9 @@ strategy:
 
 The Python functions `twice`, `thrice`, `apply`, and `demo` become methods of one group. Its DATA describes the numeric input, the default operation reference, and the result.
 
-`@: selected twice` initializes the driver's reference. `apply(5; selected)` explicitly fills `value` and `operation`; `operation(value)` then passes the numeric input to the chosen method. These methods reuse the same active DATA: the explicit numeric actual is processed again and updates its common value place. CODE locals remain separate.
+`@: selected @twice` initializes the driver's reference. `apply(5; selected)` explicitly fills `value` and `operation`; `operation(value)` then passes the numeric input to the chosen method. These methods reuse the same active DATA: the explicit numeric actual is processed again and updates its common value place. CODE locals remain separate.
 
-After `selected := thrice`, the second call returns 15 instead of 10, giving 25 overall. On a new independent DATA activation, `apply(5)` uses the default `twice`. Inside the still-active shared DATA, omission preserves the operation most recently supplied explicitly. A same-named CODE local does not silently replace it.
+After `selected := @thrice`, the second call returns 15 instead of 10, giving 25 overall. On a new independent DATA activation, `apply(5)` uses the default `twice`. Inside the still-active shared DATA, omission preserves the operation most recently supplied explicitly. A same-named CODE local does not silently replace it.
 
 The reference changes, the consumer stays fixed, and no separate signature declaration is required for this concrete scenario. The group's extra fields need not be used by every arithmetic method.
 
@@ -286,7 +286,7 @@ commands:
 ```
 **Call:** `commands\demo()`. **Expected result: 4.**
 
-The driver copies CommandState with `value = 0`. `invoke(state)` executes its default `add_two`, then `invoke(state; twice)` chooses the second command; both change the same state's value, producing 4.
+The driver copies CommandState with `value = 0`. `invoke(state)` executes its default `add_two`, then `invoke(state; @twice)` chooses the second command; both change the same state's value, producing 4.
 
 `state` is an ordinary declared input of the command group. `invoke` calls `command(state)`, passing the same reference. Both commands address `state\value` explicitly; no intermediary needs to establish a dynamic alias. Every demo creates a fresh state object.
 
@@ -323,7 +323,7 @@ pipeline:
 
 The arithmetic steps, `execute`, and `demo` share one group. The driver passes `increment` and either `twice` or `square` as explicit step arguments.
 
-`execute(4; increment; twice)` supplies the numeric input and two callable inputs to the common active DATA. `prepare(value)` processes its explicit actual 4 and returns 5. The assignment updates the shared value place; `finish(value)` processes the explicit 5 in that same DATA. The CODE entries have separate locals and results.
+`execute(4; @increment; @twice)` supplies the numeric input and two callable inputs to the common active DATA. `prepare(value)` processes its explicit actual 4 and returns 5. The assignment updates the shared value place; `finish(value)` processes the explicit 5 in that same DATA. The CODE entries have separate locals and results.
 
 With `twice`, the result is 10. Passing `square` for the next run returns 25, making 35 overall. Each run begins with its explicit input 4, and the source graph's numeric field is unchanged.
 

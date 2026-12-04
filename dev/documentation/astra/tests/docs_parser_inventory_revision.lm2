@@ -1,0 +1,117 @@
+# Regression checks for the native documentation parser-inventory verifier.
+# Each case has its own directory below the suite's fresh working directory.
+# The fixture calls the maintained verifier; it does not reproduce its logic.
+# Build this file as a machine library exporting pir_run; the small owner
+# enters that library through its generated C-compatible header.
+include: "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+fn: pir_write (char@: root; char@: name; char@: text) int
+    char@: path txt_path(root, name)
+    int: failed 1
+    if: path != 0
+        failed := file_write(path, text, c.strlen(text))
+    c.free(path)
+    return: failed
+---
+
+fn: pir_inventory (char@: root; char@: markers; size_t: bytes; char@: digest) int
+    char@: path txt_path(root, "provenance/parser-tests.json")
+    c.FILE@: stream 0
+    int: failed 0
+    if: path = 0
+        return: 1
+    stream := os_file_open(path, "wb")
+    c.free(path)
+    if: stream = 0
+        return: 1
+    if: c.fprintf(stream, "{\"files\":[{\"path\":\"sample.lmx\",\"bytes\":%zu,\"sha256\":\"%s\",\"origins\":[{\"stage\":\"fixture\",\"root\":", bytes, digest) < 0
+        failed := 1
+    if: failed = 0
+        failed := dj_write_string(stream, root, c.strlen(root))
+    if: failed = 0
+        if: c.fprintf(stream, ",\"path\":\"origin.lmx\"}]%s}],\"sources\":[]}\n", markers) < 0
+            failed := 1
+        ---
+    ---
+    if: c.fclose(stream) != 0
+        failed := 1
+    return: failed
+---
+
+# A null actual leaves the imported path absent. Record kind 0 is absent,
+# 1 is a regular file and 2 is a directory with the same name.
+fn: pir_case (char@: name; char@: markers; char@: actual; int: record_kind; char@: origin; size_t: bytes; char@: digest; int: expected) int
+    char@: root txt_path("parser-inventory-revision-cases", name)
+    char@: provenance 0
+    char@: record 0
+    size_t: imported 0U
+    int: setup 0
+    int: result -1
+    int: failed 0
+    if: root = 0
+        return: 1
+    provenance := txt_path(root, "provenance")
+    record := txt_path(root, "revision.json")
+    if: provenance = 0 || record = 0 || os_path_kind(root) != 0
+        setup := 1
+    if: setup = 0
+        setup := dir_make(provenance)
+    if: setup = 0 && actual != 0
+        setup := pir_write(root, "sample.lmx", actual)
+    if: setup = 0 && origin != 0
+        setup := pir_write(root, "origin.lmx", origin)
+    if: setup = 0 && record_kind = 1
+        setup := pir_write(root, "revision.json", "{}\n")
+    if: setup = 0 && record_kind = 2
+        setup := dir_make(record)
+    if: setup = 0
+        setup := pir_inventory(root, markers, bytes, digest)
+    if: setup != 0
+        c.fprintf(c.stderr, "FAIL parser inventory %s: fixture setup\n", name)
+        failed := 1
+    else:
+        result := docs_parser_inventory_check(root, @ imported)
+        if: result != expected || (expected = 0 && imported != 1U)
+            c.fprintf(c.stderr, "FAIL parser inventory %s: status=%d expected=%d imported=%zu\n", name, result, expected, imported)
+            failed := 1
+        else:
+            c.printf("PASS parser inventory %s: status=%d imported=%zu\n", name, result, imported)
+        ---
+    ---
+    c.free(root)
+    c.free(provenance)
+    c.free(record)
+    return: failed
+---
+
+fn: pir_run () int
+    char@: good "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    char@: wrong "0000000000000000000000000000000000000000000000000000000000000000"
+    char@: retired ",\"removed_by\":\"revision.json\""
+    char@: revised ",\"revised_by\":\"revision.json\""
+    int: failed 0
+    if: os_path_kind("parser-inventory-revision-cases") != 0
+        c.fputs("FAIL parser inventory: use a fresh suite output directory\n", c.stderr)
+        return: 80
+    if: dir_make("parser-inventory-revision-cases") != 0
+        return: 81
+    # Unchanged imports keep their byte count, SHA-256 and origin checks.
+    failed := failed + pir_case("ordinary", "", "abc", 0, "abc", 3U, good, 0)
+    failed := failed + pir_case("ordinary-size", "", "abc", 0, "abc", 4U, good, 1)
+    failed := failed + pir_case("ordinary-hash", "", "abc", 0, "abc", 3U, wrong, 1)
+    failed := failed + pir_case("ordinary-origin", "", "abc", 0, "abd", 3U, good, 1)
+    # Retirement checks absence before any attempt to read the old import.
+    failed := failed + pir_case("retired", retired, 0, 1, "abc", 3U, good, 0)
+    failed := failed + pir_case("retired-present", retired, "abc", 1, "abc", 3U, good, 1)
+    failed := failed + pir_case("retired-no-record", retired, 0, 0, "abc", 3U, good, 1)
+    failed := failed + pir_case("retired-record-directory", retired, 0, 2, "abc", 3U, good, 1)
+    # Revision skips the old-origin comparison only after current-byte checks.
+    failed := failed + pir_case("revised", revised, "abc", 1, "abd", 3U, good, 0)
+    failed := failed + pir_case("revised-no-record", revised, "abc", 0, "abc", 3U, good, 1)
+    failed := failed + pir_case("revised-size", revised, "abc", 1, "abc", 4U, good, 1)
+    failed := failed + pir_case("revised-hash", revised, "abc", 1, "abc", 3U, wrong, 1)
+    c.printf("PARSER-INVENTORY 12 cases, %d failed\n", failed)
+    if: failed != 0
+        return: 82
+    return: 7
+---

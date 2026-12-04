@@ -7,7 +7,7 @@ L2:
         columns: (int: value)
         rows:
                  7
-    end: p1ModuleCSurfaceCollision
+    end: table
     external:
         main:
             return: int

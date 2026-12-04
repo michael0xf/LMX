@@ -41,7 +41,7 @@ QUALIFIED BRANCHES are declared as
             immutable:
                 (): E
                     size_t: e 7U
-                end: E
+                end: ()
             end: immutable
         end: const
     end: independent

@@ -4,7 +4,7 @@ L2:
         name: int8
         columns: (class: class) (int8: `context literal`)
         rows:
-    end: int8
+    end: table
     join: (int8) Boolean
         source
         columns: (class: class) (int8: `context literal`)
@@ -13,7 +13,7 @@ L2:
                  false   0
                  true    1
                  OK      1
-    end: Boolean
+    end: join
     external:
         main:
             return: int

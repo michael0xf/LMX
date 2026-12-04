@@ -10,7 +10,7 @@ Four tasks have complete procedural and functional LMX variants. Existing Haskel
 
 Maybe: explicit intermediate branching and a compact bind chain.
 
-Evaluate some(x) bind half bind half. The payload keeps its actual type and half receives it through ordinary admission. None skips subsequent continuations. The probes include 8, 6, 3 and 0.
+Evaluate some(x) bind @half bind @half. The payload keeps its actual type and half receives it through ordinary admission. None skips subsequent continuations. The probes include 8, 6, 3 and 0.
 
 8 yields present 2; 6 yields absence after the second half; 3 yields absence after the first half and skips the second. A prepared reference to half is not itself a call.
 

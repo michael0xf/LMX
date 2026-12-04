@@ -707,6 +707,10 @@ fn: lm_graph_emit_record (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: hol
         word := c.lmx_graph_name_of(g, raw)
         if: word = 0 && c.lmx_graph_count((cast: (c.Lmx@) raw)) = 1U && c.lmx_graph_group_expression(g, scope, raw) != 0
             return: lm_graph_emit_record(g, f, scope, (cast: (c.Lmx@) raw), 0U, temps, decl_names, decl_slots, decl_n, temp)
+        if: word = 0 && c.lmx_graph_count((cast: (c.Lmx@) raw)) = 2U && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U)) = state\w_at
+            # An address used as a Value retains its target and receiving type.
+            return: lm_graph_emit_evaluated(g, f, scope, (cast: (c.Lmx@) raw), temps, 3, temp)
+        ---
         if: word = state\w_fncall
             return: lm_graph_emit_fncall(g, f, scope, (cast: (c.Lmx@) raw), temps, decl_names, decl_slots, decl_n, 3, temp)
         # The receiver call read as a value keeps its whole result (lm_graph_emit_evaluated).

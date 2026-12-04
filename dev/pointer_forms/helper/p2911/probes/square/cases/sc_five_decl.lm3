@@ -1,0 +1,6 @@
+# [helper S3] probe, form 4: `[5]@: NAME` declares the Array of five void addresses
+# Norm: plan 29.9 (next_core_tasks_v3.md:1723): `[5]@` with `: NAME`; control D08_instance.
+# Expected: the declaration creates the instance of length 5, so seen records 42.
+[5]@: fiveAddresses
+@: Observed (int: seen 0)
+Observed\seen := length(fiveAddresses) + 37

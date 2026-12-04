@@ -1,0 +1,16 @@
+# SD control: the pieces record declaration alone, no index read.
+(
+    Observed:
+        int: done 0
+)
+sub: main () (
+    v: [3]int 7 8 9
+    int: done 0
+)
+    data\done := 1
+main()
+int: done main\data\done
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\done := done
+observe()

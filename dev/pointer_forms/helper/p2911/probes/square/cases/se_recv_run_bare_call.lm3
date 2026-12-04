@@ -1,0 +1,15 @@
+# SE control: the bare empty-square head as a call -- the builder route of `[](...)` beside `[]`(...).
+(
+    Observed:
+        int: done 0
+)
+sub: main () (
+    int: done 0
+)
+    data\done := [](items := ())
+main()
+int: done main\data\done
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\done := done
+observe()

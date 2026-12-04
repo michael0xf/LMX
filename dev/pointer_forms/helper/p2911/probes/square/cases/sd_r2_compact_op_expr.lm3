@@ -1,0 +1,15 @@
+# SD D2: the compact operation body in an Expression -- what does the builder answer today?
+(
+    Observed:
+        int: done 0
+)
+sub: main () (
+    int: done 0
+)
+    data\done := (1 [*1:0] 2)
+main()
+int: done main\data\done
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\done := done
+observe()

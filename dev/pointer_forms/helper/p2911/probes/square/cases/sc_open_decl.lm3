@@ -1,0 +1,6 @@
+# [helper S3] probe, form 2: `[]@: NAME` declares the Array of void addresses with an open size
+# Norm: plan 29.9 (next_core_tasks_v3.md:1723): `[]@` with `: NAME`; control C13_accept.
+# Expected: the declaration builds its instance; length is 0, so seen records 42.
+[]@: refs
+@: Observed (int: seen 0)
+Observed\seen := length(refs) + 42

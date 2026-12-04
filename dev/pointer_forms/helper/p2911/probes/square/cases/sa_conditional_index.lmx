@@ -1,0 +1,3 @@
+int: flag 1
+[]int: v [0 1 2 3]
+@: g v[flag ? 1 : 2]

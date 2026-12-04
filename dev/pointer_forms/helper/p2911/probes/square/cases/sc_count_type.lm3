@@ -1,0 +1,6 @@
+# [helper S3] probe, form 5: `[](2)@(3)` as a standalone TYPE without a name and a colon
+# Norm: plan 29.9 (next_core_tasks_v3.md:1723-1725): `[](2)@(3)` standalone and the control
+# `[][]@@@`; `[](2)@(3)` and `[][]@@@` give one TypeRef (next_core_tasks_v3.md:1724).
+# Expected: the two TYPE mentions build; their descriptors compare equal, so seen records 1.
+@: Observed (int: seen 0)
+Observed\seen := sys\descriptor([](2)@(3)) = sys\descriptor([][]@@@)

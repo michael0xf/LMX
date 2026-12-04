@@ -1,0 +1,17 @@
+# SD D5: a zero extent in TYPE -- parse OK, the consumer refuses the invalid size at consumption.
+(
+    Observed:
+        int: done 0
+)
+sub: main () (
+    v: [0]int
+    int: done 0
+)
+    v[0] := 1
+    data\done := 1
+main()
+int: done main\data\done
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\done := done
+observe()

@@ -1,0 +1,18 @@
+# SD D5 control: the index read on an Array filled by writes -- does the valid index read work today?
+(
+    Observed:
+        int: done 0
+)
+sub: main () (
+    v: [3]int
+    int: done 0
+)
+    v[0] := 7
+    v[1] := 8
+    data\done := v[1]
+main()
+int: done main\data\done
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\done := done
+observe()

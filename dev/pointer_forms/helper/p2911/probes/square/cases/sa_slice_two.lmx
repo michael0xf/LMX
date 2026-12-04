@@ -1,0 +1,4 @@
+int: lo 0
+int: hi 2
+[]int: v [0 1 2 3 4]
+@: s v[lo:hi]

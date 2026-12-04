@@ -1,0 +1,16 @@
+# SD D1: the compact matrix production written in the position of a TYPE -- the norm refuses it in P0.
+(
+    Observed:
+        int: done 0
+)
+sub: main () (
+    [*1:0]int: a
+    int: done 0
+)
+    main\data\done := 1
+main()
+int: done main\data\done
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\done := done
+observe()

@@ -1,0 +1,4 @@
+struct B
+    int: k 7
+B: b2
+@: kk b2\[0]k

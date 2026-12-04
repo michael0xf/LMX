@@ -2,11 +2,22 @@ Observed:
     @: issues ()
     int: effects 0
     int: written 99
+    int: result 0
 end: Observed
 
 Box:
     int: label 7
 end: Box
+
+Indexed:
+    return: int
+    choose:
+        return: 11
+    end: choose
+    choose:
+        return: 22
+    end: choose
+end: Indexed
 
 fn: need (required: int: value) int
     Observed\effects := Observed\effects + 1
@@ -21,6 +32,11 @@ end: measure
 fn: pair (required: int: a; required: int: b) int
     return: a + b
 end: pair
+
+fn: group_length (required: @: group) int
+    Observed\effects := Observed\effects + 1
+    return: length(group)
+end: group_length
 
 fn: choose (required: int: value) int
     Observed\effects := Observed\effects + 1
@@ -75,6 +91,24 @@ Cases:
     address_variant:
         int: value pick(@Box)
     end: address_variant
+    computed_variant:
+        int: value pick(measure())
+    end: computed_variant
+    group_to_pair:
+        Observed\result := pair((1 2))
+    end: group_to_pair
+    whole_group:
+        Observed\result := group_length((((1 2))))
+    end: whole_group
+    separate_arguments:
+        Observed\result := pair(1 2)
+    end: separate_arguments
+    indexed_first:
+        Observed\result := Indexed\[0]choose()
+    end: indexed_first
+    indexed_second:
+        Observed\result := Indexed\[1]choose()
+    end: indexed_second
     Owner:
         fn: need (required: int: a; required: int: b) int
             return: a + b
@@ -113,6 +147,18 @@ Trial:
     address_variant:
         Observed\issues := sys\check(@Cases\address_variant)
     end: address_variant
+    computed_variant:
+        Observed\issues := sys\check(@Cases\computed_variant)
+    end: computed_variant
+    group_to_pair:
+        Observed\issues := sys\check(@Cases\group_to_pair)
+    end: group_to_pair
+    whole_group:
+        Observed\issues := sys\check(@Cases\whole_group)
+    end: whole_group
+    separate_arguments:
+        Observed\issues := sys\check(@Cases\separate_arguments)
+    end: separate_arguments
     shadow:
         Observed\issues := sys\check(@Cases\Owner\shadow)
     end: shadow

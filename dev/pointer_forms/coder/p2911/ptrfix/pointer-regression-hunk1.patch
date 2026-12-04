@@ -1,0 +1,14 @@
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -7722,7 +7722,10 @@
+                 stable := lmx_graph_call_unchanged(g, body, current, actuals)
+             if: named_call != 0
+                 target := lmx_graph_preflight_target(g, @ frame, head, stable)
+-                if: entry_graph != 0 && (target != 0 || c.lmx_copy_map_get(@ demanded, (cast: (@) current)) != 0) && c.lmx_graph_declaration_receiver(head) = 0 && c.lmx_expr_update_form(g, (cast: (@) current), 0) = 0 && lmx_graph_call_unchanged(g, body, current, 0) != 0
++                # A written declaration (the s5 record or the computed-head carrier, the same test as the
++                # block_body dispatch) is never a call: its head is a TYPE word, and preflight_name must
++                # not answer missing for it (S4/C15: `@int: p @j` answered 3 at the entry graph).
++                if: entry_graph != 0 && (target != 0 || c.lmx_copy_map_get(@ demanded, (cast: (@) current)) != 0) && c.lmx_graph_declaration_receiver(head) = 0 && c.lmx_graph_type_form(g, (cast: (@) current)) != 3 && c.lmx_graph_record_class(g, (cast: (@) current)) != c.LMX_TYPE_CTOR_DECLARATION && c.lmx_expr_update_form(g, (cast: (@) current), 0) = 0 && lmx_graph_call_unchanged(g, body, current, 0) != 0
+                     c.Lmx@: owner 0
+                     c.Lmx@: chosen 0
+                     int: issue 0

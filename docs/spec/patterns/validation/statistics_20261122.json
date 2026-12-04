@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-04",
   "method": "Complete nonwhitespace Unicode codepoints, nonblank lines and UTF-8 bytes; all declarations, Throws arguments and copy references are included. Where lmx_variants are declared, procedural and functional are both compared under one contract; their compatibility LMX listing is not a third comparison. Equal minimal forms share one physical source and retain both style metrics. Implementation comparisons use one common body with dependencies counted separately. Other published controls retain their declared comparison scope. No size-based style selection, runtime execution or performance claim.",
   "groups": [
     {
@@ -3627,7 +3627,7 @@
           ],
           "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
           "style_relation": "distinct",
-          "style_note": "Договор клиента — parity конечного неотрицательного n: 0→1, 1→0, 100001→0. Процедурный цикл хранит состояние; функциональный вариант показывает настоящий trampoline и два шага с общим телом. Полная общая реализация trampoline остаётся отдельно в092. Общий шаг Trampoline\\lib\\f получает x, n и next явно: evenStep и oddStep вызывают lib\\f(1; n; oddStep) и lib\\f(0; n; evenStep). Тело алгоритма по-прежнему одно."
+          "style_note": "Договор клиента — parity конечного неотрицательного n: 0→1, 1→0, 100001→0. Процедурный цикл хранит состояние; функциональный вариант показывает настоящий trampoline и два шага с общим телом. Полная общая реализация trampoline остаётся отдельно в092. Общий шаг Trampoline\\lib\\f получает x, n и next явно: evenStep и oddStep вызывают lib\\f(1; n; @oddStep) и lib\\f(0; n; @evenStep). Тело алгоритма по-прежнему одно."
         },
         {
           "id": 92,
@@ -11417,13 +11417,13 @@
   "receiver_library": {
     "public_receivers": 215,
     "assembled": {
-      "characters": 271742,
+      "characters": 271743,
       "nonblank_lines": 10781,
-      "utf8_bytes": 390884,
-      "sha256": "6588ab45117b3e2246e0fcfeebb284c3ba4cce7a5437ddf7573ece5542c35ef0"
+      "utf8_bytes": 390885,
+      "sha256": "27b1299d1606f99393d52b9802e60efff273ce7ab54abb75c77188d3c907fb7b"
     },
-    "assembled_file_utf8_bytes": 390885,
-    "assembled_file_sha256": "8bb0bb61048788149dacb70a80965b1752d390d9f46dd270a12625e741ace982",
+    "assembled_file_utf8_bytes": 390886,
+    "assembled_file_sha256": "89fdcf6e5521411e5348d481c86dbb12b98f2b1a2532cc39dad5faa37b4c34ac",
     "runtime_executed": false
   }
 }

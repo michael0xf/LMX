@@ -111,7 +111,7 @@ Each factory method explicitly groups its merge stream before returning one prod
 
 **Invocation:** `Client\demo()`. **Expected result: 33.**
 
-Client\render(factory := Light) obtains button 1 and frame 10; Frame.render calls Button.render and returns 11. The same Client\render(factory := Dark) obtains 2 and 20 and returns 22. One factory argument selects the family, and both products are created through it. Repeated factory-method calls produce independent products.
+Client\render(factory := @Light) obtains button 1 and frame 10; Frame.render calls Button.render and returns 11. The same Client\render(factory := @Dark) obtains 2 and 20 and returns 22. One factory argument selects the family, and both products are created through it. Repeated factory-method calls produce independent products.
 
 Two configuration families and two product roles; the selected factory and the consumer’s workflow keep the family consistent. Products share a representation and differ in configuration, so this scenario needs no LightButton/DarkButton subclasses. No language here forbids a caller from deliberately mixing families. This does not compare GUI libraries or automatic proofs of compatibility. C++ expresses the factory interface with two function pointers, preserving the same runtime choice of family.
 

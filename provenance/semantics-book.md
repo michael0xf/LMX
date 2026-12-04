@@ -1220,6 +1220,10 @@ F:
 <a id="assignment-inside-expression"></a>
 ### Выражения, присваивание и запрос
 
+Выражение (**Expression**) — обычная структура LMX, используемая для вычисления значения или выполнения операций. [Грамматика](LMX_grammar.ru.md#expression) описывает четыре структурные формы её записи.
+
+В выражении круглые скобки, короткая и блочная формы **полностью равноценны**: они задают группировку одного и того же содержимого. Квадратные скобки хранят операции над массивами в том же структурном виде LMX; внутри них рекурсивно допускаются все формы записи, включая вложенные квадратные скобки.
+
 **Общий код реализации, 2026-11-27.** В целевой архитектуре один основной парсер LMX с квадратным подпарсером, который вызывает этот же основной парсер для любого выражения и `{...}` и продолжает с возвращённой позиции. После разбора все потребители Expression вызывают одну общую реализацию семантической группировки. Дублирующие парсеры, независимые алгоритмы связывания и их таблицы удаляются; независимые адаптеры шкал этому требованию не соответствуют. Генерация кода и подготовка actual потребляют результат общего группировщика. [Архитектурный договор](EXPRESSION_ALGORITHM.md#single-parser-and-grouper).
 
 P0 — единственный парсер. Он сохраняет записанный граф, группы и порядок исходного текста; приоритеты и зависимости определяет группировщик в namespace. Бинарная операция записывается между одной левой и одной правой частью: `1 + 2 + 3 + 4` группируется как `((1 + 2) + 3) + 4`. В `a op b c` соседнее c остаётся за границей применения op. Унарные формы имеют собственную объявленную сторону; они не превращают бинарную операцию в префиксную или многоаргументную. Запись `(+ 2 - 3)` рассматривается по обычным правилам унарной и бинарной операций, без особой вариадичной формы.
@@ -1768,6 +1772,10 @@ Compilation and execution of a call reject two distinct declarations of the same
 <a id="assignment-inside-expression"></a>
 ### Expressions, assignment and demand
 
+An expression (**Expression**) is an ordinary LMX Structure used to obtain a value or perform operations. The [grammar](LMX_grammar.en.md#expression) describes its four structural written forms.
+
+Within an expression, parentheses, short form and block form are **fully equivalent**: they group the same contents. Square brackets hold Array operations in the same structural LMX representation; their contents recursively admit every written form, including nested square brackets.
+
 **Shared implementation requirement, 2026-11-27.** The target has one main LMX parser containing the square subparser, which calls that same main parser for every expression and `{...}` region and resumes at its returned position. After parsing, every Expression consumer calls one shared implementation of semantic grouping. Duplicate parsers, independent binding algorithms and their tables are removed; independent scale adapters do not satisfy this requirement. Backend emission and actual preparation consume the common grouping result. [Architecture contract](EXPRESSION_ALGORITHM.md#single-parser-and-grouper).
 
 P0 is the only parser. It preserves the written graph, groups and source order; the grouper determines priorities and dependencies in the namespace. A binary operation is written between one left and one right side: `1 + 2 + 3 + 4` groups as `((1 + 2) + 3) + 4`. In `a op b c`, the adjacent c remains outside that op application. Unary forms have their own declared side; they do not turn a binary operation into a prefix or multi-argument operation. `(+ 2 - 3)` follows the ordinary unary and binary rules, without a special variadic form.
@@ -2138,7 +2146,7 @@ Callable — просто Structure: метод запуска не выбира
 
 Исполняемое тело — это структурное выражение. Объявление его не исполняет; имя в позиции целого значения обозначает ссылку. Явные `A()` или `call(@A)` исполняют его с общим выбором аргументов; узел, достигнутый обходом CODE/Expression, следует [проверке имени/parent](#expression-structure-parent-guard). `A()` не имеет записанного фактического аргумента, тогда как `A: ()` содержит одну пустую Structure и следует контракту приёма. Результат описывается полем `return` родителя; без этого описания вызов не поставляет значения результата. Объявленные throws и другие ограничения вызова остаются ограничениями кандидата, а не политиками, переданными из шаблона сигнатуры.
 
-Голый `return` завершает исполнение без значения; `return: value` допустим лишь там, где результат описан полем `return` данных ([`return` в данных](#return-in-data)). На уровне открытия `return` также может быть trailer любой callable-Structure по общему правилу грамматики; для невызываемой Structure это не закрыватель. Явный `end: Name` не обязателен, а завершение тела без `return` не создаёт узел возврата.
+Голый `return` завершает исполнение без значения; `return: value` допустим лишь там, где результат описан полем `return` данных ([`return` в данных](#return-in-data)). На уровне открытия `return` также может быть trailer любой callable-Structure по общему правилу грамматики; для невызываемой Structure это не закрыватель. Явное закрытие `end: Head` необязательно; Head — записанная голова закрываемой структуры. Завершение тела без `return` не создаёт узел возврата.
 
 Путь через Structure читает поле и не добавляет вызова выбранной Structure или callable. Вычисляемое объявление путь тоже не исполняет: он читает его запись ([явный путь](#path-reads-no-execution)). Путь от данных — `D\x` при `D = parent(M)` — адресует исходный граф; голое `x` и `@x` в вызове адресуют логическое место, выбранное связыванием ([связывание](#binding-places)). Собственное место вызова и поле графа — разные места даже при одинаковом начальном значении.
 
@@ -2695,7 +2703,7 @@ Neither call entry nor a graph write clears native. A local write changes only t
 
 An executable body is a structural expression. A declaration does not run it; a name in a whole-value position denotes its reference. Explicit `A()` or `call(@A)` executes it under common argument selection, while a node reached by CODE/Expression traversal follows the [name/parent guard](#expression-structure-parent-guard). `A()` has no written actual, whereas `A: ()` contains one empty Structure and follows the receiving contract. A result is described by the parent's `return` field; without that description the call supplies no result value. Declared throws and other call restrictions remain those of the candidate, not policies transferred from a signature template.
 
-Bare `return` exits without a value; `return: value` is admitted only where the result is described by the `return` field of the data ([`return` in data](#return-in-data)). At the opening level, `return` may also be a trailer for any callable Structure under the general grammar rule; it is not a closer for a non-callable Structure. Explicit `end: Name` is optional, and reaching the end of a body without `return` does not synthesize a return node.
+Bare `return` exits without a value; `return: value` is admitted only where the result is described by the `return` field of the data ([`return` in data](#return-in-data)). At the opening level, `return` may also be a trailer for any callable Structure under the general grammar rule; it is not a closer for a non-callable Structure. Explicit `end: Head` is optional; Head is the written head of the Structure being closed. Reaching the end of a body without `return` does not synthesize a return node.
 
 A path through a Structure reads a field without adding an invocation of the selected Structure or callable. A computed declaration is not executed by a path either: the path reads its record ([explicit path](#path-reads-no-execution)). A path from the data -- `D\x` with `D = parent(M)` -- addresses the source graph; bare `x` and `@x` in a call address the logical place selected by binding ([binding](#binding-places)). The call's own place and a graph field are different places even when their initial values match.
 
@@ -5542,7 +5550,7 @@ Mix — параллельный слой меток и интервалов н�
 
 Форма `{…}` добавляет явно заданную структурную нагрузку метки. Её локальный разбор, строки, комментарии и привязка к исходному уровню определены в [грамматике](LMX_grammar.ru.md). Обычный структурный потребитель может игнорировать узлы с Mix-признаком; документный потребитель строит по ним активный слой. Парсер не выбирает политику конфликта атрибутов.
 
-`{color: red}` открывает активную запись с головой `color` и именем/значением закрытия `red`. `{end}` закрывает последнюю ещё активную явную метку; `{end: red}` — последнюю активную запись с таким значением закрытия, независимо от головы. При активных `{style: red}` и затем `{color: red}` именованное закрытие снимает вторую запись, не первую.
+Содержимое каждой области `{…}` — самостоятельный документ LMX. Семантика Mix связывает эти документы в слой активных меток и интервалов. `{color: red}` открывает активную запись с головой `color` и именем/значением закрытия `red`. `{end}` закрывает последнюю ещё активную явную метку; `{end: red}` — последнюю активную запись с таким значением закрытия, независимо от головы. При активных `{style: red}` и затем `{color: red}` именованное закрытие снимает вторую запись, не первую.
 
 ```text
 {color: red}
@@ -5561,7 +5569,7 @@ Mix is a parallel mark/interval overlay on document positions, not a second pars
 
 `{…}` adds explicit structural mark payload. Its local parsing, strings, comments and source-level anchoring are defined in the [grammar](LMX_grammar.en.md). An ordinary structural consumer may ignore Mix-flagged nodes; a document consumer projects them into the active overlay. The parser does not choose attribute-conflict policy.
 
-`{color: red}` opens an active entry with head `color` and close name/value `red`. `{end}` closes the latest still-active explicit mark; `{end: red}` closes the latest active entry with that close value, regardless of its head. With active `{style: red}` followed by `{color: red}`, the named close removes the latter, not the former.
+The contents of each `{…}` region form a separate LMX document. Mix semantics connects these documents into an overlay of active marks and intervals. `{color: red}` opens an active entry with head `color` and close name/value `red`. `{end}` closes the latest still-active explicit mark; `{end: red}` closes the latest active entry with that close value, regardless of its head. With active `{style: red}` followed by `{color: red}`, the named close removes the latter, not the former.
 
 ```text
 {color: red}

@@ -5,21 +5,21 @@ L2:
         columns: (class: class) (class: kind)
         rows:
                  LmBranch  layout
-    end: class
+    end: table
     table:
         source
         name: LmBranch
         columns: (class: class) (class: `field.class`) (size_t: `field.index`) (size_t: `field.address-depth`)
         rows:
                  value  int  0  0
-    end: LmBranch
+    end: table
     table:
         source
         name: `layout.backend`
         columns: (class: class) (class: backend)
         rows:
                  LmBranch  c.struct
-    end: `layout.backend`
+    end: table
     table:
         source
         name: `fn.thread-context.none`
@@ -27,7 +27,7 @@ L2:
         rows:
                  add   1
                  wrap  1
-    end: `fn.thread-context.none`
+    end: table
     layout
     add:
         int: left

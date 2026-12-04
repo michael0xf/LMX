@@ -12,7 +12,7 @@ Shared implementations: [092. Trampoline container and runner implementation](09
 
 ## Boundary between the two styles
 
-The client contract is parity of finite nonnegative n: 0→1, 1→0, 100001→0. The procedural loop stores state; the functional variant shows a genuine trampoline and two steps with a shared body. The complete shared trampoline implementation remains separate in 092. The shared step Trampoline\lib\f receives x, n, and next explicitly: evenStep and oddStep call lib\f(1; n; oddStep) and lib\f(0; n; evenStep). There is still only one algorithm body.
+The client contract is parity of finite nonnegative n: 0→1, 1→0, 100001→0. The procedural loop stores state; the functional variant shows a genuine trampoline and two steps with a shared body. The complete shared trampoline implementation remains separate in 092. The shared step Trampoline\lib\f receives x, n, and next explicitly: evenStep and oddStep call lib\f(1; n; @oddStep) and lib\f(0; n; @evenStep). There is still only one algorithm body.
 
 ## LMX — procedural
 

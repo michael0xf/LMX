@@ -1,0 +1,2 @@
+# Generate the native fixture library and header using README.md before this one-row suite.
+runs	docs_parser_inventory_owner.lm2	7	n0

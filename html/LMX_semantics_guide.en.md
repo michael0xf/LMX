@@ -198,7 +198,11 @@ Parentheses and square brackets still require their matching closers: a blank li
 <a id="graph-records-and-execution"></a>
 ## 3. From a written form to a computation
 
-An **Expression** is an ordinary LMX Structure with all its properties. The grammar provides four forms for writing it: parentheses, short form, block form and square brackets. The graph retains its contents and boundaries; writing `2 + 3` does not by itself request execution. The receiving operation determines whether to evaluate that Structure or read it as data.
+An expression (**Expression**) is an ordinary LMX Structure used to obtain a value or perform operations. The [grammar](LMX_grammar.en.md#expression) describes its four structural written forms.
+
+Within an expression, parentheses, short form and block form are **fully equivalent**: they group the same contents. Square brackets hold Array operations in the same structural LMX representation; their contents recursively admit every written form, including nested square brackets.
+
+The graph retains the Structure’s contents and boundaries; writing `2 + 3` does not by itself request execution. The receiving operation determines whether to evaluate that Structure or read it as data. The full rules appear in [expressions and operations](LMX_semantics.en.md#assignment-inside-expression).
 
 Each method defines what it needs from its arguments. One argument may supply a value, another a place to write, a name, a type description or a body retained for later execution. The receiving role determines what happens to the written form.
 

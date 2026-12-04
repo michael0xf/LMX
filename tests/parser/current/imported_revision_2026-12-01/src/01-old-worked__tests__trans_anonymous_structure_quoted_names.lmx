@@ -6,7 +6,7 @@ external:
                 int: field 7
                 int: field 8
                 int: `field name` 9
-            end: `space name`
+            end: ()
             if: `space name` = 0
                 return: 1
             if: `space name` \field != 8

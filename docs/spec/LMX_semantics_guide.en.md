@@ -1074,6 +1074,12 @@ the profile selected by the Table's consumer, not a universal hidden registry.
 
 ### Groups and operator inputs
 
+An expression (**Expression**) is an ordinary LMX Structure used to obtain a value or perform operations. The [grammar](LMX_grammar.en.md#expression) describes its four structural written forms.
+
+Within an expression, parentheses, short form and block form are **fully equivalent**: they group the same contents. Square brackets hold Array operations in the same structural LMX representation; their contents recursively admit every written form, including nested square brackets.
+
+The full grouping and execution rules appear in the [expression section](LMX_semantics.en.md#assignment-inside-expression).
+
 The grouper selects source occurrences without executing them and establishes Expression boundaries. A binary operator binds one left and one right side; a unary operator binds its declared side. A data link S retains its group: with `S: 2 + 3`, `10 * S` corresponds to `10 * (2 + 3)` and yields 50. In `1 + 2 + S1 S2 + 4`, the space between S1 and S2 separates two Expressions: `1 + 2 + S1` and `S2 + 4`. Here S1 and S2 are data, not operators. Their evaluated results form an LMX group with two elements: with `S1: 3` and `S2: 5`, the result is `(6 9)`. Each result occupies one position, including a result that is itself an Array. Nested atomic parentheses simplify: `(((1)))` corresponds to `1`. Empty and multi-field groups are retained. Every group is an LMX Structure and Array; parentheses delimit its contents. Grouping does not change source nodes.
 
 An infix receives left/depth/right, a prefix depth/right and a suffix left/depth.

@@ -7,21 +7,21 @@ L2:
                  greeting  Text  owned  "Hello World"
                  maxI      int   value  3
                  maxJ      int   value  3
-    end: HelloConfig
+    end: table
     table:
         source
         name: HelloConfig_rules
         columns: (class: class) (char: condition)
         rows:
                  positiveBounds  "maxI > 0 && maxJ > 0"
-    end: HelloConfig_rules
+    end: table
     table:
         source
         name: entryPoint
         columns: (class: class) (Symbol: implementation)
         rows:
                  app  helloMain\run
-    end: entryPoint
+    end: table
 end: L2
 L5:
     behavior: HelloConfig

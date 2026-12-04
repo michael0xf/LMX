@@ -32,7 +32,7 @@ dataset: harvest
                  2             "south field"    corn    8.75          0.19
                  3             "east ridge"     barley  10.00         0.16
                  4             "river lowland"  rice    21.30         0.22
-end: harvest
+end: dataset
 ```
 
 The `rows` body contains a sequence of fields, with five written on each line. Alignment makes the table easier to read; extra spaces do not create empty fields. The anonymous group `(serial "id")` combines two fields into one field of the `columns` Structure. The hierarchy and table use the same notation rules.
@@ -67,7 +67,7 @@ dataset: harvest
 {cyan}           2             "south field"    corn    8.75          0.19
 {gray}           3             "east ridge"     barley  10.00         0.16
 {cyan}           4             "river lowland"  rice    21.30         0.22
-end: harvest
+end: dataset
 {end: system}
 ```
 
@@ -168,7 +168,7 @@ After a closing ordinary quote, a field boundary is required: horizontal space, 
 <a id="raw-quotes"></a>
 #### 1.4.2 Triple quotes
 
-Three double quotes or three single quotes open raw text. A run of exactly three matching quotes closes it. One or two matching quotes are content; a run of four or more stays inside the literal and contributes one fewer quote to the value. The other quote character is always ordinary content.
+Three double quotes or three single quotes open raw text; the delimiter length here is N = 3. A continuous run of exactly three matching quotes closes the literal. One or two matching quotes are content; a run of length M > 3 stays inside the literal and contributes M − 1 quotes to the value. The other quote character is always ordinary content.
 
 ```lmx
 text: """line one
@@ -183,7 +183,7 @@ The parser retains the written delimiters and contents. Quote-run shortening and
 <a id="block-text"></a>
 #### 1.4.3 Block text
 
-For a larger raw passage, use a pure line of 3–80 equals signs at column zero. A line with exactly the same number closes it:
+A larger raw passage is enclosed by two pure lines containing the same number N of `=` characters, where 3 ≤ N ≤ 80. Both fences start at column zero; only spaces or tabs may follow the characters. The fence lines are excluded from the value:
 
 ```lmx
 ===
@@ -192,9 +192,18 @@ line two
 ===
 ```
 
-Only trailing spaces or tabs may follow a fence. Indentation, a title or a comment would make it a different line. Fences do not nest: a different-length run inside is content. The fence lines are excluded from the value, and a missing closing fence is an error.
+If a word inside the block consists of M delimiter characters and M > N, one character is removed: it contributes M − 1 characters to the value. This lets the text include the delimiter itself by writing one extra character. For example, with N = 3:
 
-Block text preserves raw length-bearing contents, including NUL. Backslashes have no escape meaning and quote runs are not shortened. Interline value breaks are preserved after newline normalization. The fence does not change the current source level; it supplies its one value to the current body, including an open short Frame.
+```lmx
+===
+====
+=====
+===
+```
+
+The value contains two lines: `===` and `====`. Words shorter than N are preserved in full. Exactly N characters close the block only on a pure line at column zero; in other positions they are content. Fences do not nest, and a missing closing fence is an error.
+
+The remaining contents are preserved with an explicit length, including NUL. Backslashes have no escape meaning, and quotes remain ordinary characters. Interline value breaks are preserved after newline normalization. The fence does not change the current source level; it supplies one value to the current body, including an open short Frame.
 
 
 <a id="source-forms"></a>
@@ -359,7 +368,7 @@ A **trailer** is a boundary that completes an open Structure. It can be a charac
 | A matching `)` or `]` | Its bounded region and any short forms open within it |
 | A one-level decrease in source level | The current vertical block |
 | A level marker or `---` fence | The open tail down to the marker's level |
-| `end: target` | The open form with the specified closing target |
+| `end: head` | The open Structure with the specified head |
 | A terminal form at the opening head's level | The body whose final field is that form |
 | A blank physical line | All blocks down to the document root, resetting the level to 0 |
 | End of input, EOF | Remaining forms that need no matching closing bracket |
@@ -389,9 +398,9 @@ The indented fences delimit two anonymous child sections within `match`. The fin
 An anonymous section ends at another marker at K, an ordinary item at K − 1, an appropriate named or terminal trailer, a blank line or EOF. A blank line closes to the document root without opening the next anonymous sibling at K.
 
 <a id="close"></a>
-#### 2.6.2 Named trailers
+#### 2.6.2 Closing by head
 
-A named trailer has the form `end: target`, where `target` is the literal closing target:
+The trailer `end: head` closes the open Structure headed by `head`. Its head is repeated literally after the colon:
 
 ```lmx
 D:
@@ -404,9 +413,16 @@ D:
 
 `end: Point` completes the open tail down to `Point`, after which the field `int: y 2` continues the body of `D`. A one-level decrease needs no such trailer; here it explicitly completes several nested forms.
 
-The target is one atom: `Point` in the example above. Other examples of named completion are `end: matrix` for the form `[]: matrix` and `end: harvest` for `dataset: harvest` at the beginning of this book. The atom's spelling is retained, including an exact name's enclosing backticks. Bare `end` and the sequence `end target` do not form a named trailer.
+The target above is the head `Point`. The Structure `dataset: harvest` is closed by `end: dataset`, while `[]: matrix` is closed by `end: []`. Body fields do not participate in target selection. The head's spelling is retained, including an exact name's enclosing backticks. Bare `end` and the sequence `end head` do not form a trailer.
 
-When identical targets occur at different levels, the closing line's level distinguishes them. A parent-level close selects the parent target and cuts its open tail; an inner close selects the inner target. An ambiguous target, a target outside the open chain or an inappropriate level is a boundary error.
+```lmx
+[]: matrix
+    1 2
+    3 4
+end: []
+```
+
+When Structures with the same head are open at different levels, the closing line's level distinguishes them. A parent-level close selects the parent Structure and cuts its open tail; an inner close selects the inner Structure. An ambiguous target, a target outside the open chain or an inappropriate level is a boundary error.
 
 A named trailer does not replace a matching bracket. `Name :: description` contains no Frame headed by `Name`, so this notation alone opens no `end: Name` target. An explicitly nested Frame retains its own closing rules.
 
@@ -474,6 +490,8 @@ Within a Mix document, the closing `}` ends a line comment. Consequently `{#)}` 
 
 Mix adds marks alongside the ordinary fields. Braces enter the same parser with a fresh local level-zero root, independent of the opening brace's column. Quotes, comments, nested forms and levels keep their normal rules.
 
+Each `{...}` form is parsed as a separate document. In `{end: blue}`, the parser retains a separate Structure headed by `end` with the field `blue`. Mix semantics then connects such documents into markup and uses `blue` as the range's closing value.
+
 ```lmx
 item: {color: red} value
 item: value {color: red}
@@ -499,7 +517,7 @@ text
 {end: green}
 ```
 
-Closing `red` leaves `green` active, so the intervals intersect. Repeated closing values are selected latest-first. The markup preserves the full chain of overlapping intervals. Their display and the handling of an unfinished interval are described in [Mix semantics](LMX_semantics.en.md#mix). The form `{end}` is bounded by its own braces and is distinct from an outer `end: target` trailer.
+Closing `red` leaves `green` active, so the intervals intersect. Repeated closing values are selected latest-first. The markup preserves the full chain of overlapping intervals. Their display and the handling of an unfinished interval are described in [Mix semantics](LMX_semantics.en.md#mix). The form `{end}` is bounded by its own braces and is distinct from an outer `end: head` trailer.
 
 #### 2.8.3 Marks inside strings
 
@@ -518,7 +536,7 @@ This remains one string with one Mix tree, for `{mix}`. Its marks do not join th
 
 An **Expression** consists of ordinary LMX fields: names, literals, operator symbols and nested Structures. It is an LMX Structure with all the properties of a Structure. For example, `1 + 2` retains three fields: `1`, `+` and `2`.
 
-Language descriptions conventionally cover expression notation in the grammar, while [grouping and evaluation](LMX_semantics.en.md#expression-structural-grouping) belong to semantics. An Expression allows all four written forms of a Structure: parentheses, short form, block form and square brackets. The parser retains their nesting and boundaries under the common rules.
+This chapter introduces Expression notation before the semantic section [“Expressions and operations”](LMX_semantics.en.md#assignment-inside-expression). Within an evaluated expression, parenthesized, short and block forms are fully equivalent: they establish grouping. Square brackets retain array operations in the same structural LMX form; the other forms are recursively allowed inside them. The parser retains the nesting and boundaries of all four forms.
 
 <a id="no-inference"></a>
 ### 3.1 Fields and nested forms
@@ -878,7 +896,7 @@ Read these rules together with the lexical modes and source levels above. `name`
 
 Every anonymous group is retained. Empty `f()`, `f:` and an empty vertical form have the same empty body; `f: ()` has one empty Structure field. A bare identifier remains an atom. The rule names below describe source positions: for example, PREFIX is a square region in a prefix, GROUP is a standalone group and INDEX is an attached suffix. These are structural positions rather than execution roles assigned to the data.
 
-The rule `expression ::= source_region` gives a descriptive name to an ordinary structural region considered as an Expression: its fields, four written forms and boundaries remain common.
+The rule `expression ::= source_region` gives a descriptive name to an ordinary structural region considered as an Expression. All four forms retain the common properties of a Structure; their roles in an expression are explained in [chapter 3](#expression).
 
 ```ebnf
     program             ::= { empty_line | physical_item }
@@ -1151,7 +1169,8 @@ The rule `expression ::= source_region` gives a descriptive name to an ordinary 
 
     expression          ::= source_region
     // A descriptive name for the same Structure considered as an Expression.
-    // Parenthesized, short, vertical and square forms use the common rules.
+    // The common structural parser retains all four written forms.
+    // Square forms recursively admit the other forms through the same parser.
 ```
 
 <a id="normal-form"></a>

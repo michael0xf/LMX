@@ -19,11 +19,11 @@ Building the pure graph is a grammatical operation. All written Structures and l
 - [14. Bounded forms: brackets](#bounded)
 - [15. Source levels and indentation](#levels)
 - [16. Dotted delimiters and dash fences](#markers)
-- [17. Named closure and terminal forms](#close)
+- [17. Closing by head and terminal forms](#close)
 - [18. Missing arguments and an empty vertical body](#empty-colon)
 - [19. Braces and Mix anchoring](#mix)
 - [20. Spelling intersecting marks](#mix-overlay)
-- [21. Operator tokens and expression boundaries](#operators)
+- [21. Expression notation and boundaries](#operators)
 - [22. Address, index, and path forms](#paths)
 - [23. C and Python gateways and profile boundaries](#foreign)
 - [24. The single P0 automaton](#automaton)
@@ -184,7 +184,7 @@ line break"
 
 Source: §3.4.4.1.
 
-Three double quotes or three single quotes in token position open a raw string literal. It closes at a run of exactly three matching quotes. A run of N ≥ 4 matching quotes remains content and contributes N − 1 quotes to the value; one or two are ordinary content. The opposite quote character is always ordinary. Backslash does not escape; there are no C escapes, line splicing, or implicit concatenation.
+Three double quotes or three single quotes in token position open a raw string literal; the delimiter length here is N = 3. It closes at a continuous run of exactly three matching quotes. A run of length M > 3 remains content and contributes M − 1 quotes to the value; one or two are ordinary content. The opposite quote character is always ordinary. Backslash does not escape; there are no C escapes, line splicing, or implicit concatenation.
 
 Newlines, NUL, comment-looking text, brackets, and colons inside are content of a length-bearing literal. Its internal lines do not produce outer level events. After closure, the field sequence continues on the same line when separated by space, newline, `,`, `;`, `(`, `)`, `[`, `]`, or item end.
 
@@ -211,9 +211,27 @@ P0 preserves the source spelling including triple delimiters. Quote-run shorteni
 
 Source: §3.4.4.3.
 
-A column-0 line of 3–80 `=` characters with optional trailing spaces/tabs opens block text. Only a matching pure line with exactly the same number of `=` closes it. Leading indentation, titles, and comments on a fence line are not allowed. A different-length fence inside is content; fences do not nest. Opening and closing lines are excluded from the value. An unclosed fence is an error.
+A larger raw passage is enclosed by two pure lines containing the same number N of `=` characters, where 3 ≤ N ≤ 80. Both fences start at column zero; only spaces or tabs may follow the characters. The fence lines are excluded from the value:
 
-The content is raw and length-bearing: NUL is allowed, backslash does not escape, and quote runs are not shortened. Interline value breaks are preserved after newline normalization. A fence does not itself change the level and supplies its value to the current open body, including the innermost open short Frame.
+```lmx
+===
+line one
+line two
+===
+```
+
+If a word inside the block consists of M delimiter characters and M > N, one character is removed: it contributes M − 1 characters to the value. This lets the text include the delimiter itself by writing one extra character. For example, with N = 3:
+
+```lmx
+===
+====
+=====
+===
+```
+
+The value contains two lines: `===` and `====`. Words shorter than N are preserved in full. Exactly N characters close the block only on a pure line at column zero; in other positions they are content. Fences do not nest, and a missing closing fence is an error.
+
+The remaining contents are preserved with an explicit length, including NUL. Backslashes have no escape meaning, and quotes remain ordinary characters. Interline value breaks are preserved after newline normalization. The fence does not change the current source level; it supplies one value to the current body, including an open short Frame.
 
 All three raw forms can carry bytes of a selected text representation. `utf8`, `utf16`, `utf32`, and width markers are ordinary data/methods, not special P0 rules. Encoding validation and transcoding belong to the consumer.
 
@@ -507,7 +525,7 @@ The marker is written at level 1, in `r`'s body. It completes the empty short fo
 
 ### Visible markers and closing scope
 
-**Closing blocks.** A one-level decrease closes the preceding block without a closing word. An ordinary decrease of more than one level requires an admitted tail cutter: `end: name`, `---`, or a terminal form in a permitted position. A blank physical line supplies full closure at virtual level −1, so no additional visible cutter is needed at that boundary. EOF also closes ordinary open forms under [§24](#automaton). The same mechanism applies inside bounded forms, subject to matching delimiters: no cut can replace a missing `)`, `]`, or inner `}`. The distinction is between an ordinary level transition and an explicit completion event, not between kinds of method.
+**Closing blocks.** A one-level decrease closes the preceding block without a closing word. An ordinary decrease of more than one level requires an admitted tail cutter: `end: head`, `---`, or a terminal form in a permitted position. A blank physical line supplies full closure at virtual level −1, so no additional visible cutter is needed at that boundary. EOF also closes ordinary open forms under [§24](#automaton). The same mechanism applies inside bounded forms, subject to matching delimiters: no cut can replace a missing `)`, `]`, or inner `}`. The distinction is between an ordinary level transition and an explicit completion event, not between kinds of method.
 
 One level — no closing is needed:
 
@@ -662,7 +680,7 @@ match: value
 
 <a id="close"></a>
 
-## 17. Named closure and terminal forms
+## 17. Closing by head and terminal forms
 
 Sources: §§4.6, 7.5, 8.1–8.4, 15.
 
@@ -670,13 +688,22 @@ Named closure is unnecessary when a blank line already provides the boundary:
 it completes levels `K >= 1` and resets the following fragment to `K = 0`
 under [§15](#levels). Inside protected payload a blank line remains content.
 
-`end: target` is a checked structural close. Its argument is a literal target, not an evaluated expression. The method supplies admitted targets: normally its head name and the canonical name from a `name` argument or name position. The name must be one admitted atom; exact spelling is compared as an atom value. With no valid name, the head is used. The close-target table may admit string/operator atoms as well as executable identifiers.
+`end: head` closes the open Structure headed by `head`. Its head is repeated literally after the colon; the target is not evaluated as an expression. The written head is matched, including an exact identifier's enclosing backticks. Body fields do not participate in closing-target selection.
 
-`end: matrix` closes `[]: matrix`, not `end: [] matrix`. The expression operand in `SignatureName :: DataTemplate` does not itself open a colon Frame or introduce a special `end: SignatureName` target. Its right occurrences obey the ordinary expression, grouping and source-level boundaries. An explicitly written named Frame inside its description retains only its own ordinary close rules; a left identifier does not turn the operator application into that Frame. Closure may cross open implicit levels but never synthesize a missing bounded delimiter. A named Frame may also end by an admitted level cut, a blank-line full boundary, or EOF. Bare `end` and `end <target>` are forbidden.
+`dataset: harvest` is closed by `end: dataset`, while `[]: matrix` is closed by `end: []`.
+
+```lmx
+[]: matrix
+    1 2
+    3 4
+end: []
+```
+
+The expression operand in `SignatureName :: DataTemplate` does not itself open a colon Frame or introduce a special `end: SignatureName` target. Its right occurrences obey the ordinary expression, grouping and source-level boundaries. An explicitly written named Frame inside its description retains only its own ordinary close rules; a left identifier does not turn the operator application into that Frame. Closure may cross open implicit levels but never synthesize a missing bounded delimiter. A named Frame may also end by an admitted level cut, a blank-line full boundary, or EOF. Bare `end` and `end <head>` do not form a trailer.
 
 `return`, `return: value`, and `until: condition` are terminal-form candidates only in admitting contexts. Terminal `return` at the opening level of a named executable Structure, including any ordinary Structure, appends a return to its body and closes its Frame. The same method at body level or deeper is an internal return, not definition closure. `until:` may close a postcondition-loop body: an anonymous body closed by `until:` is an inline postcondition loop in the enclosing activation, and a named Frame closed by `until:` declares, in data, an ordinary named Structure whose executable body is that loop — declaring it does not run it; only an explicit call does — by the method `call` or, in code, by a form whose head is this Structure; in code the same Frame is a call of its head: the selected Structure is executed, its data are its `parent`, and the tail of the form is the actual arguments, which the common declaration selection accepts ([choosing the declaration](LMX_semantics.en.md#declaration-selection)); it is an error when the head names neither a callable nor a Structure ([semantics](LMX_semantics.en.md#data-code-roles)). No construct requires any of these trailers: they are P0 boundaries, not a condition of declaration. A named Structure closed by an ordinary level cut is declared the same way, by a form of data ([L3 §9](LMX_semantics.en.md#construction)); reaching the end of the code of a named Structure does not create `return`: no return is synthesized there ([`return` in data](LMX_semantics.en.md#return-in-data)). Their spelling alone does not make these words universal tail cutters. The adapted example below uses an ordinary callable to illustrate terminal return; a signature declaration written with `::` has no executable body.
 
-When identical targets occur at different levels, the closing line’s level participates: a parent-level close selects the parent target and cuts its open tail; an inner-level close selects the inner target. Ambiguous, invisible, or positionally invalid targets are rejected. `end:` in an ordinary body position is not executable and is rejected by close validation unless a profile explicitly defines another non-runtime meaning.
+When Structures with the same head are open at different levels, the closing line's level participates: a parent-level close selects the parent Structure and cuts its open tail; an inner-level close selects the inner Structure. Ambiguous, invisible, or positionally invalid targets are rejected. `end:` in an ordinary body position is not executable and is rejected by close validation unless a profile explicitly defines another non-runtime meaning.
 
 **Current-syntax adaptation** of the terminal-return example from `Lingvamyxa_spec.txt`, 6622–6623.
 
@@ -748,6 +775,8 @@ Sources: §§0.0.2, 3.4.4.4, 15.0.
 
 `{...}` is a bounded Mix form. Outside shielded content, `{` enters the same P0 with its own local level-0 root; the opener's column does not become the indentation base. Quotes, comments, levels, and nested forms use the common rules. A `}` within a shielded literal does not close the mark. A `#` comment in the mark ends at newline or the document's closing `}`, so `{#)}` is valid. The parsed result is retained as a Mix-flagged Structure with its source span. Internal newlines do not produce outer level events. A blank line completes the current local block only; it neither closes the outer document nor replaces the Mix wrapper's required `}`.
 
+Each `{...}` form is parsed as a separate document. In `{end: blue}`, the parser retains a separate Structure headed by `end` with the field `blue`. Mix semantics then connects such documents into markup and uses `blue` as the range's closing value.
+
 Braces are not comments. Their content is parsed by the same automaton, so a malformed mark is an error and its internal delimiter cannot pair with an outer one. `x: a {)} b`, `x: a {(} b`, and `f(a {)} b)` are errors. The separately described string-mark exception below does not change ordinary Mix parsing.
 
 Inline or tail Mix belongs to the current field sequence. Leading Mix before an ordinary item is placed before it at that item's level. In relaxed notation, prefix width may occupy part of indentation; in dotted notation, dots still determine the level. Column-0 lines containing only Mix forms are queued in order and anchored to the next ordinary item, or to the current/document-end context at a blank-line full boundary or EOF. A pending queue is resolved before a blank-line boundary and is never carried into the following block. Other standalone Mix lines use ordinary levels.
@@ -793,7 +822,13 @@ P0 does not reduce active entries to one flat table of winning values. A rendere
 
 <a id="operators"></a>
 
-## 21. Operator tokens and expression boundaries
+## 21. Expression notation and boundaries
+
+<a id="expression"></a>
+
+An **Expression** is an ordinary LMX Structure: ordered fields containing names, literals, operator symbols and nested Structures. This grammatical notation introduces the semantic section [“Expressions, assignment and demand”](LMX_semantics.en.md#assignment-inside-expression).
+
+Within an expression, parenthesized, short and block forms are fully equivalent and establish grouping. Square brackets retain array operations in the same structural LMX form; the other forms are recursively allowed inside them. All four forms retain the common properties of a Structure, its nesting and its boundaries.
 
 P0 preserves the written expression graph, groups and token boundaries. The semantic grouper selects occurrences without executing them. Binary infix applications have `left, depth, right`; prefix applications have `depth, right`; suffix applications have `left, depth`. The bilateral template is checked before unilateral templates. `right` is one occurrence, possibly a whole group or Array. `(a b c) op (d e f)` therefore supplies one group on each side after inner operations are resolved. Empty and multi-field groups retain their boundary; the grouper simplifies singleton atomic Expression wrappers.
 
@@ -1190,6 +1225,8 @@ Square productions enter through `square_form`; the common P0 validates position
 
     expression          ::= expression_region
     // One common parser retains the bounded region and its groups.
+    // Expression describes the same LMX Structure, retaining all four forms.
+    // Square forms recursively admit the other forms through the same parser.
     // linear(...) is an ordinary method Frame, not a separate grammar mode.
 ````
 
@@ -1199,7 +1236,7 @@ Square productions enter through `square_form`; the common P0 validates position
 
 Source: §15.1. This describes the parse result, not a second surface grammar or execution semantics. `Structure(...)` and `Frame(...)` denote result construction. This English projection uses the current completion rules; it does not imply an updated parallel translation.
 
-`FrameTrailer` is separate from argument fields. Comma appends/separates tail fields; semicolon first completes the short form at the current depth. A bounded closer closes its matching context; level transitions, blank-line full closure, EOF, and method-admitted closers retain their distinct completion reasons. An ordinary item at a smaller level remains ordinary after the preceding form closes; its text does not automatically become a closing method.
+`FrameTrailer` is separate from argument fields. Comma appends/separates tail fields; semicolon first completes the short form at the current depth. A bounded closer closes its matching context; level transitions, blank-line full closure, EOF, closure by head, and valid terminal forms retain their distinct completion reasons. An ordinary item at a smaller level remains ordinary after the preceding form closes; its text does not automatically become a closing method.
 
 **Current structural-result projection** — derived from `Lingvamyxa_spec.txt`, 9051–9109, with the current head, group and completion rules incorporated. This is adapted specification text, not a verbatim quotation.
 
@@ -1250,6 +1287,10 @@ Source: §15.1. This describes the parse result, not a second surface grammar or
 
     ExpressionElement(K)
         ::= ExpressionStructure
+
+    ExpressionStructure
+        ::= Structure({ Field })
+            // Descriptive alias for the same retained LMX Structure.
 
     CompactFrame
         ::= Frame(Head, BoundedBody, RPAREN_BOUNDED)

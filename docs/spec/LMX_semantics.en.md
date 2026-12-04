@@ -883,6 +883,10 @@ Compilation and execution of a call reject two distinct declarations of the same
 <a id="assignment-inside-expression"></a>
 ### Expressions, assignment and demand
 
+An expression (**Expression**) is an ordinary LMX Structure used to obtain a value or perform operations. The [grammar](LMX_grammar.en.md#expression) describes its four structural written forms.
+
+Within an expression, parentheses, short form and block form are **fully equivalent**: they group the same contents. Square brackets hold Array operations in the same structural LMX representation; their contents recursively admit every written form, including nested square brackets.
+
 **Shared implementation requirement, 2026-11-27.** The target has one main LMX parser containing the square subparser, which calls that same main parser for every expression and `{...}` region and resumes at its returned position. After parsing, every Expression consumer calls one shared implementation of semantic grouping. Duplicate parsers, independent binding algorithms and their tables are removed; independent scale adapters do not satisfy this requirement. Backend emission and actual preparation consume the common grouping result. [Architecture contract](EXPRESSION_ALGORITHM.md#single-parser-and-grouper).
 
 P0 is the only parser. It preserves the written graph, groups and source order; the grouper determines priorities and dependencies in the namespace. A binary operation is written between one left and one right side: `1 + 2 + 3 + 4` groups as `((1 + 2) + 3) + 4`. In `a op b c`, the adjacent c remains outside that op application. Unary forms have their own declared side; they do not turn a binary operation into a prefix or multi-argument operation. `(+ 2 - 3)` follows the ordinary unary and binary rules, without a special variadic form.
@@ -1229,7 +1233,7 @@ Neither call entry nor a graph write clears native. A local write changes only t
 
 An executable body is a structural expression. A declaration does not run it; a name in a whole-value position denotes its reference. Explicit `A()` or `call(@A)` executes it under common argument selection, while a node reached by CODE/Expression traversal follows the [name/parent guard](#expression-structure-parent-guard). `A()` has no written actual, whereas `A: ()` contains one empty Structure and follows the receiving contract. A result is described by the parent's `return` field; without that description the call supplies no result value. Declared throws and other call restrictions remain those of the candidate, not policies transferred from a signature template.
 
-Bare `return` exits without a value; `return: value` is admitted only where the result is described by the `return` field of the data ([`return` in data](#return-in-data)). At the opening level, `return` may also be a trailer for any callable Structure under the general grammar rule; it is not a closer for a non-callable Structure. Explicit `end: Name` is optional, and reaching the end of a body without `return` does not synthesize a return node.
+Bare `return` exits without a value; `return: value` is admitted only where the result is described by the `return` field of the data ([`return` in data](#return-in-data)). At the opening level, `return` may also be a trailer for any callable Structure under the general grammar rule; it is not a closer for a non-callable Structure. Explicit `end: Head` is optional; Head is the written head of the Structure being closed. Reaching the end of a body without `return` does not synthesize a return node.
 
 A path through a Structure reads a field without adding an invocation of the selected Structure or callable. A computed declaration is not executed by a path either: the path reads its record ([explicit path](#path-reads-no-execution)). A path from the data -- `D\x` with `D = parent(M)` -- addresses the source graph; bare `x` and `@x` in a call address the logical place selected by binding ([binding](#binding-places)). The call's own place and a graph field are different places even when their initial values match.
 
@@ -2942,7 +2946,7 @@ Mix is a parallel mark/interval overlay on document positions, not a second pars
 
 `{…}` adds explicit structural mark payload. Its local parsing, strings, comments and source-level anchoring are defined in the [grammar](LMX_grammar.en.md). An ordinary structural consumer may ignore Mix-flagged nodes; a document consumer projects them into the active overlay. The parser does not choose attribute-conflict policy.
 
-`{color: red}` opens an active entry with head `color` and close name/value `red`. `{end}` closes the latest still-active explicit mark; `{end: red}` closes the latest active entry with that close value, regardless of its head. With active `{style: red}` followed by `{color: red}`, the named close removes the latter, not the former.
+The contents of each `{…}` region form a separate LMX document. Mix semantics connects these documents into an overlay of active marks and intervals. `{color: red}` opens an active entry with head `color` and close name/value `red`. `{end}` closes the latest still-active explicit mark; `{end: red}` closes the latest active entry with that close value, regardless of its head. With active `{style: red}` followed by `{color: red}`, the named close removes the latter, not the former.
 
 ```text
 {color: red}

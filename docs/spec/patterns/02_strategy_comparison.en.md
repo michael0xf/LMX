@@ -58,9 +58,9 @@ strategy:
 ```
 External invocation: `strategy\demo()`. It is excluded from the measurement.
 
-All methods use the value, operation, and return declarations in shared DATA. A method need not access every field. apply(5; selected) explicitly supplies value and operation. operation(value) calls the selected method and processes the explicit argument again in the same active DATA: value remains 5, operation retains the explicitly selected operation and is not used by the arithmetic body. demo is an ordinary method of the group. @: selected twice creates a reference to the method without calling it; selected := thrice reassigns it under the general rules. The program introduces no separate positional-signature description. On a new independent entry, apply(5) uses the default twice; within already active DATA, omitting operation preserves its current prepared value. A same-named CODE local does not displace it by itself.
+All methods use the value, operation, and return declarations in shared DATA. A method need not access every field. apply(5; selected) explicitly supplies value and operation. operation(value) calls the selected method and processes the explicit argument again in the same active DATA: value remains 5, operation retains the explicitly selected operation and is not used by the arithmetic body. demo is an ordinary method of the group. @: selected @twice creates a reference to the method without calling it; selected := @thrice reassigns it under the general rules. The program introduces no separate positional-signature description. On a new independent entry, apply(5) uses the default twice; within already active DATA, omitting operation preserves its current prepared value. A same-named CODE local does not displace it by itself.
 
-The first apply(5; selected) uses twice and returns 10. After selected := thrice, the second returns 15. A new independent apply(5) receives the original default twice; a call in the same active DATA would retain the last explicitly supplied operation.
+The first apply(5; selected) uses twice and returns 10. After selected := @thrice, the second returns 15. A new independent apply(5) receives the original default twice; a call in the same active DATA would retain the last explicitly supplied operation.
 
 ## 2. Python
 

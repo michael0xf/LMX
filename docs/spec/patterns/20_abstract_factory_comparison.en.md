@@ -76,7 +76,7 @@ Client:
 ```
 External invocation: `Client\demo()`. It is excluded from the measurement.
 
-Client\render(factory := Light) obtains button 1 and frame 10, then Frame.render calls Button.render and returns 11. The same Client\render(factory := Dark) obtains 2 and 20 and returns 22. The family is selected by one factory argument, and both products are created through it. Repeated factory-method calls create separate products.
+Client\render(factory := @Light) obtains button 1 and frame 10, then Frame.render calls Button.render and returns 11. The same Client\render(factory := @Dark) obtains 2 and 20 and returns 22. The family is selected by one factory argument, and both products are created through it. Repeated factory-method calls create separate products.
 
 ### Direct receiver in the current core
 

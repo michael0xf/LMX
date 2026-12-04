@@ -10,7 +10,7 @@ L2:
                  shadow       localShadowValue
                  duplicate    localDuplicateFirst
                  duplicate    localDuplicateLast
-    end: `registry.view.parity.lookup`
+    end: table
     table:
         source
         name: `registry.view.parity.multi`
@@ -19,7 +19,7 @@ L2:
                  localMulti   localLeft         localRight
                  sharedMulti  localSharedLeft   None
                  noneLeft     None              rightSurvives
-    end: `registry.view.parity.multi`
+    end: table
     table:
         source
         name: `registry.view.parity.keyonly`
@@ -28,7 +28,7 @@ L2:
                  localKeyOnly
                  duplicateKeyOnly
                  None
-    end: `registry.view.parity.keyonly`
+    end: table
     table:
         source
         name: `registry.view.parity.allnone`
@@ -37,7 +37,7 @@ L2:
                  localAllNone      None       None         None
                  duplicateAllNone  None       None         None
                  duplicateAllNone  None       None         None
-    end: `registry.view.parity.allnone`
+    end: table
     table:
         source
         name: `registry.view.parity.duplicateColumns`
@@ -45,7 +45,7 @@ L2:
         rows:
                  localDuplicateColumns  localFirst  localSecond
                  partialDuplicate       survives    None
-    end: `registry.view.parity.duplicateColumns`
+    end: table
     join: (registryViewParityWideA registryViewParityWideB) registryViewParityWideJoined
         source
         columns: (class: class) (@char: left) (@char: middle) (@char: right)
@@ -53,18 +53,18 @@ L2:
                  localWide       localLeft  None         localRight
                  localWideNone   None       None         None
                  sharedWide      localLast  localMiddle  None
-    end: registryViewParityWideJoined
+    end: join
     join: (registryViewParityJoinBase) registryViewParityJoined
         source
         columns: (class: class) (@char: value)
         rows:
                  localJoin  localJoinValue
-    end: registryViewParityJoined
+    end: join
     join: (registryViewParityNamespaceBase) namespace
         source
         columns: (class: class) (class: `receiver.type`)
         rows:
-    end: namespace
+    end: join
     external:
         main:
             return: int

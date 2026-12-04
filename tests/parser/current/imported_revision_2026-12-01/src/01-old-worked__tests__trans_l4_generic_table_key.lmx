@@ -5,7 +5,7 @@ L2:
         columns: (@char: key) (@char: value)
         rows:
                  sample  ok
-    end: `registry.generic-key.smoke`
+    end: table
     external:
         main:
             return: int

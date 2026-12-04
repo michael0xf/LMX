@@ -138,7 +138,12 @@ is an intentional boundary. Avoid redundant `end:` or `---` markers when a
 normal single-level dedent or a permitted terminal return already expresses the
 intended close.
 
-`end: name` has its own purpose (the author's clarification of 2026-11-23,
+`end: head` closes an open Structure by its head: `dataset: harvest` closes
+with `end: dataset`, and `[]: matrix` with `end: []`. A name supplied in its
+body is not a closing target. The closing line's level selects the open
+occurrence of that head.
+
+An explicit `end:` has its own purpose (the author's clarification of 2026-11-23,
 journal (historical repository reference `../../LMX_blog/2026-11-23.md#end-purpose`)): it closes a long function that
 does not end with `return` and, where it helps the reader, a long nested
 function even when its last statement is `return`. After a short function, or

@@ -6,14 +6,14 @@ L2:
         rows:
                  optionalFlag      decimal
                  `None.cell`       relation
-    end: class
+    end: table
     table:
         source
         name: `None.cell`
         columns: (class: class) (int: value)
         rows:
                  optionalFlag      0
-    end: `None.cell`
+    end: table
     table:
         source
         name: `registry.none-cell.smoke`
@@ -21,7 +21,7 @@ L2:
         rows:
                  skipped           0                    kept
                  present           7                    kept
-    end: `registry.none-cell.smoke`
+    end: table
     external:
         main:
             return: int

@@ -5,14 +5,14 @@ L2:
         columns: (class: class) (class: `receiver.type`)
         rows:
                  default  `receiver.statement`
-    end: namespace
+    end: table
     table:
         source
         name: `receiver.statement`
         columns: (class: class) (binding: receiver)
         rows:
                  default  lm_trans_statement_emit_assert
-    end: `receiver.statement`
+    end: table
     external:
         main:
             return: int

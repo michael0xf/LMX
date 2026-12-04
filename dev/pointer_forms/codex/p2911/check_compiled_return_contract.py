@@ -10,6 +10,8 @@ from pathlib import Path
 
 SOURCE = Path(__file__).with_name("compiled-return-contract.lm3")
 FN_SOURCE = SOURCE.with_name("compiled-fn-return-contract.lm3")
+ARG_SOURCE = SOURCE.with_name("compiled-structural-argument-contract.lm3")
+FN_ARG_SOURCE = SOURCE.with_name("compiled-fn-argument-contract.lm3")
 AFTER = re.compile(r"^GRAPH-AFTER-BEGIN\n(.*?)^GRAPH-AFTER-END$", re.MULTILINE | re.DOTALL)
 D_FIELDS = "D:\n    size_t: n 3000000000\n    int: marker 77\n"
 EXPECTED_FIELDS = ("size_t: before 3000000000", "    int: marker 19")
@@ -65,6 +67,14 @@ def compile_image(stage, frontend, driver, out, cc, *objects):
     return run(out / "compiled.log", out, out / "proof.exe", 0, "entry", 0, "--")
 
 
+def stamp_method(l1, label, stamp):
+    pattern = rf"(    fn: lm_graph_method{label} [^\n]+\n)"
+    instrumented, count = re.subn(pattern, lambda match: match[1] + f'        c.fputs("{stamp}\\n", c.stdout)\n', l1)
+    if count == 0:
+        raise RuntimeError(f"could not instrument the emitted entry {label}")
+    return instrumented
+
+
 def check_emitted_fn(stage, frontend, driver, out, cc, graph, entry):
     out.mkdir()
     baseline = after(run(out / "walker.log", out, graph, 0, "entry", 4, "--", "run", FN_SOURCE, 1, entry))
@@ -74,21 +84,15 @@ def check_emitted_fn(stage, frontend, driver, out, cc, graph, entry):
     run(out / "emit.log", out, graph, 0, "entry", 0, "--", "emit-check", FN_SOURCE, emitted, "native", 1, entry)
     original = emitted.read_text(encoding="utf-8")
     signatures = re.findall(r'fn: lm_graph_signature(\d+) [^\n]+\n'
-                            r' +return: lmx_graph_compiled_signature\(l2_g, lmx_graph_intern\("size_t",', original)
+                            r' +@: Lmx l2_signature lmx_graph_compiled_signature\(l2_g, lmx_graph_intern\("size_t",',
+                            original)
     if len(signatures) != 1:
         raise RuntimeError("the emitted fn lacks a unique wide signature")
-    pattern = rf"(    fn: lm_graph_method{signatures[0]} [^\n]+\n)"
-    instrumented, count = re.subn(pattern, lambda match: match[1] + '        c.fputs("FN-ENTRY\\n", c.stdout)\n', original)
-    if count != 1:
-        raise RuntimeError("could not instrument the emitted fn entry")
+    instrumented = stamp_method(original, signatures[0], "FN-ENTRY")
     if entry == "Nested":
         if "lmx_graph_invoke_values_variant(" not in original:
             raise RuntimeError("the nested trial lacks a generated caller")
-        caller = rf"(    fn: lm_graph_method(?!{signatures[0]} )\d+ [^\n]+\n)"
-        instrumented, count = re.subn(caller, lambda match: match[1] + '        c.fputs("FN-CALLER\\n", c.stdout)\n',
-                                      instrumented)
-        if count == 0:
-            raise RuntimeError("could not instrument the generated caller")
+        instrumented = stamp_method(instrumented, rf"(?!{signatures[0]} )\d+", "FN-CALLER")
     (out / "image.lm1").write_text(instrumented, encoding="utf-8", newline="\n")
     log = compile_image(stage, frontend, driver, out, cc)
     if (log.splitlines().count("FN-ENTRY") != 2
@@ -99,6 +103,19 @@ def check_emitted_fn(stage, frontend, driver, out, cc, graph, entry):
     print(f"{entry}: both calls used the compiled fn entry across the live return edit")
 
 
+def attach_translated_module(stage, frontend, driver, out, cc, graph, source, entry, module):
+    emitted = out / "image-generated.lm1"
+    run(out / "emit.log", out, graph, 0, "entry", 0, "--", "emit-check", source, emitted, "forced", 1, entry)
+    original = emitted.read_text(encoding="utf-8")
+    boundary = "        return: 0\n    end: l2_program_build\n"
+    point = "\nfn: l2_program_qualified_count"
+    if original.count(boundary) != 1 or original.count(point) != 1:
+        raise RuntimeError("could not locate the generated image installation point")
+    (out / "image.lm1").write_text(original.replace(point, ADAPTER + point).replace(boundary, INSTALL + boundary),
+                                  encoding="utf-8", newline="\n")
+    return compile_image(stage, frontend, driver, out, cc, module)
+
+
 def check_structural_trial(stage, frontend, driver, out, cc, graph, entry, refusal, replacement, module):
     out.mkdir()
     expected = (*EXPECTED_FIELDS, D_FIELDS + replacement)
@@ -107,23 +124,76 @@ def check_structural_trial(stage, frontend, driver, out, cc, graph, entry, refus
     if (f"graph: run answered {refusal}" not in baseline or "size_t: after 0" not in snapshot
             or not all(field in snapshot for field in expected)):
         raise RuntimeError("the interpreted trial did not reach the changed return")
-
-    emitted = out / "image-generated.lm1"
-    run(out / "emit.log", out, graph, 0, "entry", 0, "--", "emit-check", SOURCE, emitted, "forced", 1, entry)
-    original = emitted.read_text(encoding="utf-8")
-    boundary = "        return: 0\n    end: l2_program_build\n"
-    point = "\nfn: l2_program_qualified_count"
-    if original.count(boundary) != 1 or original.count(point) != 1:
-        raise RuntimeError("could not locate the generated image installation point")
-    (out / "image.lm1").write_text(original.replace(point, ADAPTER + point).replace(boundary, INSTALL + boundary),
-                                  encoding="utf-8", newline="\n")
-    compiled = compile_image(stage, frontend, driver, out, cc, module)
+    compiled = attach_translated_module(stage, frontend, driver, out, cc, graph, SOURCE, entry, module)
     if compiled.splitlines().count("ABI-ENTRY") != 2:
         raise RuntimeError("the ordinary named calls did not both enter the emitted module")
     snapshot = after(compiled)
     if "size_t: after 3000000000" not in snapshot or not all(field in snapshot for field in expected):
         raise RuntimeError("the old machine result or neighboring data changed")
     print(f"{entry}: walker refused; both ordinary machine calls returned 3000000000")
+
+
+def build_translated(stage, frontend, out, cc, graph, source):
+    out.mkdir(exist_ok=True)
+    translated = after(run(out / "translate.log", out, graph, 0, "entry", 0, "--",
+                           "run", source, 1, "Translate"))
+    text = re.search(r"\bl1 \[([0-9 -]+)\]", translated)
+    if not text or "(errors)" not in translated:
+        raise RuntimeError("sys\\translate did not return its L1 with zero errors")
+    library = out / "translated.lm1"
+    library.write_bytes(bytes(int(code) & 255 for code in text[1].split()))
+    run(out / "library-l1.log", stage / "src", frontend / "l1trans.exe", library, out / "translated.c")
+    module = out / "translated.o"
+    run(out / "library-cc.log", out, *cc, "-Dlm_graph_method0=fixture_result_method",
+        "-Dlm_graph_signature0=fixture_result_signature", "-c", "translated.c", "-o", module)
+    return library, module
+
+
+def verify_argument_values(log, before, result, entries, ticks):
+    snapshot = after(log)
+    expected = [f"size_t: before {before}", f"size_t: after {result}",
+                f"int: entries {entries}", "int: edited 1"]
+    if ticks is not None:
+        expected.append(f"int: ticks {ticks}")
+    fields = {line.strip() for line in snapshot.splitlines()}
+    for field in expected:
+        if field not in fields:
+            raise RuntimeError(f"missing {field} in final snapshot")
+
+
+def check_argument_trial(stage, frontend, driver, out, cc, graph, source, entry, refusal, module=None):
+    out.mkdir()
+    before, expected = (11, 23) if entry == "Default" else (3000000000, 3000000000)
+    ticks = int(entry == "Default") if source == FN_ARG_SOURCE else None
+    walker = run(out / "walker.log", out, graph, 0, "entry", refusal, "--", "run", source, 1, entry)
+    if refusal and f"graph: run answered {refusal}" not in walker:
+        raise RuntimeError(f"missing walker refusal {refusal}")
+    verify_argument_values(walker, before, 0 if refusal else expected, 1 if refusal else 2, ticks)
+
+    if module is not None:
+        machine = attach_translated_module(stage, frontend, driver, out, cc, graph, source, entry, module)
+        stamp = "ABI-ENTRY"
+    else:
+        emitted = out / "image-generated.lm1"
+        run(out / "emit.log", out, graph, 0, "entry", 0, "--", "emit-check", source, emitted, "native", 1, entry)
+        original = emitted.read_text(encoding="utf-8")
+        # choose is the third source field, after Seen and Wide.
+        installed = re.findall(r"l2_method: .*lmx_graph_get_in\(l2_g, lmx_call_code, 2U\)\)\n"
+                               r" +l2_signature: lm_graph_signature(\d+)\(l2_g\)", original)
+        if len(installed) != 1:
+            raise RuntimeError("could not find the installed choose entry")
+        stamp = "FN-ENTRY"
+        instrumented = stamp_method(original, installed[0], stamp)
+        if entry == "Nested":
+            instrumented = stamp_method(instrumented, rf"(?!{installed[0]} )\d+", "FN-CALLER")
+        (out / "image.lm1").write_text(instrumented, encoding="utf-8", newline="\n")
+        machine = compile_image(stage, frontend, driver, out, cc)
+        if entry == "Nested" and machine.splitlines().count("FN-CALLER") != 1:
+            raise RuntimeError("the second call did not use the compiled caller")
+    if machine.splitlines().count(stamp) != 2:
+        raise RuntimeError("the call did not enter the same emitted method twice")
+    verify_argument_values(machine, before, expected, 2, ticks)
+    print(f"{source.stem}/{entry}: two machine entries, {before} then {expected}")
 
 
 def main():
@@ -139,25 +209,12 @@ def main():
     graph = stage / f"{prefix}-graph02/graph_trans-prod.exe"
     frontend = stage / f"{prefix}-feh01"
     driver = stage / f"{prefix}-rt02/driver.o"
-    l1 = frontend / "l1trans.exe"
     gcc = shutil.which("gcc")
     if not gcc:
         raise RuntimeError("missing GCC from the pinned toolchain")
 
-    translated = after(run(out / "translate.log", out, graph, 0, "entry", 0, "--",
-                           "run", SOURCE, 1, "Translate"))
-    text = re.search(r"\bl1 \[([0-9 -]+)\]", translated)
-    if not text or "(errors)" not in translated:
-        raise RuntimeError("sys\\translate did not return its L1 with zero errors")
-    library = out / "translated.lm1"
-    library.write_bytes(bytes(int(code) & 255 for code in text[1].split()))
-
     cc = [gcc, "-std=c99", "-I", stage / "headers", "-Werror=implicit-function-declaration"]
-    run(out / "library-l1.log", stage / "src", l1, library, out / "translated.c")
-    module = out / "translated.o"
-    run(out / "library-cc.log", out, *cc, "-Dlm_graph_method0=fixture_result_method",
-        "-Dlm_graph_signature0=fixture_result_signature", "-c", "translated.c", "-o", module)
-
+    library, module = build_translated(stage, frontend, out, cc, graph, SOURCE)
     check_structural_trial(stage, frontend, driver, out / "different-return", cc, graph,
                            "Trial", 4, "    return: int", module)
     check_structural_trial(stage, frontend, driver, out / "missing-return", cc, graph,
@@ -165,6 +222,17 @@ def main():
     print(f"Translated L1 SHA-256 {hashlib.sha256(library.read_bytes()).hexdigest()}")
     check_emitted_fn(stage, frontend, driver, out / "fn", cc, graph, "Trial")
     check_emitted_fn(stage, frontend, driver, out / "fn-nested", cc, graph, "Nested")
+
+    library, module = build_translated(stage, frontend, out / "argument-module", cc, graph, ARG_SOURCE)
+    if ('lmx_graph_compiled_argument(l2_g, l2_arguments, 1U, lmx_graph_intern("x", 1U)'
+            not in library.read_text(encoding="utf-8")):
+        raise RuntimeError("the emitted argument header lost the physical slot after return")
+    for entry, refusal in (("Named", 5), ("Explicit", 5), ("Default", 0)):
+        check_argument_trial(stage, frontend, driver, out / f"argument-structure-{entry}", cc, graph,
+                             ARG_SOURCE, entry, refusal, module)
+    for entry, refusal in (("Named", 5), ("Nested", 4), ("Default", 0)):
+        check_argument_trial(stage, frontend, driver, out / f"argument-fn-{entry}", cc, graph,
+                             FN_ARG_SOURCE, entry, refusal)
 
 
 if __name__ == "__main__":

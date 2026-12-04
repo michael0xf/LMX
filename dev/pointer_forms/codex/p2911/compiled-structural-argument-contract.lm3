@@ -1,0 +1,45 @@
+size_t: before 0U
+size_t: after 0U
+int: edited 0
+Seen:
+    int: entries 0
+end: Seen
+D:
+    return: size_t
+    size_t: x 11U
+    C:
+        Seen\entries := Seen\entries + 1
+        return: x
+    end: C
+end: D
+E:
+    int: other 9
+    size_t: x 23U
+end: E
+Supply:
+    size_t: x 3000000000U
+end: Supply
+Capsule:
+    @: packet ()
+end: Capsule
+Translate:
+    Capsule\packet := sys\translate(@D\C)
+end: Translate
+Named:
+    node\before := D\C(x := Supply\x)
+    D[1] := E[0]
+    node\edited := 1
+    node\after := D\C(x := Supply\x)
+end: Named
+Explicit:
+    node\before := call(@Supply, @D\C)
+    D[1] := E[0]
+    node\edited := 1
+    node\after := call(@Supply, @D\C)
+end: Explicit
+Default:
+    node\before := D\C()
+    D[1] := E[1]
+    node\edited := 1
+    node\after := D\C()
+end: Default

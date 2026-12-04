@@ -13,7 +13,7 @@ end: lmx_language_declaring_words
 
 # The other words of the language -- control words, receivers, declaration words of data and the type words of the C door.
 fn: lmx_language_receiver_words () const: char@
-    return: "if else while for do until finally return break continue redo switch case catch throw throws synchronized call fncall merge copy table args code data const immutable independent satisfies test post external send receive adopt length typeof cast sizeof enum struct include import predef prototype end nil L2"
+    return: "dynamic L1 L3 if else while for do until finally return break continue redo switch case catch throw throws synchronized call fncall merge copy table args code data const immutable independent satisfies test post external send receive adopt length typeof cast sizeof enum struct include import predef prototype end nil L2"
 end: lmx_language_receiver_words
 
 # The word `text` of n bytes is a CALL for P0 (step 21.26 (b)): one of the words of the language that are not declaring (lmx_language_receiver_words), a non-empty C name of the profile, or a name of

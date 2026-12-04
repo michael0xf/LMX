@@ -1,0 +1,423 @@
+include: "<stddef.h>"
+predef: "l2src/lmx.h.lm1"
+predef: "l2src/lmx_arena.h.lm1"
+
+# Operation-local DFS bookkeeping, never a graph value or a completed admission.
+struct: LmxImplementsFrame
+    @: Lmx varA
+    @: Lmx varB
+    @: Lmx consumer
+    @: Lmx references
+    @: Lmx source
+    @: Lmx sourceB
+    @: Lmx source_referencesA
+    @: Lmx source_referencesB
+    LmxImplEntry: source_bridge
+    LmxImplEntry: source_bridgeB
+    @: LmxImplEntry viewA
+    @: LmxImplEntry viewB
+    # Immutable availability triads for the CURRENT giving namespaces;
+    # borrowed unresolved-coordinate masks belong to the prepared views.
+    int: viewA_result
+    int: viewB_result
+    @: size_t viewA_unknown
+    @: size_t viewB_unknown
+    # Address views are resolved once, only if this frame consumes a field.
+    int: view_ready
+    size_t: index
+    # Where this frame's level starts in the instruction's coverage (LmxImplUses),
+    # or 0: every field of the consumer at this frame is walked.
+    size_t: level
+    @: LmxImplementsFrame caller
+    @: LmxImplementsFrame seen_next
+end: LmxImplementsFrame
+
+# The coverage of ONE receiving instruction: what the Consumer of the place it
+# binds reads through that place. Non-owning and read only while the instruction
+# runs: the translator's static cells (map), or the size cells of the walked
+# instruction itself (frame, at). No Structure is made for it and it is never
+# kept with a correspondence: another instruction brings its own.
+#
+# The cells are levels packed flat. Cell 0 is the count of cells; the root level
+# starts at cell 1. A level is [count, then count pairs (edge, below)]:
+#   edge  -- a field of the model at that level, in that model's own index space:
+#            j < width is field j through its ORDINAL half (an explicit `[N]name`
+#            use), width + j the LAST half of field j (a bare `name` use) -- the
+#            numbering of lmx_implements_slot (K01);
+#   below -- 0: the field is consumed and nothing below it (a number, or a
+#            reference that is held and not entered); SIZE_MAX: everything below
+#            it is consumed, the full interface from there; SIZE_MAX - 1: the
+#            Consumer calls the field, and the value there must take the call its
+#            caller forms; otherwise the cell where the nested level starts,
+#            in the nested model's index space.
+# A root level of count 0 is a Consumer that reads no field: the identity of the
+# reference is all it consumes.
+struct: LmxImplUses
+    @: size_t map
+    @: Lmx frame
+    size_t: at
+    # Borrowed actual CALL rows of this instruction; null means unavailable.
+    @: Lmx calls
+end: LmxImplUses
+
+# A prepared correspondence between two genuine physical schema identities.
+# This is NOT a completed value admission: value/req/proof/ownership fields
+# of correspondence convey no permission. Only its map/frame/at/n/holes
+# are borrowed. The operation binds them to actual current graph addresses.
+# No model constructor is substituted for an unknown candidate layout.
+struct: LmxImplTemplate
+    @: void source_layout
+    @: void required_layout
+    LmxImplEntry: correspondence
+end: LmxImplTemplate
+
+# The object domains this level knows, and the compatibility primitive
+# `satisfies(varA, varB, Consumer)`.
+#
+# Spec 2.1 defines `satisfies(varA varB Consumer)` as an L2 construct: "iff every
+# path in uses(Consumer varB) is present on varA, and every primitive leaf of those
+# paths is admitted as in 2.2.3, and at every callable path p actually invoked by
+# Consumer: sig(varA.p) == sig(varB.p) == ExpectedSig(Consumer, p)".  That is a
+# source-level check over a Consumer's known used paths -- L2's business.
+#
+# L1 is the level BETWEEN L2 and C.  What lives here is not that predicate: it is
+# the primitive L2's satisfies will be emitted onto.  Today it answers the first
+# question 2.1 needs answered -- "are these two the same kind of thing at all" --
+# and it answers it the way everything else in this kernel answers "what is this":
+# by the registered address range a value falls into.  Nothing is stored on either
+# operand to say what it is; a child carries no type tag (lmx.h, spec 2, 6.5).
+#
+# The Consumer argument is part of the signature and is reserved: the path walk,
+# the leaf admission and the signature comparison of 2.1 are later stages and will
+# be emitted by L2.  This stage does not read it, and does not pretend to.
+#
+# The arena of the Message is the context of every question here, so it is named
+# explicitly on every call: the index that answers "what is this address" belongs to
+# the arena (lmx_arena.h.lm1), and there is no second, module-global table to open.
+# `lmx_domain_table_init` is gone with it: a caller that needs the questions answered
+# opens its own arena with lmx_arena_open.
+
+define: LMX_IMPLEMENTS_NO 0
+define: LMX_IMPLEMENTS_YES 1
+# The third answer of the RUNTIME predicate: the walk met something it cannot inspect, so it
+# certifies neither side (spec 2.1: "Unavailable information is not invented and is not certified
+# by success").  A KNOWN mismatch is still NO, and a missing used path is still NO.
+define: LMX_IMPLEMENTS_UNKNOWN 2
+define: LMX_DOMAIN_REGISTER_OK 0
+define: LMX_DOMAIN_REGISTER_FAIL 1
+
+# The object domains, appended after the lmx.h registry (LmxType 0..20 and the two
+# bases).  They are declared here rather than in lmx.h because that header and the
+# Message record are closed: nothing is added to either.  The numbers are one
+# registry -- if the domains are ever moved into lmx.h, these are the values they
+# must keep.
+define: LMX_DOMAIN_MSG_RECORD 21
+define: LMX_DOMAIN_THREAD 22
+define: LMX_DOMAIN_POST_LINK 23
+define: LMX_DOMAIN_SCHEDULE 24
+define: LMX_DOMAIN_MANAGER 25
+# A turn's reserved child (lmx_child.h.lm1): the reservation is a mechanism record of the
+# parent's arena, so the parent can drop exactly what it reserved without touching any of the
+# turn's graph writes.  Appended, like the domains before it.
+define: LMX_DOMAIN_RESERVATION 26
+# A mailbox record that lives as a cell of the arena (a child's own mailbox does: its queue nodes
+# are storage of the child's arena).  Appended, like the domains before it.
+define: LMX_DOMAIN_POST 27
+# Retired ABI value. Live-child membership is the List held by Thread.children; no record is
+# allocated in this domain. Keep the number unavailable so later domain values do not shift.
+define: LMX_DOMAIN_RESERVED_28 28
+# Reserved domain number of the former arena-backed fixed inbox ring.  The current mailbox uses
+# a private movable dynamic array whose backing address never enters the graph or the range
+# classifier.  The number remains reserved so later domain values do not change ABI.
+define: LMX_DOMAIN_POST_RING 29
+# k.4 (2026-09-25): LmxCallable is gone (Lmx.native replaces the child[0] descriptor);
+# reserved so later domain values do not change ABI.
+define: LMX_DOMAIN_RESERVED_30 30
+define: LMX_DOMAIN_OP 31
+# A cell of a temporary-frame store (lmx_scratch.h.lm1): pointer-sized storage of an
+# execution context, in an arena of its own that is never attached to a Message.  It is a
+# domain of its own for the reason POST_RING is: the arena seats cells of one (kind, type)
+# in one array by stride, and no other array has this one's meaning.
+define: LMX_DOMAIN_SCRATCH 32
+# A role record (lmx_plan.h.lm1): a cell that exists only to BE an address.  A node names
+# its role by pointing at the shared record of that role; the record's content means
+# nothing and is never read.  Pointer-sized, because the arena refuses a zero stride.
+define: LMX_DOMAIN_ROLE 33
+# A primitive record (lmx_primitive.h.lm1): the physical {fn, physical signature, owner} of one
+# admitted primitive -- the insert an interpreted activation needs where only a native entry could
+# reach a service (the mailbox's count/take today).  Its content IS read (the fn is called), which
+# is exactly why it is NOT seated in LMX_DOMAIN_ROLE above: that domain's documented meaning is
+# "content means nothing and is never read", and seating a read record there would be the
+# overload every domain in this file is split to avoid.  Appended, like every domain before it.
+define: LMX_DOMAIN_PRIMITIVE 34
+
+# The same domains as KINDS -- what lmx_range_classify answers -- appended after
+# LmxKind 0..6.  Classification has ONE number space: no two answers share a value.
+# LmxKind's later List=21, SOURCE_NAME=22 and SOURCE_SYMBOL=23 sit after these
+# (lmx.h.lm1); the next free kind value is 24.
+define: LMX_DOMAIN_KIND_MSG_RECORD 7
+# Numeric kind 8 remains reserved for ABI stability. Executable Threads use the common
+# LMX_DOMAIN_KIND_MSG_RECORD kind and are distinguished by exact LMX_DOMAIN_THREAD type.
+define: LMX_DOMAIN_KIND_RESERVED_8 8
+define: LMX_DOMAIN_KIND_POST_LINK 9
+define: LMX_DOMAIN_KIND_SCHEDULE 10
+define: LMX_DOMAIN_KIND_MANAGER 11
+define: LMX_DOMAIN_KIND_RESERVATION 12
+define: LMX_DOMAIN_KIND_POST 13
+define: LMX_DOMAIN_KIND_RESERVED_14 14
+define: LMX_DOMAIN_KIND_POST_RING 15
+# k.4 (2026-09-25): the LmxCallable descriptor type is gone (Lmx.native replaces the
+# child[0] descriptor entirely).  The domain NUMBER stays defined, but nothing reads it
+# (measured 2026-09-27, steps/copier-q42.md): the copier's shared-method test it once served
+# is gone (Q44 -- a method occurrence is copied like any Structure).  Retiring the number is
+# a separate change.
+define: LMX_DOMAIN_KIND_CALLABLE 16
+define: LMX_DOMAIN_KIND_OP 17
+define: LMX_DOMAIN_KIND_SCRATCH 18
+define: LMX_DOMAIN_KIND_ROLE 19
+define: LMX_DOMAIN_KIND_PRIMITIVE 20
+
+prototype:
+    # Register one whole domain of the arena's index: count cells of `stride`.
+    fn: lmx_domain_register (@: LmxArena arena; @: LmxPool pool; @: LmxChunk chunk; @: void lo; size_t: count; size_t: stride; int: kind; int: type) int
+    fn: lmx_domain_kind (@: LmxArena arena; @: void p) int
+    fn: lmx_domain_type (@: LmxArena arena; @: void p) int
+    fn: lmx_domain_known (@: LmxArena arena; @: void p) int
+    fn: lmx_implements (@: LmxArena arena; @: void varA; @: void varB; @: void consumer) int
+    # The runtime predicate of 2.1: walk the used tree the Consumer IS (its shape gives the used
+    # paths -- "the used tree is the contract", and names are absent from ordinary execution, so a
+    # path is an index path), and answer over what is AVAILABLE:
+    #   every used path present on varA and varB, every leaf of the same domain and type.  A
+    #   callable's signature (args/return) is ordinary lexical Structure fields (k.4), so the
+    #   same recursion covers it with no separate comparison.
+    # An unset child of the Consumer is not a used path ("An empty `uses` is true: there is
+    # nothing to use"), a missing path or a known mismatch is NO, and anything the walk cannot
+    # inspect is UNKNOWN -- never YES.
+    fn: lmx_runtime_implements (@: LmxArena arena; @: Lmx varA; @: Lmx varB; @: Lmx consumer) int
+    # The depth-first used-graph walk keeps operation-local visited triples and frames;
+    # neither graph depth nor a reference cycle is an admission refusal. A callable's
+    # signature is ordinary lexical Structure fields, checked by this same traversal.
+    fn: lmx_implements_walk (@: LmxArena arena; @: Lmx varA; @: Lmx varB; @: Lmx consumer) int
+    # The common operation walk: pending is not a completed admission. skip_unused is set only
+    # for through(), whose correspondence already proves SIZE_MAX fields unused; the runtime
+    # used-tree predicate instead requires every non-null Consumer child, including mapped ones.
+    fn: lmx_implements_walk_view (@: LmxArena arena; @: Lmx varA; @: Lmx varB; @: Lmx consumer; @: LmxImplEntry pending; int: skip_unused) int
+    # Full declaration reception projects out OP-headed source applications, not
+    # missing fields. The explicit physical Consumer predicate above is unchanged.
+    fn: lmx_implements_receiver_view (@: LmxArena arena; @: Lmx varA; @: Lmx varB; @: Lmx model; @: LmxImplEntry pending) int
+    # Reception by the current Consumer's coverage: the model stays the index
+    # space, and only the fields this instruction's coverage names are required --
+    # a field it does not name is neither required nor compared, present or not.
+    # A null coverage is unknown coverage, which is the full reception above and
+    # never an empty one. This predicate itself records nothing. A successful
+    # admit_receiving may retain a full-reception proof; a partial Consumer
+    # retains only its address correspondence and must be checked again for a
+    # different Consumer.
+    # UNKNOWN on a coverage that cannot be read.
+    fn: lmx_implements_receiving_use (@: LmxArena arena; @: Lmx varA; @: Lmx varB; @: Lmx model; @: LmxImplEntry pending; @: LmxImplUses uses) int
+    # Mutating/slot operations return LMX_WALK status separately from the
+    # YES/NO/UNKNOWN out_answer. Queries retain their tri-state return.
+    # Validate only this receiving Consumer; a partial Consumer is no full proof.
+    fn: lmx_implements_admit_receiving (@: LmxArena arena; @: Lmx value; @: Lmx req; @: LmxImplEntry view; @: LmxImplUses uses; @: int out_answer) int
+    # Cell k of a coverage. 0 and *out, or 1: no such cell, or a cell that is no size.
+    fn: lmx_implements_use_cell (@: LmxArena arena; @: LmxImplUses uses; size_t: k; @: size_t out) int
+    fn: lmx_implements_view (@: LmxArena arena; @: Lmx value; @: Lmx req; @: LmxImplEntry pending) @: LmxImplEntry
+    # Read-only proof with all current resolved pending pairs. No map or
+    # reception permission is published by this operation.
+    fn: lmx_implements_receiving_views (@: LmxArena arena; @: Lmx varA; @: Lmx varB; @: Lmx model; @: LmxImplEntry pending; size_t: count; @: LmxImplUses uses) int
+    # Prove this one receiving instruction with all resolved pairs, then
+    # publish the physical set atomically. UNKNOWN may retain proof1 places;
+    # it is not a refusal or an independent whole-model permission.
+    fn: lmx_implements_admit_receiving_views (@: LmxArena arena; @: Lmx value; @: Lmx req; @: LmxImplEntry pending; size_t: count; @: LmxImplUses uses; @: int out_answer) int
+    # One common used-interface walk resolves nested current pairs and
+    # publishes their physical correspondences atomically.
+    # Root and children use the SAME resolver; the caller supplies no guessed
+    # root projection. Template maps stay borrowed. If no graph field is
+    # consumed, no positional correspondence or full-layout proof is invented.
+    fn: lmx_implements_admit_receiving_templates (@: LmxArena arena; @: Lmx value; @: Lmx req; const: @(LmxImplTemplate templates); size_t: template_count; @: LmxImplUses uses; @: int out_answer) int
+    # Both coordinate preparation (full_receiver=0, no used coverage) and
+    # receiving proof (1) use the same resolver and atomic publisher.
+    fn: lmx_implements_admit_templates (@: LmxArena arena; @: Lmx value; @: Lmx req; const: @(LmxImplTemplate templates); size_t: template_count; @: LmxImplUses uses; int: full_receiver; @: int out_answer) int
+    # Representation adapter only: current ordinary frame [row count, then
+    # source-layout/required-layout/width/ordinal-map/LAST-map per row].
+    # Maps retained by a successful operation borrow this current frame.
+    # No source spelling, model constructor or old graph address is read.
+    fn: lmx_implements_admit_template_frame (@: LmxArena arena; @: Lmx value; @: Lmx req; @: Lmx frame; @: LmxImplUses uses; int: full_receiver; @: int out_answer) int
+    # Receiving data [catalog frame,optional coverage frame,mode,required
+    # reference contracts,optional giving context]. The
+    # representation is shared by generated native and walked operations;
+    # mode 0 prepares coordinates, 1 receives fully, 2 uses current coverage.
+    # Selection/proof/publication remain in the one templates resolver.
+    fn: lmx_implements_admit_receiving_frame (@: LmxArena arena; @: Lmx value; @: Lmx req; @: Lmx frame; @: int out_answer) int
+    # The SAME operation with a value producer's operation-local CURRENT
+    # [giving Model,giving reference contracts] instead of frame child4.
+    # Zero explicitly means no giving context,not recovery from shared data.
+    # No field of frame is modified;re-entrant callers may share its catalog.
+    fn: lmx_implements_admit_receiving_context (@: LmxArena arena; @: Lmx value; @: Lmx req; @: Lmx frame; @: Lmx source_context; @: int out_answer) int
+    # A computed reference already owns these two CURRENT components.
+    # Consume them directly through the SAME decoder/proof worker,without
+    # allocating a temporary context graph or editing the receiving frame.
+    # Both zero means explicit absence;one missing component is invalid.
+    fn: lmx_implements_admit_receiving_parts (@: LmxArena arena; @: Lmx value; @: Lmx req; @: Lmx frame; @: Lmx source; @: Lmx source_references; @: int out_answer) int
+    fn: lmx_implements_admit_templates_contracts (@: LmxArena arena; @: Lmx value; @: Lmx req; const: @(LmxImplTemplate templates); size_t: template_count; @: LmxImplUses uses; int: full_receiver; @: Lmx references; @: int out_answer) int
+    fn: lmx_implements_admit_template_frame_contracts (@: LmxArena arena; @: Lmx value; @: Lmx req; @: Lmx frame; @: LmxImplUses uses; int: full_receiver; @: Lmx references; @: int out_answer) int
+    fn: lmx_implements_admit_templates_typed (@: LmxArena arena; @: Lmx value; @: Lmx req; const: @(LmxImplTemplate templates); size_t: template_count; @: LmxImplUses uses; int: full_receiver; @: Lmx references; @: Lmx source; @: Lmx source_references; @: int out_answer) int
+    # D-105 (the author's Q39, 2026-09-27): the `satisfies` table of address correspondences
+    # (LmxArena.impl, LmxImplEntry).  A value admitted to a named Structure `req` it is not an
+    # instance of carries a view of its correspondence -- slot j is the value's slot of req's field j,
+    # matched in this admission from current Models and existing prepared coordinates: the walk frame's cells, or
+    # the translator's static map. An absent explicit map is positional identity,
+    # not evidence that layout=req; holes may describe a capture's physical slots.
+    # No Structure is made for a correspondence.
+    # Register validates the declared interface before recording its physical
+    # correspondence. A later register rechecks a used-only copied view; an
+    # unchanged full receiving proof may answer a later Consumer directly.
+    # Without that proof, the caller establishes its current Consumer through
+    # admit_receiving. A correspondence alone is never universal approval.
+    # YES: recorded, now or before with the same correspondence; NO: a
+    # field does not match through it, or the value already answers req through another one;
+    # UNKNOWN: no room, or nothing to inspect.
+    fn: lmx_implements_register (@: LmxArena arena; @: Lmx value; @: Lmx req; @: LmxImplEntry view; @: int out_answer) int
+    fn: lmx_implements_register_map (@: LmxArena arena; @: Lmx value; @: Lmx req; @: size_t map; size_t: n; @: void layout; @: int out_answer) int
+    # A computed map is copied into the correspondence record's own storage;
+    # it survives the caller's temporary buffer, graph copy and arena GC.
+    fn: lmx_implements_register_map_owned (@: LmxArena arena; @: Lmx value; @: Lmx req; @: size_t map; size_t: n; @: void layout; @: int out_answer) int
+    # A selected executable body's source-to-value correspondence, proved by
+    # ordinary satisfies before publication. It is carried on the value's
+    # existing self entry, not in another Structure or in the ordinary self map.
+    # Save an execution projection already proved by construction/copy. This
+    # does not establish reception of a requirement or a producer layout.
+    fn: lmx_implements_exec_save (@: LmxArena arena; @: Lmx value; @: size_t map; size_t: n; @: int out_answer) int
+    fn: lmx_implements_exec_register (@: LmxArena arena; @: Lmx value; @: Lmx code; @: size_t map; size_t: n; @: int out_answer) int
+    # Compose an already proved code-to-source projection with the admitted
+    # source-to-result address map. No new Consumer test or runtime names.
+    fn: lmx_implements_exec_compose (@: LmxArena arena; @: Lmx result; @: Lmx source; @: int out_answer) int
+    # Same composition when the selected source was copied into another arena;
+    # copied_source is the graph copier's corresponding root, with the same
+    # physical child indices but no inherited admission.
+    fn: lmx_implements_exec_compose_copy (@: LmxArena source_arena; @: Lmx source; @: LmxArena result_arena; @: Lmx result; @: Lmx copied_source; @: int out_answer) int
+    # Resolve one source-code edge through its retained numeric projection.
+    # A missing execution projection uses only the ordinary own physical
+    # relation. Persistent MAX is unavailable, not a negative interface proof.
+    fn: lmx_implements_exec_slot (@: LmxArena arena; @: Lmx value; size_t: edge; @: size_t out; @: int out_answer) int
+    fn: lmx_implements_exec_index (@: LmxArena arena; @: Lmx value; size_t: edge) size_t
+    # A distinct admitted data value follows the code occurrence's already
+    # proved execution projection before its own (data, code) admission.
+    fn: lmx_implements_code_slot (@: LmxArena arena; @: Lmx value; @: Lmx code; size_t: edge; @: size_t out; @: int out_answer) int
+    fn: lmx_implements_code_index (@: LmxArena arena; @: Lmx value; @: Lmx code; size_t: edge) size_t
+    # Opaque non-owning module schema token from this value's completed
+    # admissions, never inferred from req/map. No map or Consumer proof transfers.
+    fn: lmx_implements_layout (@: LmxArena arena; @: Lmx value) @: void
+    # Recover the declared Structure already registered as its own layout
+    # anchor. This is a lookup in the arena's proof records, not a name table
+    # or an additional graph; a replaced receiving field need not still hold
+    # its original requirement value.
+    fn: lmx_implements_model_for_layout (@: LmxArena arena; @: void layout) @: Lmx
+    # N4 `call: code data`: the data slots of one procedure's names in the selected data, from the translator's
+    # static table [m, k, then k rows (token index, m data slots)], the row chosen by the data's own layout token.
+    # YES (out, when not 0, gets the m slots), NO (the row marks a name SIZE_MAX: missing, ambiguous or unfit),
+    # UNKNOWN (no proof: no token, no row, or a slot past the data).  m = 0 is YES.  No name is read and nothing is
+    # recorded.
+    fn: lmx_implements_receive_data_field (@: LmxArena arena; @: Lmx data; size_t: slot; @: Lmx value) int
+    fn: lmx_implements_contract_append (@: LmxImplContract contract; @: LmxImplContractFact fact) int
+    fn: lmx_implements_contract_field (@: LmxArena arena; @: Lmx owner; size_t: field; int: interface; @: Lmx references; @: LmxImplContractFact out; @: int out_answer) int
+    fn: lmx_implements_receive_cell (@: LmxArena arena; @: void cell; @: void value) int
+    fn: lmx_implements_call_places_open (@: LmxArena arena; @: Lmx code; @: Lmx data; @: LmxCallPlaces scope; @: int answer) int
+    sub: lmx_implements_call_places_close (@: LmxArena arena; @: LmxCallPlaces scope)
+    fn: lmx_implements_unary_admission (@: LmxArena arena; @: Lmx code) int
+    fn: lmx_implements_places (@: LmxArena arena; @: Lmx data; @: char tokens; @: size_t table; @: size_t out) int
+    fn: lmx_implements_find (@: LmxArena arena; @: Lmx value; @: Lmx req) @: LmxImplEntry
+    # 1 when a completed reception proved value identical, by position, with the declaration whose own
+    # layout token is `layout` (a record with neither frame nor map and no holes), else 0.  The
+    # declaration's own record certifies no other value; the value's layout stays unknown.  Read only.
+    fn: lmx_implements_identity (@: LmxArena arena; @: Lmx value; @: void layout) int
+    # Compose a completed value-to-source admission with a source-to-target
+    # correspondence. `applied` distinguishes absent source evidence (caller
+    # may try another route) from a present but refused/ambiguous admission.
+    # Both ordinal and last-occurrence edges are composed; the resulting map
+    # is owned by the arena record, never by the caller's temporary frame.
+    # full_receiver < 0 composes retained numbers only; 0 prepares current
+    # correspondence without a Consumer; > 0 checks this receiving Consumer.
+    fn: lmx_implements_compose_receiving (@: LmxArena arena; @: Lmx value; @: void source_layout; @: Lmx req; @: LmxImplEntry pair; int: full_receiver; @: LmxImplUses uses; @: int applied; @: int out_answer) int
+    # Read-only coordinate preparation, with separate status/out_answer.
+    # refresh=1 is admission; refresh=0 composes numbers only. No proof is
+    # retained. Caller releases/transfers computed map and out_unknown mask.
+    fn: lmx_implements_compose_view (@: LmxArena arena; @: Lmx value; @: void source_layout; @: Lmx req; @: LmxImplEntry pair; @: size_t pair_unknown; int: refresh; @: LmxImplEntry out; @: int applied; @@: size_t out_unknown; @: int out_answer) int
+    # The value's slot for EDGE j through its record (K01): j < width is req's field j through
+    # the ordinal half, width <= j < 2*width the LAST half of field j - width (a bare name).
+    # LMX_WALK status plus out_answer; out is written only on YES. A copied
+    # description may rebase an existing map of its own source layout;
+    # an unadmitted value never falls back to a guessed slot j.
+    fn: lmx_implements_slot (@: LmxArena arena; @: Lmx value; @: Lmx req; size_t: j; @: size_t out; @: int out_answer) int
+    fn: lmx_implements_reach (@: LmxArena arena; @: Lmx value; @: Lmx req; size_t: edge; @: size_t out; @: int out_answer) int
+    fn: lmx_implements_resolve_map (@: LmxArena arena; @: Lmx value; @: Lmx req; @@: LmxImplEntry out; @: int out_answer) int
+    # One record appended as given into room the caller took (lmx_arena_impl_room): a copy's carried correspondence
+    # (lmx_copy_carry_records), proved by the record it carries.  0, or 1 when there is no room.  The caller restores
+    # the table's length where it reverts the copy.
+    fn: lmx_implements_append (@: LmxArena arena; @: LmxImplEntry v) int
+    # 1 when value is a partial copy (its record with itself carries holes): a place it holds no object at is absent.
+    fn: lmx_implements_holes (@: LmxArena arena; @: Lmx value) int
+    # A view's slot SIZE_MAX is "not carried": unavailable numeric correspondence, or a capture's omitted copy of the
+    # fields its model reads (item 738), or a value admitted by name to a formal whose method never reads
+    # that field. An actual unresolved numeric access reports unavailable;
+    # it is not permission to use a positional fallback. Admission checks the
+    # current Consumer's used fields, not all holes of a retained layout.
+    # An unused edge cannot impose an extra whole-interface demand.
+    fn: lmx_implements_through (@: LmxArena arena; @: Lmx value; @: Lmx req; @: LmxImplEntry view) int
+    fn: lmx_implements_same_map (@: LmxArena arena; @: LmxImplEntry a; @: LmxImplEntry b; size_t: width) int
+    fn: lmx_implements_is_map (@: LmxArena arena; @: LmxImplEntry e; @: size_t map; size_t: width) int
+    # The two halves of a view's correspondence, one cell pair per required field: at is the
+    # ORDINAL half (the value's field named as req's field j, at its own occurrence), at_last the
+    # half a bare name reads.  An entry with neither frame nor map is positional identity: both
+    # halves are slot j.
+    fn: lmx_implements_at (@: LmxArena arena; @: LmxImplEntry e; size_t: j; @: size_t out) int
+    fn: lmx_implements_at_last (@: LmxArena arena; @: LmxImplEntry e; size_t: j; @: size_t out) int
+end: prototype
+
+prototype:
+    # Physical decoding in an explicit callable args/return part, not admission.
+    fn: lmx_callable_entry (@: LmxArena arena; @: Lmx part; size_t: index; @@: void source; @@: void witness) int
+    # SOURCE count and ordinal-only entry decoding through the existing execution map.
+    # Zero count is valid; status1 is unavailable/invalid metadata, not Empty.
+    fn: lmx_callable_source_count (@: LmxArena arena; @: Lmx part; @: size_t out) int
+    fn: lmx_callable_source_entry (@: LmxArena arena; @: Lmx part; size_t: index; @@: void source; @@: void witness) int
+end: prototype
+
+prototype:
+    # Current borrowed CALL binding, owned by caller activation scratch.
+    # It is not recovered from an earlier arena CALL map; no name lookup.
+    fn: lmx_callable_bound_operand (@: LmxArena arena; @: Lmx selected; @: Lmx written_call; @: LmxImplEntry current; @: size_t source_indices; size_t: source_capacity; size_t: operand_slot; @: size_t out_source; @: size_t out_physical; @: int out_answer) int
+end: prototype
+
+prototype:
+    # One physical written-prefix decoder, shared by Source and runtime capture.
+    # Availability is separate from the WALK status; this grants no admission.
+    fn: lmx_callable_written_count (@: LmxArena arena; @: Lmx written_call; int: op; size_t: first; size_t: transport_count; @: size_t out_count; @: int out_answer) int
+end: prototype
+
+prototype:
+    # Selected SOURCE input-vector projection, physical transport only.
+    # Padding is unavailable storage, never a default or admission verdict.
+    fn: lmx_callable_input_refs (@: LmxArena arena; @: Lmx code; @@: void args; size_t: n; @@: void supplied; size_t: supplied_count; @@: void all; size_t: capacity; @: size_t out_count) int
+end: prototype
+
+prototype:
+    # The same current invocation binder used by admission, with captured heads.
+    # All output buffers belong to caller activation scratch; no map is cached.
+    # contract_inputs bind the normalized suffix by name; 0 leaves it unbound.
+    fn: lmx_callable_bind_written (@: LmxArena arena; @: Lmx selected_args; @: Lmx written_call; size_t: first; size_t: transport_count; size_t: written_count; @: Lmx contract_inputs; @: int actual_named; @: size_t actual_names; size_t: actual_capacity; @: size_t map; size_t: map_capacity; @: size_t source_indices; size_t: source_capacity; @: LmxImplEntry out; @: int out_answer) int
+end: prototype
+
+prototype:
+    # The selected formal's own current receiving record, reached numerically.
+    # A legacy, partial or missing entry stays unavailable (answer UNKNOWN).
+    fn: lmx_callable_source_receiving (@: LmxArena arena; @: Lmx selected_args; size_t: index; @@: Lmx out; @: int out_answer) int
+end: prototype
+# Existing receiver-produced callable part projection.
+prototype:
+    fn: lmx_callable_part (@: LmxArena arena; @: Lmx code; size_t: part) size_t
+end: prototype
+# Explicit signature header selection; projection only, not callable classification.
+prototype:
+    fn: lmx_callable_headers_at (@: LmxArena arena; @: Lmx selected; size_t: args_edge; size_t: returns_edge; @@: Lmx out_args; @@: Lmx out_returns; @: int out_answer) int
+end: prototype

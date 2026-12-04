@@ -1,0 +1,25 @@
+predef: "l2src/lmx.h.lm1"
+
+# One computed activation value,shared by native calls and interpretation.
+# The historic C type name is retained;no name is stored in a program graph.
+# Storage is the declared-width member below,not the enclosing record.
+define: LMX_WALK_VALUE_NUMBER 1
+define: LMX_WALK_VALUE_REFERENCE 2
+# A foreign by-value ABI object has already been copied into its exact C
+# transport type. This record borrows that object's storage for the call;
+# it is neither a graph reference nor a numeric VM place. No Model is forged.
+define: LMX_WALK_VALUE_FOREIGN 3
+# An input the caller did not form: a free name of the callee, to be resolved once at the callee's entry from the
+# chain of activation records (slice 254, design 4.5); present is 0 until then.  Unresolved, it becomes an ordinary
+# absent input (the callee's lexical source).
+define: LMX_WALK_VALUE_FREE 4
+# Already resolved at the reached call, awaiting its own lexical default.
+define: LMX_WALK_VALUE_MISSING 5
+# A place of another activation (TZ 2026-11-19 R04, section 6.2): a working row of a clean-graph frame that stands for
+# a row of a calling frame -- ref is that LmxGraphFrame, wide the index of the row in it. The row holds no value.
+define: LMX_WALK_VALUE_PLACE 6
+# LmxWalkValue's shared physical record is declared with arena pool types.
+
+prototype:
+    fn: lmx_value_context_copy (@: LmxWalkValue out; @: LmxWalkValue source) void
+    fn: lmx_walk_value_ref_context (@: LmxWalkValue out; int: ty; @: void ref; @: LmxWalkValue context) int

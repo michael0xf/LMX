@@ -38,6 +38,8 @@ TAG=opus-$LABEL
 PS="powershell -NoProfile -ExecutionPolicy Bypass -File $R/dev/acceptance/guarded_build.ps1"
 [ -e "$S" ] && { echo "LW-REFUSED: the stage exists $S"; exit 5; }
 [ -e "$A" ] && { echo "LW-REFUSED: the receipts exist $A"; exit 5; }
+# opus, 2026-12-04: a clean clone has no build2/ (the lock's folders, build2/opus-lw): they are made, nothing is moved.
+mkdir -p "$(dirname "$LOCK")" "$R/build2/opus-lw"
 if mkdir "$LOCK" 2>/dev/null; then echo "lw build $LABEL $$, $(date '+%H:%M:%S')" > "$A.lock.txt"; else
   echo "LW-REFUSED: machine.lock.d exists (another producer holds the machine)"; exit 4
 fi
@@ -56,6 +58,29 @@ echo "start $(date '+%H:%M:%S')"
 if [[ -n $REF ]]; then
   FE0=$R/build2/opus-lw/stage-$REF/opus-$REF-feh01/l2trans.exe
 fi
+# opus, 2026-12-04 (the author's rule of 4 Dec: the C snapshot of the kernel is in git, nothing else of build2/ is):
+# every input taken from build2/ above has a fallback in seed/ (tools/build_from_seed.sh makes the tool, the frontend
+# bundle, the runtime objects and the base stage from the committed C with gcc alone). An input whose build2 path is
+# missing, or all of them under LW_SEED_ONLY=1 (or just the named ones: LW_SEED_ONLY=FE0,T1 with BASE, T1, FE0, RT0, B),
+# comes from the seed build that LW_SEED_ENV names (start_pf_s5.sh passes it) or that is made now. With every path
+# present and LW_SEED_ONLY unset nothing changes.
+seed_loaded=0
+seed_load() {
+  [[ $seed_loaded == 1 ]] && return 0
+  local envfile=${LW_SEED_ENV:-}
+  if [[ -z $envfile ]]; then
+    envfile=$(LMX_SEED_LOCK_HELD=1 bash "$R/tools/build_from_seed.sh" --env) || { echo "LW-STOPPED: the build from the seed"; exit 3; }
+  fi
+  . "$envfile" || { echo "LW-STOPPED: cannot read $envfile"; exit 3; }
+  seed_loaded=1
+}
+use_seed() { [[ ",${LW_SEED_ONLY:-}," == *,1,* || ",${LW_SEED_ONLY:-}," == *",$1,"* || ! -e $2 ]]; }
+if use_seed BASE "$BASE/inputs.sha256"; then seed_load; BASE=$LW_SEED_BASE; fi
+if use_seed T1 "$T1"; then seed_load; T1=$LW_SEED_T1; fi
+if use_seed FE0 "$FE0"; then seed_load; FE0=$LW_SEED_FE0; fi
+if use_seed RT0 "$RT0/driver.o"; then seed_load; RT0=$LW_SEED_RT0; fi
+if use_seed B "$B/."; then seed_load; B=$LW_SEED_B; fi
+[[ $seed_loaded == 1 ]] && echo "seed: $LW_SEED_ROOT (base $BASE, tool $T1, frontend $FE0, runtime $RT0)"
 echo "accepted: tool $(sha256sum $T1 | cut -c1-8) frontend $(sha256sum $FE0 | cut -c1-8) driver.o $(sha256sum $RT0/driver.o | cut -c1-8)"
 # The overlay is already a tree with src/. The checked-in stage copier verifies every copy.
 mapfile -t rels < <(cd "$TREE" && find . -type f | sed 's#^\./##' | LC_ALL=C sort)

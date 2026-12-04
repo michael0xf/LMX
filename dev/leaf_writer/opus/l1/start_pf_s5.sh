@@ -18,7 +18,9 @@ R=C:/Nyasha_Planet/LMX
 D=$R/dev/leaf_writer/opus/l1
 O=$R/build2/opus-lw
 X=$O/head-$L
-TREE=$D/tree-$L
+# opus, 2026-12-04: the generated overlay tree is a build output (the author's rule of 4 Dec: no development work in
+# build2/, no build output in dev/): build2/opus-lw/tree-src-LABEL. The old place dev/.../l1/tree-LABEL still counts as a used label.
+TREE=$O/tree-src-$L
 if [[ -n $REF ]]; then
   SEED=$O/stage-$REF/opus-$REF-feh01/l2trans.exe
   [[ -f $SEED ]] || { echo "missing reference frontend: $SEED" >&2; exit 2; }
@@ -26,11 +28,12 @@ if [[ -n $REF ]]; then
 fi
 LOCK=$R/build2/codex_fix250generationchain01/runs/fable-m10-call-forms-20261116-01/fable/tz-20261121/machine.lock.d
 cd $R || exit 2
-for path in "$D/tree-$L" "$O/stage-$L" "$O/$L" "$X" "${X}-s5" "$O/$L-overlay.out"; do
+for path in "$D/tree-$L" "$O/tree-src-$L" "$O/stage-$L" "$O/$L" "$X" "${X}-s5" "$O/$L-overlay.out"; do
   [[ ! -e $path ]] || { echo "label $L already used: $path" >&2; exit 4; }
 done
 until [ ! -e "$LOCK" ]; do sleep 2; done
 SECONDS=0
+mkdir -p "$O" || exit 4
 mkdir "$X" || exit 4
 # A full run also has a terminal result if overlay, build or checks stop early.
 receipt="$X/quick.exit"
@@ -53,6 +56,22 @@ Y=${X}-s5; mkdir -p $Y || exit 4
 S5=""; for e in sonnet helper haiku; do git cat-file -e "$REV:dev/pointer_forms/$e/s5" 2>/dev/null && S5="$S5 dev/pointer_forms/$e/s5"; done
 echo "S5:$S5" >> $O/$L-overlay.out
 [ -n "$S5" ] && { git archive "$REV" $S5 | tar -x -C $Y || { echo "S5 ARCHIVE FAILED" >> $O/$L-overlay.out; exit 4; }; }
+# opus, 2026-12-04 (seed/README.md): when the base stage of build2/ is missing, or LW_SEED_ONLY=1, the base stage and the
+# other build2 inputs come from the seed build (tools/build_from_seed.sh; LW_SEED_ONLY=1 or a list such as FE0,T1,BASE names
+# the inputs taken from it even where build2 holds them); lw_build.sh and lw_selftests.sh get its seed.env
+# as LW_SEED_ENV. With the build2 stages present and LW_SEED_ONLY unset nothing changes.
+if [[ ",${LW_SEED_ONLY:-}," == *,1,* || ",${LW_SEED_ONLY:-}," == *,BASE,* || ( -z ${LW_BASE_STAGE:-} && ! -e $R/build2/opus-s3/stage-s3-01/inputs.sha256 ) ]]; then
+  while :; do
+    LW_SEED_ENV=$(bash "$R/tools/build_from_seed.sh" --env); seed_rc=$?
+    [[ $seed_rc == 4 ]] || break   # 4: the machine lock is held, wait for the other producer
+    sleep 2
+  done
+  [[ $seed_rc == 0 ]] || { echo "SEED BUILD FAILED ($seed_rc)" >> $O/$L-overlay.out; exit 4; }
+  export LW_SEED_ENV
+  . "$LW_SEED_ENV"
+  export LW_BASE_STAGE=$LW_SEED_BASE
+  echo "SEED $LW_SEED_ENV" >> $O/$L-overlay.out
+fi
 python -I $D/overlay_tree.py $R $X/dev/leaf_writer/opus/l1/tree1c "$TREE" $X/dev/leaf_writer/sonnet/l1_3 $X/dev/leaf_writer/helper/l1_3 \
   $X/dev/leaf_writer/haiku/l1_3 $(for e in sonnet helper haiku; do [ -d $X/dev/pointer_forms/$e ] && echo $X/dev/pointer_forms/$e; done) $(for e in sonnet helper haiku; do [ -d $Y/dev/pointer_forms/$e/s5 ] && echo $Y/dev/pointer_forms/$e/s5; done) >> $O/$L-overlay.out 2>&1 || { echo "OVERLAY FAILED" >> $O/$L-overlay.out; exit 4; }
 python -I $D/check_dedent.py $(find "$TREE" -name "*.lm2") >> $O/$L-overlay.out 2>&1 \

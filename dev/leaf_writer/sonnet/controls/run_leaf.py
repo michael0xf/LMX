@@ -6,7 +6,9 @@ TOOL is a graph_trans-prod.exe, LABEL its name. SET is the folder of a set with 
 by default (the leaf controls), write_path for the controls of the write path, recorded apart. Results go to
 SET/candidate-LABEL. Interp only, in the lmx-dev sandbox-build slot. A row `exit N` is met by that exit code; a `print` row also needs every expected line,
 as a whole line, in the printed graph before the run; a row `refusal` is met by `run N` only (a refusal of the build is
-another outcome: the declarations are valid by the norm). Writes OUTDIR/RESULTS.md and OUTDIR/logs/<program>.log.
+another outcome: the declarations are valid by the norm). Writes OUTDIR/RESULTS.md (the result, tracked) and, since 4 Dec 2026
+(the author's rule: run outputs live in build2/, not in dev/), the logs to build2/controls-runs/LABEL/SETNAME/logs/<program>.log
+(SETNAME is the folder name of the set: controls, write_path, frame_read).
 Exit 0 when all rows are as expected, else 1.
 """
 from pathlib import Path
@@ -19,6 +21,7 @@ import time
 ROOT = Path("C:/Nyasha_Planet/LMX")
 DRIVER = ROOT / "build2/lmx_dev/native/lmx-dev.exe"
 HERE = Path(__file__).resolve().parent
+LOGS = ROOT / "build2/controls-runs"
 
 
 def run(tool, source, work):
@@ -75,7 +78,7 @@ def main():
         work.mkdir(parents=True, exist_ok=True)
         command, said, result = run(tool, chosen / "programs" / (name + ".lm2"), work)
         if said is not None:
-            logs = out / "logs"
+            logs = LOGS / label / chosen.name / "logs"
             logs.mkdir(parents=True, exist_ok=True)
             (logs / (name + ".log")).write_text(" ".join(command) + "\n" + said, encoding="utf-8", newline="\n")
         missing = []
@@ -93,7 +96,8 @@ def main():
     given = " " + chosen.name if chosen != HERE else ""
     text = ["# Leaf controls on " + label + (", set " + chosen.name if given else ""), "",
             "Graph tool `%s`, sha256 `%s`. Interp, sandbox slot." % (str(tool).replace("\\", "/"), digest),
-            "Command: `python -I -B dev/leaf_writer/sonnet/controls/run_leaf.py TOOL %s%s`." % (label, given), "",
+            "Command: `python -I -B dev/leaf_writer/sonnet/controls/run_leaf.py TOOL %s%s`." % (label, given),
+            "Logs: `build2/controls-runs/%s/%s/logs/` (untracked run output)." % (label, chosen.name), "",
             "**Result: %d of %d as expected, %d differ.**" % (len(rows) - len(different), len(rows), len(different)),
             "", "| program | receiver | check | expected | actual | printed lines missing | |",
             "| --- | --- | --- | --- | --- | --- | --- |"]

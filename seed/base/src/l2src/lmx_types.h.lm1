@@ -1,0 +1,82 @@
+include: "<stddef.h>"
+predef: "l2src/lmx_arena.h.lm1"
+
+# The constructors of an interned type: a row applies one to an operand code; a model
+# row is keyed by its model's identity.
+define: LMX_TYPE_CTOR_NONE 0
+define: LMX_TYPE_CTOR_ARRAY 1
+define: LMX_TYPE_CTOR_POINTER 2
+define: LMX_TYPE_CTOR_UNINIT 3
+define: LMX_TYPE_CTOR_MODEL 4
+
+# A row: its code, its constructor and operand code, the root model of a type built
+# over a model (the model itself for a model row) and the arena that holds it, and the
+# next row of that arena's list or of the free slots (a slot + 1, 0 at the end).
+struct: LmxTypeRow
+    int: tcode
+    int: ctor
+    int: operand
+    @: Lmx model
+    @: LmxArena arena
+    size_t: next_in_arena
+end: LmxTypeRow
+
+# The context of the process (one instance, lmx_types_anchor): used rows of room for
+# cap, the free slots from free_head; three open-addressed indexes of index_cap slot
+# numbers (by constructor and operand, by model, by code; code_live entries and
+# code_dead removed ones); the counters and the next code.
+struct: LmxTypeRefRow
+    @: LmxTypeRefRow next
+    @: LmxArena arena
+    @: Lmx description
+    @: size_t axes
+    size_t: rank
+    size_t: depth
+    int: base
+end: LmxTypeRefRow
+
+struct: LmxTypes
+    @: LmxArena type_arena
+    @: Lmx int_type_ref
+    @: Lmx int_array_type_ref
+    @: Lmx char_type_ref
+    @: Lmx char_array_type_ref
+    @: LmxTypeRefRow type_refs
+    @: LmxTypeRow rows
+    size_t: cap
+    size_t: used
+    size_t: free_head
+    @: size_t by_key
+    @: size_t by_model
+    @: size_t by_code
+    size_t: index_cap
+    size_t: code_live
+    size_t: code_dead
+    size_t: rows_live
+    size_t: rows_removed
+    size_t: index_rebuilds
+    int: next_code
+end: LmxTypes
+
+prototype:
+    fn: lmx_types_context () @: LmxTypes
+    fn: lmx_types_reference (@: LmxArena arena; int: type) @: Lmx
+    fn: lmx_types_record_reference (@: LmxArena arena; @: void value) @: Lmx
+    fn: lmx_types_composed_reference (@: LmxArena arena; size_t: depth; const: @(size_t axes); size_t: rank) @: Lmx
+    fn: lmx_types_reference_parts (@: LmxArena arena; @: void value; @@: size_t axes; @: size_t rank; @: size_t depth) int
+    fn: lmx_types_uninit_array (@: LmxArena arena; @: Lmx type_ref) @: void
+    fn: lmx_types_composed_base (@: LmxArena arena; int: base; size_t: depth; const: @(size_t axes); size_t: rank) @: Lmx
+    fn: lmx_types_reference_details (@: LmxArena arena; @: void value; @@: size_t axes; @: size_t rank; @: size_t depth; @: int base) int
+    fn: lmx_types_uninit_composed (@: LmxArena arena; @: Lmx type_ref) @: void
+    fn: lmx_types_intern (int: ctor; int: operand) int
+    fn: lmx_types_intern_model (@: LmxArena arena; @: Lmx model) int
+    fn: lmx_types_known (int: tcode) int
+    fn: lmx_types_ctor (int: tcode) int
+    fn: lmx_types_operand (int: tcode) int
+    fn: lmx_types_model (int: tcode) @: Lmx
+    fn: lmx_types_checkpoint () int
+    fn: lmx_types_rollback (@: LmxArena arena; int: mark) int
+    fn: lmx_types_forget (@: LmxArena arena; @: void lo; @: void hi; int: all) int
+    fn: lmx_types_attach (@: LmxArena arena; @: LmxArena other) int
+    fn: lmx_types_arena_next (@: LmxArena arena; size_t: after; @@: void model) size_t
+end: prototype

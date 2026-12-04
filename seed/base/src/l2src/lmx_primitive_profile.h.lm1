@@ -1,0 +1,60 @@
+# Generated exact scalar C aliases from primitive.description.
+predef: "l2src/lmx.h.lm1"
+include: "<stdint.h>"
+type: LmxScalarType2 char
+define: LMX_SCALAR_SIZE2 `sizeof(LmxScalarType2)`
+type: LmxScalarType3 signed char
+define: LMX_SCALAR_SIZE3 `sizeof(LmxScalarType3)`
+type: LmxScalarType4 short
+define: LMX_SCALAR_SIZE4 `sizeof(LmxScalarType4)`
+type: LmxScalarType5 int
+define: LMX_SCALAR_SIZE5 `sizeof(LmxScalarType5)`
+type: LmxScalarType6 long
+define: LMX_SCALAR_SIZE6 `sizeof(LmxScalarType6)`
+type: LmxScalarType7 long long
+define: LMX_SCALAR_SIZE7 `sizeof(LmxScalarType7)`
+type: LmxScalarType8 float
+define: LMX_SCALAR_SIZE8 `sizeof(LmxScalarType8)`
+type: LmxScalarType9 double
+define: LMX_SCALAR_SIZE9 `sizeof(LmxScalarType9)`
+type: LmxScalarType10 long double
+define: LMX_SCALAR_SIZE10 `sizeof(LmxScalarType10)`
+type: LmxScalarType11 signed
+define: LMX_SCALAR_SIZE11 `sizeof(LmxScalarType11)`
+type: LmxScalarType12 unsigned char
+define: LMX_SCALAR_SIZE12 `sizeof(LmxScalarType12)`
+type: LmxScalarType13 unsigned short
+define: LMX_SCALAR_SIZE13 `sizeof(LmxScalarType13)`
+type: LmxScalarType14 unsigned
+define: LMX_SCALAR_SIZE14 `sizeof(LmxScalarType14)`
+type: LmxScalarType15 unsigned int
+define: LMX_SCALAR_SIZE15 `sizeof(LmxScalarType15)`
+type: LmxScalarType16 unsigned long
+define: LMX_SCALAR_SIZE16 `sizeof(LmxScalarType16)`
+type: LmxScalarType17 unsigned long long
+define: LMX_SCALAR_SIZE17 `sizeof(LmxScalarType17)`
+type: LmxScalarType18 size_t
+define: LMX_SCALAR_SIZE18 `sizeof(LmxScalarType18)`
+type: LmxScalarType19 int8_t
+define: LMX_SCALAR_SIZE19 `sizeof(LmxScalarType19)`
+type: LmxScalarType20 _Bool
+define: LMX_SCALAR_SIZE20 `sizeof(LmxScalarType20)`
+type: LmxScalarType22 uint8_t
+define: LMX_SCALAR_SIZE22 `sizeof(LmxScalarType22)`
+type: LmxScalarType24 uint16_t
+define: LMX_SCALAR_SIZE24 `sizeof(LmxScalarType24)`
+type: LmxScalarType25 uint32_t
+define: LMX_SCALAR_SIZE25 `sizeof(LmxScalarType25)`
+type: LmxScalarType26 uint64_t
+define: LMX_SCALAR_SIZE26 `sizeof(LmxScalarType26)`
+type: LmxScalarType29 int16_t
+define: LMX_SCALAR_SIZE29 `sizeof(LmxScalarType29)`
+type: LmxScalarType30 int32_t
+define: LMX_SCALAR_SIZE30 `sizeof(LmxScalarType30)`
+type: LmxScalarType31 int64_t
+define: LMX_SCALAR_SIZE31 `sizeof(LmxScalarType31)`
+
+prototype:
+    fn: lmx_primitive_profile_scalar (size_t: row) const: @: LmxScalarABI
+    fn: lmx_primitive_profile_scalar_type (size_t: row) int
+end: prototype

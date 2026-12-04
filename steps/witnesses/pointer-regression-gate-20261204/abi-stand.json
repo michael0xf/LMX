@@ -1,0 +1,2 @@
+sandbox-build log: C:\Nyasha_Planet\LMX\build2\lmx_dev\runs\sandbox-builds\20261204-142447-90f366fcb4d8\output.log
+{"operation":"sandbox-build","execution":"completed","result":"passed","cwd":"C:\\Nyasha_Planet\\LMX","lock":"C:\\Nyasha_Planet\\LMX\\build2\\codex_fix250generationchain01\\runs\\fable-m10-call-forms-20261116-01\\fable\\tz-20261121\\sandbox-build.lock.d","log":"C:\\Nyasha_Planet\\LMX\\build2\\lmx_dev\\runs\\sandbox-builds\\20261204-142447-90f366fcb4d8\\output.log","exitCode":0}

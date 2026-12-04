@@ -1,0 +1,17 @@
+# whole_empty, 4 Dec 2026: one line only -- `int: z1 zero(zero\data)`, a call that hands another DATA.
+# Norm: docs/spec/LMX_semantics.ru.md :628 («Вызов не может подменить другую DATA»), :1206 («Вызов не подставляет другие DATA»),
+# :1587 (extra actuals are erroneous), :1599 (`f(S)` is one actual by the contract of the chosen place).
+# Expected by the norm: a refusal; zero takes no actuals (:1212 `C()`).
+(
+    Observed:
+        int: z1 0
+)
+fn: zero () int
+    return: 7
+end: zero
+int: z1 zero(zero\data)
+
+sub: main ()
+    @: shared node[0]
+    shared\Observed\z1 := z1
+main()

@@ -1,0 +1,11 @@
+diff --git a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2 b/dev/pointer_forms/coder/p2911/ptrfix/lmx_graph_run.candidate.lm2
+index 5c5b4f18b..316595221 100644
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/coder/p2911/ptrfix/lmx_graph_run.candidate.lm2
+@@ -7725 +7725,5 @@ fn: lmx_graph_preflight_scope (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: body; c.Lmx
+-                if: entry_graph != 0 && (target != 0 || c.lmx_copy_map_get(@ demanded, (cast: (@) current)) != 0) && c.lmx_graph_declaration_receiver(head) = 0 && c.lmx_expr_update_form(g, (cast: (@) current), 0) = 0 && lmx_graph_call_unchanged(g, body, current, 0) != 0
++                # In CODE a record is a call (the author, 4 December 2026): of a user method, whose head is a name
++                # that must resolve, or of a system receiver. A written declaration (the s5 record or the computed-head
++                # carrier, the test of the block_body dispatch) is a call of a declaration receiver: its head is a TYPE
++                # word, and preflight_name must not answer missing for it (`@int: p @j` answered 3 at the entry graph).
++                if: entry_graph != 0 && (target != 0 || c.lmx_copy_map_get(@ demanded, (cast: (@) current)) != 0) && c.lmx_graph_declaration_receiver(head) = 0 && c.lmx_graph_type_form(g, (cast: (@) current)) != 3 && c.lmx_graph_record_class(g, (cast: (@) current)) != c.LMX_TYPE_CTOR_DECLARATION && c.lmx_expr_update_form(g, (cast: (@) current), 0) = 0 && lmx_graph_call_unchanged(g, body, current, 0) != 0

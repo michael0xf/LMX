@@ -17,8 +17,8 @@ Sonnet, 4 Dec 2026, request OPUS-SONNET-WSL-BUILD-20261204-02. Host: WSL Ubuntu 
 4. **`tools/build_from_seed.sh` is now one script for both hosts** (compiler `LMX_GCC`/`LM_CC`/`CC`/default; POSIX flags and `-pthread` on Linux; `.exe`
    names kept, as in Astra's bundle). The Windows result is unchanged (regression: all objects byte-equal, executables equal but for the PE time stamp).
    `seed/linux/` (candidate, see below) builds on Linux in about 1.5 minutes.
-5. **Not done:** a full s5 build on Linux (`lw_build.sh` needs `powershell`/`guarded_build.ps1` and `C:/Nyasha_Planet/LMX` paths); the Linux tool's own
-   `build-runtime` run was started and is recorded in the addendum at the end.
+5. **The Linux tool built the kernel runtime on Linux** (recipe phase `build-runtime`, 210 s, objects byte-identical to the direct compile; see the addendum).
+   **Not done:** a full s5 build on Linux (`lw_build.sh` needs `powershell`/`guarded_build.ps1` and `C:/Nyasha_Planet/LMX` paths) and the kernel self-tests.
 
 ## The experiments, in order
 
@@ -62,6 +62,16 @@ exists and stamps the target into it. Two ways to one description for both hosts
 `astra_port/` (the merged sources); `notes/` (Haiku's reading and grep notes: `win32-in-seed.md`, `win32_scan.py`, `astra-sections-10-13.md`,
 `old-project-build.md`). Portable scripts: `tools/build_from_seed.sh`, `tools/seed_tool.py`. Candidate seed: `seed/linux/`.
 
-## Addendum (Linux-run recipe)
+## Addendum: the recipe run on Linux by the Linux tool
 
-The Linux tool's own `build-runtime` (`wsl_build_runtime.sh`) was running when this note was written; its result is added below.
+`wsl_build_runtime.sh`: the ELF `lmxtool-tool.exe` (built by `build_from_seed.sh` from `seed/linux/`) ran the recipe phase `build-runtime` with the ELF
+frontend, `LM_CC=gcc`, on a Linux copy of the probe stage (log `build2/seed-build/wsl-build-runtime-01.out`, products in `/opt/apps/LMX/build2/wsl/lnx-build-01`):
+
+* **rc 0 in 210 s**: 45 module translations, the amalgamated `driver.c` (6,884,521 bytes), `driver.o`, `driver-observe.o`; `l2_eternal_driver: 42 checks, 0 roots`.
+  The recipe's gcc line is Astra's: `/usr/bin/gcc -pipe -std=c99 -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE -pthread -O2 -fstrict-aliasing …`.
+* **`driver.o` and `driver-observe.o` are byte-identical** to the objects compiled directly from the Windows-chain `seed/linux/c/driver.c` (same flags).
+  The two `driver.c` files have the same size and differ in 5,703 bytes, all of them the `L2S<16 hex>_…` identifiers that the translator derives from the
+  stage path (`/opt/apps/LMX/…` against `C:/Nyasha_Planet/LMX/…`), which do not reach the object.
+
+So the kernel of the POSIX target is built natively on Linux by the same recipe, and equals what the Windows chain generated. What was not run on Linux:
+`build-self`, `build-frontend-host`, `build-graph` (the other recipe phases), the kernel self-tests (`lw_selftests.sh`) and a full `lw_build.sh`.

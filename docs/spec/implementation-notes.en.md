@@ -80,7 +80,7 @@ an ordinary pointer to that target, not the address of the link cell and not an
 extra pointer level. Ordinary `@p`, where p is an ordinary pointer variable,
 continues to address p's cell. A consumer that explicitly accepts a link value
 copies that reference without allocating another `parent/length/storage` header.
-In an argument list a data link preserves the boundary of its target group.
+In an argument list, a data link is processed within its own region under [the common Expression rules](EXPRESSION_ALGORITHM.md#expression-data-group).
 `[]lmx` stores lmx-links; `[]@` stores raw void-pointer values and `[]int` stores
 ints directly. Dense elements have no individual `{type value}` prefix.
 Structure storage holds addresses of the value parts of typed arena records.
@@ -357,23 +357,24 @@ Check the bilateral template first, then the unilateral templates:
 | Prefix | depth, right |
 | Suffix | left, depth |
 
-`right` is one argument, possibly an Array or an operator-free group. When a
-side group has no remaining operators, that whole group goes to the operator,
-which determines how to consume its contents. There is no variadic right tail
+`right` is one argument, possibly an Array or a group. After single-element
+wrappers are simplified, an empty or multi-field group goes to the operator
+as one argument; the operator determines how to consume its contents. There is no variadic right tail
 or `PASS_ARGS_AS_IS` field. `PRIORITY` remains the ordinary ready metadata for
 priority grouping. The `linear` receiver processes from left to right without
 priorities; the former `prefix` and `infix` notation switches have been removed.
 
 Grouping selects source occurrences without executing them. Each operation
 consumes values, places or unevaluated expressions under its contract. A data
-link S retains its own group: with `S: 2 + 3`, `10 * S` means
+link S is grouped within its own region: with `S: 2 + 3`, `10 * S` means
 `10 * (2 + 3)` and yields 50. In `1 + 2 + S1 S2 + 4`, the space between
 S1 and S2 separates two Expressions when S1 and S2 are data, not operators.
 With `S1: 3` and `S2: 5`, their results form the LMX group `(6 9)`.
 Each result occupies one position, even when it is itself an Array.
-Every group is an LMX Structure and Array. The grouper simplifies atomic
-wrappers as `(((1)))` → `1`, preserving empty and multi-field groups and the
-source graph. Known material is analyzed without execution; a computed result
+Every group is an LMX Structure and Array. During runtime Expression
+evaluation, the grouper removes single-element wrappers: `(((1)))` → `1`,
+while `(((1 2 3)))` → `(1 2 3)`. An empty or multi-field group remains
+one occurrence. The source graph stores every Structure as written. Known material is analyzed without execution; a computed result
 retains its occurrence. Unused inputs are not evaluated and completed
 producers are not replayed. Pass a whole Structure address as `@Struct`;
 TYPE, DATA, WHOLE and source contracts are retained.
@@ -492,7 +493,7 @@ type-by-region, load-dirty, flush, graph-rewriting, working execution graphs, st
 materialized namespace/program copies, nested/preallocated uninit cells, and stable
 raw payload addresses across graph-field replacement are **superseded** by the active
 specifications. “Current”, “today”, “OPEN”, “PASS”, and publication language inside a receipt refer
-to its original date, never the current target or a newly examined checkout. Historical observations of group removal below describe defects, not a competing rule. The active operand rule opens only the RIGHT outer group once when LEFT is an unnamed Structure and the sole RIGHT argument is another unnamed Structure; LEFT is never opened by that rule and P0 preserves both written groups.
+to its original date, never the current target or a newly examined checkout. Historical observations of group removal below describe defects, not a competing rule. The current [structural grouping rule](LMX_semantics.en.md#expression-structural-grouping) removes single-element wrappers during Expression evaluation until an atom or the empty or multi-field group itself is reached. The source graph stores everything as written; TYPE, DATA, WHOLE and source contracts remain in force.
 
 
 <details>

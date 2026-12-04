@@ -21,7 +21,7 @@ must not be conflated. Array operations use the actual admitted element type;
 a method that cannot consume an element diagnoses that application. Text remains
 an Array with its declared character element type.
 
-In an Expression, a reference to an Array used as data retains its group boundary, including after computation. Every group is an LMX Structure and Array. With `S: 2 + 3`, `10 * S` corresponds to `10 * (2 + 3)`. The space between data values S1 and S2 in `1 + 2 + S1 S2 + 4` separates two Expressions whose results form a two-element group. The grouper simplifies nested wrappers around one atom without changing the source graph. `@Struct` explicitly passes a whole address. Each operation obtains values, places or unevaluated expressions under its own contract.
+In an Expression, a reference to an Array used as data retains its group boundary, including after computation. Every group is an LMX Structure and Array. With `S: 2 + 3`, `10 * S` corresponds to `10 * (2 + 3)`. The space between data values S1 and S2 in `1 + 2 + S1 S2 + 4` separates two Expressions whose results form a two-element group. When evaluating an Expression, the runtime removes single-element wrappers: `(((1)))` → `1`, `(((1 2 3)))` → `(1 2 3)`. The graph retains all Structures as written; nothing is unwrapped in it. `@Struct` explicitly passes a whole address. Each operation obtains values, places or unevaluated expressions under its own contract.
 
 The existing Array object retains `parent/length/storage`; a `lmx` value stores
 the address of that object as a link value, with no duplicated header. TypeRef points directly to a canonical immutable type description. The complete normalized left declaration determines that type: `[2][3]int` retains shape `(2,3)`, whereas `[][]int` retains two unspecified extents. Initializer rows validate rectangularity and flatten data without silently specializing `[][]int`. An operation obtains dimensions from the actual type, uniquely derivable information and its available instance access context; missing required dimensions cause a diagnostic. Flat operations remain valid when they do not need those dimensions.
@@ -218,7 +218,7 @@ int: c 3
 source Structure; the explicit pointer preserves d as the copy input. Copy
 moves stored addresses, without cloning their records. Any result whose type
 is `lmx` retains its own grouping region at the current position. A group with several
-elements does not become several outer actuals; the grouper handles nested atomic wrappers. A ready Array destination retains its count, shape and identity. A declared reference PLACE keeps its separate ordinary reference-assignment admission; real row/plane regions do not have fictitious pointer slots to rebind.
+elements does not become several outer actuals; Expression evaluation removes outer single-element wrappers down to the atom or the multi-field group itself. The source graph remains as written. A ready Array destination retains its count, shape and identity. A declared reference PLACE keeps its separate ordinary reference-assignment admission; real row/plane regions do not have fictitious pointer slots to rebind.
 
 `slice .: source` broadcasts the RHS to the already selected destination shape. Align source axes to the right, pad missing leading axes with one, and require each source extent to equal its target extent or be one. Extent 1 may expand to zero; extent zero cannot expand to a positive length. The destination is not resized.
 

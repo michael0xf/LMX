@@ -233,7 +233,7 @@ int: normal 2 + 3 * 4
 int: sequential linear(2 + 3 * 4)
 ```
 
-`normal` receives 14: multiplication first produces 12, and addition then adds 2. `sequential` receives 20: linear processes this level from left to right, so it first adds 2 and 3. Linear still retains nested group boundaries, operand roles and count, and short-circuit rules.
+`normal` receives 14: multiplication first produces 12, and addition then adds 2. `sequential` receives 20: linear processes this level from left to right, so it first adds 2 and 3. Linear still preserves the grouping of nested expressions, operand roles and count, and short-circuit rules.
 
 LMX precedence extends C: every operation with a C counterpart keeps that operation's relative precedence and associativity. The correspondence follows the operation's meaning: LMX `:=` matches C assignment `=`, and LMX `=` matches C equality `==`. Additional LMX and user-defined operations extend this table. Assignment has the lowest priority and associates to the right. Exponentiation binds more tightly than multiplication and prefix negation and also associates to the right:
 
@@ -299,7 +299,9 @@ print(1 + 2 + S + 4)
 print(1 + 2 + S1 S2 + 4)
 ```
 
-The first call receives one argument, 12; the second receives the two elements of its argument group, 6 and 9. A method that needs a group's fields reads them under its own contract. The grouper simplifies nested single-atom groups: in a numeric expression, `(((1)))` gives the same atom as `1`. The stored graph is preserved, and a multi-field group keeps its own occurrence.
+The first call receives one argument, 12; the second receives the two elements of its argument group, 6 and 9. A method that needs a group's fields reads them under its own contract.
+
+When evaluating an Expression, the runtime grouper removes nested wrappers containing one element: `(((1)))` becomes `1`, while `(((1 2 3)))` becomes `(1 2 3)`. The rule applies to any atom. An empty or multi-field group remains one value; its fields do not become adjacent arguments. The source graph retains every Structure as written: simplification belongs only to expression evaluation.
 
 Consider a separate variant with an incomplete expression inside S1:
 
@@ -321,7 +323,7 @@ Producer:
 
 The return supplies the address of S. In `10 * Producer\make()`, make runs once, then the returned reference is used as group S: `10 * (2 + 3)` gives 50. Determining argument roles does not by itself call make.
 
-Structural data are non-primitive values: functions, Structures and Arrays. A typed pointer supports its target's operations: it can be used to call a function, select a Structure field or access an Array element. Pointer assignment has the separate rules in [§6.1](#guide-storage). Explicit `@S` supplies the address of Structure S as one argument. An explicit group remains one occurrence until the method requests its contents; an ordinary Array is likewise processed as required by the receiving operation.
+Structural data are non-primitive values: functions, Structures and Arrays. A typed pointer supports its target's operations: it can be used to call a function, select a Structure field or access an Array element. Pointer assignment has the separate rules in [§6.1](#guide-storage). Explicit `@S` supplies the address of Structure S as one argument. An ordinary Array is processed as required by the receiving operation.
 
 <a id="operand-name-priority"></a>
 ### 3.5 Operator spelling and one selected place
@@ -422,11 +424,11 @@ Once the input places are determined, arguments are matched to them in source or
 | `f((a b))` | One group |
 | `f()` | No actuals |
 | `f(())` | One empty group |
-| `f(S)`, with nonoperator lmx S | S's contents as one group, consumed under the input's contract |
+| `f(S)`, with nonoperator lmx S | One argument S, consumed according to the input's role |
 | `f(@S)` | A pointer to Structure S as one argument |
-| `f(makeLmx())` | The producer's obtained lmx result, with its group boundary preserved |
+| `f(makeLmx())` | One obtained lmx result, consumed according to the input's role |
 
-Empty and multi-field groups retain their boundaries even when supplied as the sole argument. The grouper can simplify wrappers around one atom, such as `(((1)))` to `1`, but this does not change the number of axes of a typed Array. The argument's role, listed below, determines how to obtain it. A required computation runs once for that argument supply; adjacent expressions retain separate positions.
+When an argument is processed as an Expression, the [grouping rules](#operand-references) apply: `f((1), (2))` supplies two arguments, 1 and 2, while `f(((1 2 3)))` supplies one group, `(1 2 3)`. Simplifying wrappers does not override TYPE, DATA or WHOLE roles: the whole description or value is read under the input's contract. A typed Array retains its type and number of axes; a one-element Array does not become a scalar. A required computation runs once for that argument supply, and adjacent expressions retain separate positions.
 
 <a id="two-kinds-of-receivers"></a>
 The role of an argument belongs to its method:
@@ -462,7 +464,7 @@ An unknown name, repeated supply of one place, an excess argument or failure to 
 <a id="selection-examples"></a>
 An explicit argument establishes the selected input instead of using its initializer. A computed default that is not needed therefore remains unevaluated. Requiredness, defaults and obtaining a value from context are checked for the already selected target. In a call through a typed reference, the signature's public names denote known positions in that target; chapter 5 shows this mapping.
 
-When existing descriptions suffice for a check, it precedes computations that can change state. If processing needs a computed lmx, its producer runs to obtain that value, after which processing continues without repeating actions already performed. The result group retains the boundaries described in §3.4. Selecting a native variant chooses an implementation of the same target, not a different method declaration.
+When existing descriptions suffice for a check, it precedes computations that can change state. If processing needs a computed lmx, its producer runs to obtain that value, after which processing continues without repeating actions already performed. The obtained result is processed under the rules in §3.4. Selecting a native variant chooses an implementation of the same target, not a different method declaration.
 
 <a id="return-in-data"></a>
 ### 4.4 Describing and producing a result
@@ -1018,7 +1020,7 @@ Initially the corresponding slots hold the same addresses. `destinationSlots[0] 
 The names belong to the owning slots, rather than their shared primitive record. In the example, `@: destination (copy(@Source))` obtains a new group of slots with shared target values. Storing `Destination: copy(@Source)` as data would retain copy as a written Structure: reading the graph directly does not compute its result.
 
 <a id="stream-grouping"></a>
-A source argument follows the ordinary grouping contract. `@Source` supplies the source Structure's address as one argument; a nonoperator lmx preserves its group boundary, including after computation. The method determines how to read the source's fields. A raw `[]@` is not implicitly narrowed to lmx. `copy` requires one source, merge at least two and import at least one; grouping does not change those counts.
+A source argument follows the method's contract. `@Source` supplies the source Structure's address as one argument. An obtained lmx source, including a computed result, is read under the method's data contract. A raw `[]@` is not implicitly narrowed to lmx. `copy` requires one source, merge at least two and import at least one; grouping does not change those counts.
 
 <a id="import-selection"></a>
 `import` selects original root constant declarations and retains their targets and parents. Preparing or executing a call rejects a second distinct declaration of one variable at the same lexical level in its DATA or CODE, including declarations consumed from import or another received field sequence. The clean graph itself can store repeated Structures, literals and other fields; `struct\[index]field` selects an occurrence with any size_t-valued expression as index. This differs from compatible replacement of one model slot during merge.
@@ -1060,7 +1062,7 @@ In each result, the copied read uses its own copied DATA owner, whose payload is
 
 An already qualified `independent: immutable` branch may share its original address: that branch is immutable and has no external lexical parent. Reuse is subject to the required preliminary checks. Mutable methods and required lexical owners are copied; reusable native implementations can remain machine references. `copy` and merge operate on the graph: they do not capture a stack frame, prolong stack-address lifetimes or start compilation.
 
-A returned lmx retains its group boundary; the caller obtains its value or reads its fields under the selected receiving contract. If the result is a pointer, its use follows the pointer rules and the receiving operation's contract. `@pointerVariable` addresses that variable's cell; it does not read the target already stored there.
+A returned lmx is consumed according to its receiving role: as an Expression, with the grouping rules in §3.4; as data, under the reading method's contract. If the result is a pointer, its use follows the pointer rules and the receiving operation's contract. `@pointerVariable` addresses that variable's cell; it does not read the target already stored there.
 
 <a id="library-examples"></a>
 <a id="general-receiver-guide"></a>

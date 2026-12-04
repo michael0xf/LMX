@@ -1,9 +1,9 @@
 {
   "schema": "lmx-spec-revision-example-mirrors-v2",
-  "revision": "2026-12-01",
+  "revision": "2026-12-04",
   "scope": "Exact surviving texts from the previous focused cohort, plus current LMX fences selected by explicit whole-document coverage or reviewed code hashes. This revision additionally registers changed Array-storage, main-semantics and TYPE-declaration snippets; separately catalogued example cohorts remain separate. A current block ordinal is a location, never an old fixture identity.",
   "identity_policy": "Exact normalized code bytes; old block numbers never identify a new text.",
-  "baseline_manifest_sha256": "29d979a8f99a63869c7f2fbce5b91ad57065e5a775b138488f15216ebd5490d5",
+  "baseline_manifest_sha256": "2c4c0aa1381df91b5a1136bce2c7e960b35ebc1e754f8a363dbf4c9ef45aef5b",
   "history_manifests": [
     {
       "path": "tests/spec_revision_examples/history/manifest_09fb6046cf83b804.json",
@@ -14,26 +14,30 @@
       "sha256": "29d979a8f99a63869c7f2fbce5b91ad57065e5a775b138488f15216ebd5490d5"
     },
     {
+      "path": "tests/spec_revision_examples/history/manifest_2c4c0aa1381df91b.json",
+      "sha256": "2c4c0aa1381df91b5a1136bce2c7e960b35ebc1e754f8a363dbf4c9ef45aef5b"
+    },
+    {
       "path": "tests/spec_revision_examples/history/manifest_c35e53625452f4d5.json",
       "sha256": "c35e53625452f4d591bccd4d8b4a387a01e7a33696065791962fbb74b880d685"
     }
   ],
   "source_selection": "tests/spec_revision_examples/source_selection.json",
   "source_selection_sha256": "f16a9cf0cc68b69c02d8b40d7f6603f1f1e36cb86eb5b7318eec7f842e2fd660",
-  "input_snapshot_sha256": "296b7fbe4d558b9932a051f22c8a84a80aedf3996ca104ce428b27bcb867a7e9",
+  "input_snapshot_sha256": "45dd2f343a675c9de9ea3bdfe94919181ffe009b672528a7164ecc1fa9846316",
   "input_hashes": {
-    "docs/spec/ARRAY_STORAGE.en.md": "227ea637b46556411d1dd9b1bf16a9b579199a0caa08cc78ba03cc5cf40b8ba5",
-    "docs/spec/ARRAY_STORAGE.ru.md": "ab341d347376dc7e5a73fa589d16c39de9ef18d479db8a822dc9d04a0188d3c0",
-    "docs/spec/CORE.md": "8de7f9b21829889ec6d3d142c16743caa19b3284f1ed73deb2a7020a0331828f",
+    "docs/spec/ARRAY_STORAGE.en.md": "0aa138b06c6aaa56018f58cc866cd72f187e324e24413b596cae9efabf422eee",
+    "docs/spec/ARRAY_STORAGE.ru.md": "a86c6484a471ec3bd7798f7deb86ae6dcbcd67a32693759b9470f36a639b2fca",
+    "docs/spec/CORE.md": "f780354846b272dfae6e19bc3bbba1c0aad7c0aa65094ba57c1b6386f5e08cc4",
     "docs/spec/GENERIC_EQUALITY.md": "413e7b8db5555f80bf47dd2acd6f33d1205c10fa247e10188d6950390282b403",
-    "docs/spec/GENERIC_OPERATIONS.md": "443844ac369577bc9a35ec5cbe4def1961b96bfdba0d0adc402c98c3c093fbc8",
-    "docs/spec/L2_L3_CODING_INSTRUCTION.md": "d9a6f63bca886a4d96fcc5197be9ef8abc859eb98baf20f458ff23ead219e5c9",
+    "docs/spec/GENERIC_OPERATIONS.md": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
+    "docs/spec/L2_L3_CODING_INSTRUCTION.md": "565538642be2c2a81d3ed8ed4a3293e68f7424447fc01aa0e690990386aa0a28",
     "docs/spec/LMX_dynamic_binding_revision_2026-11-29.md": "03f89e8fa990392e31d65f1353b7491ca2fcde4d10a719e868098e78cb9f34c8",
-    "docs/spec/LMX_semantics.en.md": "8c2f7454dc1374309030c56b8fa69f43e895ec7f0aa082da6dfcd9a1b5fba91a",
-    "docs/spec/LMX_semantics.ru.md": "99dc491e2f6649109dd002fe429e4789cf460e76861760ed8c61d1cf57d1a5ac",
-    "docs/spec/MONADIC_OPERATIONS.md": "9028d6253a27bf71d2e9250903cfd9938b1e6429e85fdf823328844ef1b50772",
-    "docs/spec/TENSOR_EXPRESSIONS.md": "f1b91f3503afb56d45f33146b909649e453d92e3cab3e46ec552ff645c24ee4b",
-    "docs/spec/TYPE_DECLARATION_FORMS.md": "21af2bdc1e7b629815f96f5a680ad46b4a4a1dcb1f9462277228944f2c7b309b"
+    "docs/spec/LMX_semantics.en.md": "92c248c4c696fb03b32ee3288f2d59f8b8dcbefc2d5a81ea104dfd5a98efd716",
+    "docs/spec/LMX_semantics.ru.md": "25c489ddcf1904f4fe260e7891f497dccbb3e4be274244896f2793ee27eec627",
+    "docs/spec/MONADIC_OPERATIONS.md": "00054066151d9350ae9b1c67dcd69000810a0bf21e746110e0088b94ae641d71",
+    "docs/spec/TENSOR_EXPRESSIONS.md": "150fc8e4b54f5351460f32a5448fd8fc3948fa1e0a0cd9eb2bfa9079cf14d474",
+    "docs/spec/TYPE_DECLARATION_FORMS.md": "06d0c83e5cf2155949cab95f2d64976897667d889925c6da3519726f818b2d0d"
   },
   "normalization": "Existing audit_merged_catalogue.fenced_blocks: CRLF/CR to LF, exactly one final LF; all other bytes retained.",
   "extractor": "tests/doc_examples/tools/author/audit_merged_catalogue.py#fenced_blocks",
@@ -67,7 +71,7 @@
           "line": 392,
           "open_line": 391,
           "close_line": 396,
-          "source_sha256": "227ea637b46556411d1dd9b1bf16a9b579199a0caa08cc78ba03cc5cf40b8ba5",
+          "source_sha256": "0aa138b06c6aaa56018f58cc866cd72f187e324e24413b596cae9efabf422eee",
           "normalized_code_sha256": "e18d39f55766b0884c6020666d6b0333ce902f3c4c4a09e4668203fde218016e"
         },
         {
@@ -76,7 +80,7 @@
           "line": 391,
           "open_line": 390,
           "close_line": 395,
-          "source_sha256": "ab341d347376dc7e5a73fa589d16c39de9ef18d479db8a822dc9d04a0188d3c0",
+          "source_sha256": "a86c6484a471ec3bd7798f7deb86ae6dcbcd67a32693759b9470f36a639b2fca",
           "normalized_code_sha256": "e18d39f55766b0884c6020666d6b0333ce902f3c4c4a09e4668203fde218016e"
         }
       ]
@@ -93,7 +97,7 @@
           "line": 320,
           "open_line": 319,
           "close_line": 330,
-          "source_sha256": "8de7f9b21829889ec6d3d142c16743caa19b3284f1ed73deb2a7020a0331828f",
+          "source_sha256": "f780354846b272dfae6e19bc3bbba1c0aad7c0aa65094ba57c1b6386f5e08cc4",
           "normalized_code_sha256": "acd5a286a290c317ed0d00925fc34f38f5558e5994299052ef35b3c58cb979ee"
         }
       ],
@@ -212,7 +216,7 @@
           "line": 336,
           "open_line": 335,
           "close_line": 434,
-          "source_sha256": "443844ac369577bc9a35ec5cbe4def1961b96bfdba0d0adc402c98c3c093fbc8",
+          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
           "normalized_code_sha256": "1c7ec56d8c277f231cdf1ca3588f99b9ea1cbd8f275cb45d3bc3bdc7611b1cc0"
         }
       ]
@@ -239,7 +243,7 @@
           "line": 627,
           "open_line": 626,
           "close_line": 630,
-          "source_sha256": "443844ac369577bc9a35ec5cbe4def1961b96bfdba0d0adc402c98c3c093fbc8",
+          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
           "normalized_code_sha256": "252ee6917e8e2e53dd67a40e8cbed79d07184989064b07f07cea8cba695afd5a"
         }
       ]
@@ -266,7 +270,7 @@
           "line": 782,
           "open_line": 781,
           "close_line": 791,
-          "source_sha256": "443844ac369577bc9a35ec5cbe4def1961b96bfdba0d0adc402c98c3c093fbc8",
+          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
           "normalized_code_sha256": "306e5c80e18acecf81dcd6e7b2be6592e8c38ec2c79db5e0fb74fb7998be87a3"
         }
       ]
@@ -293,7 +297,7 @@
           "line": 447,
           "open_line": 446,
           "close_line": 474,
-          "source_sha256": "443844ac369577bc9a35ec5cbe4def1961b96bfdba0d0adc402c98c3c093fbc8",
+          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
           "normalized_code_sha256": "3488659e0bb6c445f20feb8e41ec584abc7f2ab61b148ea6170010800589d02f"
         }
       ]
@@ -320,7 +324,7 @@
           "line": 280,
           "open_line": 279,
           "close_line": 315,
-          "source_sha256": "443844ac369577bc9a35ec5cbe4def1961b96bfdba0d0adc402c98c3c093fbc8",
+          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
           "normalized_code_sha256": "4c07c48d4ae3cc001599b8e5fc8635cfcd8c893d19c78b7dd8a61c5ef587cc76"
         }
       ]
@@ -347,7 +351,7 @@
           "line": 516,
           "open_line": 515,
           "close_line": 564,
-          "source_sha256": "443844ac369577bc9a35ec5cbe4def1961b96bfdba0d0adc402c98c3c093fbc8",
+          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
           "normalized_code_sha256": "55085315e7498ce1ff4ca763683b4b5a0f3cd803ff80dc43ba9de8388a3c113d"
         }
       ]
@@ -374,7 +378,7 @@
           "line": 481,
           "open_line": 480,
           "close_line": 505,
-          "source_sha256": "443844ac369577bc9a35ec5cbe4def1961b96bfdba0d0adc402c98c3c093fbc8",
+          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
           "normalized_code_sha256": "804b48b7c2bf44e5f0468fc309a2ee5f1597bc30d99823918bb6c791be0e5c79"
         }
       ]
@@ -401,7 +405,7 @@
           "line": 684,
           "open_line": 683,
           "close_line": 700,
-          "source_sha256": "443844ac369577bc9a35ec5cbe4def1961b96bfdba0d0adc402c98c3c093fbc8",
+          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
           "normalized_code_sha256": "d2f01b9c923b52a4dd02eb73acd840ebf3be3ae026ce3a9e5027084889509bfa"
         }
       ]
@@ -428,7 +432,7 @@
           "line": 573,
           "open_line": 572,
           "close_line": 618,
-          "source_sha256": "443844ac369577bc9a35ec5cbe4def1961b96bfdba0d0adc402c98c3c093fbc8",
+          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
           "normalized_code_sha256": "d903f1f64dca770a7e8323846b173002bed2f61295aea488557373b7d16fed3b"
         }
       ]
@@ -455,7 +459,7 @@
           "line": 186,
           "open_line": 185,
           "close_line": 189,
-          "source_sha256": "443844ac369577bc9a35ec5cbe4def1961b96bfdba0d0adc402c98c3c093fbc8",
+          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
           "normalized_code_sha256": "e4493817000942669ad3226ed4183bc7dff44f5d5a4038ae4eb3b9f6b4094246"
         }
       ]
@@ -482,7 +486,7 @@
           "line": 213,
           "open_line": 212,
           "close_line": 269,
-          "source_sha256": "443844ac369577bc9a35ec5cbe4def1961b96bfdba0d0adc402c98c3c093fbc8",
+          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
           "normalized_code_sha256": "ed4b34dc3160d28098fbdb0ef413a200dacc8c61aecb98fd527b5c33e133089c"
         }
       ]
@@ -509,7 +513,7 @@
           "line": 112,
           "open_line": 111,
           "close_line": 114,
-          "source_sha256": "443844ac369577bc9a35ec5cbe4def1961b96bfdba0d0adc402c98c3c093fbc8",
+          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
           "normalized_code_sha256": "f540aad9855aee818645fdb654d895db096b6195492d6b545382bf437f2a91ac"
         }
       ]
@@ -536,7 +540,7 @@
           "line": 92,
           "open_line": 91,
           "close_line": 107,
-          "source_sha256": "443844ac369577bc9a35ec5cbe4def1961b96bfdba0d0adc402c98c3c093fbc8",
+          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
           "normalized_code_sha256": "fccb3c17a7a85e2f47eb1d49715455ef047d84bc345dfd02cfae976e3b3c482f"
         }
       ]
@@ -550,10 +554,10 @@
         {
           "doc": "docs/spec/L2_L3_CODING_INSTRUCTION.md",
           "block": 1,
-          "line": 246,
-          "open_line": 245,
-          "close_line": 247,
-          "source_sha256": "d9a6f63bca886a4d96fcc5197be9ef8abc859eb98baf20f458ff23ead219e5c9",
+          "line": 251,
+          "open_line": 250,
+          "close_line": 252,
+          "source_sha256": "565538642be2c2a81d3ed8ed4a3293e68f7424447fc01aa0e690990386aa0a28",
           "normalized_code_sha256": "32a3d3e181982a0a348ed86623a0f365c1c5554ea4375110c5d8d0eb6484e4f3"
         }
       ],
@@ -612,20 +616,20 @@
       "origins": [
         {
           "doc": "docs/spec/LMX_semantics.en.md",
-          "block": 13,
-          "line": 1763,
-          "open_line": 1762,
-          "close_line": 1772,
-          "source_sha256": "8c2f7454dc1374309030c56b8fa69f43e895ec7f0aa082da6dfcd9a1b5fba91a",
+          "block": 14,
+          "line": 1790,
+          "open_line": 1789,
+          "close_line": 1799,
+          "source_sha256": "92c248c4c696fb03b32ee3288f2d59f8b8dcbefc2d5a81ea104dfd5a98efd716",
           "normalized_code_sha256": "0b4b8f315043ecaff567344862329324ed39d6c7eaedb53832ad0fa3fe577c3b"
         },
         {
           "doc": "docs/spec/LMX_semantics.ru.md",
-          "block": 13,
-          "line": 1679,
-          "open_line": 1678,
-          "close_line": 1688,
-          "source_sha256": "99dc491e2f6649109dd002fe429e4789cf460e76861760ed8c61d1cf57d1a5ac",
+          "block": 14,
+          "line": 1707,
+          "open_line": 1706,
+          "close_line": 1716,
+          "source_sha256": "25c489ddcf1904f4fe260e7891f497dccbb3e4be274244896f2793ee27eec627",
           "normalized_code_sha256": "0b4b8f315043ecaff567344862329324ed39d6c7eaedb53832ad0fa3fe577c3b"
         }
       ],
@@ -658,20 +662,20 @@
       "origins": [
         {
           "doc": "docs/spec/LMX_semantics.en.md",
-          "block": 14,
-          "line": 1782,
-          "open_line": 1781,
-          "close_line": 1792,
-          "source_sha256": "8c2f7454dc1374309030c56b8fa69f43e895ec7f0aa082da6dfcd9a1b5fba91a",
+          "block": 15,
+          "line": 1809,
+          "open_line": 1808,
+          "close_line": 1819,
+          "source_sha256": "92c248c4c696fb03b32ee3288f2d59f8b8dcbefc2d5a81ea104dfd5a98efd716",
           "normalized_code_sha256": "eca668d24b959b6cfc23f47b075c2c4d858d0e705245a8f7877c5b2d974160bf"
         },
         {
           "doc": "docs/spec/LMX_semantics.ru.md",
-          "block": 14,
-          "line": 1698,
-          "open_line": 1697,
-          "close_line": 1708,
-          "source_sha256": "99dc491e2f6649109dd002fe429e4789cf460e76861760ed8c61d1cf57d1a5ac",
+          "block": 15,
+          "line": 1726,
+          "open_line": 1725,
+          "close_line": 1736,
+          "source_sha256": "25c489ddcf1904f4fe260e7891f497dccbb3e4be274244896f2793ee27eec627",
           "normalized_code_sha256": "eca668d24b959b6cfc23f47b075c2c4d858d0e705245a8f7877c5b2d974160bf"
         }
       ],
@@ -704,20 +708,20 @@
       "origins": [
         {
           "doc": "docs/spec/LMX_semantics.en.md",
-          "block": 15,
-          "line": 1837,
-          "open_line": 1836,
-          "close_line": 1852,
-          "source_sha256": "8c2f7454dc1374309030c56b8fa69f43e895ec7f0aa082da6dfcd9a1b5fba91a",
+          "block": 16,
+          "line": 1864,
+          "open_line": 1863,
+          "close_line": 1879,
+          "source_sha256": "92c248c4c696fb03b32ee3288f2d59f8b8dcbefc2d5a81ea104dfd5a98efd716",
           "normalized_code_sha256": "2b973be1f906bfbf22f8b29e0ddfec6464568f86cbd54b4fdc049ef8e1e876e5"
         },
         {
           "doc": "docs/spec/LMX_semantics.ru.md",
-          "block": 15,
-          "line": 1753,
-          "open_line": 1752,
-          "close_line": 1768,
-          "source_sha256": "99dc491e2f6649109dd002fe429e4789cf460e76861760ed8c61d1cf57d1a5ac",
+          "block": 16,
+          "line": 1781,
+          "open_line": 1780,
+          "close_line": 1796,
+          "source_sha256": "25c489ddcf1904f4fe260e7891f497dccbb3e4be274244896f2793ee27eec627",
           "normalized_code_sha256": "2b973be1f906bfbf22f8b29e0ddfec6464568f86cbd54b4fdc049ef8e1e876e5"
         }
       ],
@@ -760,20 +764,20 @@
       "origins": [
         {
           "doc": "docs/spec/LMX_semantics.en.md",
-          "block": 21,
-          "line": 2455,
-          "open_line": 2454,
-          "close_line": 2458,
-          "source_sha256": "8c2f7454dc1374309030c56b8fa69f43e895ec7f0aa082da6dfcd9a1b5fba91a",
+          "block": 22,
+          "line": 2484,
+          "open_line": 2483,
+          "close_line": 2487,
+          "source_sha256": "92c248c4c696fb03b32ee3288f2d59f8b8dcbefc2d5a81ea104dfd5a98efd716",
           "normalized_code_sha256": "1f9806b88e4f78e505ad85ee06a81a3053f7cce3ebd9466a2c152a5e9a3f2f3c"
         },
         {
           "doc": "docs/spec/LMX_semantics.ru.md",
-          "block": 21,
-          "line": 2365,
-          "open_line": 2364,
-          "close_line": 2368,
-          "source_sha256": "99dc491e2f6649109dd002fe429e4789cf460e76861760ed8c61d1cf57d1a5ac",
+          "block": 22,
+          "line": 2395,
+          "open_line": 2394,
+          "close_line": 2398,
+          "source_sha256": "25c489ddcf1904f4fe260e7891f497dccbb3e4be274244896f2793ee27eec627",
           "normalized_code_sha256": "1f9806b88e4f78e505ad85ee06a81a3053f7cce3ebd9466a2c152a5e9a3f2f3c"
         }
       ]
@@ -800,7 +804,7 @@
           "line": 60,
           "open_line": 59,
           "close_line": 109,
-          "source_sha256": "9028d6253a27bf71d2e9250903cfd9938b1e6429e85fdf823328844ef1b50772",
+          "source_sha256": "00054066151d9350ae9b1c67dcd69000810a0bf21e746110e0088b94ae641d71",
           "normalized_code_sha256": "804a54eabdf6d26cdfa0fd37f48336f06733204bf582542b7ca41e49d9523744"
         }
       ]
@@ -827,7 +831,7 @@
           "line": 225,
           "open_line": 224,
           "close_line": 241,
-          "source_sha256": "9028d6253a27bf71d2e9250903cfd9938b1e6429e85fdf823328844ef1b50772",
+          "source_sha256": "00054066151d9350ae9b1c67dcd69000810a0bf21e746110e0088b94ae641d71",
           "normalized_code_sha256": "bbf24d2739acd6e731d0aa90500ed581514bad541a63d3cf702ebe5960c79f3f"
         }
       ]
@@ -854,7 +858,7 @@
           "line": 14,
           "open_line": 13,
           "close_line": 15,
-          "source_sha256": "9028d6253a27bf71d2e9250903cfd9938b1e6429e85fdf823328844ef1b50772",
+          "source_sha256": "00054066151d9350ae9b1c67dcd69000810a0bf21e746110e0088b94ae641d71",
           "normalized_code_sha256": "f76a479a05cdb21cc0f10006eb720ad72550e4a3fe82fa2cba36b80d68fc9719"
         },
         {
@@ -863,7 +867,7 @@
           "line": 164,
           "open_line": 163,
           "close_line": 165,
-          "source_sha256": "9028d6253a27bf71d2e9250903cfd9938b1e6429e85fdf823328844ef1b50772",
+          "source_sha256": "00054066151d9350ae9b1c67dcd69000810a0bf21e746110e0088b94ae641d71",
           "normalized_code_sha256": "f76a479a05cdb21cc0f10006eb720ad72550e4a3fe82fa2cba36b80d68fc9719"
         }
       ]
@@ -890,7 +894,7 @@
           "line": 1558,
           "open_line": 1557,
           "close_line": 1593,
-          "source_sha256": "f1b91f3503afb56d45f33146b909649e453d92e3cab3e46ec552ff645c24ee4b",
+          "source_sha256": "150fc8e4b54f5351460f32a5448fd8fc3948fa1e0a0cd9eb2bfa9079cf14d474",
           "normalized_code_sha256": "1e62861effdce1c53b818acfc2025c4008b964f516c6de807f7f76c92a517ddd"
         }
       ]
@@ -907,7 +911,7 @@
           "line": 54,
           "open_line": 53,
           "close_line": 59,
-          "source_sha256": "21af2bdc1e7b629815f96f5a680ad46b4a4a1dcb1f9462277228944f2c7b309b",
+          "source_sha256": "06d0c83e5cf2155949cab95f2d64976897667d889925c6da3519726f818b2d0d",
           "normalized_code_sha256": "bda336557dad033c4d2dd23cc6218f77e44bcfbe25ca531b5e4db32d4e720121"
         }
       ],
@@ -954,7 +958,7 @@
           "line": 221,
           "open_line": 220,
           "close_line": 223,
-          "source_sha256": "21af2bdc1e7b629815f96f5a680ad46b4a4a1dcb1f9462277228944f2c7b309b",
+          "source_sha256": "06d0c83e5cf2155949cab95f2d64976897667d889925c6da3519726f818b2d0d",
           "normalized_code_sha256": "5e9b59303ec47e4b706518863041c9b4e9dc315c61288b1af4ef9c6d58639150"
         }
       ]

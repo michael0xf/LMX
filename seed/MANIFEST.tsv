@@ -259,6 +259,7 @@ base/tests/graph/select_receiver_two_ref.lm3	fb153baa591b50294ee3eefd2dcc8ec609f
 base/tests/graph/self_record_dispatch.lm3	218e8bbe80ab49147fe52b349c86f0ed3ffdfe0a27bb1143111fd86925ba89d2	557	build2/opus-s3/stage-s3-01/tests/graph/self_record_dispatch.lm3	s3-01
 base/tests/graph/struct_root_declares.lm3	a1c85a8abd8b38e1e0692e090e6a73f297157d4de3030f05f389529bd8ccb61a	286	build2/opus-s3/stage-s3-01/tests/graph/struct_root_declares.lm3	s3-01
 base/tests/graph/whole_arguments.lm3	7459450ab039457b954d20b60debc07201a7eb7d21c70ab83353f7e7b0243da2	1687	build2/opus-s3/stage-s3-01/tests/graph/whole_arguments.lm3	s3-01
+base/tools/docs_check_parser.lm2	765268f6efd4c6977d6c031ba4c789babc09a5f3381037c312c537cbc75fafab	12482	build2/opus-s3/stage-s3-01/tools/docs_check_parser.lm2	s3-01
 base/tools/lmxtool_methods.lm2	11721d040c401ce4eb0ec9bb6510882c33f6d78a5d25115030d1dc73d6943219	74428	build2/opus-s3/stage-s3-01/tools/lmxtool_methods.lm2	s3-01
 base/tools/replay.lm2	dfbc9c26c77eebaba416538536c1c8ff4e79ac70392ec02de91a4816562c0dcc	27947	build2/opus-s3/stage-s3-01/tools/replay.lm2	s3-01
 base/tools/suite.lm2	2d4ae8befbcbbe5973bd65d3868a0e6954211fe00a9299d4022875662e78c1db	98491	build2/opus-s3/stage-s3-01/tools/suite.lm2	s3-01

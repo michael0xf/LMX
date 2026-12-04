@@ -1,0 +1,13 @@
+predef: "l2src/l2_application.h.lm1"
+
+prototype:
+    fn: lm_compiler_next_active (@: LmP0Field field) @: LmP0Field
+    fn: lm_compiler_rw_plain (int: parent; int: width; @: int out) int
+    fn: lm_compiler_rw_frame (int: parent; const: @(char role); int: width; @: int out) int
+    fn: lm_compiler_rw_put (int: parent; int: slot; int: child) int
+    fn: lm_compiler_rw_source_name (int: node; const: @(LmP0Text text)) int
+    fn: lm_compiler_rw_source_atom (const: @(LmP0Text text); int: parent; @: int out) int
+    fn: lm_compiler_rw_source_facet (int: node; const: @(char source)) int
+    fn: lm_compiler_rw_ns_value_at (int: parent; int: model; int: declaring; int: home; int: role; @: int out) int
+    fn: lm_compiler_rw_callable_operand (int: parent; int: callable; @: int out) int
+end: prototype

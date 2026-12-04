@@ -1,0 +1,18 @@
+struct: LmL1NestedScratch
+    []: int qmark 64
+end: LmL1NestedScratch
+
+struct: LmL1StringScratch
+    []: char oct 5
+end: LmL1StringScratch
+
+struct: LmL1GuardScratch
+    []: char hex 8
+end: LmL1GuardScratch
+struct: LmL1TextScratch64
+    []: char buffer 64
+end: LmL1TextScratch64
+
+struct: LmL1TextScratch256
+    []: char buffer 256
+end: LmL1TextScratch256

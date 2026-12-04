@@ -1,0 +1,6 @@
+predef: "l1src/p0.h.lm1"
+
+prototype:
+    fn: lm_compiler_foreign_intern_parts (const: @(LmP0Text name); int: depth; int: is_const; int: raw_c) int
+    fn: lm_compiler_value_offset_pointer (int: type) int
+end: prototype

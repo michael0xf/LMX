@@ -1,0 +1,69 @@
+Observed:
+    int: entered 0
+    int: after 0
+
+@: Args ()
+
+Bad:
+    int: v 1
+    int: v 2
+    Run:
+        Observed\entered := v
+
+Good:
+    int: v 7
+    Run:
+        Observed\entered := v
+
+Fix:
+    int: w 99
+
+Producer:
+    return: @
+    make:
+        Bad[1] := Fix[0]
+        return: Args
+
+Relay:
+    through:
+        Bad\Run()
+
+Use:
+    bad_comma:
+        call(Args, @Bad\Run)
+        Observed\after := 91
+    bad_semicolon:
+        call(Args; @Bad\Run)
+        Observed\after := 91
+    bad_one:
+        call(@Bad\Run)
+        Observed\after := 91
+    bad_named:
+        call(code := @Bad\Run; args := Args)
+        Observed\after := 91
+    bad_stored:
+        @: Code @Bad\Run
+        call(Args; Code)
+        Observed\after := 91
+    address_cell:
+        @: Code @Bad\Run
+        call(Args; @Code)
+        Observed\after := 91
+    bad_chain:
+        call(Args, @Relay\through)
+        Observed\after := 91
+    good_comma:
+        call(Args, @Good\Run)
+        Observed\after := 91
+    replaced:
+        Bad[1] := Fix[0]
+        call(Args, @Bad\Run)
+        Observed\after := 91
+    effectful_args:
+        call(Producer\make(), @Bad\Run)
+        Observed\after := 91
+    effectful_later:
+        call(code := @Bad\Run; args := Producer\make())
+        Observed\after := 91
+    unused:
+        Observed\after := 42

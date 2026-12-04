@@ -6,7 +6,7 @@
 #   bash lw_selftests.sh LABEL [REFERENCE_FULL_LABEL]
 set -u
 LABEL=$1
-R=C:/Nyasha_Planet/LMX
+. "$(dirname "${BASH_SOURCE[0]}")/host.sh"   # R (this checkout), LW_HOST, PYBIN, LW_GUARD: the host-dependent parts (host.sh)
 CF=$R/build2/codex_fix250generationchain01
 B=$CF/cold-candidate48/full48/g2/frontend
 LOCK=$CF/runs/fable-m10-call-forms-20261116-01/fable/tz-20261121/machine.lock.d
@@ -53,7 +53,7 @@ trap 'rmdir "$LOCK"' EXIT
 echo "lock taken $(date '+%H:%M:%S')"
 mkdir "$A" || exit 5
 LOG=$A/selftests.log
-powershell -NoProfile -ExecutionPolicy Bypass -File "$R/dev/acceptance/guarded_build.ps1" \
+$LW_GUARD \
   -Tool "$TOOL" -Dir "$S" -Log "$LOG" -Out "$LOG.guard" -FloorMB 600 \
   -ToolArgs "0 entry 0 -- suite $LIST $R $S $B $FE $RT/driver.o $A/selftests $RT/driver-observe.o"
 RC=$?

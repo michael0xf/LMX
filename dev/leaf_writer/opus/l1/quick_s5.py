@@ -30,9 +30,10 @@ def read_record(record, stage, sources, pins, host_compilers):
     compiler = None
     for line in record.read_text(encoding="utf-8").splitlines():
         if line.startswith("$ "):
-            executable = re.match(r"\$ (.+?\.exe)(?: |$)", line, re.IGNORECASE)
+            executable = (re.match(r"\$ (.+?\.exe)(?: |$)", line, re.IGNORECASE) or
+                      re.match(r"\$ (\S*/gcc)(?: |$)", line))   # Linux: /usr/bin/gcc has no .exe
             path = Path(executable[1]) if executable else None
-            compiler = path if path and path.name.lower() == "gcc.exe" else None
+            compiler = path if path and path.name.lower() in ("gcc.exe", "gcc") else None
         elif compiler is not None and line.startswith("  exe "):
             host_compilers.setdefault(compiler, set()).add(line.removeprefix("  exe "))
         match = RECORD_PIN.fullmatch(line)

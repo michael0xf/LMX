@@ -20,7 +20,7 @@ quick_args=()
 if [[ $# == 4 ]]; then quick_args+=(--resume-graph); fi
 [[ $LABEL =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]] || exit 2
 if [[ -n $REF && ! $REF =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]]; then exit 2; fi
-R=C:/Nyasha_Planet/LMX
+. "$(dirname "${BASH_SOURCE[0]}")/host.sh"   # R (this checkout), LW_HOST, PYBIN, LW_GUARD: the host-dependent parts (host.sh)
 D=$R/dev/leaf_writer/opus/l1
 CF=$R/build2/codex_fix250generationchain01
 TZ=$CF/runs/fable-m10-call-forms-20261116-01/fable/tz-20261121
@@ -35,7 +35,7 @@ RT0=$R/build2/opus-s2/stage-s2k04/opus-s2k04-rt02
 S=$R/build2/opus-lw/stage-$LABEL
 A=$R/build2/opus-lw/$LABEL
 TAG=opus-$LABEL
-PS="powershell -NoProfile -ExecutionPolicy Bypass -File $R/dev/acceptance/guarded_build.ps1"
+PS=$LW_GUARD
 [ -e "$S" ] && { echo "LW-REFUSED: the stage exists $S"; exit 5; }
 [ -e "$A" ] && { echo "LW-REFUSED: the receipts exist $A"; exit 5; }
 # opus, 2026-12-04: a clean clone has no build2/ (the lock's folders, build2/opus-lw): they are made, nothing is moved.
@@ -84,7 +84,7 @@ if use_seed B "$B/."; then seed_load; B=$LW_SEED_B; fi
 echo "accepted: tool $(sha256sum $T1 | cut -c1-8) frontend $(sha256sum $FE0 | cut -c1-8) driver.o $(sha256sum $RT0/driver.o | cut -c1-8)"
 # The overlay is already a tree with src/. The checked-in stage copier verifies every copy.
 mapfile -t rels < <(cd "$TREE" && find . -type f | sed 's#^\./##' | LC_ALL=C sort)
-python -I "$R/steps/handoff/coder-20261129/coder-tools-20261129/d7_stage.py" "$BASE" "$S" "$TREE" "${rels[@]}" > "$A/stage.log" 2>&1 \
+$PYBIN -I "$R/steps/handoff/coder-20261129/coder-tools-20261129/d7_stage.py" "$BASE" "$S" "$TREE" "${rels[@]}" > "$A/stage.log" 2>&1 \
   || { echo "LW-STOPPED at the stage"; cat $A/stage.log; exit 3; }
 echo "stage: $(tail -n 1 $A/stage.log)"
 $T1 0 entry 0 -- verify $S/inputs.sha256 $S > $A/verify-stage.log 2>&1
@@ -94,7 +94,7 @@ echo "verify stage exit $rc | $(tail -n 1 $A/verify-stage.log)"
 cd "$S" || exit 2
 mode=full; tool_action=build; runtime_action=build; graph_action=build
 if [[ -n $REF ]]; then
-  plan=$(python -I "$D/quick_s5.py" "$R/build2/opus-lw/stage-$REF" "$S" "${quick_args[@]}" 2>"$A/quick-plan.log") || {
+  plan=$($PYBIN -I "$D/quick_s5.py" "$R/build2/opus-lw/stage-$REF" "$S" "${quick_args[@]}" 2>"$A/quick-plan.log") || {
     cat "$A/quick-plan.log"; exit 3;
   }
   read -r mode tool_action runtime_action graph_action <<< "${plan%$'\r'}"

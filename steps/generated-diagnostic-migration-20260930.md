@@ -236,9 +236,9 @@ The existing `toolchain-refuses` mode is insufficient unchanged: it treats an ar
 | `entry_ret_tr_puts` | Exact `MUST PRINT` output before a valid bare root return. |
 | `entry_ret_tr_two` | Exact `one`, then `two` output ordering before return. |
 
-Replace the invalid returns, then assert exact stdout. Derive triple-string bytes from [grammar section 7](../docs/spec/LMX_grammar.en.md#raw-quotes), not from whatever the current emitter happens to produce: a content run of N >= 4 matching quotes contributes N - 1 quotes. Preserve leading content, both delimiter kinds, mixed runs, and length. A changed decoded character or dropped output must fail the witness.
+Replace the invalid returns, then assert exact stdout. Derive raw-string bytes from [grammar section 7](../docs/spec/LMX_grammar.en.md#raw-quotes): the entire opening run selects N = 3–80, and an interior run of M matching quotes, where M > N, contributes M − 1 quotes. For examples whose delimiter is N = 3, this applies to runs of four or more. A leading content run of the same quote kind must use another delimiter. Update the `lead` and `seven` examples accordingly; preserve their intended content, both quote kinds, mixed runs, and length. A changed decoded character or dropped output must fail the witness.
 
-Leave the separate `entry_puts_triple_fence4` parser-debt row unchanged; it is not in this 43-row inventory.
+The separate `entry_puts_triple_fence4` row is outside this 43-row inventory. Under the 3–80 rule confirmed by the author on 4 December, its `""""hello""""` is valid with N = 4 and has value `hello`. Its rejection remains [D-96](defects.md#triple-quotes-d96-20261204), covered by the [first parser task](../next_core_tasks_v3.md#triple-quotes-parser-first-20261204). The measurements in this report predate that correction.
 
 ### B3. Pending harness mechanics and exact expectations
 

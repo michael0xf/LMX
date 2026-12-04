@@ -25,9 +25,9 @@ fn: ps_world (@: arena c.LmxArena; c.Lmx@@: out_frame; c.Lmx@@: out_target) int
     @: value void 0
     @: other void 0
     @: cell void 0
-    if: c.lmx_arena_open(@ arena) != 0
+    if: c.lmx_arena_open(arena) != 0
         return: 1
-    g := c.lmx_graph_open(@ arena)
+    g := c.lmx_graph_open(arena)
     if: g = 0
         return: 2
     d := c.lmx_graph_lmx(g, 0, 2U)
@@ -41,10 +41,10 @@ fn: ps_world (@: arena c.LmxArena; c.Lmx@@: out_frame; c.Lmx@@: out_target) int
     if: c.lmx_graph_put_in(g, x, 0U, (cast: (@) d)) != 0
         return: 5
     cell := (cast: (@) c.lmx_graph_ref_cell_in(arena, d, 0U))
-    if: cell = 0 || c.lmx_source_name_set(@ arena, cell, (cast: (size_t) c.LMX_ID_INT)) != 0
+    if: cell = 0 || c.lmx_source_name_set(arena, cell, (cast: (size_t) c.LMX_ID_INT)) != 0
         return: 6
     cell := (cast: (@) c.lmx_graph_ref_cell_in(arena, d, 1U))
-    if: cell = 0 || c.lmx_source_name_set(@ arena, cell, (cast: (size_t) c.LMX_ID_CALL)) != 0
+    if: cell = 0 || c.lmx_source_name_set(arena, cell, (cast: (size_t) c.LMX_ID_CALL)) != 0
         return: 7
     out_frame[0] := d
     out_target[0] := x

@@ -4,6 +4,7 @@ Mandatory startup: read [LMX development services](tools/lmx_dev/USAGE.md). Use 
 
 При старте прочитай личную инструкцию и этот файл. Текущую задачу и адресатов сверяй с поручением и его передачей.
 
+<a id="делегирование"></a>
 ## Делегирование
 
 Fable, Opus, Sonnet, Coder и Sol (Codex) не запускают встроенных субагентов и ревьюверов.

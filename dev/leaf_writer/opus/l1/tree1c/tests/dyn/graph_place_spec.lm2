@@ -25,6 +25,7 @@ fn: ps_world (@: arena c.LmxArena; c.Lmx@@: out_frame; c.Lmx@@: out_target) int
     @: value void 0
     @: other void 0
     @: cell void 0
+    c.memset((cast: (@: void) arena), 0, c.sizeof(c.LmxArena))
     if: c.lmx_arena_open(arena) != 0
         return: 1
     g := c.lmx_graph_open(arena)

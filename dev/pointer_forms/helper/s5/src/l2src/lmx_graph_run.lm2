@@ -7084,8 +7084,100 @@ fn: lmx_graph_preflight_add (c.LmxGraph@: g; @: raw; int: group; c.Lmx@@@: queue
     return: c.lmx_graph_scan_add(queue, count, cap, (cast: (c.Lmx@) raw))
 end: lmx_graph_preflight_add
 
+# At one level, 0 is no visible declaration, 1 is a place or pending name,
+# and 2 is a complete set of written methods already present in the namespace.
+fn: lmx_graph_preflight_name_level (c.LmxGraph@: g; c.Lmx@: scope; char@: name; int: code_role) int
+    size_t: slot 0U
+    size_t: written lmx_graph_preflight_places(g, scope, name, code_role, @ slot)
+    size_t: prepared c.lmx_graph_space_count(g, scope, name)
+    if: written = (cast: (size_t) -1) || lmx_graph_construct_pending(g, scope, name, code_role) != 0
+        return: 1
+    if: code_role = 0 && lmx_graph_data_find(g, scope, name, 1, 0U, @ slot) > written
+        return: 1
+    if: written != 0U && written = prepared
+        return: 2
+    return: (cast: (int) (written != 0U || prepared != 0U))
+end: lmx_graph_preflight_name_level
+
+# Return 1 for a missing head in this checked context. When the nearest level
+# is known to contain only prepared declarations of the name, give its address.
+fn: lmx_graph_preflight_name (c.LmxGraph@: g; c.LmxGraphFrame@: frame; char@: name; c.Lmx@@: owner) int
+    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+    c.Lmx@: lexical_scope frame\lexical_scope
+    c.Lmx@: scope lexical_scope
+    c.Lmx@: data frame\data
+    c.Lmx@: method 0
+    c.LmxGraphWork@: selected 0
+    c.LmxWalkValue@: held 0
+    @: declared void 0
+    @: value void 0
+    char@: head 0
+    int: answer 0
+    int: found 0
+    owner[0] := 0
+    if: c.lmx_graph_formal(g, data, name) < c.lmx_graph_count(data) || lmx_graph_work_pending(g, frame, name) != 0
+        return: 0
+    found := lmx_graph_preflight_name_level(g, data, name, 0)
+    if: found != 0
+        if: found = 2
+            owner[0] := data
+        ---
+        return: 0
+    ---
+    while: c.lmx_graph_kind(g, (cast: (@) scope)) = 4
+        found := lmx_graph_preflight_name_level(g, scope, name, lmx_graph_code_within(g, (cast: (c.Lmx@) frame\body), scope))
+        if: found != 0
+            if: found = 2
+                owner[0] := scope
+            ---
+            return: 0
+        ---
+        head := c.lmx_graph_name_of(g, (cast: (@) scope))
+        if: (head = state\w_fn || head = state\w_sub) && scope\parent != 0
+            method := lmx_graph_binding_method(g, (cast: (c.Lmx@) scope\parent), (cast: (@) scope))
+            if: method = 0
+                return: 0
+            c.Lmx@: formals c.lmx_graph_method_data(g, method)
+            if: c.lmx_graph_formal(g, formals, name) < c.lmx_graph_count(formals)
+                return: 0
+            ---
+        ---
+        scope := (cast: (c.Lmx@) scope\parent)
+    ---
+    value := lmx_graph_select_binding(g, lexical_scope, name, @ selected, @ held, @ declared, 0, @ answer)
+    return: (cast: (int) (value = 0 && selected = 0 && held = 0 && declared = 0 && answer = 0))
+end: lmx_graph_preflight_name
+
+# Share the ordinary selector once the lexical declarations are proven.
+# A single actual with a possible opened reading needs a proven whole value.
+fn: lmx_graph_preflight_selection (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.Lmx@: owner; char@: name; c.Lmx@: expression; c.Lmx@@: chosen; int@: diagnostic) int
+    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+    c.Lmx@: scope frame\lexical_scope
+    c.Lmx@@: candidates 0
+    @: raw void 0
+    c.LmxWalkValue: whole
+    size_t: count 0U
+    int: opened 0
+    int: status 0
+    chosen[0] := 0
+    diagnostic[0] := 0
+    if: c.lmx_graph_count(expression) = 1U
+        raw := c.lmx_graph_get_in(g, expression, 0U)
+        if: lmx_graph_static_actual_form(g, raw) = 0 && (c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U)) != state\w_assign)
+            return: 0
+        ---
+    ---
+    status := lmx_graph_call_candidates(g, scope, name, @ candidates, @ count)
+    if: status = 0 && count != 0U && count = c.lmx_graph_space_count(g, owner, name) && candidates[0] = (cast: (c.Lmx@) c.lmx_graph_space_nth(g, owner, name, 0U))
+        c.lmx_walk_value_clear(@ whole)
+        status := lmx_graph_select_call(g, scope, candidates, count, expression, @ whole, chosen, @ opened, 0, frame, diagnostic)
+    ---
+    c.free((cast: (@) candidates))
+    return: status
+end: lmx_graph_preflight_selection
+
 # Only explicitly selected CodeBody fields are statements; the for condition is an expression.
-fn: lmx_graph_preflight_body (c.LmxGraph@: g; c.Lmx@: body; size_t: from; size_t: to; int: role; c.Lmx@@@: statements; size_t@: ns; size_t@: cs; c.Lmx@@@: expressions; size_t@: ne; size_t@: ce) int
+fn: lmx_graph_preflight_body (c.LmxGraph@: g; c.Lmx@: body; size_t: from; size_t: to; int: role; c.Lmx@@@: statements; size_t@: ns; size_t@: cs; c.Lmx@@@: expressions; size_t@: ne; size_t@: ce; c.LmxCopyMap@: demanded) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     @: raw void 0
     char@: head 0
@@ -7097,6 +7189,9 @@ fn: lmx_graph_preflight_body (c.LmxGraph@: g; c.Lmx@: body; size_t: from; size_t
         raw := c.lmx_graph_get_in(g, body, i)
         if: role = 2 && i = 1U
             status := lmx_graph_preflight_add(g, raw, 1, expressions, ne, ce)
+            if: status = 0 && c.lmx_graph_kind(g, raw) = 4
+                status := c.lmx_copy_map_put(demanded, raw, raw)
+            ---
         else:
             if: role = 2 && c.lmx_graph_kind(g, raw) = 4
                 head := c.lmx_graph_name_of(g, raw)
@@ -7509,9 +7604,10 @@ fn: lmx_graph_preflight_launch (c.LmxGraph@: g; c.Lmx@: body; c.Lmx@: scope; cha
     return: 0
 end: lmx_graph_preflight_launch
 
-fn: lmx_graph_preflight_scope (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: body; c.Lmx@: data; c.Lmx@: args; int: entry_graph; c.Lmx@@@: calls; size_t@: count; size_t@: cap; c.Lmx@@@: unchanged; size_t@: stable_count; size_t@: stable_cap) int
+fn: lmx_graph_preflight_scope (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: body; c.Lmx@: data; int: entry_graph; int: selected_entry; c.Lmx@@@: calls; size_t@: count; size_t@: cap; c.Lmx@@@: unchanged; size_t@: stable_count; size_t@: stable_cap; char@@: issue_name; int@: diagnostic) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     c.LmxGraphFrame: frame
+    c.LmxCopyMap: demanded
     c.Lmx@@: statements 0
     c.Lmx@@: expressions 0
     size_t: ns 0U
@@ -7545,7 +7641,9 @@ fn: lmx_graph_preflight_scope (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: body; c.Lmx
     frame\code := (cast: (@) code)
     frame\body := (cast: (@) body)
     frame\data := data
-    status := lmx_graph_preflight_body(g, body, 0U, c.lmx_graph_count(body), 1, @ statements, @ ns, @ cs, @ expressions, @ ne, @ ce)
+    if: c.lmx_copy_map_init(@ demanded) != 0
+        return: 1
+    status := lmx_graph_preflight_body(g, body, 0U, c.lmx_graph_count(body), 1, @ statements, @ ns, @ cs, @ expressions, @ ne, @ ce, @ demanded)
     while: at < ns && status = 0
         current := statements[at]
         at := at + 1U
@@ -7568,26 +7666,32 @@ fn: lmx_graph_preflight_scope (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: body; c.Lmx
             continue
         role := lmx_graph_code_body(g, current, 0U, @ selected, @ selected_from, @ selected_to)
         if: lmx_graph_role_code(role) != 0
-            status := lmx_graph_preflight_body(g, selected, selected_from, selected_to, role, @ statements, @ ns, @ cs, @ expressions, @ ne, @ ce)
+            status := lmx_graph_preflight_body(g, selected, selected_from, selected_to, role, @ statements, @ ns, @ cs, @ expressions, @ ne, @ ce, @ demanded)
             continue
         if: head = state\w_if || head = state\w_while || head = state\w_until || head = state\w_for
             i := 0U
             while: i < c.lmx_graph_count(current) && status = 0
                 role := lmx_graph_code_body(g, current, i, @ selected, @ selected_from, @ selected_to)
                 if: role != 0
-                    status := lmx_graph_preflight_body(g, selected, selected_from, selected_to, role, @ statements, @ ns, @ cs, @ expressions, @ ne, @ ce)
+                    status := lmx_graph_preflight_body(g, selected, selected_from, selected_to, role, @ statements, @ ns, @ cs, @ expressions, @ ne, @ ce, @ demanded)
                 else:
                     raw := c.lmx_graph_get_in(g, current, i)
                     if: c.lmx_graph_kind(g, raw) = 4 && lmx_graph_code_argument(g, (cast: (c.Lmx@) raw), 0U) = 3
                         status := lmx_graph_preflight_add(g, raw, 0, @ statements, @ ns, @ cs)
                     else:
                         status := lmx_graph_preflight_add(g, raw, 1, @ expressions, @ ne, @ ce)
+                        if: status = 0 && c.lmx_graph_kind(g, raw) = 4
+                            status := c.lmx_copy_map_put(@ demanded, raw, raw)
+                        ---
                     ---
                 ---
                 i := i + 1U
             ---
         else:
             status := c.lmx_graph_scan_add(@ expressions, @ ne, @ ce, current)
+            if: status = 0
+                status := c.lmx_copy_map_put(@ demanded, (cast: (@) current), (cast: (@) current))
+            ---
         ---
     ---
     at := 0U
@@ -7612,6 +7716,34 @@ fn: lmx_graph_preflight_scope (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: body; c.Lmx
                 stable := lmx_graph_call_unchanged(g, body, current, actuals)
             if: named_call != 0
                 target := lmx_graph_preflight_target(g, @ frame, head, stable)
+                if: entry_graph != 0 && (target != 0 || c.lmx_copy_map_get(@ demanded, (cast: (@) current)) != 0) && c.lmx_graph_declaration_receiver(head) = 0 && c.lmx_expr_update_form(g, (cast: (@) current), 0) = 0 && lmx_graph_call_unchanged(g, body, current, 0) != 0
+                    c.Lmx@: owner 0
+                    c.Lmx@: chosen 0
+                    int: issue 0
+                    int: missing lmx_graph_preflight_name(g, @ frame, head, @ owner)
+                    if: owner != 0
+                        status := lmx_graph_preflight_selection(g, @ frame, owner, head, actuals, @ chosen, @ issue)
+                        if: status != 0
+                            break
+                        if: chosen != 0 && stable != 0
+                            target := chosen
+                        ---
+                    else:
+                        if: target = 0 && selected_entry != 0 && missing != 0
+                            issue := 3
+                        ---
+                    ---
+                    if: issue != 0
+                        if: issue_name != 0
+                            issue_name[0] := head
+                        ---
+                        if: diagnostic != 0
+                            diagnostic[0] := issue
+                        ---
+                        status := issue
+                        break
+                    ---
+                ---
             if: calls != 0
                 c.Lmx@: called target
                 if: head_expr != 0
@@ -7699,6 +7831,9 @@ fn: lmx_graph_preflight_scope (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: body; c.Lmx
                 raw := c.lmx_graph_occurrence_expr(g, raw, @ field_name)
                 group := 1
             status := lmx_graph_preflight_add(g, raw, group, @ expressions, @ ne, @ ce)
+            if: status = 0 && group != 0 && c.lmx_copy_map_get(@ demanded, (cast: (@) current)) != 0 && c.lmx_graph_kind(g, raw) = 4
+                status := c.lmx_copy_map_put(@ demanded, raw, raw)
+            ---
             i := i + 1U
         ---
         c.free((cast: (@) bindings))
@@ -7707,6 +7842,7 @@ fn: lmx_graph_preflight_scope (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: body; c.Lmx
     c.free((cast: (@) statements))
     c.free((cast: (@) expressions))
     c.free((cast: (@) bindings))
+    c.lmx_copy_map_dispose(@ demanded)
     return: status
 end: lmx_graph_preflight_scope
 
@@ -7714,7 +7850,7 @@ end: lmx_graph_preflight_scope
 # calls by callable address within each graph state. A later unchanged path can
 # prove a nested target that a path through an earlier side effect could not.
 # When requested, the emitter receives the reachable written method objects.
-fn: lmx_graph_compile_from (c.LmxGraph@: g; c.Lmx@: entry_code; c.Lmx@: data; c.Lmx@: body; c.Lmx@@@: methods; size_t@: method_count; char@@: duplicate) int
+fn: lmx_graph_compile_from (c.LmxGraph@: g; c.Lmx@: entry_code; c.Lmx@: data; c.Lmx@: body; c.Lmx@@@: methods; size_t@: method_count; char@@: issue_name; int@: diagnostic) int
     size_t: method_capacity 0U
     c.Lmx@@: calls 0
     c.Lmx@@: unchanged 0
@@ -7726,16 +7862,18 @@ fn: lmx_graph_compile_from (c.LmxGraph@: g; c.Lmx@: entry_code; c.Lmx@: data; c.
     size_t: stable_count 0U
     size_t: stable_cap 0U
     int: entry_graph 1
+    int: selected_entry 1
     int: status 0
     while: callee != 0 && status = 0
         if: methods != 0 && c.lmx_graph_method(g, callee) != 0 && lmx_graph_system_method(g, callee) = 0
             status := c.lmx_graph_scan_add(methods, method_count, @ method_capacity, callee)
         if: status = 0
-            status := lmx_graph_check_levels(g, data, body, duplicate)
+            status := lmx_graph_check_levels(g, data, body, issue_name)
         if: status = 0 && data != body
             status := lmx_graph_space_declarations(g, data)
         if: status = 0
-            status := lmx_graph_preflight_scope(g, callee, body, data, data, entry_graph, @ calls, @ count, @ cap, @ unchanged, @ stable_count, @ stable_cap)
+            status := lmx_graph_preflight_scope(g, callee, body, data, entry_graph, selected_entry, @ calls, @ count, @ cap, @ unchanged, @ stable_count, @ stable_cap, issue_name, diagnostic)
+        selected_entry := 0
         if: stable_at < stable_count
             callee := unchanged[stable_at]
             stable_at := stable_at + 1U
@@ -7760,7 +7898,7 @@ fn: lmx_graph_compile_from (c.LmxGraph@: g; c.Lmx@: entry_code; c.Lmx@: data; c.
 end: lmx_graph_compile_from
 
 fn: lmx_graph_compile_levels (c.LmxGraph@: g; c.Lmx@: data; c.Lmx@: body; c.Lmx@@@: methods; size_t@: method_count) int
-    return: lmx_graph_compile_from(g, body, data, body, methods, method_count, 0)
+    return: lmx_graph_compile_from(g, body, data, body, methods, method_count, 0, 0)
 end: lmx_graph_compile_levels
 
 # Construction keeps only temporary role queues. Expression operands are not
@@ -12264,6 +12402,57 @@ fn: lmx_graph_select_whole (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: expression; c
         return: 0
     return: lmx_graph_eval_record(g, scope, raw, whole)
 
+# The forms whose reading is fixed without resolving or evaluating an actual.
+fn: lmx_graph_static_actual_form (c.LmxGraph@: g; @: raw) int
+    if: lmx_graph_call_address_source(g, raw) != 0
+        return: 1
+    if: c.lmx_graph_kind(g, raw) = 1 && c.lmx_graph_name_of(g, raw) = 0
+        return: 2
+    return: 0
+end: lmx_graph_static_actual_form
+
+# Decide the part of an admission supported by the written value and the
+# formal's physical description. The literal writer uses a private leaf. An
+# address is checked only when its target is already proven in the graph.
+# Unavailable information leaves verdict zero. Resource failures are returned.
+fn: lmx_graph_static_actual (c.LmxGraph@: g; c.LmxGraphFrame@: proof; c.Lmx@: expression; c.Lmx@: data; size_t: slot; @: raw; int@: verdict) int
+    @: formal void lmx_graph_formal_raw(g, data, slot)
+    c.Lmx@: description 0
+    @: scratch void 0
+    @: source void 0
+    size_t: size 0U
+    int: kind lmx_graph_static_actual_form(g, raw)
+    int: status 0
+    verdict[0] := 0
+    if: kind = 0 || c.lmx_graph_kind(g, formal) != 10
+        return: 0
+    if: c.lmx_graph_leaf_read(g, formal, @ description, @ size) != 0
+        return: 0
+    if: c.lmx_graph_leaf_absent(description) != 0
+        description := c.lmx_types_absent_of(description)
+    if: description = 0 || c.lmx_graph_leaf_kind(description) != 1
+        return: 0
+    if: kind = 1
+        source := lmx_graph_call_address_source(g, raw)
+        if: lmx_graph_call_written_head(g, (cast: (c.Lmx@) proof\body), expression, source, 1, 1, 1) != 0
+            verdict[0] := 4
+        ---
+        return: 0
+    ---
+    scratch := c.lmx_arena_take_leaf(g\arena, description)
+    if: scratch = 0
+        return: 4
+    status := c.lmx_graph_leaf_store_atom(g, scratch, raw)
+    if: status = 0
+        verdict[0] := 1
+        return: 0
+    if: status = c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
+        verdict[0] := 4
+        return: 0
+    ---
+    return: status
+end: lmx_graph_static_actual
+
 # The pair of declaration code and the actuals of expression as written (the book #declaration-selection, steps 2-4):
 # the assignment of the actuals to the formals (lmx_graph_bind_formals), then each actual at the one admission of its
 # formal (lmx_graph_admit_value; fable Р129). run 0 is the choice, and nothing runs (fable R102, R103): an actual
@@ -12271,10 +12460,11 @@ fn: lmx_graph_select_whole (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: expression; c
 # its description (lmx_graph_described_admit); the one computed actual of the call is whole, its value obtained once
 # (fable Р130). run 1 is the call of the chosen pair: each actual evaluated once, in written order, and received before
 # the next; the computed sole actual is whole again, not evaluated twice. values[i], bindings[i]: the pair's value and
-# formal of the i-th actual. stage[0]: 0 admitted; 1 the assignment failed; 2 refused at admission. 0, or 4 without
+# formal of the i-th actual. stage[0]: 0 admitted; 1 the assignment failed; 2 refused at admission; 3 undecided
+# during preflight. 0, or 4 without
 # memory; at run 0 also the answer of a description that gives no value (an answer of the actual, not of the pair:
 # lmx_graph_described_admit); at run 1 also the answer of an evaluation or of a reception.
-fn: lmx_graph_pair_written (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@: expression; c.LmxWalkValue@: whole; c.LmxWalkValue@: values; size_t@: bindings; int@: stage; int: run; @@: carry) int
+fn: lmx_graph_pair_written (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@: expression; c.LmxWalkValue@: whole; c.LmxWalkValue@: values; size_t@: bindings; int@: stage; int: run; @@: carry; c.LmxGraphFrame@: proof) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     c.Lmx@: args c.lmx_graph_method_data(g, code)
     int@: seen 0
@@ -12287,6 +12477,7 @@ fn: lmx_graph_pair_written (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@:
     int: answer 0
     int: effect 0
     int: taken 0
+    int: unresolved 0
     stage[0] := 1
     if: count > width || lmx_graph_call_shape(g, code, width) != 0
         return: 0
@@ -12296,6 +12487,8 @@ fn: lmx_graph_pair_written (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@:
     c.memset((cast: (@) bindings), 0, (count + 1U) * sizeof(size_t))
     status := lmx_graph_bind_formals(g, args, expression, bindings, 0, seen, 1)
     c.free((cast: (@) seen))
+    if: proof != 0 && status = 4
+        return: 4
     if: status != 0
         return: 0
     stage[0] := 2
@@ -12304,6 +12497,17 @@ fn: lmx_graph_pair_written (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@:
         raw := c.lmx_graph_get_in(g, expression, i)
         if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U)) = state\w_assign
             raw := c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 2U)
+        if: proof != 0
+            status := lmx_graph_static_actual(g, proof, expression, args, bindings[i], raw, @ answer)
+            if: status != 0
+                return: status
+            if: answer = 4
+                return: 0
+            if: answer = 0
+                unresolved := 1
+            i := i + 1U
+            continue
+        ---
         entry := 0
         if: carry != 0
             entry := carry + 2U * i
@@ -12345,7 +12549,7 @@ fn: lmx_graph_pair_written (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@:
         ---
         i := i + 1U
     if: status = 0
-        stage[0] := 0
+        stage[0] := 3 * unresolved
     if: run != 0
         return: status
     return: 0
@@ -12531,7 +12735,7 @@ end: lmx_graph_pair_structural_opened
 # -- nothing runs (fable R102, R103). W and E are equal: no preference by the whole value, the number of arguments or
 # the order (§9.3). Exactly one admitted pair is the call: chosen[0] and opened[0] say which. More than one admitted
 # pair 3 (ambiguity); none: 4 when a pair reached admission, else 5.
-fn: lmx_graph_select_call (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@@: candidates; size_t: n; c.Lmx@: expression; c.LmxWalkValue@: whole; c.Lmx@@: chosen; int@: opened; @@: carry) int
+fn: lmx_graph_select_call (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@@: candidates; size_t: n; c.Lmx@: expression; c.LmxWalkValue@: whole; c.Lmx@@: chosen; int@: opened; @@: carry; c.LmxGraphFrame@: proof; int@: diagnostic) int
     c.LmxWalkValue@: values 0
     size_t@: bindings 0
     @: target void 0
@@ -12543,6 +12747,7 @@ fn: lmx_graph_select_call (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@@: candidates; s
     int: readings 1
     int: stage 0
     int: reached 0
+    int: unresolved 0
     int: written 0
     size_t: taken 0U
     @: formal void 0
@@ -12570,11 +12775,13 @@ fn: lmx_graph_select_call (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@@: candidates; s
         k := 0U
         while: k < n && status = 0
             if: reading = 0
-                status := lmx_graph_pair_written(g, scope, candidates[k], expression, whole, values, bindings, @ stage, 0, carry)
+                status := lmx_graph_pair_written(g, scope, candidates[k], expression, whole, values, bindings, @ stage, 0, carry, proof)
             else:
                 status := lmx_graph_pair_opened(g, scope, candidates[k], whole, written, values, @ stage)
             if: stage = 2
                 reached := 1
+            if: stage = 3
+                unresolved := 1
             if: status = 0 && stage = 0
                 admitted := admitted + 1U
                 chosen[0] := candidates[k]
@@ -12593,18 +12800,26 @@ fn: lmx_graph_select_call (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@@: candidates; s
     # value receives a Structure, and a Structure of one field is admitted by the opened reading with the same map:
     # both readings for one admissible value, 3 before the actual runs (as lmx_graph_eval_structural; the author's
     # clarification of 2026-11-26).
-    if: status = 0 && admitted = 1U && count = 1U && whole\present = 0 && lmx_graph_actual_pure(g, expression, 0U) = 0 && lmx_graph_single_candidate(g, scope, expression) != 0
+    if: proof = 0 && admitted = 1U && count = 1U && whole\present = 0 && lmx_graph_actual_pure(g, expression, 0U) = 0 && lmx_graph_single_candidate(g, scope, expression) != 0
         formal := lmx_graph_formal_raw(g, c.lmx_graph_method_data(g, chosen[0]), taken)
         if: lmx_graph_primitive_branch(g, formal, lmx_graph_scalar_pool(g, formal)) = 0
             return: 3
         ---
     if: admitted > 1U
-        return: 3
-    if: admitted = 0U && reached != 0
-        return: 4
-    if: admitted = 0U
-        return: 5
-    return: 0
+        status := 3
+    else:
+        if: unresolved != 0
+            chosen[0] := 0
+        else:
+            if: admitted = 0U
+                status := 5 - reached
+            ---
+        ---
+    ---
+    if: diagnostic != 0
+        diagnostic[0] := status
+        return: 0
+    return: status
 
 # The call of the declaration the selection chose. The opened pair is today's call of one Structure
 # (lmx_graph_call_single_record) on the value the selection weighed; the pair as written is formed again with run 1:
@@ -12636,7 +12851,7 @@ fn: lmx_graph_call_selected (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@
         prior := (cast: (@) g\actual_writes)
         status := lmx_graph_prepare_actual_writes(g, scope, code, c.lmx_graph_method_data(g, code), expression, width, @ writes, @ write_roots)
         if: status = 0
-            status := lmx_graph_pair_written(g, scope, code, expression, whole, values, bindings, @ stage, 1, carry)
+            status := lmx_graph_pair_written(g, scope, code, expression, whole, values, bindings, @ stage, 1, carry, 0)
         ---
         g\actual_writes := prior
     ---
@@ -12701,7 +12916,7 @@ fn: lmx_graph_eval_selected (c.LmxGraph@: g; c.Lmx@: scope; char@: name; c.Lmx@:
     c.lmx_execution_roots_push(g\arena, @ whole_roots, (cast: (@) (@ whole)), 1U, 0, 0U, 0, 0)
     status := lmx_graph_select_whole(g, scope, args, @ whole, carry)
     if: status = 0
-        status := lmx_graph_select_call(g, scope, candidates, n, args, @ whole, @ chosen, @ opened, carry)
+        status := lmx_graph_select_call(g, scope, candidates, n, args, @ whole, @ chosen, @ opened, carry, 0, 0)
     if: status = 0 && want_result != 0 && c.lmx_graph_has_result(g, chosen) = 0
         status := 5
     if: status = 0
@@ -16407,23 +16622,24 @@ fn: lmx_graph_system_check (c.LmxGraph@: g; c.Lmx@: target; c.LmxWalkValue@: res
     c.Lmx@: data (cast: (c.Lmx@) target\parent)
     int: opened 0
     int: status 0
+    int: diagnostic 0
+    char@: issue_name 0
     if: c.lmx_graph_method(g, target) != 0
         body := c.lmx_graph_method_code(g, target)
         data := c.lmx_graph_method_data(g, target)
     status := lmx_graph_space_open(g, body, @ opened)
     if: status != 0
         return: status
-    char@: duplicate 0
-    status := lmx_graph_compile_from(g, target, data, body, 0, 0, @ duplicate)
+    status := lmx_graph_compile_from(g, target, data, body, 0, 0, @ issue_name, @ diagnostic)
     lmx_graph_space_close(g, opened)
-    if: status = 1 || status = 4
+    if: diagnostic = 0 && (status = 1 || status = 4)
         return: status
-    return: lmx_graph_check_result(g, status, duplicate, result)
+    return: lmx_graph_check_result(g, status, issue_name, result)
 end: lmx_graph_system_check
 
 # The selected check stops at its first proven failure. Its result owns the
 # diagnostic records. The execution boundary roots result while it is filled.
-fn: lmx_graph_check_result (c.LmxGraph@: g; int: status; char@: duplicate; c.LmxWalkValue@: result) int
+fn: lmx_graph_check_result (c.LmxGraph@: g; int: status; char@: issue_name; c.LmxWalkValue@: result) int
     c.Lmx@: issues c.lmx_graph_lmx(g, 0, (cast: (size_t) (status != 0)))
     c.Lmx@: issue 0
     @: code void 0
@@ -16432,14 +16648,14 @@ fn: lmx_graph_check_result (c.LmxGraph@: g; int: status; char@: duplicate; c.Lmx
         return: 4
     if: status = 0
         return: 0
-    issue := c.lmx_graph_lmx(g, issues, 1U + (cast: (size_t) (duplicate != 0)))
+    issue := c.lmx_graph_lmx(g, issues, 1U + (cast: (size_t) (issue_name != 0)))
     if: issue = 0 || c.lmx_graph_put_in(g, issues, 0U, (cast: (@) issue)) != 0
         return: 4
     code := c.lmx_graph_int(g, status)
     if: code = 0 || c.lmx_graph_name(g, code, "code", 4U) != 0 || c.lmx_graph_put_in(g, issue, 0U, code) != 0
         return: 4
-    if: duplicate != 0
-        name := c.lmx_graph_word_of(g, duplicate)
+    if: issue_name != 0
+        name := c.lmx_graph_word_of(g, issue_name)
         if: name = 0 || c.lmx_graph_name(g, name, "name", 4U) != 0 || c.lmx_graph_put_in(g, issue, 1U, name) != 0
             return: 4
         ---
@@ -17918,7 +18134,7 @@ fn: lmx_graph_described_value (c.LmxGraph@: g; c.Lmx@: scope; @: raw; c.LmxWalkV
     c.lmx_execution_roots_push(g\arena, @ whole_roots, (cast: (@) (@ whole)), 1U, 0, 0U, 0, 0)
     status := lmx_graph_select_whole(g, scope, args, @ whole, inner_carry)
     if: status = 0
-        status := lmx_graph_select_call(g, scope, candidates, n, args, @ whole, @ chosen, @ opened, inner_carry)
+        status := lmx_graph_select_call(g, scope, candidates, n, args, @ whole, @ chosen, @ opened, inner_carry, 0, 0)
     if: status = 0 && c.lmx_graph_has_result(g, chosen) = 0
         status := 5
     if: status = 0

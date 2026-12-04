@@ -35,6 +35,22 @@ def controls():
     yield "sys-root-shadow", r"Trial\run", ("int: root_shadow 33",)
     for entry in ("named", "structural"):
         yield "structure-result-composition", f"Trial\\{entry}", ("int: count 1", "int: called 1")
+    admission = "sys-check-admission"
+    reports = {
+        "unknown_head": "((3 missing))",
+        "wrapped_head": "((3 missing))",
+        "wrong_type": "((4 need))",
+        "ambiguous": "((3 choose))",
+        "method": "((3 missing))",
+        "known_prefix": "((4 pair))",
+    }
+    for entry, report in reports.items():
+        yield admission, f"Trial\\{entry}", (f"@: issues {report}", "int: effects 0")
+    for entry in ("written", "computed", "int_variant", "address_variant", "shadow"):
+        yield admission, f"Trial\\{entry}", ("@: issues ()", "int: effects 0", "int: written 99")
+    caller = "sys-check-caller-binding"
+    yield caller, r"Caller\check", ("int: diagnostics 0", "int: effects 0")
+    yield caller, r"Caller\run", ("int: diagnostics 99", "int: effects 1")
 
 
 def main():
@@ -70,6 +86,16 @@ def main():
                 modes.writerow([row, "graph", f"tests/graph/{row}.lm3", "0 1 0", entry])
             total += 1
             failures += not passed
+        admission = HERE / "sys-check-admission.lm3"
+        for entry, code in (("unknown_head", 3), ("wrong_type", 4), ("ambiguous", 3)):
+            for operation in ("native", "forced"):
+                selected = f"Cases\\{entry}"
+                phase, _, _, has_l1 = SCOPE.observe(graph, output, admission, selected, operation)
+                passed = phase == f"emit-{code}" and not has_l1
+                results.writerow([admission.stem, selected, f"{operation}/{phase}", f"emit-{code}",
+                                  f"L1 written {int(has_l1)}", "PASS" if passed else "DIFF"])
+                total += 1
+                failures += not passed
     print(f"{total - failures}/{total} passed")
     return bool(failures)
 

@@ -94,9 +94,11 @@ A reference keeps the identity of its target. The special **lmx link** refers to
 
 ### 2.1. Values and type descriptions
 
-Runtime values are allocated in storage regions called **arenas**. A Structure's fields hold record addresses in that storage. A tagged value record has the form `{type value}`: a type reference followed by the value data. A primitive leaf is not itself a Structure. A **TypeRef** is the direct address of an immutable description of the complete type. The description is **canonical**: equivalent requirements within one context use one shared description. It gives the type's system meaning; an application can also state more specific requirements explicitly.
+Runtime values are allocated in storage regions called **arenas**. The notation `{type value}` shows their internal record layout: `type` is a **TypeRef** referring to the type description, and `value` is the value's bytes. This is a representation diagram, not a source-language construct. A TypeRef holds the direct address of an immutable description of the complete type. The description is **canonical**: equivalent requirements within one context use one shared description. It gives the type's system meaning; an application can also state more specific requirements explicitly.
 
-An Array stores elements of its declared type directly: `[]int` holds integers and `[]char` holds characters. Its **descriptor** is the stable record describing that instance and its element storage. Untyped `[]` has implied element size `sizeof(unsigned char)`, one C byte, and can hold arbitrary flat data copied bytewise. The detailed type and storage rules follow under [Arrays](#arrays).
+In a Structure field, the address of an initialized record points to the start of `value`, with the TypeRef immediately before `value`. A primitive leaf is not itself a Structure. The representation of absence follows below.
+
+An Array stores elements of its declared type directly: `[]int` holds `int` values and `[]char` holds `char` values. Its **descriptor** is the stable record describing that instance and its element storage. Untyped `[]` has implied element size `sizeof(unsigned char)`, one C byte, and can hold arbitrary flat data copied bytewise. The detailed type and storage rules follow under [Arrays](#arrays).
 
 ### 2.2. Empty and absent values
 
@@ -116,7 +118,7 @@ An empty or multi-field group keeps its boundary even as the only argument. In a
 Text, image storage, decimal notation, and machine words become values of the same graph when a method recognizes or decodes them. Format names do not introduce additional fundamental value categories.
 
 <a id="uninit-zero-payload"></a>
-An uninitialized primitive is a record of a distinct absence type. For example, `uninit:int` has its own canonical type description and **zero payload bytes**. It contains neither an unspecified integer nor a reserved cell for a future integer. Initialized `0`, initialized null pointer `0`, and uninitialized absence are three different cases. This distinction matters when writing a local variable of a call and when addressing the source graph directly.
+An uninitialized primitive is represented by a record of a distinct absence type. For example, `int: x` retains the `int` requirement, but its graph record contains only a TypeRef to the canonical description of an absent `int` value and **zero value bytes**. It contains neither an unspecified integer nor a reserved cell for a future `int`. Initialized `0`, initialized null pointer `0`, and uninitialized absence are three different cases. This distinction matters when writing a local variable of a call and when addressing the source graph directly.
 
 <a id="type-reference-layout"></a>
 ### 2.3. Where a value's type is stored
@@ -132,7 +134,7 @@ LMX_POINTER_SIZE      = sizeof(TypeRef)
 
 This is an ABI relationship—a convention for binary representation—not source-language address syntax. `TypeRef` can be represented in C as `const Lmx *`, where Lmx is the common physical Structure header. Its width is the platform's pointer width, independently of `size_t`, which represents lengths and sizes. Alignment padding belongs before the prefix or between records; record sizes and strides account for both the prefix and payload alignment.
 
-An explicit ready field address such as `@S\x` can identify that payload address. Bare `S\x` normally supplies a value. An absence record has no payload address from which to step backward. Dense `Array<T>` elements and arbitrary native locals do not acquire individual TypeRef prefixes: their container or place already supplies the type contract.
+An explicit ready field address such as `@S\x` can identify that payload address. Bare `S\x` normally supplies a value. An absence record has no payload address from which to step backward. Dense Array elements and arbitrary native locals do not acquire individual TypeRef prefixes: their container or place already supplies the type contract.
 
 Within one context, references retain ordinary ownership and lifetime. Restoration in another context finds or creates shared canonical type descriptions and relocates the references to them. Native modules use the same TypeRef ABI.
 
@@ -228,7 +230,7 @@ A name containing a NUL byte is rejected before lookup or insertion into the nam
 
 In `int: x 10`, the type int, value 10 and name x are already known. Such a declaration is **terminal**: it can be stored directly as a typed value. If it is in S, `S\x` selects that value without an intervening int Structure. The name x belongs to the field's storage cell, or slot, which holds the address of the value in the arena. Serialization writes the name, type and current value in declaration form again.
 
-An uninitialized primitive has its `uninit:T` TypeRef but no value bytes. `int: x f()` has a different representation: the initializer `f()` must be retained, so the graph contains an int Structure with fields x and `f()`. The path `S\int\x` passes through that Structure and reads the record without calling f. Preparing the declaration extracts the int-place requirement from it; the initializer is evaluated only when execution requires it.
+An uninitialized primitive record contains only a TypeRef to its absence description, with no value bytes. `int: x f()` has a different representation: the initializer `f()` must be retained, so the graph contains an int Structure with fields x and `f()`. The path `S\int\x` passes through that Structure and reads the record without calling f. Preparing the declaration extracts the int-place requirement from it; the initializer is evaluated only when execution requires it.
 
 Modifiers and calls likewise retain their source records: paths can contain `S\dynamic\x` or `D\if\y`. A slot update changes what the slot holds, not its name. An element store does not append a new field or implicitly resize the Structure.
 
@@ -366,7 +368,7 @@ A declaration method can also check a primitive value: `int: 54554878477838734` 
 
 An omitted primitive initializer preserves typed absence. `nil: int` explicitly denotes that absence; `nil` can be used where its type is known. An omitted pointer initializer is likewise absent, while `@: p 0` is an initialized null pointer. A value may be compared with `nil` by its absence state; no numeric sentinel is introduced. `required` checks initialization under its receiving contract. An optional formal without an actual can receive permitted autofill or remain absent.
 
-Array declarations are different from absent primitive declarations. `[]: pending` and `[]T: pending` immediately create an Array instance descriptor; there is no `uninit:Array` instance. Unspecified extents give a dynamic Array, while fully fixed extents allocate element storage without a capacity field. Elements can themselves be uninitialized. Without an explicit element type, `[]` uses the bytewise storage contract introduced in [values](#values).
+Executing an Array declaration always creates its descriptor, even when no initializer is supplied. The values of individual primitive elements may remain uninitialized. In `[]: pending` and `[]T: pending`, the extents are unspecified, so a dynamic Array is created. A declaration with fully fixed extents allocates element storage without a capacity field. Without an explicit element type, `[]` uses the bytewise storage contract introduced in [values](#values).
 
 Named and anonymous square initializers use the same element admission. For example, `[]int: [1 2 3]` constructs the anonymous Array; `[]Model: [@Model @Model]` retains the admitted reference identities. No cast or auxiliary constructor is inserted merely because the initializer is anonymous.
 
@@ -860,7 +862,7 @@ First:
 
 `chosen(text := "x"; count := 3)` maps text to First's second input s and count to its first input n, yielding 3. The actual expressions still run in written order. Direct `First\select(s := "x"; n := 3)` uses the implementation labels. The public call cannot use n unless that label is also declared by its signature.
 
-A candidate with ordered types `[Array<char>, int]` cannot satisfy the above `[int, Array<char>]` signature even if its labels are text and count. When both types are int, different or swapped labels do not prevent a match and do not rearrange supply: public positions 1 and 2 still reach candidate positions 1 and 2.
+A candidate whose first input is `[]char` and second is `int` cannot satisfy the signature above: it requires `int` first, then `[]char`. The labels text and count do not change that order. When both types are int, different or swapped labels do not prevent a match and do not rearrange supply: public positions 1 and 2 still reach candidate positions 1 and 2.
 
 Signature matching transfers no defaults, requiredness, throws or execution policy from the template. A template default 1 does not replace a candidate default 2. A compatible candidate can still reject an omitted required input; hidden autofill does not rescue that selection. After explicit supply, implicit binding uses the candidate's real names and policies, not the signature labels. A positive match neither equates algorithms nor proves every future actual set admissible.
 
@@ -900,7 +902,7 @@ These independent declarations describe two int inputs for f and fFlat, three fo
 | `int -> ()` | The present empty group supplies no final result TYPE; this is not the nullary form. |
 | `int -> ((int int))` | The nested group is not recursively flattened into types; ordinary TYPE admission applies. |
 
-Grouping selects written occurrences before execution. The selected constructor consumes its one group according to its TYPE-list contract, not by generally stripping argument boundaries. Complete nested models, pointers, fixed Array sizes, ordered axes, and nested signatures retain their full requirements. An `uninit:T` formal contributes T without reading missing payload. The result is a canonical signature TypeRef. Canonical void means no result; `@`, `uninit:@`, null, and void are distinct.
+Grouping selects written occurrences before execution. The selected constructor consumes its one group according to its TYPE-list contract, not by generally stripping argument boundaries. Complete nested models, pointers, fixed Array sizes, ordered axes, and nested signatures retain their full requirements. A formal input with requirement T contributes that requirement even without an initialized value; no absent value bytes need to be read. The result is a canonical signature TypeRef. Canonical void means no result. The universal pointer type `@`, absence of a pointer value, an initialized null pointer, and void have distinct meanings.
 
 <a id="named-actuals"></a>
 ### 7.6. Resolve the target, then supply its arguments
@@ -947,7 +949,7 @@ Checks known before effects happen first. An unknown explicit formal in `f(x := 
 
 Demanded actual expressions run once in written order. Each value is received before the next; failure stops later actuals and prevents body entry. Necessary receiving places exist before expressions that use them. The selected mapping is retained throughout execution.
 
-An argument that is supplied and admitted sets the input value, and that input's original initializer is skipped. Zero counts as a supplied value; explicit nil also differs from omission. An incompatible argument fails rather than being replaced with a default. A new place with no argument uses the selected implementation's own ready value or retained initializer. A computed initializer runs only on demand, not during graph construction or a general call-entry pass, and caller locals do not replace its value. With no initializer, permitted dynamic autofill or the uninit:T state may apply. Reusing active DATA preserves its established values under [the retained-DATA rule](#retained-data-frame). Input requiredness is checked during call selection; a required reached in CODE checks initialization at that point of execution.
+An argument that is supplied and admitted sets the input value, and that input's original initializer is skipped. Zero counts as a supplied value; explicit nil also differs from omission. An incompatible argument fails rather than being replaced with a default. A new place with no argument uses the selected implementation's own ready value or retained initializer. A computed initializer runs only on demand, not during graph construction or a general call-entry pass, and caller locals do not replace its value. With no initializer, the place may receive permitted dynamic autofill or remain uninitialized. Reusing active DATA preserves its established values under [the retained-DATA rule](#retained-data-frame). Input requiredness is checked during call selection; a required reached in CODE checks initialization at that point of execution.
 
 <a id="declaration-arguments"></a>
 ### 7.7. Passing a declaration for later execution
@@ -1439,7 +1441,7 @@ The lmx link has one deliberate address rule: `@link` returns the ordinary point
 
 ### 11.1. The `lmx` link
 
-The type `lmx` is a link to the Array that represents an LMX Structure. It is distinct both from that Array and from an ordinary pointer type. Its value record is `{lmx LMX_pointer}`: copying an admitted link copies the target address and preserves the target's parent. It creates neither another target header nor an extra level of indirection. `lmx: x @S` is checked link initialization, not a general cast from any address.
+The type `lmx` is a link to the Array that represents an LMX Structure. It is distinct both from that Array and from an ordinary pointer type. In its `{type value}` record, `type` refers to the `lmx` description and `value` contains the target address. Copying an admitted link copies that address and preserves the target's parent. It creates neither another target header nor an extra level of indirection. `lmx: x @S` is checked link initialization, not a general cast from any address.
 
 The distinction matters when passing a structure to an expression:
 
@@ -1481,7 +1483,7 @@ Typed Array assignment checks admission and exact shape/length and prepares the 
 
 The declaration `@: held (group)`, including `@: held ()`, creates a pointer to the written anonymous Structure. To redirect another pointer to a newly constructed group, first write `@: replacement (copy(@Source))`, then `p := replacement`. The second line has an ordinary pointer value on the right, so pointer assignment applies.
 
-Consuming an Array declaration constructs an instance descriptor. Arrays therefore have no `uninit:Array` state, although their primitive elements can be uninitialized. Consuming an Array requirement as TYPE, including a pointer’s target type, obtains its shared immutable type description. Consuming a pointer-only declaration obtains that type description without constructing a target instance.
+Executing an Array declaration creates an instance descriptor even without an initializer; primitive element values may remain uninitialized. Consuming an Array requirement as TYPE, including a pointer’s target type, obtains its shared immutable type description. Consuming a pointer-only declaration obtains that type description without constructing a target instance.
 
 <a id="method-reference-assignment"></a>
 ### 11.4. References, copying and local places
@@ -1505,7 +1507,7 @@ An ordinary `[]T` stores values of T directly. `[]@` instead stores raw void-poi
 
 #### 12.1.1. Constructing an Array
 
-Consuming an Array declaration constructs an instance descriptor in its value. There is no `uninit:Array` instance:
+Executing an Array declaration always creates its descriptor, even when no initializer is supplied. The values of individual primitive elements may remain uninitialized. In the `{type value}` record, `value` contains the instance descriptor:
 
 | Form | Construction |
 | --- | --- |
@@ -1515,7 +1517,7 @@ Consuming an Array declaration constructs an instance descriptor in its value. T
 | `[]T: arr [values]` | A named initialized instance. |
 | `@[]int: p` | A pointer place and its type descriptions, without constructing the pointed Array. |
 
-A ready descriptor does not imply initialized primitive elements or zero-filled storage. A supplied initializer is consumed by the initial construction contract. A structural element is nested under its Array; a primitive element occupies storage without acquiring a separate parent field. Written method and initializer records remain in the clean graph, and inspecting TYPE does not execute them.
+Constructing the descriptor does not guarantee zero-filled storage. A supplied initializer is consumed by the initial construction contract. A structural element is nested under its Array; a primitive element occupies storage without acquiring a separate parent field. Written method and initializer records remain in the clean graph, and inspecting TYPE does not execute them.
 
 Consuming an Array requirement as TYPE for a call, including a pointer’s target type, obtains its shared canonical type descriptor. This immutable description is distinct from each instance descriptor and from any dynamic reserve information.
 
@@ -1621,7 +1623,7 @@ This replaces the address stored in destination slot 0. The slot's own address a
 <a id="get-type"></a>
 #### 12.1.6. Inspecting a type
 
-`sys\typeof(arg)` returns a canonical TypeRef, not an integer identifier. `type(x)` and `x type` use the same consumer. An `uninit:T` record supplies its absence description without reading nonexistent payload bytes. The Array query returns the target's full normalized requirement, not a weaker receiving formal's description.
+`sys\typeof(arg)` returns a canonical TypeRef, not an integer identifier. `type(x)` and `x type` use the same consumer. For an uninitialized primitive, the query returns its absence description without reading nonexistent value bytes. The Array query returns the target's full normalized requirement, not a weaker receiving formal's description.
 
 Type constructors such as `[]T`, `[N]T`, `@T`, and `->` likewise produce references to canonical system TYPE Structures. `types` returns a reference sequence of selected field types.
 
@@ -1949,9 +1951,9 @@ A dense Array keeps its own element layout. Universal methods accept it through 
 
 In `(x record)`, `record` captures a stable reference to the prepared record of x. Capturing a primitive preserves its value and ordinary typed representation beyond the producing activation; capturing a reference preserves target identity and its existing lifetime constraints. Type information is represented by TypeRef. The value can have any admissible type; int is used, among other things, for indices, lengths, flags and predicates.
 
-A **callable factory** is a method that constructs and returns another callable Structure. curry, partial, flip, compose, identity and uncurry work this way: the constructed object retains exact input and result requirements. The factory's `@` result means a pointer to that object; it does not change the result type of a future call to it. Capturing all inputs produces a delayed callable with no arguments, including for a procedure. A final result that is itself a function is returned as a value.
+A **callable factory** is a method that constructs and returns another callable Structure. curry, partial, flip, compose, identity and uncurry work this way: the constructed object retains exact input and result requirements. The factory's `@` result means a pointer to that object; it does not change the result type of a future call to it. Capturing all inputs produces a **thunk**: a delayed callable with no arguments, including for a procedure. A final result that is itself a function is returned as a value.
 
-Universal `apply` and container operations return a pointer to a typed result record. Ordinary consumption extracts a primitive when needed. A procedure yields an explicit void outcome, distinct from null, empty sequence, and uninitialized primitive. Type inspection never reads absent uninit bytes.
+Universal `apply` and container operations return a pointer to a typed result record. Ordinary consumption extracts a primitive when needed. A procedure yields an explicit void outcome, distinct from null, empty sequence, and uninitialized primitive. Type inspection uses the type description without reading absent value bytes.
 
 Generic calls preserve ordinary target selection, admission, conversions, DATA, ownership and failures; a raw address alone is insufficient for a call. A generic helper cannot change its static failure list for every target, so it uses `FxCallFailure` carrying the original failure name and data. A wrapper built for the target's exact contract preserves the target's declared failures through a generated call or a handler that rethrows the original failure. The interfaces differ in the failure list exposed to their callers.
 
@@ -1967,14 +1969,14 @@ List is the ordinary reference sequence. Bounce stores either done with a result
 
 #### 15.1.3. Method catalog by purpose
 
-The tables collect the contracts defined here. [The full core inventory](../docs/spec/CORE_FUNCTIONS.md) and [method catalog](../docs/spec/patterns/LMX_Fn_Receivers/CATALOG.md) provide source locations. Configuration values, structural models, and failure names are data; reading one of their names does not imply a call.
+The tables collect the contracts defined here. [The full core inventory](../docs/spec/CORE_FUNCTIONS.md) and [method catalog](../docs/spec/patterns/LMX_Fn_Receivers/CATALOG.md) provide source locations. Configuration values, structural models, and failure names are data; reading one of their names does not imply a call. In the schemas below, T and T0…Tn denote value types, R the result type, N the input count, and F a supplied callable.
 
 ##### Reflection and callable construction
 
 | Method | Contract |
 | --- | --- |
 | `types` | Canonical TypeRef for each selected field, returned as a reference sequence. |
-| `names` | Canonical physical name pointers; an anonymous entry keeps `uninit:@[]char`. |
+| `names` | Canonical physical name pointers; an anonymous entry has a typed absent `@[]char` pointer. |
 | `signature` | Reflect the ordinary positional call description. |
 | `->` | Construct that signature kind from full TYPEs, with ordered inputs followed by result. |
 | `record` | Capture a prepared value record by postfix operation without dereferencing its payload. |
@@ -1987,7 +1989,7 @@ The tables collect the contracts defined here. [The full core inventory](../docs
 | `compose` | Construct a callable whose inner accepts arbitrary arity and whose outer consumes its one result; preserve final R. |
 | `pipe` | Pass one whole typed value through the selected stages and return the exact final result. |
 | `identity` | Construct T→T for any valid value type. |
-| `fix` | Turn F(self; T0..Tn)→R into T0..Tn→R. |
+| `fix` | Turn F(self, T0..Tn)→R into T0..Tn→R. |
 | `adapter` | Relate arbitrary external/internal arities under an explicitly supplied new exact contract. |
 | `overload` | Use explicit pure predicates to select exactly one branch under the full external signature. |
 | `predicate` | Keep arbitrary inputs and normalize the ordinary int Boolean result. |
@@ -2001,7 +2003,7 @@ The tables collect the contracts defined here. [The full core inventory](../docs
 | `once` | Support any arity/R; reuse first success while allowing retry after failure. |
 | `memoize` | Cache within one Message using explicit key-vector equality and a linear cache. |
 | `repeat` | Call count times with an arbitrary typed actual vector and collect result records. |
-| `runUntil` | Carry record-valued state, performing step before predicate. |
+| `runUntil` | Carry a state record through repeated steps, evaluating each step before the predicate. |
 | `retryCall` | Retry for a finite attempt count; retain declared failures in FxCallFailure. |
 | `bracket` | Acquire any resource, run an action with arbitrary additional inputs, and release through finally; preserve the action result contract. |
 | `recover` | Keep the exact signature; handler(name, payload, actualVector) produces R. |
@@ -2014,14 +2016,14 @@ The tables collect the contracts defined here. [The full core inventory](../docs
 
 | Method | Contract |
 | --- | --- |
-| `map` | Admit callbacks and their defaults normally over a universal sequence; return a reference vector. |
+| `map` | Apply a callback to each element of a universal sequence using ordinary argument admission and defaults; return a reference vector. |
 | `filter` | Select stably with an int predicate while preserving actual dense/reference storage profile. |
 | `foldl` | Fold strictly from the left with arbitrary accumulator, item, and result records. |
-| `scanl` | Return seed plus n accumulated records; accumulator type is unrestricted. |
+| `scanl` | Return the initial value and one accumulated record after each element; accumulator type is unrestricted. |
 | `zip` | Form typed-record pairs up to the shorter input length. |
 | `zipWith` | Use a binary callback with arbitrary types and collect result records. |
 | `traverse` | Return Maybe of a direct Structure record vector; stop at first absence. |
-| `transpose` | `transpose` rectangular row values with no fixed dimensions. |
+| `transpose` | Turn the rows of a rectangular sequence into columns; row and column counts are not fixed. |
 | `groupBy` | Use typed keys and explicit equality; preserve group and member order. |
 | `range` | Build a dense int range with excluded stop and checked extent. |
 | `slice` | Validate a half-open selection and preserve the actual storage profile. |
@@ -2038,7 +2040,7 @@ The tables collect the contracts defined here. [The full core inventory](../docs
 | `reorder` | Apply a full checked permutation of fields of any value types. |
 | `rename` | Copy the graph once, then update canonical field names. |
 | `project` | Copy selected fields together with one shared graph-copy map. |
-| `defaults` | `compose` merge(fallback; source); an existing field, even uninit, wins by presence. |
+| `defaults` | Combine the supplied source values with `merge(fallback source)`; an existing field in source takes precedence even when uninitialized. |
 | `diff` | Build an identity-vector patch, not a deep-payload comparison. |
 | `patch` | Prevalidate that identity-vector patch and apply it in a fresh container. |
 | `bindFields` | Supply DATA defaults through merge without deleting residual input positions. |
@@ -2139,7 +2141,7 @@ An adapter is a callable that arranges a call to another target F, for example b
 
 For unchanged positions the adapter keeps ordinary input behavior. `partial` applies it to residual positions after accepting its prefix. `flip` and permute move each declaration's policy with its type and position. Public labels belong to the adapter interface; implicit binding still uses the original candidate's names.
 
-The [ordinary precedence](#binding-autofill) remains: an explicit actual suppresses its initializer; omission preserves an own ready value or deferred default; only a visible receiving dynamic declaration permits autofill where no own initializer applies; otherwise uninit remains. Incompatible explicit values are rejected rather than replaced by defaults. Zero, nil, null, empty Structure, explicit uninit, and actual omission remain distinct. A required input without its applicable default is checked at selection and cannot be rescued by hidden autofill; a reached CODE required checks its current place.
+The [ordinary precedence](#binding-autofill) remains: an explicit actual suppresses its initializer; omission preserves an own ready value or deferred default; only a visible receiving dynamic declaration permits autofill where no own initializer applies; otherwise the place remains uninitialized. Incompatible explicit values are rejected rather than replaced by defaults. Omitting an argument differs from explicitly supplying zero, nil, a null pointer, an empty Structure, or an uninitialized value. A required input without its applicable default is checked at selection and cannot be rescued by hidden autofill; a reached CODE required checks its current place.
 
 Building an adapter, reflecting its signature, checking satisfies, or preparing an unused branch does not run deferred defaults. A wrapper does not read an unused optional input merely to fill a universal vector. Default origin includes lexical references, node, actual DATA, and other places of the same target activation. For F(x, y), where y's default uses x, `partial(F, prefix := (5))` preserves x=5 in that target activation even though the residual public interface no longer lists x. The factory's same-named locals are irrelevant.
 
@@ -2200,7 +2202,7 @@ Compilation stays explicit. A rebuilt callable does not receive an incompatible 
 | Situation | Required behavior |
 | --- | --- |
 | In a new DATA frame, F's own x defaults to 7; caller x is 50 | F() and an equivalent empty partial use 7. Explicit 0 suppresses the default. |
-| Optional uninit lies on an unread branch | The adapter neither reads its missing payload nor rejects it early. |
+| An uninitialized optional input lies on an unread branch | The adapter neither reads its absent value bytes nor rejects the input early. |
 | A default records an event | Construction, reflection, satisfies, and an unread branch do not start it. A real read uses the ordinary count/order; explicit actual suppresses it. |
 | One adapter is called from two permitted dynamic contexts | Each call uses its own current source, without creation-time capture or engine-name substitution. |
 | Required input has no default, no actual, and no applicable initialized retained DATA value | Selection refuses it even if a caller has a same-name value. A required default and reached CODE check keep their distinct timing. |
@@ -2345,7 +2347,7 @@ Live nodes and descriptors remain stable when storage grows. Explicit replacemen
 
 At the end of each turn, its outcome is determined first. Prepared outgoing Messages are published on success or discarded on failure; completed input and temporary roots are then released, followed by collection of the owner's arena. This is one local sequence of actions. An ordinary return, loop transfer, retry or caught failure does not trigger separate collection. A suspended continuation retains its references.
 
-`once` temporary roots are released, an adopted graph can be collected unless the application retained it. Qualified `independent: immutable` branches have the stronger retention described next. Failure history follows its own explicit retention policy. Destroying the Message eventually releases its remaining storage. Collection neither scans another mutable arena nor needs a global lock.
+Once temporary roots are released, an adopted graph can be collected unless the application retained it. Qualified `independent: immutable` branches have the stronger retention described next. Failure history follows its own explicit retention policy. Destroying the Message eventually releases its remaining storage. Collection neither scans another mutable arena nor needs a global lock.
 
 Foreign resources retain separate ownership, transfer, retain, and release contracts. An immutable identifier does not prolong the resource's life, and copy, merge, or serialization do not invent native-resource duplication. The physical allocator and collector are described in [L2](../docs/spec/L2_spec_en.md#arena).
 
@@ -2630,7 +2632,7 @@ This application request uses ordinary Frames. The new PlusOne has input x, int 
 <a id="edit-api-placement"></a>
 Placement writes the admitted result on the owner's lane. `sys\resize` can change a variable Structure's length/storage while preserving its descriptor; an element assignment does not append. Raw L2 storage addresses retain relocation limits, while L3 element references use descriptor plus index.
 
-A graph value write targets an existing `{type value}` payload. An `uninit:T` leaf has no T payload cell, so it cannot receive that physical payload write; physical indexed replacement instead changes a reference in storage. Neither operation publishes local activation assignments. The general graph-assignment rules also permit replacing method Structures such as if, for, copy, merge, or import and their arguments. The chosen place keeps its type.
+Writing a value into the graph changes the existing `value` bytes in a `{type value}` record. An uninitialized primitive leaf has no value cell to receive such a write. Physical indexed replacement performs a different operation: it changes a reference in storage. Neither operation publishes local activation assignments. The general graph-assignment rules also permit replacing method Structures such as if, for, copy, merge, or import and their arguments. The chosen place keeps its type.
 
 A later callable selection can obtain a replacement handler; already selected CODE and active frames keep their targets. Edits do not automatically clear native entries. Explicit compilation prepares the update; successful compilation followed by `endturn` guarantees its next entry. Endturn runs cleanups, does not return, and is not caught or itself a compiler. Before that boundary executable-edit timing is unspecified. Old machine code remains valid through its frames and cleanup. These are the ordinary [compilation rules](#explicit-compilation), without hidden snapshots or rollback.
 
@@ -3024,7 +3026,7 @@ The `sys` methods provide the two transfers—receiving a value into x and passi
 | Translation | Available facts may establish an incompatibility and reject the use before execution. |
 | Interpreted L2 or L3 | The checked method wrapper reads the actual type and applies directed `satisfies` for the destination or operation. Its declared failure occurs if admission fails. |
 | Native L3 | The same checked wrappers and failures apply; an established match may be reused within its valid scope. |
-| Native L2 | The method core uses the actual tag directly. Its automatic wrapper checks and associated failures are omitted. |
+| Native L2 | The method core uses the actual value type to select its representation and perform the operation. Its automatic wrapper checks and associated failures are omitted. |
 
 `dynamic: int: x` instead retains the ordinary declared `int` requirement.
 
@@ -3126,7 +3128,7 @@ An explicit `node\x` write instead changes the source graph slot. A later indepe
 <a id="required-receiver"></a>
 #### 17.3.10. Checking initialization with `required`
 
-`required` asks whether a place is initialized. Zero can pass; `uninit:T` fails.
+`required` checks whether a place is initialized. An initialized zero passes this check; an uninitialized place does not.
 
 In a call's input description, requiredness participates in admission before CODE begins. The input needs an explicit actual, an applicable retained DATA value, or its own applicable default/initializer. Hidden dynamic autofill cannot rescue a missing required input at this selection stage.
 

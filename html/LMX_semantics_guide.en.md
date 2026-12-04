@@ -53,9 +53,11 @@ The order of the parts matters. In `x: int: 5`, x appears before the first colon
 
 ### 1.2 Presence, absence and zero
 
-Suppose Structure S contains `int: x`, a declaration without a value. In the source graph, that record has the absence description `uninit:int` and zero bytes for the number itself. A call can establish its own working value for x, but the path `S\x` selects the source record. Consequently, `S\x := 5` has nowhere to store the number: that record has no payload.
+We will write a value's internal record as `{type value}`. Here `type` is a **TypeRef**, a reference to a type description, and `value` is the value's bytes. The braces show the record layout, not source syntax.
 
-If S instead contains `int: x -1`, storage for the number already exists. An admissible `S\x := 0` writes zero there while retaining the declared type. Zero is thus a present integer value, whereas `uninit:int` describes its absence.
+Suppose Structure S contains `int: x` without an initial value. In the clean graph, `type` refers to a separate description of an uninitialized int, and `value` has size 0: no cell is reserved for the number. A call can establish its own working value for x, but the path `S\x` selects the source record. Consequently, `S\x := 5` has nowhere to store the number: that record contains no value bytes.
+
+If S instead contains `int: x -1`, the number's bytes are already present in `value`. An admissible `S\x := 0` writes zero there while retaining the declared type. An omitted initial value and an explicit zero therefore produce different graph records.
 
 Pointers make the same distinction. These are independent declarations:
 
@@ -66,9 +68,9 @@ Pointers make the same distinction. These are independent declarations:
 @Model: ptr @myModel
 ```
 
-The first has no initial address. The second has an explicit null address. The third points to the existing Structure myModel; the last uses the same target with the additional Model requirement. An absent pointer and a pointer containing zero are different values.
+The first has no initial address. The second has an explicit null address. The third points to the existing Structure myModel; the last uses the same target with the additional Model requirement. An absent pointer value differs from an explicitly stored null address.
 
-When the declaration method is applied to create an Array value, it constructs the instance descriptor: the record that identifies that Array and its storage. Thus executing `[]int: values` creates an empty dynamic integer Array. There is no `uninit:Array`; individual primitive elements may still lack initialized values. [Values and absence](LMX_semantics.en.md#uninit-zero-payload)
+An **Array descriptor** is the record describing an Array instance and its storage. Executing an Array declaration always creates its descriptor, even when no initializer is supplied. Individual primitive elements may still remain uninitialized. For example, `[]int: values` creates an empty dynamic Array of elements of type `int`. [Values and absence](LMX_semantics.en.md#uninit-zero-payload)
 
 <a id="links-and-arrays"></a>
 ### 1.3 Structures, links and element storage
@@ -85,7 +87,7 @@ Ordinary Arrays store their declared elements directly:
 
 | Array requirement | Stored elements |
 | --- | --- |
-| `[]int` | Integers |
+| `[]int` | Values of type int |
 | `[]@` | Raw void-pointer addresses |
 | `[]lmx` | lmx link values |
 | `[]` without an element type | Storage with implied element size `sizeof(unsigned char)`, one C byte |
@@ -194,14 +196,14 @@ Each method defines what it needs from its arguments. One argument may supply a 
 
 The source graph retains written methods, modifiers, operators and groups, including square-bracket contents. An `if`, `copy`, `merge` or `import` remains an ordinary written Structure. Explicit graph operations can inspect or replace it under the normal Structure and Array rules.
 
-Preparing that graph does not run every initializer or method it contains:
+Constructing the clean graph retains its initializers and methods as data:
 
 ```lmx
 mark()
 int: y makeValue()
 ```
 
-In executable code, mark is called first; the declaration of y then obtains the result of makeValue. Graph preparation retains that order. If `int: y makeValue()` instead describes data, the call to makeValue is deferred until the receiving method needs y. An explicitly supplied argument establishes y directly, so that initializer is no longer needed.
+In executable code, mark is called first; the declaration of y then obtains the result of makeValue. Graph construction retains that order. If `int: y makeValue()` instead describes data, the call to makeValue is deferred until the receiving method needs y. An explicitly supplied argument establishes y directly, so that initializer is no longer needed.
 
 A primitive declaration with a ready value stores it directly, as shown in chapter 1. A declaration with a computed initializer stores the computation description. If copy, merge or import provides fields needed by a call, processing visits that method's explicit sources. A call required to obtain such a source may run during compilation or call processing; other nested bodies remain data until they are used.
 
@@ -304,7 +306,7 @@ Producer:
 
 The return supplies the address of S. In `10 * Producer\make()`, make runs once, after which its result is grouped as S: `10 * (2 + 3)` gives 50. The reference is needed first, then the numeric value of its group. That demand runs the producer; when its result is unused, determining future argument roles does not by itself call it.
 
-Structural data are non-primitive values: functions, Structures and Arrays. A typed pointer supports its target's operations: it can be used to call a function, select a Structure field or access an Array element. Pointer assignment has the separate rules in [§6.1](#guide-storage). Explicit `@S` supplies one whole pointer. An explicit group remains one occurrence until the method requests its contents; an ordinary Array is likewise processed as required by the receiving operation.
+Structural data are non-primitive values: functions, Structures and Arrays. A typed pointer supports its target's operations: it can be used to call a function, select a Structure field or access an Array element. Pointer assignment has the separate rules in [§6.1](#guide-storage). Explicit `@S` supplies the address of Structure S as one argument. An explicit group remains one occurrence until the method requests its contents; an ordinary Array is likewise processed as required by the receiving operation.
 
 <a id="operand-name-priority"></a>
 ### 3.5 Operator spelling and one selected place
@@ -373,7 +375,7 @@ ptr()
 ptr := @otherFunc
 ```
 
-The first line retains one whole method pointer. The second calls its target. The assignment selects another admitted target. `@ptr` would address the pointer variable's place; it is not a way to read the stored method address. Taking or grouping an address extends no lifetime.
+The first line stores myFunc's address in ptr. The second calls its target. The assignment selects another admitted target. `@ptr` would address the pointer variable's place; it is not a way to read the stored method address. Taking or grouping an address extends no lifetime.
 
 <a id="argument-sequences"></a>
 <a id="whole-arguments"></a>
@@ -406,7 +408,7 @@ Once the input places are determined, arguments are matched to them in source or
 | `f()` | No actuals |
 | `f(())` | One empty group |
 | `f(S)`, with nonoperator lmx S | S's contents as one group, consumed under the input's contract |
-| `f(@S)` | One whole pointer |
+| `f(@S)` | A pointer to Structure S as one argument |
 | `f(makeLmx())` | The producer's obtained lmx result, with its group boundary preserved |
 
 Empty and multi-field groups retain their boundaries even when supplied as the sole argument. The grouper can simplify wrappers around one atom, such as `(((1)))` to `1`, but this does not change the number of axes of a typed Array. The argument's role, listed below, determines how to obtain it. A required computation runs once for that argument supply; adjacent expressions retain separate positions.
@@ -440,7 +442,7 @@ Here the semicolon closes the short right side of `:=`; it is not a plain separa
 
 If f has inputs a followed by b, both forms supply them with 1 and 2. In `f(b := 2; 1)`, the second input is selected first, so the unnamed 1 is inadmissible: the remaining input must be named explicitly. Positional supply cannot resume after that jump.
 
-Unknown names, repeated supply of one place and excess actuals are errors. An omitted actual is different from an explicit zero. A failed admission does not retry another target or reinterpret the same sequence as a whole-Structure argument.
+An unknown name, repeated supply of one place, an excess argument or failure to meet an input requirement causes the call to fail. An omitted argument differs from an explicit zero. Failure retains the selected target and argument boundaries: it does not select another target or turn several arguments into one structural argument.
 
 <a id="selection-examples"></a>
 An explicit argument establishes the selected input instead of using its initializer. A computed default that is not needed therefore remains unevaluated. Requiredness, defaults and obtaining a value from context are checked for the already selected target. In a call through a typed reference, the signature's public names denote known positions in that target; chapter 5 shows this mapping.
@@ -538,7 +540,7 @@ Compare two separate implementations of f: one has inputs `(int: x; int: y 5)`, 
 
 As an Array type example, `[2][3]int` meets the compatible flat requirement `[]int`; the admitted flat input's `length(a)` is 6. Admission preserves the existing value's actual type. A subsequent Array copy has separate destination-shape and storage rules, while pointer transport can retain the original object as an alias.
 
-A **TypeRef** is a reference to a shared immutable description of a complete type. Normalization maps equivalent type notations to the same description and reference. Equal TypeRefs establish type identity; distinct types can also be compatible. An Array's current length, reserved storage and initializer row layout do not by themselves change its type.
+The complete type description referenced by a TypeRef is shared and immutable. Normalization maps equivalent type notations to the same description and reference. Equal TypeRefs establish type identity; distinct types can also be compatible. An Array's current length, reserved storage and initializer row layout do not by themselves change its type.
 
 <a id="fn-signature"></a>
 ### 5.2 Describing a callable interface
@@ -634,7 +636,7 @@ The reserved operator `node` starts a path in the lexical space above the select
 `const` protects the declaration's established binding in the working frame; its written wrapper remains a separate physical graph node. `immutable` restricts changes to the selected object itself. Obtaining the value through another binding retains these restrictions.
 
 <a id="inline-declaration-control"></a>
-Suppose an outer working x contains 5, and a control body declares its own `int: x` without a value. If the actual caller also supplies no x, the inner place remains `uninit:int`: a new lexical scope in the same call does not become a separate caller from which to copy the outer 5. Demanding a numeric value detects the absence. Leaving the scope exposes the outer x, still equal to 5.
+Suppose an outer working x contains 5, and a control body declares its own `int: x` without a value. If the actual caller also supplies no x, the inner place remains without a value: a new lexical scope in the same call does not become a separate caller from which to copy the outer 5. Demanding a numeric value detects the absence. Leaving the scope exposes the outer x, still equal to 5.
 
 <a id="binding-places"></a>
 <a id="dynamic-binding"></a>
@@ -856,7 +858,7 @@ A constructed Array has its own descriptor, a record describing its storage. If 
 
 **Capacity** is the number of elements for which a dynamic Array already has reserved storage. When it equals the length, the separate reserve record may be absent and `sys\capacity` returns length. A larger reserve uses an optional capacity record. The query does not apply to a fixed Array.
 
-`sys\resize(S,n)` changes a dynamic Array's size under its original type and written axis constraints. `sys\reserve(S,n)` changes reserve. Storage may move while descriptor identity and TypeRef remain. A saved raw L2 storage address is not repaired by that move; an L3 element reference retains the Array descriptor and index instead.
+Here S denotes the supplied Array or an already obtained reference to it. `sys\resize(S,n)` changes a dynamic Array's size under its original type and written axis constraints. `sys\reserve(S,n)` changes reserve. Storage may move while descriptor identity and TypeRef remain. A saved raw L2 storage address is not repaired by that move; an L3 element reference retains the Array descriptor and index instead.
 
 Typed Array assignment copies admitted elements into existing destination storage. It checks exact shape and saves demanded right-side values before writing. Descriptor, parent, TypeRef, length and storage pointer remain unchanged; resize is explicit. Passing an Array as an input for the first time constructs its receiving place, while later writes into active Array DATA use this copying rule.
 
@@ -886,7 +888,7 @@ An Lmx Array or Structure has a primary header: **parent** stores its parent, **
 
 All five no-argument forms select the current call's DATA, including inside control bodies. CODE needs an explicit argument. These resolved methods keep their contracts in DATA and CODE; simply storing their source forms does not execute them. Reading metadata neither compiles nor invokes native code.
 
-`D\length` selects a user field of D, while `length()` reads the current DATA header. The method reads the value directly from the target's stored header. All lmx links to one target refer to that same header.
+`D\length` selects the user field named length in D, while `length()` returns the element count stored in the current DATA header. The method reads that stored length field directly. All lmx links to one target refer to the same header.
 
 <a id="get-descriptor"></a>
 For an ordinary Array or Structure S, `sys\descriptor(S)` returns a Structure containing the addresses of the three header fields. In C terms, their types are `Lmx **`, `size_t *` and `void **`: the addresses of parent, length and storage respectively. Omitting S selects current DATA. The result refers to S's actual header; type, shape, native implementation and reserve information remain in their separate descriptions.
@@ -999,7 +1001,7 @@ Initially the corresponding slots hold the same addresses. `destinationSlots[0] 
 The names belong to the owning slots, not to a primitive record merely shared through those slots. The declaration obtains the new group explicitly. Merely storing `Destination: copy(@Source)` as data would keep the written copy form; reading that source path would not execute it or replace it with a result.
 
 <a id="stream-grouping"></a>
-A source argument follows the ordinary grouping contract. `@Source` is one whole pointer; a nonoperator lmx preserves its group boundary, including after computation. The method determines how to read the source's fields. A raw `[]@` is not implicitly narrowed to lmx. `copy` requires one source, merge at least two and import at least one; grouping does not change those counts.
+A source argument follows the ordinary grouping contract. `@Source` supplies the source Structure's address as one argument; a nonoperator lmx preserves its group boundary, including after computation. The method determines how to read the source's fields. A raw `[]@` is not implicitly narrowed to lmx. `copy` requires one source, merge at least two and import at least one; grouping does not change those counts.
 
 <a id="import-selection"></a>
 `import` selects original root constant declarations and retains their targets and parents. Preparing or executing a call rejects a second distinct declaration of one variable at the same lexical level in its DATA or CODE, including declarations consumed from import or another received field sequence. The clean graph itself can store repeated Structures, literals and other fields; `struct\[index]field` selects an occurrence with any size_t-valued expression as index. This differs from compatible replacement of one model slot during merge.
@@ -1041,7 +1043,7 @@ In each result, the copied read uses its own copied DATA owner, whose payload is
 
 An already qualified `independent: immutable` branch may share its original address: that branch is immutable and has no external lexical parent. Reuse is subject to the required preliminary checks. Mutable methods and required lexical owners are copied; reusable native implementations can remain machine references. `copy` and merge operate on the graph: they do not capture a stack frame, prolong stack-address lifetimes or start compilation.
 
-A returned lmx retains its group boundary; the caller obtains its value or reads its fields under the selected receiving contract. A whole pointer follows its pointer and receiving contract. `@pointerVariable` addresses that variable's cell; it does not read the target already stored there.
+A returned lmx retains its group boundary; the caller obtains its value or reads its fields under the selected receiving contract. If the result is a pointer, its use follows the pointer rules and the receiving operation's contract. `@pointerVariable` addresses that variable's cell; it does not read the target already stored there.
 
 <a id="library-examples"></a>
 <a id="general-receiver-guide"></a>
@@ -1097,7 +1099,9 @@ Assume Positive\run is an admitted predicate that accepts positive integers:
 
 The mask `values > 1` selects 2 and 3. `concat` places the two values sequences end to end. `index` finds the first position whose value Positive\run accepts: on success, Maybe holds the index; with no match, it represents absence. Element selection preserves the original dense int storage.
 
-`[]: pending` constructs a dynamic untyped Array descriptor with element size `sizeof(unsigned char)`. `[]int: []` is a present empty int Array. An absent name is represented by `uninit:@[]char`; a ready name points to an existing character Array. `[]@int` and `@[]int` still distinguish pointer elements from an Array pointer. The address of a graph field is `@node\x`; the compact declaration `@(node\x)` is a different form.
+An empty sequence must be distinguished from an absent value. `[]: pending` creates a dynamic untyped Array descriptor with element size `sizeof(unsigned char)`, while `[]int: []` is a present empty Array of int elements. When a name is passed through a pointer of type `@[]char`, an absent name means that no address has yet been assigned to that pointer; a supplied name points to an existing Array of char elements.
+
+Array transport retains the distinctions from chapter 6: `[]@int` specifies pointer elements, whereas `@[]int` specifies a pointer to an Array. The address of a graph field is `@node\x`; the compact declaration `@(node\x)` is a different form.
 
 ### 7.5 Composing a Pattern
 
@@ -1170,7 +1174,7 @@ An explicit graph write changes the addressed record immediately. A subsequent d
 
 A call's own value can be passed as an ordinary machine parameter of the required type. **Transparent binding**, meaning direct access to the caller's place, passes the address of its actual cell. A fallback source without an active owner instead creates a separate working place for the call, while applicable active DATA supplies an existing one.
 
-Native code retains these distinctions. Machine locals do not need an arena record header `{type value}` for this purpose. Different input and binding contracts can produce different C signatures, and known native methods can call one another directly in C.
+Native code retains these distinctions. Machine locals do not need an arena record `{type value}` for this purpose. Different input and binding contracts can produce different C signatures, and known native methods can call one another directly in C.
 
 A transparent reference is valid only for its selected place's lifetime. Suspension through yield retains that binding; resumption does not select a same-named place in another caller. Writes to own locals remain local, while an admissible transparent write changes the caller's place immediately.
 

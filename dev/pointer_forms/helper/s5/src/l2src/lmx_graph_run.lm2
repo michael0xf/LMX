@@ -37,6 +37,7 @@ predef: "l2src/lmx_thread.h.lm1"
 predef: "l2src/lmx_child.h.lm1"
 predef: "l2src/lmx_service.h.lm1"
 predef: "l2src/lmx_walk_values.h.lm1"
+predef: "l2src/l2_graph_emit.h.lm1"
 predef: "l1src/libc_abi.lm1"
 include: "<stdlib.h>"
 include: "<stdio.h>"
@@ -2886,15 +2887,19 @@ fn: lmx_graph_work_open_parts (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; c.Lmx
 end: lmx_graph_work_open_parts
 
 # The launch of code over data by the parts code itself carries: a callable has data, code and result
-# description; an ordinary Structure is its own body, has no separate header or result,
-# and requires its places through the same body scan and data map. A child named
+# description; an ordinary Structure is its own body and receives the result
+# contract of its DATA. Both use the same body scan and data map. A child named
 # data is an ordinary written field, never an implicit model. Native entries and
 # the interpreter open their frame here; a receiver given the parts uses the same
 # lmx_graph_work_open_parts.
 fn: lmx_graph_work_open_data (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; c.LmxGraphFrame@: frame) int
+    char@: result 0
+    c.Lmx@: described 0
     if: c.lmx_graph_method(g, code) != 0
         return: lmx_graph_work_open_parts(g, code, data, c.lmx_graph_method_code(g, code), c.lmx_graph_word_text(g, c.lmx_graph_method_return(g, code)), 0, frame)
-return: lmx_graph_work_open_parts(g, code, data, code, 0, lmx_graph_data_structure(g, data), frame)
+    lmx_graph_structure_result(g, data, @ result, @ described)
+    return: lmx_graph_work_open_parts(g, code, data, code, result, described, frame)
+end: lmx_graph_work_open_data
 
 fn: lmx_graph_work_open (c.LmxGraph@: g; c.Lmx@: code; c.LmxGraphFrame@: frame) int
     return: lmx_graph_work_open_data(g, code, c.lmx_graph_method_data(g, code), frame)
@@ -16217,37 +16222,43 @@ fn: lmx_graph_system_address (c.LmxGraph@: g; c.Lmx@: scope; @: operand; c.Lmx@@
     return: 0
 end: lmx_graph_system_address
 
-# The static check of calls the explicit preflight does, started at target (a Structure, or a method with its own data and
-# code). Nothing of target runs. The result is a Structure of diagnostics.
-fn: lmx_graph_system_check (c.LmxGraph@: g; c.Lmx@: target; c.LmxWalkValue@: result) int
+# Resolve the parts of the addressed occurrence once for both system operations.
+fn: lmx_graph_check_target (c.LmxGraph@: g; c.Lmx@: target; c.Lmx@@@: methods; size_t@: count; char@@: issue_name; int@: diagnostic) int
     c.Lmx@: body target
     c.Lmx@: data (cast: (c.Lmx@) target\parent)
-    int: opened 0
-    int: status 0
-    int: diagnostic 0
-    char@: issue_name 0
     if: c.lmx_graph_method(g, target) != 0
         body := c.lmx_graph_method_code(g, target)
         data := c.lmx_graph_method_data(g, target)
-    status := lmx_graph_space_open(g, body, @ opened)
+    return: lmx_graph_compile_from(g, target, data, body, methods, count, issue_name, diagnostic)
+end: lmx_graph_check_target
+
+# The static check starts at the selected address and returns its diagnostics.
+fn: lmx_graph_system_check (c.LmxGraph@: g; c.Lmx@: target; c.LmxWalkValue@: result) int
+    int: opened 0
+    int: diagnostic 0
+    char@: issue_name 0
+    int: status lmx_graph_space_open(g, target, @ opened)
     if: status != 0
         return: status
-    status := lmx_graph_compile_from(g, target, data, body, 0, 0, @ issue_name, @ diagnostic)
+    status := lmx_graph_check_target(g, target, 0, 0, @ issue_name, @ diagnostic)
     lmx_graph_space_close(g, opened)
     if: diagnostic = 0 && (status = 1 || status = 4)
         return: status
     return: lmx_graph_check_result(g, status, issue_name, result)
 end: lmx_graph_system_check
 
-# The selected check stops at its first proven failure. Its result owns the
-# diagnostic records. The execution boundary roots result while it is filled.
+# Both results use the same physical diagnostic records and canonical names.
 fn: lmx_graph_check_result (c.LmxGraph@: g; int: status; char@: issue_name; c.LmxWalkValue@: result) int
     c.Lmx@: issues c.lmx_graph_lmx(g, 0, (cast: (size_t) (status != 0)))
+    if: issues = 0 || c.lmx_walk_value_cell(g\arena, (cast: (@) issues), result) != c.LMX_WALK_OK
+        return: 4
+    return: lmx_graph_fill_diagnostics(g, issues, status, issue_name)
+end: lmx_graph_check_result
+
+fn: lmx_graph_fill_diagnostics (c.LmxGraph@: g; c.Lmx@: issues; int: status; char@: issue_name) int
     c.Lmx@: issue 0
     @: code void 0
     @: name void 0
-    if: issues = 0 || c.lmx_walk_value_cell(g\arena, (cast: (@) issues), result) != c.LMX_WALK_OK
-        return: 4
     if: status = 0
         return: 0
     issue := c.lmx_graph_lmx(g, issues, 1U + (cast: (size_t) (issue_name != 0)))
@@ -16263,11 +16274,87 @@ fn: lmx_graph_check_result (c.LmxGraph@: g; int: status; char@: issue_name; c.Lm
         ---
     ---
     return: 0
-end: lmx_graph_check_result
+end: lmx_graph_fill_diagnostics
+
+fn: lmx_graph_translation_result (c.LmxGraph@: g; char@: text; int: status; char@: issue_name; c.LmxWalkValue@: result) int
+    c.LmxArena@: arena (cast: (c.LmxArena@) g\arena)
+    c.Lmx@: value c.lmx_graph_lmx(g, 0, 2U)
+    c.Lmx@: issues 0
+    c.LmxArray@: l1 0
+    c.VoidArray@: fields 0
+    size_t: width 0U
+    if: value = 0 || c.lmx_walk_value_cell(arena, (cast: (@) value), result) != c.LMX_WALK_OK
+        return: 4
+    if: text != 0
+        width := c.strlen(text)
+    l1 := c.lmx_array_new_chars_with_reference(arena, value, c.lmx_types_reference(arena, c.LMX_TYPE_ARRAY_OF_CHAR), width)
+    if: l1 = 0 || c.lmx_graph_put_in(g, value, 0U, (cast: (@) l1)) != 0 || c.lmx_graph_name(g, (cast: (@) l1), "l1", 2U) != 0
+        return: 4
+    if: width != 0U
+        fields := (cast: (c.VoidArray@) (@ l1\array))
+        c.memcpy((cast: (@) fields\data), (cast: (const: @) text), width)
+    ---
+    issues := c.lmx_graph_lmx(g, value, (cast: (size_t) (status != 0)))
+    if: issues = 0 || c.lmx_graph_put_in(g, value, 1U, (cast: (@) issues)) != 0 || c.lmx_graph_name(g, (cast: (@) issues), "errors", 6U) != 0
+        return: 4
+    return: lmx_graph_fill_diagnostics(g, issues, status, issue_name)
+end: lmx_graph_translation_result
+
+# Give the compiler its own namespace rows while preserving exact live bindings.
+# The prior space and the activation chain stay reachable for the duration.
+fn: lmx_graph_translation_open (c.LmxGraph@: g; int@: opened) int
+    c.LmxGraphSpace@: prior c.lmx_graph_space(g)
+    c.LmxGraphSpace@: current 0
+    size_t: bytes 0U
+    opened[0] := 0
+    if: prior = 0
+        return: 5
+    opened[0] := c.lmx_graph_space_push_fresh(g, (cast: (c.Lmx@) prior\root))
+    if: opened[0] < 0
+        return: 4
+    if: prior\count != 0U
+        current := c.lmx_graph_space(g)
+        bytes := prior\count * c.sizeof(c.LmxGraphSpaceRow)
+        current\rows := (cast: (c.LmxGraphSpaceRow@) c.malloc(bytes))
+        if: current\rows = 0
+            lmx_graph_space_close(g, opened[0])
+            opened[0] := 0
+            return: 4
+        ---
+        c.memcpy((cast: (@) current\rows), (cast: (const: @) prior\rows), bytes)
+        current\count := prior\count
+        current\cap := prior\count
+    ---
+    return: 0
+end: lmx_graph_translation_open
+
+fn: lmx_graph_system_translate (c.LmxGraph@: g; c.Lmx@: target; c.LmxWalkValue@: result) int
+    c.Lmx@@: methods 0
+    size_t: count 0U
+    char@: issue_name 0
+    char@: text 0
+    int: opened 0
+    int: diagnostic 0
+    int: resource 0
+    int: status lmx_graph_translation_open(g, @ opened)
+    if: status != 0
+        return: status
+    status := lmx_graph_check_target(g, target, @ methods, @ count, @ issue_name, @ diagnostic)
+    if: diagnostic = 0 && (status = 1 || status = 4)
+        resource := 1
+    if: status = 0
+        status := c.lm_graph_translate_body(g, target, methods, count, @ text, @ resource)
+    lmx_graph_space_close(g, opened)
+    c.free((cast: (@) methods))
+    if: resource = 0
+        status := lmx_graph_translation_result(g, text, status, issue_name, result)
+    c.free((cast: (@) text))
+    return: status
+end: lmx_graph_system_translate
 
 # The native entry of `sys\check`, by the one convention of an installed entry (as a generated method's): the frame of the
 # call is opened as for any method, the formal `target` is read by its name, and the check's answer is the result.
-fn: lmx_graph_system_check_entry (@: owner; @@: refs; size_t: nargs; @: dest; @@: out; c.LmxArena@: arena; c.Lmx@: code; c.LmxWalkValue@: input; c.LmxWalkValue@: result) int
+fn: lmx_graph_system_source_entry (@: owner; @: dest; @@: out; c.LmxArena@: arena; c.Lmx@: code; c.LmxWalkValue@: result; int: translate) int
     c.LmxGraph@: g 0
     c.LmxGraphFrame: frame
     c.Lmx@: target 0
@@ -16282,38 +16369,35 @@ fn: lmx_graph_system_check_entry (@: owner; @@: refs; size_t: nargs; @: dest; @@
         return: status
     status := lmx_graph_system_address(g, code, c.lmx_graph_word_of(g, c.lmx_graph_intern("target", 6U)), @ target)
     if: status = 0
-        status := lmx_graph_system_check(g, target, result)
+        if: translate = 0
+            status := lmx_graph_system_check(g, target, result)
+        else:
+            status := lmx_graph_system_translate(g, target, result)
+        ---
     status := lmx_graph_work_finish(g, @ frame, status)
     if: status != 0
         return: status
     return: c.lmx_call_result_value(arena, code, result, dest, out, result)
+end: lmx_graph_system_source_entry
+
+fn: lmx_graph_system_check_entry (@: owner; @@: refs; size_t: nargs; @: dest; @@: out; c.LmxArena@: arena; c.Lmx@: code; c.LmxWalkValue@: input; c.LmxWalkValue@: result) int
+    return: lmx_graph_system_source_entry(owner, dest, out, arena, code, result, 0)
 end: lmx_graph_system_check_entry
 
-# Make the system level of the traversal of root: `sys` holding the declaration `fn: check (@: target) lmx` with an empty
-# code, the kernel's entry installed on the declaration (lmx_graph_fn_make gives it to the method it creates). With no
-# entry the empty code returns nothing, so the call fails rather than answering success. 0, or 1.
-fn: lmx_graph_system_open (c.LmxGraph@: g; c.Lmx@: root) int
+fn: lmx_graph_system_translate_entry (@: owner; @@: refs; size_t: nargs; @: dest; @@: out; c.LmxArena@: arena; c.Lmx@: code; c.LmxWalkValue@: input; c.LmxWalkValue@: result) int
+    return: lmx_graph_system_source_entry(owner, dest, out, arena, code, result, 1)
+end: lmx_graph_system_translate_entry
+
+# Declare a system source operation as an ordinary method with one address.
+fn: lmx_graph_system_member (c.LmxGraph@: g; c.Lmx@: system; size_t: slot; char@: spelling; size_t: width; c.LmxPrimitiveEntry: entry; const: (char@: symbol)) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
-    char@: w_sys c.lmx_graph_intern("sys", 3U)
-    char@: w_check c.lmx_graph_intern("check", 5U)
-    char@: w_target c.lmx_graph_intern("target", 6U)
-    c.Lmx@: level 0
-    c.Lmx@: system 0
-    c.Lmx@: decl 0
+    c.Lmx@: decl c.lmx_graph_lmx(g, system, 4U)
     c.Lmx@: args 0
     c.Lmx@: code 0
     c.Lmx@: pointer 0
     @: formal void 0
-    if: state = 0 || w_sys = 0 || w_check = 0 || w_target = 0
-        return: 1
-    level := c.lmx_graph_lmx(g, 0, 1U)
-    if: level = 0
-        return: 1
-    system := c.lmx_graph_lmx(g, level, 1U)
-    if: system = 0 || c.lmx_graph_name_address(g, (cast: (@) system), w_sys) != 0
-        return: 1
-    decl := c.lmx_graph_lmx(g, system, 4U)
-    if: decl = 0 || c.lmx_graph_name_address(g, (cast: (@) decl), state\w_fn) != 0
+    char@: w_target c.lmx_graph_intern("target", 6U)
+    if: decl = 0 || w_target = 0 || c.lmx_graph_name_address(g, (cast: (@) decl), state\w_fn) != 0 || c.lmx_graph_put_in(g, system, slot, (cast: (@) decl)) != 0
         return: 1
     args := c.lmx_graph_lmx(g, decl, 1U)
     code := c.lmx_graph_lmx(g, decl, 0U)
@@ -16322,20 +16406,31 @@ fn: lmx_graph_system_open (c.LmxGraph@: g; c.Lmx@: root) int
         return: 1
     if: c.lmx_graph_leaf_write(g, pointer, 0, @ formal) != 0 || c.lmx_graph_name_address(g, formal, w_target) != 0
         return: 1
-    if: c.lmx_graph_put_in(g, args, 0U, formal) != 0 || c.lmx_graph_put_in(g, decl, 0U, c.lmx_graph_word(g, "check", 5U)) != 0
+    if: c.lmx_graph_put_in(g, args, 0U, formal) != 0 || c.lmx_graph_put_in(g, decl, 0U, c.lmx_graph_word(g, spelling, width)) != 0
         return: 1
     if: c.lmx_graph_put_in(g, decl, 1U, (cast: (@) args)) != 0 || c.lmx_graph_put_in(g, decl, 2U, c.lmx_graph_word(g, "lmx", 3U)) != 0
         return: 1
-    if: c.lmx_graph_put_in(g, decl, 3U, (cast: (@) code)) != 0 || c.lmx_graph_put_in(g, system, 0U, (cast: (@) decl)) != 0
+    if: c.lmx_graph_put_in(g, decl, 3U, (cast: (@) code)) != 0
         return: 1
-    if: c.lmx_graph_put_in(g, level, 0U, (cast: (@) system)) != 0
-        return: 1
-    if: c.lmx_native_install((cast: (c.LmxArena@) g\arena), decl, (cast: (c.LmxPrimitiveEntry) c.lmx_graph_system_check_entry), 0, 0, "lmx_graph_system_check_entry", 0, 0) != 0
-        return: 1
-    # The rows come first: from here the level and everything under it are held.
-    if: c.lmx_graph_space_put(g, root, lmx_graph_system_key(), (cast: (@) level)) != 0 || c.lmx_graph_space_put(g, level, w_sys, (cast: (@) system)) != 0
+    if: c.lmx_native_install((cast: (c.LmxArena@) g\arena), decl, entry, 0, 0, symbol, 0, 0) != 0
         return: 1
     return: (cast: (int) (lmx_graph_space_declare(g, system, decl) != 0))
+end: lmx_graph_system_member
+
+fn: lmx_graph_system_open (c.LmxGraph@: g; c.Lmx@: root) int
+    char@: w_sys c.lmx_graph_intern("sys", 3U)
+    c.Lmx@: level c.lmx_graph_lmx(g, 0, 1U)
+    c.Lmx@: system 0
+    if: c.lmx_graph_state() = 0 || w_sys = 0 || level = 0
+        return: 1
+    system := c.lmx_graph_lmx(g, level, 2U)
+    if: system = 0 || c.lmx_graph_name_address(g, (cast: (@) system), w_sys) != 0
+        return: 1
+    if: c.lmx_graph_put_in(g, level, 0U, (cast: (@) system)) != 0 || c.lmx_graph_space_put(g, root, lmx_graph_system_key(), (cast: (@) level)) != 0 || c.lmx_graph_space_put(g, level, w_sys, (cast: (@) system)) != 0
+        return: 1
+    if: lmx_graph_system_member(g, system, 0U, "check", 5U, (cast: (c.LmxPrimitiveEntry) c.lmx_graph_system_check_entry), "lmx_graph_system_check_entry") != 0
+        return: 1
+    return: lmx_graph_system_member(g, system, 1U, "translate", 9U, (cast: (c.LmxPrimitiveEntry) c.lmx_graph_system_translate_entry), "lmx_graph_system_translate_entry")
 end: lmx_graph_system_open
 
 # The contracts of the receivers fn and sub (Codex 0605/0615, c5: ordinary signatures the one binder takes from the

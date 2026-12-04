@@ -1636,7 +1636,7 @@ fn: decl_call (c.FILE@: f) int
         return: 1
     if: c.fputs("\nprototype:\n    # Borrow only initialized complete Values, explicit graph addresses and a\n    # selected physical Place. Restore the checkpoint before scratch/free.\n    fn: lmx_execution_roots_mark (@: LmxArena arena) @: LmxExecutionRoots\n    fn: lmx_execution_roots_push (@: LmxArena arena; @: LmxExecutionRoots roots; @: void values; size_t: value_count; @@: void refs; size_t: ref_count; @: void held; @: void place) void\n    fn: lmx_execution_roots_restore (@: LmxArena arena; @: LmxExecutionRoots mark) void\n    fn: lmx_execution_roots_remove (@: LmxArena arena; @: LmxExecutionRoots roots) void\nend: prototype\n", f) < 0
         return: 1
-    if: c.fputs("\nprototype:\n    # Arena-owned native installations; descriptor reads create and execute nothing.\n    fn: lmx_native_descriptor (@: LmxArena arena; @: Lmx code) @: Lmx\n    fn: lmx_native_entry (@: LmxArena arena; @: Lmx code) LmxPrimitiveEntry\n    fn: lmx_native_bind (@: LmxArena arena; @: Lmx code; @: Lmx descriptor) int\n    fn: lmx_native_attach_prepare (@: LmxArena arena; @: LmxArena other) int\n    fn: lmx_native_attach_move (@: LmxArena arena; @: LmxArena other) void\n    fn: lmx_native_drop (@: LmxArena arena; @: void lo; @: void hi) void\n    fn: lmx_native_table_set (@: LmxNativeTable table; @: Lmx code; @: Lmx descriptor) int\n    fn: lmx_native_table_dispose (@: LmxNativeTable table) void\n    fn: lmx_native_publish (@: LmxArena arena; @: LmxNativeTable pending) int\nend: prototype\n", f) < 0
+    if: c.fputs("\nprototype:\n    # Arena-owned native installations; descriptor reads create and execute nothing.\n    fn: lmx_native_variant (@: LmxArena arena; @: Lmx code) @: Lmx\n    fn: lmx_call_prim_values_variant (@: LmxArena arena; @: Lmx code; @: Lmx data; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context; @@: void origins; @: int private_flags; size_t: origin_count; @: Lmx variant) int\n    fn: lmx_native_descriptor (@: LmxArena arena; @: Lmx code) @: Lmx\n    fn: lmx_native_entry (@: LmxArena arena; @: Lmx code) LmxPrimitiveEntry\n    fn: lmx_native_bind (@: LmxArena arena; @: Lmx code; @: Lmx descriptor) int\n    fn: lmx_native_attach_prepare (@: LmxArena arena; @: LmxArena other) int\n    fn: lmx_native_attach_move (@: LmxArena arena; @: LmxArena other) void\n    fn: lmx_native_drop (@: LmxArena arena; @: void lo; @: void hi) void\n    fn: lmx_native_table_set (@: LmxNativeTable table; @: Lmx code; @: Lmx descriptor) int\n    fn: lmx_native_table_dispose (@: LmxNativeTable table) void\n    fn: lmx_native_publish (@: LmxArena arena; @: LmxNativeTable pending) int\nend: prototype\n", f) < 0
         return: 1
     return: 0
 end: decl_call
@@ -2381,7 +2381,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     char@@: implements_names c.calloc(78U, sizeof(char@))
     char@@: copy_names c.calloc(32U, sizeof(char@))
     char@@: merge_names c.calloc(25U, sizeof(char@))
-    char@@: call_names c.calloc(30U, sizeof(char@))
+    char@@: call_names c.calloc(32U, sizeof(char@))
     char@@: post_names c.calloc(23U, sizeof(char@))
     char@@: clock_names c.calloc(7U, sizeof(char@))
     char@@: deadline_names c.calloc(3U, sizeof(char@))
@@ -3208,6 +3208,8 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     call_names[27] := "lmx_native_table_set"
     call_names[28] := "lmx_native_table_dispose"
     call_names[29] := "lmx_native_publish"
+    call_names[30] := "lmx_native_variant"
+    call_names[31] := "lmx_call_prim_values_variant"
     merge_names[0] := "lmx_merge_add_width"
     merge_names[1] := "lmx_merge_owned"
     merge_names[2] := "lmx_merge_profiles_owned"
@@ -3709,7 +3711,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_merge_owned", merge_names, 25, 0) != 0
         return: 1
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_call", call_names, 30, 0) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_call", call_names, 32, 0) != 0
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_post", post_names, 23, 0) != 0
         return: 1

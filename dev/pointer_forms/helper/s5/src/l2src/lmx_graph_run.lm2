@@ -10088,10 +10088,13 @@ fn: lmx_graph_invoke_selected (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; c.Lmx
     c.LmxExecutionRoots: data_roots
     c.LmxExecutionRoots: supplied_roots
     c.LmxExecutionRoots: description_roots
+    c.LmxExecutionRoots: variant_roots
     c.LmxExecutionRoots@: roots_mark 0
     @: destination void 0
     @: result_abi void 0
     @: result_source void 0
+    c.Lmx@: variant 0
+    c.LmxArena@: variant_owner 0
     int: result_type c.LMX_TYPE_NONE
     size_t: width 0U
     size_t: supplied_width 0U
@@ -10112,6 +10115,10 @@ fn: lmx_graph_invoke_selected (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; c.Lmx
     status := lmx_graph_call_levels(g, data, body)
     if: status != 0
         return: status
+    # A method's entry executes its own CODE part. Explicit call(F) chooses F itself.
+    # A place-demanding operator and structural results still use the interpreter here.
+    if: selection = 0 && (c.lmx_graph_method(g, code) = 0 || body = c.lmx_graph_method_code(g, code)) && ((result = 0 && result_description = 0) || c.lmx_graph_method(g, code) != 0)
+        variant := c.lmx_native_variant(g\arena, code)
     c.lmx_walk_value_clear(@ result_value)
     c.lmx_walk_value_clear(@ destination_value)
     width := lmx_graph_formal_width(g, data)
@@ -10140,6 +10147,9 @@ fn: lmx_graph_invoke_selected (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; c.Lmx
     roots_mark := c.lmx_execution_roots_mark(g\arena)
     c.lmx_execution_roots_push(g\arena, @ supplied_roots, (cast: (@) supplied), (cast: (size_t) (supplied != 0)) * count, actuals, (cast: (size_t) (actuals != 0)) * count, (cast: (@) body), 0)
     c.lmx_execution_roots_push(g\arena, @ data_roots, 0, 0U, 0, 0U, (cast: (@) data), 0)
+    if: variant != 0
+        variant_owner := c.lmx_range_home(g\arena, (cast: (@) code))
+        c.lmx_execution_roots_push(variant_owner, @ variant_roots, 0, 0U, 0, 0U, (cast: (@) variant), 0)
     # The selected block stays live from its selection until the frame holds it (lmx_gc_graph_frames marks the frame's).
     if: result_description != 0
         c.lmx_execution_roots_push(g\arena, @ description_roots, 0, 0U, 0, 0U, (cast: (@) result_description), 0)
@@ -10195,12 +10205,7 @@ fn: lmx_graph_invoke_selected (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; c.Lmx
     if: status = 0
         c.lmx_execution_roots_push(g\arena, @ result_roots, (cast: (@) (@ result_value)), 1U, refs, width, (cast: (@) code), 0)
         c.lmx_execution_roots_push(g\arena, @ destination_roots, (cast: (@) (@ destination_value)), 1U, 0, 0U, 0, 0)
-        # A method entry compiles its CODE part, not the descriptor's own
-        # metadata fields. Explicit call(F) selects F itself as CODE; only a
-        # matching selected body may use the method's installed entry.
-        # The entry of a native body receives values, not the description of a place that is made on demand: a call with one
-        # runs the same body by the interpreter.
-        if: selection = 0 && c.lmx_native_entry(g\arena, code) != 0 && (c.lmx_graph_method(g, code) = 0 || body = c.lmx_graph_method_code(g, code)) && ((result = 0 && result_description = 0) || c.lmx_graph_method(g, code) != 0)
+        if: variant != 0
             if: result != 0 && reference_result = 0
                 destination := c.lmx_walk_result_storage(g\arena, result_type, (cast: (const: c.LmxScalarABI@) result_abi), 0, result_source, @ destination_value)
                 if: destination = 0
@@ -10211,7 +10216,7 @@ fn: lmx_graph_invoke_selected (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; c.Lmx
                 # Unsupplied DATA declarations are not extra native actuals.
                 # Sparse named bindings keep their physical indices; the
                 # entry's frame reads the remaining defaults from DATA.
-                status := c.lmx_call_prim_values(g\arena, code, data, native_refs, supplied_width, destination, @ returned, values, @ result_value)
+                status := c.lmx_call_prim_values_variant(g\arena, code, data, native_refs, supplied_width, destination, @ returned, values, @ result_value, 0, 0, 0U, variant)
                 if: status = 0 && result != 0
                     if: reference_result != 0
                         status := lmx_graph_result_receive(g, code, @ result_value)
@@ -10234,6 +10239,8 @@ fn: lmx_graph_invoke_selected (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; c.Lmx
         if: status = 0
             c.memcpy((cast: (@) out), (cast: (const: @) (@ result_value)), c.sizeof(c.LmxWalkValue))
     ---
+    if: variant != 0
+        c.lmx_execution_roots_remove(variant_owner, @ variant_roots)
     c.lmx_execution_roots_restore(g\arena, roots_mark)
     c.free((cast: (@) refs))
     c.free((cast: (@) native_refs))

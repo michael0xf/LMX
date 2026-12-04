@@ -1,0 +1,184 @@
+ccbbad58b|2026-12-04|Keep Graph native variants through nested actual admission
+76bced702|2026-12-04|Bind Graph scalar arguments through the selected native ABI
+38c6cde1f|2026-12-04|Keep Graph native scalar results on the compiled ABI
+740b70f49|2026-12-04|Retain the selected native variant through Graph dispatch
+f918f8f16|2026-12-03|Translate an addressed Graph body to L1 through the shared emitter
+ff3f014b7|2026-12-03|Preserve ordinary call argument boundaries and resolve names first
+aa6e8fad6|2026-12-03|Clarify explicit C member access in the short L1 rules
+c7b0f4c32|2026-12-03|Check proven call names and argument admission in Graph
+7cfc44ba6|2026-12-03|Return structured diagnostics from the system check
+f41bf89f2|2026-12-03|Check proven explicit call targets before emitting Graph L1
+b27c79936|2026-12-03|Restore dense numeric array literals in native Graph images
+933f68ac3|2026-12-03|Preserve numeric types through Expression operators
+f7c6a33d5|2026-12-03|html
+fc748d79d|2026-12-03|Evaluate declarations in expression value positions
+61d6c31e7|2026-12-03|Evaluate assignment expressions in the receiving scope
+bca13533e|2026-12-03|Evaluate conditional expressions and unary updates
+c2391af1c|2026-12-03|Apply separated signs in typed literal admission
+a789cf655|2026-12-03|Tokenize expression signs and normalize grouped values
+fb2f7caa2|2026-12-03|Keep shared LMX plan independent of agent assignments
+a81c9d1ee|2026-12-03|Clarify pointer-only field access in L1
+ee8568e79|2026-12-03|Explain address and path operators in the C subset rule
+a1d64b595|2026-12-03|State the C expression subset in the short LMX rules
+7ab89aaad|2026-12-03|Merge remote-tracking branch 'origin/main'
+7440f547c|2026-12-03|Record the sys compile argument and receiver boundary
+04f77dc7a|2026-12-03|Admit explicit LMX model pointers at the selected declaration
+735f415f8|2026-12-03|Bump site version to v39
+18ce39f67|2026-12-03|Defer written admission to the selected LMX call
+af5dcb6b5|2026-12-03|Hand off the outstanding compile argument check to Sol
+9e18ec101|2026-12-03|Document explicit structure addresses and ordinary argument grouping
+f5b13e050|2026-12-03|Preserve source breaks and show missing search notice
+aef323115|2026-12-03|Apply the explicit structure reference patch to the HTML books
+9de363b4f|2026-12-03|Check declarations from the selected LMX call
+e5e5842a6|2026-12-03|[codex] Commit and push changes after syncing the LMX mirrors
+ab553150b|2026-12-03|Read grouped references through shared launch operands
+a75be171b|2026-12-03|html
+56c87d296|2026-12-03|Merge remote-tracking branch 'origin/main'
+5dabe9178|2026-12-03|Record shared s5 operator-boundary verification
+f9938ec75|2026-12-03|html
+f59d0868e|2026-12-03|task
+d4d7c9866|2026-12-03|Verify P0 segment boundaries in parser expectations
+a5c23d3df|2026-12-03|Merge remote-tracking branch 'origin/wip/astra-expression-20261203'
+143cbee64|2026-12-03|[haiku] docs/tasks/3-Dec-2026-3: LMX-html-clarity patch (not applied)
+03f9701c1|2026-12-03|Merge remote-tracking branch 'origin/main'
+72e4b34e1|2026-12-03|Make project-wide access to helpers explicit
+633e7438c|2026-12-03|[codex] Publish LMX site files from the Bitbucket mirror
+54e764d12|2026-12-03|Keep shared agent rules independent of assignments
+bd7f6c265|2026-12-03|Align Sonnet and Haiku assignments with Sol
+44a88cdee|2026-12-03|Document Sol leadership and lmx-dev build routing
+5134820c9|2026-12-03|to_sol.md
+6a5af7aca|2026-12-03|Keep Sol's standing instructions separate from Astra's handoff
+768dd0920|2026-12-03|Merge remote-tracking branch 'origin/main'
+8a1b3b7b7|2026-12-03|Give Sol the first build, self-checks and MCP verification
+2294c6a6b|2026-12-03|Honor comma boundaries when grouping graph operands
+7a09daa62|2026-12-03|[codex] Protect localized catalog and grammar in mirror sync
+55f073fff|2026-12-03|[docs] Hand verified s5expr02 build and remaining comma case to Sol
+bc2460230|2026-12-03|[s5] Rename reserved local in lmx_expr_builtin
+f0ce4d429|2026-12-03|[docs] Record final s5p0seg3 and s5expr01 build results for Sol
+ae0b1a1f3|2026-12-03|Merge remote-tracking branch 'origin/main'
+c866f9344|2026-12-03|[docs] Hand Astra work to Sol with Sonnet and Haiku
+640d0b849|2026-12-03|html
+d60836277|2026-12-03|[wip] Preserve the s5expr01 single-right Expression candidate
+305cee9fd|2026-12-03|[wip] Preserve the s5p0seg3 root and region parser candidate
+a6e144fe2|2026-12-03|[mcp] Verify each catalogue reply against its Markdown source
+b2da474f8|2026-12-03|[s5] Evaluate singleton value groups and segment bracket expressions
+6460fe901|2026-12-03|[docs] Clarify structural operator matching and verify live MCP
+5e5f203d8|2026-12-03|[codex] Migrate legacy flat call arguments without changing their P0 trees
+7a49ea714|2026-12-03|[docs] Define block and expression boundaries at every document root
+37aab815e|2026-12-03|[codex] Group compact frame segments with the common P0 parser
+5d2d70c2e|2026-12-03|[test] Check P0 segments and the arguments of all four call spellings
+8061ea116|2026-12-03|[docs] Require common semicolon segments and four equivalent calls in plan v3
+91969a049|2026-12-03|[docs] Record the exact P0 tree for f(1;2)
+040554ccf|2026-12-03|[docs] Align expression examples, designs and MCP rules with grouping checks
+0ef76dad8|2026-12-03|[docs] Integrate the supplied expression grouping corrections
+79d88e7c3|2026-12-03|[docs] Archive the supplied December 3 expression grouping patch and review
+a823f1472|2026-12-03|[codex] Use field addresses without extra parentheses and require grouped operands
+5c679327e|2026-12-03|[codex] Plan general expression grouping and trace address operands
+98a1ec601|2026-12-03|[codex] Verify the compile argument example with a duplicate in selected code
+dc6e1f2c9|2026-12-03|[codex] Check generated native method scope and record the 665-program run
+78e17fead|2026-12-03|[codex] Document the address argument to sys compilation
+01eb85605|2026-12-03|[codex] Clarify how sys compilation follows selected calls
+9eecdaa73|2026-12-03|[codex] Check stored descriptors separately from selected calls
+990cf529b|2026-12-03|[codex] Validate selected call chains across changes to the graph
+14325f8eb|2026-12-03|[codex] Record live MCP verification against the edited specification
+4adffa528|2026-12-03|[codex] Resolve rebound call targets used in physical field writes
+90cd3c4a4|2026-12-03|[codex] Validate sibling calls and computed selectors before emitting L1
+4ea8fc330|2026-12-03|[codex] Cover calls into a sibling with duplicate DATA declarations
+c44104803|2026-12-03|[codex] Compile known calls before emission and evaluate occurrence selectors once
+f00f5ea46|2026-12-03|[codex] Preserve repeated graph fields and check declarations on selected calls
+b063e87c5|2026-12-03|[codex] Verify all 83 MCP rules against their document sections
+a944ba860|2026-12-03|[codex] Verify the common s5 transfer and document the eight-second warm build
+df86bea53|2026-12-03|[codex] Link MCP verification commands through the validated document path
+a7b56f585|2026-12-03|[codex] Check redeclarations in the selected call and retain unused graph fields
+192dd455e|2026-12-03|html
+8ae3f6daa|2026-12-03|[codex] Record live MCP and reference parity after the documentation update
+1b5e9d5de|2026-12-03|[codex] Expect both raw fields in the unused Owner acceptance case
+c641d454c|2026-12-03|[codex] Transfer verified pointer indexing to common s5
+340f3f51b|2026-12-03|[codex] Transfer verified copy, merge and received DATA handling to common s5
+b6e198df4|2026-12-03|[codex] Transfer verified lmx-link handling to common s5
+c648c118e|2026-12-03|Verify pointer indexing across the private s5 suite and supply the writer transfer
+e4fd050e4|2026-12-03|Check declarations at call use and preserve repeated graph fields
+e1b7cb3b1|2026-12-03|Condense the short reference and verify documentation links and example coverage
+15eb6006a|2026-12-03|Integrate the December 3 books and correct call DATA in the S2 review
+ca0c4971e|2026-12-03|Archive the December 3 unified documentation patch as supplied
+f4f5ef690|2026-12-03|Finish queued s5 builds promptly when a prerequisite fails
+4be096f8b|2026-12-03|Record the full shallow copy comparison and reproduce pointer array indexing
+0a314045a|2026-12-03|Verify typed absence, trace DATA and receiver limits, and hand off the private build
+50642a97c|2026-12-03|Verify shared scalar storage and preserve typed absence across call transport
+a7967fa10|2026-12-03|Confirm all previous wide passes and measure canonical DATA behavior
+dfc1dc72a|2026-12-03|Verify merged aliases in all modes and prepare retained scalar storage
+d3b47bc75|2026-12-03|html
+cee146c43|2026-12-03|Check prior link programs and preserve observed results for revised merge inputs
+b151658a1|2026-12-03|Preserve enclosing slot names in the private deep merge candidate
+ce479c6ee|2026-12-03|Verify nested composition, explicit calls and GC on c1calls1
+15c3facd1|2026-12-03|Record call reception and application compatibility on c1data1
+e256257cf|2026-12-03|Show where the full s5 header-generator build spends its fourteen minutes
+dd1292a78|2026-12-03|Replay nested copy sources and explicit DATA calls and add cycle and GC controls
+0d65cdb79|2026-12-03|Admit expanded composition sources and preserve reproducers for call-time DATA
+e57d9fdfd|2026-12-03|Distinguish nested link fields and whole pointers and pin the explicit DATA call
+a186420d6|2026-12-03|Pin copied DATA result and duplicate-name behavior before changing call reception
+0df370721|2026-12-03|Preserve graph layout on deferred group initialization and pin DATA lifetime controls
+eb7c77412|2026-12-03|Preserve written compositions until reception and reproduce both shallow-copy checkpoints
+2cf92af03|2026-12-03|Verify the seven-second public s5 replay and run the nine DATA controls in three modes
+fa8d090c0|2026-12-03|Record who resumed the courier and Opus for the December 3 handoff
+480985bd9|2026-12-03|Run s5 checks from tracked tools and pin the wide runner for all four parts
+77fa03139|2026-12-03|Fix expectations for copy-produced DATA arguments and deep merge source count
+e25f906e1|2026-12-03|Deliver the verified 15-file s5 writer overlay and record the Opus handoff
+f33a8aca4|2026-12-03|Verify 665 broad programs and preserve every accepted a4e and c5joint3 pass
+fb91bb981|2026-12-03|Pin DATA reception, source parents and receiving-slot names for shallow copy
+bce9c4762|2026-12-03|Specify shallow copy slot identity and pin thirteen receiver cases before implementation
+b8167c27e|2026-12-03|Preserve argument effect order and evaluate indexed LMX operators on demand
+a3b8a0eb9|2026-12-03|Group ordinary call arguments with the shared expression planner
+502fc0530|2026-12-03|Point MCP users to the verified short s5 build command
+7772900c5|2026-12-03|Pin indexed operator occurrences and the order of computed arguments
+f2279d87c|2026-12-03|Resume linked operands at their lexical source and defer unused sides
+57c0283af|2026-12-03|Recognize prefix and suffix operators before rejecting a scalar assignment
+ae92de496|2026-12-03|Execute selected operator operands in their caller and preserve grouped data
+49b4166b9|2026-12-03|Pin lexical origin and demand of linked operator operands
+e5a699e45|2026-12-03|Read structure slots and preserve grouped operand and array result types
+737328db4|2026-12-03|Preserve array result contracts and completed declaration boundaries
+66c04ccbc|2026-12-03|Execute compound writes once and resolve ready operator priorities
+71cc6e41d|2026-12-03|Pin compound assignment and operand priority outcomes before execution
+efdad3099|2026-12-03|Resolve rectangular Array coordinates and preserve indexed Structure tests
+3cd8f4695|2026-12-03|Pin single-evaluation controls for compound index writes
+63e59946c|2026-12-03|Verify 665 programs and retain all 394 accepted cases after reviewed migrations
+1e08ed05f|2026-12-03|Preserve compound assignment tokens in P0 and isolate canonical link execution
+051c49afb|2026-12-03|Pin coordinate, shape and indexed write controls before the kernel run
+8350979e6|2026-12-03|Preserve the declared operand of a named actual and verify all 20 migrations
+d7c519627|2026-12-03|Classify link operators by their declared templates and ready priority
+f95ded300|2026-12-03|Preserve lexical origins of spliced link fields and prove pointer shapes
+3bb4a97df|2026-12-03|Pin whole declaration arguments and explicit group boundaries
+2d570b4db|2026-12-03|Pin operator template admission and competing priorities before runtime selection
+0f4fe7617|2026-12-03|Keep the selected dereferenced destination live across the right operand
+edcf5263a|2026-12-03|Resume structural argument binding at the reached link occurrence
+c96086425|2026-12-03|Confirm migrated call and address cases in three Graph modes
+75e5df6de|2026-12-03|Resume a stopped s5 Graph build from verified upstream products
+35854f6a3|2026-12-03|Pin operator selection separately from its callable body
+d648afbe4|2026-12-03|Migrate declaration argument formals and explicit target addresses
+f1e2fff0e|2026-12-03|Pin explicit dereference places before the new selector is run
+cc2461e55|2026-12-03|Pin stream position and lexical scope before the candidate run
+607df2dcb|2026-12-03|Implement checked link to raw address array reception
+134306c07|2026-12-03|Distinguish live array elements from declaration syntax in graph witnesses
+bdb768f19|2026-12-03|Pin directed address-array and ordered argument stream graph checks
+8e686d6c7|2026-12-03|Receive physical and named lmx formals through the checked link boundary
+ffc2f0a83|2026-12-03|Evaluate typed link array literals when their declaration is reached
+b4a5151be|2026-12-03|Pin prefix and producer effects before resuming a link occurrence
+ff1b43a14|2026-12-03|Pin typed link array and formal expectations before the producer run
+d7b79eeb9|2026-12-03|Record the full graph comparison for local lmx links
+961c134ef|2026-12-03|Implement typed local lmx links and verify shared targets across graph modes
+49f24740f|2026-12-03|Close nested method bodies in the link acceptance sources
+fd50e7673|2026-12-03|Recognize a completed direct full build from all five stage receipts
+55b66cc54|2026-12-03|Verify the integrated s5 candidate against all 665 programs and update the handoff
+a80e9b17e|2026-12-02|Dispatch bare control words before ordinary CODE value lookup
+e3d1273df|2026-12-02|Resolve model pointer formals in their declaration scope and preserve raw callers
+e3fd34615|2026-12-02|Resolve the address of a returned LMX link to its original structure
+e8b971c3e|2026-12-02|Fix selected for-header steps and verify the 900-second timeout
+05a0cc68e|2026-12-02|29.12: read a reached CODE word in the executing scope
+128b4e5e5|2026-12-02|29.12: verify result types and pin source controls before candidate runs
+d911d02ff|2026-12-02|29.12: verify two PNX refusals and migrate two lm2 pointer fixtures
+db9d210ac|2026-12-02|29.12: compare all 665 retained DATA graph rows against a4e
+749fc1d45|2026-12-02|29.12: verify structural lmx return admission and effects
+1f82d70b5|2026-12-02|29.12: retain admitted pointer places across nested DATA calls
+2502b6f69|2026-12-02|Pin graph oracles for three explicit Structure addresses
+aec7fdabf|2026-12-02|Verify Structure pointer addresses and revise the P1.2 array design
+2752b911d|2026-12-02|[codex] Pin 29.12 follow-up observations and design the lmx-link step

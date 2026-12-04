@@ -6859,10 +6859,15 @@ edges от входа; NUMBER с уже доказанным exact scalar ABI п
    При предварительной проверке вычисляемых аргументов Graph удерживает выбранные варианты
    внешнего и вложенных именованных вызовов до исполнения. Проверка и приём значения читают
    скалярные `args` и `returns` из этих вариантов, в том числе у вызова внутри группы.
-   Составные формалы, структурные результаты и статические требования к DATA остаются открыты.
+   Указательный формал, описываемый конструкторами указателя и Array над примитивными типами,
+   берёт полный TypeRef, имя и позицию из `args` выбранного варианта. Проверены указатель на
+   скаляр, указатель на Array фиксированной формы и сигнатура с указателем и скаляром. Готовое
+   умолчание из живого DATA используется при совпадении полного TypeRef.
+   Остальные составные формалы, структурные результаты и статические требования к DATA остаются открыты.
    [Проверка сохранённого варианта](steps/witnesses/expression-grouping-20261203/README.md#held-native-variant) · [Проверка результата после правки](steps/witnesses/expression-grouping-20261203/README.md#compiled-result-abi)
    · [Проверка аргумента после правки](steps/witnesses/expression-grouping-20261203/README.md#compiled-argument-abi)
    · [Проверка вложенных вызовов](steps/witnesses/expression-grouping-20261203/README.md#held-nested-native-call)
+   · [Проверка указательного формала](steps/witnesses/expression-grouping-20261203/README.md#compiled-pointer-argument)
    У выбранного варианта удерживать также его существующий static place_spec и передавать его явно
    в LmxCallPlaces.requirements до DATA admission. SourceName.place_spec по одному адресу code не
    представляет несколько бинарных вариантов; null spec выбранного native не означает live fallback.

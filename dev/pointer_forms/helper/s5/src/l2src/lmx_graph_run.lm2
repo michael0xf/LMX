@@ -2895,7 +2895,7 @@ fn: lmx_graph_compiled_row_source (c.LmxGraph@: g; c.Lmx@: data; c.LmxGraphInput
     size_t: physical 0U
     c.Lmx@: holder lmx_graph_data_holder(lmx_graph_received(g, data), data, input\slot, @ physical, 0)
     @: live void c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, holder, physical))
-    if: lmx_graph_retained_scalar_type(g, live) = lmx_graph_retained_scalar_type(g, witness)
+    if: lmx_graph_compiled_argument_type(g, live) = lmx_graph_compiled_argument_type(g, witness)
         return: live
     return: witness
 end: lmx_graph_compiled_row_source
@@ -12839,15 +12839,43 @@ fn: lmx_graph_compile_return_word (c.LmxGraph@: g; c.Lmx@: code) char@
     return: word
 end: lmx_graph_compile_return_word
 
-# A physical Graph input comes from the same binding name and scalar TypeRef
-# as its live row. An initializer is neither read nor captured here.
-# 0: no input; 1: direct scalar input; 2: a contract this producer cannot encode.
-fn: lmx_graph_compile_argument (c.LmxGraph@: g; c.Lmx@: data; size_t: slot; int: structural; char@@: name; char@@: word) int
+fn: lmx_graph_compiled_argument_type (c.LmxGraph@: g; @: raw) c.Lmx@
+    c.Lmx@: reference lmx_graph_formal_pointer_type(g, raw)
+    if: reference != 0
+        return: reference
+    return: lmx_graph_retained_scalar_type(g, raw)
+end: lmx_graph_compiled_argument_type
+
+# These constructors contain only TypeRefs. A program model would require the
+# identity of a graph object, so the emitter cannot rebuild it as a type here.
+fn: lmx_graph_compilable_pointer (c.LmxGraph@: g; c.Lmx@: description) int
+    int: constructor 0
+    c.Lmx@: element 0
+    if: c.lmx_types_level(g\arena, description, @ constructor, 0, 0, @ element) = 0 || constructor != c.LMX_TYPE_CTOR_POINTER
+        return: 0
+    while: element != 0
+        description := element
+        if: c.lmx_types_level(g\arena, description, @ constructor, 0, 0, @ element) = 0
+            return: 0
+        if: constructor = c.LMX_TYPE_CTOR_NONE
+            size_t: row c.lmx_types_row_of(description)
+            return: (cast: (int) (c.lmx_types_row_description(g\arena, row) = description))
+        if: constructor != c.LMX_TYPE_CTOR_POINTER && constructor != c.LMX_TYPE_CTOR_ARRAY
+            return: 0
+    ---
+    return: 1
+end: lmx_graph_compilable_pointer
+
+# A physical Graph input comes from the live binding name and TypeRef. No
+# initializer is read or captured. 0: no input; 1: scalar; 2: unsupported;
+# 3: pointer whose TypeRef can be reconstructed from the compiled description.
+fn: lmx_graph_compile_argument (c.LmxGraph@: g; c.Lmx@: data; size_t: slot; int: structural; char@@: name; char@@: word; c.Lmx@@: description) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     @: record void c.lmx_graph_get_in(g, data, slot)
     int: place 0
     name[0] := 0
     word[0] := 0
+    description[0] := 0
     if: lmx_graph_composition_field(g, record) != 0 || lmx_graph_marked_count(g, data, slot) != 0U
         return: 2
     @: raw void c.lmx_graph_binding_leaf(g, record)
@@ -12857,9 +12885,15 @@ fn: lmx_graph_compile_argument (c.LmxGraph@: g; c.Lmx@: data; size_t: slot; int:
             return: 0
         return: 2
     ---
-    c.Lmx@: description lmx_graph_retained_scalar_type(g, raw)
-    char@: spelling c.lmx_graph_description_head(description)
-    if: spelling = 0 || c.lmx_graph_row_description(g, spelling) != description
+    c.Lmx@: type lmx_graph_compiled_argument_type(g, raw)
+    if: type = 0
+        return: 2
+    if: lmx_graph_compilable_pointer(g, type) != 0
+        description[0] := type
+        return: 3
+    ---
+    char@: spelling c.lmx_graph_description_head(type)
+    if: spelling = 0 || c.lmx_graph_row_description(g, spelling) != type
         return: 2
     word[0] := spelling
     return: 1
@@ -12896,10 +12930,14 @@ fn: lmx_graph_compiled_arguments (c.LmxGraph@: g; c.Lmx@: signature; size_t: wid
 end: lmx_graph_compiled_arguments
 
 fn: lmx_graph_compiled_argument (c.LmxGraph@: g; c.Lmx@: args; size_t: slot; char@: name; char@: word) int
-    c.Lmx@: row c.lmx_graph_lmx(g, args, 2U)
     c.Lmx@: description c.lmx_graph_row_description(g, word)
-    @: witness void 0
     @: source void c.lmx_graph_word_of(g, word)
+    return: lmx_graph_compiled_typed_argument(g, args, slot, name, description, source)
+end: lmx_graph_compiled_argument
+
+fn: lmx_graph_compiled_typed_argument (c.LmxGraph@: g; c.Lmx@: args; size_t: slot; char@: name; c.Lmx@: description; @: source) int
+    c.Lmx@: row c.lmx_graph_lmx(g, args, 2U)
+    @: witness void 0
     if: row = 0 || description = 0 || source = 0 || name = 0
         return: 4
     if: c.lmx_graph_leaf_write(g, description, 0, @ witness) != 0
@@ -12911,7 +12949,7 @@ fn: lmx_graph_compiled_argument (c.LmxGraph@: g; c.Lmx@: args; size_t: slot; cha
     if: code = 0 || c.lmx_source_name_set(g\arena, place, code) != 0
         return: 4
     return: 0
-end: lmx_graph_compiled_argument
+end: lmx_graph_compiled_typed_argument
 
 # The physical width belongs to DATA. The ordinal projection omits holes
 # (for example, a return declaration before a later DATA input).

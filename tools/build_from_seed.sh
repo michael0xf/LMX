@@ -24,9 +24,27 @@ done
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 R=$(cd "$HERE/.." && { pwd -W 2>/dev/null || pwd; })
 [[ $R != *" "* ]] || { say "SEED-REFUSED: the root path holds a space: $R"; exit 2; }
-PY="python -I -B $R/tools/seed_tool.py"
-$PY verify >&2 || { say "SEED-REFUSED: seed/ differs from its MANIFEST.tsv"; exit 6; }
-[[ -n $label ]] || label=seed-$($PY hash) || exit 6
+# One rule per platform (the old project's principle: one description, the host picks the platform; no case per file).
+# TARGET names the seed: win = seed/, linux = seed/linux/ (its own C, headers and manifest; the base stage seed/base is shared).
+TARGET=${LMX_SEED_TARGET:-}
+if [[ -z $TARGET ]]; then
+  case "$(uname -s 2>/dev/null)" in
+    MINGW*|MSYS*|CYGWIN*) TARGET=win ;;
+    Linux) TARGET=linux ;;
+    *) say "SEED-REFUSED: unknown host $(uname -s); set LMX_SEED_TARGET=win|linux"; exit 6 ;;
+  esac
+fi
+export LMX_SEED_TARGET=$TARGET
+if [[ $TARGET == win ]]; then SD=$R/seed; DEFAULT_CC=C:/Qt/Tools/mingw1310_64/bin/gcc.exe; OSC=""; OSL=""; OSL_TOOL="-lshell32 -lbcrypt"
+else SD=$R/seed/$TARGET; DEFAULT_CC=gcc
+  # the Linux delivery's flags (dev/linux_bootstrap/README.md): POSIX feature macros at compile time, -pthread at compile and link
+  OSC="-D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE -pthread"; OSL="-pthread"; OSL_TOOL="-pthread"
+fi
+[[ -f $SD/MANIFEST.tsv ]] || { say "SEED-REFUSED: there is no seed for the $TARGET target ($SD/MANIFEST.tsv)"; exit 6; }
+PYBIN=$(command -v python3 || command -v python) || { say "SEED-REFUSED: no python (3.8 or newer)"; exit 6; }
+PY="$PYBIN -I -B $R/tools/seed_tool.py"
+$PY verify >&2 || { say "SEED-REFUSED: $SD differs from its MANIFEST.tsv"; exit 6; }
+[[ -n $label ]] || { if [[ $TARGET == win ]]; then label=seed-$($PY hash) || exit 6; else label=seed-$TARGET-$($PY hash) || exit 6; fi; }
 [[ $label =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]] || { say "SEED-REFUSED: invalid label $label"; exit 2; }
 OUT=$R/build2/seed-build/$label
 finish_env() {
@@ -38,8 +56,9 @@ if [[ -e $OUT/DONE ]]; then
 fi
 [[ ! -e $OUT ]] || { say "SEED-REFUSED: $OUT exists without DONE (a stopped build); remove it or pass another --label"; exit 5; }
 
-GCC=${LMX_GCC:-C:/Qt/Tools/mingw1310_64/bin/gcc.exe}
-[[ -x $GCC ]] || GCC=$(command -v gcc) || { say "SEED-REFUSED: no gcc (set LMX_GCC)"; exit 6; }
+# The compiler as the recipes choose it (LM_CC, then CC, then the host default); LMX_GCC wins over all of them.
+GCC=${LMX_GCC:-${LM_CC:-${CC:-$DEFAULT_CC}}}
+[[ -x $GCC ]] || GCC=$(command -v "$GCC") || GCC=$(command -v gcc) || { say "SEED-REFUSED: no compiler ($GCC; set LMX_GCC)"; exit 6; }
 
 LOCK=$R/build2/codex_fix250generationchain01/runs/fable-m10-call-forms-20261116-01/fable/tz-20261121/machine.lock.d
 if [[ ${LMX_SEED_LOCK_HELD:-0} != 1 ]]; then
@@ -49,10 +68,12 @@ if [[ ${LMX_SEED_LOCK_HELD:-0} != 1 ]]; then
   trap 'rm -f "$LOCK.seed.txt"; rmdir "$LOCK" 2>/dev/null' EXIT
 fi
 mkdir -p "$OUT/logs" || exit 5
-cp -r "$R/seed/headers" "$OUT/headers" || exit 5
-cp -r "$R/seed/rt0/headers" "$OUT/rt0-headers" || exit 5
+cp -r "$SD/headers" "$OUT/headers" || exit 5
+# RT0, when the seed has one of its own (the Windows seed does: the runtime of the base stage s2k04); otherwise the seed's runtime is RT0.
+HAVE_RT0=0
+if [[ -d $SD/rt0 ]]; then HAVE_RT0=1; cp -r "$SD/rt0/headers" "$OUT/rt0-headers" || exit 5; fi
 H=$OUT/headers
-C=$R/seed/c
+C=$SD/c
 
 STRICT="-Wall -Wextra -Werror=implicit-function-declaration -Werror=implicit-int -Werror=incompatible-pointer-types -Werror=discarded-qualifiers"
 PARAMS="--param ggc-min-heapsize=16384 --param ggc-min-expand=20"
@@ -71,22 +92,25 @@ step() {   # step NAME args...: one gcc run under the commit watchdog of the rec
   say "$name exit $rc, $((SECONDS - started)) s"
   if [[ $rc != 0 ]]; then say "SEED-BUILD-STOPPED at $name; log $log"; tail -n 8 "$log" "$log.err" >&2 2>/dev/null; exit 3; fi
 }
-mkdir -p "$OUT/opus-seed-feh01" "$OUT/opus-seed-rt02" "$OUT/opus-seed-rt0" "$OUT/opus-seed-tool01" || exit 5
-F=$OUT/opus-seed-feh01; RT=$OUT/opus-seed-rt02; RT0=$OUT/opus-seed-rt0; TL=$OUT/opus-seed-tool01
-say "seed build $label: gcc $GCC, $(date '+%H:%M:%S')"
-step l1trans -pipe -std=c99 -O0 $STRICT $PARAMS -I $H $C/backend.c -o $F/l1trans.exe
-step l2_libc -pipe -std=c99 -O2 -fstrict-aliasing -DLMX_OBSERVE_WALK=0 $STRICT -I $H $PARAMS -c $C/l2_libc.c -o $F/l2_libc.o
-step driver -pipe -std=c99 -O2 -fstrict-aliasing -DLMX_OBSERVE_WALK=0 $STRICT -I $H $PARAMS -c $C/driver.c -o $RT/driver.o
-step driver-observe -pipe -std=c99 -O2 -fstrict-aliasing -DLMX_OBSERVE_WALK=1 $STRICT -I $H $PARAMS -c $C/driver.c -o $RT/driver-observe.o
+mkdir -p "$OUT/opus-seed-feh01" "$OUT/opus-seed-rt02" "$OUT/opus-seed-tool01" || exit 5
+F=$OUT/opus-seed-feh01; RT=$OUT/opus-seed-rt02; RT0=$RT; TL=$OUT/opus-seed-tool01
+say "seed build $label ($TARGET target): compiler $GCC, $(date '+%H:%M:%S')"
+step l1trans -pipe -std=c99 -O0 $STRICT $PARAMS $OSC -I $H $C/backend.c -o $F/l1trans.exe
+step l2_libc -pipe -std=c99 -O2 -fstrict-aliasing -DLMX_OBSERVE_WALK=0 $STRICT -I $H $PARAMS $OSC -c $C/l2_libc.c -o $F/l2_libc.o
+step driver -pipe -std=c99 -O2 -fstrict-aliasing -DLMX_OBSERVE_WALK=0 $STRICT -I $H $PARAMS $OSC -c $C/driver.c -o $RT/driver.o
+step driver-observe -pipe -std=c99 -O2 -fstrict-aliasing -DLMX_OBSERVE_WALK=1 $STRICT -I $H $PARAMS $OSC -c $C/driver.c -o $RT/driver-observe.o
 # RT0: the runtime object of the BASE stage's generation (s2k04 rt02), which lw_build.sh links into the new tool; it is compiled
 # against its own headers, not against the stage headers above (seed/README.md).
-step rt0-driver -pipe -std=c99 -O2 -fstrict-aliasing -DLMX_OBSERVE_WALK=0 $STRICT -I $OUT/rt0-headers $PARAMS -c $R/seed/rt0/driver.c -o $RT0/driver.o
-step l2trans -pipe -std=c99 -O2 -fno-strict-aliasing -DLMX_OBSERVE_WALK=0 $STRICT -I $H $PARAMS $HOSTED -c $C/l2trans.c -o $F/l2trans.o
-step l2trans-link $F/l2trans.o $RT/driver.o $F/l2_libc.o -Wl,--strip-debug -o $F/l2trans-host.exe
+if [[ $HAVE_RT0 == 1 ]]; then
+  mkdir -p "$OUT/opus-seed-rt0" || exit 5; RT0=$OUT/opus-seed-rt0
+  step rt0-driver -pipe -std=c99 -O2 -fstrict-aliasing -DLMX_OBSERVE_WALK=0 $STRICT -I $OUT/rt0-headers $PARAMS $OSC -c $SD/rt0/driver.c -o $RT0/driver.o
+fi
+step l2trans -pipe -std=c99 -O2 -fno-strict-aliasing -DLMX_OBSERVE_WALK=0 $STRICT -I $H $PARAMS $OSC $HOSTED -c $C/l2trans.c -o $F/l2trans.o
+step l2trans-link $F/l2trans.o $RT/driver.o $F/l2_libc.o $OSL -Wl,--strip-debug -o $F/l2trans-host.exe
 cp "$F/l2trans-host.exe" "$F/l2trans.exe" || exit 5
 printf '0 entry 0 --\n' > "$F/launch.txt"   # the words of the driver that hosts the frontend (the bundle's launch declaration)
-step lmxtool -pipe -std=c99 -O0 -DLMX_OBSERVE_WALK=0 $STRICT -I $H $PARAMS $HOSTED -c $C/lmxtool.c -o $TL/lmxtool.o
-step lmxtool-link $TL/lmxtool.o $RT/driver.o $F/l2_libc.o -lshell32 -lbcrypt -Wl,--strip-debug -o $TL/lmxtool-tool.exe
+step lmxtool -pipe -std=c99 -O0 -DLMX_OBSERVE_WALK=0 $STRICT -I $H $PARAMS $OSC $HOSTED -c $C/lmxtool.c -o $TL/lmxtool.o
+step lmxtool-link $TL/lmxtool.o $RT/driver.o $F/l2_libc.o $OSL_TOOL -Wl,--strip-debug -o $TL/lmxtool-tool.exe
 
 $PY base "$OUT/base-stage" >&2 || { say "SEED-BUILD-STOPPED: the base stage"; exit 3; }
 $PY compare "$OUT" > "$OUT/products-compare.txt"; compare_rc=$?

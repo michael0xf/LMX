@@ -22,8 +22,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SEED = ROOT / "seed"
+import os
+# The seed of the Windows target is seed/ itself; another target (LMX_SEED_TARGET=linux) is the folder seed/TARGET with its own manifest.
+# The base stage (seed/base) is one for all targets.
+TARGET = os.environ.get("LMX_SEED_TARGET", "win")
+SEED_ALL = ROOT / "seed"
+SEED = SEED_ALL if TARGET == "win" else SEED_ALL / TARGET
 MANIFEST = SEED / "MANIFEST.tsv"
+TARGET_FOLDERS = {"linux"}
 NOT_LISTED = {"MANIFEST.tsv", "README.md"}  # the manifest cannot list itself; the README is prose
 
 # Where each generated C file of a stage lives, and where the seed keeps it. The five C files are every C file the
@@ -261,6 +267,8 @@ def verify():
     for f in SEED.rglob("*"):
         if f.is_file():
             rel = f.relative_to(SEED).as_posix()
+            if TARGET == "win" and rel.split("/")[0] in TARGET_FOLDERS:
+                continue   # the seed of another target has its own manifest
             if rel not in listed and rel not in NOT_LISTED:
                 bad.append("not in the manifest " + rel)
     if bad:
@@ -275,13 +283,13 @@ def verify():
 def assemble_base(out):
     """The base stage of lw_build.sh (src, tools, tests, inputs.*): the seed's base/ plus the files git holds unchanged."""
     out = Path(out)
-    inputs = base_rows(SEED / "base")
-    extras = [tuple(l.split("  ", 1)) for l in (SEED / "base" / "EXTRAS.sha256").read_text(encoding="utf-8").splitlines() if l.strip()]
-    held = {l for l in (SEED / "base" / "HELD.txt").read_text(encoding="utf-8").splitlines() if l}
+    inputs = base_rows(SEED_ALL / "base")
+    extras = [tuple(l.split("  ", 1)) for l in (SEED_ALL / "base" / "EXTRAS.sha256").read_text(encoding="utf-8").splitlines() if l.strip()]
+    held = {l for l in (SEED_ALL / "base" / "HELD.txt").read_text(encoding="utf-8").splitlines() if l}
     out.mkdir(parents=True, exist_ok=True)
     unresolved = []
     for digest, rel in inputs + extras:
-        for origin in (SEED / "base" / rel, ROOT / "selfbuild" / rel):
+        for origin in (SEED_ALL / "base" / rel, ROOT / "selfbuild" / rel):
             if origin.is_file() and sha(origin.read_bytes()) == digest:
                 (out / rel).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(origin, out / rel)
@@ -296,8 +304,8 @@ def assemble_base(out):
             print("  " + rel, file=sys.stderr)
         print("  run tools/seed_refresh.sh from a machine that holds the base stage", file=sys.stderr)
         return 1
-    shutil.copyfile(SEED / "base" / "inputs.sha256", out / "inputs.sha256")
-    listing = SEED / "base" / "inputs.list"
+    shutil.copyfile(SEED_ALL / "base" / "inputs.sha256", out / "inputs.sha256")
+    listing = SEED_ALL / "base" / "inputs.list"
     if listing.is_file():
         shutil.copyfile(listing, out / "inputs.list")
     else:
@@ -308,6 +316,9 @@ def assemble_base(out):
 
 def compare(out):
     out = Path(out)
+    if not (SEED / "PRODUCTS.tsv").is_file():
+        print("no PRODUCTS.tsv for the %s seed: nothing accepted to compare with" % TARGET)
+        return 0
     rows = [l.split("\t") for l in (SEED / "PRODUCTS.tsv").read_text(encoding="utf-8").splitlines()[1:] if l.strip()]
     worst = 0
     for product, digest, norm, size in rows:
@@ -327,6 +338,40 @@ def compare(out):
     return worst
 
 
+def refresh_probe(stage, suffix, label):
+    """A seed of another target (LMX_SEED_TARGET=linux: seed/linux) from the folders that the cross-target probe left in a stage:
+    the C that the Windows chain generated with L2_OS_TARGET=default (dev/linux_bootstrap/sonnet/WSL-BUILD.md). Its runtime is
+    its own RT0 (no older runtime), and there are no accepted products to compare with."""
+    if TARGET == "win":
+        sys.exit("SEED-REFRESH-REFUSED: refresh-probe makes the seed of another target; set LMX_SEED_TARGET=linux")
+    stage = Path(stage)
+    pick = [("opus-lnx-feh%s/l2trans.c" % suffix, "c/l2trans.c"), ("opus-lnx-feh%s/backend.c" % suffix, "c/backend.c"),
+            ("opus-lnx-feh%s/l2_libc.c" % suffix, "c/l2_libc.c"), ("opus-lnx-rt%s/driver.c" % suffix, "c/driver.c"),
+            ("opus-lnx-tool%s/lmxtool.c" % suffix, "c/lmxtool.c")]
+    plan = {}
+    for src, dst in pick:
+        f = stage / src
+        if not f.is_file():
+            sys.exit("SEED-REFRESH-REFUSED: missing %s" % f)
+        plan[dst] = (f.read_bytes(), rel_to_root(f), label)
+    for h in sorted(include_closure([v[0] for v in plan.values()], stage / "headers")):
+        f = stage / "headers" / h
+        plan["headers/" + h] = (f.read_bytes(), rel_to_root(f), label)
+    for name in ("c", "headers", "rt0"):
+        if (SEED / name).exists():
+            shutil.rmtree(SEED / name)
+    SEED.mkdir(parents=True, exist_ok=True)
+    manifest = ["path\tsha256\tbytes\tsource\tlabel"]
+    for path in sorted(plan):
+        data, source, lab = plan[path]
+        (SEED / path).parent.mkdir(parents=True, exist_ok=True)
+        (SEED / path).write_bytes(data)
+        manifest.append("%s\t%s\t%d\t%s\t%s" % (path, sha(data), len(data), source, lab))
+    MANIFEST.write_bytes(("\n".join(manifest) + "\n").encode("utf-8"))
+    print("seed/%s refreshed from %s (suffix %s): %d files, %d bytes" % (TARGET, stage, suffix, len(plan), sum(len(v[0]) for v in plan.values())))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -335,6 +380,10 @@ def main():
     r.add_argument("--stage")
     r.add_argument("--base-stage")
     r.add_argument("--rt0-stage")
+    rp = sub.add_parser("refresh-probe")
+    rp.add_argument("stage")
+    rp.add_argument("suffix")
+    rp.add_argument("label")
     sub.add_parser("verify")
     sub.add_parser("hash")
     for name in ("base", "compare"):
@@ -342,6 +391,8 @@ def main():
     args = ap.parse_args()
     if args.cmd == "refresh":
         return refresh(args.label, args.stage, args.base_stage, args.rt0_stage)
+    if args.cmd == "refresh-probe":
+        return refresh_probe(args.stage, args.suffix, args.label)
     if args.cmd == "verify":
         return verify()
     if args.cmd == "hash":

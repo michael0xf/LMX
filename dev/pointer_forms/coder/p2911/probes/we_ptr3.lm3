@@ -1,0 +1,7 @@
+# we_ptr3, 4 Dec 2026 (coder): the removed three-argument pointer spelling `@: pc char @c` in a minimal program, for the Windows/Linux difference of the wide set.
+Case:
+    char: c 5
+    int: seen 0
+    run:
+        @: pc char @c
+        data\seen := 42

@@ -1,0 +1,6 @@
+([]size_t: sizes [3000000000 5])
+Observed:
+    size_t: first 3000000000
+    size_t: second 5
+end: Observed
+Trial: (read (:= (Observed \ first) (sizes [] 0)) (:= (Observed \ second) (sizes [] 1)))

@@ -38,11 +38,14 @@ coder, 4 декабря 2026. Норма — [грамматика](../../docs/s
 
 ## Файлы
 
-Активные копии (по описи; правка — в них): `p0_parser.lm2` — `dev/pointer_forms/sonnet/src/l2src/`; `p0_scan.lm2` —
-`sonnet/s5`; `p0_text.lm2` — `selfbuild`; `l2_frontend_helpers.lm2` — `sonnet/src`; `l2_frontend_alloc.lm2` —
-`selfbuild`; `l2_frontend_core.lm2`, `l2_frontend_emit.lm2` — `sonnet/s5`; `l1_backend_text.lm2`,
-`l1_backend_state_helpers.lm2`, `l1_backend_emit.lm2` — `selfbuild`. Потолок `LM_P0_MAX_FENCE_LENGTH 80U`
-(`l1src/p0.h.lm1`) — один для всех форм.
+Правится та копия, которую читает сборка: последняя папка наложения, где путь есть; если пути нет ни в одной —
+базовая стадия, и тогда правка `selfbuild/` идёт вместе с носителем в `dev/leaf_writer/opus/l1/tree1c/src/l2src/`
+(уточнение 4 декабря после двух остановок сборки). По этому правилу: `p0_parser.lm2`, `l2_frontend_helpers.lm2` —
+`dev/pointer_forms/sonnet/src/l2src/`; `p0_scan.lm2`, `l2_frontend_core.lm2`, `l2_frontend_emit.lm2` —
+`dev/pointer_forms/sonnet/s5/src/l2src/`; `p0_text.lm2`, `l2_frontend_alloc.lm2`, `l1_backend_text.lm2`,
+`l1_backend_state_helpers.lm2`, `l1_backend_emit.lm2` — `selfbuild/` плюс носитель. Потолок
+`LM_P0_MAX_FENCE_LENGTH 80U` (`l1src/p0.h.lm1`) — один для всех форм. Правка проверяется до сборки моделированием
+цепочки наложения (`dev/pointer_forms/coder/p2911/shadow_check.py`).
 
 ## Контроли
 

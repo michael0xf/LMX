@@ -87,3 +87,5 @@ dev/script_ports/** -text
 # normalized (until 4 Dec they were hidden by a local .git/info/exclude; the author's rule: authored files are in git).
 /steps/witnesses/used-scope-20261020/physical-cell131-probe.lm2 -text
 /steps/witnesses/used-scope-20261020/physical-cell131-test.c -text
+# The seed of the L2 build chain (tools/seed_tool.py): byte for byte, its SHA-256 is pinned by seed/MANIFEST.tsv.
+seed/** -text

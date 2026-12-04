@@ -10,6 +10,10 @@ R=C:/Nyasha_Planet/LMX
 CF=$R/build2/codex_fix250generationchain01
 B=$CF/cold-candidate48/full48/g2/frontend
 LOCK=$CF/runs/fable-m10-call-forms-20261116-01/fable/tz-20261121/machine.lock.d
+# opus, 2026-12-04: the frontend-directory argument B is passed on and never read; a clean clone has no such folder, so the
+# seed build's stands in (LW_SEED_ENV, set by start_pf_s5.sh), and the lock's folders are made (seed/README.md).
+if [[ ! -e $B/. && -n ${LW_SEED_ENV:-} ]]; then . "$LW_SEED_ENV" && B=$LW_SEED_B; fi
+mkdir -p "$(dirname "$LOCK")"
 S=$R/build2/opus-lw/stage-$LABEL
 TAG=opus-$LABEL
 TOOL=$S/$TAG-tool01/lmxtool-tool.exe

@@ -1,0 +1,4 @@
+# Generated bindings only: the kernel's one list of the words that P0 reads as calls (lmx_graph.lm2, step 21.26 (b)).
+prototype:
+    fn: lmx_graph_language_call_word (const: @(char text); size_t: n) int
+end: prototype

@@ -257,7 +257,7 @@ fn: gsr_check () int
                 ---
             ---
         ---
-        if: swap = 0 || c.lmx_native_install(@ arena, swap, (cast: (c.LmxPrimitiveEntry) c.gsr_swap), 0, 0, 0, 0, 0) != 0
+        if: swap = 0 || c.lmx_native_install(@ arena, swap, (cast: (c.LmxPrimitiveEntry) c.gsr_swap), 0, 0, 0, 0, 0, 0) != 0
             return: 88
         i := i + 1U
     ---

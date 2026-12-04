@@ -209,7 +209,7 @@ fn: cf_frames_check () int
     calls_leaf := c.lmx_graph_binding_leaf(g, cf_field(g, counter, "calls"))
     if: c.lmx_graph_leaf_store_int(g, calls_leaf, 7) != 0
         return: 124
-    if: c.lmx_native_install(@arena, descriptor, (cast: (c.LmxPrimitiveEntry) c.cf_descriptor_entry), 0, 0, 0, 0, 0) != 0
+    if: c.lmx_native_install(@arena, descriptor, (cast: (c.LmxPrimitiveEntry) c.cf_descriptor_entry), 0, 0, 0, 0, 0, 0) != 0
         return: 1
     status := c.lmx_graph_call_data(g, 0, descriptor, 1)
     if: status != 0 || cf_number(g, counter, "calls") != 8

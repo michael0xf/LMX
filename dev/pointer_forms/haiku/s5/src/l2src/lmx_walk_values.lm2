@@ -9210,7 +9210,7 @@ fn: lmx_walk_call_in (c.LmxWalkFrame@: f; c.Lmx@: code; c.LmxWalkValue@: out) in
     if: split_call != 0 && (raw_data != 0 || (contract = 0 && selected_signature = 0))
         return: lmx_walk_launch_in(f, code, op, arg_at, n, callee, data, contract, tokens, place_map, out)
     # The call of a signature finds what a free holder wrote in a callable's place, and that may be no callable (CALLABLE-PLACE-FREE-NONCALLABLE): the selected call's admission, as the `call` receiver's above and as native has it.
-    if: raw_data = 0 && c.lmx_implements_unary_admission((cast: (c.LmxArena@) f\arena), callee) = c.LMX_IMPLEMENTS_NO
+    if: raw_data = 0 && c.lmx_call_unary_admission((cast: (c.LmxArena@) f\arena), callee) = c.LMX_IMPLEMENTS_NO
         f\payload := 0
         f\landing := 0
         return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CALL
@@ -11090,6 +11090,8 @@ fn: lmx_call_launch (c.LmxArena@: arena; c.Lmx@: caller; c.Lmx@: operation; c.Lm
     c.LmxActivation: launch
     c.LmxWalkValue: temp
     c.LmxCallPlaces: place_scope
+    c.Lmx@: chosen_variant 0
+    size_t@: variant_spec 0
     c.LmxCallInputRows: input_rows
     c.LmxCallInputRows@: rows @ input_rows
     int: rowed 0
@@ -11130,7 +11132,14 @@ fn: lmx_call_launch (c.LmxArena@: arena; c.Lmx@: caller; c.Lmx@: operation; c.Lm
             i := i + 1U
         ---
     ---
-    status := c.lmx_implements_call_places_open(arena, code, data, @ place_scope, @ answer)
+    # The variant is chosen before its admission and stays the authority for the dispatch
+    # (norm 29.11.1): its own spec opens the call scope; a spec of 0 is no requirements.
+    chosen_variant := c.lmx_native_variant(arena, code)
+    if: chosen_variant != 0
+        variant_spec := c.lmx_graph_variant_place_spec(arena, chosen_variant)
+        status := c.lmx_implements_call_places_open_spec(arena, code, data, variant_spec, @ place_scope, @ answer)
+    if: chosen_variant = 0
+        status := c.lmx_implements_call_places_open(arena, code, data, @ place_scope, @ answer)
     if: status = c.LMX_WALK_OK
         if: answer = c.LMX_IMPLEMENTS_YES
             opened := 1
@@ -11145,7 +11154,7 @@ fn: lmx_call_launch (c.LmxArena@: arena; c.Lmx@: caller; c.Lmx@: operation; c.Lm
         status := lmx_call_launch_record(arena, @ launch, code, data, values, plan, names, count)
     if: status = c.LMX_WALK_OK
         dest := lmx_walk_result_dest(arena, witness, @ temp)
-        said := c.lmx_call_prim_values_origins(arena, code, data, (cast: (@@) rows\refs), (cast: (size_t) rows\count), dest, @ raw, (cast: (c.LmxWalkValue@) rows\values), out, (cast: (@@) rows\origins), (cast: (int@) rows\input_private), (cast: (size_t) rows\count))
+        said := c.lmx_call_prim_values_origins_variant(arena, code, data, (cast: (@@) rows\refs), (cast: (size_t) rows\count), dest, @ raw, (cast: (c.LmxWalkValue@) rows\values), out, (cast: (@@) rows\origins), (cast: (int@) rows\input_private), (cast: (size_t) rows\count), chosen_variant)
         c.lmx_activation_pop(arena, @ launch)
         if: said != 0
             status := lmx_walk_key_from_ordinal(arena, code, (cast: (size_t) said), @ key)

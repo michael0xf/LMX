@@ -1462,7 +1462,7 @@ fn: decl_implements (c.FILE@: f) int
         return: 1
     if: c.fputs("    # admissions, never inferred from req/map. No map or Consumer proof transfers.\n    fn: lmx_implements_layout (@: LmxArena arena; @: Lmx value) @: void\n    # Recover the declared Structure already registered as its own layout\n    # anchor. This is a lookup in the arena's proof records, not a name table\n    # or an additional graph; a replaced receiving field need not still hold\n    # its original requirement value.\n    fn: lmx_implements_model_for_layout (@: LmxArena arena; @: void layout) @: Lmx\n    # N4 `call: code data`: the data slots of one procedure's names in the selected data, from the translator's\n    # static table [m, k, then k rows (token index, m data slots)], the row chosen by the data's own layout token.\n    # YES (out, when not 0, gets the m slots), NO (the row marks a name SIZE_MAX: missing, ambiguous or unfit),\n", f) < 0
         return: 1
-    if: c.fputs("    # UNKNOWN (no proof: no token, no row, or a slot past the data).  m = 0 is YES.  No name is read and nothing is\n    # recorded.\n    fn: lmx_implements_receive_data_field (@: LmxArena arena; @: Lmx data; size_t: slot; @: Lmx value) int\n    fn: lmx_implements_contract_append (@: LmxImplContract contract; @: LmxImplContractFact fact) int\n    fn: lmx_implements_contract_field (@: LmxArena arena; @: Lmx owner; size_t: field; int: interface; @: Lmx references; @: LmxImplContractFact out; @: int out_answer) int\n    fn: lmx_implements_receive_cell (@: LmxArena arena; @: void cell; @: void value) int\n    fn: lmx_implements_call_places_open (@: LmxArena arena; @: Lmx code; @: Lmx data; @: LmxCallPlaces scope; @: int answer) int\n    sub: lmx_implements_call_places_close (@: LmxArena arena; @: LmxCallPlaces scope)\n    fn: lmx_implements_unary_admission (@: LmxArena arena; @: Lmx code) int\n    fn: lmx_implements_places (@: LmxArena arena; @: Lmx data; @: char tokens; @: size_t table; @: size_t out) int\n    fn: lmx_implements_find (@: LmxArena arena; @: Lmx value; @: Lmx req) @: LmxImplEntry\n    # 1 when a completed reception proved value identical, by position, with the declaration whose own\n    # layout token is `layout` (a record with neither frame nor map and no holes), else 0.  The\n    # declaration's own record certifies no other value; the value's layout stays unknown.  Read only.\n    fn: lmx_implements_identity (@: LmxArena arena; @: Lmx value; @: void layout) int\n    # Compose a completed value-to-source admission with a source-to-target\n    # correspondence. `applied` distinguishes absent source evidence (caller\n", f) < 0
+    if: c.fputs("    # UNKNOWN (no proof: no token, no row, or a slot past the data).  m = 0 is YES.  No name is read and nothing is\n    # recorded.\n    fn: lmx_implements_receive_data_field (@: LmxArena arena; @: Lmx data; size_t: slot; @: Lmx value) int\n    fn: lmx_implements_contract_append (@: LmxImplContract contract; @: LmxImplContractFact fact) int\n    fn: lmx_implements_contract_field (@: LmxArena arena; @: Lmx owner; size_t: field; int: interface; @: Lmx references; @: LmxImplContractFact out; @: int out_answer) int\n    fn: lmx_implements_receive_cell (@: LmxArena arena; @: void cell; @: void value) int\n    fn: lmx_implements_call_places_open (@: LmxArena arena; @: Lmx code; @: Lmx data; @: LmxCallPlaces scope; @: int answer) int\n    sub: lmx_implements_call_places_close (@: LmxArena arena; @: LmxCallPlaces scope)\n    fn: lmx_implements_unary_admission (@: LmxArena arena; @: Lmx code) int\n    fn: lmx_implements_call_places_open_spec (@: LmxArena arena; @: Lmx code; @: Lmx data; @: size_t spec; @: LmxCallPlaces scope; @: int answer) int\n    fn: lmx_implements_unary_admission_spec (@: LmxArena arena; @: Lmx code; @: size_t spec) int\n    fn: lmx_implements_places (@: LmxArena arena; @: Lmx data; @: char tokens; @: size_t table; @: size_t out) int\n    fn: lmx_implements_find (@: LmxArena arena; @: Lmx value; @: Lmx req) @: LmxImplEntry\n    # 1 when a completed reception proved value identical, by position, with the declaration whose own\n    # layout token is `layout` (a record with neither frame nor map and no holes), else 0.  The\n    # declaration's own record certifies no other value; the value's layout stays unknown.  Read only.\n    fn: lmx_implements_identity (@: LmxArena arena; @: Lmx value; @: void layout) int\n    # Compose a completed value-to-source admission with a source-to-target\n    # correspondence. `applied` distinguishes absent source evidence (caller\n", f) < 0
         return: 1
     if: c.fputs("    # may try another route) from a present but refused/ambiguous admission.\n    # Both ordinal and last-occurrence edges are composed; the resulting map\n    # is owned by the arena record, never by the caller's temporary frame.\n    # full_receiver < 0 composes retained numbers only; 0 prepares current\n    # correspondence without a Consumer; > 0 checks this receiving Consumer.\n    fn: lmx_implements_compose_receiving (@: LmxArena arena; @: Lmx value; @: void source_layout; @: Lmx req; @: LmxImplEntry pair; int: full_receiver; @: LmxImplUses uses; @: int applied; @: int out_answer) int\n    # Read-only coordinate preparation, with separate status/out_answer.\n    # refresh=1 is admission; refresh=0 composes numbers only. No proof is\n    # retained. Caller releases/transfers computed map and out_unknown mask.\n", f) < 0
         return: 1
@@ -1628,7 +1628,7 @@ fn: decl_call (c.FILE@: f) int
         return: 1
     if: c.fputs("tual selected route even if the called body changes its native word.\nfnptr: LmxCallEntry (@: Lmx node) int\n\ndefine: LMX_CALL_OK 0\ndefine: LMX_CALL_INVALID 1\ndefine: LMX_CALL_NOT_CALLABLE 2\ndefine: LMX_CALL_ROUTE_NATIVE 0\ndefine: LMX_CALL_ROUTE_WALK 1\ndefine: LMX_CALL_ROUTE_REFUSED 2\ndefine: LMX_CALL_WALK_ERR_LO 1\ndefine: LMX_CALL_WALK_ERR_HI 7\ndefine: LMX_CALL_WALK_THROWN 8\n\nprototype:\n    # The arena's domain question only: no separate callable shape.\n    fn: lmx_call_ready (@: LmxArena arena; @: Lmx callable) int\n    fn: lmx_call_node (@: Lmx callable) @: Lmx\n    # Pure status conversion. Errors1..7 and malformed statuses abort (X1).\n    # An encoded walked throw returns its selected-callee ordinal. Nothing is remembered.\n    fn: lmx_call_note_walk_fail (int: st) int\n    # One executed native edge through the SAME installed numeric map.\n    # data=code selects its own execution projection. No admission or names.\n    fn: lmx_call_index (@: LmxArena arena; @: Lmx data; @: Lmx code; size_t: edge) size_t\n    # Actual graph payload only; raw C ABI storage is separate.\n    fn: lmx_call_cell (@: LmxArena arena; @: void cell) @: void\n    # value is a required int output; a nonzero status promises no activation result.\n    fn: lmx_ca", f) < 0
         return: 1
-    if: c.fputs("ll0_mode (@: LmxArena arena; @: Lmx callable; @: int route; @: int value) int\n    fn: lmx_call0 (@: LmxArena arena; @: Lmx callable; @: int value) int\n    # The ordinary explicit code/data transport. refs[k] is declared-width value storage; null storage means absent.\n    # A pointer's present-null value is not absence. Status and value are separate.\n    # Stop returns status0 with out absent; the caller must unwind on poll_escape before consuming result storage.\n    fn: lmx_call_prim (@: LmxArena arena; @: Lmx code; @: Lmx data; @@: void refs; size_t: nargs; @: void dest; @@: void out) int\n    fn: lmx_call_prim_values (@: LmxArena arena; @: Lmx code; @: Lmx data; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context) int\n    fn: lmx_call_prim_values_origins (@: LmxArena arena; @: Lmx code; @: Lmx data; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context; @@: void origins; @: int private_flags; size_t: origin_count) int\n    # The activation chain (slice 254, design 4.5): a record is pushed by whoever enters an activation and popped when it\n    # ends; a native frame registers its own working cells (storage and type, or a complete LmxWalkValue record).\n    fn: lmx_activation_push (@: LmxArena arena; @: LmxActivation record; int: kind; @: Lmx code; @@: void refs; @: void values; size_t: width; @: void frame) int\n    fn: lmx_activation_pop (@: LmxArena arena; @: LmxActivation record) void\n    # A search of names reads the owner for a representative (kind 3, lmx_graph_work_load): the record it reads for a\n    # record, and the next record of the search.\n    fn: lmx_activation_stand (@: LmxActivation record) @: LmxActivation\n    fn: lmx_activation_next (@: LmxActivation record) @: LmxActivation\n    fn: lmx_activation_bind (@: LmxArena arena; size_t: code; @: void storage; int: type; @: void value) int\n    fn: lmx_activation_bind_origin (@: LmxArena arena; size_t: code; @: void storage; int: type; @: void value; @: void origin) int\n    fn: lmx_activation_origins (@: LmxArena arena; @@: void origins; @: int private_flags; size_t: count) int\n    # The two statically linked ordinary walker entries. No installation/reg", f) < 0
+    if: c.fputs("ll0_mode (@: LmxArena arena; @: Lmx callable; @: int route; @: int value) int\n    fn: lmx_call0 (@: LmxArena arena; @: Lmx callable; @: int value) int\n    # The ordinary explicit code/data transport. refs[k] is declared-width value storage; null storage means absent.\n    # A pointer's present-null value is not absence. Status and value are separate.\n    # Stop returns status0 with out absent; the caller must unwind on poll_escape before consuming result storage.\n    fn: lmx_call_prim (@: LmxArena arena; @: Lmx code; @: Lmx data; @@: void refs; size_t: nargs; @: void dest; @@: void out) int\n    fn: lmx_call_prim_values (@: LmxArena arena; @: Lmx code; @: Lmx data; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context) int\n    fn: lmx_call_prim_values_origins (@: LmxArena arena; @: Lmx code; @: Lmx data; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context; @@: void origins; @: int private_flags; size_t: origin_count) int\n    fn: lmx_call_prim_values_origins_variant (@: LmxArena arena; @: Lmx code; @: Lmx data; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context; @@: void origins; @: int private_flags; size_t: origin_count; @: Lmx variant) int\n    fn: lmx_call_unary_admission (@: LmxArena arena; @: Lmx code) int\n    # The activation chain (slice 254, design 4.5): a record is pushed by whoever enters an activation and popped when it\n    # ends; a native frame registers its own working cells (storage and type, or a complete LmxWalkValue record).\n    fn: lmx_activation_push (@: LmxArena arena; @: LmxActivation record; int: kind; @: Lmx code; @@: void refs; @: void values; size_t: width; @: void frame) int\n    fn: lmx_activation_pop (@: LmxArena arena; @: LmxActivation record) void\n    # A search of names reads the owner for a representative (kind 3, lmx_graph_work_load): the record it reads for a\n    # record, and the next record of the search.\n    fn: lmx_activation_stand (@: LmxActivation record) @: LmxActivation\n    fn: lmx_activation_next (@: LmxActivation record) @: LmxActivation\n    fn: lmx_activation_bind (@: LmxArena arena; size_t: code; @: void storage; int: type; @: void value) int\n    fn: lmx_activation_bind_origin (@: LmxArena arena; size_t: code; @: void storage; int: type; @: void value; @: void origin) int\n    fn: lmx_activation_origins (@: LmxArena arena; @@: void origins; @: int private_flags; size_t: count) int\n    # The two statically linked ordinary walker entries. No installation/reg", f) < 0
         return: 1
     if: c.fputs("istration or callback-identity lookup.\n    fn: lmx_walk_call0_dispatch (@: LmxArena arena; @: Lmx callable; @: int value) int\n    fn: lmx_walk_call_prim_dispatch (@: LmxArena arena; @: Lmx code; @: Lmx data; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context) int\n    fn: lmx_walk_call_prim_dispatch_origins (@: LmxArena arena; @: Lmx code; @: Lmx data; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context; @@: void origins; @: int private_flags; size_t: origin_count) int\n    # Publish an already-computed dirty value through its admitted physical place.\n    # The write guard rejects a qualified/sealed place; failed stores abort as the caller's broken promise.\n    # No re-evaluation, repeated admission or module-local data graph is performed here.\n", f) < 0
         return: 1
@@ -2378,10 +2378,10 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     char@@: ids_names c.calloc(6U, sizeof(char@))
     char@@: types_names c.calloc(43U, sizeof(char@))
     char@@: gc_graph_names c.calloc(5U, sizeof(char@))
-    char@@: implements_names c.calloc(78U, sizeof(char@))
+    char@@: implements_names c.calloc(80U, sizeof(char@))
     char@@: copy_names c.calloc(32U, sizeof(char@))
     char@@: merge_names c.calloc(25U, sizeof(char@))
-    char@@: call_names c.calloc(32U, sizeof(char@))
+    char@@: call_names c.calloc(34U, sizeof(char@))
     char@@: post_names c.calloc(23U, sizeof(char@))
     char@@: clock_names c.calloc(7U, sizeof(char@))
     char@@: deadline_names c.calloc(3U, sizeof(char@))
@@ -2402,7 +2402,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     char@@: checks_names c.calloc(5U, sizeof(char@))
     char@@: convert_impl_names c.calloc(72U, sizeof(char@))
     char@@: language_names c.calloc(3U, sizeof(char@))
-    char@@: graph_names c.calloc(170U, sizeof(char@))
+    char@@: graph_names c.calloc(171U, sizeof(char@))
     char@@: graph_run_names c.calloc(121U, sizeof(char@))
     char@: src txt_path(stage, "src")
     if: list_names = 0 || range_names = 0 || pool_names = 0 || block_names = 0 || arena_names = 0 || src = 0
@@ -2510,6 +2510,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     graph_names[167] := "lmx_graph_mark_separator"
     graph_names[168] := "lmx_expr_update_form"
     graph_names[169] := "lmx_expr_conditional_form"
+    graph_names[170] := "lmx_graph_variant_place_spec"
     graph_names[58] := "lmx_graph_index_form"
     graph_names[59] := "lmx_graph_index"
     graph_names[60] := "lmx_graph_index_write"
@@ -3223,6 +3224,8 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     call_names[29] := "lmx_native_publish"
     call_names[30] := "lmx_native_variant"
     call_names[31] := "lmx_call_prim_values_variant"
+    call_names[32] := "lmx_call_prim_values_origins_variant"
+    call_names[33] := "lmx_call_unary_admission"
     merge_names[0] := "lmx_merge_add_width"
     merge_names[1] := "lmx_merge_owned"
     merge_names[2] := "lmx_merge_profiles_owned"
@@ -3360,6 +3363,8 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     implements_names[75] := "lmx_implements_source_interface"
     implements_names[76] := "lmx_callable_headers_at"
     implements_names[77] := "lmx_implements_place_name"
+    implements_names[78] := "lmx_implements_call_places_open_spec"
+    implements_names[79] := "lmx_implements_unary_admission_spec"
     list_names[0] := "lmx_list_len"
     list_names[1] := "lmx_list_cap"
     list_names[2] := "lmx_list_data"
@@ -3694,7 +3699,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     language_names[2] := "lmx_language_call_word"
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_language_words", language_names, 3, 1) != 0
         return: 1
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 170, 1) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 171, 1) != 0
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 121, 1) != 0
         return: 1
@@ -3718,13 +3723,13 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_gc_graph", gc_graph_names, 5, 0) != 0
         return: 1
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_implements", implements_names, 78, 0) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_implements", implements_names, 80, 0) != 0
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_copy_owned", copy_names, 32, 0) != 0
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_merge_owned", merge_names, 25, 0) != 0
         return: 1
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_call", call_names, 32, 0) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_call", call_names, 34, 0) != 0
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_post", post_names, 23, 0) != 0
         return: 1

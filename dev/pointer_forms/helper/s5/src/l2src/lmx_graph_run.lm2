@@ -16886,7 +16886,7 @@ fn: lmx_graph_system_member (c.LmxGraph@: g; c.Lmx@: system; size_t: slot; char@
         return: 1
     if: c.lmx_graph_put_in(g, decl, 3U, (cast: (@) code)) != 0
         return: 1
-    if: c.lmx_native_install((cast: (c.LmxArena@) g\arena), decl, entry, 0, 0, symbol, 0, 0) != 0
+    if: c.lmx_native_install((cast: (c.LmxArena@) g\arena), decl, entry, 0, 0, symbol, 0, 0, 0) != 0
         return: 1
     return: (cast: (int) (lmx_graph_space_declare(g, system, decl) != 0))
 end: lmx_graph_system_member

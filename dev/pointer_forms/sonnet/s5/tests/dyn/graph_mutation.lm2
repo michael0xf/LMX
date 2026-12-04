@@ -239,11 +239,11 @@ fn: gm_mutation () int
         return: 1
     if: c.lmx_graph_put_in(g, statement, 0U, c.lmx_graph_word(g, ":=", 2U)) != 0 || c.lmx_graph_put_in(g, statement, 1U, c.lmx_graph_word(g, "x", 1U)) != 0 || c.lmx_graph_put_in(g, statement, 2U, (cast: (@) expression)) != 0 || c.lmx_graph_put_in(g, expression, 0U, c.lmx_graph_word(g, "x", 1U)) != 0 || c.lmx_graph_put_in(g, expression, 1U, plus) != 0 || c.lmx_graph_put_in(g, expression, 2U, literal) != 0
         return: 1
-    if: c.lmx_native_install(arena, a, (cast: (c.LmxPrimitiveEntry) c.gm_native_probe), 0, 0, 0, 0, 0) != 0
+    if: c.lmx_native_install(arena, a, (cast: (c.LmxPrimitiveEntry) c.gm_native_probe), 0, 0, 0, 0, 0, 0) != 0
         return: 1
-    if: c.lmx_native_install(arena, b, (cast: (c.LmxPrimitiveEntry) c.gm_native_probe), 0, 0, 0, 0, 0) != 0
+    if: c.lmx_native_install(arena, b, (cast: (c.LmxPrimitiveEntry) c.gm_native_probe), 0, 0, 0, 0, 0, 0) != 0
         return: 1
-    if: c.lmx_native_install(arena, fresh, (cast: (c.LmxPrimitiveEntry) c.gm_native_probe), 0, 0, 0, 0, 0) != 0
+    if: c.lmx_native_install(arena, fresh, (cast: (c.LmxPrimitiveEntry) c.gm_native_probe), 0, 0, 0, 0, 0, 0) != 0
         return: 1
     # One descriptor object per installed code, taken before any write: the checks below ask for the same object,
     # not only for the same entry.
@@ -340,7 +340,7 @@ fn: gm_method () int
     expression := (cast: (c.Lmx@) c.lmx_graph_get_in(g, statement, 0U))
     product := (cast: (c.Lmx@) c.lmx_graph_get_in(g, expression, 0U))
     required := c.lmx_graph_get_in(g, args, 1U)
-    if: c.lmx_native_install(arena, method, (cast: (c.LmxPrimitiveEntry) c.gm_native_probe), 0, 0, 0, 0, 0) != 0
+    if: c.lmx_native_install(arena, method, (cast: (c.LmxPrimitiveEntry) c.gm_native_probe), 0, 0, 0, 0, 0, 0) != 0
         return: 1
     method_descriptor := c.lmx_native_descriptor(arena, method)
     if: method_descriptor = 0

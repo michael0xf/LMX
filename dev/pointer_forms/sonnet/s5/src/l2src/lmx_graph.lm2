@@ -723,7 +723,7 @@ end: lmx_graph_native_field
 # Nothing is registered, copied or compiled here and no table is touched: the caller installs D. A signature is never
 # renamed, a path is neither guessed nor interned. entry 0, or a refused allocation or fill, answers 0; the cells
 # already taken are unreachable and the ordinary GC releases them.
-fn: lmx_graph_native_descriptor (c.LmxGraph@: g; c.LmxPrimitiveEntry: entry; c.Lmx@: signature; const: (char@: module); const: (char@: entry_name); const: (char@: lm1_path); const: (char@: c_path)) c.Lmx@
+fn: lmx_graph_native_descriptor (c.LmxGraph@: g; c.LmxPrimitiveEntry: entry; c.Lmx@: signature; const: (char@: module); const: (char@: entry_name); const: (char@: lm1_path); const: (char@: c_path); size_t@: place_spec) c.Lmx@
     c.Lmx@: descriptor 0
     c.Lmx@: variants 0
     c.Lmx@: variant 0
@@ -736,7 +736,7 @@ fn: lmx_graph_native_descriptor (c.LmxGraph@: g; c.LmxPrimitiveEntry: entry; c.L
     variants := lmx_graph_lmx(g, descriptor, 1U)
     if: variants = 0
         return: 0
-    variant := lmx_graph_lmx(g, variants, 6U)
+    variant := lmx_graph_lmx(g, variants, 7U)
     if: variant = 0
         return: 0
     leaf := (cast: (c.LmxPrimitive@) c.lmx_arena_take_profiled((cast: (c.LmxArena@) g\arena), c.sizeof(c.LmxPrimitive), c.LMX_DOMAIN_KIND_PRIMITIVE, c.LMX_DOMAIN_PRIMITIVE, c.lmx_range_profile((cast: (c.LmxArena@) g\arena), (cast: (@) variant))))
@@ -751,6 +751,8 @@ fn: lmx_graph_native_descriptor (c.LmxGraph@: g; c.LmxPrimitiveEntry: entry; c.L
         return: 0
     if: lmx_graph_native_field(g, variant, 2U, module) != 0 || lmx_graph_native_field(g, variant, 3U, entry_name) != 0 || lmx_graph_native_field(g, variant, 4U, lm1_path) != 0 || lmx_graph_native_field(g, variant, 5U, c_path) != 0
         return: 0
+    if: place_spec != 0 && lmx_graph_put_in(g, variant, 6U, (cast: (@) place_spec)) != 0
+        return: 0
     if: lmx_graph_put_in(g, variants, 0U, (cast: (@) variant)) != 0 || lmx_graph_put_in(g, descriptor, 0U, (cast: (@) variants)) != 0
         return: 0
     return: descriptor
@@ -762,7 +764,7 @@ end: lmx_graph_native_descriptor
 # arena that really owns code, even when the caller holds a borrowed view of it, and the table of that arena binds it.
 # This is an explicit act: an ordinary call or a graph write never reaches it, and a lookup creates nothing. 0, or 1
 # when the owner, its graph, the descriptor or the bind is refused.
-fn: lmx_native_install (c.LmxArena@: arena; c.Lmx@: code; c.LmxPrimitiveEntry: entry; c.Lmx@: signature; const: (char@: module); const: (char@: entry_name); const: (char@: lm1_path); const: (char@: c_path)) int
+fn: lmx_native_install (c.LmxArena@: arena; c.Lmx@: code; c.LmxPrimitiveEntry: entry; c.Lmx@: signature; const: (char@: module); const: (char@: entry_name); const: (char@: lm1_path); const: (char@: c_path); size_t@: place_spec) int
     c.LmxArena@: owner 0
     c.LmxGraph@: g 0
     c.Lmx@: descriptor 0
@@ -774,11 +776,28 @@ fn: lmx_native_install (c.LmxArena@: arena; c.Lmx@: code; c.LmxPrimitiveEntry: e
     g := lmx_graph_open(owner)
     if: g = 0
         return: 1
-    descriptor := lmx_graph_native_descriptor(g, entry, signature, module, entry_name, lm1_path, c_path)
+    descriptor := lmx_graph_native_descriptor(g, entry, signature, module, entry_name, lm1_path, c_path, place_spec)
     if: descriptor = 0
         return: 1
     return: c.lmx_native_bind(owner, code, descriptor)
 end: lmx_native_install
+
+# The static place spec of an installed variant: slot 6 (lmx_graph_native_descriptor) holds the raw
+# table pointer [m, SIZE_MAX, (code, type) per place]; 0 for no spec. The writer and the reader of
+# the variant layout live in this module; the others read it through lmx_graph.h.lm1 (C1).
+fn: lmx_graph_variant_place_spec (c.LmxArena@: arena; c.Lmx@: variant) size_t@
+    @: held void 0
+    c.LmxArena@: owner 0
+    if: arena = 0 || variant = 0
+        return: 0
+    owner := c.lmx_range_home(arena, (cast: (@) variant))
+    if: owner = 0
+        return: 0
+    held := c.lmx_graph_value_in(owner, variant, 6U)
+    if: held = 0
+        return: 0
+    return: (cast: (size_t@) held)
+end: lmx_graph_variant_place_spec
 
 # What an address is in this arena: 0 nothing of the graph, 1 an int primitive, 2 a word primitive, 3 the pointer
 # primitive of a place without a value, 4 an Lmx, 5 an int reference, 6 a reference to an Lmx -- a Structure or a

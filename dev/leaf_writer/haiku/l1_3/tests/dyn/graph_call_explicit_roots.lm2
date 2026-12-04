@@ -162,7 +162,7 @@ fn: cer_roots_check () int
     call4 := (cast: (@: c.Lmx) c.lmx_graph_get_in(g, (cast: (@: c.Lmx) c.lmx_graph_get_in(g, phase4, 1U)), 2U))
     if: solo = 0 || entered = 0 || loops = 0 || hits = 0 || call1 = 0 || call2 = 0 || call3 = 0 || call4 = 0
         return: 166
-    if: c.lmx_native_install(@ arena, probe, (cast: (c.LmxPrimitiveEntry) c.cer_probe), 0, 0, 0, 0, 0) != 0 || c.lmx_native_install(@ arena, solo, (cast: (c.LmxPrimitiveEntry) c.cer_solo), 0, 0, 0, 0, 0) != 0
+    if: c.lmx_native_install(@ arena, probe, (cast: (c.LmxPrimitiveEntry) c.cer_probe), 0, 0, 0, 0, 0, 0) != 0 || c.lmx_native_install(@ arena, solo, (cast: (c.LmxPrimitiveEntry) c.cer_solo), 0, 0, 0, 0, 0, 0) != 0
         return: 1
     before := c.lmx_execution_roots_mark(@ arena)
     # The source graph remains a root of the sweep.

@@ -99,7 +99,7 @@ fn: go_owner_check () int
     caller := go_named(g, root, "Caller")
     if: collect = 0 || caller = 0
         return: 203
-    if: c.lmx_native_install(@arena, collect, (cast: (c.LmxPrimitiveEntry) c.go_collect), 0, 0, 0, 0, 0) != 0
+    if: c.lmx_native_install(@arena, collect, (cast: (c.LmxPrimitiveEntry) c.go_collect), 0, 0, 0, 0, 0, 0) != 0
         return: 1
     # The assertion owner retains the callables and the root.
     codes[0] := (cast: (@: void) collect)

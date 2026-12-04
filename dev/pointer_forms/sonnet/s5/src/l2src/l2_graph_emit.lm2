@@ -2880,7 +2880,7 @@ fn: lm_graph_emit_native_install (c.FILE@: f; const: (char@: place); const: (cha
     else:
         c.fputc(48, f)
     ---
-    c.fputs(", 0, 0) != 0\n            return: 1\n", f)
+    c.fputs(", 0) != 0\n            return: 1\n", f)
     return: (cast: (int) (c.ferror(f) != 0))
 end: lm_graph_emit_native_install
 

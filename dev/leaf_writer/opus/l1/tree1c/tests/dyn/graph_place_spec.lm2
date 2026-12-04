@@ -87,7 +87,7 @@ fn: ps_k1 () int
     spec_b := ps_spec((cast: (size_t) c.LMX_ID_INT), (cast: (size_t) c.LMX_ID_CALL))
     if: spec_a = 0 || spec_b = 0
         return: 102
-    if: c.lmx_native_install(@ arena, target, (cast: (c.LmxPrimitiveEntry) c.ps_entry), 0, 0, "ps_k1_a", 0, 0, @ spec_a[0]) != 0
+    if: c.lmx_native_install_spec(@ arena, target, (cast: (c.LmxPrimitiveEntry) c.ps_entry), 0, 0, "ps_k1_a", 0, 0, @ spec_a[0]) != 0
         return: 103
     if: c.lmx_source_places_set(@ arena, (cast: (@) target), spec_a) != 0
         return: 104
@@ -95,7 +95,7 @@ fn: ps_k1 () int
     status := c.lmx_call_launch(@ arena, target, 0, target, frame, 0, 0U, 0, @ out)
     if: status != 0
         return: 105
-    if: c.lmx_native_install(@ arena, target, (cast: (c.LmxPrimitiveEntry) c.ps_entry), 0, 0, "ps_k1_b", 0, 0, @ spec_b[0]) != 0
+    if: c.lmx_native_install_spec(@ arena, target, (cast: (c.LmxPrimitiveEntry) c.ps_entry), 0, 0, "ps_k1_b", 0, 0, @ spec_b[0]) != 0
         return: 106
     c.lmx_walk_value_clear(@ out)
     status := c.lmx_call_launch(@ arena, target, 0, target, frame, 0, 0U, 0, @ out)
@@ -122,7 +122,7 @@ fn: ps_k2 () int
         return: 202
     if: c.lmx_source_places_set(@ arena, (cast: (@) target), spec_b) != 0
         return: 203
-    if: c.lmx_native_install(@ arena, target, (cast: (c.LmxPrimitiveEntry) c.ps_entry), 0, 0, "ps_k2", 0, 0, 0) != 0
+    if: c.lmx_native_install(@ arena, target, (cast: (c.LmxPrimitiveEntry) c.ps_entry), 0, 0, "ps_k2", 0, 0) != 0
         return: 204
     c.lmx_walk_value_clear(@ out)
     status := c.lmx_call_launch(@ arena, target, 0, target, frame, 0, 0U, 0, @ out)

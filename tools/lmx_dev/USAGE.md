@@ -98,6 +98,9 @@
 `bash dev/leaf_writer/opus/l1/start_pf_s5.sh NEW_LABEL --quick FULL_BASE`.
 `NEW_LABEL` — новая метка, `FULL_BASE` — метка завершённой полной сборки s5 на этой машине.
 [Пример PowerShell, выбор базы и журналы](../../to_fable2_fast_build.md#s5-quick)
+Если `build2/` нет, например в чистом клоне, первую полную сборку начинает отслеживаемый Си-отпечаток
+[`seed/`](../../seed/README.md): `bash tools/build_from_seed.sh`, затем `LW_SEED_ONLY=1` перед `start_pf_s5.sh`.
+[Чистый клон и отпечаток](../../to_fable2_fast_build.md#s5-seed)
 
 Сервис открывает окно основного конвейера командой `lmx-dev permit`. При `check_file` и
 `bootstrap` сервис проверяет срок и допуск связки, затем захватывает общую

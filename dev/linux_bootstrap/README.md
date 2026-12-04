@@ -21,7 +21,11 @@ There are two different operations here:
 
 * The prepared **C seed kit builder** compiles shipped C and generated headers
   into the tool, hosted frontend, backend, libc and runtime objects. A complete
-  generated production payload is still absent. The intended new-host path
+  generated production payload in the kit format is still absent. Since 4 Dec 2026
+  the repository tracks the generated C and headers of the accepted Windows stage
+  in [`seed/`](../../seed/README.md) (manifest with SHA-256; gcc recipe in
+  `tools/build_from_seed.sh`); it is the candidate payload, untested on Linux.
+  The intended new-host path
   needs no previous LMX executable or Git history. See [kit/SPEC.md](kit/SPEC.md).
 * **Seed recovery** reconstructs missing generated imports from maintained
   sources and an explicitly pinned historical source producer. It establishes

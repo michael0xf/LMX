@@ -1,7 +1,10 @@
 # Portable C seed kit: `lmx-c-kit-1`
 
 This document specifies the builder and its contract. A usable release also
-contains `manifest.json` and the complete generated payload named there. The
+contains `manifest.json` and the complete generated payload named there.
+The tracked [`seed/`](../../../seed/README.md) (4 Dec 2026) holds the generated C and headers of the accepted
+Windows stage with a SHA-256 manifest; it is the candidate payload, not yet assembled in this kit format or built on
+Linux. The
 builder and this document alone are not an LMX seed kit. A successful test of
 the builder with a small C program is not an LMX compiler or runtime acceptance
 result.

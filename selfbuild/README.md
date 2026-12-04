@@ -1,6 +1,9 @@
 # Maintained L3/L2 source package
 
 **Linux initial host:** [native bootstrap and C seed kit](../dev/linux_bootstrap/README.md).
+**Tracked C snapshot (4 Dec 2026):** [`seed/`](../seed/README.md) is for the L2 chain what `lm1/build` is for the L1
+chain: the generated C and headers of the accepted stage from which `gcc` alone builds the tool, the hosted frontend and
+the runtime object (`tools/build_from_seed.sh`). The two seeds are separate. [Rule](../AGENT_RULES.md#build2-and-seed).
 The Linux recipe uses `LM_CC`, then `CC`, then `gcc` from `PATH`, with POSIX
 feature definitions and pthread compilation/linking. A compiler setting is one
 executable path or name. Bundle executables retain their `.exe` names and are

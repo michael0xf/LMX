@@ -19,6 +19,8 @@ claude_chat/.claude/
 # LMX-L1FIXPOINT-AUDIT-20260920-01, which measured that the seed was hidden by the `build/` rule.
 !lm1/build/
 !lm1/build/**
+# The L2 chain's C-seed is seed/ (generated C and headers of the accepted stage, 4 Dec 2026): it is outside every
+# build path, so no rule is needed.  Nothing else from build2/ is ever tracked (AGENT_RULES.md#build2-and-seed).
 
 # Run leftovers of the port's own build script: not sources, and they came over with the copy.
 dev/mixa_sandbox/*.pid

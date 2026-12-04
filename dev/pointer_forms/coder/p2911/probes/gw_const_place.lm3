@@ -1,0 +1,9 @@
+# gw_const_place, 4 Dec 2026 (coder): the control for gw_dynamic_place -- the modifier `const` (already in the table of
+# declaration receivers, lmx_graph_declaration_receiver) as the head of a place declaration reached in CODE.
+# Norm: the same mechanism, docs/spec/LMX_semantics.ru.md :645.
+# Expected by the norm: no refusal; `int: seen 5`.
+Case:
+    int: seen 0
+    run:
+        const: int: x 5
+        data\seen := x

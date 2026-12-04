@@ -1,0 +1,9 @@
+# gw_required_place, 4 Dec 2026 (coder): the modifier required reached in CODE over an existing place
+# Norm: docs/spec/LMX_semantics.ru.md :645; #required-receiver
+# Expected by the norm: no refusal; int: seen 5
+Case:
+    int: seen 0
+    run:
+        int: x 5
+        required: x
+        data\seen := x

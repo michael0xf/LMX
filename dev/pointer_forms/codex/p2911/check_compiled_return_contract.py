@@ -12,6 +12,8 @@ SOURCE = Path(__file__).with_name("compiled-return-contract.lm3")
 FN_SOURCE = SOURCE.with_name("compiled-fn-return-contract.lm3")
 ARG_SOURCE = SOURCE.with_name("compiled-structural-argument-contract.lm3")
 FN_ARG_SOURCE = SOURCE.with_name("compiled-fn-argument-contract.lm3")
+NESTED_SOURCE = SOURCE.with_name("compiled-nested-call-contract.lm3")
+NESTED_GC_SOURCE = SOURCE.with_name("compiled-nested-call-gc.lm3")
 AFTER = re.compile(r"^GRAPH-AFTER-BEGIN\n(.*?)^GRAPH-AFTER-END$", re.MULTILINE | re.DOTALL)
 D_FIELDS = "D:\n    size_t: n 3000000000\n    int: marker 77\n"
 EXPECTED_FIELDS = ("size_t: before 3000000000", "    int: marker 19")
@@ -73,6 +75,14 @@ def stamp_method(l1, label, stamp):
     if count == 0:
         raise RuntimeError(f"could not instrument the emitted entry {label}")
     return instrumented
+
+
+def installed_method(l1, slot):
+    labels = re.findall(rf"l2_method: .*lmx_graph_get_in\(l2_g, lmx_call_code, {slot}U\)\)\n"
+                        r" +l2_signature: lm_graph_signature(\d+)\(l2_g\)", l1)
+    if len(labels) != 1:
+        raise RuntimeError(f"expected one typed machine entry for source slot {slot}, got {labels}")
+    return labels[0]
 
 
 def check_emitted_fn(stage, frontend, driver, out, cc, graph, entry):
@@ -178,14 +188,11 @@ def check_argument_trial(stage, frontend, driver, out, cc, graph, source, entry,
         run(out / "emit.log", out, graph, 0, "entry", 0, "--", "emit-check", source, emitted, "native", 1, entry)
         original = emitted.read_text(encoding="utf-8")
         # choose is the third source field, after Seen and Wide.
-        installed = re.findall(r"l2_method: .*lmx_graph_get_in\(l2_g, lmx_call_code, 2U\)\)\n"
-                               r" +l2_signature: lm_graph_signature(\d+)\(l2_g\)", original)
-        if len(installed) != 1:
-            raise RuntimeError("could not find the installed choose entry")
+        installed = installed_method(original, 2)
         stamp = "FN-ENTRY"
-        instrumented = stamp_method(original, installed[0], stamp)
+        instrumented = stamp_method(original, installed, stamp)
         if entry == "Nested":
-            instrumented = stamp_method(instrumented, rf"(?!{installed[0]} )\d+", "FN-CALLER")
+            instrumented = stamp_method(instrumented, rf"(?!{installed} )\d+", "FN-CALLER")
         (out / "image.lm1").write_text(instrumented, encoding="utf-8", newline="\n")
         machine = compile_image(stage, frontend, driver, out, cc)
         if entry == "Nested" and machine.splitlines().count("FN-CALLER") != 1:
@@ -194,6 +201,80 @@ def check_argument_trial(stage, frontend, driver, out, cc, graph, source, entry,
         raise RuntimeError("the call did not enter the same emitted method twice")
     verify_argument_values(machine, before, expected, 2, ticks)
     print(f"{source.stem}/{entry}: two machine entries, {before} then {expected}")
+
+
+def check_nested_trial(stage, frontend, driver, out, cc, graph, entry, refusal, walker_producers):
+    out.mkdir()
+    walker = run(out / "walker.log", out, graph, 0, "entry", refusal, "--", "run", NESTED_SOURCE, 1, entry)
+    baseline = {line.strip() for line in after(walker).splitlines()}
+    expected = {"size_t: before 3000000000", "size_t: after 0", "int: bodies 1", "int: edited 1",
+                f"int: producers {walker_producers}"}
+    if f"graph: run answered {refusal}" not in walker or not expected.issubset(baseline):
+        raise RuntimeError(f"{entry}: the walker did not reach the expected refusal")
+
+    emitted = out / "image-generated.lm1"
+    run(out / "emit.log", out, graph, 0, "entry", 0, "--", "emit-check", NESTED_SOURCE, emitted, "native", 1, entry)
+    original = emitted.read_text(encoding="utf-8")
+    # Seen and Wide precede choose and effect. toggle is the sixth field.
+    machine = stamp_method(original, installed_method(original, 2), "CHOOSE-ENTRY")
+    machine = stamp_method(machine, installed_method(original, 3), "EFFECT-ENTRY")
+    second_producer = "EFFECT-ENTRY"
+    if entry == "During":
+        machine = stamp_method(machine, installed_method(original, 5), "TOGGLE-ENTRY")
+        second_producer = "TOGGLE-ENTRY"
+    (out / "image.lm1").write_text(machine, encoding="utf-8", newline="\n")
+    log = compile_image(stage, frontend, driver, out, cc)
+    markers = {"CHOOSE-ENTRY", "EFFECT-ENTRY", "TOGGLE-ENTRY"}
+    order = [line for line in log.splitlines() if line in markers]
+    snapshot = {line.strip() for line in after(log).splitlines()}
+    expected = {"size_t: before 3000000000", "size_t: after 3000000000", "int: bodies 2",
+                "int: producers 2", "int: edited 1"}
+    if order != ["EFFECT-ENTRY", "CHOOSE-ENTRY", second_producer, "CHOOSE-ENTRY"] or not expected.issubset(snapshot):
+        raise RuntimeError(f"{entry}: unexpected native call order {order} or result, see {out / 'compiled.log'}")
+    print(f"{entry}: two nested producers and two machine receivers in order, result 3000000000")
+
+
+def check_nested_replacement(stage, frontend, driver, out, cc, graph):
+    out.mkdir()
+    emitted = out / "image-generated.lm1"
+    run(out / "emit.log", out, graph, 0, "entry", 0, "--", "emit-check", NESTED_GC_SOURCE, emitted,
+        "native", 1, "Trial")
+    original = emitted.read_text(encoding="utf-8")
+    first = installed_method(original, 2)
+    prototype = (
+        "prototype:\n"
+        "    fn: fixture_replace_nested_variants (@: LmxArena arena; @: Lmx code) int\n"
+        "end: prototype\n\n"
+    )
+    first_entry = rf"(    fn: lm_graph_method{first} [^\n]+\n)"
+    replacement = (
+        "        if: fixture_replace_nested_variants(lmx_call_arena, lmx_call_code) != 0\n"
+        "            return: 1\n"
+    )
+    image, count = re.subn(first_entry, lambda match: match[1] + replacement, original)
+    if count != 1:
+        raise RuntimeError("could not attach the replacement to first()")
+    point = "\nfn: l2_program_qualified_count"
+    if image.count(point) != 1:
+        raise RuntimeError("could not declare the replacement fixture")
+    image = image.replace(point, "\n" + prototype + point)
+    stamps = ((3, "LATER-ENTRY"), (4, "REPLACEMENT-LATER-ENTRY"),
+              (5, "OUTER-ENTRY"), (6, "REPLACEMENT-OUTER-ENTRY"))
+    for slot, stamp in stamps:
+        image = stamp_method(image, installed_method(original, slot), stamp)
+    (out / "image.lm1").write_text(image, encoding="utf-8", newline="\n")
+
+    fixture = out / "replace.o"
+    run(out / "fixture-cc.log", out, *cc, "-c", NESTED_GC_SOURCE.with_suffix(".c"), "-o", fixture)
+    log = compile_image(stage, frontend, driver, out, cc, fixture)
+    markers = {stamp for _, stamp in stamps}
+    order = [line for line in log.splitlines() if line in markers or line.startswith("VARIANTS-AFTER-SWEEP ")]
+    snapshot = {line.strip() for line in after(log).splitlines()}
+    if (order != ["REPLACEMENT-LATER-ENTRY", "REPLACEMENT-OUTER-ENTRY", "VARIANTS-AFTER-SWEEP 1 1",
+                  "LATER-ENTRY", "OUTER-ENTRY"]
+            or not {"size_t: warmed 3000000000", "size_t: result 3000000000"}.issubset(snapshot)):
+        raise RuntimeError(f"unexpected variant lifetime or call order {order}, see {out / 'compiled.log'}")
+    print("Replacement: the original nested and outer entries survived the sweep and both ran")
 
 
 def main():
@@ -233,6 +314,10 @@ def main():
     for entry, refusal in (("Named", 5), ("Nested", 4), ("Default", 0)):
         check_argument_trial(stage, frontend, driver, out / f"argument-fn-{entry}", cc, graph,
                              FN_ARG_SOURCE, entry, refusal)
+    for entry, refusal, producers in (("Trial", 4, 1), ("Both", 4, 2), ("During", 11, 2),
+                                      ("Grouped", 4, 2), ("Removed", 5, 1)):
+        check_nested_trial(stage, frontend, driver, out / f"nested-{entry}", cc, graph, entry, refusal, producers)
+    check_nested_replacement(stage, frontend, driver, out / "nested-replacement", cc, graph)
 
 
 if __name__ == "__main__":

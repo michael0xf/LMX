@@ -2,5 +2,6 @@
 - [Грамматика](LMX_grammar.ru.md) — запись данных, выражений и разметки Mix.
 - [Семантика](LMX_semantics.ru.md) — значения, типы, вызовы и исполнение.
 - [Семантика на примерах](LMX_semantics_guide.ru.md) — от объявлений до изменения работающей программы.
+- [Сравнительные примеры реализации на LMX шаблонов проектирования](patterns.ru.md)
 - [Репозиторий проекта](https://github.com/michael0xf/LMX)
 - [Страница автора](https://michael0xf.github.io/lastcontact/michael0xf.html)

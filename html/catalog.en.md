@@ -2,5 +2,6 @@
 - [Grammar](LMX_grammar.en.md) — how to write data, expressions and Mix markup.
 - [Semantics](LMX_semantics.en.md) — values, types, calls and execution.
 - [Semantics through examples](LMX_semantics_guide.en.md) — from declarations to changes in a running program.
+- [Comparative examples of design pattern implementations in LMX](patterns.en.md)
 - [Project repository](https://github.com/michael0xf/LMX)
 - [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)

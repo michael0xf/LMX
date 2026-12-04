@@ -1,11 +1,11 @@
 # S5_merge_literal_pointer_int: the group `(@int: p @x)` is a field of the written Structure: its place is a pointer leaf to int made with the written value, read through R: 5
-# Form: merge((int: a 1); (@int: p @x)): the field `@int: p @x` of the written Structure
+# Form: merge((int: a 1), (@int: p @x)): the field `@int: p @x` of the written Structure
 # Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
 Case:
     int: seen 0
     run:
         int: x 5
-        @: R merge((int: a 1); (@int: p @x))
+        @: R merge((int: a 1), (@int: p @x))
         int: k 0
         k := \(R\p)
         Case\seen := k + 37

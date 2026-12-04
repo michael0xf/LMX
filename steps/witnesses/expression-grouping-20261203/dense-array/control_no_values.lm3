@@ -1,0 +1,8 @@
+# Control: an array declared without values, count form [](3)int (LMX_grammar ~1534-1538). Reading an element must not yield 0 (book 599).
+# Expected: the read is refused, seen stays 9. Entry Trial\read.
+[](3)int: holes
+Observed:
+    int: seen 9
+Trial:
+    read:
+        Observed\seen := holes[0]

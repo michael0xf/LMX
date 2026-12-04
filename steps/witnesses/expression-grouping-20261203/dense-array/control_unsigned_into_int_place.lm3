@@ -1,0 +1,7 @@
+# Control: an unsigned dense element read into an int place. Entry Trial\read. Expected: refused by admission or converted; compare with the int control.
+[]unsigned: items [3U]
+Observed:
+    int: first 0
+Trial:
+    read:
+        Observed\first := items[0]

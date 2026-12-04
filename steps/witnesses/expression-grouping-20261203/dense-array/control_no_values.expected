@@ -1,0 +1,5 @@
+([][][]int: holes [])
+Observed:
+    int: seen 9
+end: Observed
+Trial: (read (:= (Observed \ seen) (holes [] 0)))

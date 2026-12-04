@@ -1,0 +1,7 @@
+# Control: the same shape with an int dense array (index.lm3 accepted shape). Expected: first = 3. Entry Trial\read.
+[]int: items [3]
+Observed:
+    int: first 0
+Trial:
+    read:
+        Observed\first := items[0]

@@ -1,0 +1,6 @@
+([]unsigned: items [3 4000000000])
+Observed:
+    unsigned: first 3
+    unsigned: second 4000000000
+end: Observed
+Trial: (read (:= (Observed \ first) (items [] 0)) (:= (Observed \ second) (items [] 1)))

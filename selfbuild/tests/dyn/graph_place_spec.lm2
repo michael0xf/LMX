@@ -1,0 +1,146 @@
+# graph_place_spec: K1-K3 -- the chosen variant's own static place spec decides the DATA admission.
+# Norm: next_core_tasks_v3.md#explicit-compilation-plan; design: design/explicit-compilation/DESIGN-PLACE-SPEC.md.
+# A place the call's data does not hold is the call's own place, not a refusal (lmx_implements_named_places);
+# the refusal is a held place of another type. Places are named through the source-name rows with the codes the
+# language words were given first (LMX_ID_*); the spec tables are buffers of the C door.
+predef: "l2src/lmx_arena.h.lm1"
+predef: "l2src/lmx_arena_refs.h.lm1"
+predef: "l2src/lmx_graph.h.lm1"
+predef: "l2src/lmx_ids.h.lm1"
+predef: "l2src/lmx_source_names.h.lm1"
+predef: "l2src/lmx_walk.h.lm1"
+predef: "l2src/lmx_walk_values.h.lm1"
+include: "<string.h>" "<stdlib.h>" "<stdio.h>"
+
+fn: ps_entry (@: owner void; @@: refs void; size_t: nargs; @: dest void; @@: out void; @: arena c.LmxArena; @: code c.Lmx; @: inputs c.LmxWalkValue; @: result c.LmxWalkValue) int
+    return: 0
+end: ps_entry
+
+# The world of one case: data with two named places -- slot 0 an int (the place `int`), slot 1 a Structure (the
+# place `call`); the code over that data. The two nodes go to the out parameters. 0, or a step's code.
+fn: ps_world (@: arena c.LmxArena; c.Lmx@@: out_frame; c.Lmx@@: out_target) int
+    @: g c.LmxGraph 0
+    @: d c.Lmx 0
+    @: x c.Lmx 0
+    @: value void 0
+    @: other void 0
+    @: cell void 0
+    if: c.lmx_arena_open(@ arena) != 0
+        return: 1
+    g := c.lmx_graph_open(@ arena)
+    if: g = 0
+        return: 2
+    d := c.lmx_graph_lmx(g, 0, 2U)
+    x := c.lmx_graph_lmx(g, 0, 1U)
+    value := c.lmx_graph_int(g, 11)
+    other := (cast: (@) c.lmx_graph_lmx(g, 0, 0U))
+    if: d = 0 || x = 0 || value = 0 || other = 0
+        return: 3
+    if: c.lmx_graph_put_in(g, d, 0U, value) != 0 || c.lmx_graph_put_in(g, d, 1U, other) != 0
+        return: 4
+    if: c.lmx_graph_put_in(g, x, 0U, (cast: (@) d)) != 0
+        return: 5
+    cell := (cast: (@) c.lmx_graph_ref_cell_in(arena, d, 0U))
+    if: cell = 0 || c.lmx_source_name_set(@ arena, cell, (cast: (size_t) c.LMX_ID_INT)) != 0
+        return: 6
+    cell := (cast: (@) c.lmx_graph_ref_cell_in(arena, d, 1U))
+    if: cell = 0 || c.lmx_source_name_set(@ arena, cell, (cast: (size_t) c.LMX_ID_CALL)) != 0
+        return: 7
+    out_frame[0] := d
+    out_target[0] := x
+    return: 0
+end: ps_world
+
+# The spec table [m, SIZE_MAX, then (name code, type) per place] in a buffer of the C door; 0 without memory.
+# One place when code_b is 0, two otherwise; every place requires int.
+fn: ps_spec (size_t: code_a; size_t: code_b) size_t@
+    size_t@: spec 0
+    spec := (cast: (size_t@) c.malloc(6U * c.sizeof(c.size_t)))
+    if: spec = 0
+        return: 0
+    spec[1] := (cast: (size_t) -1)
+    spec[2] := code_a
+    spec[3] := (cast: (size_t) c.LMX_TYPE_INT)
+    spec[0] := 1U
+    if: code_b != 0U
+        spec[0] := 2U
+        spec[4] := code_b
+        spec[5] := (cast: (size_t) c.LMX_TYPE_INT)
+    ---
+    return: spec
+end: ps_spec
+
+# K1: the row of the code holds spec A (`int` alone); variant A with spec A is admitted; then variant B with spec B
+# (`int` and `call`, both int) is refused -- the data holds `call` as a Structure. The chosen variant decides, not the row.
+fn: ps_k1 () int
+    c.LmxArena: arena
+    @: frame c.Lmx 0
+    @: target c.Lmx 0
+    @: spec_a size_t 0
+    @: spec_b size_t 0
+    c.LmxWalkValue: out
+    int: status 0
+    status := ps_world(@ arena, @ frame, @ target)
+    if: status != 0
+        return: 100 + status
+    spec_a := ps_spec((cast: (size_t) c.LMX_ID_INT), 0U)
+    spec_b := ps_spec((cast: (size_t) c.LMX_ID_INT), (cast: (size_t) c.LMX_ID_CALL))
+    if: spec_a = 0 || spec_b = 0
+        return: 102
+    if: c.lmx_native_install(@ arena, target, (cast: (c.LmxPrimitiveEntry) c.ps_entry), 0, 0, "ps_k1_a", 0, 0, @ spec_a[0]) != 0
+        return: 103
+    if: c.lmx_source_places_set(@ arena, (cast: (@) target), spec_a) != 0
+        return: 104
+    c.lmx_walk_value_clear(@ out)
+    status := c.lmx_call_launch(@ arena, target, 0, target, frame, 0, 0U, 0, @ out)
+    if: status != 0
+        return: 105
+    if: c.lmx_native_install(@ arena, target, (cast: (c.LmxPrimitiveEntry) c.ps_entry), 0, 0, "ps_k1_b", 0, 0, @ spec_b[0]) != 0
+        return: 106
+    c.lmx_walk_value_clear(@ out)
+    status := c.lmx_call_launch(@ arena, target, 0, target, frame, 0, 0U, 0, @ out)
+    if: status < c.LMX_WALK_THROWN
+        return: 107
+    c.free((cast: (@) spec_a))
+    c.free((cast: (@) spec_b))
+    return: 0
+end: ps_k1
+
+# K2: the row holds spec B (it would refuse); a variant with no spec is admitted: no requirements are read.
+fn: ps_k2 () int
+    c.LmxArena: arena
+    @: frame c.Lmx 0
+    @: target c.Lmx 0
+    @: spec_b size_t 0
+    c.LmxWalkValue: out
+    int: status 0
+    status := ps_world(@ arena, @ frame, @ target)
+    if: status != 0
+        return: 200 + status
+    spec_b := ps_spec((cast: (size_t) c.LMX_ID_INT), (cast: (size_t) c.LMX_ID_CALL))
+    if: spec_b = 0
+        return: 202
+    if: c.lmx_source_places_set(@ arena, (cast: (@) target), spec_b) != 0
+        return: 203
+    if: c.lmx_native_install(@ arena, target, (cast: (c.LmxPrimitiveEntry) c.ps_entry), 0, 0, "ps_k2", 0, 0, 0) != 0
+        return: 204
+    c.lmx_walk_value_clear(@ out)
+    status := c.lmx_call_launch(@ arena, target, 0, target, frame, 0, 0U, 0, @ out)
+    if: status != 0
+        return: 205
+    c.free((cast: (@) spec_b))
+    return: 0
+end: ps_k2
+
+fn: graph_place_spec_check () int
+    int: status 0
+    status := ps_k1()
+    if: status != 0
+        c.fprintf(c.stderr, "graph_place_spec: K1 refused %d\n", status)
+        return: status
+    status := ps_k2()
+    if: status != 0
+        c.fprintf(c.stderr, "graph_place_spec: K2 refused %d\n", status)
+        return: status
+    return: 7
+end: graph_place_spec_check

@@ -4957,6 +4957,73 @@ sub: lmx_implements_call_places_close (c.LmxArena@: arena; c.LmxCallPlaces@: sco
     ---
 end: lmx_implements_call_places_close
 
+# The call scope of a chosen machine variant: its spec is passed explicitly from the
+# installer's slot (norm 29.11.1: the variant's own static place_spec, not the SourceName row).
+# A spec of 0 means no requirements: neither the row nor the live graph is read.
+fn: lmx_implements_call_places_open_spec (c.LmxArena@: arena; c.Lmx@: code; c.Lmx@: data; size_t@: spec; c.LmxCallPlaces@: scope; int@: out_answer) int
+    if: arena = 0 || scope = 0 || out_answer = 0
+        return: c.LMX_WALK_INVALID
+    c.memset((cast: (@) scope), 0, c.sizeof(c.LmxCallPlaces))
+    out_answer[0] := c.LMX_IMPLEMENTS_NO
+    if: c.lmx_graph_node_in(arena, (cast: (@) code)) = 0 || (data != 0 && c.lmx_graph_node_in(arena, (cast: (@) data)) = 0)
+        return: c.LMX_WALK_OK
+    # Receiver-produced methods describe their data in the actual var part.
+    c.LmxPool@: pool c.lmx_range_cell_pool(arena, (cast: (@) code))
+    if: pool != 0 && pool\role = c.LMX_POOL_ROLE_FN
+        code := c.lmx_call_unary_data(arena, code)
+        if: code = 0
+            return: c.LMX_WALK_INVALID
+        ---
+    if: spec = 0
+        out_answer[0] := c.LMX_IMPLEMENTS_YES
+        scope\code := code
+        scope\data := data
+        scope\parent := arena\call_places
+        arena\call_places := scope
+        return: c.LMX_WALK_OK
+    scope\requirements := spec
+    if: scope\requirements = 0
+        return: c.LMX_WALK_INVALID
+    size_t: required scope\requirements[0]
+    c.VoidArray@: fields @ code\array
+    size_t: root_count fields\size
+    if: root_count > (cast: (size_t) -1) / c.sizeof(c.size_t) || required > (cast: (size_t) -1) / c.sizeof(c.size_t) - root_count
+        return: c.LMX_WALK_NOMEM
+    size_t: count root_count + required
+    if: count != 0U
+        scope\root_slots := (cast: (size_t@) c.malloc(count * c.sizeof(c.size_t)))
+        if: scope\root_slots = 0
+            return: c.LMX_WALK_NOMEM
+        c.memset((cast: (@) scope\root_slots), 255, count * c.sizeof(c.size_t))
+    int: answer c.LMX_IMPLEMENTS_YES
+    # A present spec is authoritative even with zero demanded places.
+    if: required != 0U
+        scope\required_slots := scope\root_slots + root_count
+    answer := lmx_implements_named_places(arena, data, (cast: (size_t@) scope\requirements), (cast: (size_t@) scope\required_slots))
+    out_answer[0] := answer
+    if: answer != c.LMX_IMPLEMENTS_YES
+        c.free((cast: (@) scope\root_slots))
+        scope\root_slots := 0
+        return: c.LMX_WALK_OK
+    scope\code := code
+    scope\data := data
+    scope\root_count := root_count
+    scope\parent := arena\call_places
+    arena\call_places := scope
+    return: c.LMX_WALK_OK
+end: lmx_implements_call_places_open_spec
+
+# The unary admission of a chosen variant: its own spec decides; a spec of 0 is no requirements.
+fn: lmx_implements_unary_admission_spec (c.LmxArena@: arena; c.Lmx@: code; size_t@: spec) int
+    if: arena = 0 || code = 0 || c.lmx_graph_node_in(arena, (cast: (@) code)) = 0
+        return: c.LMX_IMPLEMENTS_NO
+    if: c.lmx_code_callable(arena, code) != 0
+        return: c.LMX_IMPLEMENTS_YES
+    if: spec = 0
+        return: c.LMX_IMPLEMENTS_YES
+    return: lmx_implements_named_places(arena, c.lmx_call_unary_data(arena, code), spec, 0)
+end: lmx_implements_unary_admission_spec
+
 # The model a physical slot declares, whichever value stands there now (lmx_source_place_model_set): 0 for a slot that
 # declares none.  A declared layout with no model in this arena has no proof to give.
 fn: lmx_implements_cell_model (c.LmxArena@: arena; @: cell; c.Lmx@@: out) int

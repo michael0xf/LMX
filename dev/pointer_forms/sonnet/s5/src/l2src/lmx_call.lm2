@@ -633,8 +633,24 @@ fn: lmx_call_prim_values (c.LmxArena@: arena; c.Lmx@: code; c.Lmx@: data; @@: re
 end: lmx_call_prim_values
 
 fn: lmx_call_prim_values_origins (c.LmxArena@: arena; c.Lmx@: code; c.Lmx@: data; @@: refs; size_t: nargs; @: dest; @@: out; c.LmxWalkValue@: lmx_input_values; c.LmxWalkValue@: lmx_result_context; @@: origins; int@: private_flags; size_t: origin_count) int
-    return: lmx_call_prim_values_variant(arena, code, data, refs, nargs, dest, out, lmx_input_values, lmx_result_context, origins, private_flags, origin_count, lmx_native_variant(arena, code))
+    return: lmx_call_prim_values_origins_variant(arena, code, data, refs, nargs, dest, out, lmx_input_values, lmx_result_context, origins, private_flags, origin_count, lmx_native_variant(arena, code))
 end: lmx_call_prim_values_origins
+
+# The dispatch of an already chosen variant (the caller picked it before its admission;
+# variant zero stays the selected interpreter dispatch).
+fn: lmx_call_prim_values_origins_variant (c.LmxArena@: arena; c.Lmx@: code; c.Lmx@: data; @@: refs; size_t: nargs; @: dest; @@: out; c.LmxWalkValue@: lmx_input_values; c.LmxWalkValue@: lmx_result_context; @@: origins; int@: private_flags; size_t: origin_count; c.Lmx@: variant) int
+    return: lmx_call_prim_values_variant(arena, code, data, refs, nargs, dest, out, lmx_input_values, lmx_result_context, origins, private_flags, origin_count, variant)
+end: lmx_call_prim_values_origins_variant
+
+# The unary admission of what stands in a callable's place: the chosen variant's own spec
+# decides (norm 29.11.1); a code without a variant keeps the SourceName row and the live
+# graph reading. This module already predefs implements.h and graph.h (C2).
+fn: lmx_call_unary_admission (c.LmxArena@: arena; c.Lmx@: code) int
+    c.Lmx@: variant c.lmx_native_variant(arena, code)
+    if: variant != 0
+        return: c.lmx_implements_unary_admission_spec(arena, code, c.lmx_graph_variant_place_spec(arena, variant))
+    return: c.lmx_implements_unary_admission(arena, code)
+end: lmx_call_unary_admission
 
 # Variant zero is a selected interpreter dispatch. A nonzero variant was selected before
 # preparing the actuals and result storage and remains the authority for this activation.

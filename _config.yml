@@ -33,8 +33,18 @@ include:
   - '*.lmx'
   - '*.lm3'
   - '*.lm2'
+  - '*.lm1'
+  # Downloadable comparison tables linked from the published documentation.
+  - '[L]MX_Comparison_*.pdf'
+  - '[L]MX_Comparison_*.xlsx'
+  - '[L]MX_Examples_Statistics_*.pdf'
+  - '[L]MX_Examples_Statistics_*.xlsx'
+  - '[S]TATISTICS*.pdf'
+  - '[S]TATISTICS*.xlsx'
   # Markdown references linked directly from the HTML books and operator index.
   - '[C]ATALOG_FORMAT.ru.md'
+  - '[G]ROUPED_ADAPTERS.en.md'
+  - '[G]ROUPED_ADAPTERS.ru.md'
   - '[F]ORMAT.md'
   - '[A]RRAY_STORAGE.en.md'
   - '[A]RRAY_STORAGE.ru.md'

@@ -1,0 +1,176 @@
+diff --git a/_config.yml b/_config.yml
+index 3ab6d8d033fd73c82e04168131a1c481f9a68f0d..bb19aebc9e8b08817585542a2691934625eb717d 100644
+--- a/_config.yml
++++ b/_config.yml
+@@ -33,8 +33,18 @@ include:
+   - '*.lmx'
+   - '*.lm3'
+   - '*.lm2'
++  - '*.lm1'
++  # Downloadable comparison tables linked from the published documentation.
++  - '[L]MX_Comparison_*.pdf'
++  - '[L]MX_Comparison_*.xlsx'
++  - '[L]MX_Examples_Statistics_*.pdf'
++  - '[L]MX_Examples_Statistics_*.xlsx'
++  - '[S]TATISTICS*.pdf'
++  - '[S]TATISTICS*.xlsx'
+   # Markdown references linked directly from the HTML books and operator index.
+   - '[C]ATALOG_FORMAT.ru.md'
++  - '[G]ROUPED_ADAPTERS.en.md'
++  - '[G]ROUPED_ADAPTERS.ru.md'
+   - '[F]ORMAT.md'
+   - '[A]RRAY_STORAGE.en.md'
+   - '[A]RRAY_STORAGE.ru.md'
+diff --git a/tools/build_site_index.py b/tools/build_site_index.py
+index 27c100c7d245c7698f329921c557050ed9aebead..2cde5a36510921caca195992928e7e6698a8a0da 100644
+--- a/tools/build_site_index.py
++++ b/tools/build_site_index.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Regenerate sitemap.xml, or stage the public Pages files with --publish-to DIR."""
++"""Check Pages links with --check, regenerate sitemap.xml, or stage with --publish-to DIR."""
+ import argparse
+ from fnmatch import fnmatchcase
+ import json
+@@ -13,8 +13,10 @@ import xml.etree.ElementTree as ET
+ ROOT = Path(__file__).resolve().parents[1]
+ SITEMAP = "http://www.sitemaps.org/schemas/sitemap/0.9"
+ XHTML = "http://www.w3.org/1999/xhtml"
+-DOCUMENT_SUFFIXES = {".md", ".txt", ".lmx", ".lm3", ".lm2"}
++DOCUMENT_SUFFIXES = {".md", ".txt", ".lmx", ".lm3", ".lm2", ".lm1"}
+ IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".avif"}
++DOWNLOAD_SUFFIXES = {".pdf", ".xlsx"}
++PUBLISHED_SUFFIXES = DOCUMENT_SUFFIXES | IMAGE_SUFFIXES | DOWNLOAD_SUFFIXES
+ BOOKS = {"grammar": "grammar", "semantics": "semantics", "guide": "semantics_guide"}
+ 
+ 
+@@ -74,7 +76,7 @@ def local_document(href, source, base, reader=False):
+         return None
+     relative = Path(unquote(url.path[len(site.path):]))
+     resolved = (ROOT / relative).resolve()
+-    if not resolved.is_relative_to(ROOT) or relative.suffix.lower() not in DOCUMENT_SUFFIXES | IMAGE_SUFFIXES:
++    if not resolved.is_relative_to(ROOT) or relative.suffix.lower() not in PUBLISHED_SUFFIXES:
+         return None
+     return resolved.relative_to(ROOT)
+ 
+@@ -124,7 +126,7 @@ def check_jekyll_links(base):
+     for source in (ROOT / "html").rglob("*.md"):
+         for href in markdown_targets(source.read_text(encoding="utf-8")):
+             relative = local_document(href, source.relative_to(ROOT), base, reader=True)
+-            if not relative or relative.suffix.lower() not in DOCUMENT_SUFFIXES:
++            if not relative:
+                 continue
+             if relative in checked:
+                 continue
+@@ -136,24 +138,33 @@ def check_jekyll_links(base):
+     if errors:
+         details = "\n".join(f"  {name}: {reason}" for name, reason in sorted(errors.items()))
+         raise ValueError(
+-            "GitHub Pages (Jekyll _config.yml) cannot publish documents linked by html/:\n"
++            "GitHub Pages (Jekyll _config.yml) cannot publish files linked by html/:\n"
+             + details
+         )
++    return len(checked)
+ 
+ 
+-def linked_documents(seeds, base):
+-    """Include reachable documents and images; LMX source contents remain literal."""
+-    published = {Path(name) for name in seeds}
++def linked_documents(seeds, base, filters=None):
++    """Include reachable public files; LMX source and downloads remain literal."""
++    published = {Path(name) for name in seeds
++                 if filters is None or jekyll_blocked_at(Path(name), filters) is None}
+     pending = list(published)
+     while pending:
+         name = pending.pop()
+         source = ROOT / name
+         if source.suffix.lower() != ".md":
+             continue
+-        for href in markdown_targets(source.read_text(encoding="utf-8")):
++        targets = list(markdown_targets(source.read_text(encoding="utf-8")))
++        # The reader's language switch can request the sibling without a Markdown link.
++        if match := re.search(r"\.(en|ru)\.md$", name.name):
++            other = "ru" if match[1] == "en" else "en"
++            targets.append(name.name[:match.start()] + f".{other}.md")
++        for href in targets:
+             relative = local_document(href, name, base)
+             if relative is None or relative in published or not (ROOT / relative).is_file():
+                 continue
++            if filters is not None and jekyll_blocked_at(relative, filters) is not None:
++                continue
+             published.add(relative)
+             pending.append(relative)
+     return sorted(published)
+@@ -161,19 +172,23 @@ def linked_documents(seeds, base):
+ 
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("--publish-to", type=Path)
+-    output = parser.parse_args().publish_to
+-    target = output or ROOT
+-    target.mkdir(parents=True, exist_ok=True)
++    mode = parser.add_mutually_exclusive_group()
++    mode.add_argument("--publish-to", type=Path)
++    mode.add_argument("--check", action="store_true", help="check linked files against Pages include/exclude rules without writing output")
++    args = parser.parse_args()
++    output = args.publish_to
+     sitemap_url, = [line.split(None, 1)[1] for line in (ROOT / "robots.txt").read_text().splitlines()
+                     if line.startswith("Sitemap: ")]
+     base = urljoin(sitemap_url, "./")
+-    # Jekyll include rules apply to GitHub Pages builds of the project tree, not to the
+-    # staged Bitbucket site tree which already contains only published paths.
+-    # Sync also regenerates sitemap.xml on bb/gitlab mirrors without --publish-to; those
+-    # trees share html/ links and _config.yml, so the same publishability guard applies.
+-    if not output:
+-        check_jekyll_links(base)
++    # Sync also regenerates sitemap.xml on bb/gitlab mirrors without --publish-to.
++    # Validate every project-tree rebuild and staged copy against the same allowlist.
++    count = check_jekyll_links(base)
++    if args.check:
++        print(f"PASS: {count} linked files exist and are allowed by _config.yml")
++        return
++    target = output or ROOT
++    target.mkdir(parents=True, exist_ok=True)
++    # Both GitHub Pages and a staged site use the same explicit publication rules.
+     manifest = json.loads((ROOT / "html/patterns-documents.json").read_text())
+     ET.register_namespace("", SITEMAP)
+     ET.register_namespace("xhtml", XHTML)
+@@ -221,22 +236,11 @@ def main():
+         if not source.is_file():
+             raise FileNotFoundError(source)
+     if output:
+-        # Site tree only: html/, docs/spec seeds and their images, and catalog bindings.
++        # Site tree only: html/, allowed linked documents, and catalog bindings.
+         seeds = [*docs, *(p.relative_to(ROOT) for p in (ROOT / "html").rglob("*.md"))]
+-        site_docs = {Path(name) for name in docs}
+-
+-        def publishable(relative):
+-            parts = relative.parts
+-            if relative in site_docs:
+-                return True
+-            if relative.suffix.lower() in IMAGE_SUFFIXES and parts[:2] == ("docs", "spec"):
+-                return True
+-            return parts[:2] == ("docs", "spec") or parts[:3] == ("docs", "core_catalog", "bindings")
+-
++        filters = jekyll_filters()
+         published = set()
+-        for name in linked_documents(seeds, base):
+-            if not publishable(name):
+-                continue
++        for name in linked_documents(seeds, base, filters):
+             published.add(name)
+             dest = target / name
+             dest.parent.mkdir(parents=True, exist_ok=True)
+@@ -244,10 +248,10 @@ def main():
+         bindings = ROOT / "docs/core_catalog/bindings"
+         if bindings.is_dir():
+             for path in bindings.rglob("*"):
+-                if not path.is_file() or path.suffix.lower() not in DOCUMENT_SUFFIXES | IMAGE_SUFFIXES:
++                if not path.is_file() or path.suffix.lower() not in PUBLISHED_SUFFIXES:
+                     continue
+                 name = path.relative_to(ROOT)
+-                if name in published:
++                if name in published or jekyll_blocked_at(name, filters) is not None:
+                     continue
+                 dest = target / name
+                 dest.parent.mkdir(parents=True, exist_ok=True)

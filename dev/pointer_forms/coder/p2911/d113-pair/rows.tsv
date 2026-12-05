@@ -1,0 +1,8 @@
+a_positional	Wrap\five	-	Seen	value
+b_named	Wrap\five	-	Seen	value
+c_literal	Wrap\five	-	Seen	value
+d_char_field	Wrap\five	-	Seen	value
+e_two_fields	Wrap\five	-	Seen	value
+f_s_head	Wrap\five	-	Seen	value
+g_char_receiver	Wrap\five	-	Seen	value
+h_local_initializer	Wrap\five	-	Seen	value

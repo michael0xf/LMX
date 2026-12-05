@@ -221,6 +221,34 @@ declaration as an ordinary Structure, not a call executed during passing or the 
 с патчем D-114): правка без действия на дефект в линии не остаётся. Открытая задача диагноза — где фактический аргумент-декларация
 вычисляется как значение поля. D-113 открыт.
 
+Противоречия правил нет ([К39](../LMX_blog/q/coder-self-answers-20261205.md)): три строки нормы — «A supplied declaration remains DATA;
+choosing its input by position or an explicit outer label does not execute its initializer or use its inner name as an argument label»
+(`LMX_semantics.en.md#structural-call`), «There is one common argument sequence, not W/E candidates» (`L2_spec_en.md#declaration-selection`)
+и раздел declaration-arguments — стоят в спецификации до пакета (те же в `ca5c47027`); цензус helper («корпус стоит на схлопывании», девять
+фикстур) неверен: это DATA в скобках объявления, путь построителя. Настоящий цензус — операторы CODE, передающие группе-декларации вызов:
+зелёная одна строка, `p0_argument_structure`; шесть красных.
+
+Цепочка (helper, [`d113-diagnosis.md`](../dev/pointer_forms/helper/p2911/d113-diagnosis.md)): именованный actual → `lmx_graph_actual_ready_range`
+(:13413) → `lmx_graph_drain_actuals` (:13372) → `lmx_graph_actual_field` (:13440) → `lmx_graph_actual_receive` (:13776): проверка формы 1
+(:13812–13814) спрашивает `lmx_graph_declaration_place_name` у ГРУППЫ — обёртка одного поля `( … )` прячет декларацию, ответ 0, форма 0 →
+`lmx_graph_eval_record` (:13833) → развёртка группы одного поля (:11006) → значение декларации — лист поля, int 1 → `lmx_graph_admit_value_in`
+(:13860) допускает по строке → тело исполняется.
+
+Исправление (helper, `patches/d113b-kernel.patch`, `4af5c3029`; применено coder, 20:13, с поправкой). Патч helper читал сквозь обёртку только
+ПРОВЕРКУ формы — приёмник `lmx_graph_read_formal_value_in` получал прежний `raw`, группу, и в своём последнем `else` шёл в тот же
+`lmx_graph_eval_record`: патч был бы бездействующим (как первые два). Поправка coder: в `lmx_graph_actual_receive` заведены `form_record`
+(`lmx_graph_ungroup` от `raw` для группы) и `given`; когда форма 1 узнана по декларации (не по имени), приёмнику передаётся `form_record` —
+сама написанная декларация, а не обёртка. Приёмник судит её как одну запись Structure по одному допуску формала (Р157): числовой вход
+отказывает, вход-модель допускает. `l2_check` — ok; `check_dedent` — 0.
+
+Пара проб (`dev/pointer_forms/coder/p2911/d113-pair/`; ответы «сегодня» на `linux-s5-17` и `linux-s5-25`, одинаковы): проба места —
+`id((int: member 9))` → **9**, `id(v := (int: member 8))` → **8**; по норме — отказ, тело не исполнено; контроли — буквальный actual → 7;
+локаль `int: y (int: member 5)` → 5 (это инициализатор, не actual); группа с полем `char`, с двумя полями, с головой `S` и для входа `char` →
+отказ 4. Строки корпуса, меняющиеся по правилу: `p0_argument_structure` — `take_value((int: x 7))` даёт 7 (вход-модель), `take_field((int: x 7))`
+отказывает, программа останавливается на втором операторе, `Observed` остаётся 0 и 0 — строка отказа; красные `struct_launch_literal`,
+`admission_structure_values`, `grouped_actual_contract`, `received_structure_values`, `descriptor`, `merge_arguments` меняют ответ или
+печать — каждое изменение объясняется той же нормой. Исполнение — кандидат `linux-s5-27`. D-113 открыт до прогона.
+
 <a id="copied-method-call-answers-3-d114-20261205"></a>
 ## Вызов скопированного метода (`copy:`) отвечает 3: D-114, 5 декабря 2026
 

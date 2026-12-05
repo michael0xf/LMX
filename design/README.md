@@ -24,6 +24,7 @@ executors (code copies, controls, counters, inventories, OUTCOMES) stay under `d
 | The rest of grouping: one operator table for every consumer, data groups stay data, a call result is an operand (plan item 3 of the grammar stage) | [grouping-rest](grouping-rest/) | coder: [the design](grouping-rest/DESIGN-GROUPING-REST.md) (4 Dec); helper's inventory GROUPING-REMAINDERS.md is in dev/pointer_forms/helper/p2911 |
 | The author's revision of 1 Dec (plan 29.11) | [revision-20261201](revision-20261201/) | the set rows whose expectation the revision changes; step 1 (redeclaration refused) |
 | The author's revision of 2 Dec (plan 29.12) | [revision-20261202](revision-20261202/) | step 2 (Array instance at declaration), step 3 (assignment into existing storage), step 4 (pointer assignment by the RHS obtained), [step 5 (lmx-link and the target Structure address)](revision-20261202/STEP5-LMX-LINK.md) |
+| The fixed point of the self-build: the unit identifier of the generated C from the unit's path inside the stage (build order step 4, decision K22 rule 3) | [leaf-writer](leaf-writer/) | coder: [the design](leaf-writer/DESIGN-UNIT-IDENTIFIER.md) (5 Dec); helper's inventory is in dev/pointer_forms/helper/p2911 |
 
 New designs go into the folder of their step; a new step gets a new folder and a row here.
 

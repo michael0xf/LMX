@@ -1,0 +1,17 @@
+name	kind	source	pin	entry
+explicit_positional	graph	tests/required_actual/rows/explicit_positional.lm2	0 1 0	Wrap\five
+explicit_named	graph	tests/required_actual/rows/explicit_named.lm2	0 1 0	Wrap\five
+explicit_expression	graph	tests/required_actual/rows/explicit_expression.lm2	0 1 0	Wrap\five
+explicit_copy	graph	tests/required_actual/rows/explicit_copy.lm2	0 1 0	Wrap\five
+inline_override	graph	tests/required_actual/rows/inline_override.lm2	0 1 0	Wrap\five
+data_default_missing	graph	tests/required_actual/rows/data_default_missing.lm2	1 1 5	Wrap\five
+inline_default_missing	graph	tests/required_actual/rows/inline_default_missing.lm2	1 1 5	Wrap\five
+code_default_missing	graph	tests/required_actual/rows/code_default_missing.lm2	1 1 5	Wrap\five
+caller_visible_missing	graph	tests/required_actual/rows/caller_visible_missing.lm2	1 1 5	Wrap\five
+retained_missing	graph	tests/required_actual/rows/retained_missing.lm2	1 1 5	Wrap\five
+recursive_missing	graph	tests/required_actual/rows/recursive_missing.lm2	1 1 5	Wrap\five
+recursive_supplied	graph	tests/required_actual/rows/recursive_supplied.lm2	0 1 0	Wrap\five
+ordinary_lexical_retained	graph	tests/required_actual/rows/ordinary_lexical_retained.lm2	0 1 0	Wrap\five
+explicit_absent_read	graph	tests/required_actual/rows/explicit_absent_read.lm2	1 1 5	Wrap\five
+explicit_wrong_type	graph	tests/required_actual/rows/explicit_wrong_type.lm2	1 1 4	Wrap\five
+explicit_null	graph	tests/required_actual/rows/explicit_null.lm2	0 1 0	Wrap\five

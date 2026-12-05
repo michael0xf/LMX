@@ -81,6 +81,21 @@ route does not execute yet: D-114 = fix the kernel (the record materialization a
 composition receivers), not rewrite the case. Fix site: `lmx_graph_slot_materialize`
 (:3945) and the record-opening route — apply `copy`/`merge` per L2 §13 at materialization.
 
+## D-113 patch (per the ok; the mechanism = the receiver's description)
+
+`patches/d113-kernel.patch` — the two scalar-admission sites (admit_field's leaf branch,
+admit_value_in's kind-10 branch) judge the actual's value description by its ROW OF THE
+CONVERSION TABLE (`lmx_types_admits(held, source)`) instead of the canonical equality: a
+declaration record's canonical collapses to its leaf's row (which let the Structure slip
+past the int receiver), while the row's own admission does not. No branch on "the actual
+is a Structure". l2_check ok, `git apply --check` passing (verified this time).
+
+Positive controls (expectations written now; the runs on linux-s5-24): the defect actual
+`(int: member 1)` for the int receiver = 4, entered 0; an int literal for an int formal
+stays admitted (the atom route, untouched); a fitting Structure for a Structure/model
+formal stays admitted (the model-query route, untouched); the pointer admission's 11
+unchanged — a separate observation, named here, not changed by this patch.
+
 ## The runner of tests/required_actual (plan item 4; K37 item 4)
 
 Delivered in the tree (UNCOMMITTED until your ok on this report):

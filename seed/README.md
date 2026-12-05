@@ -47,8 +47,9 @@ reproduces them byte for byte (ELF, no normalization). The first seed of this ta
 cross-target probe stage (`dev/linux_bootstrap/sonnet/WSL-BUILD.md`); that form is gone with the probe stage. A
 base stage of another generation does not fit the target's runtime: the base always comes from the same stage
 whose C the seed holds — the headers of another generation abort `build-runtime` (`lmx: walk error: INVALID`,
-the Linux run of 4 Dec 2026). `base/HELD.txt` also lists the files of the target's delivery overlay
-(`dev/linux_bootstrap/sonnet/astra_port`); `assemble_base` refuses to mix a base of another target in.
+the Linux run of 4 Dec 2026). `base/HELD.txt` also lists the files the target's delivery overlay held (17.6, 5 Dec 2026: the
+Astra delivery merged into the line — the overlay removed; the HELD list stays as the record of
+the files the base leaves to the line layers); `assemble_base` refuses to mix a base of another target in.
 
 ## Use
 

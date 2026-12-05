@@ -24,7 +24,7 @@ OVERLAYS = [
     "dev/pointer_forms/sonnet/s5",
     "dev/pointer_forms/helper/s5",
     "dev/pointer_forms/haiku/s5",
-    "dev/linux_bootstrap/sonnet/astra_port",
+    # 17.6 (5 Dec): astra_port removed from the overlays - the ten files moved into tree1c and s5
 ]
 repo = Path(sys.argv[0]).resolve().parents[4]
 

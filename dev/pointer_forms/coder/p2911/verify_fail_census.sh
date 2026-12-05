@@ -21,9 +21,7 @@ grep -a "^VERIFY-FAIL" "$V" | awk '{print $2}' | while read -r p; do
     tools/*) rel="$p" ;;
     *) rel="$p" ;;
   esac
-  echo "   astra (WSL)  $(short "$REPO/dev/linux_bootstrap/sonnet/astra_port/$p")   astra (Win) $(short "$W/dev/linux_bootstrap/sonnet/astra_port/$p")"
   echo "   sonnet/s5    $(short "$W/dev/pointer_forms/sonnet/s5/$p")   base-stage $(short "$REPO/build2/seed-build/seed-linux-07ca67a80e5d/base-stage/$p")"
-  echo "   CR bytes: tree $(tr -cd '\r' < "$T/$p" 2>/dev/null | wc -c) astra-Win $(tr -cd '\r' < "$W/dev/linux_bootstrap/sonnet/astra_port/$p" 2>/dev/null | wc -c)"
 done
 echo "--- tail of the verify log"
 tail -n 3 "$V" | cut -c1-200

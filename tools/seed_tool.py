@@ -36,7 +36,8 @@ TARGET_FOLDERS = {"linux"}
 NOT_LISTED = {"MANIFEST.tsv", "README.md"}  # the manifest cannot list itself; the README is prose
 # The extra overlay of start_pf_s5.sh on another host (kept in sync with its LW_EXTRA_OVERLAY default): the files of
 # the target's delivery that the build overlay holds at HEAD, so the seed's base does not store them (HELD.txt).
-EXTRA_OVERLAY_ROOTS = {"linux": ("dev/linux_bootstrap/sonnet/astra_port",)}
+# 17.6 (5 Dec 2026): the Astra delivery merged into the line; the extra overlay roots list is empty
+EXTRA_OVERLAY_ROOTS = {}
 
 # Where each generated C file of a stage lives, and where the seed keeps it. The five C files are every C file the
 # four recipes (tool, frontend bundle, runtime objects) compile; graph_trans.c is not here because nothing that

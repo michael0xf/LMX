@@ -155,6 +155,60 @@ if new:
 PY
 }
 
+# Guardrails so a later sync fails loudly instead of publishing a broken tree.
+verify_mirrors() {
+    python3 - "$public_repo/lmx" "$bitbucket" "$gitlab" <<'PY'
+import sys
+from pathlib import Path
+
+pages, bitbucket, gitlab = map(Path, sys.argv[1:])
+errors = []
+
+allowed = {"404.html", "docs", "html", "index.html", "robots.txt", "sitemap.xml"}
+top = {p.name for p in pages.iterdir() if p.name != ".DS_Store"}
+extra = sorted(top - allowed)
+missing = sorted(allowed - top)
+if extra:
+    errors.append("Pages lmx/ has non-site paths: " + ", ".join(extra))
+if missing:
+    errors.append("Pages lmx/ missing site paths: " + ", ".join(missing))
+
+needles = ("https://github.com/", "https://michael0xf.github.io/")
+for label, root in (("bb/lmx", bitbucket), ("gitlab/lmx", gitlab)):
+    html = root / "html"
+    hits = []
+    if html.is_dir():
+        for path in html.rglob("*"):
+            if not path.is_file():
+                continue
+            try:
+                text = path.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError):
+                continue
+            if any(n in text for n in needles):
+                hits.append(path.relative_to(root).as_posix())
+    if hits:
+        sample = ", ".join(hits[:8])
+        more = f" (+{len(hits) - 8} more)" if len(hits) > 8 else ""
+        errors.append(f"{label} html/ still has GitHub host links: {sample}{more}")
+
+for label, robots, expect in (
+    ("bb/lmx", bitbucket / "robots.txt", "mtkravchenko.bitbucket.io/lmx"),
+    ("gitlab/lmx", gitlab / "robots.txt", "michael0xf.gitlab.io/lmx"),
+):
+    text = robots.read_text(encoding="utf-8") if robots.is_file() else ""
+    if expect not in text:
+        errors.append(f"{label} robots.txt missing localized Sitemap host {expect}")
+
+if errors:
+    print("sync verify failed:", file=sys.stderr)
+    for item in errors:
+        print("  - " + item, file=sys.stderr)
+    sys.exit(1)
+print("sync verify: Pages site-only; mirror html hosts localized.")
+PY
+}
+
 result=0
 for repo in "$bitbucket" "$gitlab" "$public_repo"; do
     cd "$repo"
@@ -195,4 +249,6 @@ for repo in "$bitbucket" "$gitlab" "$public_repo"; do
         fi
     fi
 done
+
+verify_mirrors || result=1
 exit "$result"

@@ -84,7 +84,10 @@
   });
   const languages = controls.querySelector(".language-switch");
   let patternRequest = false;
-  try { patternRequest = new URL(requested, htmlDir).href.startsWith(patternsDir.href); } catch {}
+  try {
+    const requestedUrl = documentUrl(requested);
+    patternRequest = !!requestedUrl && requestedUrl.href.startsWith(patternsDir.href);
+  } catch {}
   for (const code of ["ru", "en"]) {
     const link = document.createElement("a");
     const url = new URL(address);
@@ -148,10 +151,18 @@
   function patternReaderUrl(path, language, hash = "") {
     const source = patternSource(path, language);
     const url = new URL("read.html", htmlDir);
-    url.searchParams.set("doc", "../docs/spec/patterns/" + source.pathname.slice(patternsDir.pathname.length));
+    // Prefer site-root docs/... — Bitbucket CloudFront blocks ../ in query strings.
+    url.searchParams.set("doc", "docs/spec/patterns/" + source.pathname.slice(patternsDir.pathname.length));
     url.searchParams.set("lang", language);
     url.hash = hash;
     return url;
+  }
+
+  function documentUrl(doc) {
+    if (!doc) return null;
+    if (doc.startsWith("docs/") || doc.startsWith("html/")) return new URL(doc, site);
+    // Legacy share URLs kept html-relative values such as ../docs/...
+    return new URL(doc, htmlDir);
   }
 
   function operatorPath(url) {
@@ -181,7 +192,7 @@
     const url = new URL("read.html", htmlDir);
     const path = source.pathname.startsWith(htmlDir.pathname)
       ? source.pathname.slice(htmlDir.pathname.length)
-      : "../" + source.pathname.slice(site.pathname.length);
+      : source.pathname.slice(site.pathname.length);
     url.searchParams.set("doc", path);
     url.searchParams.set("lang", language);
     // Repository-style source references use the same numbered lines in the reader.
@@ -379,7 +390,7 @@
     if (!known && !requested) return filePicker();
     let source = known
       ? new URL(entries[key][1] + "." + lang + ".md", site)
-      : new URL(requested, htmlDir);
+      : documentUrl(requested);
     if (key === "patterns" || (/\.md$/i.test(source.pathname) && source.href.startsWith(patternsDir.href))) {
       const manifest = await fetch(new URL("patterns-documents.json", htmlDir), {cache: "no-cache"});
       if (!manifest.ok) throw new Error("HTTP " + manifest.status);

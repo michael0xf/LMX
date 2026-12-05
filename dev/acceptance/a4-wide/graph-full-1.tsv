@@ -13,7 +13,7 @@ bind_place_code_autofill_read	graph	tests/graph/bind_place_code_autofill_read.lm
 bind_place_computed_default	graph	tests/graph/bind_place_computed_default.lm3	0 1 0	
 bind_place_default_kept	graph	tests/graph/bind_place_default_kept.lm3	0 1 0	
 bind_place_owner_refusal	graph	tests/graph/bind_place_owner_refusal.lm3	1 1 3	
-bind_place_required_autofilled	graph	tests/graph/bind_place_required_autofilled.lm3	0 1 0	
+bind_place_required_autofilled	graph	tests/graph/bind_place_required_autofilled.lm3	1 1 5	
 bind_place_required_transit	graph	tests/graph/bind_place_required_transit.lm3	0 1 0	
 bind_place_type	graph	tests/graph/bind_place_type.lm3	0 1 0	
 bind_private_outer_not_barrier	graph	tests/graph/bind_private_outer_not_barrier.lm3	0 1 0	
@@ -152,7 +152,7 @@ select_both_one_field	graph	tests/graph/select_both_one_field.lm3	0 1 0
 select_named_reverse_effects	graph	tests/graph/select_named_reverse_effects.lm3	0 1 0	
 select_opened_name_field	graph	tests/graph/select_opened_name_field.lm3	0 1 0	
 select_operator_long	graph	tests/graph/select_operator_long.lm3	1 1 4	
-select_required_default	graph	tests/graph/select_required_default.lm3	0 1 0	
+select_required_default	graph	tests/graph/select_required_default.lm3	1 1 5	
 select_w_e_two_decls	graph	tests/graph/select_w_e_two_decls.lm3	1 1 3	
 selector_ambiguous	graph	tests/graph/selector_ambiguous.lm3	1 1 3	
 selector_component	graph	tests/graph/selector_component.lm3	0 1 0	

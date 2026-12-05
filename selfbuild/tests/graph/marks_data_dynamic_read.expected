@@ -1,6 +1,6 @@
 ---
     Observed:
-        int: seen 1234567
+        int: seen 1540567
     end: Observed
 ---
 fn: peek () int
@@ -26,4 +26,4 @@ sub: main () (
     @: shared (node [] 0)
     :=: ((shared \ Observed) \ seen) (peek)
 end: main
-main:
+main: (:= c 30) (:= d 40)

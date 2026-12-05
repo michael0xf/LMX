@@ -12,7 +12,7 @@ bind_place_code_autofill_repeat	graph	tests/graph/bind_place_code_autofill_repea
 bind_place_computed_once	graph	tests/graph/bind_place_computed_once.lm3	0 1 0	
 bind_place_fallback_lexical	graph	tests/graph/bind_place_fallback_lexical.lm3	0 1 0	
 bind_place_owner_refusal_own	graph	tests/graph/bind_place_owner_refusal_own.lm3	1 1 3	
-bind_place_required_computed	graph	tests/graph/bind_place_required_computed.lm3	0 1 0	
+bind_place_required_computed	graph	tests/graph/bind_place_required_computed.lm3	1 1 5	
 bind_place_required_uninit	graph	tests/graph/bind_place_required_uninit.lm3	1 1 5	
 bind_place_uninit_caller	graph	tests/graph/bind_place_uninit_caller.lm3	0 1 0	
 bind_private_receiver	graph	tests/graph/bind_private_receiver.lm3	0 1 0	

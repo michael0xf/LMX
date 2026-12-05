@@ -3,6 +3,8 @@
 # them as names of its caller (seen 1234567).
 # Norm: the book #data-root-declaration-execution, #private-binding, #qualification; the author 2026-11-18 #marking-receivers-execute.
 # Slice M1 (plan #one-graph-plan): the declarations of a field under its modifiers.
+# Since 2026-12-05 (the author, next_core_tasks_v3.md#required-explicit-actual-20261205): `required` asks an explicit actual of the
+# current call; main() without one is refused. The call supplies c and d: 30 and 40, not the written 3 and 4 (seen 1540567).
 (
     Observed:
         int: seen 0
@@ -19,4 +21,4 @@ sub: main () (
 )
     @: shared node[0]
     shared\Observed\seen := peek()
-main()
+main(c := 30; d := 40)

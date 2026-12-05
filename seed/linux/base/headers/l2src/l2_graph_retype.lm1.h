@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
-typedef unsigned long long L2S813DB773D5CF6343_unsigned_20long_20long;
+typedef unsigned long long L2SF9023209038FEDBA_unsigned_20long_20long;
 
 int lm_graph_retype_main(char ** l2_p21_0_args, int l2_p21_1_n);
 #endif

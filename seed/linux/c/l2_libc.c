@@ -2,7 +2,7 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <stdint.h>
-typedef unsigned long long L2S1462FB83DCD55B43_unsigned_20long_20long;
+typedef unsigned long long L2SE8A5330A1F440786_unsigned_20long_20long;
 FILE * l1_stdout(void);
 FILE * l1_stderr(void);
 FILE * l1_stdout(void)

@@ -10,7 +10,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdint.h>
-typedef unsigned long long L2S42A130A7A00028FB_unsigned_20long_20long;
+typedef unsigned long long L2SBA65AB3DCDC0B372_unsigned_20long_20long;
 
 void lmx_value_context_copy(LmxWalkValue * l2_p0_0_out, LmxWalkValue * l2_p0_1_source);
 LmxWalkValue * lmx_value_loaded_context(LmxWalkValue * l2_p1_0_context, void * l2_p1_1_raw);

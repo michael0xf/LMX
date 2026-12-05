@@ -12,9 +12,9 @@
 #include <string.h>
 #include <limits.h>
 #include <stdint.h>
-typedef long long L2S11BAE450BB4477F1_long_20long;
-typedef unsigned char L2S11BAE450BB4477F1_unsigned_20char;
-typedef unsigned long long L2S11BAE450BB4477F1_unsigned_20long_20long;
+typedef long long L2SA70C127DFC2633EE_long_20long;
+typedef unsigned char L2SA70C127DFC2633EE_unsigned_20char;
+typedef unsigned long long L2SA70C127DFC2633EE_unsigned_20long_20long;
 
 LmP0Text * lm_compiler_fn(int l2_p0_0_mi, int l2_p0_1_k);
 int lm_compiler_ft(int l2_p1_0_mi, int l2_p1_1_k);

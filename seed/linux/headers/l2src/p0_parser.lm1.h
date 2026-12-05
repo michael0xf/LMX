@@ -14,7 +14,7 @@
 #include <ctype.h>
 #include <limits.h>
 #include <stdint.h>
-typedef unsigned long long L2SB4DCFB968FF9B34A_unsigned_20long_20long;
+typedef unsigned long long L2S5BE52C5C6EB02041_unsigned_20long_20long;
 
 const char * lm_p0_node_kind_class_name(LmP0NodeKind l2_p5_0_kind);
 size_t lm_p0_scan_suffix_run(const char * l2_p36_0_text, size_t l2_p36_1_end_index, size_t l2_p36_2_start, size_t * l2_p36_3_count);
@@ -29,22 +29,22 @@ const LmP0Trailer * lm_p0_frame_trailer(const LmP0Frame * l2_p49_0_frame);
 const LmP0Text * lm_p0_trailer_spelling(const LmP0Trailer * l2_p50_0_trailer);
 const LmP0Structure * lm_p0_trailer_body(const LmP0Trailer * l2_p51_0_trailer);
 void lm_p0_set_diagnostic(LmP0Document * l2_p75_0_document, int l2_p75_1_code, size_t l2_p75_2_line, size_t l2_p75_3_column, const char * l2_p75_4_message);
-int lm_p0_append_atom_slice(LmP0Document * l2_p122_0_document, LmP0Structure * l2_p122_1_structure, const char * l2_p122_2_text, size_t l2_p122_3_byte_count, size_t l2_p122_4_line, size_t l2_p122_5_column, size_t l2_p122_6_offset, size_t l2_p122_7_start, size_t l2_p122_8_end_index);
-int lm_p0_type_level(LmP0Field * l2_p136_0_field, int * l2_p136_1_array_chain, int * l2_p136_2_kind, size_t * l2_p136_3_depth, LmP0Node ** l2_p136_4_operand, LmP0Field ** l2_p136_5_next);
-int lm_p0_parse_bytes(const char * l2_p266_0_source, size_t l2_p266_1_source_length, LmP0Document ** l2_p266_2_out_document);
-int lm_p0_type_head(const char * l2_p268_0_source, size_t l2_p268_1_source_length, LmP0Document ** l2_p268_2_out_document);
-int lm_p0_parse_begin(LmP0BoundaryProbe * l2_p269_0_probe, LmP0Document ** l2_p269_1_out_document);
-int lm_p0_parse_append(LmP0Document * l2_p270_0_document, const char * l2_p270_1_bytes, size_t l2_p270_2_count, int l2_p270_3_complete);
-int lm_p0_parse_continue(LmP0Document * l2_p272_0_document);
-int lm_p0_stream_wait_place(LmP0Document * l2_p273_0_document, size_t * l2_p273_1_offset, size_t * l2_p273_2_line, int * l2_p273_3_phase);
-int lm_p0_parse_string(const char * l2_p274_0_source, LmP0Document ** l2_p274_1_out_document);
-int lm_p0_parse_file(const char * l2_p275_0_path, LmP0Document ** l2_p275_1_out_document);
-int lm_p0_parse_file_observed(const char * l2_p276_0_path, LmP0BoundaryProbe * l2_p276_1_probe, LmP0Document ** l2_p276_2_out_document);
-void lm_p0_document_destroy(LmP0Document * l2_p278_0_document);
-const LmP0Node * lm_p0_document_root(const LmP0Document * l2_p279_0_document);
-LmP0Node * lm_p0_document_mutable_root(LmP0Document * l2_p280_0_document);
-int lm_p0_lower_types(LmP0Document * l2_p294_0_document);
-const LmP0Diagnostic * lm_p0_document_diagnostic(const LmP0Document * l2_p295_0_document);
-void lm_p0_free(void * l2_p296_0_ptr);
-char * lm_p0_dump_alloc(const LmP0Document * l2_p314_0_document);
+int lm_p0_append_atom_slice(LmP0Document * l2_p123_0_document, LmP0Structure * l2_p123_1_structure, const char * l2_p123_2_text, size_t l2_p123_3_byte_count, size_t l2_p123_4_line, size_t l2_p123_5_column, size_t l2_p123_6_offset, size_t l2_p123_7_start, size_t l2_p123_8_end_index);
+int lm_p0_type_level(LmP0Field * l2_p137_0_field, int * l2_p137_1_array_chain, int * l2_p137_2_kind, size_t * l2_p137_3_depth, LmP0Node ** l2_p137_4_operand, LmP0Field ** l2_p137_5_next);
+int lm_p0_parse_bytes(const char * l2_p267_0_source, size_t l2_p267_1_source_length, LmP0Document ** l2_p267_2_out_document);
+int lm_p0_type_head(const char * l2_p269_0_source, size_t l2_p269_1_source_length, LmP0Document ** l2_p269_2_out_document);
+int lm_p0_parse_begin(LmP0BoundaryProbe * l2_p270_0_probe, LmP0Document ** l2_p270_1_out_document);
+int lm_p0_parse_append(LmP0Document * l2_p271_0_document, const char * l2_p271_1_bytes, size_t l2_p271_2_count, int l2_p271_3_complete);
+int lm_p0_parse_continue(LmP0Document * l2_p273_0_document);
+int lm_p0_stream_wait_place(LmP0Document * l2_p274_0_document, size_t * l2_p274_1_offset, size_t * l2_p274_2_line, int * l2_p274_3_phase);
+int lm_p0_parse_string(const char * l2_p275_0_source, LmP0Document ** l2_p275_1_out_document);
+int lm_p0_parse_file(const char * l2_p276_0_path, LmP0Document ** l2_p276_1_out_document);
+int lm_p0_parse_file_observed(const char * l2_p277_0_path, LmP0BoundaryProbe * l2_p277_1_probe, LmP0Document ** l2_p277_2_out_document);
+void lm_p0_document_destroy(LmP0Document * l2_p279_0_document);
+const LmP0Node * lm_p0_document_root(const LmP0Document * l2_p280_0_document);
+LmP0Node * lm_p0_document_mutable_root(LmP0Document * l2_p281_0_document);
+int lm_p0_lower_types(LmP0Document * l2_p295_0_document);
+const LmP0Diagnostic * lm_p0_document_diagnostic(const LmP0Document * l2_p296_0_document);
+void lm_p0_free(void * l2_p297_0_ptr);
+char * lm_p0_dump_alloc(const LmP0Document * l2_p315_0_document);
 #endif

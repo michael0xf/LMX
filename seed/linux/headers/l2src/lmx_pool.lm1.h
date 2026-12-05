@@ -7,7 +7,7 @@
 #include <stdlib.h>
 #include <limits.h>
 #include <stdint.h>
-typedef unsigned long long L2S56A4181E803A1F3F_unsigned_20long_20long;
+typedef unsigned long long L2S5C363800E9C60488_unsigned_20long_20long;
 
 size_t lmx_chunk_cells(LmxChunk * l2_p0_0_chunk, size_t l2_p0_1_stride);
 size_t lmx_chunk_room(LmxChunk * l2_p1_0_chunk, size_t l2_p1_1_stride);

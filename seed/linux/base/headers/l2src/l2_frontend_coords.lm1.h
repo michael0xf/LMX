@@ -16,7 +16,7 @@
 #include <string.h>
 #include <limits.h>
 #include <stdint.h>
-typedef unsigned long long L2S15FEAD586DC459CD_unsigned_20long_20long;
+typedef unsigned long long L2SAB4FDB85AEA615CA_unsigned_20long_20long;
 
 int lm_compiler_ns_rank(int l2_p0_0_ni);
 int lm_compiler_ns_top_count(void);

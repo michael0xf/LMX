@@ -5,7 +5,7 @@ predef: "l2src/lmx_pool.h.lm1"
 include: "<stdlib.h>"
 
 include: "<stdint.h>"
-type: L2S9427836757C14AD7_unsigned_20long_20long unsigned long long
+type: L2SD426915DC397FE4E_unsigned_20long_20long unsigned long long
 prototype:
     fn: lmx_array_ref_new_owned (int: l2_p0_0_type; size_t: l2_p0_1_count; @: LmxArena l2_p0_2_arena) @: LmxArray
     fn: lmx_array_ref_new_profiled (int: l2_p1_0_type; size_t: l2_p1_1_count; @: LmxArena l2_p1_2_arena; @: Lmx l2_p1_3_array_profile) @: LmxArray

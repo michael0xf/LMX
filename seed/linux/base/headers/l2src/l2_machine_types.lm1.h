@@ -7,7 +7,7 @@
 #include "l2src/l2_machine_types_abi.lm1.h"
 #include <stddef.h>
 #include <stdint.h>
-typedef unsigned long long L2S5F7C5042BF62AA43_unsigned_20long_20long;
+typedef unsigned long long L2S7FC94A648C3BBD8C_unsigned_20long_20long;
 
 int lm_compiler_ptrdiff_type(void);
 int lm_compiler_pointer_difference(int l2_p1_0_left, int l2_p1_1_right);

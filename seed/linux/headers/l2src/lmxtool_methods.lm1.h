@@ -35,7 +35,7 @@
 #define LmxFsStat struct stat
 #define LmxPathStat struct stat
 #include <stdint.h>
-typedef unsigned long long L2S74C942E6759ABF76_unsigned_20long_20long;
+typedef unsigned long long L2S940D2BDD20BA48B9_unsigned_20long_20long;
 
-int tool_main(char ** l2_p41_0_args, int l2_p41_1_n);
+int tool_main(char ** l2_p42_0_args, int l2_p42_1_n);
 #endif

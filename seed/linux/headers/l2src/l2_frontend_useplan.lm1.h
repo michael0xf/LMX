@@ -18,7 +18,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdint.h>
-typedef unsigned long long L2S773BC888AC7A94C8_unsigned_20long_20long;
+typedef unsigned long long L2SB307795F6004D80B_unsigned_20long_20long;
 
 size_t lm_compiler_edge_off(int l2_p0_0_a, int l2_p0_1_b);
 int lm_compiler_reference_descriptor(LmP0Field * l2_p1_0_first, int l2_p1_1_n, int l2_p1_2_mi, L2Address * l2_p1_3_out);

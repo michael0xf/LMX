@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <string.h>
 #include <stdint.h>
-typedef unsigned long long L2S2A4D65D8D116D045_unsigned_20long_20long;
+typedef unsigned long long L2S195831CA4088CF0E_unsigned_20long_20long;
 
 const char * lmx_language_declaring_words(void);
 const char * lmx_language_receiver_words(void);

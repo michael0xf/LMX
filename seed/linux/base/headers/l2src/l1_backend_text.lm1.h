@@ -10,8 +10,8 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdint.h>
-typedef unsigned char L2S3A98EB9AC73014FE_unsigned_20char;
-typedef unsigned long long L2S3A98EB9AC73014FE_unsigned_20long_20long;
+typedef unsigned char L2S3EE42D0139037B41_unsigned_20char;
+typedef unsigned long long L2S3EE42D0139037B41_unsigned_20long_20long;
 
 int l1_text_eq(const LmP0Text * l2_p0_0_text, const char * l2_p0_1_s);
 int l1_head_is(const LmP0Text * l2_p1_0_text, const char * l2_p1_1_s);
@@ -45,9 +45,8 @@ int l1_c_atom_nested_receiver(const LmP0Text * l2_p28_0_text, size_t l2_p28_1_st
 int l1_c_ident(FILE * l2_p29_0_out, const LmP0Text * l2_p29_1_text, const char * l2_p29_2_path, const LmP0Node * l2_p29_3_source_node);
 int l1_head_looks_assignable_target(const LmP0Text * l2_p30_0_head);
 int l1_emit_c99_string(FILE * l2_p32_0_out, const char * l2_p32_1_data, size_t l2_p32_2_n);
-int l1_python_triple_quote(const LmP0Text * l2_p35_0_text);
-int l1_emit_triple_body(FILE * l2_p36_0_out, const char * l2_p36_1_data, size_t l2_p36_2_n, int l2_p36_3_q, size_t l2_p36_4_fence_n);
-int l1_source_is_eq_fence(const char * l2_p37_0_src, size_t l2_p37_1_n, size_t l2_p37_2_off);
+int l1_python_triple_quote(const LmP0Text * l2_p34_0_text);
+int l1_emit_triple_body(FILE * l2_p37_0_out, const char * l2_p37_1_data, size_t l2_p37_2_n, int l2_p37_3_q, size_t l2_p37_4_fence_n);
 int l1_assign_index_close(const LmP0Text * l2_p38_0_text, size_t l2_p38_1_open, size_t * l2_p38_2_out_close);
 LmP0Field * l1_last_active_field(const LmP0Structure * l2_p39_0_body);
 LmP0Field * l1_active_field(LmP0Field * l2_p40_0_field, LmP0Field * l2_p40_1_stop);

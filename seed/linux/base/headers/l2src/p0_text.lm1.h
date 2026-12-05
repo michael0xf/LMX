@@ -7,7 +7,7 @@
 #include "l2src/p0_own.lm1.h"
 #include <string.h>
 #include <stdint.h>
-typedef unsigned long long L2S4A93D6983EEF8B38_unsigned_20long_20long;
+typedef unsigned long long L2SB23D2C6E5C28C3AF_unsigned_20long_20long;
 
 int lm_p0_text_equals(const LmP0Text * l2_p0_0_text, const char * l2_p0_1_value);
 int lm_p0_identifier_payload(const LmP0Text * l2_p1_0_atom, LmP0Text * l2_p1_1_out_payload);

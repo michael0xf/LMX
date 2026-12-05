@@ -10,7 +10,7 @@
 #include "l2src/lmx_walk.lm1.h"
 #include <stdlib.h>
 #include <stdint.h>
-typedef unsigned long long L2S2DCBD63A5491B49B_unsigned_20long_20long;
+typedef unsigned long long L2SA3B9E70C37341C64_unsigned_20long_20long;
 
 Lmx * lmx_graph_node_in(LmxArena * l2_p0_0_arena, void * l2_p0_1_value);
 void * lmx_graph_backing_cell_in(LmxArena * l2_p1_0_arena, Lmx * l2_p1_1_array, size_t l2_p1_2_index);

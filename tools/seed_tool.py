@@ -72,6 +72,12 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def mask_ident(data):
+    """The text with the path identifiers masked: (L2S|l2_u)<16hex> -> prefix+X -- the same form
+    c_modulo_cmp.sh applies (К22 rule 2; К29, coder 5 Dec 2026)."""
+    return re.sub(rb"(L2S|l2_u)[0-9A-Fa-f]{16}", lambda m: m.group(1) + b"X", data)
+
+
 def pe_normalized(data):
     """The bytes of a PE image with its link time stamp and the checksum that depends on it zeroed: two links of the
     same objects differ only there (ld writes the time of the link)."""
@@ -167,9 +173,40 @@ def refresh(label, stage, base_stage, rt0_stage):
         if not f.is_file():
             sys.exit("SEED-REFRESH-REFUSED: missing %s" % f)
         add(dst, f.read_bytes(), rel_to_root(f), label)
+    # К29 (coder, 5 Dec 2026): the refresh guard compares the two runtime phases by К22 rule 2, not by
+    # literal text equality: the objects byte-equal, the texts equal modulo the path identifiers
+    # (L2S<16hex> / l2_u<16hex> -- the same masking c_modulo_cmp.sh applies). Literal equality stays the
+    # ordinary case (one frontend for both phases) and returns after the fingerprint refresh. The seed
+    # takes the rt02 texts (the line's own generation); the class and both texts' hashes go to
+    # seed/c/driver.compare.tsv.
+    for prod in ("driver.o", "driver-observe.o"):
+        o1 = stage / ("opus-%s-rt01/%s" % (label, prod))
+        o2 = stage / ("opus-%s-rt02/%s" % (label, prod))
+        if o1.is_file() and o2.is_file() and o1.read_bytes() != o2.read_bytes():
+            sys.exit("SEED-REFRESH-REFUSED: rt01 and rt02 %s differ" % prod)
     rt02 = stage / ("opus-%s-rt02/driver.c" % label)
-    if rt02.is_file() and rt02.read_bytes() != plan["c/driver.c"][0]:
-        sys.exit("SEED-REFRESH-REFUSED: rt01 and rt02 driver.c differ; the seed holds one")
+    if rt02.is_file():
+        rt01c = stage / ("opus-%s-rt01/driver.c" % label)
+        c2 = rt02.read_bytes()
+        if rt01c.is_file() and plan["c/driver.c"][0] != c2:
+            c1 = plan["c/driver.c"][0]
+            if mask_ident(c1) != mask_ident(c2):
+                sys.exit("SEED-REFRESH-REFUSED: rt01 and rt02 driver.c differ beyond the path identifiers")
+            compare_class = "equal modulo the stage-path identifiers (L2S/l2_u)"
+            compare_rows = ["class\t%s" % compare_class,
+                            "rt01-driver.c\t%s" % sha(c1),
+                            "rt02-driver.c\t%s" % sha(c2)]
+            add("c/driver.compare.tsv", ("\n".join(compare_rows) + "\n").encode("utf-8"),
+                rel_to_root(stage), label)
+            # The seed holds the line's own generation.
+            plan["c/driver.c"] = (c2, rel_to_root(rt02), label)
+        else:
+            compare_class = "equal literally"
+            compare_rows = ["class\t%s" % compare_class,
+                            "driver.c\t%s" % sha(c2)]
+            add("c/driver.compare.tsv", ("\n".join(compare_rows) + "\n").encode("utf-8"),
+                rel_to_root(rt02), label)
+        print("  driver.c compare: %s" % compare_class)
 
     # The stage headers the C files include, transitively: the textual closure of their quoted #include lines (a
     # superset of what any one gcc -H run reads, whatever the -D flags select), resolved against stage/headers.

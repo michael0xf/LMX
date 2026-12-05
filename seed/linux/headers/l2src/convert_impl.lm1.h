@@ -7,9 +7,9 @@
 #include <limits.h>
 #include <stdint.h>
 #include <stdint.h>
-typedef long long L2S7E2354DE1F11D967_long_20long;
-typedef unsigned long long L2S7E2354DE1F11D967_unsigned_20long_20long;
-typedef long double L2S7E2354DE1F11D967_long_20double;
+typedef long long L2SED8810E0ECFFD5B0_long_20long;
+typedef unsigned long long L2SED8810E0ECFFD5B0_unsigned_20long_20long;
+typedef long double L2SED8810E0ECFFD5B0_long_20double;
 
 int16_t lm_stg_convert_i8_i16(int8_t l2_p0_0_n);
 int32_t lm_stg_convert_i8_i32(int8_t l2_p1_0_n);

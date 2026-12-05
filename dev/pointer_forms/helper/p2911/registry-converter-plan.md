@@ -13,6 +13,15 @@ until the ok.
 | one leaf reads the whole file into ONE buffer and returns its length | the leaf | the prototype's read loop (registry_converter.lm2: c.fread into srcbuf, srclen accumulated; the route build2/coder-probes/prog-build.sh) | works; the only pointer lives inside this leaf |
 | the converter's own line record {text, offset, length} | the converter's records | this plan; integer indexes only above the leaf | the line |
 
+## The B probes (the record machinery at the machine level; verbatim answers)
+
+- Own arrays: `[]char: buf [...]` in a machine module -> `unsupported own array declaration` (frame=`[]char`). NOT a value here.
+- An own `struct:` in a machine module WITHOUT `--header` -> `a machine module declares a named Structure: it has no graph to hold it`. WITH `--header` (the lmxtool_methods form) the struct is taken and printed to the unit's header.
+- B2 by value `(Line: l)` -> `unknown type` (frame=Line). `(Line@: l)` and `(@Line: l)` -> `unknown type` (frame=@).
+- The WORKING typed form for the unit's own record = the c.-prefixed pointer: `(c.Line@: l)` parses (the gate moved to the machine name); the result form `fn: ... c.Line@` parses. The records live in the unit's own `--header` registry file, reached by the unit's `predef` — the same route as every c.* type of the kernel (c.LmP0Text@ and the rest).
+- B1 (a local record with a DATA initializer), B3 (the chain field `@: Line next` inside the struct — the registry form the converted headers already carry), B4 (the frame vs the arena) — the next iteration of the probe pair (the files: build2/coder-probes/line-probe/b_probe.lm2, mm_probe.lm2, line_probe.h.lm1; the scratch src build2/coder-probes/b-probe/src/ holds the unit's own header for the predef).
+| the converter's own line record {text, offset, length} | the converter's records | this plan; integer indexes only above the leaf | the line |
+
 Question 2 answered by the probe: in a machine module the line is NOT the value layer's
 record and NOT `[]char` — it is the converter's own record.
 

@@ -69,6 +69,7 @@ fn: gi_check () int
     @: sum c.Lmx 0
     @: all c.Lmx 0
     @: tail c.Lmx 0
+    @: both c.Lmx 0
     @: file c.FILE 0
     c.LmxGraphInputCursor: cursor
     c.LmxGraphInput: input
@@ -84,7 +85,7 @@ fn: gi_check () int
     if: g = 0 || file = 0
         return: 102
     # D: a Structure and `return` stand before the inputs; two declarations share the field `required`.
-    if: c.fputs("D:\n    Box:\n        int: q 1\n    end: Box\n    return: int\n    int: x 0\n    required:\n        int: y 2\n        int: z 3\n    end: required\n    int: w 4\nend: D\n\nSum:\n    return: x + y + z + w\nend: Sum\n\nAll:\n    int: x 10\n    int: y 20\n    int: z 30\n    int: w 40\nend: All\n\nTail:\n    int: w 40\nend: Tail\n", file) < 0 || c.fclose(file) != 0
+    if: c.fputs("D:\n    Box:\n        int: q 1\n    end: Box\n    return: int\n    int: x 0\n    required:\n        int: y 2\n        int: z 3\n    end: required\n    int: w 4\nend: D\n\nSum:\n    return: x + y + z + w\nend: Sum\n\nAll:\n    int: x 10\n    int: y 20\n    int: z 30\n    int: w 40\nend: All\n\nTail:\n    int: w 40\nend: Tail\n\nBoth:\n    int: y 20\n    int: z 30\nend: Both\n", file) < 0 || c.fclose(file) != 0
         return: 103
     status := c.lm_graph_build_file(g, "graph_input_pass_code.lm3", @ root)
     c.remove("graph_input_pass_code.lm3")
@@ -94,7 +95,8 @@ fn: gi_check () int
     sum := gi_named(g, root, "Sum")
     all := gi_named(g, root, "All")
     tail := gi_named(g, root, "Tail")
-    if: d = 0 || sum = 0 || all = 0 || tail = 0
+    both := gi_named(g, root, "Both")
+    if: d = 0 || sum = 0 || all = 0 || tail = 0 || both = 0
         return: 105
     # Five fields give six formals: the field `required` holds two declarations.
     if: c.lmx_graph_count(d) != 5U || c.lmx_graph_formal_width(g, d) != 6U
@@ -119,10 +121,18 @@ fn: gi_check () int
     c.memset((cast: (@: void) (@ cursor)), 0, c.sizeof(c.LmxGraphInputCursor))
     if: c.lmx_graph_input_next(g, d, @ cursor, @ input) != 1 || gi_input(g, @ input, d, 0U, 2U, 0, 2U, "x", 2U, 0) != 0
         return: 113
-    # Only the last input supplied: 0 + 2 + 3 + 40. The supplied Value is found by the number of its own input.
-    status := c.lmx_graph_launch_value(g, tail, d, int_word, sum, @ result)
-    if: gi_expect(g, status, @ result, 45, 114) != 0 || gi_number(g, d, "w") != 4
+    # The two required inputs supplied, the other two not: 0 + 20 + 30 + 4. The supplied Values are found by the
+    # numbers of their own inputs; the data of the launch keeps its own values.
+    status := c.lmx_graph_launch_value(g, both, d, int_word, sum, @ result)
+    if: gi_expect(g, status, @ result, 54, 114) != 0 || gi_number(g, d, "w") != 4
         return: 114
+    # A launch that omits a required input is refused, 5: y and z are required and only w is supplied here; a
+    # default does not replace the actual (the author, 5 December 2026: `required` asks an explicit actual of every
+    # call; docs/spec/LMX_semantics, the method required).
+    status := c.lmx_graph_launch_value(g, tail, d, int_word, sum, @ result)
+    if: status != 5
+        c.fprintf(c.stderr, "input pass 115: a launch without an actual of a required input: status=%d, expected 5\n", status)
+        return: 115
     c.lmx_graph_space_close(g, opened)
     c.lmx_graph_close(g)
     c.lmx_arena_release(@ arena)

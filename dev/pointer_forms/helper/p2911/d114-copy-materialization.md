@@ -49,3 +49,34 @@ separately, the copy head alone is one line to gate — say which and I cut it.
 
 l2_check: `ok lmx_graph_run` (the linux-s5-23 frontend, the scratch copy
 build2/coder-probes/d114-patch/). The run proof = the candidate linux-s5-24, yours.
+## The second iteration (after the first patch proved off the path; ad5d44ad2)
+
+The chain (named line by line): `CopiedMethodsead(value := 43)` -> the head atom
+resolves to the record -> `lmx_graph_step_in` (lmx_graph_run.lm2:5521) ->
+`lmx_graph_slot_materialize` (:3945) -> the DECLARATION class check passes ->
+`lmx_graph_declaration_parts` (lmx_graph.lm2:4144; leaf/model/candidate = the copy call,
+presence = 1) -> **:3977 the ready-value rule: `lmx_graph_computed_value(copy call) != 0`
+-> return 0, nothing opened** -> back in step_in the binding read returns THE UNOPENED
+record (its fields = the copy call's own fields) -> `lmx_graph_step_slot` looks for
+`read` among them, finds none -> **3, the name has no source**. The first patch stood in
+`lmx_graph_initializer_value`, which this route never reaches for a computed candidate.
+
+The patch (patches/d114b-kernel.patch; git apply --check against 6e2d2d0be, l2_check ok,
+the s5-23 frontend): two edits in `lmx_graph_slot_materialize` -- (1) the ready-value
+rule's early return carries `&& lmx_graph_composition_field(g, candidate) = 0` (the
+composition exception, with the rule comment extended); (2) in the else branch, a
+composition call goes to the EXISTING `lmx_graph_copy_group` (the same head test and the
+same executor the received-data route uses at :2069), else the ordinary
+`lmx_graph_holder_value` read. Merge composes through the same head test (operation 2 of
+the received-data route uses eval_merge; the copy head alone is wired here, the merge
+head through group_composes stays as today -- say if the merge head goes in the same
+patch).
+
+The probe pair (the runs on linux-s5-25, today's answers; the wide-row form, the
+sentinel -1): (a) the site probe = explicit_copy's shape -- today `3`, entered 0; after
+the patch = 43, entered 1 (the change the patch must make); (b) the control = a DATA
+record whose written value is an ordinary computed call stays deferred (the record keeps
+the call in the dump; the answer codes reproduce on s5-25 and s5-26 unchanged) and a
+plain DATA record with a literal stays as today; (c) the copied method reads the ORIGINAL
+DATA (a write through the original, then the read through the copy supplies the required
+actual) and the copy's call without the actual refuses 5.

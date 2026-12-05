@@ -84,6 +84,21 @@ the same commit (the grep of 5 Dec):
 - The acceptance stays FULL: selftests 20/0; the parser suite (556 / the nine known); the wide
   665 equal to the control; the twelve products by fixed_point_cmp vs linux-s5-16.
 
+## 4b. The closing step (coder, 5 Dec): the fingerprint cycle on the unified tree
+
+After linux-s5-17 accepts: the Linux fingerprint refresh from it per К19/К29 with the UPDATED
+tools/seed_tool.py (:39 — the astra root removed): in the clone `bash tools/seed_refresh.sh
+linux-s5-17` → verify → `bash tools/build_from_seed.sh --label linux-s5-17-check` → seven
+products EQUAL → commit seed/ AND PUSH FROM THE CLONE; coder reads the PRODUCTS comparison and
+pulls. The 17.1–17.4 cycle then has run end-to-end on the unified tree.
+
+The CODER'S TOOLS updates join the move commit (the same paths-and-runs discipline — each run
+after its edit): shadow_check.py:27 (the overlay chain — the new layer set),
+tree_manifest_check.sh:25, verify_fail_census.sh:24–26, exports_check.py (one
+tools/build.lm2 copy — s5; the exports-strings2.txt rules against it). tools/seed_tool.py:39
+(EXTRA_OVERLAY_ROOTS): after the move astra_port holds no files — the root removed; it is the
+К19 tool — TESTED BY A RUN after the edit.
+
 ## 5. The order and the risks (unchanged plus)
 
 Order: (0) the control linux-s5-16 (running) → (1) this commit (coder, after this review) →

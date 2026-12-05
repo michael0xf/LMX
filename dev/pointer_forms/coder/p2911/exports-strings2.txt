@@ -1,0 +1,19 @@
+# coder, 5 Dec 2026. The export lists after strings-2 (K16, K17) for the two ACTIVE copies of tools/build.lm2 of the
+# line: dev/pointer_forms/sonnet/s5/tools/build.lm2 (Windows) and dev/linux_bootstrap/sonnet/astra_port/tools/build.lm2
+# (Linux: it shadows the s5 copy there). The copies under selfbuild/ and tree1c/ are older generations (116 and 128
+# kernel names) and are not checked against this file.
+#   python -I -B exports_check.py <the two copies> exports-strings2.txt
+# "MODULE name" must be listed; "-MODULE name" must be gone.
+lmx_graph lmx_graph_intern_length
+lmx_graph lmx_graph_word_text_length
+lmx_graph lmx_native_install_spec
+l1_backend_text l1_emit_triple_body
+-l1_backend_text l1_source_is_eq_fence
+-l1_backend_text l1_source_eq_fence_length
+l1_backend_state_helpers l1_node_is_block_string
+l1_backend_state_helpers l1_emit_atom_node
+-l1_backend_state_helpers l1_src_release
+-l1_backend_state_helpers l1_src_load
+# The two new functions of the L1 text module (l1_block_atom_form, l1_block_fence_length) need no listing: the
+# modules of the L1 backend are compiled into one C file, the text module before its callers (the precedent of
+# l1_emit_block_string_body since strings-1).

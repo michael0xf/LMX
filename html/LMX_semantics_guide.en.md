@@ -525,6 +525,23 @@ An already selected working value or initializer description is retained even if
 
 In executable CODE, a nested user form is applied as a call rather than declaring a new nested method. Passing state to another call requires explicit values, references or retained bodies. They retain the context prescribed by their contracts; there is no automatic capture of all locals, and a retained stack address is valid only for its place's lifetime.
 
+<a id="working-value-example"></a>
+#### Example: a working variable and its source record
+
+```lmx
+CodeGraph:
+    return: int
+    readSource:
+        return: CodeGraph\run\local
+    run:
+        int: local 5
+        local := 9
+        int: sourceValue readSource()
+        return: local * 10 + sourceValue
+```
+
+`CodeGraph\run()` returns `95`. The assignment changes the working `local` place to `9`. The explicit path in `readSource` reads the value `5` recorded in the graph, so the calculation gives `9 * 10 + 5`. The next call to `run` starts from the initializer `5` again.
+
 ### 4.7 An assignment result as an argument
 
 Assignment evaluates its entire right-hand side, performs the write and returns the written value to the enclosing expression. In the following examples, v names an input place of method f:
@@ -552,6 +569,8 @@ The `satisfies` result is cached. A check completed during compilation is alread
 ### 5.1 Checking the fields in use
 
 If Consumer reads only x, a compatible x field suffices. An access to `x\y` checks x and the used nested field y. If Consumer calls lookup, the check requires lookup and compatible types for the inputs and result being used.
+
+The complete `satisfies(candidate, requirement, Consumer)` example, with three separately defined Structures, is explained in [Semantics §9.1.2](LMX_semantics.en.md#satisfies-structural-model-example).
 
 Compare two separate implementations of f: one has inputs `(int: x; int: y 5)`, and the other only `(int: x)`. Both match the inputs supplied by `f(1)`; the first uses its own default y = 5. The call `f(x := 1; y := 25)` needs a y input. The particular method is selected first, then its interface is checked.
 
@@ -654,6 +673,23 @@ During execution, the operator `node` supplies the start of a path in the lexica
 
 <a id="inline-declaration-control"></a>
 Suppose an outer working x contains 5, and a control body declares its own `int: x` without a value. If the actual caller also supplies no x, the inner place remains without a value: a new lexical scope in the same call does not become a separate caller from which to copy the outer 5. Demanding a numeric value detects the absence. Leaving the scope exposes the outer x, still equal to 5.
+
+<a id="nested-local-example"></a>
+#### Example: a separate value in a nested block
+
+```lmx
+Worker:
+    return: int
+    work:
+        int: x 5
+        if: x = 5
+            int: x 9
+            x := x + 1
+        end: if
+        return: x
+```
+
+`Worker\work()` returns `5`. The condition reads the outer `x`. The declaration inside `if` creates a separate place initialized to `9`, and the next line changes it to `10`. After `end: if`, the outer `x` is visible again and still holds `5`.
 
 <a id="binding-places"></a>
 <a id="dynamic-binding"></a>
@@ -891,6 +927,37 @@ For an operation as a whole, omitted depth means that operation's own default, s
 
 `:=` performs pointwise assignment; `.:` performs slice assignment with **broadcasting**. Broadcasting aligns RHS axes with the destination from the right: each extent must match or be 1, while the destination shape stays fixed. Changing depth does not turn one method into the other. See the [detailed slice contract](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values) and [Array and depth contracts](LMX_semantics.en.md#arrays).
 
+<a id="overlapping-slices-example"></a>
+#### Example: shifting through overlapping slices
+
+```lmx
+OverlapShift:
+    return: @
+    run:
+        throws: copy(@slice\throws) copy(@`.:`\throws)
+        []int: values [0 1 2 3 4]
+        values[1:] .: values[:-1]
+        return: values
+```
+
+`OverlapShift\run()` returns `[0 0 1 2 3]`. The left slice selects positions `1…4`, while the right slice selects the original values at positions `0…3`. Those values are retained before writing, so the overlapping ranges produce a shift by one position. `throws` combines the failures declared by the operations `slice` and `.:` used here.
+
+<a id="slice-broadcasting-example"></a>
+#### Example: filling a slice with broadcasting
+
+```lmx
+ScalarFill:
+    return: @
+    run:
+        throws: copy(@`.:`\throws) copy(@slice\throws) copy(@`:=`\throws) ReceiverIndex
+        []int: values [3 4 5]
+        values[:] .: [7]
+        values[1] := 8
+        return: values
+```
+
+`ScalarFill\run()` returns `[7 8 7]`. With `.:`, the length-one Array `[7]` fills the entire slice of length three. Then `:=` writes `8` into the element at index `1`. The length of `values` stays three; `ReceiverIndex` in `throws` declares a possible indexing failure.
+
 <a id="reflection-examples"></a>
 <a id="header-receivers"></a>
 ### 6.4 Inspecting a value
@@ -913,6 +980,22 @@ All five no-argument forms select the current call’s DATA, including inside co
 For an Array or Structure S, `sys\descriptor(S)` returns a Structure containing the addresses of parent, length and storage, in that order. Omitting S selects current DATA. These are the actual header fields’ addresses, through which their values can be read or changed. [Full contract](LMX_semantics.en.md#get-descriptor)
 
 Let d hold that result, n be a new length, and p another address of a length field. Then `\(d\length) := n` follows the stored address and changes S's length. In `d\length := p`, the pointer in d itself changes. Writing the length directly allocates no memory: it must preserve type, fixed-size or dynamic-capacity constraints. `sys\resize` provides a coordinated change to dynamic storage.
+
+<a id="header-versus-field-example"></a>
+#### Example: a length field and the element count
+
+```lmx
+Data:
+    int: length 40
+    int: width 7
+
+HeaderProbe:
+    return: size_t
+    count:
+        return: length(@Data)
+```
+
+The path `Data\length` reads the user field and gives `40`. The call `HeaderProbe\count()` returns `2`: the method `length` receives the reference `@Data` and reads the immediate element count from that Structure's header. The fields `length` and `width` are those two elements.
 
 <a id="get-type-descriptor"></a>
 ### 6.5 Inspecting a type
@@ -946,6 +1029,25 @@ If one reference appears at physical positions 2 and 5, occurrence 1 gives physi
 A name is queried from the kernel by its known address. Reverse lookup needs a scope and, for repeated names, an occurrence number. During compilation, the graph's occurrences are catalogued in a database, where name search returns all matches. `sys\name(NAME)` remains the separate operation that returns the written identifier token.
 
 Let newField be an existing named Structure. `struct[5] := @newField` places a reference to it in struct's sixth cell while retaining newField's existing parent. To change only the parent, use `sys\changeParent(@Struct, @Parent)`, where Struct names the Structure being changed and Parent names its new parent. `moveField` moves the field, updating its placement and parent while retaining its existing name. Moving an already named Structure therefore needs no new name registration; associating an address with a new name is a separate core operation.
+
+<a id="reference-occurrence-example"></a>
+#### Example: the second occurrence of one reference
+
+```lmx
+Item:
+    int: value 7
+
+Other:
+    int: value 7
+
+OccurrenceProbe:
+    return: size_t
+    find:
+        []@: fields [@Item @Other @Item]
+        return: sys\indexof(@Item, 1, fields)
+```
+
+`OccurrenceProbe\find()` returns `2`. The reference `@Item` appears at physical positions `0` and `2`; occurrence number `1` selects the second of them. `Other` has the same field with the value `7`, but it is a different Structure. The request `sys\indexof(@Other, fields)` would return `1`, while `sys\indexof(@Item, fields)` would fail because it finds two matches.
 
 <a id="data-name-and-explicit-path"></a>
 ### 6.7 Visibility does not replace a parent

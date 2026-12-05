@@ -678,6 +678,57 @@ This lists all 8 square operations and 24 `math\linear` methods. Here `rank` mea
 
 To solve again using existing factors, select a result profile that defines `factors\solve(...)`. Result layouts, supported dimensions, numerical options and failures are specified in the [complete matrix contracts](../docs/spec/TENSOR_EXPRESSIONS.md#matrix-contracts).
 
+<a id="matrix-depth-example"></a>
+##### Example. Whole matrices, rows and elements
+
+The same input matrices produce different results depending on the operation and depth:
+
+```lmx
+FlatDepth:
+    return: @
+    run:
+        throws: copy(@`[*]`\throws) copy(@`*`\throws)
+        [2][2]int: a [1 2 3 4]
+        [2][2]int: b [5 6 7 8]
+        return: (a [*] b, a .(1)[*] b, a * b)
+```
+
+`FlatDepth\run()` returns a group of three results. The table lists each result's elements in row order:
+
+| Expression | Shape | Elements |
+| --- | --- | --- |
+| `a [*] b` | 2 × 2 | `[19 22 43 50]` |
+| `a .(1)[*] b` | 2 | `[17 53]` |
+| `a * b` | 2 × 2 | `[5 12 21 32]` |
+
+In the first case, for example, element 19 is `1 * 5 + 2 * 7`. At `depth = 1`, the method receives pairs of rows: the first gives `1 * 5 + 2 * 6 = 17`. Ordinary `*` multiplies elements at matching coordinates. [Source example](../docs/spec/examples/array_expressions/flat_depth.lm3).
+
+<a id="matrix-power-example"></a>
+##### Example. Integer matrix powers
+
+`[**]` applies matrix multiplication to a square matrix. Power zero produces the identity matrix:
+
+```lmx
+MatrixPowerValues:
+    return: @
+    run:
+        throws: copy(@`[**]`\throws)
+        [2][2]int: a [2 1 0 3]
+        return: (a [**] 0, a [**] 1, a [**] 2, a [**] 3, a [**] 5)
+```
+
+`MatrixPowerValues\run()` returns five matrices of shape 2 × 2:
+
+| Power | Elements in row order |
+| --- | --- |
+| 0 | `[1 0 0 1]` |
+| 1 | `[2 1 0 3]` |
+| 2 | `[4 5 0 9]` |
+| 3 | `[8 19 0 27]` |
+| 5 | `[32 211 0 243]` |
+
+Each result is a separate Array, including power 1; the original `a` is preserved. The [integer-power examples](../docs/spec/examples/array_expressions/integer_matrix_power.lm3) also cover a negative exponent and an empty matrix.
+
 <a id="mathematics"></a>
 ### 6.5. Numeric operations and contexts
 
@@ -1125,6 +1176,24 @@ Returning from C ends that invocation, not automatically its whole actor or acti
 <a id="callable-observations"></a>
 The same contracts apply across native-to-native, native-to-interpreter, interpreter-to-native and interpreter-to-interpreter calls. Agreement concerns the actual value, its type and the place changed by a write. A matching numerical result alone would not make a copied local equivalent to a shared DATA or transparent caller place.
 
+<a id="early-return-example"></a>
+#### Example. `return` inside a branch
+
+The method increments a counter and returns a value from the selected branch:
+
+```lmx
+stream:
+    int: reads 0
+    return: int
+    next:
+        node\reads += 1
+        if: node\reads <= 3
+            return: node\reads * 5
+        return: -1
+```
+
+Four successive calls to `stream\next()` from the initial state shown return `5`, `10`, `15`, `-1`. In the first three calls, `return` inside `if` ends the entire `next` call. In the fourth, the condition is false and the final `return: -1` executes. Each return preserves the counter increment; after four calls, `stream\reads = 4`. The [loop-reading example](../docs/spec/patterns/LMX_regression_examples.to_fable.en.md#op12--a-while-condition-repeats-evaluation-not-a-cached-first-result) uses this method.
+
 <a id="admission"></a>
 ## 9. Type checking and qualifiers
 
@@ -1150,11 +1219,77 @@ Unused fields remain graph data. A specified `test` checks field contents and me
 <a id="three-argument-satisfies"></a>
 #### 9.1.2. `satisfies(candidate, requirement, Consumer)`
 
-`candidate` is the value being checked, `requirement` describes the requirements, and `Consumer` is the expression that uses the value. Without the third argument, `requirement` itself supplies the requirements.
+`candidate` is the value being checked. `requirement` describes what the receiving place requires: in the declaration `@A: p`, `A` supplies that description. `Consumer` is the expression that uses the supplied value.
 
-At every nesting level accessed by Consumer, `satisfies` finds the used fields in `candidate` and compares types. Primitive compatibility follows the current actor's conversion table. For a callable field, the check covers the arguments, names, defaults, result and declared failures of that particular call.
+A structural model specifies field names and types. Consumer determines which of those fields its accesses require. The candidate supplies their actual values and memory locations. Field order may differ between the model and the candidate.
 
-Field matching reads descriptions. A converter runs when a value is converted; `test` checks behavior. Matching records the actual field addresses, so reads, writes and `@` use those addresses without another name lookup. Field order in `candidate` and `requirement` may differ.
+<a id="satisfies-structural-model-example"></a>
+##### Example T01. Model and candidate fields
+
+`CoordinateModel` describes fields `x` and `y` of type `int`. `Scrambled` has those fields in a different order and an additional field, `extra`:
+
+```lmx
+CoordinateModel:
+    int: x
+    int: y
+
+Scrambled:
+    int: y 7
+    int: extra 91
+    int: x 4
+
+CoordinateProbe:
+    return: int
+    run:
+        # view refers to Scrambled under the CoordinateModel requirement.
+        @CoordinateModel: view @Scrambled
+        # x = 4, y = 7, so before = 47.
+        int: before view\x * 10 + view\y
+        # Change x in Scrambled.
+        view\x := 9
+        return: before * 100 + view\x * 10 + view\y
+```
+
+The three roles in this example are:
+
+| Argument | Corresponding part of the example |
+| --- | --- |
+| `candidate` | `Scrambled`, the actual Structure whose address is passed to `view` |
+| `requirement` | `CoordinateModel`, the model in the declaration `@CoordinateModel: view` |
+| `Consumer` | The code in `run` that uses `view`: it reads `x` and `y` and writes `x` |
+
+The model's `x` field is matched to `Scrambled\x`, and `y` to `Scrambled\y`. Although `x` is first in the model and third in the candidate, `view\x` selects the field named `x`. `view` refers to the same `Scrambled`, so writing through `view` changes the original Structure.
+
+Call it from executable code:
+
+```lmx
+CoordinateProbe\run()
+```
+
+From the initial state shown, it returns **4797**:
+
+1. `view` receives the address of `Scrambled` under the `CoordinateModel` requirement.
+2. `before` receives `4 * 10 + 7 = 47`.
+3. `view\x := 9` writes 9 to `Scrambled\x`.
+4. The returned value is `47 * 100 + 9 * 10 + 7 = 4797`.
+
+After the call:
+
+| Field | Value |
+| --- | --- |
+| `Scrambled\x` | 9 |
+| `Scrambled\y` | 7 |
+| `Scrambled\extra` | 91 |
+
+The full source example and its verification conditions are given in [T01](../docs/spec/patterns/LMX_regression_examples.to_fable.en.md#t01--a-models-physical-field-order-need-not-match-the-candidates).
+
+##### Which requirements are checked
+
+If Consumer reads only `view\x`, the used field `x` is checked against the model's requirement. For a model with a nested field `position\x`, an access to `p\position\x` requires corresponding fields `position` and `x` in the candidate. The check thus covers the used fields at every nesting level explicitly accessed by Consumer. Primitive compatibility follows the actor's conversion table. For a callable field, the check covers the arguments, names, defaults, result and declared failures of that particular call.
+
+Matching retains the actual candidate field addresses. Reads, writes and `@` then use those addresses without another name lookup. Matching reads field descriptions; a converter runs when a value is converted, and a specified `test` checks behavior under [§9.1.5](#graph-tests). The [execution mode](#argument-compatibility-stage) determines when `satisfies` runs.
+
+Instead of a structural model, `requirement` can specify a [named signature](#fn-signature) created through `::`. Input types are then compared by position, along with the result type. Without the third argument, the receiving description `requirement` itself supplies the requirements to check.
 
 <a id="correspondence-stability"></a>
 #### 9.1.3. The cached result
@@ -1354,6 +1489,27 @@ An iterator produces an element with `yield` and completes through declared `thr
 
 An unlabelled transfer chooses the nearest suitable active loop. A label identifies a transfer target; for `continue`, that target must be a loop. `redo` repeats the active loop body without progress and can therefore repeat forever. Each abandoned scope performs its registered cleanups. The corresponding control operation determines the permitted targets of other transfers.
 
+<a id="lazy-conditional-example"></a>
+#### Example. Evaluating the selected branch
+
+The conditional expression `condition ? yes : no` evaluates one of its two branches. Here the second branch contains a method that declares a failure:
+
+```lmx
+Unselected:
+    return: int
+    fail:
+        throws: NotChosen
+        throw: NotChosen()
+
+LazyConditional:
+    return: int
+    run:
+        throws: copy(@Unselected\fail\throws)
+        return: 1 ? 42 : Unselected\fail()
+```
+
+`LazyConditional\run()` returns **42**: condition 1 selects the left branch. `Unselected\fail` is in the right branch, so its body does not execute. Changing the condition to 0 would call `fail()` and propagate its declared `NotChosen` failure to the caller. [Source example](../docs/spec/examples/expression_slices/003_lazy_conditional.lm3).
+
 <a id="exits"></a>
 ### 10.2. Leaving a scope and running cleanup
 
@@ -1531,6 +1687,28 @@ Typed Array assignment checks types and exact shape/length and prepares the sour
 The declaration `@: held (group)`, including `@: held ()`, creates a pointer to the written anonymous Structure. To redirect another pointer to a newly constructed group, first write `@: replacement (copy(@Source))`, then `p := replacement`. The second line has an ordinary pointer value on the right, so pointer assignment applies.
 
 Executing an Array declaration creates an instance descriptor even without an initializer; primitive element values may remain uninitialized. Consuming an Array requirement as TYPE, including a pointer’s target type, obtains its shared immutable type description. Consuming a pointer-only declaration obtains that type description without constructing a target instance.
+
+<a id="array-copy-reference-example"></a>
+#### Example. Copying elements and passing a pointer
+
+Assignment fills an existing Array. A pointer provides access to the original Array:
+
+```lmx
+ArrayCopyProbe:
+    return: @
+    run:
+        throws: copy(@`:=`\throws) ReceiverIndex
+        []int: destination [1 2 3]
+        [3]int: source [8 13 21]
+        destination := source
+        @[]int: reference @source
+        reference[0] := 99
+        return: (destination[0] source[0] reference[0])
+```
+
+`ArrayCopyProbe\run()` returns the group **`(8 99 99)`**. After `destination := source`, both Arrays contain `[8 13 21]` in their own storage. Writing through `reference` changes the first element of `source` to 99; the first element of `destination` remains 8.
+
+`destination` retains its `[]int` type, length 3 and original descriptor. `reference` points to the existing `source` of type `[3]int`. [Array assignment contract](../docs/spec/ARRAY_STORAGE.en.md#array-admission).
 
 <a id="method-reference-assignment"></a>
 ### 11.4. References, copying and local places
@@ -1924,6 +2102,29 @@ Copied:
 Copied receives new slots that initially hold Original's addresses. The original value records and structural parents remain the same. The `copy` syntax stays in the source graph; the surrounding namespace consumes the operation's result when its role requires it. Inspecting the source or parsing it does not perform the operation.
 
 A demanded producer of a source runs once. If it returns `lmx`, the receiving method processes that grouped value under its source or field-sequence contract. Copying an lmx value retains its target address; the target's header belongs to the actual Structure. A surrounding group collects fields without adding a deep clone.
+
+<a id="copy-shared-target-example"></a>
+##### Example. Two references to one target after `copy`
+
+Both fields of `SharedPair` refer to `SharedValue`. Copying preserves that shared target:
+
+```lmx
+SharedValue:
+    int: value 7
+
+SharedPair:
+    @: left @SharedValue
+    @: right @SharedValue
+
+SharingProbe:
+    return: int
+    run:
+        @: copied (copy(@SharedPair))
+        copied\left\value := 21
+        return: copied\right\value * 100 + SharedValue\value
+```
+
+`SharingProbe\run()` returns **2121**. `copied` has new slots, but both retain their original target addresses. Writing through `copied\left` changes `SharedValue\value`; reading through `copied\right` or directly through `SharedValue` gives the same 21. [Full explanation of shared targets](../docs/spec/patterns/LMX_regression_examples.to_fable.en.md#g03--copy-preserves-the-stored-target-addresses).
 
 <a id="stream-or-group"></a>
 #### 14.3.2. A merge's model and result order

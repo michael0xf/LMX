@@ -1,0 +1,9 @@
+private:
+    int: x 10
+int: a
+a := 7
+int: e
+S:
+    int: one 1
+    int: two
+end: S

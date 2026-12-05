@@ -1,0 +1,6 @@
+int: m [3]
+int: k [2][2]
+Case:
+    m[1] := 5
+    k[0][1] := 6
+end: Case

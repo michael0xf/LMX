@@ -1,0 +1,12 @@
+int: a 2
+Case:
+    int: s (1 + 2)
+    int: t
+    t := s
+    @: p @t
+    p := @s
+    data\u(3; 4)
+end: Case
+u: (x; y)
+    x := x
+end: u

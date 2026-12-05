@@ -1,0 +1,6 @@
+# D-97 pair machine row 3: the prefix type in the machine position
+predef: "l2src/lmx.h.lm1"
+fn: probe (int: x) int
+    int@: y (cast: @int x)
+    return: 0
+machine: probe

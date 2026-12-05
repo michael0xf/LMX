@@ -1,0 +1,35 @@
+diff --git a/a/dev/pointer_forms/sonnet/src/l2src/l2_frontend_resolve.lm2 b/b/dev/pointer_forms/sonnet/src/l2src/l2_frontend_resolve.lm2
+index 78dc081fd..6d6a9a2e7 100644
+--- a/dev/pointer_forms/sonnet/src/l2src/l2_frontend_resolve.lm2
++++ b/dev/pointer_forms/sonnet/src/l2src/l2_frontend_resolve.lm2
+@@ -4638,9 +4638,29 @@ fn: lm_compiler_primary_cast_value (c.L2ValueSpan@: value; int@: type; c.L2Tx@:
+     c.LmP0Frame@: frame value\node\as\frame
+     int: n
+     c.L2ValueSpan@: values c.lm_compiler_primary_values(value, @ n)
++    c.L2TypeContract@: contract 0
++    @c.LmP0Field: after 0
++    c.LmP0Field@: f 0
++    int: at 0
++    int: ty 0
+     if: frame\body = 0 || frame\trailer != 0 || frame\body\trailer != 0 || n < 2 || values = 0 || values\count != 1
+         return: (cast: (int) (1))
+-    if: c.lm_compiler_cast_resolve(c.lm_compiler_span_node(values, 0), type, text) != 0 || c.lm_compiler_primary_slice(value, 1, -1, operand) != 0
++    # D-97 phase A: the type is read from the operand cursor, as many fields as its form
++    # takes (lm_compiler_type_read, the qualifier consumers' reader); the value starts at
++    # the field after the type. The old one-span spelling is its one-field case.
++    if: lm_compiler_type_read(frame\body\first_field, @ contract, @ after) != 1
++        return: (cast: (int) (1))
++    if: c.lm_compiler_next_active(after) = 0
++        return: (cast: (int) (1))
++    if: c.lm_compiler_contract_formal(contract, @ ty) = 0
++        return: (cast: (int) (1))
++    \type := ty
++    f := c.lm_compiler_next_active(frame\body\first_field)
++    while: f != 0 && f != after
++        at := at + 1
++        f := c.lm_compiler_next_active(f\next)
++    ---
++    if: c.lm_compiler_primary_slice(value, at, -1, operand) != 0
+         return: (cast: (int) (1))
+     if: operand\grammar = 3 && c.lm_compiler_value_spans_expression((cast: (c.L2ValueSpan@) (operand\values)), (cast: (int) (operand\value_n))) = 0
+         return: (cast: (int) (1))

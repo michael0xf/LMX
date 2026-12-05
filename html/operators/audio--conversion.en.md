@@ -1,13 +1,15 @@
 # Sample formats and channels
 
+Sample formats and channels — the miniaudio and SDL 3 libraries.
+
 [All operator groups](../operators.en.md) · [Audio](audio.en.md)
 
 Group: `audio`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`media_miniaudio.lm3`](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Catalog](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| miniaudio | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Catalog](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
 <a id="purpose-conversion"></a>
 ## Sample formats and channels

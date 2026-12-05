@@ -1,13 +1,15 @@
 # Датчики
 
+Датчики — библиотеки Fusion и SDL 3.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `sensor`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`control_extra_fusion.lm3`](../../docs/core_catalog/bindings/control_extra_fusion.lm3) | [Справка](../../docs/core_catalog/bindings/control_extra_fusion.help.lmx) | [Каталог](../../docs/core_catalog/catalog/control_extra_fusion.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| Fusion | [Справка](../../docs/core_catalog/bindings/control_extra_fusion.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control_extra_fusion.lm3) | [Каталог](../../docs/core_catalog/catalog/control_extra_fusion.lmx) |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
 ## Содержание
 

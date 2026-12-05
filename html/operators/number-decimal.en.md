@@ -1,13 +1,15 @@
 # Decimal arithmetic
 
+Decimal arithmetic — the decNumber and mpdecimal libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `number\decimal`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`base_decnumber.lm3`](../../docs/core_catalog/bindings/base_decnumber.lm3) | [Help](../../docs/core_catalog/bindings/base_decnumber.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_decnumber.lmx) |
-| [`base_mpdecimal.lm3`](../../docs/core_catalog/bindings/base_mpdecimal.lm3) | [Help](../../docs/core_catalog/bindings/base_mpdecimal.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_mpdecimal.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| decNumber | [Help](../../docs/core_catalog/bindings/base_decnumber.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_decnumber.lm3) | [Catalog](../../docs/core_catalog/catalog/base_decnumber.lmx) |
+| mpdecimal | [Help](../../docs/core_catalog/bindings/base_mpdecimal.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_mpdecimal.lm3) | [Catalog](../../docs/core_catalog/catalog/base_mpdecimal.lmx) |
 
 ## Operations by purpose
 

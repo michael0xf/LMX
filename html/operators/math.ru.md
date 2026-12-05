@@ -1,17 +1,19 @@
 # Математические операторы
 
+Математические операторы — библиотеки Cephes, Embedded Artistry libc, SDL 3 и stb.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `math`.
 
 [Базовые математические операторы](#base-operators).
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`base_cephes.lm3`](../../docs/core_catalog/bindings/base_cephes.lm3) | [Справка](../../docs/core_catalog/bindings/base_cephes.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_cephes.lmx) |
-| [`base_stb.lm3`](../../docs/core_catalog/bindings/base_stb.lm3) | [Справка](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_stb.lmx) |
-| [`bundles_extra_ea_libc.lm3`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| Cephes | [Справка](../../docs/core_catalog/bindings/base_cephes.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_cephes.lm3) | [Каталог](../../docs/core_catalog/catalog/base_cephes.lmx) |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_stb.lm3) | [Каталог](../../docs/core_catalog/catalog/base_stb.lmx) |
+| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx) |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
 ## Связанные группы
 

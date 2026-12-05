@@ -1,10 +1,14 @@
 # Оптимизация
 
+Оптимизация — библиотека libLBFGS.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `math\optimize`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3) · [Каталог операций](../../docs/core_catalog/catalog/knowledge_extra_liblbfgs.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| libLBFGS | [Справка](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3) | [Каталог](../../docs/core_catalog/catalog/knowledge_extra_liblbfgs.lmx) |
 
 <a id="purpose-operations"></a>
 ## Минимизация и поиск оптимума

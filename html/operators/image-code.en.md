@@ -1,13 +1,15 @@
 # QR codes
 
+QR codes — the QR Code Generator and quirc libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `image\code`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`extras_qrcodegen.lm3`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3) | [Help](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx) | [Catalog](../../docs/core_catalog/catalog/extras_qrcodegen.lmx) |
-| [`extras_quirc.lm3`](../../docs/core_catalog/bindings/extras_quirc.lm3) | [Help](../../docs/core_catalog/bindings/extras_quirc.help.lmx) | [Catalog](../../docs/core_catalog/catalog/extras_quirc.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| QR Code Generator | [Help](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx) | [Adapters](../../docs/core_catalog/bindings/extras_qrcodegen.lm3) | [Catalog](../../docs/core_catalog/catalog/extras_qrcodegen.lmx) |
+| quirc | [Help](../../docs/core_catalog/bindings/extras_quirc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/extras_quirc.lm3) | [Catalog](../../docs/core_catalog/catalog/extras_quirc.lmx) |
 
 ## Contents
 

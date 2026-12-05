@@ -1,13 +1,15 @@
 # Пересечения и столкновения
 
+Пересечения и столкновения — библиотеки cute_c2 и libccd.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `geo\collision`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`bundles_extra_cute_c2.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx) |
-| [`text_hash_extra_libccd.lm3`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3) | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lmx) | [Каталог](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| cute_c2 | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx) |
+| libccd | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3) | [Каталог](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx) |
 
 ## Содержание
 

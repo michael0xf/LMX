@@ -1,10 +1,14 @@
 # Orbits
 
+Orbits — the SGP4 library.
+
 [All operator groups](../operators.en.md)
 
 Group: `orbit`.
 
-[Library help](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/orbits_sgp4.lm3) · [Operation catalog](../../docs/core_catalog/catalog/orbits_sgp4.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| SGP4 | [Help](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx) | [Adapters](../../docs/core_catalog/bindings/orbits_sgp4.lm3) | [Catalog](../../docs/core_catalog/catalog/orbits_sgp4.lmx) |
 
 ## Contents
 

@@ -1,13 +1,15 @@
 # Устройства и потоки
 
+Устройства и потоки — библиотеки miniaudio и SDL 3.
+
 [Все группы операторов](../operators.ru.md) · [Звук](audio.ru.md)
 
 Группа: `audio`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`media_miniaudio.lm3`](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Каталог](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Каталог](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
 <a id="purpose-devices"></a>
 ## Устройства и потоки

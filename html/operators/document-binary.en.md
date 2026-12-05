@@ -1,16 +1,18 @@
 # Binary data formats
 
+Binary data formats — the Apache APR, Apache APR-util, CMP, MPack, Nanopb, QCBOR, SDL 3 and TinyCBOR libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `document\binary`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`archives_cmp.lm3`](../../docs/core_catalog/bindings/archives_cmp.lm3) | [Help](../../docs/core_catalog/bindings/archives_cmp.help.lmx) | [Catalog](../../docs/core_catalog/catalog/archives_cmp.lmx) |
-| [`archives_mpack.lm3`](../../docs/core_catalog/bindings/archives_mpack.lm3) | [Help](../../docs/core_catalog/bindings/archives_mpack.help.lmx) | [Catalog](../../docs/core_catalog/catalog/archives_mpack.lmx) |
-| [`archives_nanopb.lm3`](../../docs/core_catalog/bindings/archives_nanopb.lm3) | [Help](../../docs/core_catalog/bindings/archives_nanopb.help.lmx) | [Catalog](../../docs/core_catalog/catalog/archives_nanopb.lmx) |
-| [`storage_extra_qcbor.lm3`](../../docs/core_catalog/bindings/storage_extra_qcbor.lm3) | [Help](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lmx) | [Catalog](../../docs/core_catalog/catalog/storage_extra_qcbor.lmx) |
-| [`storage_extra_tinycbor.lm3`](../../docs/core_catalog/bindings/storage_extra_tinycbor.lm3) | [Help](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lmx) | [Catalog](../../docs/core_catalog/catalog/storage_extra_tinycbor.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| CMP | [Help](../../docs/core_catalog/bindings/archives_cmp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archives_cmp.lm3) | [Catalog](../../docs/core_catalog/catalog/archives_cmp.lmx) |
+| MPack | [Help](../../docs/core_catalog/bindings/archives_mpack.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archives_mpack.lm3) | [Catalog](../../docs/core_catalog/catalog/archives_mpack.lmx) |
+| Nanopb | [Help](../../docs/core_catalog/bindings/archives_nanopb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archives_nanopb.lm3) | [Catalog](../../docs/core_catalog/catalog/archives_nanopb.lmx) |
+| QCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lmx) | [Adapters](../../docs/core_catalog/bindings/storage_extra_qcbor.lm3) | [Catalog](../../docs/core_catalog/catalog/storage_extra_qcbor.lmx) |
+| TinyCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lmx) | [Adapters](../../docs/core_catalog/bindings/storage_extra_tinycbor.lm3) | [Catalog](../../docs/core_catalog/catalog/storage_extra_tinycbor.lmx) |
 
 ## Operations by purpose
 

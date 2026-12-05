@@ -1,14 +1,16 @@
 # Диагностика и ресурсы
 
-[Все группы операторов](../operators.ru.md) · [SQL](db-sql.ru.md)
+Диагностика и ресурсы — библиотеки Apache APR-util, libpq и SQLite.
+
+[Все группы операторов](../operators.ru.md) · [Базы данных SQL](db-sql.ru.md)
 
 Группа: `db\sql`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`base_sqlite3.lm3`](../../docs/core_catalog/bindings/base_sqlite3.lm3) | [Справка](../../docs/core_catalog/bindings/base_sqlite3.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_sqlite3.lmx) |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
-| [`postgresql_postgresql_libpq.lm3`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3) | [Справка](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lmx) | [Каталог](../../docs/core_catalog/catalog/postgresql_postgresql_libpq.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| SQLite | [Справка](../../docs/core_catalog/bindings/base_sqlite3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_sqlite3.lm3) | [Каталог](../../docs/core_catalog/catalog/base_sqlite3.lmx) |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| libpq | [Справка](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3) | [Каталог](../../docs/core_catalog/catalog/postgresql_postgresql_libpq.lmx) |
 
 <a id="purpose-diagnostics"></a>
 ## Диагностика и ресурсы
@@ -242,4 +244,4 @@ Examples:
 
 [Пример и проверка результата](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lmx)
 
-[Все группы операторов](../operators.ru.md) · [SQL](db-sql.ru.md)
+[Все группы операторов](../operators.ru.md) · [Базы данных SQL](db-sql.ru.md)

@@ -1,10 +1,14 @@
 # Types and compound values
 
-[All operator groups](../operators.en.md) · [netCDF](document-netcdf.en.md)
+Types and compound values — the netCDF library.
+
+[All operator groups](../operators.en.md) · [Multidimensional scientific data](document-netcdf.en.md)
 
 Group: `document\netcdf`.
 
-[Library help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) · [Operation catalog](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
 
 <a id="purpose-types"></a>
 ## Types and compound values
@@ -68,4 +72,4 @@ Group: `document\netcdf`.
 - [`document\netcdf\ncaux_type_alignment`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L627)
 - [`document\netcdf\nctypelen`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L654)
 
-[All operator groups](../operators.en.md) · [netCDF](document-netcdf.en.md)
+[All operator groups](../operators.en.md) · [Multidimensional scientific data](document-netcdf.en.md)

@@ -1,10 +1,14 @@
 # Документные базы данных
 
+Документные базы данных — библиотеки libbson, MongoDB C Driver и utf8proc.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `db\document`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/databases_mongo_c_driver.lm3) · [Каталог операций](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| libbson, MongoDB C Driver и utf8proc | [Справка](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/databases_mongo_c_driver.lm3) | [Каталог](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx) |
 
 ## Операции по назначению
 

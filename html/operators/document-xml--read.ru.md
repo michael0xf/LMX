@@ -1,10 +1,14 @@
 # Потоковое чтение
 
-[Все группы операторов](../operators.ru.md) · [XML](document-xml.ru.md)
+Потоковое чтение — библиотека libxml2.
+
+[Все группы операторов](../operators.ru.md) · [Документы XML](document-xml.ru.md)
 
 Группа: `document\xml`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) · [Каталог операций](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx) |
 
 <a id="purpose-read"></a>
 ## Потоковое чтение
@@ -93,4 +97,4 @@
 - [`document\xml\xmlTextReaderValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1372)
 - [`document\xml\xmlTextReaderXmlLang`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1373)
 
-[Все группы операторов](../operators.ru.md) · [XML](document-xml.ru.md)
+[Все группы операторов](../operators.ru.md) · [Документы XML](document-xml.ru.md)

@@ -1,13 +1,15 @@
 # Bounds, intersections and visibility
 
+Bounds, intersections and visibility — the cglm and libfixmatrix libraries.
+
 [All operator groups](../operators.en.md) · [Linear algebra](math-linear.en.md)
 
 Group: `math\linear`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`extras_cglm.lm3`](../../docs/core_catalog/bindings/extras_cglm.lm3) | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Catalog](../../docs/core_catalog/catalog/extras_cglm.lmx) |
-| [`numeric_extra_libfixmatrix.lm3`](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3) | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lmx) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Adapters](../../docs/core_catalog/bindings/extras_cglm.lm3) | [Catalog](../../docs/core_catalog/catalog/extras_cglm.lmx) |
+| libfixmatrix | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lmx) | [Adapters](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx) |
 
 <a id="purpose-bounds"></a>
 ## Bounds, intersections and visibility

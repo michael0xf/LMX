@@ -1,13 +1,15 @@
 # Buffers and stream blocks
 
+Buffers and stream blocks — the Apache APR-util and klib libraries.
+
 [All operator groups](../operators.en.md) · [Sequences](seq.en.md)
 
 Group: `seq`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`base_klib.lm3`](../../docs/core_catalog/bindings/base_klib.lm3) | [Help](../../docs/core_catalog/bindings/base_klib.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_klib.lmx) |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| klib | [Help](../../docs/core_catalog/bindings/base_klib.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_klib.lm3) | [Catalog](../../docs/core_catalog/catalog/base_klib.lmx) |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
 
 <a id="purpose-buffers"></a>
 ## Buffers and stream blocks

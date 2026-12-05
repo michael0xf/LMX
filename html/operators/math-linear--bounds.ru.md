@@ -1,13 +1,15 @@
 # Границы, пересечения и видимость
 
+Границы, пересечения и видимость — библиотеки cglm и libfixmatrix.
+
 [Все группы операторов](../operators.ru.md) · [Линейная алгебра](math-linear.ru.md)
 
 Группа: `math\linear`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`extras_cglm.lm3`](../../docs/core_catalog/bindings/extras_cglm.lm3) | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Каталог](../../docs/core_catalog/catalog/extras_cglm.lmx) |
-| [`numeric_extra_libfixmatrix.lm3`](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3) | [Справка](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lmx) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/extras_cglm.lm3) | [Каталог](../../docs/core_catalog/catalog/extras_cglm.lmx) |
+| libfixmatrix | [Справка](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx) |
 
 <a id="purpose-bounds"></a>
 ## Границы, пересечения и видимость

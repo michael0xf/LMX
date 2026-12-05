@@ -1,10 +1,14 @@
 # Drawing and dispatch — 2
 
+Drawing and dispatch — the Sokol library.
+
 [All operator groups](../operators.en.md) · [Graphics and GPU](image-gpu.en.md)
 
 Group: `image\gpu`.
 
-[Library help](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/graphics_sokol.lm3) · [Operation catalog](../../docs/core_catalog/catalog/graphics_sokol.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_sokol.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_sokol.lmx) |
 
 <a id="purpose-drawing"></a>
 ## Drawing and dispatch

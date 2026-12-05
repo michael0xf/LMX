@@ -1,10 +1,14 @@
-# HTTP
+# Запросы HTTP
+
+Запросы HTTP — библиотека llhttp.
 
 [Все группы операторов](../operators.ru.md)
 
 Группа: `net\http`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/http_parser_llhttp.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/http_parser_llhttp.lm3) · [Каталог операций](../../docs/core_catalog/catalog/http_parser_llhttp.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| llhttp | [Справка](../../docs/core_catalog/bindings/http_parser_llhttp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/http_parser_llhttp.lm3) | [Каталог](../../docs/core_catalog/catalog/http_parser_llhttp.lmx) |
 
 ## Содержание
 

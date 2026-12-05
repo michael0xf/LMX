@@ -1,17 +1,19 @@
 # Threads and synchronization
 
+Threads and synchronization — the Apache APR, Apache APR-util, cute_sync, gb, SDL 3 and TinyCThread libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `os\thread`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`bundles_extra_cute_sync.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_sync.lmx) |
-| [`bundles_extra_gb.lm3`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
-| [`platform_extra_apr.lm3`](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
-| [`systems_tinycthread.lm3`](../../docs/core_catalog/bindings/systems_tinycthread.lm3) | [Help](../../docs/core_catalog/bindings/systems_tinycthread.help.lmx) | [Catalog](../../docs/core_catalog/catalog/systems_tinycthread.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| cute_sync | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_sync.lmx) |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| TinyCThread | [Help](../../docs/core_catalog/bindings/systems_tinycthread.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_tinycthread.lm3) | [Catalog](../../docs/core_catalog/catalog/systems_tinycthread.lmx) |
 
 ## Contents
 

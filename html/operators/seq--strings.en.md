@@ -1,16 +1,18 @@
 # String sequences
 
+String sequences — the Apache APR, klib, netCDF, SDL 3 and STC libraries.
+
 [All operator groups](../operators.en.md) · [Sequences](seq.en.md)
 
 Group: `seq`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`base_klib.lm3`](../../docs/core_catalog/bindings/base_klib.lm3) | [Help](../../docs/core_catalog/bindings/base_klib.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_klib.lmx) |
-| [`base_stc.lm3`](../../docs/core_catalog/bindings/base_stc.lm3) | [Help](../../docs/core_catalog/bindings/base_stc.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_stc.lmx) |
-| [`platform_extra_apr.lm3`](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
-| [`scientific_formats_netcdf.lm3`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| klib | [Help](../../docs/core_catalog/bindings/base_klib.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_klib.lm3) | [Catalog](../../docs/core_catalog/catalog/base_klib.lmx) |
+| STC | [Help](../../docs/core_catalog/bindings/base_stc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stc.lm3) | [Catalog](../../docs/core_catalog/catalog/base_stc.lmx) |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
 
 <a id="purpose-strings"></a>
 ## String sequences

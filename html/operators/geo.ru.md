@@ -1,16 +1,18 @@
 # Геометрия и координаты
 
+Геометрия и координаты — библиотеки GeographicLib C, H3, minmea, rtree.c и Shapelib.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `geo`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`geospatial_geodesic.lm3`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3) | [Справка](../../docs/core_catalog/bindings/geospatial_geodesic.help.lmx) | [Каталог](../../docs/core_catalog/catalog/geospatial_geodesic.lmx) |
-| [`geospatial_h3.lm3`](../../docs/core_catalog/bindings/geospatial_h3.lm3) | [Справка](../../docs/core_catalog/bindings/geospatial_h3.help.lmx) | [Каталог](../../docs/core_catalog/catalog/geospatial_h3.lmx) |
-| [`geospatial_minmea.lm3`](../../docs/core_catalog/bindings/geospatial_minmea.lm3) | [Справка](../../docs/core_catalog/bindings/geospatial_minmea.help.lmx) | [Каталог](../../docs/core_catalog/catalog/geospatial_minmea.lmx) |
-| [`geospatial_rtree.lm3`](../../docs/core_catalog/bindings/geospatial_rtree.lm3) | [Справка](../../docs/core_catalog/bindings/geospatial_rtree.help.lmx) | [Каталог](../../docs/core_catalog/catalog/geospatial_rtree.lmx) |
-| [`geospatial_shapelib.lm3`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3) | [Справка](../../docs/core_catalog/bindings/geospatial_shapelib.help.lmx) | [Каталог](../../docs/core_catalog/catalog/geospatial_shapelib.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| GeographicLib C | [Справка](../../docs/core_catalog/bindings/geospatial_geodesic.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/geospatial_geodesic.lm3) | [Каталог](../../docs/core_catalog/catalog/geospatial_geodesic.lmx) |
+| H3 | [Справка](../../docs/core_catalog/bindings/geospatial_h3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/geospatial_h3.lm3) | [Каталог](../../docs/core_catalog/catalog/geospatial_h3.lmx) |
+| minmea | [Справка](../../docs/core_catalog/bindings/geospatial_minmea.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/geospatial_minmea.lm3) | [Каталог](../../docs/core_catalog/catalog/geospatial_minmea.lmx) |
+| rtree.c | [Справка](../../docs/core_catalog/bindings/geospatial_rtree.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/geospatial_rtree.lm3) | [Каталог](../../docs/core_catalog/catalog/geospatial_rtree.lmx) |
+| Shapelib | [Справка](../../docs/core_catalog/bindings/geospatial_shapelib.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/geospatial_shapelib.lm3) | [Каталог](../../docs/core_catalog/catalog/geospatial_shapelib.lmx) |
 
 ## Связанные группы
 

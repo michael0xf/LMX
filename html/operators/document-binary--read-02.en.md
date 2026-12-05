@@ -1,13 +1,15 @@
 # Decoding and reading — 2
 
+Decoding and reading — the MPack and Nanopb libraries.
+
 [All operator groups](../operators.en.md) · [Binary data formats](document-binary.en.md)
 
 Group: `document\binary`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`archives_mpack.lm3`](../../docs/core_catalog/bindings/archives_mpack.lm3) | [Help](../../docs/core_catalog/bindings/archives_mpack.help.lmx) | [Catalog](../../docs/core_catalog/catalog/archives_mpack.lmx) |
-| [`archives_nanopb.lm3`](../../docs/core_catalog/bindings/archives_nanopb.lm3) | [Help](../../docs/core_catalog/bindings/archives_nanopb.help.lmx) | [Catalog](../../docs/core_catalog/catalog/archives_nanopb.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| MPack | [Help](../../docs/core_catalog/bindings/archives_mpack.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archives_mpack.lm3) | [Catalog](../../docs/core_catalog/catalog/archives_mpack.lmx) |
+| Nanopb | [Help](../../docs/core_catalog/bindings/archives_nanopb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archives_nanopb.lm3) | [Catalog](../../docs/core_catalog/catalog/archives_nanopb.lmx) |
 
 <a id="purpose-read"></a>
 ## Decoding and reading

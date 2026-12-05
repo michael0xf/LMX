@@ -1,13 +1,15 @@
 # Sprites
 
+Sprites — the cute_aseprite and cute_spritebatch libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `image\sprite`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`bundles_extra_cute_aseprite.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_aseprite.lmx) |
-| [`bundles_extra_cute_spritebatch.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| cute_aseprite | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_aseprite.lmx) |
+| cute_spritebatch | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx) |
 
 ## Contents
 

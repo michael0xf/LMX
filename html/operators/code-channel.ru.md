@@ -1,10 +1,14 @@
 # Коды коррекции ошибок
 
+Коды коррекции ошибок — библиотека libcorrect.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `code\channel`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/channel_codes_libcorrect.lm3) · [Каталог операций](../../docs/core_catalog/catalog/channel_codes_libcorrect.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| libcorrect | [Справка](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/channel_codes_libcorrect.lm3) | [Каталог](../../docs/core_catalog/catalog/channel_codes_libcorrect.lmx) |
 
 ## Содержание
 

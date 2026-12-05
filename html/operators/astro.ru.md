@@ -1,10 +1,14 @@
 # Астрономические вычисления
 
+Астрономические вычисления — библиотека ERFA.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `astro`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/science_extra_erfa.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/science_extra_erfa.lm3) · [Каталог операций](../../docs/core_catalog/catalog/science_extra_erfa.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| ERFA | [Справка](../../docs/core_catalog/bindings/science_extra_erfa.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/science_extra_erfa.lm3) | [Каталог](../../docs/core_catalog/catalog/science_extra_erfa.lmx) |
 
 ## Содержание
 

@@ -1,16 +1,18 @@
 # Machine learning
 
+Machine learning — the Genann, KANN, Neural Network (afan0918), NNoM and Tinn libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `ml`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`genann_genann.lm3`](../../docs/core_catalog/bindings/genann_genann.lm3) | [Help](../../docs/core_catalog/bindings/genann_genann.help.lmx) | [Catalog](../../docs/core_catalog/catalog/genann_genann.lmx) |
-| [`kann_kann.lm3`](../../docs/core_catalog/bindings/kann_kann.lm3) | [Help](../../docs/core_catalog/bindings/kann_kann.help.lmx) | [Catalog](../../docs/core_catalog/catalog/kann_kann.lmx) |
-| [`micro_mlp_afan_neural_network.lm3`](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.lm3) | [Help](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lmx) | [Catalog](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx) |
-| [`micro_mlp_tinn.lm3`](../../docs/core_catalog/bindings/micro_mlp_tinn.lm3) | [Help](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lmx) | [Catalog](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx) |
-| [`nnom_nnom.lm3`](../../docs/core_catalog/bindings/nnom_nnom.lm3) | [Help](../../docs/core_catalog/bindings/nnom_nnom.help.lmx) | [Catalog](../../docs/core_catalog/catalog/nnom_nnom.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| Genann | [Help](../../docs/core_catalog/bindings/genann_genann.help.lmx) | [Adapters](../../docs/core_catalog/bindings/genann_genann.lm3) | [Catalog](../../docs/core_catalog/catalog/genann_genann.lmx) |
+| KANN | [Help](../../docs/core_catalog/bindings/kann_kann.help.lmx) | [Adapters](../../docs/core_catalog/bindings/kann_kann.lm3) | [Catalog](../../docs/core_catalog/catalog/kann_kann.lmx) |
+| Neural Network (afan0918) | [Help](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lmx) | [Adapters](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.lm3) | [Catalog](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx) |
+| Tinn | [Help](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lmx) | [Adapters](../../docs/core_catalog/bindings/micro_mlp_tinn.lm3) | [Catalog](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx) |
+| NNoM | [Help](../../docs/core_catalog/bindings/nnom_nnom.help.lmx) | [Adapters](../../docs/core_catalog/bindings/nnom_nnom.lm3) | [Catalog](../../docs/core_catalog/catalog/nnom_nnom.lmx) |
 
 ## Related groups
 

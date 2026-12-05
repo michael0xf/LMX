@@ -1,21 +1,23 @@
 # Случайные числа
 
+Случайные числа — библиотеки Apache APR, Apache APR-util, Embedded Artistry libc, gb, libsodium, Mbed TLS, PCG, SDL 3, Sobol и xoshiro / xoroshiro.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `random`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`base_libsodium.lm3`](../../docs/core_catalog/bindings/base_libsodium.lm3) | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_libsodium.lmx) |
-| [`base_mbedtls.lm3`](../../docs/core_catalog/bindings/base_mbedtls.lm3) | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_mbedtls.lmx) |
-| [`base_sobol.lm3`](../../docs/core_catalog/bindings/base_sobol.lm3) | [Справка](../../docs/core_catalog/bindings/base_sobol.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_sobol.lmx) |
-| [`base_xoshiro.lm3`](../../docs/core_catalog/bindings/base_xoshiro.lm3) | [Справка](../../docs/core_catalog/bindings/base_xoshiro.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_xoshiro.lmx) |
-| [`bundles_extra_ea_libc.lm3`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx) |
-| [`bundles_extra_gb.lm3`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
-| [`numeric_extra_pcg_c.lm3`](../../docs/core_catalog/bindings/numeric_extra_pcg_c.lm3) | [Справка](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lmx) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx) |
-| [`platform_extra_apr.lm3`](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_libsodium.lm3) | [Каталог](../../docs/core_catalog/catalog/base_libsodium.lmx) |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_mbedtls.lm3) | [Каталог](../../docs/core_catalog/catalog/base_mbedtls.lmx) |
+| Sobol | [Справка](../../docs/core_catalog/bindings/base_sobol.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_sobol.lm3) | [Каталог](../../docs/core_catalog/catalog/base_sobol.lmx) |
+| xoshiro / xoroshiro | [Справка](../../docs/core_catalog/bindings/base_xoshiro.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_xoshiro.lm3) | [Каталог](../../docs/core_catalog/catalog/base_xoshiro.lmx) |
+| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx) |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
+| PCG | [Справка](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/numeric_extra_pcg_c.lm3) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx) |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
 ## Содержание
 

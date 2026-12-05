@@ -1,13 +1,15 @@
 # Стили и цвета
 
+Стили и цвета — библиотеки microui и Nuklear.
+
 [Все группы операторов](../operators.ru.md) · [Пользовательский интерфейс](ui.ru.md)
 
 Группа: `ui`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`graphics_microui.lm3`](../../docs/core_catalog/bindings/graphics_microui.lm3) | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Каталог](../../docs/core_catalog/catalog/graphics_microui.lmx) |
-| [`graphics_nuklear.lm3`](../../docs/core_catalog/bindings/graphics_nuklear.lm3) | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Каталог](../../docs/core_catalog/catalog/graphics_nuklear.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| microui | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_microui.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_microui.lmx) |
+| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_nuklear.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_nuklear.lmx) |
 
 <a id="purpose-styles"></a>
 ## Стили и цвета

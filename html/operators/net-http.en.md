@@ -1,10 +1,14 @@
-# HTTP
+# HTTP requests
+
+HTTP requests — the llhttp library.
 
 [All operator groups](../operators.en.md)
 
 Group: `net\http`.
 
-[Library help](../../docs/core_catalog/bindings/http_parser_llhttp.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/http_parser_llhttp.lm3) · [Operation catalog](../../docs/core_catalog/catalog/http_parser_llhttp.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| llhttp | [Help](../../docs/core_catalog/bindings/http_parser_llhttp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/http_parser_llhttp.lm3) | [Catalog](../../docs/core_catalog/catalog/http_parser_llhttp.lmx) |
 
 ## Contents
 

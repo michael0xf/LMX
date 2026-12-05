@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Regenerate sitemap.xml, or stage the public Pages files with --publish-to DIR."""
 import argparse
+from fnmatch import fnmatchcase
 import json
 from pathlib import Path
 import re
+import shlex
 import shutil
 from urllib.parse import parse_qs, unquote, urlencode, urljoin, urlsplit
 import xml.etree.ElementTree as ET
@@ -13,6 +15,7 @@ SITEMAP = "http://www.sitemaps.org/schemas/sitemap/0.9"
 XHTML = "http://www.w3.org/1999/xhtml"
 DOCUMENT_SUFFIXES = {".md", ".txt", ".lmx", ".lm3", ".lm2"}
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".avif"}
+BOOKS = {"grammar": "grammar", "semantics": "semantics", "guide": "semantics_guide"}
 
 
 def markdown_targets(text):
@@ -36,36 +39,108 @@ def markdown_targets(text):
             yield re.sub(r"\\([\\ ()])", r"\1", match[1] or match[2])
 
 
+def local_document(href, source, base, reader=False):
+    """Resolve a local document link; reader links to the six books use html/."""
+    if href.startswith("#"):
+        return None
+    site = urlsplit(base)
+    url = urlsplit(urljoin(urljoin(base, source.as_posix()), href))
+    if (url.scheme, url.netloc) != (site.scheme, site.netloc):
+        return None
+    if url.path == urljoin(site.path, "html/read.html"):
+        query = parse_qs(url.query)
+        doc = query.get("doc", [""])[0]
+        if not doc:
+            return None
+        if doc in BOOKS:
+            lang = "ru" if query.get("lang") == ["ru"] else "en"
+            doc = f"LMX_{BOOKS[doc]}.{lang}.md"
+        url = urlsplit(urljoin(base + "html/", doc))
+    elif reader:
+        for book in BOOKS.values():
+            for lang in ("en", "ru"):
+                if url.path == urljoin(site.path, f"docs/spec/LMX_{book}.{lang}.md"):
+                    url = urlsplit(urljoin(base, f"html/LMX_{book}.{lang}.md"))
+    if (url.scheme, url.netloc) != (site.scheme, site.netloc) or not url.path.startswith(site.path):
+        return None
+    relative = Path(unquote(url.path[len(site.path):]))
+    resolved = (ROOT / relative).resolve()
+    if not resolved.is_relative_to(ROOT) or relative.suffix.lower() not in DOCUMENT_SUFFIXES | IMAGE_SUFFIXES:
+        return None
+    return resolved.relative_to(ROOT)
+
+
+def jekyll_filters():
+    """Read this site's plain YAML block lists without adding a YAML dependency."""
+    result = {"include": [], "exclude": []}
+    current = None
+    for line in (ROOT / "_config.yml").read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if not line[0].isspace():
+            key, _, value = line.partition(":")
+            current = key if key in result else None
+            if current and value.strip():
+                raise ValueError(f"_config.yml: {current} must be a block list of string patterns")
+        elif current:
+            item = line.strip()
+            values = shlex.split(item[2:], comments=True) if item.startswith("- ") else []
+            if len(values) != 1:
+                raise ValueError(f"_config.yml: unsupported {current} item: {line}")
+            result[current].append(values[0])
+    return result
+
+
+def jekyll_blocked_at(relative, filters):
+    """Jekyll 3 EntryFilter checks included basenames before excluded full paths."""
+    def matches(patterns, name):
+        return any(name.startswith(pattern) or
+                   (not name.startswith(".") or pattern.startswith(".")) and fnmatchcase(name, pattern)
+                   for pattern in patterns)
+
+    for index, entry in enumerate(relative.parts):
+        current = Path(*relative.parts[:index + 1])
+        if matches(filters["include"], entry):
+            continue
+        if entry.startswith((".", "_", "#", "~")) or entry.endswith("~") or matches(filters["exclude"], current.as_posix()):
+            return current
+    return None
+
+
+def check_jekyll_links(base):
+    """Reject direct reader links that Pages would omit despite a successful copy."""
+    filters = jekyll_filters()
+    errors = {}
+    checked = set()
+    for source in (ROOT / "html").rglob("*.md"):
+        for href in markdown_targets(source.read_text(encoding="utf-8")):
+            relative = local_document(href, source.relative_to(ROOT), base, reader=True)
+            if not relative or relative.suffix.lower() not in DOCUMENT_SUFFIXES:
+                continue
+            if relative in checked:
+                continue
+            checked.add(relative)
+            if not (ROOT / relative).is_file():
+                errors[relative] = "source file does not exist"
+            elif blocked := jekyll_blocked_at(relative, filters):
+                errors[relative] = f"_config.yml excludes {blocked}"
+    if errors:
+        details = "\n".join(f"  {name}: {reason}" for name, reason in sorted(errors.items()))
+        raise ValueError("GitHub Pages cannot publish documents linked by html/:\n" + details)
+
+
 def linked_documents(seeds, base):
     """Include reachable documents and images; LMX source contents remain literal."""
     published = {Path(name) for name in seeds}
     pending = list(published)
-    site = urlsplit(base)
     while pending:
         name = pending.pop()
         source = ROOT / name
         if source.suffix.lower() != ".md":
             continue
-        source_url = urljoin(base, name.as_posix())
         for href in markdown_targets(source.read_text(encoding="utf-8")):
-            if href.startswith("#"):
-                continue
-            url = urlsplit(urljoin(source_url, href))
-            if (url.scheme, url.netloc) != (site.scheme, site.netloc):
-                continue
-            if url.path == urljoin(site.path, "html/read.html"):
-                doc = parse_qs(url.query).get("doc", [""])[0]
-                if doc:
-                    url = urlsplit(urljoin(base + "html/", doc))
-            if not url.path.startswith(site.path):
-                continue
-            relative = Path(unquote(url.path[len(site.path):]))
-            resolved = (ROOT / relative).resolve()
-            if not resolved.is_relative_to(ROOT):
-                continue
-            if relative.suffix.lower() not in DOCUMENT_SUFFIXES | IMAGE_SUFFIXES:
-                continue
-            if relative in published or not resolved.is_file():
+            relative = local_document(href, name, base)
+            if relative is None or relative in published or not (ROOT / relative).is_file():
                 continue
             published.add(relative)
             pending.append(relative)
@@ -81,6 +156,7 @@ def main():
     sitemap_url, = [line.split(None, 1)[1] for line in (ROOT / "robots.txt").read_text().splitlines()
                     if line.startswith("Sitemap: ")]
     base = urljoin(sitemap_url, "./")
+    check_jekyll_links(base)
     manifest = json.loads((ROOT / "html/patterns-documents.json").read_text())
     ET.register_namespace("", SITEMAP)
     ET.register_namespace("xhtml", XHTML)

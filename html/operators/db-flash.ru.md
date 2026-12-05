@@ -1,10 +1,14 @@
 # Базы данных во flash-памяти
 
+Базы данных во flash-памяти — библиотека FlashDB.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `db\flash`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3) · [Каталог операций](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| FlashDB | [Справка](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3) | [Каталог](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx) |
 
 ## Содержание
 

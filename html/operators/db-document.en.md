@@ -1,10 +1,14 @@
 # Document databases
 
+Document databases — the libbson, MongoDB C Driver and utf8proc libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `db\document`.
 
-[Library help](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/databases_mongo_c_driver.lm3) · [Operation catalog](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| libbson, MongoDB C Driver and utf8proc | [Help](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) | [Adapters](../../docs/core_catalog/bindings/databases_mongo_c_driver.lm3) | [Catalog](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx) |
 
 ## Operations by purpose
 

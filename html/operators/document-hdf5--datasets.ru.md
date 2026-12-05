@@ -1,10 +1,14 @@
 # Наборы данных
 
-[Все группы операторов](../operators.ru.md) · [HDF5](document-hdf5.ru.md)
+Наборы данных — библиотека HDF5.
+
+[Все группы операторов](../operators.ru.md) · [Иерархические научные данные](document-hdf5.ru.md)
 
 Группа: `document\hdf5`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) · [Каталог операций](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx) |
 
 <a id="purpose-datasets"></a>
 ## Наборы данных
@@ -74,4 +78,4 @@
 - [`document\hdf5\H5Dwrite_multi_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L576)
 - [`document\hdf5\H5dont_atexit`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1647) — Отключить установку автоматической очистки через atexit().
 
-[Все группы операторов](../operators.ru.md) · [HDF5](document-hdf5.ru.md)
+[Все группы операторов](../operators.ru.md) · [Иерархические научные данные](document-hdf5.ru.md)

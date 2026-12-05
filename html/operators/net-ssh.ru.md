@@ -1,10 +1,14 @@
-# SSH
+# Защищённые соединения SSH
+
+Защищённые соединения SSH — библиотека libssh2.
 
 [Все группы операторов](../operators.ru.md)
 
 Группа: `net\ssh`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/systems_libssh2.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/systems_libssh2.lm3) · [Каталог операций](../../docs/core_catalog/catalog/systems_libssh2.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| libssh2 | [Справка](../../docs/core_catalog/bindings/systems_libssh2.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_libssh2.lm3) | [Каталог](../../docs/core_catalog/catalog/systems_libssh2.lmx) |
 
 ## Содержание
 

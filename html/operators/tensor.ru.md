@@ -1,13 +1,15 @@
 # Тензоры
 
+Тензоры — библиотеки mint и utensil.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `tensor`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`tensors_mint.lm3`](../../docs/core_catalog/bindings/tensors_mint.lm3) | [Справка](../../docs/core_catalog/bindings/tensors_mint.help.lmx) | [Каталог](../../docs/core_catalog/catalog/tensors_mint.lmx) |
-| [`tensors_utensil.lm3`](../../docs/core_catalog/bindings/tensors_utensil.lm3) | [Справка](../../docs/core_catalog/bindings/tensors_utensil.help.lmx) | [Каталог](../../docs/core_catalog/catalog/tensors_utensil.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| mint | [Справка](../../docs/core_catalog/bindings/tensors_mint.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/tensors_mint.lm3) | [Каталог](../../docs/core_catalog/catalog/tensors_mint.lmx) |
+| utensil | [Справка](../../docs/core_catalog/bindings/tensors_utensil.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/tensors_utensil.lm3) | [Каталог](../../docs/core_catalog/catalog/tensors_utensil.lmx) |
 
 ## Содержание
 

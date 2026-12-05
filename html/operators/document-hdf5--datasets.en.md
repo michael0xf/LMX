@@ -1,10 +1,14 @@
 # Datasets
 
-[All operator groups](../operators.en.md) · [HDF5](document-hdf5.en.md)
+Datasets — the HDF5 library.
+
+[All operator groups](../operators.en.md) · [Hierarchical scientific data](document-hdf5.en.md)
 
 Group: `document\hdf5`.
 
-[Library help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) · [Operation catalog](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx) |
 
 <a id="purpose-datasets"></a>
 ## Datasets
@@ -74,4 +78,4 @@ Create datasets, read and write their elements and manage their storage.
 - [`document\hdf5\H5Dwrite_multi_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L576)
 - [`document\hdf5\H5dont_atexit`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1647) — H5dont_atexit() indicates to the library that an atexit() cleanup routine should not be installed.
 
-[All operator groups](../operators.en.md) · [HDF5](document-hdf5.en.md)
+[All operator groups](../operators.en.md) · [Hierarchical scientific data](document-hdf5.en.md)

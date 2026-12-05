@@ -1,16 +1,18 @@
 # Сокеты и операции соединения
 
+Сокеты и операции соединения — библиотеки Apache APR, cute_net, Dyad, ENet и lwIP.
+
 [Все группы операторов](../operators.ru.md) · [Сетевые операции](net.ru.md)
 
 Группа: `net`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`bundles_extra_cute_net.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx) |
-| [`control_extra_lwip.lm3`](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Каталог](../../docs/core_catalog/catalog/control_extra_lwip.lmx) |
-| [`platform_extra_apr.lm3`](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
-| [`systems_dyad.lm3`](../../docs/core_catalog/bindings/systems_dyad.lm3) | [Справка](../../docs/core_catalog/bindings/systems_dyad.help.lmx) | [Каталог](../../docs/core_catalog/catalog/systems_dyad.lmx) |
-| [`systems_enet.lm3`](../../docs/core_catalog/bindings/systems_enet.lm3) | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Каталог](../../docs/core_catalog/catalog/systems_enet.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx) |
+| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | [Каталог](../../docs/core_catalog/catalog/control_extra_lwip.lmx) |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
+| Dyad | [Справка](../../docs/core_catalog/bindings/systems_dyad.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_dyad.lm3) | [Каталог](../../docs/core_catalog/catalog/systems_dyad.lmx) |
+| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_enet.lm3) | [Каталог](../../docs/core_catalog/catalog/systems_enet.lmx) |
 
 <a id="purpose-sockets"></a>
 ## Сокеты и операции соединения

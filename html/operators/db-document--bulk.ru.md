@@ -1,10 +1,14 @@
 # Пакетные изменения
 
+Пакетные изменения — библиотека MongoDB C Driver.
+
 [Все группы операторов](../operators.ru.md) · [Документные базы данных](db-document.ru.md)
 
 Группа: `db\document`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/databases_mongo_c_driver.lm3) · [Каталог операций](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| MongoDB C Driver | [Справка](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/databases_mongo_c_driver.lm3) | [Каталог](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx) |
 
 <a id="purpose-bulk"></a>
 ## Пакетные изменения

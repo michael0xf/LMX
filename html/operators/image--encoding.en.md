@@ -1,18 +1,20 @@
 # Encoding and writing
 
+Encoding and writing — the cute_png, libspng, libwebp, LodePNG, QOI, SDL 3 and stb libraries.
+
 [All operator groups](../operators.en.md) · [Images](image.en.md)
 
 Group: `image`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`base_stb.lm3`](../../docs/core_catalog/bindings/base_stb.lm3) | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
-| [`bundles_extra_cute_png.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_png.lmx) |
-| [`graphics_libspng.lm3`](../../docs/core_catalog/bindings/graphics_libspng.lm3) | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_libspng.lmx) |
-| [`graphics_lodepng.lm3`](../../docs/core_catalog/bindings/graphics_lodepng.lm3) | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_lodepng.lmx) |
-| [`graphics_qoi.lm3`](../../docs/core_catalog/bindings/graphics_qoi.lm3) | [Help](../../docs/core_catalog/bindings/graphics_qoi.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_qoi.lmx) |
-| [`media_libwebp.lm3`](../../docs/core_catalog/bindings/media_libwebp.lm3) | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Catalog](../../docs/core_catalog/catalog/media_libwebp.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stb.lm3) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
+| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_png.lmx) |
+| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_libspng.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_libspng.lmx) |
+| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_lodepng.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_lodepng.lmx) |
+| QOI | [Help](../../docs/core_catalog/bindings/graphics_qoi.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_qoi.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_qoi.lmx) |
+| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_libwebp.lm3) | [Catalog](../../docs/core_catalog/catalog/media_libwebp.lmx) |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
 <a id="purpose-encoding"></a>
 ## Encoding and writing

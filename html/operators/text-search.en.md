@@ -1,13 +1,15 @@
 # Text search
 
+Text search — the Apache APR-util and libdivsufsort libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `text\search`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
-| [`text_hash_extra_libdivsufsort.lm3`](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.lm3) | [Help](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lmx) | [Catalog](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| libdivsufsort | [Help](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.lm3) | [Catalog](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx) |
 
 ## Contents
 

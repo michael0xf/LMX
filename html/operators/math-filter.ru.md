@@ -1,10 +1,14 @@
 # Фильтры
 
+Фильтры — библиотека libfixkalman.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `math\filter`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/control_extra_fixkalman.lm3) · [Каталог операций](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| libfixkalman | [Справка](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control_extra_fixkalman.lm3) | [Каталог](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx) |
 
 ## Содержание
 

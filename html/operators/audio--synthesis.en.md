@@ -1,13 +1,15 @@
 # Synthesis and instruments
 
+Synthesis and instruments — the miniaudio and TinySoundFont libraries.
+
 [All operator groups](../operators.en.md) · [Audio](audio.en.md)
 
 Group: `audio`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`media_TinySoundFont.lm3`](../../docs/core_catalog/bindings/media_TinySoundFont.lm3) | [Help](../../docs/core_catalog/bindings/media_TinySoundFont.help.lmx) | [Catalog](../../docs/core_catalog/catalog/media_TinySoundFont.lmx) |
-| [`media_miniaudio.lm3`](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Catalog](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| TinySoundFont | [Help](../../docs/core_catalog/bindings/media_TinySoundFont.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_TinySoundFont.lm3) | [Catalog](../../docs/core_catalog/catalog/media_TinySoundFont.lmx) |
+| miniaudio | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Catalog](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
 
 <a id="purpose-synthesis"></a>
 ## Synthesis and instruments

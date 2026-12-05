@@ -1,16 +1,18 @@
 # Кодирование и запись — 1
 
+Кодирование и запись — библиотеки Apache APR, Apache APR-util, CMP, QCBOR и TinyCBOR.
+
 [Все группы операторов](../operators.ru.md) · [Бинарные форматы данных](document-binary.ru.md)
 
 Группа: `document\binary`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`archives_cmp.lm3`](../../docs/core_catalog/bindings/archives_cmp.lm3) | [Справка](../../docs/core_catalog/bindings/archives_cmp.help.lmx) | [Каталог](../../docs/core_catalog/catalog/archives_cmp.lmx) |
-| [`platform_extra_apr.lm3`](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
-| [`storage_extra_qcbor.lm3`](../../docs/core_catalog/bindings/storage_extra_qcbor.lm3) | [Справка](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lmx) | [Каталог](../../docs/core_catalog/catalog/storage_extra_qcbor.lmx) |
-| [`storage_extra_tinycbor.lm3`](../../docs/core_catalog/bindings/storage_extra_tinycbor.lm3) | [Справка](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lmx) | [Каталог](../../docs/core_catalog/catalog/storage_extra_tinycbor.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| CMP | [Справка](../../docs/core_catalog/bindings/archives_cmp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archives_cmp.lm3) | [Каталог](../../docs/core_catalog/catalog/archives_cmp.lmx) |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| QCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/storage_extra_qcbor.lm3) | [Каталог](../../docs/core_catalog/catalog/storage_extra_qcbor.lmx) |
+| TinyCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/storage_extra_tinycbor.lm3) | [Каталог](../../docs/core_catalog/catalog/storage_extra_tinycbor.lmx) |
 
 <a id="purpose-write"></a>
 ## Кодирование и запись

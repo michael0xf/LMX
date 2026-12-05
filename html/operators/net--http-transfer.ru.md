@@ -1,14 +1,16 @@
 # Передача данных и запросы
 
+Передача данных и запросы — библиотеки Apache APR-util, libcurl и lwIP.
+
 [Все группы операторов](../operators.ru.md) · [Сетевые операции](net.ru.md)
 
 Группа: `net`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`base_curl.lm3`](../../docs/core_catalog/bindings/base_curl.lm3) | [Справка](../../docs/core_catalog/bindings/base_curl.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_curl.lmx) |
-| [`control_extra_lwip.lm3`](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Каталог](../../docs/core_catalog/catalog/control_extra_lwip.lmx) |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| libcurl | [Справка](../../docs/core_catalog/bindings/base_curl.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_curl.lm3) | [Каталог](../../docs/core_catalog/catalog/base_curl.lmx) |
+| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | [Каталог](../../docs/core_catalog/catalog/control_extra_lwip.lmx) |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
 
 <a id="purpose-http-transfer"></a>
 ## Передача данных и запросы

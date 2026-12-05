@@ -1,14 +1,16 @@
 # Sizes, memory and container operations
 
+Sizes, memory and container operations — the klib, stb and STC libraries.
+
 [All operator groups](../operators.en.md) · [Sequences](seq.en.md)
 
 Group: `seq`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`base_klib.lm3`](../../docs/core_catalog/bindings/base_klib.lm3) | [Help](../../docs/core_catalog/bindings/base_klib.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_klib.lmx) |
-| [`base_stb.lm3`](../../docs/core_catalog/bindings/base_stb.lm3) | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
-| [`base_stc.lm3`](../../docs/core_catalog/bindings/base_stc.lm3) | [Help](../../docs/core_catalog/bindings/base_stc.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_stc.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| klib | [Help](../../docs/core_catalog/bindings/base_klib.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_klib.lm3) | [Catalog](../../docs/core_catalog/catalog/base_klib.lmx) |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stb.lm3) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
+| STC | [Help](../../docs/core_catalog/bindings/base_stc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stc.lm3) | [Catalog](../../docs/core_catalog/catalog/base_stc.lmx) |
 
 <a id="purpose-utilities"></a>
 ## Sizes, memory and container operations

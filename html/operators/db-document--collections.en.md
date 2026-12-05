@@ -1,10 +1,14 @@
 # Collections, queries and indexes
 
+Collections, queries and indexes — the MongoDB C Driver library.
+
 [All operator groups](../operators.en.md) · [Document databases](db-document.en.md)
 
 Group: `db\document`.
 
-[Library help](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/databases_mongo_c_driver.lm3) · [Operation catalog](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| MongoDB C Driver | [Help](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) | [Adapters](../../docs/core_catalog/bindings/databases_mongo_c_driver.lm3) | [Catalog](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx) |
 
 <a id="purpose-collections"></a>
 ## Collections, queries and indexes

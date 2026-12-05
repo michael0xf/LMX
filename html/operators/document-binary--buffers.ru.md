@@ -1,13 +1,15 @@
 # Байтовые буферы
 
+Байтовые буферы — библиотеки MPack и QCBOR.
+
 [Все группы операторов](../operators.ru.md) · [Бинарные форматы данных](document-binary.ru.md)
 
 Группа: `document\binary`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`archives_mpack.lm3`](../../docs/core_catalog/bindings/archives_mpack.lm3) | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lmx) | [Каталог](../../docs/core_catalog/catalog/archives_mpack.lmx) |
-| [`storage_extra_qcbor.lm3`](../../docs/core_catalog/bindings/storage_extra_qcbor.lm3) | [Справка](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lmx) | [Каталог](../../docs/core_catalog/catalog/storage_extra_qcbor.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| MPack | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archives_mpack.lm3) | [Каталог](../../docs/core_catalog/catalog/archives_mpack.lmx) |
+| QCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/storage_extra_qcbor.lm3) | [Каталог](../../docs/core_catalog/catalog/storage_extra_qcbor.lmx) |
 
 <a id="purpose-buffers"></a>
 ## Байтовые буферы

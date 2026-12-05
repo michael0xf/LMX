@@ -1,13 +1,15 @@
 # Opening, creation and closing
 
-[All operator groups](../operators.en.md) · [netCDF](document-netcdf.en.md)
+Opening, creation and closing — the netCDF and PnetCDF libraries.
+
+[All operator groups](../operators.en.md) · [Multidimensional scientific data](document-netcdf.en.md)
 
 Group: `document\netcdf`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`scientific_formats_netcdf.lm3`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
-| [`scientific_formats_pnetcdf.lm3`](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.lm3) | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
+| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx) |
 
 <a id="purpose-files"></a>
 ## Opening, creation and closing
@@ -71,4 +73,4 @@ Group: `document\netcdf`.
 - [`document\netcdf\ncvarinq`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L662)
 - [`document\netcdf\util_initialize`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L683)
 
-[All operator groups](../operators.en.md) · [netCDF](document-netcdf.en.md)
+[All operator groups](../operators.en.md) · [Multidimensional scientific data](document-netcdf.en.md)

@@ -1,10 +1,14 @@
 # Map data
 
+Map data — the cute_tiled library.
+
 [All operator groups](../operators.en.md)
 
 Group: `document\map`.
 
-[Library help](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.lm3) · [Operation catalog](../../docs/core_catalog/catalog/bundles_extra_cute_tiled.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| cute_tiled | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_tiled.lmx) |
 
 <a id="purpose-parsing"></a>
 ## Map data reading

@@ -1,13 +1,15 @@
 # Файлы, контейнеры и позиционирование
 
+Файлы, контейнеры и позиционирование — библиотеки dr_wav и miniaudio.
+
 [Все группы операторов](../operators.ru.md) · [Звук](audio.ru.md)
 
 Группа: `audio`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`media_dr_wav.lm3`](../../docs/core_catalog/bindings/media_dr_wav.lm3) | [Справка](../../docs/core_catalog/bindings/media_dr_wav.help.lmx) | [Каталог](../../docs/core_catalog/catalog/media_dr_wav.lmx) |
-| [`media_miniaudio.lm3`](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Каталог](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| dr_wav | [Справка](../../docs/core_catalog/bindings/media_dr_wav.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_dr_wav.lm3) | [Каталог](../../docs/core_catalog/catalog/media_dr_wav.lmx) |
+| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Каталог](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
 
 <a id="purpose-files"></a>
 ## Файлы, контейнеры и позиционирование

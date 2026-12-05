@@ -1,10 +1,14 @@
 # Filters and effects
 
+Filters and effects — the miniaudio library.
+
 [All operator groups](../operators.en.md) · [Audio](audio.en.md)
 
 Group: `audio`.
 
-[Library help](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/media_miniaudio.lm3) · [Operation catalog](../../docs/core_catalog/catalog/media_miniaudio.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| miniaudio | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Catalog](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
 
 <a id="purpose-filters"></a>
 ## Filters and effects

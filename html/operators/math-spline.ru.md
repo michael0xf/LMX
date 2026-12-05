@@ -1,10 +1,14 @@
 # Сплайны
 
+Сплайны — библиотека TinySpline.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `math\spline`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/base_tinyspline.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/base_tinyspline.lm3) · [Каталог операций](../../docs/core_catalog/catalog/base_tinyspline.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| TinySpline | [Справка](../../docs/core_catalog/bindings/base_tinyspline.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_tinyspline.lm3) | [Каталог](../../docs/core_catalog/catalog/base_tinyspline.lmx) |
 
 ## Содержание
 

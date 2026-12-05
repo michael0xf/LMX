@@ -1,19 +1,21 @@
 # Цвета, палитры и форматы пикселей
 
+Цвета, палитры и форматы пикселей — библиотеки cute_png, libwebp, LodePNG, NanoJPEG, Olive.c, SDL 3, stb и tPNG.
+
 [Все группы операторов](../operators.ru.md) · [Изображения](image.ru.md)
 
 Группа: `image`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`base_stb.lm3`](../../docs/core_catalog/bindings/base_stb.lm3) | [Справка](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_stb.lmx) |
-| [`bundles_extra_cute_png.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_png.lmx) |
-| [`graphics_lodepng.lm3`](../../docs/core_catalog/bindings/graphics_lodepng.lm3) | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Каталог](../../docs/core_catalog/catalog/graphics_lodepng.lmx) |
-| [`graphics_nanojpeg.lm3`](../../docs/core_catalog/bindings/graphics_nanojpeg.lm3) | [Справка](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lmx) | [Каталог](../../docs/core_catalog/catalog/graphics_nanojpeg.lmx) |
-| [`graphics_olive.lm3`](../../docs/core_catalog/bindings/graphics_olive.lm3) | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lmx) | [Каталог](../../docs/core_catalog/catalog/graphics_olive.lmx) |
-| [`graphics_tpng.lm3`](../../docs/core_catalog/bindings/graphics_tpng.lm3) | [Справка](../../docs/core_catalog/bindings/graphics_tpng.help.lmx) | [Каталог](../../docs/core_catalog/catalog/graphics_tpng.lmx) |
-| [`media_libwebp.lm3`](../../docs/core_catalog/bindings/media_libwebp.lm3) | [Справка](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Каталог](../../docs/core_catalog/catalog/media_libwebp.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_stb.lm3) | [Каталог](../../docs/core_catalog/catalog/base_stb.lmx) |
+| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_png.lmx) |
+| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_lodepng.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_lodepng.lmx) |
+| NanoJPEG | [Справка](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_nanojpeg.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_nanojpeg.lmx) |
+| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_olive.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_olive.lmx) |
+| tPNG | [Справка](../../docs/core_catalog/bindings/graphics_tpng.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_tpng.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_tpng.lmx) |
+| libwebp | [Справка](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_libwebp.lm3) | [Каталог](../../docs/core_catalog/catalog/media_libwebp.lmx) |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
 <a id="purpose-colors"></a>
 ## Цвета, палитры и форматы пикселей

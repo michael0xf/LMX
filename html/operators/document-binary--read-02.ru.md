@@ -1,13 +1,15 @@
 # Декодирование и чтение — 2
 
+Декодирование и чтение — библиотеки MPack и Nanopb.
+
 [Все группы операторов](../operators.ru.md) · [Бинарные форматы данных](document-binary.ru.md)
 
 Группа: `document\binary`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`archives_mpack.lm3`](../../docs/core_catalog/bindings/archives_mpack.lm3) | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lmx) | [Каталог](../../docs/core_catalog/catalog/archives_mpack.lmx) |
-| [`archives_nanopb.lm3`](../../docs/core_catalog/bindings/archives_nanopb.lm3) | [Справка](../../docs/core_catalog/bindings/archives_nanopb.help.lmx) | [Каталог](../../docs/core_catalog/catalog/archives_nanopb.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| MPack | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archives_mpack.lm3) | [Каталог](../../docs/core_catalog/catalog/archives_mpack.lmx) |
+| Nanopb | [Справка](../../docs/core_catalog/bindings/archives_nanopb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archives_nanopb.lm3) | [Каталог](../../docs/core_catalog/catalog/archives_nanopb.lmx) |
 
 <a id="purpose-read"></a>
 ## Декодирование и чтение

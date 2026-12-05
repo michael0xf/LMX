@@ -1,13 +1,15 @@
 # Воспроизведение и управление звуком
 
+Воспроизведение и управление звуком — библиотеки cute_sound и miniaudio.
+
 [Все группы операторов](../operators.ru.md) · [Звук](audio.ru.md)
 
 Группа: `audio`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`bundles_extra_cute_sound.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_sound.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_sound.lmx) |
-| [`media_miniaudio.lm3`](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Каталог](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| cute_sound | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_sound.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_sound.lmx) |
+| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Каталог](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
 
 <a id="purpose-sound"></a>
 ## Воспроизведение и управление звуком

@@ -1,5 +1,7 @@
 # Archives and compression
 
+Archives and compression — the heatshrink, LZ4, LZMA SDK, microtar, miniz, MiniZip, xxHash, zip, zlib and Zstandard libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `archive`.

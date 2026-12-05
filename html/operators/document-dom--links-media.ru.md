@@ -1,10 +1,14 @@
 # Ссылки, изображения и встроенные объекты
 
-[Все группы операторов](../operators.ru.md) · [DOM](document-dom.ru.md)
+Ссылки, изображения и встроенные объекты — библиотека LibDOM.
+
+[Все группы операторов](../operators.ru.md) · [Дерево документа DOM](document-dom.ru.md)
 
 Группа: `document\dom`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) · [Каталог операций](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| LibDOM | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) | [Каталог](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx) |
 
 <a id="purpose-links-media"></a>
 ## Ссылки, изображения и встроенные объекты
@@ -207,4 +211,4 @@
 - [`document\dom\dom_html_param_element_set_value`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L958)
 - [`document\dom\dom_html_param_element_set_value_type`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L959)
 
-[Все группы операторов](../operators.ru.md) · [DOM](document-dom.ru.md)
+[Все группы операторов](../operators.ru.md) · [Дерево документа DOM](document-dom.ru.md)

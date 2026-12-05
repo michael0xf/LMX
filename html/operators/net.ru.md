@@ -1,28 +1,30 @@
 # Сетевые операции
 
+Сетевые операции — библиотеки Apache APR, Apache APR-util, cute_net, Dyad, ENet, libcurl, lwIP и Mbed TLS.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `net`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`base_mbedtls.lm3`](../../docs/core_catalog/bindings/base_mbedtls.lm3) | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_mbedtls.lmx) |
-| [`bundles_extra_cute_net.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx) |
-| [`control_extra_lwip.lm3`](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Каталог](../../docs/core_catalog/catalog/control_extra_lwip.lmx) |
-| [`platform_extra_apr.lm3`](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
-| [`systems_enet.lm3`](../../docs/core_catalog/bindings/systems_enet.lm3) | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Каталог](../../docs/core_catalog/catalog/systems_enet.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_mbedtls.lm3) | [Каталог](../../docs/core_catalog/catalog/base_mbedtls.lmx) |
+| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx) |
+| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | [Каталог](../../docs/core_catalog/catalog/control_extra_lwip.lmx) |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
+| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_enet.lm3) | [Каталог](../../docs/core_catalog/catalog/systems_enet.lmx) |
 
 ## Связанные группы
 
-- [CAN](net-can.ru.md) — `net\can`.
+- [Обмен данными по CAN](net-can.ru.md) — `net\can`.
 - [Обнаружение сетевых служб](net-discovery.ru.md) — `net\discovery`.
-- [DNS](net-dns.ru.md) — `net\dns`.
+- [Разрешение имён DNS](net-dns.ru.md) — `net\dns`.
 - [Сетевые события](net-event.ru.md) — `net\event`.
-- [HTTP](net-http.ru.md) — `net\http`.
-- [Modbus](net-modbus.ru.md) — `net\modbus`.
-- [MQTT](net-mqtt.ru.md) — `net\mqtt`.
-- [SSH](net-ssh.ru.md) — `net\ssh`.
-- [TLS](net-tls.ru.md) — `net\tls`.
+- [Запросы HTTP](net-http.ru.md) — `net\http`.
+- [Обмен данными Modbus](net-modbus.ru.md) — `net\modbus`.
+- [Сообщения MQTT](net-mqtt.ru.md) — `net\mqtt`.
+- [Защищённые соединения SSH](net-ssh.ru.md) — `net\ssh`.
+- [Защищённые соединения TLS](net-tls.ru.md) — `net\tls`.
 
 ## Операции по назначению
 

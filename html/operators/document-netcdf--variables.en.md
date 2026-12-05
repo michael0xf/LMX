@@ -1,13 +1,15 @@
 # Variable definitions
 
-[All operator groups](../operators.en.md) · [netCDF](document-netcdf.en.md)
+Variable definitions — the netCDF and PnetCDF libraries.
+
+[All operator groups](../operators.en.md) · [Multidimensional scientific data](document-netcdf.en.md)
 
 Group: `document\netcdf`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`scientific_formats_netcdf.lm3`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
-| [`scientific_formats_pnetcdf.lm3`](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.lm3) | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
+| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx) |
 
 <a id="purpose-variables"></a>
 ## Variable definitions
@@ -153,4 +155,4 @@ The example check expects: `-49`.
 
 [Example and result check](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx)
 
-[All operator groups](../operators.en.md) · [netCDF](document-netcdf.en.md)
+[All operator groups](../operators.en.md) · [Multidimensional scientific data](document-netcdf.en.md)

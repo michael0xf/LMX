@@ -1,10 +1,14 @@
 # Сертификаты
 
+Сертификаты — библиотека Mbed TLS.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `crypto\certificate`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/base_mbedtls.lm3) · [Каталог операций](../../docs/core_catalog/catalog/base_mbedtls.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_mbedtls.lm3) | [Каталог](../../docs/core_catalog/catalog/base_mbedtls.lmx) |
 
 ## Содержание
 

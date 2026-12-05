@@ -1,10 +1,14 @@
 # Формы и элементы ввода
 
-[Все группы операторов](../operators.ru.md) · [DOM](document-dom.ru.md)
+Формы и элементы ввода — библиотека LibDOM.
+
+[Все группы операторов](../operators.ru.md) · [Дерево документа DOM](document-dom.ru.md)
 
 Группа: `document\dom`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) · [Каталог операций](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| LibDOM | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) | [Каталог](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx) |
 
 <a id="purpose-forms"></a>
 ## Формы и элементы ввода
@@ -151,4 +155,4 @@
 - [`document\dom\dom_html_text_area_element_set_tab_index`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1135)
 - [`document\dom\dom_html_text_area_element_set_value`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1136)
 
-[Все группы операторов](../operators.ru.md) · [DOM](document-dom.ru.md)
+[Все группы операторов](../operators.ru.md) · [Дерево документа DOM](document-dom.ru.md)

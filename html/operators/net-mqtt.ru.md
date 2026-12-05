@@ -1,10 +1,14 @@
-# MQTT
+# Сообщения MQTT
+
+Сообщения MQTT — библиотека coreMQTT.
 
 [Все группы операторов](../operators.ru.md)
 
 Группа: `net\mqtt`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/control_extra_coremqtt.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/control_extra_coremqtt.lm3) · [Каталог операций](../../docs/core_catalog/catalog/control_extra_coremqtt.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| coreMQTT | [Справка](../../docs/core_catalog/bindings/control_extra_coremqtt.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control_extra_coremqtt.lm3) | [Каталог](../../docs/core_catalog/catalog/control_extra_coremqtt.lmx) |
 
 ## Содержание
 

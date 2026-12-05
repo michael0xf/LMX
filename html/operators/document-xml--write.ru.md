@@ -1,10 +1,14 @@
 # Потоковая запись и сериализация
 
-[Все группы операторов](../operators.ru.md) · [XML](document-xml.ru.md)
+Потоковая запись и сериализация — библиотека libxml2.
+
+[Все группы операторов](../operators.ru.md) · [Документы XML](document-xml.ru.md)
 
 Группа: `document\xml`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) · [Каталог операций](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx) |
 
 <a id="purpose-write"></a>
 ## Потоковая запись и сериализация
@@ -132,4 +136,4 @@
 - [`document\xml\xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1461)
 - [`document\xml\xmlThrDefTreeIndentString`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1465)
 
-[Все группы операторов](../operators.ru.md) · [XML](document-xml.ru.md)
+[Все группы операторов](../operators.ru.md) · [Документы XML](document-xml.ru.md)

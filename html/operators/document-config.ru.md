@@ -1,15 +1,17 @@
 # Конфигурационные форматы
 
+Конфигурационные форматы — библиотеки gb, inih, LibYAML и tomlc99.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `document\config`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`bundles_extra_gb.lm3`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
-| [`documents_libyaml.lm3`](../../docs/core_catalog/bindings/documents_libyaml.lm3) | [Справка](../../docs/core_catalog/bindings/documents_libyaml.help.lmx) | [Каталог](../../docs/core_catalog/catalog/documents_libyaml.lmx) |
-| [`documents_tomlc99.lm3`](../../docs/core_catalog/bindings/documents_tomlc99.lm3) | [Справка](../../docs/core_catalog/bindings/documents_tomlc99.help.lmx) | [Каталог](../../docs/core_catalog/catalog/documents_tomlc99.lmx) |
-| [`text_hash_extra_inih.lm3`](../../docs/core_catalog/bindings/text_hash_extra_inih.lm3) | [Справка](../../docs/core_catalog/bindings/text_hash_extra_inih.help.lmx) | [Каталог](../../docs/core_catalog/catalog/text_hash_extra_inih.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
+| LibYAML | [Справка](../../docs/core_catalog/bindings/documents_libyaml.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/documents_libyaml.lm3) | [Каталог](../../docs/core_catalog/catalog/documents_libyaml.lmx) |
+| tomlc99 | [Справка](../../docs/core_catalog/bindings/documents_tomlc99.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/documents_tomlc99.lm3) | [Каталог](../../docs/core_catalog/catalog/documents_tomlc99.lmx) |
+| inih | [Справка](../../docs/core_catalog/bindings/text_hash_extra_inih.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text_hash_extra_inih.lm3) | [Каталог](../../docs/core_catalog/catalog/text_hash_extra_inih.lmx) |
 
 ## Содержание
 

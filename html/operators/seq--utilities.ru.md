@@ -1,14 +1,16 @@
 # Размеры, память и операции контейнеров
 
+Размеры, память и операции контейнеров — библиотеки klib, stb и STC.
+
 [Все группы операторов](../operators.ru.md) · [Последовательности](seq.ru.md)
 
 Группа: `seq`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`base_klib.lm3`](../../docs/core_catalog/bindings/base_klib.lm3) | [Справка](../../docs/core_catalog/bindings/base_klib.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_klib.lmx) |
-| [`base_stb.lm3`](../../docs/core_catalog/bindings/base_stb.lm3) | [Справка](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_stb.lmx) |
-| [`base_stc.lm3`](../../docs/core_catalog/bindings/base_stc.lm3) | [Справка](../../docs/core_catalog/bindings/base_stc.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_stc.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| klib | [Справка](../../docs/core_catalog/bindings/base_klib.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_klib.lm3) | [Каталог](../../docs/core_catalog/catalog/base_klib.lmx) |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_stb.lm3) | [Каталог](../../docs/core_catalog/catalog/base_stb.lmx) |
+| STC | [Справка](../../docs/core_catalog/bindings/base_stc.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_stc.lm3) | [Каталог](../../docs/core_catalog/catalog/base_stc.lmx) |
 
 <a id="purpose-utilities"></a>
 ## Размеры, память и операции контейнеров

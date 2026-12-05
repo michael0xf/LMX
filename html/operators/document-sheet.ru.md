@@ -1,13 +1,15 @@
 # Электронные таблицы
 
+Электронные таблицы — библиотеки libxls и XLSX I/O.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `document\sheet`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`knowledge_extra_libxls.lm3`](../../docs/core_catalog/bindings/knowledge_extra_libxls.lm3) | [Справка](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lmx) | [Каталог](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx) |
-| [`xlsxio_xlsxio.lm3`](../../docs/core_catalog/bindings/xlsxio_xlsxio.lm3) | [Справка](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lmx) | [Каталог](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| libxls | [Справка](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/knowledge_extra_libxls.lm3) | [Каталог](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx) |
+| XLSX I/O | [Справка](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/xlsxio_xlsxio.lm3) | [Каталог](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx) |
 
 ## Содержание
 

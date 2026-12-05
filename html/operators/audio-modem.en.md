@@ -1,10 +1,14 @@
 # Data over audio
 
+Data over audio — the Quiet library.
+
 [All operator groups](../operators.en.md)
 
 Group: `audio\modem`.
 
-[Library help](../../docs/core_catalog/bindings/acoustic_quiet.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/acoustic_quiet.lm3) · [Operation catalog](../../docs/core_catalog/catalog/acoustic_quiet.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| Quiet | [Help](../../docs/core_catalog/bindings/acoustic_quiet.help.lmx) | [Adapters](../../docs/core_catalog/bindings/acoustic_quiet.lm3) | [Catalog](../../docs/core_catalog/catalog/acoustic_quiet.lmx) |
 
 ## Contents
 

@@ -1,12 +1,16 @@
 # Дифференциальные уравнения
 
+Решение систем обыкновенных дифференциальных уравнений — библиотека liblsoda.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `math\ode`.
 
 Адаптивное интегрирование обыкновенных дифференциальных уравнений с автоматическим выбором метода для жёстких и нежёстких задач.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/science_extra_liblsoda.lm3) · [Каталог операций](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| liblsoda | [Справка](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/science_extra_liblsoda.lm3) | [Каталог](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx) |
 
 ## Содержание
 

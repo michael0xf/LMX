@@ -1,10 +1,14 @@
 # Vectors — 2
 
+Vectors — the cglm library.
+
 [All operator groups](../operators.en.md) · [Linear algebra](math-linear.en.md)
 
 Group: `math\linear`.
 
-[Library help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/extras_cglm.lm3) · [Operation catalog](../../docs/core_catalog/catalog/extras_cglm.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Adapters](../../docs/core_catalog/bindings/extras_cglm.lm3) | [Catalog](../../docs/core_catalog/catalog/extras_cglm.lmx) |
 
 <a id="purpose-vectors"></a>
 ## Vectors

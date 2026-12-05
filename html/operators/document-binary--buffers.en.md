@@ -1,13 +1,15 @@
 # Byte buffers
 
+Byte buffers — the MPack and QCBOR libraries.
+
 [All operator groups](../operators.en.md) · [Binary data formats](document-binary.en.md)
 
 Group: `document\binary`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`archives_mpack.lm3`](../../docs/core_catalog/bindings/archives_mpack.lm3) | [Help](../../docs/core_catalog/bindings/archives_mpack.help.lmx) | [Catalog](../../docs/core_catalog/catalog/archives_mpack.lmx) |
-| [`storage_extra_qcbor.lm3`](../../docs/core_catalog/bindings/storage_extra_qcbor.lm3) | [Help](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lmx) | [Catalog](../../docs/core_catalog/catalog/storage_extra_qcbor.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| MPack | [Help](../../docs/core_catalog/bindings/archives_mpack.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archives_mpack.lm3) | [Catalog](../../docs/core_catalog/catalog/archives_mpack.lmx) |
+| QCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lmx) | [Adapters](../../docs/core_catalog/bindings/storage_extra_qcbor.lm3) | [Catalog](../../docs/core_catalog/catalog/storage_extra_qcbor.lmx) |
 
 <a id="purpose-buffers"></a>
 ## Byte buffers

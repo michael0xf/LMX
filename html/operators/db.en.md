@@ -1,17 +1,21 @@
 # Data stores
 
+Data stores — the Apache APR-util library.
+
 [All operator groups](../operators.en.md)
 
 Group: `db`.
 
-[Library help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) · [Operation catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
 
 ## Related groups
 
 - [Document databases](db-document.en.md) — `db\document`.
 - [Flash databases](db-flash.en.md) — `db\flash`.
-- [Redis](db-redis.en.md) — `db\redis`.
-- [SQL](db-sql.en.md) — `db\sql`.
+- [Redis access](db-redis.en.md) — `db\redis`.
+- [SQL databases](db-sql.en.md) — `db\sql`.
 - [Vector search in SQL](db-sql-vector.en.md) — `db\sql\vector`.
 
 ## Contents

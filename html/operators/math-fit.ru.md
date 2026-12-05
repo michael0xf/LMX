@@ -1,13 +1,15 @@
 # Аппроксимация
 
+Аппроксимация — библиотеки CMinpack и CMPFIT.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `math\fit`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`base_cmpfit.lm3`](../../docs/core_catalog/bindings/base_cmpfit.lm3) | [Справка](../../docs/core_catalog/bindings/base_cmpfit.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_cmpfit.lmx) |
-| [`numeric_extra_cminpack.lm3`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3) | [Справка](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| CMPFIT | [Справка](../../docs/core_catalog/bindings/base_cmpfit.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_cmpfit.lm3) | [Каталог](../../docs/core_catalog/catalog/base_cmpfit.lmx) |
+| CMinpack | [Справка](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx) |
 
 ## Содержание
 

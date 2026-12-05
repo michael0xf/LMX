@@ -1,13 +1,15 @@
 # Поиск в тексте
 
+Поиск в тексте — библиотеки Apache APR-util и libdivsufsort.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `text\search`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
-| [`text_hash_extra_libdivsufsort.lm3`](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.lm3) | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lmx) | [Каталог](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| libdivsufsort | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.lm3) | [Каталог](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx) |
 
 ## Содержание
 

@@ -1,23 +1,25 @@
 # Decoding and reading
 
+Decoding and reading — the cute_png, gifdec, LibNSBMP, LibNSGIF, libspng, libwebp, LodePNG, NanoJPEG, QOI, SDL 3, stb and TJpgDec libraries.
+
 [All operator groups](../operators.en.md) · [Images](image.en.md)
 
 Group: `image`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`base_stb.lm3`](../../docs/core_catalog/bindings/base_stb.lm3) | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
-| [`bundles_extra_cute_png.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_png.lmx) |
-| [`graphics_gifdec.lm3`](../../docs/core_catalog/bindings/graphics_gifdec.lm3) | [Help](../../docs/core_catalog/bindings/graphics_gifdec.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_gifdec.lmx) |
-| [`graphics_libspng.lm3`](../../docs/core_catalog/bindings/graphics_libspng.lm3) | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_libspng.lmx) |
-| [`graphics_lodepng.lm3`](../../docs/core_catalog/bindings/graphics_lodepng.lm3) | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_lodepng.lmx) |
-| [`graphics_nanojpeg.lm3`](../../docs/core_catalog/bindings/graphics_nanojpeg.lm3) | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_nanojpeg.lmx) |
-| [`graphics_qoi.lm3`](../../docs/core_catalog/bindings/graphics_qoi.lm3) | [Help](../../docs/core_catalog/bindings/graphics_qoi.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_qoi.lmx) |
-| [`graphics_tjpgdec.lm3`](../../docs/core_catalog/bindings/graphics_tjpgdec.lm3) | [Help](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_tjpgdec.lmx) |
-| [`media_libwebp.lm3`](../../docs/core_catalog/bindings/media_libwebp.lm3) | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Catalog](../../docs/core_catalog/catalog/media_libwebp.lmx) |
-| [`netsurf_extra_libnsbmp.lm3`](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.lm3) | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lmx) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libnsbmp.lmx) |
-| [`netsurf_extra_libnsgif.lm3`](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3) | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lmx) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libnsgif.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stb.lm3) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
+| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_png.lmx) |
+| gifdec | [Help](../../docs/core_catalog/bindings/graphics_gifdec.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_gifdec.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_gifdec.lmx) |
+| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_libspng.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_libspng.lmx) |
+| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_lodepng.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_lodepng.lmx) |
+| NanoJPEG | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_nanojpeg.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_nanojpeg.lmx) |
+| QOI | [Help](../../docs/core_catalog/bindings/graphics_qoi.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_qoi.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_qoi.lmx) |
+| TJpgDec | [Help](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_tjpgdec.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_tjpgdec.lmx) |
+| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_libwebp.lm3) | [Catalog](../../docs/core_catalog/catalog/media_libwebp.lmx) |
+| LibNSBMP | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.lm3) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libnsbmp.lmx) |
+| LibNSGIF | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libnsgif.lmx) |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
 <a id="purpose-decoding"></a>
 ## Decoding and reading

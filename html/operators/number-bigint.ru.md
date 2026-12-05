@@ -1,13 +1,15 @@
 # Целые произвольной точности
 
+Целые произвольной точности — библиотеки imath и LibTomMath.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `number\bigint`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`base_libtommath.lm3`](../../docs/core_catalog/bindings/base_libtommath.lm3) | [Справка](../../docs/core_catalog/bindings/base_libtommath.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_libtommath.lmx) |
-| [`numeric_extra_imath.lm3`](../../docs/core_catalog/bindings/numeric_extra_imath.lm3) | [Справка](../../docs/core_catalog/bindings/numeric_extra_imath.help.lmx) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_imath.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| LibTomMath | [Справка](../../docs/core_catalog/bindings/base_libtommath.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_libtommath.lm3) | [Каталог](../../docs/core_catalog/catalog/base_libtommath.lmx) |
+| imath | [Справка](../../docs/core_catalog/bindings/numeric_extra_imath.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/numeric_extra_imath.lm3) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_imath.lmx) |
 
 ## Содержание
 

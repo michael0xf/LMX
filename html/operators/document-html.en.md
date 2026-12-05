@@ -1,13 +1,15 @@
-# HTML
+# HTML documents
+
+HTML documents — the Hubbub and libxml2 libraries.
 
 [All operator groups](../operators.en.md)
 
 Group: `document\html`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`netsurf_extra_libhubbub.lm3`](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.lm3) | [Help](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lmx) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libhubbub.lmx) |
-| [`scientific_formats_libxml2.lm3`](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| Hubbub | [Help](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.lm3) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libhubbub.lmx) |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx) |
 
 ## Contents
 

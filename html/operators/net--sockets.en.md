@@ -1,16 +1,18 @@
 # Sockets and connection operations
 
+Sockets and connection operations — the Apache APR, cute_net, Dyad, ENet and lwIP libraries.
+
 [All operator groups](../operators.en.md) · [Network operations](net.en.md)
 
 Group: `net`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`bundles_extra_cute_net.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx) |
-| [`control_extra_lwip.lm3`](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Catalog](../../docs/core_catalog/catalog/control_extra_lwip.lmx) |
-| [`platform_extra_apr.lm3`](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
-| [`systems_dyad.lm3`](../../docs/core_catalog/bindings/systems_dyad.lm3) | [Help](../../docs/core_catalog/bindings/systems_dyad.help.lmx) | [Catalog](../../docs/core_catalog/catalog/systems_dyad.lmx) |
-| [`systems_enet.lm3`](../../docs/core_catalog/bindings/systems_enet.lm3) | [Help](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Catalog](../../docs/core_catalog/catalog/systems_enet.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| cute_net | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx) |
+| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | [Catalog](../../docs/core_catalog/catalog/control_extra_lwip.lmx) |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
+| Dyad | [Help](../../docs/core_catalog/bindings/systems_dyad.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_dyad.lm3) | [Catalog](../../docs/core_catalog/catalog/systems_dyad.lmx) |
+| ENet | [Help](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_enet.lm3) | [Catalog](../../docs/core_catalog/catalog/systems_enet.lmx) |
 
 <a id="purpose-sockets"></a>
 ## Sockets and connection operations

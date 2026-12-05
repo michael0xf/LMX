@@ -1,10 +1,14 @@
 # Optimization
 
+Optimization — the libLBFGS library.
+
 [All operator groups](../operators.en.md)
 
 Group: `math\optimize`.
 
-[Library help](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3) · [Operation catalog](../../docs/core_catalog/catalog/knowledge_extra_liblbfgs.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| libLBFGS | [Help](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx) | [Adapters](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3) | [Catalog](../../docs/core_catalog/catalog/knowledge_extra_liblbfgs.lmx) |
 
 <a id="purpose-operations"></a>
 ## Minimization and optimization

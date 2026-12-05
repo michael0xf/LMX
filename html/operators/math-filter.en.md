@@ -1,10 +1,14 @@
 # Filters
 
+Filters — the libfixkalman library.
+
 [All operator groups](../operators.en.md)
 
 Group: `math\filter`.
 
-[Library help](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/control_extra_fixkalman.lm3) · [Operation catalog](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| libfixkalman | [Help](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control_extra_fixkalman.lm3) | [Catalog](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx) |
 
 ## Contents
 

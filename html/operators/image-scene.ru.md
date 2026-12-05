@@ -1,13 +1,15 @@
 # Графические сцены
 
+Графические сцены — библиотеки cgltf и fast_obj.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `image\scene`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`documents_cgltf.lm3`](../../docs/core_catalog/bindings/documents_cgltf.lm3) | [Справка](../../docs/core_catalog/bindings/documents_cgltf.help.lmx) | [Каталог](../../docs/core_catalog/catalog/documents_cgltf.lmx) |
-| [`documents_fast_obj.lm3`](../../docs/core_catalog/bindings/documents_fast_obj.lm3) | [Справка](../../docs/core_catalog/bindings/documents_fast_obj.help.lmx) | [Каталог](../../docs/core_catalog/catalog/documents_fast_obj.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| cgltf | [Справка](../../docs/core_catalog/bindings/documents_cgltf.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/documents_cgltf.lm3) | [Каталог](../../docs/core_catalog/catalog/documents_cgltf.lmx) |
+| fast_obj | [Справка](../../docs/core_catalog/bindings/documents_fast_obj.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/documents_fast_obj.lm3) | [Каталог](../../docs/core_catalog/catalog/documents_fast_obj.lmx) |
 
 ## Содержание
 

@@ -1,10 +1,14 @@
 # Орбиты
 
+Орбиты — библиотека SGP4.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `orbit`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/orbits_sgp4.lm3) · [Каталог операций](../../docs/core_catalog/catalog/orbits_sgp4.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| SGP4 | [Справка](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/orbits_sgp4.lm3) | [Каталог](../../docs/core_catalog/catalog/orbits_sgp4.lmx) |
 
 ## Содержание
 

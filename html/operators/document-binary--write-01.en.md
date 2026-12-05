@@ -1,16 +1,18 @@
 # Encoding and writing — 1
 
+Encoding and writing — the Apache APR, Apache APR-util, CMP, QCBOR and TinyCBOR libraries.
+
 [All operator groups](../operators.en.md) · [Binary data formats](document-binary.en.md)
 
 Group: `document\binary`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`archives_cmp.lm3`](../../docs/core_catalog/bindings/archives_cmp.lm3) | [Help](../../docs/core_catalog/bindings/archives_cmp.help.lmx) | [Catalog](../../docs/core_catalog/catalog/archives_cmp.lmx) |
-| [`platform_extra_apr.lm3`](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
-| [`storage_extra_qcbor.lm3`](../../docs/core_catalog/bindings/storage_extra_qcbor.lm3) | [Help](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lmx) | [Catalog](../../docs/core_catalog/catalog/storage_extra_qcbor.lmx) |
-| [`storage_extra_tinycbor.lm3`](../../docs/core_catalog/bindings/storage_extra_tinycbor.lm3) | [Help](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lmx) | [Catalog](../../docs/core_catalog/catalog/storage_extra_tinycbor.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| CMP | [Help](../../docs/core_catalog/bindings/archives_cmp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archives_cmp.lm3) | [Catalog](../../docs/core_catalog/catalog/archives_cmp.lmx) |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| QCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lmx) | [Adapters](../../docs/core_catalog/bindings/storage_extra_qcbor.lm3) | [Catalog](../../docs/core_catalog/catalog/storage_extra_qcbor.lmx) |
+| TinyCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lmx) | [Adapters](../../docs/core_catalog/bindings/storage_extra_tinycbor.lm3) | [Catalog](../../docs/core_catalog/catalog/storage_extra_tinycbor.lmx) |
 
 <a id="purpose-write"></a>
 ## Encoding and writing

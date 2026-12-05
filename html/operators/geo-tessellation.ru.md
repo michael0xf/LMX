@@ -1,10 +1,14 @@
 # Разбиение геометрических фигур
 
+Разбиение геометрических фигур — библиотека libtess2.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `geo\tessellation`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/text_hash_extra_libtess2.lm3) · [Каталог операций](../../docs/core_catalog/catalog/text_hash_extra_libtess2.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| libtess2 | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text_hash_extra_libtess2.lm3) | [Каталог](../../docs/core_catalog/catalog/text_hash_extra_libtess2.lmx) |
 
 <a id="purpose-projection"></a>
 ## Координаты и картографические преобразования

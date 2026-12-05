@@ -1,14 +1,16 @@
 # Metadata and file chunks
 
+Metadata and file chunks — the libspng, LodePNG and Olive.c libraries.
+
 [All operator groups](../operators.en.md) · [Images](image.en.md)
 
 Group: `image`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`graphics_libspng.lm3`](../../docs/core_catalog/bindings/graphics_libspng.lm3) | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_libspng.lmx) |
-| [`graphics_lodepng.lm3`](../../docs/core_catalog/bindings/graphics_lodepng.lm3) | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_lodepng.lmx) |
-| [`graphics_olive.lm3`](../../docs/core_catalog/bindings/graphics_olive.lm3) | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_olive.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_libspng.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_libspng.lmx) |
+| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_lodepng.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_lodepng.lmx) |
+| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_olive.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_olive.lmx) |
 
 <a id="purpose-metadata"></a>
 ## Metadata and file chunks

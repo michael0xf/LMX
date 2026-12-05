@@ -1,13 +1,15 @@
 # Плитки, воксели и связность
 
+Плитки, воксели и связность — библиотеки cute_png и stb.
+
 [Все группы операторов](../operators.ru.md) · [Изображения](image.ru.md)
 
 Группа: `image`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`base_stb.lm3`](../../docs/core_catalog/bindings/base_stb.lm3) | [Справка](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_stb.lmx) |
-| [`bundles_extra_cute_png.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_png.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_stb.lm3) | [Каталог](../../docs/core_catalog/catalog/base_stb.lmx) |
+| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_png.lmx) |
 
 <a id="purpose-tiles"></a>
 ## Плитки, воксели и связность

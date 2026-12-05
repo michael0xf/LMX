@@ -1,10 +1,14 @@
 # Регулярные выражения
 
+Регулярные выражения — библиотека PCRE2.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `text\regex`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/knowledge_extra_pcre2.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/knowledge_extra_pcre2.lm3) · [Каталог операций](../../docs/core_catalog/catalog/knowledge_extra_pcre2.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| PCRE2 | [Справка](../../docs/core_catalog/bindings/knowledge_extra_pcre2.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/knowledge_extra_pcre2.lm3) | [Каталог](../../docs/core_catalog/catalog/knowledge_extra_pcre2.lmx) |
 
 ## Содержание
 

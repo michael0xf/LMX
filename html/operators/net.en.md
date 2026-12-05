@@ -1,28 +1,30 @@
 # Network operations
 
+Network operations — the Apache APR, Apache APR-util, cute_net, Dyad, ENet, libcurl, lwIP and Mbed TLS libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `net`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`base_mbedtls.lm3`](../../docs/core_catalog/bindings/base_mbedtls.lm3) | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_mbedtls.lmx) |
-| [`bundles_extra_cute_net.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx) |
-| [`control_extra_lwip.lm3`](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Catalog](../../docs/core_catalog/catalog/control_extra_lwip.lmx) |
-| [`platform_extra_apr.lm3`](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
-| [`systems_enet.lm3`](../../docs/core_catalog/bindings/systems_enet.lm3) | [Help](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Catalog](../../docs/core_catalog/catalog/systems_enet.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_mbedtls.lm3) | [Catalog](../../docs/core_catalog/catalog/base_mbedtls.lmx) |
+| cute_net | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx) |
+| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | [Catalog](../../docs/core_catalog/catalog/control_extra_lwip.lmx) |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
+| ENet | [Help](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_enet.lm3) | [Catalog](../../docs/core_catalog/catalog/systems_enet.lmx) |
 
 ## Related groups
 
-- [CAN](net-can.en.md) — `net\can`.
+- [CAN communication](net-can.en.md) — `net\can`.
 - [Network service discovery](net-discovery.en.md) — `net\discovery`.
-- [DNS](net-dns.en.md) — `net\dns`.
+- [DNS name resolution](net-dns.en.md) — `net\dns`.
 - [Network events](net-event.en.md) — `net\event`.
-- [HTTP](net-http.en.md) — `net\http`.
-- [Modbus](net-modbus.en.md) — `net\modbus`.
-- [MQTT](net-mqtt.en.md) — `net\mqtt`.
-- [SSH](net-ssh.en.md) — `net\ssh`.
-- [TLS](net-tls.en.md) — `net\tls`.
+- [HTTP requests](net-http.en.md) — `net\http`.
+- [Modbus communication](net-modbus.en.md) — `net\modbus`.
+- [MQTT messaging](net-mqtt.en.md) — `net\mqtt`.
+- [SSH connections](net-ssh.en.md) — `net\ssh`.
+- [TLS connections](net-tls.en.md) — `net\tls`.
 
 ## Operations by purpose
 

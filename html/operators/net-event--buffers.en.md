@@ -1,10 +1,14 @@
 # Buffers and stream I/O
 
+Buffers and stream I/O — the Libevent library.
+
 [All operator groups](../operators.en.md) · [Network events](net-event.en.md)
 
 Group: `net\event`.
 
-[Library help](../../docs/core_catalog/bindings/network_extra_libevent.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/network_extra_libevent.lm3) · [Operation catalog](../../docs/core_catalog/catalog/network_extra_libevent.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| Libevent | [Help](../../docs/core_catalog/bindings/network_extra_libevent.help.lmx) | [Adapters](../../docs/core_catalog/bindings/network_extra_libevent.lm3) | [Catalog](../../docs/core_catalog/catalog/network_extra_libevent.lmx) |
 
 <a id="purpose-buffers"></a>
 ## Buffers and stream I/O

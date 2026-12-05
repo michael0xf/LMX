@@ -1,13 +1,15 @@
 # Intersections and collisions
 
+Intersections and collisions — the cute_c2 and libccd libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `geo\collision`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`bundles_extra_cute_c2.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx) |
-| [`text_hash_extra_libccd.lm3`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3) | [Help](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lmx) | [Catalog](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| cute_c2 | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx) |
+| libccd | [Help](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3) | [Catalog](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx) |
 
 ## Contents
 

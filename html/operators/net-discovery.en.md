@@ -1,10 +1,14 @@
 # Network service discovery
 
+Network service discovery — the mdns library.
+
 [All operator groups](../operators.en.md)
 
 Group: `net\discovery`.
 
-[Library help](../../docs/core_catalog/bindings/network_extra_mdns.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/network_extra_mdns.lm3) · [Operation catalog](../../docs/core_catalog/catalog/network_extra_mdns.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| mdns | [Help](../../docs/core_catalog/bindings/network_extra_mdns.help.lmx) | [Adapters](../../docs/core_catalog/bindings/network_extra_mdns.lm3) | [Catalog](../../docs/core_catalog/catalog/network_extra_mdns.lmx) |
 
 ## Contents
 

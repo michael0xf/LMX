@@ -1,16 +1,18 @@
 # Типы и значения
 
+Типы и значения — библиотеки CMP, MPack, QCBOR, SDL 3 и TinyCBOR.
+
 [Все группы операторов](../operators.ru.md) · [Бинарные форматы данных](document-binary.ru.md)
 
 Группа: `document\binary`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`archives_cmp.lm3`](../../docs/core_catalog/bindings/archives_cmp.lm3) | [Справка](../../docs/core_catalog/bindings/archives_cmp.help.lmx) | [Каталог](../../docs/core_catalog/catalog/archives_cmp.lmx) |
-| [`archives_mpack.lm3`](../../docs/core_catalog/bindings/archives_mpack.lm3) | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lmx) | [Каталог](../../docs/core_catalog/catalog/archives_mpack.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
-| [`storage_extra_qcbor.lm3`](../../docs/core_catalog/bindings/storage_extra_qcbor.lm3) | [Справка](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lmx) | [Каталог](../../docs/core_catalog/catalog/storage_extra_qcbor.lmx) |
-| [`storage_extra_tinycbor.lm3`](../../docs/core_catalog/bindings/storage_extra_tinycbor.lm3) | [Справка](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lmx) | [Каталог](../../docs/core_catalog/catalog/storage_extra_tinycbor.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| CMP | [Справка](../../docs/core_catalog/bindings/archives_cmp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archives_cmp.lm3) | [Каталог](../../docs/core_catalog/catalog/archives_cmp.lmx) |
+| MPack | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archives_mpack.lm3) | [Каталог](../../docs/core_catalog/catalog/archives_mpack.lmx) |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| QCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/storage_extra_qcbor.lm3) | [Каталог](../../docs/core_catalog/catalog/storage_extra_qcbor.lmx) |
+| TinyCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/storage_extra_tinycbor.lm3) | [Каталог](../../docs/core_catalog/catalog/storage_extra_tinycbor.lmx) |
 
 <a id="purpose-values"></a>
 ## Типы и значения

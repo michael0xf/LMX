@@ -1,10 +1,14 @@
 # Network interfaces and routing
 
+Network interfaces and routing — the lwIP library.
+
 [All operator groups](../operators.en.md) · [Network operations](net.en.md)
 
 Group: `net`.
 
-[Library help](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/control_extra_lwip.lm3) · [Operation catalog](../../docs/core_catalog/catalog/control_extra_lwip.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | [Catalog](../../docs/core_catalog/catalog/control_extra_lwip.lmx) |
 
 <a id="purpose-interfaces"></a>
 ## Network interfaces and routing

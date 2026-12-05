@@ -1,10 +1,14 @@
-# XPath
+# XPath queries
+
+XPath queries — the libxml2 library.
 
 [All operator groups](../operators.en.md)
 
 Group: `document\xpath`.
 
-[Library help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) · [Operation catalog](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx) |
 
 ## Contents
 

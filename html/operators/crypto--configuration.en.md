@@ -1,14 +1,16 @@
 # Configuration and diagnostics
 
+Configuration and diagnostics — the Apache APR-util, libsodium and Mbed TLS libraries.
+
 [All operator groups](../operators.en.md) · [Cryptography](crypto.en.md)
 
 Group: `crypto`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`base_libsodium.lm3`](../../docs/core_catalog/bindings/base_libsodium.lm3) | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_libsodium.lmx) |
-| [`base_mbedtls.lm3`](../../docs/core_catalog/bindings/base_mbedtls.lm3) | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_mbedtls.lmx) |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_libsodium.lm3) | [Catalog](../../docs/core_catalog/catalog/base_libsodium.lmx) |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_mbedtls.lm3) | [Catalog](../../docs/core_catalog/catalog/base_mbedtls.lmx) |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
 
 <a id="purpose-configuration"></a>
 ## Configuration and diagnostics

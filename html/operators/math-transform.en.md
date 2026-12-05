@@ -1,14 +1,16 @@
 # Signal transforms
 
+Signal transforms — the KISS FFT, PFFFT and wavelib libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `math\transform`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`base_kissfft.lm3`](../../docs/core_catalog/bindings/base_kissfft.lm3) | [Help](../../docs/core_catalog/bindings/base_kissfft.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_kissfft.lmx) |
-| [`base_wavelib.lm3`](../../docs/core_catalog/bindings/base_wavelib.lm3) | [Help](../../docs/core_catalog/bindings/base_wavelib.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_wavelib.lmx) |
-| [`numeric_extra_pffft.lm3`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3) | [Help](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lmx) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_pffft.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| KISS FFT | [Help](../../docs/core_catalog/bindings/base_kissfft.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_kissfft.lm3) | [Catalog](../../docs/core_catalog/catalog/base_kissfft.lmx) |
+| wavelib | [Help](../../docs/core_catalog/bindings/base_wavelib.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_wavelib.lm3) | [Catalog](../../docs/core_catalog/catalog/base_wavelib.lmx) |
+| PFFFT | [Help](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lmx) | [Adapters](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_pffft.lmx) |
 
 ## Contents
 

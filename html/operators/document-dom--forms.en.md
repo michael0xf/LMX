@@ -1,10 +1,14 @@
 # Forms and input controls
 
-[All operator groups](../operators.en.md) · [DOM](document-dom.en.md)
+Forms and input controls — the LibDOM library.
+
+[All operator groups](../operators.en.md) · [DOM document trees](document-dom.en.md)
 
 Group: `document\dom`.
 
-[Library help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) · [Operation catalog](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx) |
 
 <a id="purpose-forms"></a>
 ## Forms and input controls
@@ -151,4 +155,4 @@ Group: `document\dom`.
 - [`document\dom\dom_html_text_area_element_set_tab_index`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1135)
 - [`document\dom\dom_html_text_area_element_set_value`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1136)
 
-[All operator groups](../operators.en.md) · [DOM](document-dom.en.md)
+[All operator groups](../operators.en.md) · [DOM document trees](document-dom.en.md)

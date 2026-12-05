@@ -1,10 +1,14 @@
-# CAN
+# Обмен данными по CAN
+
+Обмен данными по CAN — библиотека libcanard.
 
 [Все группы операторов](../operators.ru.md)
 
 Группа: `net\can`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/control_extra_libcanard.lm3) · [Каталог операций](../../docs/core_catalog/catalog/control_extra_libcanard.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| libcanard | [Справка](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control_extra_libcanard.lm3) | [Каталог](../../docs/core_catalog/catalog/control_extra_libcanard.lmx) |
 
 ## Содержание
 

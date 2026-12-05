@@ -1,13 +1,15 @@
 # Контексты, память и диагностика
 
+Контексты, память и диагностика — библиотеки decNumber и mpdecimal.
+
 [Все группы операторов](../operators.ru.md) · [Десятичная арифметика](number-decimal.ru.md)
 
 Группа: `number\decimal`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`base_decnumber.lm3`](../../docs/core_catalog/bindings/base_decnumber.lm3) | [Справка](../../docs/core_catalog/bindings/base_decnumber.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_decnumber.lmx) |
-| [`base_mpdecimal.lm3`](../../docs/core_catalog/bindings/base_mpdecimal.lm3) | [Справка](../../docs/core_catalog/bindings/base_mpdecimal.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_mpdecimal.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| decNumber | [Справка](../../docs/core_catalog/bindings/base_decnumber.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_decnumber.lm3) | [Каталог](../../docs/core_catalog/catalog/base_decnumber.lmx) |
+| mpdecimal | [Справка](../../docs/core_catalog/bindings/base_mpdecimal.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_mpdecimal.lm3) | [Каталог](../../docs/core_catalog/catalog/base_mpdecimal.lmx) |
 
 <a id="purpose-context"></a>
 ## Контексты, память и диагностика

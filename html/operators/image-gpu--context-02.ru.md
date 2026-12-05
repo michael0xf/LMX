@@ -1,10 +1,14 @@
 # Устройства, контексты и поверхности — 2
 
+Устройства, контексты и поверхности — библиотека Sokol.
+
 [Все группы операторов](../operators.ru.md) · [Графика и GPU](image-gpu.ru.md)
 
 Группа: `image\gpu`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/graphics_sokol.lm3) · [Каталог операций](../../docs/core_catalog/catalog/graphics_sokol.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_sokol.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_sokol.lmx) |
 
 <a id="purpose-context"></a>
 ## Устройства, контексты и поверхности

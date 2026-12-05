@@ -1,10 +1,14 @@
-# MQTT
+# MQTT messaging
+
+MQTT messaging — the coreMQTT library.
 
 [All operator groups](../operators.en.md)
 
 Group: `net\mqtt`.
 
-[Library help](../../docs/core_catalog/bindings/control_extra_coremqtt.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/control_extra_coremqtt.lm3) · [Operation catalog](../../docs/core_catalog/catalog/control_extra_coremqtt.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| coreMQTT | [Help](../../docs/core_catalog/bindings/control_extra_coremqtt.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control_extra_coremqtt.lm3) | [Catalog](../../docs/core_catalog/catalog/control_extra_coremqtt.lmx) |
 
 ## Contents
 

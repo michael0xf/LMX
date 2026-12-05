@@ -1,16 +1,18 @@
 # Разметка документов
 
+Разметка документов — библиотеки Expat, ezXML, Gumbo, MD4C и yxml.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `document\markup`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`documents_ezxml.lm3`](../../docs/core_catalog/bindings/documents_ezxml.lm3) | [Справка](../../docs/core_catalog/bindings/documents_ezxml.help.lmx) | [Каталог](../../docs/core_catalog/catalog/documents_ezxml.lmx) |
-| [`documents_gumbo.lm3`](../../docs/core_catalog/bindings/documents_gumbo.lm3) | [Справка](../../docs/core_catalog/bindings/documents_gumbo.help.lmx) | [Каталог](../../docs/core_catalog/catalog/documents_gumbo.lmx) |
-| [`documents_md4c.lm3`](../../docs/core_catalog/bindings/documents_md4c.lm3) | [Справка](../../docs/core_catalog/bindings/documents_md4c.help.lmx) | [Каталог](../../docs/core_catalog/catalog/documents_md4c.lmx) |
-| [`documents_yxml.lm3`](../../docs/core_catalog/bindings/documents_yxml.lm3) | [Справка](../../docs/core_catalog/bindings/documents_yxml.help.lmx) | [Каталог](../../docs/core_catalog/catalog/documents_yxml.lmx) |
-| [`xlsxio_expat.lm3`](../../docs/core_catalog/bindings/xlsxio_expat.lm3) | [Справка](../../docs/core_catalog/bindings/xlsxio_expat.help.lmx) | [Каталог](../../docs/core_catalog/catalog/xlsxio_expat.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| ezXML | [Справка](../../docs/core_catalog/bindings/documents_ezxml.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/documents_ezxml.lm3) | [Каталог](../../docs/core_catalog/catalog/documents_ezxml.lmx) |
+| Gumbo | [Справка](../../docs/core_catalog/bindings/documents_gumbo.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/documents_gumbo.lm3) | [Каталог](../../docs/core_catalog/catalog/documents_gumbo.lmx) |
+| MD4C | [Справка](../../docs/core_catalog/bindings/documents_md4c.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/documents_md4c.lm3) | [Каталог](../../docs/core_catalog/catalog/documents_md4c.lmx) |
+| yxml | [Справка](../../docs/core_catalog/bindings/documents_yxml.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/documents_yxml.lm3) | [Каталог](../../docs/core_catalog/catalog/documents_yxml.lmx) |
+| Expat | [Справка](../../docs/core_catalog/bindings/xlsxio_expat.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/xlsxio_expat.lm3) | [Каталог](../../docs/core_catalog/catalog/xlsxio_expat.lmx) |
 
 ## Содержание
 

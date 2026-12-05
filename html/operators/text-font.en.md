@@ -1,10 +1,14 @@
 # Fonts
 
+Fonts — the stb library.
+
 [All operator groups](../operators.en.md)
 
 Group: `text\font`.
 
-[Library help](../../docs/core_catalog/bindings/base_stb.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/base_stb.lm3) · [Operation catalog](../../docs/core_catalog/catalog/base_stb.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stb.lm3) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
 
 ## Contents
 

@@ -1,14 +1,16 @@
 # Метаданные и части файла
 
+Метаданные и части файла — библиотеки libspng, LodePNG и Olive.c.
+
 [Все группы операторов](../operators.ru.md) · [Изображения](image.ru.md)
 
 Группа: `image`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`graphics_libspng.lm3`](../../docs/core_catalog/bindings/graphics_libspng.lm3) | [Справка](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Каталог](../../docs/core_catalog/catalog/graphics_libspng.lmx) |
-| [`graphics_lodepng.lm3`](../../docs/core_catalog/bindings/graphics_lodepng.lm3) | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Каталог](../../docs/core_catalog/catalog/graphics_lodepng.lmx) |
-| [`graphics_olive.lm3`](../../docs/core_catalog/bindings/graphics_olive.lm3) | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lmx) | [Каталог](../../docs/core_catalog/catalog/graphics_olive.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| libspng | [Справка](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_libspng.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_libspng.lmx) |
+| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_lodepng.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_lodepng.lmx) |
+| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_olive.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_olive.lmx) |
 
 <a id="purpose-metadata"></a>
 ## Метаданные и части файла

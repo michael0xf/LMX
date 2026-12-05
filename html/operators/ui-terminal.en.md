@@ -1,13 +1,15 @@
 # Terminal
 
+Terminal — the Isocline and libvterm libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `ui\terminal`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`systems_libvterm.lm3`](../../docs/core_catalog/bindings/systems_libvterm.lm3) | [Help](../../docs/core_catalog/bindings/systems_libvterm.help.lmx) | [Catalog](../../docs/core_catalog/catalog/systems_libvterm.lmx) |
-| [`text_hash_extra_isocline.lm3`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3) | [Help](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lmx) | [Catalog](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| libvterm | [Help](../../docs/core_catalog/bindings/systems_libvterm.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_libvterm.lm3) | [Catalog](../../docs/core_catalog/catalog/systems_libvterm.lmx) |
+| Isocline | [Help](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3) | [Catalog](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx) |
 
 ## Contents
 

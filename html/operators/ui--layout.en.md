@@ -1,13 +1,15 @@
 # Layout and sizing
 
+Layout and sizing — the microui and Nuklear libraries.
+
 [All operator groups](../operators.en.md) · [User interfaces](ui.en.md)
 
 Group: `ui`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`graphics_microui.lm3`](../../docs/core_catalog/bindings/graphics_microui.lm3) | [Help](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_microui.lmx) |
-| [`graphics_nuklear.lm3`](../../docs/core_catalog/bindings/graphics_nuklear.lm3) | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_nuklear.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| microui | [Help](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_microui.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_microui.lmx) |
+| Nuklear | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_nuklear.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_nuklear.lmx) |
 
 <a id="purpose-layout"></a>
 ## Layout and sizing

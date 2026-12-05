@@ -1,10 +1,14 @@
 # Fixed-point arithmetic
 
+Fixed-point arithmetic — the libfixmath library.
+
 [All operator groups](../operators.en.md)
 
 Group: `number\fixed`.
 
-[Library help](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3) · [Operation catalog](../../docs/core_catalog/catalog/numeric_extra_libfixmath.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| libfixmath | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lmx) | [Adapters](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_libfixmath.lmx) |
 
 ## Contents
 

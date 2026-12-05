@@ -1,10 +1,14 @@
 # Signal processing
 
+Signal processing — the liquid-dsp library.
+
 [All operator groups](../operators.en.md)
 
 Group: `audio\dsp`.
 
-[Library help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3) · [Operation catalog](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3) | [Catalog](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx) |
 
 ## Operations by purpose
 

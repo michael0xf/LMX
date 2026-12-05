@@ -80,7 +80,7 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 
 `text\search` · Named operations: 18.
 
-### [Unicode](operators/text-unicode.en.md)
+### [Unicode text](operators/text-unicode.en.md)
 
 `text\unicode` · Named operations: 125.
 
@@ -245,11 +245,11 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 
 `db\flash` · Named operations: 32.
 
-### [Redis](operators/db-redis.en.md)
+### [Redis access](operators/db-redis.en.md)
 
 `db\redis` · Named operations: 305.
 
-### [SQL](operators/db-sql.en.md)
+### [SQL databases](operators/db-sql.en.md)
 
 `db\sql` · Named operations: 592.
 
@@ -277,7 +277,7 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 | [Encoding and writing — 1](operators/document-binary--write-01.en.md) | 300 |
 | [Encoding and writing — 2](operators/document-binary--write-02.en.md) | 145 |
 
-### [BSON](operators/document-bson.en.md)
+### [BSON documents](operators/document-bson.en.md)
 
 `document\bson` · Named operations: 322.
 
@@ -285,7 +285,7 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 
 `document\config` · Named operations: 96.
 
-### [HDF5](operators/document-hdf5.en.md)
+### [Hierarchical scientific data](operators/document-hdf5.en.md)
 
 `document\hdf5` · Named operations: 1016.
 
@@ -297,7 +297,7 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 | [Datasets](operators/document-hdf5--datasets.en.md) | 62 |
 | [Access and storage properties](operators/document-hdf5--properties.en.md) | 284 |
 
-### [JSON](operators/document-json.en.md)
+### [JSON data](operators/document-json.en.md)
 
 `document\json` · Named operations: 214.
 
@@ -313,7 +313,7 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 
 `document\matrix` · Named operations: 65.
 
-### [netCDF](operators/document-netcdf.en.md)
+### [Multidimensional scientific data](operators/document-netcdf.en.md)
 
 `document\netcdf` · Named operations: 1407.
 
@@ -329,7 +329,7 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 | [Writing variables — 2](operators/document-netcdf--write-02.en.md) | 228 |
 | [Parallel operations and requests](operators/document-netcdf--parallel.en.md) | 53 |
 
-### [PDF](operators/document-pdf.en.md)
+### [PDF documents](operators/document-pdf.en.md)
 
 `document\pdf` · Named operations: 247.
 
@@ -345,7 +345,7 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 
 `document\table` · Named operations: 19.
 
-### [XML](operators/document-xml.en.md)
+### [XML documents](operators/document-xml.en.md)
 
 `document\xml` · Named operations: 1073.
 
@@ -360,7 +360,7 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 | [Streaming output and serialization](operators/document-xml--write.en.md) | 122 |
 | [Memory, errors and options](operators/document-xml--utilities.en.md) | 75 |
 
-### [XPath](operators/document-xpath.en.md)
+### [XPath queries](operators/document-xpath.en.md)
 
 `document\xpath` · Named operations: 158.
 
@@ -414,11 +414,11 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 
 `audio\modem` · Named operations: 82.
 
-### [CSS](operators/document-css.en.md)
+### [CSS styles](operators/document-css.en.md)
 
 `document\css` · Named operations: 162.
 
-### [DOM](operators/document-dom.en.md)
+### [DOM document trees](operators/document-dom.en.md)
 
 `document\dom` · Named operations: 790.
 
@@ -430,7 +430,7 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 | [Tables](operators/document-dom--tables.en.md) | 103 |
 | [Links, images and embedded objects](operators/document-dom--links-media.en.md) | 197 |
 
-### [HTML](operators/document-html.en.md)
+### [HTML documents](operators/document-html.en.md)
 
 `document\html` · Named operations: 70.
 
@@ -500,11 +500,11 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 
 `image\sprite` · Named operations: 16.
 
-### [SVG](operators/image-svg.en.md)
+### [SVG vector images](operators/image-svg.en.md)
 
 `image\svg` · Named operations: 3.
 
-### [TIFF](operators/image-tiff.en.md)
+### [TIFF images](operators/image-tiff.en.md)
 
 `image\tiff` · Named operations: 194.
 
@@ -573,7 +573,7 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 | [Data transfers and requests](operators/net--http-transfer.en.md) | 166 |
 | [Buffers, timers and system services](operators/net--runtime.en.md) | 89 |
 
-### [CAN](operators/net-can.en.md)
+### [CAN communication](operators/net-can.en.md)
 
 `net\can` · Named operations: 26.
 
@@ -581,7 +581,7 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 
 `net\discovery` · Named operations: 44.
 
-### [DNS](operators/net-dns.en.md)
+### [DNS name resolution](operators/net-dns.en.md)
 
 `net\dns` · Named operations: 139.
 
@@ -596,23 +596,23 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 | [Name resolution](operators/net-event--dns.en.md) | 61 |
 | [HTTP servers and requests](operators/net-event--http.en.md) | 107 |
 
-### [HTTP](operators/net-http.en.md)
+### [HTTP requests](operators/net-http.en.md)
 
 `net\http` · Named operations: 38.
 
-### [Modbus](operators/net-modbus.en.md)
+### [Modbus communication](operators/net-modbus.en.md)
 
 `net\modbus` · Named operations: 29.
 
-### [MQTT](operators/net-mqtt.en.md)
+### [MQTT messaging](operators/net-mqtt.en.md)
 
 `net\mqtt` · Named operations: 108.
 
-### [SSH](operators/net-ssh.en.md)
+### [SSH connections](operators/net-ssh.en.md)
 
 `net\ssh` · Named operations: 138.
 
-### [TLS](operators/net-tls.en.md)
+### [TLS connections](operators/net-tls.en.md)
 
 `net\tls` · Named operations: 160.
 

@@ -6,7 +6,7 @@
 # accepted FULL-build stage build2/opus-lw/stage-STAGE_LABEL with the usual stage names, and the seed's
 # base stage and PRODUCTS.tsv come from the same stage (the linux seed holds no rt0/).
 #
-#   bash tools/seed_refresh.sh STAGE_LABEL [--stage DIR] [--base-stage DIR]   (win: with LMX_SEED_TARGET unset)
+#   bash tools/seed_refresh.sh STAGE_LABEL [--stage DIR] [--base-stage DIR]
 #
 # STAGE_LABEL names the accepted build: its stage is build2/opus-lw/stage-STAGE_LABEL (--stage overrides); the win target
 # takes the base stage build2/opus-s3/stage-s3-01 (--base-stage overrides) and the rt0 stage. From the stage it takes the
@@ -18,6 +18,8 @@ if [[ $# -lt 1 || $1 == -* ]]; then
   echo "usage: bash tools/seed_refresh.sh STAGE_LABEL [--stage DIR] [--base-stage DIR]" >&2; exit 2
 fi
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-python -I -B "$HERE/seed_tool.py" refresh "$@" || exit $?
-python -I -B "$HERE/seed_tool.py" verify || exit $?
-echo "seed refreshed; next: bash tools/build_from_seed.sh --label ${1}-check, then git add seed && git commit"
+# The python of the host (python3 on Linux, python on Windows) -- the rule of tools/build_from_seed.sh.
+PYBIN=$(command -v python3 || command -v python) || { echo "SEED-REFRESH-REFUSED: no python" >&2; exit 6; }
+"$PYBIN" -I -B "$HERE/seed_tool.py" refresh "$@" || exit $?
+"$PYBIN" -I -B "$HERE/seed_tool.py" verify || exit $?
+echo "seed refreshed; next: bash tools/build_from_seed.sh --label ${1}-check, then the commit of seed/ (tools/check_docs.py after git add)"

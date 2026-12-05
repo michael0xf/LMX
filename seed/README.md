@@ -52,6 +52,15 @@ Astra delivery merged into the line — the overlay removed; the HELD list stays
 the files the base leaves to the line layers); `assemble_base` refuses to mix a base of another target in.
 Laying a candidate tree from the WSL clone needs the base stage named: `LW_BASE_STAGE=/opt/apps/LMX/build2/seed-build/<label>-check/base-stage bash dev/leaf_writer/opus/l1/make_wt_tree.sh …` (the default `build2/opus-s3/stage-s3-01` does not exist in the clone; 17.6, 5 Dec 2026).
 
+<a id="macos-darwin"></a>
+**macOS (Darwin).** There is no `seed/darwin/`. Darwin uses the **linux** (POSIX) seed: `tools/build_from_seed.sh` and
+`tools/seed_tool.py` select `LMX_SEED_TARGET=linux` on Darwin, and `tools/darwin_cc.sh` adapts Apple clang/ld (fortify
+off, `-Wl,-S`, pthread clock shim). A Mac seed **build** is fine for starting a full s5 on that machine; its products
+are Mach-O and will not byte-match `seed/linux/PRODUCTS.tsv` (ELF). **Do not** run `tools/seed_refresh.sh` on a Mac into
+`seed/linux/` — that would replace the Linux acceptance snapshot with Mach-O objects. Refresh of `seed/linux/` stays on
+the Linux/WSL acceptance host (K19). A future `seed/darwin/` would need its own FULL Mac acceptance stage and
+`PRODUCTS.tsv`; until then Mac self-build reuses the linux C sources only. [Mac self-build note](../docs/short/macos-self-build.md).
+
 ## Use
 
 - `bash tools/build_from_seed.sh [--label NAME]` — about 4 minutes, into `build2/seed-build/NAME` (default label

@@ -9,12 +9,14 @@ import argparse
 import csv
 import hashlib
 import re
-import subprocess
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from host_paths import repo_root, run_under_driver
 
-ROOT = Path(__file__).resolve().parents[4]
-DRIVER = ROOT / "build2/lmx_dev/native/lmx-dev.exe"
+
+ROOT = repo_root()
 CONTROLS = ROOT / "dev/pointer_forms/sonnet/controls"
 FABLE = ROOT / "dev/structural_call/opus/binding-controls"
 DIAGNOSTIC = re.compile(r"^graph: (build|run|emit) answered (\d+)$", re.MULTILINE)
@@ -66,25 +68,23 @@ def observe(graph, folder, source, entry, operation):
         args.append("1")
     if entry and operation != "check":
         args.append(entry)
-    command = [DRIVER, "--root", ROOT, "sandbox-build", "--cwd", folder, "--",
-               graph, "0", "entry", "0", "--", *args]
-    result = subprocess.run([a.as_posix() if isinstance(a, Path) else a for a in command],
-                            capture_output=True, encoding="utf-8", errors="replace", timeout=120)
-    output = result.stdout + result.stderr
-    path = re.search(r"^sandbox-build log:\s*(.+)$", output, re.MULTILINE)
-    if not path:
-        raise RuntimeError(f"{source.name} {operation}: {output.strip()}")
-    log = Path(path[1].strip()).read_text(encoding="utf-8-sig")
-    (folder / (name + ".log")).write_text(log, encoding="utf-8")
+    args = [a.as_posix() if isinstance(a, Path) else a for a in args]
+    command, log, returncode = run_under_driver(graph, folder, args, timeout=120)
+    (folder / (name + ".log")).write_text(
+        " ".join(str(a) for a in command) + "\n" + log, encoding="utf-8"
+    )
     diagnosis = DIAGNOSTIC.search(log)
-    if diagnosis and result.returncode:
+    if diagnosis and returncode:
         phase = "-".join(diagnosis.groups())
-    elif result.returncode == 0 and not diagnosis and "42 checks, 0 roots" in log:
+    elif returncode == 0 and not diagnosis and "42 checks, 0 roots" in log:
         phase = "ok"
-    elif not diagnosis and result.returncode:
-        phase = f"exit-{result.returncode}"
+    elif not diagnosis and returncode:
+        phase = f"exit-{returncode}"
     else:
-        raise RuntimeError(f"{source.name} {operation}: inconsistent Graph exit or missing driver verdict")
+        raise RuntimeError(
+            f"{source.name} {operation}: inconsistent Graph exit or missing driver verdict"
+            f" (rc={returncode})\n{log[-800:]}"
+        )
     after = AFTER.search(log)
     lines = [line.strip() for line in after[1].splitlines()] if after else []
     return phase, DUPLICATE.findall(log), lines, emitted.is_file()

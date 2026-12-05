@@ -558,6 +558,19 @@ fn: lmx_graph_leaf_from_value (c.LmxGraph@: g; c.Lmx@: model; @: value; @@: out)
     int: status 0
     if: lmx_graph_store_source(g, value, @ walked) != 0
         return: 4
+    # D-112 (the author's package, 5 Dec; the controls README, frame_read): a declaration
+    # receiving a record without a value is ADMITTED -- the place stays without a value, as
+    # `T: v nil`; the read refusal arises where the value is needed (the consumers keep
+    # leaf_with_value's 4-on-absent: this maker serves the declaration/opening routes only,
+    # and its four sibling routes already admit absence the same way -- work_open_declaration,
+    # slot_materialize, the Structure literal, load_side).
+    if: walked\present = 0
+        status := c.lmx_graph_leaf_write(g, model, 0, out)
+        if: status != 0
+            status := 4
+        ---
+        return: status
+    ---
     status := c.lmx_graph_leaf_with_value(g, model, @ walked, out)
     # Answer 2: admit the Structure against the model pointer, then hold (INTERFACE item 2).
     if: status = 2

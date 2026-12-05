@@ -79,12 +79,12 @@ row marks the skip). Every FAST job that passes everything also gets the faithfu
   FE0 question: the blocker is the TREE (exactly gate-zero's verdict), not any frontend.
 - **Against a prepared tree (fresh predef headers + the two selfbuild carriers), every
   generation from 2 Dec onward that was fully tested translates everything.** The
-  composition-closed tools unit (`lmx_fixed`) **passes on all 13 fully-tested generations** —
+  composition-closed tools unit (`lmx_fixed`) **passes on all 14 fully-tested generations** (6 ELF + 8 win) —
   the 2-Dec seed (6a09994d, 45 s), the 3-Dec sol-expression generations (95bce964, ae1d4f06,
   c6dfec53, 102-108 s), all four named 4-Dec PE generations (cc9c827e, ca583e18, ca1a9f21,
   a0ca6d1d, 102-119 s), and every 5-Dec ELF (s5-14 family, str10, str11, s5-15, 65-107 s).
   The corrected-route kernel rows pass 41 of 42 (the one exception: held-nested-call ca583e18,
-  lmx_graph_run, silent exit rc=28, empty log — one reproducible frontend defect to note).
+  lmx_graph_run — exit rc 1 after 28 s with a GENUINELY EMPTY log (0 bytes, corrected-lmx_graph_run.log; the TSV row rc=1 secs=28; the README earlier misread it as rc=28) — one reproducible silent frontend failure to note).
   The generations between 3 Dec 23:15 and 4 Dec 04:41 were tested only by the probe (their
   fleet runs stopped at the poisoned kernel rows before reaching the tools rows) — their
   faithful tools row remains untested; their probe rows pass.

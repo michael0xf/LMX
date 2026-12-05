@@ -42,7 +42,13 @@ else SD=$R/seed/$TARGET; DEFAULT_CC=gcc
   OSC="-D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE -pthread"; OSL="-pthread"; OSL_TOOL="-pthread"
 fi
 [[ -f $SD/MANIFEST.tsv ]] || { say "SEED-REFUSED: there is no seed for the $TARGET target ($SD/MANIFEST.tsv)"; exit 6; }
-PYBIN=$(command -v python3 || command -v python) || { say "SEED-REFUSED: no python (3.8 or newer)"; exit 6; }
+# The interpreter that actually runs: on Windows `python3` may resolve to a foreign broken
+# one (the OSGeo case, 5 Dec 2026) -- take the first candidate that passes a start test.
+PYBIN=
+for _c in python3 python; do
+  if command -v "$_c" >/dev/null 2>&1 && "$_c" -I -B -c pass >/dev/null 2>&1; then PYBIN=$(command -v "$_c"); break; fi
+done
+[ -n "$PYBIN" ] || { say "SEED-REFUSED: no python (3.8 or newer)"; exit 6; }
 PY="$PYBIN -I -B $R/tools/seed_tool.py"
 $PY verify >&2 || { say "SEED-REFUSED: $SD differs from its MANIFEST.tsv"; exit 6; }
 [[ -n $label ]] || { if [[ $TARGET == win ]]; then label=seed-$($PY hash) || exit 6; else label=seed-$TARGET-$($PY hash) || exit 6; fi; }

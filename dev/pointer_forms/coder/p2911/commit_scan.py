@@ -73,8 +73,13 @@ def main():
         if listing or has_nul or (has_cr and not attr.startswith("-text") and not attr.startswith("unset")) or len(data) > 50000:
             flagged.append((rel, len(data), has_nul, has_cr, attr))
     total = [0, 0, 0, 0]
+    # --list prints file lines only: the directory summaries name directories, and a summary
+    # line ending in a path that matches a caller's filter once staged whole directories
+    # (coder, 5 Dec 2026).
+    if not listing:
+        for top, d in dirs.items():
+            print("%4d files %8d bytes NUL %3d CR %3d %-22s %s" % (d[0], d[1], d[2], d[3], ",".join(sorted(d[4])), top))
     for top, d in dirs.items():
-        print("%4d files %8d bytes NUL %3d CR %3d %-22s %s" % (d[0], d[1], d[2], d[3], ",".join(sorted(d[4])), top))
         for i in range(4):
             total[i] += d[i]
     print("SUMMARY: %d files, %d bytes, with NUL %d, with CR %d, skipped %d" % (total[0], total[1], total[2], total[3], skipped))

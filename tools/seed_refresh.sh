@@ -19,7 +19,13 @@ if [[ $# -lt 1 || $1 == -* ]]; then
 fi
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 # The python of the host (python3 on Linux, python on Windows) -- the rule of tools/build_from_seed.sh.
-PYBIN=$(command -v python3 || command -v python) || { echo "SEED-REFRESH-REFUSED: no python" >&2; exit 6; }
+# The interpreter that actually runs (see build_from_seed.sh: the Windows python3 may be a
+# foreign broken one).
+PYBIN=
+for _c in python3 python; do
+  if command -v "$_c" >/dev/null 2>&1 && "$_c" -I -B -c pass >/dev/null 2>&1; then PYBIN=$(command -v "$_c"); break; fi
+done
+[ -n "$PYBIN" ] || { echo "SEED-REFRESH-REFUSED: no python" >&2; exit 6; }
 "$PYBIN" -I -B "$HERE/seed_tool.py" refresh "$@" || exit $?
 "$PYBIN" -I -B "$HERE/seed_tool.py" verify || exit $?
 echo "seed refreshed; next: bash tools/build_from_seed.sh --label ${1}-check, then the commit of seed/ (tools/check_docs.py after git add)"

@@ -1,0 +1,17 @@
+id	entry	expected outcome	observed	entered	mismatch	same
+explicit_positional	RequiredCases\\explicit_positional	return	return 5	0	return 5 != 7; entered 0 != 1	NO
+explicit_named	RequiredCases\\explicit_named	return	return 5	0	return 5 != 8; entered 0 != 1	NO
+explicit_expression	RequiredCases\\explicit_expression	return	return 5	0	return 5 != 42; entered 0 != 1	NO
+explicit_copy	RequiredCases\\explicit_copy	return	return 5	0	return 5 != 43; entered 0 != 1	NO
+inline_override	RequiredCases\\inline_override	return	return 5	0	return 5 != 44; entered 0 != 1	NO
+data_default_missing	RequiredCases\\data_default_missing	required_refusal	refusal 5	0	-	yes
+inline_default_missing	RequiredCases\\inline_default_missing	required_refusal	refusal 5	0	-	yes
+code_default_missing	RequiredCases\\code_default_missing	required_refusal	refusal 5	0	-	yes
+caller_visible_missing	RequiredCases\\caller_visible_missing	required_refusal	refusal 5	0	-	yes
+retained_missing	RequiredCases\\retained_missing	required_refusal	refusal 5	0	entered 0 != 1	NO
+recursive_missing	RequiredCases\\recursive_missing	required_refusal	refusal 5	0	entered 0 != 1	NO
+recursive_supplied	RequiredCases\\recursive_supplied	return	return 5	0	return 5 != 0; entered 0 != 4	NO
+ordinary_lexical_retained	RequiredCases\\ordinary_lexical_retained	return	return 5	0	return 5 != 17	NO
+explicit_absent_read	RequiredCases\\explicit_absent_read	ordinary_absence_refusal	refusal 5	0	-	yes
+explicit_wrong_type	RequiredCases\\explicit_wrong_type	ordinary_type_refusal	refusal 5	0	-	yes
+explicit_null	RequiredPointerCases\\explicit_null	return	return 5	0	return 5 != null pointer 0	NO

@@ -1,0 +1,20 @@
+corpus: /home/mtk/bats521/repo/tests/parser/current  vs  /mnt/c/Nyasha_Planet/LMX/tests/parser/current
+sync at: 2026-12-05 16:28:20 -0300
+files: repo 856, windows 858
+VERIFY: DIFFER
+281c281
+< f71f4a50cbf70c754fdce2dcf0c728ad56d311c158ffc0ef5f51d35a7ffba5cd  ./dynamic_binding/006_unmarked_missing.lmx
+---
+> ee93036409ef3b6cb7ca21fcf227d7db13539e6228d7c64b60560f617ca4334a  ./dynamic_binding/006_unmarked_missing.lmx
+282a283
+> d03663a33d2d6ddee58ac8e8d7de2b62141bcb03c76974aa09dbda8002107334  ./dynamic_binding/008_frame_value_binding.lmx
+285,287c286,289
+< 8da52458fbd09eba474ca6efdfa8f79e2573f09626d1977c216de16d970ec619  ./dynamic_binding/010_matrix_bridge_models.lmx
+< f031c0361ca134e0be986559ab9aae17a1b708053d59e6c0d557e80c9f06fe3c  ./dynamic_binding/README.md
+< 00f4474f260c220d5f05a40db01de52dd838922a8d8ad861212f919a5f0ef150  ./dynamic_binding/pending.json
+---
+> facaf4acce4e42a9553da87f819baff1edc49c2d7631809d2d9b53a0a952175e  ./dynamic_binding/009_uninit_graph_write_rejected.lmx
+> f059ab7e48e14dd0f5095ad84e9daa5aa852be6d76dba09ea29defdd6b72165d  ./dynamic_binding/010_matrix_bridge_models.lmx
+> ea2a7e9f1c38578663a162afb755788de1ec252cbc7b28637f6ca5349d23a32e  ./dynamic_binding/README.md
+> a60cc88cbbe3656b18e7c7bdb2132fa351ab49ca8c8980b4c593aa37c328bf26  ./dynamic_binding/pending.json
+repo total files: 1339

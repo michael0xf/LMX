@@ -1,0 +1,108 @@
+char_ready_frame | exit 42 | as expected
+char_novalue_frame | run 4 | DIFFERS
+char_novalue_admitted_frame | run 4 | DIFFERS
+schar_ready_frame | exit 42 | as expected
+schar_novalue_frame | run 4 | DIFFERS
+schar_novalue_admitted_frame | run 4 | DIFFERS
+short_ready_frame | exit 42 | as expected
+short_novalue_frame | run 4 | DIFFERS
+short_novalue_admitted_frame | run 4 | DIFFERS
+int_ready_frame | exit 42 | as expected
+int_novalue_frame | run 4 | DIFFERS
+int_novalue_admitted_frame | run 4 | DIFFERS
+long_ready_frame | exit 42 | as expected
+long_novalue_frame | run 4 | DIFFERS
+long_novalue_admitted_frame | run 4 | DIFFERS
+llong_ready_frame | exit 42 | as expected
+llong_novalue_frame | run 4 | DIFFERS
+llong_novalue_admitted_frame | run 4 | DIFFERS
+float_ready_frame | exit 42 | as expected
+float_novalue_frame | run 4 | DIFFERS
+float_novalue_admitted_frame | run 4 | DIFFERS
+double_ready_frame | exit 42 | as expected
+double_novalue_frame | run 4 | DIFFERS
+double_novalue_admitted_frame | run 4 | DIFFERS
+flong_ready_frame | exit 42 | as expected
+flong_novalue_frame | run 4 | DIFFERS
+flong_novalue_admitted_frame | run 4 | DIFFERS
+signed_ready_frame | exit 42 | as expected
+signed_novalue_frame | run 4 | DIFFERS
+signed_novalue_admitted_frame | run 4 | DIFFERS
+uchar_ready_frame | exit 42 | as expected
+uchar_novalue_frame | run 4 | DIFFERS
+uchar_novalue_admitted_frame | run 4 | DIFFERS
+ushort_ready_frame | exit 42 | as expected
+ushort_novalue_frame | run 4 | DIFFERS
+ushort_novalue_admitted_frame | run 4 | DIFFERS
+unsigned_ready_frame | exit 42 | as expected
+unsigned_novalue_frame | run 4 | DIFFERS
+unsigned_novalue_admitted_frame | run 4 | DIFFERS
+uint_ready_frame | exit 42 | as expected
+uint_novalue_frame | run 4 | DIFFERS
+uint_novalue_admitted_frame | run 4 | DIFFERS
+ulong_ready_frame | exit 42 | as expected
+ulong_novalue_frame | run 4 | DIFFERS
+ulong_novalue_admitted_frame | run 4 | DIFFERS
+ullong_ready_frame | exit 42 | as expected
+ullong_novalue_frame | run 4 | DIFFERS
+ullong_novalue_admitted_frame | run 4 | DIFFERS
+size_t_ready_frame | exit 42 | as expected
+size_t_novalue_frame | run 4 | DIFFERS
+size_t_novalue_admitted_frame | run 4 | DIFFERS
+Boolean_ready_frame | exit 42 | as expected
+Boolean_novalue_frame | run 4 | DIFFERS
+Boolean_novalue_admitted_frame | run 4 | DIFFERS
+bool_ready_frame | exit 42 | as expected
+bool_novalue_frame | run 4 | DIFFERS
+bool_novalue_admitted_frame | run 4 | DIFFERS
+cBool_ready_frame | exit 42 | as expected
+cBool_novalue_frame | run 4 | DIFFERS
+cBool_novalue_admitted_frame | run 4 | DIFFERS
+u8_ready_frame | exit 42 | as expected
+u8_novalue_frame | run 4 | DIFFERS
+u8_novalue_admitted_frame | run 4 | DIFFERS
+uint8_ready_frame | exit 42 | as expected
+uint8_novalue_frame | run 4 | DIFFERS
+uint8_novalue_admitted_frame | run 4 | DIFFERS
+u16_ready_frame | exit 42 | as expected
+u16_novalue_frame | run 4 | DIFFERS
+u16_novalue_admitted_frame | run 4 | DIFFERS
+u32_ready_frame | exit 42 | as expected
+u32_novalue_frame | run 4 | DIFFERS
+u32_novalue_admitted_frame | run 4 | DIFFERS
+u64_ready_frame | exit 42 | as expected
+u64_novalue_frame | run 4 | DIFFERS
+u64_novalue_admitted_frame | run 4 | DIFFERS
+i8_ready_frame | exit 42 | as expected
+i8_novalue_frame | run 4 | DIFFERS
+i8_novalue_admitted_frame | run 4 | DIFFERS
+int8_ready_frame | exit 42 | as expected
+int8_novalue_frame | run 4 | DIFFERS
+int8_novalue_admitted_frame | run 4 | DIFFERS
+i16_ready_frame | exit 42 | as expected
+i16_novalue_frame | run 4 | DIFFERS
+i16_novalue_admitted_frame | run 4 | DIFFERS
+i32_ready_frame | exit 42 | as expected
+i32_novalue_frame | run 4 | DIFFERS
+i32_novalue_admitted_frame | run 4 | DIFFERS
+i64_ready_frame | exit 42 | as expected
+i64_novalue_frame | run 4 | DIFFERS
+i64_novalue_admitted_frame | run 4 | DIFFERS
+f32_ready_frame | exit 42 | as expected
+f32_novalue_frame | run 4 | DIFFERS
+f32_novalue_admitted_frame | run 4 | DIFFERS
+f64_ready_frame | exit 42 | as expected
+f64_novalue_frame | run 4 | DIFFERS
+f64_novalue_admitted_frame | run 4 | DIFFERS
+FILE_novalue_frame | run 4 | DIFFERS
+FILE_novalue_admitted_frame | run 4 | DIFFERS
+pointer_ready_frame | exit 42 | as expected
+pointer_novalue_frame | run 4 | DIFFERS
+pointer_novalue_admitted_frame | run 4 | DIFFERS
+c_int_ready_frame | exit 42 | as expected
+c_int_novalue_frame | run 4 | DIFFERS
+c_int_novalue_admitted_frame | run 4 | DIFFERS
+c_long_ready_frame | exit 42 | as expected
+c_long_novalue_frame | run 4 | DIFFERS
+c_long_novalue_admitted_frame | run 4 | DIFFERS
+as expected 35 of 107

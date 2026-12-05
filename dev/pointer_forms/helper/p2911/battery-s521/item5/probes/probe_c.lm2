@@ -1,0 +1,6 @@
+# probe c -- the barest entry launch (battery-s521 item 5 diagnostic): a Structure body, no fields at all.
+Cases:
+    return: int
+    five:
+        return: 5
+end: Cases

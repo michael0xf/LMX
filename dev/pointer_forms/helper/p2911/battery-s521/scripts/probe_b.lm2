@@ -1,0 +1,20 @@
+# probe b -- one required DATA receiver, one explicit positional and one explicit named actual
+# (battery-s521 item 5 diagnostic).
+Observed:
+    int: entered 0
+end: Observed
+RequiredData:
+    int: value 9
+    required: value
+    return: int
+    read:
+        Observed\entered := Observed\entered + 1
+        return: value
+end: RequiredData
+Cases:
+    return: int
+    positional:
+        return: RequiredData\read(7)
+    named:
+        return: RequiredData\read(value := 8)
+end: Cases

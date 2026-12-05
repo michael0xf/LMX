@@ -1,0 +1,1 @@
+exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:b18e24544fcfe80c native:b18e24544fcfe80c forced:b18e24544fcfe80c

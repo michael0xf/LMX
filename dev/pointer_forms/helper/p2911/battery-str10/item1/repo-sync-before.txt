@@ -1,0 +1,4 @@
+Files /opt/apps/LMX/build2/opus-lw/str08-battery/repo/tests/parser/current/expectations.json and repo/tests/parser/current/expectations.json differ
+Files /opt/apps/LMX/build2/opus-lw/str08-battery/repo/tests/parser/current/parts_constructs.parts-bytes.out and repo/tests/parser/current/parts_constructs.parts-bytes.out differ
+Files /opt/apps/LMX/build2/opus-lw/str08-battery/repo/tests/parser/current/parts_constructs.parts-lines.out and repo/tests/parser/current/parts_constructs.parts-lines.out differ
+Files /opt/apps/LMX/build2/opus-lw/str08-battery/repo/tests/parser/current/parts_constructs.parts-offsets.out and repo/tests/parser/current/parts_constructs.parts-offsets.out differ

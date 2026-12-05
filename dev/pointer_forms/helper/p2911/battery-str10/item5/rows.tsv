@@ -1,0 +1,7 @@
+case	mode	decl	lm1-dec-bytes	c-dec-bytes	len-ok	lm1==c	str09-atom-equal
+str2_zero_byte	native	9U	9	9	True	True	NO
+str2_zero_byte	forced	9U	9	9	True	True	NO
+str2_zero_byte_length	native	9U	9	9	True	True	NO
+str2_zero_byte_length	forced	9U	9	9	True	True	NO
+str3c_bytes_raw	native	11U	11	11	True	True	n/a
+str3c_bytes_raw	forced	11U	11	11	True	True	n/a

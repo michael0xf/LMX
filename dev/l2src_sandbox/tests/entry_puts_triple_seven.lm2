@@ -1,3 +1,5 @@
-c.puts("""""""x""")
+# Rewrite (strings-2, K16 item: the plan's paragraph 3 — rewritten to test the named claim)
+# Rule: the opening series is the whole run of the sign, N = 7 on both sides; the value is x.
+c.puts("""""""x""""""")
 sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
 return

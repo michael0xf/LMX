@@ -1,0 +1,13 @@
+# Z7 probe (helper, 5 Dec 2026): the paren on its own line, the block starting the next line.
+(
+    Observed:
+        int: n_abc 0
+)
+sub: main ()
+    @: shared node[0]
+    shared\Observed\n_abc := length(
+===
+abc
+===
+)
+main()

@@ -483,59 +483,11 @@ fn: l1_catch_pop () void
     return
 end: l1_catch_pop
 
-# Original: l1src/l1trans.lm1:1211
-fn: l1_src_release () void
-    const: (char@@: src_cell (cast: (const: char@@) (@ c.l1_src)))
-    size_t@: srcn_cell (cast: (size_t@) (@ c.l1_srcn))
-    if: src_cell[0] != 0
-        c.free((cast: (@) src_cell[0]))
-    ---
-    src_cell[0] := 0
-    srcn_cell[0] := 0
-end: l1_src_release
-
-# Original: l1src/l1trans.lm1:1218
-fn: l1_src_load (const: (char@: path)) int
-    const: (char@@: src_cell (cast: (const: char@@) (@ c.l1_src)))
-    size_t@: srcn_cell (cast: (size_t@) (@ c.l1_srcn))
-    c.FILE@: f
-    c.LmP0FileScratch: file_scratch
-    size_t: nn
-    char@: buf
-    f := c.fopen(path, "rb")
-    if: f = 0
-        return: (cast: (int) (1))
-    if: c.fseek(f, 0, 2) != 0
-        c.fclose(f)
-        return: (cast: (int) (1))
-    file_scratch\file_size := c.ftell(f)
-    if: file_scratch\file_size < 0
-        c.fclose(f)
-        return: (cast: (int) (1))
-    c.rewind(f)
-    nn := (cast: (size_t) file_scratch\file_size)
-    buf := (cast: (char@) c.malloc(nn + 1U))
-    if: buf = 0
-        c.fclose(f)
-        return: (cast: (int) (1))
-    if: nn != 0U && c.fread(buf, 1U, nn, f) != nn
-        c.free(buf)
-        c.fclose(f)
-        return: (cast: (int) (1))
-    c.fclose(f)
-    buf[nn] := 0
-    src_cell[0] := buf
-    srcn_cell[0] := nn
-    return: (cast: (int) (0))
-end: l1_src_load
-
 # Original: l1src/l1trans.lm1:1249
 fn: l1_node_is_block_string (const: (c.LmP0Node@: source_node)) int
-    const: (char@@: src_cell (cast: (const: char@@) (@ c.l1_src)))
-    size_t@: srcn_cell (cast: (size_t@) (@ c.l1_srcn))
-    if: source_node = 0 || source_node\span = 0 || src_cell[0] = 0
+    if: source_node = 0 || source_node\kind != c.LM_P0_NODE_ATOM
         return: (cast: (int) (0))
-    return: (cast: (int) (c.l1_source_is_eq_fence(src_cell[0], srcn_cell[0], source_node\span\offset)))
+    return: (cast: (int) (c.l1_block_fence_length(source_node\as\atom) != 0))
 end: l1_node_is_block_string
 
 # Original: l1src/l1trans.lm1:1254
@@ -554,16 +506,19 @@ fn: l1_emit_atom_node (c.FILE@: out; const: (c.LmP0Node@: source_node); const: (
     const: (c.LmP0Text@: text)
     int: q
     size_t: fence_n
+    size_t: body_start 0U
+    size_t: body_end 0U
     if: source_node = 0 || source_node\kind != c.LM_P0_NODE_ATOM
         return: (cast: (int) (1))
     text := source_node\as\atom
-    if: l1_node_is_block_string(source_node)
-        const: (char@@: fence_src (cast: (const: char@@) (@ c.l1_src)))
-        size_t@: fence_srcn (cast: (size_t@) (@ c.l1_srcn))
-        fence_n := (cast: (size_t) (c.l1_source_eq_fence_length(fence_src[0], fence_srcn[0], source_node\span\offset)))
-        if: text = 0
-            return: (cast: (int) (c.l1_emit_block_string_body(out, "", 0U, (cast: (char) 61), fence_n)))
-        return: (cast: (int) (c.l1_emit_block_string_body(out, text\data, text\length, (cast: (char) 61), fence_n)))
+    # The block branch is the twin of the triple branch (strings-2, K16): the form read answers the fence
+    # N and the body span in one pass -- the atom carries the whole literal as written, no source is
+    # loaded and no span\offset is read. An empty body carries the empty span and emits the empty value.
+    if: text != 0
+        fence_n := (cast: (size_t) (c.l1_block_atom_form(text\data, text\length, @ fence_n, @ body_start, @ body_end)))
+        if: fence_n != 0U
+            return: (cast: (int) (c.l1_emit_block_string_body(out, text\data + body_start, body_end - body_start, (cast: (char) 61), fence_n)))
+    ---
     fence_n := (cast: (size_t) (c.l1_python_triple_quote(text)))
     if: fence_n != 0U
         q := (cast: (int) text\data[0])

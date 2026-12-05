@@ -3030,11 +3030,7 @@ fn: l1_emit_imported (c.FILE@: out; const: (char@: in_path); int: depth) int
     int@: imp_actn_cell (cast: (int@) (@ c.l1_imp_actn))
     c.LmP0Text@@: imp_done_cell (cast: (c.LmP0Text@@) (@ c.l1_imp_done))
     int@: imp_donen_cell (cast: (int@) (@ c.l1_imp_donen))
-    const: (char@@: src_cell (cast: (const: char@@) (@ c.l1_src)))
-    size_t@: srcn_cell (cast: (size_t@) (@ c.l1_srcn))
     c.LmP0Document@: document 0
-    const: (char@: saved_src)
-    size_t: saved_n
     const: (c.LmP0Node@: root)
     c.LmP0Field@: field
     int: status
@@ -3127,23 +3123,8 @@ fn: l1_emit_imported (c.FILE@: out; const: (char@: in_path); int: depth) int
         c.free((cast: (@) (hdr_name)))
         return: (cast: (int) (0))
     ---
-    saved_src := src_cell[0]
-    saved_n := srcn_cell[0]
-    src_cell[0] := 0
-    srcn_cell[0] := 0
-    if: c.l1_src_load((cast: (const: char@) (in_path))) != 0
-        src_cell[0] := saved_src
-        srcn_cell[0] := saved_n
-        c.lm_p0_document_destroy((cast: (c.LmP0Document@) (document)))
-        c.l1_imp_pop()
-        c.free((cast: (@) (hdr_name)))
-        return: (cast: (int) (1))
-    ---
     if: c.l1_path_is_lm1((cast: (const: char@) (in_path))) != 0
         if: l1_emit_implicit_l1((cast: (c.FILE@) (out)), (cast: (const: c.LmP0Node@) (root)), (cast: (const: char@) (in_path)), (cast: (int) (depth))) != 0
-            c.l1_src_release()
-            src_cell[0] := saved_src
-            srcn_cell[0] := saved_n
             c.lm_p0_document_destroy((cast: (c.LmP0Document@) (document)))
             c.l1_imp_pop()
             c.free((cast: (@) (hdr_name)))
@@ -3154,9 +3135,6 @@ fn: l1_emit_imported (c.FILE@: out; const: (char@: in_path); int: depth) int
             field := root\as\structure\first_field
             while: field != 0
                 if: l1_emit_item((cast: (c.FILE@) (out)), (cast: (const: c.LmP0Node@) (field\value)), (cast: (const: char@) (in_path)), (cast: (int) (0)), (cast: (int) (depth))) != 0
-                    c.l1_src_release()
-                    src_cell[0] := saved_src
-                    srcn_cell[0] := saved_n
                     c.lm_p0_document_destroy((cast: (c.LmP0Document@) (document)))
                     c.l1_imp_pop()
                     c.free((cast: (@) (hdr_name)))
@@ -3165,9 +3143,6 @@ fn: l1_emit_imported (c.FILE@: out; const: (char@: in_path); int: depth) int
             ---
         else:
             if: l1_emit_item((cast: (c.FILE@) (out)), (cast: (const: c.LmP0Node@) (root)), (cast: (const: char@) (in_path)), (cast: (int) (0)), (cast: (int) (depth))) != 0
-                c.l1_src_release()
-                src_cell[0] := saved_src
-                srcn_cell[0] := saved_n
                 c.lm_p0_document_destroy((cast: (c.LmP0Document@) (document)))
                 c.l1_imp_pop()
                 c.free((cast: (@) (hdr_name)))
@@ -3175,9 +3150,6 @@ fn: l1_emit_imported (c.FILE@: out; const: (char@: in_path); int: depth) int
             ---
         ---
     ---
-    c.l1_src_release()
-    src_cell[0] := saved_src
-    srcn_cell[0] := saved_n
     c.lm_p0_document_destroy((cast: (c.LmP0Document@) (document)))
     c.l1_imp_pop()
     if: c.l1_imp_push((cast: (int) (0)), (cast: (const: char@) (in_path))) != 0
@@ -3762,15 +3734,7 @@ fn: l1_translate_header (const: (char@: in_path); const: (char@: out_path)) int
         c.free((cast: (@) (tmp)))
         c.free((cast: (@) (unit_id)))
         return: (cast: (int) (1))
-    if: c.l1_src_load((cast: (const: char@) (in_path))) != 0
-        c.lm_p0_document_destroy((cast: (c.LmP0Document@) (document)))
-        status := c.l1_discard_temp((cast: (c.FILE@) (out)), (cast: (const: char@) (tmp)))
-        c.free((cast: (@) (tmp)))
-        c.free((cast: (@) (unit_id)))
-        return: (cast: (int) (status))
-    ---
     if: l1_emit_header_unit((cast: (c.FILE@) (out)), (cast: (const: c.LmP0Node@) (root)), (cast: (const: char@) (in_path)), (cast: (const: char@) (unit_id))) != 0
-        c.l1_src_release()
         c.lm_p0_document_destroy((cast: (c.LmP0Document@) (document)))
         c.l1_hdr_type_reset()
         status := c.l1_discard_temp((cast: (c.FILE@) (out)), (cast: (const: char@) (tmp)))
@@ -3778,7 +3742,6 @@ fn: l1_translate_header (const: (char@: in_path); const: (char@: out_path)) int
         c.free((cast: (@) (unit_id)))
         return: (cast: (int) (status))
     ---
-    c.l1_src_release()
     c.lm_p0_document_destroy((cast: (c.LmP0Document@) (document)))
     c.l1_hdr_type_reset()
     status := l1_commit_temp((cast: (c.FILE@) (out)), (cast: (const: char@) (tmp)), (cast: (const: char@) (out_path)))
@@ -3861,15 +3824,8 @@ fn: l1_translate_unit (const: (char@: in_path); const: (char@: out_path)) int
         status := c.l1_discard_temp((cast: (c.FILE@) (out)), (cast: (const: char@) (tmp)))
         c.free((cast: (@) (tmp)))
         return: (cast: (int) (status))
-    if: c.l1_src_load((cast: (const: char@) (in_path))) != 0
-        c.lm_p0_document_destroy((cast: (c.LmP0Document@) (document)))
-        status := c.l1_discard_temp((cast: (c.FILE@) (out)), (cast: (const: char@) (tmp)))
-        c.free((cast: (@) (tmp)))
-        return: (cast: (int) (status))
-    ---
     if: c.l1_path_is_lm1((cast: (const: char@) (in_path))) != 0
         if: l1_emit_implicit_l1((cast: (c.FILE@) (out)), (cast: (const: c.LmP0Node@) (root)), (cast: (const: char@) (in_path)), (cast: (int) (0))) != 0
-            c.l1_src_release()
             c.lm_p0_document_destroy((cast: (c.LmP0Document@) (document)))
             status := c.l1_discard_temp((cast: (c.FILE@) (out)), (cast: (const: char@) (tmp)))
             c.free((cast: (@) (tmp)))
@@ -3880,7 +3836,6 @@ fn: l1_translate_unit (const: (char@: in_path); const: (char@: out_path)) int
             field := root\as\structure\first_field
             while: field != 0
                 if: l1_emit_item((cast: (c.FILE@) (out)), (cast: (const: c.LmP0Node@) (field\value)), (cast: (const: char@) (in_path)), (cast: (int) (0)), (cast: (int) (0))) != 0
-                    c.l1_src_release()
                     c.lm_p0_document_destroy((cast: (c.LmP0Document@) (document)))
                     status := c.l1_discard_temp((cast: (c.FILE@) (out)), (cast: (const: char@) (tmp)))
                     c.free((cast: (@) (tmp)))
@@ -3889,7 +3844,6 @@ fn: l1_translate_unit (const: (char@: in_path); const: (char@: out_path)) int
             ---
         else:
             if: l1_emit_item((cast: (c.FILE@) (out)), (cast: (const: c.LmP0Node@) (root)), (cast: (const: char@) (in_path)), (cast: (int) (0)), (cast: (int) (0))) != 0
-                c.l1_src_release()
                 c.lm_p0_document_destroy((cast: (c.LmP0Document@) (document)))
                 status := c.l1_discard_temp((cast: (c.FILE@) (out)), (cast: (const: char@) (tmp)))
                 c.free((cast: (@) (tmp)))
@@ -3897,7 +3851,6 @@ fn: l1_translate_unit (const: (char@: in_path); const: (char@: out_path)) int
             ---
         ---
     ---
-    c.l1_src_release()
     c.lm_p0_document_destroy((cast: (c.LmP0Document@) (document)))
     status := l1_commit_temp((cast: (c.FILE@) (out)), (cast: (const: char@) (tmp)), (cast: (const: char@) (out_path)))
     c.free((cast: (@) (tmp)))

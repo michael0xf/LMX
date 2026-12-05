@@ -13,23 +13,31 @@ include: "<string.h>"
 
 # ---- The emitter: clean graph -> the L1 of a program (§7) ---------------------------------------------------------
 
-# A spelling as an L1 string literal: a quote and a backslash escaped.
+# A spelling as an L1 string literal: the transport escapes of the P0 reader -- a backslash and a quote,
+# and the breaks LF, CR, TAB as the C escapes (D-106, 5 Dec 2026: a raw break inside a quoted literal
+# refused the L1 route with parse error 19; the transport escapes are C escapes, the generated C decodes
+# them back to the raw bytes and the length argument keeps the raw count; the two modes now agree).
 sub: lm_graph_emit_quoted_bytes (c.FILE@: f; char@: text; size_t: count; int: single_line)
     size_t: i 0U
     c.fputc(34, f)
     while: i < count
-        if: single_line != 0 && text[i] = 10
-            c.fputs("\\n", f)
+        # D-107: a code 0 byte is value data; in the C literal it is the octal escape \000 --
+        # three digits, so a digit after it cannot continue the octal.
+        if: text[i] = 0
+            c.fputs("\\000", f)
         else:
-            if: single_line != 0 && text[i] = 13
-                c.fputs("\\r", f)
+            if: text[i] = 10
+                c.fputs("\\n", f)
             else:
-                if: single_line != 0 && text[i] = 9
-                    c.fputs("\\t", f)
+                if: text[i] = 13
+                    c.fputs("\\r", f)
                 else:
-                    if: text[i] = 92 || text[i] = 34
-                        c.fputc(92, f)
-                    c.fputc((cast: (int) text[i]), f)
+                    if: text[i] = 9
+                        c.fputs("\\t", f)
+                    else:
+                        if: text[i] = 92 || text[i] = 34
+                            c.fputc(92, f)
+                        c.fputc((cast: (int) text[i]), f)
         ---
         i := i + 1U
     c.fputc(34, f)
@@ -113,6 +121,7 @@ fn: lm_graph_emit_node (c.LmxGraph@: g; c.FILE@: f; @: value; c.LmxCopyMap@: map
     size_t: target 0U
     size_t: n 0U
     size_t: j 0U
+    size_t: count 0U
     int: status 0
     if: out = 0
         return: 1
@@ -242,9 +251,12 @@ fn: lm_graph_emit_node (c.LmxGraph@: g; c.FILE@: f; @: value; c.LmxCopyMap@: map
         text := c.lmx_graph_word_text(g, value)
         if: text = 0
             return: 1
+        # D-107 (5 Dec 2026): a word may hold a code 0 byte (K16 value data); the count is
+        # the word's own (lmx_graph_word_text_length), never strlen -- strlen cuts the literal.
+        count := c.lmx_graph_word_text_length(g, value)
         c.fprintf(f, "        l2_gv%zu: lmx_graph_word(l2_g, ", id)
-        lm_graph_emit_quoted(f, text)
-        c.fprintf(f, ", %zuU)\n", (cast: (size_t) c.strlen(text)))
+        lm_graph_emit_quoted_bytes(f, text, count, 0)
+        c.fprintf(f, ", %zuU)\n", count)
     # A typed place -- a named value cell of a catalog row with an inline NUMBER target, `size_t: n 0U` -- is made again
     # by the declared entry with the row of its saved SOURCE: the same row, ABI and value (lmx_graph_number_in).
     if: kind = 0 && c.lmx_graph_name_of(g, value) != 0 && c.lmx_graph_scalar_typed_text(g, value, @ source_word, spelled, 64U) = 0

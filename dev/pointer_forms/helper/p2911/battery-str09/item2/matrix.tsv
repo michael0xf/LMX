@@ -1,0 +1,25 @@
+file	mode	exit	stdout-bytes	verdict	note
+quotes_block_n3.lmx	whole(nodes)	0	246	BASE	
+quotes_block_n3.lmx	chunk	0	246	EQUAL counts-equal	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_block_n3.lmx	offsets:3,4,43	0	246	EQUAL counts-equal	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_block_n3.lmx	each:offsets:3,4,43	0	246	EQUAL counts-equal	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_block_n3.lmx	bytes	0	246	EQUAL counts-equal	PARTS parts 45 need-more 45 readings 1 equal 1 moves 7
+quotes_block_n3.lmx	each:bytes	0	246	EQUAL counts-equal	PARTS parts 88 need-more 44 readings 44 equal 44 moves 88
+quotes_block_n3.lmx	lines	0	246	EQUAL counts-equal	PARTS parts 8 need-more 8 readings 1 equal 1 moves 5
+quotes_block_n3.lmx	check parts offsets (A4)	0	0	EQUAL	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_block_n4.lmx	whole(nodes)	0	251	BASE	
+quotes_block_n4.lmx	chunk	0	251	EQUAL counts-equal	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_block_n4.lmx	offsets:3,4,48	0	251	EQUAL counts-equal	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_block_n4.lmx	each:offsets:3,4,48	0	251	EQUAL counts-equal	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_block_n4.lmx	bytes	0	251	EQUAL counts-equal	PARTS parts 50 need-more 50 readings 1 equal 1 moves 7
+quotes_block_n4.lmx	each:bytes	0	251	EQUAL counts-equal	PARTS parts 98 need-more 49 readings 49 equal 49 moves 98
+quotes_block_n4.lmx	lines	0	251	EQUAL counts-equal	PARTS parts 8 need-more 8 readings 1 equal 1 moves 5
+quotes_block_n4.lmx	check parts offsets (A4)	0	0	EQUAL	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_block_n80.lmx	whole(nodes)	0	634	BASE	
+quotes_block_n80.lmx	chunk	0	634	EQUAL counts-equal	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_block_n80.lmx	offsets:3,4,428	0	634	EQUAL counts-equal	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_block_n80.lmx	each:offsets:3,4,428	0	634	EQUAL counts-equal	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_block_n80.lmx	bytes	0	634	EQUAL counts-equal	PARTS parts 430 need-more 430 readings 1 equal 1 moves 10
+quotes_block_n80.lmx	each:bytes	0	634	EQUAL counts-equal	PARTS parts 858 need-more 429 readings 429 equal 429 moves 858
+quotes_block_n80.lmx	lines	0	634	EQUAL counts-equal	PARTS parts 8 need-more 8 readings 1 equal 1 moves 5
+quotes_block_n80.lmx	check parts offsets (A4)	0	0	EQUAL	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1

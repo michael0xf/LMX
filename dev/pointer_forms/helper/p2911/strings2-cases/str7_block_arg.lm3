@@ -1,0 +1,20 @@
+# Z7 probe (helper, 5 Dec 2026): the block literal directly as the argument of length.
+(
+    Observed:
+        int: n_abc 0
+        int: n_runs 0
+)
+sub: main ()
+    @: shared node[0]
+    shared\Observed\n_abc := length(===
+abc
+===
+)
+    shared\Observed\n_runs := length(===
+line one
+==
+====
+=====
+===
+)
+main()

@@ -21,7 +21,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdint.h>
-typedef unsigned long long L2SB37B18A1FAD87D86_unsigned_20long_20long;
+typedef unsigned long long L2S6EBB48E5199FEDAE_unsigned_20long_20long;
 
 int lm_compiler_emit_ns_num_cell(int l2_p39_0_k, int l2_p39_1_oi, int l2_p39_2_fx);
 int lm_compiler_translation_failed(const char * l2_p40_0_path, const LmP0Node * l2_p40_1_at);

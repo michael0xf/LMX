@@ -6,7 +6,7 @@
 #include "l2src/l2_application.lm1.h"
 #include "l2src/l2_receiving_source_abi.lm1.h"
 #include <stdint.h>
-typedef unsigned long long L2S88B708DFBCA77CA7_unsigned_20long_20long;
+typedef unsigned long long L2S1B5CB8CBA384AA7F_unsigned_20long_20long;
 
 int lm_compiler_receiving_source(LmP0Node * l2_p5_0_source, L2TypeContract * l2_p5_1_contract, int l2_p5_2_model, int l2_p5_3_callable, int l2_p5_4_declaring, int l2_p5_5_home, int l2_p5_6_parent, int * l2_p5_7_out, int * l2_p5_8_selected);
 #endif

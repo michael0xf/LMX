@@ -8,7 +8,7 @@ predef: "l2src/lmx_walk.h.lm1"
 include: "<stdlib.h>"
 
 include: "<stdint.h>"
-type: L2S6A9AD896863AB073_unsigned_20long_20long unsigned long long
+type: L2S2DCBD63A5491B49B_unsigned_20long_20long unsigned long long
 prototype:
     fn: lmx_graph_node_in (@: LmxArena l2_p0_0_arena; @: void l2_p0_1_value) @: Lmx
     fn: lmx_graph_backing_cell_in (@: LmxArena l2_p1_0_arena; @: Lmx l2_p1_1_array; size_t: l2_p1_2_index) @: void

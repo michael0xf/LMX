@@ -12,7 +12,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
-typedef unsigned long long L2SFE5BBB14D252664C_unsigned_20long_20long;
+typedef unsigned long long L2SE87B04409DE46C24_unsigned_20long_20long;
 
 int l1_emit_call_frame(FILE * l2_p0_0_out, const LmP0Frame * l2_p0_1_frame, const char * l2_p0_2_path, const LmP0Node * l2_p0_3_source_node);
 int l1_emit_assign_index(FILE * l2_p1_0_out, const char * l2_p1_1_data, size_t l2_p1_2_n, const char * l2_p1_3_path, const LmP0Node * l2_p1_4_source_node);

@@ -7,7 +7,7 @@
 #include "l2src/lmx_pool.lm1.h"
 #include <stdlib.h>
 #include <stdint.h>
-typedef unsigned long long L2SD5D2FBF7A24C920F_unsigned_20long_20long;
+typedef unsigned long long L2SBFF245236DDE97E7_unsigned_20long_20long;
 
 char * lmx_chars_new_owned(LmxArena * l2_p0_0_arena);
 void * lmx_char_cell_known(char * l2_p1_0_chars, int l2_p1_1_value);

@@ -23,7 +23,7 @@ predef: "l2src/l2_graph_emit.h.lm1"
 include: "<stdlib.h>" "<stdio.h>" "<string.h>"
 
 include: "<stdint.h>"
-type: L2SCED41FA2DE5FF806_unsigned_20long_20long unsigned long long
+type: L2S84CD41EE393D69DE_unsigned_20long_20long unsigned long long
 prototype:
     fn: lmx_graph_reference_value (@: LmxGraph l2_p12_0_g; @: void l2_p12_1_value) @: void
     fn: lmx_graph_copy_value (@: LmxGraph l2_p13_0_g; @: void l2_p13_1_source; @@: void l2_p13_2_out) int
@@ -56,7 +56,7 @@ prototype:
     fn: lmx_graph_store_path_scalar (@: LmxGraph l2_p139_0_g; @: Lmx l2_p139_1_owner; size_t: l2_p139_2_slot; @: void l2_p139_3_value) int
     fn: lmx_graph_store_reference (@: LmxGraph l2_p140_0_g; @: Lmx l2_p140_1_code; @: char l2_p140_2_name; int: l2_p140_3_mode; @: void l2_p140_4_value) int
     fn: lmx_graph_store_field (@: LmxGraph l2_p141_0_g; @: Lmx l2_p141_1_owner; size_t: l2_p141_2_slot; int: l2_p141_3_number) int
-    fn: lmx_graph_write_index_at (@: LmxGraph l2_p146_0_g; @: Lmx l2_p146_1_code; @: void l2_p146_2_base; L2SCED41FA2DE5FF806_unsigned_20long_20long: l2_p146_3_magnitude; int: l2_p146_4_negative; @: void l2_p146_5_operand) int
+    fn: lmx_graph_write_index_at (@: LmxGraph l2_p146_0_g; @: Lmx l2_p146_1_code; @: void l2_p146_2_base; L2S84CD41EE393D69DE_unsigned_20long_20long: l2_p146_3_magnitude; int: l2_p146_4_negative; @: void l2_p146_5_operand) int
     fn: lmx_graph_eval_assignment (@: LmxGraph l2_p168_0_g; @: Lmx l2_p168_1_code; @: Lmx l2_p168_2_statement; int: l2_p168_3_mode) int
     fn: lmx_graph_store_name (@: LmxGraph l2_p169_0_g; @: Lmx l2_p169_1_code; @: char l2_p169_2_name; int: l2_p169_3_number) int
     fn: lmx_graph_step (@: LmxGraph l2_p186_0_g; @: void l2_p186_1_value; @: void l2_p186_2_step; @@: void l2_p186_3_out) int

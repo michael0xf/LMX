@@ -442,5 +442,7 @@ const LmP0Text * lm_p0_trailer_spelling(const LmP0Trailer * trailer);
 const LmP0Structure * lm_p0_trailer_body(const LmP0Trailer * trailer);
 const char * lm_p0_node_kind_class_name(LmP0NodeKind kind);
 char * lm_p0_dump_alloc(const LmP0Document * document);
+LmP0Dump * lm_p0_dump_alloc_struct(const LmP0Document * document);
+void lm_p0_dump_free_struct(LmP0Dump * dump);
 void lm_p0_free(void * ptr);
 #endif

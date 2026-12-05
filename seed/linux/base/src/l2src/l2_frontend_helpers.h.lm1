@@ -5,8 +5,8 @@ predef: "l1src/p0.h.lm1"
 include: "<stddef.h>" "<stdio.h>" "<stdlib.h>" "<string.h>" "<limits.h>"
 
 include: "<stdint.h>"
-type: L2S7CFFAFBD943454A5_unsigned_20long_20long unsigned long long
-type: L2S7CFFAFBD943454A5_long_20long long long
+type: L2S0FA55FA97B11827D_unsigned_20long_20long unsigned long long
+type: L2S0FA55FA97B11827D_long_20long long long
 prototype:
     fn: lm_compiler_text_eq (const: @(LmP0Text l2_p0_0_text); const: @(char l2_p0_1_s)) int
     fn: lm_compiler_ignored (const: @(LmP0Node l2_p1_0_source_node)) int
@@ -25,7 +25,7 @@ prototype:
     fn: lm_compiler_description_body (@: LmP0Structure l2_p14_0_body) @: LmP0Structure
     fn: lm_compiler_digits (const: @(LmP0Text l2_p15_0_text)) int
     fn: lm_compiler_num (const: @(LmP0Text l2_p16_0_text)) int
-    fn: lm_compiler_num_value_span (const: @(LmP0Text l2_p17_0_text); size_t: l2_p17_1_start; size_t: l2_p17_2_stop; @: L2S7CFFAFBD943454A5_unsigned_20long_20long l2_p17_3_out) int
+    fn: lm_compiler_num_value_span (const: @(LmP0Text l2_p17_0_text); size_t: l2_p17_1_start; size_t: l2_p17_2_stop; @: L2S0FA55FA97B11827D_unsigned_20long_20long l2_p17_3_out) int
     fn: lm_compiler_num_value (const: @(LmP0Text l2_p18_0_text); @: size_t l2_p18_1_out) int
     fn: lm_compiler_octal_digits (const: @(LmP0Text l2_p19_0_text)) int
     fn: lm_compiler_signed_num (const: @(LmP0Text l2_p20_0_text)) int
@@ -70,8 +70,8 @@ prototype:
     fn: lm_compiler_exact_ident (const: @(LmP0Text l2_p60_0_t); @: LmP0Text l2_p60_1_out) int
     fn: lm_compiler_bind_spelling (const: @(LmP0Text l2_p61_0_t)) int
     fn: lm_compiler_bind_at (const: @(LmP0Node l2_p62_0_at); const: @(LmP0Text l2_p62_1_t)) const: @(LmP0Node)
-    fn: lm_compiler_type_constant_body (const: @(LmP0Structure l2_p68_0_body); @: L2S7CFFAFBD943454A5_long_20long l2_p68_1_out) int
-    fn: lm_compiler_type_constant (const: @(LmP0Node l2_p69_0_region); @: L2S7CFFAFBD943454A5_long_20long l2_p69_1_out) int
+    fn: lm_compiler_type_constant_body (const: @(LmP0Structure l2_p68_0_body); @: L2S0FA55FA97B11827D_long_20long l2_p68_1_out) int
+    fn: lm_compiler_type_constant (const: @(LmP0Node l2_p69_0_region); @: L2S0FA55FA97B11827D_long_20long l2_p69_1_out) int
     fn: lm_compiler_type_sizes (const: @(LmP0Node l2_p70_0_region); @: size_t l2_p70_1_sizes; @: size_t l2_p70_2_count) int
     fn: lm_compiler_counted_reason (const: @(LmP0Node l2_p73_0_source_node)) @: char
     fn: lm_compiler_address_depth (const: @(LmP0Text l2_p74_0_head)) int
@@ -249,7 +249,7 @@ prototype:
     sub: lm_compiler_rw_name (int: l2_p246_0_t; @: char l2_p246_1_dest)
     fn: lm_compiler_rw_num_ty (int: l2_p247_0_ty) int
     fn: lm_compiler_rw_numeric_declaration (const: @(L2Declaration l2_p248_0_declaration)) int
-    fn: lm_compiler_rw_num_lit (const: @(LmP0Text l2_p249_0_t); @: int l2_p249_1_neg; @: L2S7CFFAFBD943454A5_unsigned_20long_20long l2_p249_2_mag; @: int l2_p249_3_usuf) int
+    fn: lm_compiler_rw_num_lit (const: @(LmP0Text l2_p249_0_t); @: int l2_p249_1_neg; @: L2S0FA55FA97B11827D_unsigned_20long_20long l2_p249_2_mag; @: int l2_p249_3_usuf) int
     fn: lm_compiler_rw_char_lit (const: @(LmP0Text l2_p250_0_t); @: int l2_p250_1_value) int
     fn: lm_compiler_rw_split (@: L2ValueSpan l2_p251_0_tok; int: l2_p251_1_lo; int: l2_p251_2_hi) int
     fn: lm_compiler_rw_unify (int: l2_p252_0_a; int: l2_p252_1_b) int

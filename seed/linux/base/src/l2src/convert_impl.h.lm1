@@ -3,9 +3,9 @@ include: "<stddef.h>"
 include: "<float.h>" "<limits.h>" "<stdint.h>"
 
 include: "<stdint.h>"
-type: L2S80DF60DA85A1413F_long_20long long long
-type: L2S80DF60DA85A1413F_unsigned_20long_20long unsigned long long
-type: L2S80DF60DA85A1413F_long_20double long double
+type: L2S7E2354DE1F11D967_long_20long long long
+type: L2S7E2354DE1F11D967_unsigned_20long_20long unsigned long long
+type: L2S7E2354DE1F11D967_long_20double long double
 prototype:
     fn: lm_stg_convert_i8_i16 (int8_t: l2_p0_0_n) int16_t
     fn: lm_stg_convert_i8_i32 (int8_t: l2_p1_0_n) int32_t

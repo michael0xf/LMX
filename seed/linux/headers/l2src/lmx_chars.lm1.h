@@ -6,7 +6,7 @@
 #include "l2src/lmx_arena.lm1.h"
 #include "l2src/lmx_pool.lm1.h"
 #include <stdint.h>
-typedef unsigned long long L2S3AD7D72D9DE92D09_unsigned_20long_20long;
+typedef unsigned long long L2SA64E2CB9583F76E1_unsigned_20long_20long;
 
 int lmx_chars_init(LmxArena * l2_p0_0_arena);
 void * lmx_char_cell(LmxArena * l2_p1_0_arena, int l2_p1_1_value);

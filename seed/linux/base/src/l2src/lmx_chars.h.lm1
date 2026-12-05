@@ -4,7 +4,7 @@ predef: "l2src/lmx_arena.h.lm1"
 predef: "l2src/lmx_pool.h.lm1"
 
 include: "<stdint.h>"
-type: L2S3AD7D72D9DE92D09_unsigned_20long_20long unsigned long long
+type: L2SA64E2CB9583F76E1_unsigned_20long_20long unsigned long long
 prototype:
     fn: lmx_chars_init (@: LmxArena l2_p0_0_arena) int
     fn: lmx_char_cell (@: LmxArena l2_p1_0_arena; int: l2_p1_1_value) @: void

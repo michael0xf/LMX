@@ -7,7 +7,7 @@
 #include <windows.h>
 #include <direct.h>
 #include <stdint.h>
-typedef unsigned long long L2S37685165E9E10AA9_unsigned_20long_20long;
+typedef unsigned long long L2SB7441411AFE16081_unsigned_20long_20long;
 
 int l1_replace_file(const char * l2_p0_0_tmp, const char * l2_p0_1_out_path);
 char * l1_getcwd(char * l2_p1_0_buffer, size_t l2_p1_1_size);

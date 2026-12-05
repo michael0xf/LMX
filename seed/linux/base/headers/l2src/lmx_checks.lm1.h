@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include "l2src/lmx_arena.lm1.h"
 #include <stdint.h>
-typedef unsigned long long L2S16E4E0296196E4E6_unsigned_20long_20long;
+typedef unsigned long long L2SCE2D8B8D86AB110E_unsigned_20long_20long;
 
 int lmx_l3_type(LmxArena * l2_p0_0_arena, void * l2_p0_1_address);
 int lmx_check_index(Lmx * l2_p1_0_lmx, int l2_p1_1_index);

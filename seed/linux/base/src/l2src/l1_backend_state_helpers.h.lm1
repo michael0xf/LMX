@@ -6,7 +6,7 @@ predef: "l2src/l1_backend_text.h.lm1"
 include: "<stddef.h>" "<stdio.h>" "<string.h>" "<stdlib.h>" "<limits.h>"
 
 include: "<stdint.h>"
-type: L2S1FF1AED41589F0A5_unsigned_20long_20long unsigned long long
+type: L2S12E52398257710CD_unsigned_20long_20long unsigned long long
 prototype:
     fn: l1_is_type_name (const: @(LmP0Text l2_p0_0_text)) int
     fn: l1_head_is_unknown_type (const: @(LmP0Text l2_p1_0_head)) int

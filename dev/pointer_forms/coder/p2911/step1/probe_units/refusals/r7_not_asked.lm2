@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+layout:
+    LmxArenaBlock:
+        @: void base
+        size_t: n
+    ---
+
+sys\c\prototype:

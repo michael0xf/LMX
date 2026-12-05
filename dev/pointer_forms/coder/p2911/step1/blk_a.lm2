@@ -1,0 +1,234 @@
+
+# ---- Step 1 of the L1-to-L2 transition: the registry unit ------------------------------------------
+# A registry unit -- `--library --header FILE` with no --machine and no --construct -- is the registry of a C
+# interface written as LMX data, in the manner of the adapter catalogues (design/l1-to-l2/DESIGN-L1-TO-L2.md; the
+# decisions K33-K36): include: and predef: lines; a table define.value (key, value) and a table alias (name, target);
+# a group fnptr holding one record per function-pointer type (its formals as fields, its result as `return: T`) and
+# a group layout holding one record per C record (its fields in C order, as they are written); fn: lines without
+# bodies -- the prototypes; and sys\c receiver calls in the order of the twin's parts. Its translation stops where
+# the source tables stand (lm_compiler_translate_mode): the header twin is printed from this text by
+# lm_compiler_emit_registry_unit -- every line as its source has it. No program body is analysed, lowered or emitted
+# here, and the output named on the command line is not written. Everything of the registry unit is in this module:
+# the exports of the module do not change.
+
+# 1 when this translation is a registry unit: --library --header FILE, no --machine and no --construct.
+fn: lm_compiler_registry_unit () int
+    int@: library_flag_cell (cast: (int@) (@ c.l2_library_flag))
+    int@: machine_n_cell (cast: (int@) (@ c.l2_machine_n))
+    const: (char@@: construct_name_cell (cast: (const: char@@) (@ c.l2_construct_name)))
+    const: (char@@: header_path_cell (cast: (const: char@@) (@ c.l2_header_path)))
+    if: header_path_cell[0] = 0 || machine_n_cell[0] != 0 || library_flag_cell[0] = 0
+        return: (cast: (int) (0))
+    if: lm_compiler_construct_name_ok(construct_name_cell[0]) != 0
+        return: (cast: (int) (0))
+    return: (cast: (int) (1))
+end: lm_compiler_registry_unit
+
+# 1 when item is a root call whose head is the three-segment path sys\c\name, with or without arguments.
+fn: lm_compiler_registry_path (const: (c.LmP0Node@: item)) int
+    c.LmP0Text@: head 0
+    size_t: off 0U
+    size_t: size 0U
+    if: item = 0 || item\kind != c.LM_P0_NODE_FRAME
+        return: (cast: (int) (0))
+    head := (cast: (c.LmP0Text@) c.lm_compiler_app_head(item))
+    if: head = 0 || head\data = 0
+        return: (cast: (int) (0))
+    if: c.lm_compiler_seg_count((cast: (const: char@) (head\data)), (cast: (size_t) (head\length))) != 3
+        return: (cast: (int) (0))
+    if: c.lm_compiler_seg_at((cast: (const: char@) (head\data)), (cast: (size_t) (head\length)), 0, @ off, @ size) != 0
+        return: (cast: (int) (0))
+    if: size != 3U || c.memcmp(head\data, "sys", 3U) != 0
+        return: (cast: (int) (0))
+    if: c.lm_compiler_seg_at((cast: (const: char@) (head\data)), (cast: (size_t) (head\length)), 1, @ off, @ size) != 0
+        return: (cast: (int) (0))
+    if: size != 1U || head\data[off] != 99
+        return: (cast: (int) (0))
+    return: (cast: (int) (1))
+end: lm_compiler_registry_path
+
+# 1 when item is a prelude receiver call: the path of lm_compiler_registry_path, with no argument.
+fn: lm_compiler_registry_receiver (const: (c.LmP0Node@: item)) int
+    if: lm_compiler_registry_path(item) = 0
+        return: (cast: (int) (0))
+    return: (cast: (int) (c.lm_compiler_count_active(c.lm_compiler_app_actuals(item)) = 0))
+end: lm_compiler_registry_receiver
+
+# 1 when the receiver call's third segment is exactly this word.
+fn: lm_compiler_registry_named (const: (c.LmP0Node@: item); const: (char@: name)) int
+    c.LmP0Text@: head 0
+    size_t: off 0U
+    size_t: size 0U
+    head := (cast: (c.LmP0Text@) c.lm_compiler_app_head(item))
+    if: head = 0 || c.lm_compiler_seg_at((cast: (const: char@) (head\data)), (cast: (size_t) (head\length)), 2, @ off, @ size) != 0
+        return: (cast: (int) (0))
+    return: (cast: (int) (size = c.strlen(name) && c.memcmp(head\data + off, name, size) = 0))
+end: lm_compiler_registry_named
+
+# The text of one cell of the table t, row r, column col: a cell of a registry table is one word, and this is its
+# text as written. 0 when the cell is not one word, or when the table or the column is absent.
+fn: lm_compiler_registry_cell (int: t; int: r; int: col) const: char@
+    char@@@: tbx_name_cell (cast: (char@@@) (@ c.l2_tbx_name))
+    int@@: cell0_cell (cast: (int@@) (@ c.l2_tb_cell0))
+    int@@: ncol_cell (cast: (int@@) (@ c.l2_tb_ncol))
+    if: t < 0 || col < 0
+        return: (cast: (const: char@) (0))
+    return: (cast: (const: char@) (tbx_name_cell[0][cell0_cell[0][t] + r * ncol_cell[0][t] + col]))
+end: lm_compiler_registry_cell
+
+# Write a table word: its bytes without the pair of backticks or quotes an LMX word may carry.
+fn: lm_compiler_registry_word (c.FILE@: out; const: (char@: word)) int
+    const: (char@: data word)
+    size_t: n 0U
+    if: word = 0
+        return: (cast: (int) (1))
+    n := c.strlen(word)
+    if: n >= 2U && ((data[0] = 96 && data[n - 1U] = 96) || (data[0] = 34 && data[n - 1U] = 34))
+        data := data + 1U
+        n := n - 2U
+    ---
+    return: (cast: (int) (c.fwrite(data, 1U, n, out) != n))
+end: lm_compiler_registry_word
+
+# The table of a registry unit by its name, or -1 after the refusal is said at the receiver's node.
+fn: lm_compiler_registry_table (const: (char@: path); const: (c.LmP0Node@: at); const: (char@: name)) int
+    int: t 0
+    t := c.lm_compiler_table_find(name)
+    if: t < 0
+        c.lm_compiler_error_name(path, at, "the registry unit has no table `", name, c.strlen(name), "`")
+        return: (cast: (int) (-1))
+    return: (cast: (int) (t))
+end: lm_compiler_registry_table
+
+# The column of a table by its name, or -1 -- said at the table's columns when the column is needed.
+fn: lm_compiler_registry_column (const: (char@: path); int: t; const: (char@: name); int: needed) int
+    c.LmP0Node@@@: tb_cols_cell (cast: (c.LmP0Node@@@) (@ c.l2_tb_cols))
+    char@@@: tb_path_cell (cast: (char@@@) (@ c.l2_tb_path))
+    int: k 0
+    k := c.lm_compiler_table_col(t, name)
+    if: k < 0 && needed != 0
+        c.lm_compiler_error_name(tb_path_cell[0][t], tb_cols_cell[0][t], "the table has no column `", name, c.strlen(name), "`")
+    return: (cast: (int) (k))
+end: lm_compiler_registry_column
+
+# The refusal of a cell that is not one word, said at the table's own node. It returns 1.
+fn: lm_compiler_registry_cell_refusal (int: t) int
+    c.LmP0Node@@@: tb_call_cell (cast: (c.LmP0Node@@@) (@ c.l2_tb_call))
+    char@@@: tb_path_cell (cast: (char@@@) (@ c.l2_tb_path))
+    return: (cast: (int) (c.lm_compiler_error(tb_path_cell[0][t], tb_call_cell[0][t], "a cell of a registry table is one word")))
+end: lm_compiler_registry_cell_refusal
+
+# The bytes of a source file in memory of their own, closed with a zero byte; count receives their number. 0 when
+# the file cannot be read or holds no byte. The caller frees the buffer (lm_compiler_xfree).
+fn: lm_compiler_registry_read (const: (char@: path); size_t@: count) char@
+    c.FILE@: f 0
+    char@: text 0
+    long: size 0
+    count[0] := 0U
+    f := c.fopen(path, "rb")
+    if: f = 0
+        return: 0
+    if: c.fseek(f, 0, c.SEEK_END) != 0
+        c.fclose(f)
+        return: 0
+    size := c.ftell(f)
+    if: size <= 0 || c.fseek(f, 0, c.SEEK_SET) != 0
+        c.fclose(f)
+        return: 0
+    size_t: width (cast: (size_t) size)
+    text := (cast: (char@) c.lm_compiler_xmalloc(width + 1U))
+    if: text = 0
+        c.fclose(f)
+        return: 0
+    if: c.fread(text, 1U, width, f) != width
+        c.fclose(f)
+        c.lm_compiler_xfree((cast: (@) text))
+        return: 0
+    c.fclose(f)
+    text[width] := (cast: (char) 0)
+    count[0] := width
+    return: text
+end: lm_compiler_registry_read
+
+# The place of a node's line in the source: off and n receive the bytes from the node to its line end, without
+# trailing blanks. 1 when the node has no place in the source or the place lies outside the file (said).
+fn: lm_compiler_registry_span (const: (char@: path); const: (c.LmP0Node@: item); const: (char@: buf); size_t: count; size_t@: off; size_t@: n) int
+    size_t: i 0U
+    off[0] := 0U
+    n[0] := 0U
+    if: item\span = 0
+        return: (cast: (int) (c.lm_compiler_error(path, item, "internal: a line of the registry unit has no place in its source")))
+    off[0] := (cast: (size_t) (item\span\offset))
+    n[0] := (cast: (size_t) (item\span\length))
+    i := 0U
+    while: i < n[0] && buf[off[0] + i] != 10 && buf[off[0] + i] != 13
+        i := i + 1U
+    ---
+    n[0] := i
+    while: n[0] > 0U && (buf[off[0] + n[0] - 1U] = 32 || buf[off[0] + n[0] - 1U] = 9)
+        n[0] := n[0] - 1U
+    ---
+    if: off[0] >= count || n[0] > count - off[0]
+        return: (cast: (int) (c.lm_compiler_error(path, item, "internal: a line of the registry unit lies outside its source")))
+    return: (cast: (int) (0))
+end: lm_compiler_registry_span
+
+# Write a node's line as its source has it, between the two texts. skip bytes of the line's head are left out, and
+# the colons and blanks after them (0: the whole line). 1 when the line has no place or cannot be written.
+fn: lm_compiler_registry_put (c.FILE@: out; const: (char@: path); const: (c.LmP0Node@: item); const: (char@: buf); size_t: count; int: skip; const: (char@: before); const: (char@: after)) int
+    size_t: off 0U
+    size_t: n 0U
+    if: lm_compiler_registry_span(path, item, buf, count, @ off, @ n) != 0
+        return: (cast: (int) (1))
+    if: n < (cast: (size_t) skip)
+        return: (cast: (int) (c.lm_compiler_error(path, item, "a line of the registry unit is shorter than its head")))
+    off := off + (cast: (size_t) skip)
+    n := n - (cast: (size_t) skip)
+    while: n > 0U && (buf[off] = 32 || buf[off] = 58)
+        off := off + 1U
+        n := n - 1U
+    ---
+    if: c.fputs(before, out) < 0 || c.fwrite(buf + off, 1U, n, out) != n || c.fputs(after, out) < 0
+        return: (cast: (int) (1))
+    return: (cast: (int) (0))
+end: lm_compiler_registry_put
+
+# The atom of a node, or 0 when the node is no atom.
+fn: lm_compiler_registry_atom (const: (c.LmP0Node@: source_node)) const: c.LmP0Text@
+    if: source_node = 0 || source_node\kind != c.LM_P0_NODE_ATOM || source_node\as = 0
+        return: (cast: (const: c.LmP0Text@) (0))
+    return: (cast: (const: c.LmP0Text@) (source_node\as\atom))
+end: lm_compiler_registry_atom
+
+# sys\c\define: a `define: KEY VALUE` line per row of define.value, in the order of the rows. The key is a word (an
+# LMX word's backticks or quotes come off); the value is written as it stands -- a raw atom keeps its backticks,
+# the L1 form l1trans lowers.
+fn: lm_compiler_registry_print_define (c.FILE@: out; const: (char@: path); const: (c.LmP0Node@: at)) int
+    int@@: nrow_cell (cast: (int@@) (@ c.l2_tb_nrow))
+    const: (char@: key 0)
+    const: (char@: val 0)
+    int: t 0
+    int: ck 0
+    int: cv 0
+    int: r 0
+    t := lm_compiler_registry_table(path, at, "define.value")
+    if: t < 0
+        return: (cast: (int) (1))
+    ck := lm_compiler_registry_column(path, t, "key", 1)
+    cv := lm_compiler_registry_column(path, t, "value", 1)
+    if: ck < 0 || cv < 0
+        return: (cast: (int) (1))
+    while: r < nrow_cell[0][t]
+        key := lm_compiler_registry_cell(t, r, ck)
+        val := lm_compiler_registry_cell(t, r, cv)
+        if: key = 0 || val = 0
+            return: lm_compiler_registry_cell_refusal(t)
+        if: c.fputs("define: ", out) < 0 || lm_compiler_registry_word(out, key) != 0 || c.fputs(" ", out) < 0 || c.fputs(val, out) < 0 || c.fputs("\n", out) < 0
+            return: (cast: (int) (1))
+        r := r + 1
+    ---
+    if: nrow_cell[0][t] > 0 && c.fputs("\n", out) < 0
+        return: (cast: (int) (1))
+    return: (cast: (int) (0))
+end: lm_compiler_registry_print_define
+

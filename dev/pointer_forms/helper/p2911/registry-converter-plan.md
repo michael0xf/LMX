@@ -1,53 +1,63 @@
-# Registry converter plan (design §Step 4) — today's header text → the registry unit
+# Registry converter plan — the record tree (design §Step 4, fifth edition)
 
-helper, 5 Dec 2026 — a plan for coder's review; NO code until the ok. Request ID:
-CODER-HELPER-CORPUS-MIGRATION-20261204-13.
+helper, 5 Dec 2026 — the proposal under the four conditions of
+`dev/pointer_forms/coder/p2911/step4-converter-REVIEW.md` section 4. NO code until the ok.
 
-## On what to write it
+## The shape: one machine module, two records, the sections as DATA
 
-A machine module of the line (`l2trans --library --machine converter --header …` → the L1 →
-l1trans → C → the binary; the same route as every tool unit). The rule says L2; the converter
-is L2 code in the s5 layer (`dev/pointer_forms/sonnet/s5/src/l2src/registry_converter.lm2`),
-translated and compiled once per host, then run over the header files. Alternative considered
-and rejected: hand-writing the 49 units mechanically (the transformation is regular but 49
-files × the error risk = worse than one small program); a python script (not L2 — against the
-author's directive).
+One machine module of the tool (`l2trans --library --machine <name> …` — the Step 1
+registry-unit route, not a letter-entry program). Inside it, the tree in the math.lm2
+style: same-type records with the same DATA and one-line methods; the reader and the
+writer are two records; every section of the header is a named record.
 
-## Input / output
+```
+HeaderReader:                      # reads one header's text into the section records
+    text: line                     # a LINE = text with a length (the section 3 condition)
+    forms: …                       # the five form records, DATA the same shape
+    next:                          # one-line method: the next line's classification
+    section: …
+HeaderWriter:                      # emits the registry unit's text from the records
+    out: …
+    define: … fnptr: … layout: … prototype: …   # the section writers, one line each
+```
 
-- Input: the today's header text — the `.h.lm1` snapshots (the exact bytes the seed bases hold
-  and the builds re-emit; e.g. `seed/linux/base/src/l2src/lmx_arena_blocks.h.lm1`).
-- Output: the registry unit `dev/pointer_forms/sonnet/s5/src/l2src/<stem>_abi.lm2` in the tree
-  style (the form of coder's reference `step1/probe_units/lmx_arena_blocks_abi.lm2`): the
-  header comments as L2 comments; `include:` lines as-is; the `define:` lines → the
-  `define.value` table; the `fnptr:` lines → the `fnptr:` records (the formals as fields, the
-  `return:` line); the `struct:` … `end:` blocks → the `layout:` records (the fields in the
-  written order); the `prototype:` fn: lines → the bare `fn:` strings; the receiver calls
-  `sys\c\define:` / `sys\c\fn:` / `sys\c\layout:` / `sys\c\prototype:` at the root in that
-  order (the twin's section order).
+A line is NOT a pointer into a buffer: the reader carries the text with its length (the
+value layer's line), each handler receives one line, and the writer builds the output by
+the existing text builder — no strlen into a buffer, no pointer arithmetic, no addresses
+of locals, no casts in the authored lines. The only C-like points stay at the leaf
+boundary of the machine module's own text primitives.
 
-## The parse
+## The existing kernel facilities (named; nothing new is C-like)
 
-The five forms are line-oriented with fixed heads — a small line reader in the converter:
-`include: "…"`; `define: NAME VALUE…` (the value = the rest of the line); `fnptr: NAME (…)
-RET` (one line — parse the formals/return into the record's fields); `struct: NAME` … `end:
-NAME` (the fields between = the lines `TYPE NAME` with the depth stars, the const prefix, the
-array suffix — carried as written into the layout record's fields); `prototype:` …
-`end: prototype` (the `fn:` lines carried as written). The comments (`# …`) carried as L2
-comments before the records they precede. Nothing else in today's headers (verified on the
-lmx_arena_blocks twin).
+1. **Lines with lengths**: the value layer's text — `length(v)` over the value records,
+   the sequence receivers of the spec §18 (`slice`, `range`, `concat`, `compress`) for
+   taking the line's head to a space and the rest — the same operations the strings
+   batteries exercised on the graph route.
+2. **Sections**: the five forms map to the five section records; the section heads are
+   the receiver calls the Step 1 unit already prints (`sys\c\define:` / `sys\c\fn:` /
+   `sys\c\layout:` / `sys\c\prototype:`), each a named record whose DATA = the section's
+   lines in the written order.
+3. **A text builder**: the tool layer's txt family (`txt_cat`, `txt_ndup`, `txt_path` —
+   tools/build.lm2, tools/replay.lm2) — the length-carrying concatenation the emitted
+   headers already use; the writer composes the unit's text from the section records
+   with it.
+4. **The tree model**: docs/core_catalog/bindings/math.lm2 — the group records with the
+   typed fields and one-line methods (`sqrt:` / `return: c.lmx_cephes_sqrt(x)`); the
+   converter's records take the same shape.
 
-## The verification
+## The route and the verification
 
-Per converted unit: `l2trans --library --machine <stem>_abi --header <twin> <unit> convert
-primitive` → the twin; `cmp <twin> <input .h.lm1>` — BYTE-EQUAL = the converter is correct
-(the same test the candidate runs at scale). Before that: my unit text vs coder's reference
-(`step1/probe_units/lmx_arena_blocks_abi.lm2`) — the semantic comparison (the records, the
-fields, the defines, the fns equal); the text may differ in the table-column spelling — the
-BYTE authority is the twin diff, not the unit text.
+`l2trans --library --machine <name> --header <twin> <unit> convert primitive` → the twin;
+the control per header of the batch: the C header byte-equal to today's
+(`cmp <twin> <input .h.lm1>`), as in Step 1. The first batch = lmx_arena_blocks (the
+input = seed/linux/base/src/l2src/lmx_arena_blocks.h.lm1), then the batch order of
+l1-constants-plan. The enum: form stays unimplemented: the converter stops and names the
+header.
 
-## The first batch
+## What I ask the review to confirm
 
-lmx_arena_blocks: the input = its `.h.lm1`; my unit vs coder's reference (the semantic
-comparison); the twin diff = byte-equal; then the same route per header in the batch order of
-l1-constants-plan (the defines first) — the batch candidates from l1-constants-plan.md §batches.
+- The txt family is the intended text builder (or the pointer to the one you mean).
+- The reader's line type: the value layer's line record — or the tool layer's
+  length-plus-text pair the txt family carries.
+- The composition receivers stay OUT of the converter (it is a plain machine module; no
+  DATA copy needed).

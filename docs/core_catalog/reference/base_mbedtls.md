@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/base_mbedtls.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [crypto](../bindings/crypto.lm2#L10650) · [crypto\certificate](../bindings/crypto.lm2#L582) · [net](../bindings/net.lm2#L31774) · [net\tls](../bindings/net.lm2#L38517) · [random](../bindings/random.lm2#L672).
+Адаптеры: [crypto](../bindings/crypto.lm2#L9314) · [crypto\certificate](../bindings/crypto.lm2#L537) · [net](../bindings/net.lm2#L28668) · [net\tls](../bindings/net.lm2#L34837) · [random](../bindings/random.lm2#L606).
 
 Версия: `3.6.7`.
 Записей: **1347**; кандидатов вызова: **1051**; scalar prototypes: **40**.

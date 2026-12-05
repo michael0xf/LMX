@@ -12,9 +12,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L4772) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
-| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L22088) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
-| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L10193) | Надёжная передача пакетов по UDP и управление соединениями. |
+| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L4310) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
+| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L19968) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
+| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L9234) | Надёжная передача пакетов по UDP и управление соединениями. |
 
 <a id="purpose-runtime"></a>
 ## Буферы, таймеры и системные службы
@@ -25,12 +25,12 @@
 
 `details`, `result`, `err` — Details задаёт сообщение Cute Net failure; result проверяется через is_error. Err — код lwIP для преобразования в errno или текст. Success и запрос версии ENet аргументов не принимают.
 
-- [`net\cn_error_failure`](../../docs/core_catalog/bindings/net.lm2#L42097)
-- [`net\cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L42098)
-- [`net\cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L42100)
-- [`net\enet_linked_version`](../../docs/core_catalog/bindings/net.lm2#L42301) — Получить версию подключённой библиотеки ENet.
-- [`net\err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L42353)
-- [`net\lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L42484)
+- [`net\cn_error_failure`](../../docs/core_catalog/bindings/net.lm2#L4654)
+- [`net\cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L4521)
+- [`net\cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L4558)
+- [`net\enet_linked_version`](../../docs/core_catalog/bindings/net.lm2#L9637) — Получить версию подключённой библиотеки ENet.
+- [`net\err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L22615)
+- [`net\lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L22620)
 
 ### Подготовка и сброс состояния
 
@@ -44,43 +44,43 @@
 | `proto`, `name`, `sys` | Proto/sys содержит выводимые счётчики; name задаёт подпись группы протокола. |
 | `sem`, `mutex`, `count`, `timeout`, `ms`, `pval` | Sem/mutex — объект синхронизации; count задаёт начальное состояние semaphore. Timeout и ms измеряются в миллисекундах; нулевой timeout ждёт без ограничения. Unprotect восстанавливает состояние pval, полученное от protect. |
 
-- [`net\enet_deinitialize`](../../docs/core_catalog/bindings/net.lm2#L42283) — Завершить работу ENet во всём процессе.
-- [`net\enet_initialize`](../../docs/core_catalog/bindings/net.lm2#L42299)
-- [`net\enet_initialize_with_callbacks`](../../docs/core_catalog/bindings/net.lm2#L42300)
-- [`net\lwip_fuzz_rand`](../../docs/core_catalog/bindings/net.lm2#L42451)
-- [`net\lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L42460)
-- [`net\lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L42461)
-- [`net\lwip_init`](../../docs/core_catalog/bindings/net.lm2#L42464)
-- [`net\lwip_itoa`](../../docs/core_catalog/bindings/net.lm2#L42466)
-- [`net\lwip_strnistr`](../../docs/core_catalog/bindings/net.lm2#L42487)
-- [`net\lwip_strnstr`](../../docs/core_catalog/bindings/net.lm2#L42488)
-- [`net\netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L42550)
-- [`net\netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L42551)
-- [`net\netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L42552)
-- [`net\netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L42553)
-- [`net\netbuf_new`](../../docs/core_catalog/bindings/net.lm2#L42555)
-- [`net\netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L42556)
-- [`net\netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L42557)
-- [`net\stats_display`](../../docs/core_catalog/bindings/net.lm2#L42716)
-- [`net\stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L42720)
-- [`net\stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L42721)
-- [`net\stats_init`](../../docs/core_catalog/bindings/net.lm2#L42722)
-- [`net\sys_arch_protect`](../../docs/core_catalog/bindings/net.lm2#L42727)
-- [`net\sys_arch_sem_wait`](../../docs/core_catalog/bindings/net.lm2#L42728) — Блокировать поток в ожидании сигнала семафора.
-- [`net\sys_arch_unprotect`](../../docs/core_catalog/bindings/net.lm2#L42729)
-- [`net\sys_init`](../../docs/core_catalog/bindings/net.lm2#L42731) — Вызвать `sys_init()` до остальных операций.
-- [`net\sys_jiffies`](../../docs/core_catalog/bindings/net.lm2#L42732) — Получить число тиков с момента включения.
-- [`net\sys_msleep`](../../docs/core_catalog/bindings/net.lm2#L42740) — Приостановить выполнение на указанное число миллисекунд.
-- [`net\sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L42742) — Блокировать поток до возможности захватить mutex.
-- [`net\sys_mutex_new`](../../docs/core_catalog/bindings/net.lm2#L42743) — Создать mutex.
-- [`net\sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L42744) — Сделать mutex недействительным, чтобы `sys_mutex_valid()` возвращал 0.
-- [`net\sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L42745) — Освободить mutex, захваченный через `sys_mutex_lock()`.
-- [`net\sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L42746) — Вернуть 1 для действительного mutex и 0 для недействительного.
-- [`net\sys_now`](../../docs/core_catalog/bindings/net.lm2#L42747) — Получить текущее время в миллисекундах на основе `sys_jiffies`.
-- [`net\sys_sem_new`](../../docs/core_catalog/bindings/net.lm2#L42750) — Создать семафор.
-- [`net\sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L42751) — Сделать семафор недействительным, чтобы `sys_sem_valid()` возвращал 0.
-- [`net\sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L42752)
-- [`net\sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L42753) — Вернуть 1 для действительного семафора и 0 для недействительного.
+- [`net\enet_deinitialize`](../../docs/core_catalog/bindings/net.lm2#L9881) — Завершить работу ENet во всём процессе.
+- [`net\enet_initialize`](../../docs/core_catalog/bindings/net.lm2#L9877)
+- [`net\enet_initialize_with_callbacks`](../../docs/core_catalog/bindings/net.lm2#L9622)
+- [`net\lwip_fuzz_rand`](../../docs/core_catalog/bindings/net.lm2#L22482)
+- [`net\lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L22467)
+- [`net\lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L23100)
+- [`net\lwip_init`](../../docs/core_catalog/bindings/net.lm2#L24474)
+- [`net\lwip_itoa`](../../docs/core_catalog/bindings/net.lm2#L21801)
+- [`net\lwip_strnistr`](../../docs/core_catalog/bindings/net.lm2#L21369)
+- [`net\lwip_strnstr`](../../docs/core_catalog/bindings/net.lm2#L21374)
+- [`net\netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L23048)
+- [`net\netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L22768)
+- [`net\netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L22741)
+- [`net\netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L22746)
+- [`net\netbuf_new`](../../docs/core_catalog/bindings/net.lm2#L22497)
+- [`net\netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L22756)
+- [`net\netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L21470)
+- [`net\stats_display`](../../docs/core_catalog/bindings/net.lm2#L22527)
+- [`net\stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L24215)
+- [`net\stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L24293)
+- [`net\stats_init`](../../docs/core_catalog/bindings/net.lm2#L22532)
+- [`net\sys_arch_protect`](../../docs/core_catalog/bindings/net.lm2#L22537)
+- [`net\sys_arch_sem_wait`](../../docs/core_catalog/bindings/net.lm2#L22021) — Блокировать поток в ожидании сигнала семафора.
+- [`net\sys_arch_unprotect`](../../docs/core_catalog/bindings/net.lm2#L22645)
+- [`net\sys_init`](../../docs/core_catalog/bindings/net.lm2#L24490) — Вызвать `sys_init()` до остальных операций.
+- [`net\sys_jiffies`](../../docs/core_catalog/bindings/net.lm2#L22547) — Получить число тиков с момента включения.
+- [`net\sys_msleep`](../../docs/core_catalog/bindings/net.lm2#L24335) — Приостановить выполнение на указанное число миллисекунд.
+- [`net\sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L23286) — Блокировать поток до возможности захватить mutex.
+- [`net\sys_mutex_new`](../../docs/core_catalog/bindings/net.lm2#L23291) — Создать mutex.
+- [`net\sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L23296) — Сделать mutex недействительным, чтобы `sys_mutex_valid()` возвращал 0.
+- [`net\sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L23301) — Освободить mutex, захваченный через `sys_mutex_lock()`.
+- [`net\sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L23306) — Вернуть 1 для действительного mutex и 0 для недействительного.
+- [`net\sys_now`](../../docs/core_catalog/bindings/net.lm2#L22552) — Получить текущее время в миллисекундах на основе `sys_jiffies`.
+- [`net\sys_sem_new`](../../docs/core_catalog/bindings/net.lm2#L22162) — Создать семафор.
+- [`net\sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24230) — Сделать семафор недействительным, чтобы `sys_sem_valid()` возвращал 0.
+- [`net\sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L24235)
+- [`net\sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L24240) — Вернуть 1 для действительного семафора и 0 для недействительного.
 
 ### Выделение и изменение размера
 
@@ -93,24 +93,24 @@
 | `buf`, `mutex`, `sem` | Buf — netbuf, для которого alloc/free создаёт/освобождает payload. Mutex/sem — освобождаемый объект синхронизации. |
 | `name`, `index` | Stats_display читает статистику mem; name подписывает память, index выбирает номер pool. |
 
-- [`net\enet_free`](../../docs/core_catalog/bindings/net.lm2#L42284)
-- [`net\enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L42307)
-- [`net\mem_calloc`](../../docs/core_catalog/bindings/net.lm2#L42510)
-- [`net\mem_free`](../../docs/core_catalog/bindings/net.lm2#L42511)
-- [`net\mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L42512)
-- [`net\mem_init`](../../docs/core_catalog/bindings/net.lm2#L42513)
-- [`net\mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L42514)
-- [`net\mem_trim`](../../docs/core_catalog/bindings/net.lm2#L42515)
-- [`net\memp_free`](../../docs/core_catalog/bindings/net.lm2#L42516)
-- [`net\memp_init`](../../docs/core_catalog/bindings/net.lm2#L42517)
-- [`net\memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L42518)
-- [`net\memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L42519)
-- [`net\netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L42549)
-- [`net\netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L42554)
-- [`net\stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L42718)
-- [`net\stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L42719)
-- [`net\sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L42741)
-- [`net\sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L42749)
+- [`net\enet_free`](../../docs/core_catalog/bindings/net.lm2#L9706)
+- [`net\enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L9846)
+- [`net\mem_calloc`](../../docs/core_catalog/bindings/net.lm2#L22605)
+- [`net\mem_free`](../../docs/core_catalog/bindings/net.lm2#L23240)
+- [`net\mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L23184)
+- [`net\mem_init`](../../docs/core_catalog/bindings/net.lm2#L24476)
+- [`net\mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L22655)
+- [`net\mem_trim`](../../docs/core_catalog/bindings/net.lm2#L20894)
+- [`net\memp_free`](../../docs/core_catalog/bindings/net.lm2#L20393)
+- [`net\memp_init`](../../docs/core_catalog/bindings/net.lm2#L24478)
+- [`net\memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L22665)
+- [`net\memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L20406)
+- [`net\netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L21847)
+- [`net\netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L22751)
+- [`net\stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L23251)
+- [`net\stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L20568)
+- [`net\sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L23281)
+- [`net\sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L24225)
 
 ### Очереди и обслуживание событий
 
@@ -121,20 +121,20 @@
 | `list`, `position`, `data`, `dataFirst`, `dataLast` | List — ENet-список. Insert помещает data перед position; move переносит диапазон dataFirst…dataLast перед position. Remove удаляет элемент position. |
 | `mbox`, `size`, `msg`, `timeout` | Mbox — очередь сообщений ёмкостью size элементов. Post передаёт указатель msg; fetch возвращает его через msg. Timeout — миллисекунды ожидания, ноль означает неограниченное ожидание. |
 
-- [`net\enet_list_clear`](../../docs/core_catalog/bindings/net.lm2#L42302)
-- [`net\enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L42303)
-- [`net\enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L42304)
-- [`net\enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L42305)
-- [`net\enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L42306)
-- [`net\sys_arch_mbox_fetch`](../../docs/core_catalog/bindings/net.lm2#L42725) — Блокировать поток до поступления сообщения в почтовый ящик, но не дольше `timeout` миллисекунд, аналогично `sys_arch_sem_wait()`.
-- [`net\sys_arch_mbox_tryfetch`](../../docs/core_catalog/bindings/net.lm2#L42726) — Получить сообщение как в `sys_arch_mbox_fetch`; если очередь пуста, немедленно вернуть `SYS_MBOX_EMPTY`.
-- [`net\sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L42733)
-- [`net\sys_mbox_new`](../../docs/core_catalog/bindings/net.lm2#L42734) — Создать пустой почтовый ящик вместимостью до `size` элементов.
-- [`net\sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L42735) — Поместить сообщение в `mbox`; при заполнении ждать свободного места. Допустимо из задач, но не из ISR.
-- [`net\sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L42736) — Сделать почтовый ящик недействительным, чтобы `sys_mbox_valid()` возвращал 0.
-- [`net\sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L42737) — Попытаться отправить сообщение в `mbox`; при заполненной очереди операция может завершиться неудачей.
-- [`net\sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L42738) — Попытаться отправить сообщение в `mbox`; при заполненной очереди операция может завершиться неудачей.
-- [`net\sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L42739) — Вернуть 1 для действительного почтового ящика и 0 для недействительного.
+- [`net\enet_list_clear`](../../docs/core_catalog/bindings/net.lm2#L9731)
+- [`net\enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L9279)
+- [`net\enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L9345)
+- [`net\enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L9658)
+- [`net\enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L9736)
+- [`net\sys_arch_mbox_fetch`](../../docs/core_catalog/bindings/net.lm2#L21668) — Блокировать поток до поступления сообщения в почтовый ящик, но не дольше `timeout` миллисекунд, аналогично `sys_arch_sem_wait()`.
+- [`net\sys_arch_mbox_tryfetch`](../../docs/core_catalog/bindings/net.lm2#L23215) — Получить сообщение как в `sys_arch_mbox_fetch`; если очередь пуста, немедленно вернуть `SYS_MBOX_EMPTY`.
+- [`net\sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L23194)
+- [`net\sys_mbox_new`](../../docs/core_catalog/bindings/net.lm2#L20557) — Создать пустой почтовый ящик вместимостью до `size` элементов.
+- [`net\sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L23220) — Поместить сообщение в `mbox`; при заполнении ждать свободного места. Допустимо из задач, но не из ISR.
+- [`net\sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L23199) — Сделать почтовый ящик недействительным, чтобы `sys_mbox_valid()` возвращал 0.
+- [`net\sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L23225) — Попытаться отправить сообщение в `mbox`; при заполненной очереди операция может завершиться неудачей.
+- [`net\sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L23230) — Попытаться отправить сообщение в `mbox`; при заполненной очереди операция может завершиться неудачей.
+- [`net\sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L23204) — Вернуть 1 для действительного почтового ящика и 0 для недействительного.
 
 <a id="example-capi_7c035c48814806b1"></a>
 #### Пример: `net\enet_list_size`
@@ -177,18 +177,18 @@ Examples:
 | `newTimeBase`, `msecs`, `handler`, `arg`, `handler_name` | NewTimeBase задаёт часы ENet в миллисекундах. Timeout назначает handler(arg) через msecs миллисекунд; untimeout отменяет ту же пару. Handler_name — диагностическое имя; cyclic_timer получает описание циклического таймера как arg. |
 | `s1`, `s2`, `len` | Memcmp_consttime сравнивает len байтов двух участков s1/s2. |
 
-- [`net\enet_time_get`](../../docs/core_catalog/bindings/net.lm2#L42351)
-- [`net\enet_time_set`](../../docs/core_catalog/bindings/net.lm2#L42352) — Задать текущее календарное время в миллисекундах.
-- [`net\lwip_cyclic_timer`](../../docs/core_catalog/bindings/net.lm2#L42448)
-- [`net\lwip_memcmp_consttime`](../../docs/core_catalog/bindings/net.lm2#L42468)
-- [`net\sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L42730)
-- [`net\sys_restart_timeouts`](../../docs/core_catalog/bindings/net.lm2#L42748)
-- [`net\sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L42755)
-- [`net\sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L42756)
-- [`net\sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L42757)
-- [`net\sys_timeouts_init`](../../docs/core_catalog/bindings/net.lm2#L42758)
-- [`net\sys_timeouts_sleeptime`](../../docs/core_catalog/bindings/net.lm2#L42759)
-- [`net\sys_untimeout`](../../docs/core_catalog/bindings/net.lm2#L42760)
+- [`net\enet_time_get`](../../docs/core_catalog/bindings/net.lm2#L9647)
+- [`net\enet_time_set`](../../docs/core_catalog/bindings/net.lm2#L9868) — Задать текущее календарное время в миллисекундах.
+- [`net\lwip_cyclic_timer`](../../docs/core_catalog/bindings/net.lm2#L22731)
+- [`net\lwip_memcmp_consttime`](../../docs/core_catalog/bindings/net.lm2#L21386)
+- [`net\sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L22542)
+- [`net\sys_restart_timeouts`](../../docs/core_catalog/bindings/net.lm2#L24492)
+- [`net\sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L22351)
+- [`net\sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L22365)
+- [`net\sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L22557)
+- [`net\sys_timeouts_init`](../../docs/core_catalog/bindings/net.lm2#L24494)
+- [`net\sys_timeouts_sleeptime`](../../docs/core_catalog/bindings/net.lm2#L22562)
+- [`net\sys_untimeout`](../../docs/core_catalog/bindings/net.lm2#L20333)
 
 ### Порядок байтов
 
@@ -196,7 +196,7 @@ Examples:
 
 `x` — Целое слово для преобразования между host и network byte order; htons обрабатывает 16 бит, htonl — 32.
 
-- [`net\lwip_htonl`](../../docs/core_catalog/bindings/net.lm2#L42458)
-- [`net\lwip_htons`](../../docs/core_catalog/bindings/net.lm2#L42459)
+- [`net\lwip_htonl`](../../docs/core_catalog/bindings/net.lm2#L24355)
+- [`net\lwip_htons`](../../docs/core_catalog/bindings/net.lm2#L24324)
 
 [Все группы операторов](../operators.ru.md) · [Сетевые операции](net.ru.md)

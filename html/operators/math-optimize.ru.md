@@ -12,7 +12,7 @@ L-BFGS минимизирует функцию нескольких переме
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libLBFGS | [Справка](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L50353) | Минимизация дифференцируемой функции через синхронную функцию вычисления значения и градиента. |
+| libLBFGS | [Справка](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L44561) | Минимизация дифференцируемой функции через синхронную функцию вычисления значения и градиента. |
 
 <a id="purpose-operations"></a>
 ## Минимизация и поиск оптимума
@@ -25,11 +25,11 @@ L-BFGS минимизирует функцию нескольких переме
 | `param`, `ptr_fx` | Параметры остановки/поиска шага и место для итогового значения функции. |
 | `err` | Код завершения для получения текстового описания. |
 
-- [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L50472) — Запустить оптимизацию L-BFGS.
-- [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L50473) — Освободить массив переменных.
-- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L50474) — Выделить массив переменных.
-- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L50475) — Инициализировать параметры L-BFGS значениями по умолчанию.
-- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L50476) — Получить строковое описание кода результата `lbfgs()`.
+- [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L44594) — Запустить оптимизацию L-BFGS.
+- [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L44615) — Освободить массив переменных.
+- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L44577) — Выделить массив переменных.
+- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L44605) — Инициализировать параметры L-BFGS значениями по умолчанию.
+- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L44567) — Получить строковое описание кода результата `lbfgs()`.
 
 <a id="example-capi_3269b6dba5e31cab"></a>
 ### Пример: `math\optimize\lbfgs`

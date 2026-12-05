@@ -12,9 +12,9 @@ Cryptographic operations are grouped by task: protect contents, authenticate dat
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L2226) | Authenticated encryption, hashing and secure-memory utilities. |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L10650) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L105) | Additional APR services: encoding, containers, XML and data access. |
+| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L2027) | Authenticated encryption, hashing and secure-memory utilities. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L9314) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L102) | Additional APR services: encoding, containers, XML and data access. |
 
 ## Related groups
 
@@ -57,7 +57,7 @@ Completion operations close an exchange or release resources owned by an object.
 
 `ctx` is the CTR-DRBG context that free clears and releases.
 
-- [`crypto\mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L28311) — This function resets CTR_DRBG context to the state immediately after initial call of mbedtls_ctr_drbg_init().
+- [`crypto\mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L14966) — This function resets CTR_DRBG context to the state immediately after initial call of mbedtls_ctr_drbg_init().
 
 ### State preparation and reset
 
@@ -65,7 +65,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `ctx` is storage for a CTR-DRBG context; init prepares it for a subsequent seed call.
 
-- [`crypto\mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L28312) — This function initializes the CTR_DRBG context, and prepares it for mbedtls_ctr_drbg_seed() or mbedtls_ctr_drbg_free().
+- [`crypto\mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L14971) — This function initializes the CTR_DRBG context, and prepares it for mbedtls_ctr_drbg_seed() or mbedtls_ctr_drbg_free().
 
 ### Operations on working state
 
@@ -78,19 +78,19 @@ The following methods operate on the selected family’s state and data.
 | `additional`, `add_len`, `custom`, `len`, `seed`, `seed_size`, `perso`, `perso_size`, `data` | Additional input, seed and personalization use separate buffers and byte lengths. |
 | `path`, `verbose` | Path selects the seed file; verbose enables detailed self-test output. |
 
-- [`crypto\mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L28313)
-- [`crypto\mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L28314) — This function updates a CTR_DRBG instance with additional data and uses it to generate random data.
-- [`crypto\mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L28315) — This function reseeds the CTR_DRBG context, that is extracts data from the entropy source.
-- [`crypto\mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L28316)
-- [`crypto\mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L28317) — The CTR_DRBG checkup routine.
-- [`crypto\mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L28322) — This function updates the state of the CTR_DRBG context.
-- [`crypto\mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L28323) — This function reads and updates a seed file.
-- [`crypto\mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L28324) — This function writes a seed file.
-- [`crypto\mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L28682) — Platform-specific entropy poll callback
-- [`crypto\mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L28711) — Inject an initial entropy seed for the random generator into secure storage.
-- [`crypto\psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L28860)
-- [`crypto\psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L28932) — Force a reseed of the PSA random generator the next time it is used.
-- [`crypto\psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L28933)
+- [`crypto\mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L12063)
+- [`crypto\mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L12768) — This function updates a CTR_DRBG instance with additional data and uses it to generate random data.
+- [`crypto\mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L11622) — This function reseeds the CTR_DRBG context, that is extracts data from the entropy source.
+- [`crypto\mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L10170)
+- [`crypto\mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L16606) — The CTR_DRBG checkup routine.
+- [`crypto\mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L11605) — This function updates the state of the CTR_DRBG context.
+- [`crypto\mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L15544) — This function reads and updates a seed file.
+- [`crypto\mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L15549) — This function writes a seed file.
+- [`crypto\mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L12413) — Platform-specific entropy poll callback
+- [`crypto\mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L13040) — Inject an initial entropy seed for the random generator into secure storage.
+- [`crypto\psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L13018)
+- [`crypto\psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L14272) — Force a reseed of the PSA random generator the next time it is used.
+- [`crypto\psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L13029)
 
 ### Settings and callbacks
 
@@ -101,11 +101,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `ctx`, `len` | Context selects CTR-DRBG; len sets entropy or nonce length in bytes for the corresponding setter. |
 | `resistance`, `enabled`, `interval` | Prediction resistance enables reseeding before generation; interval specifies requests between automatic reseeds. |
 
-- [`crypto\mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L28318) — This function sets the amount of entropy grabbed on each seed or reseed.
-- [`crypto\mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L28319) — This function sets the amount of entropy grabbed as a nonce for the initial seeding.
-- [`crypto\mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L28320) — This function turns prediction resistance on or off.
-- [`crypto\mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L28321) — This function sets the reseed interval.
-- [`crypto\psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L28934) — Enable or disable prediction resistance in the PSA random generator.
+- [`crypto\mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L12986) — This function sets the amount of entropy grabbed on each seed or reseed.
+- [`crypto\mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L12991) — This function sets the amount of entropy grabbed as a nonce for the initial seeding.
+- [`crypto\mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L9674) — This function turns prediction resistance on or off.
+- [`crypto\mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L9625) — This function sets the reseed interval.
+- [`crypto\psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L16577) — Enable or disable prediction resistance in the PSA random generator.
 
 ### State and parameter queries
 
@@ -116,8 +116,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `context`, `p_rng` | Random-source state required by the corresponding PSA/Mbed TLS callback interface. |
 | `output`, `output_size`, `output_length` | The random-byte output buffer, its capacity and an output pointer for actual written length. |
 
-- [`crypto\mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L28708) — External random generator function, implemented by the platform.
-- [`crypto\mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L28709)
+- [`crypto\mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L12387) — External random generator function, implemented by the platform.
+- [`crypto\mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L12075)
 
 <a id="purpose-keys"></a>
 ## Key storage and attributes
@@ -134,24 +134,24 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `data`, `data_size`, `data_length`, `lifetime`, `slot_number` | Outputs receive domain parameters or key-storage details. Data_size is byte capacity, and data_length is the written length. |
 | `f`, `modes`, `types`, `oid`, `desc`, `stats` | APR crypto context f determines available modes/types; an OID is converted to desc. Stats receives PSA statistics. |
 
-- [`crypto\crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L27684) — Get a hash table of key modes, keyed by the name of the mode against a pointer to apr_crypto_block_key_mode_t, which in turn begins with an integer.
-- [`crypto\crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L27685) — Get a hash table of key types, keyed by the name of the type against a pointer to apr_crypto_block_key_type_t, which in turn begins with an integer.
-- [`crypto\mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L28610) — Translate Extended Key Usage OID into description
-- [`crypto\mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L28710) — Get statistics about resource consumption related to the PSA keystore.
-- [`crypto\mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L28712) — Platform function to obtain the location and slot number of a built-in key.
-- [`crypto\mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L28794) — Check whether a key identifier is null.
-- [`crypto\psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L28861) — Retrieve the algorithm policy from key attributes.
-- [`crypto\psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L28862) — Retrieve the attributes of a key.
-- [`crypto\psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L28863) — Retrieve the key size from key attributes.
-- [`crypto\psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L28864)
-- [`crypto\psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L28865) — Retrieve the enrollment algorithm policy from key attributes.
-- [`crypto\psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L28866) — Retrieve the key identifier from key attributes.
-- [`crypto\psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L28867) — Retrieve the lifetime from key attributes.
-- [`crypto\psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L28868) — Retrieve the slot number where a key is stored.
-- [`crypto\psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L28869) — Retrieve the key type from key attributes.
-- [`crypto\psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L28870) — Retrieve the usage flags from key attributes.
-- [`crypto\psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L28899) — Check whether a handle is null.
-- [`crypto\psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L28900) — Test whether a key identifier belongs to the builtin key range.
+- [`crypto\crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L291) — Get a hash table of key modes, keyed by the name of the mode against a pointer to apr_crypto_block_key_mode_t, which in turn begins with an integer.
+- [`crypto\crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L340) — Get a hash table of key types, keyed by the name of the type against a pointer to apr_crypto_block_key_type_t, which in turn begins with an integer.
+- [`crypto\mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L15988) — Translate Extended Key Usage OID into description
+- [`crypto\mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L16420) — Get statistics about resource consumption related to the PSA keystore.
+- [`crypto\mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L13899) — Platform function to obtain the location and slot number of a built-in key.
+- [`crypto\mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L16526) — Check whether a key identifier is null.
+- [`crypto\psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L14722) — Retrieve the algorithm policy from key attributes.
+- [`crypto\psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L13848) — Retrieve the attributes of a key.
+- [`crypto\psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L14727) — Retrieve the key size from key attributes.
+- [`crypto\psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L12361)
+- [`crypto\psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L14732) — Retrieve the enrollment algorithm policy from key attributes.
+- [`crypto\psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L14737) — Retrieve the key identifier from key attributes.
+- [`crypto\psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L14742) — Retrieve the lifetime from key attributes.
+- [`crypto\psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L14791) — Retrieve the slot number where a key is stored.
+- [`crypto\psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L14747) — Retrieve the key type from key attributes.
+- [`crypto\psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L14752) — Retrieve the usage flags from key attributes.
+- [`crypto\psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L16495) — Check whether a handle is null.
+- [`crypto\psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L16546) — Test whether a key identifier belongs to the builtin key range.
 
 ### Operations on working state
 
@@ -165,22 +165,22 @@ The following methods operate on the selected family’s state and data.
 | `id1`, `id2`, `unused`, `usage_flags` | IDs are compared as key/owner identifiers; usage_flags specifies permitted operations. |
 | APR: `key`, `rec`, `f`, `p` | Rec describes the key to create, f selects a crypto context and p a pool; key receives the APR key object. |
 
-- [`crypto\crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L27801) — Create a key from the provided secret or passphrase.
-- [`crypto\mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L28495) — Compare two key owner identifiers.
-- [`crypto\mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L28713) — Register a key that is already present in a secure element.
-- [`crypto\mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L28793) — Compare two key identifiers.
-- [`crypto\mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L28795) — Utility to initialize a key identifier at runtime.
-- [`crypto\psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L28842) — Remove the slot number attribute from a key attribute structure.
-- [`crypto\psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L28844) — Make a copy of a key.
-- [`crypto\psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L28854) — Export a key in binary format.
-- [`crypto\psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L28855) — Export a public key or the public part of a key pair in binary format.
-- [`crypto\psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L28856)
-- [`crypto\psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L28857) — Generate a key or key pair.
-- [`crypto\psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L28858) — Generate a key or key pair using custom production parameters.
-- [`crypto\psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L28859)
-- [`crypto\psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L28880) — Import a key in binary format.
-- [`crypto\psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L28911) — Open a handle to an existing persistent key.
-- [`crypto\psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L28931) — Remove non-essential copies of key material from memory.
+- [`crypto\crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L280) — Create a key from the provided secret or passphrase.
+- [`crypto\mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L9321) — Compare two key owner identifiers.
+- [`crypto\mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L14712) — Register a key that is already present in a secure element.
+- [`crypto\mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L16516) — Compare two key identifiers.
+- [`crypto\mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L14182) — Utility to initialize a key identifier at runtime.
+- [`crypto\psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L14717) — Remove the slot number attribute from a key attribute structure.
+- [`crypto\psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L13911) — Make a copy of a key.
+- [`crypto\psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L13925) — Export a key in binary format.
+- [`crypto\psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L13930) — Export a public key or the public part of a key pair in binary format.
+- [`crypto\psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L16456)
+- [`crypto\psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L14768) — Generate a key or key pair.
+- [`crypto\psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L11202) — Generate a key or key pair using custom production parameters.
+- [`crypto\psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12374)
+- [`crypto\psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L12348) — Import a key in binary format.
+- [`crypto\psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L13859) — Open a handle to an existing persistent key.
+- [`crypto\psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L16536) — Remove non-essential copies of key material from memory.
 
 ### Settings and callbacks
 
@@ -192,16 +192,16 @@ Settings control subsequent work; a callback connects an event to an application
 | `alg`, `alg2`, `bits`, `type`, `usage_flags` | Algorithms, key width in bits, type and permitted operations use the corresponding PSA constants. |
 | `lifetime`, `slot_number`, `data`, `data_length` | Lifetime/slot selects storage; domain parameters use a buffer with a byte length. |
 
-- [`crypto\mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L28757) — Set the owner identifier of a key.
-- [`crypto\psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L28938) — Declare the permitted algorithm policy for a key.
-- [`crypto\psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L28939) — Declare the size of a key.
-- [`crypto\psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L28940)
-- [`crypto\psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L28941) — Declare the enrollment algorithm for a key.
-- [`crypto\psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L28942) — Declare a key as persistent and set its key identifier.
-- [`crypto\psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L28943) — Set the location of a persistent key.
-- [`crypto\psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L28944) — Choose the slot number where a key is stored.
-- [`crypto\psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L28945) — Declare the type of a key.
-- [`crypto\psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L28946) — Declare usage flags for a key.
+- [`crypto\mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L9613) — Set the owner identifier of a key.
+- [`crypto\psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L13507) — Declare the permitted algorithm policy for a key.
+- [`crypto\psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L12943) — Declare the size of a key.
+- [`crypto\psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L13441)
+- [`crypto\psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L13518) — Declare the enrollment algorithm for a key.
+- [`crypto\psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L13529) — Declare a key as persistent and set its key identifier.
+- [`crypto\psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L13540) — Set the location of a persistent key.
+- [`crypto\psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L13752) — Choose the slot number where a key is stored.
+- [`crypto\psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L13427) — Declare the type of a key.
+- [`crypto\psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L13551) — Declare usage flags for a key.
 
 ### Completion and release
 
@@ -209,8 +209,8 @@ Completion operations close an exchange or release resources owned by an object.
 
 `handle` is closed with psa_close_key; `key` is destroyed with psa_destroy_key. These are distinct operations on a handle and the key itself.
 
-- [`crypto\psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L28843) — Close a key handle.
-- [`crypto\psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L28853)
+- [`crypto\psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L16490) — Close a key handle.
+- [`crypto\psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L16531)
 
 ### State preparation and reset
 
@@ -218,9 +218,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
 Init functions take no arguments and return an empty attributes/policy value. In reset, `attributes` is the mutable object whose properties are cleared.
 
-- [`crypto\psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L28883)
-- [`crypto\psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L28901)
-- [`crypto\psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L28937) — Reset a key attribute structure to a freshly initialized state.
+- [`crypto\psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L14242)
+- [`crypto\psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L14252)
+- [`crypto\psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L14757) — Reset a key attribute structure to a freshly initialized state.
 
 <a id="purpose-encapsulation"></a>
 ## Key encapsulation
@@ -236,36 +236,36 @@ The following methods operate on the selected family’s state and data.
 | `seed` | A seed selects deterministic pair creation or encapsulation; its size depends on the selected variant and operation. |
 | publickeybytes / secretkeybytes / ciphertextbytes / sharedsecretbytes / seedbytes | These queries take no arguments and return byte sizes for their family. |
 
-- [`crypto\crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27771)
-- [`crypto\crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L27772)
-- [`crypto\crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L27773)
-- [`crypto\crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L27774)
-- [`crypto\crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27775)
-- [`crypto\crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L27776)
-- [`crypto\crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L27777)
-- [`crypto\crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L27778)
-- [`crypto\crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L27779)
-- [`crypto\crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L27780)
-- [`crypto\crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L27781)
-- [`crypto\crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L27782)
-- [`crypto\crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27783)
-- [`crypto\crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27784)
-- [`crypto\crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L27785)
-- [`crypto\crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L27786)
-- [`crypto\crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L27787)
-- [`crypto\crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L27788)
-- [`crypto\crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27789)
-- [`crypto\crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27790)
-- [`crypto\crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27791)
-- [`crypto\crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L27792)
-- [`crypto\crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L27793)
-- [`crypto\crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L27794)
-- [`crypto\crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L27795)
-- [`crypto\crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L27796)
-- [`crypto\crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L27797)
-- [`crypto\crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L27798)
-- [`crypto\crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27799)
-- [`crypto\crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27800)
+- [`crypto\crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5325)
+- [`crypto\crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4706)
+- [`crypto\crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4282)
+- [`crypto\crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4464)
+- [`crypto\crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5327)
+- [`crypto\crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4248)
+- [`crypto\crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L3912)
+- [`crypto\crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L3930)
+- [`crypto\crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4161)
+- [`crypto\crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L5329)
+- [`crypto\crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L5331)
+- [`crypto\crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4183)
+- [`crypto\crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5333)
+- [`crypto\crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5335)
+- [`crypto\crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L3788)
+- [`crypto\crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L5337)
+- [`crypto\crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L5339)
+- [`crypto\crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4511)
+- [`crypto\crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5341)
+- [`crypto\crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5343)
+- [`crypto\crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5345)
+- [`crypto\crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4253)
+- [`crypto\crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L3917)
+- [`crypto\crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L3935)
+- [`crypto\crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4166)
+- [`crypto\crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L5347)
+- [`crypto\crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L5349)
+- [`crypto\crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4188)
+- [`crypto\crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5351)
+- [`crypto\crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5353)
 
 <a id="purpose-key-wrap"></a>
 ## Key wrapping
@@ -279,12 +279,12 @@ Key wrapping protects key material for storage or transfer under another key.
 | `output`, `out_size`, `out_len` | The output buffer has out_size bytes; out_len receives the size of the recovered key material or wrapped result. |
 | `verbose` | A nonzero value enables detailed self-test output. |
 
-- [`crypto\mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L28598) — This function releases and clears the specified key wrapping context and underlying cipher sub-context.
-- [`crypto\mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L28599) — This function initializes the specified key wrapping context to make references valid and prepare the context for mbedtls_nist_kw_setkey() or mbedtls_nist_kw_free().
-- [`crypto\mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L28600) — The key wrapping checkup routine.
-- [`crypto\mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L28601) — This function initializes the key wrapping context set in the ctx parameter and sets the encryption key.
-- [`crypto\mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L28602) — This function decrypts a buffer using key wrapping.
-- [`crypto\mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L28603) — This function encrypts a buffer using key wrapping.
+- [`crypto\mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L15161) — This function releases and clears the specified key wrapping context and underlying cipher sub-context.
+- [`crypto\mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L15166) — This function initializes the specified key wrapping context to make references valid and prepare the context for mbedtls_nist_kw_setkey() or mbedtls_nist_kw_free().
+- [`crypto\mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L16624) — The key wrapping checkup routine.
+- [`crypto\mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L10659) — This function initializes the key wrapping context set in the ctx parameter and sets the encryption key.
+- [`crypto\mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L10625) — This function decrypts a buffer using key wrapping.
+- [`crypto\mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L10630) — This function encrypts a buffer using key wrapping.
 
 <a id="purpose-big-integers"></a>
 ## Multiple-precision arithmetic
@@ -304,46 +304,46 @@ The following methods operate on the selected family’s state and data.
 | `swap`, `r`, `ret`, `verbose` | Swap controls conditional swapping; r/ret receives specific check results, and verbose enables self-test output. |
 | `count`, `p`, `fout` | `count` is the MPI shift distance in bits. For `write_file`, `p` is the prefix and `fout` the output stream; `fout = NULL` selects standard output. |
 
-- [`crypto\mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L28549) — Perform an unsigned addition of MPIs: X = \|A\| + \|B\|
-- [`crypto\mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L28550) — Perform a signed addition of an MPI and an integer: X = A + b
-- [`crypto\mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L28551) — Perform a signed addition of MPIs: X = A + B
-- [`crypto\mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L28552) — Return the number of bits up to and including the most significant bit of value 1.
-- [`crypto\mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L28553) — Compare the absolute values of two MPIs.
-- [`crypto\mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L28554) — Compare an MPI with an integer.
-- [`crypto\mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L28555)
-- [`crypto\mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L28556) — Make a copy of an MPI.
-- [`crypto\mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L28557) — Perform a division with remainder of an MPI by an integer: A = Q * b + R
-- [`crypto\mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L28558) — Perform a division with remainder of two MPIs: A = Q * B + R
-- [`crypto\mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L28559) — Perform a modular exponentiation: X = A^E mod N
-- [`crypto\mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L28560) — Fill an MPI with a number of random bytes.
-- [`crypto\mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L28562) — Compute the greatest common divisor: G = gcd(A, B)
-- [`crypto\mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L28563) — Generate a prime number.
-- [`crypto\mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L28565) — Enlarge an MPI to the specified number of limbs.
-- [`crypto\mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L28567) — Compute the modular inverse: X = A^-1 mod N
-- [`crypto\mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L28569) — Return the number of bits of value 0 before the least significant bit of value 1.
-- [`crypto\mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L28571) — Check if an MPI is less than the other in constant time.
-- [`crypto\mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L28572) — Perform a modular reduction with respect to an integer. r = A mod b
-- [`crypto\mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L28573) — Perform a modular reduction.
-- [`crypto\mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L28574) — Perform a multiplication of an MPI with an unsigned integer: X = A * b
-- [`crypto\mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L28575) — Perform a multiplication of two MPIs: X = A * B
-- [`crypto\mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L28576) — Generate a random number uniformly in a range.
-- [`crypto\mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L28577) — Import an MPI from unsigned big endian binary data.
-- [`crypto\mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L28578) — Import X from unsigned binary data, little endian
-- [`crypto\mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L28579) — Read an MPI from a line in an opened file.
-- [`crypto\mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L28580) — Import an MPI from an ASCII string.
-- [`crypto\mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L28582) — Perform a safe conditional swap which doesn't reveal whether the condition was true or not.
-- [`crypto\mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L28583)
-- [`crypto\mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L28585) — Perform a left-shift on an MPI: X <<= count
-- [`crypto\mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L28586) — Perform a right-shift on an MPI: X >>= count
-- [`crypto\mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L28587) — This function resizes an MPI downwards, keeping at least the specified number of limbs.
-- [`crypto\mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L28589) — Perform an unsigned subtraction of MPIs: X = \|A\| - \|B\|
-- [`crypto\mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L28590) — Perform a signed subtraction of an MPI and an integer: X = A - b
-- [`crypto\mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L28591) — Perform a signed subtraction of MPIs: X = A - B
-- [`crypto\mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L28592) — Swap the contents of two MPIs.
-- [`crypto\mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L28593) — Export X into unsigned binary data, big endian.
-- [`crypto\mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L28594) — Export X into unsigned binary data, little endian.
-- [`crypto\mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L28595) — Export an MPI into an opened file.
-- [`crypto\mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L28596) — Export an MPI to an ASCII string.
+- [`crypto\mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L14607) — Perform an unsigned addition of MPIs: X = \|A\| + \|B\|
+- [`crypto\mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L10899) — Perform a signed addition of an MPI and an integer: X = A + b
+- [`crypto\mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L14612) — Perform a signed addition of MPIs: X = A + B
+- [`crypto\mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L14575) — Return the number of bits up to and including the most significant bit of value 1.
+- [`crypto\mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L14664) — Compare the absolute values of two MPIs.
+- [`crypto\mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L10428) — Compare an MPI with an integer.
+- [`crypto\mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L14669)
+- [`crypto\mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L14674) — Make a copy of an MPI.
+- [`crypto\mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L11171) — Perform a division with remainder of an MPI by an integer: A = Q * b + R
+- [`crypto\mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L14553) — Perform a division with remainder of two MPIs: A = Q * B + R
+- [`crypto\mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L14641) — Perform a modular exponentiation: X = A^E mod N
+- [`crypto\mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L13069) — Fill an MPI with a number of random bytes.
+- [`crypto\mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L14524) — Compute the greatest common divisor: G = gcd(A, B)
+- [`crypto\mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L13055) — Generate a prime number.
+- [`crypto\mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L12916) — Enlarge an MPI to the specified number of limbs.
+- [`crypto\mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L14653) — Compute the modular inverse: X = A^-1 mod N
+- [`crypto\mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L14590) — Return the number of bits of value 0 before the least significant bit of value 1.
+- [`crypto\mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L14691) — Check if an MPI is less than the other in constant time.
+- [`crypto\mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L10933) — Perform a modular reduction with respect to an integer. r = A mod b
+- [`crypto\mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L14565) — Perform a modular reduction.
+- [`crypto\mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L10904) — Perform a multiplication of an MPI with an unsigned integer: X = A * b
+- [`crypto\mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L14617) — Perform a multiplication of two MPIs: X = A * B
+- [`crypto\mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L10542) — Generate a random number uniformly in a range.
+- [`crypto\mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L11525) — Import an MPI from unsigned big endian binary data.
+- [`crypto\mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L11530) — Import X from unsigned binary data, little endian
+- [`crypto\mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L9789) — Read an MPI from a line in an opened file.
+- [`crypto\mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L9801) — Import an MPI from an ASCII string.
+- [`crypto\mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L12798) — Perform a safe conditional swap which doesn't reveal whether the condition was true or not.
+- [`crypto\mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L16622)
+- [`crypto\mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L12900) — Perform a left-shift on an MPI: X <<= count
+- [`crypto\mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L12905) — Perform a right-shift on an MPI: X >>= count
+- [`crypto\mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L12921) — This function resizes an MPI downwards, keeping at least the specified number of limbs.
+- [`crypto\mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L14622) — Perform an unsigned subtraction of MPIs: X = \|A\| - \|B\|
+- [`crypto\mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L10909) — Perform a signed subtraction of an MPI and an integer: X = A - b
+- [`crypto\mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L14627) — Perform a signed subtraction of MPIs: X = A - B
+- [`crypto\mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L14679) — Swap the contents of two MPIs.
+- [`crypto\mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L11535) — Export X into unsigned binary data, big endian.
+- [`crypto\mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L11540) — Export X into unsigned binary data, little endian.
+- [`crypto\mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L10886) — Export an MPI into an opened file.
+- [`crypto\mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L9915) — Export an MPI to an ASCII string.
 
 ### Completion and release
 
@@ -351,7 +351,7 @@ Completion operations close an exchange or release resources owned by an object.
 
 `X` is the MPI object whose storage is released by mbedtls_mpi_free.
 
-- [`crypto\mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L28561) — This function frees the components of an MPI context.
+- [`crypto\mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L14580) — This function frees the components of an MPI context.
 
 ### State and parameter queries
 
@@ -362,9 +362,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `X`, `pos` | X is the integer to inspect; get_bit returns the bit numbered pos, and size returns binary-representation size in bytes. |
 | `rounds`, `f_rng`, `p_rng` | Primality testing uses the supplied round count and an RNG with its state. |
 
-- [`crypto\mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L28564) — Get a specific bit from an MPI.
-- [`crypto\mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L28568)
-- [`crypto\mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L28588) — Return the total size of an MPI value in bytes.
+- [`crypto\mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L12932) — Get a specific bit from an MPI.
+- [`crypto\mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L9704)
+- [`crypto\mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L14595) — Return the total size of an MPI value in bytes.
 
 ### State preparation and reset
 
@@ -372,7 +372,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `X` is storage for an MPI object; init prepares an empty integer.
 
-- [`crypto\mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L28566) — Initialize an MPI context.
+- [`crypto\mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L14585) — Initialize an MPI context.
 
 ### Settings and callbacks
 
@@ -383,8 +383,8 @@ Settings control subsequent work; a callback connects an event to an application
 | `X`, `z` | Lset writes integer value z to MPI X. |
 | `pos`, `val` | Set_bit sets the bit of X numbered pos; val is 0 or 1. |
 
-- [`crypto\mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L28570) — Store integer value in MPI.
-- [`crypto\mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L28584) — Modify a specific bit in an MPI.
+- [`crypto\mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L10433) — Store integer value in MPI.
+- [`crypto\mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L13415) — Modify a specific bit in an MPI.
 
 <a id="purpose-session-identity"></a>
 ## Secure session identifiers
@@ -393,6 +393,6 @@ These operations associate identifiers and parameters with a particular protecte
 
 `session` is the mbedtls_ssl_session whose session-ID buffer is queried.
 
-- [`crypto\char`](../../docs/core_catalog/bindings/crypto.lm2#L27374) — Get the session-id buffer.
+- [`crypto\char`](../../docs/core_catalog/bindings/crypto.lm2#L14511) — Get the session-id buffer.
 
 [All operator groups](../operators.en.md)

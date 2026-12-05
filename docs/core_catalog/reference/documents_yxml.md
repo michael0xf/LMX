@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/documents_yxml.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\markup](../bindings/document.lm2#L82140).
+Адаптеры: [document\markup](../bindings/document.lm2#L74209).
 
 Версия: `66507906673b`.
 Записей: **4**; кандидатов вызова: **4**; scalar prototypes: **0**.

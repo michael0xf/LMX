@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/text_hash_extra_libdivsufsort.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [text\search](../bindings/text.lm2#L10189).
+Адаптеры: [text\search](../bindings/text.lm2#L9142).
 
 Версия: `2.0.2-1; pinned upstream commit`.
 Записей: **16**; кандидатов вызова: **16**; scalar prototypes: **0**.

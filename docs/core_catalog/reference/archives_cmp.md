@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/archives_cmp.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\binary](../bindings/document.lm2#L542).
+Адаптеры: [document\binary](../bindings/document.lm2#L479).
 
 Версия: `v20`.
 Записей: **178**; кандидатов вызова: **170**; scalar prototypes: **0**.

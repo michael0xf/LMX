@@ -10,7 +10,7 @@ Group: `image\hdf5`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L81933) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
+| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73621) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
 
 ## Contents
 
@@ -30,11 +30,11 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
 | `buffer` | Pixels: input when creating an image and output when reading it. |
 | `width`, `height`, `planes`, `interlace`, `npals` | Dimensions, component-plane count, component layout and number of linked palettes. Information queries fill these outputs. |
 
-- [`image\hdf5\H5IMget_image_info`](../../docs/core_catalog/bindings/image.lm2#L82216) — H5IMget_image_info() gets information about an image named dset_name attached to the file or group specified by the identifier loc_id.
-- [`image\hdf5\H5IMis_image`](../../docs/core_catalog/bindings/image.lm2#L82220) — H5IMis_image() inquires if a dataset named dset_name, attached to the file or group specified by the identifier loc_id, is an image based on the HDF5 Image and Palette Specification.
-- [`image\hdf5\H5IMmake_image_24bit`](../../docs/core_catalog/bindings/image.lm2#L82223) — H5IMmake_image_24bit() creates and writes a dataset named dset_name attached to the file or group specified by the identifier loc_id.
-- [`image\hdf5\H5IMmake_image_8bit`](../../docs/core_catalog/bindings/image.lm2#L82224) — H5IMmake_image_8bit() creates and writes a dataset named dset_name attached to the file or group specified by the identifier loc_id.
-- [`image\hdf5\H5IMread_image`](../../docs/core_catalog/bindings/image.lm2#L82226) — H5IMread_image() reads a dataset named dset_name attached to the file or group specified by the identifier loc_id.
+- [`image\hdf5\H5IMget_image_info`](../../docs/core_catalog/bindings/image.lm2#L73677) — H5IMget_image_info() gets information about an image named dset_name attached to the file or group specified by the identifier loc_id.
+- [`image\hdf5\H5IMis_image`](../../docs/core_catalog/bindings/image.lm2#L73628) — H5IMis_image() inquires if a dataset named dset_name, attached to the file or group specified by the identifier loc_id, is an image based on the HDF5 Image and Palette Specification.
+- [`image\hdf5\H5IMmake_image_24bit`](../../docs/core_catalog/bindings/image.lm2#L73749) — H5IMmake_image_24bit() creates and writes a dataset named dset_name attached to the file or group specified by the identifier loc_id.
+- [`image\hdf5\H5IMmake_image_8bit`](../../docs/core_catalog/bindings/image.lm2#L73764) — H5IMmake_image_8bit() creates and writes a dataset named dset_name attached to the file or group specified by the identifier loc_id.
+- [`image\hdf5\H5IMread_image`](../../docs/core_catalog/bindings/image.lm2#L73704) — H5IMread_image() reads a dataset named dset_name attached to the file or group specified by the identifier loc_id.
 
 <a id="purpose-palettes"></a>
 ## Palettes
@@ -57,12 +57,12 @@ IndexedImage:
 | `pal_data`, `pal_dims` | Color array and palette dimensions: entry count and color-component count. |
 | `pal_number`, `npals` | Linked-palette index and output palette count. |
 
-- [`image\hdf5\H5IMget_npalettes`](../../docs/core_catalog/bindings/image.lm2#L82217) — H5IMget_npalettes() gets the number of palettes associated to an image specified by image_name.
-- [`image\hdf5\H5IMget_palette`](../../docs/core_catalog/bindings/image.lm2#L82218) — H5IMget_palette() gets the palette dataset identified by pal_number (a zero based index) associated to an image specified by image_name.
-- [`image\hdf5\H5IMget_palette_info`](../../docs/core_catalog/bindings/image.lm2#L82219) — H5IMget_palette_info() gets the dimensions of the palette dataset identified by pal_number (a zero based index) associated to an image specified by image_name.
-- [`image\hdf5\H5IMis_palette`](../../docs/core_catalog/bindings/image.lm2#L82221) — H5IMis_palette() inquires if a dataset named dset_name, attached to the file or group specified by the identifier loc_id, is a palette based on the HDF5 Image and Palette Specification.
-- [`image\hdf5\H5IMlink_palette`](../../docs/core_catalog/bindings/image.lm2#L82222) — H5IMlink_palette() attaches a palette named pal_name to an image specified by image_name.
-- [`image\hdf5\H5IMmake_palette`](../../docs/core_catalog/bindings/image.lm2#L82225) — H5IMmake_palette() creates and writes a dataset named pal_name.
-- [`image\hdf5\H5IMunlink_palette`](../../docs/core_catalog/bindings/image.lm2#L82227) — H5IMunlink_palette() detaches a palette from an image specified by image_name.
+- [`image\hdf5\H5IMget_npalettes`](../../docs/core_catalog/bindings/image.lm2#L73716) — H5IMget_npalettes() gets the number of palettes associated to an image specified by image_name.
+- [`image\hdf5\H5IMget_palette`](../../docs/core_catalog/bindings/image.lm2#L73647) — H5IMget_palette() gets the palette dataset identified by pal_number (a zero based index) associated to an image specified by image_name.
+- [`image\hdf5\H5IMget_palette_info`](../../docs/core_catalog/bindings/image.lm2#L73660) — H5IMget_palette_info() gets the dimensions of the palette dataset identified by pal_number (a zero based index) associated to an image specified by image_name.
+- [`image\hdf5\H5IMis_palette`](../../docs/core_catalog/bindings/image.lm2#L73633) — H5IMis_palette() inquires if a dataset named dset_name, attached to the file or group specified by the identifier loc_id, is a palette based on the HDF5 Image and Palette Specification.
+- [`image\hdf5\H5IMlink_palette`](../../docs/core_catalog/bindings/image.lm2#L73728) — H5IMlink_palette() attaches a palette named pal_name to an image specified by image_name.
+- [`image\hdf5\H5IMmake_palette`](../../docs/core_catalog/bindings/image.lm2#L73691) — H5IMmake_palette() creates and writes a dataset named pal_name.
+- [`image\hdf5\H5IMunlink_palette`](../../docs/core_catalog/bindings/image.lm2#L73733) — H5IMunlink_palette() detaches a palette from an image specified by image_name.
 
 [All operator groups](../operators.en.md)

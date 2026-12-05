@@ -10,9 +10,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SQLite | [Справка](../../docs/core_catalog/bindings/base_sqlite3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L30562) | Встраиваемые SQL-базы, подготовленные запросы, транзакции и расширения. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L26258) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| libpq | [Справка](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L27009) | Подключение к PostgreSQL, выполнение SQL-запросов и чтение результатов. |
+| SQLite | [Справка](../../docs/core_catalog/bindings/base_sqlite3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L27482) | Встраиваемые SQL-базы, подготовленные запросы, транзакции и расширения. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L23622) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| libpq | [Справка](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L24309) | Подключение к PostgreSQL, выполнение SQL-запросов и чтение результатов. |
 
 <a id="adapter-examples"></a>
 ## Примеры адаптеров на LMX
@@ -54,42 +54,42 @@
 | `nargs`, `args`, `nrows`, `res` | Аргументы запроса и места для результата: число изменённых строк, объект результата или плоская таблица SQLite с размерами. |
 | `prepFlags`, `callback`, `errmsg`, `pContext`, `xDestructor`, `label`, `random` | Флаги подготовки, обработчик строк и его состояние; errmsg получает текст ошибки. Label именует подготовленный запрос APR, random выбирает способ доступа к строкам. |
 
-- [`db\sql\PQcancelReset`](../../docs/core_catalog/bindings/db.lm2#L37575)
-- [`db\sql\PQclosePrepared`](../../docs/core_catalog/bindings/db.lm2#L37583)
-- [`db\sql\PQdescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L37604)
-- [`db\sql\PQexec`](../../docs/core_catalog/bindings/db.lm2#L37619)
-- [`db\sql\PQexecPrepared`](../../docs/core_catalog/bindings/db.lm2#L37621)
-- [`db\sql\PQprepare`](../../docs/core_catalog/bindings/db.lm2#L37679)
-- [`db\sql\PQsendClosePrepared`](../../docs/core_catalog/bindings/db.lm2#L37703)
-- [`db\sql\PQsendDescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L37705)
-- [`db\sql\PQsendPrepare`](../../docs/core_catalog/bindings/db.lm2#L37708)
-- [`db\sql\PQsendQuery`](../../docs/core_catalog/bindings/db.lm2#L37709)
-- [`db\sql\PQsendQueryPrepared`](../../docs/core_catalog/bindings/db.lm2#L37711)
-- [`db\sql\dbd_pquery`](../../docs/core_catalog/bindings/db.lm2#L37853)
-- [`db\sql\dbd_prepare`](../../docs/core_catalog/bindings/db.lm2#L37854)
-- [`db\sql\dbd_pselect`](../../docs/core_catalog/bindings/db.lm2#L37855)
-- [`db\sql\dbd_query`](../../docs/core_catalog/bindings/db.lm2#L37860)
-- [`db\sql\exec`](../../docs/core_catalog/bindings/db.lm2#L37877) — Выполнить запрос за один вызов.
-- [`db\sql\finalize`](../../docs/core_catalog/bindings/db.lm2#L37886) — Удалить объект подготовленного SQL-запроса.
-- [`db\sql\next_stmt`](../../docs/core_catalog/bindings/db.lm2#L37939) — Найти следующий подготовленный SQL-запрос.
-- [`db\sql\prepare`](../../docs/core_catalog/bindings/db.lm2#L37950) — Скомпилировать SQL-запрос.
-- [`db\sql\prepare16`](../../docs/core_catalog/bindings/db.lm2#L37951)
-- [`db\sql\prepare16_v2`](../../docs/core_catalog/bindings/db.lm2#L37952)
-- [`db\sql\prepare16_v3`](../../docs/core_catalog/bindings/db.lm2#L37953)
-- [`db\sql\prepare_v2`](../../docs/core_catalog/bindings/db.lm2#L37954)
-- [`db\sql\prepare_v3`](../../docs/core_catalog/bindings/db.lm2#L37955)
-- [`db\sql\reset`](../../docs/core_catalog/bindings/db.lm2#L37968) — Сбросить объект подготовленного SQL-запроса.
-- [`db\sql\rtree_query_callback`](../../docs/core_catalog/bindings/db.lm2#L37994)
-- [`db\sql\step`](../../docs/core_catalog/bindings/db.lm2#L38075) — Выполнить шаг SQL-запроса.
-- [`db\sql\stmt_busy`](../../docs/core_catalog/bindings/db.lm2#L38076) — Проверить, был ли сброшен подготовленный SQL-запрос.
-- [`db\sql\stmt_explain`](../../docs/core_catalog/bindings/db.lm2#L38077) — Изменить настройку `EXPLAIN` подготовленного SQL-запроса.
-- [`db\sql\stmt_isexplain`](../../docs/core_catalog/bindings/db.lm2#L38078) — Получить настройку `EXPLAIN` подготовленного SQL-запроса.
-- [`db\sql\stmt_readonly`](../../docs/core_catalog/bindings/db.lm2#L38079) — Проверить, изменяет ли SQL-запрос базу данных.
-- [`db\sql\stmt_scanstatus`](../../docs/core_catalog/bindings/db.lm2#L38080) — Получить состояние сканирования подготовленного SQL-запроса.
-- [`db\sql\stmt_scanstatus_reset`](../../docs/core_catalog/bindings/db.lm2#L38081) — Обнулить счётчики состояния сканирования.
-- [`db\sql\stmt_scanstatus_v2`](../../docs/core_catalog/bindings/db.lm2#L38082)
-- [`db\sql\stmt_status`](../../docs/core_catalog/bindings/db.lm2#L38083) — Получить состояние подготовленного SQL-запроса.
-- [`db\sql\str_reset`](../../docs/core_catalog/bindings/db.lm2#L38093)
+- [`db\sql\PQcancelReset`](../../docs/core_catalog/bindings/db.lm2#L25208)
+- [`db\sql\PQclosePrepared`](../../docs/core_catalog/bindings/db.lm2#L25626)
+- [`db\sql\PQdescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L25631)
+- [`db\sql\PQexec`](../../docs/core_catalog/bindings/db.lm2#L25599)
+- [`db\sql\PQexecPrepared`](../../docs/core_catalog/bindings/db.lm2#L24983)
+- [`db\sql\PQprepare`](../../docs/core_catalog/bindings/db.lm2#L25031)
+- [`db\sql\PQsendClosePrepared`](../../docs/core_catalog/bindings/db.lm2#L25636)
+- [`db\sql\PQsendDescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L25641)
+- [`db\sql\PQsendPrepare`](../../docs/core_catalog/bindings/db.lm2#L25036)
+- [`db\sql\PQsendQuery`](../../docs/core_catalog/bindings/db.lm2#L25604)
+- [`db\sql\PQsendQueryPrepared`](../../docs/core_catalog/bindings/db.lm2#L24988)
+- [`db\sql\dbd_pquery`](../../docs/core_catalog/bindings/db.lm2#L23774)
+- [`db\sql\dbd_prepare`](../../docs/core_catalog/bindings/db.lm2#L23901)
+- [`db\sql\dbd_pselect`](../../docs/core_catalog/bindings/db.lm2#L23699)
+- [`db\sql\dbd_query`](../../docs/core_catalog/bindings/db.lm2#L23846)
+- [`db\sql\exec`](../../docs/core_catalog/bindings/db.lm2#L29371) — Выполнить запрос за один вызов.
+- [`db\sql\finalize`](../../docs/core_catalog/bindings/db.lm2#L30500) — Удалить объект подготовленного SQL-запроса.
+- [`db\sql\next_stmt`](../../docs/core_catalog/bindings/db.lm2#L30337) — Найти следующий подготовленный SQL-запрос.
+- [`db\sql\prepare`](../../docs/core_catalog/bindings/db.lm2#L29148) — Скомпилировать SQL-запрос.
+- [`db\sql\prepare16`](../../docs/core_catalog/bindings/db.lm2#L29153)
+- [`db\sql\prepare16_v2`](../../docs/core_catalog/bindings/db.lm2#L29158)
+- [`db\sql\prepare16_v3`](../../docs/core_catalog/bindings/db.lm2#L29276)
+- [`db\sql\prepare_v2`](../../docs/core_catalog/bindings/db.lm2#L29163)
+- [`db\sql\prepare_v3`](../../docs/core_catalog/bindings/db.lm2#L29281)
+- [`db\sql\reset`](../../docs/core_catalog/bindings/db.lm2#L30510) — Сбросить объект подготовленного SQL-запроса.
+- [`db\sql\rtree_query_callback`](../../docs/core_catalog/bindings/db.lm2#L29417)
+- [`db\sql\step`](../../docs/core_catalog/bindings/db.lm2#L29837) — Выполнить шаг SQL-запроса.
+- [`db\sql\stmt_busy`](../../docs/core_catalog/bindings/db.lm2#L29842) — Проверить, был ли сброшен подготовленный SQL-запрос.
+- [`db\sql\stmt_explain`](../../docs/core_catalog/bindings/db.lm2#L28063) — Изменить настройку `EXPLAIN` подготовленного SQL-запроса.
+- [`db\sql\stmt_isexplain`](../../docs/core_catalog/bindings/db.lm2#L30520) — Получить настройку `EXPLAIN` подготовленного SQL-запроса.
+- [`db\sql\stmt_readonly`](../../docs/core_catalog/bindings/db.lm2#L30525) — Проверить, изменяет ли SQL-запрос базу данных.
+- [`db\sql\stmt_scanstatus`](../../docs/core_catalog/bindings/db.lm2#L28253) — Получить состояние сканирования подготовленного SQL-запроса.
+- [`db\sql\stmt_scanstatus_reset`](../../docs/core_catalog/bindings/db.lm2#L29847) — Обнулить счётчики состояния сканирования.
+- [`db\sql\stmt_scanstatus_v2`](../../docs/core_catalog/bindings/db.lm2#L28225)
+- [`db\sql\stmt_status`](../../docs/core_catalog/bindings/db.lm2#L28196) — Получить состояние подготовленного SQL-запроса.
+- [`db\sql\str_reset`](../../docs/core_catalog/bindings/db.lm2#L29877)
 
 <a id="purpose-binding"></a>
 ## Параметры и привязка значений
@@ -105,44 +105,44 @@
 | `pStmt`, `i`, `aData`, `nData`, `mFlags`, `xDel`, `paramName`, `param_num` | Имя или индекс выбирает привязываемый параметр; aData/nData задают данные и размер, а callback освобождения определяет время жизни переданной памяти. |
 | `from`, `from_length`, `to`, `to_length`, `str`, `len`, `string`, `retbuflen` | Исходная строка и её длина для экранирования, выходной буфер или полученная строка с длиной. Error сообщает ошибку экранирования. |
 
-- [`db\sql\PQconnectStartParams`](../../docs/core_catalog/bindings/db.lm2#L37589)
-- [`db\sql\PQconnectdbParams`](../../docs/core_catalog/bindings/db.lm2#L37591)
-- [`db\sql\PQescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L37613)
-- [`db\sql\PQescapeByteaConn`](../../docs/core_catalog/bindings/db.lm2#L37614)
-- [`db\sql\PQescapeIdentifier`](../../docs/core_catalog/bindings/db.lm2#L37615)
-- [`db\sql\PQescapeLiteral`](../../docs/core_catalog/bindings/db.lm2#L37616)
-- [`db\sql\PQescapeString`](../../docs/core_catalog/bindings/db.lm2#L37617)
-- [`db\sql\PQescapeStringConn`](../../docs/core_catalog/bindings/db.lm2#L37618)
-- [`db\sql\PQexecParams`](../../docs/core_catalog/bindings/db.lm2#L37620)
-- [`db\sql\PQnparams`](../../docs/core_catalog/bindings/db.lm2#L37666)
-- [`db\sql\PQparameterStatus`](../../docs/core_catalog/bindings/db.lm2#L37671)
-- [`db\sql\PQparamtype`](../../docs/core_catalog/bindings/db.lm2#L37672)
-- [`db\sql\PQpingParams`](../../docs/core_catalog/bindings/db.lm2#L37675)
-- [`db\sql\PQsendQueryParams`](../../docs/core_catalog/bindings/db.lm2#L37710)
-- [`db\sql\PQunescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L37738)
-- [`db\sql\dbd_escape`](../../docs/core_catalog/bindings/db.lm2#L37839)
-- [`db\sql\bind_blob`](../../docs/core_catalog/bindings/db.lm2#L37751)
-- [`db\sql\bind_blob64`](../../docs/core_catalog/bindings/db.lm2#L37752)
-- [`db\sql\bind_double`](../../docs/core_catalog/bindings/db.lm2#L37753)
-- [`db\sql\bind_int`](../../docs/core_catalog/bindings/db.lm2#L37754)
-- [`db\sql\bind_int64`](../../docs/core_catalog/bindings/db.lm2#L37755)
-- [`db\sql\bind_null`](../../docs/core_catalog/bindings/db.lm2#L37756)
-- [`db\sql\bind_parameter_count`](../../docs/core_catalog/bindings/db.lm2#L37757) — Получить число параметров SQL.
-- [`db\sql\bind_parameter_index`](../../docs/core_catalog/bindings/db.lm2#L37758) — Получить индекс параметра с заданным именем.
-- [`db\sql\bind_parameter_name`](../../docs/core_catalog/bindings/db.lm2#L37759) — Получить имя параметра SQL-запроса.
-- [`db\sql\bind_pointer`](../../docs/core_catalog/bindings/db.lm2#L37760)
-- [`db\sql\bind_text`](../../docs/core_catalog/bindings/db.lm2#L37761)
-- [`db\sql\bind_text16`](../../docs/core_catalog/bindings/db.lm2#L37762)
-- [`db\sql\bind_text64`](../../docs/core_catalog/bindings/db.lm2#L37763)
-- [`db\sql\bind_value`](../../docs/core_catalog/bindings/db.lm2#L37764)
-- [`db\sql\bind_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L37765)
-- [`db\sql\bind_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L37766)
-- [`db\sql\carray_bind`](../../docs/core_catalog/bindings/db.lm2#L37776)
-- [`db\sql\carray_bind_v2`](../../docs/core_catalog/bindings/db.lm2#L37777) — Привязать значения массива к табличной функции `CARRAY`.
-- [`db\sql\clear_bindings`](../../docs/core_catalog/bindings/db.lm2#L37780) — Сбросить привязки всех параметров подготовленного SQL-запроса.
-- [`db\sql\transfer_bindings`](../../docs/core_catalog/bindings/db.lm2#L38110)
-- [`db\sql\uri_parameter`](../../docs/core_catalog/bindings/db.lm2#L38117) — Получить значения параметров URI.
-- [`db\sql\value_frombind`](../../docs/core_catalog/bindings/db.lm2#L38126)
+- [`db\sql\PQconnectStartParams`](../../docs/core_catalog/bindings/db.lm2#L24902)
+- [`db\sql\PQconnectdbParams`](../../docs/core_catalog/bindings/db.lm2#L24907)
+- [`db\sql\PQescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L25105)
+- [`db\sql\PQescapeByteaConn`](../../docs/core_catalog/bindings/db.lm2#L25080)
+- [`db\sql\PQescapeIdentifier`](../../docs/core_catalog/bindings/db.lm2#L25049)
+- [`db\sql\PQescapeLiteral`](../../docs/core_catalog/bindings/db.lm2#L25054)
+- [`db\sql\PQescapeString`](../../docs/core_catalog/bindings/db.lm2#L25066)
+- [`db\sql\PQescapeStringConn`](../../docs/core_catalog/bindings/db.lm2#L25016)
+- [`db\sql\PQexecParams`](../../docs/core_catalog/bindings/db.lm2#L24945)
+- [`db\sql\PQnparams`](../../docs/core_catalog/bindings/db.lm2#L25800)
+- [`db\sql\PQparameterStatus`](../../docs/core_catalog/bindings/db.lm2#L25549)
+- [`db\sql\PQparamtype`](../../docs/core_catalog/bindings/db.lm2#L24471)
+- [`db\sql\PQpingParams`](../../docs/core_catalog/bindings/db.lm2#L24912)
+- [`db\sql\PQsendQueryParams`](../../docs/core_catalog/bindings/db.lm2#L24950)
+- [`db\sql\PQunescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L25852)
+- [`db\sql\dbd_escape`](../../docs/core_catalog/bindings/db.lm2#L23954)
+- [`db\sql\bind_blob`](../../docs/core_catalog/bindings/db.lm2#L28527)
+- [`db\sql\bind_blob64`](../../docs/core_catalog/bindings/db.lm2#L28619)
+- [`db\sql\bind_double`](../../docs/core_catalog/bindings/db.lm2#L28118)
+- [`db\sql\bind_int`](../../docs/core_catalog/bindings/db.lm2#L28131)
+- [`db\sql\bind_int64`](../../docs/core_catalog/bindings/db.lm2#L28300)
+- [`db\sql\bind_null`](../../docs/core_catalog/bindings/db.lm2#L27822)
+- [`db\sql\bind_parameter_count`](../../docs/core_catalog/bindings/db.lm2#L29652) — Получить число параметров SQL.
+- [`db\sql\bind_parameter_index`](../../docs/core_catalog/bindings/db.lm2#L30094) — Получить индекс параметра с заданным именем.
+- [`db\sql\bind_parameter_name`](../../docs/core_catalog/bindings/db.lm2#L27827) — Получить имя параметра SQL-запроса.
+- [`db\sql\bind_pointer`](../../docs/core_catalog/bindings/db.lm2#L28604)
+- [`db\sql\bind_text`](../../docs/core_catalog/bindings/db.lm2#L28508)
+- [`db\sql\bind_text16`](../../docs/core_catalog/bindings/db.lm2#L28513)
+- [`db\sql\bind_text64`](../../docs/core_catalog/bindings/db.lm2#L28558)
+- [`db\sql\bind_value`](../../docs/core_catalog/bindings/db.lm2#L28318)
+- [`db\sql\bind_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L28148)
+- [`db\sql\bind_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L28305)
+- [`db\sql\carray_bind`](../../docs/core_catalog/bindings/db.lm2#L28493)
+- [`db\sql\carray_bind_v2`](../../docs/core_catalog/bindings/db.lm2#L28477) — Привязать значения массива к табличной функции `CARRAY`.
+- [`db\sql\clear_bindings`](../../docs/core_catalog/bindings/db.lm2#L29677) — Сбросить привязки всех параметров подготовленного SQL-запроса.
+- [`db\sql\transfer_bindings`](../../docs/core_catalog/bindings/db.lm2#L30043)
+- [`db\sql\uri_parameter`](../../docs/core_catalog/bindings/db.lm2#L27734) — Получить значения параметров URI.
+- [`db\sql\value_frombind`](../../docs/core_catalog/bindings/db.lm2#L29942)
 
 <a id="purpose-large-objects"></a>
 ## Большие объекты и потоковые данные
@@ -155,25 +155,25 @@
 | `fd`, `lobjId`, `filename`, `mode` | Идентификатор большого объекта PostgreSQL и дескриптор после lo_open; mode задаёт доступ, filename — файл импорта или экспорта. |
 | `len`, `buf`, `offset`, `whence`, `buffer`, `nbytes`, `errormsg` | Данные и размер порции для lo/COPY; offset и whence задают перемещение. При завершении COPY errormsg передаёт серверу причину прекращения передачи. |
 
-- [`db\sql\PQputCopyData`](../../docs/core_catalog/bindings/db.lm2#L37683)
-- [`db\sql\PQputCopyEnd`](../../docs/core_catalog/bindings/db.lm2#L37684)
-- [`db\sql\PQputline`](../../docs/core_catalog/bindings/db.lm2#L37685)
-- [`db\sql\lo_close`](../../docs/core_catalog/bindings/db.lm2#L37907)
-- [`db\sql\lo_creat`](../../docs/core_catalog/bindings/db.lm2#L37908)
-- [`db\sql\lo_create`](../../docs/core_catalog/bindings/db.lm2#L37909)
-- [`db\sql\lo_export`](../../docs/core_catalog/bindings/db.lm2#L37910)
-- [`db\sql\lo_import`](../../docs/core_catalog/bindings/db.lm2#L37911)
-- [`db\sql\lo_import_with_oid`](../../docs/core_catalog/bindings/db.lm2#L37912)
-- [`db\sql\lo_lseek`](../../docs/core_catalog/bindings/db.lm2#L37913)
-- [`db\sql\lo_lseek64`](../../docs/core_catalog/bindings/db.lm2#L37914)
-- [`db\sql\lo_open`](../../docs/core_catalog/bindings/db.lm2#L37915)
-- [`db\sql\lo_read`](../../docs/core_catalog/bindings/db.lm2#L37916)
-- [`db\sql\lo_tell`](../../docs/core_catalog/bindings/db.lm2#L37917)
-- [`db\sql\lo_tell64`](../../docs/core_catalog/bindings/db.lm2#L37918)
-- [`db\sql\lo_truncate`](../../docs/core_catalog/bindings/db.lm2#L37919)
-- [`db\sql\lo_truncate64`](../../docs/core_catalog/bindings/db.lm2#L37920)
-- [`db\sql\lo_unlink`](../../docs/core_catalog/bindings/db.lm2#L37921)
-- [`db\sql\lo_write`](../../docs/core_catalog/bindings/db.lm2#L37922)
+- [`db\sql\PQputCopyData`](../../docs/core_catalog/bindings/db.lm2#L24885)
+- [`db\sql\PQputCopyEnd`](../../docs/core_catalog/bindings/db.lm2#L25527)
+- [`db\sql\PQputline`](../../docs/core_catalog/bindings/db.lm2#L25652)
+- [`db\sql\lo_close`](../../docs/core_catalog/bindings/db.lm2#L24376)
+- [`db\sql\lo_creat`](../../docs/core_catalog/bindings/db.lm2#L24408)
+- [`db\sql\lo_create`](../../docs/core_catalog/bindings/db.lm2#L24747)
+- [`db\sql\lo_export`](../../docs/core_catalog/bindings/db.lm2#L24824)
+- [`db\sql\lo_import`](../../docs/core_catalog/bindings/db.lm2#L25538)
+- [`db\sql\lo_import_with_oid`](../../docs/core_catalog/bindings/db.lm2#L25001)
+- [`db\sql\lo_lseek`](../../docs/core_catalog/bindings/db.lm2#L24567)
+- [`db\sql\lo_lseek64`](../../docs/core_catalog/bindings/db.lm2#L24530)
+- [`db\sql\lo_open`](../../docs/core_catalog/bindings/db.lm2#L24798)
+- [`db\sql\lo_read`](../../docs/core_catalog/bindings/db.lm2#L24638)
+- [`db\sql\lo_tell`](../../docs/core_catalog/bindings/db.lm2#L24381)
+- [`db\sql\lo_tell64`](../../docs/core_catalog/bindings/db.lm2#L24386)
+- [`db\sql\lo_truncate`](../../docs/core_catalog/bindings/db.lm2#L24656)
+- [`db\sql\lo_truncate64`](../../docs/core_catalog/bindings/db.lm2#L24516)
+- [`db\sql\lo_unlink`](../../docs/core_catalog/bindings/db.lm2#L24752)
+- [`db\sql\lo_write`](../../docs/core_catalog/bindings/db.lm2#L24643)
 
 <a id="purpose-extensions"></a>
 ## Пользовательские функции и расширения
@@ -187,37 +187,37 @@
 | `xStep`, `xFinal`, `xDestroy`, `xFunc`, `xCompare`, `xEntryPoint`, `xValue`, `xInverse` | Обработчики scalar/aggregate/window-функции, сравнения и освобождения состояния; xEntryPoint задаёт точку входа расширения. |
 | `zFile`, `zProc`, `pzErrMsg`, `zVfsName`, `makeDflt`, `onoff` | Имя библиотеки/точки входа и место для текста ошибки, либо имя VFS и признак выбора его по умолчанию. onoff включает соответствующую возможность. |
 
-- [`db\sql\aggregate_context`](../../docs/core_catalog/bindings/db.lm2#L37742) — Получить контекст агрегатной функции.
-- [`db\sql\aggregate_count`](../../docs/core_catalog/bindings/db.lm2#L37743)
-- [`db\sql\auto_extension`](../../docs/core_catalog/bindings/db.lm2#L37744)
-- [`db\sql\cancel_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L37775)
-- [`db\sql\collation_needed`](../../docs/core_catalog/bindings/db.lm2#L37783) — Задать callback запроса недостающих правил сравнения строк.
-- [`db\sql\collation_needed16`](../../docs/core_catalog/bindings/db.lm2#L37784)
-- [`db\sql\create_collation`](../../docs/core_catalog/bindings/db.lm2#L37813) — Задать новые правила сравнения строк.
-- [`db\sql\create_collation16`](../../docs/core_catalog/bindings/db.lm2#L37814)
-- [`db\sql\create_collation_v2`](../../docs/core_catalog/bindings/db.lm2#L37815)
-- [`db\sql\create_function`](../../docs/core_catalog/bindings/db.lm2#L37817) — Создать или переопределить SQL-функции.
-- [`db\sql\create_function16`](../../docs/core_catalog/bindings/db.lm2#L37818)
-- [`db\sql\create_function_v2`](../../docs/core_catalog/bindings/db.lm2#L37819)
-- [`db\sql\create_module`](../../docs/core_catalog/bindings/db.lm2#L37820) — Зарегистрировать реализацию виртуальной таблицы.
-- [`db\sql\create_module_v2`](../../docs/core_catalog/bindings/db.lm2#L37821)
-- [`db\sql\create_window_function`](../../docs/core_catalog/bindings/db.lm2#L37822)
-- [`db\sql\declare_vtab`](../../docs/core_catalog/bindings/db.lm2#L37867) — Объявить схему виртуальной таблицы.
-- [`db\sql\drop_modules`](../../docs/core_catalog/bindings/db.lm2#L37869) — Удалить ненужные реализации виртуальных таблиц.
-- [`db\sql\enable_load_extension`](../../docs/core_catalog/bindings/db.lm2#L37870) — Разрешить или запретить загрузку расширений.
-- [`db\sql\load_extension`](../../docs/core_catalog/bindings/db.lm2#L37923) — Загрузить расширение.
-- [`db\sql\overload_function`](../../docs/core_catalog/bindings/db.lm2#L37946) — Перегрузить функцию для виртуальной таблицы.
-- [`db\sql\reset_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L37969) — Сбросить автоматическую загрузку расширений.
-- [`db\sql\vfs_find`](../../docs/core_catalog/bindings/db.lm2#L38138) — Работа с объектами виртуальной файловой системы.
-- [`db\sql\vfs_register`](../../docs/core_catalog/bindings/db.lm2#L38139)
-- [`db\sql\vfs_unregister`](../../docs/core_catalog/bindings/db.lm2#L38140)
-- [`db\sql\vtab_collation`](../../docs/core_catalog/bindings/db.lm2#L38143) — Получить правила сравнения строк для ограничения виртуальной таблицы.
-- [`db\sql\vtab_config`](../../docs/core_catalog/bindings/db.lm2#L38144) — Настроить интерфейс виртуальной таблицы.
-- [`db\sql\vtab_distinct`](../../docs/core_catalog/bindings/db.lm2#L38145) — Проверить, использует ли запрос виртуальной таблицы `DISTINCT`.
-- [`db\sql\vtab_in`](../../docs/core_catalog/bindings/db.lm2#L38146) — Распознавать и обрабатывать ограничения `IN` в `xBestIndex`.
-- [`db\sql\vtab_in_first`](../../docs/core_catalog/bindings/db.lm2#L38147) — Найти все элементы справа от ограничения `IN`.
-- [`db\sql\vtab_in_next`](../../docs/core_catalog/bindings/db.lm2#L38148)
-- [`db\sql\vtab_nochange`](../../docs/core_catalog/bindings/db.lm2#L38149) — Определить, связан ли доступ к столбцу виртуальной таблицы с `UPDATE`.
-- [`db\sql\vtab_on_conflict`](../../docs/core_catalog/bindings/db.lm2#L38150) — Получить политику разрешения конфликтов виртуальной таблицы.
+- [`db\sql\aggregate_context`](../../docs/core_catalog/bindings/db.lm2#L27992) — Получить контекст агрегатной функции.
+- [`db\sql\aggregate_count`](../../docs/core_catalog/bindings/db.lm2#L29647)
+- [`db\sql\auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29585)
+- [`db\sql\cancel_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29590)
+- [`db\sql\collation_needed`](../../docs/core_catalog/bindings/db.lm2#L29294) — Задать callback запроса недостающих правил сравнения строк.
+- [`db\sql\collation_needed16`](../../docs/core_catalog/bindings/db.lm2#L29299)
+- [`db\sql\create_collation`](../../docs/core_catalog/bindings/db.lm2#L29194) — Задать новые правила сравнения строк.
+- [`db\sql\create_collation16`](../../docs/core_catalog/bindings/db.lm2#L29199)
+- [`db\sql\create_collation_v2`](../../docs/core_catalog/bindings/db.lm2#L29179)
+- [`db\sql\create_function`](../../docs/core_catalog/bindings/db.lm2#L29114) — Создать или переопределить SQL-функции.
+- [`db\sql\create_function16`](../../docs/core_catalog/bindings/db.lm2#L29119)
+- [`db\sql\create_function_v2`](../../docs/core_catalog/bindings/db.lm2#L29076)
+- [`db\sql\create_module`](../../docs/core_catalog/bindings/db.lm2#L30235) — Зарегистрировать реализацию виртуальной таблицы.
+- [`db\sql\create_module_v2`](../../docs/core_catalog/bindings/db.lm2#L29341)
+- [`db\sql\create_window_function`](../../docs/core_catalog/bindings/db.lm2#L29096)
+- [`db\sql\declare_vtab`](../../docs/core_catalog/bindings/db.lm2#L30105) — Объявить схему виртуальной таблицы.
+- [`db\sql\drop_modules`](../../docs/core_catalog/bindings/db.lm2#L30147) — Удалить ненужные реализации виртуальных таблиц.
+- [`db\sql\enable_load_extension`](../../docs/core_catalog/bindings/db.lm2#L28030) — Разрешить или запретить загрузку расширений.
+- [`db\sql\load_extension`](../../docs/core_catalog/bindings/db.lm2#L30222) — Загрузить расширение.
+- [`db\sql\overload_function`](../../docs/core_catalog/bindings/db.lm2#L29018) — Перегрузить функцию для виртуальной таблицы.
+- [`db\sql\reset_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L30675) — Сбросить автоматическую загрузку расширений.
+- [`db\sql\vfs_find`](../../docs/core_catalog/bindings/db.lm2#L30632) — Работа с объектами виртуальной файловой системы.
+- [`db\sql\vfs_register`](../../docs/core_catalog/bindings/db.lm2#L27959)
+- [`db\sql\vfs_unregister`](../../docs/core_catalog/bindings/db.lm2#L29997)
+- [`db\sql\vtab_collation`](../../docs/core_catalog/bindings/db.lm2#L27892) — Получить правила сравнения строк для ограничения виртуальной таблицы.
+- [`db\sql\vtab_config`](../../docs/core_catalog/bindings/db.lm2#L28092) — Настроить интерфейс виртуальной таблицы.
+- [`db\sql\vtab_distinct`](../../docs/core_catalog/bindings/db.lm2#L30002) — Проверить, использует ли запрос виртуальной таблицы `DISTINCT`.
+- [`db\sql\vtab_in`](../../docs/core_catalog/bindings/db.lm2#L28160) — Распознавать и обрабатывать ограничения `IN` в `xBestIndex`.
+- [`db\sql\vtab_in_first`](../../docs/core_catalog/bindings/db.lm2#L30536) — Найти все элементы справа от ограничения `IN`.
+- [`db\sql\vtab_in_next`](../../docs/core_catalog/bindings/db.lm2#L30541)
+- [`db\sql\vtab_nochange`](../../docs/core_catalog/bindings/db.lm2#L30007) — Определить, связан ли доступ к столбцу виртуальной таблицы с `UPDATE`.
+- [`db\sql\vtab_on_conflict`](../../docs/core_catalog/bindings/db.lm2#L30012) — Получить политику разрешения конфликтов виртуальной таблицы.
 
 [Все группы операторов](../operators.ru.md)

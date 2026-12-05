@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/graphics_sokol.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\gpu](../bindings/image.lm2#L70158).
+Адаптеры: [image\gpu](../bindings/image.lm2#L62738).
 
 Версия: `09558a100857`.
 Записей: **2293**; кандидатов вызова: **448**; scalar prototypes: **4**.

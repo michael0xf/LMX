@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/geospatial_geodesic.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [geo](../bindings/geo.lm2#L2404).
+Адаптеры: [geo](../bindings/geo.lm2#L2163).
 
 Версия: `2.2`.
 Записей: **22**; кандидатов вызова: **21**; scalar prototypes: **0**.

@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/netsurf_extra_libsvgtiny.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\svg](../bindings/image.lm2#L96747).
+Адаптеры: [image\svg](../bindings/image.lm2#L87040).
 
 Версия: `0.1.8`.
 Записей: **7**; кандидатов вызова: **3**; scalar prototypes: **0**.

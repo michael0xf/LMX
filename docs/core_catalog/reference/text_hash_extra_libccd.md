@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/text_hash_extra_libccd.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [geo\collision](../bindings/geo.lm2#L1518).
+Адаптеры: [geo\collision](../bindings/geo.lm2#L1353).
 
 Версия: `2.0 in upstream CMake; pinned upstream commit`.
 Записей: **51**; кандидатов вызова: **38**; scalar prototypes: **0**.

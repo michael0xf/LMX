@@ -12,7 +12,7 @@ Resampling changes sample rate. Interpolation increases the sample count, decima
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L5157) | Streaming filters, modulation, resampling and signal-processing primitives. |
+| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4636) | Streaming filters, modulation, resampling and signal-processing primitives. |
 
 <a id="purpose-resampling"></a>
 ## Resampling
@@ -28,10 +28,10 @@ Change sample rate through interpolation and decimation.
 | `_q` | Processing object with current settings and history; `copy` takes the original object, `reset` resets its state. |
 | `_x`, `_y` | The DDS decimator takes `2^num_stages` samples and writes one; the interpolator takes one and writes `2^num_stages`. |
 
-- [`audio\dsp\dds_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L46329) — Run DDS object as decimator
-- [`audio\dsp\dds_cccf_get_delay_decim`](../../docs/core_catalog/bindings/audio.lm2#L46331) — Get delay (samples) when running as decimator
-- [`audio\dsp\dds_cccf_get_delay_interp`](../../docs/core_catalog/bindings/audio.lm2#L46332) — Get delay (samples) when running as interpolator
-- [`audio\dsp\dds_cccf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L46335) — Run DDS object as interpolator
+- [`audio\dsp\dds_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L9606) — Run DDS object as decimator
+- [`audio\dsp\dds_cccf_get_delay_decim`](../../docs/core_catalog/bindings/audio.lm2#L15919) — Get delay (samples) when running as decimator
+- [`audio\dsp\dds_cccf_get_delay_interp`](../../docs/core_catalog/bindings/audio.lm2#L15924) — Get delay (samples) when running as interpolator
+- [`audio\dsp\dds_cccf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L7345) — Run DDS object as interpolator
 
 
 <a id="family-dsp-equalizer"></a>
@@ -42,8 +42,8 @@ Change sample rate through interpolation and decimation.
 | `_q` | Processing object with current settings and history; `copy` takes the original object, `reset` resets its state. |
 | `_x`, `_y`, `_k` | The equalizer takes `_k` input samples, advances its history and writes one output `_y`. |
 
-- [`audio\dsp\eqlms_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L46430) — Execute equalizer as decimator
-- [`audio\dsp\eqlms_rrrf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L46452) — Execute equalizer as decimator
+- [`audio\dsp\eqlms_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L9482) — Execute equalizer as decimator
+- [`audio\dsp\eqlms_rrrf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L8338) — Execute equalizer as decimator
 
 
 <a id="family-dsp-msresamp"></a>
@@ -57,63 +57,63 @@ Change sample rate through interpolation and decimation.
 | `_num_input` | Future input count used to calculate required output capacity. |
 | `_fc`, `_f0`, `_as` | Frequency/bandwidth are normalized to sample rate; attenuation `_as`/`_As` and passband ripple `_ap` are in dB. |
 
-- [`audio\dsp\msresamp2_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L47589) — Copy object including all internal objects and state
-- [`audio\dsp\msresamp2_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L47590) — Create multi-stage half-band resampler as either decimator or interpolator.
-- [`audio\dsp\msresamp2_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L47591) — Destroy multi-stage half-band resampler, freeing all internal memory
-- [`audio\dsp\msresamp2_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L47592) — Execute multi-stage resampler, M = 2^num_stages
-- [`audio\dsp\msresamp2_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L47593) — Get group delay (number of output samples)
-- [`audio\dsp\msresamp2_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L47594) — Get number of half-band resampling stages in object
-- [`audio\dsp\msresamp2_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L47595) — Get multi-stage half-band resampling rate
-- [`audio\dsp\msresamp2_cccf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L47596) — Get resampling type (LIQUID_RESAMP_DECIM, LIQUID_RESAMP_INTERP)
-- [`audio\dsp\msresamp2_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L47597) — Print msresamp object internals to stdout
-- [`audio\dsp\msresamp2_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L47598) — Reset msresamp object internal state
-- [`audio\dsp\msresamp2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L47599) — Copy object including all internal objects and state
-- [`audio\dsp\msresamp2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L47600) — Create multi-stage half-band resampler as either decimator or interpolator.
-- [`audio\dsp\msresamp2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L47601) — Destroy multi-stage half-band resampler, freeing all internal memory
-- [`audio\dsp\msresamp2_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L47602) — Execute multi-stage resampler, M = 2^num_stages
-- [`audio\dsp\msresamp2_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L47603) — Get group delay (number of output samples)
-- [`audio\dsp\msresamp2_crcf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L47604) — Get number of half-band resampling stages in object
-- [`audio\dsp\msresamp2_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L47605) — Get multi-stage half-band resampling rate
-- [`audio\dsp\msresamp2_crcf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L47606) — Get resampling type (LIQUID_RESAMP_DECIM, LIQUID_RESAMP_INTERP)
-- [`audio\dsp\msresamp2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L47607) — Print msresamp object internals to stdout
-- [`audio\dsp\msresamp2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L47608) — Reset msresamp object internal state
-- [`audio\dsp\msresamp2_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L47609) — Copy object including all internal objects and state
-- [`audio\dsp\msresamp2_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L47610) — Create multi-stage half-band resampler as either decimator or interpolator.
-- [`audio\dsp\msresamp2_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L47611) — Destroy multi-stage half-band resampler, freeing all internal memory
-- [`audio\dsp\msresamp2_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L47612) — Execute multi-stage resampler, M = 2^num_stages
-- [`audio\dsp\msresamp2_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L47613) — Get group delay (number of output samples)
-- [`audio\dsp\msresamp2_rrrf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L47614) — Get number of half-band resampling stages in object
-- [`audio\dsp\msresamp2_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L47615) — Get multi-stage half-band resampling rate
-- [`audio\dsp\msresamp2_rrrf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L47616) — Get resampling type (LIQUID_RESAMP_DECIM, LIQUID_RESAMP_INTERP)
-- [`audio\dsp\msresamp2_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L47617) — Print msresamp object internals to stdout
-- [`audio\dsp\msresamp2_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L47618) — Reset msresamp object internal state
-- [`audio\dsp\msresamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L47619) — Copy object including all internal objects and state
-- [`audio\dsp\msresamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L47620) — Create multi-stage arbitrary resampler
-- [`audio\dsp\msresamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L47621) — Destroy multi-stage arbitrary resampler
-- [`audio\dsp\msresamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L47622) — Execute multi-stage resampler on one or more input samples.
-- [`audio\dsp\msresamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L47623) — Get filter delay (output samples)
-- [`audio\dsp\msresamp_cccf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L47624) — Get the number of output samples given current state and input buffer size.
-- [`audio\dsp\msresamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L47625) — get overall resampling rate
-- [`audio\dsp\msresamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L47626) — Print msresamp object internals to stdout
-- [`audio\dsp\msresamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L47627) — Reset msresamp object internal state
-- [`audio\dsp\msresamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L47628) — Copy object including all internal objects and state
-- [`audio\dsp\msresamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L47629) — Create multi-stage arbitrary resampler
-- [`audio\dsp\msresamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L47630) — Destroy multi-stage arbitrary resampler
-- [`audio\dsp\msresamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L47631) — Execute multi-stage resampler on one or more input samples.
-- [`audio\dsp\msresamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L47632) — Get filter delay (output samples)
-- [`audio\dsp\msresamp_crcf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L47633) — Get the number of output samples given current state and input buffer size.
-- [`audio\dsp\msresamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L47634) — get overall resampling rate
-- [`audio\dsp\msresamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L47635) — Print msresamp object internals to stdout
-- [`audio\dsp\msresamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L47636) — Reset msresamp object internal state
-- [`audio\dsp\msresamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L47637) — Copy object including all internal objects and state
-- [`audio\dsp\msresamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L47638) — Create multi-stage arbitrary resampler
-- [`audio\dsp\msresamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L47639) — Destroy multi-stage arbitrary resampler
-- [`audio\dsp\msresamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L47640) — Execute multi-stage resampler on one or more input samples.
-- [`audio\dsp\msresamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L47641) — Get filter delay (output samples)
-- [`audio\dsp\msresamp_rrrf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L47642) — Get the number of output samples given current state and input buffer size.
-- [`audio\dsp\msresamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L47643) — get overall resampling rate
-- [`audio\dsp\msresamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L47644) — Print msresamp object internals to stdout
-- [`audio\dsp\msresamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L47645) — Reset msresamp object internal state
+- [`audio\dsp\msresamp2_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L17734) — Copy object including all internal objects and state
+- [`audio\dsp\msresamp2_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L5254) — Create multi-stage half-band resampler as either decimator or interpolator.
+- [`audio\dsp\msresamp2_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L17739) — Destroy multi-stage half-band resampler, freeing all internal memory
+- [`audio\dsp\msresamp2_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L9676) — Execute multi-stage resampler, M = 2^num_stages
+- [`audio\dsp\msresamp2_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L17744) — Get group delay (number of output samples)
+- [`audio\dsp\msresamp2_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L17749) — Get number of half-band resampling stages in object
+- [`audio\dsp\msresamp2_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L17754) — Get multi-stage half-band resampling rate
+- [`audio\dsp\msresamp2_cccf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L17759) — Get resampling type (LIQUID_RESAMP_DECIM, LIQUID_RESAMP_INTERP)
+- [`audio\dsp\msresamp2_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L17764) — Print msresamp object internals to stdout
+- [`audio\dsp\msresamp2_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L17769) — Reset msresamp object internal state
+- [`audio\dsp\msresamp2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L17774) — Copy object including all internal objects and state
+- [`audio\dsp\msresamp2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L5259) — Create multi-stage half-band resampler as either decimator or interpolator.
+- [`audio\dsp\msresamp2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L17779) — Destroy multi-stage half-band resampler, freeing all internal memory
+- [`audio\dsp\msresamp2_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L9681) — Execute multi-stage resampler, M = 2^num_stages
+- [`audio\dsp\msresamp2_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L17784) — Get group delay (number of output samples)
+- [`audio\dsp\msresamp2_crcf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L17789) — Get number of half-band resampling stages in object
+- [`audio\dsp\msresamp2_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L17794) — Get multi-stage half-band resampling rate
+- [`audio\dsp\msresamp2_crcf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L17799) — Get resampling type (LIQUID_RESAMP_DECIM, LIQUID_RESAMP_INTERP)
+- [`audio\dsp\msresamp2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L17804) — Print msresamp object internals to stdout
+- [`audio\dsp\msresamp2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L17809) — Reset msresamp object internal state
+- [`audio\dsp\msresamp2_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L17814) — Copy object including all internal objects and state
+- [`audio\dsp\msresamp2_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L5264) — Create multi-stage half-band resampler as either decimator or interpolator.
+- [`audio\dsp\msresamp2_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L17819) — Destroy multi-stage half-band resampler, freeing all internal memory
+- [`audio\dsp\msresamp2_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L8613) — Execute multi-stage resampler, M = 2^num_stages
+- [`audio\dsp\msresamp2_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L17824) — Get group delay (number of output samples)
+- [`audio\dsp\msresamp2_rrrf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L17829) — Get number of half-band resampling stages in object
+- [`audio\dsp\msresamp2_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L17834) — Get multi-stage half-band resampling rate
+- [`audio\dsp\msresamp2_rrrf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L17839) — Get resampling type (LIQUID_RESAMP_DECIM, LIQUID_RESAMP_INTERP)
+- [`audio\dsp\msresamp2_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L17844) — Print msresamp object internals to stdout
+- [`audio\dsp\msresamp2_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L17849) — Reset msresamp object internal state
+- [`audio\dsp\msresamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L17854) — Copy object including all internal objects and state
+- [`audio\dsp\msresamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L4791) — Create multi-stage arbitrary resampler
+- [`audio\dsp\msresamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L17859) — Destroy multi-stage arbitrary resampler
+- [`audio\dsp\msresamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L9381) — Execute multi-stage resampler on one or more input samples.
+- [`audio\dsp\msresamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L17864) — Get filter delay (output samples)
+- [`audio\dsp\msresamp_cccf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L10238) — Get the number of output samples given current state and input buffer size.
+- [`audio\dsp\msresamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L17869) — get overall resampling rate
+- [`audio\dsp\msresamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L17874) — Print msresamp object internals to stdout
+- [`audio\dsp\msresamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L17879) — Reset msresamp object internal state
+- [`audio\dsp\msresamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L17884) — Copy object including all internal objects and state
+- [`audio\dsp\msresamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L4796) — Create multi-stage arbitrary resampler
+- [`audio\dsp\msresamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L17889) — Destroy multi-stage arbitrary resampler
+- [`audio\dsp\msresamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L9386) — Execute multi-stage resampler on one or more input samples.
+- [`audio\dsp\msresamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L17894) — Get filter delay (output samples)
+- [`audio\dsp\msresamp_crcf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L10243) — Get the number of output samples given current state and input buffer size.
+- [`audio\dsp\msresamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L17899) — get overall resampling rate
+- [`audio\dsp\msresamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L17904) — Print msresamp object internals to stdout
+- [`audio\dsp\msresamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L17909) — Reset msresamp object internal state
+- [`audio\dsp\msresamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L17914) — Copy object including all internal objects and state
+- [`audio\dsp\msresamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L4801) — Create multi-stage arbitrary resampler
+- [`audio\dsp\msresamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L17919) — Destroy multi-stage arbitrary resampler
+- [`audio\dsp\msresamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L8745) — Execute multi-stage resampler on one or more input samples.
+- [`audio\dsp\msresamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L17924) — Get filter delay (output samples)
+- [`audio\dsp\msresamp_rrrf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L10248) — Get the number of output samples given current state and input buffer size.
+- [`audio\dsp\msresamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L17929) — get overall resampling rate
+- [`audio\dsp\msresamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L17934) — Print msresamp object internals to stdout
+- [`audio\dsp\msresamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L17939) — Reset msresamp object internal state
 
 
 <a id="family-dsp-polynomial"></a>
@@ -124,10 +124,10 @@ Change sample rate through interpolation and decimation.
 | `_x`, `_y`, `_n` | Coordinates and values of `_n` known interpolation points. |
 | `_x0` | Coordinate at which the interpolated value is evaluated. |
 
-- [`audio\dsp\poly_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L47766) — Perform Lagrange polynomial interpolation on data set without computing coefficients as an intermediate step.
-- [`audio\dsp\polyc_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L47780) — Perform Lagrange polynomial interpolation on data set without computing coefficients as an intermediate step.
-- [`audio\dsp\polycf_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L47794) — Perform Lagrange polynomial interpolation on data set without computing coefficients as an intermediate step.
-- [`audio\dsp\polyf_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L47808) — Perform Lagrange polynomial interpolation on data set without computing coefficients as an intermediate step.
+- [`audio\dsp\poly_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L11093) — Perform Lagrange polynomial interpolation on data set without computing coefficients as an intermediate step.
+- [`audio\dsp\polyc_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L12411) — Perform Lagrange polynomial interpolation on data set without computing coefficients as an intermediate step.
+- [`audio\dsp\polycf_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L12416) — Perform Lagrange polynomial interpolation on data set without computing coefficients as an intermediate step.
+- [`audio\dsp\polyf_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L11107) — Perform Lagrange polynomial interpolation on data set without computing coefficients as an intermediate step.
 
 
 <a id="family-dsp-resamp2"></a>
@@ -140,45 +140,45 @@ Change sample rate through interpolation and decimation.
 | `_m`, `_f0`, `_as` | Filter semi-length, normalized center frequency and attenuation in dB. |
 | `_scale` | Output-sample scale: a value for `set_scale`, a result location for `get_scale`. |
 
-- [`audio\dsp\resamp2_cccf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L47962) — Execute resampler as half-band analysis filterbank on a pair of sequential time-domain input samples.
-- [`audio\dsp\resamp2_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L47963) — Copy object including all internal objects and state
-- [`audio\dsp\resamp2_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L47964) — Create half-band resampler from design prototype.
-- [`audio\dsp\resamp2_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L47965) — Execute resampler as half-band decimator on a pair of sequential time-domain input samples.
-- [`audio\dsp\resamp2_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L47966) — Destroy resampler, freeing all internally-allocated memory
-- [`audio\dsp\resamp2_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L47968) — Get resampler filter delay (semi-length m)
-- [`audio\dsp\resamp2_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L47969)
-- [`audio\dsp\resamp2_cccf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L47970) — Execute resampler as half-band interpolator on a single input sample
-- [`audio\dsp\resamp2_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L47971) — print resampler object's internals to stdout
-- [`audio\dsp\resamp2_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L47972) — Re-create half-band resampler with new properties
-- [`audio\dsp\resamp2_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L47973)
-- [`audio\dsp\resamp2_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L47974)
-- [`audio\dsp\resamp2_cccf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L47975) — Execute resampler as half-band synthesis filterbank on a pair of input samples.
-- [`audio\dsp\resamp2_crcf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L47976) — Execute resampler as half-band analysis filterbank on a pair of sequential time-domain input samples.
-- [`audio\dsp\resamp2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L47977) — Copy object including all internal objects and state
-- [`audio\dsp\resamp2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L47978) — Create half-band resampler from design prototype.
-- [`audio\dsp\resamp2_crcf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L47979) — Execute resampler as half-band decimator on a pair of sequential time-domain input samples.
-- [`audio\dsp\resamp2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L47980) — Destroy resampler, freeing all internally-allocated memory
-- [`audio\dsp\resamp2_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L47982) — Get resampler filter delay (semi-length m)
-- [`audio\dsp\resamp2_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L47983)
-- [`audio\dsp\resamp2_crcf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L47984) — Execute resampler as half-band interpolator on a single input sample
-- [`audio\dsp\resamp2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L47985) — print resampler object's internals to stdout
-- [`audio\dsp\resamp2_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L47986) — Re-create half-band resampler with new properties
-- [`audio\dsp\resamp2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L47987)
-- [`audio\dsp\resamp2_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L47988)
-- [`audio\dsp\resamp2_crcf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L47989) — Execute resampler as half-band synthesis filterbank on a pair of input samples.
-- [`audio\dsp\resamp2_rrrf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L47990) — Execute resampler as half-band analysis filterbank on a pair of sequential time-domain input samples.
-- [`audio\dsp\resamp2_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L47991) — Copy object including all internal objects and state
-- [`audio\dsp\resamp2_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L47992) — Create half-band resampler from design prototype.
-- [`audio\dsp\resamp2_rrrf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L47993) — Execute resampler as half-band decimator on a pair of sequential time-domain input samples.
-- [`audio\dsp\resamp2_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L47994) — Destroy resampler, freeing all internally-allocated memory
-- [`audio\dsp\resamp2_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L47996) — Get resampler filter delay (semi-length m)
-- [`audio\dsp\resamp2_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L47997)
-- [`audio\dsp\resamp2_rrrf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L47998) — Execute resampler as half-band interpolator on a single input sample
-- [`audio\dsp\resamp2_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L47999) — print resampler object's internals to stdout
-- [`audio\dsp\resamp2_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L48000) — Re-create half-band resampler with new properties
-- [`audio\dsp\resamp2_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L48001)
-- [`audio\dsp\resamp2_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L48002)
-- [`audio\dsp\resamp2_rrrf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L48003) — Execute resampler as half-band synthesis filterbank on a pair of input samples.
+- [`audio\dsp\resamp2_cccf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L9691) — Execute resampler as half-band analysis filterbank on a pair of sequential time-domain input samples.
+- [`audio\dsp\resamp2_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L18494) — Copy object including all internal objects and state
+- [`audio\dsp\resamp2_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L13555) — Create half-band resampler from design prototype.
+- [`audio\dsp\resamp2_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L9696) — Execute resampler as half-band decimator on a pair of sequential time-domain input samples.
+- [`audio\dsp\resamp2_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L18499) — Destroy resampler, freeing all internally-allocated memory
+- [`audio\dsp\resamp2_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L18504) — Get resampler filter delay (semi-length m)
+- [`audio\dsp\resamp2_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L9084)
+- [`audio\dsp\resamp2_cccf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L7430) — Execute resampler as half-band interpolator on a single input sample
+- [`audio\dsp\resamp2_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L18509) — print resampler object's internals to stdout
+- [`audio\dsp\resamp2_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L10351) — Re-create half-band resampler with new properties
+- [`audio\dsp\resamp2_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L18514)
+- [`audio\dsp\resamp2_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L19733)
+- [`audio\dsp\resamp2_cccf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L9701) — Execute resampler as half-band synthesis filterbank on a pair of input samples.
+- [`audio\dsp\resamp2_crcf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L9706) — Execute resampler as half-band analysis filterbank on a pair of sequential time-domain input samples.
+- [`audio\dsp\resamp2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L18519) — Copy object including all internal objects and state
+- [`audio\dsp\resamp2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L13560) — Create half-band resampler from design prototype.
+- [`audio\dsp\resamp2_crcf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L9711) — Execute resampler as half-band decimator on a pair of sequential time-domain input samples.
+- [`audio\dsp\resamp2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L18524) — Destroy resampler, freeing all internally-allocated memory
+- [`audio\dsp\resamp2_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L18529) — Get resampler filter delay (semi-length m)
+- [`audio\dsp\resamp2_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L8068)
+- [`audio\dsp\resamp2_crcf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L7435) — Execute resampler as half-band interpolator on a single input sample
+- [`audio\dsp\resamp2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L18534) — print resampler object's internals to stdout
+- [`audio\dsp\resamp2_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L10356) — Re-create half-band resampler with new properties
+- [`audio\dsp\resamp2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L18539)
+- [`audio\dsp\resamp2_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L6332)
+- [`audio\dsp\resamp2_crcf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L9716) — Execute resampler as half-band synthesis filterbank on a pair of input samples.
+- [`audio\dsp\resamp2_rrrf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L8618) — Execute resampler as half-band analysis filterbank on a pair of sequential time-domain input samples.
+- [`audio\dsp\resamp2_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L18544) — Copy object including all internal objects and state
+- [`audio\dsp\resamp2_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L13565) — Create half-band resampler from design prototype.
+- [`audio\dsp\resamp2_rrrf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L8623) — Execute resampler as half-band decimator on a pair of sequential time-domain input samples.
+- [`audio\dsp\resamp2_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L18549) — Destroy resampler, freeing all internally-allocated memory
+- [`audio\dsp\resamp2_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L18554) — Get resampler filter delay (semi-length m)
+- [`audio\dsp\resamp2_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L8073)
+- [`audio\dsp\resamp2_rrrf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L6823) — Execute resampler as half-band interpolator on a single input sample
+- [`audio\dsp\resamp2_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L18559) — print resampler object's internals to stdout
+- [`audio\dsp\resamp2_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L10361) — Re-create half-band resampler with new properties
+- [`audio\dsp\resamp2_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L18564)
+- [`audio\dsp\resamp2_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L6337)
+- [`audio\dsp\resamp2_rrrf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L8628) — Execute resampler as half-band synthesis filterbank on a pair of input samples.
 
 
 <a id="family-dsp-resamp"></a>
@@ -194,57 +194,57 @@ Change sample rate through interpolation and decimation.
 | `_fc`, `_as` | Frequency/bandwidth are normalized to sample rate; attenuation `_as`/`_As` and passband ripple `_ap` are in dB. |
 | `_scale` | Output-sample scale: a value for `set_scale`, a result location for `get_scale`. |
 
-- [`audio\dsp\resamp_cccf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L48004) — adjust rate of arbitrary resampler
-- [`audio\dsp\resamp_cccf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L48005) — Adjust resampling timing phase
-- [`audio\dsp\resamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L48006) — Copy object including all internal objects and state
-- [`audio\dsp\resamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L48007) — Create arbitrary resampler object from filter prototype
-- [`audio\dsp\resamp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L48008) — Create arbitrary resampler object with a specified input resampling rate and default parameters.
-- [`audio\dsp\resamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L48009) — Destroy arbitrary resampler object, freeing all internal memory
-- [`audio\dsp\resamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L48010) — Execute arbitrary resampler on a single input sample and store the resulting samples in the output array.
-- [`audio\dsp\resamp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L48011) — Execute arbitrary resampler on a block of input samples and store the resulting samples in the output array.
-- [`audio\dsp\resamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L48012) — Get resampler delay (filter semi-length \(m\))
-- [`audio\dsp\resamp_cccf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L48013) — Get the number of output samples given current state and input buffer size.
-- [`audio\dsp\resamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L48014) — Get rate of arbitrary resampler
-- [`audio\dsp\resamp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L48015) — Get output scaling for resampler
-- [`audio\dsp\resamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L48016) — Print resamp object internals to stdout
-- [`audio\dsp\resamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L48017) — Reset resamp object internals
-- [`audio\dsp\resamp_cccf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L48018) — Set rate of arbitrary resampler
-- [`audio\dsp\resamp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L48019) — Set output scaling for resampler
-- [`audio\dsp\resamp_cccf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L48020) — Set resampling timing phase
-- [`audio\dsp\resamp_crcf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L48021) — adjust rate of arbitrary resampler
-- [`audio\dsp\resamp_crcf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L48022) — Adjust resampling timing phase
-- [`audio\dsp\resamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L48023) — Copy object including all internal objects and state
-- [`audio\dsp\resamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L48024) — Create arbitrary resampler object from filter prototype
-- [`audio\dsp\resamp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L48025) — Create arbitrary resampler object with a specified input resampling rate and default parameters.
-- [`audio\dsp\resamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L48026) — Destroy arbitrary resampler object, freeing all internal memory
-- [`audio\dsp\resamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L48027) — Execute arbitrary resampler on a single input sample and store the resulting samples in the output array.
-- [`audio\dsp\resamp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L48028) — Execute arbitrary resampler on a block of input samples and store the resulting samples in the output array.
-- [`audio\dsp\resamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L48029) — Get resampler delay (filter semi-length \(m\))
-- [`audio\dsp\resamp_crcf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L48030) — Get the number of output samples given current state and input buffer size.
-- [`audio\dsp\resamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L48031) — Get rate of arbitrary resampler
-- [`audio\dsp\resamp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L48032) — Get output scaling for resampler
-- [`audio\dsp\resamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L48033) — Print resamp object internals to stdout
-- [`audio\dsp\resamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L48034) — Reset resamp object internals
-- [`audio\dsp\resamp_crcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L48035) — Set rate of arbitrary resampler
-- [`audio\dsp\resamp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L48036) — Set output scaling for resampler
-- [`audio\dsp\resamp_crcf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L48037) — Set resampling timing phase
-- [`audio\dsp\resamp_rrrf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L48038) — adjust rate of arbitrary resampler
-- [`audio\dsp\resamp_rrrf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L48039) — Adjust resampling timing phase
-- [`audio\dsp\resamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L48040) — Copy object including all internal objects and state
-- [`audio\dsp\resamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L48041) — Create arbitrary resampler object from filter prototype
-- [`audio\dsp\resamp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L48042) — Create arbitrary resampler object with a specified input resampling rate and default parameters.
-- [`audio\dsp\resamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L48043) — Destroy arbitrary resampler object, freeing all internal memory
-- [`audio\dsp\resamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L48044) — Execute arbitrary resampler on a single input sample and store the resulting samples in the output array.
-- [`audio\dsp\resamp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L48045) — Execute arbitrary resampler on a block of input samples and store the resulting samples in the output array.
-- [`audio\dsp\resamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L48046) — Get resampler delay (filter semi-length \(m\))
-- [`audio\dsp\resamp_rrrf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L48047) — Get the number of output samples given current state and input buffer size.
-- [`audio\dsp\resamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L48048) — Get rate of arbitrary resampler
-- [`audio\dsp\resamp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L48049) — Get output scaling for resampler
-- [`audio\dsp\resamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L48050) — Print resamp object internals to stdout
-- [`audio\dsp\resamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L48051) — Reset resamp object internals
-- [`audio\dsp\resamp_rrrf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L48052) — Set rate of arbitrary resampler
-- [`audio\dsp\resamp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L48053) — Set output scaling for resampler
-- [`audio\dsp\resamp_rrrf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L48054) — Set resampling timing phase
+- [`audio\dsp\resamp_cccf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L6084) — adjust rate of arbitrary resampler
+- [`audio\dsp\resamp_cccf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L5815) — Adjust resampling timing phase
+- [`audio\dsp\resamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L18569) — Copy object including all internal objects and state
+- [`audio\dsp\resamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L5186) — Create arbitrary resampler object from filter prototype
+- [`audio\dsp\resamp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L4811) — Create arbitrary resampler object with a specified input resampling rate and default parameters.
+- [`audio\dsp\resamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L18574) — Destroy arbitrary resampler object, freeing all internal memory
+- [`audio\dsp\resamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L7294) — Execute arbitrary resampler on a single input sample and store the resulting samples in the output array.
+- [`audio\dsp\resamp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L9391) — Execute arbitrary resampler on a block of input samples and store the resulting samples in the output array.
+- [`audio\dsp\resamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L18579) — Get resampler delay (filter semi-length \(m\))
+- [`audio\dsp\resamp_cccf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L10253) — Get the number of output samples given current state and input buffer size.
+- [`audio\dsp\resamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L18584) — Get rate of arbitrary resampler
+- [`audio\dsp\resamp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L9089) — Get output scaling for resampler
+- [`audio\dsp\resamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L18589) — Print resamp object internals to stdout
+- [`audio\dsp\resamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L18594) — Reset resamp object internals
+- [`audio\dsp\resamp_cccf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L6195) — Set rate of arbitrary resampler
+- [`audio\dsp\resamp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L19738) — Set output scaling for resampler
+- [`audio\dsp\resamp_cccf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L6379) — Set resampling timing phase
+- [`audio\dsp\resamp_crcf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L6089) — adjust rate of arbitrary resampler
+- [`audio\dsp\resamp_crcf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L5820) — Adjust resampling timing phase
+- [`audio\dsp\resamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L18599) — Copy object including all internal objects and state
+- [`audio\dsp\resamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L5191) — Create arbitrary resampler object from filter prototype
+- [`audio\dsp\resamp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L4816) — Create arbitrary resampler object with a specified input resampling rate and default parameters.
+- [`audio\dsp\resamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L18604) — Destroy arbitrary resampler object, freeing all internal memory
+- [`audio\dsp\resamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L7299) — Execute arbitrary resampler on a single input sample and store the resulting samples in the output array.
+- [`audio\dsp\resamp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L9396) — Execute arbitrary resampler on a block of input samples and store the resulting samples in the output array.
+- [`audio\dsp\resamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L18609) — Get resampler delay (filter semi-length \(m\))
+- [`audio\dsp\resamp_crcf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L10258) — Get the number of output samples given current state and input buffer size.
+- [`audio\dsp\resamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L18614) — Get rate of arbitrary resampler
+- [`audio\dsp\resamp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L8078) — Get output scaling for resampler
+- [`audio\dsp\resamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L18619) — Print resamp object internals to stdout
+- [`audio\dsp\resamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L18624) — Reset resamp object internals
+- [`audio\dsp\resamp_crcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L6200) — Set rate of arbitrary resampler
+- [`audio\dsp\resamp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L6342) — Set output scaling for resampler
+- [`audio\dsp\resamp_crcf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L6384) — Set resampling timing phase
+- [`audio\dsp\resamp_rrrf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L6094) — adjust rate of arbitrary resampler
+- [`audio\dsp\resamp_rrrf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L5825) — Adjust resampling timing phase
+- [`audio\dsp\resamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L18629) — Copy object including all internal objects and state
+- [`audio\dsp\resamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L5196) — Create arbitrary resampler object from filter prototype
+- [`audio\dsp\resamp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L4821) — Create arbitrary resampler object with a specified input resampling rate and default parameters.
+- [`audio\dsp\resamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L18634) — Destroy arbitrary resampler object, freeing all internal memory
+- [`audio\dsp\resamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L6850) — Execute arbitrary resampler on a single input sample and store the resulting samples in the output array.
+- [`audio\dsp\resamp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L8750) — Execute arbitrary resampler on a block of input samples and store the resulting samples in the output array.
+- [`audio\dsp\resamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L18639) — Get resampler delay (filter semi-length \(m\))
+- [`audio\dsp\resamp_rrrf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L10263) — Get the number of output samples given current state and input buffer size.
+- [`audio\dsp\resamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L18644) — Get rate of arbitrary resampler
+- [`audio\dsp\resamp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L8083) — Get output scaling for resampler
+- [`audio\dsp\resamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L18649) — Print resamp object internals to stdout
+- [`audio\dsp\resamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L18654) — Reset resamp object internals
+- [`audio\dsp\resamp_rrrf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L6205) — Set rate of arbitrary resampler
+- [`audio\dsp\resamp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L6347) — Set output scaling for resampler
+- [`audio\dsp\resamp_rrrf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L6389) — Set resampling timing phase
 
 
 <a id="family-dsp-rresamp"></a>
@@ -260,66 +260,66 @@ Change sample rate through interpolation and decimation.
 | `_bw`, `_as`, `_beta`, `_type` | Normalized bandwidth, attenuation in dB, roll-off and prototype type. |
 | `_scale` | Output-sample scale: a value for `set_scale`, a result location for `get_scale`. |
 
-- [`audio\dsp\rresamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L48055) — Copy object including all internal objects and state
-- [`audio\dsp\rresamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L48056) — Create rational-rate resampler object from external coefficients to resample at an exact rate \(P/Q\) = interp/decim.
-- [`audio\dsp\rresamp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L48057) — Create rational resampler object with a specified resampling rate of exactly interp/decim with default parameters.
-- [`audio\dsp\rresamp_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L48058)
-- [`audio\dsp\rresamp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L48059)
-- [`audio\dsp\rresamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L48060) — Destroy resampler object, freeing all internal memory
-- [`audio\dsp\rresamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L48061) — Execute rational-rate resampler on a block of input samples and store the resulting samples in the output array.
-- [`audio\dsp\rresamp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L48062) — Execute on a block of samples
-- [`audio\dsp\rresamp_cccf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L48063) — Get original interpolation factor when object was created, before removing greatest common divisor
-- [`audio\dsp\rresamp_cccf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L48064) — Get original decimation factor \(Q\) when object was created before removing greatest common divisor
-- [`audio\dsp\rresamp_cccf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L48065) — Get block length (e.g. greatest common divisor) between original interpolation rate \(P\) and decimation rate \(Q\) values
-- [`audio\dsp\rresamp_cccf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L48066) — Get internal decimation factor of resampler, \(Q\), after removing greatest common divisor
-- [`audio\dsp\rresamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L48067) — Get resampler delay (filter semi-length \(m\))
-- [`audio\dsp\rresamp_cccf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L48068) — Get internal interpolation factor of resampler, \(P\), after removing greatest common divisor
-- [`audio\dsp\rresamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L48069) — Get rate of resampler, \(r = P/Q\) = interp/decim
-- [`audio\dsp\rresamp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L48070) — Get output scaling for filter
-- [`audio\dsp\rresamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L48071) — Print resampler object internals to stdout
-- [`audio\dsp\rresamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L48072) — Reset resampler object internals
-- [`audio\dsp\rresamp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L48073) — Set output scaling for filter, default: \( 2 w \sqrt{P/Q} \)
-- [`audio\dsp\rresamp_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L48074) — Write \(Q\) input samples (after removing greatest common divisor) into buffer, but do not compute output.
-- [`audio\dsp\rresamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L48075) — Copy object including all internal objects and state
-- [`audio\dsp\rresamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L48076) — Create rational-rate resampler object from external coefficients to resample at an exact rate \(P/Q\) = interp/decim.
-- [`audio\dsp\rresamp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L48077) — Create rational resampler object with a specified resampling rate of exactly interp/decim with default parameters.
-- [`audio\dsp\rresamp_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L48078)
-- [`audio\dsp\rresamp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L48079)
-- [`audio\dsp\rresamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L48080) — Destroy resampler object, freeing all internal memory
-- [`audio\dsp\rresamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L48081) — Execute rational-rate resampler on a block of input samples and store the resulting samples in the output array.
-- [`audio\dsp\rresamp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L48082) — Execute on a block of samples
-- [`audio\dsp\rresamp_crcf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L48083) — Get original interpolation factor when object was created, before removing greatest common divisor
-- [`audio\dsp\rresamp_crcf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L48084) — Get original decimation factor \(Q\) when object was created before removing greatest common divisor
-- [`audio\dsp\rresamp_crcf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L48085) — Get block length (e.g. greatest common divisor) between original interpolation rate \(P\) and decimation rate \(Q\) values
-- [`audio\dsp\rresamp_crcf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L48086) — Get internal decimation factor of resampler, \(Q\), after removing greatest common divisor
-- [`audio\dsp\rresamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L48087) — Get resampler delay (filter semi-length \(m\))
-- [`audio\dsp\rresamp_crcf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L48088) — Get internal interpolation factor of resampler, \(P\), after removing greatest common divisor
-- [`audio\dsp\rresamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L48089) — Get rate of resampler, \(r = P/Q\) = interp/decim
-- [`audio\dsp\rresamp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L48090) — Get output scaling for filter
-- [`audio\dsp\rresamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L48091) — Print resampler object internals to stdout
-- [`audio\dsp\rresamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L48092) — Reset resampler object internals
-- [`audio\dsp\rresamp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L48093) — Set output scaling for filter, default: \( 2 w \sqrt{P/Q} \)
-- [`audio\dsp\rresamp_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L48094) — Write \(Q\) input samples (after removing greatest common divisor) into buffer, but do not compute output.
-- [`audio\dsp\rresamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L48095) — Copy object including all internal objects and state
-- [`audio\dsp\rresamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L48096) — Create rational-rate resampler object from external coefficients to resample at an exact rate \(P/Q\) = interp/decim.
-- [`audio\dsp\rresamp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L48097) — Create rational resampler object with a specified resampling rate of exactly interp/decim with default parameters.
-- [`audio\dsp\rresamp_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L48098)
-- [`audio\dsp\rresamp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L48099)
-- [`audio\dsp\rresamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L48100) — Destroy resampler object, freeing all internal memory
-- [`audio\dsp\rresamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L48101) — Execute rational-rate resampler on a block of input samples and store the resulting samples in the output array.
-- [`audio\dsp\rresamp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L48102) — Execute on a block of samples
-- [`audio\dsp\rresamp_rrrf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L48103) — Get original interpolation factor when object was created, before removing greatest common divisor
-- [`audio\dsp\rresamp_rrrf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L48104) — Get original decimation factor \(Q\) when object was created before removing greatest common divisor
-- [`audio\dsp\rresamp_rrrf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L48105) — Get block length (e.g. greatest common divisor) between original interpolation rate \(P\) and decimation rate \(Q\) values
-- [`audio\dsp\rresamp_rrrf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L48106) — Get internal decimation factor of resampler, \(Q\), after removing greatest common divisor
-- [`audio\dsp\rresamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L48107) — Get resampler delay (filter semi-length \(m\))
-- [`audio\dsp\rresamp_rrrf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L48108) — Get internal interpolation factor of resampler, \(P\), after removing greatest common divisor
-- [`audio\dsp\rresamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L48109) — Get rate of resampler, \(r = P/Q\) = interp/decim
-- [`audio\dsp\rresamp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L48110) — Get output scaling for filter
-- [`audio\dsp\rresamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L48111) — Print resampler object internals to stdout
-- [`audio\dsp\rresamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L48112) — Reset resampler object internals
-- [`audio\dsp\rresamp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L48113) — Set output scaling for filter, default: \( 2 w \sqrt{P/Q} \)
-- [`audio\dsp\rresamp_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L48114) — Write \(Q\) input samples (after removing greatest common divisor) into buffer, but do not compute output.
+- [`audio\dsp\rresamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L18659) — Copy object including all internal objects and state
+- [`audio\dsp\rresamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L14807) — Create rational-rate resampler object from external coefficients to resample at an exact rate \(P/Q\) = interp/decim.
+- [`audio\dsp\rresamp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L20551) — Create rational resampler object with a specified resampling rate of exactly interp/decim with default parameters.
+- [`audio\dsp\rresamp_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L14702)
+- [`audio\dsp\rresamp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L5515)
+- [`audio\dsp\rresamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L18664) — Destroy resampler object, freeing all internal memory
+- [`audio\dsp\rresamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L9721) — Execute rational-rate resampler on a block of input samples and store the resulting samples in the output array.
+- [`audio\dsp\rresamp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L9356) — Execute on a block of samples
+- [`audio\dsp\rresamp_cccf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L18669) — Get original interpolation factor when object was created, before removing greatest common divisor
+- [`audio\dsp\rresamp_cccf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L18674) — Get original decimation factor \(Q\) when object was created before removing greatest common divisor
+- [`audio\dsp\rresamp_cccf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L18679) — Get block length (e.g. greatest common divisor) between original interpolation rate \(P\) and decimation rate \(Q\) values
+- [`audio\dsp\rresamp_cccf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L18684) — Get internal decimation factor of resampler, \(Q\), after removing greatest common divisor
+- [`audio\dsp\rresamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L18689) — Get resampler delay (filter semi-length \(m\))
+- [`audio\dsp\rresamp_cccf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L18694) — Get internal interpolation factor of resampler, \(P\), after removing greatest common divisor
+- [`audio\dsp\rresamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L18699) — Get rate of resampler, \(r = P/Q\) = interp/decim
+- [`audio\dsp\rresamp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L9094) — Get output scaling for filter
+- [`audio\dsp\rresamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L18704) — Print resampler object internals to stdout
+- [`audio\dsp\rresamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L18709) — Reset resampler object internals
+- [`audio\dsp\rresamp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L19743) — Set output scaling for filter, default: \( 2 w \sqrt{P/Q} \)
+- [`audio\dsp\rresamp_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L9011) — Write \(Q\) input samples (after removing greatest common divisor) into buffer, but do not compute output.
+- [`audio\dsp\rresamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L18714) — Copy object including all internal objects and state
+- [`audio\dsp\rresamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L14752) — Create rational-rate resampler object from external coefficients to resample at an exact rate \(P/Q\) = interp/decim.
+- [`audio\dsp\rresamp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L20556) — Create rational resampler object with a specified resampling rate of exactly interp/decim with default parameters.
+- [`audio\dsp\rresamp_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L14707)
+- [`audio\dsp\rresamp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L5520)
+- [`audio\dsp\rresamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L18719) — Destroy resampler object, freeing all internal memory
+- [`audio\dsp\rresamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L9726) — Execute rational-rate resampler on a block of input samples and store the resulting samples in the output array.
+- [`audio\dsp\rresamp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L9361) — Execute on a block of samples
+- [`audio\dsp\rresamp_crcf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L18724) — Get original interpolation factor when object was created, before removing greatest common divisor
+- [`audio\dsp\rresamp_crcf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L18729) — Get original decimation factor \(Q\) when object was created before removing greatest common divisor
+- [`audio\dsp\rresamp_crcf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L18734) — Get block length (e.g. greatest common divisor) between original interpolation rate \(P\) and decimation rate \(Q\) values
+- [`audio\dsp\rresamp_crcf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L18739) — Get internal decimation factor of resampler, \(Q\), after removing greatest common divisor
+- [`audio\dsp\rresamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L18744) — Get resampler delay (filter semi-length \(m\))
+- [`audio\dsp\rresamp_crcf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L18749) — Get internal interpolation factor of resampler, \(P\), after removing greatest common divisor
+- [`audio\dsp\rresamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L18754) — Get rate of resampler, \(r = P/Q\) = interp/decim
+- [`audio\dsp\rresamp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L8088) — Get output scaling for filter
+- [`audio\dsp\rresamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L18759) — Print resampler object internals to stdout
+- [`audio\dsp\rresamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L18764) — Reset resampler object internals
+- [`audio\dsp\rresamp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L6352) — Set output scaling for filter, default: \( 2 w \sqrt{P/Q} \)
+- [`audio\dsp\rresamp_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L9016) — Write \(Q\) input samples (after removing greatest common divisor) into buffer, but do not compute output.
+- [`audio\dsp\rresamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L18769) — Copy object including all internal objects and state
+- [`audio\dsp\rresamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L14757) — Create rational-rate resampler object from external coefficients to resample at an exact rate \(P/Q\) = interp/decim.
+- [`audio\dsp\rresamp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L20561) — Create rational resampler object with a specified resampling rate of exactly interp/decim with default parameters.
+- [`audio\dsp\rresamp_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L14712)
+- [`audio\dsp\rresamp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L5525)
+- [`audio\dsp\rresamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L18774) — Destroy resampler object, freeing all internal memory
+- [`audio\dsp\rresamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L8633) — Execute rational-rate resampler on a block of input samples and store the resulting samples in the output array.
+- [`audio\dsp\rresamp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L8730) — Execute on a block of samples
+- [`audio\dsp\rresamp_rrrf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L18779) — Get original interpolation factor when object was created, before removing greatest common divisor
+- [`audio\dsp\rresamp_rrrf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L18784) — Get original decimation factor \(Q\) when object was created before removing greatest common divisor
+- [`audio\dsp\rresamp_rrrf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L18789) — Get block length (e.g. greatest common divisor) between original interpolation rate \(P\) and decimation rate \(Q\) values
+- [`audio\dsp\rresamp_rrrf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L18794) — Get internal decimation factor of resampler, \(Q\), after removing greatest common divisor
+- [`audio\dsp\rresamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L18799) — Get resampler delay (filter semi-length \(m\))
+- [`audio\dsp\rresamp_rrrf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L18804) — Get internal interpolation factor of resampler, \(P\), after removing greatest common divisor
+- [`audio\dsp\rresamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L18809) — Get rate of resampler, \(r = P/Q\) = interp/decim
+- [`audio\dsp\rresamp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L8093) — Get output scaling for filter
+- [`audio\dsp\rresamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L18814) — Print resampler object internals to stdout
+- [`audio\dsp\rresamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L18819) — Reset resampler object internals
+- [`audio\dsp\rresamp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L6357) — Set output scaling for filter, default: \( 2 w \sqrt{P/Q} \)
+- [`audio\dsp\rresamp_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L7747) — Write \(Q\) input samples (after removing greatest common divisor) into buffer, but do not compute output.
 
 
 [All operator groups](../operators.en.md) · [Signal processing](audio-dsp.en.md)

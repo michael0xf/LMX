@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/base_sljit.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [code\jit](../bindings/code.lm2#L849).
+Адаптеры: [code\jit](../bindings/code.lm2#L763).
 
 Версия: `0.95 header API; untagged snapshot`.
 Записей: **135**; кандидатов вызова: **96**; scalar prototypes: **1**.

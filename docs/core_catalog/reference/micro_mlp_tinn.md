@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/micro_mlp_tinn.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [ml](../bindings/ml.lm2#L10917).
+Адаптеры: [ml](../bindings/ml.lm2#L9706).
 
 Версия: `pinned snapshot 2020-11-27`.
 Записей: **7**; кандидатов вызова: **7**; scalar prototypes: **0**.

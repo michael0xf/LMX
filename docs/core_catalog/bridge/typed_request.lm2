@@ -1,4 +1,3 @@
-# Ordinary LMX CODE shared by every generated typed facade.
 # Native materialisation, pinning and release stay in BridgeLower; no raw pointer
 # is accepted here and no live Resource/Callback graph is deep-copied.
 BridgeDraftRequest:

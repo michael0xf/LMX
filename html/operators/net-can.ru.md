@@ -12,7 +12,7 @@ CAN передаёт короткие кадры с идентификатора
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libcanard | [Справка](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L1144) | Транспорт Cyphal/CAN и версионированные типы данных с явными подписками, временем жизни передач и аллокаторами. |
+| libcanard | [Справка](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L1045) | Транспорт Cyphal/CAN и версионированные типы данных с явными подписками, временем жизни передач и аллокаторами. |
 
 ## Содержание
 
@@ -27,7 +27,7 @@ CAN передаёт короткие кадры с идентификатора
 
 `self` — Canard instance. `timestamp` — монотонное время приёма в микросекундах; `iface_index` выбирает интерфейс. `extended_can_id` содержит 29-битный CAN ID, `can_data` — payload кадра.
 
-- [`net\can\canard_ingest_frame`](../../docs/core_catalog/bindings/net.lm2#L1788)
+- [`net\can\canard_ingest_frame`](../../docs/core_catalog/bindings/net.lm2#L1097)
 
 <a id="purpose-filters"></a>
 ## Фильтры и адресация
@@ -36,7 +36,7 @@ CAN передаёт короткие кадры с идентификатора
 
 `self` выбирает Canard instance; `node_id` задаёт локальный node ID по правилам используемой версии протокола.
 
-- [`net\can\canard_set_node_id`](../../docs/core_catalog/bindings/net.lm2#L1799)
+- [`net\can\canard_set_node_id`](../../docs/core_catalog/bindings/net.lm2#L1181)
 
 <a id="purpose-connection"></a>
 ## Каналы и параметры
@@ -49,7 +49,7 @@ CAN передаёт короткие кадры с идентификатора
 
 `self` — Canard instance, ресурсы которого освобождаются через установленный memory interface.
 
-- [`net\can\canard_destroy`](../../docs/core_catalog/bindings/net.lm2#L1786)
+- [`net\can\canard_destroy`](../../docs/core_catalog/bindings/net.lm2#L1367)
 
 ### Операции над рабочим состоянием
 
@@ -64,27 +64,27 @@ CAN передаёт короткие кадры с идентификатора
 | `payload`, `extent` | Payload — цепочка отправляемых байтов. Extent ограничивает объём payload, сохраняемый при приёме, в байтах. |
 | `data_type_signature`, `data_type_id`, `crc_seed` | Для UAVCAN v0 data_type_id выбирает тип сообщения/службы; data_type_signature преобразуется в crc_seed для проверки передачи. |
 
-- [`net\can\canard_find_subscription`](../../docs/core_catalog/bindings/net.lm2#L1787)
-- [`net\can\canard_pending_ifaces`](../../docs/core_catalog/bindings/net.lm2#L1791)
-- [`net\can\canard_poll`](../../docs/core_catalog/bindings/net.lm2#L1792)
-- [`net\can\canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1793)
-- [`net\can\canard_publish_16b`](../../docs/core_catalog/bindings/net.lm2#L1794)
-- [`net\can\canard_refcount_dec`](../../docs/core_catalog/bindings/net.lm2#L1795)
-- [`net\can\canard_refcount_inc`](../../docs/core_catalog/bindings/net.lm2#L1796)
-- [`net\can\canard_request`](../../docs/core_catalog/bindings/net.lm2#L1797)
-- [`net\can\canard_respond`](../../docs/core_catalog/bindings/net.lm2#L1798)
-- [`net\can\canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1800)
-- [`net\can\canard_subscribe_16b`](../../docs/core_catalog/bindings/net.lm2#L1801)
-- [`net\can\canard_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1802)
-- [`net\can\canard_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1803)
-- [`net\can\canard_unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L1804)
-- [`net\can\canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/net.lm2#L1805)
-- [`net\can\canard_v0_publish`](../../docs/core_catalog/bindings/net.lm2#L1806)
-- [`net\can\canard_v0_request`](../../docs/core_catalog/bindings/net.lm2#L1807)
-- [`net\can\canard_v0_respond`](../../docs/core_catalog/bindings/net.lm2#L1808)
-- [`net\can\canard_v0_subscribe`](../../docs/core_catalog/bindings/net.lm2#L1809)
-- [`net\can\canard_v0_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1810)
-- [`net\can\canard_v0_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1811)
+- [`net\can\canard_find_subscription`](../../docs/core_catalog/bindings/net.lm2#L1217)
+- [`net\can\canard_pending_ifaces`](../../docs/core_catalog/bindings/net.lm2#L1372)
+- [`net\can\canard_poll`](../../docs/core_catalog/bindings/net.lm2#L1192)
+- [`net\can\canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1077)
+- [`net\can\canard_publish_16b`](../../docs/core_catalog/bindings/net.lm2#L1082)
+- [`net\can\canard_refcount_dec`](../../docs/core_catalog/bindings/net.lm2#L1204)
+- [`net\can\canard_refcount_inc`](../../docs/core_catalog/bindings/net.lm2#L1356)
+- [`net\can\canard_request`](../../docs/core_catalog/bindings/net.lm2#L1169)
+- [`net\can\canard_respond`](../../docs/core_catalog/bindings/net.lm2#L1152)
+- [`net\can\canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1298)
+- [`net\can\canard_subscribe_16b`](../../docs/core_catalog/bindings/net.lm2#L1303)
+- [`net\can\canard_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1283)
+- [`net\can\canard_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1318)
+- [`net\can\canard_unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L1383)
+- [`net\can\canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/net.lm2#L1394)
+- [`net\can\canard_v0_publish`](../../docs/core_catalog/bindings/net.lm2#L1059)
+- [`net\can\canard_v0_request`](../../docs/core_catalog/bindings/net.lm2#L1116)
+- [`net\can\canard_v0_respond`](../../docs/core_catalog/bindings/net.lm2#L1134)
+- [`net\can\canard_v0_subscribe`](../../docs/core_catalog/bindings/net.lm2#L1335)
+- [`net\can\canard_v0_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1251)
+- [`net\can\canard_v0_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1267)
 
 <a id="example-capi_15f79afcd27ddaef"></a>
 #### Пример: `net\can\canard_v0_crc_seed_from_data_type_signature`
@@ -119,7 +119,7 @@ Examples:
 
 `kind` — вид передачи Canard; результат сообщает соответствующую ему версию протокола.
 
-- [`net\can\canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L1789)
+- [`net\can\canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L1346)
 
 ### Подготовка и сброс состояния
 
@@ -131,6 +131,6 @@ Examples:
 | `iface_bitmap`, `tx_queue_capacity`, `filter_count` | Iface_bitmap выбирает интерфейсы; tx_queue_capacity задаёт ёмкость очереди передачи, filter_count — число аппаратных фильтров, доступных для настройки. |
 | `prng_seed` | Начальное состояние внутреннего генератора псевдослучайных чисел. |
 
-- [`net\can\canard_new`](../../docs/core_catalog/bindings/net.lm2#L1790)
+- [`net\can\canard_new`](../../docs/core_catalog/bindings/net.lm2#L1234)
 
 [Все группы операторов](../operators.ru.md)

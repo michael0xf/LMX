@@ -928,8 +928,8 @@
       "id": "c_sqrt_wrapper",
       "canonical": "docs/core_catalog/core/wrapper_examples.lm2",
       "mirror": "src/core_catalog/wrapper_examples.lm2",
-      "sha256": "b033bfb1a3ee38b111192b785ca150044971f5ee787279b9ef2bbe4f6bf379a0",
-      "bytes": 850,
+      "sha256": "d28aa61a8b907532e4712e1bcaa661f77ab5ca49948295aebbbbcabc5d1be6f2",
+      "bytes": 774,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",

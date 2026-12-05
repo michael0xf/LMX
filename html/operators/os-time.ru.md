@@ -12,10 +12,10 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L16975) | Память, строки, контейнеры, файлы и системные службы. |
-| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L16656) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L16911) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L17001) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L15291) | Память, строки, контейнеры, файлы и системные службы. |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L15002) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L15233) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L15315) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Содержание
 
@@ -38,19 +38,19 @@
 
 Методы чтения часов вызываются без аргументов. SDL_GetTicks/SDL_GetTicksNS возвращают миллисекунды/наносекунды с инициализации SDL. Разность SDL_GetPerformanceCounter делят на SDL_GetPerformanceFrequency, чтобы получить секунды. apr_time_now возвращает микросекунды от начала эпохи Unix; gb_time_now — показание высокоточных часов в секундах, пригодное для вычисления интервала по разности.
 
-- [`os\time\AddTimer`](../../docs/core_catalog/bindings/os.lm2#L17352)
-- [`os\time\AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L17353)
-- [`os\time\Delay`](../../docs/core_catalog/bindings/os.lm2#L17355) — Подождать указанное число миллисекунд перед возвратом.
-- [`os\time\DelayNS`](../../docs/core_catalog/bindings/os.lm2#L17356) — Подождать указанное число наносекунд перед возвратом.
-- [`os\time\DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L17357) — Подождать указанное число наносекунд перед возвратом.
-- [`os\time\GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L17363) — Получить текущее значение высокоточного счётчика.
-- [`os\time\GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L17364) — Получить число тиков высокоточного счётчика в секунду.
-- [`os\time\GetTicks`](../../docs/core_catalog/bindings/os.lm2#L17365) — Получить число миллисекунд с момента инициализации SDL.
-- [`os\time\GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L17366) — Получить число наносекунд с момента инициализации SDL.
-- [`os\time\RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L17367) — Удалить таймер, созданный через `SDL_AddTimer()`.
-- [`os\time\time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L17379) — Повысить разрешение часов на время жизни указанного пула.
-- [`os\time\time_now`](../../docs/core_catalog/bindings/os.lm2#L17385)
-- [`os\time\gb\time_now`](../../docs/core_catalog/bindings/os.lm2#L17000)
+- [`os\time\AddTimer`](../../docs/core_catalog/bindings/os.lm2#L15323)
+- [`os\time\AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L15328)
+- [`os\time\Delay`](../../docs/core_catalog/bindings/os.lm2#L15411) — Подождать указанное число миллисекунд перед возвратом.
+- [`os\time\DelayNS`](../../docs/core_catalog/bindings/os.lm2#L15421) — Подождать указанное число наносекунд перед возвратом.
+- [`os\time\DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L15426) — Подождать указанное число наносекунд перед возвратом.
+- [`os\time\GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L15364) — Получить текущее значение высокоточного счётчика.
+- [`os\time\GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L15369) — Получить число тиков высокоточного счётчика в секунду.
+- [`os\time\GetTicks`](../../docs/core_catalog/bindings/os.lm2#L15374) — Получить число миллисекунд с момента инициализации SDL.
+- [`os\time\GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L15379) — Получить число наносекунд с момента инициализации SDL.
+- [`os\time\RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L15401) — Удалить таймер, созданный через `SDL_AddTimer()`.
+- [`os\time\time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L15102) — Повысить разрешение часов на время жизни указанного пула.
+- [`os\time\time_now`](../../docs/core_catalog/bindings/os.lm2#L15080)
+- [`os\time\gb\time_now`](../../docs/core_catalog/bindings/os.lm2#L15296)
 
 <a id="purpose-calendar"></a>
 ## Календарь и преобразования
@@ -68,17 +68,17 @@
 | `date` | Входная строка для apr_date_parse_http или apr_date_parse_rfc. Результат — время APR в микросекундах; 0 означает недопустимую дату или выход за диапазон. |
 | `data`, `mask` | Проверяемая строка и маска apr_date_checkmask: @ — заглавная буква, $ — строчная, & — шестнадцатеричная цифра, # — цифра, ~ — цифра или пробел, * — остаток строки. Остальные символы сравниваются буквально; результат равен 1 при совпадении и 0 иначе. |
 
-- [`os\time\DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L17354) — Преобразовать календарное время в `SDL_Time`: число наносекунд от начала эпохи.
-- [`os\time\GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L17359) — Получить предпочтительный формат даты и времени для текущей системной локали.
-- [`os\time\TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L17369) — Преобразовать `SDL_Time` в наносекундах от начала эпохи в календарное время `SDL_DateTime`.
-- [`os\time\ctime`](../../docs/core_catalog/bindings/os.lm2#L17371) — Отформатировать дату через `apr_ctime` в формате `ctime()`.
-- [`os\time\date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L17372) — Сравнить строку с маской.
-- [`os\time\date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L17373)
-- [`os\time\date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L17374)
-- [`os\time\rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L17375) — Отформатировать дату через `apr_rfc822_date` в формате RFC822.
-- [`os\time\strftime`](../../docs/core_catalog/bindings/os.lm2#L17377) — Отформатировать календарные компоненты времени по указанному формату.
-- [`os\time\time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L17381) — Разложить время на календарные компоненты в GMT.
-- [`os\time\time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L17382) — Преобразовать календарные компоненты времени в `apr_time_t`, всегда представляющий GMT.
+- [`os\time\DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L15449) — Преобразовать календарное время в `SDL_Time`: число наносекунд от начала эпохи.
+- [`os\time\GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L15438) — Получить предпочтительный формат даты и времени для текущей системной локали.
+- [`os\time\TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L15341) — Преобразовать `SDL_Time` в наносекундах от начала эпохи в календарное время `SDL_DateTime`.
+- [`os\time\ctime`](../../docs/core_catalog/bindings/os.lm2#L15009) — Отформатировать дату через `apr_ctime` в формате `ctime()`.
+- [`os\time\date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L15240) — Сравнить строку с маской.
+- [`os\time\date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L15250)
+- [`os\time\date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L15255)
+- [`os\time\rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L15014) — Отформатировать дату через `apr_rfc822_date` в формате RFC822.
+- [`os\time\strftime`](../../docs/core_catalog/bindings/os.lm2#L15058) — Отформатировать календарные компоненты времени по указанному формату.
+- [`os\time\time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L15025) — Разложить время на календарные компоненты в GMT.
+- [`os\time\time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L15118) — Преобразовать календарные компоненты времени в `apr_time_t`, всегда представляющий GMT.
 
 <a id="purpose-waiting"></a>
 ## Ожидание и интервалы
@@ -94,16 +94,16 @@
 | `input`, `result` | apr_time_ansi_put читает time_t и записывает время APR. apr_time_exp_get читает календарную структуру и записывает числовое время; apr_time_exp_lt и apr_time_exp_tz читают числовое время и заполняют календарную структуру. result всегда обозначает выходное место; числовое время APR измеряется в микросекундах от эпохи Unix. |
 | `offs` | Смещение от GMT в секундах для apr_time_exp_tz; положительное значение задаёт часовой пояс восточнее UTC. apr_time_exp_lt выбирает местный часовой пояс без этого аргумента. |
 
-- [`os\time\GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L17358) — Получить текущее системное время в наносекундах с 1 января 1970 года по UTC.
-- [`os\time\GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L17360) — Получить день недели для календарной даты.
-- [`os\time\GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L17361) — Получить номер дня года для календарной даты.
-- [`os\time\GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L17362) — Получить число дней в месяце указанного года.
-- [`os\time\TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L17368) — Преобразовать Windows `FILETIME` — число 100-наносекундных интервалов с 1 января 1601 года — во время SDL.
-- [`os\time\TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L17370) — Преобразовать время SDL в Windows `FILETIME`: число 100-наносекундных интервалов с 1 января 1601 года.
-- [`os\time\sleep`](../../docs/core_catalog/bindings/os.lm2#L17376) — Приостановить выполнение на указанное число микросекунд.
-- [`os\time\time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L17378) — Преобразовать ANSI `time_t` в `apr_time_t`.
-- [`os\time\time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L17380) — Преобразовать календарные компоненты времени в `apr_time_t`: число микросекунд от начала эпохи.
-- [`os\time\time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L17383) — Разложить время на календарные компоненты в местном часовом поясе.
-- [`os\time\time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L17384) — Разложить время на календарные компоненты с заданным смещением от GMT.
+- [`os\time\GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L15459) — Получить текущее системное время в наносекундах с 1 января 1970 года по UTC.
+- [`os\time\GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L15478) — Получить день недели для календарной даты.
+- [`os\time\GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L15480) — Получить номер дня года для календарной даты.
+- [`os\time\GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L15470) — Получить число дней в месяце указанного года.
+- [`os\time\TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L15391) — Преобразовать Windows `FILETIME` — число 100-наносекундных интервалов с 1 января 1601 года — во время SDL.
+- [`os\time\TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L15354) — Преобразовать время SDL в Windows `FILETIME`: число 100-наносекундных интервалов с 1 января 1601 года.
+- [`os\time\sleep`](../../docs/core_catalog/bindings/os.lm2#L15091) — Приостановить выполнение на указанное число микросекунд.
+- [`os\time\time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L15070) — Преобразовать ANSI `time_t` в `apr_time_t`.
+- [`os\time\time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L15113) — Преобразовать календарные компоненты времени в `apr_time_t`: число микросекунд от начала эпохи.
+- [`os\time\time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L15030) — Разложить время на календарные компоненты в местном часовом поясе.
+- [`os\time\time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L15043) — Разложить время на календарные компоненты с заданным смещением от GMT.
 
 [Все группы операторов](../operators.ru.md)

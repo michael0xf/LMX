@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/extras_quirc.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\code](../bindings/image.lm2#L2416).
+Адаптеры: [image\code](../bindings/image.lm2#L2199).
 
 Версия: `v1.2`.
 Записей: **11**; кандидатов вызова: **11**; scalar prototypes: **0**.

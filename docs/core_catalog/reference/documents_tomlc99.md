@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/documents_tomlc99.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\config](../bindings/document.lm2#L31405).
+Адаптеры: [document\config](../bindings/document.lm2#L28304).
 
 Версия: `62ce93ceb713`.
 Записей: **38**; кандидатов вызова: **38**; scalar prototypes: **0**.

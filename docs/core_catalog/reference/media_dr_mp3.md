@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/media_dr_mp3.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [audio](../bindings/audio.lm2#L2728).
+Адаптеры: [audio](../bindings/audio.lm2#L2453).
 
 Версия: `0.7.5`.
 Записей: **180**; кандидатов вызова: **29**; scalar prototypes: **0**.

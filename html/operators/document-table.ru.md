@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L118303) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L106599) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
 
 ## Содержание
 
@@ -30,16 +30,16 @@ H5TB представляет таблицу HDF5 как записи с име�
 | `type_size`, `dst_sizes`, `field_offset`, `dst_offset`, `dst_size`, `field_sizes`, `field_offsets`, `field_type` | Описание записи в памяти: общий размер, байтовые смещения/размеры полей и их типы. Оно связывает последовательность записей в buf с полями таблицы. |
 | `buf`, `dst_buf`, `fill_data` | Данные записей: read заполняет буфер, write/append получает содержимое. Fill_data задаёт заполнение; chunk_size и compress настраивают хранение создаваемой таблицы. |
 
-- [`document\table\H5TBAget_fill`](../../docs/core_catalog/bindings/document.lm2#L118803) — Прочитать значения заполнения из атрибутов таблицы.
-- [`document\table\H5TBAget_title`](../../docs/core_catalog/bindings/document.lm2#L118804) — Прочитать заголовок таблицы.
-- [`document\table\H5TBdelete_field`](../../docs/core_catalog/bindings/document.lm2#L118808) — Удалить поле field_name из таблицы dset_name.
-- [`document\table\H5TBget_field_info`](../../docs/core_catalog/bindings/document.lm2#L118810) — Получить сведения о полях набора dset_name объекта loc_id.
-- [`document\table\H5TBget_table_info`](../../docs/core_catalog/bindings/document.lm2#L118811) — Получить размеры таблицы dset_name объекта loc_id.
-- [`document\table\H5TBinsert_field`](../../docs/core_catalog/bindings/document.lm2#L118812) — Вставить поле field_name в таблицу dset_name.
-- [`document\table\H5TBread_fields_index`](../../docs/core_catalog/bindings/document.lm2#L118815) — Прочитать поля field_index таблицы dset_name объекта loc_id.
-- [`document\table\H5TBread_fields_name`](../../docs/core_catalog/bindings/document.lm2#L118816) — Прочитать поля field_names таблицы dset_name объекта loc_id.
-- [`document\table\H5TBread_records`](../../docs/core_catalog/bindings/document.lm2#L118817) — Прочитать выбранные записи таблицы dset_name объекта loc_id.
-- [`document\table\H5TBread_table`](../../docs/core_catalog/bindings/document.lm2#L118818) — Прочитать таблицу dset_name объекта loc_id.
+- [`document\table\H5TBAget_fill`](../../docs/core_catalog/bindings/document.lm2#L106643) — Прочитать значения заполнения из атрибутов таблицы.
+- [`document\table\H5TBAget_title`](../../docs/core_catalog/bindings/document.lm2#L106629) — Прочитать заголовок таблицы.
+- [`document\table\H5TBdelete_field`](../../docs/core_catalog/bindings/document.lm2#L106742) — Удалить поле field_name из таблицы dset_name.
+- [`document\table\H5TBget_field_info`](../../docs/core_catalog/bindings/document.lm2#L106714) — Получить сведения о полях набора dset_name объекта loc_id.
+- [`document\table\H5TBget_table_info`](../../docs/core_catalog/bindings/document.lm2#L106698) — Получить размеры таблицы dset_name объекта loc_id.
+- [`document\table\H5TBinsert_field`](../../docs/core_catalog/bindings/document.lm2#L106660) — Вставить поле field_name в таблицу dset_name.
+- [`document\table\H5TBread_fields_index`](../../docs/core_catalog/bindings/document.lm2#L106778) — Прочитать поля field_index таблицы dset_name объекта loc_id.
+- [`document\table\H5TBread_fields_name`](../../docs/core_catalog/bindings/document.lm2#L106679) — Прочитать поля field_names таблицы dset_name объекта loc_id.
+- [`document\table\H5TBread_records`](../../docs/core_catalog/bindings/document.lm2#L106865) — Прочитать выбранные записи таблицы dset_name объекта loc_id.
+- [`document\table\H5TBread_table`](../../docs/core_catalog/bindings/document.lm2#L106758) — Прочитать таблицу dset_name объекта loc_id.
 
 <a id="purpose-writing"></a>
 ## Запись данных
@@ -53,9 +53,9 @@ H5TB представляет таблицу HDF5 как записи с име�
 | `type_size`, `dst_sizes`, `field_offset` | Описание записи в памяти: общий размер, байтовые смещения/размеры полей и их типы. Оно связывает последовательность записей в buf с полями таблицы. |
 | `buf` | Данные записей: read заполняет буфер, write/append получает содержимое. Fill_data задаёт заполнение; chunk_size и compress настраивают хранение создаваемой таблицы. |
 
-- [`document\table\H5TBwrite_records`](../../docs/core_catalog/bindings/document.lm2#L118821) — Перезаписать записи таблицы dset_name начиная с индекса start, считая с нуля.
-- [`document\table\H5TBwrite_fields_index`](../../docs/core_catalog/bindings/document.lm2#L118819) — Перезаписать поля field_index таблицы dset_name данными из buf.
-- [`document\table\H5TBwrite_fields_name`](../../docs/core_catalog/bindings/document.lm2#L118820) — Перезаписать поля field_names таблицы dset_name данными из buf.
+- [`document\table\H5TBwrite_records`](../../docs/core_catalog/bindings/document.lm2#L106882) — Перезаписать записи таблицы dset_name начиная с индекса start, считая с нуля.
+- [`document\table\H5TBwrite_fields_index`](../../docs/core_catalog/bindings/document.lm2#L106783) — Перезаписать поля field_index таблицы dset_name данными из buf.
+- [`document\table\H5TBwrite_fields_name`](../../docs/core_catalog/bindings/document.lm2#L106684) — Перезаписать поля field_names таблицы dset_name данными из buf.
 
 <a id="purpose-configuration"></a>
 ## Создание и изменение записей
@@ -69,11 +69,11 @@ H5TB представляет таблицу HDF5 как записи с име�
 | `type_size`, `dst_sizes`, `field_offset`, `dst_size`, `dst_offset`, `field_types` | Описание записи в памяти: общий размер, байтовые смещения/размеры полей и их типы. Оно связывает последовательность записей в buf с полями таблицы. |
 | `buf`, `fill_data`, `chunk_size`, `compress` | Данные записей: read заполняет буфер, write/append получает содержимое. Fill_data задаёт заполнение; chunk_size и compress настраивают хранение создаваемой таблицы. |
 
-- [`document\table\H5TBadd_records_from`](../../docs/core_catalog/bindings/document.lm2#L118805) — Добавить записи набора dset_name1 в набор dset_name2.
-- [`document\table\H5TBappend_records`](../../docs/core_catalog/bindings/document.lm2#L118806) — Добавить записи в конец таблицы dset_name объекта loc_id.
-- [`document\table\H5TBcombine_tables`](../../docs/core_catalog/bindings/document.lm2#L118807) — Объединить записи dset_name1 и dset_name2 в новую таблицу dset_name3.
-- [`document\table\H5TBdelete_record`](../../docs/core_catalog/bindings/document.lm2#L118809) — Удалить nrecords записей начиная со start, сдвинув следующие записи к началу таблицы.
-- [`document\table\H5TBinsert_record`](../../docs/core_catalog/bindings/document.lm2#L118813) — Вставить записи в середину таблицы, сдвинув последующие записи к концу.
-- [`document\table\H5TBmake_table`](../../docs/core_catalog/bindings/document.lm2#L118814) — Создать и записать таблицу dset_name объекта loc_id.
+- [`document\table\H5TBadd_records_from`](../../docs/core_catalog/bindings/document.lm2#L106830) — Добавить записи набора dset_name1 в набор dset_name2.
+- [`document\table\H5TBappend_records`](../../docs/core_catalog/bindings/document.lm2#L106800) — Добавить записи в конец таблицы dset_name объекта loc_id.
+- [`document\table\H5TBcombine_tables`](../../docs/core_catalog/bindings/document.lm2#L106729) — Объединить записи dset_name1 и dset_name2 в новую таблицу dset_name3.
+- [`document\table\H5TBdelete_record`](../../docs/core_catalog/bindings/document.lm2#L106814) — Удалить nrecords записей начиная со start, сдвинув следующие записи к началу таблицы.
+- [`document\table\H5TBinsert_record`](../../docs/core_catalog/bindings/document.lm2#L106848) — Вставить записи в середину таблицы, сдвинув последующие записи к концу.
+- [`document\table\H5TBmake_table`](../../docs/core_catalog/bindings/document.lm2#L106617) — Создать и записать таблицу dset_name объекта loc_id.
 
 [Все группы операторов](../operators.ru.md)

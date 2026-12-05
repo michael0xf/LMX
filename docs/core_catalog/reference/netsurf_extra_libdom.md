@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/netsurf_extra_libdom.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\dom](../bindings/document.lm2#L35255).
+Адаптеры: [document\dom](../bindings/document.lm2#L31754).
 
 Версия: `0.4.2`.
 Записей: **1286**; кандидатов вызова: **790**; scalar prototypes: **0**.

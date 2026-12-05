@@ -10,12 +10,12 @@ Group: `text\unicode`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L10969) | Strings, memory and portable standard-library operations. |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L11236) | Memory, strings, containers, files and system services. |
-| LibParserUtils | [Help](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L11393) | Encodings, streaming conversions and buffers for text processing. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L10824) | Additional APR services: encoding, containers, XML and data access. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L12802) | UTF-8 traversal, encoding conversion and wide-string operations. |
-| libunibreak | [Help](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L12503) | Unicode line, word and grapheme breaking helpers expose break classes rather than inserting bytes into text. |
+| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9861) | Strings, memory and portable standard-library operations. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L10096) | Memory, strings, containers, files and system services. |
+| LibParserUtils | [Help](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L10239) | Encodings, streaming conversions and buffers for text processing. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9728) | Additional APR services: encoding, containers, XML and data access. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L11503) | UTF-8 traversal, encoding conversion and wide-string operations. |
+| libunibreak | [Help](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L11239) | Unicode line, word and grapheme breaking helpers expose break classes rather than inserting bytes into text. |
 
 ## Contents
 
@@ -34,15 +34,15 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 | `str`, `s`, `source`, `dest`, `codec`, `ucs4`, `codepoint` | Text, a code point or a codec context. Encoding/decoding converts between code points and bytes in the selected encoding. |
 | `sourcelen`, `destlen` | Input/output ranges and remaining byte counts. Iconv advances pointers and updates remaining lengths as it converts; cd retains state between chunks. |
 
-- [`text\unicode\utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L13377)
-- [`text\unicode\utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L13378)
-- [`text\unicode\utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L13381)
-- [`text\unicode\utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L13382)
-- [`text\unicode\parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L13315)
-- [`text\unicode\parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L13317)
-- [`text\unicode\parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L13329)
-- [`text\unicode\parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L13336)
-- [`text\unicode\parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L13358)
+- [`text\unicode\utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L10151)
+- [`text\unicode\utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L10103)
+- [`text\unicode\utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L10139)
+- [`text\unicode\utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L10167)
+- [`text\unicode\parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L10612)
+- [`text\unicode\parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L10617)
+- [`text\unicode\parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10381)
+- [`text\unicode\parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10386)
+- [`text\unicode\parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L10716)
 
 <a id="purpose-normalization"></a>
 ## Case and comparison
@@ -54,12 +54,12 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 | `codepoint` | Text, a code point or a codec context. Encoding/decoding converts between code points and bytes in the selected encoding. |
 | `codepoint`, `str1`, `str2`, `maxlen` | Two wide strings with a comparison bound, or one wide character for case testing/conversion. |
 
-- [`text\unicode\wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L13386) — Compare two null-terminated wide strings, case-insensitively.
-- [`text\unicode\wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L13392) — Compare two wide strings, case-insensitively, up to a number of wchar_t.
-- [`text\unicode\lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L13296)
-- [`text\unicode\lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L13300)
-- [`text\unicode\lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L13302)
-- [`text\unicode\lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L13303)
+- [`text\unicode\wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L11701) — Compare two null-terminated wide strings, case-insensitively.
+- [`text\unicode\wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11607) — Compare two wide strings, case-insensitively, up to a number of wchar_t.
+- [`text\unicode\lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L9920)
+- [`text\unicode\lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L9940)
+- [`text\unicode\lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L9950)
+- [`text\unicode\lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L9955)
 
 <a id="purpose-properties"></a>
 ## Character properties
@@ -71,41 +71,41 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 | `s`, `codepoint`, `codec`, `source`, `ucs4`, `inchar`, `outchar` | Text, a code point or a codec context. Encoding/decoding converts between code points and bytes in the selected encoding. |
 | `len`, `off`, `codepoint`, `nextoff`, `lang`, `brks`, `prevoff`, `max` | Text length/language for boundary detection; brks receives break classes. Off/nextoff/prevoff supplies UTF-8 traversal positions; codepoint is one character. |
 
-- [`text\unicode\xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L13401) — The purpose of apr_xlate_conv_char is to translate one character at a time.
-- [`text\unicode\init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L13286)
-- [`text\unicode\lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L13291)
-- [`text\unicode\lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L13294)
-- [`text\unicode\lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L13299)
-- [`text\unicode\lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L13301)
-- [`text\unicode\lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L13304)
-- [`text\unicode\lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L13305)
-- [`text\unicode\parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L13314)
-- [`text\unicode\parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L13316)
-- [`text\unicode\parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L13318)
-- [`text\unicode\parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L13319)
-- [`text\unicode\parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L13320)
-- [`text\unicode\parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L13321)
-- [`text\unicode\parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L13322)
-- [`text\unicode\parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L13323)
-- [`text\unicode\parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L13324)
-- [`text\unicode\parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L13325)
-- [`text\unicode\parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L13326)
-- [`text\unicode\parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L13327)
-- [`text\unicode\parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L13328)
-- [`text\unicode\parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L13330)
-- [`text\unicode\parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L13331)
-- [`text\unicode\parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L13332)
-- [`text\unicode\parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L13333)
-- [`text\unicode\parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L13334)
-- [`text\unicode\parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L13335)
-- [`text\unicode\parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L13341)
-- [`text\unicode\parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L13347)
-- [`text\unicode\set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L13361)
-- [`text\unicode\set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L13362)
-- [`text\unicode\set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L13363)
-- [`text\unicode\ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L13373)
-- [`text\unicode\ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L13374)
-- [`text\unicode\ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L13375)
+- [`text\unicode\xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L9736) — The purpose of apr_xlate_conv_char is to translate one character at a time.
+- [`text\unicode\init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L11356)
+- [`text\unicode\lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L9895)
+- [`text\unicode\lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L9910)
+- [`text\unicode\lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L9935)
+- [`text\unicode\lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L9945)
+- [`text\unicode\lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L9879)
+- [`text\unicode\lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L9867)
+- [`text\unicode\parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L10583)
+- [`text\unicode\parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L10593)
+- [`text\unicode\parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L10598)
+- [`text\unicode\parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L10259)
+- [`text\unicode\parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L10314)
+- [`text\unicode\parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L10749)
+- [`text\unicode\parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L10754)
+- [`text\unicode\parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L10628)
+- [`text\unicode\parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10530)
+- [`text\unicode\parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L10362)
+- [`text\unicode\parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L10477)
+- [`text\unicode\parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10482)
+- [`text\unicode\parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L10458)
+- [`text\unicode\parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L10633)
+- [`text\unicode\parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10535)
+- [`text\unicode\parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L10367)
+- [`text\unicode\parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L10487)
+- [`text\unicode\parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10492)
+- [`text\unicode\parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L10463)
+- [`text\unicode\parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L10302)
+- [`text\unicode\parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L10685)
+- [`text\unicode\set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11271)
+- [`text\unicode\set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11276)
+- [`text\unicode\set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11281)
+- [`text\unicode\ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L11247)
+- [`text\unicode\ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L11252)
+- [`text\unicode\ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L11257)
 
 <a id="example-capi_3cad491b1a01facf"></a>
 ### Example: `text\unicode\parserutils_charset_mibenum_from_name`
@@ -147,13 +147,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 | `inbuf`, `outbuf`, `inbytesleft`, `cd`, `tocode`, `fromcode`, `outbytesleft`, `inbytes_left` | Input/output ranges and remaining byte counts. Iconv advances pointers and updates remaining lengths as it converts; cd retains state between chunks. |
 | `tocode`, `fromcode`, `convset`, `dst`, `codepoint` | Target/source encoding names or a converter set; dst receives an encoded code point in the corresponding helpers. |
 
-- [`text\unicode\UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L13281) — Convert a single Unicode codepoint to UTF-8.
-- [`text\unicode\iconv`](../../docs/core_catalog/bindings/text.lm2#L13282) — This function converts text between encodings, reading from and writing to a buffer.
-- [`text\unicode\iconv_close`](../../docs/core_catalog/bindings/text.lm2#L13283) — This function frees a context used for character set conversion.
-- [`text\unicode\iconv_open`](../../docs/core_catalog/bindings/text.lm2#L13284) — This function allocates a context for the specified character set conversion.
-- [`text\unicode\iconv_string`](../../docs/core_catalog/bindings/text.lm2#L13285) — Helper function to convert a string's encoding in one call.
-- [`text\unicode\xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L13399) — Convert a buffer of text from one codepage to another.
-- [`text\unicode\xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L13400) — Convert a single-byte character from one charset to another.
+- [`text\unicode\UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L11510) — Convert a single Unicode codepoint to UTF-8.
+- [`text\unicode\iconv`](../../docs/core_catalog/bindings/text.lm2#L11525) — This function converts text between encodings, reading from and writing to a buffer.
+- [`text\unicode\iconv_close`](../../docs/core_catalog/bindings/text.lm2#L11646) — This function frees a context used for character set conversion.
+- [`text\unicode\iconv_open`](../../docs/core_catalog/bindings/text.lm2#L11717) — This function allocates a context for the specified character set conversion.
+- [`text\unicode\iconv_string`](../../docs/core_catalog/bindings/text.lm2#L11582) — Helper function to convert a string's encoding in one call.
+- [`text\unicode\xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L9773) — Convert a buffer of text from one codepage to another.
+- [`text\unicode\xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L9748) — Convert a single-byte character from one charset to another.
 
 ### UTF-8 traversal and lengths
 
@@ -163,19 +163,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 | `len`, `lang`, `brks`, `maxlen` | Text length/language for boundary detection; brks receives break classes. Off/nextoff/prevoff supplies UTF-8 traversal positions; codepoint is one character. |
 | `pstr`, `wstr`, `pslen`, `start`, `dst_bytes`, `bytes`, `str_len`, `max_len` | Current string pointer/remainder, starting position or destination capacity. Names containing bytes explicitly count bytes; wstr supplies a wide string. |
 
-- [`text\unicode\StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L13279) — Decode a UTF-8 string in reverse, one Unicode codepoint at a time.
-- [`text\unicode\StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L13280) — Decode a UTF-8 string, one Unicode codepoint at a time.
-- [`text\unicode\utf8strlcpy`](../../docs/core_catalog/bindings/text.lm2#L13383) — Copy an UTF-8 string.
-- [`text\unicode\utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L13384) — Count the number of codepoints in a UTF-8 string.
-- [`text\unicode\utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L13385) — Count the number of codepoints in a UTF-8 string, up to n bytes.
-- [`text\unicode\wcslen`](../../docs/core_catalog/bindings/text.lm2#L13391) — This works exactly like wcslen() but doesn't require access to a C runtime.
-- [`text\unicode\wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L13394) — This works exactly like wcsnlen() but doesn't require access to a C runtime.
-- [`text\unicode\utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L13376)
-- [`text\unicode\utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L13379)
-- [`text\unicode\utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L13380)
-- [`text\unicode\set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L13367)
-- [`text\unicode\set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L13368)
-- [`text\unicode\set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L13371)
+- [`text\unicode\StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L11680) — Decode a UTF-8 string in reverse, one Unicode codepoint at a time.
+- [`text\unicode\StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L11669) — Decode a UTF-8 string, one Unicode codepoint at a time.
+- [`text\unicode\utf8strlcpy`](../../docs/core_catalog/bindings/text.lm2#L11538) — Copy an UTF-8 string.
+- [`text\unicode\utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L11690) — Count the number of codepoints in a UTF-8 string.
+- [`text\unicode\utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L11624) — Count the number of codepoints in a UTF-8 string, up to n bytes.
+- [`text\unicode\wcslen`](../../docs/core_catalog/bindings/text.lm2#L11732) — This works exactly like wcslen() but doesn't require access to a C runtime.
+- [`text\unicode\wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L11635) — This works exactly like wcsnlen() but doesn't require access to a C runtime.
+- [`text\unicode\utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L10126)
+- [`text\unicode\utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L10162)
+- [`text\unicode\utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L10115)
+- [`text\unicode\set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11301)
+- [`text\unicode\set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L11306)
+- [`text\unicode\set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11321)
 
 ### Stream buffers and vectors
 
@@ -183,28 +183,28 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 | --- | --- |
 | `buffer`, `stream`, `vector`, `len`, `data`, `offset`, `length`, `ptr` | A stream buffer/vector and appended data/length. Item_size sets element size and chunk_size allocation growth; enc/csdetect controls encoding detection. |
 
-- [`text\unicode\parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L13306)
-- [`text\unicode\parserutils_buffer_appendv`](../../docs/core_catalog/bindings/text.lm2#L13307)
-- [`text\unicode\parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L13308)
-- [`text\unicode\parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L13309)
-- [`text\unicode\parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L13310)
-- [`text\unicode\parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L13311)
-- [`text\unicode\parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L13312)
-- [`text\unicode\parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L13313)
-- [`text\unicode\parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L13339) — Advance the stream's current position
-- [`text\unicode\parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L13340)
-- [`text\unicode\parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L13342)
-- [`text\unicode\parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L13343)
-- [`text\unicode\parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L13344)
-- [`text\unicode\parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L13345) — Look at the character in the stream that starts at offset bytes from the cursor
-- [`text\unicode\parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L13346)
-- [`text\unicode\parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L13353)
-- [`text\unicode\parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L13354)
-- [`text\unicode\parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L13355)
-- [`text\unicode\parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L13356)
-- [`text\unicode\parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L13357)
-- [`text\unicode\parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L13359)
-- [`text\unicode\parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L13360)
+- [`text\unicode\parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L10272)
+- [`text\unicode\parserutils_buffer_appendv`](../../docs/core_catalog/bindings/text.lm2#L10349)
+- [`text\unicode\parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L10557)
+- [`text\unicode\parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L10562)
+- [`text\unicode\parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L10431)
+- [`text\unicode\parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L10567)
+- [`text\unicode\parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L10418)
+- [`text\unicode\parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L10572)
+- [`text\unicode\parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L10336) — Advance the stream's current position
+- [`text\unicode\parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L10284)
+- [`text\unicode\parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L10445)
+- [`text\unicode\parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L10674)
+- [`text\unicode\parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L10289)
+- [`text\unicode\parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L10399) — Look at the character in the stream that starts at offset bytes from the cursor
+- [`text\unicode\parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L10404)
+- [`text\unicode\parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L10727)
+- [`text\unicode\parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L10695)
+- [`text\unicode\parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L10517)
+- [`text\unicode\parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L10700)
+- [`text\unicode\parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L10738)
+- [`text\unicode\parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L10246)
+- [`text\unicode\parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L10705)
 
 ### Wide strings and supporting operations
 
@@ -214,39 +214,39 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 | `len`, `lang`, `codepoint`, `brks`, `maxlen`, `count` | Text length/language for boundary detection; brks receives break classes. Off/nextoff/prevoff supplies UTF-8 traversal positions; codepoint is one character. |
 | `stack`, `maxlen`, `item`, `str1`, `str2`, `haystack`, `needle`, `wstr` | An element stack, wide strings for comparison/search or numeric parsing settings. Endp receives the number’s end; topage/frompage selects code pages. |
 
-- [`text\unicode\wcscmp`](../../docs/core_catalog/bindings/text.lm2#L13387) — Compare two null-terminated wide strings.
-- [`text\unicode\wcsdup`](../../docs/core_catalog/bindings/text.lm2#L13388) — Allocate a copy of a wide string.
-- [`text\unicode\wcslcat`](../../docs/core_catalog/bindings/text.lm2#L13389)
-- [`text\unicode\wcslcpy`](../../docs/core_catalog/bindings/text.lm2#L13390) — Copy a wide string.
-- [`text\unicode\wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L13393) — Compare two wide strings up to a number of wchar_t values.
-- [`text\unicode\wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L13395) — Search a wide string, up to n wide chars, for the first instance of a specific substring.
-- [`text\unicode\wcsstr`](../../docs/core_catalog/bindings/text.lm2#L13396) — Search a wide string for the first instance of a specific substring.
-- [`text\unicode\wcstol`](../../docs/core_catalog/bindings/text.lm2#L13397) — Parse a `long` from a wide string.
-- [`text\unicode\xlate_close`](../../docs/core_catalog/bindings/text.lm2#L13398) — Close a codepage translation handle.
-- [`text\unicode\xlate_open`](../../docs/core_catalog/bindings/text.lm2#L13402) — Set up for converting text from one charset to another.
-- [`text\unicode\xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L13403) — Find out whether or not the specified conversion is single-byte-only.
-- [`text\unicode\init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L13287)
-- [`text\unicode\init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L13288)
-- [`text\unicode\is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L13289)
-- [`text\unicode\lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L13290)
-- [`text\unicode\lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L13292)
-- [`text\unicode\lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L13293)
-- [`text\unicode\lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L13295)
-- [`text\unicode\lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L13297)
-- [`text\unicode\lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L13298)
-- [`text\unicode\parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L13337)
-- [`text\unicode\parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L13338)
-- [`text\unicode\parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L13348)
-- [`text\unicode\parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L13349)
-- [`text\unicode\parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L13350)
-- [`text\unicode\parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L13351)
-- [`text\unicode\parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L13352)
-- [`text\unicode\set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L13364)
-- [`text\unicode\set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L13365)
-- [`text\unicode\set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L13366)
-- [`text\unicode\set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L13369)
-- [`text\unicode\set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L13370)
-- [`text\unicode\ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L13372)
+- [`text\unicode\wcscmp`](../../docs/core_catalog/bindings/text.lm2#L11706) — Compare two null-terminated wide strings.
+- [`text\unicode\wcsdup`](../../docs/core_catalog/bindings/text.lm2#L11727) — Allocate a copy of a wide string.
+- [`text\unicode\wcslcat`](../../docs/core_catalog/bindings/text.lm2#L11550)
+- [`text\unicode\wcslcpy`](../../docs/core_catalog/bindings/text.lm2#L11555) — Copy a wide string.
+- [`text\unicode\wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L11612) — Compare two wide strings up to a number of wchar_t values.
+- [`text\unicode\wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L11595) — Search a wide string, up to n wide chars, for the first instance of a specific substring.
+- [`text\unicode\wcsstr`](../../docs/core_catalog/bindings/text.lm2#L11658) — Search a wide string for the first instance of a specific substring.
+- [`text\unicode\wcstol`](../../docs/core_catalog/bindings/text.lm2#L11568) — Parse a `long` from a wide string.
+- [`text\unicode\xlate_close`](../../docs/core_catalog/bindings/text.lm2#L9759) — Close a codepage translation handle.
+- [`text\unicode\xlate_open`](../../docs/core_catalog/bindings/text.lm2#L9797) — Set up for converting text from one charset to another.
+- [`text\unicode\xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L9784) — Find out whether or not the specified conversion is single-byte-only.
+- [`text\unicode\init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L11358)
+- [`text\unicode\init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L11360)
+- [`text\unicode\is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L11348)
+- [`text\unicode\lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L9890)
+- [`text\unicode\lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L9900)
+- [`text\unicode\lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L9905)
+- [`text\unicode\lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L9915)
+- [`text\unicode\lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L9925)
+- [`text\unicode\lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L9930)
+- [`text\unicode\parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L10325)
+- [`text\unicode\parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L10546)
+- [`text\unicode\parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L10505)
+- [`text\unicode\parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L10643)
+- [`text\unicode\parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L10648)
+- [`text\unicode\parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L10659)
+- [`text\unicode\parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L10664)
+- [`text\unicode\set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11286)
+- [`text\unicode\set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L11291)
+- [`text\unicode\set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11296)
+- [`text\unicode\set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11311)
+- [`text\unicode\set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11316)
+- [`text\unicode\ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L11335)
 
 <a id="example-capi_2478e5bc67112c89"></a>
 #### Example: `text\unicode\is_line_breakable`

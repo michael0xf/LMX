@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| CMPFIT | [Справка](../../docs/core_catalog/bindings/base_cmpfit.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L2860) | Подгонка по Левенбергу — Марквардту с ограничениями параметров и диагностикой. |
-| CMinpack | [Справка](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L2058) | Нелинейный метод наименьших квадратов и поиск корней из MINPACK. |
+| CMPFIT | [Справка](../../docs/core_catalog/bindings/base_cmpfit.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L2555) | Подгонка по Левенбергу — Марквардту с ограничениями параметров и диагностикой. |
+| CMinpack | [Справка](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L1802) | Нелинейный метод наименьших квадратов и поиск корней из MINPACK. |
 
 ## Содержание
 
@@ -33,17 +33,17 @@
 | `wa`, `wa1`, `wa2`, `wa3`, `wa4`, `lwa`, `ipvt`, `qtf` | Рабочие массивы, их доступная длина и результаты факторизации; вместимость определяется выбранным solver и n/m. |
 | `nfev`, `njev`, `nprint` | Выходные счётчики функций/Jacobian и период диагностического callback. |
 
-- [`math\fit\lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2912)
-- [`math\fit\lmstr`](../../docs/core_catalog/bindings/math.lm2#L2911)
-- [`math\fit\hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2905)
-- [`math\fit\hybrj`](../../docs/core_catalog/bindings/math.lm2#L2904)
-- [`math\fit\hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2903)
-- [`math\fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2902)
-- [`math\fit\lmder`](../../docs/core_catalog/bindings/math.lm2#L2906)
-- [`math\fit\lmder1`](../../docs/core_catalog/bindings/math.lm2#L2907)
-- [`math\fit\lmdif`](../../docs/core_catalog/bindings/math.lm2#L2908)
-- [`math\fit\lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2909)
-- [`math\fit\mpfit`](../../docs/core_catalog/bindings/math.lm2#L2913)
+- [`math\fit\lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2107)
+- [`math\fit\lmstr`](../../docs/core_catalog/bindings/math.lm2#L2194)
+- [`math\fit\hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2232)
+- [`math\fit\hybrj`](../../docs/core_catalog/bindings/math.lm2#L2320)
+- [`math\fit\hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2212)
+- [`math\fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2288)
+- [`math\fit\lmder`](../../docs/core_catalog/bindings/math.lm2#L2161)
+- [`math\fit\lmder1`](../../docs/core_catalog/bindings/math.lm2#L2086)
+- [`math\fit\lmdif`](../../docs/core_catalog/bindings/math.lm2#L2064)
+- [`math\fit\lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2030)
+- [`math\fit\mpfit`](../../docs/core_catalog/bindings/math.lm2#L2568)
 
 <a id="example-capi_093ab4309a828439"></a>
 ### Пример: `math\fit\mpfit`
@@ -96,21 +96,21 @@ Examples:
 | `wa`, `wa1`, `wa2`, `sdiag`, `qtb`, `ipvt` | Рабочие буферы, диагональ/преобразованный правый вектор и перестановка столбцов. |
 | `tol`, `epsfcn`, `p` | Допуск, оценка относительной ошибки функции и данные callback. |
 
-- [`math\fit\chkder`](../../docs/core_catalog/bindings/math.lm2#L2894)
-- [`math\fit\covar`](../../docs/core_catalog/bindings/math.lm2#L2895)
-- [`math\fit\covar1`](../../docs/core_catalog/bindings/math.lm2#L2896)
-- [`math\fit\dogleg`](../../docs/core_catalog/bindings/math.lm2#L2897)
-- [`math\fit\dpmpar`](../../docs/core_catalog/bindings/math.lm2#L2898)
-- [`math\fit\enorm`](../../docs/core_catalog/bindings/math.lm2#L2899)
-- [`math\fit\fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2900)
-- [`math\fit\fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2901)
-- [`math\fit\lmpar`](../../docs/core_catalog/bindings/math.lm2#L2910)
-- [`math\fit\qform`](../../docs/core_catalog/bindings/math.lm2#L2914)
-- [`math\fit\qrfac`](../../docs/core_catalog/bindings/math.lm2#L2915)
-- [`math\fit\qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2916)
-- [`math\fit\r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2917)
-- [`math\fit\r1updt`](../../docs/core_catalog/bindings/math.lm2#L2918)
-- [`math\fit\rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2919)
+- [`math\fit\chkder`](../../docs/core_catalog/bindings/math.lm2#L1904)
+- [`math\fit\covar`](../../docs/core_catalog/bindings/math.lm2#L1932)
+- [`math\fit\covar1`](../../docs/core_catalog/bindings/math.lm2#L1815)
+- [`math\fit\dogleg`](../../docs/core_catalog/bindings/math.lm2#L1951)
+- [`math\fit\dpmpar`](../../docs/core_catalog/bindings/math.lm2#L2330)
+- [`math\fit\enorm`](../../docs/core_catalog/bindings/math.lm2#L1916)
+- [`math\fit\fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2254)
+- [`math\fit\fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2127)
+- [`math\fit\lmpar`](../../docs/core_catalog/bindings/math.lm2#L1973)
+- [`math\fit\qform`](../../docs/core_catalog/bindings/math.lm2#L1884)
+- [`math\fit\qrfac`](../../docs/core_catalog/bindings/math.lm2#L1835)
+- [`math\fit\qrsolv`](../../docs/core_catalog/bindings/math.lm2#L1992)
+- [`math\fit\r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L1851)
+- [`math\fit\r1updt`](../../docs/core_catalog/bindings/math.lm2#L1869)
+- [`math\fit\rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2010)
 
 <a id="example-capi_a3b86c2a6774e584"></a>
 ### Пример: `math\fit\enorm`

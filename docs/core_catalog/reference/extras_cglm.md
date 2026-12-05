@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/extras_cglm.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\linear](../bindings/math.lm2#L9029).
+Адаптеры: [math\linear](../bindings/math.lm2#L8117).
 
 Версия: `v0.9.7`.
 Записей: **2530**; кандидатов вызова: **2333**; scalar prototypes: **34**.

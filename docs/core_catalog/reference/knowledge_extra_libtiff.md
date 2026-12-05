@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/knowledge_extra_libtiff.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\tiff](../bindings/image.lm2#L96826).
+Адаптеры: [image\tiff](../bindings/image.lm2#L87113).
 
 Версия: `4.7.2`.
 Записей: **224**; кандидатов вызова: **194**; scalar prototypes: **5**.

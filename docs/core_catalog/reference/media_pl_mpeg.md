@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/media_pl_mpeg.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [video](../bindings/video.lm2#L3535).
+Адаптеры: [video](../bindings/video.lm2#L3206).
 
 Версия: `c871f2be022ece7ef4f64230b4fb8e1fb9eb6023`.
 Записей: **149**; кандидатов вызова: **88**; scalar prototypes: **0**.

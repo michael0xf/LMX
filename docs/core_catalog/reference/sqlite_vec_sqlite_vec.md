@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/sqlite_vec_sqlite_vec.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [db\sql\vector](../bindings/db.lm2#L37505).
+Адаптеры: [db\sql\vector](../bindings/db.lm2#L33705).
 
 Версия: `v0.1.9`.
 Записей: **28**; кандидатов вызова: **3**; scalar prototypes: **0**.

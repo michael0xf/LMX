@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/bundles_extra_cute_spritebatch.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\sprite](../bindings/image.lm2#L92657).
+Адаптеры: [image\sprite](../bindings/image.lm2#L83336).
 
 Версия: `1.08`.
 Записей: **71**; кандидатов вызова: **13**; scalar prototypes: **0**.

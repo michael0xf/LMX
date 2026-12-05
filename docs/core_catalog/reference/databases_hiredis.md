@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/databases_hiredis.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [db\redis](../bindings/db.lm2#L20603).
+Адаптеры: [db\redis](../bindings/db.lm2#L18531).
 
 Версия: `v1.5.1`.
 Записей: **488**; кандидатов вызова: **283**; scalar prototypes: **2**.

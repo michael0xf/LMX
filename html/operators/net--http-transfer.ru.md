@@ -12,9 +12,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libcurl | [Справка](../../docs/core_catalog/bindings/base_curl.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L1812) | Передача по URL, вспомогательные операции протоколов и дескрипторы easy/multi. |
-| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L22088) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L1046) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| libcurl | [Справка](../../docs/core_catalog/bindings/base_curl.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L1661) | Передача по URL, вспомогательные операции протоколов и дескрипторы easy/multi. |
+| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L19968) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L955) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
 
 <a id="purpose-http-transfer"></a>
 ## Передача данных и запросы
@@ -25,14 +25,14 @@
 
 Эти служебные функции не принимают аргументов. Header libcurl использует их для сообщения о несовместимом типе аргумента getinfo; обычные операции выполняются через curl_easy_getinfo.
 
-- [`net\Wcurl_easy_getinfo_err_curl_certinfo`](../../docs/core_catalog/bindings/net.lm2#L41958)
-- [`net\Wcurl_easy_getinfo_err_curl_off_t`](../../docs/core_catalog/bindings/net.lm2#L41959)
-- [`net\Wcurl_easy_getinfo_err_curl_slist`](../../docs/core_catalog/bindings/net.lm2#L41960)
-- [`net\Wcurl_easy_getinfo_err_curl_socket`](../../docs/core_catalog/bindings/net.lm2#L41961)
-- [`net\Wcurl_easy_getinfo_err_curl_tlssessioninfo`](../../docs/core_catalog/bindings/net.lm2#L41962)
-- [`net\Wcurl_easy_getinfo_err_double`](../../docs/core_catalog/bindings/net.lm2#L41963)
-- [`net\Wcurl_easy_getinfo_err_long`](../../docs/core_catalog/bindings/net.lm2#L41964)
-- [`net\Wcurl_easy_getinfo_err_string`](../../docs/core_catalog/bindings/net.lm2#L41965)
+- [`net\Wcurl_easy_getinfo_err_curl_certinfo`](../../docs/core_catalog/bindings/net.lm2#L2286)
+- [`net\Wcurl_easy_getinfo_err_curl_off_t`](../../docs/core_catalog/bindings/net.lm2#L2291)
+- [`net\Wcurl_easy_getinfo_err_curl_slist`](../../docs/core_catalog/bindings/net.lm2#L2296)
+- [`net\Wcurl_easy_getinfo_err_curl_socket`](../../docs/core_catalog/bindings/net.lm2#L2301)
+- [`net\Wcurl_easy_getinfo_err_curl_tlssessioninfo`](../../docs/core_catalog/bindings/net.lm2#L2306)
+- [`net\Wcurl_easy_getinfo_err_double`](../../docs/core_catalog/bindings/net.lm2#L2311)
+- [`net\Wcurl_easy_getinfo_err_long`](../../docs/core_catalog/bindings/net.lm2#L2316)
+- [`net\Wcurl_easy_getinfo_err_string`](../../docs/core_catalog/bindings/net.lm2#L2321)
 
 ### Настройка типизированных параметров
 
@@ -40,50 +40,50 @@
 
 Эти служебные функции не принимают аргументов. Header libcurl использует их для сообщения о несовместимом типе аргумента setopt; обычные операции выполняются через curl_easy_setopt или curl_multi_setopt.
 
-- [`net\Wcurl_easy_setopt_err_CURLSH`](../../docs/core_catalog/bindings/net.lm2#L41966)
-- [`net\Wcurl_easy_setopt_err_FILE`](../../docs/core_catalog/bindings/net.lm2#L41967)
-- [`net\Wcurl_easy_setopt_err_cb_data`](../../docs/core_catalog/bindings/net.lm2#L41968)
-- [`net\Wcurl_easy_setopt_err_chunk_bgn_cb`](../../docs/core_catalog/bindings/net.lm2#L41969)
-- [`net\Wcurl_easy_setopt_err_chunk_end_cb`](../../docs/core_catalog/bindings/net.lm2#L41970)
-- [`net\Wcurl_easy_setopt_err_close_socket_cb`](../../docs/core_catalog/bindings/net.lm2#L41971)
-- [`net\Wcurl_easy_setopt_err_conv_cb`](../../docs/core_catalog/bindings/net.lm2#L41972)
-- [`net\Wcurl_easy_setopt_err_curl`](../../docs/core_catalog/bindings/net.lm2#L41973)
-- [`net\Wcurl_easy_setopt_err_curl_httpost`](../../docs/core_catalog/bindings/net.lm2#L41974)
-- [`net\Wcurl_easy_setopt_err_curl_mimepost`](../../docs/core_catalog/bindings/net.lm2#L41975)
-- [`net\Wcurl_easy_setopt_err_curl_off_t`](../../docs/core_catalog/bindings/net.lm2#L41976)
-- [`net\Wcurl_easy_setopt_err_curl_slist`](../../docs/core_catalog/bindings/net.lm2#L41977)
-- [`net\Wcurl_easy_setopt_err_curlu`](../../docs/core_catalog/bindings/net.lm2#L41978)
-- [`net\Wcurl_easy_setopt_err_debug_cb`](../../docs/core_catalog/bindings/net.lm2#L41979)
-- [`net\Wcurl_easy_setopt_err_error_buffer`](../../docs/core_catalog/bindings/net.lm2#L41980)
-- [`net\Wcurl_easy_setopt_err_fnmatch_cb`](../../docs/core_catalog/bindings/net.lm2#L41981)
-- [`net\Wcurl_easy_setopt_err_hstsread_cb`](../../docs/core_catalog/bindings/net.lm2#L41982)
-- [`net\Wcurl_easy_setopt_err_hstswrite_cb`](../../docs/core_catalog/bindings/net.lm2#L41983)
-- [`net\Wcurl_easy_setopt_err_interleave_cb`](../../docs/core_catalog/bindings/net.lm2#L41984)
-- [`net\Wcurl_easy_setopt_err_ioctl_cb`](../../docs/core_catalog/bindings/net.lm2#L41985)
-- [`net\Wcurl_easy_setopt_err_long`](../../docs/core_catalog/bindings/net.lm2#L41986)
-- [`net\Wcurl_easy_setopt_err_opensocket_cb`](../../docs/core_catalog/bindings/net.lm2#L41987)
-- [`net\Wcurl_easy_setopt_err_postfields`](../../docs/core_catalog/bindings/net.lm2#L41988)
-- [`net\Wcurl_easy_setopt_err_prereq_cb`](../../docs/core_catalog/bindings/net.lm2#L41989)
-- [`net\Wcurl_easy_setopt_err_progress_cb`](../../docs/core_catalog/bindings/net.lm2#L41990)
-- [`net\Wcurl_easy_setopt_err_read_cb`](../../docs/core_catalog/bindings/net.lm2#L41991)
-- [`net\Wcurl_easy_setopt_err_resolver_start_callback`](../../docs/core_catalog/bindings/net.lm2#L41992)
-- [`net\Wcurl_easy_setopt_err_seek_cb`](../../docs/core_catalog/bindings/net.lm2#L41993)
-- [`net\Wcurl_easy_setopt_err_sockopt_cb`](../../docs/core_catalog/bindings/net.lm2#L41994)
-- [`net\Wcurl_easy_setopt_err_ssh_hostkey_cb`](../../docs/core_catalog/bindings/net.lm2#L41995)
-- [`net\Wcurl_easy_setopt_err_ssh_key_cb`](../../docs/core_catalog/bindings/net.lm2#L41996)
-- [`net\Wcurl_easy_setopt_err_ssl_ctx_cb`](../../docs/core_catalog/bindings/net.lm2#L41997)
-- [`net\Wcurl_easy_setopt_err_string`](../../docs/core_catalog/bindings/net.lm2#L41998)
-- [`net\Wcurl_easy_setopt_err_trailer_cb`](../../docs/core_catalog/bindings/net.lm2#L41999)
-- [`net\Wcurl_easy_setopt_err_write_callback`](../../docs/core_catalog/bindings/net.lm2#L42000)
-- [`net\Wcurl_easy_setopt_err_xferinfo_cb`](../../docs/core_catalog/bindings/net.lm2#L42001)
-- [`net\Wcurl_multi_setopt_err_cb_data`](../../docs/core_catalog/bindings/net.lm2#L42002)
-- [`net\Wcurl_multi_setopt_err_charpp`](../../docs/core_catalog/bindings/net.lm2#L42003)
-- [`net\Wcurl_multi_setopt_err_curl_off_t`](../../docs/core_catalog/bindings/net.lm2#L42004)
-- [`net\Wcurl_multi_setopt_err_long`](../../docs/core_catalog/bindings/net.lm2#L42005)
-- [`net\Wcurl_multi_setopt_err_notifycb`](../../docs/core_catalog/bindings/net.lm2#L42006)
-- [`net\Wcurl_multi_setopt_err_pushcb`](../../docs/core_catalog/bindings/net.lm2#L42007)
-- [`net\Wcurl_multi_setopt_err_socketcb`](../../docs/core_catalog/bindings/net.lm2#L42008)
-- [`net\Wcurl_multi_setopt_err_timercb`](../../docs/core_catalog/bindings/net.lm2#L42009)
+- [`net\Wcurl_easy_setopt_err_CURLSH`](../../docs/core_catalog/bindings/net.lm2#L2326)
+- [`net\Wcurl_easy_setopt_err_FILE`](../../docs/core_catalog/bindings/net.lm2#L2331)
+- [`net\Wcurl_easy_setopt_err_cb_data`](../../docs/core_catalog/bindings/net.lm2#L2336)
+- [`net\Wcurl_easy_setopt_err_chunk_bgn_cb`](../../docs/core_catalog/bindings/net.lm2#L2341)
+- [`net\Wcurl_easy_setopt_err_chunk_end_cb`](../../docs/core_catalog/bindings/net.lm2#L2346)
+- [`net\Wcurl_easy_setopt_err_close_socket_cb`](../../docs/core_catalog/bindings/net.lm2#L2351)
+- [`net\Wcurl_easy_setopt_err_conv_cb`](../../docs/core_catalog/bindings/net.lm2#L2356)
+- [`net\Wcurl_easy_setopt_err_curl`](../../docs/core_catalog/bindings/net.lm2#L2361)
+- [`net\Wcurl_easy_setopt_err_curl_httpost`](../../docs/core_catalog/bindings/net.lm2#L2366)
+- [`net\Wcurl_easy_setopt_err_curl_mimepost`](../../docs/core_catalog/bindings/net.lm2#L2371)
+- [`net\Wcurl_easy_setopt_err_curl_off_t`](../../docs/core_catalog/bindings/net.lm2#L2376)
+- [`net\Wcurl_easy_setopt_err_curl_slist`](../../docs/core_catalog/bindings/net.lm2#L2381)
+- [`net\Wcurl_easy_setopt_err_curlu`](../../docs/core_catalog/bindings/net.lm2#L2386)
+- [`net\Wcurl_easy_setopt_err_debug_cb`](../../docs/core_catalog/bindings/net.lm2#L2391)
+- [`net\Wcurl_easy_setopt_err_error_buffer`](../../docs/core_catalog/bindings/net.lm2#L2396)
+- [`net\Wcurl_easy_setopt_err_fnmatch_cb`](../../docs/core_catalog/bindings/net.lm2#L2401)
+- [`net\Wcurl_easy_setopt_err_hstsread_cb`](../../docs/core_catalog/bindings/net.lm2#L2406)
+- [`net\Wcurl_easy_setopt_err_hstswrite_cb`](../../docs/core_catalog/bindings/net.lm2#L2411)
+- [`net\Wcurl_easy_setopt_err_interleave_cb`](../../docs/core_catalog/bindings/net.lm2#L2416)
+- [`net\Wcurl_easy_setopt_err_ioctl_cb`](../../docs/core_catalog/bindings/net.lm2#L2421)
+- [`net\Wcurl_easy_setopt_err_long`](../../docs/core_catalog/bindings/net.lm2#L2426)
+- [`net\Wcurl_easy_setopt_err_opensocket_cb`](../../docs/core_catalog/bindings/net.lm2#L2431)
+- [`net\Wcurl_easy_setopt_err_postfields`](../../docs/core_catalog/bindings/net.lm2#L2436)
+- [`net\Wcurl_easy_setopt_err_prereq_cb`](../../docs/core_catalog/bindings/net.lm2#L2441)
+- [`net\Wcurl_easy_setopt_err_progress_cb`](../../docs/core_catalog/bindings/net.lm2#L2446)
+- [`net\Wcurl_easy_setopt_err_read_cb`](../../docs/core_catalog/bindings/net.lm2#L2451)
+- [`net\Wcurl_easy_setopt_err_resolver_start_callback`](../../docs/core_catalog/bindings/net.lm2#L2456)
+- [`net\Wcurl_easy_setopt_err_seek_cb`](../../docs/core_catalog/bindings/net.lm2#L2461)
+- [`net\Wcurl_easy_setopt_err_sockopt_cb`](../../docs/core_catalog/bindings/net.lm2#L2466)
+- [`net\Wcurl_easy_setopt_err_ssh_hostkey_cb`](../../docs/core_catalog/bindings/net.lm2#L2471)
+- [`net\Wcurl_easy_setopt_err_ssh_key_cb`](../../docs/core_catalog/bindings/net.lm2#L2476)
+- [`net\Wcurl_easy_setopt_err_ssl_ctx_cb`](../../docs/core_catalog/bindings/net.lm2#L2481)
+- [`net\Wcurl_easy_setopt_err_string`](../../docs/core_catalog/bindings/net.lm2#L2486)
+- [`net\Wcurl_easy_setopt_err_trailer_cb`](../../docs/core_catalog/bindings/net.lm2#L2491)
+- [`net\Wcurl_easy_setopt_err_write_callback`](../../docs/core_catalog/bindings/net.lm2#L2496)
+- [`net\Wcurl_easy_setopt_err_xferinfo_cb`](../../docs/core_catalog/bindings/net.lm2#L2501)
+- [`net\Wcurl_multi_setopt_err_cb_data`](../../docs/core_catalog/bindings/net.lm2#L2506)
+- [`net\Wcurl_multi_setopt_err_charpp`](../../docs/core_catalog/bindings/net.lm2#L2511)
+- [`net\Wcurl_multi_setopt_err_curl_off_t`](../../docs/core_catalog/bindings/net.lm2#L2516)
+- [`net\Wcurl_multi_setopt_err_long`](../../docs/core_catalog/bindings/net.lm2#L2521)
+- [`net\Wcurl_multi_setopt_err_notifycb`](../../docs/core_catalog/bindings/net.lm2#L2526)
+- [`net\Wcurl_multi_setopt_err_pushcb`](../../docs/core_catalog/bindings/net.lm2#L2531)
+- [`net\Wcurl_multi_setopt_err_socketcb`](../../docs/core_catalog/bindings/net.lm2#L2536)
+- [`net\Wcurl_multi_setopt_err_timercb`](../../docs/core_catalog/bindings/net.lm2#L2541)
 
 ### Символы, строки и преобразования
 
@@ -96,28 +96,28 @@
 | `s1`, `s2`, `n`, `variable`, `unused` | S1/s2 — сравниваемые строки; n ограничивает длину сравнения. Variable — имя переменной окружения. Unused у getdate зарезервирован и передаётся как NULL. |
 | `arg1`, `arg2`, `arg3`, `arg4` | У fread/fwrite arg1 — буфер (выход/вход), arg2 — размер элемента в байтах, arg3 — число элементов, arg4 — поток. У strcasecmp/strncasecmp arg1/arg2 — строки, arg3 — предел сравнения. |
 
-- [`net\uri_parse`](../../docs/core_catalog/bindings/net.lm2#L42822) — Разобрать URI и заполнить все переданные поля `apr_uri_t`.
-- [`net\uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L42823) — Разобрать адрес для `CONNECT`, содержащий только часть `hostinfo`.
-- [`net\uri_port_of_scheme`](../../docs/core_catalog/bindings/net.lm2#L42824)
-- [`net\uri_unparse`](../../docs/core_catalog/bindings/net.lm2#L42825) — Преобразовать структуру `apr_uri_t` в строку URI.
-- [`net\curl_getdate`](../../docs/core_catalog/bindings/net.lm2#L42144)
-- [`net\curl_getenv`](../../docs/core_catalog/bindings/net.lm2#L42145)
-- [`net\curl_maprintf`](../../docs/core_catalog/bindings/net.lm2#L42151)
-- [`net\curl_mfprintf`](../../docs/core_catalog/bindings/net.lm2#L42152)
-- [`net\curl_mprintf`](../../docs/core_catalog/bindings/net.lm2#L42165)
-- [`net\curl_msnprintf`](../../docs/core_catalog/bindings/net.lm2#L42166)
-- [`net\curl_msprintf`](../../docs/core_catalog/bindings/net.lm2#L42167)
-- [`net\curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L42190)
-- [`net\curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L42191)
-- [`net\curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L42192)
-- [`net\curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L42193)
-- [`net\curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L42194)
-- [`net\curl_strequal`](../../docs/core_catalog/bindings/net.lm2#L42203)
-- [`net\curl_strnequal`](../../docs/core_catalog/bindings/net.lm2#L42204)
-- [`net\fread`](../../docs/core_catalog/bindings/net.lm2#L42368)
-- [`net\fwrite`](../../docs/core_catalog/bindings/net.lm2#L42369)
-- [`net\strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L42723)
-- [`net\strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L42724)
+- [`net\uri_parse`](../../docs/core_catalog/bindings/net.lm2#L988) — Разобрать URI и заполнить все переданные поля `apr_uri_t`.
+- [`net\uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L976) — Разобрать адрес для `CONNECT`, содержащий только часть `hostinfo`.
+- [`net\uri_port_of_scheme`](../../docs/core_catalog/bindings/net.lm2#L998)
+- [`net\uri_unparse`](../../docs/core_catalog/bindings/net.lm2#L963) — Преобразовать структуру `apr_uri_t` в строку URI.
+- [`net\curl_getdate`](../../docs/core_catalog/bindings/net.lm2#L2865)
+- [`net\curl_getenv`](../../docs/core_catalog/bindings/net.lm2#L2976)
+- [`net\curl_maprintf`](../../docs/core_catalog/bindings/net.lm2#L1708)
+- [`net\curl_mfprintf`](../../docs/core_catalog/bindings/net.lm2#L1934)
+- [`net\curl_mprintf`](../../docs/core_catalog/bindings/net.lm2#L1713)
+- [`net\curl_msnprintf`](../../docs/core_catalog/bindings/net.lm2#L2199)
+- [`net\curl_msprintf`](../../docs/core_catalog/bindings/net.lm2#L1922)
+- [`net\curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L2168)
+- [`net\curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L2023)
+- [`net\curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L2173)
+- [`net\curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L2213)
+- [`net\curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L2011)
+- [`net\curl_strequal`](../../docs/core_catalog/bindings/net.lm2#L2946)
+- [`net\curl_strnequal`](../../docs/core_catalog/bindings/net.lm2#L2076)
+- [`net\fread`](../../docs/core_catalog/bindings/net.lm2#L2227)
+- [`net\fwrite`](../../docs/core_catalog/bindings/net.lm2#L2232)
+- [`net\strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L2624)
+- [`net\strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L2052)
 
 <a id="example-capi_24a6fc47304e058f"></a>
 #### Пример: `net\curl_strequal`
@@ -162,22 +162,22 @@ Examples:
 | `buffer`, `buflen`, `n` | Send читает buffer, recv заполняет его; buflen — число доступных байтов. N получает фактическое число переданных байтов. |
 | `export_fn`, `userptr`, `session_key`, `shmac`, `shmac_len`, `sdata`, `sdata_len` | Export_fn получает сохранённые TLS sessions вместе с userptr. Import принимает ранее экспортированные session_key, shmac и sdata; две длины измеряются в байтах. |
 
-- [`net\curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L42118)
-- [`net\curl_easy_duphandle`](../../docs/core_catalog/bindings/net.lm2#L42119)
-- [`net\curl_easy_getinfo`](../../docs/core_catalog/bindings/net.lm2#L42121)
-- [`net\curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L42123)
-- [`net\curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L42125)
-- [`net\curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L42126)
-- [`net\curl_easy_option_next`](../../docs/core_catalog/bindings/net.lm2#L42127)
-- [`net\curl_easy_pause`](../../docs/core_catalog/bindings/net.lm2#L42128)
-- [`net\curl_easy_recv`](../../docs/core_catalog/bindings/net.lm2#L42130)
-- [`net\curl_easy_reset`](../../docs/core_catalog/bindings/net.lm2#L42131)
-- [`net\curl_easy_send`](../../docs/core_catalog/bindings/net.lm2#L42132)
-- [`net\curl_easy_setopt`](../../docs/core_catalog/bindings/net.lm2#L42133)
-- [`net\curl_easy_ssls_export`](../../docs/core_catalog/bindings/net.lm2#L42134)
-- [`net\curl_easy_ssls_import`](../../docs/core_catalog/bindings/net.lm2#L42135)
-- [`net\curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L42136)
-- [`net\curl_easy_upkeep`](../../docs/core_catalog/bindings/net.lm2#L42138)
+- [`net\curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2644)
+- [`net\curl_easy_duphandle`](../../docs/core_catalog/bindings/net.lm2#L2649)
+- [`net\curl_easy_getinfo`](../../docs/core_catalog/bindings/net.lm2#L1787)
+- [`net\curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L2546)
+- [`net\curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L2602)
+- [`net\curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L2844)
+- [`net\curl_easy_option_next`](../../docs/core_catalog/bindings/net.lm2#L2935)
+- [`net\curl_easy_pause`](../../docs/core_catalog/bindings/net.lm2#L1725)
+- [`net\curl_easy_recv`](../../docs/core_catalog/bindings/net.lm2#L2121)
+- [`net\curl_easy_reset`](../../docs/core_catalog/bindings/net.lm2#L2659)
+- [`net\curl_easy_send`](../../docs/core_catalog/bindings/net.lm2#L2126)
+- [`net\curl_easy_setopt`](../../docs/core_catalog/bindings/net.lm2#L1799)
+- [`net\curl_easy_ssls_export`](../../docs/core_catalog/bindings/net.lm2#L1754)
+- [`net\curl_easy_ssls_import`](../../docs/core_catalog/bindings/net.lm2#L2039)
+- [`net\curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L2577)
+- [`net\curl_easy_upkeep`](../../docs/core_catalog/bindings/net.lm2#L2664)
 
 ### URL и заголовки
 
@@ -190,28 +190,28 @@ Examples:
 | `list`, `data`, `u`, `in`, `what`, `part`, `flags`, `error` | Slist_append добавляет строку data к list. U/in — URL object; what выбирает часть URL. Set читает part, get возвращает выделенную строку через part; flags задаёт режим. Error выбирает текст ошибки. |
 | `p`, `q`, `header_size_increment`, `header_size`, `size` | P/q — pbuf. Add_header резервирует header_size_increment байтов перед payload; remove/free_header убирает указанное число байтов. У pbuf_header положительный header_size добавляет место, отрицательный убирает. |
 
-- [`net\curl_easy_escape`](../../docs/core_catalog/bindings/net.lm2#L42120)
-- [`net\curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L42122)
-- [`net\curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L42124)
-- [`net\curl_easy_unescape`](../../docs/core_catalog/bindings/net.lm2#L42137)
-- [`net\curl_escape`](../../docs/core_catalog/bindings/net.lm2#L42139)
-- [`net\curl_pushheader_byname`](../../docs/core_catalog/bindings/net.lm2#L42195)
-- [`net\curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L42196)
-- [`net\curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L42201)
-- [`net\curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L42202)
-- [`net\curl_unescape`](../../docs/core_catalog/bindings/net.lm2#L42205)
-- [`net\curl_url`](../../docs/core_catalog/bindings/net.lm2#L42206) — Создать новый дескриптор `CURLU` через `curl_url()` и вернуть указатель на него.
-- [`net\curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L42207) — Освободить дескриптор `CURLU` и ресурсы разбора URL через `curl_url_cleanup()`.
-- [`net\curl_url_dup`](../../docs/core_catalog/bindings/net.lm2#L42208) — Скопировать дескриптор `CURLU` через `curl_url_dup()` и вернуть новую копию.
-- [`net\curl_url_get`](../../docs/core_catalog/bindings/net.lm2#L42209) — Извлечь указанную часть URL из дескриптора `CURLU` через `curl_url_get()`.
-- [`net\curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L42210) — Задать указанную часть URL в дескрипторе `CURLU` через `curl_url_set()`.
-- [`net\curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L42211) — Получить понятное человеку сообщение об ошибке по `CURLUcode` через `curl_url_strerror()`.
-- [`net\pbuf_add_header`](../../docs/core_catalog/bindings/net.lm2#L42630)
-- [`net\pbuf_add_header_force`](../../docs/core_catalog/bindings/net.lm2#L42631)
-- [`net\pbuf_free_header`](../../docs/core_catalog/bindings/net.lm2#L42647)
-- [`net\pbuf_header`](../../docs/core_catalog/bindings/net.lm2#L42651)
-- [`net\pbuf_header_force`](../../docs/core_catalog/bindings/net.lm2#L42652)
-- [`net\pbuf_remove_header`](../../docs/core_catalog/bindings/net.lm2#L42658)
+- [`net\curl_easy_escape`](../../docs/core_catalog/bindings/net.lm2#L1959)
+- [`net\curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2142)
+- [`net\curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L2263)
+- [`net\curl_easy_unescape`](../../docs/core_catalog/bindings/net.lm2#L1985)
+- [`net\curl_escape`](../../docs/core_catalog/bindings/net.lm2#L1736)
+- [`net\curl_pushheader_byname`](../../docs/core_catalog/bindings/net.lm2#L2700)
+- [`net\curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L2185)
+- [`net\curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L2731)
+- [`net\curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L2720)
+- [`net\curl_unescape`](../../docs/core_catalog/bindings/net.lm2#L1741)
+- [`net\curl_url`](../../docs/core_catalog/bindings/net.lm2#L2561) — Создать новый дескриптор `CURLU` через `curl_url()` и вернуть указатель на него.
+- [`net\curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2966) — Освободить дескриптор `CURLU` и ресурсы разбора URL через `curl_url_cleanup()`.
+- [`net\curl_url_dup`](../../docs/core_catalog/bindings/net.lm2#L2710) — Скопировать дескриптор `CURLU` через `curl_url_dup()` и вернуть новую копию.
+- [`net\curl_url_get`](../../docs/core_catalog/bindings/net.lm2#L1867) — Извлечь указанную часть URL из дескриптора `CURLU` через `curl_url_get()`.
+- [`net\curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L1872) — Задать указанную часть URL в дескрипторе `CURLU` через `curl_url_set()`.
+- [`net\curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L2592) — Получить понятное человеку сообщение об ошибке по `CURLUcode` через `curl_url_strerror()`.
+- [`net\pbuf_add_header`](../../docs/core_catalog/bindings/net.lm2#L21783)
+- [`net\pbuf_add_header_force`](../../docs/core_catalog/bindings/net.lm2#L21788)
+- [`net\pbuf_free_header`](../../docs/core_catalog/bindings/net.lm2#L21918)
+- [`net\pbuf_header`](../../docs/core_catalog/bindings/net.lm2#L20470)
+- [`net\pbuf_header_force`](../../docs/core_catalog/bindings/net.lm2#L20475)
+- [`net\pbuf_remove_header`](../../docs/core_catalog/bindings/net.lm2#L21772)
 
 ### Тело запроса и multipart
 
@@ -224,22 +224,22 @@ Examples:
 | `readfunc`, `seekfunc`, `freefunc`, `append`, `arg`, `varargs` | Data_cb получает callbacks чтения, перемещения и освобождения с общим arg. Formget передаёт сериализованные части callback append с arg. Varargs у formadd задаёт свойства добавляемой части. |
 | `headers`, `take_ownership` | Headers — список заголовков части; take_ownership определяет, освобождает ли его MIME object. |
 
-- [`net\curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L42129)
-- [`net\curl_formadd`](../../docs/core_catalog/bindings/net.lm2#L42140)
-- [`net\curl_formfree`](../../docs/core_catalog/bindings/net.lm2#L42141)
-- [`net\curl_formget`](../../docs/core_catalog/bindings/net.lm2#L42142)
-- [`net\curl_mime_addpart`](../../docs/core_catalog/bindings/net.lm2#L42153)
-- [`net\curl_mime_data`](../../docs/core_catalog/bindings/net.lm2#L42154)
-- [`net\curl_mime_data_cb`](../../docs/core_catalog/bindings/net.lm2#L42155)
-- [`net\curl_mime_encoder`](../../docs/core_catalog/bindings/net.lm2#L42156)
-- [`net\curl_mime_filedata`](../../docs/core_catalog/bindings/net.lm2#L42157)
-- [`net\curl_mime_filename`](../../docs/core_catalog/bindings/net.lm2#L42158)
-- [`net\curl_mime_free`](../../docs/core_catalog/bindings/net.lm2#L42159)
-- [`net\curl_mime_headers`](../../docs/core_catalog/bindings/net.lm2#L42160)
-- [`net\curl_mime_init`](../../docs/core_catalog/bindings/net.lm2#L42161)
-- [`net\curl_mime_name`](../../docs/core_catalog/bindings/net.lm2#L42162)
-- [`net\curl_mime_subparts`](../../docs/core_catalog/bindings/net.lm2#L42163)
-- [`net\curl_mime_type`](../../docs/core_catalog/bindings/net.lm2#L42164)
+- [`net\curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L2654)
+- [`net\curl_formadd`](../../docs/core_catalog/bindings/net.lm2#L1946)
+- [`net\curl_formfree`](../../docs/core_catalog/bindings/net.lm2#L2689)
+- [`net\curl_formget`](../../docs/core_catalog/bindings/net.lm2#L1998)
+- [`net\curl_mime_addpart`](../../docs/core_catalog/bindings/net.lm2#L2829)
+- [`net\curl_mime_data`](../../docs/core_catalog/bindings/net.lm2#L2064)
+- [`net\curl_mime_data_cb`](../../docs/core_catalog/bindings/net.lm2#L1853)
+- [`net\curl_mime_encoder`](../../docs/core_catalog/bindings/net.lm2#L2876)
+- [`net\curl_mime_filedata`](../../docs/core_catalog/bindings/net.lm2#L2887)
+- [`net\curl_mime_filename`](../../docs/core_catalog/bindings/net.lm2#L2892)
+- [`net\curl_mime_free`](../../docs/core_catalog/bindings/net.lm2#L2834)
+- [`net\curl_mime_headers`](../../docs/core_catalog/bindings/net.lm2#L1971)
+- [`net\curl_mime_init`](../../docs/core_catalog/bindings/net.lm2#L2679)
+- [`net\curl_mime_name`](../../docs/core_catalog/bindings/net.lm2#L2914)
+- [`net\curl_mime_subparts`](../../docs/core_catalog/bindings/net.lm2#L2925)
+- [`net\curl_mime_type`](../../docs/core_catalog/bindings/net.lm2#L2903)
 
 ### Завершение и освобождение
 
@@ -247,7 +247,7 @@ Examples:
 
 `p` — адрес памяти, которую вернула выделяющая память функция libcurl; curl_free освобождает этот участок.
 
-- [`net\curl_free`](../../docs/core_catalog/bindings/net.lm2#L42143)
+- [`net\curl_free`](../../docs/core_catalog/bindings/net.lm2#L2854)
 
 ### Подготовка и сброс состояния
 
@@ -259,13 +259,13 @@ Examples:
 | `id`, `name`, `avail` | Sslset выбирает TLS backend по id или name; avail возвращает список доступных backends. |
 | `config`, `stamp` | Config задаёт категории трассировки. Stamp указывает версию структуры сведений, запрашиваемой через version_info. |
 
-- [`net\curl_global_cleanup`](../../docs/core_catalog/bindings/net.lm2#L42146)
-- [`net\curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L42147)
-- [`net\curl_global_init_mem`](../../docs/core_catalog/bindings/net.lm2#L42148)
-- [`net\curl_global_sslset`](../../docs/core_catalog/bindings/net.lm2#L42149)
-- [`net\curl_global_trace`](../../docs/core_catalog/bindings/net.lm2#L42150)
-- [`net\curl_version`](../../docs/core_catalog/bindings/net.lm2#L42212)
-- [`net\curl_version_info`](../../docs/core_catalog/bindings/net.lm2#L42213)
+- [`net\curl_global_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2984)
+- [`net\curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L1667)
+- [`net\curl_global_init_mem`](../../docs/core_catalog/bindings/net.lm2#L1683)
+- [`net\curl_global_sslset`](../../docs/core_catalog/bindings/net.lm2#L1696)
+- [`net\curl_global_trace`](../../docs/core_catalog/bindings/net.lm2#L2634)
+- [`net\curl_version`](../../docs/core_catalog/bindings/net.lm2#L2566)
+- [`net\curl_version_info`](../../docs/core_catalog/bindings/net.lm2#L2612)
 
 ### Несколько передач: multi
 
@@ -279,28 +279,28 @@ Multi объединяет передачи и сообщает, когда им
 | `extra_fds`, `extra_nfds`, `timeout_ms`, `ret` | Poll/wait учитывает extra_nfds дополнительных дескрипторов extra_fds, ждёт до timeout_ms миллисекунд и возвращает число готовых через ret. Multi_timeout записывает рекомендованное ожидание в timeout_ms. |
 | `ufds`, `size`, `fd_count` | Waitfds заполняет массив ufds ёмкостью size элементов; fd_count сообщает число требуемых дескрипторов. |
 
-- [`net\curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L42168)
-- [`net\curl_multi_assign`](../../docs/core_catalog/bindings/net.lm2#L42169)
-- [`net\curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L42170)
-- [`net\curl_multi_fdset`](../../docs/core_catalog/bindings/net.lm2#L42171)
-- [`net\curl_multi_get_handles`](../../docs/core_catalog/bindings/net.lm2#L42172)
-- [`net\curl_multi_get_offt`](../../docs/core_catalog/bindings/net.lm2#L42173)
-- [`net\curl_multi_info_read`](../../docs/core_catalog/bindings/net.lm2#L42174)
-- [`net\curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L42175)
-- [`net\curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L42176)
-- [`net\curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L42177)
-- [`net\curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L42178)
-- [`net\curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L42179)
-- [`net\curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L42180)
-- [`net\curl_multi_setopt`](../../docs/core_catalog/bindings/net.lm2#L42181)
-- [`net\curl_multi_socket`](../../docs/core_catalog/bindings/net.lm2#L42182)
-- [`net\curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L42183)
-- [`net\curl_multi_socket_all`](../../docs/core_catalog/bindings/net.lm2#L42184)
-- [`net\curl_multi_strerror`](../../docs/core_catalog/bindings/net.lm2#L42185)
-- [`net\curl_multi_timeout`](../../docs/core_catalog/bindings/net.lm2#L42186)
-- [`net\curl_multi_wait`](../../docs/core_catalog/bindings/net.lm2#L42187)
-- [`net\curl_multi_waitfds`](../../docs/core_catalog/bindings/net.lm2#L42188)
-- [`net\curl_multi_wakeup`](../../docs/core_catalog/bindings/net.lm2#L42189)
+- [`net\curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L2762)
+- [`net\curl_multi_assign`](../../docs/core_catalog/bindings/net.lm2#L1909)
+- [`net\curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2741)
+- [`net\curl_multi_fdset`](../../docs/core_catalog/bindings/net.lm2#L2792)
+- [`net\curl_multi_get_handles`](../../docs/core_catalog/bindings/net.lm2#L2746)
+- [`net\curl_multi_get_offt`](../../docs/core_catalog/bindings/net.lm2#L1885)
+- [`net\curl_multi_info_read`](../../docs/core_catalog/bindings/net.lm2#L2778)
+- [`net\curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L2551)
+- [`net\curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2244)
+- [`net\curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2249)
+- [`net\curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2803)
+- [`net\curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L1769)
+- [`net\curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L2767)
+- [`net\curl_multi_setopt`](../../docs/core_catalog/bindings/net.lm2#L1811)
+- [`net\curl_multi_socket`](../../docs/core_catalog/bindings/net.lm2#L1897)
+- [`net\curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L1837)
+- [`net\curl_multi_socket_all`](../../docs/core_catalog/bindings/net.lm2#L2808)
+- [`net\curl_multi_strerror`](../../docs/core_catalog/bindings/net.lm2#L2582)
+- [`net\curl_multi_timeout`](../../docs/core_catalog/bindings/net.lm2#L2819)
+- [`net\curl_multi_wait`](../../docs/core_catalog/bindings/net.lm2#L1774)
+- [`net\curl_multi_waitfds`](../../docs/core_catalog/bindings/net.lm2#L2156)
+- [`net\curl_multi_wakeup`](../../docs/core_catalog/bindings/net.lm2#L2751)
 
 ### Общие данные передач
 
@@ -308,10 +308,10 @@ Multi объединяет передачи и сообщает, когда им
 
 `sh`, `option`, `varargs`, `error` — Sh хранит общие данные передач. Option выбирает вид общих данных либо callback синхронизации и определяет дополнительный аргумент. Error задаёт код для текстового описания.
 
-- [`net\curl_share_cleanup`](../../docs/core_catalog/bindings/net.lm2#L42197)
-- [`net\curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L42198)
-- [`net\curl_share_setopt`](../../docs/core_catalog/bindings/net.lm2#L42199)
-- [`net\curl_share_strerror`](../../docs/core_catalog/bindings/net.lm2#L42200)
+- [`net\curl_share_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2956)
+- [`net\curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L2556)
+- [`net\curl_share_setopt`](../../docs/core_catalog/bindings/net.lm2#L1823)
+- [`net\curl_share_strerror`](../../docs/core_catalog/bindings/net.lm2#L2587)
 
 ### Передача и приём данных
 
@@ -322,9 +322,9 @@ Multi объединяет передачи и сообщает, когда им
 | `curl`, `buffer`, `buffer_arg`, `buflen`, `recv`, `sent`, `metap` | Curl — соединение WebSocket. Recv заполняет buffer и возвращает число байтов через recv, метаданные frame — через metap. Send читает buflen байтов buffer_arg и возвращает sent. |
 | `flags`, `fragsize`, `frame_len` | Flags задаёт тип frame и режим отправки. При CURLWS_OFFSET fragsize объявляет полный размер frame, передаваемого частями; frame_len задаёт размер payload для start_frame. Размеры измеряются в байтах. |
 
-- [`net\curl_ws_meta`](../../docs/core_catalog/bindings/net.lm2#L42214)
-- [`net\curl_ws_recv`](../../docs/core_catalog/bindings/net.lm2#L42215)
-- [`net\curl_ws_send`](../../docs/core_catalog/bindings/net.lm2#L42216)
-- [`net\curl_ws_start_frame`](../../docs/core_catalog/bindings/net.lm2#L42217)
+- [`net\curl_ws_meta`](../../docs/core_catalog/bindings/net.lm2#L2669)
+- [`net\curl_ws_recv`](../../docs/core_catalog/bindings/net.lm2#L2091)
+- [`net\curl_ws_send`](../../docs/core_catalog/bindings/net.lm2#L2107)
+- [`net\curl_ws_start_frame`](../../docs/core_catalog/bindings/net.lm2#L2276)
 
 [Все группы операторов](../operators.ru.md) · [Сетевые операции](net.ru.md)

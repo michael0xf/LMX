@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/geospatial_h3.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [geo](../bindings/geo.lm2#L2979).
+Адаптеры: [geo](../bindings/geo.lm2#L2696).
 
 Версия: `4.6.0`.
 Записей: **84**; кандидатов вызова: **80**; scalar prototypes: **0**.

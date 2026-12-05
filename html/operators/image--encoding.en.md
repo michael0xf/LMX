@@ -10,13 +10,13 @@ Group: `image`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L92943) | Image loading and processing, fonts, geometry and utility containers. |
-| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2669) | PNG processing and DEFLATE decompression. |
-| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L82815) | Decode and encode PNG data with explicit contexts and checked output sizes. |
-| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L87221) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
-| QOI | [Help](../../docs/core_catalog/bindings/graphics_qoi.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L89630) | Encode and decode Quite OK Image data; successful decoding returns an owned pixel buffer. |
-| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L84154) | WebP encoding and decoding, color conversion and animation containers. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L90609) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L83596) | Image loading and processing, fonts, geometry and utility containers. |
+| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2430) | PNG processing and DEFLATE decompression. |
+| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L74427) | Decode and encode PNG data with explicit contexts and checked output sizes. |
+| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L78414) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
+| QOI | [Help](../../docs/core_catalog/bindings/graphics_qoi.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L80595) | Encode and decode Quite OK Image data; successful decoding returns an owned pixel buffer. |
+| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L75638) | WebP encoding and decoding, color conversion and animation containers. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L81482) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-encoding"></a>
 ## Encoding and writing
@@ -41,30 +41,30 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 | `preset`, `quality`, `level` | Preset, WebP quality from 0 to 100 and lossless preset level from 0 to 9. |
 | `arg1`, `arg2`, `arg3`, `arg4` | WebPConfigInitInternal: config, preset, quality, ABI version. In WebPAnimEncoderOptionsInitInternal/WebPPictureInitInternal, arg1 is the description to initialize and arg2 is the ABI version. |
 
-- [`image\WebPAnimEncoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L100744)
-- [`image\WebPAnimEncoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L100745)
-- [`image\WebPConfigInit`](../../docs/core_catalog/bindings/image.lm2#L100749)
-- [`image\WebPConfigInitInternal`](../../docs/core_catalog/bindings/image.lm2#L100750)
-- [`image\WebPConfigLosslessPreset`](../../docs/core_catalog/bindings/image.lm2#L100751)
-- [`image\WebPConfigPreset`](../../docs/core_catalog/bindings/image.lm2#L100752)
-- [`image\WebPMemoryWriterInit`](../../docs/core_catalog/bindings/image.lm2#L100822)
-- [`image\WebPPictureAlloc`](../../docs/core_catalog/bindings/image.lm2#L100844)
-- [`image\WebPPictureCopy`](../../docs/core_catalog/bindings/image.lm2#L100845)
-- [`image\WebPPictureCrop`](../../docs/core_catalog/bindings/image.lm2#L100846)
-- [`image\WebPPictureImportBGR`](../../docs/core_catalog/bindings/image.lm2#L100850)
-- [`image\WebPPictureImportBGRA`](../../docs/core_catalog/bindings/image.lm2#L100851)
-- [`image\WebPPictureImportBGRX`](../../docs/core_catalog/bindings/image.lm2#L100852)
-- [`image\WebPPictureImportRGB`](../../docs/core_catalog/bindings/image.lm2#L100853)
-- [`image\WebPPictureImportRGBA`](../../docs/core_catalog/bindings/image.lm2#L100854)
-- [`image\WebPPictureImportRGBX`](../../docs/core_catalog/bindings/image.lm2#L100855)
-- [`image\WebPPictureInit`](../../docs/core_catalog/bindings/image.lm2#L100856)
-- [`image\WebPPictureInitInternal`](../../docs/core_catalog/bindings/image.lm2#L100857)
-- [`image\WebPPictureRescale`](../../docs/core_catalog/bindings/image.lm2#L100859)
-- [`image\WebPPictureView`](../../docs/core_catalog/bindings/image.lm2#L100862)
-- [`image\WebPValidateConfig`](../../docs/core_catalog/bindings/image.lm2#L100865)
-- [`image\lodepng_compress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L100938)
-- [`image\lodepng_decompress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L100950)
-- [`image\lodepng_encoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L100959)
+- [`image\WebPAnimEncoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L76811)
+- [`image\WebPAnimEncoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L75702)
+- [`image\WebPConfigInit`](../../docs/core_catalog/bindings/image.lm2#L76660)
+- [`image\WebPConfigInitInternal`](../../docs/core_catalog/bindings/image.lm2#L76103)
+- [`image\WebPConfigLosslessPreset`](../../docs/core_catalog/bindings/image.lm2#L75739)
+- [`image\WebPConfigPreset`](../../docs/core_catalog/bindings/image.lm2#L76077)
+- [`image\WebPMemoryWriterInit`](../../docs/core_catalog/bindings/image.lm2#L77107)
+- [`image\WebPPictureAlloc`](../../docs/core_catalog/bindings/image.lm2#L77005)
+- [`image\WebPPictureCopy`](../../docs/core_catalog/bindings/image.lm2#L77066)
+- [`image\WebPPictureCrop`](../../docs/core_catalog/bindings/image.lm2#L75852)
+- [`image\WebPPictureImportBGR`](../../docs/core_catalog/bindings/image.lm2#L76170)
+- [`image\WebPPictureImportBGRA`](../../docs/core_catalog/bindings/image.lm2#L76182)
+- [`image\WebPPictureImportBGRX`](../../docs/core_catalog/bindings/image.lm2#L76194)
+- [`image\WebPPictureImportRGB`](../../docs/core_catalog/bindings/image.lm2#L76206)
+- [`image\WebPPictureImportRGBA`](../../docs/core_catalog/bindings/image.lm2#L76218)
+- [`image\WebPPictureImportRGBX`](../../docs/core_catalog/bindings/image.lm2#L76230)
+- [`image\WebPPictureInit`](../../docs/core_catalog/bindings/image.lm2#L77020)
+- [`image\WebPPictureInitInternal`](../../docs/core_catalog/bindings/image.lm2#L75717)
+- [`image\WebPPictureRescale`](../../docs/core_catalog/bindings/image.lm2#L75776)
+- [`image\WebPPictureView`](../../docs/core_catalog/bindings/image.lm2#L75868)
+- [`image\WebPValidateConfig`](../../docs/core_catalog/bindings/image.lm2#L76670)
+- [`image\lodepng_compress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L79063)
+- [`image\lodepng_decompress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L79073)
+- [`image\lodepng_encoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L79078)
 
 <a id="family-encoding-frames"></a>
 ### Encoding frame sequences
@@ -80,15 +80,15 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 | `fourcc`, `chunk_data`, `copy_data` | Chunk code, bytes and copy choice. With copy_data = 0, keep source storage available to the container. |
 | `arg1`, `arg2`, `arg3`, `arg4` | In WebPAnimEncoderNewInternal: width, height, animation options and ABI version. |
 
-- [`image\WebPAnimEncoderAdd`](../../docs/core_catalog/bindings/image.lm2#L100736)
-- [`image\WebPAnimEncoderAssemble`](../../docs/core_catalog/bindings/image.lm2#L100737)
-- [`image\WebPAnimEncoderDelete`](../../docs/core_catalog/bindings/image.lm2#L100738)
-- [`image\WebPAnimEncoderDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L100739)
-- [`image\WebPAnimEncoderGetChunk`](../../docs/core_catalog/bindings/image.lm2#L100740)
-- [`image\WebPAnimEncoderGetError`](../../docs/core_catalog/bindings/image.lm2#L100741)
-- [`image\WebPAnimEncoderNew`](../../docs/core_catalog/bindings/image.lm2#L100742)
-- [`image\WebPAnimEncoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L100743)
-- [`image\WebPAnimEncoderSetChunk`](../../docs/core_catalog/bindings/image.lm2#L100746)
+- [`image\WebPAnimEncoderAdd`](../../docs/core_catalog/bindings/image.lm2#L76258)
+- [`image\WebPAnimEncoderAssemble`](../../docs/core_catalog/bindings/image.lm2#L76801)
+- [`image\WebPAnimEncoderDelete`](../../docs/core_catalog/bindings/image.lm2#L76785)
+- [`image\WebPAnimEncoderDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L75964)
+- [`image\WebPAnimEncoderGetChunk`](../../docs/core_catalog/bindings/image.lm2#L76002)
+- [`image\WebPAnimEncoderGetError`](../../docs/core_catalog/bindings/image.lm2#L76790)
+- [`image\WebPAnimEncoderNew`](../../docs/core_catalog/bindings/image.lm2#L75657)
+- [`image\WebPAnimEncoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L75671)
+- [`image\WebPAnimEncoderSetChunk`](../../docs/core_catalog/bindings/image.lm2#L76028)
 
 <a id="family-encoding-memory"></a>
 ### Encoding to memory
@@ -108,33 +108,33 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 | `filename` | Output filename for lodepng _file variants. |
 | `quality_factor`, `bitdepth`, `colortype`, `alpha`, `mode` | WebP quality 0…100, PNG color type/bit depth, or block-compressor mode/alpha setting. |
 
-- [`image\WebPEncode`](../../docs/core_catalog/bindings/image.lm2#L100782)
-- [`image\WebPEncodeBGR`](../../docs/core_catalog/bindings/image.lm2#L100783)
-- [`image\WebPEncodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L100784)
-- [`image\WebPEncodeLosslessBGR`](../../docs/core_catalog/bindings/image.lm2#L100785)
-- [`image\WebPEncodeLosslessBGRA`](../../docs/core_catalog/bindings/image.lm2#L100786)
-- [`image\WebPEncodeLosslessRGB`](../../docs/core_catalog/bindings/image.lm2#L100787)
-- [`image\WebPEncodeLosslessRGBA`](../../docs/core_catalog/bindings/image.lm2#L100788)
-- [`image\WebPEncodeRGB`](../../docs/core_catalog/bindings/image.lm2#L100789)
-- [`image\WebPEncodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L100790)
-- [`image\WebPGetEncoderVersion`](../../docs/core_catalog/bindings/image.lm2#L100795)
-- [`image\lodepng_encode`](../../docs/core_catalog/bindings/image.lm2#L100952)
-- [`image\lodepng_encode24`](../../docs/core_catalog/bindings/image.lm2#L100953)
-- [`image\lodepng_encode24_file`](../../docs/core_catalog/bindings/image.lm2#L100954)
-- [`image\lodepng_encode32`](../../docs/core_catalog/bindings/image.lm2#L100955)
-- [`image\lodepng_encode32_file`](../../docs/core_catalog/bindings/image.lm2#L100956)
-- [`image\lodepng_encode_file`](../../docs/core_catalog/bindings/image.lm2#L100957)
-- [`image\lodepng_encode_memory`](../../docs/core_catalog/bindings/image.lm2#L100958)
-- [`image\lodepng_zlib_compress`](../../docs/core_catalog/bindings/image.lm2#L100984)
-- [`image\lodepng_zlib_decompress`](../../docs/core_catalog/bindings/image.lm2#L100985)
-- [`image\qoi_encode`](../../docs/core_catalog/bindings/image.lm2#L101039)
-- [`image\spng_encode_chunks`](../../docs/core_catalog/bindings/image.lm2#L101050)
-- [`image\spng_encode_image`](../../docs/core_catalog/bindings/image.lm2#L101051)
-- [`image\spng_encode_row`](../../docs/core_catalog/bindings/image.lm2#L101052)
-- [`image\spng_encode_scanline`](../../docs/core_catalog/bindings/image.lm2#L101053)
-- [`image\stb_compress_bc4_block`](../../docs/core_catalog/bindings/image.lm2#L101109)
-- [`image\stb_compress_bc5_block`](../../docs/core_catalog/bindings/image.lm2#L101110)
-- [`image\stb_compress_dxt_block`](../../docs/core_catalog/bindings/image.lm2#L101111)
+- [`image\WebPEncode`](../../docs/core_catalog/bindings/image.lm2#L76686)
+- [`image\WebPEncodeBGR`](../../docs/core_catalog/bindings/image.lm2#L75792)
+- [`image\WebPEncodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L75807)
+- [`image\WebPEncodeLosslessBGR`](../../docs/core_catalog/bindings/image.lm2#L75883)
+- [`image\WebPEncodeLosslessBGRA`](../../docs/core_catalog/bindings/image.lm2#L75897)
+- [`image\WebPEncodeLosslessRGB`](../../docs/core_catalog/bindings/image.lm2#L75911)
+- [`image\WebPEncodeLosslessRGBA`](../../docs/core_catalog/bindings/image.lm2#L75925)
+- [`image\WebPEncodeRGB`](../../docs/core_catalog/bindings/image.lm2#L75822)
+- [`image\WebPEncodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L75837)
+- [`image\WebPGetEncoderVersion`](../../docs/core_catalog/bindings/image.lm2#L77155)
+- [`image\lodepng_encode`](../../docs/core_catalog/bindings/image.lm2#L78647)
+- [`image\lodepng_encode24`](../../docs/core_catalog/bindings/image.lm2#L78626)
+- [`image\lodepng_encode24_file`](../../docs/core_catalog/bindings/image.lm2#L78734)
+- [`image\lodepng_encode32`](../../docs/core_catalog/bindings/image.lm2#L78631)
+- [`image\lodepng_encode32_file`](../../docs/core_catalog/bindings/image.lm2#L78739)
+- [`image\lodepng_encode_file`](../../docs/core_catalog/bindings/image.lm2#L78720)
+- [`image\lodepng_encode_memory`](../../docs/core_catalog/bindings/image.lm2#L78516)
+- [`image\lodepng_zlib_compress`](../../docs/core_catalog/bindings/image.lm2#L78557)
+- [`image\lodepng_zlib_decompress`](../../docs/core_catalog/bindings/image.lm2#L78562)
+- [`image\qoi_encode`](../../docs/core_catalog/bindings/image.lm2#L80630)
+- [`image\spng_encode_chunks`](../../docs/core_catalog/bindings/image.lm2#L74733)
+- [`image\spng_encode_image`](../../docs/core_catalog/bindings/image.lm2#L74601)
+- [`image\spng_encode_row`](../../docs/core_catalog/bindings/image.lm2#L74574)
+- [`image\spng_encode_scanline`](../../docs/core_catalog/bindings/image.lm2#L74586)
+- [`image\stb_compress_bc4_block`](../../docs/core_catalog/bindings/image.lm2#L85202)
+- [`image\stb_compress_bc5_block`](../../docs/core_catalog/bindings/image.lm2#L85213)
+- [`image\stb_compress_dxt_block`](../../docs/core_catalog/bindings/image.lm2#L84793)
 
 <a id="family-encoding-output"></a>
 ### Writing files and streams
@@ -156,38 +156,38 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 | `comp`, `quality`, `flip_boolean` | Channel count, JPEG quality and vertical-flip setting before writing. |
 | `out_path_image`, `out_path_atlas_txt`, `atlas`, `imgs`, `img_count`, `names` | Atlas image/description paths, atlas pixels and sprite-description array with count/names. |
 
-- [`image\SaveBMP`](../../docs/core_catalog/bindings/image.lm2#L100700) — Save a surface to a file in BMP format.
-- [`image\SaveBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L100701) — Save a surface to a seekable SDL data stream in BMP format.
-- [`image\SavePNG`](../../docs/core_catalog/bindings/image.lm2#L100702) — Save a surface to a file in PNG format.
-- [`image\SavePNG_IO`](../../docs/core_catalog/bindings/image.lm2#L100703) — Save a surface to a seekable SDL data stream in PNG format.
-- [`image\WriteSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L100867) — Writes a single pixel to a surface.
-- [`image\WriteSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L100868) — Writes a single pixel to a surface.
-- [`image\WebPMemoryWrite`](../../docs/core_catalog/bindings/image.lm2#L100820)
-- [`image\WebPMemoryWriterClear`](../../docs/core_catalog/bindings/image.lm2#L100821)
-- [`image\cp_default_save_atlas`](../../docs/core_catalog/bindings/image.lm2#L100874)
-- [`image\cp_save_png`](../../docs/core_catalog/bindings/image.lm2#L100888)
-- [`image\cp_save_png_to_memory`](../../docs/core_catalog/bindings/image.lm2#L100889)
-- [`image\lodepng_save_file`](../../docs/core_catalog/bindings/image.lm2#L100978)
-- [`image\qoi_write`](../../docs/core_catalog/bindings/image.lm2#L101041)
-- [`image\stbi_flip_vertically_on_write`](../../docs/core_catalog/bindings/image.lm2#L101145)
-- [`image\stbi_write_bmp`](../../docs/core_catalog/bindings/image.lm2#L101184)
-- [`image\stbi_write_bmp_strided`](../../docs/core_catalog/bindings/image.lm2#L101185)
-- [`image\stbi_write_bmp_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L101186)
-- [`image\stbi_write_bmp_to_func`](../../docs/core_catalog/bindings/image.lm2#L101187)
-- [`image\stbi_write_hdr`](../../docs/core_catalog/bindings/image.lm2#L101188)
-- [`image\stbi_write_hdr_strided`](../../docs/core_catalog/bindings/image.lm2#L101189)
-- [`image\stbi_write_hdr_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L101190)
-- [`image\stbi_write_hdr_to_func`](../../docs/core_catalog/bindings/image.lm2#L101191)
-- [`image\stbi_write_jpg`](../../docs/core_catalog/bindings/image.lm2#L101192)
-- [`image\stbi_write_jpg_strided`](../../docs/core_catalog/bindings/image.lm2#L101193)
-- [`image\stbi_write_jpg_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L101194)
-- [`image\stbi_write_jpg_to_func`](../../docs/core_catalog/bindings/image.lm2#L101195)
-- [`image\stbi_write_png`](../../docs/core_catalog/bindings/image.lm2#L101196)
-- [`image\stbi_write_png_to_func`](../../docs/core_catalog/bindings/image.lm2#L101197)
-- [`image\stbi_write_tga`](../../docs/core_catalog/bindings/image.lm2#L101198)
-- [`image\stbi_write_tga_strided`](../../docs/core_catalog/bindings/image.lm2#L101199)
-- [`image\stbi_write_tga_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L101200)
-- [`image\stbi_write_tga_to_func`](../../docs/core_catalog/bindings/image.lm2#L101201)
+- [`image\SaveBMP`](../../docs/core_catalog/bindings/image.lm2#L82379) — Save a surface to a file in BMP format.
+- [`image\SaveBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L81929) — Save a surface to a seekable SDL data stream in BMP format.
+- [`image\SavePNG`](../../docs/core_catalog/bindings/image.lm2#L82384) — Save a surface to a file in PNG format.
+- [`image\SavePNG_IO`](../../docs/core_catalog/bindings/image.lm2#L81934) — Save a surface to a seekable SDL data stream in PNG format.
+- [`image\WriteSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L81756) — Writes a single pixel to a surface.
+- [`image\WriteSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L81739) — Writes a single pixel to a surface.
+- [`image\WebPMemoryWrite`](../../docs/core_catalog/bindings/image.lm2#L76410)
+- [`image\WebPMemoryWriterClear`](../../docs/core_catalog/bindings/image.lm2#L77102)
+- [`image\cp_default_save_atlas`](../../docs/core_catalog/bindings/image.lm2#L2513)
+- [`image\cp_save_png`](../../docs/core_catalog/bindings/image.lm2#L2540)
+- [`image\cp_save_png_to_memory`](../../docs/core_catalog/bindings/image.lm2#L2575)
+- [`image\lodepng_save_file`](../../docs/core_catalog/bindings/image.lm2#L78764)
+- [`image\qoi_write`](../../docs/core_catalog/bindings/image.lm2#L80642)
+- [`image\stbi_flip_vertically_on_write`](../../docs/core_catalog/bindings/image.lm2#L83678)
+- [`image\stbi_write_bmp`](../../docs/core_catalog/bindings/image.lm2#L84303)
+- [`image\stbi_write_bmp_strided`](../../docs/core_catalog/bindings/image.lm2#L84256)
+- [`image\stbi_write_bmp_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L83854)
+- [`image\stbi_write_bmp_to_func`](../../docs/core_catalog/bindings/image.lm2#L83792)
+- [`image\stbi_write_hdr`](../../docs/core_catalog/bindings/image.lm2#L84308)
+- [`image\stbi_write_hdr_strided`](../../docs/core_catalog/bindings/image.lm2#L84261)
+- [`image\stbi_write_hdr_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L83859)
+- [`image\stbi_write_hdr_to_func`](../../docs/core_catalog/bindings/image.lm2#L83797)
+- [`image\stbi_write_jpg`](../../docs/core_catalog/bindings/image.lm2#L84329)
+- [`image\stbi_write_jpg_strided`](../../docs/core_catalog/bindings/image.lm2#L84288)
+- [`image\stbi_write_jpg_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L83820)
+- [`image\stbi_write_jpg_to_func`](../../docs/core_catalog/bindings/image.lm2#L83837)
+- [`image\stbi_write_png`](../../docs/core_catalog/bindings/image.lm2#L84266)
+- [`image\stbi_write_png_to_func`](../../docs/core_catalog/bindings/image.lm2#L83864)
+- [`image\stbi_write_tga`](../../docs/core_catalog/bindings/image.lm2#L84313)
+- [`image\stbi_write_tga_strided`](../../docs/core_catalog/bindings/image.lm2#L84271)
+- [`image\stbi_write_tga_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L83869)
+- [`image\stbi_write_tga_to_func`](../../docs/core_catalog/bindings/image.lm2#L83802)
 
 <a id="family-encoding-picture"></a>
 ### Pixel preparation and distortion measurement
@@ -202,18 +202,18 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 | `background_rgb`, `colorspace`, `arg2`, `dithering` | RGB background for alpha blending, YUVA format and dithering strength. WebPPictureARGBToYUVA names its format arg2. |
 | `src`, `ref`, `src_stride`, `ref_stride`, `width`, `height` | Test/reference pixels, byte row strides, dimensions and spacing between compared samples. |
 
-- [`image\WebPBlendAlpha`](../../docs/core_catalog/bindings/image.lm2#L100747)
-- [`image\WebPCleanupTransparentArea`](../../docs/core_catalog/bindings/image.lm2#L100748)
-- [`image\WebPPictureARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L100842)
-- [`image\WebPPictureARGBToYUVADithered`](../../docs/core_catalog/bindings/image.lm2#L100843)
-- [`image\WebPPictureDistortion`](../../docs/core_catalog/bindings/image.lm2#L100847)
-- [`image\WebPPictureFree`](../../docs/core_catalog/bindings/image.lm2#L100848)
-- [`image\WebPPictureHasTransparency`](../../docs/core_catalog/bindings/image.lm2#L100849)
-- [`image\WebPPictureIsView`](../../docs/core_catalog/bindings/image.lm2#L100858)
-- [`image\WebPPictureSharpARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L100860)
-- [`image\WebPPictureSmartARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L100861)
-- [`image\WebPPictureYUVAToARGB`](../../docs/core_catalog/bindings/image.lm2#L100863)
-- [`image\WebPPlaneDistortion`](../../docs/core_catalog/bindings/image.lm2#L100864)
+- [`image\WebPBlendAlpha`](../../docs/core_catalog/bindings/image.lm2#L76580)
+- [`image\WebPCleanupTransparentArea`](../../docs/core_catalog/bindings/image.lm2#L77000)
+- [`image\WebPPictureARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L76064)
+- [`image\WebPPictureARGBToYUVADithered`](../../docs/core_catalog/bindings/image.lm2#L76089)
+- [`image\WebPPictureDistortion`](../../docs/core_catalog/bindings/image.lm2#L76244)
+- [`image\WebPPictureFree`](../../docs/core_catalog/bindings/image.lm2#L77010)
+- [`image\WebPPictureHasTransparency`](../../docs/core_catalog/bindings/image.lm2#L77015)
+- [`image\WebPPictureIsView`](../../docs/core_catalog/bindings/image.lm2#L77025)
+- [`image\WebPPictureSharpARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L77030)
+- [`image\WebPPictureSmartARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L77035)
+- [`image\WebPPictureYUVAToARGB`](../../docs/core_catalog/bindings/image.lm2#L77040)
+- [`image\WebPPlaneDistortion`](../../docs/core_catalog/bindings/image.lm2#L76501)
 
 <a id="family-encoding-deflate"></a>
 ### Compression and Huffman codes
@@ -226,8 +226,8 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 | `out`, `outsize` | Addresses of the output-buffer pointer and its size. |
 | `frequencies`, `numcodes`, `lengths`, `maxbitlen` | Symbol frequencies, code count, output code lengths and maximum permitted bit length. |
 
-- [`image\lodepng_deflate`](../../docs/core_catalog/bindings/image.lm2#L100951)
-- [`image\lodepng_huffman_code_lengths`](../../docs/core_catalog/bindings/image.lm2#L100965)
+- [`image\lodepng_deflate`](../../docs/core_catalog/bindings/image.lm2#L78547)
+- [`image\lodepng_huffman_code_lengths`](../../docs/core_catalog/bindings/image.lm2#L78676)
 
 <a id="family-encoding-paths"></a>
 ### Filename preparation
@@ -239,6 +239,6 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 | `input` | Input wchar_t string. |
 | `buffer`, `bufferlen` | UTF-8 output buffer and byte capacity. |
 
-- [`image\stbiw_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L101234)
+- [`image\stbiw_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L85048)
 
 [All operator groups](../operators.en.md) · [Images](image.en.md)

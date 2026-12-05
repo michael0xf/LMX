@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/graphics_msf_gif.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L88730).
+Адаптеры: [image](../bindings/image.lm2#L79771).
 
 Версия: `v2.4`.
 Записей: **21**; кандидатов вызова: **7**; scalar prototypes: **0**.

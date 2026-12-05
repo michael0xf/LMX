@@ -12,10 +12,10 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| tinyfiledialogs | [Справка](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L17018) | Системные диалоги сообщений, выбора файла, папки и цвета. |
-| microui | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L12) | Построение списков UI-команд с явным контекстом и состоянием прямоугольников. |
-| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L1293) | Построение immediate-mode интерфейсов с явными контекстами, состоянием ввода и командами рисования. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L12913) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| tinyfiledialogs | [Справка](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L15358) | Системные диалоги сообщений, выбора файла, папки и цвета. |
+| microui | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L9) | Построение списков UI-команд с явным контекстом и состоянием прямоугольников. |
+| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L1164) | Построение immediate-mode интерфейсов с явными контекстами, состоянием ввода и командами рисования. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L11650) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Связанные группы
 
@@ -58,12 +58,12 @@
 
 Запросы отчёта проверок, стандартного обработчика и имени платформы вызываются без аргументов.
 
-- [`ui\GetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L19712) — Получить текущий обработчик assert.
-- [`ui\GetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L19713) — Получить список сработавших проверок assert.
-- [`ui\GetDefaultAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L19717)
-- [`ui\GetPlatform`](../../docs/core_catalog/bindings/ui.lm2#L19718) — Получить имя платформы.
-- [`ui\mu_get_id`](../../docs/core_catalog/bindings/ui.lm2#L19778)
-- [`ui\mu_pool_get`](../../docs/core_catalog/bindings/ui.lm2#L19800)
+- [`ui\GetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L12003) — Получить текущий обработчик assert.
+- [`ui\GetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L11827) — Получить список сработавших проверок assert.
+- [`ui\GetDefaultAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L11837)
+- [`ui\GetPlatform`](../../docs/core_catalog/bindings/ui.lm2#L11842) — Получить имя платформы.
+- [`ui\mu_get_id`](../../docs/core_catalog/bindings/ui.lm2#L251)
+- [`ui\mu_pool_get`](../../docs/core_catalog/bindings/ui.lm2#L354)
 
 ### Операции над рабочим состоянием
 
@@ -85,31 +85,31 @@
 | `key`, `len`, `seed` | Murmur hash читает len байтов key; seed задаёт начальное значение хеша. |
 | `x`, `y`, `xy` | Конструкторы vec2 получают две координаты либо читают их из массива xy из двух элементов. |
 
-- [`ui\OpenURL`](../../docs/core_catalog/bindings/ui.lm2#L19733) — Открыть URL или URI в браузере либо подходящем внешнем приложении.
-- [`ui\ReportAssertion`](../../docs/core_catalog/bindings/ui.lm2#L19735)
-- [`ui\mu_next_command`](../../docs/core_catalog/bindings/ui.lm2#L19797)
-- [`ui\mu_pool_update`](../../docs/core_catalog/bindings/ui.lm2#L19802)
-- [`ui\mu_pop_id`](../../docs/core_catalog/bindings/ui.lm2#L19804)
-- [`ui\mu_push_command`](../../docs/core_catalog/bindings/ui.lm2#L19806)
-- [`ui\mu_push_id`](../../docs/core_catalog/bindings/ui.lm2#L19807)
-- [`ui\mu_vec2`](../../docs/core_catalog/bindings/ui.lm2#L19816)
-- [`ui\nk__next`](../../docs/core_catalog/bindings/ui.lm2#L19824) — Получить указатель на следующую команду в списке рисования.
-- [`ui\nk_buffer_clear`](../../docs/core_catalog/bindings/ui.lm2#L19827)
-- [`ui\nk_buffer_info`](../../docs/core_catalog/bindings/ui.lm2#L19829)
-- [`ui\nk_buffer_mark`](../../docs/core_catalog/bindings/ui.lm2#L19833)
-- [`ui\nk_buffer_memory`](../../docs/core_catalog/bindings/ui.lm2#L19834)
-- [`ui\nk_buffer_memory_const`](../../docs/core_catalog/bindings/ui.lm2#L19835)
-- [`ui\nk_buffer_push`](../../docs/core_catalog/bindings/ui.lm2#L19836)
-- [`ui\nk_buffer_total`](../../docs/core_catalog/bindings/ui.lm2#L19838)
-- [`ui\nk_clear`](../../docs/core_catalog/bindings/ui.lm2#L19877) — Сбросить состояние контекста в конце кадра.
-- [`ui\nk_convert`](../../docs/core_catalog/bindings/ui.lm2#L19936) — Преобразовать внутренние команды рисования в команды отрисовки вершин и заполнить буферы вершин, команд и индексов.
-- [`ui\nk_handle_id`](../../docs/core_catalog/bindings/ui.lm2#L20016)
-- [`ui\nk_handle_ptr`](../../docs/core_catalog/bindings/ui.lm2#L20017)
-- [`ui\nk_murmur_hash`](../../docs/core_catalog/bindings/ui.lm2#L20140)
-- [`ui\nk_vec2`](../../docs/core_catalog/bindings/ui.lm2#L20339)
-- [`ui\nk_vec2i`](../../docs/core_catalog/bindings/ui.lm2#L20340)
-- [`ui\nk_vec2iv`](../../docs/core_catalog/bindings/ui.lm2#L20341)
-- [`ui\nk_vec2v`](../../docs/core_catalog/bindings/ui.lm2#L20342)
+- [`ui\OpenURL`](../../docs/core_catalog/bindings/ui.lm2#L12070) — Открыть URL или URI в браузере либо подходящем внешнем приложении.
+- [`ui\ReportAssertion`](../../docs/core_catalog/bindings/ui.lm2#L11812)
+- [`ui\mu_next_command`](../../docs/core_catalog/bindings/ui.lm2#L548)
+- [`ui\mu_pool_update`](../../docs/core_catalog/bindings/ui.lm2#L268)
+- [`ui\mu_pop_id`](../../docs/core_catalog/bindings/ui.lm2#L537)
+- [`ui\mu_push_command`](../../docs/core_catalog/bindings/ui.lm2#L94)
+- [`ui\mu_push_id`](../../docs/core_catalog/bindings/ui.lm2#L256)
+- [`ui\mu_vec2`](../../docs/core_catalog/bindings/ui.lm2#L29)
+- [`ui\nk__next`](../../docs/core_catalog/bindings/ui.lm2#L6202) — Получить указатель на следующую команду в списке рисования.
+- [`ui\nk_buffer_clear`](../../docs/core_catalog/bindings/ui.lm2#L5816)
+- [`ui\nk_buffer_info`](../../docs/core_catalog/bindings/ui.lm2#L6207)
+- [`ui\nk_buffer_mark`](../../docs/core_catalog/bindings/ui.lm2#L2143)
+- [`ui\nk_buffer_memory`](../../docs/core_catalog/bindings/ui.lm2#L5831)
+- [`ui\nk_buffer_memory_const`](../../docs/core_catalog/bindings/ui.lm2#L5836)
+- [`ui\nk_buffer_push`](../../docs/core_catalog/bindings/ui.lm2#L2419)
+- [`ui\nk_buffer_total`](../../docs/core_catalog/bindings/ui.lm2#L5841)
+- [`ui\nk_clear`](../../docs/core_catalog/bindings/ui.lm2#L5856) — Сбросить состояние контекста в конце кадра.
+- [`ui\nk_convert`](../../docs/core_catalog/bindings/ui.lm2#L6350) — Преобразовать внутренние команды рисования в команды отрисовки вершин и заполнить буферы вершин, команд и индексов.
+- [`ui\nk_handle_id`](../../docs/core_catalog/bindings/ui.lm2#L1260)
+- [`ui\nk_handle_ptr`](../../docs/core_catalog/bindings/ui.lm2#L5926)
+- [`ui\nk_murmur_hash`](../../docs/core_catalog/bindings/ui.lm2#L1910)
+- [`ui\nk_vec2`](../../docs/core_catalog/bindings/ui.lm2#L1236)
+- [`ui\nk_vec2i`](../../docs/core_catalog/bindings/ui.lm2#L1326)
+- [`ui\nk_vec2iv`](../../docs/core_catalog/bindings/ui.lm2#L6761)
+- [`ui\nk_vec2v`](../../docs/core_catalog/bindings/ui.lm2#L6766)
 
 ### Подготовка и сброс состояния
 
@@ -127,17 +127,17 @@
 
 ResetAssertionReport вызывается без аргументов и очищает накопленный отчёт проверок.
 
-- [`ui\ResetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L19736) — Очистить список сработавших проверок assert.
-- [`ui\mu_init`](../../docs/core_catalog/bindings/ui.lm2#L19780)
-- [`ui\mu_pool_init`](../../docs/core_catalog/bindings/ui.lm2#L19801)
-- [`ui\nk_buffer_init`](../../docs/core_catalog/bindings/ui.lm2#L19830)
-- [`ui\nk_buffer_init_default`](../../docs/core_catalog/bindings/ui.lm2#L19831)
-- [`ui\nk_buffer_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L19832)
-- [`ui\nk_buffer_reset`](../../docs/core_catalog/bindings/ui.lm2#L19837)
-- [`ui\nk_init`](../../docs/core_catalog/bindings/ui.lm2#L20036)
-- [`ui\nk_init_custom`](../../docs/core_catalog/bindings/ui.lm2#L20037) — Инициализировать `nk_context` двумя отдельными фиксированными или растущими буферами.
-- [`ui\nk_init_default`](../../docs/core_catalog/bindings/ui.lm2#L20038)
-- [`ui\nk_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L20039)
+- [`ui\ResetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L12078) — Очистить список сработавших проверок assert.
+- [`ui\mu_init`](../../docs/core_catalog/bindings/ui.lm2#L512)
+- [`ui\mu_pool_init`](../../docs/core_catalog/bindings/ui.lm2#L359)
+- [`ui\nk_buffer_init`](../../docs/core_catalog/bindings/ui.lm2#L4833)
+- [`ui\nk_buffer_init_default`](../../docs/core_catalog/bindings/ui.lm2#L5826)
+- [`ui\nk_buffer_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L4855)
+- [`ui\nk_buffer_reset`](../../docs/core_catalog/bindings/ui.lm2#L2148)
+- [`ui\nk_init`](../../docs/core_catalog/bindings/ui.lm2#L6311)
+- [`ui\nk_init_custom`](../../docs/core_catalog/bindings/ui.lm2#L6336) — Инициализировать `nk_context` двумя отдельными фиксированными или растущими буферами.
+- [`ui\nk_init_default`](../../docs/core_catalog/bindings/ui.lm2#L6222)
+- [`ui\nk_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L5543)
 
 ### Настройки и обработчики
 
@@ -148,8 +148,8 @@ ResetAssertionReport вызывается без аргументов и очи�
 | `handler`, `userdata` | SDL получает новый обработчик проверок и данные, которые будет передавать ему. |
 | `arg1` (`ctx`), `handle` | Nk_set_user_data сохраняет handle в контексте Nuklear для последующих команд отрисовки. |
 
-- [`ui\SetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L19737) — Установить обработчик assert приложения.
-- [`ui\nk_set_user_data`](../../docs/core_catalog/bindings/ui.lm2#L20206) — Установить `userdata`, передаваемые каждой команде рисования.
+- [`ui\SetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L11672) — Установить обработчик assert приложения.
+- [`ui\nk_set_user_data`](../../docs/core_catalog/bindings/ui.lm2#L3558) — Установить `userdata`, передаваемые каждой команде рисования.
 
 ### Завершение и освобождение
 
@@ -157,8 +157,8 @@ ResetAssertionReport вызывается без аргументов и очи�
 
 Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. Соответствующая функция освобождает принадлежащую объекту память.
 
-- [`ui\nk_buffer_free`](../../docs/core_catalog/bindings/ui.lm2#L19828)
-- [`ui\nk_free`](../../docs/core_catalog/bindings/ui.lm2#L20006) — Освободить память контекста; при инициализации через `nk_init_fixed` освобождение не требуется.
+- [`ui\nk_buffer_free`](../../docs/core_catalog/bindings/ui.lm2#L5821)
+- [`ui\nk_free`](../../docs/core_catalog/bindings/ui.lm2#L5911) — Освободить память контекста; при инициализации через `nk_init_fixed` освобождение не требуется.
 
 <a id="purpose-windows"></a>
 ## Окна, popup и фокус
@@ -178,35 +178,35 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 | `out` (`view`), `row_height`, `row_count`, `arg1` (`view`) | List_view_begin заполняет описание видимой части списка: row_height — высота строки, row_count — общее число строк. List_view_end завершает работу с этим view. |
 | `state`, `cond` | State задаёт collapsed/expanded либо shown/hidden. Форма *_if применяет изменение при ненулевом cond. |
 
-- [`ui\mu_begin`](../../docs/core_catalog/bindings/ui.lm2#L19754)
-- [`ui\mu_begin_popup`](../../docs/core_catalog/bindings/ui.lm2#L19756)
-- [`ui\mu_begin_window_ex`](../../docs/core_catalog/bindings/ui.lm2#L19758)
-- [`ui\mu_bring_to_front`](../../docs/core_catalog/bindings/ui.lm2#L19759)
-- [`ui\mu_end`](../../docs/core_catalog/bindings/ui.lm2#L19770)
-- [`ui\mu_end_popup`](../../docs/core_catalog/bindings/ui.lm2#L19772)
-- [`ui\mu_end_window`](../../docs/core_catalog/bindings/ui.lm2#L19774)
-- [`ui\mu_open_popup`](../../docs/core_catalog/bindings/ui.lm2#L19799)
-- [`ui\nk__begin`](../../docs/core_catalog/bindings/ui.lm2#L19817) — Получить итератор команд рисования, накопленных за один кадр.
-- [`ui\nk_begin`](../../docs/core_catalog/bindings/ui.lm2#L19825)
-- [`ui\nk_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L19826)
-- [`ui\nk_end`](../../docs/core_catalog/bindings/ui.lm2#L19972)
-- [`ui\nk_group_begin`](../../docs/core_catalog/bindings/ui.lm2#L20008) — Начать новую группу виджетов.
-- [`ui\nk_group_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L20009) — Начать новую группу виджетов.
-- [`ui\nk_group_end`](../../docs/core_catalog/bindings/ui.lm2#L20010)
-- [`ui\nk_input_begin`](../../docs/core_catalog/bindings/ui.lm2#L20041) — Начать сбор ввода: сбросить текст, прокрутку, предыдущую позицию и перемещение мыши, а также переходы состояния клавиш.
-- [`ui\nk_input_end`](../../docs/core_catalog/bindings/ui.lm2#L20044) — Завершить сбор ввода, сбросив состояние захвата мыши.
-- [`ui\nk_list_view_begin`](../../docs/core_catalog/bindings/ui.lm2#L20120)
-- [`ui\nk_list_view_end`](../../docs/core_catalog/bindings/ui.lm2#L20121)
-- [`ui\nk_popup_begin`](../../docs/core_catalog/bindings/ui.lm2#L20151)
-- [`ui\nk_popup_end`](../../docs/core_catalog/bindings/ui.lm2#L20153)
-- [`ui\nk_style_hide_cursor`](../../docs/core_catalog/bindings/ui.lm2#L20265)
-- [`ui\nk_style_item_hide`](../../docs/core_catalog/bindings/ui.lm2#L20267)
-- [`ui\nk_style_show_cursor`](../../docs/core_catalog/bindings/ui.lm2#L20286)
-- [`ui\nk_window_collapse`](../../docs/core_catalog/bindings/ui.lm2#L20355)
-- [`ui\nk_window_collapse_if`](../../docs/core_catalog/bindings/ui.lm2#L20356)
-- [`ui\nk_window_find`](../../docs/core_catalog/bindings/ui.lm2#L20357)
-- [`ui\nk_window_show`](../../docs/core_catalog/bindings/ui.lm2#L20382)
-- [`ui\nk_window_show_if`](../../docs/core_catalog/bindings/ui.lm2#L20383)
+- [`ui\mu_begin`](../../docs/core_catalog/bindings/ui.lm2#L472)
+- [`ui\mu_begin_popup`](../../docs/core_catalog/bindings/ui.lm2#L582)
+- [`ui\mu_begin_window_ex`](../../docs/core_catalog/bindings/ui.lm2#L373)
+- [`ui\mu_bring_to_front`](../../docs/core_catalog/bindings/ui.lm2#L559)
+- [`ui\mu_end`](../../docs/core_catalog/bindings/ui.lm2#L477)
+- [`ui\mu_end_popup`](../../docs/core_catalog/bindings/ui.lm2#L487)
+- [`ui\mu_end_window`](../../docs/core_catalog/bindings/ui.lm2#L497)
+- [`ui\mu_open_popup`](../../docs/core_catalog/bindings/ui.lm2#L592)
+- [`ui\nk__begin`](../../docs/core_catalog/bindings/ui.lm2#L5811) — Получить итератор команд рисования, накопленных за один кадр.
+- [`ui\nk_begin`](../../docs/core_catalog/bindings/ui.lm2#L5065)
+- [`ui\nk_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L5051)
+- [`ui\nk_end`](../../docs/core_catalog/bindings/ui.lm2#L6428)
+- [`ui\nk_group_begin`](../../docs/core_catalog/bindings/ui.lm2#L4899) — Начать новую группу виджетов.
+- [`ui\nk_group_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L5107) — Начать новую группу виджетов.
+- [`ui\nk_group_end`](../../docs/core_catalog/bindings/ui.lm2#L5916)
+- [`ui\nk_input_begin`](../../docs/core_catalog/bindings/ui.lm2#L5936) — Начать сбор ввода: сбросить текст, прокрутку, предыдущую позицию и перемещение мыши, а также переходы состояния клавиш.
+- [`ui\nk_input_end`](../../docs/core_catalog/bindings/ui.lm2#L5941) — Завершить сбор ввода, сбросив состояние захвата мыши.
+- [`ui\nk_list_view_begin`](../../docs/core_catalog/bindings/ui.lm2#L5559)
+- [`ui\nk_list_view_end`](../../docs/core_catalog/bindings/ui.lm2#L5976)
+- [`ui\nk_popup_begin`](../../docs/core_catalog/bindings/ui.lm2#L2619)
+- [`ui\nk_popup_end`](../../docs/core_catalog/bindings/ui.lm2#L6006)
+- [`ui\nk_style_hide_cursor`](../../docs/core_catalog/bindings/ui.lm2#L6051)
+- [`ui\nk_style_item_hide`](../../docs/core_catalog/bindings/ui.lm2#L5682)
+- [`ui\nk_style_show_cursor`](../../docs/core_catalog/bindings/ui.lm2#L6086)
+- [`ui\nk_window_collapse`](../../docs/core_catalog/bindings/ui.lm2#L4618)
+- [`ui\nk_window_collapse_if`](../../docs/core_catalog/bindings/ui.lm2#L4637)
+- [`ui\nk_window_find`](../../docs/core_catalog/bindings/ui.lm2#L6544)
+- [`ui\nk_window_show`](../../docs/core_catalog/bindings/ui.lm2#L4623)
+- [`ui\nk_window_show_if`](../../docs/core_catalog/bindings/ui.lm2#L4642)
 
 ### Чтение состояния и параметров
 
@@ -217,20 +217,20 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 | `ctx` | Контекст текущего окна для запроса размеров, области содержимого, фокуса и активности. |
 | `name` | Имя конкретного контейнера или окна для запроса его состояния. |
 
-- [`ui\mu_get_container`](../../docs/core_catalog/bindings/ui.lm2#L19776)
-- [`ui\mu_get_current_container`](../../docs/core_catalog/bindings/ui.lm2#L19777)
-- [`ui\nk_item_is_any_active`](../../docs/core_catalog/bindings/ui.lm2#L20070)
-- [`ui\nk_window_get_content_region`](../../docs/core_catalog/bindings/ui.lm2#L20360)
-- [`ui\nk_window_get_content_region_max`](../../docs/core_catalog/bindings/ui.lm2#L20361)
-- [`ui\nk_window_get_content_region_min`](../../docs/core_catalog/bindings/ui.lm2#L20362)
-- [`ui\nk_window_get_height`](../../docs/core_catalog/bindings/ui.lm2#L20364)
-- [`ui\nk_window_get_width`](../../docs/core_catalog/bindings/ui.lm2#L20369)
-- [`ui\nk_window_has_focus`](../../docs/core_catalog/bindings/ui.lm2#L20370)
-- [`ui\nk_window_is_active`](../../docs/core_catalog/bindings/ui.lm2#L20371)
-- [`ui\nk_window_is_any_hovered`](../../docs/core_catalog/bindings/ui.lm2#L20372)
-- [`ui\nk_window_is_collapsed`](../../docs/core_catalog/bindings/ui.lm2#L20374)
-- [`ui\nk_window_is_hidden`](../../docs/core_catalog/bindings/ui.lm2#L20375)
-- [`ui\nk_window_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L20376)
+- [`ui\mu_get_container`](../../docs/core_catalog/bindings/ui.lm2#L587)
+- [`ui\mu_get_current_container`](../../docs/core_catalog/bindings/ui.lm2#L507)
+- [`ui\nk_item_is_any_active`](../../docs/core_catalog/bindings/ui.lm2#L6433)
+- [`ui\nk_window_get_content_region`](../../docs/core_catalog/bindings/ui.lm2#L6473)
+- [`ui\nk_window_get_content_region_max`](../../docs/core_catalog/bindings/ui.lm2#L6478)
+- [`ui\nk_window_get_content_region_min`](../../docs/core_catalog/bindings/ui.lm2#L6483)
+- [`ui\nk_window_get_height`](../../docs/core_catalog/bindings/ui.lm2#L6493)
+- [`ui\nk_window_get_width`](../../docs/core_catalog/bindings/ui.lm2#L6513)
+- [`ui\nk_window_has_focus`](../../docs/core_catalog/bindings/ui.lm2#L6518)
+- [`ui\nk_window_is_active`](../../docs/core_catalog/bindings/ui.lm2#L6549)
+- [`ui\nk_window_is_any_hovered`](../../docs/core_catalog/bindings/ui.lm2#L6523)
+- [`ui\nk_window_is_collapsed`](../../docs/core_catalog/bindings/ui.lm2#L6559)
+- [`ui\nk_window_is_hidden`](../../docs/core_catalog/bindings/ui.lm2#L6564)
+- [`ui\nk_window_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L6528)
 
 ### Настройки и обработчики
 
@@ -241,8 +241,8 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 | `ctx` | Контекст, в котором меняется фокус. |
 | `id`, `name` | Mu_set_focus выбирает элемент по id; nk_window_set_focus — окно по name. |
 
-- [`ui\mu_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L19810)
-- [`ui\nk_window_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L20378)
+- [`ui\mu_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L432)
+- [`ui\nk_window_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L6569)
 
 ### Завершение и освобождение
 
@@ -253,9 +253,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 | `arg1` (`ctx`), `ctx` | Контекст текущего всплывающего окна либо содержащий именованные окна. |
 | `name` | Имя окна для закрытия или проверки is_closed. |
 
-- [`ui\nk_popup_close`](../../docs/core_catalog/bindings/ui.lm2#L20152)
-- [`ui\nk_window_close`](../../docs/core_catalog/bindings/ui.lm2#L20354)
-- [`ui\nk_window_is_closed`](../../docs/core_catalog/bindings/ui.lm2#L20373)
+- [`ui\nk_popup_close`](../../docs/core_catalog/bindings/ui.lm2#L6001)
+- [`ui\nk_window_close`](../../docs/core_catalog/bindings/ui.lm2#L6539)
+- [`ui\nk_window_is_closed`](../../docs/core_catalog/bindings/ui.lm2#L6554)
 
 <a id="purpose-input"></a>
 ## Мышь, клавиатура и ввод
@@ -274,17 +274,17 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 | `arg2` (`c`), `arg2` (`unicode`) | Ввод одного символа: c — char, unicode — кодовая точка nk_rune. |
 | `rect`, `arg1` (`i`), `arg2` (`id`), `arg3` (`rect`) | Проверки получают сохранённый ввод i, кнопку id и прямоугольник rect. Mu_mouse_over проверяет свой rect в контексте ctx. |
 
-- [`ui\mu_input_keydown`](../../docs/core_catalog/bindings/ui.lm2#L19781)
-- [`ui\mu_input_keyup`](../../docs/core_catalog/bindings/ui.lm2#L19782)
-- [`ui\mu_input_mousedown`](../../docs/core_catalog/bindings/ui.lm2#L19783)
-- [`ui\mu_input_mousemove`](../../docs/core_catalog/bindings/ui.lm2#L19784)
-- [`ui\mu_input_mouseup`](../../docs/core_catalog/bindings/ui.lm2#L19785)
-- [`ui\mu_mouse_over`](../../docs/core_catalog/bindings/ui.lm2#L19796)
-- [`ui\nk_input_char`](../../docs/core_catalog/bindings/ui.lm2#L20043) — Добавить один символ ASCII во внутренний текстовый буфер.
-- [`ui\nk_input_key`](../../docs/core_catalog/bindings/ui.lm2#L20065) — Передать состояние заданной клавиши.
-- [`ui\nk_input_motion`](../../docs/core_catalog/bindings/ui.lm2#L20066) — Передать текущую позицию мыши.
-- [`ui\nk_input_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L20067)
-- [`ui\nk_input_unicode`](../../docs/core_catalog/bindings/ui.lm2#L20069) — Преобразовать символ Unicode в UTF-8 и добавить во внутренний текстовый буфер.
+- [`ui\mu_input_keydown`](../../docs/core_catalog/bindings/ui.lm2#L65)
+- [`ui\mu_input_keyup`](../../docs/core_catalog/bindings/ui.lm2#L70)
+- [`ui\mu_input_mousedown`](../../docs/core_catalog/bindings/ui.lm2#L125)
+- [`ui\mu_input_mousemove`](../../docs/core_catalog/bindings/ui.lm2#L106)
+- [`ui\mu_input_mouseup`](../../docs/core_catalog/bindings/ui.lm2#L130)
+- [`ui\mu_mouse_over`](../../docs/core_catalog/bindings/ui.lm2#L181)
+- [`ui\nk_input_char`](../../docs/core_catalog/bindings/ui.lm2#L1455) — Добавить один символ ASCII во внутренний текстовый буфер.
+- [`ui\nk_input_key`](../../docs/core_catalog/bindings/ui.lm2#L2521) — Передать состояние заданной клавиши.
+- [`ui\nk_input_motion`](../../docs/core_catalog/bindings/ui.lm2#L1867) — Передать текущую позицию мыши.
+- [`ui\nk_input_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L2496)
+- [`ui\nk_input_unicode`](../../docs/core_catalog/bindings/ui.lm2#L3536) — Преобразовать символ Unicode в UTF-8 и добавить во внутренний текстовый буфер.
 
 ### Чтение состояния и параметров
 
@@ -295,14 +295,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 | `arg1` (`i`) | Сохранённое состояние ввода Nuklear, которое читают проверки. |
 | `arg2` (`id`), `arg2` (`key`) | Id выбирает кнопку мыши, key — клавишу. Pressed/released проверяет переход состояния, down — текущее нажатие. |
 
-- [`ui\nk_input_has_mouse_click`](../../docs/core_catalog/bindings/ui.lm2#L20046)
-- [`ui\nk_input_is_key_down`](../../docs/core_catalog/bindings/ui.lm2#L20050)
-- [`ui\nk_input_is_key_pressed`](../../docs/core_catalog/bindings/ui.lm2#L20051)
-- [`ui\nk_input_is_key_released`](../../docs/core_catalog/bindings/ui.lm2#L20052)
-- [`ui\nk_input_is_mouse_down`](../../docs/core_catalog/bindings/ui.lm2#L20055)
-- [`ui\nk_input_is_mouse_moved`](../../docs/core_catalog/bindings/ui.lm2#L20061)
-- [`ui\nk_input_is_mouse_pressed`](../../docs/core_catalog/bindings/ui.lm2#L20062)
-- [`ui\nk_input_is_mouse_released`](../../docs/core_catalog/bindings/ui.lm2#L20064)
+- [`ui\nk_input_has_mouse_click`](../../docs/core_catalog/bindings/ui.lm2#L2092)
+- [`ui\nk_input_is_key_down`](../../docs/core_catalog/bindings/ui.lm2#L2097)
+- [`ui\nk_input_is_key_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2102)
+- [`ui\nk_input_is_key_released`](../../docs/core_catalog/bindings/ui.lm2#L2107)
+- [`ui\nk_input_is_mouse_down`](../../docs/core_catalog/bindings/ui.lm2#L2112)
+- [`ui\nk_input_is_mouse_moved`](../../docs/core_catalog/bindings/ui.lm2#L5946)
+- [`ui\nk_input_is_mouse_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2117)
+- [`ui\nk_input_is_mouse_released`](../../docs/core_catalog/bindings/ui.lm2#L2122)
 
 <a id="purpose-dialogs"></a>
 ## Диалоги
@@ -323,33 +323,33 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 | `aDefaultHexRGB`, `aDefaultRGB`, `aoResultRGB` | Начальный цвет задаётся строкой #RRGGBB либо тремя RGB-байтами; aoResultRGB принимает три байта выбранного цвета. |
 | `aMbcsString`, `aUtf16string`, `aUtf8string` | Входная строка для преобразования кодировки, указанной именем функции. Функция возвращает преобразованную строку. |
 
-- [`ui\ShowFileDialogWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L19747) — Создать и открыть файловый диалог с заданными свойствами.
-- [`ui\ShowMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L19748) — Создать модальное окно сообщения.
-- [`ui\ShowOpenFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L19749)
-- [`ui\ShowOpenFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L19750)
-- [`ui\ShowSaveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L19751)
-- [`ui\ShowSimpleMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L19752) — Показать простое модальное окно сообщения.
-- [`ui\tinyfd_beep`](../../docs/core_catalog/bindings/ui.lm2#L20384)
-- [`ui\tinyfd_colorChooser`](../../docs/core_catalog/bindings/ui.lm2#L20385)
-- [`ui\tinyfd_colorChooserW`](../../docs/core_catalog/bindings/ui.lm2#L20386)
-- [`ui\tinyfd_inputBox`](../../docs/core_catalog/bindings/ui.lm2#L20389)
-- [`ui\tinyfd_inputBoxW`](../../docs/core_catalog/bindings/ui.lm2#L20390)
-- [`ui\tinyfd_mbcsTo16`](../../docs/core_catalog/bindings/ui.lm2#L20391)
-- [`ui\tinyfd_mbcsTo8`](../../docs/core_catalog/bindings/ui.lm2#L20392)
-- [`ui\tinyfd_messageBox`](../../docs/core_catalog/bindings/ui.lm2#L20393)
-- [`ui\tinyfd_messageBoxW`](../../docs/core_catalog/bindings/ui.lm2#L20394)
-- [`ui\tinyfd_notifyPopup`](../../docs/core_catalog/bindings/ui.lm2#L20395)
-- [`ui\tinyfd_notifyPopupW`](../../docs/core_catalog/bindings/ui.lm2#L20396)
-- [`ui\tinyfd_openFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L20397)
-- [`ui\tinyfd_openFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L20398)
-- [`ui\tinyfd_saveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L20399)
-- [`ui\tinyfd_saveFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L20400)
-- [`ui\tinyfd_selectFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L20401)
-- [`ui\tinyfd_selectFolderDialogW`](../../docs/core_catalog/bindings/ui.lm2#L20402)
-- [`ui\tinyfd_utf16to8`](../../docs/core_catalog/bindings/ui.lm2#L20404)
-- [`ui\tinyfd_utf16toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L20405)
-- [`ui\tinyfd_utf8to16`](../../docs/core_catalog/bindings/ui.lm2#L20406)
-- [`ui\tinyfd_utf8toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L20407)
+- [`ui\ShowFileDialogWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L11734) — Создать и открыть файловый диалог с заданными свойствами.
+- [`ui\ShowMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L11962) — Создать модальное окно сообщения.
+- [`ui\ShowOpenFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L11720)
+- [`ui\ShowOpenFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L11687)
+- [`ui\ShowSaveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L11703)
+- [`ui\ShowSimpleMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L11748) — Показать простое модальное окно сообщения.
+- [`ui\tinyfd_beep`](../../docs/core_catalog/bindings/ui.lm2#L15569)
+- [`ui\tinyfd_colorChooser`](../../docs/core_catalog/bindings/ui.lm2#L15440)
+- [`ui\tinyfd_colorChooserW`](../../docs/core_catalog/bindings/ui.lm2#L15445)
+- [`ui\tinyfd_inputBox`](../../docs/core_catalog/bindings/ui.lm2#L15509)
+- [`ui\tinyfd_inputBoxW`](../../docs/core_catalog/bindings/ui.lm2#L15514)
+- [`ui\tinyfd_mbcsTo16`](../../docs/core_catalog/bindings/ui.lm2#L15476)
+- [`ui\tinyfd_mbcsTo8`](../../docs/core_catalog/bindings/ui.lm2#L15481)
+- [`ui\tinyfd_messageBox`](../../docs/core_catalog/bindings/ui.lm2#L15421)
+- [`ui\tinyfd_messageBoxW`](../../docs/core_catalog/bindings/ui.lm2#L15426)
+- [`ui\tinyfd_notifyPopup`](../../docs/core_catalog/bindings/ui.lm2#L15526)
+- [`ui\tinyfd_notifyPopupW`](../../docs/core_catalog/bindings/ui.lm2#L15531)
+- [`ui\tinyfd_openFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L15401)
+- [`ui\tinyfd_openFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L15406)
+- [`ui\tinyfd_saveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L15380)
+- [`ui\tinyfd_saveFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L15385)
+- [`ui\tinyfd_selectFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L15492)
+- [`ui\tinyfd_selectFolderDialogW`](../../docs/core_catalog/bindings/ui.lm2#L15497)
+- [`ui\tinyfd_utf16to8`](../../docs/core_catalog/bindings/ui.lm2#L15541)
+- [`ui\tinyfd_utf16toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L15546)
+- [`ui\tinyfd_utf8to16`](../../docs/core_catalog/bindings/ui.lm2#L15556)
+- [`ui\tinyfd_utf8toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L15561)
 
 ### Чтение состояния и параметров
 
@@ -357,8 +357,8 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 ACharVariableName или aIntVariableName — имя глобального строкового или целочисленного параметра tinyfiledialogs, значение которого запрашивается.
 
-- [`ui\tinyfd_getGlobalChar`](../../docs/core_catalog/bindings/ui.lm2#L20387)
-- [`ui\tinyfd_getGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L20388)
+- [`ui\tinyfd_getGlobalChar`](../../docs/core_catalog/bindings/ui.lm2#L15456)
+- [`ui\tinyfd_getGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L15466)
 
 <a id="example-capi_5ac89950768b6cae"></a>
 #### Пример: `ui\tinyfd_getGlobalInt`
@@ -393,7 +393,7 @@ Examples:
 
 AIntVariableName — имя глобального целочисленного параметра tinyfiledialogs; aValue — новое значение.
 
-- [`ui\tinyfd_setGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L20403)
+- [`ui\tinyfd_setGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L15365)
 
 <a id="purpose-clipboard"></a>
 ## Буфер обмена
@@ -407,17 +407,17 @@ AIntVariableName — имя глобального целочисленного 
 | `num_mime_types`, `mime_types` | При SetClipboardData это входной список форматов и число элементов. В GetClipboardMimeTypes num_mime_types — выходная длина возвращённого списка. |
 | `text` | Входной текст, помещаемый в буфер обмена или primary selection. |
 
-- [`ui\ClearClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L19706) — Очистить буфер обмена.
-- [`ui\GetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L19714) — Получить данные указанного MIME-типа из буфера обмена.
-- [`ui\GetClipboardMimeTypes`](../../docs/core_catalog/bindings/ui.lm2#L19715) — Получить список MIME-типов данных в буфере обмена.
-- [`ui\GetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L19716) — Получить текст UTF-8 из буфера обмена.
-- [`ui\GetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L19719) — Получить текст UTF-8 из основного выделения.
-- [`ui\HasClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L19729) — Проверить наличие данных указанного MIME-типа в буфере обмена.
-- [`ui\HasClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L19730) — Проверить наличие непустой текстовой строки в буфере обмена.
-- [`ui\HasPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L19731) — Проверить наличие непустой текстовой строки в основном выделении.
-- [`ui\SetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L19738) — Предоставить операционной системе данные буфера обмена.
-- [`ui\SetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L19739) — Поместить текст UTF-8 в буфер обмена.
-- [`ui\SetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L19740) — Поместить текст UTF-8 в основное выделение.
+- [`ui\ClearClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L11822) — Очистить буфер обмена.
+- [`ui\GetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L11983) — Получить данные указанного MIME-типа из буфера обмена.
+- [`ui\GetClipboardMimeTypes`](../../docs/core_catalog/bindings/ui.lm2#L11993) — Получить список MIME-типов данных в буфере обмена.
+- [`ui\GetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L11832) — Получить текст UTF-8 из буфера обмена.
+- [`ui\GetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L11847) — Получить текст UTF-8 из основного выделения.
+- [`ui\HasClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L11972) — Проверить наличие данных указанного MIME-типа в буфере обмена.
+- [`ui\HasClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L11852) — Проверить наличие непустой текстовой строки в буфере обмена.
+- [`ui\HasPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L11857) — Проверить наличие непустой текстовой строки в основном выделении.
+- [`ui\SetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L11660) — Предоставить операционной системе данные буфера обмена.
+- [`ui\SetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L12013) — Поместить текст UTF-8 в буфер обмена.
+- [`ui\SetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L12018) — Поместить текст UTF-8 в основное выделение.
 
 <a id="purpose-tray"></a>
 ## Область уведомлений
@@ -433,10 +433,10 @@ AIntVariableName — имя глобального целочисленного 
 | `entry` | Пункт системного tray menu для вызова действия или удаления. |
 | `menu`, `pos`, `label`, `flags` | Menu — назначение нового пункта; pos — индекс вставки, -1 добавляет в конец. Label — UTF-8 подпись либо NULL для разделителя; flags задаёт вид и состояние пункта. |
 
-- [`ui\ClickTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L19707) — Имитировать щелчок по элементу системного трея.
-- [`ui\InsertTrayEntryAt`](../../docs/core_catalog/bindings/ui.lm2#L19732) — Вставить элемент системного трея в заданную позицию.
-- [`ui\RemoveTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L19734) — Удалить элемент системного трея.
-- [`ui\UpdateTrays`](../../docs/core_catalog/bindings/ui.lm2#L19753)
+- [`ui\ClickTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L11868) — Имитировать щелчок по элементу системного трея.
+- [`ui\InsertTrayEntryAt`](../../docs/core_catalog/bindings/ui.lm2#L11785) — Вставить элемент системного трея в заданную позицию.
+- [`ui\RemoveTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L11903) — Удалить элемент системного трея.
+- [`ui\UpdateTrays`](../../docs/core_catalog/bindings/ui.lm2#L12080)
 
 ### Подготовка и сброс состояния
 
@@ -447,9 +447,9 @@ AIntVariableName — имя глобального целочисленного 
 | `icon`, `tooltip` | Изображение и подсказка нового значка в системном tray. |
 | `tray`, `entry` | Tray владеет корневым menu, entry — создаваемым submenu. |
 
-- [`ui\CreateTray`](../../docs/core_catalog/bindings/ui.lm2#L19708) — Создать значок в системном трее или его аналоге.
-- [`ui\CreateTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L19709) — Создать меню для системного трея.
-- [`ui\CreateTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L19710) — Создать подменю элемента системного трея.
+- [`ui\CreateTray`](../../docs/core_catalog/bindings/ui.lm2#L11925) — Создать значок в системном трее или его аналоге.
+- [`ui\CreateTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L12028) — Создать меню для системного трея.
+- [`ui\CreateTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L11873) — Создать подменю элемента системного трея.
 
 ### Завершение и освобождение
 
@@ -457,7 +457,7 @@ AIntVariableName — имя глобального целочисленного 
 
 Tray — значок системного tray; DestroyTray освобождает его вместе с принадлежащими ему menu и пунктами.
 
-- [`ui\DestroyTray`](../../docs/core_catalog/bindings/ui.lm2#L19711) — Уничтожить объект системного трея.
+- [`ui\DestroyTray`](../../docs/core_catalog/bindings/ui.lm2#L12033) — Уничтожить объект системного трея.
 
 ### Чтение состояния и параметров
 
@@ -468,15 +468,15 @@ Tray — значок системного tray; DestroyTray освобожда�
 | `menu`, `entry`, `tray` | Объект, чьи подпись, состояние, родитель или вложенное menu запрашиваются. |
 | `count` | Выходное число пунктов в массиве, возвращаемом GetTrayEntries. |
 
-- [`ui\GetTrayEntries`](../../docs/core_catalog/bindings/ui.lm2#L19720)
-- [`ui\GetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L19721) — Проверить, отмечен ли элемент.
-- [`ui\GetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L19722) — Проверить, включён ли элемент.
-- [`ui\GetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L19723) — Получить подпись элемента.
-- [`ui\GetTrayEntryParent`](../../docs/core_catalog/bindings/ui.lm2#L19724) — Получить меню, содержащее заданный элемент системного трея.
-- [`ui\GetTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L19725) — Получить ранее созданное меню системного трея.
-- [`ui\GetTrayMenuParentEntry`](../../docs/core_catalog/bindings/ui.lm2#L19726) — Получить родительский элемент, если текущее меню является подменю.
-- [`ui\GetTrayMenuParentTray`](../../docs/core_catalog/bindings/ui.lm2#L19727) — Получить объект трея, если текущее меню является его меню первого уровня.
-- [`ui\GetTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L19728) — Получить ранее созданное подменю элемента системного трея.
+- [`ui\GetTrayEntries`](../../docs/core_catalog/bindings/ui.lm2#L11951)
+- [`ui\GetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L11878) — Проверить, отмечен ли элемент.
+- [`ui\GetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L11883) — Проверить, включён ли элемент.
+- [`ui\GetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L11888) — Получить подпись элемента.
+- [`ui\GetTrayEntryParent`](../../docs/core_catalog/bindings/ui.lm2#L11893) — Получить меню, содержащее заданный элемент системного трея.
+- [`ui\GetTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L12038) — Получить ранее созданное меню системного трея.
+- [`ui\GetTrayMenuParentEntry`](../../docs/core_catalog/bindings/ui.lm2#L11935) — Получить родительский элемент, если текущее меню является подменю.
+- [`ui\GetTrayMenuParentTray`](../../docs/core_catalog/bindings/ui.lm2#L11940) — Получить объект трея, если текущее меню является его меню первого уровня.
+- [`ui\GetTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L11898) — Получить ранее созданное подменю элемента системного трея.
 
 ### Настройки и обработчики
 
@@ -488,11 +488,11 @@ Tray — значок системного tray; DestroyTray освобожда�
 | `callback`, `userdata` | Обработчик выбора пункта и данные для его вызова. |
 | `tray`, `icon`, `tooltip` | Tray — изменяемый значок; icon заменяет изображение, tooltip — текст подсказки. |
 
-- [`ui\SetTrayEntryCallback`](../../docs/core_catalog/bindings/ui.lm2#L19741) — Установить callback выбора элемента.
-- [`ui\SetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L19742) — Установить или снять отметку элемента.
-- [`ui\SetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L19743) — Включить или отключить элемент.
-- [`ui\SetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L19744) — Установить подпись элемента.
-- [`ui\SetTrayIcon`](../../docs/core_catalog/bindings/ui.lm2#L19745) — Обновить изображение значка системного трея.
-- [`ui\SetTrayTooltip`](../../docs/core_catalog/bindings/ui.lm2#L19746) — Обновить всплывающую подсказку значка системного трея.
+- [`ui\SetTrayEntryCallback`](../../docs/core_catalog/bindings/ui.lm2#L11798) — Установить callback выбора элемента.
+- [`ui\SetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L11760) — Установить или снять отметку элемента.
+- [`ui\SetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L11771) — Включить или отключить элемент.
+- [`ui\SetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L11914) — Установить подпись элемента.
+- [`ui\SetTrayIcon`](../../docs/core_catalog/bindings/ui.lm2#L12049) — Обновить изображение значка системного трея.
+- [`ui\SetTrayTooltip`](../../docs/core_catalog/bindings/ui.lm2#L12060) — Обновить всплывающую подсказку значка системного трея.
 
 [Все группы операторов](../operators.ru.md)

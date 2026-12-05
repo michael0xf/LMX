@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/knowledge_extra_matio.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\matrix](../bindings/document.lm2#L82360).
+Адаптеры: [document\matrix](../bindings/document.lm2#L74421).
 
 Версия: `1.6.0`.
 Записей: **67**; кандидатов вызова: **65**; scalar prototypes: **0**.

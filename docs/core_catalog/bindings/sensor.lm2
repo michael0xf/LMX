@@ -1,6 +1,3 @@
-# Generated from the pinned C catalogue and typed plans by build_adapter_drafts.py.
-# This .lm2 file supplies the L2 profile; grouping names are ordinary DATA.
-# Native ABI admission and runtime acceptance retain their per-entry contracts.
 include: "\"FusionMath.h\""
 include: "\"SDL3/SDL_sensor.h\""
 
@@ -12,7 +9,6 @@ sensor:
                 @BridgeAbi\NativeValue: arg_m
                 float: arg_s
                 return: @BridgeData\CallResult
-                # capi_4d7830d7412f265f | FusionMatrixScale
                 FusionMatrixScale:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_m; arg_s)
@@ -24,7 +20,6 @@ sensor:
                 @BridgeAbi\NativeValue: arg_q
                 float: arg_s
                 return: @BridgeData\CallResult
-                # capi_9555842eeb11ffbf | FusionQuaternionScale
                 FusionQuaternionScale:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_q; arg_s)
@@ -36,7 +31,6 @@ sensor:
                 @BridgeAbi\NativeValue: arg_v
                 float: arg_s
                 return: @BridgeData\CallResult
-                # capi_be8af8241c0f719e | FusionVectorScale
                 FusionVectorScale:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_v; arg_s)
@@ -49,7 +43,6 @@ sensor:
                 @BridgeAbi\Pointer: arg_ahrs
                 float: arg_heading
                 return: @BridgeData\CallResult
-                # capi_f5c7bea81bbc53e6 | FusionAhrsSetHeading
                 FusionAhrsSetHeading:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ahrs; arg_heading)
@@ -61,7 +54,6 @@ sensor:
                 @BridgeAbi\Pointer: arg_ahrs
                 float: arg_samplePeriod
                 return: @BridgeData\CallResult
-                # capi_e44944b8c962200d | FusionAhrsSetSamplePeriod
                 FusionAhrsSetSamplePeriod:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ahrs; arg_samplePeriod)
@@ -74,7 +66,6 @@ sensor:
                 @BridgeAbi\Pointer: arg_ahrs
                 @BridgeAbi\NativeValue: arg_quaternion
                 return: @BridgeData\CallResult
-                # capi_9fa27daae68e38bf | FusionAhrsSetQuaternion
                 FusionAhrsSetQuaternion:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ahrs; arg_quaternion)
@@ -86,7 +77,6 @@ sensor:
                 @BridgeAbi\Pointer: arg_bias
                 @BridgeAbi\NativeValue: arg_gyroscope
                 return: @BridgeData\CallResult
-                # capi_59c9f5d3e31cdfd0 | FusionBiasUpdate
                 FusionBiasUpdate:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_bias; arg_gyroscope)
@@ -98,7 +88,6 @@ sensor:
                 @BridgeAbi\Pointer: arg_bias
                 @BridgeAbi\NativeValue: arg_offset
                 return: @BridgeData\CallResult
-                # capi_9162f777b693ce80 | FusionBiasSetOffset
                 FusionBiasSetOffset:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_bias; arg_offset)
@@ -113,7 +102,6 @@ sensor:
                 @BridgeAbi\NativeValue: arg_accelerometer
                 float: arg_heading
                 return: @BridgeData\CallResult
-                # capi_8c2330c4add6a873 | FusionAhrsUpdateExternalHeading
                 FusionAhrsUpdateExternalHeading:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ahrs; arg_gyroscope; arg_accelerometer; arg_heading)
@@ -128,7 +116,6 @@ sensor:
                 @BridgeAbi\NativeValue: arg_accelerometer
                 @BridgeAbi\NativeValue: arg_magnetometer
                 return: @BridgeData\CallResult
-                # capi_1cd9124b3ec908f2 | FusionAhrsUpdate
                 FusionAhrsUpdate:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ahrs; arg_gyroscope; arg_accelerometer; arg_magnetometer)
@@ -142,7 +129,6 @@ sensor:
                 @BridgeAbi\NativeValue: arg_gyroscope
                 @BridgeAbi\NativeValue: arg_accelerometer
                 return: @BridgeData\CallResult
-                # capi_54055d5cdb39db85 | FusionAhrsUpdateNoMagnetometer
                 FusionAhrsUpdateNoMagnetometer:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ahrs; arg_gyroscope; arg_accelerometer)
@@ -155,55 +141,46 @@ sensor:
                 @BridgeAbi\NativeValue: arg_a
                 @BridgeAbi\NativeValue: arg_b
                 return: @BridgeData\CallResult
-                # capi_b4c472f1e46a1b36 | FusionQuaternionAdd
                 FusionQuaternionAdd:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: sensor\fusion\prepared\FusionQuaternionAdd(request := request)
-                # capi_72c8501d62a919ac | FusionQuaternionHadamard
                 FusionQuaternionHadamard:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: sensor\fusion\prepared\FusionQuaternionHadamard(request := request)
-                # capi_6ae9c3e734513099 | FusionQuaternionProduct
                 FusionQuaternionProduct:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: sensor\fusion\prepared\FusionQuaternionProduct(request := request)
-                # capi_c7ea014fad2437f9 | FusionVectorAdd
                 FusionVectorAdd:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: sensor\fusion\prepared\FusionVectorAdd(request := request)
-                # capi_7889087a92396a4d | FusionVectorCross
                 FusionVectorCross:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: sensor\fusion\prepared\FusionVectorCross(request := request)
-                # capi_b6b28cbf2b9567e5 | FusionVectorDot
                 FusionVectorDot:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: sensor\fusion\prepared\FusionVectorDot(request := request)
-                # capi_44f740c921eef6bc | FusionVectorEqual
                 FusionVectorEqual:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: sensor\fusion\prepared\FusionVectorEqual(request := request)
-                # capi_20d9d586701c5734 | FusionVectorHadamard
                 FusionVectorHadamard:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: sensor\fusion\prepared\FusionVectorHadamard(request := request)
-                # capi_76a3850b6af6b646 | FusionVectorSubtract
                 FusionVectorSubtract:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b)
@@ -216,7 +193,6 @@ sensor:
                 @BridgeAbi\NativeValue: arg_magnetometer
                 @BridgeAbi\NativeValue: arg_convention
                 return: @BridgeData\CallResult
-                # capi_6a728d8d6d52e9bc | FusionCompass
                 FusionCompass:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_accelerometer; arg_magnetometer; arg_convention)
@@ -227,7 +203,6 @@ sensor:
                 @: context
                 @BridgeAbi\NativeValue: arg_alignment
                 return: @BridgeData\CallResult
-                # capi_6b842cf432c65c1e | FusionRemapAlignmentToString
                 FusionRemapAlignmentToString:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_alignment)
@@ -238,7 +213,6 @@ sensor:
                 @: context
                 @BridgeAbi\NativeValue: arg_convention
                 return: @BridgeData\CallResult
-                # capi_05764c99e17b0f39 | FusionConventionToString
                 FusionConventionToString:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_convention)
@@ -250,7 +224,6 @@ sensor:
                 @BridgeAbi\NativeValue: arg_m
                 @BridgeAbi\NativeValue: arg_v
                 return: @BridgeData\CallResult
-                # capi_759132bf635fd23f | FusionMatrixMultiply
                 FusionMatrixMultiply:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_m; arg_v)
@@ -261,37 +234,31 @@ sensor:
                 @: context
                 @BridgeAbi\NativeValue: arg_q
                 return: @BridgeData\CallResult
-                # capi_201b67b38aa81548 | FusionQuaternionNorm
                 FusionQuaternionNorm:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_q)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\fusion\prepared\FusionQuaternionNorm(request := request)
-                # capi_75befd6da64c69ed | FusionQuaternionNormSquared
                 FusionQuaternionNormSquared:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_q)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\fusion\prepared\FusionQuaternionNormSquared(request := request)
-                # capi_57cacfb8e74f78b1 | FusionQuaternionNormalise
                 FusionQuaternionNormalise:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_q)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\fusion\prepared\FusionQuaternionNormalise(request := request)
-                # capi_2cf6f6c42310e9ac | FusionQuaternionSum
                 FusionQuaternionSum:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_q)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\fusion\prepared\FusionQuaternionSum(request := request)
-                # capi_03c4e193bdcaf6ff | FusionQuaternionToEuler
                 FusionQuaternionToEuler:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_q)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\fusion\prepared\FusionQuaternionToEuler(request := request)
-                # capi_e0e0ed3c0b0faf65 | FusionQuaternionToMatrix
                 FusionQuaternionToMatrix:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_q)
@@ -303,7 +270,6 @@ sensor:
                 @BridgeAbi\NativeValue: arg_q
                 @BridgeAbi\NativeValue: arg_v
                 return: @BridgeData\CallResult
-                # capi_be35048c3fefb59e | FusionQuaternionVectorProduct
                 FusionQuaternionVectorProduct:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_q; arg_v)
@@ -315,7 +281,6 @@ sensor:
                 @BridgeAbi\NativeValue: arg_sensor
                 @BridgeAbi\NativeValue: arg_alignment
                 return: @BridgeData\CallResult
-                # capi_2f13d24f58d1e3fa | FusionRemap
                 FusionRemap:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_sensor; arg_alignment)
@@ -329,7 +294,6 @@ sensor:
                 @BridgeAbi\NativeValue: arg_sensitivity
                 @BridgeAbi\NativeValue: arg_offset
                 return: @BridgeData\CallResult
-                # capi_aa61c5d1e387690f | FusionModelInertial
                 FusionModelInertial:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_uncalibrated; arg_misalignment; arg_sensitivity; arg_offset)
@@ -342,7 +306,6 @@ sensor:
                 @BridgeAbi\NativeValue: arg_softIronMatrix
                 @BridgeAbi\NativeValue: arg_hardIronOffset
                 return: @BridgeData\CallResult
-                # capi_4771c47c4edbc4f7 | FusionModelMagnetic
                 FusionModelMagnetic:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_uncalibrated; arg_softIronMatrix; arg_hardIronOffset)
@@ -353,31 +316,26 @@ sensor:
                 @: context
                 @BridgeAbi\NativeValue: arg_v
                 return: @BridgeData\CallResult
-                # capi_dae2363464d74ddf | FusionVectorIsZero
                 FusionVectorIsZero:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_v)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\fusion\prepared\FusionVectorIsZero(request := request)
-                # capi_a9bea39014c06d51 | FusionVectorNorm
                 FusionVectorNorm:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_v)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\fusion\prepared\FusionVectorNorm(request := request)
-                # capi_a94df8d27e4f179c | FusionVectorNormSquared
                 FusionVectorNormSquared:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_v)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\fusion\prepared\FusionVectorNormSquared(request := request)
-                # capi_0b84d7006acb1d6e | FusionVectorNormalise
                 FusionVectorNormalise:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_v)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\fusion\prepared\FusionVectorNormalise(request := request)
-                # capi_c46b4c0d52f40eed | FusionVectorSum
                 FusionVectorSum:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_v)
@@ -389,55 +347,46 @@ sensor:
                 @: context
                 @BridgeAbi\Pointer: arg_ahrs
                 return: @BridgeData\CallResult
-                # capi_42ea576fdd179681 | FusionAhrsGetEarthAcceleration
                 FusionAhrsGetEarthAcceleration:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ahrs)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\fusion\prepared\FusionAhrsGetEarthAcceleration(request := request)
-                # capi_8e43735e0344f0a3 | FusionAhrsGetFlags
                 FusionAhrsGetFlags:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ahrs)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\fusion\prepared\FusionAhrsGetFlags(request := request)
-                # capi_be1318cb7cc1a833 | FusionAhrsGetGravity
                 FusionAhrsGetGravity:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ahrs)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\fusion\prepared\FusionAhrsGetGravity(request := request)
-                # capi_31623832b395a578 | FusionAhrsGetInternalStates
                 FusionAhrsGetInternalStates:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ahrs)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\fusion\prepared\FusionAhrsGetInternalStates(request := request)
-                # capi_3271a64aea65db7a | FusionAhrsGetLinearAcceleration
                 FusionAhrsGetLinearAcceleration:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ahrs)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\fusion\prepared\FusionAhrsGetLinearAcceleration(request := request)
-                # capi_5e37f6e3b0ff843b | FusionAhrsGetQuaternion
                 FusionAhrsGetQuaternion:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ahrs)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\fusion\prepared\FusionAhrsGetQuaternion(request := request)
-                # capi_c67c71481b79fcca | FusionAhrsInitialise
                 FusionAhrsInitialise:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ahrs)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\fusion\prepared\FusionAhrsInitialise(request := request)
-                # capi_7ff3f79cec07aebb | FusionAhrsRestart
                 FusionAhrsRestart:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ahrs)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\fusion\prepared\FusionAhrsRestart(request := request)
-                # capi_78a42c12935d4572 | FusionAhrsSkipStartup
                 FusionAhrsSkipStartup:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ahrs)
@@ -449,7 +398,6 @@ sensor:
                 @BridgeAbi\Pointer: arg_ahrs
                 @BridgeAbi\Pointer: arg_settings
                 return: @BridgeData\CallResult
-                # capi_59fca9fc6c8a3e2f | FusionAhrsSetSettings
                 FusionAhrsSetSettings:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ahrs; arg_settings)
@@ -460,13 +408,11 @@ sensor:
                 @: context
                 @BridgeAbi\Pointer: arg_bias
                 return: @BridgeData\CallResult
-                # capi_be0112f7c0cc6633 | FusionBiasGetOffset
                 FusionBiasGetOffset:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_bias)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\fusion\prepared\FusionBiasGetOffset(request := request)
-                # capi_34fbc5f6932b6c23 | FusionBiasInitialise
                 FusionBiasInitialise:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_bias)
@@ -478,7 +424,6 @@ sensor:
                 @BridgeAbi\Pointer: arg_bias
                 @BridgeAbi\Pointer: arg_settings
                 return: @BridgeData\CallResult
-                # capi_dbfb7945985828c5 | FusionBiasSetSettings
                 FusionBiasSetSettings:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_bias; arg_settings)
@@ -489,35 +434,30 @@ sensor:
             degrees:
                 float: degrees
                 return: float
-                # capi_dfee8ba25a523c7d | FusionDegreesToRadians
                 FusionDegreesToRadians:
                     return: c.FusionDegreesToRadians(degrees)
             ---
             radians:
                 float: radians
                 return: float
-                # capi_35c7a1c25d1d4f6d | FusionRadiansToDegrees
                 FusionRadiansToDegrees:
                     return: c.FusionRadiansToDegrees(radians)
             ---
             value:
                 float: value
                 return: float
-                # capi_b18000eeb1985988 | FusionArcSin
                 FusionArcSin:
                     return: c.FusionArcSin(value)
             ---
             x:
                 float: x
                 return: float
-                # capi_ec8de1bb8135359f | FusionFastInverseSqrt
                 FusionFastInverseSqrt:
                     return: c.FusionFastInverseSqrt(x)
         ---
         prepared:
             @BridgeData\CallRequest: request
             return: @BridgeData\CallResult
-            # capi_42ea576fdd179681 | native gate
             FusionAhrsGetEarthAcceleration:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_42ea576fdd179681)
@@ -525,7 +465,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionAhrsGetEarthAcceleration_42ea576fdd179681(f)
                 return: BridgeLower\finish(f, s)
-            # capi_8e43735e0344f0a3 | native gate
             FusionAhrsGetFlags:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_8e43735e0344f0a3)
@@ -533,7 +472,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionAhrsGetFlags_8e43735e0344f0a3(f)
                 return: BridgeLower\finish(f, s)
-            # capi_be1318cb7cc1a833 | native gate
             FusionAhrsGetGravity:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_be1318cb7cc1a833)
@@ -541,7 +479,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionAhrsGetGravity_be1318cb7cc1a833(f)
                 return: BridgeLower\finish(f, s)
-            # capi_31623832b395a578 | native gate
             FusionAhrsGetInternalStates:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_31623832b395a578)
@@ -549,7 +486,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionAhrsGetInternalStates_31623832b395a578(f)
                 return: BridgeLower\finish(f, s)
-            # capi_3271a64aea65db7a | native gate
             FusionAhrsGetLinearAcceleration:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_3271a64aea65db7a)
@@ -557,7 +493,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionAhrsGetLinearAcceleration_3271a64aea65db7a(f)
                 return: BridgeLower\finish(f, s)
-            # capi_5e37f6e3b0ff843b | native gate
             FusionAhrsGetQuaternion:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_5e37f6e3b0ff843b)
@@ -565,7 +500,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionAhrsGetQuaternion_5e37f6e3b0ff843b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_c67c71481b79fcca | native gate
             FusionAhrsInitialise:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_c67c71481b79fcca)
@@ -573,7 +507,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionAhrsInitialise_c67c71481b79fcca(f)
                 return: BridgeLower\finish(f, s)
-            # capi_7ff3f79cec07aebb | native gate
             FusionAhrsRestart:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_7ff3f79cec07aebb)
@@ -581,7 +514,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionAhrsRestart_7ff3f79cec07aebb(f)
                 return: BridgeLower\finish(f, s)
-            # capi_f5c7bea81bbc53e6 | native gate
             FusionAhrsSetHeading:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_f5c7bea81bbc53e6)
@@ -589,7 +521,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionAhrsSetHeading_f5c7bea81bbc53e6(f)
                 return: BridgeLower\finish(f, s)
-            # capi_9fa27daae68e38bf | native gate
             FusionAhrsSetQuaternion:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_9fa27daae68e38bf)
@@ -597,7 +528,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionAhrsSetQuaternion_9fa27daae68e38bf(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e44944b8c962200d | native gate
             FusionAhrsSetSamplePeriod:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_e44944b8c962200d)
@@ -605,7 +535,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionAhrsSetSamplePeriod_e44944b8c962200d(f)
                 return: BridgeLower\finish(f, s)
-            # capi_59fca9fc6c8a3e2f | native gate
             FusionAhrsSetSettings:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_59fca9fc6c8a3e2f)
@@ -613,7 +542,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionAhrsSetSettings_59fca9fc6c8a3e2f(f)
                 return: BridgeLower\finish(f, s)
-            # capi_78a42c12935d4572 | native gate
             FusionAhrsSkipStartup:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_78a42c12935d4572)
@@ -621,7 +549,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionAhrsSkipStartup_78a42c12935d4572(f)
                 return: BridgeLower\finish(f, s)
-            # capi_1cd9124b3ec908f2 | native gate
             FusionAhrsUpdate:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_1cd9124b3ec908f2)
@@ -629,7 +556,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionAhrsUpdate_1cd9124b3ec908f2(f)
                 return: BridgeLower\finish(f, s)
-            # capi_8c2330c4add6a873 | native gate
             FusionAhrsUpdateExternalHeading:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_8c2330c4add6a873)
@@ -637,7 +563,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionAhrsUpdateExternalHeading_8c2330c4add6a873(f)
                 return: BridgeLower\finish(f, s)
-            # capi_54055d5cdb39db85 | native gate
             FusionAhrsUpdateNoMagnetometer:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_54055d5cdb39db85)
@@ -645,7 +570,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionAhrsUpdateNoMagnetometer_54055d5cdb39db85(f)
                 return: BridgeLower\finish(f, s)
-            # capi_be0112f7c0cc6633 | native gate
             FusionBiasGetOffset:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_be0112f7c0cc6633)
@@ -653,7 +577,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionBiasGetOffset_be0112f7c0cc6633(f)
                 return: BridgeLower\finish(f, s)
-            # capi_34fbc5f6932b6c23 | native gate
             FusionBiasInitialise:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_34fbc5f6932b6c23)
@@ -661,7 +584,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionBiasInitialise_34fbc5f6932b6c23(f)
                 return: BridgeLower\finish(f, s)
-            # capi_9162f777b693ce80 | native gate
             FusionBiasSetOffset:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_9162f777b693ce80)
@@ -669,7 +591,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionBiasSetOffset_9162f777b693ce80(f)
                 return: BridgeLower\finish(f, s)
-            # capi_dbfb7945985828c5 | native gate
             FusionBiasSetSettings:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_dbfb7945985828c5)
@@ -677,7 +598,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionBiasSetSettings_dbfb7945985828c5(f)
                 return: BridgeLower\finish(f, s)
-            # capi_59c9f5d3e31cdfd0 | native gate
             FusionBiasUpdate:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_59c9f5d3e31cdfd0)
@@ -685,7 +605,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionBiasUpdate_59c9f5d3e31cdfd0(f)
                 return: BridgeLower\finish(f, s)
-            # capi_6a728d8d6d52e9bc | native gate
             FusionCompass:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_6a728d8d6d52e9bc)
@@ -693,7 +612,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionCompass_6a728d8d6d52e9bc(f)
                 return: BridgeLower\finish(f, s)
-            # capi_05764c99e17b0f39 | native gate
             FusionConventionToString:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_05764c99e17b0f39)
@@ -701,7 +619,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionConventionToString_05764c99e17b0f39(f)
                 return: BridgeLower\finish(f, s)
-            # capi_759132bf635fd23f | native gate
             FusionMatrixMultiply:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_759132bf635fd23f)
@@ -709,7 +626,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionMatrixMultiply_759132bf635fd23f(f)
                 return: BridgeLower\finish(f, s)
-            # capi_4d7830d7412f265f | native gate
             FusionMatrixScale:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_4d7830d7412f265f)
@@ -717,7 +633,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionMatrixScale_4d7830d7412f265f(f)
                 return: BridgeLower\finish(f, s)
-            # capi_aa61c5d1e387690f | native gate
             FusionModelInertial:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_aa61c5d1e387690f)
@@ -725,7 +640,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionModelInertial_aa61c5d1e387690f(f)
                 return: BridgeLower\finish(f, s)
-            # capi_4771c47c4edbc4f7 | native gate
             FusionModelMagnetic:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_4771c47c4edbc4f7)
@@ -733,7 +647,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionModelMagnetic_4771c47c4edbc4f7(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b4c472f1e46a1b36 | native gate
             FusionQuaternionAdd:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_b4c472f1e46a1b36)
@@ -741,7 +654,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionQuaternionAdd_b4c472f1e46a1b36(f)
                 return: BridgeLower\finish(f, s)
-            # capi_72c8501d62a919ac | native gate
             FusionQuaternionHadamard:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_72c8501d62a919ac)
@@ -749,7 +661,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionQuaternionHadamard_72c8501d62a919ac(f)
                 return: BridgeLower\finish(f, s)
-            # capi_201b67b38aa81548 | native gate
             FusionQuaternionNorm:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_201b67b38aa81548)
@@ -757,7 +668,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionQuaternionNorm_201b67b38aa81548(f)
                 return: BridgeLower\finish(f, s)
-            # capi_75befd6da64c69ed | native gate
             FusionQuaternionNormSquared:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_75befd6da64c69ed)
@@ -765,7 +675,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionQuaternionNormSquared_75befd6da64c69ed(f)
                 return: BridgeLower\finish(f, s)
-            # capi_57cacfb8e74f78b1 | native gate
             FusionQuaternionNormalise:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_57cacfb8e74f78b1)
@@ -773,7 +682,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionQuaternionNormalise_57cacfb8e74f78b1(f)
                 return: BridgeLower\finish(f, s)
-            # capi_6ae9c3e734513099 | native gate
             FusionQuaternionProduct:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_6ae9c3e734513099)
@@ -781,7 +689,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionQuaternionProduct_6ae9c3e734513099(f)
                 return: BridgeLower\finish(f, s)
-            # capi_9555842eeb11ffbf | native gate
             FusionQuaternionScale:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_9555842eeb11ffbf)
@@ -789,7 +696,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionQuaternionScale_9555842eeb11ffbf(f)
                 return: BridgeLower\finish(f, s)
-            # capi_2cf6f6c42310e9ac | native gate
             FusionQuaternionSum:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_2cf6f6c42310e9ac)
@@ -797,7 +703,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionQuaternionSum_2cf6f6c42310e9ac(f)
                 return: BridgeLower\finish(f, s)
-            # capi_03c4e193bdcaf6ff | native gate
             FusionQuaternionToEuler:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_03c4e193bdcaf6ff)
@@ -805,7 +710,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionQuaternionToEuler_03c4e193bdcaf6ff(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e0e0ed3c0b0faf65 | native gate
             FusionQuaternionToMatrix:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_e0e0ed3c0b0faf65)
@@ -813,7 +717,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionQuaternionToMatrix_e0e0ed3c0b0faf65(f)
                 return: BridgeLower\finish(f, s)
-            # capi_be35048c3fefb59e | native gate
             FusionQuaternionVectorProduct:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_be35048c3fefb59e)
@@ -821,7 +724,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionQuaternionVectorProduct_be35048c3fefb59e(f)
                 return: BridgeLower\finish(f, s)
-            # capi_2f13d24f58d1e3fa | native gate
             FusionRemap:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_2f13d24f58d1e3fa)
@@ -829,7 +731,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionRemap_2f13d24f58d1e3fa(f)
                 return: BridgeLower\finish(f, s)
-            # capi_6b842cf432c65c1e | native gate
             FusionRemapAlignmentToString:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_6b842cf432c65c1e)
@@ -837,7 +738,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionRemapAlignmentToString_6b842cf432c65c1e(f)
                 return: BridgeLower\finish(f, s)
-            # capi_c7ea014fad2437f9 | native gate
             FusionVectorAdd:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_c7ea014fad2437f9)
@@ -845,7 +745,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionVectorAdd_c7ea014fad2437f9(f)
                 return: BridgeLower\finish(f, s)
-            # capi_7889087a92396a4d | native gate
             FusionVectorCross:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_7889087a92396a4d)
@@ -853,7 +752,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionVectorCross_7889087a92396a4d(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b6b28cbf2b9567e5 | native gate
             FusionVectorDot:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_b6b28cbf2b9567e5)
@@ -861,7 +759,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionVectorDot_b6b28cbf2b9567e5(f)
                 return: BridgeLower\finish(f, s)
-            # capi_44f740c921eef6bc | native gate
             FusionVectorEqual:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_44f740c921eef6bc)
@@ -869,7 +766,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionVectorEqual_44f740c921eef6bc(f)
                 return: BridgeLower\finish(f, s)
-            # capi_20d9d586701c5734 | native gate
             FusionVectorHadamard:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_20d9d586701c5734)
@@ -877,7 +773,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionVectorHadamard_20d9d586701c5734(f)
                 return: BridgeLower\finish(f, s)
-            # capi_dae2363464d74ddf | native gate
             FusionVectorIsZero:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_dae2363464d74ddf)
@@ -885,7 +780,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionVectorIsZero_dae2363464d74ddf(f)
                 return: BridgeLower\finish(f, s)
-            # capi_a9bea39014c06d51 | native gate
             FusionVectorNorm:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_a9bea39014c06d51)
@@ -893,7 +787,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionVectorNorm_a9bea39014c06d51(f)
                 return: BridgeLower\finish(f, s)
-            # capi_a94df8d27e4f179c | native gate
             FusionVectorNormSquared:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_a94df8d27e4f179c)
@@ -901,7 +794,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionVectorNormSquared_a94df8d27e4f179c(f)
                 return: BridgeLower\finish(f, s)
-            # capi_0b84d7006acb1d6e | native gate
             FusionVectorNormalise:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_0b84d7006acb1d6e)
@@ -909,7 +801,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionVectorNormalise_0b84d7006acb1d6e(f)
                 return: BridgeLower\finish(f, s)
-            # capi_be8af8241c0f719e | native gate
             FusionVectorScale:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_be8af8241c0f719e)
@@ -917,7 +808,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionVectorScale_be8af8241c0f719e(f)
                 return: BridgeLower\finish(f, s)
-            # capi_76a3850b6af6b646 | native gate
             FusionVectorSubtract:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_76a3850b6af6b646)
@@ -925,7 +815,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_FusionVectorSubtract_76a3850b6af6b646(f)
                 return: BridgeLower\finish(f, s)
-            # capi_c46b4c0d52f40eed | native gate
             FusionVectorSum:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_c46b4c0d52f40eed)
@@ -1028,7 +917,6 @@ sensor:
                 @BridgeAbi\Pointer: arg_data
                 int: arg_num_values
                 return: @BridgeData\CallResult
-                # capi_35fbd87682928b01 | SDL_GetSensorData
                 GetSensorData:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_sensor; arg_data; arg_num_values)
@@ -1040,31 +928,26 @@ sensor:
                 @: context
                 @BridgeAbi\NativeValue: arg_instance_id
                 return: @BridgeData\CallResult
-                # capi_950165937fc50292 | SDL_GetSensorFromID
                 GetSensorFromID:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_instance_id)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\sdl\prepared\GetSensorFromID(request := request)
-                # capi_8966b99c8352ffa6 | SDL_GetSensorNameForID
                 GetSensorNameForID:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_instance_id)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\sdl\prepared\GetSensorNameForID(request := request)
-                # capi_79f4dfc052322398 | SDL_GetSensorNonPortableTypeForID
                 GetSensorNonPortableTypeForID:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_instance_id)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\sdl\prepared\GetSensorNonPortableTypeForID(request := request)
-                # capi_00f401ece934abd5 | SDL_GetSensorTypeForID
                 GetSensorTypeForID:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_instance_id)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\sdl\prepared\GetSensorTypeForID(request := request)
-                # capi_e1136487c5b20fe1 | SDL_OpenSensor
                 OpenSensor:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_instance_id)
@@ -1076,7 +959,6 @@ sensor:
                 @: context
                 @BridgeAbi\Pointer: arg_count
                 return: @BridgeData\CallResult
-                # capi_b052d524ffee5cf5 | SDL_GetSensors
                 GetSensors:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_count)
@@ -1087,37 +969,31 @@ sensor:
                 @: context
                 @BridgeAbi\Pointer: arg_sensor
                 return: @BridgeData\CallResult
-                # capi_6550226b781facf6 | SDL_CloseSensor
                 CloseSensor:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_sensor)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\sdl\prepared\CloseSensor(request := request)
-                # capi_a17c09194c9795fe | SDL_GetSensorID
                 GetSensorID:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_sensor)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\sdl\prepared\GetSensorID(request := request)
-                # capi_4a8f8ae1dc5b9b3f | SDL_GetSensorName
                 GetSensorName:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_sensor)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\sdl\prepared\GetSensorName(request := request)
-                # capi_7b5a7a1707768e01 | SDL_GetSensorNonPortableType
                 GetSensorNonPortableType:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_sensor)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\sdl\prepared\GetSensorNonPortableType(request := request)
-                # capi_f36eeb82a091742d | SDL_GetSensorProperties
                 GetSensorProperties:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_sensor)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: sensor\sdl\prepared\GetSensorProperties(request := request)
-                # capi_cc37b95b3eb3c10d | SDL_GetSensorType
                 GetSensorType:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_sensor)
@@ -1126,14 +1002,12 @@ sensor:
         ---
         none:
             empty_to_void:
-                # capi_dffc005f58b07d64 | SDL_UpdateSensors
                 UpdateSensors:
                     c.SDL_UpdateSensors()
         ---
         prepared:
             @BridgeData\CallRequest: request
             return: @BridgeData\CallResult
-            # capi_6550226b781facf6 | native gate
             CloseSensor:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_6550226b781facf6)
@@ -1141,7 +1015,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_SDL_CloseSensor_6550226b781facf6(f)
                 return: BridgeLower\finish(f, s)
-            # capi_35fbd87682928b01 | native gate
             GetSensorData:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_35fbd87682928b01)
@@ -1149,7 +1022,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_SDL_GetSensorData_35fbd87682928b01(f)
                 return: BridgeLower\finish(f, s)
-            # capi_950165937fc50292 | native gate
             GetSensorFromID:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_950165937fc50292)
@@ -1157,7 +1029,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_SDL_GetSensorFromID_950165937fc50292(f)
                 return: BridgeLower\finish(f, s)
-            # capi_a17c09194c9795fe | native gate
             GetSensorID:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_a17c09194c9795fe)
@@ -1165,7 +1036,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_SDL_GetSensorID_a17c09194c9795fe(f)
                 return: BridgeLower\finish(f, s)
-            # capi_4a8f8ae1dc5b9b3f | native gate
             GetSensorName:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_4a8f8ae1dc5b9b3f)
@@ -1173,7 +1043,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_SDL_GetSensorName_4a8f8ae1dc5b9b3f(f)
                 return: BridgeLower\finish(f, s)
-            # capi_8966b99c8352ffa6 | native gate
             GetSensorNameForID:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_8966b99c8352ffa6)
@@ -1181,7 +1050,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_SDL_GetSensorNameForID_8966b99c8352ffa6(f)
                 return: BridgeLower\finish(f, s)
-            # capi_7b5a7a1707768e01 | native gate
             GetSensorNonPortableType:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_7b5a7a1707768e01)
@@ -1189,7 +1057,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_SDL_GetSensorNonPortableType_7b5a7a1707768e01(f)
                 return: BridgeLower\finish(f, s)
-            # capi_79f4dfc052322398 | native gate
             GetSensorNonPortableTypeForID:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_79f4dfc052322398)
@@ -1197,7 +1064,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_SDL_GetSensorNonPortableTypeForID_79f4dfc052322398(f)
                 return: BridgeLower\finish(f, s)
-            # capi_f36eeb82a091742d | native gate
             GetSensorProperties:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_f36eeb82a091742d)
@@ -1205,7 +1071,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_SDL_GetSensorProperties_f36eeb82a091742d(f)
                 return: BridgeLower\finish(f, s)
-            # capi_cc37b95b3eb3c10d | native gate
             GetSensorType:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_cc37b95b3eb3c10d)
@@ -1213,7 +1078,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_SDL_GetSensorType_cc37b95b3eb3c10d(f)
                 return: BridgeLower\finish(f, s)
-            # capi_00f401ece934abd5 | native gate
             GetSensorTypeForID:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_00f401ece934abd5)
@@ -1221,7 +1085,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_SDL_GetSensorTypeForID_00f401ece934abd5(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b052d524ffee5cf5 | native gate
             GetSensors:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_b052d524ffee5cf5)
@@ -1229,7 +1092,6 @@ sensor:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_SDL_GetSensors_b052d524ffee5cf5(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e1136487c5b20fe1 | native gate
             OpenSensor:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_e1136487c5b20fe1)

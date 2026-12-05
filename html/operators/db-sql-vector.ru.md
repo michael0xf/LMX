@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| sqlite-vec | [Справка](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L37505) | Добавление векторных функций и модулей виртуальных таблиц vec0/vec_each в соединение SQLite. |
+| sqlite-vec | [Справка](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L33705) | Добавление векторных функций и модулей виртуальных таблиц vec0/vec_each в соединение SQLite. |
 
 <a id="purpose-operations"></a>
 ## Векторный поиск в SQL
@@ -21,9 +21,9 @@
 | --- | --- |
 | `db`, `pzErrMsg`, `pApi` | Соединение SQLite для регистрации расширения, место для текста ошибки и таблица API, передаваемая SQLite в точку входа. |
 
-- [`db\sql\vector\sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L37564)
-- [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L37565)
-- [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L37566)
+- [`db\sql\vector\sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L33713)
+- [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L33718)
+- [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L33723)
 
 <a id="example-capi_ed587c8c4b279f1f"></a>
 ### Пример: `db\sql\vector\sqlite3_vec_init`

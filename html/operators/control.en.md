@@ -12,7 +12,7 @@ A PID controller retains state between measurements. Set its gains, sample perio
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| PID | [Help](../../docs/core_catalog/bindings/control_extra_pid.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control.lm2#L6) | Discrete PID control with derivative filtering, integration limits and output clamps. |
+| PID | [Help](../../docs/core_catalog/bindings/control_extra_pid.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control.lm2#L3) | Discrete PID control with derivative filtering, integration limits and output clamps. |
 
 <a id="purpose-operations"></a>
 ## Feedback control
@@ -24,8 +24,8 @@ A PID controller retains state between measurements. Set its gains, sample perio
 | `pid` | PID state. Before updating, set `Kp`, `Ki`, `Kd`, sample period `T` in seconds and output/integrator limits. |
 | `setpoint`, `measurement` | Target and measured values; error is `setpoint − measurement`, and the result is the new control output. |
 
-- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L57)
-- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L58)
+- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L22)
+- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L11)
 
 <a id="example-capi_939f3e869425716a"></a>
 ### Example: `control\PIDController_Update`

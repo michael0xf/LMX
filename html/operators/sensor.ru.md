@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Fusion | [Справка](../../docs/core_catalog/bindings/control_extra_fusion.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/sensor.lm2#L8) | Оценка ориентации по инерциальным датчикам, операции с векторами и кватернионами. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/sensor.lm2#L1023) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| Fusion | [Справка](../../docs/core_catalog/bindings/control_extra_fusion.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/sensor.lm2#L5) | Оценка ориентации по инерциальным датчикам, операции с векторами и кватернионами. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/sensor.lm2#L912) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Содержание
 
@@ -31,20 +31,20 @@
 | `data`, `num_values` | Выходной массив float и его вместимость в элементах. |
 | `count` | Место для числа устройств в возвращаемом списке. |
 
-- [`sensor\CloseSensor`](../../docs/core_catalog/bindings/sensor.lm2#L1260) — Закрыть датчик, открытый через `SDL_OpenSensor()`.
-- [`sensor\GetSensorData`](../../docs/core_catalog/bindings/sensor.lm2#L1317) — Получить текущее состояние открытого датчика.
-- [`sensor\GetSensorFromID`](../../docs/core_catalog/bindings/sensor.lm2#L1318)
-- [`sensor\GetSensorID`](../../docs/core_catalog/bindings/sensor.lm2#L1319) — Получить идентификатор экземпляра датчика.
-- [`sensor\GetSensorName`](../../docs/core_catalog/bindings/sensor.lm2#L1320) — Получить имя датчика, заданное реализацией.
-- [`sensor\GetSensorNameForID`](../../docs/core_catalog/bindings/sensor.lm2#L1321) — Получить имя датчика, заданное реализацией.
-- [`sensor\GetSensorNonPortableType`](../../docs/core_catalog/bindings/sensor.lm2#L1322) — Получить тип датчика в обозначениях платформы.
-- [`sensor\GetSensorNonPortableTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L1323) — Получить тип датчика в обозначениях платформы.
-- [`sensor\GetSensorProperties`](../../docs/core_catalog/bindings/sensor.lm2#L1324) — Получить свойства датчика.
-- [`sensor\GetSensorType`](../../docs/core_catalog/bindings/sensor.lm2#L1325) — Получить тип датчика.
-- [`sensor\GetSensorTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L1326) — Получить тип датчика.
-- [`sensor\GetSensors`](../../docs/core_catalog/bindings/sensor.lm2#L1327) — Получить список подключённых датчиков.
-- [`sensor\OpenSensor`](../../docs/core_catalog/bindings/sensor.lm2#L1328) — Открыть датчик для использования.
-- [`sensor\UpdateSensors`](../../docs/core_catalog/bindings/sensor.lm2#L1329) — Обновить текущее состояние открытых датчиков.
+- [`sensor\CloseSensor`](../../docs/core_catalog/bindings/sensor.lm2#L972) — Закрыть датчик, открытый через `SDL_OpenSensor()`.
+- [`sensor\GetSensorData`](../../docs/core_catalog/bindings/sensor.lm2#L920) — Получить текущее состояние открытого датчика.
+- [`sensor\GetSensorFromID`](../../docs/core_catalog/bindings/sensor.lm2#L931)
+- [`sensor\GetSensorID`](../../docs/core_catalog/bindings/sensor.lm2#L977) — Получить идентификатор экземпляра датчика.
+- [`sensor\GetSensorName`](../../docs/core_catalog/bindings/sensor.lm2#L982) — Получить имя датчика, заданное реализацией.
+- [`sensor\GetSensorNameForID`](../../docs/core_catalog/bindings/sensor.lm2#L936) — Получить имя датчика, заданное реализацией.
+- [`sensor\GetSensorNonPortableType`](../../docs/core_catalog/bindings/sensor.lm2#L987) — Получить тип датчика в обозначениях платформы.
+- [`sensor\GetSensorNonPortableTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L941) — Получить тип датчика в обозначениях платформы.
+- [`sensor\GetSensorProperties`](../../docs/core_catalog/bindings/sensor.lm2#L992) — Получить свойства датчика.
+- [`sensor\GetSensorType`](../../docs/core_catalog/bindings/sensor.lm2#L997) — Получить тип датчика.
+- [`sensor\GetSensorTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L946) — Получить тип датчика.
+- [`sensor\GetSensors`](../../docs/core_catalog/bindings/sensor.lm2#L962) — Получить список подключённых датчиков.
+- [`sensor\OpenSensor`](../../docs/core_catalog/bindings/sensor.lm2#L951) — Открыть датчик для использования.
+- [`sensor\UpdateSensors`](../../docs/core_catalog/bindings/sensor.lm2#L1005) — Обновить текущее состояние открытых датчиков.
 
 <a id="purpose-fusion"></a>
 ## Объединение данных и оценка ориентации
@@ -59,30 +59,30 @@
 | `uncalibrated`, `misalignment`, `sensitivity`, `offset`, `softIronMatrix`, `hardIronOffset` | Исходный вектор и параметры калибровки: матрицы перекоса/soft iron, чувствительность и смещения. |
 | `convention` | Соглашение координат NWU, ENU или NED. |
 
-- [`sensor\FusionAhrsGetEarthAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L1261)
-- [`sensor\FusionAhrsGetFlags`](../../docs/core_catalog/bindings/sensor.lm2#L1262)
-- [`sensor\FusionAhrsGetGravity`](../../docs/core_catalog/bindings/sensor.lm2#L1263)
-- [`sensor\FusionAhrsGetInternalStates`](../../docs/core_catalog/bindings/sensor.lm2#L1264)
-- [`sensor\FusionAhrsGetLinearAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L1265)
-- [`sensor\FusionAhrsGetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L1266)
-- [`sensor\FusionAhrsInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L1267)
-- [`sensor\FusionAhrsRestart`](../../docs/core_catalog/bindings/sensor.lm2#L1268)
-- [`sensor\FusionAhrsSetHeading`](../../docs/core_catalog/bindings/sensor.lm2#L1269)
-- [`sensor\FusionAhrsSetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L1270)
-- [`sensor\FusionAhrsSetSamplePeriod`](../../docs/core_catalog/bindings/sensor.lm2#L1271)
-- [`sensor\FusionAhrsSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L1272)
-- [`sensor\FusionAhrsSkipStartup`](../../docs/core_catalog/bindings/sensor.lm2#L1273)
-- [`sensor\FusionAhrsUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L1274)
-- [`sensor\FusionAhrsUpdateExternalHeading`](../../docs/core_catalog/bindings/sensor.lm2#L1275)
-- [`sensor\FusionAhrsUpdateNoMagnetometer`](../../docs/core_catalog/bindings/sensor.lm2#L1276)
-- [`sensor\FusionBiasGetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L1278)
-- [`sensor\FusionBiasInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L1279)
-- [`sensor\FusionBiasSetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L1280)
-- [`sensor\FusionBiasSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L1281)
-- [`sensor\FusionBiasUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L1282)
-- [`sensor\FusionCompass`](../../docs/core_catalog/bindings/sensor.lm2#L1283)
-- [`sensor\FusionModelInertial`](../../docs/core_catalog/bindings/sensor.lm2#L1289) — Задать модель гироскопа и акселерометра.
-- [`sensor\FusionModelMagnetic`](../../docs/core_catalog/bindings/sensor.lm2#L1290)
+- [`sensor\FusionAhrsGetEarthAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L350)
+- [`sensor\FusionAhrsGetFlags`](../../docs/core_catalog/bindings/sensor.lm2#L355)
+- [`sensor\FusionAhrsGetGravity`](../../docs/core_catalog/bindings/sensor.lm2#L360)
+- [`sensor\FusionAhrsGetInternalStates`](../../docs/core_catalog/bindings/sensor.lm2#L365)
+- [`sensor\FusionAhrsGetLinearAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L370)
+- [`sensor\FusionAhrsGetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L375)
+- [`sensor\FusionAhrsInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L380)
+- [`sensor\FusionAhrsRestart`](../../docs/core_catalog/bindings/sensor.lm2#L385)
+- [`sensor\FusionAhrsSetHeading`](../../docs/core_catalog/bindings/sensor.lm2#L46)
+- [`sensor\FusionAhrsSetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L69)
+- [`sensor\FusionAhrsSetSamplePeriod`](../../docs/core_catalog/bindings/sensor.lm2#L57)
+- [`sensor\FusionAhrsSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L401)
+- [`sensor\FusionAhrsSkipStartup`](../../docs/core_catalog/bindings/sensor.lm2#L390)
+- [`sensor\FusionAhrsUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L119)
+- [`sensor\FusionAhrsUpdateExternalHeading`](../../docs/core_catalog/bindings/sensor.lm2#L105)
+- [`sensor\FusionAhrsUpdateNoMagnetometer`](../../docs/core_catalog/bindings/sensor.lm2#L132)
+- [`sensor\FusionBiasGetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L411)
+- [`sensor\FusionBiasInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L416)
+- [`sensor\FusionBiasSetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L91)
+- [`sensor\FusionBiasSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L427)
+- [`sensor\FusionBiasUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L80)
+- [`sensor\FusionCompass`](../../docs/core_catalog/bindings/sensor.lm2#L196)
+- [`sensor\FusionModelInertial`](../../docs/core_catalog/bindings/sensor.lm2#L297) — Задать модель гироскопа и акселерометра.
+- [`sensor\FusionModelMagnetic`](../../docs/core_catalog/bindings/sensor.lm2#L309)
 
 <a id="purpose-math"></a>
 ## Векторы, матрицы и кватернионы
@@ -93,35 +93,35 @@
 | `s`, `value`, `x` | Скалярный множитель или аргумент числовой операции. |
 | `degrees`, `radians` | Угол в градусах/радианах для явного преобразования единиц. |
 
-- [`sensor\FusionArcSin`](../../docs/core_catalog/bindings/sensor.lm2#L1277) — Получить арксинус значения.
-- [`sensor\FusionDegreesToRadians`](../../docs/core_catalog/bindings/sensor.lm2#L1285) — Преобразовать градусы в радианы.
-- [`sensor\FusionFastInverseSqrt`](../../docs/core_catalog/bindings/sensor.lm2#L1286) — Вычислить величину, обратную квадратному корню.
-- [`sensor\FusionMatrixMultiply`](../../docs/core_catalog/bindings/sensor.lm2#L1287) — Получить произведение матрицы и вектора `M * v`.
-- [`sensor\FusionMatrixScale`](../../docs/core_catalog/bindings/sensor.lm2#L1288) — Получить масштабированную матрицу.
-- [`sensor\FusionQuaternionAdd`](../../docs/core_catalog/bindings/sensor.lm2#L1291) — Получить сумму двух кватернионов.
-- [`sensor\FusionQuaternionHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L1292) — Получить произведение Адамара, вычисляемое поэлементно.
-- [`sensor\FusionQuaternionNorm`](../../docs/core_catalog/bindings/sensor.lm2#L1293) — Получить норму кватерниона.
-- [`sensor\FusionQuaternionNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L1294) — Получить квадрат нормы кватерниона.
-- [`sensor\FusionQuaternionNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L1295) — Получить нормализованный кватернион.
-- [`sensor\FusionQuaternionProduct`](../../docs/core_catalog/bindings/sensor.lm2#L1296) — Получить произведение кватернионов `a * b`.
-- [`sensor\FusionQuaternionScale`](../../docs/core_catalog/bindings/sensor.lm2#L1297) — Получить масштабированный кватернион.
-- [`sensor\FusionQuaternionSum`](../../docs/core_catalog/bindings/sensor.lm2#L1298) — Получить сумму элементов.
-- [`sensor\FusionQuaternionToEuler`](../../docs/core_catalog/bindings/sensor.lm2#L1299) — Преобразовать кватернион в углы Эйлера.
-- [`sensor\FusionQuaternionToMatrix`](../../docs/core_catalog/bindings/sensor.lm2#L1300) — Преобразовать кватернион в матрицу вращения.
-- [`sensor\FusionQuaternionVectorProduct`](../../docs/core_catalog/bindings/sensor.lm2#L1301) — Получить произведение кватерниона и вектора `q * v`.
-- [`sensor\FusionRadiansToDegrees`](../../docs/core_catalog/bindings/sensor.lm2#L1302) — Преобразовать радианы в градусы.
-- [`sensor\FusionVectorAdd`](../../docs/core_catalog/bindings/sensor.lm2#L1305) — Получить сумму двух векторов.
-- [`sensor\FusionVectorCross`](../../docs/core_catalog/bindings/sensor.lm2#L1306) — Получить векторное произведение `a` и `b`.
-- [`sensor\FusionVectorDot`](../../docs/core_catalog/bindings/sensor.lm2#L1307) — Получить скалярное произведение.
-- [`sensor\FusionVectorEqual`](../../docs/core_catalog/bindings/sensor.lm2#L1308) — Вернуть `true`, если векторы равны.
-- [`sensor\FusionVectorHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L1309) — Получить произведение Адамара, вычисляемое поэлементно.
-- [`sensor\FusionVectorIsZero`](../../docs/core_catalog/bindings/sensor.lm2#L1310) — Вернуть `true`, если вектор нулевой.
-- [`sensor\FusionVectorNorm`](../../docs/core_catalog/bindings/sensor.lm2#L1311) — Получить длину вектора.
-- [`sensor\FusionVectorNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L1312) — Получить квадрат длины вектора.
-- [`sensor\FusionVectorNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L1313) — Получить нормализованный вектор.
-- [`sensor\FusionVectorScale`](../../docs/core_catalog/bindings/sensor.lm2#L1314) — Получить масштабированный вектор.
-- [`sensor\FusionVectorSubtract`](../../docs/core_catalog/bindings/sensor.lm2#L1315) — Получить разность векторов `a - b`.
-- [`sensor\FusionVectorSum`](../../docs/core_catalog/bindings/sensor.lm2#L1316) — Получить сумму элементов.
+- [`sensor\FusionArcSin`](../../docs/core_catalog/bindings/sensor.lm2#L449) — Получить арксинус значения.
+- [`sensor\FusionDegreesToRadians`](../../docs/core_catalog/bindings/sensor.lm2#L437) — Преобразовать градусы в радианы.
+- [`sensor\FusionFastInverseSqrt`](../../docs/core_catalog/bindings/sensor.lm2#L455) — Вычислить величину, обратную квадратному корню.
+- [`sensor\FusionMatrixMultiply`](../../docs/core_catalog/bindings/sensor.lm2#L227) — Получить произведение матрицы и вектора `M * v`.
+- [`sensor\FusionMatrixScale`](../../docs/core_catalog/bindings/sensor.lm2#L12) — Получить масштабированную матрицу.
+- [`sensor\FusionQuaternionAdd`](../../docs/core_catalog/bindings/sensor.lm2#L144) — Получить сумму двух кватернионов.
+- [`sensor\FusionQuaternionHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L149) — Получить произведение Адамара, вычисляемое поэлементно.
+- [`sensor\FusionQuaternionNorm`](../../docs/core_catalog/bindings/sensor.lm2#L237) — Получить норму кватерниона.
+- [`sensor\FusionQuaternionNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L242) — Получить квадрат нормы кватерниона.
+- [`sensor\FusionQuaternionNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L247) — Получить нормализованный кватернион.
+- [`sensor\FusionQuaternionProduct`](../../docs/core_catalog/bindings/sensor.lm2#L154) — Получить произведение кватернионов `a * b`.
+- [`sensor\FusionQuaternionScale`](../../docs/core_catalog/bindings/sensor.lm2#L23) — Получить масштабированный кватернион.
+- [`sensor\FusionQuaternionSum`](../../docs/core_catalog/bindings/sensor.lm2#L252) — Получить сумму элементов.
+- [`sensor\FusionQuaternionToEuler`](../../docs/core_catalog/bindings/sensor.lm2#L257) — Преобразовать кватернион в углы Эйлера.
+- [`sensor\FusionQuaternionToMatrix`](../../docs/core_catalog/bindings/sensor.lm2#L262) — Преобразовать кватернион в матрицу вращения.
+- [`sensor\FusionQuaternionVectorProduct`](../../docs/core_catalog/bindings/sensor.lm2#L273) — Получить произведение кватерниона и вектора `q * v`.
+- [`sensor\FusionRadiansToDegrees`](../../docs/core_catalog/bindings/sensor.lm2#L443) — Преобразовать радианы в градусы.
+- [`sensor\FusionVectorAdd`](../../docs/core_catalog/bindings/sensor.lm2#L159) — Получить сумму двух векторов.
+- [`sensor\FusionVectorCross`](../../docs/core_catalog/bindings/sensor.lm2#L164) — Получить векторное произведение `a` и `b`.
+- [`sensor\FusionVectorDot`](../../docs/core_catalog/bindings/sensor.lm2#L169) — Получить скалярное произведение.
+- [`sensor\FusionVectorEqual`](../../docs/core_catalog/bindings/sensor.lm2#L174) — Вернуть `true`, если векторы равны.
+- [`sensor\FusionVectorHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L179) — Получить произведение Адамара, вычисляемое поэлементно.
+- [`sensor\FusionVectorIsZero`](../../docs/core_catalog/bindings/sensor.lm2#L319) — Вернуть `true`, если вектор нулевой.
+- [`sensor\FusionVectorNorm`](../../docs/core_catalog/bindings/sensor.lm2#L324) — Получить длину вектора.
+- [`sensor\FusionVectorNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L329) — Получить квадрат длины вектора.
+- [`sensor\FusionVectorNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L334) — Получить нормализованный вектор.
+- [`sensor\FusionVectorScale`](../../docs/core_catalog/bindings/sensor.lm2#L34) — Получить масштабированный вектор.
+- [`sensor\FusionVectorSubtract`](../../docs/core_catalog/bindings/sensor.lm2#L184) — Получить разность векторов `a - b`.
+- [`sensor\FusionVectorSum`](../../docs/core_catalog/bindings/sensor.lm2#L339) — Получить сумму элементов.
 
 <a id="example-capi_dfee8ba25a523c7d"></a>
 ### Пример: `sensor\FusionDegreesToRadians`
@@ -159,8 +159,8 @@ C99Help_control_extra_fusion\Examples\usage\run(180.0)
 | `alignment`, `convention` | Перестановка/направления осей датчика и координатное соглашение; функции `ToString` возвращают их названия. |
 | `sensor` | Трёхкомпонентный вектор показаний Fusion; `FusionRemap` возвращает его с переставленными осями и выбранными знаками. |
 
-- [`sensor\FusionConventionToString`](../../docs/core_catalog/bindings/sensor.lm2#L1284)
-- [`sensor\FusionRemap`](../../docs/core_catalog/bindings/sensor.lm2#L1303) — Преобразовать оси датчика в систему координат корпуса.
-- [`sensor\FusionRemapAlignmentToString`](../../docs/core_catalog/bindings/sensor.lm2#L1304)
+- [`sensor\FusionConventionToString`](../../docs/core_catalog/bindings/sensor.lm2#L216)
+- [`sensor\FusionRemap`](../../docs/core_catalog/bindings/sensor.lm2#L284) — Преобразовать оси датчика в систему координат корпуса.
+- [`sensor\FusionRemapAlignmentToString`](../../docs/core_catalog/bindings/sensor.lm2#L206)
 
 [Все группы операторов](../operators.ru.md)

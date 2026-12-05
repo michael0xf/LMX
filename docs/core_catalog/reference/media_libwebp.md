@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/media_libwebp.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L84154).
+Адаптеры: [image](../bindings/image.lm2#L75638).
 
 Версия: `1.6.0`.
 Записей: **153**; кандидатов вызова: **148**; scalar prototypes: **5**.

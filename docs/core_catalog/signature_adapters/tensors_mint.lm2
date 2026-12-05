@@ -1,6 +1,3 @@
-# Typed LMX callback adapters; identical complete DATA is shared.
-# Native registration requires the admitted provider; this is not a C trampoline.
-
 C99CallbackAdapters_tensors_mint:
     Callbacks:
         mt__add_neon_2d__arg_f:

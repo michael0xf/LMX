@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/base_wavelib.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\transform](../bindings/math.lm2#L54210).
+Адаптеры: [math\transform](../bindings/math.lm2#L48033).
 
 Версия: `snapshot 2025-12-12`.
 Записей: **69**; кандидатов вызова: **69**; scalar prototypes: **1**.

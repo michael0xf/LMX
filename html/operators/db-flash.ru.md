@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| FlashDB | [Справка](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L19413) | Встраиваемое хранилище ключ/значение и временных рядов с CRC-защитой сохранённых записей. |
+| FlashDB | [Справка](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L17449) | Встраиваемое хранилище ключ/значение и временных рядов с CRC-защитой сохранённых записей. |
 
 ## Содержание
 
@@ -28,15 +28,15 @@ FlashDB предоставляет поиск значения по ключу �
 | `db`, `key`, `itr`, `blob`, `kv` | База FlashDB, ключ или текущая запись итератора. Blob описывает данные и доступный буфер для значения переменной длины. |
 | `cb`, `cb_arg`, `from`, `to` | Обработчики обхода, блокировки и времени с пользовательскими данными. from/to задают диапазон временных меток, status — состояние журнальной записи; cmd/arg передают управляющий запрос. |
 
-- [`db\flash\fdb_blob_read`](../../docs/core_catalog/bindings/db.lm2#L20072)
-- [`db\flash\fdb_kv_get`](../../docs/core_catalog/bindings/db.lm2#L20075)
-- [`db\flash\fdb_kv_get_blob`](../../docs/core_catalog/bindings/db.lm2#L20076)
-- [`db\flash\fdb_kv_get_obj`](../../docs/core_catalog/bindings/db.lm2#L20077)
-- [`db\flash\fdb_kv_iterate`](../../docs/core_catalog/bindings/db.lm2#L20078)
-- [`db\flash\fdb_kv_iterator_init`](../../docs/core_catalog/bindings/db.lm2#L20079)
-- [`db\flash\fdb_tsl_iter`](../../docs/core_catalog/bindings/db.lm2#L20095)
-- [`db\flash\fdb_tsl_iter_by_time`](../../docs/core_catalog/bindings/db.lm2#L20096)
-- [`db\flash\fdb_tsl_iter_reverse`](../../docs/core_catalog/bindings/db.lm2#L20097)
+- [`db\flash\fdb_blob_read`](../../docs/core_catalog/bindings/db.lm2#L17677)
+- [`db\flash\fdb_kv_get`](../../docs/core_catalog/bindings/db.lm2#L17525)
+- [`db\flash\fdb_kv_get_blob`](../../docs/core_catalog/bindings/db.lm2#L17569)
+- [`db\flash\fdb_kv_get_obj`](../../docs/core_catalog/bindings/db.lm2#L17586)
+- [`db\flash\fdb_kv_iterate`](../../docs/core_catalog/bindings/db.lm2#L17718)
+- [`db\flash\fdb_kv_iterator_init`](../../docs/core_catalog/bindings/db.lm2#L17723)
+- [`db\flash\fdb_tsl_iter`](../../docs/core_catalog/bindings/db.lm2#L17488)
+- [`db\flash\fdb_tsl_iter_by_time`](../../docs/core_catalog/bindings/db.lm2#L17508)
+- [`db\flash\fdb_tsl_iter_reverse`](../../docs/core_catalog/bindings/db.lm2#L17493)
 
 <a id="purpose-write"></a>
 ## Запись и удаление
@@ -49,11 +49,11 @@ FlashDB предоставляет поиск значения по ключу �
 | `value` | Значение и его буфер, начальные пары key/value либо имя и путь хранилища. max_len ограничивает длину записи TSDB. |
 | `lock`, `unlock`, `status` | Обработчики обхода, блокировки и времени с пользовательскими данными. from/to задают диапазон временных меток, status — состояние журнальной записи; cmd/arg передают управляющий запрос. |
 
-- [`db\flash\fdb_kv_set`](../../docs/core_catalog/bindings/db.lm2#L20081)
-- [`db\flash\fdb_kv_set_blob`](../../docs/core_catalog/bindings/db.lm2#L20082)
-- [`db\flash\fdb_kv_set_default`](../../docs/core_catalog/bindings/db.lm2#L20083)
-- [`db\flash\fdb_tsl_set_status`](../../docs/core_catalog/bindings/db.lm2#L20100)
-- [`db\flash\lmx_fdb_set_callbacks`](../../docs/core_catalog/bindings/db.lm2#L20102)
+- [`db\flash\fdb_kv_set`](../../docs/core_catalog/bindings/db.lm2#L17599)
+- [`db\flash\fdb_kv_set_blob`](../../docs/core_catalog/bindings/db.lm2#L17574)
+- [`db\flash\fdb_kv_set_default`](../../docs/core_catalog/bindings/db.lm2#L17641)
+- [`db\flash\fdb_tsl_set_status`](../../docs/core_catalog/bindings/db.lm2#L17735)
+- [`db\flash\lmx_fdb_set_callbacks`](../../docs/core_catalog/bindings/db.lm2#L17475)
 
 <a id="purpose-storage"></a>
 ## Открытие и параметры хранилища
@@ -66,24 +66,24 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 | `name`, `path`, `value_buf`, `buf_len`, `buf`, `size`, `default_kv`, `max_len` | Значение и его буфер, начальные пары key/value либо имя и путь хранилища. max_len ограничивает длину записи TSDB. |
 | `user_data`, `cmd`, `arg`, `get_time`, `status`, `from`, `to`, `timestamp` | Обработчики обхода, блокировки и времени с пользовательскими данными. from/to задают диапазон временных меток, status — состояние журнальной записи; cmd/arg передают управляющий запрос. |
 
-- [`db\flash\fdb_blob_make`](../../docs/core_catalog/bindings/db.lm2#L20071)
-- [`db\flash\fdb_calc_crc32`](../../docs/core_catalog/bindings/db.lm2#L20073)
-- [`db\flash\fdb_kv_del`](../../docs/core_catalog/bindings/db.lm2#L20074)
-- [`db\flash\fdb_kv_print`](../../docs/core_catalog/bindings/db.lm2#L20080)
-- [`db\flash\fdb_kv_to_blob`](../../docs/core_catalog/bindings/db.lm2#L20084)
-- [`db\flash\fdb_kvdb_check`](../../docs/core_catalog/bindings/db.lm2#L20085)
-- [`db\flash\fdb_kvdb_control`](../../docs/core_catalog/bindings/db.lm2#L20086)
-- [`db\flash\fdb_kvdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L20087)
-- [`db\flash\fdb_kvdb_init`](../../docs/core_catalog/bindings/db.lm2#L20088)
-- [`db\flash\fdb_tsdb_control`](../../docs/core_catalog/bindings/db.lm2#L20089)
-- [`db\flash\fdb_tsdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L20090)
-- [`db\flash\fdb_tsdb_init`](../../docs/core_catalog/bindings/db.lm2#L20091)
-- [`db\flash\fdb_tsl_append`](../../docs/core_catalog/bindings/db.lm2#L20092)
-- [`db\flash\fdb_tsl_append_with_ts`](../../docs/core_catalog/bindings/db.lm2#L20093)
-- [`db\flash\fdb_tsl_clean`](../../docs/core_catalog/bindings/db.lm2#L20094)
-- [`db\flash\fdb_tsl_max_blob_count`](../../docs/core_catalog/bindings/db.lm2#L20098)
-- [`db\flash\fdb_tsl_query_count`](../../docs/core_catalog/bindings/db.lm2#L20099)
-- [`db\flash\fdb_tsl_to_blob`](../../docs/core_catalog/bindings/db.lm2#L20101)
+- [`db\flash\fdb_blob_make`](../../docs/core_catalog/bindings/db.lm2#L17612)
+- [`db\flash\fdb_calc_crc32`](../../docs/core_catalog/bindings/db.lm2#L17625)
+- [`db\flash\fdb_kv_del`](../../docs/core_catalog/bindings/db.lm2#L17520)
+- [`db\flash\fdb_kv_print`](../../docs/core_catalog/bindings/db.lm2#L17636)
+- [`db\flash\fdb_kv_to_blob`](../../docs/core_catalog/bindings/db.lm2#L17746)
+- [`db\flash\fdb_kvdb_check`](../../docs/core_catalog/bindings/db.lm2#L17646)
+- [`db\flash\fdb_kvdb_control`](../../docs/core_catalog/bindings/db.lm2#L17457)
+- [`db\flash\fdb_kvdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L17651)
+- [`db\flash\fdb_kvdb_init`](../../docs/core_catalog/bindings/db.lm2#L17556)
+- [`db\flash\fdb_tsdb_control`](../../docs/core_catalog/bindings/db.lm2#L17462)
+- [`db\flash\fdb_tsdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L17656)
+- [`db\flash\fdb_tsdb_init`](../../docs/core_catalog/bindings/db.lm2#L17541)
+- [`db\flash\fdb_tsl_append`](../../docs/core_catalog/bindings/db.lm2#L17682)
+- [`db\flash\fdb_tsl_append_with_ts`](../../docs/core_catalog/bindings/db.lm2#L17694)
+- [`db\flash\fdb_tsl_clean`](../../docs/core_catalog/bindings/db.lm2#L17661)
+- [`db\flash\fdb_tsl_max_blob_count`](../../docs/core_catalog/bindings/db.lm2#L17666)
+- [`db\flash\fdb_tsl_query_count`](../../docs/core_catalog/bindings/db.lm2#L17707)
+- [`db\flash\fdb_tsl_to_blob`](../../docs/core_catalog/bindings/db.lm2#L17757)
 
 <a id="example-capi_53cb14645e095a52"></a>
 ### Пример: `db\flash\fdb_calc_crc32`

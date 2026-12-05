@@ -12,13 +12,13 @@ Named matrix methods operate on an entire matrix. Vector and matrix adapters spe
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L9029) | Vectors, matrices, quaternions and graphics transforms. |
-| libfixmatrix | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L45488) | Small matrices, vectors and quaternions built on libfixmath Q16.16 values. |
+| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L8117) | Vectors, matrices, quaternions and graphics transforms. |
+| libfixmatrix | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L39944) | Small matrices, vectors and quaternions built on libfixmath Q16.16 values. |
 
 <a id="adapter-examples"></a>
 ## Adapter examples in LMX
 
-- [Matrix multiplication through `MatrixNativePrepared\liquidFloatMul`](../../docs/core_catalog/signatures/examples/usage.lm2#L43)
+- [Matrix multiplication through `MatrixNativePrepared\liquidFloatMul`](../../docs/core_catalog/signatures/examples/usage.lm2#L42)
 
 ### A shared signature for a prepared matrix call
 
@@ -96,8 +96,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
 **Arguments:** `rgb` — Three RGB components; the function returns scalar luminance.
 
-- [`math\linear\luminance`](../../docs/core_catalog/bindings/math.lm2#L49521) — averages the color channels into one value
-- [`math\linear\glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L48840) — averages the color channels into one value
+- [`math\linear\luminance`](../../docs/core_catalog/bindings/math.lm2#L19570) — averages the color channels into one value
+- [`math\linear\glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L19565) — averages the color channels into one value
 
 <a id="purpose-utilities"></a>
 ## Numeric conversions and comparisons
@@ -109,30 +109,30 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 | `from`, `to`, `current`, `minVal`, `maxVal`, `edge`, `value` | Interval bounds, the current value or the operation’s threshold. |
 | `vector`, `matrix`, `quat`, `stream`, `ostream`, `width`, `decimals` | Object and output stream; for Q16.16, `width` sets field width and `decimals` the decimal places. |
 
-- [`math\linear\arch_print`](../../docs/core_catalog/bindings/math.lm2#L47802) — prints current SIMD path in general
-- [`math\linear\arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L47803) — prints current SIMD path in general
-- [`math\linear\clamp`](../../docs/core_catalog/bindings/math.lm2#L47805) — clamp a number between min and max
-- [`math\linear\clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L47806) — clamp a number to zero and one
-- [`math\linear\deg`](../../docs/core_catalog/bindings/math.lm2#L47812) — convert radians to degree
-- [`math\linear\eq`](../../docs/core_catalog/bindings/math.lm2#L47845) — check if two float equal with using EPSILON
-- [`math\linear\imax`](../../docs/core_catalog/bindings/math.lm2#L49379) — find maximum of given two values
-- [`math\linear\imin`](../../docs/core_catalog/bindings/math.lm2#L49380) — find minimum of given two values
-- [`math\linear\make_deg`](../../docs/core_catalog/bindings/math.lm2#L49522) — convert existing radians to degree. this will override radians value
-- [`math\linear\make_rad`](../../docs/core_catalog/bindings/math.lm2#L49523) — convert existing degree to radians. this will override degrees value
-- [`math\linear\max`](../../docs/core_catalog/bindings/math.lm2#L49659) — find maximum of given two values
-- [`math\linear\min`](../../docs/core_catalog/bindings/math.lm2#L49674) — find minimum of given two values
-- [`math\linear\percent`](../../docs/core_catalog/bindings/math.lm2#L49709) — percentage of current value between start and end value
-- [`math\linear\percentc`](../../docs/core_catalog/bindings/math.lm2#L49710) — clamped percentage of current value between start and end value
-- [`math\linear\pow2`](../../docs/core_catalog/bindings/math.lm2#L49796) — multiplies given parameter with itself = x * x or powf(x, 2)
-- [`math\linear\rad`](../../docs/core_catalog/bindings/math.lm2#L49865) — convert degree to radians
-- [`math\linear\sign`](../../docs/core_catalog/bindings/math.lm2#L49895) — get sign of 32 bit integer as +1, -1, 0
-- [`math\linear\signf`](../../docs/core_catalog/bindings/math.lm2#L49896) — get sign of 32 bit float as +1, -1, 0
-- [`math\linear\step`](../../docs/core_catalog/bindings/math.lm2#L49909)
-- [`math\linear\swapf`](../../docs/core_catalog/bindings/math.lm2#L49910) — swap two float values
-- [`math\linear\print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L49797)
-- [`math\linear\print_mf16`](../../docs/core_catalog/bindings/math.lm2#L49798)
-- [`math\linear\print_qf16`](../../docs/core_catalog/bindings/math.lm2#L49799)
-- [`math\linear\print_v2d`](../../docs/core_catalog/bindings/math.lm2#L49800)
-- [`math\linear\print_v3d`](../../docs/core_catalog/bindings/math.lm2#L49801)
+- [`math\linear\arch_print`](../../docs/core_catalog/bindings/math.lm2#L21081) — prints current SIMD path in general
+- [`math\linear\arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L21086) — prints current SIMD path in general
+- [`math\linear\clamp`](../../docs/core_catalog/bindings/math.lm2#L8711) — clamp a number between min and max
+- [`math\linear\clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L8669) — clamp a number to zero and one
+- [`math\linear\deg`](../../docs/core_catalog/bindings/math.lm2#L8437) — convert radians to degree
+- [`math\linear\eq`](../../docs/core_catalog/bindings/math.lm2#L8124) — check if two float equal with using EPSILON
+- [`math\linear\imax`](../../docs/core_catalog/bindings/math.lm2#L8746) — find maximum of given two values
+- [`math\linear\imin`](../../docs/core_catalog/bindings/math.lm2#L8751) — find minimum of given two values
+- [`math\linear\make_deg`](../../docs/core_catalog/bindings/math.lm2#L21096) — convert existing radians to degree. this will override radians value
+- [`math\linear\make_rad`](../../docs/core_catalog/bindings/math.lm2#L21071) — convert existing degree to radians. this will override degrees value
+- [`math\linear\max`](../../docs/core_catalog/bindings/math.lm2#L8129) — find maximum of given two values
+- [`math\linear\min`](../../docs/core_catalog/bindings/math.lm2#L8134) — find minimum of given two values
+- [`math\linear\percent`](../../docs/core_catalog/bindings/math.lm2#L8321) — percentage of current value between start and end value
+- [`math\linear\percentc`](../../docs/core_catalog/bindings/math.lm2#L8326) — clamped percentage of current value between start and end value
+- [`math\linear\pow2`](../../docs/core_catalog/bindings/math.lm2#L8721) — multiplies given parameter with itself = x * x or powf(x, 2)
+- [`math\linear\rad`](../../docs/core_catalog/bindings/math.lm2#L8253) — convert degree to radians
+- [`math\linear\sign`](../../docs/core_catalog/bindings/math.lm2#L8771) — get sign of 32 bit integer as +1, -1, 0
+- [`math\linear\signf`](../../docs/core_catalog/bindings/math.lm2#L8699) — get sign of 32 bit float as +1, -1, 0
+- [`math\linear\step`](../../docs/core_catalog/bindings/math.lm2#L8276)
+- [`math\linear\swapf`](../../docs/core_catalog/bindings/math.lm2#L21061) — swap two float values
+- [`math\linear\print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L39998)
+- [`math\linear\print_mf16`](../../docs/core_catalog/bindings/math.lm2#L40386)
+- [`math\linear\print_qf16`](../../docs/core_catalog/bindings/math.lm2#L40397)
+- [`math\linear\print_v2d`](../../docs/core_catalog/bindings/math.lm2#L40408)
+- [`math\linear\print_v3d`](../../docs/core_catalog/bindings/math.lm2#L40413)
 
 [All operator groups](../operators.en.md)

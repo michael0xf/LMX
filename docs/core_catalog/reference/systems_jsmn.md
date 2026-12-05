@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/systems_jsmn.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\json](../bindings/document.lm2#L78818).
+Адаптеры: [document\json](../bindings/document.lm2#L71190).
 
 Версия: `v1.1.0`.
 Записей: **6**; кандидатов вызова: **2**; scalar prototypes: **0**.

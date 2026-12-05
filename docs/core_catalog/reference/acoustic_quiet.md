@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/acoustic_quiet.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [audio\modem](../bindings/audio.lm2#L66977).
+Адаптеры: [audio\modem](../bindings/audio.lm2#L59760).
 
 Версия: `pinned snapshot 2019-11-15`.
 Записей: **82**; кандидатов вызова: **82**; scalar prototypes: **0**.

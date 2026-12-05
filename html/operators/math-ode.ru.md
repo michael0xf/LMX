@@ -14,7 +14,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| liblsoda | [Справка](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L50199) | Адаптивное интегрирование обыкновенных дифференциальных уравнений с автоматическим выбором метода для жёстких и нежёстких задач. |
+| liblsoda | [Справка](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L44421) | Адаптивное интегрирование обыкновенных дифференциальных уравнений с автоматическим выбором метода для жёстких и нежёстких задач. |
 
 ## Содержание
 
@@ -32,9 +32,9 @@
 | `ctx` | Контекст: `neq` задаёт число уравнений, `function` — синхронное вычисление производных, `data` — его данные; `state = 1` начинает задачу. |
 | `opt` | Параметры solver: массивы `rtol`/`atol` по `neq` элементов, режим `itask`, ограничения шага и числа шагов. |
 
-- [`math\ode\lsoda_create_ctx`](../../docs/core_catalog/bindings/math.lm2#L50346) — Выделить память для контекста решателя.
-- [`math\ode\lsoda_create_opt`](../../docs/core_catalog/bindings/math.lm2#L50347) — Выделить память для параметров решателя.
-- [`math\ode\lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L50350) — Проверить параметры и выделить рабочую память решателя.
+- [`math\ode\lsoda_create_ctx`](../../docs/core_catalog/bindings/math.lm2#L44440) — Выделить память для контекста решателя.
+- [`math\ode\lsoda_create_opt`](../../docs/core_catalog/bindings/math.lm2#L44445) — Выделить память для параметров решателя.
+- [`math\ode\lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L44472) — Проверить параметры и выделить рабочую память решателя.
 
 <a id="purpose-integration"></a>
 ## Интегрирование системы уравнений
@@ -47,7 +47,7 @@
 | `y` | Изменяемый массив из `ctx.neq` значений: начальное состояние на входе, найденное решение на выходе. |
 | `t`, `tout` | `t` — изменяемое текущее время, `tout` — целевое. Их единицы должны совпадать с независимой переменной callback. |
 
-- [`math\ode\lsoda`](../../docs/core_catalog/bindings/math.lm2#L50345) — Численно интегрировать систему обыкновенных дифференциальных уравнений до указанного времени.
+- [`math\ode\lsoda`](../../docs/core_catalog/bindings/math.lm2#L44430) — Численно интегрировать систему обыкновенных дифференциальных уравнений до указанного времени.
 
 <a id="example-capi_beaed5e4b0c57a46"></a>
 ### Пример: `math\ode\lsoda`
@@ -95,8 +95,8 @@ Examples:
 | `ctx` | Контекст для reset либо освобождения внутренней рабочей памяти; сам блок контекста остаётся у вызывающего. |
 | `opt` | Блок параметров; `lsoda_free_opt` освобождает также принадлежащие ему массивы допусков. |
 
-- [`math\ode\lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L50348) — Освободить рабочую память решателя; сам объект контекста остаётся у вызывающего.
-- [`math\ode\lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L50349) — Освободить массивы допусков `atol`, `rtol` и блок параметров.
-- [`math\ode\lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L50351) — Подготовить контекст к новой задаче, сохранив параметры и выделенную память.
+- [`math\ode\lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L44456) — Освободить рабочую память решателя; сам объект контекста остаётся у вызывающего.
+- [`math\ode\lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L44482) — Освободить массивы допусков `atol`, `rtol` и блок параметров.
+- [`math\ode\lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L44461) — Подготовить контекст к новой задаче, сохранив параметры и выделенную память.
 
 [Все группы операторов](../operators.ru.md)

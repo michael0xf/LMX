@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/base_tinyspline.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\spline](../bindings/math.lm2#L50925).
+Адаптеры: [math\spline](../bindings/math.lm2#L45058).
 
 Версия: `0.6.0`.
 Записей: **106**; кандидатов вызова: **89**; scalar prototypes: **0**.

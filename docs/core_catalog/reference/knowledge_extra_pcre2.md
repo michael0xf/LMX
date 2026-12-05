@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/knowledge_extra_pcre2.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [text\regex](../bindings/text.lm2#L4846).
+Адаптеры: [text\regex](../bindings/text.lm2#L4411).
 
 Версия: `10.49`.
 Записей: **255**; кандидатов вызова: **241**; scalar prototypes: **0**.

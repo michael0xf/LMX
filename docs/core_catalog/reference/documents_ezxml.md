@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/documents_ezxml.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\markup](../bindings/document.lm2#L81416).
+Адаптеры: [document\markup](../bindings/document.lm2#L73551).
 
 Версия: `0.8.6`.
 Записей: **28**; кандидатов вызова: **19**; scalar prototypes: **0**.

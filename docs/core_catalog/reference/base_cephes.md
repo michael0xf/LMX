@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/base_cephes.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math](../bindings/math.lm2#L20).
+Адаптеры: [math](../bindings/math.lm2#L17).
 
 Версия: `Netlib Cephes double suite (release 2.8-era sources; primary archives verified 2026-11-25)`.
 Записей: **135**; кандидатов вызова: **135**; scalar prototypes: **101**.

@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/base_stroud_rule.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\integrate](../bindings/math.lm2#L4865).
+Адаптеры: [math\integrate](../bindings/math.lm2#L4388).
 
 Версия: `upstream-snapshot-2026-11-25`.
 Записей: **544**; кандидатов вызова: **272**; scalar prototypes: **109**.

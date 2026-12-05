@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/text_hash_extra_inih.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\config](../bindings/document.lm2#L30223).
+Адаптеры: [document\config](../bindings/document.lm2#L27232).
 
 Версия: `63 in upstream Meson; pinned upstream commit`.
 Записей: **7**; кандидатов вызова: **5**; scalar prototypes: **0**.

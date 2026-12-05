@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/science_extra_liblsoda.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\ode](../bindings/math.lm2#L50199).
+Адаптеры: [math\ode](../bindings/math.lm2#L44421).
 
 Версия: `master snapshot retrieved 2026-11-25`.
 Записей: **8**; кандидатов вызова: **7**; scalar prototypes: **0**.

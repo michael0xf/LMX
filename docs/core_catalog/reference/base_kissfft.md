@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/base_kissfft.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\transform](../bindings/math.lm2#L53088).
+Адаптеры: [math\transform](../bindings/math.lm2#L47029).
 
 Версия: `131.1.0`.
 Записей: **20**; кандидатов вызова: **16**; scalar prototypes: **3**.

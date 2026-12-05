@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/media_dr_flac.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [audio](../bindings/audio.lm2#L2061).
+Адаптеры: [audio](../bindings/audio.lm2#L1848).
 
 Версия: `0.13.5`.
 Записей: **297**; кандидатов вызова: **31**; scalar prototypes: **0**.

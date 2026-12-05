@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/documents_libyaml.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\config](../bindings/document.lm2#L30348).
+Адаптеры: [document\config](../bindings/document.lm2#L27347).
 
 Версия: `0.2.7`.
 Записей: **53**; кандидатов вызова: **50**; scalar prototypes: **0**.

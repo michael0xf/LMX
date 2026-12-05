@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/documents_gumbo.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\markup](../bindings/document.lm2#L81827).
+Адаптеры: [document\markup](../bindings/document.lm2#L73924).
 
 Версия: `v0.10.1`.
 Записей: **14**; кандидатов вызова: **12**; scalar prototypes: **0**.

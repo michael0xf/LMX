@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/numeric_extra_libtomfloat.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\real](../bindings/number.lm2#L24414).
+Адаптеры: [number\real](../bindings/number.lm2#L21751).
 
 Версия: `0.02 / e7812b59bbe1`.
 Записей: **56**; кандидатов вызова: **55**; scalar prototypes: **0**.

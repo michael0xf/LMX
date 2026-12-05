@@ -761,16 +761,15 @@ intermediate result). Slice 308 (the translator's internal comparisons by
 the same codes) was stopped by the author's directive of 2026-11-08 before
 landing in selfbuild -- its candidate is kept as WIP in the
 record (original reference: `../steps/witnesses/fix308-20261108/notes.md`). The author's decisions
-of 2026-11-08 18:00–18:20Z (journal (original reference: `../LMX_blog/2026-11-08.md`)): a distinct type
+of 2026-11-08 18:00–18:20Z: a distinct type
 "T without initialization" for every primitive, told apart by the region of the
 cell's address -- a pointer onto the pre-existing cell of the place. Every write,
-including the first, goes into that same cell. The later clarification (original reference: `../LMX_blog/2026-11-08.md#uninit-pointer-preserved`)
+including the first, goes into that same cell. The later clarification
 preserves the Structure field and internal pointer: neither is replaced or redirected on the first write.
 This corrects the executor's earlier explanation rather than introducing a new language rule.
 Every verification goes by arena addresses, addresses are
 immovable; service operators and receivers have no separate codes; the term
-"primitive" replaces "atom". The directive
-(journal (original reference: `../LMX_blog/2026-11-08.md`)) replaces the numeric-codes
+"primitive" replaces "atom". The directive replaces the numeric-codes
 direction: the Lmx graph suffices to describe everything, the only
 non-Structure is the primitive (its address gives its type, name and value), the
 interpreter needs no parallel hidden structures of the program -- its
@@ -1311,7 +1310,7 @@ Current checks and limits (original reference: `../steps/current.md`). The chron
 Paired version -- RU (original reference: `kernel-implementation.en.md`). The normative sources of the language are the L3 semantics (original reference: `LMX_semantics.en.md`),
 the grammar (original reference: `LMX_grammar.en.md`), L2 (original reference: `L2_spec_en.md`) and L1 (original reference: `L1_spec_en.md`); this document is the specification of the
 **implementation** of the kernel and of the code it emits, by the author's directive of 2026-11-08 (the author's words
-verbatim -- the journal (original reference: `../LMX_blog/2026-11-08.md`), the sections "Остановка инкрементальных кодов идентификаторов…",
+verbatim -- the sections "Остановка инкрементальных кодов идентификаторов…",
 "Атом — единственная не-структура…", "namespace — служебные таблицы обхода…", "Чистый граф…", "Единый механизм
 неинициализированных примитивов…", "Все проверки — по адресам в арене…", "Замена указателя — при первом присваивании",
 "Служебные операторы и ресиверы — без отдельных кодов…", "Термин: примитив, не атом…", "«int без инициализации» —
@@ -1478,8 +1477,7 @@ them). The graph of `lmx_schedule` is built whole and prints the same before and
 `lmx_clock`, `os_native_path` and `tools/text`. The machine export from the clean graph (F's input instead of P0) is the
 next step; the interpreter has no C door yet. 66 graph-check runs × interp/native/forced passed.
 
-The author's decision of 2026-11-10 (journal (original reference: `../LMX_blog/2026-11-10.md#forms-declare-or-call`),
-book (original reference: `LMX_semantics.en.md#forms-declare-or-call`)): structural forms only declare or call, and `:=` writes a value into
+The author's decision of 2026-11-10 (book (original reference: `LMX_semantics.en.md#forms-declare-or-call`)): structural forms only declare or call, and `:=` writes a value into
 a known place. The following retains the historical description of
 slice 346 (original reference: `../steps/witnesses/colon-declares-clean-graph-20261110/notes.md`): the definition of a place by its value
 (`lmx_graph_define`) and the write by the form `name: value` are removed from both consumers; the descriptions of the
@@ -1564,8 +1562,7 @@ its head is kind 10 of its own. The commands of the report tell a write with a c
 another form -- compact or a block -- and print the second (`COLON-FORM`) without touching it. The whole census of
 `src` and `tools` -- 76,776 rows, 34,117 sites in 101 files: the machine path 34,058 (a name 20,547, an index 8,986,
 a dereference 1,188, a member of C storage 3,337), the root programs of the tool in the L3 lowering -- a name 64, an
-index 19, and four forms `MainLetter: m`, which the command does not touch
-(P1 (original reference: `../LMX_blog/q/colon-declares-answered-20261111.md`)). Every row is confirmed by the text, there is
+index 19, and four forms `MainLetter: m`, which the command does not touch. Every row is confirmed by the text, there is
 no write of another form; by the text no statement with a colon whose head is a name, a path or a dereference is
 left outside the census. `colon-migrate` rewrote 34,113 sites; every changed line differs from the former one by one
 colon that became `:=`. The migration changed no generated file: all 172 L1 files of a generation -- the texts and
@@ -1609,8 +1606,7 @@ places differently with the same results. The L1 of the 60 programs of the targe
 of the list `smoke-kernel225` is the former one. A repeated census names no write: it holds 58 declarations.
 `bootstrap quick` -- 0 failures, the generations are the same; `l1trans`, the tool, the graph translator and
 `driver.o` are those of slice 348. Not migrated: `tests/native_closure_values.lm2` -- no command of the tool
-translates it. The declarations keep the colon: written Structures and the records `Name: (fields)`
-(P2 (original reference: `../LMX_blog/q/colon-declares-answered-20261111.md`)), a place under a Structure in the head
+translates it. The declarations keep the colon: written Structures and the records `Name: (fields)`, a place under a Structure in the head
 (P1), declarations through `merge` (P4), the composed form (M9) and the second heads
 in three refusal fixtures, which step 4 will revisit. In this slice the L3 lowering, the machine path and the walker
 still accepted a write with a colon.
@@ -1647,8 +1643,7 @@ failures, the generations are the same: the sources of the translator, the kerne
 colon. The full list -- `SUITE 149 rows, 0 failures`, 1162 PASS; the L1 of all 220 programs of the list is byte for
 byte that of the previous slice; `l1trans`, the tool, the graph translator and `driver.o` are the former ones.
 
-The author's decision of the same day (journal (original reference: `../LMX_blog/2026-11-10.md#receiver-args-only`),
-book (original reference: `LMX_semantics.en.md#receiver-args-only`)): a place is declared only by the form `receiver: arguments`, and the
+The author's decision of the same day (book (original reference: `LMX_semantics.en.md#receiver-args-only`)): a place is declared only by the form `receiver: arguments`, and the
 composed form `name: receiver: value` is withdrawn. The examples of slices 304 and 307 above are written in the former
 form (`(a: int: 5)`); under the norm the same field is written `(int: a 5)`, and since slice 351 the fixtures write it
 so.
@@ -1743,8 +1738,7 @@ translator are the former ones, the tool is another (the export list of the fron
 A repeated declaration by a receiver in code has no mechanism of its own: it is an out-of-turn type check with an
 assignment, and no second field arises; in data a repeated declaration is one more occurrence of the name: it
 neither replaces the former one nor writes into it, and after it the name is addressed only with the index of an
-occurrence (the author's clarification of 2026-11-11,
-journal (original reference: `../LMX_blog/2026-11-11.md#repeat-is-check-and-assignment`), and his decision on the roles of the same day;
+occurrence (the author's clarification of 2026-11-11 and his decision on the roles of the same day;
 the book -- structural forms (original reference: `LMX_semantics.en.md#forms-declare-or-call`),
 names and paths (original reference: `LMX_semantics.en.md#fields`)). Both translators were measured against this clarification in the
 same witness; the divergences of the implementation found there were written down as step 5 of
@@ -1753,7 +1747,7 @@ section M11: with a repetition in the explicit `var` of a method the working
 frontend silently reads the first occurrence; the clean graph did not write the place on a repetition at the root, and
 until slice 355 it selected the first occurrence by a bare path and did not build the path with the index of an
 occurrence (the last two were removed by slice 355, sub-step 5а). The root of a unit is launched as a Structure over itself, and an access without an index to a variable declared twice in it
-is refused (the executor's reading -- answers (original reference: `../LMX_blog/q/fable-self-answers-20261110.md`), Р6 and Р11)
+is refused
 (implementation of the former norm, before 2026-11-19; current norm -- `root-entry` (original reference: `LMX_semantics.en.md#root-entry`):
 R0 has no data, it is a procedural entry without arguments, and the role of the records of the root is an open question
 at the author; replacement -- section of this document (original reference: `#binding-callables-20261119`)).
@@ -1766,7 +1760,7 @@ separate parameter, the special name `data`, a launch "over itself", the ban "a 
 section of this document (original reference: `#binding-callables-20261119`).)
 
 Slice 353 (original reference: `../steps/witnesses/call-receivers-20261111/notes.md`) executed in the clean graph the author's decision
-of 2026-11-11 on launching code over data (journal (original reference: `../LMX_blog/2026-11-11.md#call-receivers`); the book --
+of 2026-11-11 on launching code over data (the book --
 the receivers `call` and `fncall` (original reference: `LMX_semantics.en.md#call-receivers`); steps 1-5 of
 section M10 of the plan). The working frontend does not read the new forms and
 reads the one-argument `call` as before; a name used above the line of its declaration it still rejects by the
@@ -1859,11 +1853,10 @@ removed by slice 355 (sub-step 5а).
 Historical visibility check from before the 29 November revision. Slice 355 (original reference: `../steps/witnesses/data-registry-atom-20261111/notes.md`) executed in the clean graph the registry of data,
 the atom-pointer with no expansion and visibility in data in both directions (sub-step 5а of
 section M11 of the plan; the author's decisions of 2026-11-11 --
-a mention is not expanded (original reference: `../LMX_blog/2026-11-11.md#known-name-not-expanded`),
-a repeated declaration (original reference: `../LMX_blog/2026-11-11.md#repeat-is-check-and-assignment`),
-the roles `data` and `code` (original reference: `../LMX_blog/2026-11-11.md#data-code-roles`),
-the parser tree is not expanded (original reference: `../LMX_blog/2026-11-11.md#parser-tree-not-expanded`); the executor's readings --
-Р12–Р15 and Р19 in the answers (original reference: `../LMX_blog/q/fable-self-answers-20261110.md`)). The registry of data is
+a mention is not expanded,
+a repeated declaration,
+the roles `data` and `code`,
+the parser tree is not expanded). The registry of data is
 `lmx_graph_data_find`: the records of a data level that declare a name are read whole at every consultation, with no
 table; one record answers, with two or more the name without an index answers nothing (answer 3), and an occurrence is
 chosen by the path `s\[N]name`; slice355's string encoding of the step is replaced in slice388 by the structural
@@ -1901,11 +1894,10 @@ is sub-step 5в); the dump expands a reference to a Structure whose parent is no
 Slice 356 (original reference: `../steps/witnesses/callable-data-launch-by-name-20261111/notes.md`) executed in the clean graph the first
 part of sub-step 5б of section M11 of the plan: the launch of a Structure by name, one
 binder of forms, and the visibility from code of the parts of a callable and of the Structures of the data of a launch
-(the author's decisions of 2026-11-11 -- launching by name (original reference: `../LMX_blog/2026-11-11.md#structure-call-by-name`), the
-parts of a callable see one another (original reference: `../LMX_blog/2026-11-11.md#callable-parts-visibility`),
-the roles `data` and `code` (original reference: `../LMX_blog/2026-11-11.md#data-code-roles`),
-`data` before `code` (original reference: `../LMX_blog/2026-11-11.md#data-before-code`); the executor's readings -- Р16 and Р20–Р23 in the
-answers (original reference: `../LMX_blog/q/fable-self-answers-20261110.md`)). A form whose head is an ordinary Structure launches it in the
+(the author's decisions of 2026-11-11 -- launching by name, the
+parts of a callable see one another,
+the roles `data` and `code`,
+`data` before `code`). A form whose head is an ordinary Structure launches it in the
 code of a callable and in code over given data (`lmx_graph_launch_head`, `lmx_graph_eval_launch_record`): `S()` over
 itself, `S(D)` and `S(data := D)` over `D`; a head that is a place with a reference to an ordinary Structure launches it
 everywhere, the root included; a head that is a number place is answer 8; no form (two positional arguments, an argument
@@ -1931,8 +1923,7 @@ in the parts of `fn` and `sub` is removed by sub-step 5е; the word of the recei
 
 The following paragraph records the state of slices 354–356 on November 11. The [language book](LMX_semantics.en.md#declaration-visibility) gives the current visibility rule.
 
-The author's decision of 2026-11-11 on the roles `data` and `code` (journal (original reference: `../LMX_blog/2026-11-11.md#data-code-roles`);
-the book -- the roles `data` and `code` (original reference: `LMX_semantics.en.md#data-code-roles`);
+The author's decision of 2026-11-11 on the roles `data` and `code` (the book -- the roles `data` and `code` (original reference: `LMX_semantics.en.md#data-code-roles`);
 section M11 of the plan) is executed by the clean graph so far only in part: the
 names and the order (slice 354, step 4 of section M11) -- the parts of a callable are called `data` and `code`, the
 two-argument `call` is `call: data code`; sub-step 5а (slice 355) -- data is read as a whole, the registry of data, an
@@ -1943,8 +1934,7 @@ even this. For the clean graph the decision means the following. Data is read as
 declarations of Structures by their heads and the declarations by receivers of places by the declared names -- is
 known before the first statement of the code; a traversal of code declares nothing but callables. In code every
 form is a call: a declaration by a receiver is a type check with an assignment into a place of the data, a
-structural form is a call of its head: of a callable, a method call; of an ordinary Structure, its launch by name
-(journal (original reference: `../LMX_blog/2026-11-11.md#structure-call-by-name`)); it is an error when the head names neither a callable nor
+structural form is a call of its head: of a callable, a method call; of an ordinary Structure, its launch by name; it is an error when the head names neither a callable nor
 a Structure. A repeated declaration in data is
 one more occurrence of the name: it neither replaces the former one nor writes into it, and after it the name is
 addressed only with the index of an occurrence. The left side of `:=` is a place of a primitive or a pointer
@@ -1952,11 +1942,10 @@ variable: the names of Structures and functions are not assigned. The arguments 
 code: `f(arg: v)` calls `arg`, only `:=` gives a named argument, and the formals are declared by receivers
 (`int: arg default`, `@: arg Template`). A launch form of a Structure at a place where a value is needed (an operand of
 an expression, an actual argument of a call, an initial value, an operand of `merge`) is an error: a launch has no
-result (the executor's reading -- answers (original reference: `../LMX_blog/q/fable-self-answers-20261110.md`), Р22, item 3; Р25, item 4).
+result.
 The name of a form `Name: merge(...)` does not receive the result: in code
 it is a call of `Name`, in data a declaration of a Structure with the form of the call of `merge` inside, which is
-not executed there; a pointer variable holds the result, `@: name merge(...)` (the executor's reading --
-closed questions (original reference: `../LMX_blog/q/colon-declares-answered-20261111.md`), P4). The words of the
+not executed there; a pointer variable holds the result, `@: name merge(...)`. The words of the
 state `var` and `body` and the names of the formals in the contracts of the receivers `fn` and `sub` are called
 `data` and `code` (the clean graph reads these names since slice 354). The admission `satisfies` is performed by one
 pass when the graph is built; calls of the
@@ -1971,18 +1960,16 @@ call, a declaration of a Structure and an assignment by the head and the tail of
 gives it; removing these branches is step 6 of section M11.
 
 The author's answers of the same day to questions P3, P6 and P7 completed this norm
-(a mention is not expanded (original reference: `../LMX_blog/2026-11-11.md#known-name-not-expanded`),
-`data` before `code` (original reference: `../LMX_blog/2026-11-11.md#data-before-code`),
-a Structure over itself has no rules of its own (original reference: `../LMX_blog/2026-11-11.md#self-launch-no-own-rules`); the book --
+(a mention is not expanded,
+`data` before `code`,
+a Structure over itself has no rules of its own; the book --
 declaring by a colon form (original reference: `LMX_semantics.en.md#colon-declares`) and
-visibility (original reference: `LMX_semantics.en.md#declaration-visibility`)); the questions are closed
-(closed (original reference: `../LMX_blog/q/colon-declares-answered-20261111.md`)). A mention of a known Structure is expanded neither by
+visibility (original reference: `LMX_semantics.en.md#declaration-visibility`)); the questions are closed. A mention of a known Structure is expanded neither by
 the parser nor by the builder: in `Struct1: Struct2` one atom stands under `Struct1` in the tree -- a pointer to
 `Struct2`, immutable by name; it begins to refer to it at interpretation and translation, a path through it
 continues into its fields, and the `parent` of `Struct2` itself -- its place in the tree -- does not change; the
 slot of the atom is rewritten by index (`Struct1[0] := …`), and a mutable reference is declared by a receiver
-(`Model: @: ptr knownModel`). The dump prints the tree -- the atom, not the referent (the executor's reading --
-answers (original reference: `../LMX_blog/q/fable-self-answers-20261110.md`), Р2). All names — variables, const, named Structures and callables — are visible from their declaration onward on the
+(`Model: @: ptr knownModel`). The dump prints the tree -- the atom, not the referent. All names — variables, const, named Structures and callables — are visible from their declaration onward on the
 lexical level and below; bare-name two-way visibility is removed (author clarification). A written forward reference
 or cycle is built by direct hops from an accessible base over fields/slots, e.g. `S\[n]x`, and is collected by the
 ordinary clean-graph construction; a cycle of such hops is no error. The data stands before the code in every form: the
@@ -1997,9 +1984,7 @@ traversal reaches it (§6.1), and the child block `data` of an executed Structur
 step 5 of section M11 (the names and the order of `call` are executed by step 4, sub-step 5а by slice 355, the first
 part of sub-step 5б by slice 356; sub-step 5в and the remainders of sub-steps 5б, 5г, 5д and 5е remain), in the working frontend step 8.
 
-The author's decision of 2026-11-11 on launching a Structure by name
-(journal (original reference: `../LMX_blog/2026-11-11.md#structure-call-by-name`); the executor's reading --
-answers (original reference: `../LMX_blog/q/fable-self-answers-20261110.md`), Р21) changed this norm for a form whose head is an ordinary
+The author's decision of 2026-11-11 on launching a Structure by name changed this norm for a form whose head is an ordinary
 Structure (before the decision such a form was refused in code, and an ordinary Structure was executed only by the
 receiver `call`). In code such a form launches that Structure: `S()` is the same as `call(S, S)` (the Structure over
 itself), `S(D)` is the same as `call(D, S)` (the Structure over the given data `D`); so are the short form `S: D` and the

@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/base_cquadpack.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\integrate](../bindings/math.lm2#L2921).
+Адаптеры: [math\integrate](../bindings/math.lm2#L2614).
 
 Версия: `1.1.1`.
 Записей: **75**; кандидатов вызова: **36**; scalar prototypes: **3**.

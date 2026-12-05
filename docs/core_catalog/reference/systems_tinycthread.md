@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/systems_tinycthread.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [os\thread](../bindings/os.lm2#L15869).
+Адаптеры: [os\thread](../bindings/os.lm2#L14261).
 
 Версия: `v1.1`.
 Записей: **28**; кандидатов вызова: **24**; scalar prototypes: **2**.

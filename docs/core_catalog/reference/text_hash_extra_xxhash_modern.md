@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/text_hash_extra_xxhash_modern.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [hash](../bindings/hash.lm2#L755).
+Адаптеры: [hash](../bindings/hash.lm2#L676).
 
 Версия: `0.8.4`.
 Записей: **202**; кандидатов вызова: **135**; scalar prototypes: **0**.

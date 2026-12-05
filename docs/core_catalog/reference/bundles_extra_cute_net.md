@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/bundles_extra_cute_net.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net](../bindings/net.lm2#L4772).
+Адаптеры: [net](../bindings/net.lm2#L4310).
 
 Версия: `1.03`.
 Записей: **502**; кандидатов вызова: **42**; scalar prototypes: **0**.

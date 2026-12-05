@@ -469,7 +469,7 @@ def render_component(component, plans, project):
         lines += ["# Lossless shared convention/macro source evidence; *_ref uses these paths.", shared_root + ":"]
         lines += ["    @: " + key + " " + catalog.native(catalog.pack(value)) for key, value in sorted(shared.items())]
         lines += [""]
-    body = "# Typed LMX callback adapters; identical complete DATA is shared.\n# Native registration requires the admitted provider; this is not a C trampoline.\n\n" + "\n".join(builders.render())
+    body = "\n".join(builders.render())
     return {"source": catalog.explicit_cuts("\n".join(lines)),
             "adapters": catalog.explicit_cuts(body), "counts": dict(counts),
             "dispositions": {k: v for k, v in sorted(dispositions.items()) if v},

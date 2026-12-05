@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/base_zlib.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [archive](../bindings/archive.lm2#L13469).
+Адаптеры: [archive](../bindings/archive.lm2#L12116).
 
 Версия: `1.4`.
 Записей: **120**; кандидатов вызова: **96**; scalar prototypes: **0**.

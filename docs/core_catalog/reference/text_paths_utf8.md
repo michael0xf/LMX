@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/text_paths_utf8.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [text](../bindings/text.lm2#L13404).
+Адаптеры: [text](../bindings/text.lm2#L12061).
 
 Версия: `pre-ai`.
 Записей: **41**; кандидатов вызова: **40**; scalar prototypes: **0**.

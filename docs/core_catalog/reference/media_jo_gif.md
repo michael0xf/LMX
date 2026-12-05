@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/media_jo_gif.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L82228).
+Адаптеры: [image](../bindings/image.lm2#L73892).
 
 Версия: `1.00 (2015-11-03)`.
 Записей: **7**; кандидатов вызова: **3**; scalar prototypes: **0**.

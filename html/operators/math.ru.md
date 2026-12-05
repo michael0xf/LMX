@@ -14,15 +14,15 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Cephes | [Справка](../../docs/core_catalog/bindings/base_cephes.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L20) | Элементарные и специальные математические функции, вероятностные распределения. |
-| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L52898) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
-| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L1271) | Строки, память и переносимые операции стандартной библиотеки. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L50477) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| Cephes | [Справка](../../docs/core_catalog/bindings/base_cephes.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L17) | Элементарные и специальные математические функции, вероятностные распределения. |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L46853) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
+| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L1099) | Строки, память и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L44675) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="adapter-examples"></a>
 ## Примеры адаптеров на LMX
 
-- [Обёртка `sqrt`: проверка аргумента и обработка `NumericDomain`](../../docs/core_catalog/core/wrapper_examples.lm2#L7)
+- [Обёртка `sqrt`: проверка аргумента и обработка `NumericDomain`](../../docs/core_catalog/core/wrapper_examples.lm2#L6)
 
 ### Проверка аргумента в обёртке
 
@@ -107,7 +107,7 @@ SqrtExampleClient:
 
 **Аргументы:** `v`, `x` — Порядок `v` и вещественный аргумент `x` функции Struve.
 
-- [`math\struve`](../../docs/core_catalog/bindings/math.lm2#L55884)
+- [`math\struve`](../../docs/core_catalog/bindings/math.lm2#L400)
 
 <a id="purpose-comparison"></a>
 ## Сравнение и классификация чисел
@@ -119,15 +119,15 @@ SqrtExampleClient:
 | `x` | Число для проверки конечности, NaN или знака. В `copysign` из `x` берётся модуль. |
 | `y` | В `copysign` из `y` берётся знак результата. |
 
-- [`math\copysign`](../../docs/core_catalog/bindings/math.lm2#L55747) — Перенести знак одного числа с плавающей точкой на другое.
-- [`math\copysignf`](../../docs/core_catalog/bindings/math.lm2#L55748) — Перенести знак одного числа с плавающей точкой на другое.
-- [`math\isinf`](../../docs/core_catalog/bindings/math.lm2#L55799)
-- [`math\isinff`](../../docs/core_catalog/bindings/math.lm2#L55800)
-- [`math\isnan`](../../docs/core_catalog/bindings/math.lm2#L55801)
-- [`math\isnanf`](../../docs/core_catalog/bindings/math.lm2#L55802)
-- [`math\isfinite`](../../docs/core_catalog/bindings/math.lm2#L55798)
-- [`math\cephes\isnan`](../../docs/core_catalog/bindings/math.lm2#L1216)
-- [`math\signbit`](../../docs/core_catalog/bindings/math.lm2#L55862)
+- [`math\copysign`](../../docs/core_catalog/bindings/math.lm2#L44813) — Перенести знак одного числа с плавающей точкой на другое.
+- [`math\copysignf`](../../docs/core_catalog/bindings/math.lm2#L44874) — Перенести знак одного числа с плавающей точкой на другое.
+- [`math\isinf`](../../docs/core_catalog/bindings/math.lm2#L44804)
+- [`math\isinff`](../../docs/core_catalog/bindings/math.lm2#L44865)
+- [`math\isnan`](../../docs/core_catalog/bindings/math.lm2#L44806)
+- [`math\isnanf`](../../docs/core_catalog/bindings/math.lm2#L44867)
+- [`math\isfinite`](../../docs/core_catalog/bindings/math.lm2#L506)
+- [`math\cephes\isnan`](../../docs/core_catalog/bindings/math.lm2#L508)
+- [`math\signbit`](../../docs/core_catalog/bindings/math.lm2#L510)
 
 <a id="purpose-arithmetic"></a>
 ## Арифметика
@@ -139,26 +139,26 @@ SqrtExampleClient:
 | `a`, `b` | Целочисленные делимое `a` и делитель `b`; формы `div` возвращают частное и остаток. |
 | `aa`, `bb`, `xx`, `yy0` | `aa` и `bb` — положительные параметры beta-распределения; `xx` — точка [0, 1] для `incbet`, `yy0` — вероятность [0, 1] для обратной `incbi`. |
 
-- [`math\abs`](../../docs/core_catalog/bindings/math.lm2#L55705) — Вычислить абсолютное значение `x`.
-- [`math\fabs`](../../docs/core_catalog/bindings/math.lm2#L55772) — Вычислить абсолютное значение `x`.
-- [`math\fabsf`](../../docs/core_catalog/bindings/math.lm2#L55773) — Вычислить абсолютное значение `x`.
-- [`math\fmod`](../../docs/core_catalog/bindings/math.lm2#L55779)
-- [`math\fmodf`](../../docs/core_catalog/bindings/math.lm2#L55780)
-- [`math\modf`](../../docs/core_catalog/bindings/math.lm2#L55839) — Разделить `x` на целую и дробную части.
-- [`math\modff`](../../docs/core_catalog/bindings/math.lm2#L55840) — Разделить `x` на целую и дробную части.
-- [`math\cephes\fabs`](../../docs/core_catalog/bindings/math.lm2#L1193)
-- [`math\incbet`](../../docs/core_catalog/bindings/math.lm2#L55796)
-- [`math\incbi`](../../docs/core_catalog/bindings/math.lm2#L55797)
-- [`math\lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L55818)
-- [`math\lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L55819)
-- [`math\lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L55820)
-- [`math\lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L55821)
-- [`math\lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L55825)
-- [`math\lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L55826)
-- [`math\lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L55827)
-- [`math\lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L55828)
-- [`math\lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L55829)
-- [`math\lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L55830)
+- [`math\abs`](../../docs/core_catalog/bindings/math.lm2#L44892) — Вычислить абсолютное значение `x`.
+- [`math\fabs`](../../docs/core_catalog/bindings/math.lm2#L44782) — Вычислить абсолютное значение `x`.
+- [`math\fabsf`](../../docs/core_catalog/bindings/math.lm2#L44843) — Вычислить абсолютное значение `x`.
+- [`math\fmod`](../../docs/core_catalog/bindings/math.lm2#L44815)
+- [`math\fmodf`](../../docs/core_catalog/bindings/math.lm2#L44876)
+- [`math\modf`](../../docs/core_catalog/bindings/math.lm2#L44704) — Разделить `x` на целую и дробную части.
+- [`math\modff`](../../docs/core_catalog/bindings/math.lm2#L44716) — Разделить `x` на целую и дробную части.
+- [`math\cephes\fabs`](../../docs/core_catalog/bindings/math.lm2#L444)
+- [`math\incbet`](../../docs/core_catalog/bindings/math.lm2#L305)
+- [`math\incbi`](../../docs/core_catalog/bindings/math.lm2#L313)
+- [`math\lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1206)
+- [`math\lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1106)
+- [`math\lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1192)
+- [`math\lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1199)
+- [`math\lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1182)
+- [`math\lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1172)
+- [`math\lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1160)
+- [`math\lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1145)
+- [`math\lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1133)
+- [`math\lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1118)
 
 <a id="example-capi_611d815c6d5a9e84"></a>
 ### Пример: `math\lmx_ea_abs`
@@ -193,11 +193,11 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run(-17)
 
 **Аргументы:** `value`, `x` — Целочисленное слово: функция подсчитывает биты либо находит ближайшую степень двойки.
 
-- [`math\HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L55703) — Проверить, что в 32-битном беззнаковом значении установлен ровно один бит.
-- [`math\MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L55704) — Получить индекс старшего установленного бита 32-битного числа.
-- [`math\lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L55822)
-- [`math\lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L55823)
-- [`math\lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L55824)
+- [`math\HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L44755) — Проверить, что в 32-битном беззнаковом значении установлен ровно один бит.
+- [`math\MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L44760) — Получить индекс старшего установленного бита 32-битного числа.
+- [`math\lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1208)
+- [`math\lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1155)
+- [`math\lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1128)
 
 <a id="purpose-rounding"></a>
 ## Округление и точность
@@ -209,23 +209,23 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run(-17)
 | `x` | Округляемое число. |
 | `n`, `pw2` | Целый показатель степени двойки в `ldexp`: результат равен `x × 2^n`. |
 
-- [`math\ceil`](../../docs/core_catalog/bindings/math.lm2#L55736) — Округлить `x` вверх до целого.
-- [`math\ceilf`](../../docs/core_catalog/bindings/math.lm2#L55737) — Округлить `x` вверх до целого.
-- [`math\floor`](../../docs/core_catalog/bindings/math.lm2#L55777) — Округлить `x` вниз до целого.
-- [`math\floorf`](../../docs/core_catalog/bindings/math.lm2#L55778) — Округлить `x` вниз до целого.
-- [`math\lround`](../../docs/core_catalog/bindings/math.lm2#L55837) — Округлить `x` до ближайшего целого, представимого типом `long`.
-- [`math\lroundf`](../../docs/core_catalog/bindings/math.lm2#L55838) — Округлить `x` до ближайшего целого, представимого типом `long`.
-- [`math\round`](../../docs/core_catalog/bindings/math.lm2#L55858) — Округлить `x` до ближайшего целого.
-- [`math\roundf`](../../docs/core_catalog/bindings/math.lm2#L55859) — Округлить `x` до ближайшего целого.
-- [`math\scalbn`](../../docs/core_catalog/bindings/math.lm2#L55860) — Умножить `x` на целую степень двойки.
-- [`math\scalbnf`](../../docs/core_catalog/bindings/math.lm2#L55861) — Умножить `x` на целую степень двойки.
-- [`math\trunc`](../../docs/core_catalog/bindings/math.lm2#L55890) — Отбросить дробную часть `x`.
-- [`math\truncf`](../../docs/core_catalog/bindings/math.lm2#L55891) — Отбросить дробную часть `x`.
-- [`math\cephes\ceil`](../../docs/core_catalog/bindings/math.lm2#L1162)
-- [`math\cephes\floor`](../../docs/core_catalog/bindings/math.lm2#L1197)
-- [`math\frexp`](../../docs/core_catalog/bindings/math.lm2#L55781)
-- [`math\ldexp`](../../docs/core_catalog/bindings/math.lm2#L55816)
-- [`math\cephes\round`](../../docs/core_catalog/bindings/math.lm2#L1252)
+- [`math\ceil`](../../docs/core_catalog/bindings/math.lm2#L44776) — Округлить `x` вверх до целого.
+- [`math\ceilf`](../../docs/core_catalog/bindings/math.lm2#L44837) — Округлить `x` вверх до целого.
+- [`math\floor`](../../docs/core_catalog/bindings/math.lm2#L44784) — Округлить `x` вниз до целого.
+- [`math\floorf`](../../docs/core_catalog/bindings/math.lm2#L44845) — Округлить `x` вниз до целого.
+- [`math\lround`](../../docs/core_catalog/bindings/math.lm2#L44681) — Округлить `x` до ближайшего целого, представимого типом `long`.
+- [`math\lroundf`](../../docs/core_catalog/bindings/math.lm2#L44692) — Округлить `x` до ближайшего целого, представимого типом `long`.
+- [`math\round`](../../docs/core_catalog/bindings/math.lm2#L44790) — Округлить `x` до ближайшего целого.
+- [`math\roundf`](../../docs/core_catalog/bindings/math.lm2#L44851) — Округлить `x` до ближайшего целого.
+- [`math\scalbn`](../../docs/core_catalog/bindings/math.lm2#L44900) — Умножить `x` на целую степень двойки.
+- [`math\scalbnf`](../../docs/core_catalog/bindings/math.lm2#L44908) — Умножить `x` на целую степень двойки.
+- [`math\trunc`](../../docs/core_catalog/bindings/math.lm2#L44798) — Отбросить дробную часть `x`.
+- [`math\truncf`](../../docs/core_catalog/bindings/math.lm2#L44859) — Отбросить дробную часть `x`.
+- [`math\cephes\ceil`](../../docs/core_catalog/bindings/math.lm2#L420)
+- [`math\cephes\floor`](../../docs/core_catalog/bindings/math.lm2#L446)
+- [`math\frexp`](../../docs/core_catalog/bindings/math.lm2#L59)
+- [`math\ldexp`](../../docs/core_catalog/bindings/math.lm2#L559)
+- [`math\cephes\round`](../../docs/core_catalog/bindings/math.lm2#L482)
 
 <a id="purpose-trigonometry"></a>
 ## Тригонометрические функции
@@ -236,41 +236,41 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run(-17)
 | `y` | В `atan2(y, x)` — координата y; в `hypot(x, y)` — длина второго катета. |
 | `d`, `m`, `s` | Градусы, угловые минуты и секунды для перевода в радианы методом `radian`. |
 
-- [`math\acos`](../../docs/core_catalog/bindings/math.lm2#L55706) — Вычислить арккосинус `x`.
-- [`math\acosf`](../../docs/core_catalog/bindings/math.lm2#L55707) — Вычислить арккосинус `x`.
-- [`math\asin`](../../docs/core_catalog/bindings/math.lm2#L55710) — Вычислить арксинус `x`.
-- [`math\asinf`](../../docs/core_catalog/bindings/math.lm2#L55711) — Вычислить арксинус `x`.
-- [`math\atan`](../../docs/core_catalog/bindings/math.lm2#L55713) — Вычислить арктангенс `x`.
-- [`math\atan2`](../../docs/core_catalog/bindings/math.lm2#L55714) — Вычислить арктангенс `y / x`, выбрав квадрант по знакам `x` и `y`.
-- [`math\atan2f`](../../docs/core_catalog/bindings/math.lm2#L55715) — Вычислить арктангенс `y / x`, выбрав квадрант по знакам `x` и `y`.
-- [`math\atanf`](../../docs/core_catalog/bindings/math.lm2#L55716) — Вычислить арктангенс `x`.
-- [`math\cos`](../../docs/core_catalog/bindings/math.lm2#L55749) — Вычислить косинус `x`.
-- [`math\cosf`](../../docs/core_catalog/bindings/math.lm2#L55751) — Вычислить косинус `x`.
-- [`math\sin`](../../docs/core_catalog/bindings/math.lm2#L55863) — Вычислить синус `x`.
-- [`math\sinf`](../../docs/core_catalog/bindings/math.lm2#L55865) — Вычислить синус `x`.
-- [`math\tan`](../../docs/core_catalog/bindings/math.lm2#L55885) — Вычислить тангенс `x`.
-- [`math\tanf`](../../docs/core_catalog/bindings/math.lm2#L55887) — Вычислить тангенс `x`.
-- [`math\cephes\acos`](../../docs/core_catalog/bindings/math.lm2#L1136)
-- [`math\acosh`](../../docs/core_catalog/bindings/math.lm2#L55708)
-- [`math\cephes\asin`](../../docs/core_catalog/bindings/math.lm2#L1139)
-- [`math\asinh`](../../docs/core_catalog/bindings/math.lm2#L55712)
-- [`math\cephes\atan`](../../docs/core_catalog/bindings/math.lm2#L1141)
-- [`math\cephes\atan2`](../../docs/core_catalog/bindings/math.lm2#L1142)
-- [`math\atanh`](../../docs/core_catalog/bindings/math.lm2#L55717)
-- [`math\cephes\cos`](../../docs/core_catalog/bindings/math.lm2#L1172)
-- [`math\cosdg`](../../docs/core_catalog/bindings/math.lm2#L55750)
-- [`math\cosh`](../../docs/core_catalog/bindings/math.lm2#L55752)
-- [`math\cosm1`](../../docs/core_catalog/bindings/math.lm2#L55753)
-- [`math\cot`](../../docs/core_catalog/bindings/math.lm2#L55754)
-- [`math\cotdg`](../../docs/core_catalog/bindings/math.lm2#L55755)
-- [`math\hypot`](../../docs/core_catalog/bindings/math.lm2#L55788)
-- [`math\radian`](../../docs/core_catalog/bindings/math.lm2#L55857)
-- [`math\cephes\sin`](../../docs/core_catalog/bindings/math.lm2#L1254)
-- [`math\sindg`](../../docs/core_catalog/bindings/math.lm2#L55864)
-- [`math\sinh`](../../docs/core_catalog/bindings/math.lm2#L55866)
-- [`math\cephes\tan`](../../docs/core_catalog/bindings/math.lm2#L1263)
-- [`math\tandg`](../../docs/core_catalog/bindings/math.lm2#L55886)
-- [`math\tanh`](../../docs/core_catalog/bindings/math.lm2#L55888)
+- [`math\acos`](../../docs/core_catalog/bindings/math.lm2#L44770) — Вычислить арккосинус `x`.
+- [`math\acosf`](../../docs/core_catalog/bindings/math.lm2#L44831) — Вычислить арккосинус `x`.
+- [`math\asin`](../../docs/core_catalog/bindings/math.lm2#L44772) — Вычислить арксинус `x`.
+- [`math\asinf`](../../docs/core_catalog/bindings/math.lm2#L44833) — Вычислить арксинус `x`.
+- [`math\atan`](../../docs/core_catalog/bindings/math.lm2#L44774) — Вычислить арктангенс `x`.
+- [`math\atan2`](../../docs/core_catalog/bindings/math.lm2#L44824) — Вычислить арктангенс `y / x`, выбрав квадрант по знакам `x` и `y`.
+- [`math\atan2f`](../../docs/core_catalog/bindings/math.lm2#L44885) — Вычислить арктангенс `y / x`, выбрав квадрант по знакам `x` и `y`.
+- [`math\atanf`](../../docs/core_catalog/bindings/math.lm2#L44835) — Вычислить арктангенс `x`.
+- [`math\cos`](../../docs/core_catalog/bindings/math.lm2#L44778) — Вычислить косинус `x`.
+- [`math\cosf`](../../docs/core_catalog/bindings/math.lm2#L44839) — Вычислить косинус `x`.
+- [`math\sin`](../../docs/core_catalog/bindings/math.lm2#L44792) — Вычислить синус `x`.
+- [`math\sinf`](../../docs/core_catalog/bindings/math.lm2#L44853) — Вычислить синус `x`.
+- [`math\tan`](../../docs/core_catalog/bindings/math.lm2#L44796) — Вычислить тангенс `x`.
+- [`math\tanf`](../../docs/core_catalog/bindings/math.lm2#L44857) — Вычислить тангенс `x`.
+- [`math\cephes\acos`](../../docs/core_catalog/bindings/math.lm2#L408)
+- [`math\acosh`](../../docs/core_catalog/bindings/math.lm2#L410)
+- [`math\cephes\asin`](../../docs/core_catalog/bindings/math.lm2#L412)
+- [`math\asinh`](../../docs/core_catalog/bindings/math.lm2#L516)
+- [`math\cephes\atan`](../../docs/core_catalog/bindings/math.lm2#L414)
+- [`math\cephes\atan2`](../../docs/core_catalog/bindings/math.lm2#L544)
+- [`math\atanh`](../../docs/core_catalog/bindings/math.lm2#L416)
+- [`math\cephes\cos`](../../docs/core_catalog/bindings/math.lm2#L422)
+- [`math\cosdg`](../../docs/core_catalog/bindings/math.lm2#L424)
+- [`math\cosh`](../../docs/core_catalog/bindings/math.lm2#L426)
+- [`math\cosm1`](../../docs/core_catalog/bindings/math.lm2#L428)
+- [`math\cot`](../../docs/core_catalog/bindings/math.lm2#L430)
+- [`math\cotdg`](../../docs/core_catalog/bindings/math.lm2#L432)
+- [`math\hypot`](../../docs/core_catalog/bindings/math.lm2#L523)
+- [`math\radian`](../../docs/core_catalog/bindings/math.lm2#L378)
+- [`math\cephes\sin`](../../docs/core_catalog/bindings/math.lm2#L484)
+- [`math\sindg`](../../docs/core_catalog/bindings/math.lm2#L486)
+- [`math\sinh`](../../docs/core_catalog/bindings/math.lm2#L488)
+- [`math\cephes\tan`](../../docs/core_catalog/bindings/math.lm2#L492)
+- [`math\tandg`](../../docs/core_catalog/bindings/math.lm2#L494)
+- [`math\tanh`](../../docs/core_catalog/bindings/math.lm2#L496)
 
 <a id="purpose-transcendental"></a>
 ## Степени, корни и специальные функции
@@ -283,67 +283,67 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run(-17)
 | `ret`, `err` | `ret` получает результат сложения или умножения с проверкой переполнения; `err` — оценку ошибки гипергеометрической функции. |
 | `sign`, `type` | В `expx2` отрицательный `sign` выбирает `exp(−x²)`, иначе вычисляется `exp(x²)`. `type` выбирает поправку сходимости в `hyp2f0`. |
 
-- [`math\exp`](../../docs/core_catalog/bindings/math.lm2#L55766) — Вычислить экспоненту `x`.
-- [`math\expf`](../../docs/core_catalog/bindings/math.lm2#L55769) — Вычислить экспоненту `x`.
-- [`math\log`](../../docs/core_catalog/bindings/math.lm2#L55831) — Вычислить натуральный логарифм `x`.
-- [`math\log10`](../../docs/core_catalog/bindings/math.lm2#L55832) — Вычислить десятичный логарифм `x`.
-- [`math\log10f`](../../docs/core_catalog/bindings/math.lm2#L55833) — Вычислить десятичный логарифм `x`.
-- [`math\logf`](../../docs/core_catalog/bindings/math.lm2#L55836) — Вычислить натуральный логарифм `x`.
-- [`math\pow`](../../docs/core_catalog/bindings/math.lm2#L55853) — Возвести `x` в степень `y`.
-- [`math\powf`](../../docs/core_catalog/bindings/math.lm2#L55854) — Возвести `x` в степень `y`.
-- [`math\size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L55867) — Сложить два целых числа с проверкой переполнения.
-- [`math\size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L55868)
-- [`math\size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L55869) — Умножить два целых числа с проверкой переполнения.
-- [`math\size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L55870)
-- [`math\sqrt`](../../docs/core_catalog/bindings/math.lm2#L55873) — Вычислить квадратный корень `x`.
-- [`math\sqrtf`](../../docs/core_catalog/bindings/math.lm2#L55874) — Вычислить квадратный корень `x`.
-- [`math\airy`](../../docs/core_catalog/bindings/math.lm2#L55709)
-- [`math\beta`](../../docs/core_catalog/bindings/math.lm2#L55721)
-- [`math\cbrt`](../../docs/core_catalog/bindings/math.lm2#L55731)
-- [`math\erf`](../../docs/core_catalog/bindings/math.lm2#L55764)
-- [`math\erfc`](../../docs/core_catalog/bindings/math.lm2#L55765)
-- [`math\cephes\exp`](../../docs/core_catalog/bindings/math.lm2#L1188)
-- [`math\exp10`](../../docs/core_catalog/bindings/math.lm2#L55767)
-- [`math\exp2`](../../docs/core_catalog/bindings/math.lm2#L55768)
-- [`math\expm1`](../../docs/core_catalog/bindings/math.lm2#L55770)
-- [`math\expx2`](../../docs/core_catalog/bindings/math.lm2#L55771)
-- [`math\gamma`](../../docs/core_catalog/bindings/math.lm2#L55782)
-- [`math\hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L55785)
-- [`math\hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L55786)
-- [`math\hyperg`](../../docs/core_catalog/bindings/math.lm2#L55787)
-- [`math\i0`](../../docs/core_catalog/bindings/math.lm2#L55789)
-- [`math\i0e`](../../docs/core_catalog/bindings/math.lm2#L55790)
-- [`math\i1`](../../docs/core_catalog/bindings/math.lm2#L55791)
-- [`math\i1e`](../../docs/core_catalog/bindings/math.lm2#L55792)
-- [`math\igam`](../../docs/core_catalog/bindings/math.lm2#L55793)
-- [`math\igamc`](../../docs/core_catalog/bindings/math.lm2#L55794)
-- [`math\igami`](../../docs/core_catalog/bindings/math.lm2#L55795)
-- [`math\iv`](../../docs/core_catalog/bindings/math.lm2#L55803)
-- [`math\j0`](../../docs/core_catalog/bindings/math.lm2#L55804)
-- [`math\j1`](../../docs/core_catalog/bindings/math.lm2#L55805)
-- [`math\jn`](../../docs/core_catalog/bindings/math.lm2#L55806)
-- [`math\jv`](../../docs/core_catalog/bindings/math.lm2#L55807)
-- [`math\k0`](../../docs/core_catalog/bindings/math.lm2#L55808)
-- [`math\k0e`](../../docs/core_catalog/bindings/math.lm2#L55809)
-- [`math\k1`](../../docs/core_catalog/bindings/math.lm2#L55810)
-- [`math\k1e`](../../docs/core_catalog/bindings/math.lm2#L55811)
-- [`math\kn`](../../docs/core_catalog/bindings/math.lm2#L55812)
-- [`math\lbeta`](../../docs/core_catalog/bindings/math.lm2#L55815)
-- [`math\lgam`](../../docs/core_catalog/bindings/math.lm2#L55817)
-- [`math\cephes\log`](../../docs/core_catalog/bindings/math.lm2#L1232)
-- [`math\cephes\log10`](../../docs/core_catalog/bindings/math.lm2#L1233)
-- [`math\log1p`](../../docs/core_catalog/bindings/math.lm2#L55834)
-- [`math\log2`](../../docs/core_catalog/bindings/math.lm2#L55835)
-- [`math\onef2`](../../docs/core_catalog/bindings/math.lm2#L55847)
-- [`math\cephes\pow`](../../docs/core_catalog/bindings/math.lm2#L1248)
-- [`math\powi`](../../docs/core_catalog/bindings/math.lm2#L55855)
-- [`math\psi`](../../docs/core_catalog/bindings/math.lm2#L55856)
-- [`math\cephes\sqrt`](../../docs/core_catalog/bindings/math.lm2#L1259)
-- [`math\threef0`](../../docs/core_catalog/bindings/math.lm2#L55889)
-- [`math\y0`](../../docs/core_catalog/bindings/math.lm2#L55892)
-- [`math\y1`](../../docs/core_catalog/bindings/math.lm2#L55893)
-- [`math\yn`](../../docs/core_catalog/bindings/math.lm2#L55894)
-- [`math\yv`](../../docs/core_catalog/bindings/math.lm2#L55895)
+- [`math\exp`](../../docs/core_catalog/bindings/math.lm2#L44780) — Вычислить экспоненту `x`.
+- [`math\expf`](../../docs/core_catalog/bindings/math.lm2#L44841) — Вычислить экспоненту `x`.
+- [`math\log`](../../docs/core_catalog/bindings/math.lm2#L44786) — Вычислить натуральный логарифм `x`.
+- [`math\log10`](../../docs/core_catalog/bindings/math.lm2#L44788) — Вычислить десятичный логарифм `x`.
+- [`math\log10f`](../../docs/core_catalog/bindings/math.lm2#L44847) — Вычислить десятичный логарифм `x`.
+- [`math\logf`](../../docs/core_catalog/bindings/math.lm2#L44849) — Вычислить натуральный логарифм `x`.
+- [`math\pow`](../../docs/core_catalog/bindings/math.lm2#L44817) — Возвести `x` в степень `y`.
+- [`math\powf`](../../docs/core_catalog/bindings/math.lm2#L44878) — Возвести `x` в степень `y`.
+- [`math\size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L44729) — Сложить два целых числа с проверкой переполнения.
+- [`math\size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L44734)
+- [`math\size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L44739) — Умножить два целых числа с проверкой переполнения.
+- [`math\size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L44744)
+- [`math\sqrt`](../../docs/core_catalog/bindings/math.lm2#L44794) — Вычислить квадратный корень `x`.
+- [`math\sqrtf`](../../docs/core_catalog/bindings/math.lm2#L44855) — Вычислить квадратный корень `x`.
+- [`math\airy`](../../docs/core_catalog/bindings/math.lm2#L104)
+- [`math\beta`](../../docs/core_catalog/bindings/math.lm2#L320)
+- [`math\cbrt`](../../docs/core_catalog/bindings/math.lm2#L418)
+- [`math\erf`](../../docs/core_catalog/bindings/math.lm2#L434)
+- [`math\erfc`](../../docs/core_catalog/bindings/math.lm2#L288)
+- [`math\cephes\exp`](../../docs/core_catalog/bindings/math.lm2#L436)
+- [`math\exp10`](../../docs/core_catalog/bindings/math.lm2#L438)
+- [`math\exp2`](../../docs/core_catalog/bindings/math.lm2#L440)
+- [`math\expm1`](../../docs/core_catalog/bindings/math.lm2#L442)
+- [`math\expx2`](../../docs/core_catalog/bindings/math.lm2#L566)
+- [`math\gamma`](../../docs/core_catalog/bindings/math.lm2#L448)
+- [`math\hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L47)
+- [`math\hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L331)
+- [`math\hyperg`](../../docs/core_catalog/bindings/math.lm2#L345)
+- [`math\i0`](../../docs/core_catalog/bindings/math.lm2#L450)
+- [`math\i0e`](../../docs/core_catalog/bindings/math.lm2#L452)
+- [`math\i1`](../../docs/core_catalog/bindings/math.lm2#L454)
+- [`math\i1e`](../../docs/core_catalog/bindings/math.lm2#L456)
+- [`math\igam`](../../docs/core_catalog/bindings/math.lm2#L352)
+- [`math\igamc`](../../docs/core_catalog/bindings/math.lm2#L354)
+- [`math\igami`](../../docs/core_catalog/bindings/math.lm2#L297)
+- [`math\iv`](../../docs/core_catalog/bindings/math.lm2#L398)
+- [`math\j0`](../../docs/core_catalog/bindings/math.lm2#L458)
+- [`math\j1`](../../docs/core_catalog/bindings/math.lm2#L460)
+- [`math\jn`](../../docs/core_catalog/bindings/math.lm2#L625)
+- [`math\jv`](../../docs/core_catalog/bindings/math.lm2#L385)
+- [`math\k0`](../../docs/core_catalog/bindings/math.lm2#L462)
+- [`math\k0e`](../../docs/core_catalog/bindings/math.lm2#L464)
+- [`math\k1`](../../docs/core_catalog/bindings/math.lm2#L466)
+- [`math\k1e`](../../docs/core_catalog/bindings/math.lm2#L468)
+- [`math\kn`](../../docs/core_catalog/bindings/math.lm2#L611)
+- [`math\lbeta`](../../docs/core_catalog/bindings/math.lm2#L322)
+- [`math\lgam`](../../docs/core_catalog/bindings/math.lm2#L470)
+- [`math\cephes\log`](../../docs/core_catalog/bindings/math.lm2#L472)
+- [`math\cephes\log10`](../../docs/core_catalog/bindings/math.lm2#L474)
+- [`math\log1p`](../../docs/core_catalog/bindings/math.lm2#L476)
+- [`math\log2`](../../docs/core_catalog/bindings/math.lm2#L478)
+- [`math\onef2`](../../docs/core_catalog/bindings/math.lm2#L27)
+- [`math\cephes\pow`](../../docs/core_catalog/bindings/math.lm2#L525)
+- [`math\powi`](../../docs/core_catalog/bindings/math.lm2#L552)
+- [`math\psi`](../../docs/core_catalog/bindings/math.lm2#L480)
+- [`math\cephes\sqrt`](../../docs/core_catalog/bindings/math.lm2#L490)
+- [`math\threef0`](../../docs/core_catalog/bindings/math.lm2#L32)
+- [`math\y0`](../../docs/core_catalog/bindings/math.lm2#L498)
+- [`math\y1`](../../docs/core_catalog/bindings/math.lm2#L500)
+- [`math\yn`](../../docs/core_catalog/bindings/math.lm2#L627)
+- [`math\yv`](../../docs/core_catalog/bindings/math.lm2#L402)
 
 <a id="example-capi_7cd9ed001749fd0e"></a>
 ### Пример: `math\sqrt`
@@ -415,30 +415,30 @@ C99Help_base_cephes\Examples\usage\run(0.0)
 | `z`, `a`, `b` | Комплексные числа с действительной и мнимой частями. В `cmov(a, b)` копирование идёт из `a` в `b`; `cneg(a)` меняет `a` на месте. |
 | `w`, `c` | Место для комплексного результата. Для `csub`/`cdiv` порядок в Cephes — `b−a` и `b/a`. |
 
-- [`math\cabs`](../../docs/core_catalog/bindings/math.lm2#L55723)
-- [`math\cacos`](../../docs/core_catalog/bindings/math.lm2#L55724)
-- [`math\cacosh`](../../docs/core_catalog/bindings/math.lm2#L55725)
-- [`math\cadd`](../../docs/core_catalog/bindings/math.lm2#L55726)
-- [`math\casin`](../../docs/core_catalog/bindings/math.lm2#L55727)
-- [`math\casinh`](../../docs/core_catalog/bindings/math.lm2#L55728)
-- [`math\catan`](../../docs/core_catalog/bindings/math.lm2#L55729)
-- [`math\catanh`](../../docs/core_catalog/bindings/math.lm2#L55730)
-- [`math\ccos`](../../docs/core_catalog/bindings/math.lm2#L55732)
-- [`math\ccosh`](../../docs/core_catalog/bindings/math.lm2#L55733)
-- [`math\ccot`](../../docs/core_catalog/bindings/math.lm2#L55734)
-- [`math\cdiv`](../../docs/core_catalog/bindings/math.lm2#L55735)
-- [`math\cexp`](../../docs/core_catalog/bindings/math.lm2#L55738)
-- [`math\clog`](../../docs/core_catalog/bindings/math.lm2#L55743)
-- [`math\cmov`](../../docs/core_catalog/bindings/math.lm2#L55744)
-- [`math\cmul`](../../docs/core_catalog/bindings/math.lm2#L55745)
-- [`math\cneg`](../../docs/core_catalog/bindings/math.lm2#L55746)
-- [`math\cpow`](../../docs/core_catalog/bindings/math.lm2#L55756)
-- [`math\csin`](../../docs/core_catalog/bindings/math.lm2#L55757)
-- [`math\csinh`](../../docs/core_catalog/bindings/math.lm2#L55758)
-- [`math\csqrt`](../../docs/core_catalog/bindings/math.lm2#L55759)
-- [`math\csub`](../../docs/core_catalog/bindings/math.lm2#L55760)
-- [`math\ctan`](../../docs/core_catalog/bindings/math.lm2#L55761)
-- [`math\ctanh`](../../docs/core_catalog/bindings/math.lm2#L55762)
+- [`math\cabs`](../../docs/core_catalog/bindings/math.lm2#L192)
+- [`math\cacos`](../../docs/core_catalog/bindings/math.lm2#L203)
+- [`math\cacosh`](../../docs/core_catalog/bindings/math.lm2#L208)
+- [`math\cadd`](../../docs/core_catalog/bindings/math.lm2#L155)
+- [`math\casin`](../../docs/core_catalog/bindings/math.lm2#L213)
+- [`math\casinh`](../../docs/core_catalog/bindings/math.lm2#L218)
+- [`math\catan`](../../docs/core_catalog/bindings/math.lm2#L223)
+- [`math\catanh`](../../docs/core_catalog/bindings/math.lm2#L228)
+- [`math\ccos`](../../docs/core_catalog/bindings/math.lm2#L233)
+- [`math\ccosh`](../../docs/core_catalog/bindings/math.lm2#L238)
+- [`math\ccot`](../../docs/core_catalog/bindings/math.lm2#L243)
+- [`math\cdiv`](../../docs/core_catalog/bindings/math.lm2#L160)
+- [`math\cexp`](../../docs/core_catalog/bindings/math.lm2#L248)
+- [`math\clog`](../../docs/core_catalog/bindings/math.lm2#L253)
+- [`math\cmov`](../../docs/core_catalog/bindings/math.lm2#L143)
+- [`math\cmul`](../../docs/core_catalog/bindings/math.lm2#L165)
+- [`math\cneg`](../../docs/core_catalog/bindings/math.lm2#L127)
+- [`math\cpow`](../../docs/core_catalog/bindings/math.lm2#L182)
+- [`math\csin`](../../docs/core_catalog/bindings/math.lm2#L258)
+- [`math\csinh`](../../docs/core_catalog/bindings/math.lm2#L263)
+- [`math\csqrt`](../../docs/core_catalog/bindings/math.lm2#L268)
+- [`math\csub`](../../docs/core_catalog/bindings/math.lm2#L170)
+- [`math\ctan`](../../docs/core_catalog/bindings/math.lm2#L273)
+- [`math\ctanh`](../../docs/core_catalog/bindings/math.lm2#L278)
 
 <a id="purpose-polynomials"></a>
 ## Вычисление полиномов
@@ -451,9 +451,9 @@ C99Help_base_cephes\Examples\usage\run(0.0)
 | `coef`, `N` | Коэффициенты Horner по убыванию степени и степень N: `polevl` читает N+1 коэффициент; `p1evl` подразумевает старший коэффициент 1. |
 | `array`, `n` | Коэффициенты ряда Chebyshev и их число. |
 
-- [`math\chbevl`](../../docs/core_catalog/bindings/math.lm2#L55739)
-- [`math\p1evl`](../../docs/core_catalog/bindings/math.lm2#L55848)
-- [`math\polevl`](../../docs/core_catalog/bindings/math.lm2#L55852)
+- [`math\chbevl`](../../docs/core_catalog/bindings/math.lm2#L72)
+- [`math\p1evl`](../../docs/core_catalog/bindings/math.lm2#L84)
+- [`math\polevl`](../../docs/core_catalog/bindings/math.lm2#L89)
 
 <a id="purpose-random"></a>
 ## Случайные числа и распределения
@@ -464,33 +464,33 @@ C99Help_base_cephes\Examples\usage\run(0.0)
 | `x`, `y`, `y0` | Точка вычисления функции распределения либо вероятность для обратной функции. |
 | `a`, `b`, `ia`, `ib`, `df`, `m` | Параметры формы, степени свободы или среднее соответствующего распределения. |
 
-- [`math\bdtr`](../../docs/core_catalog/bindings/math.lm2#L55718)
-- [`math\bdtrc`](../../docs/core_catalog/bindings/math.lm2#L55719)
-- [`math\bdtri`](../../docs/core_catalog/bindings/math.lm2#L55720)
-- [`math\btdtr`](../../docs/core_catalog/bindings/math.lm2#L55722)
-- [`math\chdtr`](../../docs/core_catalog/bindings/math.lm2#L55740)
-- [`math\chdtrc`](../../docs/core_catalog/bindings/math.lm2#L55741)
-- [`math\chdtri`](../../docs/core_catalog/bindings/math.lm2#L55742)
-- [`math\drand`](../../docs/core_catalog/bindings/math.lm2#L55763)
-- [`math\fdtr`](../../docs/core_catalog/bindings/math.lm2#L55774)
-- [`math\fdtrc`](../../docs/core_catalog/bindings/math.lm2#L55775)
-- [`math\fdtri`](../../docs/core_catalog/bindings/math.lm2#L55776)
-- [`math\gdtr`](../../docs/core_catalog/bindings/math.lm2#L55783)
-- [`math\gdtrc`](../../docs/core_catalog/bindings/math.lm2#L55784)
-- [`math\kolmogi`](../../docs/core_catalog/bindings/math.lm2#L55813)
-- [`math\kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L55814)
-- [`math\nbdtr`](../../docs/core_catalog/bindings/math.lm2#L55842)
-- [`math\nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L55843)
-- [`math\nbdtri`](../../docs/core_catalog/bindings/math.lm2#L55844)
-- [`math\ndtr`](../../docs/core_catalog/bindings/math.lm2#L55845)
-- [`math\ndtri`](../../docs/core_catalog/bindings/math.lm2#L55846)
-- [`math\pdtr`](../../docs/core_catalog/bindings/math.lm2#L55849)
-- [`math\pdtrc`](../../docs/core_catalog/bindings/math.lm2#L55850)
-- [`math\pdtri`](../../docs/core_catalog/bindings/math.lm2#L55851)
-- [`math\smirnov`](../../docs/core_catalog/bindings/math.lm2#L55871)
-- [`math\smirnovi`](../../docs/core_catalog/bindings/math.lm2#L55872)
-- [`math\stdtr`](../../docs/core_catalog/bindings/math.lm2#L55882)
-- [`math\stdtri`](../../docs/core_catalog/bindings/math.lm2#L55883)
+- [`math\bdtr`](../../docs/core_catalog/bindings/math.lm2#L654)
+- [`math\bdtrc`](../../docs/core_catalog/bindings/math.lm2#L656)
+- [`math\bdtri`](../../docs/core_catalog/bindings/math.lm2#L670)
+- [`math\btdtr`](../../docs/core_catalog/bindings/math.lm2#L339)
+- [`math\chdtr`](../../docs/core_catalog/bindings/math.lm2#L361)
+- [`math\chdtrc`](../../docs/core_catalog/bindings/math.lm2#L363)
+- [`math\chdtri`](../../docs/core_catalog/bindings/math.lm2#L370)
+- [`math\drand`](../../docs/core_catalog/bindings/math.lm2#L132)
+- [`math\fdtr`](../../docs/core_catalog/bindings/math.lm2#L636)
+- [`math\fdtrc`](../../docs/core_catalog/bindings/math.lm2#L638)
+- [`math\fdtri`](../../docs/core_catalog/bindings/math.lm2#L646)
+- [`math\gdtr`](../../docs/core_catalog/bindings/math.lm2#L341)
+- [`math\gdtrc`](../../docs/core_catalog/bindings/math.lm2#L343)
+- [`math\kolmogi`](../../docs/core_catalog/bindings/math.lm2#L391)
+- [`math\kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L531)
+- [`math\nbdtr`](../../docs/core_catalog/bindings/math.lm2#L658)
+- [`math\nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L660)
+- [`math\nbdtri`](../../docs/core_catalog/bindings/math.lm2#L662)
+- [`math\ndtr`](../../docs/core_catalog/bindings/math.lm2#L290)
+- [`math\ndtri`](../../docs/core_catalog/bindings/math.lm2#L537)
+- [`math\pdtr`](../../docs/core_catalog/bindings/math.lm2#L574)
+- [`math\pdtrc`](../../docs/core_catalog/bindings/math.lm2#L576)
+- [`math\pdtri`](../../docs/core_catalog/bindings/math.lm2#L597)
+- [`math\smirnov`](../../docs/core_catalog/bindings/math.lm2#L604)
+- [`math\smirnovi`](../../docs/core_catalog/bindings/math.lm2#L618)
+- [`math\stdtr`](../../docs/core_catalog/bindings/math.lm2#L590)
+- [`math\stdtri`](../../docs/core_catalog/bindings/math.lm2#L583)
 
 <a id="purpose-noise"></a>
 ## Процедурный шум
@@ -502,20 +502,20 @@ C99Help_base_cephes\Examples\usage\run(0.0)
 | `lacunarity`, `gain`, `octaves`, `offset`, `seed` | Изменение частоты и амплитуды между октавами, число октав, смещение ridge и seed. |
 | `dx`, `dy`, `dz` | Места для производных шума по координатам. |
 
-- [`math\stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L55875)
-- [`math\stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L55876)
-- [`math\stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L55877)
-- [`math\stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L55878)
-- [`math\stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L55879)
-- [`math\stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L55880)
-- [`math\stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L55881)
+- [`math\stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L46881)
+- [`math\stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L46902)
+- [`math\stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L46939)
+- [`math\stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L46919)
+- [`math\stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L46956)
+- [`math\stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L46865)
+- [`math\stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L46886)
 
 <a id="purpose-context"></a>
 ## Контексты, память и диагностика
 
 **Аргументы:** `name`, `code` — Имя математической функции и код ошибки для обработчика диагностики Cephes.
 
-- [`math\mtherr`](../../docs/core_catalog/bindings/math.lm2#L55841)
+- [`math\mtherr`](../../docs/core_catalog/bindings/math.lm2#L116)
 
 <a id="base-operators"></a>
 ## Базовые математические операторы

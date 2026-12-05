@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/numeric_extra_cminpack.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\fit](../bindings/math.lm2#L2058).
+Адаптеры: [math\fit](../bindings/math.lm2#L1802).
 
 Версия: `1.3.15 / 49a7ea4e6edf`.
 Записей: **33**; кандидатов вызова: **25**; scalar prototypes: **1**.

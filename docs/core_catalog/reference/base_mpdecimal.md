@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/base_mpdecimal.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\decimal](../bindings/number.lm2#L10031).
+Адаптеры: [number\decimal](../bindings/number.lm2#L8901).
 
 Версия: `4.0.1`.
 Записей: **347**; кандидатов вызова: **338**; scalar prototypes: **0**.

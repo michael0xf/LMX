@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/base_klib.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [seq](../bindings/seq.lm2#L2782).
+Адаптеры: [seq](../bindings/seq.lm2#L2513).
 
 Версия: `snapshot 97a0fcb790b4`.
 Записей: **440**; кандидатов вызова: **149**; scalar prototypes: **7**.

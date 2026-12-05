@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/core_helpers_ryu.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [text](../bindings/text.lm2#L8953).
+Адаптеры: [text](../bindings/text.lm2#L8036).
 
 Версия: `pinned snapshot 2026-02-09 (upstream CMake version 2.0)`.
 Записей: **12**; кандидатов вызова: **12**; scalar prototypes: **0**.

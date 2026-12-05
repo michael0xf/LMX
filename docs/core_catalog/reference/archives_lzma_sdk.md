@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/archives_lzma_sdk.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [archive](../bindings/archive.lm2#L3441).
+Адаптеры: [archive](../bindings/archive.lm2#L3111).
 
 Версия: `26.06`.
 Записей: **521**; кандидатов вызова: **306**; scalar prototypes: **5**.

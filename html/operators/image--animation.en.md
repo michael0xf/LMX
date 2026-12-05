@@ -10,12 +10,12 @@ Group: `image`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| gifdec | [Help](../../docs/core_catalog/bindings/graphics_gifdec.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2993) | Decode GIF frames and compose RGB canvases using a live GIF decoder and its active palette. |
-| msf_gif | [Help](../../docs/core_catalog/bindings/graphics_msf_gif.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L88730) | Encode animated GIF frames into owned memory buffers, with explicit encoder and result cleanup. |
-| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L89024) | Draw into caller-owned pixel canvases with explicit width, height and row stride. |
-| jo_gif | [Help](../../docs/core_catalog/bindings/media_jo_gif.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L82228) | Writing images and animations to GIF. |
-| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L84154) | WebP encoding and decoding, color conversion and animation containers. |
-| LibNSGIF | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L82507) | Scan and decode animated GIF data, distinguishing global palettes from per-frame palettes. |
+| gifdec | [Help](../../docs/core_catalog/bindings/graphics_gifdec.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2722) | Decode GIF frames and compose RGB canvases using a live GIF decoder and its active palette. |
+| msf_gif | [Help](../../docs/core_catalog/bindings/graphics_msf_gif.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L79771) | Encode animated GIF frames into owned memory buffers, with explicit encoder and result cleanup. |
+| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L80035) | Draw into caller-owned pixel canvases with explicit width, height and row stride. |
+| jo_gif | [Help](../../docs/core_catalog/bindings/media_jo_gif.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73892) | Writing images and animations to GIF. |
+| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L75638) | WebP encoding and decoding, color conversion and animation containers. |
+| LibNSGIF | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L74147) | Scan and decode animated GIF data, distinguishing global palettes from per-frame palettes. |
 
 <a id="purpose-animation"></a>
 ## Frames and animation
@@ -37,38 +37,38 @@ An animation combines frames, timing and rules for updating the composed image. 
 | `table`, `entries`, `color`, `bitmap_fmt`, `bitmap_vt`, `feature` | Palette, pixel format, quality/container options and ownership of copied data. |
 | `gif_out`, `area`, `err` | Output sink or storage for the result, changed region and error code. |
 
-- [`image\WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L100769)
-- [`image\WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L100770)
-- [`image\WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L100771)
-- [`image\WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L100772)
-- [`image\WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L100773)
-- [`image\WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L100774)
-- [`image\WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L100775)
-- [`image\WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L100776)
-- [`image\WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L100777)
-- [`image\WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L100778)
-- [`image\WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L100779)
-- [`image\WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L100780)
-- [`image\WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L100781)
-- [`image\WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L100794)
-- [`image\gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L100890)
-- [`image\gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L100891)
-- [`image\gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L100892)
-- [`image\gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L100894)
-- [`image\gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L100895)
-- [`image\nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L101001) — Create the NSGIF object.
-- [`image\nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L101002) — Tell libnsgif that all the gif data has been provided.
-- [`image\nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L101003) — Scan the source image data.
-- [`image\nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L101004) — Free a NSGIF object.
-- [`image\nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L101006) — Prepare to show a frame.
-- [`image\nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L101007) — Get information about a GIF from an nsgif_t object.
-- [`image\nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L101008) — Get information about a GIF from an nsgif_t object.
-- [`image\nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L101009) — Get the global colour palette.
-- [`image\nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L101010) — Get the local colour palette for a frame.
-- [`image\nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L101011) — Reset a GIF animation.
-- [`image\nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L101012) — Configure handling of small frame delays.
-- [`image\nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L101013) — Convert a disposal method to a string.
-- [`image\nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L101014) — Convert an error code to a string.
+- [`image\WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L76696)
+- [`image\WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L76775)
+- [`image\WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L75989)
+- [`image\WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L75938)
+- [`image\WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L76053)
+- [`image\WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L75952)
+- [`image\WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L76895)
+- [`image\WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L76900)
+- [`image\WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L76707)
+- [`image\WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L76905)
+- [`image\WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L76910)
+- [`image\WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L76915)
+- [`image\WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L76920)
+- [`image\WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L77153)
+- [`image\gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2750)
+- [`image\gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2755)
+- [`image\gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2729)
+- [`image\gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2771)
+- [`image\gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2760)
+- [`image\nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L74168) — Create the NSGIF object.
+- [`image\nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L74266) — Tell libnsgif that all the gif data has been provided.
+- [`image\nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L74181) — Scan the source image data.
+- [`image\nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L74271) — Free a NSGIF object.
+- [`image\nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L74294) — Prepare to show a frame.
+- [`image\nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L74206) — Get information about a GIF from an nsgif_t object.
+- [`image\nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L74276) — Get information about a GIF from an nsgif_t object.
+- [`image\nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L74155) — Get the global colour palette.
+- [`image\nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L74220) — Get the local colour palette for a frame.
+- [`image\nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L74281) — Reset a GIF animation.
+- [`image\nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L74194) — Configure handling of small frame delays.
+- [`image\nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L74244) — Convert a disposal method to a string.
+- [`image\nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L74255) — Convert an error code to a string.
 
 <a id="example-capi_f3edcc8f2606fd75"></a>
 #### Example: `image\gd_is_bgcolor`
@@ -148,16 +148,16 @@ The example check expects: `0`.
 | `quality`, `localPalette`, `palSize` | Palette, pixel format, quality/container options and ownership of copied data. |
 | `filePointer`, `filename`, `func`, `result` | Output sink or storage for the result, changed region and error code. |
 
-- [`image\jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L100907)
-- [`image\jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L100908)
-- [`image\jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L100909)
-- [`image\msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L100986)
-- [`image\msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L100987)
-- [`image\msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L100988)
-- [`image\msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L100989)
-- [`image\msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L100990)
-- [`image\msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L100991)
-- [`image\msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L100992)
+- [`image\jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L73927)
+- [`image\jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L73901)
+- [`image\jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L73916)
+- [`image\msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L79779)
+- [`image\msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L79794)
+- [`image\msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L79836)
+- [`image\msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L79841)
+- [`image\msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L79809)
+- [`image\msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L79814)
+- [`image\msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L79825)
 
 <a id="example-capi_004a3b6330597532"></a>
 #### Example: `image\jo_gif_start`
@@ -238,9 +238,9 @@ The example check expects: `1`.
 | --- | --- |
 | `webp_data`, `src`, `dst` | WebP byte-array description; copying reads src and gives dst its own copy. Clear releases the selected description’s data. |
 
-- [`image\WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L100753)
-- [`image\WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L100754)
-- [`image\WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L100755)
+- [`image\WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L77076)
+- [`image\WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L77061)
+- [`image\WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L77081)
 
 <a id="family-animation-container"></a>
 ### WebP container frames and chunks
@@ -256,26 +256,26 @@ The example check expects: `1`.
 | `frame`, `nth`, `fourcc`, `id`, `num_elements` | Frame/chunk index, chunk identifier and storage for its description or count. |
 | `params`, `flags`, `copy_data` | Palette, pixel format, quality/container options and ownership of copied data. |
 
-- [`image\WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L100799)
-- [`image\WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L100823)
-- [`image\WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L100824)
-- [`image\WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L100825)
-- [`image\WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L100826)
-- [`image\WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L100827)
-- [`image\WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L100828)
-- [`image\WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L100829)
-- [`image\WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L100830)
-- [`image\WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L100831)
-- [`image\WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L100832)
-- [`image\WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L100833)
-- [`image\WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L100834)
-- [`image\WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L100835)
-- [`image\WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L100836)
-- [`image\WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L100837)
-- [`image\WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L100838)
-- [`image\WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L100839)
-- [`image\WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L100840)
-- [`image\WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L100841)
+- [`image\WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L77157)
+- [`image\WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L76941)
+- [`image\WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L75728)
+- [`image\WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L75752)
+- [`image\WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L76930)
+- [`image\WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L75975)
+- [`image\WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L76569)
+- [`image\WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L76963)
+- [`image\WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L76980)
+- [`image\WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L76014)
+- [`image\WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L76952)
+- [`image\WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L76593)
+- [`image\WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L76603)
+- [`image\WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L76116)
+- [`image\WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L76158)
+- [`image\WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L76968)
+- [`image\WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L75764)
+- [`image\WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L76041)
+- [`image\WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L76146)
+- [`image\WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L75644)
 
 <a id="family-animation-frame"></a>
 ### Drawing a rectangular outline
@@ -289,6 +289,6 @@ The example check expects: `1`.
 | `color` | Packed outline color. |
 | `thiccness` | Outline thickness in pixels. |
 
-- [`image\olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L101021)
+- [`image\olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L80243)
 
 [All operator groups](../operators.en.md) · [Images](image.en.md)

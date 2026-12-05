@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/base_xoshiro.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [random](../bindings/random.lm2#L5412).
+Адаптеры: [random](../bindings/random.lm2#L4780).
 
 Версия: `author source snapshot 2026-11-25`.
 Записей: **8**; кандидатов вызова: **8**; scalar prototypes: **0**.

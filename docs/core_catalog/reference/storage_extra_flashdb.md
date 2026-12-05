@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/storage_extra_flashdb.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [db\flash](../bindings/db.lm2#L19413).
+Адаптеры: [db\flash](../bindings/db.lm2#L17449).
 
 Версия: `2.2.99 header version at pinned snapshot`.
 Записей: **44**; кандидатов вызова: **32**; scalar prototypes: **0**.

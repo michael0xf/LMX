@@ -12,9 +12,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2226) | Аутентифицированное шифрование, хеширование и защищённая память. |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L10650) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L105) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2027) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L9314) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L102) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
 
 ## Связанные группы
 
@@ -57,7 +57,7 @@
 
 `ctx` — CTR-DRBG context, который free очищает и освобождает.
 
-- [`crypto\mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L28311) — Вернуть CTR_DRBG в состояние сразу после начального вызова `mbedtls_ctr_drbg_init()`.
+- [`crypto\mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L14966) — Вернуть CTR_DRBG в состояние сразу после начального вызова `mbedtls_ctr_drbg_init()`.
 
 ### Подготовка и сброс состояния
 
@@ -65,7 +65,7 @@
 
 `ctx` — выделенное место под CTR-DRBG context; init подготавливает его к последующему seed.
 
-- [`crypto\mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L28312) — Инициализировать контекст CTR_DRBG для последующего вызова `mbedtls_ctr_drbg_seed()` или `mbedtls_ctr_drbg_free()`.
+- [`crypto\mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L14971) — Инициализировать контекст CTR_DRBG для последующего вызова `mbedtls_ctr_drbg_seed()` или `mbedtls_ctr_drbg_free()`.
 
 ### Операции над рабочим состоянием
 
@@ -78,19 +78,19 @@
 | `additional`, `add_len`, `custom`, `len`, `seed`, `seed_size`, `perso`, `perso_size`, `data` | Дополнительные данные, `seed` и данные персонализации передаются отдельными буферами и длинами в байтах. |
 | `path`, `verbose` | `path` выбирает файл `seed`; `verbose` включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L28313)
-- [`crypto\mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L28314) — Обновить CTR_DRBG дополнительными данными и сгенерировать случайные данные.
-- [`crypto\mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L28315) — Повторно заполнить CTR_DRBG данными из источника энтропии.
-- [`crypto\mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L28316)
-- [`crypto\mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L28317) — Выполнить самопроверку CTR_DRBG.
-- [`crypto\mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L28322) — Обновить состояние контекста CTR_DRBG.
-- [`crypto\mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L28323) — Прочитать и обновить файл начального значения генератора.
-- [`crypto\mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L28324) — Записать файл начального значения генератора.
-- [`crypto\mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L28682) — Callback платформы для получения энтропии.
-- [`crypto\mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L28711) — Записать начальное значение энтропии генератора случайных чисел в защищённое хранилище.
-- [`crypto\psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L28860)
-- [`crypto\psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L28932) — Потребовать обновления начального состояния генератора PSA при следующем использовании.
-- [`crypto\psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L28933)
+- [`crypto\mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L12063)
+- [`crypto\mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L12768) — Обновить CTR_DRBG дополнительными данными и сгенерировать случайные данные.
+- [`crypto\mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L11622) — Повторно заполнить CTR_DRBG данными из источника энтропии.
+- [`crypto\mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L10170)
+- [`crypto\mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L16606) — Выполнить самопроверку CTR_DRBG.
+- [`crypto\mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L11605) — Обновить состояние контекста CTR_DRBG.
+- [`crypto\mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L15544) — Прочитать и обновить файл начального значения генератора.
+- [`crypto\mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L15549) — Записать файл начального значения генератора.
+- [`crypto\mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L12413) — Callback платформы для получения энтропии.
+- [`crypto\mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L13040) — Записать начальное значение энтропии генератора случайных чисел в защищённое хранилище.
+- [`crypto\psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L13018)
+- [`crypto\psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L14272) — Потребовать обновления начального состояния генератора PSA при следующем использовании.
+- [`crypto\psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L13029)
 
 ### Настройки и обработчики
 
@@ -101,11 +101,11 @@
 | `ctx`, `len` | Context выбирает CTR-DRBG; `len` задаёт длину entropy или nonce в байтах для соответствующего setter. |
 | `resistance`, `enabled`, `interval` | Prediction `resistance` включает reseed перед генерацией; `interval` задаёт число запросов между автоматическими reseed. |
 
-- [`crypto\mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L28318) — Задать объём энтропии при каждом начальном или повторном заполнении генератора.
-- [`crypto\mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L28319) — Задать объём энтропии для nonce при начальном заполнении генератора.
-- [`crypto\mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L28320) — Включить или выключить защиту от предсказания значений генератора.
-- [`crypto\mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L28321) — Задать интервал повторного заполнения генератора энтропией.
-- [`crypto\psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L28934) — Включить или выключить устойчивость генератора PSA к предсказанию.
+- [`crypto\mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L12986) — Задать объём энтропии при каждом начальном или повторном заполнении генератора.
+- [`crypto\mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L12991) — Задать объём энтропии для nonce при начальном заполнении генератора.
+- [`crypto\mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L9674) — Включить или выключить защиту от предсказания значений генератора.
+- [`crypto\mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L9625) — Задать интервал повторного заполнения генератора энтропией.
+- [`crypto\psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L16577) — Включить или выключить устойчивость генератора PSA к предсказанию.
 
 ### Чтение состояния и параметров
 
@@ -116,8 +116,8 @@
 | `context`, `p_rng` | Состояние источника случайных байтов, требуемое соответствующим callback-интерфейсом PSA/Mbed TLS. |
 | `output`, `output_size`, `output_length` | Буфер для случайных байтов, его ёмкость и выходной указатель фактически записанной длины. |
 
-- [`crypto\mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L28708) — Получить случайные данные от внешнего платформенного генератора.
-- [`crypto\mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L28709)
+- [`crypto\mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L12387) — Получить случайные данные от внешнего платформенного генератора.
+- [`crypto\mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L12075)
 
 <a id="purpose-keys"></a>
 ## Хранение и параметры ключей
@@ -134,24 +134,24 @@
 | `data`, `data_size`, `data_length`, `lifetime`, `slot_number` | Выходы получают параметры группы или сведения о хранилище ключа. `data_size` — ёмкость в байтах, `data_length` — записанная длина. |
 | `f`, `modes`, `types`, `oid`, `desc`, `stats` | APR crypto context `f` определяет доступные `modes`/`types`; `oid` преобразуется в описание `desc`. `stats` принимает статистику PSA. |
 
-- [`crypto\crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L27684) — Получить таблицу режимов ключей: имя режима сопоставлено указателю `apr_crypto_block_key_mode_t`.
-- [`crypto\crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L27685) — Получить таблицу типов ключей: имя типа сопоставлено указателю `apr_crypto_block_key_type_t`.
-- [`crypto\mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L28610) — Получить описание по OID `Extended Key Usage`.
-- [`crypto\mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L28710) — Получить статистику ресурсов хранилища ключей PSA.
-- [`crypto\mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L28712) — Получить расположение и номер слота встроенного ключа средствами платформы.
-- [`crypto\mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L28794) — Проверить, является ли идентификатор ключа нулевым.
-- [`crypto\psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L28861) — Получить политику использования алгоритма из атрибутов ключа.
-- [`crypto\psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L28862) — Получить атрибуты ключа.
-- [`crypto\psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L28863) — Получить размер ключа из его атрибутов.
-- [`crypto\psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L28864)
-- [`crypto\psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L28865) — Получить политику алгоритма регистрации из атрибутов ключа.
-- [`crypto\psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L28866) — Получить идентификатор ключа из его атрибутов.
-- [`crypto\psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L28867) — Получить срок существования ключа из его атрибутов.
-- [`crypto\psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L28868) — Получить номер слота, в котором хранится ключ.
-- [`crypto\psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L28869) — Получить тип ключа из его атрибутов.
-- [`crypto\psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L28870) — Получить флаги использования из атрибутов ключа.
-- [`crypto\psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L28899) — Проверить, является ли дескриптор нулевым.
-- [`crypto\psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L28900) — Проверить, входит ли идентификатор в диапазон встроенных ключей.
+- [`crypto\crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L291) — Получить таблицу режимов ключей: имя режима сопоставлено указателю `apr_crypto_block_key_mode_t`.
+- [`crypto\crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L340) — Получить таблицу типов ключей: имя типа сопоставлено указателю `apr_crypto_block_key_type_t`.
+- [`crypto\mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L15988) — Получить описание по OID `Extended Key Usage`.
+- [`crypto\mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L16420) — Получить статистику ресурсов хранилища ключей PSA.
+- [`crypto\mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L13899) — Получить расположение и номер слота встроенного ключа средствами платформы.
+- [`crypto\mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L16526) — Проверить, является ли идентификатор ключа нулевым.
+- [`crypto\psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L14722) — Получить политику использования алгоритма из атрибутов ключа.
+- [`crypto\psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L13848) — Получить атрибуты ключа.
+- [`crypto\psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L14727) — Получить размер ключа из его атрибутов.
+- [`crypto\psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L12361)
+- [`crypto\psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L14732) — Получить политику алгоритма регистрации из атрибутов ключа.
+- [`crypto\psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L14737) — Получить идентификатор ключа из его атрибутов.
+- [`crypto\psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L14742) — Получить срок существования ключа из его атрибутов.
+- [`crypto\psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L14791) — Получить номер слота, в котором хранится ключ.
+- [`crypto\psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L14747) — Получить тип ключа из его атрибутов.
+- [`crypto\psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L14752) — Получить флаги использования из атрибутов ключа.
+- [`crypto\psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L16495) — Проверить, является ли дескриптор нулевым.
+- [`crypto\psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L16546) — Проверить, входит ли идентификатор в диапазон встроенных ключей.
 
 ### Операции над рабочим состоянием
 
@@ -165,22 +165,22 @@
 | `id1`, `id2`, `unused`, `usage_flags` | ID сравниваются как идентификаторы ключа/владельца; `usage_flags` задаёт разрешённые операции. |
 | APR: `key`, `rec`, `f`, `p` | `rec` описывает создаваемый ключ, `f` выбирает crypto context, `p` — pool; `key` принимает объект APR `key`. |
 
-- [`crypto\crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L27801) — Создать ключ из секрета или парольной фразы.
-- [`crypto\mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L28495) — Сравнить два идентификатора владельцев ключей.
-- [`crypto\mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L28713) — Зарегистрировать ключ, уже находящийся в защищённом элементе.
-- [`crypto\mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L28793) — Сравнить два идентификатора ключей.
-- [`crypto\mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L28795) — Инициализировать идентификатор ключа во время выполнения.
-- [`crypto\psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L28842) — Удалить атрибут номера слота из структуры атрибутов ключа.
-- [`crypto\psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L28844) — Скопировать ключ.
-- [`crypto\psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L28854) — Экспортировать ключ в двоичном формате.
-- [`crypto\psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L28855) — Экспортировать открытый ключ или открытую часть пары ключей в двоичном формате.
-- [`crypto\psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L28856)
-- [`crypto\psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L28857) — Создать ключ или пару ключей.
-- [`crypto\psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L28858) — Создать ключ или пару ключей с пользовательскими параметрами генерации.
-- [`crypto\psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L28859)
-- [`crypto\psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L28880) — Импортировать ключ в двоичном формате.
-- [`crypto\psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L28911) — Открыть дескриптор существующего постоянного ключа.
-- [`crypto\psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L28931) — Удалить из памяти ненужные копии ключевого материала.
+- [`crypto\crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L280) — Создать ключ из секрета или парольной фразы.
+- [`crypto\mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L9321) — Сравнить два идентификатора владельцев ключей.
+- [`crypto\mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L14712) — Зарегистрировать ключ, уже находящийся в защищённом элементе.
+- [`crypto\mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L16516) — Сравнить два идентификатора ключей.
+- [`crypto\mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L14182) — Инициализировать идентификатор ключа во время выполнения.
+- [`crypto\psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L14717) — Удалить атрибут номера слота из структуры атрибутов ключа.
+- [`crypto\psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L13911) — Скопировать ключ.
+- [`crypto\psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L13925) — Экспортировать ключ в двоичном формате.
+- [`crypto\psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L13930) — Экспортировать открытый ключ или открытую часть пары ключей в двоичном формате.
+- [`crypto\psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L16456)
+- [`crypto\psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L14768) — Создать ключ или пару ключей.
+- [`crypto\psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L11202) — Создать ключ или пару ключей с пользовательскими параметрами генерации.
+- [`crypto\psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12374)
+- [`crypto\psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L12348) — Импортировать ключ в двоичном формате.
+- [`crypto\psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L13859) — Открыть дескриптор существующего постоянного ключа.
+- [`crypto\psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L16536) — Удалить из памяти ненужные копии ключевого материала.
 
 ### Настройки и обработчики
 
@@ -192,16 +192,16 @@
 | `alg`, `alg2`, `bits`, `type`, `usage_flags` | Алгоритмы, разрядность ключа в битах, тип и разрешённые операции задаются соответствующими PSA constants. |
 | `lifetime`, `slot_number`, `data`, `data_length` | `lifetime`/slot выбирают хранилище; параметры группы передаются буфером с длиной в байтах. |
 
-- [`crypto\mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L28757) — Задать идентификатор владельца ключа.
-- [`crypto\psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L28938) — Задать разрешённый для ключа алгоритм.
-- [`crypto\psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L28939) — Задать размер ключа.
-- [`crypto\psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L28940)
-- [`crypto\psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L28941) — Задать алгоритм регистрации ключа.
-- [`crypto\psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L28942) — Задать постоянное хранение ключа и его идентификатор.
-- [`crypto\psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L28943) — Задать расположение постоянного ключа.
-- [`crypto\psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L28944) — Выбрать номер слота хранения ключа.
-- [`crypto\psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L28945) — Задать тип ключа.
-- [`crypto\psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L28946) — Задать флаги использования ключа.
+- [`crypto\mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L9613) — Задать идентификатор владельца ключа.
+- [`crypto\psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L13507) — Задать разрешённый для ключа алгоритм.
+- [`crypto\psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L12943) — Задать размер ключа.
+- [`crypto\psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L13441)
+- [`crypto\psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L13518) — Задать алгоритм регистрации ключа.
+- [`crypto\psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L13529) — Задать постоянное хранение ключа и его идентификатор.
+- [`crypto\psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L13540) — Задать расположение постоянного ключа.
+- [`crypto\psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L13752) — Выбрать номер слота хранения ключа.
+- [`crypto\psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L13427) — Задать тип ключа.
+- [`crypto\psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L13551) — Задать флаги использования ключа.
 
 ### Завершение и освобождение
 
@@ -209,8 +209,8 @@
 
 `handle` закрывается через `psa_close_key`; `key` уничтожается через `psa_destroy_key`. Это разные операции над `handle` и самим ключом.
 
-- [`crypto\psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L28843) — Закрыть дескриптор ключа.
-- [`crypto\psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L28853)
+- [`crypto\psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L16490) — Закрыть дескриптор ключа.
+- [`crypto\psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L16531)
 
 ### Подготовка и сброс состояния
 
@@ -218,9 +218,9 @@
 
 Init-функции не принимают аргументов и возвращают пустое значение `attributes`/policy. `attributes` в reset — изменяемый объект, чьи свойства сбрасываются.
 
-- [`crypto\psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L28883)
-- [`crypto\psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L28901)
-- [`crypto\psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L28937) — Вернуть структуру атрибутов ключа в начальное состояние.
+- [`crypto\psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L14242)
+- [`crypto\psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L14252)
+- [`crypto\psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L14757) — Вернуть структуру атрибутов ключа в начальное состояние.
 
 <a id="purpose-encapsulation"></a>
 ## Инкапсуляция ключей
@@ -236,36 +236,36 @@ Encapsulation получает общий секрет и передаваемо
 | `seed` | `seed` задаёт детерминированное создание пары или encapsulation; его размер зависит от выбранного варианта и операции. |
 | publickeybytes / secretkeybytes / ciphertextbytes / sharedsecretbytes / seedbytes | Эти запросы вызываются без аргументов и возвращают число байтов для своего семейства. |
 
-- [`crypto\crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27771)
-- [`crypto\crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L27772)
-- [`crypto\crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L27773)
-- [`crypto\crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L27774)
-- [`crypto\crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27775)
-- [`crypto\crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L27776)
-- [`crypto\crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L27777)
-- [`crypto\crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L27778)
-- [`crypto\crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L27779)
-- [`crypto\crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L27780)
-- [`crypto\crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L27781)
-- [`crypto\crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L27782)
-- [`crypto\crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27783)
-- [`crypto\crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27784)
-- [`crypto\crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L27785)
-- [`crypto\crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L27786)
-- [`crypto\crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L27787)
-- [`crypto\crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L27788)
-- [`crypto\crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27789)
-- [`crypto\crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27790)
-- [`crypto\crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27791)
-- [`crypto\crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L27792)
-- [`crypto\crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L27793)
-- [`crypto\crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L27794)
-- [`crypto\crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L27795)
-- [`crypto\crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L27796)
-- [`crypto\crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L27797)
-- [`crypto\crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L27798)
-- [`crypto\crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27799)
-- [`crypto\crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27800)
+- [`crypto\crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5325)
+- [`crypto\crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4706)
+- [`crypto\crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4282)
+- [`crypto\crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4464)
+- [`crypto\crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5327)
+- [`crypto\crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4248)
+- [`crypto\crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L3912)
+- [`crypto\crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L3930)
+- [`crypto\crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4161)
+- [`crypto\crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L5329)
+- [`crypto\crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L5331)
+- [`crypto\crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4183)
+- [`crypto\crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5333)
+- [`crypto\crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5335)
+- [`crypto\crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L3788)
+- [`crypto\crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L5337)
+- [`crypto\crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L5339)
+- [`crypto\crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4511)
+- [`crypto\crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5341)
+- [`crypto\crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5343)
+- [`crypto\crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5345)
+- [`crypto\crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4253)
+- [`crypto\crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L3917)
+- [`crypto\crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L3935)
+- [`crypto\crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4166)
+- [`crypto\crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L5347)
+- [`crypto\crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L5349)
+- [`crypto\crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4188)
+- [`crypto\crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5351)
+- [`crypto\crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5353)
 
 <a id="purpose-key-wrap"></a>
 ## Упаковка ключей
@@ -279,12 +279,12 @@ Key wrapping защищает материал ключа для хранени�
 | `output`, `out_size`, `out_len` | Выходной буфер имеет `out_size` байтов; `out_len` принимает длину полученного ключевого материала или упаковки. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L28598) — Освободить и очистить контекст обёртывания ключей и вложенный контекст шифра.
-- [`crypto\mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L28599) — Инициализировать контекст обёртывания ключей для последующего вызова `mbedtls_nist_kw_setkey()` или `mbedtls_nist_kw_free()`.
-- [`crypto\mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L28600) — Выполнить самопроверку обёртывания ключей.
-- [`crypto\mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L28601) — Инициализировать контекст обёртывания ключей в `ctx` и задать ключ шифрования.
-- [`crypto\mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L28602) — Расшифровать буфер при снятии обёртки ключа.
-- [`crypto\mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L28603) — Зашифровать буфер при обёртывании ключа.
+- [`crypto\mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L15161) — Освободить и очистить контекст обёртывания ключей и вложенный контекст шифра.
+- [`crypto\mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L15166) — Инициализировать контекст обёртывания ключей для последующего вызова `mbedtls_nist_kw_setkey()` или `mbedtls_nist_kw_free()`.
+- [`crypto\mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L16624) — Выполнить самопроверку обёртывания ключей.
+- [`crypto\mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L10659) — Инициализировать контекст обёртывания ключей в `ctx` и задать ключ шифрования.
+- [`crypto\mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L10625) — Расшифровать буфер при снятии обёртки ключа.
+- [`crypto\mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L10630) — Зашифровать буфер при обёртывании ключа.
 
 <a id="purpose-big-integers"></a>
 ## Многословная арифметика
@@ -304,46 +304,46 @@ Key wrapping защищает материал ключа для хранени�
 | `swap`, `r`, `ret`, `verbose` | `swap` управляет conditional `swap`; r/`ret` принимает результат отдельных проверок, `verbose` включает вывод результатов самопроверки. |
 | `count`, `p`, `fout` | `count` — число битов сдвига MPI. В `write_file` строка `p` задаёт префикс, `fout` — поток вывода; при `fout = NULL` используется стандартный вывод. |
 
-- [`crypto\mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L28549) — Сложить модули MPI: `X = \|A\| + \|B\|`.
-- [`crypto\mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L28550) — Сложить MPI и целое число с учётом знака: `X = A + b`.
-- [`crypto\mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L28551) — Сложить MPI с учётом знака: `X = A + B`.
-- [`crypto\mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L28552) — Получить число битов до старшего единичного бита включительно.
-- [`crypto\mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L28553) — Сравнить модули двух MPI.
-- [`crypto\mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L28554) — Сравнить MPI с целым числом.
-- [`crypto\mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L28555)
-- [`crypto\mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L28556) — Скопировать MPI.
-- [`crypto\mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L28557) — Разделить MPI на целое число с остатком: `A = Q * b + R`.
-- [`crypto\mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L28558) — Разделить одно MPI на другое с остатком: `A = Q * B + R`.
-- [`crypto\mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L28559) — Вычислить степень по модулю: `X = A^E mod N`.
-- [`crypto\mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L28560) — Заполнить MPI заданным числом случайных байтов.
-- [`crypto\mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L28562) — Вычислить наибольший общий делитель: `G = gcd(A,B)`.
-- [`crypto\mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L28563) — Сгенерировать простое число.
-- [`crypto\mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L28565) — Увеличить MPI до заданного числа машинных слов.
-- [`crypto\mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L28567) — Вычислить обратное по модулю: `X = A⁻¹ mod N`.
-- [`crypto\mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L28569) — Получить число нулевых битов перед младшим единичным битом.
-- [`crypto\mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L28571) — Проверить, меньше ли одно MPI другого, с постоянным временем выполнения.
-- [`crypto\mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L28572) — Вычислить остаток от деления MPI на целое число: `r = A mod b`.
-- [`crypto\mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L28573) — Вычислить остаток от деления MPI по модулю.
-- [`crypto\mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L28574) — Умножить MPI на беззнаковое целое число: `X = A * b`.
-- [`crypto\mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L28575) — Умножить два MPI: `X = A * B`.
-- [`crypto\mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L28576) — Сгенерировать равномерное случайное число в заданном диапазоне.
-- [`crypto\mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L28577) — Прочитать MPI из беззнаковых двоичных данных в порядке big-endian.
-- [`crypto\mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L28578) — Прочитать `X` из беззнаковых двоичных данных в порядке little-endian.
-- [`crypto\mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L28579) — Прочитать MPI из строки открытого файла.
-- [`crypto\mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L28580) — Прочитать MPI из строки ASCII.
-- [`crypto\mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L28582) — Условно обменять MPI, не раскрывая, выполнилось ли условие.
-- [`crypto\mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L28583)
-- [`crypto\mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L28585) — Сдвинуть MPI влево: `X <<= count`.
-- [`crypto\mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L28586) — Сдвинуть MPI вправо: `X >>= count`.
-- [`crypto\mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L28587) — Уменьшить MPI, сохранив не менее заданного числа машинных разрядов.
-- [`crypto\mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L28589) — Вычесть модули MPI: `X = \|A\| - \|B\|`.
-- [`crypto\mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L28590) — Вычесть целое число из MPI с учётом знака: `X = A - b`.
-- [`crypto\mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L28591) — Вычесть MPI с учётом знака: `X = A - B`.
-- [`crypto\mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L28592) — Обменять содержимое двух MPI.
-- [`crypto\mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L28593) — Записать `X` как беззнаковые двоичные данные в порядке big-endian.
-- [`crypto\mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L28594) — Записать `X` как беззнаковые двоичные данные в порядке little-endian.
-- [`crypto\mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L28595) — Записать MPI в открытый файл.
-- [`crypto\mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L28596) — Преобразовать MPI в строку ASCII.
+- [`crypto\mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L14607) — Сложить модули MPI: `X = \|A\| + \|B\|`.
+- [`crypto\mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L10899) — Сложить MPI и целое число с учётом знака: `X = A + b`.
+- [`crypto\mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L14612) — Сложить MPI с учётом знака: `X = A + B`.
+- [`crypto\mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L14575) — Получить число битов до старшего единичного бита включительно.
+- [`crypto\mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L14664) — Сравнить модули двух MPI.
+- [`crypto\mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L10428) — Сравнить MPI с целым числом.
+- [`crypto\mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L14669)
+- [`crypto\mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L14674) — Скопировать MPI.
+- [`crypto\mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L11171) — Разделить MPI на целое число с остатком: `A = Q * b + R`.
+- [`crypto\mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L14553) — Разделить одно MPI на другое с остатком: `A = Q * B + R`.
+- [`crypto\mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L14641) — Вычислить степень по модулю: `X = A^E mod N`.
+- [`crypto\mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L13069) — Заполнить MPI заданным числом случайных байтов.
+- [`crypto\mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L14524) — Вычислить наибольший общий делитель: `G = gcd(A,B)`.
+- [`crypto\mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L13055) — Сгенерировать простое число.
+- [`crypto\mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L12916) — Увеличить MPI до заданного числа машинных слов.
+- [`crypto\mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L14653) — Вычислить обратное по модулю: `X = A⁻¹ mod N`.
+- [`crypto\mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L14590) — Получить число нулевых битов перед младшим единичным битом.
+- [`crypto\mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L14691) — Проверить, меньше ли одно MPI другого, с постоянным временем выполнения.
+- [`crypto\mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L10933) — Вычислить остаток от деления MPI на целое число: `r = A mod b`.
+- [`crypto\mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L14565) — Вычислить остаток от деления MPI по модулю.
+- [`crypto\mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L10904) — Умножить MPI на беззнаковое целое число: `X = A * b`.
+- [`crypto\mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L14617) — Умножить два MPI: `X = A * B`.
+- [`crypto\mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L10542) — Сгенерировать равномерное случайное число в заданном диапазоне.
+- [`crypto\mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L11525) — Прочитать MPI из беззнаковых двоичных данных в порядке big-endian.
+- [`crypto\mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L11530) — Прочитать `X` из беззнаковых двоичных данных в порядке little-endian.
+- [`crypto\mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L9789) — Прочитать MPI из строки открытого файла.
+- [`crypto\mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L9801) — Прочитать MPI из строки ASCII.
+- [`crypto\mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L12798) — Условно обменять MPI, не раскрывая, выполнилось ли условие.
+- [`crypto\mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L16622)
+- [`crypto\mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L12900) — Сдвинуть MPI влево: `X <<= count`.
+- [`crypto\mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L12905) — Сдвинуть MPI вправо: `X >>= count`.
+- [`crypto\mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L12921) — Уменьшить MPI, сохранив не менее заданного числа машинных разрядов.
+- [`crypto\mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L14622) — Вычесть модули MPI: `X = \|A\| - \|B\|`.
+- [`crypto\mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L10909) — Вычесть целое число из MPI с учётом знака: `X = A - b`.
+- [`crypto\mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L14627) — Вычесть MPI с учётом знака: `X = A - B`.
+- [`crypto\mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L14679) — Обменять содержимое двух MPI.
+- [`crypto\mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L11535) — Записать `X` как беззнаковые двоичные данные в порядке big-endian.
+- [`crypto\mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L11540) — Записать `X` как беззнаковые двоичные данные в порядке little-endian.
+- [`crypto\mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L10886) — Записать MPI в открытый файл.
+- [`crypto\mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L9915) — Преобразовать MPI в строку ASCII.
 
 ### Завершение и освобождение
 
@@ -351,7 +351,7 @@ Key wrapping защищает материал ключа для хранени�
 
 `X` — MPI-объект, память которого освобождается `mbedtls_mpi_free`.
 
-- [`crypto\mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L28561) — Освободить компоненты контекста MPI.
+- [`crypto\mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L14580) — Освободить компоненты контекста MPI.
 
 ### Чтение состояния и параметров
 
@@ -362,9 +362,9 @@ Key wrapping защищает материал ключа для хранени�
 | `X`, `pos` | `X` — проверяемое целое; get_bit возвращает бит с номером `pos`, size — размер двоичного представления в байтах. |
 | `rounds`, `f_rng`, `p_rng` | Проверка простоты использует заданное число раундов и RNG с его состоянием. |
 
-- [`crypto\mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L28564) — Получить указанный бит MPI.
-- [`crypto\mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L28568)
-- [`crypto\mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L28588) — Получить полный размер значения MPI в байтах.
+- [`crypto\mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L12932) — Получить указанный бит MPI.
+- [`crypto\mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L9704)
+- [`crypto\mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L14595) — Получить полный размер значения MPI в байтах.
 
 ### Подготовка и сброс состояния
 
@@ -372,7 +372,7 @@ Key wrapping защищает материал ключа для хранени�
 
 `X` — выделенное место под MPI-объект; init подготавливает пустое целое.
 
-- [`crypto\mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L28566) — Инициализировать контекст MPI.
+- [`crypto\mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L14585) — Инициализировать контекст MPI.
 
 ### Настройки и обработчики
 
@@ -383,8 +383,8 @@ Key wrapping защищает материал ключа для хранени�
 | `X`, `z` | Lset записывает целочисленное значение `z` в MPI `X`. |
 | `pos`, `val` | `set_bit` задаёт бит `X` с номером `pos`; `val` равен 0 или 1. |
 
-- [`crypto\mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L28570) — Записать целое значение в MPI.
-- [`crypto\mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L28584) — Изменить заданный бит MPI.
+- [`crypto\mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L10433) — Записать целое значение в MPI.
+- [`crypto\mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L13415) — Изменить заданный бит MPI.
 
 <a id="purpose-session-identity"></a>
 ## Идентификаторы защищённого сеанса
@@ -393,6 +393,6 @@ Key wrapping защищает материал ключа для хранени�
 
 `session` — mbedtls_ssl_session, из которого запрашивается буфер `session` ID.
 
-- [`crypto\char`](../../docs/core_catalog/bindings/crypto.lm2#L27374) — Получить буфер идентификатора сеанса.
+- [`crypto\char`](../../docs/core_catalog/bindings/crypto.lm2#L14511) — Получить буфер идентификатора сеанса.
 
 [Все группы операторов](../operators.ru.md)

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Check Pages links with --check, regenerate sitemap.xml, or stage with --publish-to DIR."""
+"""Check or refresh source links, regenerate sitemap.xml, or stage with --publish-to DIR."""
 import argparse
+from collections import defaultdict
 from fnmatch import fnmatchcase
+import gzip
 import json
 from pathlib import Path
 import re
@@ -144,6 +146,96 @@ def check_jekyll_links(base):
     return len(checked)
 
 
+def adapter_source_links(base, refresh=False):
+    """Resolve method links to bodies and library links to their shared DATA tree."""
+    catalogue = ROOT / "docs/core_catalog"
+    index = json.loads(gzip.decompress((catalogue / "bindings/index.json.gz").read_bytes()))
+    named, libraries, sources = {}, defaultdict(dict), {}
+    for row in index["entries"].values():
+        source = Path("docs/core_catalog") / row["adapter_file"]
+        if source not in sources:
+            sources[source] = (ROOT / source).read_text(encoding="utf-8").splitlines()
+        # Public references retain their own spelling, but readers open the
+        # callable declaration beside its DATA rather than the alias at the end.
+        for field, line_field in (("public_path", "body_line"), ("alias_path", "body_line"),
+                                  ("body_path", "body_line"), ("prepared_binding_path", "prepared_line"),
+                                  ("data_path", "data_line"), ("library_path", "library_line")):
+            key, number = (source, row[field]), row[line_field]
+            if key in named and named[key] != number:
+                raise ValueError(f"Ambiguous adapter path: {row[field]}")
+            named[key] = number
+        number = row["body_line"]
+        if sources[source][number - 1].strip() != row["body_path"].rsplit("\\", 1)[-1] + ":":
+            raise ValueError(f"Regenerate the adapter index: {source}#L{number}")
+        component = re.sub(r"[^A-Za-z0-9_]", "_", row["component"])
+        libraries[source, component][row["package"]] = row["library_line"]
+
+    link = re.compile(r"\[([^\]\n]+)\]\(([^\s)]+)#(L|line-)([0-9]+)\)")
+    component_link = re.compile(r"(?:catalog|adapter_plans)/([A-Za-z0-9_]+)\.lmx|([A-Za-z0-9_]+)\.help\.lmx")
+    result = {"method_links": 0, "library_links": 0, "updated_links": 0, "changed_pages": 0}
+    errors, outputs = [], {}
+    pages = sorted(path for directory in ("html", "docs") for path in (ROOT / directory).rglob("*")
+                   if path.is_file() and path.suffix in (".md", ".html"))
+    for path in pages:
+        text = path.read_bytes().decode("utf-8")
+        # Mask fences without changing offsets, so only prose links are edited.
+        prose, fence = [], None
+        for line in text.splitlines(keepends=True):
+            marker = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+            hidden = fence is not None or marker is not None
+            if fence and marker and marker[1][0] == fence[0] and len(marker[1]) >= len(fence):
+                fence = None
+            elif not fence and marker:
+                fence = marker[1]
+            prose.append(re.sub(r"[^\r\n]", " ", line) if hidden else line)
+        relative_page, replacements = path.relative_to(ROOT), []
+        group = re.search(r"(?m)^(?:Группа|Group): `([^`]+)`", text)
+        for match in link.finditer("".join(prose)):
+            label, href, prefix, old_number = match.groups()
+            source = local_document(href, relative_page, base, reader=True)
+            if source not in sources:
+                continue
+            label = label.strip("` ")
+            number = named.get((source, label))
+            kind = "method_links"
+            if number is None:
+                kind = "library_links"
+                paragraph = text[text.rfind("\n\n", 0, match.start()) + 2:match.start()]
+                components = list(component_link.finditer(paragraph))
+                component = (components[-1][1] or components[-1][2]) if components else None
+                if component is None and path.parent.name == "reference":
+                    component = path.stem
+                candidates = libraries.get((source, component), {})
+                if label in candidates:
+                    number = candidates[label]
+                elif group and group[1] in candidates:
+                    number = candidates[group[1]]
+                elif len(set(candidates.values())) == 1:
+                    number = next(iter(candidates.values()))
+            if number is None:
+                errors.append(f"{relative_page}: cannot identify adapter link [{label}]({href})")
+                continue
+            result[kind] += 1
+            if int(old_number) != number:
+                if refresh:
+                    replacements.append((match.start(4), match.end(4), str(number)))
+                else:
+                    errors.append(f"{relative_page}: [{label}]({href}#{prefix}{old_number}) must use #{prefix}{number}")
+        if replacements:
+            for start, end, replacement in reversed(replacements):
+                text = text[:start] + replacement + text[end:]
+            outputs[path] = text
+            result["updated_links"] += len(replacements)
+    if errors:
+        details = "\n".join("  " + error for error in errors[:20])
+        raise ValueError(f"{len(errors)} adapter source links need attention; run --refresh-adapter-links:\n{details}")
+    # Plan the complete refresh before writing; an ambiguous link leaves pages intact.
+    for path, text in outputs.items():
+        path.write_bytes(text.encode("utf-8"))
+    result["changed_pages"] = len(outputs)
+    return result
+
+
 def linked_documents(seeds, base, filters=None):
     """Include reachable public files; LMX source and downloads remain literal."""
     published = {Path(name) for name in seeds
@@ -175,16 +267,19 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--publish-to", type=Path)
     mode.add_argument("--check", action="store_true", help="check linked files against Pages include/exclude rules without writing output")
+    mode.add_argument("--refresh-adapter-links", action="store_true", help="refresh method and library source anchors from the current grouped adapter index")
     args = parser.parse_args()
     output = args.publish_to
     sitemap_url, = [line.split(None, 1)[1] for line in (ROOT / "robots.txt").read_text().splitlines()
                     if line.startswith("Sitemap: ")]
     base = urljoin(sitemap_url, "./")
+    adapter_links = adapter_source_links(base, refresh=args.refresh_adapter_links)
     # Sync also regenerates sitemap.xml on bb/gitlab mirrors without --publish-to.
     # Validate every project-tree rebuild and staged copy against the same allowlist.
     count = check_jekyll_links(base)
-    if args.check:
+    if args.check or args.refresh_adapter_links:
         print(f"PASS: {count} linked files exist and are allowed by _config.yml")
+        print(json.dumps(adapter_links, ensure_ascii=False))
         return
     target = output or ROOT
     target.mkdir(parents=True, exist_ok=True)

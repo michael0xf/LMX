@@ -10,8 +10,8 @@ Group: `image\gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L70158) | Application windows, input, graphics and resource loading. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L3117) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L62738) | Application windows, input, graphics and resource loading. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2834) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-diagnostics"></a>
 ## Diagnostics and implementation information
@@ -31,33 +31,33 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 | `label`, `message`, `marker`, `string`, `text`, `length`, `len`, `bufSize` | Label/message text and length; for reads, bufSize bounds output storage and length returns actual length. |
 | `source`, `type`, `range`, `command_buffer` | Message source/type, named-object range or command buffer receiving the marker. |
 
-- [`image\gpu\InsertGPUDebugLabel`](../../docs/core_catalog/bindings/image.lm2#L78026) — Inserts an arbitrary string label into the command buffer callstream.
-- [`image\gpu\PopGPUDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L78033) — Ends the most-recently pushed debug group.
-- [`image\gpu\PushGPUDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L78035) — Begins a debug group with an arbitrary name.
-- [`image\gpu\glAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L78308)
-- [`image\gpu\glDeleteAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L78724)
-- [`image\gpu\glGenAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L79051)
-- [`image\gpu\glGetObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L79295)
-- [`image\gpu\glGetObjectLabelEXT`](../../docs/core_catalog/bindings/image.lm2#L79296)
-- [`image\gpu\glGetObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L79297)
-- [`image\gpu\glGetObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L79301)
-- [`image\gpu\glGetObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L79302)
-- [`image\gpu\glInsertEventMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L79630)
-- [`image\gpu\glIsAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L79642)
-- [`image\gpu\glLabelObjectEXT`](../../docs/core_catalog/bindings/image.lm2#L79699)
-- [`image\gpu\glObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L80081)
-- [`image\gpu\glObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L80082)
-- [`image\gpu\glObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L80083)
-- [`image\gpu\glObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L80084)
-- [`image\gpu\glPopDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L80172)
-- [`image\gpu\glPopDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L80173)
-- [`image\gpu\glPopGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L80174)
-- [`image\gpu\glPushDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L80377)
-- [`image\gpu\glPushDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L80378)
-- [`image\gpu\glPushGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L80379)
-- [`image\gpu\glStringMarkerGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L80624)
-- [`image\gpu\sg_pop_debug_group`](../../docs/core_catalog/bindings/image.lm2#L81725)
-- [`image\gpu\sg_push_debug_group`](../../docs/core_catalog/bindings/image.lm2#L81726)
+- [`image\gpu\InsertGPUDebugLabel`](../../docs/core_catalog/bindings/image.lm2#L26961) — Inserts an arbitrary string label into the command buffer callstream.
+- [`image\gpu\PopGPUDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L26918) — Ends the most-recently pushed debug group.
+- [`image\gpu\PushGPUDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L26950) — Begins a debug group with an arbitrary name.
+- [`image\gpu\glAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L30317)
+- [`image\gpu\glDeleteAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L8786)
+- [`image\gpu\glGenAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L3415)
+- [`image\gpu\glGetObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L18751)
+- [`image\gpu\glGetObjectLabelEXT`](../../docs/core_catalog/bindings/image.lm2#L18826)
+- [`image\gpu\glGetObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L18756)
+- [`image\gpu\glGetObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L7480)
+- [`image\gpu\glGetObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L7485)
+- [`image\gpu\glInsertEventMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L4650)
+- [`image\gpu\glIsAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L30322)
+- [`image\gpu\glLabelObjectEXT`](../../docs/core_catalog/bindings/image.lm2#L18709)
+- [`image\gpu\glObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L18457)
+- [`image\gpu\glObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L18462)
+- [`image\gpu\glObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L7425)
+- [`image\gpu\glObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L7430)
+- [`image\gpu\glPopDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L24797)
+- [`image\gpu\glPopDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L24802)
+- [`image\gpu\glPopGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L24807)
+- [`image\gpu\glPushDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L18488)
+- [`image\gpu\glPushDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L18493)
+- [`image\gpu\glPushGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L4655)
+- [`image\gpu\glStringMarkerGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L4639)
+- [`image\gpu\sg_pop_debug_group`](../../docs/core_catalog/bindings/image.lm2#L64447)
+- [`image\gpu\sg_push_debug_group`](../../docs/core_catalog/bindings/image.lm2#L65615)
 
 <a id="family-diagnostics-messages"></a>
 ### Receiving and controlling messages
@@ -72,28 +72,28 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 | `renderer`, `str`, `x`, `y` | Renderer, text and screen coordinates for debug printing. |
 | `fmt`, `varargs`, `filename`, `line_nr`, `tag`, `log_item`, `log_level` | Message format/arguments, file/line, subsystem and log item/level. |
 
-- [`image\gpu\RenderDebugText`](../../docs/core_catalog/bindings/image.lm2#L78052) — Draw debug text to an SDL_Renderer.
-- [`image\gpu\RenderDebugTextFormat`](../../docs/core_catalog/bindings/image.lm2#L78053) — Draw debug text to an SDL_Renderer.
-- [`image\gpu\glDebugMessageCallback`](../../docs/core_catalog/bindings/image.lm2#L78709)
-- [`image\gpu\glDebugMessageCallbackAMD`](../../docs/core_catalog/bindings/image.lm2#L78710)
-- [`image\gpu\glDebugMessageCallbackARB`](../../docs/core_catalog/bindings/image.lm2#L78711)
-- [`image\gpu\glDebugMessageCallbackKHR`](../../docs/core_catalog/bindings/image.lm2#L78712)
-- [`image\gpu\glDebugMessageControl`](../../docs/core_catalog/bindings/image.lm2#L78713)
-- [`image\gpu\glDebugMessageControlARB`](../../docs/core_catalog/bindings/image.lm2#L78714)
-- [`image\gpu\glDebugMessageControlKHR`](../../docs/core_catalog/bindings/image.lm2#L78715)
-- [`image\gpu\glDebugMessageEnableAMD`](../../docs/core_catalog/bindings/image.lm2#L78716)
-- [`image\gpu\glDebugMessageInsert`](../../docs/core_catalog/bindings/image.lm2#L78717)
-- [`image\gpu\glDebugMessageInsertAMD`](../../docs/core_catalog/bindings/image.lm2#L78718)
-- [`image\gpu\glDebugMessageInsertARB`](../../docs/core_catalog/bindings/image.lm2#L78719)
-- [`image\gpu\glDebugMessageInsertKHR`](../../docs/core_catalog/bindings/image.lm2#L78720)
-- [`image\gpu\glGetDebugMessageLog`](../../docs/core_catalog/bindings/image.lm2#L79153)
-- [`image\gpu\glGetDebugMessageLogAMD`](../../docs/core_catalog/bindings/image.lm2#L79154)
-- [`image\gpu\glGetDebugMessageLogARB`](../../docs/core_catalog/bindings/image.lm2#L79155)
-- [`image\gpu\glGetDebugMessageLogKHR`](../../docs/core_catalog/bindings/image.lm2#L79156)
-- [`image\gpu\glGetError`](../../docs/core_catalog/bindings/image.lm2#L79164)
-- [`image\gpu\sgl_context_error`](../../docs/core_catalog/bindings/image.lm2#L81814)
-- [`image\gpu\sgl_error`](../../docs/core_catalog/bindings/image.lm2#L81826)
-- [`image\gpu\slog_func`](../../docs/core_catalog/bindings/image.lm2#L81892)
+- [`image\gpu\RenderDebugText`](../../docs/core_catalog/bindings/image.lm2#L7295) — Draw debug text to an SDL_Renderer.
+- [`image\gpu\RenderDebugTextFormat`](../../docs/core_catalog/bindings/image.lm2#L7310) — Draw debug text to an SDL_Renderer.
+- [`image\gpu\glDebugMessageCallback`](../../docs/core_catalog/bindings/image.lm2#L5935)
+- [`image\gpu\glDebugMessageCallbackAMD`](../../docs/core_catalog/bindings/image.lm2#L5940)
+- [`image\gpu\glDebugMessageCallbackARB`](../../docs/core_catalog/bindings/image.lm2#L5945)
+- [`image\gpu\glDebugMessageCallbackKHR`](../../docs/core_catalog/bindings/image.lm2#L5950)
+- [`image\gpu\glDebugMessageControl`](../../docs/core_catalog/bindings/image.lm2#L22904)
+- [`image\gpu\glDebugMessageControlARB`](../../docs/core_catalog/bindings/image.lm2#L22909)
+- [`image\gpu\glDebugMessageControlKHR`](../../docs/core_catalog/bindings/image.lm2#L22914)
+- [`image\gpu\glDebugMessageEnableAMD`](../../docs/core_catalog/bindings/image.lm2#L18930)
+- [`image\gpu\glDebugMessageInsert`](../../docs/core_catalog/bindings/image.lm2#L24264)
+- [`image\gpu\glDebugMessageInsertAMD`](../../docs/core_catalog/bindings/image.lm2#L22674)
+- [`image\gpu\glDebugMessageInsertARB`](../../docs/core_catalog/bindings/image.lm2#L24269)
+- [`image\gpu\glDebugMessageInsertKHR`](../../docs/core_catalog/bindings/image.lm2#L24274)
+- [`image\gpu\glGetDebugMessageLog`](../../docs/core_catalog/bindings/image.lm2#L12060)
+- [`image\gpu\glGetDebugMessageLogAMD`](../../docs/core_catalog/bindings/image.lm2#L12008)
+- [`image\gpu\glGetDebugMessageLogARB`](../../docs/core_catalog/bindings/image.lm2#L12065)
+- [`image\gpu\glGetDebugMessageLogKHR`](../../docs/core_catalog/bindings/image.lm2#L12070)
+- [`image\gpu\glGetError`](../../docs/core_catalog/bindings/image.lm2#L24727)
+- [`image\gpu\sgl_context_error`](../../docs/core_catalog/bindings/image.lm2#L64855)
+- [`image\gpu\sgl_error`](../../docs/core_catalog/bindings/image.lm2#L64582)
+- [`image\gpu\slog_func`](../../docs/core_catalog/bindings/image.lm2#L63978)
 
 <a id="family-diagnostics-capabilities"></a>
 ### Drivers and capabilities
@@ -106,16 +106,16 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 | `driverControl`, `driverControls`, `num`, `size` | Driver-control ID or output list, capacity and returned count. |
 | `driverControlString`, `bufSize`, `length` | Control-description buffer, capacity and returned string length. |
 
-- [`image\gpu\GetGPUDriver`](../../docs/core_catalog/bindings/image.lm2#L77987) — Get the name of a built in GPU driver.
-- [`image\gpu\GetNumGPUDrivers`](../../docs/core_catalog/bindings/image.lm2#L77992) — Get the number of GPU drivers compiled into SDL.
-- [`image\gpu\GetNumRenderDrivers`](../../docs/core_catalog/bindings/image.lm2#L77993) — Get the number of 2D rendering drivers available for the current display.
-- [`image\gpu\GetRenderDriver`](../../docs/core_catalog/bindings/image.lm2#L78000) — Use this function to get the name of a built in 2D rendering driver.
-- [`image\gpu\glDisableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L78791)
-- [`image\gpu\glEnableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L78884)
-- [`image\gpu\glGetDriverControlStringQCOM`](../../docs/core_catalog/bindings/image.lm2#L79162)
-- [`image\gpu\glGetDriverControlsQCOM`](../../docs/core_catalog/bindings/image.lm2#L79163)
-- [`image\gpu\glGetString`](../../docs/core_catalog/bindings/image.lm2#L79417)
-- [`image\gpu\glGetStringi`](../../docs/core_catalog/bindings/image.lm2#L79418)
+- [`image\gpu\GetGPUDriver`](../../docs/core_catalog/bindings/image.lm2#L3298) — Get the name of a built in GPU driver.
+- [`image\gpu\GetNumGPUDrivers`](../../docs/core_catalog/bindings/image.lm2#L32737) — Get the number of GPU drivers compiled into SDL.
+- [`image\gpu\GetNumRenderDrivers`](../../docs/core_catalog/bindings/image.lm2#L32739) — Get the number of 2D rendering drivers available for the current display.
+- [`image\gpu\GetRenderDriver`](../../docs/core_catalog/bindings/image.lm2#L3303) — Use this function to get the name of a built in 2D rendering driver.
+- [`image\gpu\glDisableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L29612)
+- [`image\gpu\glEnableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L29617)
+- [`image\gpu\glGetDriverControlStringQCOM`](../../docs/core_catalog/bindings/image.lm2#L12097)
+- [`image\gpu\glGetDriverControlsQCOM`](../../docs/core_catalog/bindings/image.lm2#L7401)
+- [`image\gpu\glGetString`](../../docs/core_catalog/bindings/image.lm2#L30603)
+- [`image\gpu\glGetStringi`](../../docs/core_catalog/bindings/image.lm2#L30624)
 
 <a id="family-diagnostics-names"></a>
 ### Graphics-resource names
@@ -126,7 +126,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 | --- | --- |
 | `device`, `buffer`, `text` | SDL device, its buffer and debug name assigned to the buffer. |
 
-- [`image\gpu\SetGPUBufferName`](../../docs/core_catalog/bindings/image.lm2#L78076) — Sets an arbitrary string constant to label a buffer.
+- [`image\gpu\SetGPUBufferName`](../../docs/core_catalog/bindings/image.lm2#L27272) — Sets an arbitrary string constant to label a buffer.
 
 <a id="family-diagnostics-valid"></a>
 ### Subsystem validity
@@ -135,6 +135,6 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 No arguments: sg_isvalid reports whether the current Sokol graphics subsystem is initialized.
 
-- [`image\gpu\sg_isvalid`](../../docs/core_catalog/bindings/image.lm2#L81706)
+- [`image\gpu\sg_isvalid`](../../docs/core_catalog/bindings/image.lm2#L64422)
 
 [All operator groups](../operators.en.md) · [Graphics and GPU](image-gpu.en.md)

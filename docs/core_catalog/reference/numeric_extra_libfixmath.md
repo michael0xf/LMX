@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/numeric_extra_libfixmath.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\fixed](../bindings/number.lm2#L16664).
+Адаптеры: [number\fixed](../bindings/number.lm2#L14858).
 
 Версия: `snapshot aa19cbf9142c`.
 Записей: **54**; кандидатов вызова: **48**; scalar prototypes: **0**.

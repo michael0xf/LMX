@@ -10,11 +10,11 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| zip | [Справка](../../docs/core_catalog/bindings/archives_kuba_zip.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L269) | Создание, чтение и дополнение ZIP-архивов через дескриптор архива и явно открытую текущую запись. |
-| LZMA SDK | [Справка](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L3441) | Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. |
-| zlib | [Справка](../../docs/core_catalog/bindings/base_zlib.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L13469) | Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. |
-| xxHash | [Справка](../../docs/core_catalog/bindings/systems_lz4.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L1123) | Быстрое сжатие блоков без потерь. |
-| miniz | [Справка](../../docs/core_catalog/bindings/systems_miniz.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L9339) | Deflate, zlib-совместимое сжатие, ZIP и самостоятельные операции контрольных сумм. |
+| zip | [Справка](../../docs/core_catalog/bindings/archives_kuba_zip.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L242) | Создание, чтение и дополнение ZIP-архивов через дескриптор архива и явно открытую текущую запись. |
+| LZMA SDK | [Справка](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L3111) | Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. |
+| zlib | [Справка](../../docs/core_catalog/bindings/base_zlib.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L12116) | Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. |
+| xxHash | [Справка](../../docs/core_catalog/bindings/systems_lz4.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L1010) | Быстрое сжатие блоков без потерь. |
+| miniz | [Справка](../../docs/core_catalog/bindings/systems_miniz.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L8374) | Deflate, zlib-совместимое сжатие, ZIP и самостоятельные операции контрольных сумм. |
 
 <a id="purpose-checksums"></a>
 ## Контрольные суммы
@@ -29,24 +29,24 @@
 | `crc`, `crc1`, `crc2`, `op` | Предыдущая сумма при продолжении расчёта; для combine передают суммы двух частей и длину второй части, чтобы получить сумму их конкатенации. |
 | `arg1`, `arg2`, `arg3` | В безымянных объявлениях zlib позиции crc32_combine/adler32_combine означают сумму первой части, сумму второй и длину второй части; в crc32/adler32 — начальную сумму, буфер и его длину. |
 
-- [`archive\CPU_IsSupported_CRC32`](../../docs/core_catalog/bindings/archive.lm2#L19029)
-- [`archive\Crc64GenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L19044)
-- [`archive\Crc64Update`](../../docs/core_catalog/bindings/archive.lm2#L19045)
-- [`archive\CrcCalc`](../../docs/core_catalog/bindings/archive.lm2#L19046)
-- [`archive\CrcGenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L19047)
-- [`archive\CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L19048)
-- [`archive\crc32_combine`](../../docs/core_catalog/bindings/archive.lm2#L19417)
-- [`archive\crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L19418)
-- [`archive\crc32_combine_gen`](../../docs/core_catalog/bindings/archive.lm2#L19419)
-- [`archive\crc32_combine_gen64`](../../docs/core_catalog/bindings/archive.lm2#L19420)
-- [`archive\crc32_combine_op`](../../docs/core_catalog/bindings/archive.lm2#L19421) — Объединить CRC как `crc32_combine()`, используя `op`, полученный из `len2` через `crc32_combine_gen()`.
-- [`archive\crc32_z`](../../docs/core_catalog/bindings/archive.lm2#L19422) — Вычислить CRC-32 как `crc32()`, передав длину типа `size_t`.
-- [`archive\get_crc_table`](../../docs/core_catalog/bindings/archive.lm2#L19535)
-- [`archive\crc32`](../../docs/core_catalog/bindings/archive.lm2#L19416)
-- [`archive\mz_crc32`](../../docs/core_catalog/bindings/archive.lm2#L19653) — Получить начальное значение CRC-32 при `ptr = NULL`.
-- [`archive\z7_GetFunc_CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L19844)
-- [`archive\zip_entry_crc32`](../../docs/core_catalog/bindings/archive.lm2#L19884)
-- [`archive\zlib\crc32`](../../docs/core_catalog/bindings/archive.lm2#L15280) — Обновить и вернуть контрольную сумму CRC-32 по байтам `buf[0..len-1]`.
+- [`archive\CPU_IsSupported_CRC32`](../../docs/core_catalog/bindings/archive.lm2#L4515)
+- [`archive\Crc64GenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L4580)
+- [`archive\Crc64Update`](../../docs/core_catalog/bindings/archive.lm2#L3321)
+- [`archive\CrcCalc`](../../docs/core_catalog/bindings/archive.lm2#L4329)
+- [`archive\CrcGenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L5562)
+- [`archive\CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L3326)
+- [`archive\crc32_combine`](../../docs/core_catalog/bindings/archive.lm2#L12678)
+- [`archive\crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12683)
+- [`archive\crc32_combine_gen`](../../docs/core_catalog/bindings/archive.lm2#L12714)
+- [`archive\crc32_combine_gen64`](../../docs/core_catalog/bindings/archive.lm2#L12719)
+- [`archive\crc32_combine_op`](../../docs/core_catalog/bindings/archive.lm2#L12979) — Объединить CRC как `crc32_combine()`, используя `op`, полученный из `len2` через `crc32_combine_gen()`.
+- [`archive\crc32_z`](../../docs/core_catalog/bindings/archive.lm2#L12630) — Вычислить CRC-32 как `crc32()`, передав длину типа `size_t`.
+- [`archive\get_crc_table`](../../docs/core_catalog/bindings/archive.lm2#L12693)
+- [`archive\crc32`](../../docs/core_catalog/bindings/archive.lm2#L9467)
+- [`archive\mz_crc32`](../../docs/core_catalog/bindings/archive.lm2#L9472) — Получить начальное значение CRC-32 при `ptr = NULL`.
+- [`archive\z7_GetFunc_CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L5543)
+- [`archive\zip_entry_crc32`](../../docs/core_catalog/bindings/archive.lm2#L523)
+- [`archive\zlib\crc32`](../../docs/core_catalog/bindings/archive.lm2#L12655) — Обновить и вернуть контрольную сумму CRC-32 по байтам `buf[0..len-1]`.
 
 <a id="example-capi_bbee104113a18a45"></a>
 #### Пример: `archive\CrcCalc`
@@ -120,13 +120,13 @@ Examples:
 | `adler` | Предыдущая сумма при продолжении расчёта; для combine передают суммы двух частей и длину второй части, чтобы получить сумму их конкатенации. |
 | `arg1`, `arg2`, `arg3` | В безымянных объявлениях zlib позиции crc32_combine/adler32_combine означают сумму первой части, сумму второй и длину второй части; в crc32/adler32 — начальную сумму, буфер и его длину. |
 
-- [`archive\adler32_combine`](../../docs/core_catalog/bindings/archive.lm2#L19369)
-- [`archive\adler32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L19370)
-- [`archive\adler32_z`](../../docs/core_catalog/bindings/archive.lm2#L19371) — Вычислить Adler-32 как `adler32()`, передав длину типа `size_t`.
-- [`archive\adler32`](../../docs/core_catalog/bindings/archive.lm2#L19368)
-- [`archive\mz_adler32`](../../docs/core_catalog/bindings/archive.lm2#L19649) — Получить начальное значение Adler-32 при `ptr = NULL`.
-- [`archive\tdefl_get_adler32`](../../docs/core_catalog/bindings/archive.lm2#L19773)
-- [`archive\zlib\adler32`](../../docs/core_catalog/bindings/archive.lm2#L15270) — Обновить и вернуть контрольную сумму Adler-32 по байтам `buf[0..len-1]`.
+- [`archive\adler32_combine`](../../docs/core_catalog/bindings/archive.lm2#L12668)
+- [`archive\adler32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12673)
+- [`archive\adler32_z`](../../docs/core_catalog/bindings/archive.lm2#L12618) — Вычислить Adler-32 как `adler32()`, передав длину типа `size_t`.
+- [`archive\adler32`](../../docs/core_catalog/bindings/archive.lm2#L9450)
+- [`archive\mz_adler32`](../../docs/core_catalog/bindings/archive.lm2#L9455) — Получить начальное значение Adler-32 при `ptr = NULL`.
+- [`archive\tdefl_get_adler32`](../../docs/core_catalog/bindings/archive.lm2#L9569)
+- [`archive\zlib\adler32`](../../docs/core_catalog/bindings/archive.lm2#L12643) — Обновить и вернуть контрольную сумму Adler-32 по байтам `buf[0..len-1]`.
 
 ### Хеширование xxHash
 
@@ -135,25 +135,25 @@ Examples:
 | `input`, `length` | Байты, по которым вычисляется контрольная сумма, и их длина в байтах. Потоковый update добавляет эту порцию к ранее накопленному состоянию. |
 | `statePtr`, `seed`, `src_state`, `dst_state`, `hash`, `src`, `dst` | statePtr хранит потоковый хеш, seed задаёт начальное значение. copyState копирует состояние; canonical-преобразования переводят hash в переносимую байтовую запись и обратно. |
 
-- [`archive\XXH32`](../../docs/core_catalog/bindings/archive.lm2#L19292) — Вычислить 32-битный хеш `length` байтов по адресу `input`.
-- [`archive\XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L19293)
-- [`archive\XXH32_copyState`](../../docs/core_catalog/bindings/archive.lm2#L19294)
-- [`archive\XXH32_createState`](../../docs/core_catalog/bindings/archive.lm2#L19295)
-- [`archive\XXH32_digest`](../../docs/core_catalog/bindings/archive.lm2#L19296)
-- [`archive\XXH32_freeState`](../../docs/core_catalog/bindings/archive.lm2#L19297)
-- [`archive\XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L19298)
-- [`archive\XXH32_reset`](../../docs/core_catalog/bindings/archive.lm2#L19299)
-- [`archive\XXH32_update`](../../docs/core_catalog/bindings/archive.lm2#L19300)
-- [`archive\XXH64`](../../docs/core_catalog/bindings/archive.lm2#L19301) — Вычислить 64-битный хеш `len` байтов по адресу `input`; `seed` предсказуемо изменяет результат.
-- [`archive\XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L19302)
-- [`archive\XXH64_copyState`](../../docs/core_catalog/bindings/archive.lm2#L19303)
-- [`archive\XXH64_createState`](../../docs/core_catalog/bindings/archive.lm2#L19304)
-- [`archive\XXH64_digest`](../../docs/core_catalog/bindings/archive.lm2#L19305)
-- [`archive\XXH64_freeState`](../../docs/core_catalog/bindings/archive.lm2#L19306)
-- [`archive\XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L19307)
-- [`archive\XXH64_reset`](../../docs/core_catalog/bindings/archive.lm2#L19308)
-- [`archive\XXH64_update`](../../docs/core_catalog/bindings/archive.lm2#L19309)
-- [`archive\XXH_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L19310)
+- [`archive\XXH32`](../../docs/core_catalog/bindings/archive.lm2#L1739) — Вычислить 32-битный хеш `length` байтов по адресу `input`.
+- [`archive\XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L1796)
+- [`archive\XXH32_copyState`](../../docs/core_catalog/bindings/archive.lm2#L1971)
+- [`archive\XXH32_createState`](../../docs/core_catalog/bindings/archive.lm2#L1840)
+- [`archive\XXH32_digest`](../../docs/core_catalog/bindings/archive.lm2#L2049)
+- [`archive\XXH32_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2054)
+- [`archive\XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L2034)
+- [`archive\XXH32_reset`](../../docs/core_catalog/bindings/archive.lm2#L1807)
+- [`archive\XXH32_update`](../../docs/core_catalog/bindings/archive.lm2#L1533)
+- [`archive\XXH64`](../../docs/core_catalog/bindings/archive.lm2#L1726) — Вычислить 64-битный хеш `len` байтов по адресу `input`; `seed` предсказуемо изменяет результат.
+- [`archive\XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L1751)
+- [`archive\XXH64_copyState`](../../docs/core_catalog/bindings/archive.lm2#L1976)
+- [`archive\XXH64_createState`](../../docs/core_catalog/bindings/archive.lm2#L1845)
+- [`archive\XXH64_digest`](../../docs/core_catalog/bindings/archive.lm2#L2059)
+- [`archive\XXH64_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2064)
+- [`archive\XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L2039)
+- [`archive\XXH64_reset`](../../docs/core_catalog/bindings/archive.lm2#L1762)
+- [`archive\XXH64_update`](../../docs/core_catalog/bindings/archive.lm2#L1538)
+- [`archive\XXH_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2179)
 
 ### Хеширование SHA
 
@@ -162,15 +162,15 @@ Examples:
 | `data`, `size` | Байты, по которым вычисляется контрольная сумма, и их длина в байтах. Потоковый update добавляет эту порцию к ранее накопленному состоянию. |
 | `p`, `digest`, `algo` | Состояние SHA, буфер итогового digest и идентификатор варианта алгоритма там, где операция его принимает. |
 
-- [`archive\CPU_IsSupported_SHA`](../../docs/core_catalog/bindings/archive.lm2#L19033)
-- [`archive\CPU_IsSupported_SHA1`](../../docs/core_catalog/bindings/archive.lm2#L19034)
-- [`archive\CPU_IsSupported_SHA2`](../../docs/core_catalog/bindings/archive.lm2#L19035)
-- [`archive\CPU_IsSupported_SHA512`](../../docs/core_catalog/bindings/archive.lm2#L19036)
-- [`archive\Sha256Prepare`](../../docs/core_catalog/bindings/archive.lm2#L19264)
-- [`archive\Sha256_Final`](../../docs/core_catalog/bindings/archive.lm2#L19265)
-- [`archive\Sha256_Init`](../../docs/core_catalog/bindings/archive.lm2#L19266)
-- [`archive\Sha256_InitState`](../../docs/core_catalog/bindings/archive.lm2#L19267)
-- [`archive\Sha256_SetFunction`](../../docs/core_catalog/bindings/archive.lm2#L19268)
-- [`archive\Sha256_Update`](../../docs/core_catalog/bindings/archive.lm2#L19269)
+- [`archive\CPU_IsSupported_SHA`](../../docs/core_catalog/bindings/archive.lm2#L4535)
+- [`archive\CPU_IsSupported_SHA1`](../../docs/core_catalog/bindings/archive.lm2#L4540)
+- [`archive\CPU_IsSupported_SHA2`](../../docs/core_catalog/bindings/archive.lm2#L4545)
+- [`archive\CPU_IsSupported_SHA512`](../../docs/core_catalog/bindings/archive.lm2#L4550)
+- [`archive\Sha256Prepare`](../../docs/core_catalog/bindings/archive.lm2#L5568)
+- [`archive\Sha256_Final`](../../docs/core_catalog/bindings/archive.lm2#L5380)
+- [`archive\Sha256_Init`](../../docs/core_catalog/bindings/archive.lm2#L5219)
+- [`archive\Sha256_InitState`](../../docs/core_catalog/bindings/archive.lm2#L5224)
+- [`archive\Sha256_SetFunction`](../../docs/core_catalog/bindings/archive.lm2#L4408)
+- [`archive\Sha256_Update`](../../docs/core_catalog/bindings/archive.lm2#L4210)
 
 [Все группы операторов](../operators.ru.md) · [Архивы и сжатие](archive.ru.md)

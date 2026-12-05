@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/xlsxio_minizip.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [archive](../bindings/archive.lm2#L12166).
+Адаптеры: [archive](../bindings/archive.lm2#L10933).
 
 Версия: `classic MiniZip 1.1 Zip64 as shipped in zlib 1.4`.
 Записей: **77**; кандидатов вызова: **60**; scalar prototypes: **0**.

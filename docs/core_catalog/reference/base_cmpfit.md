@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/base_cmpfit.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\fit](../bindings/math.lm2#L2860).
+Адаптеры: [math\fit](../bindings/math.lm2#L2555).
 
 Версия: `1.5`.
 Записей: **4**; кандидатов вызова: **1**; scalar prototypes: **0**.

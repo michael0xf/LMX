@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/media_nestegg.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [video](../bindings/video.lm2#L2720).
+Адаптеры: [video](../bindings/video.lm2#L2467).
 
 Версия: `767aab25013acefbdcc6d68a2a7a2c9081303e3f`.
 Записей: **42**; кандидатов вызова: **38**; scalar prototypes: **0**.

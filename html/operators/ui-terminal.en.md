@@ -12,8 +12,8 @@ A terminal combines a byte stream, screen cells and keyboard events. A line edit
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libvterm | [Help](../../docs/core_catalog/bindings/systems_libvterm.help.lmx) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L15359) | A virtual-terminal parser consumes byte sequences without requiring a real terminal window. |
-| Isocline | [Help](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lmx) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L13844) | Interactive line editing exposes small character predicates for completion and syntax classification. |
+| libvterm | [Help](../../docs/core_catalog/bindings/systems_libvterm.help.lmx) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L13840) | A virtual-terminal parser consumes byte sequences without requiring a real terminal window. |
+| Isocline | [Help](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lmx) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L12487) | Interactive line editing exposes small character predicates for completion and syntax classification. |
 
 ## Contents
 
@@ -46,22 +46,22 @@ The following methods operate on the selected family’s state and data.
 | `completer`, `completer_arg`, `highlighter`, `highlighter_arg` | Completion and highlighting handlers for one readline_ex call, with their associated data. |
 | `s`, `pos`, `is_token_char`, `tokens` | The input string and token byte position. Is_token_char defines permitted characters; tokens is a NULL-terminated list of strings to test. |
 
-- [`ui\terminal\ic_add_completion`](../../docs/core_catalog/bindings/ui.lm2#L16862)
-- [`ui\terminal\ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L16863)
-- [`ui\terminal\ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L16864)
-- [`ui\terminal\ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L16865)
-- [`ui\terminal\ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L16876)
-- [`ui\terminal\ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L16877)
-- [`ui\terminal\ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L16878)
-- [`ui\terminal\ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L16879)
-- [`ui\terminal\ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L16880)
-- [`ui\terminal\ic_completion_input`](../../docs/core_catalog/bindings/ui.lm2#L16881)
-- [`ui\terminal\ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L16900)
-- [`ui\terminal\ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L16901)
-- [`ui\terminal\ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L16902)
-- [`ui\terminal\ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L16907)
-- [`ui\terminal\ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L16914) — Read input from the user using rich editing abilities.
-- [`ui\terminal\ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L16915)
+- [`ui\terminal\ic_add_completion`](../../docs/core_catalog/bindings/ui.lm2#L12965)
+- [`ui\terminal\ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L12978)
+- [`ui\terminal\ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L12833)
+- [`ui\terminal\ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L13001)
+- [`ui\terminal\ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L12817)
+- [`ui\terminal\ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L12847)
+- [`ui\terminal\ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L12868)
+- [`ui\terminal\ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L12852)
+- [`ui\terminal\ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L12944)
+- [`ui\terminal\ic_completion_input`](../../docs/core_catalog/bindings/ui.lm2#L12989)
+- [`ui\terminal\ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L13011)
+- [`ui\terminal\ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L13155)
+- [`ui\terminal\ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L13157)
+- [`ui\terminal\ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L12787)
+- [`ui\terminal\ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L13064) — Read input from the user using rich editing abilities.
+- [`ui\terminal\ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L12802)
 
 ### Settings and callbacks
 
@@ -73,9 +73,9 @@ Settings control subsequent work; a callback connects an event to an application
 | `fname`, `max_entries` | The history file and entry limit; fname = NULL disables disk persistence, while max_entries = -1 selects the default limit. |
 | `delay_ms` | The delay before showing a hint, in milliseconds. |
 
-- [`ui\terminal\ic_enable_history_duplicates`](../../docs/core_catalog/bindings/ui.lm2#L16890)
-- [`ui\terminal\ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L16918)
-- [`ui\terminal\ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L16919)
+- [`ui\terminal\ic_enable_history_duplicates`](../../docs/core_catalog/bindings/ui.lm2#L12533)
+- [`ui\terminal\ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L12579)
+- [`ui\terminal\ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L12666)
 
 <a id="purpose-styles"></a>
 ## Colors and attributes
@@ -92,10 +92,10 @@ Settings control subsequent work; a callback connects an event to an application
 | `screen`, `default_fg`, `default_bg`, `state` | The VTerm screen/state and input default foreground/background colors. |
 | `index`, `col` | The palette index and new VTermColor for that entry. |
 
-- [`ui\terminal\ic_enable_color`](../../docs/core_catalog/bindings/ui.lm2#L16886)
-- [`ui\terminal\vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L16994) — Similar to vterm_state_set_default_colors(), but also resets colours in the screen buffer(s)
-- [`ui\terminal\vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L17013)
-- [`ui\terminal\vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L17014)
+- [`ui\terminal\ic_enable_color`](../../docs/core_catalog/bindings/ui.lm2#L12513)
+- [`ui\terminal\vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L14390) — Similar to vterm_state_set_default_colors(), but also resets colours in the screen buffer(s)
+- [`ui\terminal\vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L14478)
+- [`ui\terminal\vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L14052)
 
 ### Completion and release
 
@@ -103,7 +103,7 @@ Completion operations close an exchange or release resources owned by an object.
 
 No arguments. Closes the style region opened by ic_style_open and restores the preceding style.
 
-- [`ui\terminal\ic_style_close`](../../docs/core_catalog/bindings/ui.lm2#L16927)
+- [`ui\terminal\ic_style_close`](../../docs/core_catalog/bindings/ui.lm2#L13159)
 
 ### Operations on working state
 
@@ -116,15 +116,15 @@ The following methods operate on the selected family’s state and data.
 | `col`, `idx`, `red`, `green`, `blue` | Color_indexed/rgb writes VTermColor to col from idx or input RGB components from 0 to 255. |
 | `screen`, `state` | Convert_color_to_rgb uses this screen/state palette and replaces col with its RGB value. |
 
-- [`ui\terminal\ic_style_def`](../../docs/core_catalog/bindings/ui.lm2#L16928) — Define or redefine a style.
-- [`ui\terminal\ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L16929)
-- [`ui\terminal\ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L16931)
-- [`ui\terminal\ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L16932)
-- [`ui\terminal\ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L16940)
-- [`ui\terminal\vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L16949) — Construct a new VTermColor instance representing an indexed color with the given index.
-- [`ui\terminal\vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L16951) — Constructs a new VTermColor instance representing the given RGB values.
-- [`ui\terminal\vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L16980) — Same as vterm_state_convert_color_to_rgb(), but takes a `screen` instead of a `state` instance.
-- [`ui\terminal\vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L16999) — Makes sure that the given color `col` is indeed an RGB colour.
+- [`ui\terminal\ic_style_def`](../../docs/core_catalog/bindings/ui.lm2#L13131) — Define or redefine a style.
+- [`ui\terminal\ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L13021)
+- [`ui\terminal\ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L12602)
+- [`ui\terminal\ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12614)
+- [`ui\terminal\ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L13120)
+- [`ui\terminal\vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L14256) — Construct a new VTermColor instance representing an indexed color with the given index.
+- [`ui\terminal\vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L14270) — Constructs a new VTermColor instance representing the given RGB values.
+- [`ui\terminal\vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L14378) — Same as vterm_state_convert_color_to_rgb(), but takes a `screen` instead of a `state` instance.
+- [`ui\terminal\vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L14450) — Makes sure that the given color `col` is indeed an RGB colour.
 
 ### State and parameter queries
 
@@ -138,13 +138,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 Ic_term_get_color_bits takes no arguments and returns the terminal’s supported color depth.
 
-- [`ui\terminal\ic_term_get_color_bits`](../../docs/core_catalog/bindings/ui.lm2#L16935)
-- [`ui\terminal\vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L16950)
-- [`ui\terminal\vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L16954)
-- [`ui\terminal\vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L16984)
-- [`ui\terminal\vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L17004)
-- [`ui\terminal\vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L17006)
-- [`ui\terminal\vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L17007)
+- [`ui\terminal\ic_term_get_color_bits`](../../docs/core_catalog/bindings/ui.lm2#L13151)
+- [`ui\terminal\vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L14325)
+- [`ui\terminal\vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L14292)
+- [`ui\terminal\vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L14179)
+- [`ui\terminal\vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L14473)
+- [`ui\terminal\vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L14047)
+- [`ui\terminal\vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L14138)
 
 <a id="purpose-text"></a>
 ## Text and characters
@@ -162,19 +162,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `vt` | The terminal whose UTF-8 mode is queried. |
 | `screen`, `chars`, `len`, `rect`, `str` | Code points or UTF-8 are extracted from the screen rectangle into chars or str. Len is capacity in uint32_t elements for chars and bytes for str; the result reports required length. No terminating NUL is appended. |
 
-- [`ui\terminal\ic_char_is_digit`](../../docs/core_catalog/bindings/ui.lm2#L16867)
-- [`ui\terminal\ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L16868)
-- [`ui\terminal\ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L16869)
-- [`ui\terminal\ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L16870)
-- [`ui\terminal\ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L16871)
-- [`ui\terminal\ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L16872)
-- [`ui\terminal\ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L16873)
-- [`ui\terminal\ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L16874)
-- [`ui\terminal\ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L16875)
-- [`ui\terminal\ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L16904)
-- [`ui\terminal\vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L16957)
-- [`ui\terminal\vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L16987)
-- [`ui\terminal\vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L16988)
+- [`ui\terminal\ic_char_is_digit`](../../docs/core_catalog/bindings/ui.lm2#L12677)
+- [`ui\terminal\ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L12682)
+- [`ui\terminal\ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L12687)
+- [`ui\terminal\ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L12692)
+- [`ui\terminal\ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L12697)
+- [`ui\terminal\ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L12702)
+- [`ui\terminal\ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L12707)
+- [`ui\terminal\ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L12712)
+- [`ui\terminal\ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L12717)
+- [`ui\terminal\ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L12760)
+- [`ui\terminal\vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L14505)
+- [`ui\terminal\vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L14218)
+- [`ui\terminal\vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L14231)
 
 <a id="example-capi_431c8368cb0a34c1"></a>
 #### Example: `ui\terminal\ic_char_is_digit`
@@ -219,10 +219,10 @@ The following methods operate on the selected family’s state and data.
 | `is_token_char`, `token` | Match_token checks token equality using boundaries defined by is_token_char. |
 | `vt`, `c`, `mod` | Keyboard_unichar sends entered code point c to the terminal with modifier mask mod. |
 
-- [`ui\terminal\ic_match_token`](../../docs/core_catalog/bindings/ui.lm2#L16908)
-- [`ui\terminal\ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L16909)
-- [`ui\terminal\ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L16910)
-- [`ui\terminal\vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L16962)
+- [`ui\terminal\ic_match_token`](../../docs/core_catalog/bindings/ui.lm2#L12774)
+- [`ui\terminal\ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L12728)
+- [`ui\terminal\ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L12733)
+- [`ui\terminal\vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L14244)
 
 ### Settings and callbacks
 
@@ -230,7 +230,7 @@ Settings control subsequent work; a callback connects an event to an application
 
 Vt selects the terminal; is_utf8 enables or disables UTF-8 parsing of incoming text.
 
-- [`ui\terminal\vterm_set_utf8`](../../docs/core_catalog/bindings/ui.lm2#L16998)
+- [`ui\terminal\vterm_set_utf8`](../../docs/core_catalog/bindings/ui.lm2#L13981)
 
 <a id="purpose-screen"></a>
 ## Screen and output
@@ -248,19 +248,19 @@ The following methods operate on the selected family’s state and data.
 | `dest`, `src`, `copycell`, `user` | Input destination/source rectangles; copycell copies individual cells and receives user. |
 | `screen` | Flush_damage reports accumulated screen changes to the registered handler. |
 
-- [`ui\terminal\ic_print`](../../docs/core_catalog/bindings/ui.lm2#L16911)
-- [`ui\terminal\ic_printf`](../../docs/core_catalog/bindings/ui.lm2#L16912)
-- [`ui\terminal\ic_println`](../../docs/core_catalog/bindings/ui.lm2#L16913)
-- [`ui\terminal\ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L16934)
-- [`ui\terminal\ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L16942)
-- [`ui\terminal\ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L16943)
-- [`ui\terminal\ic_term_writef`](../../docs/core_catalog/bindings/ui.lm2#L16944)
-- [`ui\terminal\ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L16945)
-- [`ui\terminal\ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L16946)
-- [`ui\terminal\vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L16952)
-- [`ui\terminal\vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L16958)
-- [`ui\terminal\vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L16972)
-- [`ui\terminal\vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L16983)
+- [`ui\terminal\ic_print`](../../docs/core_catalog/bindings/ui.lm2#L13074)
+- [`ui\terminal\ic_printf`](../../docs/core_catalog/bindings/ui.lm2#L12649)
+- [`ui\terminal\ic_println`](../../docs/core_catalog/bindings/ui.lm2#L13079)
+- [`ui\terminal\ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L13163)
+- [`ui\terminal\ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L12880)
+- [`ui\terminal\ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L13089)
+- [`ui\terminal\ic_term_writef`](../../docs/core_catalog/bindings/ui.lm2#L12654)
+- [`ui\terminal\ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L13094)
+- [`ui\terminal\ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L12885)
+- [`ui\terminal\vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L13891)
+- [`ui\terminal\vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L14204)
+- [`ui\terminal\vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L14192)
+- [`ui\terminal\vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L14345)
 
 <a id="example-capi_1c04d5e5b12cc7e6"></a>
 #### Example: `ui\terminal\vterm_input_write`
@@ -305,10 +305,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `vt` | The terminal whose output-buffer used, free or total byte capacity is queried. |
 | `screen`, `pos`, `cell` | Get_cell reads screen cell pos and writes its description to cell. |
 
-- [`ui\terminal\vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L16969)
-- [`ui\terminal\vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L16970)
-- [`ui\terminal\vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L16971)
-- [`ui\terminal\vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L16986)
+- [`ui\terminal\vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L14530)
+- [`ui\terminal\vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L14535)
+- [`ui\terminal\vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L14540)
+- [`ui\terminal\vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L14126)
 
 ### Settings and callbacks
 
@@ -319,7 +319,7 @@ Settings control subsequent work; a callback connects an event to an application
 | `vt` | The terminal whose output bytes are delivered to the handler. |
 | `func`, `user` | The callback receives output bytes, their length and user instead of buffering those bytes for output_read. |
 
-- [`ui\terminal\vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L16973)
+- [`ui\terminal\vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L14065)
 
 <a id="purpose-input"></a>
 ## Input and events
@@ -333,11 +333,11 @@ The input stream is parsed into keys, events and control sequences.
 | `button`, `pressed` | The mouse-button number and new state: true is pressed; false is released. |
 | `row`, `col` | The input mouse position in terminal-cell rows and columns. |
 
-- [`ui\terminal\vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L16959)
-- [`ui\terminal\vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L16960)
-- [`ui\terminal\vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L16961)
-- [`ui\terminal\vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L16963)
-- [`ui\terminal\vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L16964)
+- [`ui\terminal\vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L14510)
+- [`ui\terminal\vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L14113)
+- [`ui\terminal\vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L14515)
+- [`ui\terminal\vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L13995)
+- [`ui\terminal\vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L14034)
 
 <a id="purpose-cursor"></a>
 ## Cursor and movement
@@ -350,9 +350,9 @@ The cursor defines the current position; movement operations respect line or scr
 | `downward`, `rightward`, `moverect`, `eraserect`, `user` | Scroll_rect moves rect contents by the given rows/columns. Moverect moves retained content; eraserect clears the exposed area; both receive user. |
 | `state`, `cursorpos` | Get_cursorpos writes state’s current cursor position to cursorpos. |
 
-- [`ui\terminal\vterm_rect_move`](../../docs/core_catalog/bindings/ui.lm2#L16979)
-- [`ui\terminal\vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L16996)
-- [`ui\terminal\vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L17003)
+- [`ui\terminal\vterm_rect_move`](../../docs/core_catalog/bindings/ui.lm2#L14008)
+- [`ui\terminal\vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L13877)
+- [`ui\terminal\vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L14461)
 
 <a id="purpose-session"></a>
 ## Terminal session and sizes
@@ -374,26 +374,26 @@ The following methods operate on the selected family’s state and data.
 | `a`, `b`, `r`, `p` | Input positions to compare, or rectangle r and position p for a containment test. |
 | `state`, `mask`, `frag` | State receives focus notifications or sends a selection. Mask selects the selection kind; frag holds bytes and first/last-fragment flags. |
 
-- [`ui\terminal\ic_async_stop`](../../docs/core_catalog/bindings/ui.lm2#L16866)
-- [`ui\terminal\ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L16898)
-- [`ui\terminal\ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L16899)
-- [`ui\terminal\ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L16905)
-- [`ui\terminal\ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L16924)
-- [`ui\terminal\ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L16925)
-- [`ui\terminal\ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L16926)
-- [`ui\terminal\ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L16930)
-- [`ui\terminal\ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L16933)
-- [`ui\terminal\ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L16937)
-- [`ui\terminal\ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L16939)
-- [`ui\terminal\ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L16941)
-- [`ui\terminal\vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L16947)
-- [`ui\terminal\vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L16967)
-- [`ui\terminal\vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L16968)
-- [`ui\terminal\vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L16977)
-- [`ui\terminal\vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L16978)
-- [`ui\terminal\vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L17000)
-- [`ui\terminal\vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L17001)
-- [`ui\terminal\vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L17010)
+- [`ui\terminal\ic_async_stop`](../../docs/core_catalog/bindings/ui.lm2#L12895)
+- [`ui\terminal\ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L12747)
+- [`ui\terminal\ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L13033)
+- [`ui\terminal\ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L13105)
+- [`ui\terminal\ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L13110)
+- [`ui\terminal\ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L12954)
+- [`ui\terminal\ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L13084)
+- [`ui\terminal\ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L12553)
+- [`ui\terminal\ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L13161)
+- [`ui\terminal\ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L12558)
+- [`ui\terminal\ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L12563)
+- [`ui\terminal\ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L12568)
+- [`ui\terminal\vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L14335)
+- [`ui\terminal\vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L14520)
+- [`ui\terminal\vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L14525)
+- [`ui\terminal\vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L14282)
+- [`ui\terminal\vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L14313)
+- [`ui\terminal\vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L14412)
+- [`ui\terminal\vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L14417)
+- [`ui\terminal\vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L14101)
 
 ### Settings and callbacks
 
@@ -411,34 +411,34 @@ Settings control subsequent work; a callback connects an event to an application
 | `buffer`, `buflen` | The selection-transfer work buffer and its byte capacity. |
 | `prop`, `val` | Set_termprop takes a property ID and an input value of the matching type. |
 
-- [`ui\terminal\ic_enable_auto_tab`](../../docs/core_catalog/bindings/ui.lm2#L16882)
-- [`ui\terminal\ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L16883)
-- [`ui\terminal\ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L16884)
-- [`ui\terminal\ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L16885)
-- [`ui\terminal\ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L16887)
-- [`ui\terminal\ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L16888)
-- [`ui\terminal\ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L16889)
-- [`ui\terminal\ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L16891)
-- [`ui\terminal\ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L16892)
-- [`ui\terminal\ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L16893)
-- [`ui\terminal\ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L16916) — Set the default completion handler.
-- [`ui\terminal\ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L16917)
-- [`ui\terminal\ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L16920)
-- [`ui\terminal\ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L16921)
-- [`ui\terminal\ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L16922)
-- [`ui\terminal\ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L16923)
-- [`ui\terminal\vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L16975)
-- [`ui\terminal\vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L16976)
-- [`ui\terminal\vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L16981)
-- [`ui\terminal\vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L16982)
-- [`ui\terminal\vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L16992)
-- [`ui\terminal\vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L16993)
-- [`ui\terminal\vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L16995)
-- [`ui\terminal\vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L17011)
-- [`ui\terminal\vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L17012)
-- [`ui\terminal\vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L17015)
-- [`ui\terminal\vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L17016)
-- [`ui\terminal\vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L17017)
+- [`ui\terminal\ic_enable_auto_tab`](../../docs/core_catalog/bindings/ui.lm2#L12493)
+- [`ui\terminal\ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L12498)
+- [`ui\terminal\ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L12503)
+- [`ui\terminal\ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L12508)
+- [`ui\terminal\ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L12518)
+- [`ui\terminal\ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L12523)
+- [`ui\terminal\ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L12528)
+- [`ui\terminal\ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L12538)
+- [`ui\terminal\ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L12543)
+- [`ui\terminal\ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L12548)
+- [`ui\terminal\ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L12626) — Set the default completion handler.
+- [`ui\terminal\ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L12637)
+- [`ui\terminal\ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L12929)
+- [`ui\terminal\ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L12934)
+- [`ui\terminal\ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L13054)
+- [`ui\terminal\ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L12590)
+- [`ui\terminal\vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L14557)
+- [`ui\terminal\vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L13914)
+- [`ui\terminal\vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L13926)
+- [`ui\terminal\vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L13903)
+- [`ui\terminal\vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L14367)
+- [`ui\terminal\vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L14088)
+- [`ui\terminal\vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L14402)
+- [`ui\terminal\vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L13948)
+- [`ui\terminal\vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L14439)
+- [`ui\terminal\vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L14165)
+- [`ui\terminal\vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L14150)
+- [`ui\terminal\vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L14490)
 
 ### Completion and release
 
@@ -446,8 +446,8 @@ Completion operations close an exchange or release resources owned by an object.
 
 P is isocline-allocated memory for ic_free. Vt is the terminal to release with vterm_free.
 
-- [`ui\terminal\ic_free`](../../docs/core_catalog/bindings/ui.lm2#L16894)
-- [`ui\terminal\vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L16953)
+- [`ui\terminal\ic_free`](../../docs/core_catalog/bindings/ui.lm2#L13043)
+- [`ui\terminal\vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L14500)
 
 ### State and parameter queries
 
@@ -462,20 +462,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `rowsp`, `colsp`, `rows`, `cols` | Get_size writes row/column counts through rowsp/colsp; set_size takes new rows/cols values. |
 | `pos`, `row` | The cell position for is_eol or row index for get_lineinfo. |
 
-- [`ui\terminal\ic_get_continuation_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L16895)
-- [`ui\terminal\ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L16896)
-- [`ui\terminal\ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L16897)
-- [`ui\terminal\vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L16948)
-- [`ui\terminal\vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L16955)
-- [`ui\terminal\vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L16956)
-- [`ui\terminal\vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L16974)
-- [`ui\terminal\vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L16985)
-- [`ui\terminal\vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L16989)
-- [`ui\terminal\vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L16990)
-- [`ui\terminal\vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L16997)
-- [`ui\terminal\vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L17002)
-- [`ui\terminal\vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L17005)
-- [`ui\terminal\vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L17008)
+- [`ui\terminal\ic_get_continuation_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L12900)
+- [`ui\terminal\ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L12905)
+- [`ui\terminal\ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L12949)
+- [`ui\terminal\vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L14579)
+- [`ui\terminal\vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L14302)
+- [`ui\terminal\vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L14569)
+- [`ui\terminal\vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L14545)
+- [`ui\terminal\vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L14350)
+- [`ui\terminal\vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L14355)
+- [`ui\terminal\vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L14077)
+- [`ui\terminal\vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L14020)
+- [`ui\terminal\vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L14422)
+- [`ui\terminal\vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L13970)
+- [`ui\terminal\vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L14427)
 
 ### State preparation and reset
 
@@ -490,13 +490,13 @@ Creation and initialization prepare working state; reset returns it to the start
 
 Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
-- [`ui\terminal\ic_init_custom_alloc`](../../docs/core_catalog/bindings/ui.lm2#L16903)
-- [`ui\terminal\ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L16906)
-- [`ui\terminal\ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L16936)
-- [`ui\terminal\ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L16938)
-- [`ui\terminal\vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L16965)
-- [`ui\terminal\vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L16966)
-- [`ui\terminal\vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L16991)
-- [`ui\terminal\vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L17009)
+- [`ui\terminal\ic_init_custom_alloc`](../../docs/core_catalog/bindings/ui.lm2#L12918)
+- [`ui\terminal\ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L13142)
+- [`ui\terminal\ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L13165)
+- [`ui\terminal\ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L13167)
+- [`ui\terminal\vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L13847)
+- [`ui\terminal\vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L13861)
+- [`ui\terminal\vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L13937)
+- [`ui\terminal\vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L13959)
 
 [All operator groups](../operators.en.md)

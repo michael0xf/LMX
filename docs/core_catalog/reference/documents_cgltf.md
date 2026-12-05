@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/documents_cgltf.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\scene](../bindings/image.lm2#L89732).
+Адаптеры: [image\scene](../bindings/image.lm2#L80689).
 
 Версия: `v1.15`.
 Записей: **206**; кандидатов вызова: **39**; scalar prototypes: **0**.

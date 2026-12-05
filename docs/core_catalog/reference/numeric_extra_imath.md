@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/numeric_extra_imath.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\bigint](../bindings/number.lm2#L9).
+Адаптеры: [number\bigint](../bindings/number.lm2#L6).
 
 Версия: `snapshot b7271d046214`.
 Записей: **118**; кандидатов вызова: **118**; scalar prototypes: **0**.

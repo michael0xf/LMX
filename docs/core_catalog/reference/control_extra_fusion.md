@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/control_extra_fusion.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [sensor](../bindings/sensor.lm2#L8).
+Адаптеры: [sensor](../bindings/sensor.lm2#L5).
 
 Версия: `snapshot a8d7224f36a0`.
 Записей: **56**; кандидатов вызова: **56**; scalar prototypes: **4**.

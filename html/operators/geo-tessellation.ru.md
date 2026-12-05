@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libtess2 | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L6962) | Тесселяция многоугольников формирует вершины и индексы элементов по выбранному правилу заполнения контуров (winding rule). |
+| libtess2 | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L6297) | Тесселяция многоугольников формирует вершины и индексы элементов по выбранному правилу заполнения контуров (winding rule). |
 
 <a id="purpose-projection"></a>
 ## Контуры и результат тесселяции
@@ -27,17 +27,17 @@
 | `vertexSize`, `normal` | Число координат выходной вершины (2/3) и нормаль плоскости; нулевой указатель позволяет вычислить нормаль. |
 | `option`, `value` | Параметр алгоритма и 0/1 для его выключения/включения. |
 
-- [`geo\tessellation\tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L7177) — Добавить контур для тесселяции.
-- [`geo\tessellation\tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L7178) — Удалить тесселятор.
-- [`geo\tessellation\tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L7179) — Получить число элементов результата тесселяции.
-- [`geo\tessellation\tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L7180) — Получить указатель на первый элемент.
-- [`geo\tessellation\tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L7181)
-- [`geo\tessellation\tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L7182) — Получить число вершин результата тесселяции.
-- [`geo\tessellation\tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L7183) — Получить указатель на первый индекс вершины.
-- [`geo\tessellation\tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L7184) — Получить указатель на первую координату первой вершины.
-- [`geo\tessellation\tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L7185) — Создать тесселятор.
-- [`geo\tessellation\tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L7186) — Включить или отключить дополнительные параметры тесселяции.
-- [`geo\tessellation\tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L7187) — Выполнить тесселяцию контуров.
+- [`geo\tessellation\tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L6336) — Добавить контур для тесселяции.
+- [`geo\tessellation\tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L6357) — Удалить тесселятор.
+- [`geo\tessellation\tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L6362) — Получить число элементов результата тесселяции.
+- [`geo\tessellation\tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L6367) — Получить указатель на первый элемент.
+- [`geo\tessellation\tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L6372)
+- [`geo\tessellation\tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L6377) — Получить число вершин результата тесселяции.
+- [`geo\tessellation\tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L6382) — Получить указатель на первый индекс вершины.
+- [`geo\tessellation\tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L6387) — Получить указатель на первую координату первой вершины.
+- [`geo\tessellation\tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L6347) — Создать тесселятор.
+- [`geo\tessellation\tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L6305) — Включить или отключить дополнительные параметры тесселяции.
+- [`geo\tessellation\tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L6321) — Выполнить тесселяцию контуров.
 
 <a id="example-capi_91d3e09bf582cb8b"></a>
 ### Пример: `geo\tessellation\tessGetElementCount`

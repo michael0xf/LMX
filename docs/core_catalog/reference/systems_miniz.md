@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/systems_miniz.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [archive](../bindings/archive.lm2#L9339).
+Адаптеры: [archive](../bindings/archive.lm2#L8374).
 
 Версия: `3.1.2`.
 Записей: **165**; кандидатов вызова: **134**; scalar prototypes: **0**.

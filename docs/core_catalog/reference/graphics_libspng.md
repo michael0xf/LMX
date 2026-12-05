@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/graphics_libspng.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L82815).
+Адаптеры: [image](../bindings/image.lm2#L74427).
 
 Версия: `v0.7.4`.
 Записей: **71**; кандидатов вызова: **64**; scalar prototypes: **0**.

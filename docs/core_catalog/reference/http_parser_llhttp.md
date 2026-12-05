@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/http_parser_llhttp.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net\http](../bindings/net.lm2#L21390).
+Адаптеры: [net\http](../bindings/net.lm2#L19346).
 
 Версия: `9.4.4`.
 Записей: **45**; кандидатов вызова: **38**; scalar prototypes: **0**.

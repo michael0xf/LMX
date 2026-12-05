@@ -12,8 +12,8 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| mint | [Help](../../docs/core_catalog/bindings/tensors_mint.help.lmx) | [Adapters](../../docs/core_catalog/bindings/tensor.lm2#L6) | A compact tensor and inference implementation whose shape metadata describes the number of scalar elements. |
-| utensil | [Help](../../docs/core_catalog/bindings/tensors_utensil.help.lmx) | [Adapters](../../docs/core_catalog/bindings/tensor.lm2#L1070) | Tensor operations and neural-network utilities include a CPU mean-squared-error reduction with an optional gradient destination. |
+| mint | [Help](../../docs/core_catalog/bindings/tensors_mint.help.lmx) | [Adapters](../../docs/core_catalog/bindings/tensor.lm2#L3) | A compact tensor and inference implementation whose shape metadata describes the number of scalar elements. |
+| utensil | [Help](../../docs/core_catalog/bindings/tensors_utensil.help.lmx) | [Adapters](../../docs/core_catalog/bindings/tensor.lm2#L965) | Tensor operations and neural-network utilities include a CPU mean-squared-error reduction with an optional gradient destination. |
 
 ## Contents
 
@@ -37,18 +37,18 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 | `dev` | CPU/GPU storage/compute device for the new or transferred tensor. |
 | `data`, `in`, `out` | Initial values or tensor read/write streams. |
 
-- [`tensor\ut_metal_ctx`](../../docs/core_catalog/bindings/tensor.lm2#L3243)
-- [`tensor\ut_to_device`](../../docs/core_catalog/bindings/tensor.lm2#L3266)
-- [`tensor\ut_sync_gpu`](../../docs/core_catalog/bindings/tensor.lm2#L3264)
-- [`tensor\ut_sync_cpu`](../../docs/core_catalog/bindings/tensor.lm2#L3263)
-- [`tensor\ut_retain`](../../docs/core_catalog/bindings/tensor.lm2#L3253)
-- [`tensor\ut_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L3185)
-- [`tensor\ut_clone`](../../docs/core_catalog/bindings/tensor.lm2#L3193)
-- [`tensor\ut_free`](../../docs/core_catalog/bindings/tensor.lm2#L3213)
-- [`tensor\ut_from_data`](../../docs/core_catalog/bindings/tensor.lm2#L3214)
-- [`tensor\ut_linear_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L3226)
-- [`tensor\ut_linear_free`](../../docs/core_catalog/bindings/tensor.lm2#L3229)
-- [`tensor\ut_shape_new`](../../docs/core_catalog/bindings/tensor.lm2#L3259)
+- [`tensor\ut_metal_ctx`](../../docs/core_catalog/bindings/tensor.lm2#L1493)
+- [`tensor\ut_to_device`](../../docs/core_catalog/bindings/tensor.lm2#L1333)
+- [`tensor\ut_sync_gpu`](../../docs/core_catalog/bindings/tensor.lm2#L1907)
+- [`tensor\ut_sync_cpu`](../../docs/core_catalog/bindings/tensor.lm2#L1902)
+- [`tensor\ut_retain`](../../docs/core_catalog/bindings/tensor.lm2#L1897)
+- [`tensor\ut_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1101)
+- [`tensor\ut_clone`](../../docs/core_catalog/bindings/tensor.lm2#L1887)
+- [`tensor\ut_free`](../../docs/core_catalog/bindings/tensor.lm2#L1892)
+- [`tensor\ut_from_data`](../../docs/core_catalog/bindings/tensor.lm2#L1115)
+- [`tensor\ut_linear_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L974)
+- [`tensor\ut_linear_free`](../../docs/core_catalog/bindings/tensor.lm2#L1677)
+- [`tensor\ut_shape_new`](../../docs/core_catalog/bindings/tensor.lm2#L1073)
 
 <a id="purpose-shape"></a>
 ## Shapes and axis permutations
@@ -62,18 +62,18 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 | `axis`, `axes`, `num_axes`, `starts`, `ends`, `steps` | Selected axes, axis count, slice bounds and strides. |
 | `target_height`, `target_width`, `splits`, `n_split` | Resized image dimensions or split lengths and split count. |
 
-- [`tensor\ut_index`](../../docs/core_catalog/bindings/tensor.lm2#L3220)
-- [`tensor\ut_view`](../../docs/core_catalog/bindings/tensor.lm2#L3268)
-- [`tensor\mt_concat`](../../docs/core_catalog/bindings/tensor.lm2#L3134)
-- [`tensor\mt_image_resize`](../../docs/core_catalog/bindings/tensor.lm2#L3139)
-- [`tensor\mt_tensor_permute_dims`](../../docs/core_catalog/bindings/tensor.lm2#L3173)
-- [`tensor\mt_tensor_reshape_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L3175)
-- [`tensor\mt_tensor_slice`](../../docs/core_catalog/bindings/tensor.lm2#L3176)
-- [`tensor\mt_tensor_split`](../../docs/core_catalog/bindings/tensor.lm2#L3177)
-- [`tensor\mt_tensor_squeeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L3178)
-- [`tensor\mt_tensor_unsqueeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L3179)
-- [`tensor\ut_reshape`](../../docs/core_catalog/bindings/tensor.lm2#L3252)
-- [`tensor\ut_transpose`](../../docs/core_catalog/bindings/tensor.lm2#L3267)
+- [`tensor\ut_index`](../../docs/core_catalog/bindings/tensor.lm2#L1127)
+- [`tensor\ut_view`](../../docs/core_catalog/bindings/tensor.lm2#L1309)
+- [`tensor\mt_concat`](../../docs/core_catalog/bindings/tensor.lm2#L131)
+- [`tensor\mt_image_resize`](../../docs/core_catalog/bindings/tensor.lm2#L143)
+- [`tensor\mt_tensor_permute_dims`](../../docs/core_catalog/bindings/tensor.lm2#L478)
+- [`tensor\mt_tensor_reshape_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L251)
+- [`tensor\mt_tensor_slice`](../../docs/core_catalog/bindings/tensor.lm2#L311)
+- [`tensor\mt_tensor_split`](../../docs/core_catalog/bindings/tensor.lm2#L225)
+- [`tensor\mt_tensor_squeeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L467)
+- [`tensor\mt_tensor_unsqueeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L63)
+- [`tensor\ut_reshape`](../../docs/core_catalog/bindings/tensor.lm2#L1321)
+- [`tensor\ut_transpose`](../../docs/core_catalog/bindings/tensor.lm2#L1223)
 
 <a id="purpose-arithmetic"></a>
 ## Elementwise and matrix calculations
@@ -92,34 +92,34 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 | `alpha`, `beta`, `k`, `size` | Local response normalization coefficients and window size. |
 | `pads`, `mode`, `x_scale`, `y_scale` | Padding/mode and image width/height scale factors. |
 
-- [`tensor\ew_unary`](../../docs/core_catalog/bindings/tensor.lm2#L3128)
-- [`tensor\ew_binary`](../../docs/core_catalog/bindings/tensor.lm2#L3116)
-- [`tensor\ut_scale`](../../docs/core_catalog/bindings/tensor.lm2#L3254)
-- [`tensor\ew_add`](../../docs/core_catalog/bindings/tensor.lm2#L3115)
-- [`tensor\ew_div`](../../docs/core_catalog/bindings/tensor.lm2#L3117)
-- [`tensor\ew_exp`](../../docs/core_catalog/bindings/tensor.lm2#L3118)
-- [`tensor\ew_mul`](../../docs/core_catalog/bindings/tensor.lm2#L3121)
-- [`tensor\ew_neg`](../../docs/core_catalog/bindings/tensor.lm2#L3122)
-- [`tensor\ew_sub`](../../docs/core_catalog/bindings/tensor.lm2#L3126)
-- [`tensor\mt_add`](../../docs/core_catalog/bindings/tensor.lm2#L3131)
-- [`tensor\mt_div`](../../docs/core_catalog/bindings/tensor.lm2#L3136)
-- [`tensor\mt_exp`](../../docs/core_catalog/bindings/tensor.lm2#L3137)
-- [`tensor\mt_image_standardize`](../../docs/core_catalog/bindings/tensor.lm2#L3140)
-- [`tensor\mt_local_response_norm`](../../docs/core_catalog/bindings/tensor.lm2#L3145)
-- [`tensor\mt_mul`](../../docs/core_catalog/bindings/tensor.lm2#L3156)
-- [`tensor\mt_sub`](../../docs/core_catalog/bindings/tensor.lm2#L3161)
-- [`tensor\mt_tensor_clone`](../../docs/core_catalog/bindings/tensor.lm2#L3167)
-- [`tensor\mt_tensor_count_element`](../../docs/core_catalog/bindings/tensor.lm2#L3168)
-- [`tensor\mt_tensor_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L3169)
-- [`tensor\mt_tensor_pad`](../../docs/core_catalog/bindings/tensor.lm2#L3172)
-- [`tensor\mt_tensor_print`](../../docs/core_catalog/bindings/tensor.lm2#L3174)
-- [`tensor\mt_upsample`](../../docs/core_catalog/bindings/tensor.lm2#L3180)
-- [`tensor\ut_add`](../../docs/core_catalog/bindings/tensor.lm2#L3184)
-- [`tensor\ut_div`](../../docs/core_catalog/bindings/tensor.lm2#L3206)
-- [`tensor\ut_exp`](../../docs/core_catalog/bindings/tensor.lm2#L3212)
-- [`tensor\ut_mul`](../../docs/core_catalog/bindings/tensor.lm2#L3245)
-- [`tensor\ut_neg`](../../docs/core_catalog/bindings/tensor.lm2#L3246)
-- [`tensor\ut_sub`](../../docs/core_catalog/bindings/tensor.lm2#L3262)
+- [`tensor\ew_unary`](../../docs/core_catalog/bindings/tensor.lm2#L1422)
+- [`tensor\ew_binary`](../../docs/core_catalog/bindings/tensor.lm2#L1483)
+- [`tensor\ut_scale`](../../docs/core_catalog/bindings/tensor.lm2#L1139)
+- [`tensor\ew_add`](../../docs/core_catalog/bindings/tensor.lm2#L1436)
+- [`tensor\ew_div`](../../docs/core_catalog/bindings/tensor.lm2#L1441)
+- [`tensor\ew_exp`](../../docs/core_catalog/bindings/tensor.lm2#L1374)
+- [`tensor\ew_mul`](../../docs/core_catalog/bindings/tensor.lm2#L1446)
+- [`tensor\ew_neg`](../../docs/core_catalog/bindings/tensor.lm2#L1389)
+- [`tensor\ew_sub`](../../docs/core_catalog/bindings/tensor.lm2#L1451)
+- [`tensor\mt_add`](../../docs/core_catalog/bindings/tensor.lm2#L344)
+- [`tensor\mt_div`](../../docs/core_catalog/bindings/tensor.lm2#L349)
+- [`tensor\mt_exp`](../../docs/core_catalog/bindings/tensor.lm2#L333)
+- [`tensor\mt_image_standardize`](../../docs/core_catalog/bindings/tensor.lm2#L490)
+- [`tensor\mt_local_response_norm`](../../docs/core_catalog/bindings/tensor.lm2#L91)
+- [`tensor\mt_mul`](../../docs/core_catalog/bindings/tensor.lm2#L359)
+- [`tensor\mt_sub`](../../docs/core_catalog/bindings/tensor.lm2#L364)
+- [`tensor\mt_tensor_clone`](../../docs/core_catalog/bindings/tensor.lm2#L442)
+- [`tensor\mt_tensor_count_element`](../../docs/core_catalog/bindings/tensor.lm2#L447)
+- [`tensor\mt_tensor_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L452)
+- [`tensor\mt_tensor_pad`](../../docs/core_catalog/bindings/tensor.lm2#L264)
+- [`tensor\mt_tensor_print`](../../docs/core_catalog/bindings/tensor.lm2#L462)
+- [`tensor\mt_upsample`](../../docs/core_catalog/bindings/tensor.lm2#L24)
+- [`tensor\ut_add`](../../docs/core_catalog/bindings/tensor.lm2#L1550)
+- [`tensor\ut_div`](../../docs/core_catalog/bindings/tensor.lm2#L1555)
+- [`tensor\ut_exp`](../../docs/core_catalog/bindings/tensor.lm2#L1504)
+- [`tensor\ut_mul`](../../docs/core_catalog/bindings/tensor.lm2#L1565)
+- [`tensor\ut_neg`](../../docs/core_catalog/bindings/tensor.lm2#L1519)
+- [`tensor\ut_sub`](../../docs/core_catalog/bindings/tensor.lm2#L1570)
 
 <a id="example-capi_8ec8ab463f0558b0"></a>
 #### Example: `tensor\mt_tensor_count_element`
@@ -163,10 +163,10 @@ The example check expects: `24`.
 | `ta`, `tb` | Whether to transpose each operand before multiplication. |
 | `m`, `n`, `k`, `c` | In `gemm`, output `c` is m×n and the product’s inner dimension is k. |
 
-- [`tensor\gemm`](../../docs/core_catalog/bindings/tensor.lm2#L3129)
-- [`tensor\mt_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L3146)
-- [`tensor\ut_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L3238)
-- [`tensor\ut_matmul_t`](../../docs/core_catalog/bindings/tensor.lm2#L3239)
+- [`tensor\gemm`](../../docs/core_catalog/bindings/tensor.lm2#L1469)
+- [`tensor\mt_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L354)
+- [`tensor\ut_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L1560)
+- [`tensor\ut_matmul_t`](../../docs/core_catalog/bindings/tensor.lm2#L1347)
 
 
 <a id="family-layer"></a>
@@ -179,13 +179,13 @@ The example check expects: `24`.
 | `l`, `cache`, `training` | Layer, retained intermediates and training mode. |
 | `callbak`, `data`, `kind` | Custom-layer callback, its data and operation kind. |
 
-- [`tensor\mt_affine`](../../docs/core_catalog/bindings/tensor.lm2#L3132)
-- [`tensor\mt_layer_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L3142)
-- [`tensor\mt_layer_kind_to_string`](../../docs/core_catalog/bindings/tensor.lm2#L3143)
-- [`tensor\mt_model_get_output`](../../docs/core_catalog/bindings/tensor.lm2#L3152)
-- [`tensor\mt_model_run`](../../docs/core_catalog/bindings/tensor.lm2#L3154)
-- [`tensor\mt_model_set_input`](../../docs/core_catalog/bindings/tensor.lm2#L3155)
-- [`tensor\ut_batchnorm2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L3191)
+- [`tensor\mt_affine`](../../docs/core_catalog/bindings/tensor.lm2#L512)
+- [`tensor\mt_layer_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L389)
+- [`tensor\mt_layer_kind_to_string`](../../docs/core_catalog/bindings/tensor.lm2#L322)
+- [`tensor\mt_model_get_output`](../../docs/core_catalog/bindings/tensor.lm2#L410)
+- [`tensor\mt_model_run`](../../docs/core_catalog/bindings/tensor.lm2#L238)
+- [`tensor\mt_model_set_input`](../../docs/core_catalog/bindings/tensor.lm2#L422)
+- [`tensor\ut_batchnorm2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1361)
 
 
 <a id="family-nn-reduce"></a>
@@ -197,11 +197,11 @@ The example check expects: `24`.
 | `keep_dims` | Keeps the reduced axis with size 1. |
 | `reduce_op`, `init_val` | Callback combining two values and initial accumulator value. |
 
-- [`tensor\mt_max`](../../docs/core_catalog/bindings/tensor.lm2#L3147)
-- [`tensor\mt_mean`](../../docs/core_catalog/bindings/tensor.lm2#L3149)
-- [`tensor\mt_min`](../../docs/core_catalog/bindings/tensor.lm2#L3150)
-- [`tensor\mt_reduce`](../../docs/core_catalog/bindings/tensor.lm2#L3157)
-- [`tensor\mt_sum`](../../docs/core_catalog/bindings/tensor.lm2#L3162)
+- [`tensor\mt_max`](../../docs/core_catalog/bindings/tensor.lm2#L104)
+- [`tensor\mt_mean`](../../docs/core_catalog/bindings/tensor.lm2#L109)
+- [`tensor\mt_min`](../../docs/core_catalog/bindings/tensor.lm2#L114)
+- [`tensor\mt_reduce`](../../docs/core_catalog/bindings/tensor.lm2#L197)
+- [`tensor\mt_sum`](../../docs/core_catalog/bindings/tensor.lm2#L119)
 
 
 <a id="family-allocate"></a>
@@ -214,15 +214,15 @@ The example check expects: `24`.
 | `t`, `model`, `l`, `c` | Tensor, model, layer or cache whose resources are released. |
 | `dev` | Tensor-data storage device. |
 
-- [`tensor\mt_model_free`](../../docs/core_catalog/bindings/tensor.lm2#L3151)
-- [`tensor\mt_tensor_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L3163)
-- [`tensor\mt_tensor_alloc_fill`](../../docs/core_catalog/bindings/tensor.lm2#L3164)
-- [`tensor\mt_tensor_alloc_random`](../../docs/core_catalog/bindings/tensor.lm2#L3165)
-- [`tensor\mt_tensor_alloc_values`](../../docs/core_catalog/bindings/tensor.lm2#L3166)
-- [`tensor\mt_tensor_free`](../../docs/core_catalog/bindings/tensor.lm2#L3170)
-- [`tensor\ut_batchnorm2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L3188)
-- [`tensor\ut_batchnorm2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L3190)
-- [`tensor\ut_batchnorm2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L3192)
+- [`tensor\mt_model_free`](../../docs/core_catalog/bindings/tensor.lm2#L399)
+- [`tensor\mt_tensor_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L47)
+- [`tensor\mt_tensor_alloc_fill`](../../docs/core_catalog/bindings/tensor.lm2#L76)
+- [`tensor\mt_tensor_alloc_random`](../../docs/core_catalog/bindings/tensor.lm2#L52)
+- [`tensor\mt_tensor_alloc_values`](../../docs/core_catalog/bindings/tensor.lm2#L210)
+- [`tensor\mt_tensor_free`](../../docs/core_catalog/bindings/tensor.lm2#L457)
+- [`tensor\ut_batchnorm2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1050)
+- [`tensor\ut_batchnorm2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L1580)
+- [`tensor\ut_batchnorm2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L1652)
 
 
 <a id="family-data"></a>
@@ -230,8 +230,8 @@ The example check expects: `24`.
 
 **Arguments:** `filename` — Serialized-model filename for reading/writing by the selected operation.
 
-- [`tensor\mt_model_load`](../../docs/core_catalog/bindings/tensor.lm2#L3153)
-- [`tensor\mt_tensor_load_image`](../../docs/core_catalog/bindings/tensor.lm2#L3171)
+- [`tensor\mt_model_load`](../../docs/core_catalog/bindings/tensor.lm2#L374)
+- [`tensor\mt_tensor_load_image`](../../docs/core_catalog/bindings/tensor.lm2#L379)
 
 
 <a id="family-nn-normalize"></a>
@@ -242,10 +242,10 @@ The example check expects: `24`.
 | `l`, `d`, `dev` | LayerNorm state, last-axis size and parameter storage device. |
 | `x`, `cache`, `c` | Input tensor and statistics cache for subsequent backward; `cache_free` releases it. |
 
-- [`tensor\ut_layernorm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L3221)
-- [`tensor\ut_layernorm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L3223)
-- [`tensor\ut_layernorm_forward`](../../docs/core_catalog/bindings/tensor.lm2#L3224)
-- [`tensor\ut_layernorm_free`](../../docs/core_catalog/bindings/tensor.lm2#L3225)
+- [`tensor\ut_layernorm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1061)
+- [`tensor\ut_layernorm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L1600)
+- [`tensor\ut_layernorm_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1788)
+- [`tensor\ut_layernorm_free`](../../docs/core_catalog/bindings/tensor.lm2#L1672)
 
 
 <a id="purpose-activation"></a>
@@ -260,23 +260,23 @@ An activation transforms a neuron or layer output. During training, its derivati
 | `alpha` | Negative-part slope for LeakyReLU. |
 | `axis`, `dim` | Softmax axis or last-dimension size in a vector form. |
 
-- [`tensor\ew_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L3119)
-- [`tensor\ew_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L3120)
-- [`tensor\ew_relu`](../../docs/core_catalog/bindings/tensor.lm2#L3123)
-- [`tensor\ew_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L3124)
-- [`tensor\ew_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L3125)
-- [`tensor\ew_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L3127)
-- [`tensor\mt_leaky_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L3144)
-- [`tensor\mt_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L3158)
-- [`tensor\mt_sigmoid_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L3159)
-- [`tensor\mt_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L3160)
-- [`tensor\ut_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L3217)
-- [`tensor\ut_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L3218)
-- [`tensor\ut_relu`](../../docs/core_catalog/bindings/tensor.lm2#L3248)
-- [`tensor\ut_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L3249)
-- [`tensor\ut_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L3260)
-- [`tensor\ut_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L3261)
-- [`tensor\ut_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L3265)
+- [`tensor\ew_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L1379)
+- [`tensor\ew_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L1384)
+- [`tensor\ew_relu`](../../docs/core_catalog/bindings/tensor.lm2#L1394)
+- [`tensor\ew_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L1399)
+- [`tensor\ew_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L1404)
+- [`tensor\ew_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L1409)
+- [`tensor\mt_leaky_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L10)
+- [`tensor\mt_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L432)
+- [`tensor\mt_sigmoid_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L437)
+- [`tensor\mt_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L36)
+- [`tensor\ut_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L1509)
+- [`tensor\ut_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L1514)
+- [`tensor\ut_relu`](../../docs/core_catalog/bindings/tensor.lm2#L1524)
+- [`tensor\ut_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L1529)
+- [`tensor\ut_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L1534)
+- [`tensor\ut_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L1167)
+- [`tensor\ut_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L1539)
 
 <a id="purpose-convolution"></a>
 ## Convolution and pooling
@@ -291,29 +291,29 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 | `out_h`, `out_w` | Requested adaptive-pooling output dimensions. |
 | `l`, `cache`, `bias`, `dev` | Layer state, backward cache, bias enablement during creation and storage device. |
 
-- [`tensor\mt_adaptive_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L3130)
-- [`tensor\mt_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L3133)
-- [`tensor\mt_convolve_2d`](../../docs/core_catalog/bindings/tensor.lm2#L3135)
-- [`tensor\mt_global_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L3138)
-- [`tensor\mt_maxpool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L3148)
-- [`tensor\ut_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L3186)
-- [`tensor\ut_col2im`](../../docs/core_catalog/bindings/tensor.lm2#L3194)
-- [`tensor\ut_conv1d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L3195)
-- [`tensor\ut_conv1d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L3197)
-- [`tensor\ut_conv1d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L3198)
-- [`tensor\ut_conv1d_free`](../../docs/core_catalog/bindings/tensor.lm2#L3199)
-- [`tensor\ut_conv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L3200)
-- [`tensor\ut_conv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L3202)
-- [`tensor\ut_conv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L3203)
-- [`tensor\ut_conv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L3204)
-- [`tensor\ut_dwconv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L3207)
-- [`tensor\ut_dwconv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L3209)
-- [`tensor\ut_dwconv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L3210)
-- [`tensor\ut_dwconv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L3211)
-- [`tensor\ut_global_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L3215)
-- [`tensor\ut_im2col`](../../docs/core_catalog/bindings/tensor.lm2#L3219)
-- [`tensor\ut_maxpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L3240)
-- [`tensor\ut_maxpool2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L3242)
+- [`tensor\mt_adaptive_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L155)
+- [`tensor\mt_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L169)
+- [`tensor\mt_convolve_2d`](../../docs/core_catalog/bindings/tensor.lm2#L295)
+- [`tensor\mt_global_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L500)
+- [`tensor\mt_maxpool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L182)
+- [`tensor\ut_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L1238)
+- [`tensor\ut_col2im`](../../docs/core_catalog/bindings/tensor.lm2#L1262)
+- [`tensor\ut_conv1d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1007)
+- [`tensor\ut_conv1d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L1585)
+- [`tensor\ut_conv1d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1773)
+- [`tensor\ut_conv1d_free`](../../docs/core_catalog/bindings/tensor.lm2#L1657)
+- [`tensor\ut_conv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1025)
+- [`tensor\ut_conv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L1590)
+- [`tensor\ut_conv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1778)
+- [`tensor\ut_conv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L1662)
+- [`tensor\ut_dwconv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L991)
+- [`tensor\ut_dwconv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L1595)
+- [`tensor\ut_dwconv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1783)
+- [`tensor\ut_dwconv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L1667)
+- [`tensor\ut_global_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L1917)
+- [`tensor\ut_im2col`](../../docs/core_catalog/bindings/tensor.lm2#L1243)
+- [`tensor\ut_maxpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L1296)
+- [`tensor\ut_maxpool2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L1615)
 
 <a id="purpose-recurrent"></a>
 ## Recurrent layers
@@ -325,12 +325,12 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 | `h_n`, `c_n`, `c_out` | Final sequence states or the step’s new cell state. |
 | `cache`, `c` | Retained backward intermediates; the respective `cache_free` operations release them. |
 
-- [`tensor\ut_lstm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L3230)
-- [`tensor\ut_lstm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L3233)
-- [`tensor\ut_lstm_forward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L3234)
-- [`tensor\ut_lstm_free`](../../docs/core_catalog/bindings/tensor.lm2#L3235)
-- [`tensor\ut_lstm_seq_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L3236)
-- [`tensor\ut_lstm_step`](../../docs/core_catalog/bindings/tensor.lm2#L3237)
+- [`tensor\ut_lstm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1038)
+- [`tensor\ut_lstm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L1605)
+- [`tensor\ut_lstm_forward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1833)
+- [`tensor\ut_lstm_free`](../../docs/core_catalog/bindings/tensor.lm2#L1682)
+- [`tensor\ut_lstm_seq_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L1610)
+- [`tensor\ut_lstm_step`](../../docs/core_catalog/bindings/tensor.lm2#L1817)
 
 <a id="purpose-model"></a>
 ## Model construction and execution
@@ -340,7 +340,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 | `l` | Linear layer containing a weight matrix and bias. |
 | `x` | Input tensor whose last dimension matches the layer’s input width; the result has the layer’s output width. |
 
-- [`tensor\ut_linear_forward`](../../docs/core_catalog/bindings/tensor.lm2#L3228)
+- [`tensor\ut_linear_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1761)
 
 <a id="purpose-training"></a>
 ## Training and gradients
@@ -355,29 +355,29 @@ A forward pass evaluates the model, a loss function compares it with the target,
 | `o`, `params`, `n`, `lr`, `clip` | Optimizer, array of n parameters, learning rate and gradient-clipping threshold. |
 | `pred`, `target`, `t`, `scale` | Prediction, target tensor, mutable gradient and its scale. |
 
-- [`tensor\ut_mse`](../../docs/core_catalog/bindings/tensor.lm2#L3244)
-- [`tensor\mt_instance_normalize`](../../docs/core_catalog/bindings/tensor.lm2#L3141)
-- [`tensor\ut_adam_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L3181)
-- [`tensor\ut_adam_free`](../../docs/core_catalog/bindings/tensor.lm2#L3182)
-- [`tensor\ut_adam_step`](../../docs/core_catalog/bindings/tensor.lm2#L3183)
-- [`tensor\ut_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L3187)
-- [`tensor\ut_batchnorm2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L3189)
-- [`tensor\ut_conv1d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L3196)
-- [`tensor\ut_conv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L3201)
-- [`tensor\ut_cross_entropy`](../../docs/core_catalog/bindings/tensor.lm2#L3205)
-- [`tensor\ut_dwconv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L3208)
-- [`tensor\ut_global_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L3216)
-- [`tensor\ut_layernorm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L3222)
-- [`tensor\ut_linear_backward`](../../docs/core_catalog/bindings/tensor.lm2#L3227)
-- [`tensor\ut_lstm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L3231)
-- [`tensor\ut_lstm_backward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L3232)
-- [`tensor\ut_maxpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L3241)
-- [`tensor\ut_relu6_backward`](../../docs/core_catalog/bindings/tensor.lm2#L3250)
-- [`tensor\ut_relu_backward`](../../docs/core_catalog/bindings/tensor.lm2#L3251)
-- [`tensor\ut_sgd_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L3255)
-- [`tensor\ut_sgd_free`](../../docs/core_catalog/bindings/tensor.lm2#L3256)
-- [`tensor\ut_sgd_step`](../../docs/core_catalog/bindings/tensor.lm2#L3257)
-- [`tensor\ut_sgd_zero`](../../docs/core_catalog/bindings/tensor.lm2#L3258)
+- [`tensor\ut_mse`](../../docs/core_catalog/bindings/tensor.lm2#L1877)
+- [`tensor\mt_instance_normalize`](../../docs/core_catalog/bindings/tensor.lm2#L278)
+- [`tensor\ut_adam_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1198)
+- [`tensor\ut_adam_free`](../../docs/core_catalog/bindings/tensor.lm2#L1855)
+- [`tensor\ut_adam_step`](../../docs/core_catalog/bindings/tensor.lm2#L1150)
+- [`tensor\ut_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1280)
+- [`tensor\ut_batchnorm2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1730)
+- [`tensor\ut_conv1d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1735)
+- [`tensor\ut_conv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1740)
+- [`tensor\ut_cross_entropy`](../../docs/core_catalog/bindings/tensor.lm2#L1845)
+- [`tensor\ut_dwconv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1745)
+- [`tensor\ut_global_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1211)
+- [`tensor\ut_layernorm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1750)
+- [`tensor\ut_linear_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1802)
+- [`tensor\ut_lstm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1701)
+- [`tensor\ut_lstm_backward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1716)
+- [`tensor\ut_maxpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1626)
+- [`tensor\ut_relu6_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1637)
+- [`tensor\ut_relu_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1642)
+- [`tensor\ut_sgd_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1181)
+- [`tensor\ut_sgd_free`](../../docs/core_catalog/bindings/tensor.lm2#L1860)
+- [`tensor\ut_sgd_step`](../../docs/core_catalog/bindings/tensor.lm2#L1155)
+- [`tensor\ut_sgd_zero`](../../docs/core_catalog/bindings/tensor.lm2#L1865)
 
 <a id="example-capi_39f1c95ba963d9cb"></a>
 ### Example: `tensor\ut_mse`
@@ -423,6 +423,6 @@ The example check expects: `2.0`.
 | `mean`, `stddev` | Normal-distribution mean and standard deviation. |
 | `dev` | Result storage device. |
 
-- [`tensor\ut_randn`](../../docs/core_catalog/bindings/tensor.lm2#L3247)
+- [`tensor\ut_randn`](../../docs/core_catalog/bindings/tensor.lm2#L1088)
 
 [All operator groups](../operators.en.md)

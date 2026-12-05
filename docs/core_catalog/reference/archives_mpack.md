@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/archives_mpack.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\binary](../bindings/document.lm2#L3549).
+Адаптеры: [document\binary](../bindings/document.lm2#L3146).
 
 Версия: `v1.1.1`.
 Записей: **450**; кандидатов вызова: **400**; scalar prototypes: **0**.

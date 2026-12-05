@@ -690,7 +690,7 @@
 
 Название метода в списке ведёт к его определению в файле из колонки «Адаптеры». Файл открывается как исходный текст, сразу на нужной строке. Перед каждым списком описаны аргументы этой группы: что передать, куда записывается результат и в каких единицах задаются размеры.
 
-Адаптеры находятся в файлах `.lm2`, по одному дереву на верхний пакет. Внутри библиотеки методы с одинаковыми полными объявлениями аргументов и результата разделяют DATA. Например, тело `math\sdl\double\x\sqrt` доступно через типизированное имя `math\sdl\sqrt`; `math\sqrt` выбирает реализацию по умолчанию. Другую библиотеку можно указать явно: `math\cephes\sqrt`. Ссылки в списках ведут к этим реальным именам, а колонка «Адаптеры» — к группе библиотеки в нужном пакете.
+Адаптеры находятся в файлах `.lm2`, по одному дереву на верхний пакет. Внутри библиотеки методы с одинаковыми полными объявлениями аргументов и результата разделяют DATA. Например, тело `math\sdl\double\x\sqrt` доступно через типизированное имя `math\sdl\sqrt`; `math\sqrt` выбирает реализацию по умолчанию. Другую библиотеку можно указать явно: `math\cephes\sqrt`. Ссылки в списках открывают объявления методов рядом с общими полями аргументов и результата. Колонка «Адаптеры» открывает группу библиотеки в нужном пакете.
 
 В таблицах сохранены имена нативных параметров. В адаптере с преобразованием аргументов к ним добавлен префикс `arg_`: например, `key` соответствует `arg_key`, а `arg1` — `arg_arg1`. Прямые скалярные адаптеры сохраняют имена без этого префикса. Если исходное объявление содержит только типы, значение `arg1`, `arg2` и следующих позиций поясняется для конкретного метода. Тип поля в общем DATA задаёт представление аргумента в LMX.
 
@@ -705,20 +705,20 @@
 
 ### Сигнатуры и вызовы
 
-- [Вызов `lmx_sobol_i4_bit_hi1` через именованную сигнатуру](../docs/core_catalog/signatures/examples/usage.lm2#L6)
-- [Вызов `genann_act_linear` с результатом `BridgeData\CallResult`](../docs/core_catalog/signatures/examples/usage.lm2#L13)
+- [Вызов `lmx_sobol_i4_bit_hi1` через именованную сигнатуру](../docs/core_catalog/signatures/examples/usage.lm2#L5)
+- [Вызов `genann_act_linear` с результатом `BridgeData\CallResult`](../docs/core_catalog/signatures/examples/usage.lm2#L12)
 
 ### Методы callback
 
-- [Привязка `LinearActivation\apply` к сигнатуре `genann_actfun`](../docs/core_catalog/signatures/examples/usage.lm2#L33)
-- [Создание адаптера callback для `genann_actfun`](../docs/core_catalog/signatures/examples/usage.lm2#L54)
-- [Создание адаптера с `CallbackFrame`](../docs/core_catalog/signatures/examples/usage.lm2#L79)
-- [Получение функций выделения и освобождения памяти через `json_get_alloc_funcs`](../docs/core_catalog/signatures/examples/callback_cells.lm2#L5)
+- [Привязка `LinearActivation\apply` к сигнатуре `genann_actfun`](../docs/core_catalog/signatures/examples/usage.lm2#L32)
+- [Создание адаптера callback для `genann_actfun`](../docs/core_catalog/signatures/examples/usage.lm2#L53)
+- [Создание адаптера с `CallbackFrame`](../docs/core_catalog/signatures/examples/usage.lm2#L78)
+- [Получение функций выделения и освобождения памяти через `json_get_alloc_funcs`](../docs/core_catalog/signatures/examples/callback_cells.lm2#L4)
 
 ### Математика
 
-- [Умножение матриц через `MatrixNativePrepared\liquidFloatMul`](../docs/core_catalog/signatures/examples/usage.lm2#L43)
-- [Обёртка `sqrt`: проверка аргумента и обработка `NumericDomain`](../docs/core_catalog/core/wrapper_examples.lm2#L7)
+- [Умножение матриц через `MatrixNativePrepared\liquidFloatMul`](../docs/core_catalog/signatures/examples/usage.lm2#L42)
+- [Обёртка `sqrt`: проверка аргумента и обработка `NumericDomain`](../docs/core_catalog/core/wrapper_examples.lm2#L6)
 
 ### Каталог графа
 

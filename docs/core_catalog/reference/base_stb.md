@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/base_stb.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L92943) · [math](../bindings/math.lm2#L52898) · [seq](../bindings/seq.lm2#L6557) · [text](../bindings/text.lm2#L10610) · [text\font](../bindings/text.lm2#L1995).
+Адаптеры: [image](../bindings/image.lm2#L83596) · [math](../bindings/math.lm2#L46853) · [seq](../bindings/seq.lm2#L5929) · [text](../bindings/text.lm2#L9531) · [text\font](../bindings/text.lm2#L1800).
 
 Версия: `snapshot 6b5799bae8a1`.
 Записей: **1563**; кандидатов вызова: **273**; scalar prototypes: **1**.

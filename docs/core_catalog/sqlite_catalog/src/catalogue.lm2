@@ -1,4 +1,4 @@
-# DRAFT. All traversal comes from the common graph observation provider.
+# All traversal comes from the common graph observation provider.
 # Opening an observation does not execute CODE, defaults, tests or compilation.
 # This stores an explicit snapshot; runtime-server publication/endturn policy
 # is a separate caller decision, not an effect of this function.

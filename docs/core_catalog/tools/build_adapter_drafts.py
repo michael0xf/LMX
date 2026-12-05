@@ -575,7 +575,7 @@ def typed_facades(plans):
         vector = "argumentsVector"
         while vector in occupied:
             vector += "_"
-        lines += ["", "# " + p["id"] + " | " + p["symbol"] + " | " + p["status"], "C99Typed_" + p["id"] + ":",
+        lines += ["", "C99Typed_" + p["id"] + ":",
                   "    @: context"]
         for arg in p["parameters"]:
             typ = arg["lmx_type"]
@@ -597,8 +597,7 @@ def typed_facades(plans):
     return "\n".join(lines) + "\n"
 
 
-REQUEST_LMX = r'''# Ordinary LMX CODE shared by every generated typed facade.
-# Native materialisation, pinning and release stay in BridgeLower; no raw pointer
+REQUEST_LMX = r'''# Native materialisation, pinning and release stay in BridgeLower; no raw pointer
 # is accepted here and no live Resource/Callback graph is deep-copied.
 BridgeDraftRequest:
     @: context
@@ -648,7 +647,7 @@ def source_locations(text):
 def grouped_sources(root, components, plans_by_component):
     """Build one complete graph per top-level package, including real aliases."""
     def node():
-        return {"children": {}, "data": None, "code": None, "after": [], "comments": []}
+        return {"children": {}, "data": None, "code": None, "after": []}
 
     tree = node()
     def at(path):
@@ -679,7 +678,6 @@ def grouped_sources(root, components, plans_by_component):
             body = at(body_path)
             if body["code"] is not None:
                 raise ValueError("Native bodies collide at " + body_path)
-            body["comments"] = ["# " + plan["id"] + " | " + entry["name"]]
             typed = plan["adapter_mode"] == "typed_prepared_gate"
             if not typed:
                 body["code"] = [("return: " if result else "") + plan["c_gate"] + "(" + ", ".join(name for _, name in fields) + ")"]
@@ -701,7 +699,6 @@ def grouped_sources(root, components, plans_by_component):
                 if prepared["code"] is not None:
                     raise ValueError("Prepared entries collide at " + route["prepared_binding_path"])
                 catalog_root = "C99Catalog_" + component.ci
-                prepared["comments"] = ["# " + plan["id"] + " | native gate"]
                 prepared["code"] = ["throws: BridgeLowerError",
                     "@: f BridgeLower\\open(request, @" + catalog_root + ", @" + catalog_root + "\\Entries\\" + plan["id"] + ")",
                     "finally:", "    BridgeLower\\release(f)", "---",
@@ -778,7 +775,6 @@ def grouped_sources(root, components, plans_by_component):
     outputs = {}
     def render(name, current, depth, lines):
         indent = "    " * depth
-        lines.extend(indent + comment for comment in current["comments"])
         lines.append(indent + name + ":")
         lines.extend(indent + "    " + value for value in (current["data"] or []))
         if current["code"] is not None:
@@ -788,10 +784,7 @@ def grouped_sources(root, components, plans_by_component):
         lines.extend(indent + "    " + value for value in current["after"])
 
     for top, value in sorted(tree["children"].items()):
-        lines = ["# Generated from the pinned C catalogue and typed plans by build_adapter_drafts.py.",
-                 "# This .lm2 file supplies the L2 profile; grouping names are ordinary DATA.",
-                 "# Native ABI admission and runtime acceptance retain their per-entry contracts."]
-        lines += ["include: " + catalog.q('"' + h + '"') for h in sorted(headers[top])]
+        lines = ["include: " + catalog.q('"' + h + '"') for h in sorted(headers[top])]
         lines.append("")
         render(top, value, 0, lines)
         text = catalog.explicit_cuts("\n".join(lines) + "\n")
@@ -810,26 +803,39 @@ def grouped_sources(root, components, plans_by_component):
     policy += ["    @: choice" + str(i) + " " + catalog.native(row) for i, row in enumerate(policy_rows)]
     outputs["default_bindings.lmx"] = "\n".join(policy) + "\n"
     projection = {"format": "lmx.grouped-bindings.v1", "entries": index, "old_routes": old_routes,
+                  "generated_files": {name: hashlib.sha256(content.encode("utf-8")).hexdigest()
+                                      for name, content in outputs.items() if name.startswith("bindings/")},
                   "counts": {"entries": len(index), "data_groups": len(shapes), "package_files": len(tree["children"]),
                              "default_choices": len(policy_rows)}}
     return outputs, projection
 
 
 def write_grouped_sources(root, components, plans_by_component):
+    index_path = root / "bindings/index.json.gz"
+    previous = binding_index(root) if index_path.exists() else {}
+    previous_files = previous.get("generated_files", {})
     outputs, projection = grouped_sources(root, components, plans_by_component)
     for name, content in outputs.items():
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content, encoding="utf-8")
+        path.write_bytes(content.encode("utf-8"))
     for component in components:
         old = root / "bindings" / (component.ci + ".lm3")
         if old.exists():
             old.unlink()
     for old in (root / "bindings").glob("*.lm2"):
-        if (old.relative_to(root).as_posix() not in outputs
-                and old.read_text().startswith("# Generated from the pinned C catalogue and typed plans by build_adapter_drafts.py.")):
+        name = old.relative_to(root).as_posix()
+        if name in outputs:
+            continue
+        content = old.read_bytes()
+        expected = previous_files.get(name)
+        # Ownership lives in the index; keep modified or hand-authored files.
+        # The header is recognized only for outputs from older generator versions.
+        owned = (hashlib.sha256(content).hexdigest() == expected if expected is not None else
+                 content.startswith(b"# Generated from the pinned C catalogue and typed plans by build_adapter_drafts.py."))
+        if owned:
             old.unlink()
-    (root / "bindings/index.json.gz").write_bytes(gzip.compress(
+    index_path.write_bytes(gzip.compress(
         json.dumps(projection, ensure_ascii=False, separators=(",", ":")).encode(), mtime=0))
     return projection
 

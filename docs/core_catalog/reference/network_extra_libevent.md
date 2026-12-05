@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/network_extra_libevent.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net\event](../bindings/net.lm2#L12006).
+Адаптеры: [net\event](../bindings/net.lm2#L10863).
 
 Версия: `2.1.13-stable`.
 Записей: **579**; кандидатов вызова: **461**; scalar prototypes: **21**.

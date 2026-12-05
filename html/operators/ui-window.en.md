@@ -12,7 +12,7 @@ Create a window with dimensions and properties, then service events and update i
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L17483) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L15776) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Contents
 
@@ -37,10 +37,10 @@ Creation and initialization prepare working state; reset returns it to the start
 | `props` | The property set for CreateWindowWithProperties. |
 | `window` | The window for which an OpenGL context is created. |
 
-- [`ui\window\CreatePopupWindow`](../../docs/core_catalog/bindings/ui.lm2#L19592) — Create a child popup window of the specified parent window.
-- [`ui\window\CreateWindow`](../../docs/core_catalog/bindings/ui.lm2#L19593) — Create a window with the specified dimensions and flags.
-- [`ui\window\CreateWindowWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L19594) — Create a window with the specified properties.
-- [`ui\window\GL_CreateContext`](../../docs/core_catalog/bindings/ui.lm2#L19605) — Create an OpenGL context for an OpenGL window, and make it current.
+- [`ui\window\CreatePopupWindow`](../../docs/core_catalog/bindings/ui.lm2#L16085) — Create a child popup window of the specified parent window.
+- [`ui\window\CreateWindow`](../../docs/core_catalog/bindings/ui.lm2#L16099) — Create a window with the specified dimensions and flags.
+- [`ui\window\CreateWindowWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L16290) — Create a window with the specified properties.
+- [`ui\window\GL_CreateContext`](../../docs/core_catalog/bindings/ui.lm2#L16396) — Create an OpenGL context for an OpenGL window, and make it current.
 
 ### Completion and release
 
@@ -51,10 +51,10 @@ Completion operations close an exchange or release resources owned by an object.
 | `window`, `context` | The window, its surface or the OpenGL context released by the corresponding Destroy function. |
 | `displayID`, `w`, `h`, `refresh_rate`, `include_high_density_modes`, `closest` | The nearest-fullscreen-mode query takes a display, dimensions and refresh rate in hertz. The flag includes high-density modes; closest receives the found mode. |
 
-- [`ui\window\DestroyWindow`](../../docs/core_catalog/bindings/ui.lm2#L19595)
-- [`ui\window\DestroyWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L19596) — Destroy the surface associated with the window.
-- [`ui\window\GL_DestroyContext`](../../docs/core_catalog/bindings/ui.lm2#L19606) — Delete an OpenGL context.
-- [`ui\window\GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L19620) — Get the closest match to the requested display mode.
+- [`ui\window\DestroyWindow`](../../docs/core_catalog/bindings/ui.lm2#L16381)
+- [`ui\window\DestroyWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L16386) — Destroy the surface associated with the window.
+- [`ui\window\GL_DestroyContext`](../../docs/core_catalog/bindings/ui.lm2#L16230) — Delete an OpenGL context.
+- [`ui\window\GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L15834) — Get the closest match to the requested display mode.
 
 ### State and parameter queries
 
@@ -62,10 +62,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedWindow takes no arguments and returns the grabbed window.
 
-- [`ui\window\GetGrabbedWindow`](../../docs/core_catalog/bindings/ui.lm2#L19635) — Get the window that currently has an input grab enabled.
-- [`ui\window\GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L19649) — Get a window's keyboard grab mode.
-- [`ui\window\GetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L19652) — Get a window's mouse grab mode.
-- [`ui\window\GetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L19655) — Get parent of a window.
+- [`ui\window\GetGrabbedWindow`](../../docs/core_catalog/bindings/ui.lm2#L16204) — Get the window that currently has an input grab enabled.
+- [`ui\window\GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L16431) — Get a window's keyboard grab mode.
+- [`ui\window\GetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L16436) — Get a window's mouse grab mode.
+- [`ui\window\GetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L16451) — Get parent of a window.
 
 ### Operations on working state
 
@@ -76,13 +76,13 @@ The following methods operate on the selected family’s state and data.
 | `window` | The window to show, hide, minimize, maximize or raise. |
 | `x`, `y` | The input system-menu position in window-client coordinates. |
 
-- [`ui\window\HideWindow`](../../docs/core_catalog/bindings/ui.lm2#L19669)
-- [`ui\window\MaximizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L19670) — Request that the window be made as large as possible.
-- [`ui\window\MinimizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L19671) — Request that the window be minimized to an iconic representation.
-- [`ui\window\RaiseWindow`](../../docs/core_catalog/bindings/ui.lm2#L19672)
-- [`ui\window\RestoreWindow`](../../docs/core_catalog/bindings/ui.lm2#L19673) — Request that the size and position of a minimized or maximized window be restored.
-- [`ui\window\ShowWindow`](../../docs/core_catalog/bindings/ui.lm2#L19700)
-- [`ui\window\ShowWindowSystemMenu`](../../docs/core_catalog/bindings/ui.lm2#L19701) — Display the system-level window menu.
+- [`ui\window\HideWindow`](../../docs/core_catalog/bindings/ui.lm2#L16491)
+- [`ui\window\MaximizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L16496) — Request that the window be made as large as possible.
+- [`ui\window\MinimizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L16501) — Request that the window be minimized to an iconic representation.
+- [`ui\window\RaiseWindow`](../../docs/core_catalog/bindings/ui.lm2#L16506)
+- [`ui\window\RestoreWindow`](../../docs/core_catalog/bindings/ui.lm2#L16511) — Request that the size and position of a minimized or maximized window be restored.
+- [`ui\window\ShowWindow`](../../docs/core_catalog/bindings/ui.lm2#L16516)
+- [`ui\window\ShowWindowSystemMenu`](../../docs/core_catalog/bindings/ui.lm2#L16069) — Display the system-level window menu.
 
 ### Settings and callbacks
 
@@ -94,11 +94,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `focusable`, `grabbed`, `modal` | Enables focusability, input grabbing or window modality. |
 | `parent` | The new parent window. |
 
-- [`ui\window\SetWindowFocusable`](../../docs/core_catalog/bindings/ui.lm2#L19679) — Set whether the window may have input focus.
-- [`ui\window\SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L19684) — Set a window's keyboard grab mode.
-- [`ui\window\SetWindowModal`](../../docs/core_catalog/bindings/ui.lm2#L19687) — Toggle the state of the window as modal.
-- [`ui\window\SetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L19688) — Set a window's mouse grab mode.
-- [`ui\window\SetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L19691) — Set the window as a child of a parent window.
+- [`ui\window\SetWindowFocusable`](../../docs/core_catalog/bindings/ui.lm2#L15907) — Set whether the window may have input focus.
+- [`ui\window\SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L15929) — Set a window's keyboard grab mode.
+- [`ui\window\SetWindowModal`](../../docs/core_catalog/bindings/ui.lm2#L15945) — Toggle the state of the window as modal.
+- [`ui\window\SetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L15934) — Set a window's mouse grab mode.
+- [`ui\window\SetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L16576) — Set the window as a child of a parent window.
 
 <a id="purpose-geometry"></a>
 ## Size, position and display
@@ -118,33 +118,33 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `top`, `left`, `bottom`, `right` | The output window-border sizes on four sides. |
 | `min_aspect`, `max_aspect` | The output minimum/maximum width-to-height ratios. |
 
-- [`ui\window\EGL_GetCurrentDisplay`](../../docs/core_catalog/bindings/ui.lm2#L19599) — Get the currently active EGL display.
-- [`ui\window\GetCurrentDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L19621) — Get information about the current display mode.
-- [`ui\window\GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L19622) — Get the orientation of a display.
-- [`ui\window\GetDesktopDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L19624) — Get information about the desktop's display mode.
-- [`ui\window\GetDisplayBounds`](../../docs/core_catalog/bindings/ui.lm2#L19625) — Get the desktop area represented by a display.
-- [`ui\window\GetDisplayContentScale`](../../docs/core_catalog/bindings/ui.lm2#L19626) — Get the content scale of a display.
-- [`ui\window\GetDisplayForPoint`](../../docs/core_catalog/bindings/ui.lm2#L19627) — Get the display containing a point.
-- [`ui\window\GetDisplayForRect`](../../docs/core_catalog/bindings/ui.lm2#L19628) — Get the display primarily containing a rect.
-- [`ui\window\GetDisplayForWindow`](../../docs/core_catalog/bindings/ui.lm2#L19629) — Get the display associated with a window.
-- [`ui\window\GetDisplayName`](../../docs/core_catalog/bindings/ui.lm2#L19630) — Get the name of a display in UTF-8 encoding.
-- [`ui\window\GetDisplayProperties`](../../docs/core_catalog/bindings/ui.lm2#L19631) — Get the properties associated with a display.
-- [`ui\window\GetDisplayUsableBounds`](../../docs/core_catalog/bindings/ui.lm2#L19632) — Get the usable desktop area represented by a display, in screen coordinates.
-- [`ui\window\GetDisplays`](../../docs/core_catalog/bindings/ui.lm2#L19633) — Get a list of currently connected displays.
-- [`ui\window\GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/ui.lm2#L19634) — Get a list of fullscreen display modes available on a display.
-- [`ui\window\GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L19636) — Get the orientation of a display when it is unrotated.
-- [`ui\window\GetPrimaryDisplay`](../../docs/core_catalog/bindings/ui.lm2#L19638)
-- [`ui\window\GetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L19641) — Get the aspect ratio of a window's client area.
-- [`ui\window\GetWindowBordersSize`](../../docs/core_catalog/bindings/ui.lm2#L19642) — Get the size of a window's borders (decorations) around the client area.
-- [`ui\window\GetWindowDisplayScale`](../../docs/core_catalog/bindings/ui.lm2#L19643) — Get the content display scale relative to a window's pixel size.
-- [`ui\window\GetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L19646) — Query the display mode to use when a window is visible at fullscreen.
-- [`ui\window\GetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L19650) — Get the maximum size of a window's client area.
-- [`ui\window\GetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L19651) — Get the minimum size of a window's client area.
-- [`ui\window\GetWindowPixelDensity`](../../docs/core_catalog/bindings/ui.lm2#L19656) — Get the pixel density of a window.
-- [`ui\window\GetWindowPixelFormat`](../../docs/core_catalog/bindings/ui.lm2#L19657) — Get the pixel format associated with the window.
-- [`ui\window\GetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L19658) — Get the position of a window.
-- [`ui\window\GetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L19663) — Get the size of a window's client area.
-- [`ui\window\GetWindowSizeInPixels`](../../docs/core_catalog/bindings/ui.lm2#L19664) — Get the size of a window's client area, in pixels.
+- [`ui\window\EGL_GetCurrentDisplay`](../../docs/core_catalog/bindings/ui.lm2#L16179) — Get the currently active EGL display.
+- [`ui\window\GetCurrentDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L16240) — Get information about the current display mode.
+- [`ui\window\GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L16245) — Get the orientation of a display.
+- [`ui\window\GetDesktopDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L16250) — Get information about the desktop's display mode.
+- [`ui\window\GetDisplayBounds`](../../docs/core_catalog/bindings/ui.lm2#L15868) — Get the desktop area represented by a display.
+- [`ui\window\GetDisplayContentScale`](../../docs/core_catalog/bindings/ui.lm2#L16255) — Get the content scale of a display.
+- [`ui\window\GetDisplayForPoint`](../../docs/core_catalog/bindings/ui.lm2#L16346) — Get the display containing a point.
+- [`ui\window\GetDisplayForRect`](../../docs/core_catalog/bindings/ui.lm2#L16371) — Get the display primarily containing a rect.
+- [`ui\window\GetDisplayForWindow`](../../docs/core_catalog/bindings/ui.lm2#L16406) — Get the display associated with a window.
+- [`ui\window\GetDisplayName`](../../docs/core_catalog/bindings/ui.lm2#L16260) — Get the name of a display in UTF-8 encoding.
+- [`ui\window\GetDisplayProperties`](../../docs/core_catalog/bindings/ui.lm2#L16265) — Get the properties associated with a display.
+- [`ui\window\GetDisplayUsableBounds`](../../docs/core_catalog/bindings/ui.lm2#L15873) — Get the usable desktop area represented by a display, in screen coordinates.
+- [`ui\window\GetDisplays`](../../docs/core_catalog/bindings/ui.lm2#L16301) — Get a list of currently connected displays.
+- [`ui\window\GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/ui.lm2#L15857) — Get a list of fullscreen display modes available on a display.
+- [`ui\window\GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L16270) — Get the orientation of a display when it is unrotated.
+- [`ui\window\GetPrimaryDisplay`](../../docs/core_catalog/bindings/ui.lm2#L16209)
+- [`ui\window\GetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L16554) — Get the aspect ratio of a window's client area.
+- [`ui\window\GetWindowBordersSize`](../../docs/core_catalog/bindings/ui.lm2#L16639) — Get the size of a window's borders (decorations) around the client area.
+- [`ui\window\GetWindowDisplayScale`](../../docs/core_catalog/bindings/ui.lm2#L16411) — Get the content display scale relative to a window's pixel size.
+- [`ui\window\GetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L16421) — Query the display mode to use when a window is visible at fullscreen.
+- [`ui\window\GetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L16662) — Get the maximum size of a window's client area.
+- [`ui\window\GetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L16667) — Get the minimum size of a window's client area.
+- [`ui\window\GetWindowPixelDensity`](../../docs/core_catalog/bindings/ui.lm2#L16456) — Get the pixel density of a window.
+- [`ui\window\GetWindowPixelFormat`](../../docs/core_catalog/bindings/ui.lm2#L16461) — Get the pixel format associated with the window.
+- [`ui\window\GetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L16689) — Get the position of a window.
+- [`ui\window\GetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L16672) — Get the size of a window's client area.
+- [`ui\window\GetWindowSizeInPixels`](../../docs/core_catalog/bindings/ui.lm2#L16677) — Get the size of a window's client area, in pixels.
 
 ### Settings and callbacks
 
@@ -157,15 +157,15 @@ Settings control subsequent work; a callback connects an event to an application
 | `min_aspect`, `max_aspect` | Width-to-height ratio limits; 0 removes the corresponding limit. |
 | `bordered`, `fullscreen`, `mode`, `resizable` | Flags for borders, resizing and fullscreen. Mode selects the display’s fullscreen mode; NULL uses the desktop mode. |
 
-- [`ui\window\SetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L19676) — Request that the aspect ratio of a window's client area be set.
-- [`ui\window\SetWindowBordered`](../../docs/core_catalog/bindings/ui.lm2#L19677) — Set the border state of a window.
-- [`ui\window\SetWindowFullscreen`](../../docs/core_catalog/bindings/ui.lm2#L19680) — Request that the window's fullscreen state be changed.
-- [`ui\window\SetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L19681) — Set the display mode to use when a window is visible and fullscreen.
-- [`ui\window\SetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L19685) — Set the maximum size of a window's client area.
-- [`ui\window\SetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L19686) — Set the minimum size of a window's client area.
-- [`ui\window\SetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L19692) — Request that the window's position be set.
-- [`ui\window\SetWindowResizable`](../../docs/core_catalog/bindings/ui.lm2#L19695) — Set the user-resizable state of a window.
-- [`ui\window\SetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L19697) — Request that the size of a window's client area be set.
+- [`ui\window\SetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L16003) — Request that the aspect ratio of a window's client area be set.
+- [`ui\window\SetWindowBordered`](../../docs/core_catalog/bindings/ui.lm2#L15885) — Set the border state of a window.
+- [`ui\window\SetWindowFullscreen`](../../docs/core_catalog/bindings/ui.lm2#L15918) — Request that the window's fullscreen state be changed.
+- [`ui\window\SetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L16565) — Set the display mode to use when a window is visible and fullscreen.
+- [`ui\window\SetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L16028) — Set the maximum size of a window's client area.
+- [`ui\window\SetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L16040) — Set the minimum size of a window's client area.
+- [`ui\window\SetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L16064) — Request that the window's position be set.
+- [`ui\window\SetWindowResizable`](../../docs/core_catalog/bindings/ui.lm2#L15967) — Set the user-resizable state of a window.
+- [`ui\window\SetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L16052) — Request that the size of a window's client area be set.
 
 <a id="purpose-properties"></a>
 ## Properties, title and decoration
@@ -181,16 +181,16 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `window` | The window whose flags, title, opacity, progress or surface is queried. GetSystemTheme takes no arguments. |
 | `vsync` | The output surface vertical-sync interval. |
 
-- [`ui\window\EGL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L19601) — Get the EGL surface associated with the window.
-- [`ui\window\GetSystemTheme`](../../docs/core_catalog/bindings/ui.lm2#L19639) — Get the current system theme.
-- [`ui\window\GetWindowFlags`](../../docs/core_catalog/bindings/ui.lm2#L19644) — Get the window flags.
-- [`ui\window\GetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L19654) — Get the opacity of a window.
-- [`ui\window\GetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L19659) — Get the state of the progress bar for the given window’s taskbar icon.
-- [`ui\window\GetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L19660) — Get the value of the progress bar for the given window’s taskbar icon.
-- [`ui\window\GetWindowProperties`](../../docs/core_catalog/bindings/ui.lm2#L19661) — Get the properties associated with a window.
-- [`ui\window\GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L19665) — Get the SDL surface associated with the window.
-- [`ui\window\GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L19666) — Get VSync for the window surface.
-- [`ui\window\GetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L19667) — Get the title of a window.
+- [`ui\window\EGL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L16391) — Get the EGL surface associated with the window.
+- [`ui\window\GetSystemTheme`](../../docs/core_catalog/bindings/ui.lm2#L16214) — Get the current system theme.
+- [`ui\window\GetWindowFlags`](../../docs/core_catalog/bindings/ui.lm2#L16416) — Get the window flags.
+- [`ui\window\GetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L16446) — Get the opacity of a window.
+- [`ui\window\GetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L16466) — Get the state of the progress bar for the given window’s taskbar icon.
+- [`ui\window\GetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L16471) — Get the value of the progress bar for the given window’s taskbar icon.
+- [`ui\window\GetWindowProperties`](../../docs/core_catalog/bindings/ui.lm2#L16476) — Get the properties associated with a window.
+- [`ui\window\GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L16481) — Get the SDL surface associated with the window.
+- [`ui\window\GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L16650) — Get VSync for the window surface.
+- [`ui\window\GetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L16486) — Get the title of a window.
 
 ### Settings and callbacks
 
@@ -203,13 +203,13 @@ Settings control subsequent work; a callback connects an event to an application
 | `state`, `value` | SDL_ProgressState selects the system task-progress state; value supplies progress from 0 to 1. |
 | `vsync` | The surface vertical-sync interval: 0 disables waiting; 1 updates each refresh cycle. |
 
-- [`ui\window\SetWindowIcon`](../../docs/core_catalog/bindings/ui.lm2#L19683) — Set the icon for a window.
-- [`ui\window\SetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L19690) — Set the opacity for a window.
-- [`ui\window\SetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L19693) — Sets the state of the progress bar for the given window’s taskbar icon.
-- [`ui\window\SetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L19694) — Sets the value of the progress bar for the given window’s taskbar icon.
-- [`ui\window\SetWindowShape`](../../docs/core_catalog/bindings/ui.lm2#L19696) — Set the shape of a transparent window.
-- [`ui\window\SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L19698) — Toggle VSync for the window surface.
-- [`ui\window\SetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L19699) — Set the title of a window.
+- [`ui\window\SetWindowIcon`](../../docs/core_catalog/bindings/ui.lm2#L16542) — Set the icon for a window.
+- [`ui\window\SetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L15979) — Set the opacity for a window.
+- [`ui\window\SetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L16146) — Sets the state of the progress bar for the given window’s taskbar icon.
+- [`ui\window\SetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L15990) — Sets the value of the progress bar for the given window’s taskbar icon.
+- [`ui\window\SetWindowShape`](../../docs/core_catalog/bindings/ui.lm2#L16603) — Set the shape of a transparent window.
+- [`ui\window\SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L16015) — Toggle VSync for the window surface.
+- [`ui\window\SetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L16625) — Set the title of a window.
 
 ### Operations on working state
 
@@ -220,9 +220,9 @@ The following methods operate on the selected family’s state and data.
 | `window` | The window whose software surface is updated or checked. |
 | `rects`, `numrects` | The input array of numrects changed surface rectangles. |
 
-- [`ui\window\UpdateWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L19703) — Copy the window surface to the screen.
-- [`ui\window\UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/ui.lm2#L19704) — Copy areas of the window surface to the screen.
-- [`ui\window\WindowHasSurface`](../../docs/core_catalog/bindings/ui.lm2#L19705)
+- [`ui\window\UpdateWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L16526) — Copy the window surface to the screen.
+- [`ui\window\UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/ui.lm2#L16159) — Copy areas of the window surface to the screen.
+- [`ui\window\WindowHasSurface`](../../docs/core_catalog/bindings/ui.lm2#L16531)
 
 <a id="purpose-events"></a>
 ## Events and platform environment
@@ -243,16 +243,16 @@ Settings control subsequent work; a callback connects an event to an application
 
 EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and control the system screen saver.
 
-- [`ui\window\DisableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L19597) — Prevent the screen from being blanked by a screen saver.
-- [`ui\window\EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/ui.lm2#L19602) — Sets the callbacks for defining custom EGLAttrib arrays for EGL initialization.
-- [`ui\window\EnableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L19603) — Allow the screen to be blanked by a screen saver.
-- [`ui\window\GL_SetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L19616) — Set an OpenGL window attribute before window creation.
-- [`ui\window\GL_SetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L19617) — Set the swap interval for the current OpenGL context.
-- [`ui\window\ScreenSaverEnabled`](../../docs/core_catalog/bindings/ui.lm2#L19674) — Check whether the screensaver is currently enabled.
-- [`ui\window\SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/ui.lm2#L19675)
-- [`ui\window\SetWindowFillDocument`](../../docs/core_catalog/bindings/ui.lm2#L19678) — Set the window to fill the current document space (Emscripten only).
-- [`ui\window\SetWindowHitTest`](../../docs/core_catalog/bindings/ui.lm2#L19682) — Provide a callback that decides if a window region has special properties.
-- [`ui\window\SetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L19689) — Confines the cursor to the specified area of a window.
+- [`ui\window\DisableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L16169) — Prevent the screen from being blanked by a screen saver.
+- [`ui\window\EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/ui.lm2#L15806) — Sets the callbacks for defining custom EGLAttrib arrays for EGL initialization.
+- [`ui\window\EnableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L16184) — Allow the screen to be blanked by a screen saver.
+- [`ui\window\GL_SetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L15818) — Set an OpenGL window attribute before window creation.
+- [`ui\window\GL_SetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L15792) — Set the swap interval for the current OpenGL context.
+- [`ui\window\ScreenSaverEnabled`](../../docs/core_catalog/bindings/ui.lm2#L16219) — Check whether the screensaver is currently enabled.
+- [`ui\window\SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/ui.lm2#L15956)
+- [`ui\window\SetWindowFillDocument`](../../docs/core_catalog/bindings/ui.lm2#L15896) — Set the window to fill the current document space (Emscripten only).
+- [`ui\window\SetWindowHitTest`](../../docs/core_catalog/bindings/ui.lm2#L16112) — Provide a callback that decides if a window region has special properties.
+- [`ui\window\SetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L16592) — Confines the cursor to the specified area of a window.
 
 ### State and parameter queries
 
@@ -265,22 +265,22 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `index`, `id`, `window` | Index selects a video driver; id is an SDL_WindowID used to find a window. Window selects the target for other queries. |
 | `size`, `rect`, `count` | ICCProfile writes the returned profile’s byte length through size. SafeArea fills rect; GetWindows writes the window count through count. |
 
-- [`ui\window\EGL_GetCurrentConfig`](../../docs/core_catalog/bindings/ui.lm2#L19598) — Get the currently active EGL config.
-- [`ui\window\EGL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L19600) — Get an EGL library function by name.
-- [`ui\window\GL_GetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L19608) — Get the actual value for an attribute from the current context.
-- [`ui\window\GL_GetCurrentContext`](../../docs/core_catalog/bindings/ui.lm2#L19609) — Get the currently active OpenGL context.
-- [`ui\window\GL_GetCurrentWindow`](../../docs/core_catalog/bindings/ui.lm2#L19610) — Get the currently active OpenGL window.
-- [`ui\window\GL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L19611) — Get an OpenGL function by name.
-- [`ui\window\GL_GetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L19612) — Get the swap interval for the current OpenGL context.
-- [`ui\window\GetCurrentVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L19623) — Get the name of the currently initialized video driver.
-- [`ui\window\GetNumVideoDrivers`](../../docs/core_catalog/bindings/ui.lm2#L19637) — Get the number of video drivers compiled into SDL.
-- [`ui\window\GetVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L19640) — Get the name of a built in video driver.
-- [`ui\window\GetWindowFromID`](../../docs/core_catalog/bindings/ui.lm2#L19645) — Get a window from a stored ID.
-- [`ui\window\GetWindowICCProfile`](../../docs/core_catalog/bindings/ui.lm2#L19647) — Get the raw ICC profile data for the screen the window is currently on.
-- [`ui\window\GetWindowID`](../../docs/core_catalog/bindings/ui.lm2#L19648) — Get the numeric ID of a window.
-- [`ui\window\GetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L19653) — Get the mouse confinement rectangle of a window.
-- [`ui\window\GetWindowSafeArea`](../../docs/core_catalog/bindings/ui.lm2#L19662) — Get the safe area for this window.
-- [`ui\window\GetWindows`](../../docs/core_catalog/bindings/ui.lm2#L19668) — Get a list of valid windows.
+- [`ui\window\EGL_GetCurrentConfig`](../../docs/core_catalog/bindings/ui.lm2#L16174) — Get the currently active EGL config.
+- [`ui\window\EGL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L16356) — Get an EGL library function by name.
+- [`ui\window\GL_GetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L15846) — Get the actual value for an attribute from the current context.
+- [`ui\window\GL_GetCurrentContext`](../../docs/core_catalog/bindings/ui.lm2#L16189) — Get the currently active OpenGL context.
+- [`ui\window\GL_GetCurrentWindow`](../../docs/core_catalog/bindings/ui.lm2#L16194) — Get the currently active OpenGL window.
+- [`ui\window\GL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L16361) — Get an OpenGL function by name.
+- [`ui\window\GL_GetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L16326) — Get the swap interval for the current OpenGL context.
+- [`ui\window\GetCurrentVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L16199) — Get the name of the currently initialized video driver.
+- [`ui\window\GetNumVideoDrivers`](../../docs/core_catalog/bindings/ui.lm2#L16698) — Get the number of video drivers compiled into SDL.
+- [`ui\window\GetVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L15782) — Get the name of a built in video driver.
+- [`ui\window\GetWindowFromID`](../../docs/core_catalog/bindings/ui.lm2#L16280) — Get a window from a stored ID.
+- [`ui\window\GetWindowICCProfile`](../../docs/core_catalog/bindings/ui.lm2#L16614) — Get the raw ICC profile data for the screen the window is currently on.
+- [`ui\window\GetWindowID`](../../docs/core_catalog/bindings/ui.lm2#L16426) — Get the numeric ID of a window.
+- [`ui\window\GetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L16441) — Get the mouse confinement rectangle of a window.
+- [`ui\window\GetWindowSafeArea`](../../docs/core_catalog/bindings/ui.lm2#L16587) — Get the safe area for this window.
+- [`ui\window\GetWindows`](../../docs/core_catalog/bindings/ui.lm2#L16306) — Get a list of valid windows.
 
 ### Operations on working state
 
@@ -292,12 +292,12 @@ The following methods operate on the selected family’s state and data.
 | `operation` | SDL_FlashOperation selects how to draw attention to the window. |
 | `extension`, `path` | Extension is the OpenGL extension name to test; path is the library to load, with NULL selecting the system default. |
 
-- [`ui\window\FlashWindow`](../../docs/core_catalog/bindings/ui.lm2#L19604) — Request a window to demand attention from the user.
-- [`ui\window\GL_ExtensionSupported`](../../docs/core_catalog/bindings/ui.lm2#L19607) — Check if an OpenGL extension is supported for the current context.
-- [`ui\window\GL_LoadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L19613) — Dynamically load an OpenGL library.
-- [`ui\window\GL_MakeCurrent`](../../docs/core_catalog/bindings/ui.lm2#L19614) — Set up an OpenGL context for rendering into an OpenGL window.
-- [`ui\window\GL_SwapWindow`](../../docs/core_catalog/bindings/ui.lm2#L19618) — Update a window with OpenGL rendering.
-- [`ui\window\SyncWindow`](../../docs/core_catalog/bindings/ui.lm2#L19702) — Block until any pending window state is finalized.
+- [`ui\window\FlashWindow`](../../docs/core_catalog/bindings/ui.lm2#L16135) — Request a window to demand attention from the user.
+- [`ui\window\GL_ExtensionSupported`](../../docs/core_catalog/bindings/ui.lm2#L16316) — Check if an OpenGL extension is supported for the current context.
+- [`ui\window\GL_LoadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L16336) — Dynamically load an OpenGL library.
+- [`ui\window\GL_MakeCurrent`](../../docs/core_catalog/bindings/ui.lm2#L16124) — Set up an OpenGL context for rendering into an OpenGL window.
+- [`ui\window\GL_SwapWindow`](../../docs/core_catalog/bindings/ui.lm2#L16401) — Update a window with OpenGL rendering.
+- [`ui\window\SyncWindow`](../../docs/core_catalog/bindings/ui.lm2#L16521) — Block until any pending window state is finalized.
 
 ### State preparation and reset
 
@@ -305,7 +305,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
 No arguments. Resets attributes for newly created OpenGL contexts to their defaults.
 
-- [`ui\window\GL_ResetAttributes`](../../docs/core_catalog/bindings/ui.lm2#L19615) — Reset all previously set OpenGL context attributes to their default values.
+- [`ui\window\GL_ResetAttributes`](../../docs/core_catalog/bindings/ui.lm2#L16702) — Reset all previously set OpenGL context attributes to their default values.
 
 ### Completion and release
 
@@ -313,6 +313,6 @@ Completion operations close an exchange or release resources owned by an object.
 
 No arguments. Releases the OpenGL library loaded by SDL_GL_LoadLibrary.
 
-- [`ui\window\GL_UnloadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L19619) — Unload the OpenGL library previously loaded by SDL_GL_LoadLibrary().
+- [`ui\window\GL_UnloadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L16704) — Unload the OpenGL library previously loaded by SDL_GL_LoadLibrary().
 
 [All operator groups](../operators.en.md)

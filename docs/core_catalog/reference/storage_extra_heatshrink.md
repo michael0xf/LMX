@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/storage_extra_heatshrink.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [archive](../bindings/archive.lm2#L17).
+Адаптеры: [archive](../bindings/archive.lm2#L14).
 
 Версия: `0.4.1`.
 Записей: **18**; кандидатов вызова: **12**; scalar prototypes: **0**.

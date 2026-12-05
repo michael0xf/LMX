@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/base_linmath.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\linear](../bindings/math.lm2#L46539).
+Адаптеры: [math\linear](../bindings/math.lm2#L40889).
 
 Версия: `snapshot 2022-06-19`.
 Записей: **65**; кандидатов вызова: **64**; scalar prototypes: **0**.

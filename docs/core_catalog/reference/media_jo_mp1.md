@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/media_jo_mp1.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [audio](../bindings/audio.lm2#L48441).
+Адаптеры: [audio](../bindings/audio.lm2#L43140).
 
 Версия: `1.00 (upstream date 2014-26-1)`.
 Записей: **2**; кандидатов вызова: **1**; scalar prototypes: **0**.

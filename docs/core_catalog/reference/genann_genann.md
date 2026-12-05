@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/genann_genann.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [ml](../bindings/ml.lm2#L330).
+Адаптеры: [ml](../bindings/ml.lm2#L300).
 
 Версия: `1.1.1`.
 Записей: **17**; кандидатов вызова: **15**; scalar prototypes: **0**.

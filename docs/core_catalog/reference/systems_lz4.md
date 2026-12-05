@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/systems_lz4.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [archive](../bindings/archive.lm2#L1123).
+Адаптеры: [archive](../bindings/archive.lm2#L1010).
 
 Версия: `v1.11.1`.
 Записей: **133**; кандидатов вызова: **113**; scalar prototypes: **9**.

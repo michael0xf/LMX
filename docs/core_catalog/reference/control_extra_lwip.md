@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/control_extra_lwip.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net](../bindings/net.lm2#L22088).
+Адаптеры: [net](../bindings/net.lm2#L19968).
 
 Версия: `2.2.2 development snapshot (header 2.2.2, exact commit below)`.
 Записей: **1256**; кандидатов вызова: **505**; scalar prototypes: **24**.

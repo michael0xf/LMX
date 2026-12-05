@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/extras_qrcodegen.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\code](../bindings/image.lm2#L2099).
+Адаптеры: [image\code](../bindings/image.lm2#L1908).
 
 Версия: `v1.8.0`.
 Записей: **14**; кандидатов вызова: **13**; scalar prototypes: **0**.

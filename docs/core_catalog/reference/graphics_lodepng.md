@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/graphics_lodepng.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L87221).
+Адаптеры: [image](../bindings/image.lm2#L78414).
 
 Версия: `7b2893e35891`.
 Записей: **79**; кандидатов вызова: **76**; scalar prototypes: **0**.

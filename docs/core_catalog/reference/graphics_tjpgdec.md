@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/graphics_tjpgdec.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L100542).
+Адаптеры: [image](../bindings/image.lm2#L90446).
 
 Версия: `R0.03 + official patch1 (2023-05-17; build view)`.
 Записей: **3**; кандидатов вызова: **2**; scalar prototypes: **0**.

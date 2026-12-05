@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/numeric_extra_fp16.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\float](../bindings/number.lm2#L17616).
+Адаптеры: [number\float](../bindings/number.lm2#L15714).
 
 Версия: `snapshot 782eea126dc5`.
 Записей: **10**; кандидатов вызова: **10**; scalar prototypes: **0**.

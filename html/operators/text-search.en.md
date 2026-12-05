@@ -10,8 +10,8 @@ Group: `text\search`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L10136) | Additional APR services: encoding, containers, XML and data access. |
-| libdivsufsort | [Help](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L10189) | Suffix-array construction and search expose exact index arrays for byte strings. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9093) | Additional APR services: encoding, containers, XML and data access. |
+| libdivsufsort | [Help](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9142) | Suffix-array construction and search expose exact index arrays for byte strings. |
 
 ## Contents
 
@@ -28,7 +28,7 @@ Repeated searches can reuse a precompiled pattern. APR stores the prepared repre
 | --- | --- |
 | `p`, `s`, `case_sensitive` | An APR memory pool, string pattern and case-sensitivity flag. The prepared pattern lives in the supplied pool. |
 
-- [`text\search\strmatch_precompile`](../../docs/core_catalog/bindings/text.lm2#L10607) — Precompile a pattern for matching using the Boyer-Moore-Horspool algorithm
+- [`text\search\strmatch_precompile`](../../docs/core_catalog/bindings/text.lm2#L9101) — Precompile a pattern for matching using the Boyer-Moore-Horspool algorithm
 
 <a id="purpose-search"></a>
 ## Match searching
@@ -39,11 +39,11 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
 | --- | --- |
 | `T`, `Tsize`, `SA`, `SAsize`, `left`, `P`, `Psize`, `c` | Source text/suffix array with sizes, pattern P/length or a single character c. Left receives the matching range’s start in the index. |
 
-- [`text\search\strmatch`](../../docs/core_catalog/bindings/text.lm2#L10606) — Search for a precompiled pattern within a string
-- [`text\search\sa_search`](../../docs/core_catalog/bindings/text.lm2#L10602) — Search for the pattern P in the string T.
-- [`text\search\sa_search64`](../../docs/core_catalog/bindings/text.lm2#L10603) — Search for the pattern P in the string T.
-- [`text\search\sa_simplesearch`](../../docs/core_catalog/bindings/text.lm2#L10604) — Search for the character c in the string T.
-- [`text\search\sa_simplesearch64`](../../docs/core_catalog/bindings/text.lm2#L10605) — Search for the character c in the string T.
+- [`text\search\strmatch`](../../docs/core_catalog/bindings/text.lm2#L9114) — Search for a precompiled pattern within a string
+- [`text\search\sa_search`](../../docs/core_catalog/bindings/text.lm2#L9170) — Search for the pattern P in the string T.
+- [`text\search\sa_search64`](../../docs/core_catalog/bindings/text.lm2#L9203) — Search for the pattern P in the string T.
+- [`text\search\sa_simplesearch`](../../docs/core_catalog/bindings/text.lm2#L9153) — Search for the character c in the string T.
+- [`text\search\sa_simplesearch64`](../../docs/core_catalog/bindings/text.lm2#L9186) — Search for the character c in the string T.
 
 <a id="example-capi_c8c7c525f1a33517"></a>
 ### Example: `text\search\sa_search`
@@ -91,17 +91,17 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 | --- | --- |
 | `T`, `n`, `U`, `SA`, `A`, `idx`, `verbose` | Source T, output U and work index SA/A. N gives the length; idx stores the primary BWT position needed for inversion. |
 
-- [`text\search\bw_transform`](../../docs/core_catalog/bindings/text.lm2#L10592) — Constructs the burrows-wheeler transformed string of a given string and suffix array.
-- [`text\search\bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L10593) — Constructs the burrows-wheeler transformed string of a given string and suffix array.
-- [`text\search\divbwt`](../../docs/core_catalog/bindings/text.lm2#L10594) — Constructs the burrows-wheeler transformed string of a given string.
-- [`text\search\divbwt64`](../../docs/core_catalog/bindings/text.lm2#L10595) — Constructs the burrows-wheeler transformed string of a given string.
-- [`text\search\divsufsort`](../../docs/core_catalog/bindings/text.lm2#L10596) — Constructs the suffix array of a given string.
-- [`text\search\divsufsort64`](../../docs/core_catalog/bindings/text.lm2#L10597) — Constructs the suffix array of a given string.
-- [`text\search\divsufsort64_version`](../../docs/core_catalog/bindings/text.lm2#L10598)
-- [`text\search\divsufsort_version`](../../docs/core_catalog/bindings/text.lm2#L10599)
-- [`text\search\inverse_bw_transform`](../../docs/core_catalog/bindings/text.lm2#L10600) — Inverse BW-transforms a given BWTed string.
-- [`text\search\inverse_bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L10601) — Inverse BW-transforms a given BWTed string.
-- [`text\search\sufcheck`](../../docs/core_catalog/bindings/text.lm2#L10608) — Checks the correctness of a given suffix array.
-- [`text\search\sufcheck64`](../../docs/core_catalog/bindings/text.lm2#L10609) — Checks the correctness of a given suffix array.
+- [`text\search\bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9345) — Constructs the burrows-wheeler transformed string of a given string and suffix array.
+- [`text\search\bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L9330) — Constructs the burrows-wheeler transformed string of a given string and suffix array.
+- [`text\search\divbwt`](../../docs/core_catalog/bindings/text.lm2#L9271) — Constructs the burrows-wheeler transformed string of a given string.
+- [`text\search\divbwt64`](../../docs/core_catalog/bindings/text.lm2#L9300) — Constructs the burrows-wheeler transformed string of a given string.
+- [`text\search\divsufsort`](../../docs/core_catalog/bindings/text.lm2#L9216) — Constructs the suffix array of a given string.
+- [`text\search\divsufsort64`](../../docs/core_catalog/bindings/text.lm2#L9243) — Constructs the suffix array of a given string.
+- [`text\search\divsufsort64_version`](../../docs/core_catalog/bindings/text.lm2#L9355)
+- [`text\search\divsufsort_version`](../../docs/core_catalog/bindings/text.lm2#L9360)
+- [`text\search\inverse_bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9286) — Inverse BW-transforms a given BWTed string.
+- [`text\search\inverse_bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L9315) — Inverse BW-transforms a given BWTed string.
+- [`text\search\sufcheck`](../../docs/core_catalog/bindings/text.lm2#L9230) — Checks the correctness of a given suffix array.
+- [`text\search\sufcheck64`](../../docs/core_catalog/bindings/text.lm2#L9257) — Checks the correctness of a given suffix array.
 
 [All operator groups](../operators.en.md)

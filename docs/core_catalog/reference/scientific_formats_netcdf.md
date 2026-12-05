@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/scientific_formats_netcdf.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\json](../bindings/document.lm2#L78871) · [document\netcdf](../bindings/document.lm2#L83783) · [seq](../bindings/seq.lm2#L5798).
+Адаптеры: [document\json](../bindings/document.lm2#L71239) · [document\netcdf](../bindings/document.lm2#L75714) · [seq](../bindings/seq.lm2#L5238).
 
 Версия: `4.10.1`.
 Записей: **631**; кандидатов вызова: **514**; scalar prototypes: **0**.

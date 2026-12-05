@@ -12,10 +12,10 @@ A path can be split into a root, directory and name, joined with another part or
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L7912) | Memory, strings, containers, files and system services. |
-| whereami | [Help](../../docs/core_catalog/bindings/extras_whereami.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L8192) | Discover the current executable or module path using the selected host implementation. |
-| tinydir | [Help](../../docs/core_catalog/bindings/systems_tinydir.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L8022) | Directory traversal and file-property queries. |
-| cwalk | [Help](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L7367) | Filesystem-independent path manipulation handles roots, separators and dot segments without opening files. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L7158) | Memory, strings, containers, files and system services. |
+| whereami | [Help](../../docs/core_catalog/bindings/extras_whereami.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L7410) | Discover the current executable or module path using the selected host implementation. |
+| tinydir | [Help](../../docs/core_catalog/bindings/systems_tinydir.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L7256) | Directory traversal and file-property queries. |
+| cwalk | [Help](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6665) | Filesystem-independent path manipulation handles roots, separators and dot segments without opening files. |
 
 ## Contents
 
@@ -36,22 +36,22 @@ Parsing extracts the root, directory, name and extension without reading file co
 | `basename`, `extension`, `length` | basename and extension receive a pointer into path; length receives the matched portion's byte length. A cwalk extension starts with the dot; use its outputs only when true is returned. get_dirname and get_root write the length of a leading path portion to length. The extracted portion is not necessarily NUL-terminated at its boundary. |
 | `segment` | The cwalk traversal structure: get_first_segment/get_last_segment fill it from path; get_next_segment/get_previous_segment advance its position. get_segment_type reads the selected segment; change_segment uses its source path and selected portion. |
 
-- [`os\path\cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L8236) — Changes the basename of a file path.
-- [`os\path\cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L8237) — Changes the extension of a file path.
-- [`os\path\cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L8238) — Changes the root of a path.
-- [`os\path\cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L8239) — Changes the content of a segment.
-- [`os\path\cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L8241) — Gets the basename of a file path.
-- [`os\path\cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L8242) — Gets the dirname of a file path.
-- [`os\path\cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L8243) — Gets the extension of a file path.
-- [`os\path\cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L8244) — Gets the first segment of a path.
-- [`os\path\cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L8246) — Gets the last segment of the path.
-- [`os\path\cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L8247) — Advances to the next segment.
-- [`os\path\cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L8248) — Moves to the previous segment.
-- [`os\path\cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L8250) — Determines the root of a path.
-- [`os\path\cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L8251) — Gets the type of the submitted path segment.
-- [`os\path\cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L8254) — Determines whether the file path has an extension.
-- [`os\path\path_extension`](../../docs/core_catalog/bindings/os.lm2#L8263)
-- [`os\path\path_is_root`](../../docs/core_catalog/bindings/os.lm2#L8267)
+- [`os\path\cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L6713) — Changes the basename of a file path.
+- [`os\path\cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L6726) — Changes the extension of a file path.
+- [`os\path\cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6739) — Changes the root of a path.
+- [`os\path\cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L6752) — Changes the content of a segment.
+- [`os\path\cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L6836) — Gets the basename of a file path.
+- [`os\path\cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L6859) — Gets the dirname of a file path.
+- [`os\path\cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L6848) — Gets the extension of a file path.
+- [`os\path\cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L6875) — Gets the first segment of a path.
+- [`os\path\cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L6880) — Gets the last segment of the path.
+- [`os\path\cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L6901) — Advances to the next segment.
+- [`os\path\cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L6906) — Moves to the previous segment.
+- [`os\path\cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L6864) — Determines the root of a path.
+- [`os\path\cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L6911) — Gets the type of the submitted path segment.
+- [`os\path\cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L6814) — Determines whether the file path has an extension.
+- [`os\path\path_extension`](../../docs/core_catalog/bindings/os.lm2#L7181)
+- [`os\path\path_is_root`](../../docs/core_catalog/bindings/os.lm2#L7196)
 
 <a id="purpose-compose"></a>
 ## Joining and normalization
@@ -64,15 +64,15 @@ Joining respects a path root, while normalization simplifies its textual compone
 | `path_a`, `path_b`, `paths` | join combines the two strings path_a and path_b; join_multiple takes a paths array terminated by a NULL pointer. Each path string is NUL-terminated. |
 | `buffer`, `buffer_size` | The output buffer and its byte capacity including room for NUL. The return value is the complete result length excluding NUL; compare it with buffer_size to detect truncation. Storing the complete result requires one byte more than the returned length. |
 
-- [`os\path\cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L8240) — Generates an absolute path based on a base.
-- [`os\path\cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L8249) — Generates a relative path based on a base.
-- [`os\path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L8255) — Determine whether the path is absolute or not.
-- [`os\path\cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L8256) — Determine whether the path is relative or not.
-- [`os\path\cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L8258) — Joins two paths together.
-- [`os\path\cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L8259) — Joins multiple paths together.
-- [`os\path\cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L8260)
-- [`os\path\path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L8265)
-- [`os\path\path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L8266)
+- [`os\path\cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L6674) — Generates an absolute path based on a base.
+- [`os\path\cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L6687) — Generates a relative path based on a base.
+- [`os\path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6819) — Determine whether the path is absolute or not.
+- [`os\path\cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6824) — Determine whether the path is relative or not.
+- [`os\path\cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L6700) — Joins two paths together.
+- [`os\path\cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L6777) — Joins multiple paths together.
+- [`os\path\cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L6765)
+- [`os\path\path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L7186)
+- [`os\path\path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L7191)
 
 <a id="example-capi_1470bbef0221734d"></a>
 ### Example: `os\path\cwk_path_normalize`
@@ -125,23 +125,23 @@ This group combines path comparison with queries about actual files or directori
 | `out`, `capacity` | The whereami buffer and its byte capacity. First call with out = NULL and capacity = 0 to obtain the path length; allocate length + 1 bytes, call again, and append NUL yourself. whereami does not append NUL. The return value is the length excluding NUL, or -1 on failure. |
 | `dirname_length` | An optional whereami output pointer for the directory portion's length. It is filled only when capacity is sufficient; NULL means the length is not needed. |
 
-- [`os\path\cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L8245) — Finds common portions in two paths.
-- [`os\path\cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L8252) — Gets the path style configuration.
-- [`os\path\cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L8253) — Guesses the path style.
-- [`os\path\cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L8257) — Checks whether the submitted pointer points to a separator.
-- [`os\path\cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L8261) — Configures which path style is used.
-- [`os\path\path_base_name`](../../docs/core_catalog/bindings/os.lm2#L8262)
-- [`os\path\path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L8264)
-- [`os\path\tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L8268)
-- [`os\path\tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L8269)
-- [`os\path\tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L8270)
-- [`os\path\tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L8271)
-- [`os\path\tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L8272)
-- [`os\path\tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L8273)
-- [`os\path\tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L8274)
-- [`os\path\tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L8275)
-- [`os\path\wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L8276)
-- [`os\path\wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L8277)
+- [`os\path\cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L6891) — Finds common portions in two paths.
+- [`os\path\cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L6787) — Gets the path style configuration.
+- [`os\path\cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L6809) — Guesses the path style.
+- [`os\path\cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L6921) — Checks whether the submitted pointer points to a separator.
+- [`os\path\cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L6798) — Configures which path style is used.
+- [`os\path\path_base_name`](../../docs/core_catalog/bindings/os.lm2#L7176)
+- [`os\path\path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L7165)
+- [`os\path\tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L7287)
+- [`os\path\tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L7330)
+- [`os\path\tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L7292)
+- [`os\path\tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L7314)
+- [`os\path\tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L7319)
+- [`os\path\tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L7276)
+- [`os\path\tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L7303)
+- [`os\path\tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L7264)
+- [`os\path\wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L7418)
+- [`os\path\wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L7423)
 
 <a id="example-capi_5f8b741ff264264e"></a>
 ### Example: `os\path\wai_getExecutablePath`

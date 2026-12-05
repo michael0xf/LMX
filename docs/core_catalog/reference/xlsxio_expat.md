@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/xlsxio_expat.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\markup](../bindings/document.lm2#L79775).
+Адаптеры: [document\markup](../bindings/document.lm2#L72082).
 
 Версия: `2.11.0`.
 Записей: **120**; кандидатов вызова: **86**; scalar prototypes: **0**.

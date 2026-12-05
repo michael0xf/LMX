@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/systems_tinydir.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [os\path](../bindings/os.lm2#L8022).
+Адаптеры: [os\path](../bindings/os.lm2#L7256).
 
 Версия: `1.2.6`.
 Записей: **14**; кандидатов вызова: **8**; scalar prototypes: **0**.

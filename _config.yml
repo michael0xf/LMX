@@ -67,10 +67,6 @@ include:
   - '[C]ATALOG.md'
   - '[R]EADME.md'
   - '[L]MX_regression_examples.to_fable.en.md'
-  # The review page links this technical clarification by the language author.
-  - '[L]MX_blog'
-  - '[2]026-12-03-grammar-graph-methods.md'
-  - '[2]026-12-05-required-explicit-actual.md'
   # An exact glob avoids Jekyll 3 also including patterns.json by prefix.
   - '[p]atterns'
   - 01_ui_and_navigation

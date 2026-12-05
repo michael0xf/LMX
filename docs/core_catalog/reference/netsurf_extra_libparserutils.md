@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/netsurf_extra_libparserutils.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [text\unicode](../bindings/text.lm2#L11393).
+Адаптеры: [text\unicode](../bindings/text.lm2#L10239).
 
 Версия: `0.2.5`.
 Записей: **57**; кандидатов вызова: **55**; scalar prototypes: **0**.

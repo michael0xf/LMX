@@ -45,13 +45,13 @@ C99HandwrittenSignatures:
 `handwritten.lmx` читается после `types/common_models.lmx`,
 `types/abi_types.lmx` и `bridge/typed_request.lm2`.
 `matrix.lmx` — после `matrix/ports.lmx` и `matrix/calls.lm2`.
-`sqlite_catalog.lmx` — после `sqlite_catalog/src/models.lmx`, `native.lmx`,
-`catalogue.lmx` и указанных там зависимостей `runtime_server`.
+`sqlite_catalog.lmx` — после `sqlite_catalog/src/models.lmx`, `native.lm2`,
+`catalogue.lm2` и указанных там зависимостей `runtime_server`.
 
 Каждая пара `BridgeAbi…ReadSignature` / `BridgeAbi…WriteSignature` находится
-в том же `L2:` и той же единице, что и её DATA. Например,
+в том же файле `.lm2`, что и её DATA. Например,
 `BridgeAbiIntReadSignature :: BridgeAbiIntRead` не требует поиска одноимённого
-поля в другом L2-контейнере. Генератор
+поля в другом файле `.lm2`. Генератор
 [build_abi_types.py](../types/build_abi_types.py) воспроизводит эти объявления.
 Сигнатура не расширяет набор доступных C-типов: единицы `intN_t`, `intptr_t`
 и их unsigned-пар загружаются только при наличии соответствующего типа

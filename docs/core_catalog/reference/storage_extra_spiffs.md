@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/storage_extra_spiffs.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [fs](../bindings/fs.lm2#L4596).
+Адаптеры: [fs](../bindings/fs.lm2#L4149).
 
 Версия: `0.3.7 README version at pinned snapshot`.
 Записей: **53**; кандидатов вызова: **42**; scalar prototypes: **0**.

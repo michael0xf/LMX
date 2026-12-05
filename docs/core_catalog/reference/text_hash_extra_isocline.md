@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/text_hash_extra_isocline.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [ui\terminal](../bindings/ui.lm2#L13844).
+Адаптеры: [ui\terminal](../bindings/ui.lm2#L12487).
 
 Версия: `1.1.0`.
 Записей: **92**; кандидатов вызова: **85**; scalar prototypes: **8**.

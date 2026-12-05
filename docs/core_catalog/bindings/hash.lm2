@@ -1,6 +1,3 @@
-# Generated from the pinned C catalogue and typed plans by build_adapter_drafts.py.
-# This .lm2 file supplies the L2 profile; grouping names are ordinary DATA.
-# Native ABI admission and runtime acceptance retain their per-entry contracts.
 
 hash:
     apr_util:
@@ -10,19 +7,16 @@ hash:
                 @BridgeAbi\NativeArray: arg_digest
                 @BridgeAbi\Pointer: arg_context
                 return: @BridgeData\CallResult
-                # capi_14fdb0e8c57c6028 | apr_md4_final
                 md4_final:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_digest; arg_context)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\apr_util\prepared\md4_final(request := request)
-                # capi_a44d7ef737ab2cb6 | apr_md5_final
                 md5_final:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_digest; arg_context)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\apr_util\prepared\md5_final(request := request)
-                # capi_b728ed9a844c0ca4 | apr_sha1_final
                 sha1_final:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_digest; arg_context)
@@ -37,13 +31,11 @@ hash:
                 @BridgeAbi\NativeValue: arg_len
                 @BridgeAbi\NativeArray: arg_key
                 return: @BridgeData\CallResult
-                # capi_f7bcfdebf05b8cca | apr_siphash24_auth
                 siphash24_auth:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_out; arg_src; arg_len; arg_key)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
                     return: hash\apr_util\prepared\siphash24_auth(request := request)
-                # capi_806be4195b2a6f08 | apr_siphash48_auth
                 siphash48_auth:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_out; arg_src; arg_len; arg_key)
@@ -60,7 +52,6 @@ hash:
                 unsigned: arg_c
                 unsigned: arg_d
                 return: @BridgeData\CallResult
-                # capi_e9ac09439bcd11b0 | apr_siphash_auth
                 siphash_auth:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_out; arg_src; arg_len; arg_key; arg_c; arg_d)
@@ -74,13 +65,11 @@ hash:
                 @BridgeAbi\Pointer: arg_input
                 @BridgeAbi\NativeValue: arg_inputLen
                 return: @BridgeData\CallResult
-                # capi_2e62a922beaef536 | apr_md4
                 md4:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_digest; arg_input; arg_inputLen)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\apr_util\prepared\md4(request := request)
-                # capi_1ab1e4ac11333a53 | apr_md5
                 md5:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_digest; arg_input; arg_inputLen)
@@ -94,7 +83,6 @@ hash:
                 int: arg_len
                 @BridgeAbi\Pointer: arg_out
                 return: @BridgeData\CallResult
-                # capi_2aaf8354e842b63b | apr_sha1_base64
                 sha1_base64:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_clear; arg_len; arg_out)
@@ -110,7 +98,6 @@ hash:
                 unsigned: arg_c
                 unsigned: arg_d
                 return: @BridgeData\CallResult
-                # capi_f68c5b92d62ea62e | apr_siphash
                 siphash:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_src; arg_len; arg_key; arg_c; arg_d)
@@ -124,13 +111,11 @@ hash:
                 @BridgeAbi\NativeValue: arg_len
                 @BridgeAbi\NativeArray: arg_key
                 return: @BridgeData\CallResult
-                # capi_8188a964af2c756b | apr_siphash24
                 siphash24:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_src; arg_len; arg_key)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\apr_util\prepared\siphash24(request := request)
-                # capi_5a5eeb223edae854 | apr_siphash48
                 siphash48:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_src; arg_len; arg_key)
@@ -144,13 +129,11 @@ hash:
                 @BridgeAbi\Pointer: arg_input
                 @BridgeAbi\NativeValue: arg_inputLen
                 return: @BridgeData\CallResult
-                # capi_55407dfe1f9da87b | apr_md4_update
                 md4_update:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_context; arg_input; arg_inputLen)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\apr_util\prepared\md4_update(request := request)
-                # capi_f3ad172afc5d1165 | apr_md5_update
                 md5_update:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_context; arg_input; arg_inputLen)
@@ -165,7 +148,6 @@ hash:
                 @BridgeAbi\Pointer: arg_result
                 @BridgeAbi\NativeValue: arg_nbytes
                 return: @BridgeData\CallResult
-                # capi_1675876de42f295f | apr_md5_encode
                 md5_encode:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_password; arg_salt; arg_result; arg_nbytes)
@@ -179,13 +161,11 @@ hash:
                 @BridgeAbi\Pointer: arg_input
                 unsigned: arg_inputLen
                 return: @BridgeData\CallResult
-                # capi_f2de77e29514fb87 | apr_sha1_update
                 sha1_update:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_context; arg_input; arg_inputLen)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\apr_util\prepared\sha1_update(request := request)
-                # capi_f73327a5e4540cbf | apr_sha1_update_binary
                 sha1_update_binary:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_context; arg_input; arg_inputLen)
@@ -202,7 +182,6 @@ hash:
                 @BridgeAbi\Pointer: arg_out
                 @BridgeAbi\NativeValue: arg_out_len
                 return: @BridgeData\CallResult
-                # capi_5046a88d088390b0 | apr_bcrypt_encode
                 bcrypt_encode:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_pw; arg_count; arg_salt; arg_salt_len; arg_out; arg_out_len)
@@ -214,19 +193,16 @@ hash:
                 @: context
                 @BridgeAbi\Pointer: arg_context
                 return: @BridgeData\CallResult
-                # capi_c98dc22cfc652bad | apr_md4_init
                 md4_init:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_context)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: hash\apr_util\prepared\md4_init(request := request)
-                # capi_cb9b413e34888401 | apr_md5_init
                 md5_init:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_context)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: hash\apr_util\prepared\md5_init(request := request)
-                # capi_9c1da02650e06b80 | apr_sha1_init
                 sha1_init:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_context)
@@ -238,13 +214,11 @@ hash:
                 @BridgeAbi\Pointer: arg_context
                 @BridgeAbi\Pointer: arg_xlate
                 return: @BridgeData\CallResult
-                # capi_3b3cf4cec83b1962 | apr_md4_set_xlate
                 md4_set_xlate:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_context; arg_xlate)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\apr_util\prepared\md4_set_xlate(request := request)
-                # capi_234d00a809100534 | apr_md5_set_xlate
                 md5_set_xlate:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_context; arg_xlate)
@@ -256,7 +230,6 @@ hash:
                 @BridgeAbi\Pointer: arg_passwd
                 @BridgeAbi\Pointer: arg_hash
                 return: @BridgeData\CallResult
-                # capi_6a8a5d9888e0f0ac | apr_password_validate
                 password_validate:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_passwd; arg_hash)
@@ -266,7 +239,6 @@ hash:
         prepared:
             @BridgeData\CallRequest: request
             return: @BridgeData\CallResult
-            # capi_5046a88d088390b0 | native gate
             bcrypt_encode:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_5046a88d088390b0)
@@ -274,7 +246,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_bcrypt_encode_5046a88d088390b0(f)
                 return: BridgeLower\finish(f, s)
-            # capi_2e62a922beaef536 | native gate
             md4:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_2e62a922beaef536)
@@ -282,7 +253,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_md4_2e62a922beaef536(f)
                 return: BridgeLower\finish(f, s)
-            # capi_14fdb0e8c57c6028 | native gate
             md4_final:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_14fdb0e8c57c6028)
@@ -290,7 +260,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_md4_final_14fdb0e8c57c6028(f)
                 return: BridgeLower\finish(f, s)
-            # capi_c98dc22cfc652bad | native gate
             md4_init:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_c98dc22cfc652bad)
@@ -298,7 +267,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_md4_init_c98dc22cfc652bad(f)
                 return: BridgeLower\finish(f, s)
-            # capi_3b3cf4cec83b1962 | native gate
             md4_set_xlate:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_3b3cf4cec83b1962)
@@ -306,7 +274,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_md4_set_xlate_3b3cf4cec83b1962(f)
                 return: BridgeLower\finish(f, s)
-            # capi_55407dfe1f9da87b | native gate
             md4_update:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_55407dfe1f9da87b)
@@ -314,7 +281,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_md4_update_55407dfe1f9da87b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_1ab1e4ac11333a53 | native gate
             md5:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_1ab1e4ac11333a53)
@@ -322,7 +288,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_md5_1ab1e4ac11333a53(f)
                 return: BridgeLower\finish(f, s)
-            # capi_1675876de42f295f | native gate
             md5_encode:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_1675876de42f295f)
@@ -330,7 +295,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_md5_encode_1675876de42f295f(f)
                 return: BridgeLower\finish(f, s)
-            # capi_a44d7ef737ab2cb6 | native gate
             md5_final:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_a44d7ef737ab2cb6)
@@ -338,7 +302,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_md5_final_a44d7ef737ab2cb6(f)
                 return: BridgeLower\finish(f, s)
-            # capi_cb9b413e34888401 | native gate
             md5_init:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_cb9b413e34888401)
@@ -346,7 +309,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_md5_init_cb9b413e34888401(f)
                 return: BridgeLower\finish(f, s)
-            # capi_234d00a809100534 | native gate
             md5_set_xlate:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_234d00a809100534)
@@ -354,7 +316,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_md5_set_xlate_234d00a809100534(f)
                 return: BridgeLower\finish(f, s)
-            # capi_f3ad172afc5d1165 | native gate
             md5_update:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_f3ad172afc5d1165)
@@ -362,7 +323,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_md5_update_f3ad172afc5d1165(f)
                 return: BridgeLower\finish(f, s)
-            # capi_6a8a5d9888e0f0ac | native gate
             password_validate:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_6a8a5d9888e0f0ac)
@@ -370,7 +330,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_password_validate_6a8a5d9888e0f0ac(f)
                 return: BridgeLower\finish(f, s)
-            # capi_2aaf8354e842b63b | native gate
             sha1_base64:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_2aaf8354e842b63b)
@@ -378,7 +337,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_sha1_base64_2aaf8354e842b63b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b728ed9a844c0ca4 | native gate
             sha1_final:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_b728ed9a844c0ca4)
@@ -386,7 +344,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_sha1_final_b728ed9a844c0ca4(f)
                 return: BridgeLower\finish(f, s)
-            # capi_9c1da02650e06b80 | native gate
             sha1_init:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_9c1da02650e06b80)
@@ -394,7 +351,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_sha1_init_9c1da02650e06b80(f)
                 return: BridgeLower\finish(f, s)
-            # capi_f2de77e29514fb87 | native gate
             sha1_update:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_f2de77e29514fb87)
@@ -402,7 +358,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_sha1_update_f2de77e29514fb87(f)
                 return: BridgeLower\finish(f, s)
-            # capi_f73327a5e4540cbf | native gate
             sha1_update_binary:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_f73327a5e4540cbf)
@@ -410,7 +365,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_sha1_update_binary_f73327a5e4540cbf(f)
                 return: BridgeLower\finish(f, s)
-            # capi_f68c5b92d62ea62e | native gate
             siphash:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_f68c5b92d62ea62e)
@@ -418,7 +372,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_siphash_f68c5b92d62ea62e(f)
                 return: BridgeLower\finish(f, s)
-            # capi_8188a964af2c756b | native gate
             siphash24:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_8188a964af2c756b)
@@ -426,7 +379,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_siphash24_8188a964af2c756b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_f7bcfdebf05b8cca | native gate
             siphash24_auth:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_f7bcfdebf05b8cca)
@@ -434,7 +386,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_siphash24_auth_f7bcfdebf05b8cca(f)
                 return: BridgeLower\finish(f, s)
-            # capi_5a5eeb223edae854 | native gate
             siphash48:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_5a5eeb223edae854)
@@ -442,7 +393,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_siphash48_5a5eeb223edae854(f)
                 return: BridgeLower\finish(f, s)
-            # capi_806be4195b2a6f08 | native gate
             siphash48_auth:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_806be4195b2a6f08)
@@ -450,7 +400,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_apr_siphash48_auth_806be4195b2a6f08(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e9ac09439bcd11b0 | native gate
             siphash_auth:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_apr_util, @C99Catalog_platform_extra_apr_util\Entries\capi_e9ac09439bcd11b0)
@@ -504,55 +453,46 @@ hash:
                 @BridgeAbi\Pointer: arg_data
                 @BridgeAbi\Integer: arg_len
                 return: @BridgeData\CallResult
-                # capi_dc9af2074fe5918f | gb_adler32
                 adler32:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_data; arg_len)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\gb\prepared\adler32(request := request)
-                # capi_291ed1376352032b | gb_crc32
                 crc32:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_data; arg_len)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\gb\prepared\crc32(request := request)
-                # capi_b4cb6090b5de4c12 | gb_crc64
                 crc64:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_data; arg_len)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\gb\prepared\crc64(request := request)
-                # capi_cd6818a6f3f6d087 | gb_fnv32
                 fnv32:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_data; arg_len)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\gb\prepared\fnv32(request := request)
-                # capi_93e8ba0de736fdd8 | gb_fnv32a
                 fnv32a:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_data; arg_len)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\gb\prepared\fnv32a(request := request)
-                # capi_fe81db9404371a7f | gb_fnv64
                 fnv64:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_data; arg_len)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\gb\prepared\fnv64(request := request)
-                # capi_d219db477de9dadc | gb_fnv64a
                 fnv64a:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_data; arg_len)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\gb\prepared\fnv64a(request := request)
-                # capi_ea445baed02fcc86 | gb_murmur32
                 murmur32:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_data; arg_len)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\gb\prepared\murmur32(request := request)
-                # capi_64d25dae16efa046 | gb_murmur64
                 murmur64:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_data; arg_len)
@@ -566,13 +506,11 @@ hash:
                 @BridgeAbi\Integer: arg_len
                 @BridgeAbi\NativeValue: arg_seed
                 return: @BridgeData\CallResult
-                # capi_ffec062d3029a113 | gb_murmur32_seed
                 murmur32_seed:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_data; arg_len; arg_seed)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\gb\prepared\murmur32_seed(request := request)
-                # capi_02a24b418363c8e0 | gb_murmur64_seed
                 murmur64_seed:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_data; arg_len; arg_seed)
@@ -582,7 +520,6 @@ hash:
         prepared:
             @BridgeData\CallRequest: request
             return: @BridgeData\CallResult
-            # capi_dc9af2074fe5918f | native gate
             adler32:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_bundles_extra_gb, @C99Catalog_bundles_extra_gb\Entries\capi_dc9af2074fe5918f)
@@ -590,7 +527,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_gb_adler32_dc9af2074fe5918f(f)
                 return: BridgeLower\finish(f, s)
-            # capi_291ed1376352032b | native gate
             crc32:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_bundles_extra_gb, @C99Catalog_bundles_extra_gb\Entries\capi_291ed1376352032b)
@@ -598,7 +534,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_gb_crc32_291ed1376352032b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b4cb6090b5de4c12 | native gate
             crc64:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_bundles_extra_gb, @C99Catalog_bundles_extra_gb\Entries\capi_b4cb6090b5de4c12)
@@ -606,7 +541,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_gb_crc64_b4cb6090b5de4c12(f)
                 return: BridgeLower\finish(f, s)
-            # capi_cd6818a6f3f6d087 | native gate
             fnv32:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_bundles_extra_gb, @C99Catalog_bundles_extra_gb\Entries\capi_cd6818a6f3f6d087)
@@ -614,7 +548,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_gb_fnv32_cd6818a6f3f6d087(f)
                 return: BridgeLower\finish(f, s)
-            # capi_93e8ba0de736fdd8 | native gate
             fnv32a:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_bundles_extra_gb, @C99Catalog_bundles_extra_gb\Entries\capi_93e8ba0de736fdd8)
@@ -622,7 +555,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_gb_fnv32a_93e8ba0de736fdd8(f)
                 return: BridgeLower\finish(f, s)
-            # capi_fe81db9404371a7f | native gate
             fnv64:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_bundles_extra_gb, @C99Catalog_bundles_extra_gb\Entries\capi_fe81db9404371a7f)
@@ -630,7 +562,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_gb_fnv64_fe81db9404371a7f(f)
                 return: BridgeLower\finish(f, s)
-            # capi_d219db477de9dadc | native gate
             fnv64a:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_bundles_extra_gb, @C99Catalog_bundles_extra_gb\Entries\capi_d219db477de9dadc)
@@ -638,7 +569,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_gb_fnv64a_d219db477de9dadc(f)
                 return: BridgeLower\finish(f, s)
-            # capi_ea445baed02fcc86 | native gate
             murmur32:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_bundles_extra_gb, @C99Catalog_bundles_extra_gb\Entries\capi_ea445baed02fcc86)
@@ -646,7 +576,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_gb_murmur32_ea445baed02fcc86(f)
                 return: BridgeLower\finish(f, s)
-            # capi_ffec062d3029a113 | native gate
             murmur32_seed:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_bundles_extra_gb, @C99Catalog_bundles_extra_gb\Entries\capi_ffec062d3029a113)
@@ -654,7 +583,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_gb_murmur32_seed_ffec062d3029a113(f)
                 return: BridgeLower\finish(f, s)
-            # capi_64d25dae16efa046 | native gate
             murmur64:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_bundles_extra_gb, @C99Catalog_bundles_extra_gb\Entries\capi_64d25dae16efa046)
@@ -662,7 +590,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_gb_murmur64_64d25dae16efa046(f)
                 return: BridgeLower\finish(f, s)
-            # capi_02a24b418363c8e0 | native gate
             murmur64_seed:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_bundles_extra_gb, @C99Catalog_bundles_extra_gb\Entries\capi_02a24b418363c8e0)
@@ -692,13 +619,11 @@ hash:
                 @BridgeAbi\Pointer: arg_data
                 size_t: arg_len
                 return: @BridgeData\CallResult
-                # capi_e67165b01fdd7123 | SDL_crc16
                 crc16:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_crc; arg_data; arg_len)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\sdl\prepared\crc16(request := request)
-                # capi_3c67f571e9728a59 | SDL_crc32
                 crc32:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_crc; arg_data; arg_len)
@@ -712,7 +637,6 @@ hash:
                 size_t: arg_len
                 @BridgeAbi\NativeValue: arg_seed
                 return: @BridgeData\CallResult
-                # capi_43cd7e28c7b3963c | SDL_murmur3_32
                 murmur3_32:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_data; arg_len; arg_seed)
@@ -722,7 +646,6 @@ hash:
         prepared:
             @BridgeData\CallRequest: request
             return: @BridgeData\CallResult
-            # capi_e67165b01fdd7123 | native gate
             crc16:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_e67165b01fdd7123)
@@ -730,7 +653,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_SDL_crc16_e67165b01fdd7123(f)
                 return: BridgeLower\finish(f, s)
-            # capi_3c67f571e9728a59 | native gate
             crc32:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_3c67f571e9728a59)
@@ -738,7 +660,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_SDL_crc32_3c67f571e9728a59(f)
                 return: BridgeLower\finish(f, s)
-            # capi_43cd7e28c7b3963c | native gate
             murmur3_32:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_43cd7e28c7b3963c)
@@ -759,7 +680,6 @@ hash:
                 @BridgeAbi\NativeValue: arg_v64
                 int: arg_shift
                 return: @BridgeData\CallResult
-                # capi_158afc6641faedb2 | XXH_xorshift64
                 XXH_xorshift64:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_v64; arg_shift)
@@ -775,7 +695,6 @@ hash:
                 @BridgeAbi\Pointer: arg_secret
                 @BridgeAbi\NativeValue: arg_seed
                 return: @BridgeData\CallResult
-                # capi_53d980204113a47b | XXH128_mix32B
                 XXH128_mix32B:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_input_1; arg_input_2; arg_secret; arg_seed)
@@ -790,7 +709,6 @@ hash:
                 size_t: arg_len
                 @BridgeAbi\NativeValue: arg_align
                 return: @BridgeData\CallResult
-                # capi_6466829dba2afc95 | XXH64_finalize
                 XXH64_finalize:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_hash; arg_ptr; arg_len; arg_align)
@@ -803,13 +721,11 @@ hash:
                 @BridgeAbi\Pointer: arg_acc
                 @BridgeAbi\NativeValue: arg_seed
                 return: @BridgeData\CallResult
-                # capi_2ee85297ab4566e6 | XXH32_initAccs
                 XXH32_initAccs:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_seed)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH32_initAccs(request := request)
-                # capi_7ed2d2c8ea97a947 | XXH64_initAccs
                 XXH64_initAccs:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_seed)
@@ -821,31 +737,26 @@ hash:
                 @BridgeAbi\Pointer: arg_customSecret
                 @BridgeAbi\NativeValue: arg_seed64
                 return: @BridgeData\CallResult
-                # capi_2c812dbc84f99651 | XXH3_initCustomSecret_avx2
                 XXH3_initCustomSecret_avx2:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_customSecret; arg_seed64)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH3_initCustomSecret_avx2(request := request)
-                # capi_1033cd4bc5d1d922 | XXH3_initCustomSecret_avx512
                 XXH3_initCustomSecret_avx512:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_customSecret; arg_seed64)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH3_initCustomSecret_avx512(request := request)
-                # capi_77b97ff98d564099 | XXH3_initCustomSecret_rvv
                 XXH3_initCustomSecret_rvv:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_customSecret; arg_seed64)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH3_initCustomSecret_rvv(request := request)
-                # capi_44822593dd8f2a21 | XXH3_initCustomSecret_scalar
                 XXH3_initCustomSecret_scalar:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_customSecret; arg_seed64)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH3_initCustomSecret_scalar(request := request)
-                # capi_ff8234e5a59128ac | XXH3_initCustomSecret_sse2
                 XXH3_initCustomSecret_sse2:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_customSecret; arg_seed64)
@@ -857,7 +768,6 @@ hash:
                 @BridgeAbi\Pointer: arg_dst
                 @BridgeAbi\NativeValue: arg_h128
                 return: @BridgeData\CallResult
-                # capi_27070425e19cfa8f | XXH3_combine16
                 XXH3_combine16:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_dst; arg_h128)
@@ -869,19 +779,16 @@ hash:
                 @BridgeAbi\Pointer: arg_dst
                 @BridgeAbi\NativeValue: arg_hash
                 return: @BridgeData\CallResult
-                # capi_a977de4c77947022 | XXH128_canonicalFromHash
                 XXH128_canonicalFromHash:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_dst; arg_hash)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH128_canonicalFromHash(request := request)
-                # capi_f930caf481ee0e13 | XXH32_canonicalFromHash
                 XXH32_canonicalFromHash:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_dst; arg_hash)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH32_canonicalFromHash(request := request)
-                # capi_500862020779b3c2 | XXH64_canonicalFromHash
                 XXH64_canonicalFromHash:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_dst; arg_hash)
@@ -893,7 +800,6 @@ hash:
                 @BridgeAbi\Pointer: arg_dst
                 @BridgeAbi\NativeValue: arg_v64
                 return: @BridgeData\CallResult
-                # capi_ae623d17919ef79c | XXH_writeLE64
                 XXH_writeLE64:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_dst; arg_v64)
@@ -905,13 +811,11 @@ hash:
                 @BridgeAbi\Pointer: arg_ptr
                 @BridgeAbi\NativeValue: arg_align
                 return: @BridgeData\CallResult
-                # capi_804afe076de25b07 | XXH_readLE32_align
                 XXH_readLE32_align:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ptr; arg_align)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH_readLE32_align(request := request)
-                # capi_2f93d7b29162ead5 | XXH_readLE64_align
                 XXH_readLE64_align:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ptr; arg_align)
@@ -923,7 +827,6 @@ hash:
                 @BridgeAbi\Pointer: arg_secretBuffer
                 @BridgeAbi\NativeValue: arg_seed
                 return: @BridgeData\CallResult
-                # capi_5022c866a9fdd82d | XXH3_generateSecret_fromSeed
                 XXH3_generateSecret_fromSeed:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_secretBuffer; arg_seed)
@@ -935,25 +838,21 @@ hash:
                 @BridgeAbi\Pointer: arg_statePtr
                 @BridgeAbi\NativeValue: arg_seed
                 return: @BridgeData\CallResult
-                # capi_7ed9c99e4054dc25 | XXH32_reset
                 XXH32_reset:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr; arg_seed)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH32_reset(request := request)
-                # capi_c950430659a45a49 | XXH3_128bits_reset_withSeed
                 XXH3_128bits_reset_withSeed:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr; arg_seed)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH3_128bits_reset_withSeed(request := request)
-                # capi_7275c9571c507885 | XXH3_64bits_reset_withSeed
                 XXH3_64bits_reset_withSeed:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr; arg_seed)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH3_64bits_reset_withSeed(request := request)
-                # capi_e70bc7022925e138 | XXH64_reset
                 XXH64_reset:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr; arg_seed)
@@ -967,7 +866,6 @@ hash:
                 @BridgeAbi\Pointer: arg_secret
                 @BridgeAbi\NativeValue: arg_seed64
                 return: @BridgeData\CallResult
-                # capi_0c5cf4aec90544bc | XXH3_mix16B
                 XXH3_mix16B:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_secret; arg_seed64)
@@ -982,7 +880,6 @@ hash:
                 @BridgeAbi\Pointer: arg_secret
                 size_t: arg_lane
                 return: @BridgeData\CallResult
-                # capi_6448734258aaab42 | XXH3_scalarRound
                 XXH3_scalarRound:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_input; arg_secret; arg_lane)
@@ -996,7 +893,6 @@ hash:
                 @BridgeAbi\Pointer: arg_secret
                 size_t: arg_nbStripes
                 return: @BridgeData\CallResult
-                # capi_fdb288837f209c2b | XXH3_accumulate_sve
                 XXH3_accumulate_sve:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_input; arg_secret; arg_nbStripes)
@@ -1010,7 +906,6 @@ hash:
                 @BridgeAbi\Pointer: arg_secret
                 size_t: arg_lane
                 return: @BridgeData\CallResult
-                # capi_98ac6c434c155476 | XXH3_scalarScrambleRound
                 XXH3_scalarScrambleRound:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_secret; arg_lane)
@@ -1023,25 +918,21 @@ hash:
                 @BridgeAbi\Pointer: arg_input
                 size_t: arg_length
                 return: @BridgeData\CallResult
-                # capi_afd807ac54ad629a | XXH32_update
                 XXH32_update:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr; arg_input; arg_length)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\xxhash_modern\prepared\XXH32_update(request := request)
-                # capi_4eda636f720c2859 | XXH3_128bits_update
                 XXH3_128bits_update:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr; arg_input; arg_length)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\xxhash_modern\prepared\XXH3_128bits_update(request := request)
-                # capi_9e4f9a416fc81057 | XXH3_64bits_update
                 XXH3_64bits_update:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr; arg_input; arg_length)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\xxhash_modern\prepared\XXH3_64bits_update(request := request)
-                # capi_33d0039e2448633a | XXH64_update
                 XXH64_update:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr; arg_input; arg_length)
@@ -1054,13 +945,11 @@ hash:
                 @BridgeAbi\Pointer: arg_secret
                 size_t: arg_secretSize
                 return: @BridgeData\CallResult
-                # capi_32669b2540cba4e5 | XXH3_128bits_reset_withSecret
                 XXH3_128bits_reset_withSecret:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr; arg_secret; arg_secretSize)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\xxhash_modern\prepared\XXH3_128bits_reset_withSecret(request := request)
-                # capi_9d193616e3617606 | XXH3_64bits_reset_withSecret
                 XXH3_64bits_reset_withSecret:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr; arg_secret; arg_secretSize)
@@ -1073,7 +962,6 @@ hash:
                 @BridgeAbi\Pointer: arg_input
                 size_t: arg_len
                 return: @BridgeData\CallResult
-                # capi_91f925b5ad5e4c93 | XXH3_update_regular
                 XXH3_update_regular:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_state; arg_input; arg_len)
@@ -1091,7 +979,6 @@ hash:
                 @BridgeAbi\Callback: arg_f_acc
                 @BridgeAbi\Callback: arg_f_scramble
                 return: @BridgeData\CallResult
-                # capi_524586ba69016a24 | XXH3_hashLong_internal_loop
                 XXH3_hashLong_internal_loop:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_input; arg_len; arg_secret; arg_secretSize; arg_f_acc; arg_f_scramble)
@@ -1107,7 +994,6 @@ hash:
                 @BridgeAbi\Callback: arg_f_acc
                 @BridgeAbi\Callback: arg_f_scramble
                 return: @BridgeData\CallResult
-                # capi_7e40c7143c800e01 | XXH3_update
                 XXH3_update:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_state; arg_input; arg_len; arg_f_acc; arg_f_scramble)
@@ -1127,7 +1013,6 @@ hash:
                 @BridgeAbi\Callback: arg_f_acc
                 @BridgeAbi\Callback: arg_f_scramble
                 return: @BridgeData\CallResult
-                # capi_e7984b148d43d0c5 | XXH3_consumeStripes
                 XXH3_consumeStripes:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_nbStripesSoFarPtr; arg_nbStripesPerBlock; arg_input; arg_nbStripes; arg_secret; arg_secretLimit; arg_f_acc; arg_f_scramble)
@@ -1142,13 +1027,11 @@ hash:
                 size_t: arg_len
                 @BridgeAbi\NativeValue: arg_align
                 return: @BridgeData\CallResult
-                # capi_5218d1d4ff9231ce | XXH32_consumeLong
                 XXH32_consumeLong:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_input; arg_len; arg_align)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
                     return: hash\xxhash_modern\prepared\XXH32_consumeLong(request := request)
-                # capi_6eb37a2d22285302 | XXH64_consumeLong
                 XXH64_consumeLong:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_input; arg_len; arg_align)
@@ -1162,13 +1045,11 @@ hash:
                 size_t: arg_secretSize
                 @BridgeAbi\NativeValue: arg_seed64
                 return: @BridgeData\CallResult
-                # capi_beda811d0ec6b580 | XXH3_128bits_reset_withSecretandSeed
                 XXH3_128bits_reset_withSecretandSeed:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr; arg_secret; arg_secretSize; arg_seed64)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
                     return: hash\xxhash_modern\prepared\XXH3_128bits_reset_withSecretandSeed(request := request)
-                # capi_9ee0059ba486dbb0 | XXH3_64bits_reset_withSecretandSeed
                 XXH3_64bits_reset_withSecretandSeed:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr; arg_secret; arg_secretSize; arg_seed64)
@@ -1181,7 +1062,6 @@ hash:
                 @BridgeAbi\Pointer: arg_data
                 size_t: arg_len
                 return: @BridgeData\CallResult
-                # capi_43c05cb1f434a727 | XXH3_128bits
                 XXH3_128bits:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_data; arg_len)
@@ -1193,7 +1073,6 @@ hash:
                 @BridgeAbi\Pointer: arg_input
                 size_t: arg_length
                 return: @BridgeData\CallResult
-                # capi_ef396c0b182c0973 | XXH3_64bits
                 XXH3_64bits:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_length)
@@ -1207,13 +1086,11 @@ hash:
                 size_t: arg_len
                 @BridgeAbi\NativeValue: arg_seed
                 return: @BridgeData\CallResult
-                # capi_7da40c924800d3bd | XXH128
                 XXH128:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_data; arg_len; arg_seed)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\xxhash_modern\prepared\XXH128(request := request)
-                # capi_c6ef21c21ae38a99 | XXH3_128bits_withSeed
                 XXH3_128bits_withSeed:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_data; arg_len; arg_seed)
@@ -1226,19 +1103,16 @@ hash:
                 size_t: arg_length
                 @BridgeAbi\NativeValue: arg_seed
                 return: @BridgeData\CallResult
-                # capi_327485432ae5d732 | XXH32
                 XXH32:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_length; arg_seed)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\xxhash_modern\prepared\XXH32(request := request)
-                # capi_01157d8d3937b2a3 | XXH3_64bits_withSeed
                 XXH3_64bits_withSeed:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_length; arg_seed)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\xxhash_modern\prepared\XXH3_64bits_withSeed(request := request)
-                # capi_9414e22b0fb42608 | XXH64
                 XXH64:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_length; arg_seed)
@@ -1255,7 +1129,6 @@ hash:
                 size_t: arg_secretLen
                 @BridgeAbi\Callback: arg_f_hashLong
                 return: @BridgeData\CallResult
-                # capi_e9ee42fa35beceed | XXH3_64bits_internal
                 XXH3_64bits_internal:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_seed64; arg_secret; arg_secretLen; arg_f_hashLong)
@@ -1271,7 +1144,6 @@ hash:
                 size_t: arg_secretLen
                 @BridgeAbi\Callback: arg_f_hl128
                 return: @BridgeData\CallResult
-                # capi_20769341237e24ab | XXH3_128bits_internal
                 XXH3_128bits_internal:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_seed64; arg_secret; arg_secretLen; arg_f_hl128)
@@ -1287,31 +1159,26 @@ hash:
                 @BridgeAbi\Pointer: arg_secret
                 size_t: arg_secretLen
                 return: @BridgeData\CallResult
-                # capi_02d8281e49532d2b | XXH3_hashLong_128b_default
                 XXH3_hashLong_128b_default:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_seed64; arg_secret; arg_secretLen)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
                     return: hash\xxhash_modern\prepared\XXH3_hashLong_128b_default(request := request)
-                # capi_7f263453e6c959d1 | XXH3_hashLong_128b_withSecret
                 XXH3_hashLong_128b_withSecret:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_seed64; arg_secret; arg_secretLen)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
                     return: hash\xxhash_modern\prepared\XXH3_hashLong_128b_withSecret(request := request)
-                # capi_3fb5303517e81f0f | XXH3_hashLong_128b_withSeed
                 XXH3_hashLong_128b_withSeed:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_seed64; arg_secret; arg_secretLen)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
                     return: hash\xxhash_modern\prepared\XXH3_hashLong_128b_withSeed(request := request)
-                # capi_0846ae7fdf1b4dcf | XXH3_hashLong_64b_default
                 XXH3_hashLong_64b_default:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_seed64; arg_secret; arg_secretLen)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
                     return: hash\xxhash_modern\prepared\XXH3_hashLong_64b_default(request := request)
-                # capi_76e4fd68840a20c2 | XXH3_hashLong_64b_withSecret
                 XXH3_hashLong_64b_withSecret:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_seed64; arg_secret; arg_secretLen)
@@ -1326,7 +1193,6 @@ hash:
                 @BridgeAbi\Pointer: arg_secret
                 size_t: arg_secretLen
                 return: @BridgeData\CallResult
-                # capi_4dde472568b38433 | XXH3_hashLong_64b_withSeed
                 XXH3_hashLong_64b_withSeed:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_seed; arg_secret; arg_secretLen)
@@ -1341,13 +1207,11 @@ hash:
                 @BridgeAbi\NativeValue: arg_seed
                 @BridgeAbi\NativeValue: arg_align
                 return: @BridgeData\CallResult
-                # capi_4857118e968f6b43 | XXH32_endian_align
                 XXH32_endian_align:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_seed; arg_align)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
                     return: hash\xxhash_modern\prepared\XXH32_endian_align(request := request)
-                # capi_d215c06bd00a4190 | XXH64_endian_align
                 XXH64_endian_align:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_seed; arg_align)
@@ -1364,7 +1228,6 @@ hash:
                 @BridgeAbi\Callback: arg_f_scramble
                 @BridgeAbi\Callback: arg_f_initSec
                 return: @BridgeData\CallResult
-                # capi_4ea75fb72662fd0d | XXH3_hashLong_128b_withSeed_internal
                 XXH3_hashLong_128b_withSeed_internal:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_seed64; arg_f_acc; arg_f_scramble; arg_f_initSec)
@@ -1380,7 +1243,6 @@ hash:
                 @BridgeAbi\Callback: arg_f_scramble
                 @BridgeAbi\Callback: arg_f_initSec
                 return: @BridgeData\CallResult
-                # capi_7f1d4dd4cfe24ed5 | XXH3_hashLong_64b_withSeed_internal
                 XXH3_hashLong_64b_withSeed_internal:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_seed; arg_f_acc; arg_f_scramble; arg_f_initSec)
@@ -1395,49 +1257,41 @@ hash:
                 @BridgeAbi\Pointer: arg_secret
                 @BridgeAbi\NativeValue: arg_seed
                 return: @BridgeData\CallResult
-                # capi_7dd0123d5a75a41e | XXH3_len_0to16_128b
                 XXH3_len_0to16_128b:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_secret; arg_seed)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
                     return: hash\xxhash_modern\prepared\XXH3_len_0to16_128b(request := request)
-                # capi_1bb641face33291c | XXH3_len_0to16_64b
                 XXH3_len_0to16_64b:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_secret; arg_seed)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
                     return: hash\xxhash_modern\prepared\XXH3_len_0to16_64b(request := request)
-                # capi_88193e53ee1f0912 | XXH3_len_1to3_128b
                 XXH3_len_1to3_128b:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_secret; arg_seed)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
                     return: hash\xxhash_modern\prepared\XXH3_len_1to3_128b(request := request)
-                # capi_cde1f4dee991ba72 | XXH3_len_1to3_64b
                 XXH3_len_1to3_64b:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_secret; arg_seed)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
                     return: hash\xxhash_modern\prepared\XXH3_len_1to3_64b(request := request)
-                # capi_437281d0da59dca0 | XXH3_len_4to8_128b
                 XXH3_len_4to8_128b:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_secret; arg_seed)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
                     return: hash\xxhash_modern\prepared\XXH3_len_4to8_128b(request := request)
-                # capi_561892d5a185d67b | XXH3_len_4to8_64b
                 XXH3_len_4to8_64b:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_secret; arg_seed)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
                     return: hash\xxhash_modern\prepared\XXH3_len_4to8_64b(request := request)
-                # capi_70ecacebdba8189f | XXH3_len_9to16_128b
                 XXH3_len_9to16_128b:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_secret; arg_seed)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
                     return: hash\xxhash_modern\prepared\XXH3_len_9to16_128b(request := request)
-                # capi_5c48a76a328d1805 | XXH3_len_9to16_64b
                 XXH3_len_9to16_64b:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_secret; arg_seed)
@@ -1454,13 +1308,11 @@ hash:
                 @BridgeAbi\Callback: arg_f_acc
                 @BridgeAbi\Callback: arg_f_scramble
                 return: @BridgeData\CallResult
-                # capi_fcd11e7c70ed856a | XXH3_hashLong_128b_internal
                 XXH3_hashLong_128b_internal:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_secret; arg_secretSize; arg_f_acc; arg_f_scramble)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
                     return: hash\xxhash_modern\prepared\XXH3_hashLong_128b_internal(request := request)
-                # capi_19518f19c39acde7 | XXH3_hashLong_64b_internal
                 XXH3_hashLong_64b_internal:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_secret; arg_secretSize; arg_f_acc; arg_f_scramble)
@@ -1476,7 +1328,6 @@ hash:
                 size_t: arg_secretSize
                 @BridgeAbi\NativeValue: arg_seed
                 return: @BridgeData\CallResult
-                # capi_310372fd73f87f1f | XXH3_64bits_withSecretandSeed
                 XXH3_64bits_withSecretandSeed:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_data; arg_len; arg_secret; arg_secretSize; arg_seed)
@@ -1491,25 +1342,21 @@ hash:
                 size_t: arg_secretSize
                 @BridgeAbi\NativeValue: arg_seed
                 return: @BridgeData\CallResult
-                # capi_ee8fec7c4c35458e | XXH3_len_129to240_128b
                 XXH3_len_129to240_128b:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_secret; arg_secretSize; arg_seed)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
                     return: hash\xxhash_modern\prepared\XXH3_len_129to240_128b(request := request)
-                # capi_83f58f6ceabf9915 | XXH3_len_129to240_64b
                 XXH3_len_129to240_64b:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_secret; arg_secretSize; arg_seed)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
                     return: hash\xxhash_modern\prepared\XXH3_len_129to240_64b(request := request)
-                # capi_14073a38494508fb | XXH3_len_17to128_128b
                 XXH3_len_17to128_128b:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_secret; arg_secretSize; arg_seed)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
                     return: hash\xxhash_modern\prepared\XXH3_len_17to128_128b(request := request)
-                # capi_678646b6106d5e10 | XXH3_len_17to128_64b
                 XXH3_len_17to128_64b:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_len; arg_secret; arg_secretSize; arg_seed)
@@ -1524,7 +1371,6 @@ hash:
                 size_t: arg_secretSize
                 @BridgeAbi\NativeValue: arg_seed64
                 return: @BridgeData\CallResult
-                # capi_25f409cf9aed049c | XXH3_128bits_withSecretandSeed
                 XXH3_128bits_withSecretandSeed:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_input; arg_length; arg_secret; arg_secretSize; arg_seed64)
@@ -1539,13 +1385,11 @@ hash:
                 @BridgeAbi\Pointer: arg_secret
                 size_t: arg_secretSize
                 return: @BridgeData\CallResult
-                # capi_4795460fc2bc5511 | XXH3_128bits_withSecret
                 XXH3_128bits_withSecret:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_data; arg_len; arg_secret; arg_secretSize)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
                     return: hash\xxhash_modern\prepared\XXH3_128bits_withSecret(request := request)
-                # capi_31b006cbd328e87a | XXH3_64bits_withSecret
                 XXH3_64bits_withSecret:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_data; arg_len; arg_secret; arg_secretSize)
@@ -1559,7 +1403,6 @@ hash:
                 @BridgeAbi\Pointer: arg_customSeed
                 size_t: arg_customSeedSize
                 return: @BridgeData\CallResult
-                # capi_8cc758caf46133f6 | XXH3_generateSecret
                 XXH3_generateSecret:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_secretBuffer; arg_secretSize; arg_customSeed; arg_customSeedSize)
@@ -1570,25 +1413,21 @@ hash:
             empty:
                 @: context
                 return: @BridgeData\CallResult
-                # capi_5f5baa759e6ce78c | XXH32_createState
                 XXH32_createState:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()))
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
                     return: hash\xxhash_modern\prepared\XXH32_createState(request := request)
-                # capi_1a9533d99101ec50 | XXH3_createState
                 XXH3_createState:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()))
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
                     return: hash\xxhash_modern\prepared\XXH3_createState(request := request)
-                # capi_ad37dd8a3a733aff | XXH64_createState
                 XXH64_createState:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()))
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
                     return: hash\xxhash_modern\prepared\XXH64_createState(request := request)
-                # capi_040781edb2982009 | XXH_versionNumber
                 XXH_versionNumber:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()))
@@ -1601,13 +1440,11 @@ hash:
                 @BridgeAbi\NativeValue: arg_a
                 @BridgeAbi\NativeValue: arg_b
                 return: @BridgeData\CallResult
-                # capi_cc39d506f9a17030 | XXH_vec_mule
                 XXH_vec_mule:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH_vec_mule(request := request)
-                # capi_dd9e7909556c6d06 | XXH_vec_mulo
                 XXH_vec_mulo:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b)
@@ -1620,13 +1457,11 @@ hash:
                 @BridgeAbi\NativeValue: arg_lhs
                 @BridgeAbi\NativeValue: arg_rhs
                 return: @BridgeData\CallResult
-                # capi_0c78c5dff01fe1c6 | XXH_vmlal_high_u32
                 XXH_vmlal_high_u32:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_lhs; arg_rhs)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\xxhash_modern\prepared\XXH_vmlal_high_u32(request := request)
-                # capi_d326d9fed76989a1 | XXH_vmlal_low_u32
                 XXH_vmlal_low_u32:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_lhs; arg_rhs)
@@ -1638,7 +1473,6 @@ hash:
                 @BridgeAbi\NativeValue: arg_h1
                 @BridgeAbi\NativeValue: arg_h2
                 return: @BridgeData\CallResult
-                # capi_b00a50d9054b3b6e | XXH128_isEqual
                 XXH128_isEqual:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_h1; arg_h2)
@@ -1651,7 +1485,6 @@ hash:
                 @BridgeAbi\NativeValue: arg_rhs
                 @BridgeAbi\NativeValue: arg_acc
                 return: @BridgeData\CallResult
-                # capi_afa73e02fa14ab14 | XXH_mult32to64_add64
                 XXH_mult32to64_add64:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_lhs; arg_rhs; arg_acc)
@@ -1662,7 +1495,6 @@ hash:
                 @: context
                 @BridgeAbi\NativeValue: arg_val
                 return: @BridgeData\CallResult
-                # capi_707a0b2461c70f17 | XXH_vec_revb
                 XXH_vec_revb:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_val)
@@ -1674,7 +1506,6 @@ hash:
                 @BridgeAbi\NativeValue: arg_x
                 @BridgeAbi\NativeValue: arg_y
                 return: @BridgeData\CallResult
-                # capi_fc3a42549028395c | XXH_mult32to64
                 XXH_mult32to64:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_x; arg_y)
@@ -1686,13 +1517,11 @@ hash:
                 @: context
                 @BridgeAbi\Pointer: arg_acc
                 return: @BridgeData\CallResult
-                # capi_e6443bdf92ae6edc | XXH32_mergeAccs
                 XXH32_mergeAccs:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: hash\xxhash_modern\prepared\XXH32_mergeAccs(request := request)
-                # capi_b2d79ba51ae27877 | XXH64_mergeAccs
                 XXH64_mergeAccs:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc)
@@ -1705,61 +1534,51 @@ hash:
                 @BridgeAbi\Pointer: arg_input
                 @BridgeAbi\Pointer: arg_secret
                 return: @BridgeData\CallResult
-                # capi_009908897a03fa16 | XXH3_accumulate_512_avx2
                 XXH3_accumulate_512_avx2:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_input; arg_secret)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\xxhash_modern\prepared\XXH3_accumulate_512_avx2(request := request)
-                # capi_ff23e62f65cba257 | XXH3_accumulate_512_avx512
                 XXH3_accumulate_512_avx512:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_input; arg_secret)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\xxhash_modern\prepared\XXH3_accumulate_512_avx512(request := request)
-                # capi_84074c1a3f10fcbd | XXH3_accumulate_512_lasx
                 XXH3_accumulate_512_lasx:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_input; arg_secret)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\xxhash_modern\prepared\XXH3_accumulate_512_lasx(request := request)
-                # capi_b3990102f9dfc80d | XXH3_accumulate_512_lsx
                 XXH3_accumulate_512_lsx:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_input; arg_secret)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\xxhash_modern\prepared\XXH3_accumulate_512_lsx(request := request)
-                # capi_b90b02e689959003 | XXH3_accumulate_512_neon
                 XXH3_accumulate_512_neon:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_input; arg_secret)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\xxhash_modern\prepared\XXH3_accumulate_512_neon(request := request)
-                # capi_16f86657219c14ca | XXH3_accumulate_512_rvv
                 XXH3_accumulate_512_rvv:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_input; arg_secret)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\xxhash_modern\prepared\XXH3_accumulate_512_rvv(request := request)
-                # capi_69c5d7cbfa131357 | XXH3_accumulate_512_scalar
                 XXH3_accumulate_512_scalar:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_input; arg_secret)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\xxhash_modern\prepared\XXH3_accumulate_512_scalar(request := request)
-                # capi_ee446b46233021e8 | XXH3_accumulate_512_sse2
                 XXH3_accumulate_512_sse2:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_input; arg_secret)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\xxhash_modern\prepared\XXH3_accumulate_512_sse2(request := request)
-                # capi_486603fd17bff0c3 | XXH3_accumulate_512_sve
                 XXH3_accumulate_512_sve:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_input; arg_secret)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: hash\xxhash_modern\prepared\XXH3_accumulate_512_sve(request := request)
-                # capi_3316b566f7ea1fc2 | XXH3_accumulate_512_vsx
                 XXH3_accumulate_512_vsx:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_input; arg_secret)
@@ -1771,61 +1590,51 @@ hash:
                 @BridgeAbi\Pointer: arg_acc
                 @BridgeAbi\Pointer: arg_secret
                 return: @BridgeData\CallResult
-                # capi_c77c83efa63e8677 | XXH3_mix2Accs
                 XXH3_mix2Accs:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_secret)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH3_mix2Accs(request := request)
-                # capi_de4f1a92b1b8b1e1 | XXH3_scrambleAcc_avx2
                 XXH3_scrambleAcc_avx2:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_secret)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH3_scrambleAcc_avx2(request := request)
-                # capi_b727f5634931d72b | XXH3_scrambleAcc_avx512
                 XXH3_scrambleAcc_avx512:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_secret)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH3_scrambleAcc_avx512(request := request)
-                # capi_e30849b89f0144a5 | XXH3_scrambleAcc_lasx
                 XXH3_scrambleAcc_lasx:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_secret)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH3_scrambleAcc_lasx(request := request)
-                # capi_1680c2be9980631b | XXH3_scrambleAcc_lsx
                 XXH3_scrambleAcc_lsx:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_secret)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH3_scrambleAcc_lsx(request := request)
-                # capi_b880b90303149929 | XXH3_scrambleAcc_neon
                 XXH3_scrambleAcc_neon:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_secret)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH3_scrambleAcc_neon(request := request)
-                # capi_97f4f147cc069c63 | XXH3_scrambleAcc_rvv
                 XXH3_scrambleAcc_rvv:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_secret)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH3_scrambleAcc_rvv(request := request)
-                # capi_31f0167e709bb7ef | XXH3_scrambleAcc_scalar
                 XXH3_scrambleAcc_scalar:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_secret)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH3_scrambleAcc_scalar(request := request)
-                # capi_d523b2b61a48315e | XXH3_scrambleAcc_sse2
                 XXH3_scrambleAcc_sse2:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_secret)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH3_scrambleAcc_sse2(request := request)
-                # capi_6cebb4ceafdbe727 | XXH3_scrambleAcc_vsx
                 XXH3_scrambleAcc_vsx:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_secret)
@@ -1838,7 +1647,6 @@ hash:
                 @BridgeAbi\Pointer: arg_state
                 @BridgeAbi\Pointer: arg_secret
                 return: @BridgeData\CallResult
-                # capi_3a591be4f0b84629 | XXH3_digest_long
                 XXH3_digest_long:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_acc; arg_state; arg_secret)
@@ -1850,19 +1658,16 @@ hash:
                 @BridgeAbi\Pointer: arg_dst_state
                 @BridgeAbi\Pointer: arg_src_state
                 return: @BridgeData\CallResult
-                # capi_f0ff099a1bef78b9 | XXH32_copyState
                 XXH32_copyState:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_dst_state; arg_src_state)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH32_copyState(request := request)
-                # capi_4653973ef0bd52e4 | XXH3_copyState
                 XXH3_copyState:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_dst_state; arg_src_state)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: hash\xxhash_modern\prepared\XXH3_copyState(request := request)
-                # capi_f50f353f7d790d74 | XXH64_copyState
                 XXH64_copyState:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_dst_state; arg_src_state)
@@ -1874,7 +1679,6 @@ hash:
                 @BridgeAbi\Pointer: arg_h128_1
                 @BridgeAbi\Pointer: arg_h128_2
                 return: @BridgeData\CallResult
-                # capi_82050e4386a73973 | XXH128_cmp
                 XXH128_cmp:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_h128_1; arg_h128_2)
@@ -1885,25 +1689,21 @@ hash:
                 @: context
                 @BridgeAbi\Pointer: arg_memPtr
                 return: @BridgeData\CallResult
-                # capi_07fa92b2f3cf2af4 | XXH_readBE32
                 XXH_readBE32:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_memPtr)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: hash\xxhash_modern\prepared\XXH_readBE32(request := request)
-                # capi_2f5aee7c7a1cd1de | XXH_readBE64
                 XXH_readBE64:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_memPtr)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: hash\xxhash_modern\prepared\XXH_readBE64(request := request)
-                # capi_5e1ac1ea1e2590ef | XXH_readLE32
                 XXH_readLE32:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_memPtr)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: hash\xxhash_modern\prepared\XXH_readLE32(request := request)
-                # capi_fe72815877933aa8 | XXH_readLE64
                 XXH_readLE64:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_memPtr)
@@ -1914,13 +1714,11 @@ hash:
                 @: context
                 @BridgeAbi\Pointer: arg_ptr
                 return: @BridgeData\CallResult
-                # capi_15cbd2784a41bcd1 | XXH_vec_loadu
                 XXH_vec_loadu:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ptr)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: hash\xxhash_modern\prepared\XXH_vec_loadu(request := request)
-                # capi_6dd2b3652beba0d0 | XXH_vld1q_u64
                 XXH_vld1q_u64:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ptr)
@@ -1931,19 +1729,16 @@ hash:
                 @: context
                 @BridgeAbi\Pointer: arg_src
                 return: @BridgeData\CallResult
-                # capi_f83924b708b24616 | XXH128_hashFromCanonical
                 XXH128_hashFromCanonical:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_src)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: hash\xxhash_modern\prepared\XXH128_hashFromCanonical(request := request)
-                # capi_1a816a8a97e669ae | XXH32_hashFromCanonical
                 XXH32_hashFromCanonical:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_src)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: hash\xxhash_modern\prepared\XXH32_hashFromCanonical(request := request)
-                # capi_bb994af40cae9290 | XXH64_hashFromCanonical
                 XXH64_hashFromCanonical:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_src)
@@ -1954,55 +1749,46 @@ hash:
                 @: context
                 @BridgeAbi\Pointer: arg_statePtr
                 return: @BridgeData\CallResult
-                # capi_b75898e006e14d91 | XXH32_digest
                 XXH32_digest:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: hash\xxhash_modern\prepared\XXH32_digest(request := request)
-                # capi_07a17da11114e842 | XXH32_freeState
                 XXH32_freeState:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: hash\xxhash_modern\prepared\XXH32_freeState(request := request)
-                # capi_9cd0c73b7a01d08f | XXH3_128bits_digest
                 XXH3_128bits_digest:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: hash\xxhash_modern\prepared\XXH3_128bits_digest(request := request)
-                # capi_c295a4eb7bfa9f71 | XXH3_128bits_reset
                 XXH3_128bits_reset:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: hash\xxhash_modern\prepared\XXH3_128bits_reset(request := request)
-                # capi_51e31110af40536b | XXH3_64bits_digest
                 XXH3_64bits_digest:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: hash\xxhash_modern\prepared\XXH3_64bits_digest(request := request)
-                # capi_e1a146a1d437ea73 | XXH3_64bits_reset
                 XXH3_64bits_reset:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: hash\xxhash_modern\prepared\XXH3_64bits_reset(request := request)
-                # capi_06463f115aee73fc | XXH3_freeState
                 XXH3_freeState:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: hash\xxhash_modern\prepared\XXH3_freeState(request := request)
-                # capi_0dc543cb77af2d6b | XXH64_digest
                 XXH64_digest:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: hash\xxhash_modern\prepared\XXH64_digest(request := request)
-                # capi_c6cd13b317a9dea6 | XXH64_freeState
                 XXH64_freeState:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_statePtr)
@@ -2012,7 +1798,6 @@ hash:
         prepared:
             @BridgeData\CallRequest: request
             return: @BridgeData\CallResult
-            # capi_7da40c924800d3bd | native gate
             XXH128:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_7da40c924800d3bd)
@@ -2020,7 +1805,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH128_7da40c924800d3bd(f)
                 return: BridgeLower\finish(f, s)
-            # capi_a977de4c77947022 | native gate
             XXH128_canonicalFromHash:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_a977de4c77947022)
@@ -2028,7 +1812,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH128_canonicalFromHash_a977de4c77947022(f)
                 return: BridgeLower\finish(f, s)
-            # capi_82050e4386a73973 | native gate
             XXH128_cmp:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_82050e4386a73973)
@@ -2036,7 +1819,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH128_cmp_82050e4386a73973(f)
                 return: BridgeLower\finish(f, s)
-            # capi_f83924b708b24616 | native gate
             XXH128_hashFromCanonical:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_f83924b708b24616)
@@ -2044,7 +1826,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH128_hashFromCanonical_f83924b708b24616(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b00a50d9054b3b6e | native gate
             XXH128_isEqual:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_b00a50d9054b3b6e)
@@ -2052,7 +1833,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH128_isEqual_b00a50d9054b3b6e(f)
                 return: BridgeLower\finish(f, s)
-            # capi_53d980204113a47b | native gate
             XXH128_mix32B:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_53d980204113a47b)
@@ -2060,7 +1840,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH128_mix32B_53d980204113a47b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_327485432ae5d732 | native gate
             XXH32:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_327485432ae5d732)
@@ -2068,7 +1847,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH32_327485432ae5d732(f)
                 return: BridgeLower\finish(f, s)
-            # capi_f930caf481ee0e13 | native gate
             XXH32_canonicalFromHash:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_f930caf481ee0e13)
@@ -2076,7 +1854,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH32_canonicalFromHash_f930caf481ee0e13(f)
                 return: BridgeLower\finish(f, s)
-            # capi_5218d1d4ff9231ce | native gate
             XXH32_consumeLong:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_5218d1d4ff9231ce)
@@ -2084,7 +1861,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH32_consumeLong_5218d1d4ff9231ce(f)
                 return: BridgeLower\finish(f, s)
-            # capi_f0ff099a1bef78b9 | native gate
             XXH32_copyState:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_f0ff099a1bef78b9)
@@ -2092,7 +1868,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH32_copyState_f0ff099a1bef78b9(f)
                 return: BridgeLower\finish(f, s)
-            # capi_5f5baa759e6ce78c | native gate
             XXH32_createState:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_5f5baa759e6ce78c)
@@ -2100,7 +1875,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH32_createState_5f5baa759e6ce78c(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b75898e006e14d91 | native gate
             XXH32_digest:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_b75898e006e14d91)
@@ -2108,7 +1882,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH32_digest_b75898e006e14d91(f)
                 return: BridgeLower\finish(f, s)
-            # capi_4857118e968f6b43 | native gate
             XXH32_endian_align:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_4857118e968f6b43)
@@ -2116,7 +1889,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH32_endian_align_4857118e968f6b43(f)
                 return: BridgeLower\finish(f, s)
-            # capi_07a17da11114e842 | native gate
             XXH32_freeState:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_07a17da11114e842)
@@ -2124,7 +1896,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH32_freeState_07a17da11114e842(f)
                 return: BridgeLower\finish(f, s)
-            # capi_1a816a8a97e669ae | native gate
             XXH32_hashFromCanonical:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_1a816a8a97e669ae)
@@ -2132,7 +1903,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH32_hashFromCanonical_1a816a8a97e669ae(f)
                 return: BridgeLower\finish(f, s)
-            # capi_2ee85297ab4566e6 | native gate
             XXH32_initAccs:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_2ee85297ab4566e6)
@@ -2140,7 +1910,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH32_initAccs_2ee85297ab4566e6(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e6443bdf92ae6edc | native gate
             XXH32_mergeAccs:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_e6443bdf92ae6edc)
@@ -2148,7 +1917,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH32_mergeAccs_e6443bdf92ae6edc(f)
                 return: BridgeLower\finish(f, s)
-            # capi_7ed9c99e4054dc25 | native gate
             XXH32_reset:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_7ed9c99e4054dc25)
@@ -2156,7 +1924,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH32_reset_7ed9c99e4054dc25(f)
                 return: BridgeLower\finish(f, s)
-            # capi_afd807ac54ad629a | native gate
             XXH32_update:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_afd807ac54ad629a)
@@ -2164,7 +1931,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH32_update_afd807ac54ad629a(f)
                 return: BridgeLower\finish(f, s)
-            # capi_43c05cb1f434a727 | native gate
             XXH3_128bits:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_43c05cb1f434a727)
@@ -2172,7 +1938,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_128bits_43c05cb1f434a727(f)
                 return: BridgeLower\finish(f, s)
-            # capi_9cd0c73b7a01d08f | native gate
             XXH3_128bits_digest:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_9cd0c73b7a01d08f)
@@ -2180,7 +1945,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_128bits_digest_9cd0c73b7a01d08f(f)
                 return: BridgeLower\finish(f, s)
-            # capi_20769341237e24ab | native gate
             XXH3_128bits_internal:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_20769341237e24ab)
@@ -2188,7 +1952,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_128bits_internal_20769341237e24ab(f)
                 return: BridgeLower\finish(f, s)
-            # capi_c295a4eb7bfa9f71 | native gate
             XXH3_128bits_reset:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_c295a4eb7bfa9f71)
@@ -2196,7 +1959,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_128bits_reset_c295a4eb7bfa9f71(f)
                 return: BridgeLower\finish(f, s)
-            # capi_32669b2540cba4e5 | native gate
             XXH3_128bits_reset_withSecret:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_32669b2540cba4e5)
@@ -2204,7 +1966,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_128bits_reset_withSecret_32669b2540cba4e5(f)
                 return: BridgeLower\finish(f, s)
-            # capi_beda811d0ec6b580 | native gate
             XXH3_128bits_reset_withSecretandSeed:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_beda811d0ec6b580)
@@ -2212,7 +1973,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_128bits_reset_withSecretandSeed_beda811d0ec6b580(f)
                 return: BridgeLower\finish(f, s)
-            # capi_c950430659a45a49 | native gate
             XXH3_128bits_reset_withSeed:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_c950430659a45a49)
@@ -2220,7 +1980,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_128bits_reset_withSeed_c950430659a45a49(f)
                 return: BridgeLower\finish(f, s)
-            # capi_4eda636f720c2859 | native gate
             XXH3_128bits_update:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_4eda636f720c2859)
@@ -2228,7 +1987,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_128bits_update_4eda636f720c2859(f)
                 return: BridgeLower\finish(f, s)
-            # capi_4795460fc2bc5511 | native gate
             XXH3_128bits_withSecret:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_4795460fc2bc5511)
@@ -2236,7 +1994,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_128bits_withSecret_4795460fc2bc5511(f)
                 return: BridgeLower\finish(f, s)
-            # capi_25f409cf9aed049c | native gate
             XXH3_128bits_withSecretandSeed:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_25f409cf9aed049c)
@@ -2244,7 +2001,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_128bits_withSecretandSeed_25f409cf9aed049c(f)
                 return: BridgeLower\finish(f, s)
-            # capi_c6ef21c21ae38a99 | native gate
             XXH3_128bits_withSeed:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_c6ef21c21ae38a99)
@@ -2252,7 +2008,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_128bits_withSeed_c6ef21c21ae38a99(f)
                 return: BridgeLower\finish(f, s)
-            # capi_ef396c0b182c0973 | native gate
             XXH3_64bits:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_ef396c0b182c0973)
@@ -2260,7 +2015,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_64bits_ef396c0b182c0973(f)
                 return: BridgeLower\finish(f, s)
-            # capi_51e31110af40536b | native gate
             XXH3_64bits_digest:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_51e31110af40536b)
@@ -2268,7 +2022,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_64bits_digest_51e31110af40536b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e9ee42fa35beceed | native gate
             XXH3_64bits_internal:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_e9ee42fa35beceed)
@@ -2276,7 +2029,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_64bits_internal_e9ee42fa35beceed(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e1a146a1d437ea73 | native gate
             XXH3_64bits_reset:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_e1a146a1d437ea73)
@@ -2284,7 +2036,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_64bits_reset_e1a146a1d437ea73(f)
                 return: BridgeLower\finish(f, s)
-            # capi_9d193616e3617606 | native gate
             XXH3_64bits_reset_withSecret:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_9d193616e3617606)
@@ -2292,7 +2043,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_64bits_reset_withSecret_9d193616e3617606(f)
                 return: BridgeLower\finish(f, s)
-            # capi_9ee0059ba486dbb0 | native gate
             XXH3_64bits_reset_withSecretandSeed:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_9ee0059ba486dbb0)
@@ -2300,7 +2050,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_64bits_reset_withSecretandSeed_9ee0059ba486dbb0(f)
                 return: BridgeLower\finish(f, s)
-            # capi_7275c9571c507885 | native gate
             XXH3_64bits_reset_withSeed:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_7275c9571c507885)
@@ -2308,7 +2057,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_64bits_reset_withSeed_7275c9571c507885(f)
                 return: BridgeLower\finish(f, s)
-            # capi_9e4f9a416fc81057 | native gate
             XXH3_64bits_update:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_9e4f9a416fc81057)
@@ -2316,7 +2064,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_64bits_update_9e4f9a416fc81057(f)
                 return: BridgeLower\finish(f, s)
-            # capi_31b006cbd328e87a | native gate
             XXH3_64bits_withSecret:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_31b006cbd328e87a)
@@ -2324,7 +2071,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_64bits_withSecret_31b006cbd328e87a(f)
                 return: BridgeLower\finish(f, s)
-            # capi_310372fd73f87f1f | native gate
             XXH3_64bits_withSecretandSeed:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_310372fd73f87f1f)
@@ -2332,7 +2078,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_64bits_withSecretandSeed_310372fd73f87f1f(f)
                 return: BridgeLower\finish(f, s)
-            # capi_01157d8d3937b2a3 | native gate
             XXH3_64bits_withSeed:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_01157d8d3937b2a3)
@@ -2340,7 +2085,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_64bits_withSeed_01157d8d3937b2a3(f)
                 return: BridgeLower\finish(f, s)
-            # capi_009908897a03fa16 | native gate
             XXH3_accumulate_512_avx2:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_009908897a03fa16)
@@ -2348,7 +2092,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_accumulate_512_avx2_009908897a03fa16(f)
                 return: BridgeLower\finish(f, s)
-            # capi_ff23e62f65cba257 | native gate
             XXH3_accumulate_512_avx512:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_ff23e62f65cba257)
@@ -2356,7 +2099,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_accumulate_512_avx512_ff23e62f65cba257(f)
                 return: BridgeLower\finish(f, s)
-            # capi_84074c1a3f10fcbd | native gate
             XXH3_accumulate_512_lasx:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_84074c1a3f10fcbd)
@@ -2364,7 +2106,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_accumulate_512_lasx_84074c1a3f10fcbd(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b3990102f9dfc80d | native gate
             XXH3_accumulate_512_lsx:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_b3990102f9dfc80d)
@@ -2372,7 +2113,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_accumulate_512_lsx_b3990102f9dfc80d(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b90b02e689959003 | native gate
             XXH3_accumulate_512_neon:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_b90b02e689959003)
@@ -2380,7 +2120,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_accumulate_512_neon_b90b02e689959003(f)
                 return: BridgeLower\finish(f, s)
-            # capi_16f86657219c14ca | native gate
             XXH3_accumulate_512_rvv:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_16f86657219c14ca)
@@ -2388,7 +2127,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_accumulate_512_rvv_16f86657219c14ca(f)
                 return: BridgeLower\finish(f, s)
-            # capi_69c5d7cbfa131357 | native gate
             XXH3_accumulate_512_scalar:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_69c5d7cbfa131357)
@@ -2396,7 +2134,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_accumulate_512_scalar_69c5d7cbfa131357(f)
                 return: BridgeLower\finish(f, s)
-            # capi_ee446b46233021e8 | native gate
             XXH3_accumulate_512_sse2:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_ee446b46233021e8)
@@ -2404,7 +2141,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_accumulate_512_sse2_ee446b46233021e8(f)
                 return: BridgeLower\finish(f, s)
-            # capi_486603fd17bff0c3 | native gate
             XXH3_accumulate_512_sve:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_486603fd17bff0c3)
@@ -2412,7 +2148,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_accumulate_512_sve_486603fd17bff0c3(f)
                 return: BridgeLower\finish(f, s)
-            # capi_3316b566f7ea1fc2 | native gate
             XXH3_accumulate_512_vsx:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_3316b566f7ea1fc2)
@@ -2420,7 +2155,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_accumulate_512_vsx_3316b566f7ea1fc2(f)
                 return: BridgeLower\finish(f, s)
-            # capi_fdb288837f209c2b | native gate
             XXH3_accumulate_sve:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_fdb288837f209c2b)
@@ -2428,7 +2162,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_accumulate_sve_fdb288837f209c2b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_27070425e19cfa8f | native gate
             XXH3_combine16:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_27070425e19cfa8f)
@@ -2436,7 +2169,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_combine16_27070425e19cfa8f(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e7984b148d43d0c5 | native gate
             XXH3_consumeStripes:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_e7984b148d43d0c5)
@@ -2444,7 +2176,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_consumeStripes_e7984b148d43d0c5(f)
                 return: BridgeLower\finish(f, s)
-            # capi_4653973ef0bd52e4 | native gate
             XXH3_copyState:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_4653973ef0bd52e4)
@@ -2452,7 +2183,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_copyState_4653973ef0bd52e4(f)
                 return: BridgeLower\finish(f, s)
-            # capi_1a9533d99101ec50 | native gate
             XXH3_createState:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_1a9533d99101ec50)
@@ -2460,7 +2190,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_createState_1a9533d99101ec50(f)
                 return: BridgeLower\finish(f, s)
-            # capi_3a591be4f0b84629 | native gate
             XXH3_digest_long:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_3a591be4f0b84629)
@@ -2468,7 +2197,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_digest_long_3a591be4f0b84629(f)
                 return: BridgeLower\finish(f, s)
-            # capi_06463f115aee73fc | native gate
             XXH3_freeState:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_06463f115aee73fc)
@@ -2476,7 +2204,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_freeState_06463f115aee73fc(f)
                 return: BridgeLower\finish(f, s)
-            # capi_8cc758caf46133f6 | native gate
             XXH3_generateSecret:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_8cc758caf46133f6)
@@ -2484,7 +2211,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_generateSecret_8cc758caf46133f6(f)
                 return: BridgeLower\finish(f, s)
-            # capi_5022c866a9fdd82d | native gate
             XXH3_generateSecret_fromSeed:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_5022c866a9fdd82d)
@@ -2492,7 +2218,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_generateSecret_fromSeed_5022c866a9fdd82d(f)
                 return: BridgeLower\finish(f, s)
-            # capi_02d8281e49532d2b | native gate
             XXH3_hashLong_128b_default:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_02d8281e49532d2b)
@@ -2500,7 +2225,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_hashLong_128b_default_02d8281e49532d2b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_fcd11e7c70ed856a | native gate
             XXH3_hashLong_128b_internal:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_fcd11e7c70ed856a)
@@ -2508,7 +2232,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_hashLong_128b_internal_fcd11e7c70ed856a(f)
                 return: BridgeLower\finish(f, s)
-            # capi_7f263453e6c959d1 | native gate
             XXH3_hashLong_128b_withSecret:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_7f263453e6c959d1)
@@ -2516,7 +2239,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_hashLong_128b_withSecret_7f263453e6c959d1(f)
                 return: BridgeLower\finish(f, s)
-            # capi_3fb5303517e81f0f | native gate
             XXH3_hashLong_128b_withSeed:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_3fb5303517e81f0f)
@@ -2524,7 +2246,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_hashLong_128b_withSeed_3fb5303517e81f0f(f)
                 return: BridgeLower\finish(f, s)
-            # capi_4ea75fb72662fd0d | native gate
             XXH3_hashLong_128b_withSeed_internal:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_4ea75fb72662fd0d)
@@ -2532,7 +2253,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_hashLong_128b_withSeed_internal_4ea75fb72662fd0d(f)
                 return: BridgeLower\finish(f, s)
-            # capi_0846ae7fdf1b4dcf | native gate
             XXH3_hashLong_64b_default:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_0846ae7fdf1b4dcf)
@@ -2540,7 +2260,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_hashLong_64b_default_0846ae7fdf1b4dcf(f)
                 return: BridgeLower\finish(f, s)
-            # capi_19518f19c39acde7 | native gate
             XXH3_hashLong_64b_internal:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_19518f19c39acde7)
@@ -2548,7 +2267,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_hashLong_64b_internal_19518f19c39acde7(f)
                 return: BridgeLower\finish(f, s)
-            # capi_76e4fd68840a20c2 | native gate
             XXH3_hashLong_64b_withSecret:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_76e4fd68840a20c2)
@@ -2556,7 +2274,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_hashLong_64b_withSecret_76e4fd68840a20c2(f)
                 return: BridgeLower\finish(f, s)
-            # capi_4dde472568b38433 | native gate
             XXH3_hashLong_64b_withSeed:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_4dde472568b38433)
@@ -2564,7 +2281,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_hashLong_64b_withSeed_4dde472568b38433(f)
                 return: BridgeLower\finish(f, s)
-            # capi_7f1d4dd4cfe24ed5 | native gate
             XXH3_hashLong_64b_withSeed_internal:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_7f1d4dd4cfe24ed5)
@@ -2572,7 +2288,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_hashLong_64b_withSeed_internal_7f1d4dd4cfe24ed5(f)
                 return: BridgeLower\finish(f, s)
-            # capi_524586ba69016a24 | native gate
             XXH3_hashLong_internal_loop:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_524586ba69016a24)
@@ -2580,7 +2295,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_hashLong_internal_loop_524586ba69016a24(f)
                 return: BridgeLower\finish(f, s)
-            # capi_2c812dbc84f99651 | native gate
             XXH3_initCustomSecret_avx2:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_2c812dbc84f99651)
@@ -2588,7 +2302,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_initCustomSecret_avx2_2c812dbc84f99651(f)
                 return: BridgeLower\finish(f, s)
-            # capi_1033cd4bc5d1d922 | native gate
             XXH3_initCustomSecret_avx512:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_1033cd4bc5d1d922)
@@ -2596,7 +2309,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_initCustomSecret_avx512_1033cd4bc5d1d922(f)
                 return: BridgeLower\finish(f, s)
-            # capi_77b97ff98d564099 | native gate
             XXH3_initCustomSecret_rvv:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_77b97ff98d564099)
@@ -2604,7 +2316,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_initCustomSecret_rvv_77b97ff98d564099(f)
                 return: BridgeLower\finish(f, s)
-            # capi_44822593dd8f2a21 | native gate
             XXH3_initCustomSecret_scalar:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_44822593dd8f2a21)
@@ -2612,7 +2323,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_initCustomSecret_scalar_44822593dd8f2a21(f)
                 return: BridgeLower\finish(f, s)
-            # capi_ff8234e5a59128ac | native gate
             XXH3_initCustomSecret_sse2:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_ff8234e5a59128ac)
@@ -2620,7 +2330,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_initCustomSecret_sse2_ff8234e5a59128ac(f)
                 return: BridgeLower\finish(f, s)
-            # capi_7dd0123d5a75a41e | native gate
             XXH3_len_0to16_128b:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_7dd0123d5a75a41e)
@@ -2628,7 +2337,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_len_0to16_128b_7dd0123d5a75a41e(f)
                 return: BridgeLower\finish(f, s)
-            # capi_1bb641face33291c | native gate
             XXH3_len_0to16_64b:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_1bb641face33291c)
@@ -2636,7 +2344,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_len_0to16_64b_1bb641face33291c(f)
                 return: BridgeLower\finish(f, s)
-            # capi_ee8fec7c4c35458e | native gate
             XXH3_len_129to240_128b:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_ee8fec7c4c35458e)
@@ -2644,7 +2351,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_len_129to240_128b_ee8fec7c4c35458e(f)
                 return: BridgeLower\finish(f, s)
-            # capi_83f58f6ceabf9915 | native gate
             XXH3_len_129to240_64b:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_83f58f6ceabf9915)
@@ -2652,7 +2358,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_len_129to240_64b_83f58f6ceabf9915(f)
                 return: BridgeLower\finish(f, s)
-            # capi_14073a38494508fb | native gate
             XXH3_len_17to128_128b:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_14073a38494508fb)
@@ -2660,7 +2365,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_len_17to128_128b_14073a38494508fb(f)
                 return: BridgeLower\finish(f, s)
-            # capi_678646b6106d5e10 | native gate
             XXH3_len_17to128_64b:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_678646b6106d5e10)
@@ -2668,7 +2372,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_len_17to128_64b_678646b6106d5e10(f)
                 return: BridgeLower\finish(f, s)
-            # capi_88193e53ee1f0912 | native gate
             XXH3_len_1to3_128b:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_88193e53ee1f0912)
@@ -2676,7 +2379,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_len_1to3_128b_88193e53ee1f0912(f)
                 return: BridgeLower\finish(f, s)
-            # capi_cde1f4dee991ba72 | native gate
             XXH3_len_1to3_64b:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_cde1f4dee991ba72)
@@ -2684,7 +2386,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_len_1to3_64b_cde1f4dee991ba72(f)
                 return: BridgeLower\finish(f, s)
-            # capi_437281d0da59dca0 | native gate
             XXH3_len_4to8_128b:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_437281d0da59dca0)
@@ -2692,7 +2393,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_len_4to8_128b_437281d0da59dca0(f)
                 return: BridgeLower\finish(f, s)
-            # capi_561892d5a185d67b | native gate
             XXH3_len_4to8_64b:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_561892d5a185d67b)
@@ -2700,7 +2400,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_len_4to8_64b_561892d5a185d67b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_70ecacebdba8189f | native gate
             XXH3_len_9to16_128b:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_70ecacebdba8189f)
@@ -2708,7 +2407,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_len_9to16_128b_70ecacebdba8189f(f)
                 return: BridgeLower\finish(f, s)
-            # capi_5c48a76a328d1805 | native gate
             XXH3_len_9to16_64b:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_5c48a76a328d1805)
@@ -2716,7 +2414,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_len_9to16_64b_5c48a76a328d1805(f)
                 return: BridgeLower\finish(f, s)
-            # capi_0c5cf4aec90544bc | native gate
             XXH3_mix16B:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_0c5cf4aec90544bc)
@@ -2724,7 +2421,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_mix16B_0c5cf4aec90544bc(f)
                 return: BridgeLower\finish(f, s)
-            # capi_c77c83efa63e8677 | native gate
             XXH3_mix2Accs:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_c77c83efa63e8677)
@@ -2732,7 +2428,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_mix2Accs_c77c83efa63e8677(f)
                 return: BridgeLower\finish(f, s)
-            # capi_6448734258aaab42 | native gate
             XXH3_scalarRound:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_6448734258aaab42)
@@ -2740,7 +2435,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_scalarRound_6448734258aaab42(f)
                 return: BridgeLower\finish(f, s)
-            # capi_98ac6c434c155476 | native gate
             XXH3_scalarScrambleRound:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_98ac6c434c155476)
@@ -2748,7 +2442,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_scalarScrambleRound_98ac6c434c155476(f)
                 return: BridgeLower\finish(f, s)
-            # capi_de4f1a92b1b8b1e1 | native gate
             XXH3_scrambleAcc_avx2:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_de4f1a92b1b8b1e1)
@@ -2756,7 +2449,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_scrambleAcc_avx2_de4f1a92b1b8b1e1(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b727f5634931d72b | native gate
             XXH3_scrambleAcc_avx512:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_b727f5634931d72b)
@@ -2764,7 +2456,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_scrambleAcc_avx512_b727f5634931d72b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e30849b89f0144a5 | native gate
             XXH3_scrambleAcc_lasx:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_e30849b89f0144a5)
@@ -2772,7 +2463,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_scrambleAcc_lasx_e30849b89f0144a5(f)
                 return: BridgeLower\finish(f, s)
-            # capi_1680c2be9980631b | native gate
             XXH3_scrambleAcc_lsx:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_1680c2be9980631b)
@@ -2780,7 +2470,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_scrambleAcc_lsx_1680c2be9980631b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b880b90303149929 | native gate
             XXH3_scrambleAcc_neon:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_b880b90303149929)
@@ -2788,7 +2477,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_scrambleAcc_neon_b880b90303149929(f)
                 return: BridgeLower\finish(f, s)
-            # capi_97f4f147cc069c63 | native gate
             XXH3_scrambleAcc_rvv:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_97f4f147cc069c63)
@@ -2796,7 +2484,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_scrambleAcc_rvv_97f4f147cc069c63(f)
                 return: BridgeLower\finish(f, s)
-            # capi_31f0167e709bb7ef | native gate
             XXH3_scrambleAcc_scalar:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_31f0167e709bb7ef)
@@ -2804,7 +2491,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_scrambleAcc_scalar_31f0167e709bb7ef(f)
                 return: BridgeLower\finish(f, s)
-            # capi_d523b2b61a48315e | native gate
             XXH3_scrambleAcc_sse2:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_d523b2b61a48315e)
@@ -2812,7 +2498,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_scrambleAcc_sse2_d523b2b61a48315e(f)
                 return: BridgeLower\finish(f, s)
-            # capi_6cebb4ceafdbe727 | native gate
             XXH3_scrambleAcc_vsx:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_6cebb4ceafdbe727)
@@ -2820,7 +2505,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_scrambleAcc_vsx_6cebb4ceafdbe727(f)
                 return: BridgeLower\finish(f, s)
-            # capi_7e40c7143c800e01 | native gate
             XXH3_update:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_7e40c7143c800e01)
@@ -2828,7 +2512,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_update_7e40c7143c800e01(f)
                 return: BridgeLower\finish(f, s)
-            # capi_91f925b5ad5e4c93 | native gate
             XXH3_update_regular:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_91f925b5ad5e4c93)
@@ -2836,7 +2519,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH3_update_regular_91f925b5ad5e4c93(f)
                 return: BridgeLower\finish(f, s)
-            # capi_9414e22b0fb42608 | native gate
             XXH64:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_9414e22b0fb42608)
@@ -2844,7 +2526,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH64_9414e22b0fb42608(f)
                 return: BridgeLower\finish(f, s)
-            # capi_500862020779b3c2 | native gate
             XXH64_canonicalFromHash:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_500862020779b3c2)
@@ -2852,7 +2533,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH64_canonicalFromHash_500862020779b3c2(f)
                 return: BridgeLower\finish(f, s)
-            # capi_6eb37a2d22285302 | native gate
             XXH64_consumeLong:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_6eb37a2d22285302)
@@ -2860,7 +2540,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH64_consumeLong_6eb37a2d22285302(f)
                 return: BridgeLower\finish(f, s)
-            # capi_f50f353f7d790d74 | native gate
             XXH64_copyState:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_f50f353f7d790d74)
@@ -2868,7 +2547,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH64_copyState_f50f353f7d790d74(f)
                 return: BridgeLower\finish(f, s)
-            # capi_ad37dd8a3a733aff | native gate
             XXH64_createState:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_ad37dd8a3a733aff)
@@ -2876,7 +2554,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH64_createState_ad37dd8a3a733aff(f)
                 return: BridgeLower\finish(f, s)
-            # capi_0dc543cb77af2d6b | native gate
             XXH64_digest:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_0dc543cb77af2d6b)
@@ -2884,7 +2561,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH64_digest_0dc543cb77af2d6b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_d215c06bd00a4190 | native gate
             XXH64_endian_align:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_d215c06bd00a4190)
@@ -2892,7 +2568,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH64_endian_align_d215c06bd00a4190(f)
                 return: BridgeLower\finish(f, s)
-            # capi_6466829dba2afc95 | native gate
             XXH64_finalize:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_6466829dba2afc95)
@@ -2900,7 +2575,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH64_finalize_6466829dba2afc95(f)
                 return: BridgeLower\finish(f, s)
-            # capi_c6cd13b317a9dea6 | native gate
             XXH64_freeState:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_c6cd13b317a9dea6)
@@ -2908,7 +2582,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH64_freeState_c6cd13b317a9dea6(f)
                 return: BridgeLower\finish(f, s)
-            # capi_bb994af40cae9290 | native gate
             XXH64_hashFromCanonical:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_bb994af40cae9290)
@@ -2916,7 +2589,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH64_hashFromCanonical_bb994af40cae9290(f)
                 return: BridgeLower\finish(f, s)
-            # capi_7ed2d2c8ea97a947 | native gate
             XXH64_initAccs:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_7ed2d2c8ea97a947)
@@ -2924,7 +2596,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH64_initAccs_7ed2d2c8ea97a947(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b2d79ba51ae27877 | native gate
             XXH64_mergeAccs:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_b2d79ba51ae27877)
@@ -2932,7 +2603,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH64_mergeAccs_b2d79ba51ae27877(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e70bc7022925e138 | native gate
             XXH64_reset:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_e70bc7022925e138)
@@ -2940,7 +2610,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH64_reset_e70bc7022925e138(f)
                 return: BridgeLower\finish(f, s)
-            # capi_33d0039e2448633a | native gate
             XXH64_update:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_33d0039e2448633a)
@@ -2948,7 +2617,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH64_update_33d0039e2448633a(f)
                 return: BridgeLower\finish(f, s)
-            # capi_fc3a42549028395c | native gate
             XXH_mult32to64:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_fc3a42549028395c)
@@ -2956,7 +2624,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH_mult32to64_fc3a42549028395c(f)
                 return: BridgeLower\finish(f, s)
-            # capi_afa73e02fa14ab14 | native gate
             XXH_mult32to64_add64:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_afa73e02fa14ab14)
@@ -2964,7 +2631,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH_mult32to64_add64_afa73e02fa14ab14(f)
                 return: BridgeLower\finish(f, s)
-            # capi_07fa92b2f3cf2af4 | native gate
             XXH_readBE32:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_07fa92b2f3cf2af4)
@@ -2972,7 +2638,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH_readBE32_07fa92b2f3cf2af4(f)
                 return: BridgeLower\finish(f, s)
-            # capi_2f5aee7c7a1cd1de | native gate
             XXH_readBE64:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_2f5aee7c7a1cd1de)
@@ -2980,7 +2645,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH_readBE64_2f5aee7c7a1cd1de(f)
                 return: BridgeLower\finish(f, s)
-            # capi_5e1ac1ea1e2590ef | native gate
             XXH_readLE32:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_5e1ac1ea1e2590ef)
@@ -2988,7 +2652,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH_readLE32_5e1ac1ea1e2590ef(f)
                 return: BridgeLower\finish(f, s)
-            # capi_804afe076de25b07 | native gate
             XXH_readLE32_align:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_804afe076de25b07)
@@ -2996,7 +2659,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH_readLE32_align_804afe076de25b07(f)
                 return: BridgeLower\finish(f, s)
-            # capi_fe72815877933aa8 | native gate
             XXH_readLE64:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_fe72815877933aa8)
@@ -3004,7 +2666,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH_readLE64_fe72815877933aa8(f)
                 return: BridgeLower\finish(f, s)
-            # capi_2f93d7b29162ead5 | native gate
             XXH_readLE64_align:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_2f93d7b29162ead5)
@@ -3012,7 +2673,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH_readLE64_align_2f93d7b29162ead5(f)
                 return: BridgeLower\finish(f, s)
-            # capi_15cbd2784a41bcd1 | native gate
             XXH_vec_loadu:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_15cbd2784a41bcd1)
@@ -3020,7 +2680,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH_vec_loadu_15cbd2784a41bcd1(f)
                 return: BridgeLower\finish(f, s)
-            # capi_cc39d506f9a17030 | native gate
             XXH_vec_mule:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_cc39d506f9a17030)
@@ -3028,7 +2687,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH_vec_mule_cc39d506f9a17030(f)
                 return: BridgeLower\finish(f, s)
-            # capi_dd9e7909556c6d06 | native gate
             XXH_vec_mulo:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_dd9e7909556c6d06)
@@ -3036,7 +2694,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH_vec_mulo_dd9e7909556c6d06(f)
                 return: BridgeLower\finish(f, s)
-            # capi_707a0b2461c70f17 | native gate
             XXH_vec_revb:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_707a0b2461c70f17)
@@ -3044,7 +2701,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH_vec_revb_707a0b2461c70f17(f)
                 return: BridgeLower\finish(f, s)
-            # capi_040781edb2982009 | native gate
             XXH_versionNumber:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_040781edb2982009)
@@ -3052,7 +2708,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH_versionNumber_040781edb2982009(f)
                 return: BridgeLower\finish(f, s)
-            # capi_6dd2b3652beba0d0 | native gate
             XXH_vld1q_u64:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_6dd2b3652beba0d0)
@@ -3060,7 +2715,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH_vld1q_u64_6dd2b3652beba0d0(f)
                 return: BridgeLower\finish(f, s)
-            # capi_0c78c5dff01fe1c6 | native gate
             XXH_vmlal_high_u32:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_0c78c5dff01fe1c6)
@@ -3068,7 +2722,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH_vmlal_high_u32_0c78c5dff01fe1c6(f)
                 return: BridgeLower\finish(f, s)
-            # capi_d326d9fed76989a1 | native gate
             XXH_vmlal_low_u32:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_d326d9fed76989a1)
@@ -3076,7 +2729,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH_vmlal_low_u32_d326d9fed76989a1(f)
                 return: BridgeLower\finish(f, s)
-            # capi_ae623d17919ef79c | native gate
             XXH_writeLE64:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_ae623d17919ef79c)
@@ -3084,7 +2736,6 @@ hash:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_XXH_writeLE64_ae623d17919ef79c(f)
                 return: BridgeLower\finish(f, s)
-            # capi_158afc6641faedb2 | native gate
             XXH_xorshift64:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_text_hash_extra_xxhash_modern, @C99Catalog_text_hash_extra_xxhash_modern\Entries\capi_158afc6641faedb2)

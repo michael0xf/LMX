@@ -12,10 +12,10 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2226) | Аутентифицированное шифрование, хеширование и защищённая память. |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L10650) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L105) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L26054) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2027) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L9314) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L102) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L23176) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
 
 <a id="purpose-memory"></a>
 ## Память и очистка секретов
@@ -33,37 +33,37 @@
 | `alloc_count`, `free_count`, `cur_blocks`, `max_blocks`, `cur_used`, `max_used` | Выходная статистика: числа выделений/освобождений и блоков, текущий и максимальный объёмы занятой памяти в байтах. |
 | `verify`, `verbose` | `verify` задаёт режим проверки выделителя; `verbose` включает вывод результатов самопроверки. |
 
-- [`crypto\crypto_equals`](../../docs/core_catalog/bindings/crypto.lm2#L27653) — Сравнить буферы с защитой от атак по времени: длительность зависит только от числа байтов, а не от их значений.
-- [`crypto\crypto_verify16`](../../docs/core_catalog/bindings/crypto.lm2#L28108)
-- [`crypto\crypto_verify32`](../../docs/core_catalog/bindings/crypto.lm2#L28109)
-- [`crypto\crypto_verify64`](../../docs/core_catalog/bindings/crypto.lm2#L28110)
-- [`crypto\crypto_verify_16`](../../docs/core_catalog/bindings/crypto.lm2#L28111)
-- [`crypto\crypto_verify_16_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L28112)
-- [`crypto\crypto_verify_32`](../../docs/core_catalog/bindings/crypto.lm2#L28113)
-- [`crypto\crypto_verify_32_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L28114)
-- [`crypto\crypto_verify_64`](../../docs/core_catalog/bindings/crypto.lm2#L28115)
-- [`crypto\crypto_verify_64_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L28116)
-- [`crypto\crypto_wipe`](../../docs/core_catalog/bindings/crypto.lm2#L28117)
-- [`crypto\mbedtls_calloc`](../../docs/core_catalog/bindings/crypto.lm2#L28228)
-- [`crypto\mbedtls_ct_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L28310) — Сравнить буферы за постоянное время без ветвлений.
-- [`crypto\mbedtls_memory_buffer_alloc_count_get`](../../docs/core_catalog/bindings/crypto.lm2#L28539) — Получить число выполненных выделений и освобождений памяти.
-- [`crypto\mbedtls_memory_buffer_alloc_cur_get`](../../docs/core_catalog/bindings/crypto.lm2#L28540) — Получить текущее использование динамической памяти.
-- [`crypto\mbedtls_memory_buffer_alloc_init`](../../docs/core_catalog/bindings/crypto.lm2#L28542) — Инициализировать распределитель памяти, использующий стековый буфер.
-- [`crypto\mbedtls_memory_buffer_alloc_max_get`](../../docs/core_catalog/bindings/crypto.lm2#L28543) — Получить максимальное достигнутое использование динамической памяти.
-- [`crypto\mbedtls_memory_buffer_alloc_max_reset`](../../docs/core_catalog/bindings/crypto.lm2#L28544)
-- [`crypto\mbedtls_memory_buffer_alloc_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L28545)
-- [`crypto\mbedtls_memory_buffer_alloc_status`](../../docs/core_catalog/bindings/crypto.lm2#L28546) — Вывести сведения о выделенной памяти и список неосвобождённых блоков; при `MBEDTLS_MEMORY_BACKTRACE` добавить трассировки стека.
-- [`crypto\mbedtls_memory_buffer_alloc_verify`](../../docs/core_catalog/bindings/crypto.lm2#L28547) — Проверить корректность всех заголовков буфера памяти и содержащихся в них значений.
-- [`crypto\mbedtls_memory_buffer_set_verify`](../../docs/core_catalog/bindings/crypto.lm2#L28548) — Задать условия автоматической проверки всей цепочки метаданных распределителем памяти; по умолчанию `MBEDTLS_MEMORY_VERIFY_NONE`.
-- [`crypto\mbedtls_platform_zeroize`](../../docs/core_catalog/bindings/crypto.lm2#L28699) — Надёжно обнулить буфер.
-- [`crypto\add`](../../docs/core_catalog/bindings/crypto.lm2#L27367)
-- [`crypto\compare`](../../docs/core_catalog/bindings/crypto.lm2#L27375) — Сравнить буферы: `-1` при `b1_ < b2_`, `1` при `b1_ > b2_`, `0` при равенстве; подходит для лексикографического сравнения, nonce и счётчиков в little-endian.
-- [`crypto\increment`](../../docs/core_catalog/bindings/crypto.lm2#L28158)
-- [`crypto\is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L28161)
-- [`crypto\memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L28806)
-- [`crypto\pad`](../../docs/core_catalog/bindings/crypto.lm2#L28814)
-- [`crypto\sub`](../../docs/core_catalog/bindings/crypto.lm2#L28975)
-- [`crypto\unpad`](../../docs/core_catalog/bindings/crypto.lm2#L28976)
+- [`crypto\crypto_equals`](../../docs/core_catalog/bindings/crypto.lm2#L122) — Сравнить буферы с защитой от атак по времени: длительность зависит только от числа байтов, а не от их значений.
+- [`crypto\crypto_verify16`](../../docs/core_catalog/bindings/crypto.lm2#L23603)
+- [`crypto\crypto_verify32`](../../docs/core_catalog/bindings/crypto.lm2#L23608)
+- [`crypto\crypto_verify64`](../../docs/core_catalog/bindings/crypto.lm2#L23613)
+- [`crypto\crypto_verify_16`](../../docs/core_catalog/bindings/crypto.lm2#L4894)
+- [`crypto\crypto_verify_16_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L5641)
+- [`crypto\crypto_verify_32`](../../docs/core_catalog/bindings/crypto.lm2#L4899)
+- [`crypto\crypto_verify_32_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L5643)
+- [`crypto\crypto_verify_64`](../../docs/core_catalog/bindings/crypto.lm2#L4904)
+- [`crypto\crypto_verify_64_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L5645)
+- [`crypto\crypto_wipe`](../../docs/core_catalog/bindings/crypto.lm2#L23499)
+- [`crypto\mbedtls_calloc`](../../docs/core_catalog/bindings/crypto.lm2#L16468)
+- [`crypto\mbedtls_ct_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L11552) — Сравнить буферы за постоянное время без ветвлений.
+- [`crypto\mbedtls_memory_buffer_alloc_count_get`](../../docs/core_catalog/bindings/crypto.lm2#L14702) — Получить число выполненных выделений и освобождений памяти.
+- [`crypto\mbedtls_memory_buffer_alloc_cur_get`](../../docs/core_catalog/bindings/crypto.lm2#L15586) — Получить текущее использование динамической памяти.
+- [`crypto\mbedtls_memory_buffer_alloc_init`](../../docs/core_catalog/bindings/crypto.lm2#L12970) — Инициализировать распределитель памяти, использующий стековый буфер.
+- [`crypto\mbedtls_memory_buffer_alloc_max_get`](../../docs/core_catalog/bindings/crypto.lm2#L15904) — Получить максимальное достигнутое использование динамической памяти.
+- [`crypto\mbedtls_memory_buffer_alloc_max_reset`](../../docs/core_catalog/bindings/crypto.lm2#L16668)
+- [`crypto\mbedtls_memory_buffer_alloc_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L16620)
+- [`crypto\mbedtls_memory_buffer_alloc_status`](../../docs/core_catalog/bindings/crypto.lm2#L16670) — Вывести сведения о выделенной памяти и список неосвобождённых блоков; при `MBEDTLS_MEMORY_BACKTRACE` добавить трассировки стека.
+- [`crypto\mbedtls_memory_buffer_alloc_verify`](../../docs/core_catalog/bindings/crypto.lm2#L16657) — Проверить корректность всех заголовков буфера памяти и содержащихся в них значений.
+- [`crypto\mbedtls_memory_buffer_set_verify`](../../docs/core_catalog/bindings/crypto.lm2#L16649) — Задать условия автоматической проверки всей цепочки метаданных распределителем памяти; по умолчанию `MBEDTLS_MEMORY_VERIFY_NONE`.
+- [`crypto\mbedtls_platform_zeroize`](../../docs/core_catalog/bindings/crypto.lm2#L12975) — Надёжно обнулить буфер.
+- [`crypto\add`](../../docs/core_catalog/bindings/crypto.lm2#L2607)
+- [`crypto\compare`](../../docs/core_catalog/bindings/crypto.lm2#L2624) — Сравнить буферы: `-1` при `b1_ < b2_`, `1` при `b1_ > b2_`, `0` при равенстве; подходит для лексикографического сравнения, nonce и счётчиков в little-endian.
+- [`crypto\increment`](../../docs/core_catalog/bindings/crypto.lm2#L3384)
+- [`crypto\is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L3389)
+- [`crypto\memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L2629)
+- [`crypto\pad`](../../docs/core_catalog/bindings/crypto.lm2#L2803)
+- [`crypto\sub`](../../docs/core_catalog/bindings/crypto.lm2#L2612)
+- [`crypto\unpad`](../../docs/core_catalog/bindings/crypto.lm2#L2788)
 
 <a id="example-capi_4413cc7f1b85b981"></a>
 #### Пример: `crypto\crypto_verify16`
@@ -104,9 +104,9 @@ Examples:
 
 `buffer`/`pnt` — адрес очищаемого участка, `size`/`len` — его длина в байтах. `sodium_stackzero` получает только число очищаемых байтов стека.
 
-- [`crypto\crypto_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L27812) — Обнулить буфер так, чтобы компилятор не удалил эту операцию оптимизацией.
-- [`crypto\memzero`](../../docs/core_catalog/bindings/crypto.lm2#L28807)
-- [`crypto\stackzero`](../../docs/core_catalog/bindings/crypto.lm2#L28974)
+- [`crypto\crypto_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L109) — Обнулить буфер так, чтобы компилятор не удалил эту операцию оптимизацией.
+- [`crypto\memzero`](../../docs/core_catalog/bindings/crypto.lm2#L3400)
+- [`crypto\stackzero`](../../docs/core_catalog/bindings/crypto.lm2#L8454)
 
 ### Память с контролем доступа
 
@@ -118,18 +118,18 @@ Examples:
 | `size`, `count` | `malloc` получает число байт; `allocarray` — `count` элементов по `size` байт. |
 | `calloc_func`, `free_func` | Пара функций выделения обнулённой памяти и освобождения для Mbed TLS. |
 
-- [`crypto\mbedtls_free`](../../docs/core_catalog/bindings/crypto.lm2#L28459)
-- [`crypto\mbedtls_memory_buffer_alloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L28541) — Освободить mutex потокобезопасного доступа и очистить оставшуюся память.
-- [`crypto\mbedtls_platform_set_calloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L28684)
-- [`crypto\mbedtls_psa_crypto_free`](../../docs/core_catalog/bindings/crypto.lm2#L28707)
-- [`crypto\mbedtls_threading_free_alt`](../../docs/core_catalog/bindings/crypto.lm2#L28796)
-- [`crypto\allocarray`](../../docs/core_catalog/bindings/crypto.lm2#L27368)
-- [`crypto\free`](../../docs/core_catalog/bindings/crypto.lm2#L28156)
-- [`crypto\malloc`](../../docs/core_catalog/bindings/crypto.lm2#L28162)
-- [`crypto\mlock`](../../docs/core_catalog/bindings/crypto.lm2#L28809)
-- [`crypto\mprotect_noaccess`](../../docs/core_catalog/bindings/crypto.lm2#L28810)
-- [`crypto\mprotect_readonly`](../../docs/core_catalog/bindings/crypto.lm2#L28811)
-- [`crypto\mprotect_readwrite`](../../docs/core_catalog/bindings/crypto.lm2#L28812)
-- [`crypto\munlock`](../../docs/core_catalog/bindings/crypto.lm2#L28813)
+- [`crypto\mbedtls_free`](../../docs/core_catalog/bindings/crypto.lm2#L16378)
+- [`crypto\mbedtls_memory_buffer_alloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L16666) — Освободить mutex потокобезопасного доступа и очистить оставшуюся память.
+- [`crypto\mbedtls_platform_set_calloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L14294)
+- [`crypto\mbedtls_psa_crypto_free`](../../docs/core_catalog/bindings/crypto.lm2#L16672)
+- [`crypto\mbedtls_threading_free_alt`](../../docs/core_catalog/bindings/crypto.lm2#L16674)
+- [`crypto\allocarray`](../../docs/core_catalog/bindings/crypto.lm2#L4953)
+- [`crypto\free`](../../docs/core_catalog/bindings/crypto.lm2#L4531)
+- [`crypto\malloc`](../../docs/core_catalog/bindings/crypto.lm2#L4963)
+- [`crypto\mlock`](../../docs/core_catalog/bindings/crypto.lm2#L3368)
+- [`crypto\mprotect_noaccess`](../../docs/core_catalog/bindings/crypto.lm2#L4536)
+- [`crypto\mprotect_readonly`](../../docs/core_catalog/bindings/crypto.lm2#L4541)
+- [`crypto\mprotect_readwrite`](../../docs/core_catalog/bindings/crypto.lm2#L4546)
+- [`crypto\munlock`](../../docs/core_catalog/bindings/crypto.lm2#L3373)
 
 [Все группы операторов](../operators.ru.md) · [Криптография](crypto.ru.md)

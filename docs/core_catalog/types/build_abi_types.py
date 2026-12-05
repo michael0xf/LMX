@@ -47,10 +47,6 @@ def adapter_text(c_type, lmx_type, suffix, optional):
     symbol_write = "lmx_abi_format_" + suffix if suffix in ("intmax", "uintmax") else "lmx_abi_write_" + suffix
     title = "".join(part[:1].upper() + part[1:] for part in suffix.split("_"))
     lines = [
-        "# DRAFT; actual typed C99 converter exists in ../abi_value_bridge.c.",
-        "# Native type: " + c_type + "; LMX runtime execution: NOT_RUN.",
-        "# Load only after target admission" + (" and presence of " + optional if optional else "") + ".",
-        "# All native pointers/temporaries stay in this synchronous L2 activation.",
         "L2:",
         "    include: " + quote('"abi_value_bridge.h"'),
         "    include: " + quote("<stdlib.h>"),

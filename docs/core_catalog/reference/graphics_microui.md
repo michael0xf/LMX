@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/graphics_microui.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [ui](../bindings/ui.lm2#L12).
+Адаптеры: [ui](../bindings/ui.lm2#L9).
 
 Версия: `0850aba86095`.
 Записей: **78**; кандидатов вызова: **63**; scalar prototypes: **0**.

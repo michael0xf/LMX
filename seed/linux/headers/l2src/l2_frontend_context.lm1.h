@@ -14,8 +14,8 @@
 #include <string.h>
 #include <limits.h>
 #include <stdint.h>
-typedef unsigned char L2S61D201221674422A_unsigned_20char;
-typedef unsigned long long L2S61D201221674422A_unsigned_20long_20long;
+typedef unsigned char L2S66055E41CEC0B25E_unsigned_20char;
+typedef unsigned long long L2S66055E41CEC0B25E_unsigned_20long_20long;
 
 const char * lm_compiler_node_file(const char * l2_p0_0_path, const LmP0Node * l2_p0_1_source_node);
 int lm_compiler_vis_ok(const LmP0Node * l2_p2_0_at);

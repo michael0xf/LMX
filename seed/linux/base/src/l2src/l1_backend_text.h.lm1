@@ -5,8 +5,8 @@ predef: "l1src/l1_backend_scratch.h.lm1"
 include: "<stddef.h>" "<stdio.h>" "<string.h>" "<stdlib.h>"
 
 include: "<stdint.h>"
-type: L2S3EE42D0139037B41_unsigned_20char unsigned char
-type: L2S3EE42D0139037B41_unsigned_20long_20long unsigned long long
+type: L2SB25D6630F4F09F75_unsigned_20char unsigned char
+type: L2SB25D6630F4F09F75_unsigned_20long_20long unsigned long long
 prototype:
     fn: l1_text_eq (const: @(LmP0Text l2_p0_0_text); const: @(char l2_p0_1_s)) int
     fn: l1_head_is (const: @(LmP0Text l2_p1_0_text); const: @(char l2_p1_1_s)) int

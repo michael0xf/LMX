@@ -12,7 +12,7 @@
 #include <string.h>
 #include <limits.h>
 #include <stdint.h>
-typedef unsigned long long L2S95B4575863DFB2F0_unsigned_20long_20long;
+typedef unsigned long long L2S240B319FCD15FD24_unsigned_20long_20long;
 
 void * lm_compiler_xmalloc(size_t l2_p0_0_n);
 int lm_compiler_xfree(void * l2_p1_0_p);

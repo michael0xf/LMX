@@ -17,7 +17,7 @@ char * os_program_candidate(char * l2_p5_0_spelling);
 char * os_find_program(char * l2_p6_0_name);
 int os_copy_executable_mode(char * l2_p7_0_source, char * l2_p7_1_target);
 char * os_from_native(void * l2_p8_0_p);
-int os_env_set_stage(const char * l2_p9_0_stage);
+int os_env_set_stage(char * l2_p9_0_stage);
 int os_run(char * l2_p10_0_exe, char ** l2_p10_1_argv, int l2_p10_2_argc, char * l2_p10_3_cwd, char * l2_p10_4_out_path, char * l2_p10_5_err_path, unsigned l2_p10_6_timeout_ms, int * l2_p10_7_detail);
 int os_mkdir(char * l2_p11_0_path);
 size_t os_now_ms(void);
@@ -683,7 +683,7 @@ char * os_from_native(void * l2_p8_0_p)
     l2_t1 = txt_dup(l2_t0);
     return l2_t1;
 }
-int os_env_set_stage(const char * l2_p9_0_stage)
+int os_env_set_stage(char * l2_p9_0_stage)
 {
     if (l2_p9_0_stage == 0) {
     return 0;
@@ -5071,7 +5071,7 @@ int tool_main(char ** l2_p42_0_args, int l2_p42_1_n)
     char ** l2_t2 = (& (l2_t1[(3)]));
     char ** l2_t4 = l2_t2;
     char * l2_t5 = (* l2_t4);
-    const char * l2_t0 = (((const char *)(l2_t5)));
+    char * l2_t0 = (((char *)(l2_t5)));
     int l2_t6;
     l2_t6 = os_env_set_stage(l2_t0);
     }
@@ -64228,113 +64228,113 @@ int colon_sites(char * l2_p424_0_census, char * l2_p424_1_stage, char * l2_p424_
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
-typedef unsigned long long L2S48427B2204785406_unsigned_20long_20long;
-int l2_u48427B2204785406_pc0_write(void * cell, void * value);
-int l2_u48427B2204785406_pc1_write(void * cell, void * value);
-int l2_u48427B2204785406_pc2_write(void * cell, void * value);
-int l2_u48427B2204785406_pc3_write(void * cell, void * value);
-int l2_u48427B2204785406_pc4_write(void * cell, void * value);
-int l2_u48427B2204785406_pc5_write(void * cell, void * value);
-int l2_u48427B2204785406_pc6_write(void * cell, void * value);
-int l2_u48427B2204785406_pc7_write(void * cell, void * value);
-int l2_u48427B2204785406_pc8_write(void * cell, void * value);
-int l2_u48427B2204785406_pc9_write(void * cell, void * value);
-int l2_u48427B2204785406_pc10_write(void * cell, void * value);
-int l2_u48427B2204785406_pc11_write(void * cell, void * value);
-int l2_u48427B2204785406_pc12_write(void * cell, void * value);
-int l2_u48427B2204785406_pc13_write(void * cell, void * value);
-int l2_u48427B2204785406_pc14_write(void * cell, void * value);
-int l2_u48427B2204785406_pc15_write(void * cell, void * value);
-int l2_u48427B2204785406_pc16_write(void * cell, void * value);
-int l2_u48427B2204785406_pc17_write(void * cell, void * value);
-int l2_u48427B2204785406_pc18_write(void * cell, void * value);
-int l2_u48427B2204785406_pc19_write(void * cell, void * value);
-int l2_u48427B2204785406_pc20_write(void * cell, void * value);
-int l2_u48427B2204785406_pc21_write(void * cell, void * value);
-int l2_u48427B2204785406_pc22_write(void * cell, void * value);
-int l2_u48427B2204785406_pc23_write(void * cell, void * value);
-int l2_u48427B2204785406_pc24_write(void * cell, void * value);
-int l2_u48427B2204785406_pc25_write(void * cell, void * value);
-int l2_u48427B2204785406_pc26_write(void * cell, void * value);
-int l2_u48427B2204785406_pc27_write(void * cell, void * value);
-int l2_u48427B2204785406_pc28_write(void * cell, void * value);
-int l2_u48427B2204785406_pc29_write(void * cell, void * value);
-int l2_u48427B2204785406_pc30_write(void * cell, void * value);
-int l2_u48427B2204785406_pc31_write(void * cell, void * value);
-int l2_u48427B2204785406_pc32_write(void * cell, void * value);
-int l2_u48427B2204785406_pc33_write(void * cell, void * value);
-int l2_u48427B2204785406_pc34_write(void * cell, void * value);
-int l2_u48427B2204785406_pc35_write(void * cell, void * value);
-int l2_u48427B2204785406_pc36_write(void * cell, void * value);
-int l2_u48427B2204785406_pc37_write(void * cell, void * value);
-int l2_u48427B2204785406_pc38_write(void * cell, void * value);
-int l2_u48427B2204785406_pc39_write(void * cell, void * value);
-int l2_u48427B2204785406_pc40_write(void * cell, void * value);
-int l2_u48427B2204785406_pc41_write(void * cell, void * value);
-int l2_u48427B2204785406_pc42_write(void * cell, void * value);
-int l2_u48427B2204785406_pc43_write(void * cell, void * value);
-int l2_u48427B2204785406_pc44_write(void * cell, void * value);
-int l2_u48427B2204785406_pc45_write(void * cell, void * value);
-int l2_u48427B2204785406_pc46_write(void * cell, void * value);
-int l2_u48427B2204785406_pc47_write(void * cell, void * value);
-int l2_u48427B2204785406_pc48_write(void * cell, void * value);
-int l2_u48427B2204785406_pc49_write(void * cell, void * value);
-int l2_u48427B2204785406_pc50_write(void * cell, void * value);
-int l2_u48427B2204785406_pc51_write(void * cell, void * value);
-int l2_u48427B2204785406_pc52_write(void * cell, void * value);
-int l2_u48427B2204785406_pc53_write(void * cell, void * value);
-int l2_u48427B2204785406_pc54_write(void * cell, void * value);
-int l2_u48427B2204785406_pc55_write(void * cell, void * value);
-int l2_u48427B2204785406_pc56_write(void * cell, void * value);
-int l2_u48427B2204785406_pc57_write(void * cell, void * value);
-int l2_u48427B2204785406_pc58_write(void * cell, void * value);
-int l2_u48427B2204785406_pc59_write(void * cell, void * value);
-int l2_u48427B2204785406_pc60_write(void * cell, void * value);
-int l2_u48427B2204785406_pc61_write(void * cell, void * value);
-int l2_u48427B2204785406_pc62_write(void * cell, void * value);
-int l2_u48427B2204785406_pc63_write(void * cell, void * value);
-int l2_u48427B2204785406_pc64_write(void * cell, void * value);
-int l2_u48427B2204785406_pc65_write(void * cell, void * value);
-int l2_u48427B2204785406_pc66_write(void * cell, void * value);
-int l2_u48427B2204785406_pc67_write(void * cell, void * value);
-int l2_u48427B2204785406_pc68_write(void * cell, void * value);
-int l2_u48427B2204785406_pc69_write(void * cell, void * value);
-int l2_u48427B2204785406_pc70_write(void * cell, void * value);
-int l2_u48427B2204785406_pc71_write(void * cell, void * value);
-int l2_u48427B2204785406_pc72_write(void * cell, void * value);
-int l2_u48427B2204785406_pc73_write(void * cell, void * value);
-int l2_u48427B2204785406_pc74_write(void * cell, void * value);
-int l2_u48427B2204785406_pc75_write(void * cell, void * value);
-int l2_u48427B2204785406_pc76_write(void * cell, void * value);
-int l2_u48427B2204785406_pc77_write(void * cell, void * value);
-int l2_u48427B2204785406_pc78_write(void * cell, void * value);
-int l2_u48427B2204785406_pc79_write(void * cell, void * value);
-int l2_u48427B2204785406_pc80_write(void * cell, void * value);
-int l2_u48427B2204785406_pc81_write(void * cell, void * value);
-int l2_u48427B2204785406_pc82_write(void * cell, void * value);
-int l2_u48427B2204785406_pc83_write(void * cell, void * value);
-int l2_u48427B2204785406_pc84_write(void * cell, void * value);
-int l2_u48427B2204785406_pc85_write(void * cell, void * value);
-int l2_u48427B2204785406_pc86_write(void * cell, void * value);
-int l2_u48427B2204785406_pc87_write(void * cell, void * value);
-int l2_u48427B2204785406_pc88_write(void * cell, void * value);
-int l2_u48427B2204785406_pc89_write(void * cell, void * value);
-int l2_u48427B2204785406_pc90_write(void * cell, void * value);
-int l2_u48427B2204785406_pc91_write(void * cell, void * value);
-int l2_u48427B2204785406_pc92_write(void * cell, void * value);
-int l2_u48427B2204785406_pc93_write(void * cell, void * value);
-int l2_u48427B2204785406_pc94_write(void * cell, void * value);
-int l2_u48427B2204785406_pc95_write(void * cell, void * value);
-int l2_u48427B2204785406_pc96_write(void * cell, void * value);
-int l2_u48427B2204785406_pc97_write(void * cell, void * value);
-int l2_u48427B2204785406_pc98_write(void * cell, void * value);
-int l2_u48427B2204785406_pc99_write(void * cell, void * value);
-int l2_u48427B2204785406_pc100_write(void * cell, void * value);
-int l2_u48427B2204785406_pc101_write(void * cell, void * value);
-int l2_u48427B2204785406_pc102_write(void * cell, void * value);
-int l2_u48427B2204785406_pc103_write(void * cell, void * value);
-int l2_u48427B2204785406_pc104_write(void * cell, void * value);
-int l2_u48427B2204785406_pc105_write(void * cell, void * value);
+typedef unsigned long long L2SD9E0C281627F943A_unsigned_20long_20long;
+int l2_uD9E0C281627F943A_pc0_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc1_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc2_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc3_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc4_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc5_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc6_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc7_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc8_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc9_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc10_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc11_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc12_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc13_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc14_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc15_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc16_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc17_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc18_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc19_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc20_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc21_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc22_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc23_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc24_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc25_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc26_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc27_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc28_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc29_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc30_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc31_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc32_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc33_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc34_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc35_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc36_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc37_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc38_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc39_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc40_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc41_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc42_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc43_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc44_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc45_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc46_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc47_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc48_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc49_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc50_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc51_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc52_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc53_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc54_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc55_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc56_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc57_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc58_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc59_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc60_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc61_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc62_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc63_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc64_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc65_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc66_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc67_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc68_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc69_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc70_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc71_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc72_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc73_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc74_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc75_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc76_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc77_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc78_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc79_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc80_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc81_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc82_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc83_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc84_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc85_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc86_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc87_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc88_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc89_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc90_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc91_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc92_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc93_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc94_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc95_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc96_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc97_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc98_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc99_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc100_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc101_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc102_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc103_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc104_write(void * cell, void * value);
+int l2_uD9E0C281627F943A_pc105_write(void * cell, void * value);
     LmxArena * l2_program_arena = 0;
     Lmx * l2_program_unit = 0;
     int l2_program_result = 0;
@@ -65115,7 +65115,7 @@ int l2_m1(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, 
     l2_t77->type = LMX_TYPE_POINTER_BASE + 17;
     l2_t77->descriptor = 0;
     l2_t77->context = (& l2_wv7_args);
-    int l2_ows76 = lmx_walk_value_store_with_writer(l2_program_arena, &l2_owp76, &l2_owv76, l2_u48427B2204785406_pc17_write);
+    int l2_ows76 = lmx_walk_value_store_with_writer(l2_program_arena, &l2_owp76, &l2_owv76, l2_uD9E0C281627F943A_pc17_write);
     if (l2_ows76 != LMX_WALK_OK) {
     lmx_call_note_walk_fail(l2_ows76);
     return 0;
@@ -65164,7 +65164,7 @@ int l2_m1(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, 
     l2_t83->type = LMX_TYPE_POINTER_BASE + 12;
     l2_t83->descriptor = 0;
     l2_t83->context = (& l2_wv8_buf);
-    int l2_ows82 = lmx_walk_value_store_with_writer(l2_program_arena, &l2_owp82, &l2_owv82, l2_u48427B2204785406_pc12_write);
+    int l2_ows82 = lmx_walk_value_store_with_writer(l2_program_arena, &l2_owp82, &l2_owv82, l2_uD9E0C281627F943A_pc12_write);
     if (l2_ows82 != LMX_WALK_OK) {
     lmx_call_note_walk_fail(l2_ows82);
     return 0;
@@ -65529,7 +65529,7 @@ int l2_m1(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, 
     l2_t140->type = LMX_TYPE_POINTER_BASE + 12;
     l2_t140->descriptor = 0;
     l2_t140->context = (& l2_wv8_buf);
-    int l2_ows139 = lmx_walk_value_store_with_writer(l2_program_arena, &l2_owp139, &l2_owv139, l2_u48427B2204785406_pc12_write);
+    int l2_ows139 = lmx_walk_value_store_with_writer(l2_program_arena, &l2_owp139, &l2_owv139, l2_uD9E0C281627F943A_pc12_write);
     if (l2_ows139 != LMX_WALK_OK) {
     lmx_call_note_walk_fail(l2_ows139);
     return 0;
@@ -66177,14 +66177,14 @@ int l2_m1(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, 
     l2_castn247 = (((int)l2_castv247 -> longnum));
     }
     if (lmx_type_base(l2_castv247->type) == LMX_TYPE_NONE) {
-    L2S48427B2204785406_unsigned_20long_20long l2_castm247 = (((L2S48427B2204785406_unsigned_20long_20long)0));
+    L2SD9E0C281627F943A_unsigned_20long_20long l2_castm247 = (((L2SD9E0C281627F943A_unsigned_20long_20long)0));
     int l2_castg247 = 0;
     if (lmx_walk_value_magnitude(l2_castv247, &l2_castm247, &l2_castg247) != LMX_WALK_OK) {
     lmx_call_note_walk_fail(LMX_WALK_INVALID);
     return 0;
     }
     if (l2_castg247 != 0) {
-    l2_castm247 = (((L2S48427B2204785406_unsigned_20long_20long)0)) - l2_castm247;
+    l2_castm247 = (((L2SD9E0C281627F943A_unsigned_20long_20long)0)) - l2_castm247;
     }
     l2_castn247 = (((int)l2_castm247));
     }
@@ -66452,7 +66452,7 @@ int l2_msend0(void * owner, void ** refs, size_t nargs, void * dest, void ** out
     }
     return 0;
 }
-int l2_u48427B2204785406_frames0(LmxArena * l2_program_arena, Lmx * l2_entry_unit, Lmx ** l2_nsp, Lmx * l2_sc0)
+int l2_uD9E0C281627F943A_frames0(LmxArena * l2_program_arena, Lmx * l2_entry_unit, Lmx ** l2_nsp, Lmx * l2_sc0)
 {
     Lmx * l2_entry_leaf = 0;
     void ** l2_entry_slot = 0;
@@ -66471,7 +66471,7 @@ int l2_u48427B2204785406_frames0(LmxArena * l2_program_arena, Lmx * l2_entry_uni
     }
     return 0;
 }
-int l2_u48427B2204785406_frames1(LmxArena * l2_program_arena, Lmx * l2_entry_unit, Lmx ** l2_nsp, Lmx * l2_sc1, Lmx * l2_sc2, Lmx * l2_sc3, Lmx * l2_sc4, Lmx * l2_sc5)
+int l2_uD9E0C281627F943A_frames1(LmxArena * l2_program_arena, Lmx * l2_entry_unit, Lmx ** l2_nsp, Lmx * l2_sc1, Lmx * l2_sc2, Lmx * l2_sc3, Lmx * l2_sc4, Lmx * l2_sc5)
 {
     Lmx * l2_entry_leaf = 0;
     void ** l2_entry_slot = 0;
@@ -68661,10 +68661,10 @@ int l2_program_build(LmxArena * arena, Lmx * graph, Lmx * settings)
     l2_cpt0[0] = 0U;
     l2_cpt0[1] = (((size_t)- 1));
     lmx_walk_program_bind();
-    if (l2_u48427B2204785406_frames0(l2_program_arena, l2_entry_unit, l2_nsp, l2_sc0) != 0) {
+    if (l2_uD9E0C281627F943A_frames0(l2_program_arena, l2_entry_unit, l2_nsp, l2_sc0) != 0) {
     return 1;
     }
-    if (l2_u48427B2204785406_frames1(l2_program_arena, l2_entry_unit, l2_nsp, l2_sc1, l2_sc2, l2_sc3, l2_sc4, l2_sc5) != 0) {
+    if (l2_uD9E0C281627F943A_frames1(l2_program_arena, l2_entry_unit, l2_nsp, l2_sc1, l2_sc2, l2_sc3, l2_sc4, l2_sc5) != 0) {
     return 1;
     }
     l2_entry_leaf = l2_nsp[0];
@@ -68901,13 +68901,13 @@ int l2_ids_load(void)
     l2_ids_table[87U] = lmx_ids_code("MainLetter", 10U);
     return lmx_ids_unit_publish((& l2_ids), l2_ids_table, 88U);
 }
-int l2_u48427B2204785406_pc17_write(void * cell, void * value)
+int l2_uD9E0C281627F943A_pc17_write(void * cell, void * value)
 {
     char *** typed = (((char ***)cell));
     (*typed) = (((char **)value));
     return 0;
 }
-int l2_u48427B2204785406_pc12_write(void * cell, void * value)
+int l2_uD9E0C281627F943A_pc12_write(void * cell, void * value)
 {
     char ** typed = (((char **)cell));
     (*typed) = (((char *)value));

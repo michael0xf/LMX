@@ -13,7 +13,7 @@
 #include <string.h>
 #include <limits.h>
 #include <stdint.h>
-typedef unsigned long long L2SF3557575E0C3A849_unsigned_20long_20long;
+typedef unsigned long long L2S81AC4FBC49F9F27D_unsigned_20long_20long;
 
 const LmP0Node * lm_compiler_head_source_node(const LmP0Node * l2_p0_0_source_node);
 LmP0Text * lm_compiler_dn(int l2_p1_0_mi, int l2_p1_1_k);

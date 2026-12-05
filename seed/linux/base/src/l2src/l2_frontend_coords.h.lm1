@@ -10,7 +10,7 @@ predef: "l2src/l2_frontend_types.h.lm1"
 include: "<stddef.h>" "<stdio.h>" "<stdlib.h>" "<string.h>" "<limits.h>"
 
 include: "<stdint.h>"
-type: L2SAB4FDB85AEA615CA_unsigned_20long_20long unsigned long long
+type: L2S0509794ADD365896_unsigned_20long_20long unsigned long long
 prototype:
     fn: lm_compiler_ns_rank (int: l2_p0_0_ni) int
     fn: lm_compiler_ns_top_count () int

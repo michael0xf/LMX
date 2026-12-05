@@ -1,0 +1,13 @@
+suite exit 1
+l2_eternal_driver: exit 9, expected 0
+l2_eternal_driver: 1 failed of 42
+FAIL tests/parser/current/t236_c04_cast_bare.lmx: /home/mtk/bats515/item1/suite/247
+FAIL tests/parser/current/t236_i03_sizeof_bare.lmx: /home/mtk/bats515/item1/suite/259
+FAIL tests/parser/current/t236_i04_const_bare.lmx: /home/mtk/bats515/item1/suite/260
+FAIL tests/parser/current/prefix_type_pointer_lowering.lmx: /home/mtk/bats515/item1/suite/286
+FAIL tests/parser/current/prefix_type_pointer_cast.lmx: /home/mtk/bats515/item1/suite/289
+FAIL tests/parser/current/prefix_type_literal_count_lowering.lmx: /home/mtk/bats515/item1/suite/294
+FAIL tests/parser/current/resume_escaped_crlf.lmx: /home/mtk/bats515/item1/suite/488
+FAIL tests/parser/current/resume_escaped_crlf.lmx: /home/mtk/bats515/item1/suite/504
+FAIL tests/parser/current/resume_escaped_crlf.lmx: /home/mtk/bats515/item1/suite/505
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success

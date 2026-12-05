@@ -1,0 +1,1 @@
+str3c_other_kind interp exit 0

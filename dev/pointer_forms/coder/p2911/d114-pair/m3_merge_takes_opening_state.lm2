@@ -1,0 +1,30 @@
+Observed:
+    int: entered 0
+Seen:
+    int: value -1
+
+Orig:
+    int: value 1
+    read:
+        return: value
+
+Later:
+    int: value 9
+
+Req:
+    int: value 9
+    required: value
+    read:
+        Observed\entered := Observed\entered + 1
+        return: value
+
+Other:
+    int: extra 5
+
+Merged:
+    merge(@Orig @Other)
+
+Wrap:
+    five:
+        Orig\value := 77
+        Seen\value := Merged\read()

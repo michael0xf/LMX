@@ -5,26 +5,18 @@ built by a NORMAL build when the self-build of the SAME version is verified on W
 (D-108 + К27b) will be that WSL self-build. Full acceptances stay on WSL; the Windows run here
 is a working build for the hosted-route checks.
 
-## 1. The command
+## 1. The command — BLOCKED (D-110)
 
-The producers change (frontend + tool: К27b; D-108 in the kernel), so every existing Windows
-base (a4e, seed-e1-20261204, s5i03, seed-tree-20261204 — all of the s5-14 generation, whose
-headers lack the strings-2 exports) turns a `--quick` plan full and stops at build-self by the
-К20 trap (the linux-str01/linux-s5-11 lessons; the base headers lack `lmx_graph_word_text_length`
-among the new exports). The sanctioned form is the full run WITHOUT a reference, FE0 = the
-fingerprint's frontend, skipping the wide parts:
+All three forms stopped: LW_SEED_ONLY (the win fingerprint's base stage predates selfbuild/ —
+«SEED-BASE-FAILED: 7 base files…»); FE0_OVERRIDE from the win seed build (build-self stopped:
+the 2-December frontend refuses HEAD's tool source — «a reference where a number is asked»,
+lmxtool_methods.lm2:1233, the `img[pe + 8U]` form). The Windows chain stands on the
+2-December generation and does not jump to HEAD. The plan is BLOCKED until a frontend of the
+line generation exists for Windows; the catch-up route (R1 intermediate commits / R2
+cross-translation) — per windows-catchup-census.md and coder's decision.
 
-    FE0_OVERRIDE=<seed-build>/opus-seed-feh01/l2trans.exe LW_SKIP_PARTS=1 \
-      bash dev/leaf_writer/opus/l1/start_pf_s5.sh win-str11
-
-run from the LMX root (Git Bash; the PowerShell form is to_fable2_fast_build.md:63). The first
-full build is free of the К20 trap: its build-self runs after its own runtime phase has written
-the stage headers (the doc, «первая полная сборка от этого свободна»). The seed build directory
-for FE0_OVERRIDE is the reused one under `build2/seed-build/` (built from the committed seed/ of
-the line generation; the exact path is echoed by `bash tools/build_from_seed.sh --env`).
-
-Sources: HEAD after your strings-2-adjacent commits and the str11 acceptance commit (the tree
-then carries D-108 + К27b from the working files — nothing else).
+After any successful win-s5-15: refresh the WIN fingerprint from its stage on this machine
+(tools/seed_refresh.sh, the win target) so the win seed stops being older than selfbuild/.
 
 ## 2. The base and the fingerprint
 

@@ -1,9 +1,0 @@
-fn: outer () int (
-    fn: inner () int
-        return: 7
-    end: inner
-)
-    return: (inner)
-end: outer
-int: by_name (outer)
-int: by_path (fncall (int) (((outer \ data) \ inner)))

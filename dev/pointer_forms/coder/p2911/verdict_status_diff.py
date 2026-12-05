@@ -1,23 +1,26 @@
-"""Compare wide-set verdicts of two runs by their observed part: the exit code, the phases and the hashes.
+"""Compare wide-set verdicts of two runs by what the tool observed: the hash of the print of every mode.
 
     python -I -B verdict_status_diff.py FIXTURE_TSV OLD_ROWS NEW_ROWS OUT.tsv
 
 coder, 4 December 2026. A lead's reading tool. A verdict line is
-`exit N | interp=.. native=.. forced=.. | interp:phase ... | interp:hash ...`; the second field is the comparison with
-the expectation read by the run, the other fields are what the tool observed. Two runs of one kernel on one program
-give the same observed part whatever their expectations are. Classes for every row of the table: IDENTICAL (the lines
-are equal), STATUS-ONLY (equal after the second field is dropped: the expectations differ or the answer agrees with
-the new one), OBSERVED-CHANGED (another field differs: exit, phase or hash -- the program or the kernel changed),
-MISSING (a verdict file is absent). Writes OUT.tsv with `class relation part name old-status new-status exit phases
-old-hashes new-hashes` for the rows that are not IDENTICAL.
+`exit N | interp=.. native=.. forced=.. | interp:phase ... | interp:hash ...`: the first field is 0 when the row agrees
+with its pin, the second is the comparison with the expectation read by the run, the third is the phase of every mode
+(`ok` and `?` depend on the pin; `ans3`, `stop` are answers), the fourth is the hash of the print the tool observed in
+every mode -- it does not depend on the expectation or the pin. Two runs of one kernel on one program give the same
+fourth field. Classes for every row of the table: IDENTICAL (the lines are equal), STATUS-ONLY (the same hashes: the
+pin or the expectation changed, or the answer now agrees with the same pin), OBSERVED-CHANGED (a hash differs: the
+program or the kernel changed), MISSING (a verdict file is absent or unparsed). Writes OUT.tsv with
+`class relation part name old-line new-line` for the rows that are not IDENTICAL.
 """
 import sys
 from pathlib import Path
 
 
-def fields(text):
-    parts = [p.strip() for p in text.strip().split("|")]
-    if len(parts) < 3:
+def read_line(path):
+    if not path.is_file():
+        return None
+    parts = [p.strip() for p in path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n").strip().split("|")]
+    if len(parts) < 4:
         return None
     return parts
 
@@ -36,35 +39,28 @@ def main():
         part, name, relation = cells[0], cells[1], cells[7]
         old_file = old / f"graph-part{part}" / "graph-rows" / f"{name}.verdict"
         new_file = new / f"graph-part{part}" / "graph-rows" / f"{name}.verdict"
-        if not old_file.is_file() or not new_file.is_file():
+        a, b = read_line(old_file), read_line(new_file)
+        old_text, new_text = " | ".join(a) if a else "-", " | ".join(b) if b else "-"
+        if a is None or b is None:
             verdict = "MISSING"
-            a, b = [], []
+        elif a == b:
+            verdict = "IDENTICAL"
+        elif a[3] == b[3]:
+            verdict = "STATUS-ONLY"
         else:
-            a_text = old_file.read_text(encoding="utf-8").replace("\r\n", "\n").strip()
-            b_text = new_file.read_text(encoding="utf-8").replace("\r\n", "\n").strip()
-            a, b = fields(a_text), fields(b_text)
-            if a is None or b is None:
-                verdict = "MISSING"
-            elif a_text == b_text:
-                verdict = "IDENTICAL"
-            elif a[0] == b[0] and a[2:] == b[2:]:
-                verdict = "STATUS-ONLY"
-            else:
-                verdict = "OBSERVED-CHANGED"
+            verdict = "OBSERVED-CHANGED"
         counts[(relation, verdict)] = counts.get((relation, verdict), 0) + 1
         if verdict != "IDENTICAL":
-            lines.append("\t".join([
-                verdict, relation, part, name,
-                a[1] if a else "-", b[1] if b else "-",
-                f"{a[0] if a else '-'} -> {b[0] if b else '-'}",
-                "same" if (a and b and a[2:] == b[2:]) else "changed",
-                a[3] if a and len(a) > 3 else "", b[3] if b and len(b) > 3 else ""]))
+            lines.append("\t".join([verdict, relation, part, name, old_text, new_text]))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print("rows by relation and class:")
     for key in sorted(counts):
         print(f"  {key[0]:17} {key[1]:16} {counts[key]}")
     print(f"wrote {out} ({len(lines)} rows not identical)")
+    for cells in lines:
+        if cells.split("\t")[0] in ("OBSERVED-CHANGED", "MISSING"):
+            print(f"  {cells.split(chr(9))[0]:16} {cells.split(chr(9))[1]:17} part {cells.split(chr(9))[2]} {cells.split(chr(9))[3]}")
     return 0
 
 

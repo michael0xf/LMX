@@ -66,11 +66,30 @@ bash dev/pointer_forms/coder/p2911/run_controls_all.sh mac-s5-NN
 ```
 
 Корень — этот checkout (`LMX_ROOT` при необходимости). Без `lmx-dev` Graph вызывается напрямую
-(`host_paths.run_under_driver` / `run_controls.py`); шаг `abi-stand` — SKIPPED.
+(`host_paths.run_under_driver` / `run_controls.py`). С собранным `lmx-dev` — sandbox-build и abi-stand.
 
-На Mac 5 дек 2026 (`mac-s5-01`): лёгкие checks 100 % (scope/sources/chain/preflight/syscheck/admission/emit);
-declaration-form 197/238 (41 расхождение — в основном absent/nil указатели, `run N` вместо `exit 0`);
-abi-stand SKIPPED.
+На Mac 5 дек 2026 (`mac-s5-nil2`, после фикса `x = nil` в интерпретаторе):
+
+- лёгкие checks 100 % (scope/sources/chain/preflight/syscheck/admission/emit);
+- declaration-form **213/238** (было 197; 25 остаётся: `q = 0` для null, инициализаторы `[]Model`,
+  квалифицированные типы, typeof/published — не host-специфика Mac, а пробелы Graph/s5);
+- **abi-stand PASS** при собранном `build2/lmx_dev/native/lmx-dev`.
+
+### Сборка `lmx-dev` на Mac
+
+```bash
+export LM_CC="$PWD/tools/darwin_cc.sh" LMX_GCC="$LM_CC" CC="$LM_CC"
+# минимальный config.json с lock/runs и переменными стадии (см. tools/lmx_dev/native/README.md)
+python3 -B tools/lmx_dev/native/build.py \
+  --stage build2/opus-lw/stage-LABEL \
+  --frontend build2/opus-lw/stage-LABEL/opus-LABEL-feh01/l2trans.exe \
+  --backend  build2/opus-lw/stage-LABEL/opus-LABEL-feh01/l1trans.exe \
+  --cc "$LM_CC" --cxx c++ \
+  --out build2/lmx_dev/native/lmx-dev
+```
+
+Исходники `tools/lmx_dev/native/*.lm2` на Darwin избегают hex-эскейпов в литералах (`\x..`), которые
+текущий FE отказывается принимать.
 
 ## Хостовые приспособления (уже в дереве)
 
@@ -84,9 +103,11 @@ abi-stand SKIPPED.
 | `dev/pointer_forms/coder/p2911/fixed_point_cmp.sh` | `EQUAL-EXCEPT-MACHO-LINK` (UUID + ad-hoc codesign) |
 | `dev/pointer_forms/coder/p2911/run_controls_all.sh` | портативный корень; checks в `codex/p2911` |
 | `dev/pointer_forms/codex/p2911/host_paths.py` | `LMX_ROOT` / поиск `lmx-dev` / прямой Graph |
+| `dev/pointer_forms/helper/s5/.../lmx_graph_run.lm2` | interp `x = nil` / `x != nil` без чтения значения |
+| `tools/lmx_dev/native/*.lm2` | литералы без `\x..` для Apple/FE на Darwin |
 
 ## Чего нет на Mac (намеренно)
 
 - Отдельного `seed/darwin/` и обновления linux-отпечатка с Mac (`seed_refresh.sh` → только WSL/Linux).
-- Обязательного ABI-stand без собранного `lmx-dev`.
 - Совпадения байтов с linux `PRODUCTS.tsv` (другой формат объекта).
+- Полных 238/238 declaration-form без дальнейших правок Graph (null=`0`, составные инициализаторы и т.п.).

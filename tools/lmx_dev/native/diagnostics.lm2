@@ -16,7 +16,10 @@ fn: dev_log_text (c.DevHeap@: heap; char@: raw; size_t: count) char@
     while: i < count
         size_t: width dt_point(raw, count, i, @ point)
         if: width = 0U || point = 0U
-            c.memcpy(repaired + written, "\xef\xbf\xbd", 3U)
+            # U+FFFD as UTF-8 (239,191,189); avoid hex string escapes for older FE.
+            repaired[written] := (cast: (char) 239)
+            repaired[written + 1U] := (cast: (char) 191)
+            repaired[written + 2U] := (cast: (char) 189)
             written := written + 3U
             i := i + 1U
         else:

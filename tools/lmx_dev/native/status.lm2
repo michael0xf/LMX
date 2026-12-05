@@ -99,7 +99,7 @@ fn: dev_merge_manifest (c.DevHeap@: heap; c.DevJson@: pins; c.DevJson@: by_path;
     ---
     if: content_hash != 0
         content_hash[0] := dev_hash(heap, raw, count)
-    if: count >= 3U && c.memcmp(raw, "\xef\xbb\xbf", 3U) = 0
+    if: count >= 3U && raw[0] = (cast: (char) 239) && raw[1] = (cast: (char) 187) && raw[2] = (cast: (char) 191)
         pos := 3U
     while: pos < count
         size_t: here pos

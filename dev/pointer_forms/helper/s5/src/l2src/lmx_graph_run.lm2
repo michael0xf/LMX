@@ -11958,6 +11958,63 @@ fn: lmx_graph_contextualize_operand (c.LmxGraph@: g; size_t@: operand; c.LmxWalk
     return: 0
 end: lmx_graph_contextualize_operand
 
+# 1 when the expression-tree node is the field written as the word nil (emit: lm_graph_nil_leaf).
+fn: lmx_graph_nil_leaf (c.LmxGraph@: g; c.LmxGraphState@: state; size_t@: tree) int
+    if: tree = 0 || tree[0] != 0U
+        return: 0
+    return: (cast: (int) (c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) tree[3]), tree[1])) = state\w_nil))
+end: lmx_graph_nil_leaf
+
+# The place compared with nil, value not read (the book, nil-comparison; emit: lm_graph_emit_nil_place).
+fn: lmx_graph_nil_place (c.LmxGraph@: g; c.Lmx@: scope; size_t@: tree; @@: place) int
+    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+    @: raw void 0
+    @: cell void 0
+    int: kind 0
+    if: place = 0 || tree = 0 || tree[0] != 0U
+        return: 5
+    place[0] := 0
+    raw := c.lmx_graph_get_in(g, (cast: (c.Lmx@) tree[3]), tree[1])
+    kind := (cast: (int) c.lmx_graph_kind(g, raw))
+    if: kind = 2
+        cell := lmx_graph_resolve(g, scope, c.lmx_graph_word_text(g, raw))
+        if: cell = 0
+            return: 3
+        place[0] := cell
+        return: 0
+    ---
+    if: kind = 10
+        place[0] := raw
+        return: 0
+    ---
+    if: kind = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_count((cast: (c.Lmx@) raw)) = 3U && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 1U)) = state\w_deref
+        return: lmx_graph_eval_value(g, scope, raw, place)
+    ---
+    return: lmx_graph_eval_value(g, scope, raw, place)
+end: lmx_graph_nil_place
+
+# `x = nil` / `x != nil`: presence only, nothing of an absent value is read (emit has the same arm).
+# Caller has already seen that one side is the word nil.
+fn: lmx_graph_eval_nil_compare (c.LmxGraph@: g; c.Lmx@: scope; c.LmxGraphState@: state; char@: word; size_t@: first; size_t@: second; int: first_nil; int: second_nil; c.LmxWalkValue@: out) int
+    size_t@: other first
+    @: place void 0
+    int: absent 0
+    int: status 0
+    if: first_nil != 0 && second_nil != 0
+        return: c.lmx_expr_make_int((cast: (int) (word = state\w_eq)), out)
+    if: first_nil != 0
+        other := second
+    if: other[0] != 0U
+        return: 5
+    status := lmx_graph_nil_place(g, scope, other, @ place)
+    if: status != 0
+        return: status
+    absent := c.lmx_graph_is_nil(g, place)
+    if: word = state\w_ne
+        absent := (cast: (int) (absent = 0))
+    return: c.lmx_expr_make_int(absent, out)
+end: lmx_graph_eval_nil_compare
+
 fn: lmx_graph_eval_tree (c.LmxGraph@: g; c.Lmx@: scope; size_t@: tn; c.LmxWalkValue@: out) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     char@: word 0
@@ -11966,6 +12023,8 @@ fn: lmx_graph_eval_tree (c.LmxGraph@: g; c.Lmx@: scope; size_t@: tn; c.LmxWalkVa
     size_t: i 1U
     int: truth 0
     int: status 0
+    int: first_nil 0
+    int: second_nil 0
     if: state = 0 || tn = 0
         return: 2
     if: tn[0] = 2U
@@ -11973,6 +12032,14 @@ fn: lmx_graph_eval_tree (c.LmxGraph@: g; c.Lmx@: scope; size_t@: tn; c.LmxWalkVa
     if: tn[0] = 0U
         return: lmx_graph_occurrence_leaf(g, scope, tn, 0, 0, out)
     word := (cast: (char@) tn[1])
+    # `x = nil`, `x != nil` read no value of x (the book, nil-comparison; mirrors l2_graph_emit).
+    if: (word = state\w_eq || word = state\w_ne) && tn[2] = 2U
+        first_nil := lmx_graph_nil_leaf(g, state, (cast: (size_t@) tn[4U]))
+        second_nil := lmx_graph_nil_leaf(g, state, (cast: (size_t@) tn[5U]))
+        if: first_nil != 0 || second_nil != 0
+            return: lmx_graph_eval_nil_compare(g, scope, state, word, (cast: (size_t@) tn[4U]), (cast: (size_t@) tn[5U]), first_nil, second_nil, out)
+        ---
+    ---
     status := lmx_graph_eval_tree(g, scope, (cast: (size_t@) tn[4U]), @ acc)
     if: status != 0
         return: status

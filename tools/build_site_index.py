@@ -39,6 +39,16 @@ def markdown_targets(text):
             yield re.sub(r"\\([\\ ()])", r"\1", match[1] or match[2])
 
 
+def reader_document(doc, base, lang="en"):
+    """Map read.html?doc= to a repository path; site docs avoid html-relative ../."""
+    if doc in BOOKS:
+        return f"docs/spec/LMX_{BOOKS[doc]}.{lang}.md"
+    if doc.startswith(("docs/", "html/")):
+        return doc
+    # Legacy html-relative values such as ../docs/... or operators/....md.
+    return urlsplit(urljoin(base + "html/", doc)).path[len(urlsplit(base).path):]
+
+
 def local_document(href, source, base, reader=False):
     """Resolve a local document link; reader links to the six books use html/."""
     if href.startswith("#"):
@@ -52,10 +62,9 @@ def local_document(href, source, base, reader=False):
         doc = query.get("doc", [""])[0]
         if not doc:
             return None
-        if doc in BOOKS:
-            lang = "ru" if query.get("lang") == ["ru"] else "en"
-            doc = f"LMX_{BOOKS[doc]}.{lang}.md"
-        url = urlsplit(urljoin(base + "html/", doc))
+        lang = "ru" if query.get("lang") == ["ru"] else "en"
+        relative = reader_document(doc, base, lang)
+        url = urlsplit(urljoin(base, relative))
     elif reader:
         for book in BOOKS.values():
             for lang in ("en", "ru"):
@@ -156,7 +165,10 @@ def main():
     sitemap_url, = [line.split(None, 1)[1] for line in (ROOT / "robots.txt").read_text().splitlines()
                     if line.startswith("Sitemap: ")]
     base = urljoin(sitemap_url, "./")
-    check_jekyll_links(base)
+    # Jekyll include rules apply to GitHub Pages builds of the project tree, not to the
+    # staged Bitbucket site tree which already contains only published paths.
+    if not output:
+        check_jekyll_links(base)
     manifest = json.loads((ROOT / "html/patterns-documents.json").read_text())
     ET.register_namespace("", SITEMAP)
     ET.register_namespace("xhtml", XHTML)
@@ -195,7 +207,8 @@ def main():
             name = pattern.removesuffix(".md") + ".en.md" if lang == "en" else pattern
             source = "docs/spec/patterns/" + name
             docs.append(source)
-            paths[lang] = "html/read.html?" + urlencode({"doc": "../" + source, "lang": lang})
+            # Site-root doc= avoids ../ which Bitbucket CloudFront blocks in query strings.
+            paths[lang] = "html/read.html?" + urlencode({"doc": source, "lang": lang})
         add_pair(paths)
 
     for name in docs:
@@ -203,11 +216,37 @@ def main():
         if not source.is_file():
             raise FileNotFoundError(source)
     if output:
+        # Site tree only: html/, docs/spec seeds and their images, and catalog bindings.
         seeds = [*docs, *(p.relative_to(ROOT) for p in (ROOT / "html").rglob("*.md"))]
+        site_docs = {Path(name) for name in docs}
+
+        def publishable(relative):
+            parts = relative.parts
+            if relative in site_docs:
+                return True
+            if relative.suffix.lower() in IMAGE_SUFFIXES and parts[:2] == ("docs", "spec"):
+                return True
+            return parts[:2] == ("docs", "spec") or parts[:3] == ("docs", "core_catalog", "bindings")
+
+        published = set()
         for name in linked_documents(seeds, base):
+            if not publishable(name):
+                continue
+            published.add(name)
             dest = target / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / name, dest)
+        bindings = ROOT / "docs/core_catalog/bindings"
+        if bindings.is_dir():
+            for path in bindings.rglob("*"):
+                if not path.is_file() or path.suffix.lower() not in DOCUMENT_SUFFIXES | IMAGE_SUFFIXES:
+                    continue
+                name = path.relative_to(ROOT)
+                if name in published:
+                    continue
+                dest = target / name
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(path, dest)
         for name in ("index.html", "404.html", "robots.txt"):
             shutil.copy2(ROOT / name, target / name)
         shutil.copytree(ROOT / "html", target / "html", dirs_exist_ok=True, ignore=shutil.ignore_patterns(".DS_Store"))

@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_platform_extra_apr_util:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_platform_extra_apr_util:
         []char: version "1.6.6"
         []char: license "Apache-2.0; bundled permissive notices retained"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "APR-util — ёмкость буфера Base64"
+            []char: summary "Дополнительные утилиты APR, включая Base64 с явным расчётом выходного буфера."
+            []char: operation "Вычисление выходной ёмкости для кодирования трёх байтов в Base64."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_media_dr_flac:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_media_dr_flac:
         []char: version "0.13.5"
         []char: license "Unlicense OR MIT-0"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Позиционирование в FLAC"
+            []char: summary "Декодирование FLAC из явных потоков или памяти. Позиционирование задаётся PCM-кадрами, а не отдельными чередующимися отсчётами."
+            []char: operation "Возврат к PCM-кадру 0 после чтения одного кадра из корректного FLAC в памяти."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

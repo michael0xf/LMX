@@ -18,6 +18,7 @@
 - [Сети и криптография](#theme-network)
 - [Система, устройства и инструменты](#theme-system)
 - [Вызовы через адаптеры](#adapter-use)
+- [Примеры адаптеров на LMX](#adapter-examples)
 
 <a id="theme-core"></a>
 ## Структуры, вызовы и обработка данных
@@ -180,8 +181,8 @@
 | --- | ---: |
 | [Преобразование и форматирование](operators/number-decimal--conversion.ru.md) | 202 |
 | [Сравнение и классификация чисел](operators/number-decimal--comparison.ru.md) | 127 |
-| [Арифметика](operators/number-decimal--arithmetic.ru.md) | 115 |
-| [Контексты, память и диагностика](operators/number-decimal--context.ru.md) | 63 |
+| [Арифметика](operators/number-decimal--arithmetic.ru.md) | 114 |
+| [Контексты, память и диагностика](operators/number-decimal--context.ru.md) | 64 |
 
 ### [Арифметика с фиксированной точкой](operators/number-fixed.ru.md)
 
@@ -217,11 +218,11 @@
 | Раздел | Операций |
 | --- | ---: |
 | [Архивные записи и файлы](operators/archive--archives.ru.md) | 267 |
-| [Распаковка](operators/archive--decompression.ru.md) | 138 |
-| [Сжатие](operators/archive--compression.ru.md) | 170 |
-| [Словари и параметры потока](operators/archive--dictionaries.ru.md) | 112 |
-| [Контрольные суммы](operators/archive--checksums.ru.md) | 56 |
-| [Буферы и служебные операции](operators/archive--support.ru.md) | 221 |
+| [Распаковка](operators/archive--decompression.ru.md) | 139 |
+| [Сжатие](operators/archive--compression.ru.md) | 165 |
+| [Словари и параметры потока](operators/archive--dictionaries.ru.md) | 116 |
+| [Контрольные суммы](operators/archive--checksums.ru.md) | 54 |
+| [Буферы и служебные операции](operators/archive--support.ru.md) | 223 |
 
 ### [Хранилища данных](operators/db.ru.md)
 
@@ -272,9 +273,9 @@
 | --- | ---: |
 | [Байтовые буферы](operators/document-binary--buffers.ru.md) | 51 |
 | [Типы и значения](operators/document-binary--values.ru.md) | 214 |
-| [Декодирование и чтение — 1](operators/document-binary--read-01.ru.md) | 300 |
+| [Декодирование и чтение — 1](operators/document-binary--read-01.ru.md) | 302 |
 | [Декодирование и чтение — 2](operators/document-binary--read-02.ru.md) | 113 |
-| [Кодирование и запись — 1](operators/document-binary--write-01.ru.md) | 300 |
+| [Кодирование и запись — 1](operators/document-binary--write-01.ru.md) | 298 |
 | [Кодирование и запись — 2](operators/document-binary--write-02.ru.md) | 145 |
 
 ### [Документы BSON](operators/document-bson.ru.md)
@@ -377,11 +378,11 @@
 
 | Раздел | Операций |
 | --- | ---: |
-| [Устройства и потоки](operators/audio--devices.ru.md) | 90 |
+| [Устройства и потоки](operators/audio--devices.ru.md) | 89 |
 | [Звуковой движок и граф обработки](operators/audio--engine.ru.md) | 83 |
 | [Файлы, контейнеры и позиционирование](operators/audio--files.ru.md) | 61 |
 | [Чтение и декодирование](operators/audio--decoding.ru.md) | 143 |
-| [Буферы и источники данных](operators/audio--buffers.ru.md) | 145 |
+| [Буферы и источники данных](operators/audio--buffers.ru.md) | 146 |
 | [Форматы сэмплов и каналы](operators/audio--conversion.ru.md) | 91 |
 | [Фильтры и эффекты](operators/audio--filters.ru.md) | 159 |
 | [Синтез и музыкальные инструменты](operators/audio--synthesis.ru.md) | 78 |
@@ -398,17 +399,17 @@
 | [Осцилляторы и генерация сигналов](operators/audio-dsp--oscillators.ru.md) | 145 |
 | [Усиление и автоматическая регулировка](operators/audio-dsp--gain.ru.md) | 81 |
 | [Фильтры — 1](operators/audio-dsp--filters-01.ru.md) | 300 |
-| [Фильтры — 2](operators/audio-dsp--filters-02.ru.md) | 220 |
+| [Фильтры — 2](operators/audio-dsp--filters-02.ru.md) | 215 |
 | [Изменение частоты дискретизации](operators/audio-dsp--resampling.ru.md) | 217 |
 | [Спектральные преобразования](operators/audio-dsp--transforms.ru.md) | 154 |
-| [Векторные и матричные вычисления](operators/audio-dsp--vector-math.ru.md) | 262 |
-| [Числовые и специальные функции](operators/audio-dsp--numeric.ru.md) | 51 |
+| [Векторные и матричные вычисления](operators/audio-dsp--vector-math.ru.md) | 260 |
+| [Числовые и специальные функции](operators/audio-dsp--numeric.ru.md) | 56 |
 | [Модуляция и демодуляция](operators/audio-dsp--modulation.ru.md) | 178 |
 | [Кадры и пакетная передача](operators/audio-dsp--framing.ru.md) | 194 |
 | [Кодирование и контроль ошибок](operators/audio-dsp--coding.ru.md) | 62 |
 | [Синхронизация и оценка канала](operators/audio-dsp--synchronization.ru.md) | 255 |
 | [Буферы и задержки](operators/audio-dsp--buffers.ru.md) | 82 |
-| [Поиск оптимума и генетические алгоритмы](operators/audio-dsp--optimization.ru.md) | 52 |
+| [Поиск оптимума и генетические алгоритмы](operators/audio-dsp--optimization.ru.md) | 54 |
 
 ### [Передача данных через звук](operators/audio-modem.ru.md)
 
@@ -440,13 +441,13 @@
 
 | Раздел | Операций |
 | --- | ---: |
-| [Декодирование и чтение](operators/image--decoding.ru.md) | 114 |
-| [Цвета, палитры и форматы пикселей](operators/image--colors.ru.md) | 61 |
-| [Плитки, воксели и связность](operators/image--tiles.ru.md) | 53 |
+| [Декодирование и чтение](operators/image--decoding.ru.md) | 112 |
+| [Цвета, палитры и форматы пикселей](operators/image--colors.ru.md) | 66 |
+| [Плитки, воксели и связность](operators/image--tiles.ru.md) | 54 |
 | [Кадры и анимация](operators/image--animation.ru.md) | 66 |
 | [Метаданные и части файла](operators/image--metadata.ru.md) | 59 |
 | [Кодирование и запись](operators/image--encoding.ru.md) | 107 |
-| [Контексты, память и диагностика](operators/image--utilities.ru.md) | 87 |
+| [Контексты, память и диагностика](operators/image--utilities.ru.md) | 85 |
 
 ### [Штрихкоды](operators/image-barcode.ru.md)
 
@@ -468,25 +469,25 @@
 | --- | ---: |
 | [Устройства, контексты и поверхности — 1](operators/image-gpu--context-01.ru.md) | 300 |
 | [Устройства, контексты и поверхности — 2](operators/image-gpu--context-02.ru.md) | 20 |
-| [Буферы и передача данных](operators/image-gpu--buffers.ru.md) | 176 |
+| [Буферы и передача данных](operators/image-gpu--buffers.ru.md) | 160 |
 | [Текстуры, изображения и sampler — 1](operators/image-gpu--textures-01.ru.md) | 300 |
-| [Текстуры, изображения и sampler — 2](operators/image-gpu--textures-02.ru.md) | 300 |
+| [Текстуры, изображения и sampler — 2](operators/image-gpu--textures-02.ru.md) | 301 |
 | [Текстуры, изображения и sampler — 3](operators/image-gpu--textures-03.ru.md) | 63 |
-| [Шейдеры, программы и uniform — 1](operators/image-gpu--shaders-01.ru.md) | 300 |
+| [Шейдеры, программы и uniform — 1](operators/image-gpu--shaders-01.ru.md) | 301 |
 | [Шейдеры, программы и uniform — 2](operators/image-gpu--shaders-02.ru.md) | 259 |
-| [Вершины и атрибуты — 1](operators/image-gpu--vertices-01.ru.md) | 300 |
+| [Вершины и атрибуты — 1](operators/image-gpu--vertices-01.ru.md) | 324 |
 | [Вершины и атрибуты — 2](operators/image-gpu--vertices-02.ru.md) | 284 |
-| [Кадровые буферы и render targets](operators/image-gpu--framebuffers.ru.md) | 146 |
-| [Координаты и преобразования](operators/image-gpu--transforms.ru.md) | 114 |
-| [Цвет, глубина и raster state — 1](operators/image-gpu--raster-state-01.ru.md) | 300 |
-| [Цвет, глубина и raster state — 2](operators/image-gpu--raster-state-02.ru.md) | 60 |
-| [Рисование и dispatch — 1](operators/image-gpu--drawing-01.ru.md) | 300 |
+| [Кадровые буферы и render targets](operators/image-gpu--framebuffers.ru.md) | 157 |
+| [Координаты и преобразования](operators/image-gpu--transforms.ru.md) | 150 |
+| [Цвет, глубина и raster state — 1](operators/image-gpu--raster-state-01.ru.md) | 283 |
+| [Цвет, глубина и raster state — 2](operators/image-gpu--raster-state-02.ru.md) | 62 |
+| [Рисование и dispatch — 1](operators/image-gpu--drawing-01.ru.md) | 249 |
 | [Рисование и dispatch — 2](operators/image-gpu--drawing-02.ru.md) | 37 |
-| [Команды и графические pipeline](operators/image-gpu--commands.ru.md) | 148 |
-| [Обработка пикселей и свёртки](operators/image-gpu--image-processing.ru.md) | 78 |
+| [Команды и графические pipeline](operators/image-gpu--commands.ru.md) | 114 |
+| [Обработка пикселей и свёртки](operators/image-gpu--image-processing.ru.md) | 113 |
 | [Синхронизация GPU](operators/image-gpu--synchronization.ru.md) | 87 |
-| [Запросы состояния и результатов](operators/image-gpu--queries.ru.md) | 162 |
-| [Диагностика и сведения о реализации](operators/image-gpu--diagnostics.ru.md) | 60 |
+| [Запросы состояния и результатов](operators/image-gpu--queries.ru.md) | 164 |
+| [Диагностика и сведения о реализации](operators/image-gpu--diagnostics.ru.md) | 61 |
 
 ### [Изображения в HDF5](operators/image-hdf5.ru.md)
 
@@ -544,14 +545,14 @@
 | [Пароли и получение ключей](operators/crypto--passwords.ru.md) | 191 |
 | [Согласование ключей](operators/crypto--key-exchange.ru.md) | 93 |
 | [Асимметричное шифрование и ключи](operators/crypto--public-key.ru.md) | 101 |
-| [Симметричные шифры](operators/crypto--symmetric.ru.md) | 216 |
+| [Симметричные шифры](operators/crypto--symmetric.ru.md) | 223 |
 | [Аутентифицированное шифрование](operators/crypto--aead.ru.md) | 166 |
 | [Проверка подлинности сообщений](operators/crypto--mac.ru.md) | 99 |
-| [Криптографические хеши](operators/crypto--hashing.ru.md) | 197 |
-| [Цифровые подписи](operators/crypto--signatures.ru.md) | 137 |
-| [Эллиптические кривые](operators/crypto--elliptic-curves.ru.md) | 78 |
+| [Криптографические хеши](operators/crypto--hashing.ru.md) | 195 |
+| [Цифровые подписи](operators/crypto--signatures.ru.md) | 143 |
+| [Эллиптические кривые](operators/crypto--elliptic-curves.ru.md) | 74 |
 | [Кодирование и разбор](operators/crypto--encoding.ru.md) | 67 |
-| [Память и очистка секретов](operators/crypto--memory.ru.md) | 54 |
+| [Память и очистка секретов](operators/crypto--memory.ru.md) | 47 |
 | [Настройка и диагностика](operators/crypto--configuration.ru.md) | 56 |
 
 ### [Сертификаты](operators/crypto-certificate.ru.md)
@@ -692,5 +693,30 @@
 Примеры используют подготовленный CallRequest с нативными аргументами, описанными рядом с кодом. Прямые скалярные адаптеры принимают объявленные аргументы. Буферы, ресурсы и callbacks должны сохраняться на время, предусмотренное контрактом вызова.
 
 [Контракты адаптеров](../docs/core_catalog/CATALOG_FORMAT.ru.md) · [Примеры и устройство request](../docs/core_catalog/help/FORMAT.md) · [Каталог стандартных методов](../docs/core_catalog/core/inventory.lmx)
+
+<a id="adapter-examples"></a>
+## Примеры адаптеров на LMX
+
+### Сигнатуры и вызовы
+
+- [Вызов `lmx_sobol_i4_bit_hi1` через именованную сигнатуру](../docs/core_catalog/signatures/examples/usage.lm3#L6)
+- [Вызов `genann_act_linear` с результатом `BridgeData\CallResult`](../docs/core_catalog/signatures/examples/usage.lm3#L13)
+
+### Методы callback
+
+- [Привязка `LinearActivation\apply` к сигнатуре `genann_actfun`](../docs/core_catalog/signatures/examples/usage.lm3#L35)
+- [Создание адаптера callback для `genann_actfun`](../docs/core_catalog/signatures/examples/usage.lm3#L58)
+- [Создание адаптера с `CallbackFrame`](../docs/core_catalog/signatures/examples/usage.lm3#L85)
+- [Получение функций выделения и освобождения памяти через `json_get_alloc_funcs`](../docs/core_catalog/signatures/examples/callback_cells.lm3#L5)
+
+### Математика
+
+- [Умножение матриц через `MatrixNativePrepared\liquidFloatMul`](../docs/core_catalog/signatures/examples/usage.lm3#L46)
+- [Обёртка `sqrt`: проверка аргумента и обработка `NumericDomain`](../docs/core_catalog/core/wrapper_examples.lm3#L7)
+
+### Каталог графа
+
+- [Сохранение графа в каталоге SQLite](../docs/core_catalog/sqlite_catalog/examples/catalogue_adapters.lmx#L4)
+- [Сохранение графа из текста LMX в каталоге SQLite](../docs/core_catalog/sqlite_catalog/examples/catalogue_adapters.lmx#L17)
 
 [Каталог документов](catalog.ru.md)

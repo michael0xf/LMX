@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_storage_extra_spiffs:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_storage_extra_spiffs:
         []char: version "0.3.7 README version at pinned snapshot"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "SPIFFS — число прочитанных байтов"
+            []char: summary "Компактная файловая система для флеш-памяти с обработчиками доступа к памяти и файловыми дескрипторами приложения."
+            []char: operation "Чтение файла из трёх байтов LMX с возвратом числа прочитанных байтов 3."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

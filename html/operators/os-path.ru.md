@@ -6,12 +6,14 @@
 
 Группа: `os\path`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Путь можно разобрать на корень, каталог и имя, соединить с другой частью или нормализовать. Строковое преобразование пути и чтение состояния файловой системы — отдельные операции: для второго нужен доступ к реальному файлу или каталогу.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
-| whereami | [Справка](../../docs/core_catalog/bindings/extras_whereami.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/extras_whereami.lm3) | [Каталог](../../docs/core_catalog/catalog/extras_whereami.lmx) |
-| tinydir | [Справка](../../docs/core_catalog/bindings/systems_tinydir.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_tinydir.lm3) | [Каталог](../../docs/core_catalog/catalog/systems_tinydir.lmx) |
-| cwalk | [Справка](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text_paths_cwalk.lm3) | [Каталог](../../docs/core_catalog/catalog/text_paths_cwalk.lmx) |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | Память, строки, контейнеры, файлы и системные службы. |
+| whereami | [Справка](../../docs/core_catalog/bindings/extras_whereami.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/extras_whereami.lm3) | Определение пути текущего исполняемого файла или модуля средствами выбранной платформы. |
+| tinydir | [Справка](../../docs/core_catalog/bindings/systems_tinydir.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_tinydir.lm3) | Перечисление файлов и каталогов и чтение их свойств. |
+| cwalk | [Справка](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text_paths_cwalk.lm3) | Обработка корней, разделителей и сегментов . и .. независимо от файловой системы и без открытия файлов. |
 
 ## Содержание
 
@@ -22,35 +24,39 @@
 <a id="purpose-parts"></a>
 ## Части пути
 
-- [`os\path\cwk_path_change_basename`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L41) — Изменить имя файла в пути.
-- [`os\path\cwk_path_change_extension`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L42) — Изменить расширение файла в пути.
-- [`os\path\cwk_path_change_root`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L43) — Изменить корень пути.
-- [`os\path\cwk_path_change_segment`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L44) — Изменить содержимое сегмента.
-- [`os\path\cwk_path_get_basename`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L46) — Получить имя файла из пути.
-- [`os\path\cwk_path_get_dirname`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L47) — Получить путь к каталогу из пути к файлу.
-- [`os\path\cwk_path_get_extension`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L48) — Получить расширение файла из пути.
-- [`os\path\cwk_path_get_first_segment`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L49) — Получить первый сегмент пути.
-- [`os\path\cwk_path_get_last_segment`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L51) — Получить последний сегмент пути.
-- [`os\path\cwk_path_get_next_segment`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L52) — Перейти к следующему сегменту.
-- [`os\path\cwk_path_get_previous_segment`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L53) — Перейти к предыдущему сегменту.
-- [`os\path\cwk_path_get_root`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L55) — Определить корень пути.
-- [`os\path\cwk_path_get_segment_type`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L56) — Получить тип переданного сегмента пути.
-- [`os\path\cwk_path_has_extension`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L59) — Проверить наличие расширения в пути к файлу.
-- [`os\path\gb_path_extension`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L545)
-- [`os\path\gb_path_is_root`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L549)
+Разбор выделяет корень, каталог, имя и расширение без чтения содержимого файла.
+
+- `os\path\cwk_path_change_basename` — Изменить имя файла в пути.
+- `os\path\cwk_path_change_extension` — Изменить расширение файла в пути.
+- `os\path\cwk_path_change_root` — Изменить корень пути.
+- `os\path\cwk_path_change_segment` — Изменить содержимое сегмента.
+- `os\path\cwk_path_get_basename` — Получить имя файла из пути.
+- `os\path\cwk_path_get_dirname` — Получить путь к каталогу из пути к файлу.
+- `os\path\cwk_path_get_extension` — Получить расширение файла из пути.
+- `os\path\cwk_path_get_first_segment` — Получить первый сегмент пути.
+- `os\path\cwk_path_get_last_segment` — Получить последний сегмент пути.
+- `os\path\cwk_path_get_next_segment` — Перейти к следующему сегменту.
+- `os\path\cwk_path_get_previous_segment` — Перейти к предыдущему сегменту.
+- `os\path\cwk_path_get_root` — Определить корень пути.
+- `os\path\cwk_path_get_segment_type` — Получить тип переданного сегмента пути.
+- `os\path\cwk_path_has_extension` — Проверить наличие расширения в пути к файлу.
+- `os\path\gb_path_extension`
+- `os\path\gb_path_is_root`
 
 <a id="purpose-compose"></a>
 ## Соединение и нормализация
 
-- [`os\path\cwk_path_get_absolute`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L45) — Построить абсолютный путь от указанного базового пути.
-- [`os\path\cwk_path_get_relative`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L54) — Построить относительный путь от указанного базового пути.
-- [`os\path\cwk_path_is_absolute`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L60) — Проверить, является ли путь абсолютным.
-- [`os\path\cwk_path_is_relative`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L61) — Проверить, является ли путь относительным.
-- [`os\path\cwk_path_join`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L63) — Соединить два пути.
-- [`os\path\cwk_path_join_multiple`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L64) — Соединить несколько путей.
-- [`os\path\cwk_path_normalize`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L65)
-- [`os\path\gb_path_is_absolute`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L547)
-- [`os\path\gb_path_is_relative`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L548)
+Соединение учитывает корень пути, а нормализация упрощает его текстовые компоненты.
+
+- `os\path\cwk_path_get_absolute` — Построить абсолютный путь от указанного базового пути.
+- `os\path\cwk_path_get_relative` — Построить относительный путь от указанного базового пути.
+- `os\path\cwk_path_is_absolute` — Проверить, является ли путь абсолютным.
+- `os\path\cwk_path_is_relative` — Проверить, является ли путь относительным.
+- `os\path\cwk_path_join` — Соединить два пути.
+- `os\path\cwk_path_join_multiple` — Соединить несколько путей.
+- `os\path\cwk_path_normalize`
+- `os\path\gb_path_is_absolute`
+- `os\path\gb_path_is_relative`
 
 <a id="example-capi_1470bbef0221734d"></a>
 ### Пример: `os\path\cwk_path_normalize`
@@ -85,28 +91,31 @@ Examples:
 
 В проверке примера ожидается: `4`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx#L62) · [Тест на LMX](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx#L84)
+
 
 <a id="purpose-comparison"></a>
 ## Проверка и сравнение путей
 
-- [`os\path\cwk_path_get_intersection`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L50) — Найти общие части двух путей.
-- [`os\path\cwk_path_get_style`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L57) — Получить настройку стиля путей.
-- [`os\path\cwk_path_guess_style`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L58) — Определить стиль пути по его записи.
-- [`os\path\cwk_path_is_separator`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L62) — Проверить, указывает ли переданный указатель на разделитель.
-- [`os\path\cwk_path_set_style`](../../docs/core_catalog/catalog/text_paths_cwalk.lmx#L66) — Задать стиль путей.
-- [`os\path\gb_path_base_name`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L544)
-- [`os\path\gb_path_get_full_name`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L546)
-- [`os\path\tinydir_close`](../../docs/core_catalog/catalog/systems_tinydir.lmx#L48)
-- [`os\path\tinydir_file_open`](../../docs/core_catalog/catalog/systems_tinydir.lmx#L49)
-- [`os\path\tinydir_next`](../../docs/core_catalog/catalog/systems_tinydir.lmx#L50)
-- [`os\path\tinydir_open`](../../docs/core_catalog/catalog/systems_tinydir.lmx#L51)
-- [`os\path\tinydir_open_sorted`](../../docs/core_catalog/catalog/systems_tinydir.lmx#L52)
-- [`os\path\tinydir_open_subdir_n`](../../docs/core_catalog/catalog/systems_tinydir.lmx#L53)
-- [`os\path\tinydir_readfile`](../../docs/core_catalog/catalog/systems_tinydir.lmx#L54)
-- [`os\path\tinydir_readfile_n`](../../docs/core_catalog/catalog/systems_tinydir.lmx#L55)
-- [`os\path\wai_getExecutablePath`](../../docs/core_catalog/catalog/extras_whereami.lmx#L44)
-- [`os\path\wai_getModulePath`](../../docs/core_catalog/catalog/extras_whereami.lmx#L45)
+Эта группа объединяет сравнение пути с запросами состояния реального файла или каталога.
+
+- `os\path\cwk_path_get_intersection` — Найти общие части двух путей.
+- `os\path\cwk_path_get_style` — Получить настройку стиля путей.
+- `os\path\cwk_path_guess_style` — Определить стиль пути по его записи.
+- `os\path\cwk_path_is_separator` — Проверить, указывает ли переданный указатель на разделитель.
+- `os\path\cwk_path_set_style` — Задать стиль путей.
+- `os\path\gb_path_base_name`
+- `os\path\gb_path_get_full_name`
+- `os\path\tinydir_close`
+- `os\path\tinydir_file_open`
+- `os\path\tinydir_next`
+- `os\path\tinydir_open`
+- `os\path\tinydir_open_sorted`
+- `os\path\tinydir_open_subdir_n`
+- `os\path\tinydir_readfile`
+- `os\path\tinydir_readfile_n`
+- `os\path\wai_getExecutablePath`
+- `os\path\wai_getModulePath`
 
 <a id="example-capi_5f8b741ff264264e"></a>
 ### Пример: `os\path\wai_getExecutablePath`
@@ -140,7 +149,8 @@ Examples:
 
 В проверке примера ожидается: `expectedPathLength`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/extras_whereami.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/extras_whereami.help.lmx#L52) · [Тест на LMX](../../docs/core_catalog/bindings/extras_whereami.help.lmx#L70)
+
 
 <a id="example-capi_a1cfc64ca51a6dae"></a>
 ### Пример: `os\path\tinydir_open`
@@ -172,6 +182,7 @@ Examples:
 
 В проверке примера ожидается: `-1`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/systems_tinydir.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/systems_tinydir.help.lmx#L48) · [Тест на LMX](../../docs/core_catalog/bindings/systems_tinydir.help.lmx#L65)
+
 
 [Все группы операторов](../operators.ru.md)

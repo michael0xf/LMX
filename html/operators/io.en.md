@@ -6,9 +6,11 @@ Input and output — the SDL 3 library.
 
 Group: `io`.
 
-| Library | Help | Adapters | Catalog |
+I/O connects a program to a stream or device. Open the source or destination, then read and write blocks while tracking the number of bytes actually transferred; close the resource after use.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Related groups
 
@@ -25,77 +27,104 @@ Group: `io`.
 <a id="purpose-reading"></a>
 ## Reading
 
-- [`io\SDL_ReadAsyncIO`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5710) — Start an async read.
-- [`io\SDL_ReadIO`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5714) — Read from a data source.
-- [`io\SDL_ReadS16BE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5719)
-- [`io\SDL_ReadS16LE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5720)
-- [`io\SDL_ReadS32BE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5721)
-- [`io\SDL_ReadS32LE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5722)
-- [`io\SDL_ReadS64BE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5723)
-- [`io\SDL_ReadS64LE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5724)
-- [`io\SDL_ReadS8`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5725)
-- [`io\SDL_ReadU16BE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5729)
-- [`io\SDL_ReadU16LE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5730)
-- [`io\SDL_ReadU32BE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5731)
-- [`io\SDL_ReadU32LE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5732)
-- [`io\SDL_ReadU64BE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5733)
-- [`io\SDL_ReadU64LE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5734)
-- [`io\SDL_ReadU8`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5735)
+Reading returns data and the length actually received; handle end of input and errors according to the method result.
+
+- `io\SDL_ReadAsyncIO` — Start an async read.
+- `io\SDL_ReadIO` — Read from a data source.
+- `io\SDL_ReadS16BE`
+- `io\SDL_ReadS16LE`
+- `io\SDL_ReadS32BE`
+- `io\SDL_ReadS32LE`
+- `io\SDL_ReadS64BE`
+- `io\SDL_ReadS64LE`
+- `io\SDL_ReadS8`
+- `io\SDL_ReadU16BE`
+- `io\SDL_ReadU16LE`
+- `io\SDL_ReadU32BE`
+- `io\SDL_ReadU32LE`
+- `io\SDL_ReadU64BE`
+- `io\SDL_ReadU64LE`
+- `io\SDL_ReadU8`
 
 <a id="purpose-writing"></a>
 ## Writing
 
-- [`io\SDL_FlushIO`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4931)
-- [`io\SDL_WriteAsyncIO`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6162) — Start an async write.
-- [`io\SDL_WriteIO`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6166) — Write to an SDL_IOStream data stream.
-- [`io\SDL_WriteS16BE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6170)
-- [`io\SDL_WriteS16LE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6171)
-- [`io\SDL_WriteS32BE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6172)
-- [`io\SDL_WriteS32LE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6173)
-- [`io\SDL_WriteS64BE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6174)
-- [`io\SDL_WriteS64LE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6175)
-- [`io\SDL_WriteS8`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6176)
-- [`io\SDL_WriteU16BE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6180)
-- [`io\SDL_WriteU16LE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6181)
-- [`io\SDL_WriteU32BE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6182)
-- [`io\SDL_WriteU32LE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6183)
-- [`io\SDL_WriteU64BE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6184)
-- [`io\SDL_WriteU64LE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6185)
-- [`io\SDL_WriteU8`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6186)
+Writing sends prepared data and reports how much of the operation completed.
+
+- `io\SDL_FlushIO`
+- `io\SDL_WriteAsyncIO` — Start an async write.
+- `io\SDL_WriteIO` — Write to an SDL_IOStream data stream.
+- `io\SDL_WriteS16BE`
+- `io\SDL_WriteS16LE`
+- `io\SDL_WriteS32BE`
+- `io\SDL_WriteS32LE`
+- `io\SDL_WriteS64BE`
+- `io\SDL_WriteS64LE`
+- `io\SDL_WriteS8`
+- `io\SDL_WriteU16BE`
+- `io\SDL_WriteU16LE`
+- `io\SDL_WriteU32BE`
+- `io\SDL_WriteU32LE`
+- `io\SDL_WriteU64BE`
+- `io\SDL_WriteU64LE`
+- `io\SDL_WriteU8`
 
 <a id="purpose-devices"></a>
 ## Opening, devices and options
 
-- [`io\SDL_CloseAsyncIO`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4748) — Close and free any allocated resources for an async I/O object.
-- [`io\SDL_CloseIO`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4753) — Close and free an allocated SDL_IOStream structure.
-- [`io\SDL_GetAsyncIOSize`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5031) — Use this function to get the size of the data stream in an SDL_AsyncIO.
-- [`io\SDL_GetIOSize`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5180)
-- [`io\SDL_OpenIO`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5653) — Create a custom SDL_IOStream.
-- [`io\SDL_SeekIO`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5861)
-- [`io\SDL_TellIO`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6076)
+Opening selects a source or destination and creates state for subsequent operations.
+
+- `io\SDL_CloseAsyncIO` — Close and free any allocated resources for an async I/O object.
+- `io\SDL_CloseIO` — Close and free an allocated SDL_IOStream structure.
+- `io\SDL_GetAsyncIOSize` — Use this function to get the size of the data stream in an SDL_AsyncIO.
+- `io\SDL_GetIOSize`
+- `io\SDL_OpenIO` — Create a custom SDL_IOStream.
+- `io\SDL_SeekIO`
+- `io\SDL_TellIO`
 
 <a id="purpose-async"></a>
 ## Asynchronous operations and results
 
-- [`io\SDL_AsyncIOFromFile`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4667) — Use this function to create a new SDL_AsyncIO object for reading from and/or writing to a named file.
-- [`io\SDL_CreateAsyncIOQueue`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4782) — Create a task queue for tracking multiple I/O operations.
-- [`io\SDL_DestroyAsyncIOQueue`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4857) — Destroy a previously-created async I/O task queue.
-- [`io\SDL_GetAsyncIOResult`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5030)
-- [`io\SDL_GetIOProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5179)
-- [`io\SDL_GetIOStatus`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5181)
-- [`io\SDL_IOFromConstMem`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5472) — Use this function to prepare a read-only memory buffer for use with SDL_IOStream.
-- [`io\SDL_IOFromDynamicMem`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5473) — Use this function to create an SDL_IOStream that is backed by dynamically allocated memory.
-- [`io\SDL_IOFromFile`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5474) — Use this function to create a new SDL_IOStream structure for reading from and/or writing to a named file.
-- [`io\SDL_IOFromMem`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5475) — Use this function to prepare a read-write memory buffer for use with SDL_IOStream.
-- [`io\SDL_IOprintf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5476)
-- [`io\SDL_IOvprintf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5477)
-- [`io\SDL_LoadFile`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5563) — Load all the data from a file path.
-- [`io\SDL_LoadFileAsync`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5564) — Load all the data from a file path, asynchronously.
-- [`io\SDL_LoadFile_IO`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5565)
-- [`io\SDL_SaveFile`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5854) — Save all the data into a file path.
-- [`io\SDL_SaveFile_IO`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5855)
-- [`io\SDL_SignalAsyncIOQueue`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6033) — Wake up any threads that are blocking in SDL_WaitAsyncIOResult().
-- [`io\SDL_WaitAsyncIOResult`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6143)
+A submitted operation completes later; obtain its result through a queue or the specified notification.
+
+### Operations on working state
+
+The following methods operate on the selected family’s state and data.
+
+- `io\SDL_AsyncIOFromFile` — Use this function to create a new SDL_AsyncIO object for reading from and/or writing to a named file.
+- `io\SDL_IOFromConstMem` — Use this function to prepare a read-only memory buffer for use with SDL_IOStream.
+- `io\SDL_IOFromDynamicMem` — Use this function to create an SDL_IOStream that is backed by dynamically allocated memory.
+- `io\SDL_IOFromFile` — Use this function to create a new SDL_IOStream structure for reading from and/or writing to a named file.
+- `io\SDL_IOFromMem` — Use this function to prepare a read-write memory buffer for use with SDL_IOStream.
+- `io\SDL_IOprintf`
+- `io\SDL_IOvprintf`
+- `io\SDL_LoadFile` — Load all the data from a file path.
+- `io\SDL_LoadFileAsync` — Load all the data from a file path, asynchronously.
+- `io\SDL_LoadFile_IO`
+- `io\SDL_SaveFile` — Save all the data into a file path.
+- `io\SDL_SaveFile_IO`
+- `io\SDL_SignalAsyncIOQueue` — Wake up any threads that are blocking in SDL_WaitAsyncIOResult().
+- `io\SDL_WaitAsyncIOResult`
+
+### State preparation and reset
+
+Creation and initialization prepare working state; reset returns it to the starting point of the selected protocol.
+
+- `io\SDL_CreateAsyncIOQueue` — Create a task queue for tracking multiple I/O operations.
+
+### Completion and release
+
+Completion operations close an exchange or release resources owned by an object.
+
+- `io\SDL_DestroyAsyncIOQueue` — Destroy a previously-created async I/O task queue.
+
+### State and parameter queries
+
+Queries return properties of an existing object, sizes and results of earlier work.
+
+- `io\SDL_GetAsyncIOResult`
+- `io\SDL_GetIOProperties`
+- `io\SDL_GetIOStatus`
 
 <a id="base-output"></a>
 ## Output and diagnostics

@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_media_minih264:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_media_minih264:
         []char: version "207dee34b6996cc51570ca3b92f2f98c76176749"
         []char: license "CC0-1.0"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Проверка параметров создания H.264"
+            []char: summary "Кодирование H.264 с постоянной и временной памятью вызывающего после проверки параметров кадра."
+            []char: operation "Отклонение нечётной ширины 15 с H264E_STATUS_SIZE_NOT_MULTIPLE_2 до расчёта размеров памяти."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

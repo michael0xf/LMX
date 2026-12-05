@@ -6,9 +6,11 @@
 
 Группа: `net\can`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+CAN передаёт короткие кадры с идентификаторами. Сначала настраивают транспорт и адресацию, затем помещают исходящие данные в очередь и обрабатывают принятые кадры. Контрольная сумма и идентификатор типа связывают кадры с форматом сообщения.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libcanard | [Справка](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control_extra_libcanard.lm3) | [Каталог](../../docs/core_catalog/catalog/control_extra_libcanard.lmx) |
+| libcanard | [Справка](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control_extra_libcanard.lm3) | Транспорт Cyphal/CAN и версионированные типы данных с явными подписками, временем жизни передач и аллокаторами. |
 
 ## Содержание
 
@@ -19,43 +21,56 @@
 <a id="purpose-frames"></a>
 ## Кадры и передача
 
-- [`net\can\canard_ingest_frame`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L46)
+Кадры поступают в очередь отправки или обработку приёма с идентификатором и полезными байтами.
+
+- `net\can\canard_ingest_frame`
 
 <a id="purpose-filters"></a>
 ## Фильтры и адресация
 
-- [`net\can\canard_set_node_id`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L57)
+Фильтр выбирает принимаемые идентификаторы; адресация связывает кадры с узлами и видами сообщений.
+
+- `net\can\canard_set_node_id`
 
 <a id="purpose-connection"></a>
 ## Каналы и параметры
 
-- [`net\can\canard_destroy`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L44)
-- [`net\can\canard_find_subscription`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L45)
-- [`net\can\canard_kind_version`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L47)
-- [`net\can\canard_new`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L48)
-- [`net\can\canard_pending_ifaces`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L49)
-- [`net\can\canard_poll`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L50)
-- [`net\can\canard_publish_13b`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L51)
-- [`net\can\canard_publish_16b`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L52)
-- [`net\can\canard_refcount_dec`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L53)
-- [`net\can\canard_refcount_inc`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L54)
-- [`net\can\canard_request`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L55)
-- [`net\can\canard_respond`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L56)
-- [`net\can\canard_subscribe_13b`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L58)
-- [`net\can\canard_subscribe_16b`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L59)
-- [`net\can\canard_subscribe_request`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L60)
-- [`net\can\canard_subscribe_response`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L61)
-- [`net\can\canard_unsubscribe`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L62)
-- [`net\can\canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L63)
-- [`net\can\canard_v0_publish`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L64)
-- [`net\can\canard_v0_request`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L65)
-- [`net\can\canard_v0_respond`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L66)
-- [`net\can\canard_v0_subscribe`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L67)
-- [`net\can\canard_v0_subscribe_request`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L68)
-- [`net\can\canard_v0_subscribe_response`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L69)
+Параметры транспорта задают размеры, идентификаторы и рабочие ограничения канала.
+
+### Завершение и освобождение
+
+Завершающие операции закрывают обмен или освобождают принадлежащие объекту ресурсы.
+
+- `net\can\canard_destroy`
+
+### Операции над рабочим состоянием
+
+Следующие методы выполняют действия над состоянием и данными выбранного семейства.
+
+- `net\can\canard_find_subscription`
+- `net\can\canard_pending_ifaces`
+- `net\can\canard_poll`
+- `net\can\canard_publish_13b`
+- `net\can\canard_publish_16b`
+- `net\can\canard_refcount_dec`
+- `net\can\canard_refcount_inc`
+- `net\can\canard_request`
+- `net\can\canard_respond`
+- `net\can\canard_subscribe_13b`
+- `net\can\canard_subscribe_16b`
+- `net\can\canard_subscribe_request`
+- `net\can\canard_subscribe_response`
+- `net\can\canard_unsubscribe`
+- `net\can\canard_v0_crc_seed_from_data_type_signature`
+- `net\can\canard_v0_publish`
+- `net\can\canard_v0_request`
+- `net\can\canard_v0_respond`
+- `net\can\canard_v0_subscribe`
+- `net\can\canard_v0_subscribe_request`
+- `net\can\canard_v0_subscribe_response`
 
 <a id="example-capi_15f79afcd27ddaef"></a>
-### Пример: `net\can\canard_v0_crc_seed_from_data_type_signature`
+#### Пример: `net\can\canard_v0_crc_seed_from_data_type_signature`
 
 Вычисление начального CRC v0 для нулевой 64-битной сигнатуры типа.
 
@@ -79,6 +94,19 @@ Examples:
 
 В проверке примера ожидается: `12606`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx#L44) · [Тест на LMX](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx#L61)
+
+
+### Чтение состояния и параметров
+
+Запросы возвращают свойства существующего объекта, размеры и результаты предыдущей работы.
+
+- `net\can\canard_kind_version`
+
+### Подготовка и сброс состояния
+
+Создание и инициализация подготавливают рабочее состояние; reset возвращает его к исходной точке выбранного протокола.
+
+- `net\can\canard_new`
 
 [Все группы операторов](../operators.ru.md)

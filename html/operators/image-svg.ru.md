@@ -6,16 +6,18 @@
 
 Группа: `image\svg`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LibSVGTiny | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3) | [Каталог](../../docs/core_catalog/catalog/netsurf_extra_libsvgtiny.lmx) |
+| LibSVGTiny | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3) | Разбор поддерживаемого подмножества SVG в диаграмму путей, текста и цветов с явным владением диаграммой. |
 
 <a id="purpose-operations"></a>
-## Разбор и растеризация векторного изображения
+## Разбор SVG в векторные фигуры
 
-- [`image\svg\svgtiny_create`](../../docs/core_catalog/catalog/netsurf_extra_libsvgtiny.lmx#L46)
-- [`image\svg\svgtiny_free`](../../docs/core_catalog/catalog/netsurf_extra_libsvgtiny.lmx#L47)
-- [`image\svg\svgtiny_parse`](../../docs/core_catalog/catalog/netsurf_extra_libsvgtiny.lmx#L48)
+Парсер SVG создаёт набор векторных фигур и путей. Сначала выделите diagram, разберите текст и используйте полученную геометрию; после обработки освободите diagram вместе с его фигурами.
+
+- `image\svg\svgtiny_create`
+- `image\svg\svgtiny_free`
+- `image\svg\svgtiny_parse`
 
 <a id="example-capi_58bd4a7e8160fa7a"></a>
 ### Пример: `image\svg\svgtiny_parse`
@@ -51,6 +53,6 @@ Examples:
 
 В проверке примера ожидается: `0`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx#L70) · [Тест на LMX](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx#L107)
 
 [Все группы операторов](../operators.ru.md)

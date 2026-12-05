@@ -6,9 +6,11 @@
 
 Группа: `orbit`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Пара строк TLE задаёт элементы орбиты и эпоху. После разбора и инициализации SGP4 вычисляет положение и скорость для нужного времени; функции календаря и звёздного времени подготавливают временные аргументы.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SGP4 | [Справка](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/orbits_sgp4.lm3) | [Каталог](../../docs/core_catalog/catalog/orbits_sgp4.lmx) |
+| SGP4 | [Справка](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/orbits_sgp4.lm3) | Расчёт движения спутников и вспомогательные операции, включая гринвичское звёздное время по юлианской дате UT1. |
 
 ## Содержание
 
@@ -18,16 +20,16 @@
 <a id="purpose-propagation"></a>
 ## Расчёт положения на орбите
 
-- [`orbit\dpper`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L43)
-- [`orbit\dscom`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L44)
-- [`orbit\dsinit`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L45)
-- [`orbit\dspace`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L46)
-- [`orbit\getgravconst`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L49)
-- [`orbit\gstime`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L50)
-- [`orbit\initl`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L51)
-- [`orbit\jday`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L52)
-- [`orbit\sgp4`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L55)
-- [`orbit\sgp4init`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L56)
+- `orbit\dpper`
+- `orbit\dscom`
+- `orbit\dsinit`
+- `orbit\dspace`
+- `orbit\getgravconst`
+- `orbit\gstime`
+- `orbit\initl`
+- `orbit\jday`
+- `orbit\sgp4`
+- `orbit\sgp4init`
 
 <a id="example-capi_321d925afa0ec545"></a>
 ### Пример: `orbit\gstime`
@@ -43,20 +45,30 @@ Examples:
             return: C99Direct_capi_321d925afa0ec545\invoke(jdut1 := jdut1)
 ```
 
+В CODE этот пример можно вызвать с конкретными аргументами:
+
+```lmx
+C99Help_orbits_sgp4\Examples\usage\run(2451545.0)
+```
+
+Результаты по порядку: `4.894961212823059`. Допуск: `0.000000000001`.
+
+
 Условия примера:
 
 - Вход — юлианская дата UT1, а не временная метка Unix или строковая дата UTC.
 
 В проверке примера ожидается: `4.894961212823059`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx#L40) · [Тест на LMX](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx#L54)
+
 
 <a id="purpose-elements"></a>
 ## Элементы орбиты и время
 
-- [`orbit\getRV`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L47)
-- [`orbit\getRVForDate`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L48)
-- [`orbit\parseEpoch`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L53)
-- [`orbit\parseLines`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L54)
+- `orbit\getRV`
+- `orbit\getRVForDate`
+- `orbit\parseEpoch`
+- `orbit\parseLines`
 
 [Все группы операторов](../operators.ru.md)

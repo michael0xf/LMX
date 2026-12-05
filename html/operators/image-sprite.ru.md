@@ -6,10 +6,10 @@
 
 Группа: `image\sprite`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_aseprite | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_aseprite.lmx) |
-| cute_spritebatch | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx) |
+| cute_aseprite | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.lm3) | Загрузка Aseprite в объект ase_t с кадрами, слоями и пикселями. |
+| cute_spritebatch | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3) | Учёт атласов текстур и пакетная отрисовка спрайтов через предоставленные приложением функции управления текстурами и отправки команд. |
 
 ## Содержание
 
@@ -19,26 +19,30 @@
 <a id="purpose-packing"></a>
 ## Упаковка прямоугольников
 
-- [`image\sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L110)
+Атлас объединяет несколько изображений в одну текстуру. Готовый атлас можно зарегистрировать заранее; координаты каждого фрагмента затем используются при построении пакетов спрайтов.
+
+- `image\sprite\spritebatch_register_premade_atlas`
 
 <a id="purpose-sprites"></a>
 ## Спрайты и анимация
 
-- [`image\sprite\cute_aseprite_free`](../../docs/core_catalog/catalog/bundles_extra_cute_aseprite.lmx#L51)
-- [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/catalog/bundles_extra_cute_aseprite.lmx#L52)
-- [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/catalog/bundles_extra_cute_aseprite.lmx#L53)
-- [`image\sprite\spritebatch_clear`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L63)
-- [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L64)
-- [`image\sprite\spritebatch_fetch`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L65)
-- [`image\sprite\spritebatch_flush`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L66)
-- [`image\sprite\spritebatch_init`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L67)
-- [`image\sprite\spritebatch_invalidate`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L92)
-- [`image\sprite\spritebatch_prefetch`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L108)
-- [`image\sprite\spritebatch_push`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L109)
-- [`image\sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L111)
-- [`image\sprite\spritebatch_set_default_config`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L112)
-- [`image\sprite\spritebatch_term`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L114)
-- [`image\sprite\spritebatch_tick`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L115)
+Спрайты добавляются в очередь, после чего flush передаёт собранные пакеты на рисование. Данные Aseprite содержат кадры и слои исходной анимации; их время жизни связано с загруженным документом.
+
+- `image\sprite\cute_aseprite_free`
+- `image\sprite\cute_aseprite_load_from_file`
+- `image\sprite\cute_aseprite_load_from_memory`
+- `image\sprite\spritebatch_clear`
+- `image\sprite\spritebatch_defrag`
+- `image\sprite\spritebatch_fetch`
+- `image\sprite\spritebatch_flush`
+- `image\sprite\spritebatch_init`
+- `image\sprite\spritebatch_invalidate`
+- `image\sprite\spritebatch_prefetch`
+- `image\sprite\spritebatch_push`
+- `image\sprite\spritebatch_reset_function_ptrs`
+- `image\sprite\spritebatch_set_default_config`
+- `image\sprite\spritebatch_term`
+- `image\sprite\spritebatch_tick`
 
 <a id="example-capi_b2567857a78fadec"></a>
 ### Пример: `image\sprite\cute_aseprite_load_from_file`
@@ -70,7 +74,7 @@ Examples:
 
 В проверке примера ожидается: `1`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx#L53) · [Тест на LMX](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx#L75)
 
 <a id="example-capi_edf027e54d5ea7ce"></a>
 ### Пример: `image\sprite\spritebatch_flush`
@@ -101,6 +105,6 @@ Examples:
 
 В проверке примера ожидается: `0`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx#L49) · [Тест на LMX](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx#L71)
 
 [Все группы операторов](../operators.ru.md)

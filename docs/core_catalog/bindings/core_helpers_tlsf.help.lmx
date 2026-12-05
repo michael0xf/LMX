@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_core_helpers_tlsf:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_core_helpers_tlsf:
         []char: version "3.1 header API; pinned snapshot 2020-03-29"
         []char: license "BSD-3-Clause"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "TLSF — пулы памяти"
+            []char: summary "Распределение памяти по двухуровневым спискам подходящих блоков внутри пулов вызывающего. Память пула должна существовать дольше аллокатора и всех выданных блоков."
+            []char: operation "Чтение выравнивания пула для размера машинного слова целевой платформы."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

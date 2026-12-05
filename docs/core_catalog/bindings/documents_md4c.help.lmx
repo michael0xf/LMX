@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_documents_md4c:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_documents_md4c:
         []char: version "v0.6.0"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "MD4C — Markdown"
+            []char: summary "Разбор Markdown через синхронные обработчики блоков, фрагментов и текста. Обработчики сразу возвращают статус; время жизни заимствованных срезов исходника задаёт контракт парсера."
+            []char: operation "Разбор трёхбайтового заголовка Markdown # H с обработчиками, принимающими каждое событие."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

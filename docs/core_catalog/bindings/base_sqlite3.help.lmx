@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_base_sqlite3:
     int: formatVersion 1
@@ -23,6 +23,14 @@ C99Help_base_sqlite3:
         []char: nativeAvailability "declared_source_profile_not_link_checked"
         []char: upstreamNote00 "Finalize every prepared statement, including error paths; finalization can report the last evaluation error."
         []char: upstreamNote01 "A finalized statement must never be used again. Finalizing a null statement is allowed."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "SQLite — базы данных"
+            []char: summary "Встраиваемые SQL-базы, подготовленные запросы, транзакции и расширения. Объекты подготовленных запросов освобождают, а дескрипторы баз закрывают после освобождения зависимых ресурсов."
+            []char: operation "Чтение точного номера версии SQLite."
+            []char: upstreamNote00 "Освобождайте каждый подготовленный запрос, в том числе при ошибках. Финализация может вернуть последнюю ошибку выполнения."
+            []char: upstreamNote01 "После финализации запрос использовать нельзя. Передать нулевой указатель запроса на финализацию допустимо."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

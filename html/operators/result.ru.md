@@ -4,25 +4,27 @@
 
 Группа: `result`.
 
+Result хранит один из двух исходов: успешное значение ok или причину отказа err. mapResult обрабатывает успех, mapErr — причину отказа, bind продолжает успешное вычисление. foldResult выбирает обработчик фактически полученного исхода.
+
 ## Стандартные методы
 
 ### Значения и продолжения
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| [`result\bind`](../../docs/spec/patterns/LMX_Fn_Receivers/src/containers.lmx#L70) (Result) | `bind(input, next)` | Продолжить вычисление с успешным значением Result; сохранить имеющийся отказ. |
-| [`result\err`](../../docs/spec/patterns/LMX_Fn_Receivers/src/containers.lmx#L60) | `err(reason)` | Создать Result с типизированной причиной отказа. |
-| [`result\ok`](../../docs/spec/patterns/LMX_Fn_Receivers/src/containers.lmx#L50) | `ok(value)` | Создать успешный Result с типизированным значением. |
+| `result\bind` (Result) | `bind(input, next)` | Продолжить вычисление с успешным значением Result; сохранить имеющийся отказ. |
+| `result\err` | `err(reason)` | Создать Result с типизированной причиной отказа. |
+| `result\ok` | `ok(value)` | Создать успешный Result с типизированным значением. |
 
 ### Обработка значений и полей
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| [`result\attempt`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx#L161) | `attempt(operation, args)` | Представить успешный вызов как ok, а объявленный отказ — как err с исходными данными отказа. По умолчанию: `args` — `()`. |
-| [`result\foldResult`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx#L140) | `foldResult(input, onError, onSuccess)` | Выполнить ветвь успеха или отказа с соответствующим значением. |
-| [`result\mapErr`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx#L112) | `mapErr(input, transform)` | Преобразовать причину отказа в новый Result. |
-| [`result\mapResult`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx#L100) | `mapResult(input, transform)` | Преобразовать успешное значение в новый Result. |
-| [`result\orElseResult`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx#L126) | `orElseResult(input, fallback)` | Обработать отказ методом, возвращающим Result. |
+| `result\attempt` | `attempt(operation, args)` | Представить успешный вызов как ok, а объявленный отказ — как err с исходными данными отказа. По умолчанию: `args` — `()`. |
+| `result\foldResult` | `foldResult(input, onError, onSuccess)` | Выполнить ветвь успеха или отказа с соответствующим значением. |
+| `result\mapErr` | `mapErr(input, transform)` | Преобразовать причину отказа в новый Result. |
+| `result\mapResult` | `mapResult(input, transform)` | Преобразовать успешное значение в новый Result. |
+| `result\orElseResult` | `orElseResult(input, fallback)` | Обработать отказ методом, возвращающим Result. |
 
 [Полные контракты методов](../../docs/core_catalog/core/inventory.lmx)
 

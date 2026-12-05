@@ -1,4 +1,4 @@
-# English LMX library help index; load topic source as ordinary graph data.
+# LMX library help index; load topic source as ordinary graph data.
 C99LibraryHelpIndex:
     int: formatVersion 1
     []char: language "en"

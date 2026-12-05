@@ -6,159 +6,205 @@ Framebuffers and render targets — the SDL 3 and Sokol libraries.
 
 Group: `image\gpu`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_sokol.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_sokol.lmx) |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_sokol.lm3) | Application windows, input, graphics and resource loading. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-framebuffers"></a>
 ## Framebuffers and render targets
 
-- [`image\gpu\SDL_BeginGPURenderPass`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4696) — Begins a render pass on a command buffer.
-- [`image\gpu\SDL_EndGPURenderPass`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4908) — Ends the given render pass.
-- [`image\gpu\SDL_GetRenderTarget`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5295) — Get the current render target.
-- [`image\gpu\SDL_SetRenderTarget`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5960) — Set a texture as the current rendering target.
-- [`image\gpu\glApplyFramebufferAttachmentCMAAINTEL`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6607)
-- [`image\gpu\glBindFramebuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6656)
-- [`image\gpu\glBindFramebufferEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6657)
-- [`image\gpu\glBindRenderbuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6669)
-- [`image\gpu\glBindRenderbufferEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6670)
-- [`image\gpu\glBlitFramebuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6737)
-- [`image\gpu\glBlitFramebufferANGLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6738)
-- [`image\gpu\glBlitFramebufferEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6739)
-- [`image\gpu\glBlitFramebufferNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6740)
-- [`image\gpu\glBlitNamedFramebuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6741)
-- [`image\gpu\glCheckFramebufferStatus`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6758)
-- [`image\gpu\glCheckFramebufferStatusEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6759)
-- [`image\gpu\glCheckNamedFramebufferStatus`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6760)
-- [`image\gpu\glCheckNamedFramebufferStatusEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6761)
-- [`image\gpu\glClearNamedFramebufferfi`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6787)
-- [`image\gpu\glClearNamedFramebufferfv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6788)
-- [`image\gpu\glClearNamedFramebufferiv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6789)
-- [`image\gpu\glClearNamedFramebufferuiv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6790)
-- [`image\gpu\glCreateFramebuffers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6993)
-- [`image\gpu\glCreateRenderbuffers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7001)
-- [`image\gpu\glDeleteFramebuffers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7040)
-- [`image\gpu\glDeleteFramebuffersEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7041)
-- [`image\gpu\glDeleteRenderbuffers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7060)
-- [`image\gpu\glDeleteRenderbuffersEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7061)
-- [`image\gpu\glDiscardFramebufferEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7113)
-- [`image\gpu\glEGLImageTargetRenderbufferStorageOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7177)
-- [`image\gpu\glExtGetFramebuffersQCOM`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7246)
-- [`image\gpu\glExtGetRenderbuffersQCOM`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7249)
-- [`image\gpu\glFramebufferDrawBufferEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7317)
-- [`image\gpu\glFramebufferDrawBuffersEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7318)
-- [`image\gpu\glFramebufferFoveationConfigQCOM`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7321)
-- [`image\gpu\glFramebufferFoveationParametersQCOM`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7322)
-- [`image\gpu\glFramebufferParameteri`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7323)
-- [`image\gpu\glFramebufferParameteriMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7324)
-- [`image\gpu\glFramebufferPixelLocalStorageSizeEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7325)
-- [`image\gpu\glFramebufferReadBufferEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7326)
-- [`image\gpu\glFramebufferRenderbuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7327)
-- [`image\gpu\glFramebufferRenderbufferEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7328)
-- [`image\gpu\glFramebufferSampleLocationsfvARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7329)
-- [`image\gpu\glFramebufferSampleLocationsfvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7330)
-- [`image\gpu\glFramebufferSamplePositionsfvAMD`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7331)
-- [`image\gpu\glFramebufferTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7333)
-- [`image\gpu\glFramebufferTexture1D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7334)
-- [`image\gpu\glFramebufferTexture1DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7335)
-- [`image\gpu\glFramebufferTexture2D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7336)
-- [`image\gpu\glFramebufferTexture2DDownsampleIMG`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7337)
-- [`image\gpu\glFramebufferTexture2DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7338)
-- [`image\gpu\glFramebufferTexture2DMultisampleEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7339)
-- [`image\gpu\glFramebufferTexture2DMultisampleIMG`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7340)
-- [`image\gpu\glFramebufferTexture3D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7341)
-- [`image\gpu\glFramebufferTexture3DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7342)
-- [`image\gpu\glFramebufferTexture3DOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7343)
-- [`image\gpu\glFramebufferTextureARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7344)
-- [`image\gpu\glFramebufferTextureEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7345)
-- [`image\gpu\glFramebufferTextureFaceARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7346)
-- [`image\gpu\glFramebufferTextureFaceEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7347)
-- [`image\gpu\glFramebufferTextureLayer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7348)
-- [`image\gpu\glFramebufferTextureLayerARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7349)
-- [`image\gpu\glFramebufferTextureLayerDownsampleIMG`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7350)
-- [`image\gpu\glFramebufferTextureLayerEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7351)
-- [`image\gpu\glFramebufferTextureMultisampleMultiviewOVR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7352)
-- [`image\gpu\glFramebufferTextureMultiviewOVR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7353)
-- [`image\gpu\glFramebufferTextureOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7354)
-- [`image\gpu\glGenFramebuffers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7366)
-- [`image\gpu\glGenFramebuffersEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7367)
-- [`image\gpu\glGenRenderbuffers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7381)
-- [`image\gpu\glGenRenderbuffersEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7382)
-- [`image\gpu\glGetFramebufferAttachmentParameteriv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7495)
-- [`image\gpu\glGetFramebufferAttachmentParameterivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7496)
-- [`image\gpu\glGetFramebufferParameterfvAMD`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7497)
-- [`image\gpu\glGetFramebufferParameteriv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7498)
-- [`image\gpu\glGetFramebufferParameterivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7499)
-- [`image\gpu\glGetFramebufferParameterivMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7500)
-- [`image\gpu\glGetFramebufferPixelLocalStorageSizeEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7501)
-- [`image\gpu\glGetNamedFramebufferAttachmentParameteriv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7586)
-- [`image\gpu\glGetNamedFramebufferAttachmentParameterivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7587)
-- [`image\gpu\glGetNamedFramebufferParameterfvAMD`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7588)
-- [`image\gpu\glGetNamedFramebufferParameteriv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7589)
-- [`image\gpu\glGetNamedFramebufferParameterivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7590)
-- [`image\gpu\glGetNamedRenderbufferParameteriv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7597)
-- [`image\gpu\glGetNamedRenderbufferParameterivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7598)
-- [`image\gpu\glGetRenderbufferParameteriv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7703)
-- [`image\gpu\glGetRenderbufferParameterivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7704)
-- [`image\gpu\glInvalidateFramebuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7945)
-- [`image\gpu\glInvalidateNamedFramebufferData`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7946)
-- [`image\gpu\glInvalidateNamedFramebufferSubData`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7947)
-- [`image\gpu\glInvalidateSubFramebuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7948)
-- [`image\gpu\glIsFramebuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7964)
-- [`image\gpu\glIsFramebufferEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7965)
-- [`image\gpu\glIsRenderbuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7986)
-- [`image\gpu\glIsRenderbufferEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7987)
-- [`image\gpu\glMultiTexRenderbufferEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8287)
-- [`image\gpu\glMulticastBlitFramebufferNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8292)
-- [`image\gpu\glMulticastFramebufferSampleLocationsfvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8296)
-- [`image\gpu\glNamedFramebufferDrawBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8318)
-- [`image\gpu\glNamedFramebufferDrawBuffers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8319)
-- [`image\gpu\glNamedFramebufferParameteri`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8320)
-- [`image\gpu\glNamedFramebufferParameteriEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8321)
-- [`image\gpu\glNamedFramebufferReadBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8322)
-- [`image\gpu\glNamedFramebufferRenderbuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8323)
-- [`image\gpu\glNamedFramebufferRenderbufferEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8324)
-- [`image\gpu\glNamedFramebufferSampleLocationsfvARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8325)
-- [`image\gpu\glNamedFramebufferSampleLocationsfvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8326)
-- [`image\gpu\glNamedFramebufferSamplePositionsfvAMD`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8327)
-- [`image\gpu\glNamedFramebufferTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8328)
-- [`image\gpu\glNamedFramebufferTexture1DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8329)
-- [`image\gpu\glNamedFramebufferTexture2DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8330)
-- [`image\gpu\glNamedFramebufferTexture3DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8331)
-- [`image\gpu\glNamedFramebufferTextureEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8332)
-- [`image\gpu\glNamedFramebufferTextureFaceEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8333)
-- [`image\gpu\glNamedFramebufferTextureLayer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8334)
-- [`image\gpu\glNamedFramebufferTextureLayerEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8335)
-- [`image\gpu\glNamedRenderbufferStorage`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8348)
-- [`image\gpu\glNamedRenderbufferStorageEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8349)
-- [`image\gpu\glNamedRenderbufferStorageMultisample`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8350)
-- [`image\gpu\glNamedRenderbufferStorageMultisampleAdvancedAMD`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8351)
-- [`image\gpu\glNamedRenderbufferStorageMultisampleCoverageEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8352)
-- [`image\gpu\glNamedRenderbufferStorageMultisampleEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8353)
-- [`image\gpu\glRenderbufferStorage`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8752)
-- [`image\gpu\glRenderbufferStorageEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8753)
-- [`image\gpu\glRenderbufferStorageMultisample`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8754)
-- [`image\gpu\glRenderbufferStorageMultisampleANGLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8755)
-- [`image\gpu\glRenderbufferStorageMultisampleAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8756)
-- [`image\gpu\glRenderbufferStorageMultisampleAdvancedAMD`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8757)
-- [`image\gpu\glRenderbufferStorageMultisampleCoverageNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8758)
-- [`image\gpu\glRenderbufferStorageMultisampleEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8759)
-- [`image\gpu\glRenderbufferStorageMultisampleIMG`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8760)
-- [`image\gpu\glRenderbufferStorageMultisampleNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8761)
-- [`image\gpu\glResolveMultisampleFramebufferAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8793)
-- [`image\gpu\glTexRenderbufferNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9090)
-- [`image\gpu\glTextureRenderbufferEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9150)
-- [`image\gpu\sfb_destroy_framebuffer`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2193)
-- [`image\gpu\sfb_make_framebuffer`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2194)
-- [`image\gpu\sfb_render`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2198)
-- [`image\gpu\sfb_render_ex`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2199)
-- [`image\gpu\sfb_resize`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2200)
-- [`image\gpu\sfb_setup`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2201)
-- [`image\gpu\sfb_shutdown`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2202)
-- [`image\gpu\sfb_update`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2203)
-- [`image\gpu\sg_begin_pass`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2232)
-- [`image\gpu\sg_end_pass`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2267)
-- [`image\gpu\sg_wgpu_render_pass_encoder`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2376)
+A framebuffer selects the destinations for color, depth and stencil. Attach images or renderbuffers, check completeness and begin rendering. The result can then be presented, copied or sampled as a texture.
+
+For example, one pass renders a scene into a texture and a second pass samples that image. The first pass’s target and the second pass’s input must identify the matching resource.
+
+<a id="family-framebuffers-pass"></a>
+### Beginning a pass and choosing a target
+
+- `image\gpu\SDL_BeginGPURenderPass` — Begins a render pass on a command buffer.
+- `image\gpu\SDL_EndGPURenderPass` — Ends the given render pass.
+- `image\gpu\SDL_GetRenderTarget` — Get the current render target.
+- `image\gpu\SDL_SetRenderTarget` — Set a texture as the current rendering target.
+- `image\gpu\glApplyFramebufferAttachmentCMAAINTEL`
+- `image\gpu\glBindFramebuffer`
+- `image\gpu\glBindFramebufferEXT`
+- `image\gpu\glBindRenderbuffer`
+- `image\gpu\glBindRenderbufferEXT`
+- `image\gpu\glCreateRenderbuffers`
+- `image\gpu\glDeleteRenderbuffers`
+- `image\gpu\glDeleteRenderbuffersEXT`
+- `image\gpu\glEGLImageTargetRenderbufferStorageOES`
+- `image\gpu\glExtGetRenderbuffersQCOM`
+- `image\gpu\glFramebufferRenderbuffer`
+- `image\gpu\glFramebufferRenderbufferEXT`
+- `image\gpu\glGenRenderbuffers`
+- `image\gpu\glGenRenderbuffersEXT`
+- `image\gpu\glGetNamedRenderbufferParameteriv`
+- `image\gpu\glGetNamedRenderbufferParameterivEXT`
+- `image\gpu\glGetRenderbufferParameteriv`
+- `image\gpu\glGetRenderbufferParameterivEXT`
+- `image\gpu\glIsRenderbuffer`
+- `image\gpu\glIsRenderbufferEXT`
+- `image\gpu\glMultiTexRenderbufferEXT`
+- `image\gpu\glNamedFramebufferRenderbuffer`
+- `image\gpu\glNamedFramebufferRenderbufferEXT`
+- `image\gpu\glNamedRenderbufferStorage`
+- `image\gpu\glNamedRenderbufferStorageEXT`
+- `image\gpu\glNamedRenderbufferStorageMultisample`
+- `image\gpu\glNamedRenderbufferStorageMultisampleAdvancedAMD`
+- `image\gpu\glNamedRenderbufferStorageMultisampleCoverageEXT`
+- `image\gpu\glNamedRenderbufferStorageMultisampleEXT`
+- `image\gpu\glRenderbufferStorage`
+- `image\gpu\glRenderbufferStorageEXT`
+- `image\gpu\glRenderbufferStorageMultisample`
+- `image\gpu\glRenderbufferStorageMultisampleANGLE`
+- `image\gpu\glRenderbufferStorageMultisampleAPPLE`
+- `image\gpu\glRenderbufferStorageMultisampleAdvancedAMD`
+- `image\gpu\glRenderbufferStorageMultisampleCoverageNV`
+- `image\gpu\glRenderbufferStorageMultisampleEXT`
+- `image\gpu\glRenderbufferStorageMultisampleIMG`
+- `image\gpu\glRenderbufferStorageMultisampleNV`
+- `image\gpu\glTexRenderbufferNV`
+- `image\gpu\glTextureRenderbufferEXT`
+- `image\gpu\sfb_render`
+- `image\gpu\sfb_render_ex`
+- `image\gpu\sg_begin_pass`
+- `image\gpu\sg_end_pass`
+- `image\gpu\sg_wgpu_render_pass_encoder`
+
+<a id="family-framebuffers-lifetime"></a>
+### Creation and release
+
+- `image\gpu\glCreateFramebuffers`
+- `image\gpu\glDeleteFramebuffers`
+- `image\gpu\glDeleteFramebuffersEXT`
+- `image\gpu\glGenFramebuffers`
+- `image\gpu\glGenFramebuffersEXT`
+- `image\gpu\sfb_destroy_framebuffer`
+- `image\gpu\sfb_make_framebuffer`
+
+<a id="family-framebuffers-attachments"></a>
+### Attachments and storage
+
+- `image\gpu\glFramebufferPixelLocalStorageSizeEXT`
+- `image\gpu\glFramebufferTexture`
+- `image\gpu\glFramebufferTexture1D`
+- `image\gpu\glFramebufferTexture1DEXT`
+- `image\gpu\glFramebufferTexture2D`
+- `image\gpu\glFramebufferTexture2DDownsampleIMG`
+- `image\gpu\glFramebufferTexture2DEXT`
+- `image\gpu\glFramebufferTexture2DMultisampleEXT`
+- `image\gpu\glFramebufferTexture2DMultisampleIMG`
+- `image\gpu\glFramebufferTexture3D`
+- `image\gpu\glFramebufferTexture3DEXT`
+- `image\gpu\glFramebufferTexture3DOES`
+- `image\gpu\glFramebufferTextureARB`
+- `image\gpu\glFramebufferTextureEXT`
+- `image\gpu\glFramebufferTextureFaceARB`
+- `image\gpu\glFramebufferTextureFaceEXT`
+- `image\gpu\glFramebufferTextureLayer`
+- `image\gpu\glFramebufferTextureLayerARB`
+- `image\gpu\glFramebufferTextureLayerDownsampleIMG`
+- `image\gpu\glFramebufferTextureLayerEXT`
+- `image\gpu\glFramebufferTextureMultisampleMultiviewOVR`
+- `image\gpu\glFramebufferTextureMultiviewOVR`
+- `image\gpu\glFramebufferTextureOES`
+- `image\gpu\glGetFramebufferAttachmentParameteriv`
+- `image\gpu\glGetFramebufferAttachmentParameterivEXT`
+- `image\gpu\glGetFramebufferPixelLocalStorageSizeEXT`
+- `image\gpu\glGetNamedFramebufferAttachmentParameteriv`
+- `image\gpu\glGetNamedFramebufferAttachmentParameterivEXT`
+- `image\gpu\glNamedFramebufferTexture`
+- `image\gpu\glNamedFramebufferTexture1DEXT`
+- `image\gpu\glNamedFramebufferTexture2DEXT`
+- `image\gpu\glNamedFramebufferTexture3DEXT`
+- `image\gpu\glNamedFramebufferTextureEXT`
+- `image\gpu\glNamedFramebufferTextureFaceEXT`
+- `image\gpu\glNamedFramebufferTextureLayer`
+- `image\gpu\glNamedFramebufferTextureLayerEXT`
+
+<a id="family-framebuffers-copy"></a>
+### Copying and clearing
+
+- `image\gpu\glBlitFramebuffer`
+- `image\gpu\glBlitFramebufferANGLE`
+- `image\gpu\glBlitFramebufferEXT`
+- `image\gpu\glBlitFramebufferNV`
+- `image\gpu\glBlitNamedFramebuffer`
+- `image\gpu\glClearNamedFramebufferfi`
+- `image\gpu\glClearNamedFramebufferfv`
+- `image\gpu\glClearNamedFramebufferiv`
+- `image\gpu\glClearNamedFramebufferuiv`
+- `image\gpu\glDiscardFramebufferEXT`
+- `image\gpu\glInvalidateFramebuffer`
+- `image\gpu\glInvalidateNamedFramebufferData`
+- `image\gpu\glInvalidateNamedFramebufferSubData`
+- `image\gpu\glInvalidateSubFramebuffer`
+- `image\gpu\glMulticastBlitFramebufferNV`
+- `image\gpu\glClear`
+
+<a id="family-framebuffers-query"></a>
+### Completeness and properties
+
+- `image\gpu\glCheckFramebufferStatus`
+- `image\gpu\glCheckFramebufferStatusEXT`
+- `image\gpu\glCheckNamedFramebufferStatus`
+- `image\gpu\glCheckNamedFramebufferStatusEXT`
+- `image\gpu\glExtGetFramebuffersQCOM`
+- `image\gpu\glGetFramebufferParameterfvAMD`
+- `image\gpu\glGetFramebufferParameteriv`
+- `image\gpu\glGetFramebufferParameterivEXT`
+- `image\gpu\glGetFramebufferParameterivMESA`
+- `image\gpu\glGetNamedFramebufferParameterfvAMD`
+- `image\gpu\glGetNamedFramebufferParameteriv`
+- `image\gpu\glGetNamedFramebufferParameterivEXT`
+- `image\gpu\glIsFramebuffer`
+- `image\gpu\glIsFramebufferEXT`
+- `image\gpu\glResolveMultisampleFramebufferAPPLE`
+
+<a id="family-framebuffers-destination"></a>
+### Read and draw buffers
+
+- `image\gpu\glFramebufferDrawBufferEXT`
+- `image\gpu\glFramebufferDrawBuffersEXT`
+- `image\gpu\glFramebufferReadBufferEXT`
+- `image\gpu\glNamedFramebufferDrawBuffer`
+- `image\gpu\glNamedFramebufferDrawBuffers`
+- `image\gpu\glNamedFramebufferReadBuffer`
+- `image\gpu\glDrawBuffer`
+- `image\gpu\glDrawBuffers`
+- `image\gpu\glDrawBuffersARB`
+- `image\gpu\glDrawBuffersATI`
+- `image\gpu\glDrawBuffersEXT`
+- `image\gpu\glDrawBuffersIndexedEXT`
+- `image\gpu\glDrawBuffersNV`
+- `image\gpu\glReadBuffer`
+- `image\gpu\glReadBufferIndexedEXT`
+- `image\gpu\glReadBufferNV`
+
+<a id="family-framebuffers-parameters"></a>
+### Framebuffer parameters and sample locations
+
+- `image\gpu\glFramebufferFoveationConfigQCOM`
+- `image\gpu\glFramebufferFoveationParametersQCOM`
+- `image\gpu\glFramebufferParameteri`
+- `image\gpu\glFramebufferParameteriMESA`
+- `image\gpu\glFramebufferSampleLocationsfvARB`
+- `image\gpu\glFramebufferSampleLocationsfvNV`
+- `image\gpu\glFramebufferSamplePositionsfvAMD`
+- `image\gpu\glMulticastFramebufferSampleLocationsfvNV`
+- `image\gpu\glNamedFramebufferParameteri`
+- `image\gpu\glNamedFramebufferParameteriEXT`
+- `image\gpu\glNamedFramebufferSampleLocationsfvARB`
+- `image\gpu\glNamedFramebufferSampleLocationsfvNV`
+- `image\gpu\glNamedFramebufferSamplePositionsfvAMD`
+
+<a id="family-framebuffers-managed"></a>
+### Framebuffer setup and resizing
+
+- `image\gpu\sfb_resize`
+- `image\gpu\sfb_setup`
+- `image\gpu\sfb_shutdown`
+- `image\gpu\sfb_update`
 
 [All operator groups](../operators.en.md) · [Graphics and GPU](image-gpu.en.md)

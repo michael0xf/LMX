@@ -4,6 +4,8 @@
 
 This page lists symbolic operations, common methods and structural forms in Lingvamyxa (LMX). The graph retains them as data. Their effect follows from consuming that form as an Expression, CODE, TYPE or another method input.
 
+Start with data types and place selection, then move to computation, assignment and control flow. The tables below show the language’s common forms; the links lead to groups with their detailed rules and examples.
+
 ## 1. Expressions and numeric operations
 
 [Expressions and numeric operations](math.en.md#base-arithmetic)

@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_archives_zstd:
     int: formatVersion 1
@@ -23,6 +23,14 @@ C99Help_archives_zstd:
         []char: nativeAvailability "declared_source_profile_not_link_checked"
         []char: upstreamNote00 "A size_t result can encode an error. Check ZSTD_isError before interpreting it as a byte count."
         []char: upstreamNote01 "Use the exact compressed length when decoding; a buffer capacity is not the encoded frame length."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Zstandard — сжатие"
+            []char: summary "Быстрое сжатие без потерь с однократными и потоковыми операциями. Возвращаемый размер может кодировать ошибку; его проверяют через ZSTD_isError."
+            []char: operation "Чтение точного номера версии Zstandard."
+            []char: upstreamNote00 "Результат size_t может кодировать ошибку. Прежде чем считать его числом байтов, вызовите ZSTD_isError."
+            []char: upstreamNote01 "При декодировании передавайте точную длину сжатых данных; ёмкость буфера не равна длине закодированного кадра."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

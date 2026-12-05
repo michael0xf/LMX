@@ -1,7 +1,9 @@
-# English LMX library help
+# LMX library help
 
-This collection adds one English help topic beside the existing adapter for
-every C component in the pinned `SOURCES.json`: **181 components**. The topic is
+This collection has one help topic beside the existing adapter for every C
+component in the pinned `SOURCES.json`: **181 components**. Each topic contains
+an English `Brief` followed by its Russian translation in `BriefTranslations\ru`.
+The topic is
 an ordinary LMX graph. Its usage example and behavioral test are ordinary LMX
 method bodies, rather than strings containing code.
 
@@ -18,6 +20,7 @@ Pascal help:
 | Section | Contents |
 | --- | --- |
 | `Brief` | Purpose, selected operation, C declaration, result models, pinned version and license. |
+| `BriefTranslations` | Adjacent translations of the title, summary, selected operation and Brief notes, grouped by language tag. Technical fields are shared with `Brief`. |
 | `Requirements` | Native build profile, bridge dependencies and operation-specific preconditions. |
 | `Fixture` | Exact catalog entry and every native argument needed for the scenario. |
 | `Contracts` | Ordinary `::` signatures for any explicitly supplied observation functions. |
@@ -25,6 +28,10 @@ Pascal help:
 | `Tests` | The example/test entry paths, expected behavior and execution status. |
 | `Tests\behavior\check` | Actual LMX assertions; returns `1` for a pass and `0` for a mismatch. Unexpected exceptions propagate. |
 | `Sources` | Retained source paths, line numbers, SHA-256 hashes and upstream URLs with review status. |
+
+The root `language` identifies the original prose language. The index retains
+titles in that language, and the source reader shows both language blocks.
+Additional languages follow the same [translation format](FORMAT.md#brief-translations).
 
 Paths stored in string fields use normal LMX string escaping. File paths are
 relative to the help file. `Tests.file` points to an LMX file, and `Tests.entry`
@@ -149,7 +156,8 @@ separately; their scope is expected-value research, not LMX execution.
 
 [The format contract](FORMAT.md) describes the fields and splitting rule.
 `library_topics.json` is the reviewed generation input, including source
-provenance. The delivered `.help.lmx` files contain the user-facing help and
+provenance and adjacent `brief_translations` entries. Its `brief_languages` list
+sets the complete language coverage checked for every topic. The delivered `.help.lmx` files contain the user-facing help and
 the actual LMX bodies; no JSON interpreter is needed to read their graph.
 
 From the project root, the maintenance commands are:

@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_network_extra_mdns:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_network_extra_mdns:
         []char: version "snapshot a569c4759bd4"
         []char: license "Unlicense"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "mdns — чтение целого из пакета"
+            []char: summary "Операции пакетов Multicast DNS используют сетевой порядок байтов и безопасно читают значения фиксированной ширины без требования выравнивания."
+            []char: operation "Чтение DNS-байтов 0x12, 0x34 как целого 4660."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

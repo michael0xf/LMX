@@ -6,24 +6,32 @@
 
 Группа: `math\fit`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Для подбора параметров задайте начальное приближение и метод вычисления невязок. `lmdif` и `lmder` решают задачу нелинейных наименьших квадратов; `hybrd` и `hybrj` ищут корень системы. Варианты с Якобианом получают его от приложения.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| CMPFIT | [Справка](../../docs/core_catalog/bindings/base_cmpfit.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_cmpfit.lm3) | [Каталог](../../docs/core_catalog/catalog/base_cmpfit.lmx) |
-| CMinpack | [Справка](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx) |
+| CMPFIT | [Справка](../../docs/core_catalog/bindings/base_cmpfit.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_cmpfit.lm3) | Подгонка по Левенбергу — Марквардту с ограничениями параметров и диагностикой. |
+| CMinpack | [Справка](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3) | Нелинейный метод наименьших квадратов и поиск корней из MINPACK. |
 
 ## Содержание
 
-- [Подбор параметров модели](#purpose-fit)
+- [Подбор параметров и корни систем](#purpose-fit)
 - [Параметры и рабочая память](#purpose-configuration)
 
 <a id="purpose-fit"></a>
-## Подбор параметров модели
+## Подбор параметров и корни систем
 
-- [`math\fit\lmder`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L67)
-- [`math\fit\lmder1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L68)
-- [`math\fit\lmdif`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L69)
-- [`math\fit\lmdif1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L70)
-- [`math\fit\mpfit`](../../docs/core_catalog/catalog/base_cmpfit.lmx#L45)
+- `math\fit\lmstr1`
+- `math\fit\lmstr`
+- `math\fit\hybrj1`
+- `math\fit\hybrj`
+- `math\fit\hybrd1`
+- `math\fit\hybrd`
+- `math\fit\lmder`
+- `math\fit\lmder1`
+- `math\fit\lmdif`
+- `math\fit\lmdif1`
+- `math\fit\mpfit`
 
 <a id="example-capi_093ab4309a828439"></a>
 ### Пример: `math\fit\mpfit`
@@ -61,32 +69,29 @@ Examples:
 
 В проверке примера ожидается: `-17`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/base_cmpfit.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/base_cmpfit.help.lmx#L73) · [Тест на LMX](../../docs/core_catalog/bindings/base_cmpfit.help.lmx#L90)
+
 
 <a id="purpose-configuration"></a>
 ## Параметры и рабочая память
 
-- [`math\fit\chkder`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L50)
-- [`math\fit\covar`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L56)
-- [`math\fit\covar1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L57)
-- [`math\fit\dogleg`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L58)
-- [`math\fit\dpmpar`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L59)
-- [`math\fit\enorm`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L60)
-- [`math\fit\fdjac1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L61)
-- [`math\fit\fdjac2`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L62)
-- [`math\fit\hybrd`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L63)
-- [`math\fit\hybrd1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L64)
-- [`math\fit\hybrj`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L65)
-- [`math\fit\hybrj1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L66)
-- [`math\fit\lmpar`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L71)
-- [`math\fit\lmstr`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L72)
-- [`math\fit\lmstr1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L73)
-- [`math\fit\qform`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L74)
-- [`math\fit\qrfac`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L75)
-- [`math\fit\qrsolv`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L76)
-- [`math\fit\r1mpyq`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L77)
-- [`math\fit\r1updt`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L78)
-- [`math\fit\rwupdt`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L79)
+Размер рабочей памяти зависит от числа параметров и невязок. Допуски задают условие остановки, а результат включает код завершения, по которому оценивают исход подбора.
+
+- `math\fit\chkder`
+- `math\fit\covar`
+- `math\fit\covar1`
+- `math\fit\dogleg`
+- `math\fit\dpmpar`
+- `math\fit\enorm`
+- `math\fit\fdjac1`
+- `math\fit\fdjac2`
+- `math\fit\lmpar`
+- `math\fit\qform`
+- `math\fit\qrfac`
+- `math\fit\qrsolv`
+- `math\fit\r1mpyq`
+- `math\fit\r1updt`
+- `math\fit\rwupdt`
 
 <a id="example-capi_a3b86c2a6774e584"></a>
 ### Пример: `math\fit\enorm`
@@ -119,6 +124,7 @@ Examples:
 
 В проверке примера ожидается: `5.0`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx#L49) · [Тест на LMX](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx#L66)
+
 
 [Все группы операторов](../operators.ru.md)

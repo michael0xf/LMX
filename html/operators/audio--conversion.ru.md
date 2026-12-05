@@ -6,104 +6,121 @@
 
 Группа: `audio`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Преобразование формата меняет представление отсчёта; преобразование каналов меняет их число или порядок. Общий преобразователь данных объединяет эти шаги с изменением частоты дискретизации и сообщает, сколько входных и выходных кадров обработано.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Каталог](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_miniaudio.lm3) | Создание аудиоустройств и обработка PCM с явным владением. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="purpose-conversion"></a>
 ## Форматы сэмплов и каналы
 
-- [`audio\SDL_ConvertAudioSamples`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4769) — Преобразовать аудиоданные из одного формата в другой.
-- [`audio\SDL_GetAudioFormatName`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5040) — Получить читаемое имя аудиоформата.
-- [`audio\SDL_GetSilenceValueForFormat`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5323) — Получить байт заполнения `memset`, соответствующий тишине в аудиоформате.
-- [`audio\ma_channel_converter_config_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1271)
-- [`audio\ma_channel_converter_get_heap_size`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1275)
-- [`audio\ma_channel_converter_get_input_channel_map`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1276)
-- [`audio\ma_channel_converter_get_output_channel_map`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1277)
-- [`audio\ma_channel_converter_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1278)
-- [`audio\ma_channel_converter_init_preallocated`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1279)
-- [`audio\ma_channel_converter_process_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1280)
-- [`audio\ma_channel_converter_uninit`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1286)
-- [`audio\ma_channel_map_copy`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1304)
-- [`audio\ma_channel_map_copy_or_default`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1305)
-- [`audio\ma_channel_map_get_channel`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1307)
-- [`audio\ma_channel_map_init_blank`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1310)
-- [`audio\ma_channel_map_init_standard`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1311)
-- [`audio\ma_channel_map_is_blank`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1320)
-- [`audio\ma_channel_map_is_equal`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1321)
-- [`audio\ma_channel_map_is_valid`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1323)
-- [`audio\ma_channel_map_to_string`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1326)
-- [`audio\ma_convert_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1475)
-- [`audio\ma_convert_frames_ex`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1476)
-- [`audio\ma_convert_pcm_frames_format`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1478)
-- [`audio\ma_data_converter_config_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1508)
-- [`audio\ma_data_converter_config_init_default`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1509)
-- [`audio\ma_data_converter_get_expected_output_frame_count`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1511)
-- [`audio\ma_data_converter_get_heap_size`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1513)
-- [`audio\ma_data_converter_get_input_channel_map`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1514)
-- [`audio\ma_data_converter_get_input_latency`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1515)
-- [`audio\ma_data_converter_get_output_channel_map`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1516)
-- [`audio\ma_data_converter_get_output_latency`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1517)
-- [`audio\ma_data_converter_get_required_input_frame_count`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1518)
-- [`audio\ma_data_converter_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1519)
-- [`audio\ma_data_converter_init_preallocated`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1520)
-- [`audio\ma_data_converter_process_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1521)
-- [`audio\ma_data_converter_reset`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1529)
-- [`audio\ma_data_converter_set_rate`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1530)
-- [`audio\ma_data_converter_set_rate_ratio`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1531)
-- [`audio\ma_data_converter_uninit`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1532)
-- [`audio\ma_deinterleave_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1693)
-- [`audio\ma_get_bytes_per_frame`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2717)
-- [`audio\ma_get_bytes_per_sample`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2718)
-- [`audio\ma_get_format_name`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2726)
-- [`audio\ma_interleave_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2795)
-- [`audio\ma_offset_pcm_frames_const_ptr`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3117)
-- [`audio\ma_offset_pcm_frames_const_ptr_f32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3118)
-- [`audio\ma_offset_pcm_frames_ptr`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3119)
-- [`audio\ma_offset_pcm_frames_ptr_f32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3120)
-- [`audio\ma_pcm_convert`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3230)
-- [`audio\ma_pcm_f32_to_s16`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3247)
-- [`audio\ma_pcm_f32_to_s24`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3252)
-- [`audio\ma_pcm_f32_to_s32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3257)
-- [`audio\ma_pcm_f32_to_u8`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3262)
-- [`audio\ma_pcm_rb_acquire_read`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3282)
-- [`audio\ma_pcm_rb_acquire_write`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3283)
-- [`audio\ma_pcm_rb_available_read`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3284)
-- [`audio\ma_pcm_rb_available_write`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3285)
-- [`audio\ma_pcm_rb_commit_read`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3286)
-- [`audio\ma_pcm_rb_commit_write`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3287)
-- [`audio\ma_pcm_rb_get_channels`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3291)
-- [`audio\ma_pcm_rb_get_format`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3292)
-- [`audio\ma_pcm_rb_get_sample_rate`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3293)
-- [`audio\ma_pcm_rb_get_subbuffer_offset`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3294)
-- [`audio\ma_pcm_rb_get_subbuffer_ptr`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3295)
-- [`audio\ma_pcm_rb_get_subbuffer_size`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3296)
-- [`audio\ma_pcm_rb_get_subbuffer_stride`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3297)
-- [`audio\ma_pcm_rb_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3298)
-- [`audio\ma_pcm_rb_init_ex`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3299)
-- [`audio\ma_pcm_rb_pointer_distance`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3300)
-- [`audio\ma_pcm_rb_reset`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3301)
-- [`audio\ma_pcm_rb_seek_read`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3302)
-- [`audio\ma_pcm_rb_seek_write`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3303)
-- [`audio\ma_pcm_rb_set_sample_rate`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3304)
-- [`audio\ma_pcm_rb_uninit`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3305)
-- [`audio\ma_pcm_s16_to_f32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3306)
-- [`audio\ma_pcm_s16_to_s24`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3312)
-- [`audio\ma_pcm_s16_to_s32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3317)
-- [`audio\ma_pcm_s16_to_u8`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3322)
-- [`audio\ma_pcm_s24_to_f32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3327)
-- [`audio\ma_pcm_s24_to_s16`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3332)
-- [`audio\ma_pcm_s24_to_s32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3338)
-- [`audio\ma_pcm_s24_to_u8`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3343)
-- [`audio\ma_pcm_s32_to_f32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3348)
-- [`audio\ma_pcm_s32_to_s16`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3353)
-- [`audio\ma_pcm_s32_to_s24`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3358)
-- [`audio\ma_pcm_s32_to_u8`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3364)
-- [`audio\ma_pcm_u8_to_f32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3373)
-- [`audio\ma_pcm_u8_to_s16`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3378)
-- [`audio\ma_pcm_u8_to_s24`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3383)
-- [`audio\ma_pcm_u8_to_s32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3388)
-- [`audio\ma_silence_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3655)
+
+<a id="family-audio-convert"></a>
+### Формат отсчётов
+
+- `audio\SDL_ConvertAudioSamples` — Преобразовать аудиоданные из одного формата в другой.
+- `audio\SDL_GetAudioFormatName` — Получить читаемое имя аудиоформата.
+- `audio\SDL_GetSilenceValueForFormat` — Получить байт заполнения `memset`, соответствующий тишине в аудиоформате.
+- `audio\ma_convert_frames`
+- `audio\ma_convert_frames_ex`
+- `audio\ma_convert_pcm_frames_format`
+- `audio\ma_data_converter_config_init`
+- `audio\ma_data_converter_config_init_default`
+- `audio\ma_data_converter_get_expected_output_frame_count`
+- `audio\ma_data_converter_get_heap_size`
+- `audio\ma_data_converter_get_input_channel_map`
+- `audio\ma_data_converter_get_input_latency`
+- `audio\ma_data_converter_get_output_channel_map`
+- `audio\ma_data_converter_get_output_latency`
+- `audio\ma_data_converter_get_required_input_frame_count`
+- `audio\ma_data_converter_init`
+- `audio\ma_data_converter_init_preallocated`
+- `audio\ma_data_converter_process_pcm_frames`
+- `audio\ma_data_converter_reset`
+- `audio\ma_data_converter_set_rate`
+- `audio\ma_data_converter_set_rate_ratio`
+- `audio\ma_data_converter_uninit`
+- `audio\ma_deinterleave_pcm_frames`
+- `audio\ma_get_bytes_per_frame`
+- `audio\ma_get_bytes_per_sample`
+- `audio\ma_get_format_name`
+- `audio\ma_interleave_pcm_frames`
+- `audio\ma_offset_pcm_frames_const_ptr`
+- `audio\ma_offset_pcm_frames_const_ptr_f32`
+- `audio\ma_offset_pcm_frames_ptr`
+- `audio\ma_offset_pcm_frames_ptr_f32`
+- `audio\ma_pcm_convert`
+- `audio\ma_pcm_f32_to_s16`
+- `audio\ma_pcm_f32_to_s24`
+- `audio\ma_pcm_f32_to_s32`
+- `audio\ma_pcm_f32_to_u8`
+- `audio\ma_pcm_s16_to_f32`
+- `audio\ma_pcm_s16_to_s24`
+- `audio\ma_pcm_s16_to_s32`
+- `audio\ma_pcm_s16_to_u8`
+- `audio\ma_pcm_s24_to_f32`
+- `audio\ma_pcm_s24_to_s16`
+- `audio\ma_pcm_s24_to_s32`
+- `audio\ma_pcm_s24_to_u8`
+- `audio\ma_pcm_s32_to_f32`
+- `audio\ma_pcm_s32_to_s16`
+- `audio\ma_pcm_s32_to_s24`
+- `audio\ma_pcm_s32_to_u8`
+- `audio\ma_pcm_u8_to_f32`
+- `audio\ma_pcm_u8_to_s16`
+- `audio\ma_pcm_u8_to_s24`
+- `audio\ma_pcm_u8_to_s32`
+- `audio\ma_silence_pcm_frames`
+
+
+<a id="family-audio-channels"></a>
+### Каналы и их расположение
+
+- `audio\ma_channel_converter_config_init`
+- `audio\ma_channel_converter_get_heap_size`
+- `audio\ma_channel_converter_get_input_channel_map`
+- `audio\ma_channel_converter_get_output_channel_map`
+- `audio\ma_channel_converter_init`
+- `audio\ma_channel_converter_init_preallocated`
+- `audio\ma_channel_converter_process_pcm_frames`
+- `audio\ma_channel_converter_uninit`
+- `audio\ma_channel_map_copy`
+- `audio\ma_channel_map_copy_or_default`
+- `audio\ma_channel_map_get_channel`
+- `audio\ma_channel_map_init_blank`
+- `audio\ma_channel_map_init_standard`
+- `audio\ma_channel_map_is_blank`
+- `audio\ma_channel_map_is_equal`
+- `audio\ma_channel_map_is_valid`
+- `audio\ma_channel_map_to_string`
+
+
+<a id="family-audio-ring"></a>
+### Кольцевые буферы
+
+- `audio\ma_pcm_rb_acquire_read`
+- `audio\ma_pcm_rb_acquire_write`
+- `audio\ma_pcm_rb_available_read`
+- `audio\ma_pcm_rb_available_write`
+- `audio\ma_pcm_rb_commit_read`
+- `audio\ma_pcm_rb_commit_write`
+- `audio\ma_pcm_rb_get_channels`
+- `audio\ma_pcm_rb_get_format`
+- `audio\ma_pcm_rb_get_sample_rate`
+- `audio\ma_pcm_rb_get_subbuffer_offset`
+- `audio\ma_pcm_rb_get_subbuffer_ptr`
+- `audio\ma_pcm_rb_get_subbuffer_size`
+- `audio\ma_pcm_rb_get_subbuffer_stride`
+- `audio\ma_pcm_rb_init`
+- `audio\ma_pcm_rb_init_ex`
+- `audio\ma_pcm_rb_pointer_distance`
+- `audio\ma_pcm_rb_reset`
+- `audio\ma_pcm_rb_seek_read`
+- `audio\ma_pcm_rb_seek_write`
+- `audio\ma_pcm_rb_set_sample_rate`
+- `audio\ma_pcm_rb_uninit`
+
 
 [Все группы операторов](../operators.ru.md) · [Звук](audio.ru.md)

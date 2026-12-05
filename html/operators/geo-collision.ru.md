@@ -6,10 +6,12 @@
 
 Группа: `geo\collision`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Для проверки столкновения задайте геометрию и преобразование каждого объекта. Двумерные примитивы можно проверять непосредственно; GJK и MPR используют методы приложения, возвращающие опорную точку выпуклого тела в заданном направлении.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_c2 | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx) |
-| libccd | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3) | [Каталог](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx) |
+| cute_c2 | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3) | Двумерные проверки столкновений, контактные данные и расстояния между простыми выпуклыми фигурами. |
+| libccd | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3) | Обнаружение столкновений выпуклых фигур через опорные функции приложения и алгоритмы GJK или MPR. |
 
 ## Содержание
 
@@ -22,22 +24,26 @@
 <a id="purpose-projection"></a>
 ## Координаты и картографические преобразования
 
-- [`geo\collision\c2Inflate`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L105)
-- [`geo\collision\c2Project`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L142)
-- [`geo\collision\c2Transform`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L164)
+Вспомогательные операции переводят точки и направления между локальными системами объектов. Для проверки нескольких пар можно повторно использовать подготовленные преобразования.
+
+- `geo\collision\c2Inflate`
+- `geo\collision\c2Project`
+- `geo\collision\c2Transform`
 
 <a id="purpose-intersection"></a>
 ## Пересечения и столкновения
 
-- [`geo\collision\c2CastRay`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L75)
-- [`geo\collision\c2Collide`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L89)
-- [`geo\collision\c2Collided`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L90)
-- [`geo\collision\c2GJK`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L98)
-- [`geo\collision\c2Intersect`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L107)
-- [`geo\collision\ccdGJKIntersect`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L58)
-- [`geo\collision\ccdGJKPenetration`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L59) — Вычислить проникновение obj2 в obj1.
-- [`geo\collision\ccdGJKSeparate`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L60) — Вычислить вектор разделения двух объектов.
-- [`geo\collision\ccdMPRIntersect`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L62)
+Проверка пересечения возвращает факт контакта. Запрос контактного многообразия или глубины проникновения дополнительно вычисляет данные для разрешения столкновения.
+
+- `geo\collision\c2CastRay`
+- `geo\collision\c2Collide`
+- `geo\collision\c2Collided`
+- `geo\collision\c2GJK`
+- `geo\collision\c2Intersect`
+- `geo\collision\ccdGJKIntersect`
+- `geo\collision\ccdGJKPenetration` — Вычислить проникновение obj2 в obj1.
+- `geo\collision\ccdGJKSeparate` — Вычислить вектор разделения двух объектов.
+- `geo\collision\ccdMPRIntersect`
 
 <a id="example-capi_6bc0a889cada71cd"></a>
 ### Пример: `geo\collision\ccdGJKIntersect`
@@ -72,37 +78,38 @@ Examples:
 
 В проверке примера ожидается: `0`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lmx#L52) · [Тест на LMX](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lmx#L69)
+
 
 <a id="purpose-shapes"></a>
 ## Фигуры и границы
 
-- [`geo\collision\c2AABBtoAABB`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L57)
-- [`geo\collision\c2AABBtoAABBManifold`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L58)
-- [`geo\collision\c2AABBtoCapsule`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L59)
-- [`geo\collision\c2AABBtoCapsuleManifold`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L60)
-- [`geo\collision\c2AABBtoPoly`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L62)
-- [`geo\collision\c2AABBtoPolyManifold`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L63)
-- [`geo\collision\c2CapsuletoCapsule`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L71)
-- [`geo\collision\c2CapsuletoCapsuleManifold`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L72)
-- [`geo\collision\c2CapsuletoPoly`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L73)
-- [`geo\collision\c2CapsuletoPolyManifold`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L74)
-- [`geo\collision\c2CircletoAABB`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L78)
-- [`geo\collision\c2CircletoAABBManifold`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L79)
-- [`geo\collision\c2CircletoCapsule`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L80)
-- [`geo\collision\c2CircletoCapsuleManifold`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L81)
-- [`geo\collision\c2CircletoCircle`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L82)
-- [`geo\collision\c2CircletoCircleManifold`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L83)
-- [`geo\collision\c2CircletoPoly`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L84)
-- [`geo\collision\c2CircletoPolyManifold`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L85)
-- [`geo\collision\c2Hull`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L102)
-- [`geo\collision\c2MakePoly`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L112)
-- [`geo\collision\c2PolytoPoly`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L140)
-- [`geo\collision\c2PolytoPolyManifold`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L141)
-- [`geo\collision\c2RaytoAABB`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L144)
-- [`geo\collision\c2RaytoCapsule`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L145)
-- [`geo\collision\c2RaytoCircle`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L146)
-- [`geo\collision\c2RaytoPoly`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L147)
+- `geo\collision\c2AABBtoAABB`
+- `geo\collision\c2AABBtoAABBManifold`
+- `geo\collision\c2AABBtoCapsule`
+- `geo\collision\c2AABBtoCapsuleManifold`
+- `geo\collision\c2AABBtoPoly`
+- `geo\collision\c2AABBtoPolyManifold`
+- `geo\collision\c2CapsuletoCapsule`
+- `geo\collision\c2CapsuletoCapsuleManifold`
+- `geo\collision\c2CapsuletoPoly`
+- `geo\collision\c2CapsuletoPolyManifold`
+- `geo\collision\c2CircletoAABB`
+- `geo\collision\c2CircletoAABBManifold`
+- `geo\collision\c2CircletoCapsule`
+- `geo\collision\c2CircletoCapsuleManifold`
+- `geo\collision\c2CircletoCircle`
+- `geo\collision\c2CircletoCircleManifold`
+- `geo\collision\c2CircletoPoly`
+- `geo\collision\c2CircletoPolyManifold`
+- `geo\collision\c2Hull`
+- `geo\collision\c2MakePoly`
+- `geo\collision\c2PolytoPoly`
+- `geo\collision\c2PolytoPolyManifold`
+- `geo\collision\c2RaytoAABB`
+- `geo\collision\c2RaytoCapsule`
+- `geo\collision\c2RaytoCircle`
+- `geo\collision\c2RaytoPoly`
 
 <a id="example-capi_c7c06695b6a0cf60"></a>
 ### Пример: `geo\collision\c2CircletoCircle`
@@ -130,95 +137,98 @@ Examples:
 
 В проверке примера ожидается: `1`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lmx#L46) · [Тест на LMX](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lmx#L63)
+
 
 <a id="purpose-measures"></a>
 ## Расстояния, площади и ориентация
 
-- [`geo\collision\c2Dot`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L96)
-- [`geo\collision\ccdQuatSetAngleAxis`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L75)
-- [`geo\collision\ccdVec3Cross`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L79)
-- [`geo\collision\ccdVec3Dot`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L81) — Вычислить скалярное произведение двух векторов.
-- [`geo\collision\ccdVec3PointSegmentDist2`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L85)
-- [`geo\collision\ccdVec3PointTriDist2`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L86)
+Запрос расстояния находит ближайшие точки; raycast ищет пересечение луча с фигурой. Направление, длина луча и преобразования фигур передаются явно.
+
+- `geo\collision\c2Dot`
+- `geo\collision\ccdQuatSetAngleAxis`
+- `geo\collision\ccdVec3Cross`
+- `geo\collision\ccdVec3Dot` — Вычислить скалярное произведение двух векторов.
+- `geo\collision\ccdVec3PointSegmentDist2`
+- `geo\collision\ccdVec3PointTriDist2`
 
 <a id="purpose-support"></a>
 ## Контексты и настройки вычислений
 
-- [`geo\collision\c2Absv`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L65)
-- [`geo\collision\c2Add`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L66)
-- [`geo\collision\c2BBVerts`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L68)
-- [`geo\collision\c2CCW90`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L69)
-- [`geo\collision\c2Clampv`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L87)
-- [`geo\collision\c2Det2`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L93)
-- [`geo\collision\c2Dist`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L94)
-- [`geo\collision\c2Div`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L95)
-- [`geo\collision\c2Hmax`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L100)
-- [`geo\collision\c2Hmin`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L101)
-- [`geo\collision\c2Len`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L110)
-- [`geo\collision\c2Lerp`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L111)
-- [`geo\collision\c2Maxv`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L115)
-- [`geo\collision\c2Minv`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L117)
-- [`geo\collision\c2Mulmm`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L118)
-- [`geo\collision\c2MulmmT`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L119)
-- [`geo\collision\c2Mulmv`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L120)
-- [`geo\collision\c2MulmvT`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L121)
-- [`geo\collision\c2Mulrr`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L122)
-- [`geo\collision\c2MulrrT`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L123)
-- [`geo\collision\c2Mulrv`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L124)
-- [`geo\collision\c2MulrvT`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L125)
-- [`geo\collision\c2Mulvs`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L126)
-- [`geo\collision\c2Mulvv`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L127)
-- [`geo\collision\c2Mulxh`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L128)
-- [`geo\collision\c2MulxhT`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L129)
-- [`geo\collision\c2Mulxv`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L130)
-- [`geo\collision\c2MulxvT`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L131)
-- [`geo\collision\c2Mulxx`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L132)
-- [`geo\collision\c2MulxxT`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L133)
-- [`geo\collision\c2Neg`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L134)
-- [`geo\collision\c2Norm`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L135)
-- [`geo\collision\c2Norms`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L136)
-- [`geo\collision\c2Origin`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L137)
-- [`geo\collision\c2Parallel`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L138)
-- [`geo\collision\c2Rot`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L148)
-- [`geo\collision\c2RotIdentity`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L149)
-- [`geo\collision\c2RotX`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L150)
-- [`geo\collision\c2RotY`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L151)
-- [`geo\collision\c2SafeNorm`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L152)
-- [`geo\collision\c2SinCos`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L158)
-- [`geo\collision\c2Skew`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L159)
-- [`geo\collision\c2Sub`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L161)
-- [`geo\collision\c2TOI`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L163)
-- [`geo\collision\c2V`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L165)
-- [`geo\collision\c2xIdentity`](../../docs/core_catalog/catalog/bundles_extra_cute_c2.lmx#L167)
-- [`geo\collision\ccdEq`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L56)
-- [`geo\collision\ccdFirstDirDefault`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L57)
-- [`geo\collision\ccdIsZero`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L61)
-- [`geo\collision\ccdMPRPenetration`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L63) — Вычислить проникновение obj2 в obj1.
-- [`geo\collision\ccdQuatCopy`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L64)
-- [`geo\collision\ccdQuatInvert`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L65)
-- [`geo\collision\ccdQuatInvert2`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L66)
-- [`geo\collision\ccdQuatLen`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L67)
-- [`geo\collision\ccdQuatLen2`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L68)
-- [`geo\collision\ccdQuatMul`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L69)
-- [`geo\collision\ccdQuatMul2`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L70)
-- [`geo\collision\ccdQuatNormalize`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L71)
-- [`geo\collision\ccdQuatRotVec`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L72) — Повернуть вектор v кватернионом q.
-- [`geo\collision\ccdQuatScale`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L73)
-- [`geo\collision\ccdQuatSet`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L74)
-- [`geo\collision\ccdSign`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L76)
-- [`geo\collision\ccdVec3Add`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L77) — Прибавить координаты вектора w к вектору v: v = v + w.
-- [`geo\collision\ccdVec3Copy`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L78)
-- [`geo\collision\ccdVec3Dist2`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L80)
-- [`geo\collision\ccdVec3Eq`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L82)
-- [`geo\collision\ccdVec3Len2`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L83)
-- [`geo\collision\ccdVec3Normalize`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L84) — Нормировать вектор до единичной длины.
-- [`geo\collision\ccdVec3Scale`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L87)
-- [`geo\collision\ccdVec3Set`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L88)
-- [`geo\collision\ccdVec3Sub`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L89) — Вычесть координаты вектора w из вектора v: v = v − w.
-- [`geo\collision\ccdVec3Sub2`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L90)
-- [`geo\collision\ccdVec3X`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L91)
-- [`geo\collision\ccdVec3Y`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L92)
-- [`geo\collision\ccdVec3Z`](../../docs/core_catalog/catalog/text_hash_extra_libccd.lmx#L93)
+- `geo\collision\c2Absv`
+- `geo\collision\c2Add`
+- `geo\collision\c2BBVerts`
+- `geo\collision\c2CCW90`
+- `geo\collision\c2Clampv`
+- `geo\collision\c2Det2`
+- `geo\collision\c2Dist`
+- `geo\collision\c2Div`
+- `geo\collision\c2Hmax`
+- `geo\collision\c2Hmin`
+- `geo\collision\c2Len`
+- `geo\collision\c2Lerp`
+- `geo\collision\c2Maxv`
+- `geo\collision\c2Minv`
+- `geo\collision\c2Mulmm`
+- `geo\collision\c2MulmmT`
+- `geo\collision\c2Mulmv`
+- `geo\collision\c2MulmvT`
+- `geo\collision\c2Mulrr`
+- `geo\collision\c2MulrrT`
+- `geo\collision\c2Mulrv`
+- `geo\collision\c2MulrvT`
+- `geo\collision\c2Mulvs`
+- `geo\collision\c2Mulvv`
+- `geo\collision\c2Mulxh`
+- `geo\collision\c2MulxhT`
+- `geo\collision\c2Mulxv`
+- `geo\collision\c2MulxvT`
+- `geo\collision\c2Mulxx`
+- `geo\collision\c2MulxxT`
+- `geo\collision\c2Neg`
+- `geo\collision\c2Norm`
+- `geo\collision\c2Norms`
+- `geo\collision\c2Origin`
+- `geo\collision\c2Parallel`
+- `geo\collision\c2Rot`
+- `geo\collision\c2RotIdentity`
+- `geo\collision\c2RotX`
+- `geo\collision\c2RotY`
+- `geo\collision\c2SafeNorm`
+- `geo\collision\c2SinCos`
+- `geo\collision\c2Skew`
+- `geo\collision\c2Sub`
+- `geo\collision\c2TOI`
+- `geo\collision\c2V`
+- `geo\collision\c2xIdentity`
+- `geo\collision\ccdEq`
+- `geo\collision\ccdFirstDirDefault`
+- `geo\collision\ccdIsZero`
+- `geo\collision\ccdMPRPenetration` — Вычислить проникновение obj2 в obj1.
+- `geo\collision\ccdQuatCopy`
+- `geo\collision\ccdQuatInvert`
+- `geo\collision\ccdQuatInvert2`
+- `geo\collision\ccdQuatLen`
+- `geo\collision\ccdQuatLen2`
+- `geo\collision\ccdQuatMul`
+- `geo\collision\ccdQuatMul2`
+- `geo\collision\ccdQuatNormalize`
+- `geo\collision\ccdQuatRotVec` — Повернуть вектор v кватернионом q.
+- `geo\collision\ccdQuatScale`
+- `geo\collision\ccdQuatSet`
+- `geo\collision\ccdSign`
+- `geo\collision\ccdVec3Add` — Прибавить координаты вектора w к вектору v: v = v + w.
+- `geo\collision\ccdVec3Copy`
+- `geo\collision\ccdVec3Dist2`
+- `geo\collision\ccdVec3Eq`
+- `geo\collision\ccdVec3Len2`
+- `geo\collision\ccdVec3Normalize` — Нормировать вектор до единичной длины.
+- `geo\collision\ccdVec3Scale`
+- `geo\collision\ccdVec3Set`
+- `geo\collision\ccdVec3Sub` — Вычесть координаты вектора w из вектора v: v = v − w.
+- `geo\collision\ccdVec3Sub2`
+- `geo\collision\ccdVec3X`
+- `geo\collision\ccdVec3Y`
+- `geo\collision\ccdVec3Z`
 
 [Все группы операторов](../operators.ru.md)

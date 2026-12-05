@@ -6,125 +6,156 @@ Encoding and writing — the cute_png, libspng, libwebp, LodePNG, QOI, SDL 3 and
 
 Group: `image`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stb.lm3) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
-| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_png.lmx) |
-| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_libspng.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_libspng.lmx) |
-| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_lodepng.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_lodepng.lmx) |
-| QOI | [Help](../../docs/core_catalog/bindings/graphics_qoi.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_qoi.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_qoi.lmx) |
-| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_libwebp.lm3) | [Catalog](../../docs/core_catalog/catalog/media_libwebp.lmx) |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stb.lm3) | Image loading and processing, fonts, geometry and utility containers. |
+| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3) | PNG processing and DEFLATE decompression. |
+| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_libspng.lm3) | Decode and encode PNG data with explicit contexts and checked output sizes. |
+| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_lodepng.lm3) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
+| QOI | [Help](../../docs/core_catalog/bindings/graphics_qoi.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_qoi.lm3) | Encode and decode Quite OK Image data; successful decoding returns an owned pixel buffer. |
+| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_libwebp.lm3) | WebP encoding and decoding, color conversion and animation containers. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-encoding"></a>
 ## Encoding and writing
 
-- [`image\SDL_SaveBMP`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5851) — Save a surface to a file in BMP format.
-- [`image\SDL_SaveBMP_IO`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5852) — Save a surface to a seekable SDL data stream in BMP format.
-- [`image\SDL_SavePNG`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5856) — Save a surface to a file in PNG format.
-- [`image\SDL_SavePNG_IO`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5857) — Save a surface to a seekable SDL data stream in PNG format.
-- [`image\SDL_WriteSurfacePixel`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6178) — Writes a single pixel to a surface.
-- [`image\SDL_WriteSurfacePixelFloat`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6179) — Writes a single pixel to a surface.
-- [`image\WebPAnimEncoderAdd`](../../docs/core_catalog/catalog/media_libwebp.lmx#L74)
-- [`image\WebPAnimEncoderAssemble`](../../docs/core_catalog/catalog/media_libwebp.lmx#L75)
-- [`image\WebPAnimEncoderDelete`](../../docs/core_catalog/catalog/media_libwebp.lmx#L76)
-- [`image\WebPAnimEncoderDeleteChunk`](../../docs/core_catalog/catalog/media_libwebp.lmx#L77)
-- [`image\WebPAnimEncoderGetChunk`](../../docs/core_catalog/catalog/media_libwebp.lmx#L78)
-- [`image\WebPAnimEncoderGetError`](../../docs/core_catalog/catalog/media_libwebp.lmx#L79)
-- [`image\WebPAnimEncoderNew`](../../docs/core_catalog/catalog/media_libwebp.lmx#L80)
-- [`image\WebPAnimEncoderNewInternal`](../../docs/core_catalog/catalog/media_libwebp.lmx#L81)
-- [`image\WebPAnimEncoderOptionsInit`](../../docs/core_catalog/catalog/media_libwebp.lmx#L82)
-- [`image\WebPAnimEncoderOptionsInitInternal`](../../docs/core_catalog/catalog/media_libwebp.lmx#L83)
-- [`image\WebPAnimEncoderSetChunk`](../../docs/core_catalog/catalog/media_libwebp.lmx#L84)
-- [`image\WebPBlendAlpha`](../../docs/core_catalog/catalog/media_libwebp.lmx#L85)
-- [`image\WebPCleanupTransparentArea`](../../docs/core_catalog/catalog/media_libwebp.lmx#L86)
-- [`image\WebPConfigInit`](../../docs/core_catalog/catalog/media_libwebp.lmx#L87)
-- [`image\WebPConfigInitInternal`](../../docs/core_catalog/catalog/media_libwebp.lmx#L88)
-- [`image\WebPConfigLosslessPreset`](../../docs/core_catalog/catalog/media_libwebp.lmx#L89)
-- [`image\WebPConfigPreset`](../../docs/core_catalog/catalog/media_libwebp.lmx#L90)
-- [`image\WebPEncode`](../../docs/core_catalog/catalog/media_libwebp.lmx#L120)
-- [`image\WebPEncodeBGR`](../../docs/core_catalog/catalog/media_libwebp.lmx#L121)
-- [`image\WebPEncodeBGRA`](../../docs/core_catalog/catalog/media_libwebp.lmx#L122)
-- [`image\WebPEncodeLosslessBGR`](../../docs/core_catalog/catalog/media_libwebp.lmx#L123)
-- [`image\WebPEncodeLosslessBGRA`](../../docs/core_catalog/catalog/media_libwebp.lmx#L124)
-- [`image\WebPEncodeLosslessRGB`](../../docs/core_catalog/catalog/media_libwebp.lmx#L125)
-- [`image\WebPEncodeLosslessRGBA`](../../docs/core_catalog/catalog/media_libwebp.lmx#L126)
-- [`image\WebPEncodeRGB`](../../docs/core_catalog/catalog/media_libwebp.lmx#L127)
-- [`image\WebPEncodeRGBA`](../../docs/core_catalog/catalog/media_libwebp.lmx#L128)
-- [`image\WebPGetEncoderVersion`](../../docs/core_catalog/catalog/media_libwebp.lmx#L133)
-- [`image\WebPMemoryWrite`](../../docs/core_catalog/catalog/media_libwebp.lmx#L158)
-- [`image\WebPMemoryWriterClear`](../../docs/core_catalog/catalog/media_libwebp.lmx#L159)
-- [`image\WebPMemoryWriterInit`](../../docs/core_catalog/catalog/media_libwebp.lmx#L160)
-- [`image\WebPPictureARGBToYUVA`](../../docs/core_catalog/catalog/media_libwebp.lmx#L180)
-- [`image\WebPPictureARGBToYUVADithered`](../../docs/core_catalog/catalog/media_libwebp.lmx#L181)
-- [`image\WebPPictureAlloc`](../../docs/core_catalog/catalog/media_libwebp.lmx#L182)
-- [`image\WebPPictureCopy`](../../docs/core_catalog/catalog/media_libwebp.lmx#L183)
-- [`image\WebPPictureCrop`](../../docs/core_catalog/catalog/media_libwebp.lmx#L184)
-- [`image\WebPPictureDistortion`](../../docs/core_catalog/catalog/media_libwebp.lmx#L185)
-- [`image\WebPPictureFree`](../../docs/core_catalog/catalog/media_libwebp.lmx#L186)
-- [`image\WebPPictureHasTransparency`](../../docs/core_catalog/catalog/media_libwebp.lmx#L187)
-- [`image\WebPPictureImportBGR`](../../docs/core_catalog/catalog/media_libwebp.lmx#L188)
-- [`image\WebPPictureImportBGRA`](../../docs/core_catalog/catalog/media_libwebp.lmx#L189)
-- [`image\WebPPictureImportBGRX`](../../docs/core_catalog/catalog/media_libwebp.lmx#L190)
-- [`image\WebPPictureImportRGB`](../../docs/core_catalog/catalog/media_libwebp.lmx#L191)
-- [`image\WebPPictureImportRGBA`](../../docs/core_catalog/catalog/media_libwebp.lmx#L192)
-- [`image\WebPPictureImportRGBX`](../../docs/core_catalog/catalog/media_libwebp.lmx#L193)
-- [`image\WebPPictureInit`](../../docs/core_catalog/catalog/media_libwebp.lmx#L194)
-- [`image\WebPPictureInitInternal`](../../docs/core_catalog/catalog/media_libwebp.lmx#L195)
-- [`image\WebPPictureIsView`](../../docs/core_catalog/catalog/media_libwebp.lmx#L196)
-- [`image\WebPPictureRescale`](../../docs/core_catalog/catalog/media_libwebp.lmx#L197)
-- [`image\WebPPictureSharpARGBToYUVA`](../../docs/core_catalog/catalog/media_libwebp.lmx#L198)
-- [`image\WebPPictureSmartARGBToYUVA`](../../docs/core_catalog/catalog/media_libwebp.lmx#L199)
-- [`image\WebPPictureView`](../../docs/core_catalog/catalog/media_libwebp.lmx#L200)
-- [`image\WebPPictureYUVAToARGB`](../../docs/core_catalog/catalog/media_libwebp.lmx#L201)
-- [`image\WebPPlaneDistortion`](../../docs/core_catalog/catalog/media_libwebp.lmx#L202)
-- [`image\WebPValidateConfig`](../../docs/core_catalog/catalog/media_libwebp.lmx#L204)
-- [`image\cp_default_save_atlas`](../../docs/core_catalog/catalog/bundles_extra_cute_png.lmx#L61)
-- [`image\cp_save_png`](../../docs/core_catalog/catalog/bundles_extra_cute_png.lmx#L107)
-- [`image\cp_save_png_to_memory`](../../docs/core_catalog/catalog/bundles_extra_cute_png.lmx#L108)
-- [`image\lodepng_compress_settings_init`](../../docs/core_catalog/catalog/graphics_lodepng.lmx#L77)
-- [`image\lodepng_decompress_settings_init`](../../docs/core_catalog/catalog/graphics_lodepng.lmx#L89)
-- [`image\lodepng_deflate`](../../docs/core_catalog/catalog/graphics_lodepng.lmx#L90)
-- [`image\lodepng_encode`](../../docs/core_catalog/catalog/graphics_lodepng.lmx#L91)
-- [`image\lodepng_encode24`](../../docs/core_catalog/catalog/graphics_lodepng.lmx#L92)
-- [`image\lodepng_encode24_file`](../../docs/core_catalog/catalog/graphics_lodepng.lmx#L93)
-- [`image\lodepng_encode32`](../../docs/core_catalog/catalog/graphics_lodepng.lmx#L94)
-- [`image\lodepng_encode32_file`](../../docs/core_catalog/catalog/graphics_lodepng.lmx#L95)
-- [`image\lodepng_encode_file`](../../docs/core_catalog/catalog/graphics_lodepng.lmx#L96)
-- [`image\lodepng_encode_memory`](../../docs/core_catalog/catalog/graphics_lodepng.lmx#L97)
-- [`image\lodepng_encoder_settings_init`](../../docs/core_catalog/catalog/graphics_lodepng.lmx#L98)
-- [`image\lodepng_huffman_code_lengths`](../../docs/core_catalog/catalog/graphics_lodepng.lmx#L104)
-- [`image\lodepng_save_file`](../../docs/core_catalog/catalog/graphics_lodepng.lmx#L117)
-- [`image\lodepng_zlib_compress`](../../docs/core_catalog/catalog/graphics_lodepng.lmx#L123)
-- [`image\lodepng_zlib_decompress`](../../docs/core_catalog/catalog/graphics_lodepng.lmx#L124)
-- [`image\qoi_encode`](../../docs/core_catalog/catalog/graphics_qoi.lmx#L47)
-- [`image\qoi_write`](../../docs/core_catalog/catalog/graphics_qoi.lmx#L50)
-- [`image\spng_encode_chunks`](../../docs/core_catalog/catalog/graphics_libspng.lmx#L55)
-- [`image\spng_encode_image`](../../docs/core_catalog/catalog/graphics_libspng.lmx#L56)
-- [`image\spng_encode_row`](../../docs/core_catalog/catalog/graphics_libspng.lmx#L57)
-- [`image\spng_encode_scanline`](../../docs/core_catalog/catalog/graphics_libspng.lmx#L58)
-- [`image\stb_compress_bc4_block`](../../docs/core_catalog/catalog/base_stb.lmx#L526)
-- [`image\stb_compress_bc5_block`](../../docs/core_catalog/catalog/base_stb.lmx#L527)
-- [`image\stb_compress_dxt_block`](../../docs/core_catalog/catalog/base_stb.lmx#L528)
-- [`image\stbi_flip_vertically_on_write`](../../docs/core_catalog/catalog/base_stb.lmx#L933)
-- [`image\stbi_write_bmp`](../../docs/core_catalog/catalog/base_stb.lmx#L973)
-- [`image\stbi_write_bmp_strided`](../../docs/core_catalog/catalog/base_stb.lmx#L975)
-- [`image\stbi_write_bmp_strided_to_func`](../../docs/core_catalog/catalog/base_stb.lmx#L976)
-- [`image\stbi_write_bmp_to_func`](../../docs/core_catalog/catalog/base_stb.lmx#L977)
-- [`image\stbi_write_hdr`](../../docs/core_catalog/catalog/base_stb.lmx#L979)
-- [`image\stbi_write_hdr_strided`](../../docs/core_catalog/catalog/base_stb.lmx#L981)
-- [`image\stbi_write_hdr_strided_to_func`](../../docs/core_catalog/catalog/base_stb.lmx#L982)
-- [`image\stbi_write_hdr_to_func`](../../docs/core_catalog/catalog/base_stb.lmx#L983)
-- [`image\stbi_write_jpg`](../../docs/core_catalog/catalog/base_stb.lmx#L984)
-- [`image\stbi_write_jpg_strided`](../../docs/core_catalog/catalog/base_stb.lmx#L986)
-- [`image\stbi_write_jpg_strided_to_func`](../../docs/core_catalog/catalog/base_stb.lmx#L987)
-- [`image\stbi_write_jpg_to_func`](../../docs/core_catalog/catalog/base_stb.lmx#L988)
-- [`image\stbi_write_png`](../../docs/core_catalog/catalog/base_stb.lmx#L989)
-- [`image\stbi_write_png_to_func`](../../docs/core_catalog/catalog/base_stb.lmx#L990)
-- [`image\stbi_write_tga`](../../docs/core_catalog/catalog/base_stb.lmx#L992)
-- [`image\stbi_write_tga_strided`](../../docs/core_catalog/catalog/base_stb.lmx#L994)
-- [`image\stbi_write_tga_strided_to_func`](../../docs/core_catalog/catalog/base_stb.lmx#L995)
-- [`image\stbi_write_tga_to_func`](../../docs/core_catalog/catalog/base_stb.lmx#L996)
-- [`image\stbiw_convert_wchar_to_utf8`](../../docs/core_catalog/catalog/base_stb.lmx#L1474)
+An encoder receives pixels with known dimensions and format and produces encoded bytes. Set quality, compression and filtering before encoding; the output can be a file, a buffer or a stream of chunks.
+
+For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 2, height 1 and the matching format; the encoder reports the encoded output length.
+
+<a id="family-encoding-settings"></a>
+### Encoder configuration
+
+- `image\WebPAnimEncoderOptionsInit`
+- `image\WebPAnimEncoderOptionsInitInternal`
+- `image\WebPConfigInit`
+- `image\WebPConfigInitInternal`
+- `image\WebPConfigLosslessPreset`
+- `image\WebPConfigPreset`
+- `image\WebPMemoryWriterInit`
+- `image\WebPPictureAlloc`
+- `image\WebPPictureCopy`
+- `image\WebPPictureCrop`
+- `image\WebPPictureImportBGR`
+- `image\WebPPictureImportBGRA`
+- `image\WebPPictureImportBGRX`
+- `image\WebPPictureImportRGB`
+- `image\WebPPictureImportRGBA`
+- `image\WebPPictureImportRGBX`
+- `image\WebPPictureInit`
+- `image\WebPPictureInitInternal`
+- `image\WebPPictureRescale`
+- `image\WebPPictureView`
+- `image\WebPValidateConfig`
+- `image\lodepng_compress_settings_init`
+- `image\lodepng_decompress_settings_init`
+- `image\lodepng_encoder_settings_init`
+
+<a id="family-encoding-frames"></a>
+### Encoding frame sequences
+
+- `image\WebPAnimEncoderAdd`
+- `image\WebPAnimEncoderAssemble`
+- `image\WebPAnimEncoderDelete`
+- `image\WebPAnimEncoderDeleteChunk`
+- `image\WebPAnimEncoderGetChunk`
+- `image\WebPAnimEncoderGetError`
+- `image\WebPAnimEncoderNew`
+- `image\WebPAnimEncoderNewInternal`
+- `image\WebPAnimEncoderSetChunk`
+
+<a id="family-encoding-memory"></a>
+### Encoding to memory
+
+- `image\WebPEncode`
+- `image\WebPEncodeBGR`
+- `image\WebPEncodeBGRA`
+- `image\WebPEncodeLosslessBGR`
+- `image\WebPEncodeLosslessBGRA`
+- `image\WebPEncodeLosslessRGB`
+- `image\WebPEncodeLosslessRGBA`
+- `image\WebPEncodeRGB`
+- `image\WebPEncodeRGBA`
+- `image\WebPGetEncoderVersion`
+- `image\lodepng_encode`
+- `image\lodepng_encode24`
+- `image\lodepng_encode24_file`
+- `image\lodepng_encode32`
+- `image\lodepng_encode32_file`
+- `image\lodepng_encode_file`
+- `image\lodepng_encode_memory`
+- `image\lodepng_zlib_compress`
+- `image\lodepng_zlib_decompress`
+- `image\qoi_encode`
+- `image\spng_encode_chunks`
+- `image\spng_encode_image`
+- `image\spng_encode_row`
+- `image\spng_encode_scanline`
+- `image\stb_compress_bc4_block`
+- `image\stb_compress_bc5_block`
+- `image\stb_compress_dxt_block`
+
+<a id="family-encoding-output"></a>
+### Writing files and streams
+
+- `image\SDL_SaveBMP` — Save a surface to a file in BMP format.
+- `image\SDL_SaveBMP_IO` — Save a surface to a seekable SDL data stream in BMP format.
+- `image\SDL_SavePNG` — Save a surface to a file in PNG format.
+- `image\SDL_SavePNG_IO` — Save a surface to a seekable SDL data stream in PNG format.
+- `image\SDL_WriteSurfacePixel` — Writes a single pixel to a surface.
+- `image\SDL_WriteSurfacePixelFloat` — Writes a single pixel to a surface.
+- `image\WebPMemoryWrite`
+- `image\WebPMemoryWriterClear`
+- `image\cp_default_save_atlas`
+- `image\cp_save_png`
+- `image\cp_save_png_to_memory`
+- `image\lodepng_save_file`
+- `image\qoi_write`
+- `image\stbi_flip_vertically_on_write`
+- `image\stbi_write_bmp`
+- `image\stbi_write_bmp_strided`
+- `image\stbi_write_bmp_strided_to_func`
+- `image\stbi_write_bmp_to_func`
+- `image\stbi_write_hdr`
+- `image\stbi_write_hdr_strided`
+- `image\stbi_write_hdr_strided_to_func`
+- `image\stbi_write_hdr_to_func`
+- `image\stbi_write_jpg`
+- `image\stbi_write_jpg_strided`
+- `image\stbi_write_jpg_strided_to_func`
+- `image\stbi_write_jpg_to_func`
+- `image\stbi_write_png`
+- `image\stbi_write_png_to_func`
+- `image\stbi_write_tga`
+- `image\stbi_write_tga_strided`
+- `image\stbi_write_tga_strided_to_func`
+- `image\stbi_write_tga_to_func`
+
+<a id="family-encoding-picture"></a>
+### Pixel preparation and distortion measurement
+
+- `image\WebPBlendAlpha`
+- `image\WebPCleanupTransparentArea`
+- `image\WebPPictureARGBToYUVA`
+- `image\WebPPictureARGBToYUVADithered`
+- `image\WebPPictureDistortion`
+- `image\WebPPictureFree`
+- `image\WebPPictureHasTransparency`
+- `image\WebPPictureIsView`
+- `image\WebPPictureSharpARGBToYUVA`
+- `image\WebPPictureSmartARGBToYUVA`
+- `image\WebPPictureYUVAToARGB`
+- `image\WebPPlaneDistortion`
+
+<a id="family-encoding-deflate"></a>
+### Compression and Huffman codes
+
+- `image\lodepng_deflate`
+- `image\lodepng_huffman_code_lengths`
+
+<a id="family-encoding-paths"></a>
+### Filename preparation
+
+- `image\stbiw_convert_wchar_to_utf8`
 
 [All operator groups](../operators.en.md) · [Images](image.en.md)

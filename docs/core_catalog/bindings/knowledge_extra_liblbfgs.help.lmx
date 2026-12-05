@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_knowledge_extra_liblbfgs:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_knowledge_extra_liblbfgs:
         []char: version "1.10.0 snapshot"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Минимизация L-BFGS"
+            []char: summary "Минимизация дифференцируемой функции через синхронную функцию вычисления значения и градиента. Дополнительно можно передать обработчик хода вычислений."
+            []char: operation "Распознавание нулевого вектора как минимума sum(x[i]*x[i]) с возвратом LBFGS_ALREADY_MINIMIZED."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

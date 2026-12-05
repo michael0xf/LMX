@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_storage_extra_heatshrink:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_storage_extra_heatshrink:
         []char: version "0.4.1"
         []char: license "ISC"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "heatshrink — ожидающий вывод декодера"
+            []char: summary "Потоковое сжатие для ограниченных систем с состояниями sink, poll и finish. Приём входа и получение результата выполняются отдельными операциями."
+            []char: operation "Проверка результата MORE у finish после sink сжатого потока с литералом A, но до poll."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

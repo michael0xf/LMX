@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_base_decnumber:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_base_decnumber:
         []char: version "3.68"
         []char: license "ICU License (ICU 1.8.1 and later)"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "decNumber — десятичная арифметика"
+            []char: summary "Десятичная арифметика с явными контекстами точности, округления и состояния. Сохранённые флаги состояния можно проверять без изменения текущего контекста."
+            []char: operation "Проверка наличия в сохранённом состоянии хотя бы одного бита из маски."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

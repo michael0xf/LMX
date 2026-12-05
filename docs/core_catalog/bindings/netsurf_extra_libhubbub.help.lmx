@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_netsurf_extra_libhubbub:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_netsurf_extra_libhubbub:
         []char: version "0.3.8"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Завершение ввода HTML"
+            []char: summary "Пошаговая токенизация и построение HTML-дерева с настройками парсера и синхронными обработчиками."
+            []char: operation "Завершение разбора <p>LMX</p> с получением ровно одного токена EOF."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

@@ -6,10 +6,10 @@
 
 Группа: `text\search`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
-| libdivsufsort | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.lm3) | [Каталог](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx) |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| libdivsufsort | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.lm3) | Построение суффиксных массивов и поиск по точным массивам индексов для строк байтов. |
 
 ## Содержание
 
@@ -20,16 +20,20 @@
 <a id="purpose-patterns"></a>
 ## Подготовка поискового шаблона
 
-- [`text\search\apr_strmatch_precompile`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L424) — Подготовить шаблон для поиска алгоритмом Boyer–Moore–Horspool.
+Повторный поиск можно ускорить предварительной подготовкой шаблона. APR сохраняет подготовленное представление в переданном пуле и затем применяет его к разным входным диапазонам.
+
+- `text\search\apr_strmatch_precompile` — Подготовить шаблон для поиска алгоритмом Boyer–Moore–Horspool.
 
 <a id="purpose-search"></a>
 ## Поиск совпадений
 
-- [`text\search\apr_strmatch`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L422) — Найти в строке заранее подготовленный шаблон.
-- [`text\search\sa_search`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L51) — Найти шаблон `P` в строке `T`.
-- [`text\search\sa_search64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L52) — Найти шаблон `P` в строке `T`.
-- [`text\search\sa_simplesearch`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L53) — Найти символ `c` в строке `T`.
-- [`text\search\sa_simplesearch64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L54) — Найти символ `c` в строке `T`.
+Поиск по суффиксному массиву использует заранее построенный индекс исходной строки. Результат сообщает диапазон совпадений в этом индексе; простое сопоставление APR работает непосредственно с диапазоном текста.
+
+- `text\search\apr_strmatch` — Найти в строке заранее подготовленный шаблон.
+- `text\search\sa_search` — Найти шаблон `P` в строке `T`.
+- `text\search\sa_search64` — Найти шаблон `P` в строке `T`.
+- `text\search\sa_simplesearch` — Найти символ `c` в строке `T`.
+- `text\search\sa_simplesearch64` — Найти символ `c` в строке `T`.
 
 <a id="example-capi_c8c7c525f1a33517"></a>
 ### Пример: `text\search\sa_search`
@@ -67,22 +71,24 @@ Examples:
 
 В проверке примера ожидается: `2`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lmx#L71) · [Тест на LMX](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lmx#L93)
 
 <a id="purpose-resources"></a>
 ## Результаты и ресурсы
 
-- [`text\search\bw_transform`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L41) — Построить преобразование Барроуза–Уилера для строки и её суффиксного массива.
-- [`text\search\bw_transform64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L42) — Построить преобразование Барроуза–Уилера для строки и её суффиксного массива.
-- [`text\search\divbwt`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L43) — Построить преобразование Барроуза–Уилера для строки.
-- [`text\search\divbwt64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L44) — Построить преобразование Барроуза–Уилера для строки.
-- [`text\search\divsufsort`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L45) — Построить суффиксный массив строки.
-- [`text\search\divsufsort64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L46) — Построить суффиксный массив строки.
-- [`text\search\divsufsort64_version`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L47)
-- [`text\search\divsufsort_version`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L48)
-- [`text\search\inverse_bw_transform`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L49) — Выполнить обратное преобразование Burrows–Wheeler над строкой.
-- [`text\search\inverse_bw_transform64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L50) — Выполнить обратное преобразование Burrows–Wheeler над строкой.
-- [`text\search\sufcheck`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L55) — Проверить корректность указанного суффиксного массива.
-- [`text\search\sufcheck64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L56) — Проверить корректность указанного суффиксного массива.
+Суффиксный массив упорядочивает начала суффиксов. Преобразование Барроуза — Уилера и обратное преобразование используют связанные индексы; варианты 64 рассчитаны на 64-битные позиции.
+
+- `text\search\bw_transform` — Построить преобразование Барроуза–Уилера для строки и её суффиксного массива.
+- `text\search\bw_transform64` — Построить преобразование Барроуза–Уилера для строки и её суффиксного массива.
+- `text\search\divbwt` — Построить преобразование Барроуза–Уилера для строки.
+- `text\search\divbwt64` — Построить преобразование Барроуза–Уилера для строки.
+- `text\search\divsufsort` — Построить суффиксный массив строки.
+- `text\search\divsufsort64` — Построить суффиксный массив строки.
+- `text\search\divsufsort64_version`
+- `text\search\divsufsort_version`
+- `text\search\inverse_bw_transform` — Выполнить обратное преобразование Burrows–Wheeler над строкой.
+- `text\search\inverse_bw_transform64` — Выполнить обратное преобразование Burrows–Wheeler над строкой.
+- `text\search\sufcheck` — Проверить корректность указанного суффиксного массива.
+- `text\search\sufcheck64` — Проверить корректность указанного суффиксного массива.
 
 [Все группы операторов](../operators.ru.md)

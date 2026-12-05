@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_base_linmath:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_base_linmath:
         []char: version "snapshot 2022-06-19"
         []char: license "WTFPL-2.0"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "linmath — векторы и матрицы"
+            []char: summary "Компактные операции с векторами, матрицами и кватернионами типа float. Длины массивов и порядок строк и столбцов задаются контрактом каждой функции."
+            []char: operation "Вычисление евклидовой длины вектора (3,4)."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

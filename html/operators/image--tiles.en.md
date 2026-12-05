@@ -6,66 +6,88 @@ Tiles, voxels and connectivity — the cute_png and stb libraries.
 
 Group: `image`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stb.lm3) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
-| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_png.lmx) |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stb.lm3) | Image loading and processing, fonts, geometry and utility containers. |
+| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3) | PNG processing and DEFLATE decompression. |
 
 <a id="purpose-tiles"></a>
 ## Tiles, voxels and connectivity
 
-- [`image\cp_make_atlas`](../../docs/core_catalog/catalog/bundles_extra_cute_png.lmx#L88)
-- [`image\stbcc_get_unique_id`](../../docs/core_catalog/catalog/base_stb.lmx#L608)
-- [`image\stbcc_grid_sizeof`](../../docs/core_catalog/catalog/base_stb.lmx#L609)
-- [`image\stbcc_init_grid`](../../docs/core_catalog/catalog/base_stb.lmx#L610)
-- [`image\stbcc_query_grid_node_connection`](../../docs/core_catalog/catalog/base_stb.lmx#L611)
-- [`image\stbcc_update_batch_begin`](../../docs/core_catalog/catalog/base_stb.lmx#L613)
-- [`image\stbcc_update_batch_end`](../../docs/core_catalog/catalog/base_stb.lmx#L614)
-- [`image\stbcc_update_grid`](../../docs/core_catalog/catalog/base_stb.lmx#L615)
-- [`image\stbhw_build_tileset_from_image`](../../docs/core_catalog/catalog/base_stb.lmx#L742)
-- [`image\stbhw_free_tileset`](../../docs/core_catalog/catalog/base_stb.lmx#L743)
-- [`image\stbhw_generate_image`](../../docs/core_catalog/catalog/base_stb.lmx#L744)
-- [`image\stbhw_get_last_error`](../../docs/core_catalog/catalog/base_stb.lmx#L745)
-- [`image\stbhw_get_template_size`](../../docs/core_catalog/catalog/base_stb.lmx#L746)
-- [`image\stbhw_make_template`](../../docs/core_catalog/catalog/base_stb.lmx#L747)
-- [`image\stbte_action`](../../docs/core_catalog/catalog/base_stb.lmx#L1599)
-- [`image\stbte_clear_map`](../../docs/core_catalog/catalog/base_stb.lmx#L1600)
-- [`image\stbte_create_map`](../../docs/core_catalog/catalog/base_stb.lmx#L1601)
-- [`image\stbte_define_tile`](../../docs/core_catalog/catalog/base_stb.lmx#L1602)
-- [`image\stbte_draw`](../../docs/core_catalog/catalog/base_stb.lmx#L1603)
-- [`image\stbte_get_dimensions`](../../docs/core_catalog/catalog/base_stb.lmx#L1604)
-- [`image\stbte_get_link`](../../docs/core_catalog/catalog/base_stb.lmx#L1605)
-- [`image\stbte_get_properties`](../../docs/core_catalog/catalog/base_stb.lmx#L1606)
-- [`image\stbte_get_tile`](../../docs/core_catalog/catalog/base_stb.lmx#L1607)
-- [`image\stbte_mouse_button`](../../docs/core_catalog/catalog/base_stb.lmx#L1608)
-- [`image\stbte_mouse_move`](../../docs/core_catalog/catalog/base_stb.lmx#L1609)
-- [`image\stbte_mouse_sdl`](../../docs/core_catalog/catalog/base_stb.lmx#L1610)
-- [`image\stbte_mouse_wheel`](../../docs/core_catalog/catalog/base_stb.lmx#L1611)
-- [`image\stbte_set_background_tile`](../../docs/core_catalog/catalog/base_stb.lmx#L1612)
-- [`image\stbte_set_dimensions`](../../docs/core_catalog/catalog/base_stb.lmx#L1613)
-- [`image\stbte_set_display`](../../docs/core_catalog/catalog/base_stb.lmx#L1614)
-- [`image\stbte_set_layername`](../../docs/core_catalog/catalog/base_stb.lmx#L1615)
-- [`image\stbte_set_link`](../../docs/core_catalog/catalog/base_stb.lmx#L1616)
-- [`image\stbte_set_property`](../../docs/core_catalog/catalog/base_stb.lmx#L1617)
-- [`image\stbte_set_sidewidths`](../../docs/core_catalog/catalog/base_stb.lmx#L1618)
-- [`image\stbte_set_spacing`](../../docs/core_catalog/catalog/base_stb.lmx#L1619)
-- [`image\stbte_set_tile`](../../docs/core_catalog/catalog/base_stb.lmx#L1620)
-- [`image\stbte_tick`](../../docs/core_catalog/catalog/base_stb.lmx#L1621)
-- [`image\stbvox_get_buffer_count`](../../docs/core_catalog/catalog/base_stb.lmx#L1769)
-- [`image\stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/catalog/base_stb.lmx#L1770)
-- [`image\stbvox_get_fragment_shader`](../../docs/core_catalog/catalog/base_stb.lmx#L1771)
-- [`image\stbvox_get_input_description`](../../docs/core_catalog/catalog/base_stb.lmx#L1773)
-- [`image\stbvox_get_quad_count`](../../docs/core_catalog/catalog/base_stb.lmx#L1774)
-- [`image\stbvox_get_transform`](../../docs/core_catalog/catalog/base_stb.lmx#L1776)
-- [`image\stbvox_get_uniform_info`](../../docs/core_catalog/catalog/base_stb.lmx#L1777)
-- [`image\stbvox_get_vertex_shader`](../../docs/core_catalog/catalog/base_stb.lmx#L1778)
-- [`image\stbvox_init_mesh_maker`](../../docs/core_catalog/catalog/base_stb.lmx#L1779)
-- [`image\stbvox_make_mesh`](../../docs/core_catalog/catalog/base_stb.lmx#L1782)
-- [`image\stbvox_reset_buffers`](../../docs/core_catalog/catalog/base_stb.lmx#L1787)
-- [`image\stbvox_set_buffer`](../../docs/core_catalog/catalog/base_stb.lmx#L1788)
-- [`image\stbvox_set_default_mesh`](../../docs/core_catalog/catalog/base_stb.lmx#L1789)
-- [`image\stbvox_set_input_range`](../../docs/core_catalog/catalog/base_stb.lmx#L1790)
-- [`image\stbvox_set_input_stride`](../../docs/core_catalog/catalog/base_stb.lmx#L1791)
-- [`image\stbvox_set_mesh_coordinates`](../../docs/core_catalog/catalog/base_stb.lmx#L1792)
+Tile maps reuse image fragments, an atlas packs fragments into one image, and a voxel grid describes a volume. Connectivity queries answer a separate question: whether two cells are connected by an allowed path.
+
+<a id="family-tiles-atlas"></a>
+### Building an atlas
+
+- `image\cp_make_atlas`
+
+<a id="family-tiles-connect"></a>
+### Cell connectivity
+
+- `image\stbcc_get_unique_id`
+- `image\stbcc_grid_sizeof`
+- `image\stbcc_init_grid`
+- `image\stbcc_query_grid_node_connection`
+- `image\stbcc_update_batch_begin`
+- `image\stbcc_update_batch_end`
+- `image\stbcc_update_grid`
+- `image\stbcc_query_grid_open`
+
+<a id="family-tiles-tiles"></a>
+### Creating and using tiles
+
+- `image\stbhw_build_tileset_from_image`
+- `image\stbhw_free_tileset`
+- `image\stbhw_generate_image`
+- `image\stbhw_get_last_error`
+- `image\stbhw_get_template_size`
+- `image\stbhw_make_template`
+
+<a id="family-tiles-voxel"></a>
+### Voxel blocks and meshes
+
+- `image\stbvox_get_buffer_count`
+- `image\stbvox_get_buffer_size_per_quad`
+- `image\stbvox_get_fragment_shader`
+- `image\stbvox_get_input_description`
+- `image\stbvox_get_quad_count`
+- `image\stbvox_get_transform`
+- `image\stbvox_get_uniform_info`
+- `image\stbvox_get_vertex_shader`
+- `image\stbvox_init_mesh_maker`
+- `image\stbvox_make_mesh`
+- `image\stbvox_reset_buffers`
+- `image\stbvox_set_buffer`
+- `image\stbvox_set_default_mesh`
+- `image\stbvox_set_input_range`
+- `image\stbvox_set_input_stride`
+- `image\stbvox_set_mesh_coordinates`
+
+<a id="family-tiles-editor"></a>
+### Tile-map editing
+
+- `image\stbte_action`
+- `image\stbte_clear_map`
+- `image\stbte_create_map`
+- `image\stbte_define_tile`
+- `image\stbte_draw`
+- `image\stbte_get_dimensions`
+- `image\stbte_get_link`
+- `image\stbte_get_properties`
+- `image\stbte_get_tile`
+- `image\stbte_mouse_button`
+- `image\stbte_mouse_move`
+- `image\stbte_mouse_sdl`
+- `image\stbte_mouse_wheel`
+- `image\stbte_set_background_tile`
+- `image\stbte_set_dimensions`
+- `image\stbte_set_display`
+- `image\stbte_set_layername`
+- `image\stbte_set_link`
+- `image\stbte_set_property`
+- `image\stbte_set_sidewidths`
+- `image\stbte_set_spacing`
+- `image\stbte_set_tile`
+- `image\stbte_tick`
 
 [All operator groups](../operators.en.md) · [Images](image.en.md)

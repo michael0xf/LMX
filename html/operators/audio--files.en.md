@@ -6,78 +6,74 @@ Files, containers and seeking — the dr_wav and miniaudio libraries.
 
 Group: `audio`.
 
-| Library | Help | Adapters | Catalog |
+The file interface manages a container and read position. Audio lengths and positions are often measured in PCM frames; byte operations address the container itself. Close an open file when reading or writing is complete.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| dr_wav | [Help](../../docs/core_catalog/bindings/media_dr_wav.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_dr_wav.lm3) | [Catalog](../../docs/core_catalog/catalog/media_dr_wav.lmx) |
-| miniaudio | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Catalog](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
+| dr_wav | [Help](../../docs/core_catalog/bindings/media_dr_wav.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_dr_wav.lm3) | Read and write WAV audio and convert packed sample bytes independently of host byte order. |
+| miniaudio | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_miniaudio.lm3) | Create audio devices and process PCM with explicit ownership; scalar gain conversion needs no audio device. |
 
 <a id="purpose-files"></a>
 ## Files, containers and seeking
 
-- [`audio\drwav_alaw_to_f32`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L170)
-- [`audio\drwav_alaw_to_s16`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L171)
-- [`audio\drwav_alaw_to_s32`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L172)
-- [`audio\drwav_bytes_to_f32`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L180)
-- [`audio\drwav_bytes_to_s16`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L182)
-- [`audio\drwav_bytes_to_s32`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L183)
-- [`audio\drwav_bytes_to_s64`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L184)
-- [`audio\drwav_bytes_to_u16`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L185)
-- [`audio\drwav_bytes_to_u32`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L189)
-- [`audio\drwav_bytes_to_u64`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L193)
-- [`audio\drwav_f32_to_s16`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L199)
-- [`audio\drwav_f32_to_s32`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L200)
-- [`audio\drwav_f64_to_f32`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L201)
-- [`audio\drwav_f64_to_s16`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L202)
-- [`audio\drwav_f64_to_s32`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L203)
-- [`audio\drwav_fmt_get_format`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L204)
-- [`audio\drwav_fourcc_equal`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L206)
-- [`audio\drwav_free`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L207)
-- [`audio\drwav_get_cursor_in_pcm_frames`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L209)
-- [`audio\drwav_get_length_in_pcm_frames`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L210)
-- [`audio\drwav_guid_equal`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L211)
-- [`audio\drwav_init`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L212)
-- [`audio\drwav_init_ex`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L214)
-- [`audio\drwav_init_file`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L215)
-- [`audio\drwav_init_file_ex`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L217)
-- [`audio\drwav_init_file_ex_w`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L218)
-- [`audio\drwav_init_file_w`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L219)
-- [`audio\drwav_init_file_with_metadata`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L220)
-- [`audio\drwav_init_file_with_metadata_w`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L221)
-- [`audio\drwav_init_memory`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L231)
-- [`audio\drwav_init_memory_ex`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L232)
-- [`audio\drwav_init_memory_with_metadata`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L233)
-- [`audio\drwav_init_with_metadata`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L238)
-- [`audio\drwav_mulaw_to_f32`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L247)
-- [`audio\drwav_mulaw_to_s16`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L248)
-- [`audio\drwav_mulaw_to_s32`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L249)
-- [`audio\drwav_s16_to_f32`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L296)
-- [`audio\drwav_s16_to_s32`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L297)
-- [`audio\drwav_s24_to_f32`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L298)
-- [`audio\drwav_s24_to_s16`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L299)
-- [`audio\drwav_s24_to_s32`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L300)
-- [`audio\drwav_s32_to_f32`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L301)
-- [`audio\drwav_s32_to_s16`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L302)
-- [`audio\drwav_seek_to_pcm_frame`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L306)
-- [`audio\drwav_take_ownership_of_metadata`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L307)
-- [`audio\drwav_u8_to_f32`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L310)
-- [`audio\drwav_u8_to_s16`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L311)
-- [`audio\drwav_u8_to_s32`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L312)
-- [`audio\drwav_uninit`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L313)
-- [`audio\drwav_version`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L314)
-- [`audio\drwav_version_string`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L315)
-- [`audio\ma_default_vfs_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1672)
-- [`audio\ma_vfs_close`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L4037)
-- [`audio\ma_vfs_info`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L4038)
-- [`audio\ma_vfs_open`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L4039)
-- [`audio\ma_vfs_open_and_read_file`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L4040)
-- [`audio\ma_vfs_open_w`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L4043)
-- [`audio\ma_vfs_read`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L4052)
-- [`audio\ma_vfs_seek`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L4053)
-- [`audio\ma_vfs_tell`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L4054)
-- [`audio\ma_vfs_write`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L4055)
+
+<a id="family-audio-wav"></a>
+### WAV data
+
+- `audio\drwav_alaw_to_f32`
+- `audio\drwav_alaw_to_s16`
+- `audio\drwav_alaw_to_s32`
+- `audio\drwav_bytes_to_f32`
+- `audio\drwav_bytes_to_s16`
+- `audio\drwav_bytes_to_s32`
+- `audio\drwav_bytes_to_s64`
+- `audio\drwav_bytes_to_u16`
+- `audio\drwav_bytes_to_u32`
+- `audio\drwav_bytes_to_u64`
+- `audio\drwav_f32_to_s16`
+- `audio\drwav_f32_to_s32`
+- `audio\drwav_f64_to_f32`
+- `audio\drwav_f64_to_s16`
+- `audio\drwav_f64_to_s32`
+- `audio\drwav_fmt_get_format`
+- `audio\drwav_fourcc_equal`
+- `audio\drwav_free`
+- `audio\drwav_get_cursor_in_pcm_frames`
+- `audio\drwav_get_length_in_pcm_frames`
+- `audio\drwav_guid_equal`
+- `audio\drwav_init`
+- `audio\drwav_init_ex`
+- `audio\drwav_init_file`
+- `audio\drwav_init_file_ex`
+- `audio\drwav_init_file_ex_w`
+- `audio\drwav_init_file_w`
+- `audio\drwav_init_file_with_metadata`
+- `audio\drwav_init_file_with_metadata_w`
+- `audio\drwav_init_memory`
+- `audio\drwav_init_memory_ex`
+- `audio\drwav_init_memory_with_metadata`
+- `audio\drwav_init_with_metadata`
+- `audio\drwav_mulaw_to_f32`
+- `audio\drwav_mulaw_to_s16`
+- `audio\drwav_mulaw_to_s32`
+- `audio\drwav_s16_to_f32`
+- `audio\drwav_s16_to_s32`
+- `audio\drwav_s24_to_f32`
+- `audio\drwav_s24_to_s16`
+- `audio\drwav_s24_to_s32`
+- `audio\drwav_s32_to_f32`
+- `audio\drwav_s32_to_s16`
+- `audio\drwav_seek_to_pcm_frame`
+- `audio\drwav_take_ownership_of_metadata`
+- `audio\drwav_u8_to_f32`
+- `audio\drwav_u8_to_s16`
+- `audio\drwav_u8_to_s32`
+- `audio\drwav_uninit`
+- `audio\drwav_version`
+- `audio\drwav_version_string`
 
 <a id="example-capi_019ad58396e9b129"></a>
-### Example: `audio\drwav_bytes_to_s16`
+#### Example: `audio\drwav_bytes_to_s16`
 
 Convert bytes [52,18] to signed sample 4660 (0x1234).
 
@@ -101,6 +97,22 @@ The prepared request contains these native arguments:
 
 The example check expects: `4660`.
 
-[Example and result check](../../docs/core_catalog/bindings/media_dr_wav.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/media_dr_wav.help.lmx#L43) · [LMX test](../../docs/core_catalog/bindings/media_dr_wav.help.lmx#L60)
+
+
+<a id="family-audio-file"></a>
+### Files and virtual I/O
+
+- `audio\ma_default_vfs_init`
+- `audio\ma_vfs_close`
+- `audio\ma_vfs_info`
+- `audio\ma_vfs_open`
+- `audio\ma_vfs_open_and_read_file`
+- `audio\ma_vfs_open_w`
+- `audio\ma_vfs_read`
+- `audio\ma_vfs_seek`
+- `audio\ma_vfs_tell`
+- `audio\ma_vfs_write`
+
 
 [All operator groups](../operators.en.md) · [Audio](audio.en.md)

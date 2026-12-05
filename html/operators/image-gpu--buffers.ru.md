@@ -6,191 +6,230 @@
 
 Группа: `image\gpu`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_sokol.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_sokol.lmx) |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_sokol.lm3) | Окно приложения, ввод, графика и загрузка ресурсов. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="purpose-buffers"></a>
 ## Буферы и передача данных
 
-Создание буферов, передача данных и доступ к их хранилищу.
+Буферы хранят вершины, индексы и другие данные GPU. Выделение памяти, её заполнение и подключение буфера к командам — отдельные операции. В SDL transfer buffer служит промежуточной памятью для передачи между приложением и GPU.
 
-- [`image\gpu\SDL_AcquireGPUCommandBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4633) — Получить командный буфер.
-- [`image\gpu\SDL_BindGPUComputeStorageBuffers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4701) — Привязать буферы хранения к вычислительному конвейеру только для чтения.
-- [`image\gpu\SDL_BindGPUFragmentStorageBuffers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4704) — Привязать буферы хранения к фрагментному шейдеру.
-- [`image\gpu\SDL_BindGPUIndexBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4707) — Привязать индексный буфер для последующих команд отрисовки.
-- [`image\gpu\SDL_BindGPUVertexBuffers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4708) — Привязать вершинные буферы для последующих команд отрисовки.
-- [`image\gpu\SDL_BindGPUVertexStorageBuffers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4710) — Привязать буферы хранения к вершинному шейдеру.
-- [`image\gpu\SDL_CancelGPUCommandBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4734) — Отменить командный буфер.
-- [`image\gpu\SDL_CopyGPUBufferToBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4777) — Скопировать данные из одного буфера в другой.
-- [`image\gpu\SDL_CreateGPUBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4790) — Создать буфер для графики или вычислений.
-- [`image\gpu\SDL_CreateGPUTransferBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4800) — Создать буфер передачи данных в графические ресурсы и из них.
-- [`image\gpu\SDL_DownloadFromGPUBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4885) — Запланировать на GPU копирование данных из буфера в буфер передачи.
-- [`image\gpu\SDL_MapGPUTransferBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5607)
-- [`image\gpu\SDL_ReleaseGPUBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5746) — Освободить буфер после завершения использующих его операций.
-- [`image\gpu\SDL_ReleaseGPUTransferBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5753) — Освободить буфер передачи после завершения использующих его операций.
-- [`image\gpu\SDL_SetGPUBufferName`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5912) — Задать произвольную строковую метку буфера.
-- [`image\gpu\SDL_SubmitGPUCommandBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6047) — Передать буфер команд на выполнение GPU.
-- [`image\gpu\SDL_UnmapGPUTransferBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6106) — Снять отображение ранее отображённого передаточного буфера.
-- [`image\gpu\SDL_UploadToGPUBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6120) — Загрузить данные из передаточного буфера в буфер GPU.
-- [`image\gpu\glBindBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6639)
-- [`image\gpu\glBindBufferARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6640)
-- [`image\gpu\glBindBufferBase`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6641)
-- [`image\gpu\glBindBufferBaseEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6642)
-- [`image\gpu\glBindBufferBaseNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6643)
-- [`image\gpu\glBindBufferOffsetEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6644)
-- [`image\gpu\glBindBufferOffsetNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6645)
-- [`image\gpu\glBindBufferRange`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6646)
-- [`image\gpu\glBindBufferRangeEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6647)
-- [`image\gpu\glBindBufferRangeNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6648)
-- [`image\gpu\glBindBuffersBase`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6649)
-- [`image\gpu\glBindBuffersRange`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6650)
-- [`image\gpu\glBindVertexBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6685)
-- [`image\gpu\glBindVertexBuffers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6686)
-- [`image\gpu\glBufferAddressRangeNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6742)
-- [`image\gpu\glBufferAttachMemoryNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6743)
-- [`image\gpu\glBufferData`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6744)
-- [`image\gpu\glBufferDataARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6745)
-- [`image\gpu\glBufferPageCommitmentARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6746)
-- [`image\gpu\glBufferPageCommitmentMemNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6747)
-- [`image\gpu\glBufferParameteriAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6748)
-- [`image\gpu\glBufferStorage`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6749)
-- [`image\gpu\glBufferStorageEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6750)
-- [`image\gpu\glBufferStorageExternalEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6751)
-- [`image\gpu\glBufferStorageMemEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6752)
-- [`image\gpu\glBufferSubData`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6753)
-- [`image\gpu\glBufferSubDataARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6754)
-- [`image\gpu\glClearBufferData`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6767)
-- [`image\gpu\glClearBufferSubData`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6768)
-- [`image\gpu\glClearBufferfi`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6769)
-- [`image\gpu\glClearBufferfv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6770)
-- [`image\gpu\glClearBufferiv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6771)
-- [`image\gpu\glClearBufferuiv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6772)
-- [`image\gpu\glClearNamedBufferData`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6783)
-- [`image\gpu\glClearNamedBufferDataEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6784)
-- [`image\gpu\glClearNamedBufferSubData`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6785)
-- [`image\gpu\glClearNamedBufferSubDataEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6786)
-- [`image\gpu\glCopyBufferSubData`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6941)
-- [`image\gpu\glCopyBufferSubDataNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6942)
-- [`image\gpu\glCopyNamedBufferSubData`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6960)
-- [`image\gpu\glCreateBuffers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6991)
-- [`image\gpu\glCreateMemoryObjectsEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6994)
-- [`image\gpu\glDeleteBuffers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7034)
-- [`image\gpu\glDeleteBuffersARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7035)
-- [`image\gpu\glDeleteMemoryObjectsEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7043)
-- [`image\gpu\glDrawBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7127)
-- [`image\gpu\glDrawBuffers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7128)
-- [`image\gpu\glDrawBuffersARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7129)
-- [`image\gpu\glDrawBuffersATI`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7130)
-- [`image\gpu\glDrawBuffersEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7131)
-- [`image\gpu\glDrawBuffersIndexedEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7132)
-- [`image\gpu\glDrawBuffersNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7133)
-- [`image\gpu\glExtGetBufferPointervQCOM`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7244)
-- [`image\gpu\glExtGetBuffersQCOM`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7245)
-- [`image\gpu\glFeedbackBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7258)
-- [`image\gpu\glFeedbackBufferxOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7259)
-- [`image\gpu\glFreeObjectBufferATI`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7355)
-- [`image\gpu\glGenBuffers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7361)
-- [`image\gpu\glGenBuffersARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7362)
-- [`image\gpu\glGetActiveAtomicCounterBufferiv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7399)
-- [`image\gpu\glGetBufferParameteri64v`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7421)
-- [`image\gpu\glGetBufferParameteriv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7422)
-- [`image\gpu\glGetBufferParameterivARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7423)
-- [`image\gpu\glGetBufferParameterui64vNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7424)
-- [`image\gpu\glGetBufferPointerv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7425)
-- [`image\gpu\glGetBufferPointervARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7426)
-- [`image\gpu\glGetBufferPointervOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7427)
-- [`image\gpu\glGetBufferSubData`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7428)
-- [`image\gpu\glGetBufferSubDataARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7429)
-- [`image\gpu\glGetMemoryObjectDetachedResourcesuivNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7556)
-- [`image\gpu\glGetMemoryObjectParameterivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7557)
-- [`image\gpu\glGetNamedBufferParameteri64v`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7578)
-- [`image\gpu\glGetNamedBufferParameteriv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7579)
-- [`image\gpu\glGetNamedBufferParameterivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7580)
-- [`image\gpu\glGetNamedBufferParameterui64vNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7581)
-- [`image\gpu\glGetNamedBufferPointerv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7582)
-- [`image\gpu\glGetNamedBufferPointervEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7583)
-- [`image\gpu\glGetNamedBufferSubData`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7584)
-- [`image\gpu\glGetNamedBufferSubDataEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7585)
-- [`image\gpu\glGetObjectBufferfvATI`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7602)
-- [`image\gpu\glGetObjectBufferivATI`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7603)
-- [`image\gpu\glImportMemoryFdEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7911)
-- [`image\gpu\glImportMemoryWin32HandleEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7912)
-- [`image\gpu\glImportMemoryWin32NameEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7913)
-- [`image\gpu\glInvalidateBufferData`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7943)
-- [`image\gpu\glInvalidateBufferSubData`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7944)
-- [`image\gpu\glIsBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7952)
-- [`image\gpu\glIsBufferARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7953)
-- [`image\gpu\glIsBufferResidentNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7954)
-- [`image\gpu\glIsMemoryObjectEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7969)
-- [`image\gpu\glIsNamedBufferResidentNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7971)
-- [`image\gpu\glIsObjectBufferATI`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7973)
-- [`image\gpu\glLGPUNamedBufferSubDataNVX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8007)
-- [`image\gpu\glMakeBufferNonResidentNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8047)
-- [`image\gpu\glMakeBufferResidentNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8048)
-- [`image\gpu\glMakeNamedBufferNonResidentNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8053)
-- [`image\gpu\glMakeNamedBufferResidentNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8054)
-- [`image\gpu\glMapBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8065)
-- [`image\gpu\glMapBufferARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8066)
-- [`image\gpu\glMapBufferOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8067)
-- [`image\gpu\glMapBufferRange`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8068)
-- [`image\gpu\glMapBufferRangeEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8069)
-- [`image\gpu\glMapNamedBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8077)
-- [`image\gpu\glMapNamedBufferEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8078)
-- [`image\gpu\glMapNamedBufferRange`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8079)
-- [`image\gpu\glMapNamedBufferRangeEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8080)
-- [`image\gpu\glMapObjectBufferATI`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8081)
-- [`image\gpu\glMemoryObjectParameterivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8130)
-- [`image\gpu\glMulticastBufferSubDataNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8293)
-- [`image\gpu\glMulticastCopyBufferSubDataNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8294)
-- [`image\gpu\glNamedBufferAttachMemoryNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8305)
-- [`image\gpu\glNamedBufferData`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8306)
-- [`image\gpu\glNamedBufferDataEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8307)
-- [`image\gpu\glNamedBufferPageCommitmentARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8308)
-- [`image\gpu\glNamedBufferPageCommitmentEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8309)
-- [`image\gpu\glNamedBufferPageCommitmentMemNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8310)
-- [`image\gpu\glNamedBufferStorage`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8311)
-- [`image\gpu\glNamedBufferStorageEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8312)
-- [`image\gpu\glNamedBufferStorageExternalEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8313)
-- [`image\gpu\glNamedBufferStorageMemEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8314)
-- [`image\gpu\glNamedBufferSubData`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8315)
-- [`image\gpu\glNamedBufferSubDataEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8316)
-- [`image\gpu\glNamedCopyBufferSubDataEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8317)
-- [`image\gpu\glNewObjectBufferATI`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8356)
-- [`image\gpu\glPathMemoryGlyphIndexArrayNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8418)
-- [`image\gpu\glReadBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8728)
-- [`image\gpu\glReadBufferIndexedEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8729)
-- [`image\gpu\glReadBufferNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8730)
-- [`image\gpu\glResetMemoryObjectParameterNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8788)
-- [`image\gpu\glResizeBuffersMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8791)
-- [`image\gpu\glTagSampleBufferSGIX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8937)
-- [`image\gpu\glTbufferMask3DFX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8949)
-- [`image\gpu\glUnmapBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9315)
-- [`image\gpu\glUnmapBufferARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9316)
-- [`image\gpu\glUnmapBufferOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9317)
-- [`image\gpu\glUnmapNamedBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9318)
-- [`image\gpu\glUnmapNamedBufferEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9319)
-- [`image\gpu\glUnmapObjectBufferATI`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9320)
-- [`image\gpu\glUpdateObjectBufferATI`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9322)
-- [`image\gpu\glUploadGpuMaskNVX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9323)
-- [`image\gpu\glVertexArrayBindVertexBufferEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9400)
-- [`image\gpu\glVertexArrayElementBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9404)
-- [`image\gpu\glVertexArrayVertexBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9423)
-- [`image\gpu\glVertexArrayVertexBuffers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9424)
-- [`image\gpu\sg_alloc_buffer`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2219)
-- [`image\gpu\sg_copy_buffer_to_buffer`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2237)
-- [`image\gpu\sg_dealloc_buffer`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2248)
-- [`image\gpu\sg_destroy_buffer`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2254)
-- [`image\gpu\sg_fail_buffer`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2268)
-- [`image\gpu\sg_init_buffer`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2279)
-- [`image\gpu\sg_make_buffer`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2287)
-- [`image\gpu\sg_seal_buffer`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2355)
-- [`image\gpu\sg_uninit_buffer`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2360)
-- [`image\gpu\sg_write_buffer_transient`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2377)
-- [`image\gpu\sg_write_buffer_unsealed`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2378)
-- [`image\gpu\smemtrack_alloc`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2473)
-- [`image\gpu\smemtrack_free`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2474)
-- [`image\gpu\smemtrack_info`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2475)
+Данные треугольника: три пары координат и три индекса. Вершинный буфер содержит шесть float; индексный — три u16.
+
+```lmx
+Triangle:
+    [3][2]float: position [[-1.0 -1.0] [1.0 -1.0] [0.0 1.0]]
+    [3]u16: index [0 1 2]
+```
+
+<a id="family-buffers-lifetime"></a>
+### Создание и освобождение хранилища
+
+- `image\gpu\SDL_CreateGPUBuffer` — Создать буфер для графики или вычислений.
+- `image\gpu\SDL_CreateGPUTransferBuffer` — Создать буфер передачи данных в графические ресурсы и из них.
+- `image\gpu\SDL_ReleaseGPUBuffer` — Освободить буфер после завершения использующих его операций.
+- `image\gpu\SDL_ReleaseGPUTransferBuffer` — Освободить буфер передачи после завершения использующих его операций.
+- `image\gpu\glBindBufferRangeNV`
+- `image\gpu\glBufferAddressRangeNV`
+- `image\gpu\glCreateBuffers`
+- `image\gpu\glCreateMemoryObjectsEXT`
+- `image\gpu\glDeleteBuffers`
+- `image\gpu\glDeleteBuffersARB`
+- `image\gpu\glDeleteMemoryObjectsEXT`
+- `image\gpu\glGenBuffers`
+- `image\gpu\glGenBuffersARB`
+- `image\gpu\glMakeBufferNonResidentNV`
+- `image\gpu\glMakeBufferResidentNV`
+- `image\gpu\glMakeNamedBufferNonResidentNV`
+- `image\gpu\glMakeNamedBufferResidentNV`
+- `image\gpu\sg_alloc_buffer`
+- `image\gpu\sg_dealloc_buffer`
+- `image\gpu\sg_destroy_buffer`
+- `image\gpu\sg_fail_buffer`
+- `image\gpu\sg_init_buffer`
+- `image\gpu\sg_make_buffer`
+- `image\gpu\sg_uninit_buffer`
+- `image\gpu\smemtrack_alloc`
+
+<a id="family-buffers-mapping"></a>
+### Отображение памяти и видимость записи
+
+- `image\gpu\SDL_MapGPUTransferBuffer`
+- `image\gpu\SDL_UnmapGPUTransferBuffer` — Снять отображение ранее отображённого передаточного буфера.
+- `image\gpu\glMapBuffer`
+- `image\gpu\glMapBufferARB`
+- `image\gpu\glMapBufferOES`
+- `image\gpu\glMapBufferRange`
+- `image\gpu\glMapBufferRangeEXT`
+- `image\gpu\glMapNamedBuffer`
+- `image\gpu\glMapNamedBufferEXT`
+- `image\gpu\glMapNamedBufferRange`
+- `image\gpu\glMapNamedBufferRangeEXT`
+- `image\gpu\glMapObjectBufferATI`
+- `image\gpu\glUnmapBuffer`
+- `image\gpu\glUnmapBufferARB`
+- `image\gpu\glUnmapBufferOES`
+- `image\gpu\glUnmapNamedBuffer`
+- `image\gpu\glUnmapNamedBufferEXT`
+- `image\gpu\glUnmapObjectBufferATI`
+
+<a id="family-buffers-transfer"></a>
+### Загрузка, копирование и чтение данных
+
+- `image\gpu\SDL_CopyGPUBufferToBuffer` — Скопировать данные из одного буфера в другой.
+- `image\gpu\SDL_DownloadFromGPUBuffer` — Запланировать на GPU копирование данных из буфера в буфер передачи.
+- `image\gpu\SDL_UploadToGPUBuffer` — Загрузить данные из передаточного буфера в буфер GPU.
+- `image\gpu\glBufferData`
+- `image\gpu\glBufferDataARB`
+- `image\gpu\glBufferSubData`
+- `image\gpu\glBufferSubDataARB`
+- `image\gpu\glClearBufferData`
+- `image\gpu\glClearBufferSubData`
+- `image\gpu\glClearBufferfi`
+- `image\gpu\glClearBufferfv`
+- `image\gpu\glClearBufferiv`
+- `image\gpu\glClearBufferuiv`
+- `image\gpu\glClearNamedBufferData`
+- `image\gpu\glClearNamedBufferDataEXT`
+- `image\gpu\glClearNamedBufferSubData`
+- `image\gpu\glClearNamedBufferSubDataEXT`
+- `image\gpu\glCopyBufferSubData`
+- `image\gpu\glCopyBufferSubDataNV`
+- `image\gpu\glCopyNamedBufferSubData`
+- `image\gpu\glGetBufferSubData`
+- `image\gpu\glGetBufferSubDataARB`
+- `image\gpu\glGetNamedBufferSubData`
+- `image\gpu\glGetNamedBufferSubDataEXT`
+- `image\gpu\glInvalidateBufferData`
+- `image\gpu\glInvalidateBufferSubData`
+- `image\gpu\glLGPUNamedBufferSubDataNVX`
+- `image\gpu\glMulticastBufferSubDataNV`
+- `image\gpu\glMulticastCopyBufferSubDataNV`
+- `image\gpu\glNamedBufferData`
+- `image\gpu\glNamedBufferDataEXT`
+- `image\gpu\glNamedBufferSubData`
+- `image\gpu\glNamedBufferSubDataEXT`
+- `image\gpu\glNamedCopyBufferSubDataEXT`
+- `image\gpu\glUpdateObjectBufferATI`
+- `image\gpu\glUploadGpuMaskNVX`
+- `image\gpu\sg_copy_buffer_to_buffer`
+
+<a id="family-buffers-binding"></a>
+### Подключение буферов
+
+- `image\gpu\SDL_BindGPUComputeStorageBuffers` — Привязать буферы хранения к вычислительному конвейеру только для чтения.
+- `image\gpu\SDL_BindGPUFragmentStorageBuffers` — Привязать буферы хранения к фрагментному шейдеру.
+- `image\gpu\SDL_BindGPUIndexBuffer` — Привязать индексный буфер для последующих команд отрисовки.
+- `image\gpu\SDL_BindGPUVertexBuffers` — Привязать вершинные буферы для последующих команд отрисовки.
+- `image\gpu\SDL_BindGPUVertexStorageBuffers` — Привязать буферы хранения к вершинному шейдеру.
+- `image\gpu\glBindBuffer`
+- `image\gpu\glBindBufferARB`
+- `image\gpu\glBindBufferBase`
+- `image\gpu\glBindBufferBaseEXT`
+- `image\gpu\glBindBufferBaseNV`
+- `image\gpu\glBindBufferOffsetEXT`
+- `image\gpu\glBindBufferOffsetNV`
+- `image\gpu\glBindBufferRange`
+- `image\gpu\glBindBufferRangeEXT`
+- `image\gpu\glBindBuffersBase`
+- `image\gpu\glBindBuffersRange`
+- `image\gpu\glBindVertexBuffer`
+- `image\gpu\glBindVertexBuffers`
+- `image\gpu\glVertexArrayBindVertexBufferEXT`
+
+<a id="family-buffers-query"></a>
+### Параметры и состояние буфера
+
+- `image\gpu\glExtGetBufferPointervQCOM`
+- `image\gpu\glExtGetBuffersQCOM`
+- `image\gpu\glGetActiveAtomicCounterBufferiv`
+- `image\gpu\glGetBufferParameteri64v`
+- `image\gpu\glGetBufferParameteriv`
+- `image\gpu\glGetBufferParameterivARB`
+- `image\gpu\glGetBufferParameterui64vNV`
+- `image\gpu\glGetBufferPointerv`
+- `image\gpu\glGetBufferPointervARB`
+- `image\gpu\glGetBufferPointervOES`
+- `image\gpu\glGetMemoryObjectDetachedResourcesuivNV`
+- `image\gpu\glGetMemoryObjectParameterivEXT`
+- `image\gpu\glGetNamedBufferParameteri64v`
+- `image\gpu\glGetNamedBufferParameteriv`
+- `image\gpu\glGetNamedBufferParameterivEXT`
+- `image\gpu\glGetNamedBufferParameterui64vNV`
+- `image\gpu\glGetNamedBufferPointerv`
+- `image\gpu\glGetNamedBufferPointervEXT`
+- `image\gpu\glGetObjectBufferfvATI`
+- `image\gpu\glGetObjectBufferivATI`
+- `image\gpu\glIsBuffer`
+- `image\gpu\glIsBufferARB`
+- `image\gpu\glIsBufferResidentNV`
+- `image\gpu\glIsMemoryObjectEXT`
+- `image\gpu\glIsNamedBufferResidentNV`
+- `image\gpu\glIsObjectBufferATI`
+
+<a id="family-buffers-storage"></a>
+### Память, размещение и параметры буфера
+
+- `image\gpu\glBufferAttachMemoryNV`
+- `image\gpu\glBufferPageCommitmentARB`
+- `image\gpu\glBufferPageCommitmentMemNV`
+- `image\gpu\glBufferParameteriAPPLE`
+- `image\gpu\glBufferStorage`
+- `image\gpu\glBufferStorageEXT`
+- `image\gpu\glBufferStorageExternalEXT`
+- `image\gpu\glBufferStorageMemEXT`
+- `image\gpu\glFreeObjectBufferATI`
+- `image\gpu\glMemoryObjectParameterivEXT`
+- `image\gpu\glNamedBufferAttachMemoryNV`
+- `image\gpu\glNamedBufferPageCommitmentARB`
+- `image\gpu\glNamedBufferPageCommitmentEXT`
+- `image\gpu\glNamedBufferPageCommitmentMemNV`
+- `image\gpu\glNamedBufferStorage`
+- `image\gpu\glNamedBufferStorageEXT`
+- `image\gpu\glNamedBufferStorageExternalEXT`
+- `image\gpu\glNamedBufferStorageMemEXT`
+- `image\gpu\glNewObjectBufferATI`
+- `image\gpu\glResetMemoryObjectParameterNV`
+- `image\gpu\glResizeBuffersMESA`
+
+<a id="family-buffers-external"></a>
+### Подключение внешней памяти
+
+- `image\gpu\glImportMemoryFdEXT`
+- `image\gpu\glImportMemoryWin32HandleEXT`
+- `image\gpu\glImportMemoryWin32NameEXT`
+
+<a id="family-buffers-layout"></a>
+### Буферы массивов вершин
+
+- `image\gpu\glVertexArrayElementBuffer`
+- `image\gpu\glVertexArrayVertexBuffer`
+- `image\gpu\glVertexArrayVertexBuffers`
+
+<a id="family-buffers-samples"></a>
+### Параметры буфера отсчётов
+
+- `image\gpu\glTagSampleBufferSGIX`
+- `image\gpu\glTbufferMask3DFX`
+
+<a id="family-buffers-paths"></a>
+### Данные глифов в памяти
+
+- `image\gpu\glPathMemoryGlyphIndexArrayNV`
+
+<a id="family-buffers-transient"></a>
+### Запись временных буферов
+
+- `image\gpu\sg_seal_buffer`
+- `image\gpu\sg_write_buffer_transient`
+- `image\gpu\sg_write_buffer_unsealed`
+
+<a id="family-buffers-tracking"></a>
+### Учёт выделенной памяти
+
+- `image\gpu\smemtrack_free`
+- `image\gpu\smemtrack_info`
 
 [Все группы операторов](../operators.ru.md) · [Графика и GPU](image-gpu.ru.md)

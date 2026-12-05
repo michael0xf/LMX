@@ -6,34 +6,55 @@ Devices, contexts and surfaces — the Sokol library.
 
 Group: `image\gpu`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_sokol.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_sokol.lmx) |
+| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_sokol.lm3) | Application windows, input, graphics and resource loading. |
 
 <a id="purpose-context"></a>
 ## Devices, contexts and surfaces
 
-Select a device, create a context and connect it to a window or output surface.
+These methods operate on an existing application window: title, icon and display mode, cursor and on-screen keyboard, dimensions and native handles.
 
-- [`image\gpu\sapp_set_icon`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2106)
-- [`image\gpu\sapp_set_mouse_cursor`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2107)
-- [`image\gpu\sapp_set_window_title`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2108)
-- [`image\gpu\sapp_show_keyboard`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2109)
-- [`image\gpu\sapp_show_mouse`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2110)
-- [`image\gpu\sapp_toggle_fullscreen`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2111)
-- [`image\gpu\sapp_unbind_mouse_cursor_image`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2112)
-- [`image\gpu\sapp_userdata`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2113)
-- [`image\gpu\sapp_width`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2114)
-- [`image\gpu\sapp_widthf`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2115)
-- [`image\gpu\sapp_win32_get_hwnd`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2116)
-- [`image\gpu\sapp_x11_get_display`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2117)
-- [`image\gpu\sapp_x11_get_window`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2118)
-- [`image\gpu\sg_d3d11_device`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2240)
-- [`image\gpu\sg_d3d11_device_context`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2241)
-- [`image\gpu\sg_mtl_device`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2298)
-- [`image\gpu\sg_wgpu_device`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2368)
-- [`image\gpu\sglue_environment`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2469)
-- [`image\gpu\sglue_swapchain`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2470)
-- [`image\gpu\sokol_main`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2476)
+For example, change the title with sapp_set_window_title, then toggle full-screen mode with sapp_toggle_fullscreen. Read the resulting dimensions through sapp_width and sapp_height.
+
+<a id="family-context-present"></a>
+### Surfaces and presentation
+
+- `image\gpu\sapp_set_window_title`
+- `image\gpu\sapp_toggle_fullscreen`
+- `image\gpu\sapp_x11_get_window`
+- `image\gpu\sglue_swapchain`
+
+<a id="family-context-binding"></a>
+### Current contexts and native handles
+
+- `image\gpu\sapp_unbind_mouse_cursor_image`
+- `image\gpu\sapp_win32_get_hwnd`
+- `image\gpu\sapp_x11_get_display`
+- `image\gpu\sg_d3d11_device`
+- `image\gpu\sg_d3d11_device_context`
+- `image\gpu\sg_wgpu_device`
+
+<a id="family-context-input"></a>
+### Cursor and input
+
+- `image\gpu\sapp_set_mouse_cursor`
+- `image\gpu\sapp_show_keyboard`
+- `image\gpu\sapp_show_mouse`
+
+<a id="family-context-properties"></a>
+### Window settings and capabilities
+
+- `image\gpu\sapp_set_icon`
+- `image\gpu\sapp_userdata`
+- `image\gpu\sapp_width`
+- `image\gpu\sapp_widthf`
+
+<a id="family-context-environment"></a>
+### Application backend and environment
+
+- `image\gpu\sg_mtl_device`
+- `image\gpu\sglue_environment`
+- `image\gpu\sokol_main`
 
 [All operator groups](../operators.en.md) · [Graphics and GPU](image-gpu.en.md)

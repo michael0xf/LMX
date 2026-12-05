@@ -6,167 +6,208 @@ Drawing and draw lists — the microui and Nuklear libraries.
 
 Group: `ui`.
 
-| Library | Help | Adapters | Catalog |
+Drawing builds commands for lines, shapes, text and images. A path can be accumulated point by point, then stroked or filled; clipping restricts output to the current region. Pass the completed command list to the renderer.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| microui | [Help](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_microui.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_microui.lmx) |
-| Nuklear | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_nuklear.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_nuklear.lmx) |
+| microui | [Help](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_microui.lm3) | Build immediate-mode UI command lists with explicit context and rectangle state. |
+| Nuklear | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_nuklear.lm3) | Build immediate-mode interfaces with explicit contexts, input state and drawing commands; text helpers are also available. |
 
 <a id="purpose-drawing"></a>
 ## Drawing and draw lists
 
-- [`ui\mu_draw_box`](../../docs/core_catalog/catalog/graphics_microui.lmx#L60)
-- [`ui\mu_draw_control_frame`](../../docs/core_catalog/catalog/graphics_microui.lmx#L61)
-- [`ui\mu_draw_control_text`](../../docs/core_catalog/catalog/graphics_microui.lmx#L62)
-- [`ui\mu_draw_icon`](../../docs/core_catalog/catalog/graphics_microui.lmx#L63)
-- [`ui\mu_draw_rect`](../../docs/core_catalog/catalog/graphics_microui.lmx#L64)
-- [`ui\mu_draw_text`](../../docs/core_catalog/catalog/graphics_microui.lmx#L65)
-- [`ui\mu_get_clip_rect`](../../docs/core_catalog/catalog/graphics_microui.lmx#L71)
-- [`ui\mu_pop_clip_rect`](../../docs/core_catalog/catalog/graphics_microui.lmx#L103)
-- [`ui\mu_push_clip_rect`](../../docs/core_catalog/catalog/graphics_microui.lmx#L105)
-- [`ui\mu_rect`](../../docs/core_catalog/catalog/graphics_microui.lmx#L108)
-- [`ui\nk__draw_begin`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L254) — Returns a draw vertex command buffer iterator to iterate over the vertex draw command buffer
-- [`ui\nk__draw_end`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L255)
-- [`ui\nk__draw_list_begin`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L256)
-- [`ui\nk__draw_list_end`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L257)
-- [`ui\nk__draw_list_next`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L258)
-- [`ui\nk__draw_next`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L259)
-- [`ui\nk_button_image`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L290)
-- [`ui\nk_button_image_label`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L291)
-- [`ui\nk_button_image_label_styled`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L292)
-- [`ui\nk_button_image_styled`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L293)
-- [`ui\nk_button_image_text`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L294)
-- [`ui\nk_button_image_text_styled`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L295)
-- [`ui\nk_button_symbol`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L301)
-- [`ui\nk_button_symbol_label`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L302)
-- [`ui\nk_button_symbol_label_styled`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L303)
-- [`ui\nk_button_symbol_styled`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L304)
-- [`ui\nk_button_symbol_text`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L305)
-- [`ui\nk_button_symbol_text_styled`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L306)
-- [`ui\nk_combo_begin_image`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L358)
-- [`ui\nk_combo_begin_image_label`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L359)
-- [`ui\nk_combo_begin_image_text`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L360)
-- [`ui\nk_combo_begin_symbol`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L362)
-- [`ui\nk_combo_begin_symbol_label`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L363)
-- [`ui\nk_combo_begin_symbol_text`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L364)
-- [`ui\nk_combo_item_image_label`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L370)
-- [`ui\nk_combo_item_image_text`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L371)
-- [`ui\nk_combo_item_symbol_label`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L373)
-- [`ui\nk_combo_item_symbol_text`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L374)
-- [`ui\nk_contextual_item_image_label`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L389)
-- [`ui\nk_contextual_item_image_text`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L390)
-- [`ui\nk_contextual_item_symbol_label`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L392)
-- [`ui\nk_contextual_item_symbol_text`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L393)
-- [`ui\nk_draw_image`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L438)
-- [`ui\nk_draw_list_add_image`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L442)
-- [`ui\nk_draw_list_add_text`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L443)
-- [`ui\nk_draw_list_fill_circle`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L448)
-- [`ui\nk_draw_list_fill_poly_convex`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L449)
-- [`ui\nk_draw_list_fill_rect`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L450)
-- [`ui\nk_draw_list_fill_rect_multi_color`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L451)
-- [`ui\nk_draw_list_fill_triangle`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L452)
-- [`ui\nk_draw_list_init`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L454)
-- [`ui\nk_draw_list_path_arc_to`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L455)
-- [`ui\nk_draw_list_path_arc_to_fast`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L456)
-- [`ui\nk_draw_list_path_clear`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L457)
-- [`ui\nk_draw_list_path_curve_to`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L458)
-- [`ui\nk_draw_list_path_fill`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L459)
-- [`ui\nk_draw_list_path_line_to`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L461)
-- [`ui\nk_draw_list_path_rect_to`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L462)
-- [`ui\nk_draw_list_path_stroke`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L463)
-- [`ui\nk_draw_list_push_userdata`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L467)
-- [`ui\nk_draw_list_setup`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L468)
-- [`ui\nk_draw_list_stroke_circle`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L469)
-- [`ui\nk_draw_list_stroke_curve`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L470)
-- [`ui\nk_draw_list_stroke_line`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L471)
-- [`ui\nk_draw_list_stroke_poly_line`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L472)
-- [`ui\nk_draw_list_stroke_rect`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L473)
-- [`ui\nk_draw_list_stroke_triangle`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L474)
-- [`ui\nk_draw_nine_slice`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L475)
-- [`ui\nk_draw_text`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L483)
-- [`ui\nk_fill_arc`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L497)
-- [`ui\nk_fill_circle`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L498)
-- [`ui\nk_fill_polygon`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L499)
-- [`ui\nk_fill_rect`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L500)
-- [`ui\nk_fill_rect_multi_color`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L501)
-- [`ui\nk_fill_triangle`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L502)
-- [`ui\nk_get_null_rect`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L550)
-- [`ui\nk_image`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L576)
-- [`ui\nk_image_color`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L577)
-- [`ui\nk_image_handle`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L578)
-- [`ui\nk_image_id`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L579)
-- [`ui\nk_image_is_subimage`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L580)
-- [`ui\nk_image_ptr`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L581)
-- [`ui\nk_input_any_mouse_click_in_rect`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L586)
-- [`ui\nk_input_has_mouse_click_down_in_rect`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L593)
-- [`ui\nk_input_has_mouse_click_in_button_rect`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L594)
-- [`ui\nk_input_has_mouse_click_in_rect`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L595)
-- [`ui\nk_input_is_mouse_click_down_in_rect`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L599)
-- [`ui\nk_input_is_mouse_click_in_rect`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L600)
-- [`ui\nk_input_is_mouse_hovering_delay_rect`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L602)
-- [`ui\nk_input_is_mouse_hovering_rect`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L603)
-- [`ui\nk_input_is_mouse_hovering_still_delay_clicked_rect`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L604)
-- [`ui\nk_input_is_mouse_hovering_still_delay_rect`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L605)
-- [`ui\nk_input_is_mouse_hovering_still_rect`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L606)
-- [`ui\nk_input_is_mouse_prev_hovering_rect`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L609)
-- [`ui\nk_layout_space_rect_to_local`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L658)
-- [`ui\nk_layout_space_rect_to_screen`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L659)
-- [`ui\nk_link_label_hover_underline`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L666)
-- [`ui\nk_link_label_no_underline`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L667)
-- [`ui\nk_link_label_underline`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L669)
-- [`ui\nk_link_text_hover_underline`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L674)
-- [`ui\nk_link_text_no_underline`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L675)
-- [`ui\nk_link_text_underline`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L677)
-- [`ui\nk_menu_begin_image`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L685)
-- [`ui\nk_menu_begin_image_label`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L686)
-- [`ui\nk_menu_begin_image_text`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L687)
-- [`ui\nk_menu_begin_symbol`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L689)
-- [`ui\nk_menu_begin_symbol_label`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L690)
-- [`ui\nk_menu_begin_symbol_text`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L691)
-- [`ui\nk_menu_item_image_label`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L695)
-- [`ui\nk_menu_item_image_text`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L696)
-- [`ui\nk_menu_item_symbol_label`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L698)
-- [`ui\nk_menu_item_symbol_text`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L699)
-- [`ui\nk_nine_slice_handle`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L705)
-- [`ui\nk_nine_slice_id`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L706)
-- [`ui\nk_nine_slice_is_sub9slice`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L707)
-- [`ui\nk_nine_slice_ptr`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L708)
-- [`ui\nk_push_custom`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L761)
-- [`ui\nk_rect`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L771)
-- [`ui\nk_rect_pos`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L772)
-- [`ui\nk_rect_size`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L773)
-- [`ui\nk_recta`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L774)
-- [`ui\nk_recti`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L775)
-- [`ui\nk_rectiv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L776)
-- [`ui\nk_rectv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L777)
-- [`ui\nk_rule_horizontal`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L799)
-- [`ui\nk_select_image_label`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L801)
-- [`ui\nk_select_image_text`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L802)
-- [`ui\nk_select_symbol_label`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L804)
-- [`ui\nk_select_symbol_text`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L805)
-- [`ui\nk_selectable_image_label`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L807)
-- [`ui\nk_selectable_image_text`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L808)
-- [`ui\nk_selectable_symbol_label`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L810)
-- [`ui\nk_selectable_symbol_text`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L811)
-- [`ui\nk_stroke_arc`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L871)
-- [`ui\nk_stroke_circle`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L872)
-- [`ui\nk_stroke_curve`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L873)
-- [`ui\nk_stroke_line`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L874)
-- [`ui\nk_stroke_polygon`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L875)
-- [`ui\nk_stroke_polyline`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L876)
-- [`ui\nk_stroke_rect`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L877)
-- [`ui\nk_stroke_triangle`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L878)
-- [`ui\nk_style_item_image`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L889)
-- [`ui\nk_style_item_nine_slice`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L890)
-- [`ui\nk_sub9slice_handle`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L908)
-- [`ui\nk_sub9slice_id`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L909)
-- [`ui\nk_sub9slice_ptr`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L910)
-- [`ui\nk_subimage_handle`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L911)
-- [`ui\nk_subimage_id`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L912)
-- [`ui\nk_subimage_ptr`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L913)
-- [`ui\nk_tree_element_image_push_hashed`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L970)
-- [`ui\nk_tree_image_push_hashed`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L977)
-- [`ui\nk_tree_state_image_push`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L984)
-- [`ui\nk_triangle_from_direction`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L987)
-- [`ui\nk_window_get_canvas`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1032)
+### Filled shapes
+
+Operations fill the specified shape with a selected color.
+
+- `ui\mu_draw_box`
+- `ui\mu_draw_rect`
+- `ui\mu_rect`
+- `ui\nk_draw_list_fill_circle`
+- `ui\nk_draw_list_fill_poly_convex`
+- `ui\nk_draw_list_fill_rect`
+- `ui\nk_draw_list_fill_triangle`
+- `ui\nk_fill_circle`
+- `ui\nk_fill_polygon`
+- `ui\nk_fill_rect`
+- `ui\nk_fill_triangle`
+- `ui\nk_get_null_rect`
+- `ui\nk_input_any_mouse_click_in_rect`
+- `ui\nk_input_has_mouse_click_down_in_rect`
+- `ui\nk_input_has_mouse_click_in_rect`
+- `ui\nk_input_is_mouse_click_down_in_rect`
+- `ui\nk_input_is_mouse_click_in_rect`
+- `ui\nk_input_is_mouse_hovering_delay_rect`
+- `ui\nk_input_is_mouse_hovering_rect`
+- `ui\nk_input_is_mouse_hovering_still_delay_clicked_rect`
+- `ui\nk_input_is_mouse_hovering_still_delay_rect`
+- `ui\nk_input_is_mouse_hovering_still_rect`
+- `ui\nk_input_is_mouse_prev_hovering_rect`
+- `ui\nk_layout_space_rect_to_local`
+- `ui\nk_layout_space_rect_to_screen`
+- `ui\nk_rect`
+- `ui\nk_rect_pos`
+- `ui\nk_rect_size`
+- `ui\nk_recta`
+- `ui\nk_recti`
+- `ui\nk_rectiv`
+- `ui\nk_rectv`
+- `ui\nk_triangle_from_direction`
+
+### Command lists and output buffers
+
+Commands are collected in a buffer that the renderer consumes.
+
+- `ui\mu_draw_control_frame`
+- `ui\mu_draw_icon`
+- `ui\nk__draw_begin` — Returns a draw vertex command buffer iterator to iterate over the vertex draw command buffer
+- `ui\nk__draw_end`
+- `ui\nk__draw_list_begin`
+- `ui\nk__draw_list_end`
+- `ui\nk__draw_list_next`
+- `ui\nk__draw_next`
+- `ui\nk_draw_list_init`
+- `ui\nk_draw_list_push_userdata`
+- `ui\nk_draw_list_setup`
+- `ui\nk_push_custom`
+- `ui\nk_rule_horizontal`
+- `ui\nk_window_get_canvas`
+
+### Labels and text output
+
+Text is supplied with its output region and selected appearance.
+
+- `ui\mu_draw_control_text`
+- `ui\mu_draw_text`
+- `ui\nk_contextual_item_symbol_label`
+- `ui\nk_contextual_item_symbol_text`
+- `ui\nk_draw_list_add_text`
+- `ui\nk_draw_text`
+- `ui\nk_link_text_hover_underline`
+- `ui\nk_link_text_no_underline`
+- `ui\nk_link_text_underline`
+
+### Clipping and scrolling
+
+Clipping bounds and scroll offsets determine the visible part of the content.
+
+- `ui\mu_get_clip_rect`
+- `ui\mu_pop_clip_rect`
+- `ui\mu_push_clip_rect`
+
+### Widgets with an image or symbol
+
+These variants supply an image or symbol together with the usual widget data.
+
+- `ui\nk_button_image`
+- `ui\nk_button_image_label`
+- `ui\nk_button_image_label_styled`
+- `ui\nk_button_image_styled`
+- `ui\nk_button_image_text`
+- `ui\nk_button_image_text_styled`
+- `ui\nk_button_symbol`
+- `ui\nk_button_symbol_label`
+- `ui\nk_button_symbol_label_styled`
+- `ui\nk_button_symbol_styled`
+- `ui\nk_button_symbol_text`
+- `ui\nk_button_symbol_text_styled`
+- `ui\nk_combo_begin_image`
+- `ui\nk_combo_begin_image_label`
+- `ui\nk_combo_begin_image_text`
+- `ui\nk_combo_begin_symbol`
+- `ui\nk_combo_begin_symbol_label`
+- `ui\nk_combo_begin_symbol_text`
+- `ui\nk_combo_item_image_label`
+- `ui\nk_combo_item_image_text`
+- `ui\nk_combo_item_symbol_label`
+- `ui\nk_combo_item_symbol_text`
+- `ui\nk_input_has_mouse_click_in_button_rect`
+- `ui\nk_menu_begin_image`
+- `ui\nk_menu_begin_image_label`
+- `ui\nk_menu_begin_image_text`
+- `ui\nk_menu_begin_symbol`
+- `ui\nk_menu_begin_symbol_label`
+- `ui\nk_menu_begin_symbol_text`
+- `ui\nk_menu_item_image_label`
+- `ui\nk_menu_item_image_text`
+- `ui\nk_menu_item_symbol_label`
+- `ui\nk_menu_item_symbol_text`
+- `ui\nk_select_image_label`
+- `ui\nk_select_image_text`
+- `ui\nk_select_symbol_label`
+- `ui\nk_select_symbol_text`
+- `ui\nk_selectable_image_label`
+- `ui\nk_selectable_image_text`
+- `ui\nk_selectable_symbol_label`
+- `ui\nk_selectable_symbol_text`
+- `ui\nk_tree_element_image_push_hashed`
+- `ui\nk_tree_image_push_hashed`
+- `ui\nk_tree_state_image_push`
+
+### Images and subimages
+
+An image refers to a renderer resource; a subimage selects a rectangular region.
+
+- `ui\nk_contextual_item_image_label`
+- `ui\nk_contextual_item_image_text`
+- `ui\nk_draw_image`
+- `ui\nk_draw_list_add_image`
+- `ui\nk_draw_nine_slice`
+- `ui\nk_image`
+- `ui\nk_image_color`
+- `ui\nk_image_handle`
+- `ui\nk_image_id`
+- `ui\nk_image_is_subimage`
+- `ui\nk_image_ptr`
+- `ui\nk_nine_slice_handle`
+- `ui\nk_nine_slice_id`
+- `ui\nk_nine_slice_is_sub9slice`
+- `ui\nk_nine_slice_ptr`
+- `ui\nk_style_item_image`
+- `ui\nk_style_item_nine_slice`
+- `ui\nk_sub9slice_handle`
+- `ui\nk_sub9slice_id`
+- `ui\nk_sub9slice_ptr`
+- `ui\nk_subimage_handle`
+- `ui\nk_subimage_id`
+- `ui\nk_subimage_ptr`
+
+### Colors and conversions
+
+Color operations set components and convert between supported representations.
+
+- `ui\nk_draw_list_fill_rect_multi_color`
+- `ui\nk_fill_rect_multi_color`
+
+### Lines and outlines
+
+Operations specify path points and outline parameters.
+
+- `ui\nk_draw_list_path_arc_to`
+- `ui\nk_draw_list_path_arc_to_fast`
+- `ui\nk_draw_list_path_clear`
+- `ui\nk_draw_list_path_curve_to`
+- `ui\nk_draw_list_path_fill`
+- `ui\nk_draw_list_path_line_to`
+- `ui\nk_draw_list_path_rect_to`
+- `ui\nk_draw_list_path_stroke`
+- `ui\nk_draw_list_stroke_circle`
+- `ui\nk_draw_list_stroke_curve`
+- `ui\nk_draw_list_stroke_line`
+- `ui\nk_draw_list_stroke_poly_line`
+- `ui\nk_draw_list_stroke_rect`
+- `ui\nk_draw_list_stroke_triangle`
+- `ui\nk_fill_arc`
+- `ui\nk_link_label_hover_underline`
+- `ui\nk_link_label_no_underline`
+- `ui\nk_link_label_underline`
+- `ui\nk_stroke_arc`
+- `ui\nk_stroke_circle`
+- `ui\nk_stroke_curve`
+- `ui\nk_stroke_line`
+- `ui\nk_stroke_polygon`
+- `ui\nk_stroke_polyline`
+- `ui\nk_stroke_rect`
+- `ui\nk_stroke_triangle`
 
 [All operator groups](../operators.en.md) · [User interfaces](ui.en.md)

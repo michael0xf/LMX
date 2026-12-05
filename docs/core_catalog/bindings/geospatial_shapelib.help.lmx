@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_geospatial_shapelib:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_geospatial_shapelib:
         []char: version "1.6.3"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Схема таблицы DBF"
+            []char: summary "Чтение и запись shapefile и их таблиц атрибутов DBF через явные дескрипторы."
+            []char: operation "Проверка DBF-таблицы со схемой ровно из двух полей."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

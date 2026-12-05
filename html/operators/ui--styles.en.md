@@ -6,81 +6,92 @@ Styles and colors — the microui and Nuklear libraries.
 
 Group: `ui`.
 
-| Library | Help | Adapters | Catalog |
+A style stores colors, dimensions, padding and widget appearance. Set a persistent theme in interface state; apply temporary changes with a push/pop pair around the affected widgets.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| microui | [Help](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_microui.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_microui.lmx) |
-| Nuklear | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_nuklear.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_nuklear.lmx) |
+| microui | [Help](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_microui.lm3) | Build immediate-mode UI command lists with explicit context and rectangle state. |
+| Nuklear | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_nuklear.lm3) | Build immediate-mode interfaces with explicit contexts, input state and drawing commands; text helpers are also available. |
 
 <a id="purpose-styles"></a>
 ## Styles and colors
 
-- [`ui\mu_color`](../../docs/core_catalog/catalog/graphics_microui.lmx#L59)
-- [`ui\nk_color_cf`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L330)
-- [`ui\nk_color_d`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L331)
-- [`ui\nk_color_dv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L332)
-- [`ui\nk_color_f`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L333)
-- [`ui\nk_color_fv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L334)
-- [`ui\nk_color_hex_rgb`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L335)
-- [`ui\nk_color_hex_rgba`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L336)
-- [`ui\nk_color_hsv_b`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L337)
-- [`ui\nk_color_hsv_bv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L338)
-- [`ui\nk_color_hsv_f`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L339)
-- [`ui\nk_color_hsv_fv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L340)
-- [`ui\nk_color_hsv_i`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L341)
-- [`ui\nk_color_hsv_iv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L342)
-- [`ui\nk_color_hsva_b`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L343)
-- [`ui\nk_color_hsva_bv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L344)
-- [`ui\nk_color_hsva_f`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L345)
-- [`ui\nk_color_hsva_fv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L346)
-- [`ui\nk_color_hsva_i`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L347)
-- [`ui\nk_color_hsva_iv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L348)
-- [`ui\nk_color_u32`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L352)
-- [`ui\nk_colorf_hsva_f`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L353)
-- [`ui\nk_colorf_hsva_fv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L354)
-- [`ui\nk_hsv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L561)
-- [`ui\nk_hsv_bv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L562)
-- [`ui\nk_hsv_f`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L563)
-- [`ui\nk_hsv_fv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L564)
-- [`ui\nk_hsv_iv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L565)
-- [`ui\nk_hsva`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L566)
-- [`ui\nk_hsva_bv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L567)
-- [`ui\nk_hsva_colorf`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L568)
-- [`ui\nk_hsva_colorfv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L569)
-- [`ui\nk_hsva_f`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L570)
-- [`ui\nk_hsva_fv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L571)
-- [`ui\nk_hsva_iv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L572)
-- [`ui\nk_rgb`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L780)
-- [`ui\nk_rgb_bv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L781)
-- [`ui\nk_rgb_cf`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L782)
-- [`ui\nk_rgb_f`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L783)
-- [`ui\nk_rgb_factor`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L784)
-- [`ui\nk_rgb_fv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L785)
-- [`ui\nk_rgb_hex`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L786)
-- [`ui\nk_rgb_iv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L787)
-- [`ui\nk_rgba`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L788)
-- [`ui\nk_rgba_bv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L789)
-- [`ui\nk_rgba_cf`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L790)
-- [`ui\nk_rgba_f`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L791)
-- [`ui\nk_rgba_fv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L792)
-- [`ui\nk_rgba_hex`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L793)
-- [`ui\nk_rgba_iv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L794)
-- [`ui\nk_rgba_u32`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L795)
-- [`ui\nk_style_default`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L883)
-- [`ui\nk_style_from_table`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L884)
-- [`ui\nk_style_get_color_by_name`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L885)
-- [`ui\nk_style_item_color`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L887)
-- [`ui\nk_style_load_all_cursors`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L891)
-- [`ui\nk_style_load_cursor`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L892)
-- [`ui\nk_style_pop_color`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L893)
-- [`ui\nk_style_pop_flags`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L894)
-- [`ui\nk_style_pop_float`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L895)
-- [`ui\nk_style_pop_style_item`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L897)
-- [`ui\nk_style_pop_vec2`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L898)
-- [`ui\nk_style_push_color`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L899)
-- [`ui\nk_style_push_flags`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L900)
-- [`ui\nk_style_push_float`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L901)
-- [`ui\nk_style_push_style_item`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L903)
-- [`ui\nk_style_push_vec2`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L904)
-- [`ui\nk_style_set_cursor`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L905)
+### Colors and conversions
+
+Color operations set components and convert between supported representations.
+
+- `ui\mu_color`
+- `ui\nk_color_cf`
+- `ui\nk_color_d`
+- `ui\nk_color_dv`
+- `ui\nk_color_f`
+- `ui\nk_color_fv`
+- `ui\nk_color_hex_rgb`
+- `ui\nk_color_hex_rgba`
+- `ui\nk_color_hsv_b`
+- `ui\nk_color_hsv_bv`
+- `ui\nk_color_hsv_f`
+- `ui\nk_color_hsv_fv`
+- `ui\nk_color_hsv_i`
+- `ui\nk_color_hsv_iv`
+- `ui\nk_color_hsva_b`
+- `ui\nk_color_hsva_bv`
+- `ui\nk_color_hsva_f`
+- `ui\nk_color_hsva_fv`
+- `ui\nk_color_hsva_i`
+- `ui\nk_color_hsva_iv`
+- `ui\nk_color_u32`
+- `ui\nk_colorf_hsva_f`
+- `ui\nk_colorf_hsva_fv`
+- `ui\nk_hsv`
+- `ui\nk_hsv_bv`
+- `ui\nk_hsv_f`
+- `ui\nk_hsv_fv`
+- `ui\nk_hsv_iv`
+- `ui\nk_hsva`
+- `ui\nk_hsva_bv`
+- `ui\nk_hsva_colorf`
+- `ui\nk_hsva_colorfv`
+- `ui\nk_hsva_f`
+- `ui\nk_hsva_fv`
+- `ui\nk_hsva_iv`
+- `ui\nk_rgb`
+- `ui\nk_rgb_bv`
+- `ui\nk_rgb_cf`
+- `ui\nk_rgb_f`
+- `ui\nk_rgb_factor`
+- `ui\nk_rgb_fv`
+- `ui\nk_rgb_hex`
+- `ui\nk_rgb_iv`
+- `ui\nk_rgba`
+- `ui\nk_rgba_bv`
+- `ui\nk_rgba_cf`
+- `ui\nk_rgba_f`
+- `ui\nk_rgba_fv`
+- `ui\nk_rgba_hex`
+- `ui\nk_rgba_iv`
+- `ui\nk_rgba_u32`
+- `ui\nk_style_get_color_by_name`
+- `ui\nk_style_item_color`
+- `ui\nk_style_pop_color`
+- `ui\nk_style_push_color`
+
+### Style state
+
+Style settings apply to subsequent widgets; temporary changes form push/pop pairs.
+
+- `ui\nk_style_default`
+- `ui\nk_style_from_table`
+- `ui\nk_style_load_all_cursors`
+- `ui\nk_style_load_cursor`
+- `ui\nk_style_pop_flags`
+- `ui\nk_style_pop_float`
+- `ui\nk_style_pop_style_item`
+- `ui\nk_style_pop_vec2`
+- `ui\nk_style_push_flags`
+- `ui\nk_style_push_float`
+- `ui\nk_style_push_style_item`
+- `ui\nk_style_push_vec2`
+- `ui\nk_style_set_cursor`
 
 [All operator groups](../operators.en.md) · [User interfaces](ui.en.md)

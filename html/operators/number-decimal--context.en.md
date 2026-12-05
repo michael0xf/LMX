@@ -6,80 +6,30 @@ Contexts, memory and diagnostics — the decNumber and mpdecimal libraries.
 
 Group: `number\decimal`.
 
-| Library | Help | Adapters | Catalog |
+Prepare the context before calculating: choose precision, exponent limits, rounding and error handling. After an operation, read accumulated status flags, save them or clear them before the next calculation sequence.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| decNumber | [Help](../../docs/core_catalog/bindings/base_decnumber.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_decnumber.lm3) | [Catalog](../../docs/core_catalog/catalog/base_decnumber.lmx) |
-| mpdecimal | [Help](../../docs/core_catalog/bindings/base_mpdecimal.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_mpdecimal.lm3) | [Catalog](../../docs/core_catalog/catalog/base_mpdecimal.lmx) |
+| decNumber | [Help](../../docs/core_catalog/bindings/base_decnumber.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_decnumber.lm3) | Decimal arithmetic with explicit precision, rounding and status contexts. |
+| mpdecimal | [Help](../../docs/core_catalog/bindings/base_mpdecimal.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_mpdecimal.lm3) | Arbitrary-precision decimal arithmetic controlled by explicit rounding and status contexts. |
 
 <a id="purpose-context"></a>
 ## Contexts, memory and diagnostics
 
-- [`number\decimal\decContextClearStatus`](../../docs/core_catalog/catalog/base_decnumber.lmx#L111)
-- [`number\decimal\decContextDefault`](../../docs/core_catalog/catalog/base_decnumber.lmx#L112)
-- [`number\decimal\decContextRestoreStatus`](../../docs/core_catalog/catalog/base_decnumber.lmx#L115)
-- [`number\decimal\decContextSaveStatus`](../../docs/core_catalog/catalog/base_decnumber.lmx#L116)
-- [`number\decimal\decContextTestSavedStatus`](../../docs/core_catalog/catalog/base_decnumber.lmx#L124)
-- [`number\decimal\decContextTestStatus`](../../docs/core_catalog/catalog/base_decnumber.lmx#L125)
-- [`number\decimal\decDoubleCopy`](../../docs/core_catalog/catalog/base_decnumber.lmx#L137)
-- [`number\decimal\decDoubleCopyAbs`](../../docs/core_catalog/catalog/base_decnumber.lmx#L138)
-- [`number\decimal\decDoubleCopyNegate`](../../docs/core_catalog/catalog/base_decnumber.lmx#L139)
-- [`number\decimal\decDoubleDigits`](../../docs/core_catalog/catalog/base_decnumber.lmx#L141)
-- [`number\decimal\decDoubleRadix`](../../docs/core_catalog/catalog/base_decnumber.lmx#L183)
-- [`number\decimal\decDoubleVersion`](../../docs/core_catalog/catalog/base_decnumber.lmx#L207)
-- [`number\decimal\decNumberCopy`](../../docs/core_catalog/catalog/base_decnumber.lmx#L219)
-- [`number\decimal\decNumberCopyAbs`](../../docs/core_catalog/catalog/base_decnumber.lmx#L220)
-- [`number\decimal\decNumberCopyNegate`](../../docs/core_catalog/catalog/base_decnumber.lmx#L221)
-- [`number\decimal\decNumberVersion`](../../docs/core_catalog/catalog/base_decnumber.lmx#L279)
-- [`number\decimal\decQuadCopy`](../../docs/core_catalog/catalog/base_decnumber.lmx#L294)
-- [`number\decimal\decQuadCopyAbs`](../../docs/core_catalog/catalog/base_decnumber.lmx#L295)
-- [`number\decimal\decQuadCopyNegate`](../../docs/core_catalog/catalog/base_decnumber.lmx#L296)
-- [`number\decimal\decQuadDigits`](../../docs/core_catalog/catalog/base_decnumber.lmx#L298)
-- [`number\decimal\decQuadRadix`](../../docs/core_catalog/catalog/base_decnumber.lmx#L339)
-- [`number\decimal\decQuadVersion`](../../docs/core_catalog/catalog/base_decnumber.lmx#L362)
-- [`number\decimal\decSingleRadix`](../../docs/core_catalog/catalog/base_decnumber.lmx#L374)
-- [`number\decimal\decSingleVersion`](../../docs/core_catalog/catalog/base_decnumber.lmx#L384)
-- [`number\decimal\mpd_alloc`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L68)
-- [`number\decimal\mpd_basiccontext`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L72)
-- [`number\decimal\mpd_calloc`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L73)
-- [`number\decimal\mpd_callocfunc_em`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L75)
-- [`number\decimal\mpd_clear_flags`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L81)
-- [`number\decimal\mpd_copy`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L89)
-- [`number\decimal\mpd_copy_abs`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L90)
-- [`number\decimal\mpd_copy_flags`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L91)
-- [`number\decimal\mpd_copy_negate`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L92)
-- [`number\decimal\mpd_defaultcontext`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L94)
-- [`number\decimal\mpd_del`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L95)
-- [`number\decimal\mpd_dflt_traphandler`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L96)
-- [`number\decimal\mpd_etiny`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L109)
-- [`number\decimal\mpd_etop`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L110)
-- [`number\decimal\mpd_init`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L139)
-- [`number\decimal\mpd_lsd`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L170)
-- [`number\decimal\mpd_msd`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L182)
-- [`number\decimal\mpd_msword`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L183)
-- [`number\decimal\mpd_new`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L191)
-- [`number\decimal\mpd_qcopy`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L217)
-- [`number\decimal\mpd_qcopy_abs`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L218)
-- [`number\decimal\mpd_qcopy_cxx`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L219)
-- [`number\decimal\mpd_qcopy_negate`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L220)
-- [`number\decimal\mpd_qcopy_sign`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L221)
-- [`number\decimal\mpd_qncopy`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L266)
-- [`number\decimal\mpd_qnew`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L267)
-- [`number\decimal\mpd_qnew_size`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L268)
-- [`number\decimal\mpd_qresize`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L282)
-- [`number\decimal\mpd_qresize_zero`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L283)
-- [`number\decimal\mpd_radix`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L328)
-- [`number\decimal\mpd_realloc`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L329)
-- [`number\decimal\mpd_resize`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L335)
-- [`number\decimal\mpd_resize_zero`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L336)
-- [`number\decimal\mpd_sh_alloc`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L366)
-- [`number\decimal\mpd_sizeinbase`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L373)
-- [`number\decimal\mpd_trail_zeros`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L393)
-- [`number\decimal\mpd_validate_lconv`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L397)
-- [`number\decimal\mpd_version`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L398)
-- [`number\decimal\mpd_word_digits`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L399)
+
+<a id="family-context"></a>
+### Context and state
+
+- `number\decimal\decContextZeroStatus`
+- `number\decimal\decContextClearStatus`
+- `number\decimal\decContextDefault`
+- `number\decimal\decContextRestoreStatus`
+- `number\decimal\decContextSaveStatus`
+- `number\decimal\decContextTestSavedStatus`
+- `number\decimal\decContextTestStatus`
 
 <a id="example-capi_29b390a260c00729"></a>
-### Example: `number\decimal\decContextTestSavedStatus`
+#### Example: `number\decimal\decContextTestSavedStatus`
 
 Check whether a saved status word contains any bits selected by a mask.
 
@@ -104,10 +54,69 @@ The prepared request contains these native arguments:
 
 The example check expects: `1`.
 
-[Example and result check](../../docs/core_catalog/bindings/base_decnumber.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/base_decnumber.help.lmx#L48) · [LMX test](../../docs/core_catalog/bindings/base_decnumber.help.lmx#L65)
+
+
+<a id="family-decimal64"></a>
+### decimal64 format
+
+- `number\decimal\decDoubleCopy`
+- `number\decimal\decDoubleCopyAbs`
+- `number\decimal\decDoubleCopyNegate`
+- `number\decimal\decDoubleDigits`
+- `number\decimal\decDoubleRadix`
+- `number\decimal\decDoubleVersion`
+
+
+<a id="family-precision"></a>
+### Configurable precision
+
+- `number\decimal\decNumberCopy`
+- `number\decimal\decNumberCopyAbs`
+- `number\decimal\decNumberCopyNegate`
+- `number\decimal\decNumberVersion`
+- `number\decimal\mpd_alloc`
+- `number\decimal\mpd_basiccontext`
+- `number\decimal\mpd_calloc`
+- `number\decimal\mpd_callocfunc_em`
+- `number\decimal\mpd_clear_flags`
+- `number\decimal\mpd_copy`
+- `number\decimal\mpd_copy_abs`
+- `number\decimal\mpd_copy_flags`
+- `number\decimal\mpd_copy_negate`
+- `number\decimal\mpd_defaultcontext`
+- `number\decimal\mpd_del`
+- `number\decimal\mpd_dflt_traphandler`
+- `number\decimal\mpd_etiny`
+- `number\decimal\mpd_etop`
+- `number\decimal\mpd_init`
+- `number\decimal\mpd_lsd`
+- `number\decimal\mpd_msd`
+- `number\decimal\mpd_msword`
+- `number\decimal\mpd_new`
+- `number\decimal\mpd_qcopy`
+- `number\decimal\mpd_qcopy_abs`
+- `number\decimal\mpd_qcopy_cxx`
+- `number\decimal\mpd_qcopy_negate`
+- `number\decimal\mpd_qcopy_sign`
+- `number\decimal\mpd_qncopy`
+- `number\decimal\mpd_qnew`
+- `number\decimal\mpd_qnew_size`
+- `number\decimal\mpd_qresize`
+- `number\decimal\mpd_qresize_zero`
+- `number\decimal\mpd_radix`
+- `number\decimal\mpd_realloc`
+- `number\decimal\mpd_resize`
+- `number\decimal\mpd_resize_zero`
+- `number\decimal\mpd_sh_alloc`
+- `number\decimal\mpd_sizeinbase`
+- `number\decimal\mpd_trail_zeros`
+- `number\decimal\mpd_validate_lconv`
+- `number\decimal\mpd_version`
+- `number\decimal\mpd_word_digits`
 
 <a id="example-capi_f065b1982630f0cd"></a>
-### Example: `number\decimal\mpd_radix`
+#### Example: `number\decimal\mpd_radix`
 
 Query the arithmetic radix.
 
@@ -125,6 +134,25 @@ Examples:
 
 The example check expects: `10`.
 
-[Example and result check](../../docs/core_catalog/bindings/base_mpdecimal.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/base_mpdecimal.help.lmx#L45) · [LMX test](../../docs/core_catalog/bindings/base_mpdecimal.help.lmx#L62)
+
+
+<a id="family-decimal128"></a>
+### decimal128 format
+
+- `number\decimal\decQuadCopy`
+- `number\decimal\decQuadCopyAbs`
+- `number\decimal\decQuadCopyNegate`
+- `number\decimal\decQuadDigits`
+- `number\decimal\decQuadRadix`
+- `number\decimal\decQuadVersion`
+
+
+<a id="family-decimal32"></a>
+### decimal32 format
+
+- `number\decimal\decSingleRadix`
+- `number\decimal\decSingleVersion`
+
 
 [All operator groups](../operators.en.md) · [Decimal arithmetic](number-decimal.en.md)

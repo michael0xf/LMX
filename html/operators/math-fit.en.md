@@ -6,24 +6,32 @@ Curve fitting — the CMinpack and CMPFIT libraries.
 
 Group: `math\fit`.
 
-| Library | Help | Adapters | Catalog |
+Provide an initial estimate and a residual method for parameter fitting. `lmdif` and `lmder` solve nonlinear least-squares problems; `hybrd` and `hybrj` find a system's root. Jacobian variants receive that matrix from the application.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| CMPFIT | [Help](../../docs/core_catalog/bindings/base_cmpfit.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_cmpfit.lm3) | [Catalog](../../docs/core_catalog/catalog/base_cmpfit.lmx) |
-| CMinpack | [Help](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx) | [Adapters](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx) |
+| CMPFIT | [Help](../../docs/core_catalog/bindings/base_cmpfit.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_cmpfit.lm3) | Levenberg-Marquardt fitting of residual functions with parameter bounds and fit diagnostics. |
+| CMinpack | [Help](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx) | [Adapters](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3) | MINPACK nonlinear least-squares and root-finding routines, including a scaled norm that avoids unnecessary floating-point overflow and underflow. |
 
 ## Contents
 
-- [Model parameter fitting](#purpose-fit)
+- [Parameter fitting and system roots](#purpose-fit)
 - [Parameters and workspace](#purpose-configuration)
 
 <a id="purpose-fit"></a>
-## Model parameter fitting
+## Parameter fitting and system roots
 
-- [`math\fit\lmder`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L67)
-- [`math\fit\lmder1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L68)
-- [`math\fit\lmdif`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L69)
-- [`math\fit\lmdif1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L70)
-- [`math\fit\mpfit`](../../docs/core_catalog/catalog/base_cmpfit.lmx#L45)
+- `math\fit\lmstr1`
+- `math\fit\lmstr`
+- `math\fit\hybrj1`
+- `math\fit\hybrj`
+- `math\fit\hybrd1`
+- `math\fit\hybrd`
+- `math\fit\lmder`
+- `math\fit\lmder1`
+- `math\fit\lmdif`
+- `math\fit\lmdif1`
+- `math\fit\mpfit`
 
 <a id="example-capi_093ab4309a828439"></a>
 ### Example: `math\fit\mpfit`
@@ -61,32 +69,29 @@ Conditions of this example:
 
 The example check expects: `-17`.
 
-[Example and result check](../../docs/core_catalog/bindings/base_cmpfit.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/base_cmpfit.help.lmx#L73) · [LMX test](../../docs/core_catalog/bindings/base_cmpfit.help.lmx#L90)
+
 
 <a id="purpose-configuration"></a>
 ## Parameters and workspace
 
-- [`math\fit\chkder`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L50)
-- [`math\fit\covar`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L56)
-- [`math\fit\covar1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L57)
-- [`math\fit\dogleg`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L58)
-- [`math\fit\dpmpar`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L59)
-- [`math\fit\enorm`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L60)
-- [`math\fit\fdjac1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L61)
-- [`math\fit\fdjac2`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L62)
-- [`math\fit\hybrd`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L63)
-- [`math\fit\hybrd1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L64)
-- [`math\fit\hybrj`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L65)
-- [`math\fit\hybrj1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L66)
-- [`math\fit\lmpar`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L71)
-- [`math\fit\lmstr`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L72)
-- [`math\fit\lmstr1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L73)
-- [`math\fit\qform`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L74)
-- [`math\fit\qrfac`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L75)
-- [`math\fit\qrsolv`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L76)
-- [`math\fit\r1mpyq`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L77)
-- [`math\fit\r1updt`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L78)
-- [`math\fit\rwupdt`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L79)
+Workspace size depends on the number of parameters and residuals. Tolerances define stopping conditions, and a completion code describes the fit's outcome.
+
+- `math\fit\chkder`
+- `math\fit\covar`
+- `math\fit\covar1`
+- `math\fit\dogleg`
+- `math\fit\dpmpar`
+- `math\fit\enorm`
+- `math\fit\fdjac1`
+- `math\fit\fdjac2`
+- `math\fit\lmpar`
+- `math\fit\qform`
+- `math\fit\qrfac`
+- `math\fit\qrsolv`
+- `math\fit\r1mpyq`
+- `math\fit\r1updt`
+- `math\fit\rwupdt`
 
 <a id="example-capi_a3b86c2a6774e584"></a>
 ### Example: `math\fit\enorm`
@@ -119,6 +124,7 @@ Conditions of this example:
 
 The example check expects: `5.0`.
 
-[Example and result check](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx#L49) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx#L66)
+
 
 [All operator groups](../operators.en.md)

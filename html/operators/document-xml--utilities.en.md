@@ -6,87 +6,100 @@ Memory, errors and options — the libxml2 library.
 
 Group: `document\xml`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx) |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | XML parsing, creation and editing, XPath queries and document validation. |
 
 <a id="purpose-utilities"></a>
 ## Memory, errors and options
 
-- [`document\xml\xmlCleanupMemory`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L437)
-- [`document\xml\xmlCopyError`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L454)
-- [`document\xml\xmlDictCleanup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L544)
-- [`document\xml\xmlDictCreate`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L545)
-- [`document\xml\xmlDictCreateSub`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L546)
-- [`document\xml\xmlDictExists`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L547)
-- [`document\xml\xmlDictFree`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L548)
-- [`document\xml\xmlDictGetUsage`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L549)
-- [`document\xml\xmlDictLookup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L550)
-- [`document\xml\xmlDictOwns`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L551)
-- [`document\xml\xmlDictQLookup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L552)
-- [`document\xml\xmlDictReference`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L553)
-- [`document\xml\xmlDictSetLimit`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L554)
-- [`document\xml\xmlDictSize`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L555)
-- [`document\xml\xmlFormatError`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L585)
-- [`document\xml\xmlGcMemGet`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L619)
-- [`document\xml\xmlGcMemSetup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L620)
-- [`document\xml\xmlGetLastError`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L639)
-- [`document\xml\xmlHashAdd`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L654)
-- [`document\xml\xmlHashAdd2`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L655)
-- [`document\xml\xmlHashAdd3`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L656)
-- [`document\xml\xmlHashAddEntry`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L657)
-- [`document\xml\xmlHashAddEntry2`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L658)
-- [`document\xml\xmlHashAddEntry3`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L659)
-- [`document\xml\xmlHashCopy`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L661)
-- [`document\xml\xmlHashCopySafe`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L662)
-- [`document\xml\xmlHashCreate`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L663)
-- [`document\xml\xmlHashCreateDict`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L664)
-- [`document\xml\xmlHashDefaultDeallocator`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L666)
-- [`document\xml\xmlHashFree`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L667)
-- [`document\xml\xmlHashLookup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L668)
-- [`document\xml\xmlHashLookup2`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L669)
-- [`document\xml\xmlHashLookup3`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L670)
-- [`document\xml\xmlHashQLookup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L671)
-- [`document\xml\xmlHashQLookup2`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L672)
-- [`document\xml\xmlHashQLookup3`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L673)
-- [`document\xml\xmlHashRemoveEntry`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L674)
-- [`document\xml\xmlHashRemoveEntry2`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L675)
-- [`document\xml\xmlHashRemoveEntry3`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L676)
-- [`document\xml\xmlHashScan`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L677)
-- [`document\xml\xmlHashScan3`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L678)
-- [`document\xml\xmlHashScanFull`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L679)
-- [`document\xml\xmlHashScanFull3`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L680)
-- [`document\xml\xmlHashSize`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L683)
-- [`document\xml\xmlHashUpdateEntry`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L684)
-- [`document\xml\xmlHashUpdateEntry2`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L685)
-- [`document\xml\xmlHashUpdateEntry3`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L686)
-- [`document\xml\xmlInitMemory`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L695)
-- [`document\xml\xmlInitializeDict`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L701)
-- [`document\xml\xmlMallocAtomicLoc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L775)
-- [`document\xml\xmlMallocLoc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L777)
-- [`document\xml\xmlMemBlocks`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L778)
-- [`document\xml\xmlMemDisplay`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L779)
-- [`document\xml\xmlMemDisplayLast`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L780)
-- [`document\xml\xmlMemFree`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L781)
-- [`document\xml\xmlMemGet`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L782)
-- [`document\xml\xmlMemMalloc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L783)
-- [`document\xml\xmlMemRealloc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L784)
-- [`document\xml\xmlMemSetup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L785)
-- [`document\xml\xmlMemShow`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L786)
-- [`document\xml\xmlMemSize`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L787)
-- [`document\xml\xmlMemStrdupLoc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L788)
-- [`document\xml\xmlMemUsed`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L789)
-- [`document\xml\xmlMemoryStrdup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L791)
-- [`document\xml\xmlModuleClose`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L792)
-- [`document\xml\xmlModuleFree`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L793)
-- [`document\xml\xmlModuleOpen`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L794)
-- [`document\xml\xmlModuleSymbol`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L795)
-- [`document\xml\xmlReallocLoc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1039)
-- [`document\xml\xmlResetError`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1097)
-- [`document\xml\xmlResetLastError`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1098)
-- [`document\xml\xmlSetGenericErrorFunc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1247)
-- [`document\xml\xmlSetStructuredErrorFunc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1252)
-- [`document\xml\xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1462)
-- [`document\xml\xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1463)
+Dictionaries intern names, hash tables associate keys with data, and error handlers deliver diagnostics. Release objects through the API that created them.
+
+### Interned names
+
+- `document\xml\xmlDictCleanup`
+- `document\xml\xmlDictCreate`
+- `document\xml\xmlDictCreateSub`
+- `document\xml\xmlDictExists`
+- `document\xml\xmlDictFree`
+- `document\xml\xmlDictGetUsage`
+- `document\xml\xmlDictLookup`
+- `document\xml\xmlDictOwns`
+- `document\xml\xmlDictQLookup`
+- `document\xml\xmlDictReference`
+- `document\xml\xmlDictSetLimit`
+- `document\xml\xmlDictSize`
+
+### Hash tables
+
+- `document\xml\xmlHashAdd`
+- `document\xml\xmlHashAdd2`
+- `document\xml\xmlHashAdd3`
+- `document\xml\xmlHashAddEntry`
+- `document\xml\xmlHashAddEntry2`
+- `document\xml\xmlHashAddEntry3`
+- `document\xml\xmlHashCopy`
+- `document\xml\xmlHashCopySafe`
+- `document\xml\xmlHashCreate`
+- `document\xml\xmlHashCreateDict`
+- `document\xml\xmlHashDefaultDeallocator`
+- `document\xml\xmlHashFree`
+- `document\xml\xmlHashLookup`
+- `document\xml\xmlHashLookup2`
+- `document\xml\xmlHashLookup3`
+- `document\xml\xmlHashQLookup`
+- `document\xml\xmlHashQLookup2`
+- `document\xml\xmlHashQLookup3`
+- `document\xml\xmlHashRemoveEntry`
+- `document\xml\xmlHashRemoveEntry2`
+- `document\xml\xmlHashRemoveEntry3`
+- `document\xml\xmlHashScan`
+- `document\xml\xmlHashScan3`
+- `document\xml\xmlHashScanFull`
+- `document\xml\xmlHashScanFull3`
+- `document\xml\xmlHashSize`
+- `document\xml\xmlHashUpdateEntry`
+- `document\xml\xmlHashUpdateEntry2`
+- `document\xml\xmlHashUpdateEntry3`
+
+### Memory allocation and accounting
+
+- `document\xml\xmlCleanupMemory`
+- `document\xml\xmlGcMemGet`
+- `document\xml\xmlGcMemSetup`
+- `document\xml\xmlInitMemory`
+- `document\xml\xmlMallocAtomicLoc`
+- `document\xml\xmlMallocLoc`
+- `document\xml\xmlMemBlocks`
+- `document\xml\xmlMemDisplay`
+- `document\xml\xmlMemDisplayLast`
+- `document\xml\xmlMemFree`
+- `document\xml\xmlMemGet`
+- `document\xml\xmlMemMalloc`
+- `document\xml\xmlMemRealloc`
+- `document\xml\xmlMemSetup`
+- `document\xml\xmlMemShow`
+- `document\xml\xmlMemSize`
+- `document\xml\xmlMemStrdupLoc`
+- `document\xml\xmlMemUsed`
+- `document\xml\xmlMemoryStrdup`
+- `document\xml\xmlModuleFree`
+- `document\xml\xmlReallocLoc`
+
+### Diagnostics
+
+- `document\xml\xmlCopyError`
+- `document\xml\xmlFormatError`
+- `document\xml\xmlGetLastError`
+- `document\xml\xmlInitializeDict`
+- `document\xml\xmlModuleClose`
+- `document\xml\xmlModuleOpen`
+- `document\xml\xmlModuleSymbol`
+- `document\xml\xmlResetError`
+- `document\xml\xmlResetLastError`
+- `document\xml\xmlSetGenericErrorFunc`
+- `document\xml\xmlSetStructuredErrorFunc`
+- `document\xml\xmlThrDefSetGenericErrorFunc`
+- `document\xml\xmlThrDefSetStructuredErrorFunc`
 
 [All operator groups](../operators.en.md) · [XML documents](document-xml.en.md)

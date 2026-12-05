@@ -6,97 +6,128 @@
 
 Группа: `ui`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Элемент управления получает текущее состояние и возвращает результат взаимодействия. Разместите его в активном окне или контейнере, передайте редактируемое значение и обработайте изменение; выпадающие списки и popup добавляют собственную область содержимого.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| microui | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_microui.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_microui.lmx) |
-| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_nuklear.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_nuklear.lmx) |
+| microui | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_microui.lm3) | Построение списков UI-команд с явным контекстом и состоянием прямоугольников. |
+| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_nuklear.lm3) | Построение immediate-mode интерфейсов с явными контекстами, состоянием ввода и командами рисования. |
 
 <a id="purpose-widgets"></a>
 ## Элементы управления
 
-- [`ui\mu_begin_treenode_ex`](../../docs/core_catalog/catalog/graphics_microui.lmx#L50)
-- [`ui\mu_button_ex`](../../docs/core_catalog/catalog/graphics_microui.lmx#L55)
-- [`ui\mu_checkbox`](../../docs/core_catalog/catalog/graphics_microui.lmx#L57)
-- [`ui\mu_end_treenode`](../../docs/core_catalog/catalog/graphics_microui.lmx#L69)
-- [`ui\mu_header_ex`](../../docs/core_catalog/catalog/graphics_microui.lmx#L76)
-- [`ui\mu_number_ex`](../../docs/core_catalog/catalog/graphics_microui.lmx#L98)
-- [`ui\mu_slider_ex`](../../docs/core_catalog/catalog/graphics_microui.lmx#L112)
-- [`ui\mu_update_control`](../../docs/core_catalog/catalog/graphics_microui.lmx#L118)
-- [`ui\nk_button_color`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L289)
-- [`ui\nk_button_pop_behavior`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L298)
-- [`ui\nk_button_push_behavior`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L299)
-- [`ui\nk_button_set_behavior`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L300)
-- [`ui\nk_chart_add_slot`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L309)
-- [`ui\nk_chart_add_slot_colored`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L310)
-- [`ui\nk_chart_begin`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L311)
-- [`ui\nk_chart_begin_colored`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L312)
-- [`ui\nk_chart_end`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L313)
-- [`ui\nk_chart_push`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L314)
-- [`ui\nk_chart_push_slot`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L317)
-- [`ui\nk_color_pick`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L349)
-- [`ui\nk_color_picker`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L350)
-- [`ui\nk_combo`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L355)
-- [`ui\nk_combo_begin_color`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L357)
-- [`ui\nk_combo_callback`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L367)
-- [`ui\nk_combo_close`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L368)
-- [`ui\nk_combo_end`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L369)
-- [`ui\nk_combo_separator`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L376)
-- [`ui\nk_combobox`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L378)
-- [`ui\nk_combobox_callback`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L379)
-- [`ui\nk_combobox_separator`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L380)
-- [`ui\nk_do_tooltip`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L425)
-- [`ui\nk_do_tooltip_delay`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L426)
-- [`ui\nk_do_tooltip_delay_clicked`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L427)
-- [`ui\nk_input_button`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L588) — Передать состояние заданной кнопки мыши.
-- [`ui\nk_knob_float`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L624)
-- [`ui\nk_knob_int`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L625)
-- [`ui\nk_menu_close`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L693)
-- [`ui\nk_menu_end`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L694)
-- [`ui\nk_menubar_begin`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L701)
-- [`ui\nk_menubar_end`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L702)
-- [`ui\nk_plot`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L727)
-- [`ui\nk_plot_function`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L728)
-- [`ui\nk_prog`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L744)
-- [`ui\nk_progress`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L745)
-- [`ui\nk_property_double`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L749)
-- [`ui\nk_property_float`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L750)
-- [`ui\nk_property_int`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L751)
-- [`ui\nk_propertyd`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L756)
-- [`ui\nk_propertyf`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L757)
-- [`ui\nk_propertyi`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L758)
-- [`ui\nk_slide_float`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L817)
-- [`ui\nk_slide_int`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L818)
-- [`ui\nk_slider_float`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L820)
-- [`ui\nk_slider_int`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L821)
-- [`ui\nk_tooltip`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L959)
-- [`ui\nk_tooltip_begin`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L960)
-- [`ui\nk_tooltip_begin_offset`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L961)
-- [`ui\nk_tooltip_end`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L962)
-- [`ui\nk_tooltip_offset`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L963)
-- [`ui\nk_tooltipf`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L964)
-- [`ui\nk_tooltipf_offset`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L965)
-- [`ui\nk_tooltipfv`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L966)
-- [`ui\nk_tooltipfv_offset`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L967)
-- [`ui\nk_tree_element_pop`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L972)
-- [`ui\nk_tree_element_push_hashed`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L974)
-- [`ui\nk_tree_pop`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L979)
-- [`ui\nk_tree_push_hashed`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L981)
-- [`ui\nk_tree_state_pop`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L985)
-- [`ui\nk_tree_state_push`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L986)
-- [`ui\nk_value_bool`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L996)
-- [`ui\nk_value_color_byte`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L997)
-- [`ui\nk_value_color_float`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L998)
-- [`ui\nk_value_color_hex`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L999)
-- [`ui\nk_value_float`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1000)
-- [`ui\nk_value_int`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1001)
-- [`ui\nk_value_uint`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1002)
-- [`ui\nk_widget`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1012)
-- [`ui\nk_widget_disable_begin`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1014)
-- [`ui\nk_widget_disable_end`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1015)
-- [`ui\nk_widget_has_mouse_click_down`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1017)
-- [`ui\nk_widget_height`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1018)
-- [`ui\nk_widget_is_hovered`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1019)
-- [`ui\nk_widget_is_mouse_clicked`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1020)
-- [`ui\nk_widget_width`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1026)
+### Деревья и раскрываемые разделы
+
+Узел дерева или заголовок раскрывает вложенную область элементов.
+
+- `ui\mu_begin_treenode_ex`
+- `ui\mu_end_treenode`
+- `ui\mu_header_ex`
+- `ui\nk_tree_element_pop`
+- `ui\nk_tree_element_push_hashed`
+- `ui\nk_tree_pop`
+- `ui\nk_tree_push_hashed`
+- `ui\nk_tree_state_pop`
+- `ui\nk_tree_state_push`
+
+### Кнопки и переключатели
+
+Кнопка сообщает об активации, а переключатель редактирует состояние выбора.
+
+- `ui\mu_button_ex`
+- `ui\mu_checkbox`
+- `ui\nk_button_color`
+- `ui\nk_button_pop_behavior`
+- `ui\nk_button_push_behavior`
+- `ui\nk_button_set_behavior`
+- `ui\nk_input_button` — Передать состояние заданной кнопки мыши.
+
+### Числовые значения
+
+Элемент задаёт диапазон и шаг изменения редактируемого значения.
+
+- `ui\mu_number_ex`
+- `ui\mu_slider_ex`
+- `ui\nk_color_pick`
+- `ui\nk_color_picker`
+- `ui\nk_knob_float`
+- `ui\nk_knob_int`
+- `ui\nk_prog`
+- `ui\nk_progress`
+- `ui\nk_property_double`
+- `ui\nk_property_float`
+- `ui\nk_property_int`
+- `ui\nk_propertyd`
+- `ui\nk_propertyf`
+- `ui\nk_propertyi`
+- `ui\nk_slide_float`
+- `ui\nk_slide_int`
+- `ui\nk_slider_float`
+- `ui\nk_slider_int`
+
+### Состояние и размеры элемента
+
+Запросы читают область и взаимодействие с элементом; настройки управляют его доступностью.
+
+- `ui\mu_update_control`
+- `ui\nk_widget`
+- `ui\nk_widget_disable_begin`
+- `ui\nk_widget_disable_end`
+- `ui\nk_widget_has_mouse_click_down`
+- `ui\nk_widget_height`
+- `ui\nk_widget_is_hovered`
+- `ui\nk_widget_is_mouse_clicked`
+- `ui\nk_widget_width`
+
+### Графики и числовые индикаторы
+
+График принимает последовательность значений, а индикатор отображает текущее значение.
+
+- `ui\nk_chart_add_slot`
+- `ui\nk_chart_add_slot_colored`
+- `ui\nk_chart_begin`
+- `ui\nk_chart_begin_colored`
+- `ui\nk_chart_end`
+- `ui\nk_chart_push`
+- `ui\nk_chart_push_slot`
+- `ui\nk_plot`
+- `ui\nk_plot_function`
+- `ui\nk_value_bool`
+- `ui\nk_value_color_byte`
+- `ui\nk_value_color_float`
+- `ui\nk_value_color_hex`
+- `ui\nk_value_float`
+- `ui\nk_value_int`
+- `ui\nk_value_uint`
+
+### Меню, popup и списки
+
+Контейнер открывает область выбора и связывает её с текущим элементом интерфейса.
+
+- `ui\nk_combo`
+- `ui\nk_combo_begin_color`
+- `ui\nk_combo_callback`
+- `ui\nk_combo_close`
+- `ui\nk_combo_end`
+- `ui\nk_combo_separator`
+- `ui\nk_combobox`
+- `ui\nk_combobox_callback`
+- `ui\nk_combobox_separator`
+- `ui\nk_do_tooltip`
+- `ui\nk_do_tooltip_delay`
+- `ui\nk_do_tooltip_delay_clicked`
+- `ui\nk_menu_close`
+- `ui\nk_menu_end`
+- `ui\nk_menubar_begin`
+- `ui\nk_menubar_end`
+- `ui\nk_tooltip`
+- `ui\nk_tooltip_begin`
+- `ui\nk_tooltip_begin_offset`
+- `ui\nk_tooltip_end`
+- `ui\nk_tooltip_offset`
+- `ui\nk_tooltipf`
+- `ui\nk_tooltipf_offset`
+- `ui\nk_tooltipfv`
+- `ui\nk_tooltipfv_offset`
 
 [Все группы операторов](../operators.ru.md) · [Пользовательский интерфейс](ui.ru.md)

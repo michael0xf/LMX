@@ -6,115 +6,128 @@
 
 Группа: `document\dom`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LibDOM | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) | [Каталог](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx) |
+| LibDOM | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) | Построение и просмотр DOM-объектов со счётчиками ссылок строк и узлов. |
 
 <a id="purpose-tables"></a>
 ## Таблицы
 
-- [`document\dom\dom_html_table_caption_element_get_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1011)
-- [`document\dom\dom_html_table_caption_element_set_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1012)
-- [`document\dom\dom_html_table_cell_element_get_abbr`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1013)
-- [`document\dom\dom_html_table_cell_element_get_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1014)
-- [`document\dom\dom_html_table_cell_element_get_axis`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1015)
-- [`document\dom\dom_html_table_cell_element_get_bg_color`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1016)
-- [`document\dom\dom_html_table_cell_element_get_cell_index`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1017)
-- [`document\dom\dom_html_table_cell_element_get_ch`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1018)
-- [`document\dom\dom_html_table_cell_element_get_ch_off`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1019)
-- [`document\dom\dom_html_table_cell_element_get_col_span`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1020)
-- [`document\dom\dom_html_table_cell_element_get_headers`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1021)
-- [`document\dom\dom_html_table_cell_element_get_height`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1022)
-- [`document\dom\dom_html_table_cell_element_get_no_wrap`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1023)
-- [`document\dom\dom_html_table_cell_element_get_row_span`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1024)
-- [`document\dom\dom_html_table_cell_element_get_scope`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1025)
-- [`document\dom\dom_html_table_cell_element_get_v_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1026)
-- [`document\dom\dom_html_table_cell_element_get_width`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1027)
-- [`document\dom\dom_html_table_cell_element_set_abbr`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1028)
-- [`document\dom\dom_html_table_cell_element_set_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1029)
-- [`document\dom\dom_html_table_cell_element_set_axis`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1030)
-- [`document\dom\dom_html_table_cell_element_set_bg_color`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1031)
-- [`document\dom\dom_html_table_cell_element_set_ch`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1032)
-- [`document\dom\dom_html_table_cell_element_set_ch_off`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1033)
-- [`document\dom\dom_html_table_cell_element_set_col_span`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1034)
-- [`document\dom\dom_html_table_cell_element_set_headers`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1035)
-- [`document\dom\dom_html_table_cell_element_set_height`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1036)
-- [`document\dom\dom_html_table_cell_element_set_no_wrap`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1037)
-- [`document\dom\dom_html_table_cell_element_set_row_span`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1038)
-- [`document\dom\dom_html_table_cell_element_set_scope`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1039)
-- [`document\dom\dom_html_table_cell_element_set_v_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1040)
-- [`document\dom\dom_html_table_cell_element_set_width`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1041)
-- [`document\dom\dom_html_table_col_element_get_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1042)
-- [`document\dom\dom_html_table_col_element_get_ch`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1043)
-- [`document\dom\dom_html_table_col_element_get_ch_off`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1044)
-- [`document\dom\dom_html_table_col_element_get_span`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1045)
-- [`document\dom\dom_html_table_col_element_get_v_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1046)
-- [`document\dom\dom_html_table_col_element_get_width`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1047)
-- [`document\dom\dom_html_table_col_element_set_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1048)
-- [`document\dom\dom_html_table_col_element_set_ch`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1049)
-- [`document\dom\dom_html_table_col_element_set_ch_off`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1050)
-- [`document\dom\dom_html_table_col_element_set_span`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1051)
-- [`document\dom\dom_html_table_col_element_set_v_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1052)
-- [`document\dom\dom_html_table_col_element_set_width`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1053)
-- [`document\dom\dom_html_table_element_create_caption`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1054)
-- [`document\dom\dom_html_table_element_create_t_foot`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1055)
-- [`document\dom\dom_html_table_element_create_t_head`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1056)
-- [`document\dom\dom_html_table_element_delete_caption`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1057)
-- [`document\dom\dom_html_table_element_delete_row`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1058)
-- [`document\dom\dom_html_table_element_delete_t_foot`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1059)
-- [`document\dom\dom_html_table_element_delete_t_head`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1060)
-- [`document\dom\dom_html_table_element_get_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1061)
-- [`document\dom\dom_html_table_element_get_bg_color`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1062)
-- [`document\dom\dom_html_table_element_get_border`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1063)
-- [`document\dom\dom_html_table_element_get_caption`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1064)
-- [`document\dom\dom_html_table_element_get_cell_padding`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1065)
-- [`document\dom\dom_html_table_element_get_cell_spacing`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1066)
-- [`document\dom\dom_html_table_element_get_frame`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1067)
-- [`document\dom\dom_html_table_element_get_rows`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1068)
-- [`document\dom\dom_html_table_element_get_rules`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1069)
-- [`document\dom\dom_html_table_element_get_summary`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1070)
-- [`document\dom\dom_html_table_element_get_t_bodies`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1071)
-- [`document\dom\dom_html_table_element_get_t_foot`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1072)
-- [`document\dom\dom_html_table_element_get_t_head`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1073)
-- [`document\dom\dom_html_table_element_get_width`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1074)
-- [`document\dom\dom_html_table_element_insert_row`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1075)
-- [`document\dom\dom_html_table_element_set_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1076)
-- [`document\dom\dom_html_table_element_set_bg_color`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1077)
-- [`document\dom\dom_html_table_element_set_border`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1078)
-- [`document\dom\dom_html_table_element_set_caption`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1079)
-- [`document\dom\dom_html_table_element_set_cell_padding`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1080)
-- [`document\dom\dom_html_table_element_set_cell_spacing`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1081)
-- [`document\dom\dom_html_table_element_set_frame`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1082)
-- [`document\dom\dom_html_table_element_set_rules`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1083)
-- [`document\dom\dom_html_table_element_set_summary`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1084)
-- [`document\dom\dom_html_table_element_set_t_foot`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1085)
-- [`document\dom\dom_html_table_element_set_t_head`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1086)
-- [`document\dom\dom_html_table_element_set_width`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1087)
-- [`document\dom\dom_html_table_row_element_delete_cell`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1088)
-- [`document\dom\dom_html_table_row_element_get_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1089)
-- [`document\dom\dom_html_table_row_element_get_bg_color`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1090)
-- [`document\dom\dom_html_table_row_element_get_cells`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1091)
-- [`document\dom\dom_html_table_row_element_get_ch`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1092)
-- [`document\dom\dom_html_table_row_element_get_ch_off`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1093)
-- [`document\dom\dom_html_table_row_element_get_row_index`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1094)
-- [`document\dom\dom_html_table_row_element_get_section_row_index`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1095)
-- [`document\dom\dom_html_table_row_element_get_v_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1096)
-- [`document\dom\dom_html_table_row_element_insert_cell`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1097)
-- [`document\dom\dom_html_table_row_element_set_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1098)
-- [`document\dom\dom_html_table_row_element_set_bg_color`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1099)
-- [`document\dom\dom_html_table_row_element_set_ch`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1100)
-- [`document\dom\dom_html_table_row_element_set_ch_off`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1101)
-- [`document\dom\dom_html_table_row_element_set_v_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1102)
-- [`document\dom\dom_html_table_section_element_delete_row`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1103)
-- [`document\dom\dom_html_table_section_element_get_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1104)
-- [`document\dom\dom_html_table_section_element_get_ch`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1105)
-- [`document\dom\dom_html_table_section_element_get_ch_off`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1106)
-- [`document\dom\dom_html_table_section_element_get_rows`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1107)
-- [`document\dom\dom_html_table_section_element_get_v_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1108)
-- [`document\dom\dom_html_table_section_element_insert_row`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1109)
-- [`document\dom\dom_html_table_section_element_set_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1110)
-- [`document\dom\dom_html_table_section_element_set_ch`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1111)
-- [`document\dom\dom_html_table_section_element_set_ch_off`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1112)
-- [`document\dom\dom_html_table_section_element_set_v_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1113)
+Таблица DOM содержит секции, строки и ячейки. Операции вставки меняют состав, а свойства ячеек и столбцов задают объединение, выравнивание и оформление.
+
+### Таблица и секции
+
+- `document\dom\dom_html_table_caption_element_get_align`
+- `document\dom\dom_html_table_caption_element_set_align`
+- `document\dom\dom_html_table_element_create_caption`
+- `document\dom\dom_html_table_element_create_t_foot`
+- `document\dom\dom_html_table_element_create_t_head`
+- `document\dom\dom_html_table_element_delete_caption`
+- `document\dom\dom_html_table_element_delete_row`
+- `document\dom\dom_html_table_element_delete_t_foot`
+- `document\dom\dom_html_table_element_delete_t_head`
+- `document\dom\dom_html_table_element_get_align`
+- `document\dom\dom_html_table_element_get_bg_color`
+- `document\dom\dom_html_table_element_get_border`
+- `document\dom\dom_html_table_element_get_caption`
+- `document\dom\dom_html_table_element_get_cell_padding`
+- `document\dom\dom_html_table_element_get_cell_spacing`
+- `document\dom\dom_html_table_element_get_frame`
+- `document\dom\dom_html_table_element_get_rows`
+- `document\dom\dom_html_table_element_get_rules`
+- `document\dom\dom_html_table_element_get_summary`
+- `document\dom\dom_html_table_element_get_t_bodies`
+- `document\dom\dom_html_table_element_get_t_foot`
+- `document\dom\dom_html_table_element_get_t_head`
+- `document\dom\dom_html_table_element_get_width`
+- `document\dom\dom_html_table_element_insert_row`
+- `document\dom\dom_html_table_element_set_align`
+- `document\dom\dom_html_table_element_set_bg_color`
+- `document\dom\dom_html_table_element_set_border`
+- `document\dom\dom_html_table_element_set_caption`
+- `document\dom\dom_html_table_element_set_cell_padding`
+- `document\dom\dom_html_table_element_set_cell_spacing`
+- `document\dom\dom_html_table_element_set_frame`
+- `document\dom\dom_html_table_element_set_rules`
+- `document\dom\dom_html_table_element_set_summary`
+- `document\dom\dom_html_table_element_set_t_foot`
+- `document\dom\dom_html_table_element_set_t_head`
+- `document\dom\dom_html_table_element_set_width`
+- `document\dom\dom_html_table_section_element_delete_row`
+- `document\dom\dom_html_table_section_element_get_align`
+- `document\dom\dom_html_table_section_element_get_ch`
+- `document\dom\dom_html_table_section_element_get_ch_off`
+- `document\dom\dom_html_table_section_element_get_rows`
+- `document\dom\dom_html_table_section_element_get_v_align`
+- `document\dom\dom_html_table_section_element_insert_row`
+- `document\dom\dom_html_table_section_element_set_align`
+- `document\dom\dom_html_table_section_element_set_ch`
+- `document\dom\dom_html_table_section_element_set_ch_off`
+- `document\dom\dom_html_table_section_element_set_v_align`
+
+### Строки
+
+- `document\dom\dom_html_table_row_element_delete_cell`
+- `document\dom\dom_html_table_row_element_get_align`
+- `document\dom\dom_html_table_row_element_get_bg_color`
+- `document\dom\dom_html_table_row_element_get_cells`
+- `document\dom\dom_html_table_row_element_get_ch`
+- `document\dom\dom_html_table_row_element_get_ch_off`
+- `document\dom\dom_html_table_row_element_get_row_index`
+- `document\dom\dom_html_table_row_element_get_section_row_index`
+- `document\dom\dom_html_table_row_element_get_v_align`
+- `document\dom\dom_html_table_row_element_insert_cell`
+- `document\dom\dom_html_table_row_element_set_align`
+- `document\dom\dom_html_table_row_element_set_bg_color`
+- `document\dom\dom_html_table_row_element_set_ch`
+- `document\dom\dom_html_table_row_element_set_ch_off`
+- `document\dom\dom_html_table_row_element_set_v_align`
+
+### Ячейки
+
+- `document\dom\dom_html_table_cell_element_get_abbr`
+- `document\dom\dom_html_table_cell_element_get_align`
+- `document\dom\dom_html_table_cell_element_get_axis`
+- `document\dom\dom_html_table_cell_element_get_bg_color`
+- `document\dom\dom_html_table_cell_element_get_cell_index`
+- `document\dom\dom_html_table_cell_element_get_ch`
+- `document\dom\dom_html_table_cell_element_get_ch_off`
+- `document\dom\dom_html_table_cell_element_get_col_span`
+- `document\dom\dom_html_table_cell_element_get_headers`
+- `document\dom\dom_html_table_cell_element_get_height`
+- `document\dom\dom_html_table_cell_element_get_no_wrap`
+- `document\dom\dom_html_table_cell_element_get_row_span`
+- `document\dom\dom_html_table_cell_element_get_scope`
+- `document\dom\dom_html_table_cell_element_get_v_align`
+- `document\dom\dom_html_table_cell_element_get_width`
+- `document\dom\dom_html_table_cell_element_set_abbr`
+- `document\dom\dom_html_table_cell_element_set_align`
+- `document\dom\dom_html_table_cell_element_set_axis`
+- `document\dom\dom_html_table_cell_element_set_bg_color`
+- `document\dom\dom_html_table_cell_element_set_ch`
+- `document\dom\dom_html_table_cell_element_set_ch_off`
+- `document\dom\dom_html_table_cell_element_set_col_span`
+- `document\dom\dom_html_table_cell_element_set_headers`
+- `document\dom\dom_html_table_cell_element_set_height`
+- `document\dom\dom_html_table_cell_element_set_no_wrap`
+- `document\dom\dom_html_table_cell_element_set_row_span`
+- `document\dom\dom_html_table_cell_element_set_scope`
+- `document\dom\dom_html_table_cell_element_set_v_align`
+- `document\dom\dom_html_table_cell_element_set_width`
+
+### Столбцы и группы столбцов
+
+- `document\dom\dom_html_table_col_element_get_align`
+- `document\dom\dom_html_table_col_element_get_ch`
+- `document\dom\dom_html_table_col_element_get_ch_off`
+- `document\dom\dom_html_table_col_element_get_span`
+- `document\dom\dom_html_table_col_element_get_v_align`
+- `document\dom\dom_html_table_col_element_get_width`
+- `document\dom\dom_html_table_col_element_set_align`
+- `document\dom\dom_html_table_col_element_set_ch`
+- `document\dom\dom_html_table_col_element_set_ch_off`
+- `document\dom\dom_html_table_col_element_set_span`
+- `document\dom\dom_html_table_col_element_set_v_align`
+- `document\dom\dom_html_table_col_element_set_width`
 
 [Все группы операторов](../operators.ru.md) · [Дерево документа DOM](document-dom.ru.md)

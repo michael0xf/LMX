@@ -6,90 +6,150 @@
 
 Группа: `image\gpu`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="purpose-image-processing"></a>
 ## Обработка пикселей и свёртки
 
-- [`image\gpu\glBindShadingRateImageNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6673)
-- [`image\gpu\glCombinerInputNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6884)
-- [`image\gpu\glCombinerOutputNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6885)
-- [`image\gpu\glCombinerParameterfNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6886)
-- [`image\gpu\glCombinerParameterfvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6887)
-- [`image\gpu\glCombinerParameteriNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6888)
-- [`image\gpu\glCombinerParameterivNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6889)
-- [`image\gpu\glCombinerStageParameterfvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6890)
-- [`image\gpu\glConvolutionFilter1D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6927)
-- [`image\gpu\glConvolutionFilter1DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6928)
-- [`image\gpu\glConvolutionFilter2D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6929)
-- [`image\gpu\glConvolutionFilter2DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6930)
-- [`image\gpu\glConvolutionParameterf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6931)
-- [`image\gpu\glConvolutionParameterfEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6932)
-- [`image\gpu\glConvolutionParameterfv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6933)
-- [`image\gpu\glConvolutionParameterfvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6934)
-- [`image\gpu\glConvolutionParameteri`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6935)
-- [`image\gpu\glConvolutionParameteriEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6936)
-- [`image\gpu\glConvolutionParameteriv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6937)
-- [`image\gpu\glConvolutionParameterivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6938)
-- [`image\gpu\glConvolutionParameterxOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6939)
-- [`image\gpu\glConvolutionParameterxvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6940)
-- [`image\gpu\glCopyConvolutionFilter1D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6947)
-- [`image\gpu\glCopyConvolutionFilter1DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6948)
-- [`image\gpu\glCopyConvolutionFilter2D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6949)
-- [`image\gpu\glCopyConvolutionFilter2DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6950)
-- [`image\gpu\glFinalCombinerInputNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7262)
-- [`image\gpu\glFrameZoomSGIX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7316)
-- [`image\gpu\glFramebufferShadingRateEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7332)
-- [`image\gpu\glGetCombinerInputParameterfvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7442)
-- [`image\gpu\glGetCombinerInputParameterivNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7443)
-- [`image\gpu\glGetCombinerOutputParameterfvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7444)
-- [`image\gpu\glGetCombinerOutputParameterivNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7445)
-- [`image\gpu\glGetCombinerStageParameterfvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7446)
-- [`image\gpu\glGetConvolutionFilter`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7454)
-- [`image\gpu\glGetConvolutionFilterEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7455)
-- [`image\gpu\glGetConvolutionParameterfv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7456)
-- [`image\gpu\glGetConvolutionParameterfvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7457)
-- [`image\gpu\glGetConvolutionParameteriv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7458)
-- [`image\gpu\glGetConvolutionParameterivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7459)
-- [`image\gpu\glGetConvolutionParameterxvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7460)
-- [`image\gpu\glGetFinalCombinerInputParameterfvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7475)
-- [`image\gpu\glGetFinalCombinerInputParameterivNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7476)
-- [`image\gpu\glGetFragmentShadingRatesEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7494)
-- [`image\gpu\glGetHistogram`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7507)
-- [`image\gpu\glGetHistogramEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7508)
-- [`image\gpu\glGetHistogramParameterfv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7509)
-- [`image\gpu\glGetHistogramParameterfvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7510)
-- [`image\gpu\glGetHistogramParameteriv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7511)
-- [`image\gpu\glGetHistogramParameterivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7512)
-- [`image\gpu\glGetHistogramParameterxvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7513)
-- [`image\gpu\glGetSeparableFilter`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7715)
-- [`image\gpu\glGetSeparableFilterEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7716)
-- [`image\gpu\glGetShadingRateImagePaletteNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7722)
-- [`image\gpu\glGetShadingRateSampleLocationivNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7723)
-- [`image\gpu\glGetnConvolutionFilter`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7855)
-- [`image\gpu\glGetnConvolutionFilterARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7856)
-- [`image\gpu\glGetnHistogram`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7857)
-- [`image\gpu\glGetnHistogramARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7858)
-- [`image\gpu\glGetnSeparableFilter`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7875)
-- [`image\gpu\glGetnSeparableFilterARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7876)
-- [`image\gpu\glHistogram`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7904)
-- [`image\gpu\glHistogramEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7905)
-- [`image\gpu\glMinmax`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8134)
-- [`image\gpu\glMinmaxEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8135)
-- [`image\gpu\glResetHistogram`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8786)
-- [`image\gpu\glResetHistogramEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8787)
-- [`image\gpu\glResetMinmax`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8789)
-- [`image\gpu\glResetMinmaxEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8790)
-- [`image\gpu\glSeparableFilter2D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8877)
-- [`image\gpu\glSeparableFilter2DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8878)
-- [`image\gpu\glShadingRateCombinerOpsEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8893)
-- [`image\gpu\glShadingRateEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8894)
-- [`image\gpu\glShadingRateImageBarrierNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8895)
-- [`image\gpu\glShadingRateImagePaletteNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8896)
-- [`image\gpu\glShadingRateQCOM`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8897)
-- [`image\gpu\glShadingRateSampleOrderCustomNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8898)
-- [`image\gpu\glShadingRateSampleOrderNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8899)
+Операции обработки пикселей задают преобразование цветовых компонентов, таблицы значений и свёртки. Для свёртки отдельно задаются ядро и область данных; параметры обработки выбираются до команды, которая использует изображение.
+
+<a id="family-image-processing-convolution"></a>
+### Свёртки и фильтры
+
+- `image\gpu\glConvolutionFilter1D`
+- `image\gpu\glConvolutionFilter1DEXT`
+- `image\gpu\glConvolutionFilter2D`
+- `image\gpu\glConvolutionFilter2DEXT`
+- `image\gpu\glConvolutionParameterf`
+- `image\gpu\glConvolutionParameterfEXT`
+- `image\gpu\glConvolutionParameterfv`
+- `image\gpu\glConvolutionParameterfvEXT`
+- `image\gpu\glConvolutionParameteri`
+- `image\gpu\glConvolutionParameteriEXT`
+- `image\gpu\glConvolutionParameteriv`
+- `image\gpu\glConvolutionParameterivEXT`
+- `image\gpu\glConvolutionParameterxOES`
+- `image\gpu\glConvolutionParameterxvOES`
+- `image\gpu\glCopyConvolutionFilter1D`
+- `image\gpu\glCopyConvolutionFilter1DEXT`
+- `image\gpu\glCopyConvolutionFilter2D`
+- `image\gpu\glCopyConvolutionFilter2DEXT`
+- `image\gpu\glGetConvolutionFilter`
+- `image\gpu\glGetConvolutionFilterEXT`
+- `image\gpu\glGetConvolutionParameterfv`
+- `image\gpu\glGetConvolutionParameterfvEXT`
+- `image\gpu\glGetConvolutionParameteriv`
+- `image\gpu\glGetConvolutionParameterivEXT`
+- `image\gpu\glGetConvolutionParameterxvOES`
+- `image\gpu\glGetSeparableFilter`
+- `image\gpu\glGetSeparableFilterEXT`
+- `image\gpu\glGetnConvolutionFilter`
+- `image\gpu\glGetnConvolutionFilterARB`
+- `image\gpu\glGetnSeparableFilter`
+- `image\gpu\glGetnSeparableFilterARB`
+- `image\gpu\glSeparableFilter2D`
+- `image\gpu\glSeparableFilter2DEXT`
+
+<a id="family-image-processing-statistics"></a>
+### Гистограммы и диапазоны
+
+- `image\gpu\glGetHistogram`
+- `image\gpu\glGetHistogramEXT`
+- `image\gpu\glGetHistogramParameterfv`
+- `image\gpu\glGetHistogramParameterfvEXT`
+- `image\gpu\glGetHistogramParameteriv`
+- `image\gpu\glGetHistogramParameterivEXT`
+- `image\gpu\glGetHistogramParameterxvOES`
+- `image\gpu\glGetnHistogram`
+- `image\gpu\glGetnHistogramARB`
+- `image\gpu\glHistogram`
+- `image\gpu\glHistogramEXT`
+- `image\gpu\glMinmax`
+- `image\gpu\glMinmaxEXT`
+- `image\gpu\glResetHistogram`
+- `image\gpu\glResetHistogramEXT`
+- `image\gpu\glResetMinmax`
+- `image\gpu\glResetMinmaxEXT`
+
+<a id="family-image-processing-lookup"></a>
+### Таблицы компонентов
+
+- `image\gpu\glGetPixelMapfv`
+- `image\gpu\glGetPixelMapuiv`
+- `image\gpu\glGetPixelMapusv`
+- `image\gpu\glGetPixelMapxv`
+- `image\gpu\glGetnPixelMapfv`
+- `image\gpu\glGetnPixelMapfvARB`
+- `image\gpu\glGetnPixelMapuiv`
+- `image\gpu\glGetnPixelMapuivARB`
+- `image\gpu\glGetnPixelMapusv`
+- `image\gpu\glGetnPixelMapusvARB`
+- `image\gpu\glPixelMapfv`
+- `image\gpu\glPixelMapuiv`
+- `image\gpu\glPixelMapusv`
+- `image\gpu\glPixelMapx`
+- `image\gpu\glPixelTransferf`
+- `image\gpu\glPixelTransferi`
+- `image\gpu\glPixelTransferxOES`
+
+<a id="family-image-processing-combine"></a>
+### Комбинирование и частота shading
+
+- `image\gpu\glBindShadingRateImageNV`
+- `image\gpu\glCombinerInputNV`
+- `image\gpu\glCombinerOutputNV`
+- `image\gpu\glCombinerParameterfNV`
+- `image\gpu\glCombinerParameterfvNV`
+- `image\gpu\glCombinerParameteriNV`
+- `image\gpu\glCombinerParameterivNV`
+- `image\gpu\glCombinerStageParameterfvNV`
+- `image\gpu\glFinalCombinerInputNV`
+- `image\gpu\glFramebufferShadingRateEXT`
+- `image\gpu\glGetCombinerInputParameterfvNV`
+- `image\gpu\glGetCombinerInputParameterivNV`
+- `image\gpu\glGetCombinerOutputParameterfvNV`
+- `image\gpu\glGetCombinerOutputParameterivNV`
+- `image\gpu\glGetCombinerStageParameterfvNV`
+- `image\gpu\glGetFinalCombinerInputParameterfvNV`
+- `image\gpu\glGetFinalCombinerInputParameterivNV`
+- `image\gpu\glGetFragmentShadingRatesEXT`
+- `image\gpu\glGetShadingRateImagePaletteNV`
+- `image\gpu\glGetShadingRateSampleLocationivNV`
+- `image\gpu\glShadingRateCombinerOpsEXT`
+- `image\gpu\glShadingRateEXT`
+- `image\gpu\glShadingRateImageBarrierNV`
+- `image\gpu\glShadingRateImagePaletteNV`
+- `image\gpu\glShadingRateQCOM`
+- `image\gpu\glShadingRateSampleOrderCustomNV`
+- `image\gpu\glShadingRateSampleOrderNV`
+
+<a id="family-image-processing-transfer"></a>
+### Размещение, чтение и копирование пикселей
+
+- `image\gpu\glCopyPixels`
+- `image\gpu\glPixelDataRangeNV`
+- `image\gpu\glPixelStoref`
+- `image\gpu\glPixelStorei`
+- `image\gpu\glPixelStorex`
+- `image\gpu\glReadPixels`
+- `image\gpu\glReadnPixels`
+- `image\gpu\glReadnPixelsARB`
+- `image\gpu\glReadnPixelsEXT`
+- `image\gpu\glReadnPixelsKHR`
+
+<a id="family-image-processing-transform"></a>
+### Преобразования и масштаб пикселей
+
+- `image\gpu\glFrameZoomSGIX`
+- `image\gpu\glGetPixelTransformParameterfvEXT`
+- `image\gpu\glGetPixelTransformParameterivEXT`
+- `image\gpu\glPixelTransformParameterfEXT`
+- `image\gpu\glPixelTransformParameterfvEXT`
+- `image\gpu\glPixelTransformParameteriEXT`
+- `image\gpu\glPixelTransformParameterivEXT`
+- `image\gpu\glPixelZoom`
+- `image\gpu\glPixelZoomxOES`
 
 [Все группы операторов](../operators.ru.md) · [Графика и GPU](image-gpu.ru.md)

@@ -6,112 +6,128 @@ Sizes, memory and container operations — the klib, stb and STC libraries.
 
 Group: `seq`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| klib | [Help](../../docs/core_catalog/bindings/base_klib.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_klib.lm3) | [Catalog](../../docs/core_catalog/catalog/base_klib.lmx) |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stb.lm3) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
-| STC | [Help](../../docs/core_catalog/bindings/base_stc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stc.lm3) | [Catalog](../../docs/core_catalog/catalog/base_stc.lmx) |
+| klib | [Help](../../docs/core_catalog/bindings/base_klib.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_klib.lm3) | Containers, hash tables, strings, sorting and numerical utilities. |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stb.lm3) | Image loading and processing, fonts, geometry and utility containers. |
+| STC | [Help](../../docs/core_catalog/bindings/base_stc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stc.lm3) | Typed containers, strings, views and regular expressions. |
 
 <a id="purpose-utilities"></a>
 ## Sizes, memory and container operations
 
-- [`seq\GetSystemTimeAsFileTime`](../../docs/core_catalog/catalog/base_stc.lmx#L131)
-- [`seq\Sleep`](../../docs/core_catalog/catalog/base_stc.lmx#L133)
-- [`seq\bgzf_check_EOF`](../../docs/core_catalog/catalog/base_klib.lmx#L208) — Check if the BGZF end-of-file (EOF) marker is present
-- [`seq\bgzf_close`](../../docs/core_catalog/catalog/base_klib.lmx#L209) — Close the BGZF and free all associated resources.
-- [`seq\bgzf_dopen`](../../docs/core_catalog/catalog/base_klib.lmx#L210) — Open an existing file descriptor for reading or writing.
-- [`seq\bgzf_flush`](../../docs/core_catalog/catalog/base_klib.lmx#L212) — Write the data in the buffer to the file.
-- [`seq\bgzf_flush_try`](../../docs/core_catalog/catalog/base_klib.lmx#L213) — Flush the file if the remaining buffer size is smaller than _size_
-- [`seq\bgzf_getc`](../../docs/core_catalog/catalog/base_klib.lmx#L214) — Read one byte from a BGZF file.
-- [`seq\bgzf_getline`](../../docs/core_catalog/catalog/base_klib.lmx#L215) — Read one line from a BGZF file.
-- [`seq\bgzf_is_bgzf`](../../docs/core_catalog/catalog/base_klib.lmx#L216) — Check if a file is in the BGZF format
-- [`seq\bgzf_open`](../../docs/core_catalog/catalog/base_klib.lmx#L217) — Open the specified file for reading or writing.
-- [`seq\bgzf_read`](../../docs/core_catalog/catalog/base_klib.lmx#L218) — Read up to _length_ bytes from the file storing into _data_.
-- [`seq\bgzf_read_block`](../../docs/core_catalog/catalog/base_klib.lmx#L219) — Read the next BGZF block.
-- [`seq\bgzf_seek`](../../docs/core_catalog/catalog/base_klib.lmx#L220) — Set the file to read from the location specified by _pos_.
-- [`seq\bgzf_write`](../../docs/core_catalog/catalog/base_klib.lmx#L223) — Write _length_ bytes from _data_ to the file.
-- [`seq\c_next_pow2`](../../docs/core_catalog/catalog/base_stc.lmx#L286)
-- [`seq\c_popcount`](../../docs/core_catalog/catalog/base_stc.lmx#L288)
-- [`seq\c_strnstrn`](../../docs/core_catalog/catalog/base_stc.lmx#L298)
-- [`seq\cbits_clone`](../../docs/core_catalog/catalog/base_stc.lmx#L312)
-- [`seq\cbits_copy`](../../docs/core_catalog/catalog/base_stc.lmx#L313)
-- [`seq\cbits_drop`](../../docs/core_catalog/catalog/base_stc.lmx#L314)
-- [`seq\cbits_move`](../../docs/core_catalog/catalog/base_stc.lmx#L315)
-- [`seq\cbits_resize`](../../docs/core_catalog/catalog/base_stc.lmx#L322)
-- [`seq\cbits_size`](../../docs/core_catalog/catalog/base_stc.lmx#L325)
-- [`seq\cbits_take`](../../docs/core_catalog/catalog/base_stc.lmx#L326)
-- [`seq\cbits_with_pattern`](../../docs/core_catalog/catalog/base_stc.lmx#L327)
-- [`seq\cbits_with_size`](../../docs/core_catalog/catalog/base_stc.lmx#L328)
-- [`seq\cco_restart_timer`](../../docs/core_catalog/catalog/base_stc.lmx#L354)
-- [`seq\cco_sleep_sec`](../../docs/core_catalog/catalog/base_stc.lmx#L362)
-- [`seq\cco_start_timer_sec`](../../docs/core_catalog/catalog/base_stc.lmx#L363)
-- [`seq\cco_taskrunner`](../../docs/core_catalog/catalog/base_stc.lmx#L367)
-- [`seq\cco_time`](../../docs/core_catalog/catalog/base_stc.lmx#L369)
-- [`seq\cco_timer_elapsed_sec`](../../docs/core_catalog/catalog/base_stc.lmx#L370)
-- [`seq\cco_timer_expired`](../../docs/core_catalog/catalog/base_stc.lmx#L371)
-- [`seq\cco_timer_remaining_sec`](../../docs/core_catalog/catalog/base_stc.lmx#L372)
-- [`seq\coption_get`](../../docs/core_catalog/catalog/base_stc.lmx#L376)
-- [`seq\coption_init`](../../docs/core_catalog/catalog/base_stc.lmx#L377)
-- [`seq\coption_permute_`](../../docs/core_catalog/catalog/base_stc.lmx#L378)
-- [`seq\kba_alloc`](../../docs/core_catalog/catalog/base_klib.lmx#L278) — Allocate memory from a blocked arena
-- [`seq\kba_capacity`](../../docs/core_catalog/catalog/base_klib.lmx#L279) — Get the capacity in byte
-- [`seq\kba_destroy`](../../docs/core_catalog/catalog/base_klib.lmx#L280) — Destroy a blocked arena
-- [`seq\kba_init`](../../docs/core_catalog/catalog/base_klib.lmx#L281) — Initialize a blocked arena
-- [`seq\kba_restore`](../../docs/core_catalog/catalog/base_klib.lmx#L282) — Restore the state (effectively free all memory allocated after the pairing save)
-- [`seq\kba_save`](../../docs/core_catalog/catalog/base_klib.lmx#L283)
-- [`seq\kcalloc`](../../docs/core_catalog/catalog/base_klib.lmx#L288)
-- [`seq\kclose`](../../docs/core_catalog/catalog/base_klib.lmx#L290)
-- [`seq\ketopt`](../../docs/core_catalog/catalog/base_klib.lmx#L321) — Parse command-line options and arguments
-- [`seq\ketopt_permute`](../../docs/core_catalog/catalog/base_klib.lmx#L322)
-- [`seq\kf_betai`](../../docs/core_catalog/catalog/base_klib.lmx#L323)
-- [`seq\kf_erfc`](../../docs/core_catalog/catalog/base_klib.lmx#L324)
-- [`seq\kf_gammaq`](../../docs/core_catalog/catalog/base_klib.lmx#L326)
-- [`seq\kf_lgamma`](../../docs/core_catalog/catalog/base_klib.lmx#L327)
-- [`seq\kfree`](../../docs/core_catalog/catalog/base_klib.lmx#L328)
-- [`seq\km_destroy`](../../docs/core_catalog/catalog/base_klib.lmx#L384)
-- [`seq\km_init`](../../docs/core_catalog/catalog/base_klib.lmx#L385)
-- [`seq\km_init2`](../../docs/core_catalog/catalog/base_klib.lmx#L386)
-- [`seq\km_stat`](../../docs/core_catalog/catalog/base_klib.lmx#L387)
-- [`seq\km_stat_print`](../../docs/core_catalog/catalog/base_klib.lmx#L388)
-- [`seq\kmalloc`](../../docs/core_catalog/catalog/base_klib.lmx#L389)
-- [`seq\kmin_brent`](../../docs/core_catalog/catalog/base_klib.lmx#L394)
-- [`seq\kmin_hj`](../../docs/core_catalog/catalog/base_klib.lmx#L396)
-- [`seq\kn_format`](../../docs/core_catalog/catalog/base_klib.lmx#L405)
-- [`seq\kn_parse`](../../docs/core_catalog/catalog/base_klib.lmx#L406)
-- [`seq\knet_close`](../../docs/core_catalog/catalog/base_klib.lmx#L407)
-- [`seq\knet_dopen`](../../docs/core_catalog/catalog/base_klib.lmx#L409)
-- [`seq\knet_open`](../../docs/core_catalog/catalog/base_klib.lmx#L412)
-- [`seq\knet_read`](../../docs/core_catalog/catalog/base_klib.lmx#L414)
-- [`seq\knet_seek`](../../docs/core_catalog/catalog/base_klib.lmx#L416)
-- [`seq\knet_win32_destroy`](../../docs/core_catalog/catalog/base_klib.lmx#L419)
-- [`seq\knet_win32_init`](../../docs/core_catalog/catalog/base_klib.lmx#L421)
-- [`seq\kopen`](../../docs/core_catalog/catalog/base_klib.lmx#L423)
-- [`seq\kr_jump_r`](../../docs/core_catalog/catalog/base_klib.lmx#L433)
-- [`seq\kr_splitmix64`](../../docs/core_catalog/catalog/base_klib.lmx#L435)
-- [`seq\krealloc`](../../docs/core_catalog/catalog/base_klib.lmx#L437)
-- [`seq\krelocate`](../../docs/core_catalog/catalog/base_klib.lmx#L439)
-- [`seq\ksa_bwt`](../../docs/core_catalog/catalog/base_klib.lmx#L473)
-- [`seq\ksa_bwt64`](../../docs/core_catalog/catalog/base_klib.lmx#L474)
-- [`seq\ksa_sa`](../../docs/core_catalog/catalog/base_klib.lmx#L475)
-- [`seq\ksa_sa64`](../../docs/core_catalog/catalog/base_klib.lmx#L476)
-- [`seq\kt_for`](../../docs/core_catalog/catalog/base_klib.lmx#L491)
-- [`seq\kt_pipeline`](../../docs/core_catalog/catalog/base_klib.lmx#L495)
-- [`seq\stbds_arrfreef`](../../docs/core_catalog/catalog/base_stb.lmx#L626)
-- [`seq\stbds_arrgrowf`](../../docs/core_catalog/catalog/base_stb.lmx#L628)
-- [`seq\stbds_hmdel_key`](../../docs/core_catalog/catalog/base_stb.lmx#L649)
-- [`seq\stbds_hmfree_func`](../../docs/core_catalog/catalog/base_stb.lmx#L653)
-- [`seq\stbds_hmget_key`](../../docs/core_catalog/catalog/base_stb.lmx#L655)
-- [`seq\stbds_hmget_key_ts`](../../docs/core_catalog/catalog/base_stb.lmx#L656)
-- [`seq\stbds_hminit_impl`](../../docs/core_catalog/catalog/base_stb.lmx#L669)
-- [`seq\stbds_hmput_default`](../../docs/core_catalog/catalog/base_stb.lmx#L675)
-- [`seq\stbds_hmput_key`](../../docs/core_catalog/catalog/base_stb.lmx#L678)
-- [`seq\stbds_shmode_func`](../../docs/core_catalog/catalog/base_stb.lmx#L706)
-- [`seq\stbds_stralloc`](../../docs/core_catalog/catalog/base_stb.lmx#L713)
-- [`seq\stbds_strreset`](../../docs/core_catalog/catalog/base_stb.lmx#L715)
-- [`seq\stbds_unit_tests`](../../docs/core_catalog/catalog/base_stb.lmx#L718)
+Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Nearby mathematical functions take their own numeric arguments rather than modify a container.
+
+### BGZF streams
+
+- `seq\bgzf_check_EOF` — Check if the BGZF end-of-file (EOF) marker is present
+- `seq\bgzf_close` — Close the BGZF and free all associated resources.
+- `seq\bgzf_dopen` — Open an existing file descriptor for reading or writing.
+- `seq\bgzf_flush` — Write the data in the buffer to the file.
+- `seq\bgzf_flush_try` — Flush the file if the remaining buffer size is smaller than _size_
+- `seq\bgzf_getc` — Read one byte from a BGZF file.
+- `seq\bgzf_getline` — Read one line from a BGZF file.
+- `seq\bgzf_is_bgzf` — Check if a file is in the BGZF format
+- `seq\bgzf_open` — Open the specified file for reading or writing.
+- `seq\bgzf_read` — Read up to _length_ bytes from the file storing into _data_.
+- `seq\bgzf_read_block` — Read the next BGZF block.
+- `seq\bgzf_seek` — Set the file to read from the location specified by _pos_.
+- `seq\bgzf_write` — Write _length_ bytes from _data_ to the file.
+
+### Container sizes and memory
+
+- `seq\c_next_pow2`
+- `seq\c_popcount`
+- `seq\c_strnstrn`
+- `seq\stbds_arrfreef`
+- `seq\stbds_arrgrowf`
+- `seq\stbds_hmdel_key`
+- `seq\stbds_hmfree_func`
+- `seq\stbds_hmget_key`
+- `seq\stbds_hmget_key_ts`
+- `seq\stbds_hminit_impl`
+- `seq\stbds_hmput_default`
+- `seq\stbds_hmput_key`
+- `seq\stbds_shmode_func`
+- `seq\stbds_stralloc`
+- `seq\stbds_strreset`
+- `seq\stbds_unit_tests`
+
+### Bit sets
+
+- `seq\cbits_clone`
+- `seq\cbits_copy`
+- `seq\cbits_drop`
+- `seq\cbits_move`
+- `seq\cbits_resize`
+- `seq\cbits_size`
+- `seq\cbits_take`
+- `seq\cbits_with_pattern`
+- `seq\cbits_with_size`
+
+### Coroutines, time and waiting
+
+- `seq\GetSystemTimeAsFileTime`
+- `seq\Sleep`
+- `seq\cco_restart_timer`
+- `seq\cco_sleep_sec`
+- `seq\cco_start_timer_sec`
+- `seq\cco_taskrunner`
+- `seq\cco_time`
+- `seq\cco_timer_elapsed_sec`
+- `seq\cco_timer_expired`
+- `seq\cco_timer_remaining_sec`
+
+### Mathematical and statistical helpers
+
+- `seq\coption_get`
+- `seq\coption_init`
+- `seq\coption_permute_`
+- `seq\kba_alloc` — Allocate memory from a blocked arena
+- `seq\kba_capacity` — Get the capacity in byte
+- `seq\kba_destroy` — Destroy a blocked arena
+- `seq\kba_init` — Initialize a blocked arena
+- `seq\kba_restore` — Restore the state (effectively free all memory allocated after the pairing save)
+- `seq\kba_save`
+- `seq\kcalloc`
+- `seq\kclose`
+- `seq\ketopt` — Parse command-line options and arguments
+- `seq\ketopt_permute`
+- `seq\kf_betai`
+- `seq\kf_erfc`
+- `seq\kf_gammaq`
+- `seq\kf_lgamma`
+- `seq\kfree`
+- `seq\km_destroy`
+- `seq\km_init`
+- `seq\km_init2`
+- `seq\km_stat`
+- `seq\km_stat_print`
+- `seq\kmalloc`
+- `seq\kmin_brent`
+- `seq\kmin_hj`
+- `seq\kn_format`
+- `seq\kn_parse`
+- `seq\knet_close`
+- `seq\knet_dopen`
+- `seq\knet_open`
+- `seq\knet_read`
+- `seq\knet_seek`
+- `seq\knet_win32_destroy`
+- `seq\knet_win32_init`
+- `seq\kopen`
+- `seq\kr_jump_r`
+- `seq\kr_splitmix64`
+- `seq\krealloc`
+- `seq\krelocate`
+- `seq\ksa_bwt`
+- `seq\ksa_bwt64`
+- `seq\ksa_sa`
+- `seq\ksa_sa64`
+- `seq\kt_for`
+- `seq\kt_pipeline`
 
 <a id="example-capi_1d8797c65cb29796"></a>
-### Example: `seq\kf_erfc`
+#### Example: `seq\kf_erfc`
 
 Evaluate the complementary error function at zero.
 
@@ -126,6 +142,6 @@ Examples:
 
 The example check expects: `1.0`.
 
-[Example and result check](../../docs/core_catalog/bindings/base_klib.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/base_klib.help.lmx#L39) · [LMX test](../../docs/core_catalog/bindings/base_klib.help.lmx#L53)
 
 [All operator groups](../operators.en.md) · [Sequences](seq.en.md)

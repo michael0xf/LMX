@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_numeric_extra_libtomfloat:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_numeric_extra_libtomfloat:
         []char: version "0.02 / e7812b59bbe1"
         []char: license "Public Domain OR WTFPL-2.0 (upstream dual license)"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "LibTomFloat — сравнение чисел"
+            []char: summary "Арифметика с плавающей точкой произвольной точности на целочисленных мантиссах LibTomMath."
+            []char: operation "Сравнение нормализованных конечных mp_float 1 и 2 с одинаковой точностью."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

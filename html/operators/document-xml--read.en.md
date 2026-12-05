@@ -6,95 +6,105 @@ Streaming input — the libxml2 library.
 
 Group: `document\xml`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx) |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | XML parsing, creation and editing, XPath queries and document validation. |
 
 <a id="purpose-read"></a>
 ## Streaming input
 
-- [`document\xml\xmlFreeTextReader`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L615)
-- [`document\xml\xmlNewTextReader`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L861)
-- [`document\xml\xmlNewTextReaderFilename`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L862)
-- [`document\xml\xmlReaderForDoc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1026)
-- [`document\xml\xmlReaderForFd`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1027)
-- [`document\xml\xmlReaderForFile`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1028)
-- [`document\xml\xmlReaderForIO`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1029)
-- [`document\xml\xmlReaderForMemory`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1030)
-- [`document\xml\xmlReaderNewDoc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1031)
-- [`document\xml\xmlReaderNewFd`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1032)
-- [`document\xml\xmlReaderNewFile`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1033)
-- [`document\xml\xmlReaderNewIO`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1034)
-- [`document\xml\xmlReaderNewMemory`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1035)
-- [`document\xml\xmlReaderNewWalker`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1036)
-- [`document\xml\xmlReaderWalker`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1037)
-- [`document\xml\xmlTextReaderAttributeCount`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1299)
-- [`document\xml\xmlTextReaderBaseUri`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1300)
-- [`document\xml\xmlTextReaderByteConsumed`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1301)
-- [`document\xml\xmlTextReaderClose`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1302)
-- [`document\xml\xmlTextReaderConstBaseUri`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1303)
-- [`document\xml\xmlTextReaderConstEncoding`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1304)
-- [`document\xml\xmlTextReaderConstLocalName`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1305)
-- [`document\xml\xmlTextReaderConstName`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1306)
-- [`document\xml\xmlTextReaderConstNamespaceUri`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1307)
-- [`document\xml\xmlTextReaderConstPrefix`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1308)
-- [`document\xml\xmlTextReaderConstString`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1309)
-- [`document\xml\xmlTextReaderConstValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1310)
-- [`document\xml\xmlTextReaderConstXmlLang`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1311)
-- [`document\xml\xmlTextReaderConstXmlVersion`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1312)
-- [`document\xml\xmlTextReaderCurrentDoc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1313)
-- [`document\xml\xmlTextReaderCurrentNode`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1314)
-- [`document\xml\xmlTextReaderDepth`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1315)
-- [`document\xml\xmlTextReaderExpand`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1317)
-- [`document\xml\xmlTextReaderGetAttribute`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1318)
-- [`document\xml\xmlTextReaderGetAttributeNo`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1319)
-- [`document\xml\xmlTextReaderGetAttributeNs`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1320)
-- [`document\xml\xmlTextReaderGetErrorHandler`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1321)
-- [`document\xml\xmlTextReaderGetLastError`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1322)
-- [`document\xml\xmlTextReaderGetParserColumnNumber`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1323)
-- [`document\xml\xmlTextReaderGetParserLineNumber`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1324)
-- [`document\xml\xmlTextReaderGetParserProp`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1325)
-- [`document\xml\xmlTextReaderGetRemainder`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1326)
-- [`document\xml\xmlTextReaderHasAttributes`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1327)
-- [`document\xml\xmlTextReaderHasValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1328)
-- [`document\xml\xmlTextReaderIsDefault`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1329)
-- [`document\xml\xmlTextReaderIsEmptyElement`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1330)
-- [`document\xml\xmlTextReaderIsNamespaceDecl`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1331)
-- [`document\xml\xmlTextReaderLocalName`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1333)
-- [`document\xml\xmlTextReaderLocatorBaseURI`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1334)
-- [`document\xml\xmlTextReaderLocatorLineNumber`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1335)
-- [`document\xml\xmlTextReaderLookupNamespace`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1336)
-- [`document\xml\xmlTextReaderMoveToAttribute`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1337)
-- [`document\xml\xmlTextReaderMoveToAttributeNo`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1338)
-- [`document\xml\xmlTextReaderMoveToAttributeNs`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1339)
-- [`document\xml\xmlTextReaderMoveToElement`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1340)
-- [`document\xml\xmlTextReaderMoveToFirstAttribute`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1341)
-- [`document\xml\xmlTextReaderMoveToNextAttribute`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1342)
-- [`document\xml\xmlTextReaderName`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1343)
-- [`document\xml\xmlTextReaderNamespaceUri`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1344)
-- [`document\xml\xmlTextReaderNext`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1345)
-- [`document\xml\xmlTextReaderNextSibling`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1346)
-- [`document\xml\xmlTextReaderNodeType`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1347)
-- [`document\xml\xmlTextReaderNormalization`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1348)
-- [`document\xml\xmlTextReaderPrefix`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1349)
-- [`document\xml\xmlTextReaderPreserve`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1350)
-- [`document\xml\xmlTextReaderQuoteChar`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1352)
-- [`document\xml\xmlTextReaderRead`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1353)
-- [`document\xml\xmlTextReaderReadAttributeValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1354)
-- [`document\xml\xmlTextReaderReadInnerXml`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1355)
-- [`document\xml\xmlTextReaderReadOuterXml`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1356)
-- [`document\xml\xmlTextReaderReadState`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1357)
-- [`document\xml\xmlTextReaderReadString`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1358)
-- [`document\xml\xmlTextReaderRelaxNGSetSchema`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1359)
-- [`document\xml\xmlTextReaderSetErrorHandler`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1364)
-- [`document\xml\xmlTextReaderSetMaxAmplification`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1365)
-- [`document\xml\xmlTextReaderSetParserProp`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1366)
-- [`document\xml\xmlTextReaderSetResourceLoader`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1367)
-- [`document\xml\xmlTextReaderSetSchema`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1368)
-- [`document\xml\xmlTextReaderSetStructuredErrorHandler`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1369)
-- [`document\xml\xmlTextReaderSetup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1370)
-- [`document\xml\xmlTextReaderStandalone`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1371)
-- [`document\xml\xmlTextReaderValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1372)
-- [`document\xml\xmlTextReaderXmlLang`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1373)
+TextReader advances through XML nodes. Check Read's result before inspecting node type, name, value and attributes; reader state determines which data is available.
+
+### Creating and releasing readers
+
+- `document\xml\xmlFreeTextReader`
+- `document\xml\xmlNewTextReader`
+- `document\xml\xmlNewTextReaderFilename`
+- `document\xml\xmlReaderForDoc`
+- `document\xml\xmlReaderForFd`
+- `document\xml\xmlReaderForFile`
+- `document\xml\xmlReaderForIO`
+- `document\xml\xmlReaderForMemory`
+- `document\xml\xmlReaderNewDoc`
+- `document\xml\xmlReaderNewFd`
+- `document\xml\xmlReaderNewFile`
+- `document\xml\xmlReaderNewIO`
+- `document\xml\xmlReaderNewMemory`
+- `document\xml\xmlReaderNewWalker`
+- `document\xml\xmlReaderWalker`
+- `document\xml\xmlTextReaderClose`
+- `document\xml\xmlTextReaderSetup`
+
+### Advancing and attributes
+
+- `document\xml\xmlTextReaderExpand`
+- `document\xml\xmlTextReaderGetAttribute`
+- `document\xml\xmlTextReaderGetAttributeNo`
+- `document\xml\xmlTextReaderGetAttributeNs`
+- `document\xml\xmlTextReaderLookupNamespace`
+- `document\xml\xmlTextReaderMoveToAttribute`
+- `document\xml\xmlTextReaderMoveToAttributeNo`
+- `document\xml\xmlTextReaderMoveToAttributeNs`
+- `document\xml\xmlTextReaderMoveToElement`
+- `document\xml\xmlTextReaderMoveToFirstAttribute`
+- `document\xml\xmlTextReaderMoveToNextAttribute`
+- `document\xml\xmlTextReaderNext`
+- `document\xml\xmlTextReaderNextSibling`
+- `document\xml\xmlTextReaderPreserve`
+- `document\xml\xmlTextReaderRead`
+
+### Current-node information
+
+- `document\xml\xmlTextReaderAttributeCount`
+- `document\xml\xmlTextReaderBaseUri`
+- `document\xml\xmlTextReaderByteConsumed`
+- `document\xml\xmlTextReaderConstBaseUri`
+- `document\xml\xmlTextReaderConstEncoding`
+- `document\xml\xmlTextReaderConstLocalName`
+- `document\xml\xmlTextReaderConstName`
+- `document\xml\xmlTextReaderConstNamespaceUri`
+- `document\xml\xmlTextReaderConstPrefix`
+- `document\xml\xmlTextReaderConstString`
+- `document\xml\xmlTextReaderConstValue`
+- `document\xml\xmlTextReaderConstXmlLang`
+- `document\xml\xmlTextReaderConstXmlVersion`
+- `document\xml\xmlTextReaderCurrentDoc`
+- `document\xml\xmlTextReaderCurrentNode`
+- `document\xml\xmlTextReaderDepth`
+- `document\xml\xmlTextReaderGetErrorHandler`
+- `document\xml\xmlTextReaderGetLastError`
+- `document\xml\xmlTextReaderGetParserColumnNumber`
+- `document\xml\xmlTextReaderGetParserLineNumber`
+- `document\xml\xmlTextReaderGetParserProp`
+- `document\xml\xmlTextReaderGetRemainder`
+- `document\xml\xmlTextReaderHasAttributes`
+- `document\xml\xmlTextReaderHasValue`
+- `document\xml\xmlTextReaderIsDefault`
+- `document\xml\xmlTextReaderIsEmptyElement`
+- `document\xml\xmlTextReaderIsNamespaceDecl`
+- `document\xml\xmlTextReaderLocalName`
+- `document\xml\xmlTextReaderLocatorBaseURI`
+- `document\xml\xmlTextReaderLocatorLineNumber`
+- `document\xml\xmlTextReaderName`
+- `document\xml\xmlTextReaderNamespaceUri`
+- `document\xml\xmlTextReaderNodeType`
+- `document\xml\xmlTextReaderNormalization`
+- `document\xml\xmlTextReaderPrefix`
+- `document\xml\xmlTextReaderQuoteChar`
+- `document\xml\xmlTextReaderReadAttributeValue`
+- `document\xml\xmlTextReaderReadInnerXml`
+- `document\xml\xmlTextReaderReadOuterXml`
+- `document\xml\xmlTextReaderReadState`
+- `document\xml\xmlTextReaderReadString`
+- `document\xml\xmlTextReaderRelaxNGSetSchema`
+- `document\xml\xmlTextReaderSetErrorHandler`
+- `document\xml\xmlTextReaderSetMaxAmplification`
+- `document\xml\xmlTextReaderSetParserProp`
+- `document\xml\xmlTextReaderSetResourceLoader`
+- `document\xml\xmlTextReaderSetSchema`
+- `document\xml\xmlTextReaderSetStructuredErrorHandler`
+- `document\xml\xmlTextReaderStandalone`
+- `document\xml\xmlTextReaderValue`
+- `document\xml\xmlTextReaderXmlLang`
 
 [All operator groups](../operators.en.md) · [XML documents](document-xml.en.md)

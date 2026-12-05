@@ -6,15 +6,19 @@
 
 Группа: `ml\embedding`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Из готовой таблицы векторов выбираются строки по идентификаторам и вычисляется их среднее. Параметр `normalize` включает L2-нормализацию результата. Входом служат уже полученные идентификаторы и таблица `float` со строками одинаковой длины.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LMX Static Embeddings | [Справка](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/embeddings_static_embeddings.lm3) | [Каталог](../../docs/core_catalog/catalog/embeddings_static_embeddings.lmx) |
+| LMX Static Embeddings | [Справка](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/embeddings_static_embeddings.lm3) | Усреднение векторов из таблицы с необязательной L2-нормализацией. |
 
 <a id="purpose-utilities"></a>
-## Параметры и служебные операции
+## Средний вектор и результат операции
 
-- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/catalog/embeddings_static_embeddings.lmx#L41)
-- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/catalog/embeddings_static_embeddings.lmx#L42)
+`lmx_static_embeddings_encode_ids` записывает вектор в предоставленный массив. `lmx_embedding_status_string` поясняет возвращённый код результата.
+
+- `ml\embedding\lmx_embedding_status_string`
+- `ml\embedding\lmx_static_embeddings_encode_ids`
 
 <a id="example-capi_1366d11eaa6d7b12"></a>
 ### Пример: `ml\embedding\lmx_static_embeddings_encode_ids`
@@ -51,6 +55,7 @@ Examples:
 
 В проверке примера ожидается: `0`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx#L70) · [Тест на LMX](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx#L102)
+
 
 [Все группы операторов](../operators.ru.md)

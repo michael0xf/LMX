@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_scientific_formats_pnetcdf:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_scientific_formats_pnetcdf:
         []char: version "1.15.1"
         []char: license "NetCDF-style permissive PnetCDF license AND MIT AND Unicode data notice (embedded utf8proc)"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "PnetCDF — поиск отсутствующей переменной"
+            []char: summary "Параллельный NetCDF предоставляет метаданные научных массивов и ввод-вывод через файловые дескрипторы с поддержкой MPI."
+            []char: operation "Запрос отсутствующей переменной в корректном пустом наборе PnetCDF с проверкой NC_ENOTVAR."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

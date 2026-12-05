@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_media_jo_mp1:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_media_jo_mp1:
         []char: version "1.00 (upstream date 2014-26-1)"
         []char: license "LicenseRef-Public-Domain-Jon-Olick"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Проверка MPEG Layer I"
+            []char: summary "Декодирование MPEG Layer I через C99-интерфейс, представляющий исходные ссылочные параметры указателями."
+            []char: operation "Отклонение заголовка FF F0 00 00 с четырьмя нулевыми байтами: это неподдерживаемый заголовок Layer I."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

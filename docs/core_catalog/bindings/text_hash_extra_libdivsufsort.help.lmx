@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_text_hash_extra_libdivsufsort:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_text_hash_extra_libdivsufsort:
         []char: version "2.0.2-1; pinned upstream commit"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "libdivsufsort — вхождения подстроки"
+            []char: summary "Построение суффиксных массивов и поиск по точным массивам индексов для строк байтов."
+            []char: operation "Поиск ana в banana через суффиксный массив: два вхождения."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

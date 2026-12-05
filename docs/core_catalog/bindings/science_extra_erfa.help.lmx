@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_science_extra_erfa:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_science_extra_erfa:
         []char: version "2.0.1"
         []char: license "BSD-3-Clause (ERFA/SOFA-derived notice retained)"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "ERFA — нормализация угла"
+            []char: summary "Астрономические эталонные алгоритмы, включая приведение углов к стандартным диапазонам."
+            []char: operation "Приведение -0.1 радиана к диапазону [0, 2*pi)."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

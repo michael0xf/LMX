@@ -6,16 +6,18 @@
 
 Группа: `db\sql\vector`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| sqlite-vec | [Справка](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.lm3) | [Каталог](../../docs/core_catalog/catalog/sqlite_vec_sqlite_vec.lmx) |
+| sqlite-vec | [Справка](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.lm3) | Добавление векторных функций и модулей виртуальных таблиц vec0/vec_each в соединение SQLite. |
 
 <a id="purpose-operations"></a>
 ## Векторный поиск в SQL
 
-- [`db\sql\vector\sqlite3_vec_init`](../../docs/core_catalog/catalog/sqlite_vec_sqlite_vec.lmx#L42)
-- [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/catalog/sqlite_vec_sqlite_vec.lmx#L43)
-- [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/catalog/sqlite_vec_sqlite_vec.lmx#L44)
+Инициализация sqlite-vec добавляет в соединение SQLite векторные функции и виртуальные таблицы. Варианты NumPy и static blobs подключают соответствующие способы предоставления данных.
+
+- `db\sql\vector\sqlite3_vec_init`
+- `db\sql\vector\sqlite3_vec_numpy_init`
+- `db\sql\vector\sqlite3_vec_static_blobs_init`
 
 <a id="example-capi_ed587c8c4b279f1f"></a>
 ### Пример: `db\sql\vector\sqlite3_vec_init`
@@ -50,6 +52,6 @@ Examples:
 
 В проверке примера ожидается: `0`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx#L57) · [Тест на LMX](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx#L79)
 
 [Все группы операторов](../operators.ru.md)

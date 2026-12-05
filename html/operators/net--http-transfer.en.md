@@ -6,184 +6,108 @@ Data transfers and requests — the Apache APR-util, libcurl and lwIP libraries.
 
 Group: `net`.
 
-| Library | Help | Adapters | Catalog |
+A transfer begins with a URL, data callbacks and request options. The easy interface performs one transfer; multi services several transfers. On completion, read the result code and connection information, then release the transfer objects.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libcurl | [Help](../../docs/core_catalog/bindings/base_curl.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_curl.lm3) | [Catalog](../../docs/core_catalog/catalog/base_curl.lmx) |
-| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | [Catalog](../../docs/core_catalog/catalog/control_extra_lwip.lmx) |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| libcurl | [Help](../../docs/core_catalog/bindings/base_curl.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_curl.lm3) | URL transfers, protocol helpers and easy/multi handles. |
+| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | Additional APR services: encoding, containers, XML and data access. |
 
 <a id="purpose-http-transfer"></a>
 ## Data transfers and requests
 
-- [`net\Wcurl_easy_getinfo_err_curl_certinfo`](../../docs/core_catalog/catalog/base_curl.lmx#L96)
-- [`net\Wcurl_easy_getinfo_err_curl_off_t`](../../docs/core_catalog/catalog/base_curl.lmx#L97)
-- [`net\Wcurl_easy_getinfo_err_curl_slist`](../../docs/core_catalog/catalog/base_curl.lmx#L98)
-- [`net\Wcurl_easy_getinfo_err_curl_socket`](../../docs/core_catalog/catalog/base_curl.lmx#L99)
-- [`net\Wcurl_easy_getinfo_err_curl_tlssessioninfo`](../../docs/core_catalog/catalog/base_curl.lmx#L100)
-- [`net\Wcurl_easy_getinfo_err_double`](../../docs/core_catalog/catalog/base_curl.lmx#L101)
-- [`net\Wcurl_easy_getinfo_err_long`](../../docs/core_catalog/catalog/base_curl.lmx#L102)
-- [`net\Wcurl_easy_getinfo_err_string`](../../docs/core_catalog/catalog/base_curl.lmx#L103)
-- [`net\Wcurl_easy_setopt_err_CURLSH`](../../docs/core_catalog/catalog/base_curl.lmx#L104)
-- [`net\Wcurl_easy_setopt_err_FILE`](../../docs/core_catalog/catalog/base_curl.lmx#L105)
-- [`net\Wcurl_easy_setopt_err_cb_data`](../../docs/core_catalog/catalog/base_curl.lmx#L106)
-- [`net\Wcurl_easy_setopt_err_chunk_bgn_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L107)
-- [`net\Wcurl_easy_setopt_err_chunk_end_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L108)
-- [`net\Wcurl_easy_setopt_err_close_socket_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L109)
-- [`net\Wcurl_easy_setopt_err_conv_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L110)
-- [`net\Wcurl_easy_setopt_err_curl`](../../docs/core_catalog/catalog/base_curl.lmx#L111)
-- [`net\Wcurl_easy_setopt_err_curl_httpost`](../../docs/core_catalog/catalog/base_curl.lmx#L112)
-- [`net\Wcurl_easy_setopt_err_curl_mimepost`](../../docs/core_catalog/catalog/base_curl.lmx#L113)
-- [`net\Wcurl_easy_setopt_err_curl_off_t`](../../docs/core_catalog/catalog/base_curl.lmx#L114)
-- [`net\Wcurl_easy_setopt_err_curl_slist`](../../docs/core_catalog/catalog/base_curl.lmx#L115)
-- [`net\Wcurl_easy_setopt_err_curlu`](../../docs/core_catalog/catalog/base_curl.lmx#L116)
-- [`net\Wcurl_easy_setopt_err_debug_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L117)
-- [`net\Wcurl_easy_setopt_err_error_buffer`](../../docs/core_catalog/catalog/base_curl.lmx#L118)
-- [`net\Wcurl_easy_setopt_err_fnmatch_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L119)
-- [`net\Wcurl_easy_setopt_err_hstsread_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L120)
-- [`net\Wcurl_easy_setopt_err_hstswrite_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L121)
-- [`net\Wcurl_easy_setopt_err_interleave_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L122)
-- [`net\Wcurl_easy_setopt_err_ioctl_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L123)
-- [`net\Wcurl_easy_setopt_err_long`](../../docs/core_catalog/catalog/base_curl.lmx#L124)
-- [`net\Wcurl_easy_setopt_err_opensocket_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L125)
-- [`net\Wcurl_easy_setopt_err_postfields`](../../docs/core_catalog/catalog/base_curl.lmx#L126)
-- [`net\Wcurl_easy_setopt_err_prereq_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L127)
-- [`net\Wcurl_easy_setopt_err_progress_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L128)
-- [`net\Wcurl_easy_setopt_err_read_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L129)
-- [`net\Wcurl_easy_setopt_err_resolver_start_callback`](../../docs/core_catalog/catalog/base_curl.lmx#L130)
-- [`net\Wcurl_easy_setopt_err_seek_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L131)
-- [`net\Wcurl_easy_setopt_err_sockopt_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L132)
-- [`net\Wcurl_easy_setopt_err_ssh_hostkey_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L133)
-- [`net\Wcurl_easy_setopt_err_ssh_key_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L134)
-- [`net\Wcurl_easy_setopt_err_ssl_ctx_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L135)
-- [`net\Wcurl_easy_setopt_err_string`](../../docs/core_catalog/catalog/base_curl.lmx#L136)
-- [`net\Wcurl_easy_setopt_err_trailer_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L137)
-- [`net\Wcurl_easy_setopt_err_write_callback`](../../docs/core_catalog/catalog/base_curl.lmx#L138)
-- [`net\Wcurl_easy_setopt_err_xferinfo_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L139)
-- [`net\Wcurl_multi_setopt_err_cb_data`](../../docs/core_catalog/catalog/base_curl.lmx#L146)
-- [`net\Wcurl_multi_setopt_err_charpp`](../../docs/core_catalog/catalog/base_curl.lmx#L147)
-- [`net\Wcurl_multi_setopt_err_curl_off_t`](../../docs/core_catalog/catalog/base_curl.lmx#L148)
-- [`net\Wcurl_multi_setopt_err_long`](../../docs/core_catalog/catalog/base_curl.lmx#L149)
-- [`net\Wcurl_multi_setopt_err_notifycb`](../../docs/core_catalog/catalog/base_curl.lmx#L150)
-- [`net\Wcurl_multi_setopt_err_pushcb`](../../docs/core_catalog/catalog/base_curl.lmx#L151)
-- [`net\Wcurl_multi_setopt_err_socketcb`](../../docs/core_catalog/catalog/base_curl.lmx#L152)
-- [`net\Wcurl_multi_setopt_err_timercb`](../../docs/core_catalog/catalog/base_curl.lmx#L153)
-- [`net\apr_uri_parse`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L450) — Parse a given URI, fill in all supplied fields of a apr_uri_t structure.
-- [`net\apr_uri_parse_hostinfo`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L451) — Special case for CONNECT parsing: it comes with the hostinfo part only
-- [`net\apr_uri_port_of_scheme`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L452)
-- [`net\apr_uri_unparse`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L453) — Unparse a apr_uri_t structure to an URI string.
-- [`net\curl_easy_cleanup`](../../docs/core_catalog/catalog/base_curl.lmx#L190)
-- [`net\curl_easy_duphandle`](../../docs/core_catalog/catalog/base_curl.lmx#L191)
-- [`net\curl_easy_escape`](../../docs/core_catalog/catalog/base_curl.lmx#L192)
-- [`net\curl_easy_getinfo`](../../docs/core_catalog/catalog/base_curl.lmx#L193)
-- [`net\curl_easy_header`](../../docs/core_catalog/catalog/base_curl.lmx#L195)
-- [`net\curl_easy_init`](../../docs/core_catalog/catalog/base_curl.lmx#L196)
-- [`net\curl_easy_nextheader`](../../docs/core_catalog/catalog/base_curl.lmx#L197)
-- [`net\curl_easy_option_by_id`](../../docs/core_catalog/catalog/base_curl.lmx#L198)
-- [`net\curl_easy_option_by_name`](../../docs/core_catalog/catalog/base_curl.lmx#L199)
-- [`net\curl_easy_option_next`](../../docs/core_catalog/catalog/base_curl.lmx#L200)
-- [`net\curl_easy_pause`](../../docs/core_catalog/catalog/base_curl.lmx#L201)
-- [`net\curl_easy_perform`](../../docs/core_catalog/catalog/base_curl.lmx#L202)
-- [`net\curl_easy_recv`](../../docs/core_catalog/catalog/base_curl.lmx#L203)
-- [`net\curl_easy_reset`](../../docs/core_catalog/catalog/base_curl.lmx#L204)
-- [`net\curl_easy_send`](../../docs/core_catalog/catalog/base_curl.lmx#L205)
-- [`net\curl_easy_setopt`](../../docs/core_catalog/catalog/base_curl.lmx#L206)
-- [`net\curl_easy_ssls_export`](../../docs/core_catalog/catalog/base_curl.lmx#L208)
-- [`net\curl_easy_ssls_import`](../../docs/core_catalog/catalog/base_curl.lmx#L209)
-- [`net\curl_easy_strerror`](../../docs/core_catalog/catalog/base_curl.lmx#L210)
-- [`net\curl_easy_unescape`](../../docs/core_catalog/catalog/base_curl.lmx#L211)
-- [`net\curl_easy_upkeep`](../../docs/core_catalog/catalog/base_curl.lmx#L212)
-- [`net\curl_escape`](../../docs/core_catalog/catalog/base_curl.lmx#L213)
-- [`net\curl_formadd`](../../docs/core_catalog/catalog/base_curl.lmx#L216)
-- [`net\curl_formfree`](../../docs/core_catalog/catalog/base_curl.lmx#L217)
-- [`net\curl_formget`](../../docs/core_catalog/catalog/base_curl.lmx#L218)
-- [`net\curl_free`](../../docs/core_catalog/catalog/base_curl.lmx#L220)
-- [`net\curl_getdate`](../../docs/core_catalog/catalog/base_curl.lmx#L222)
-- [`net\curl_getenv`](../../docs/core_catalog/catalog/base_curl.lmx#L223)
-- [`net\curl_global_cleanup`](../../docs/core_catalog/catalog/base_curl.lmx#L224)
-- [`net\curl_global_init`](../../docs/core_catalog/catalog/base_curl.lmx#L225)
-- [`net\curl_global_init_mem`](../../docs/core_catalog/catalog/base_curl.lmx#L226)
-- [`net\curl_global_sslset`](../../docs/core_catalog/catalog/base_curl.lmx#L227)
-- [`net\curl_global_trace`](../../docs/core_catalog/catalog/base_curl.lmx#L228)
-- [`net\curl_maprintf`](../../docs/core_catalog/catalog/base_curl.lmx#L234)
-- [`net\curl_mfprintf`](../../docs/core_catalog/catalog/base_curl.lmx#L235)
-- [`net\curl_mime_addpart`](../../docs/core_catalog/catalog/base_curl.lmx#L236)
-- [`net\curl_mime_data`](../../docs/core_catalog/catalog/base_curl.lmx#L237)
-- [`net\curl_mime_data_cb`](../../docs/core_catalog/catalog/base_curl.lmx#L238)
-- [`net\curl_mime_encoder`](../../docs/core_catalog/catalog/base_curl.lmx#L239)
-- [`net\curl_mime_filedata`](../../docs/core_catalog/catalog/base_curl.lmx#L240)
-- [`net\curl_mime_filename`](../../docs/core_catalog/catalog/base_curl.lmx#L241)
-- [`net\curl_mime_free`](../../docs/core_catalog/catalog/base_curl.lmx#L242)
-- [`net\curl_mime_headers`](../../docs/core_catalog/catalog/base_curl.lmx#L243)
-- [`net\curl_mime_init`](../../docs/core_catalog/catalog/base_curl.lmx#L244)
-- [`net\curl_mime_name`](../../docs/core_catalog/catalog/base_curl.lmx#L245)
-- [`net\curl_mime_subparts`](../../docs/core_catalog/catalog/base_curl.lmx#L246)
-- [`net\curl_mime_type`](../../docs/core_catalog/catalog/base_curl.lmx#L247)
-- [`net\curl_mprintf`](../../docs/core_catalog/catalog/base_curl.lmx#L248)
-- [`net\curl_msnprintf`](../../docs/core_catalog/catalog/base_curl.lmx#L249)
-- [`net\curl_msprintf`](../../docs/core_catalog/catalog/base_curl.lmx#L250)
-- [`net\curl_multi_add_handle`](../../docs/core_catalog/catalog/base_curl.lmx#L251)
-- [`net\curl_multi_assign`](../../docs/core_catalog/catalog/base_curl.lmx#L252)
-- [`net\curl_multi_cleanup`](../../docs/core_catalog/catalog/base_curl.lmx#L253)
-- [`net\curl_multi_fdset`](../../docs/core_catalog/catalog/base_curl.lmx#L254)
-- [`net\curl_multi_get_handles`](../../docs/core_catalog/catalog/base_curl.lmx#L255)
-- [`net\curl_multi_get_offt`](../../docs/core_catalog/catalog/base_curl.lmx#L256)
-- [`net\curl_multi_info_read`](../../docs/core_catalog/catalog/base_curl.lmx#L257)
-- [`net\curl_multi_init`](../../docs/core_catalog/catalog/base_curl.lmx#L258)
-- [`net\curl_multi_notify_disable`](../../docs/core_catalog/catalog/base_curl.lmx#L259)
-- [`net\curl_multi_notify_enable`](../../docs/core_catalog/catalog/base_curl.lmx#L260)
-- [`net\curl_multi_perform`](../../docs/core_catalog/catalog/base_curl.lmx#L261)
-- [`net\curl_multi_poll`](../../docs/core_catalog/catalog/base_curl.lmx#L262)
-- [`net\curl_multi_remove_handle`](../../docs/core_catalog/catalog/base_curl.lmx#L263)
-- [`net\curl_multi_setopt`](../../docs/core_catalog/catalog/base_curl.lmx#L264)
-- [`net\curl_multi_socket`](../../docs/core_catalog/catalog/base_curl.lmx#L266)
-- [`net\curl_multi_socket_action`](../../docs/core_catalog/catalog/base_curl.lmx#L268)
-- [`net\curl_multi_socket_all`](../../docs/core_catalog/catalog/base_curl.lmx#L269)
-- [`net\curl_multi_strerror`](../../docs/core_catalog/catalog/base_curl.lmx#L270)
-- [`net\curl_multi_timeout`](../../docs/core_catalog/catalog/base_curl.lmx#L271)
-- [`net\curl_multi_wait`](../../docs/core_catalog/catalog/base_curl.lmx#L273)
-- [`net\curl_multi_waitfds`](../../docs/core_catalog/catalog/base_curl.lmx#L274)
-- [`net\curl_multi_wakeup`](../../docs/core_catalog/catalog/base_curl.lmx#L275)
-- [`net\curl_mvaprintf`](../../docs/core_catalog/catalog/base_curl.lmx#L276)
-- [`net\curl_mvfprintf`](../../docs/core_catalog/catalog/base_curl.lmx#L277)
-- [`net\curl_mvprintf`](../../docs/core_catalog/catalog/base_curl.lmx#L278)
-- [`net\curl_mvsnprintf`](../../docs/core_catalog/catalog/base_curl.lmx#L279)
-- [`net\curl_mvsprintf`](../../docs/core_catalog/catalog/base_curl.lmx#L280)
-- [`net\curl_pushheader_byname`](../../docs/core_catalog/catalog/base_curl.lmx#L286)
-- [`net\curl_pushheader_bynum`](../../docs/core_catalog/catalog/base_curl.lmx#L287)
-- [`net\curl_share_cleanup`](../../docs/core_catalog/catalog/base_curl.lmx#L292)
-- [`net\curl_share_init`](../../docs/core_catalog/catalog/base_curl.lmx#L293)
-- [`net\curl_share_setopt`](../../docs/core_catalog/catalog/base_curl.lmx#L294)
-- [`net\curl_share_strerror`](../../docs/core_catalog/catalog/base_curl.lmx#L296)
-- [`net\curl_slist_append`](../../docs/core_catalog/catalog/base_curl.lmx#L297)
-- [`net\curl_slist_free_all`](../../docs/core_catalog/catalog/base_curl.lmx#L298)
-- [`net\curl_strequal`](../../docs/core_catalog/catalog/base_curl.lmx#L306)
-- [`net\curl_strnequal`](../../docs/core_catalog/catalog/base_curl.lmx#L307)
-- [`net\curl_unescape`](../../docs/core_catalog/catalog/base_curl.lmx#L309)
-- [`net\curl_url`](../../docs/core_catalog/catalog/base_curl.lmx#L311) — curl_url() creates a new CURLU handle and returns a pointer to it.
-- [`net\curl_url_cleanup`](../../docs/core_catalog/catalog/base_curl.lmx#L312) — curl_url_cleanup() frees the CURLU handle and related resources used for the URL parsing.
-- [`net\curl_url_dup`](../../docs/core_catalog/catalog/base_curl.lmx#L313) — curl_url_dup() duplicates a CURLU handle and returns a new copy.
-- [`net\curl_url_get`](../../docs/core_catalog/catalog/base_curl.lmx#L314) — curl_url_get() extracts a specific part of the URL from a CURLU handle.
-- [`net\curl_url_set`](../../docs/core_catalog/catalog/base_curl.lmx#L315) — curl_url_set() sets a specific part of the URL in a CURLU handle.
-- [`net\curl_url_strerror`](../../docs/core_catalog/catalog/base_curl.lmx#L316) — curl_url_strerror() turns a CURLUcode value into the equivalent human readable error string.
-- [`net\curl_version`](../../docs/core_catalog/catalog/base_curl.lmx#L317)
-- [`net\curl_version_info`](../../docs/core_catalog/catalog/base_curl.lmx#L318)
-- [`net\curl_ws_meta`](../../docs/core_catalog/catalog/base_curl.lmx#L320)
-- [`net\curl_ws_recv`](../../docs/core_catalog/catalog/base_curl.lmx#L321)
-- [`net\curl_ws_send`](../../docs/core_catalog/catalog/base_curl.lmx#L322)
-- [`net\curl_ws_start_frame`](../../docs/core_catalog/catalog/base_curl.lmx#L323)
-- [`net\fread`](../../docs/core_catalog/catalog/base_curl.lmx#L385)
-- [`net\fwrite`](../../docs/core_catalog/catalog/base_curl.lmx#L386)
-- [`net\pbuf_add_header`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1140)
-- [`net\pbuf_add_header_force`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1141)
-- [`net\pbuf_free_header`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1158)
-- [`net\pbuf_header`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1163)
-- [`net\pbuf_header_force`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1164)
-- [`net\pbuf_remove_header`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1173)
-- [`net\strcasecmp`](../../docs/core_catalog/catalog/base_curl.lmx#L387)
-- [`net\strncasecmp`](../../docs/core_catalog/catalog/base_curl.lmx#L388)
+### Reading typed results
+
+A getinfo form specifies the exact result type of a transfer-information query.
+
+- `net\Wcurl_easy_getinfo_err_curl_certinfo`
+- `net\Wcurl_easy_getinfo_err_curl_off_t`
+- `net\Wcurl_easy_getinfo_err_curl_slist`
+- `net\Wcurl_easy_getinfo_err_curl_socket`
+- `net\Wcurl_easy_getinfo_err_curl_tlssessioninfo`
+- `net\Wcurl_easy_getinfo_err_double`
+- `net\Wcurl_easy_getinfo_err_long`
+- `net\Wcurl_easy_getinfo_err_string`
+
+### Setting typed options
+
+A setopt form specifies the type of the supplied value or callback.
+
+- `net\Wcurl_easy_setopt_err_CURLSH`
+- `net\Wcurl_easy_setopt_err_FILE`
+- `net\Wcurl_easy_setopt_err_cb_data`
+- `net\Wcurl_easy_setopt_err_chunk_bgn_cb`
+- `net\Wcurl_easy_setopt_err_chunk_end_cb`
+- `net\Wcurl_easy_setopt_err_close_socket_cb`
+- `net\Wcurl_easy_setopt_err_conv_cb`
+- `net\Wcurl_easy_setopt_err_curl`
+- `net\Wcurl_easy_setopt_err_curl_httpost`
+- `net\Wcurl_easy_setopt_err_curl_mimepost`
+- `net\Wcurl_easy_setopt_err_curl_off_t`
+- `net\Wcurl_easy_setopt_err_curl_slist`
+- `net\Wcurl_easy_setopt_err_curlu`
+- `net\Wcurl_easy_setopt_err_debug_cb`
+- `net\Wcurl_easy_setopt_err_error_buffer`
+- `net\Wcurl_easy_setopt_err_fnmatch_cb`
+- `net\Wcurl_easy_setopt_err_hstsread_cb`
+- `net\Wcurl_easy_setopt_err_hstswrite_cb`
+- `net\Wcurl_easy_setopt_err_interleave_cb`
+- `net\Wcurl_easy_setopt_err_ioctl_cb`
+- `net\Wcurl_easy_setopt_err_long`
+- `net\Wcurl_easy_setopt_err_opensocket_cb`
+- `net\Wcurl_easy_setopt_err_postfields`
+- `net\Wcurl_easy_setopt_err_prereq_cb`
+- `net\Wcurl_easy_setopt_err_progress_cb`
+- `net\Wcurl_easy_setopt_err_read_cb`
+- `net\Wcurl_easy_setopt_err_resolver_start_callback`
+- `net\Wcurl_easy_setopt_err_seek_cb`
+- `net\Wcurl_easy_setopt_err_sockopt_cb`
+- `net\Wcurl_easy_setopt_err_ssh_hostkey_cb`
+- `net\Wcurl_easy_setopt_err_ssh_key_cb`
+- `net\Wcurl_easy_setopt_err_ssl_ctx_cb`
+- `net\Wcurl_easy_setopt_err_string`
+- `net\Wcurl_easy_setopt_err_trailer_cb`
+- `net\Wcurl_easy_setopt_err_write_callback`
+- `net\Wcurl_easy_setopt_err_xferinfo_cb`
+- `net\Wcurl_multi_setopt_err_cb_data`
+- `net\Wcurl_multi_setopt_err_charpp`
+- `net\Wcurl_multi_setopt_err_curl_off_t`
+- `net\Wcurl_multi_setopt_err_long`
+- `net\Wcurl_multi_setopt_err_notifycb`
+- `net\Wcurl_multi_setopt_err_pushcb`
+- `net\Wcurl_multi_setopt_err_socketcb`
+- `net\Wcurl_multi_setopt_err_timercb`
+
+### Characters, strings and conversions
+
+Supporting functions compare and convert textual values.
+
+- `net\apr_uri_parse` — Parse a given URI, fill in all supplied fields of a apr_uri_t structure.
+- `net\apr_uri_parse_hostinfo` — Special case for CONNECT parsing: it comes with the hostinfo part only
+- `net\apr_uri_port_of_scheme`
+- `net\apr_uri_unparse` — Unparse a apr_uri_t structure to an URI string.
+- `net\curl_getdate`
+- `net\curl_getenv`
+- `net\curl_maprintf`
+- `net\curl_mfprintf`
+- `net\curl_mprintf`
+- `net\curl_msnprintf`
+- `net\curl_msprintf`
+- `net\curl_mvaprintf`
+- `net\curl_mvfprintf`
+- `net\curl_mvprintf`
+- `net\curl_mvsnprintf`
+- `net\curl_mvsprintf`
+- `net\curl_strequal`
+- `net\curl_strnequal`
+- `net\fread`
+- `net\fwrite`
+- `net\strcasecmp`
+- `net\strncasecmp`
 
 <a id="example-capi_24a6fc47304e058f"></a>
-### Example: `net\curl_strequal`
+#### Example: `net\curl_strequal`
 
 Compare two ASCII protocol names without case sensitivity.
 
@@ -212,6 +136,139 @@ Conditions of this example:
 
 The example check expects: `1`.
 
-[Example and result check](../../docs/core_catalog/bindings/base_curl.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/base_curl.help.lmx#L53) · [LMX test](../../docs/core_catalog/bindings/base_curl.help.lmx#L70)
+
+
+### Single transfer: easy
+
+Create an easy object, set options, perform the transfer and query its result.
+
+- `net\curl_easy_cleanup`
+- `net\curl_easy_duphandle`
+- `net\curl_easy_getinfo`
+- `net\curl_easy_init`
+- `net\curl_easy_option_by_id`
+- `net\curl_easy_option_by_name`
+- `net\curl_easy_option_next`
+- `net\curl_easy_pause`
+- `net\curl_easy_recv`
+- `net\curl_easy_reset`
+- `net\curl_easy_send`
+- `net\curl_easy_setopt`
+- `net\curl_easy_ssls_export`
+- `net\curl_easy_ssls_import`
+- `net\curl_easy_strerror`
+- `net\curl_easy_upkeep`
+
+### URLs and headers
+
+URL parsing and encoding are separate from constructing and reading request headers.
+
+- `net\curl_easy_escape`
+- `net\curl_easy_header`
+- `net\curl_easy_nextheader`
+- `net\curl_easy_unescape`
+- `net\curl_escape`
+- `net\curl_pushheader_byname`
+- `net\curl_pushheader_bynum`
+- `net\curl_slist_append`
+- `net\curl_slist_free_all`
+- `net\curl_unescape`
+- `net\curl_url` — curl_url() creates a new CURLU handle and returns a pointer to it.
+- `net\curl_url_cleanup` — curl_url_cleanup() frees the CURLU handle and related resources used for the URL parsing.
+- `net\curl_url_dup` — curl_url_dup() duplicates a CURLU handle and returns a new copy.
+- `net\curl_url_get` — curl_url_get() extracts a specific part of the URL from a CURLU handle.
+- `net\curl_url_set` — curl_url_set() sets a specific part of the URL in a CURLU handle.
+- `net\curl_url_strerror` — curl_url_strerror() turns a CURLUcode value into the equivalent human readable error string.
+- `net\pbuf_add_header`
+- `net\pbuf_add_header_force`
+- `net\pbuf_free_header`
+- `net\pbuf_header`
+- `net\pbuf_header_force`
+- `net\pbuf_remove_header`
+
+### Request bodies and multipart
+
+Multipart parts specify data, field names and associated request-body headers.
+
+- `net\curl_easy_perform`
+- `net\curl_formadd`
+- `net\curl_formfree`
+- `net\curl_formget`
+- `net\curl_mime_addpart`
+- `net\curl_mime_data`
+- `net\curl_mime_data_cb`
+- `net\curl_mime_encoder`
+- `net\curl_mime_filedata`
+- `net\curl_mime_filename`
+- `net\curl_mime_free`
+- `net\curl_mime_headers`
+- `net\curl_mime_init`
+- `net\curl_mime_name`
+- `net\curl_mime_subparts`
+- `net\curl_mime_type`
+
+### Completion and release
+
+Completion operations close an exchange or release resources owned by an object.
+
+- `net\curl_free`
+
+### State preparation and reset
+
+Creation and initialization prepare working state; reset returns it to the starting point of the selected protocol.
+
+- `net\curl_global_cleanup`
+- `net\curl_global_init`
+- `net\curl_global_init_mem`
+- `net\curl_global_sslset`
+- `net\curl_global_trace`
+- `net\curl_version`
+- `net\curl_version_info`
+
+### Multiple transfers: multi
+
+Multi combines transfers and reports socket, timer and completion work.
+
+- `net\curl_multi_add_handle`
+- `net\curl_multi_assign`
+- `net\curl_multi_cleanup`
+- `net\curl_multi_fdset`
+- `net\curl_multi_get_handles`
+- `net\curl_multi_get_offt`
+- `net\curl_multi_info_read`
+- `net\curl_multi_init`
+- `net\curl_multi_notify_disable`
+- `net\curl_multi_notify_enable`
+- `net\curl_multi_perform`
+- `net\curl_multi_poll`
+- `net\curl_multi_remove_handle`
+- `net\curl_multi_setopt`
+- `net\curl_multi_socket`
+- `net\curl_multi_socket_action`
+- `net\curl_multi_socket_all`
+- `net\curl_multi_strerror`
+- `net\curl_multi_timeout`
+- `net\curl_multi_wait`
+- `net\curl_multi_waitfds`
+- `net\curl_multi_wakeup`
+
+### Shared transfer data
+
+A share object shares selected data between transfers and specifies locking callbacks.
+
+- `net\curl_share_cleanup`
+- `net\curl_share_init`
+- `net\curl_share_setopt`
+- `net\curl_share_strerror`
+
+### Sending and receiving data
+
+Operations transfer the next chunk or report received data; interpret the result together with the transfer length.
+
+- `net\curl_ws_meta`
+- `net\curl_ws_recv`
+- `net\curl_ws_send`
+- `net\curl_ws_start_frame`
 
 [All operator groups](../operators.en.md) · [Network operations](net.en.md)

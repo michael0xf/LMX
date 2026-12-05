@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_systems_monocypher:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_systems_monocypher:
         []char: version "4.0.3"
         []char: license "BSD-2-Clause OR CC0-1.0"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Monocypher — проверка фиксированной длины"
+            []char: summary "Криптографические операции, включая сравнение аутентификаторов фиксированного размера за постоянное время."
+            []char: operation "Сравнение двух 16-байтовых значений с различием в одном байте и проверка результата -1."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

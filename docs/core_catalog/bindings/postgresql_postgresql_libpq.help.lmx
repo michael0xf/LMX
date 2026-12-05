@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_postgresql_postgresql_libpq:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_postgresql_postgresql_libpq:
         []char: version "18.7"
         []char: license "PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp)"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "libpq — длина символа UTF-8 в байтах"
+            []char: summary "C-клиент PostgreSQL содержит операции кодировок, доступные без соединения с базой."
+            []char: operation "Измерение длины знака евро в байтах UTF-8 в начале корректной строки."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

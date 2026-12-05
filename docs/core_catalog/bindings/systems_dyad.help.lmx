@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_systems_dyad:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_systems_dyad:
         []char: version "915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "dyad — счётчик потока"
+            []char: summary "Асинхронные событийные TCP-потоки сохраняют счётчики байтов независимо от пользовательских обработчиков."
+            []char: operation "Чтение счётчика отправленных байтов нового потока до соединения или записи."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

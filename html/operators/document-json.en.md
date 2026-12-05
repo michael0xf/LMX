@@ -6,12 +6,17 @@ JSON data — the cJSON, Jansson, jsmn and netCDF libraries.
 
 Group: `document\json`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Jansson | [Help](../../docs/core_catalog/bindings/acoustic_jansson.help.lmx) | [Adapters](../../docs/core_catalog/bindings/acoustic_jansson.lm3) | [Catalog](../../docs/core_catalog/catalog/acoustic_jansson.lmx) |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
-| cJSON | [Help](../../docs/core_catalog/bindings/systems_cjson.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_cjson.lm3) | [Catalog](../../docs/core_catalog/catalog/systems_cjson.lmx) |
-| jsmn | [Help](../../docs/core_catalog/bindings/systems_jsmn.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_jsmn.lm3) | [Catalog](../../docs/core_catalog/catalog/systems_jsmn.lmx) |
+| Jansson | [Help](../../docs/core_catalog/bindings/acoustic_jansson.help.lmx) | [Adapters](../../docs/core_catalog/bindings/acoustic_jansson.lm3) | Parse, build and serialize JSON with reference-counted values. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| cJSON | [Help](../../docs/core_catalog/bindings/systems_cjson.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_cjson.lm3) | JSON parsing and construction use an owned tree of cJSON nodes. |
+| jsmn | [Help](../../docs/core_catalog/bindings/systems_jsmn.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_jsmn.lm3) | A small allocation-free JSON tokenizer whose tokens are offsets into the caller's original text. |
+
+<a id="adapter-examples"></a>
+## Adapter examples in LMX
+
+- [Retrieving allocation and deallocation functions through `json_get_alloc_funcs`](../../docs/core_catalog/signatures/examples/callback_cells.lm3#L5)
 
 ## Contents
 
@@ -25,20 +30,21 @@ Group: `document\json`.
 <a id="purpose-parsing"></a>
 ## JSON parsing and reading
 
-- [`document\json\NCJparse`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L113)
-- [`document\json\NCJparsen`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L114)
-- [`document\json\NCJunparse`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L124)
-- [`document\json\cJSON_Parse`](../../docs/core_catalog/catalog/systems_cjson.lmx#L124)
-- [`document\json\cJSON_ParseWithLength`](../../docs/core_catalog/catalog/systems_cjson.lmx#L125)
-- [`document\json\cJSON_ParseWithLengthOpts`](../../docs/core_catalog/catalog/systems_cjson.lmx#L126)
-- [`document\json\cJSON_ParseWithOpts`](../../docs/core_catalog/catalog/systems_cjson.lmx#L127)
-- [`document\json\jsmn_parse`](../../docs/core_catalog/catalog/systems_jsmn.lmx#L45)
-- [`document\json\json_load_callback`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L102)
-- [`document\json\json_load_file`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L104)
-- [`document\json\json_loadb`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L105)
-- [`document\json\json_loadf`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L106)
-- [`document\json\json_loadfd`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L107)
-- [`document\json\json_loads`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L108)
+Jansson and cJSON build value trees. jsmn returns tokens containing offsets into the original text, which must remain available while tokens are read. NCJ supports netCDF's JSON representation.
+
+- `document\json\NCJparse`
+- `document\json\NCJparsen`
+- `document\json\cJSON_Parse`
+- `document\json\cJSON_ParseWithLength`
+- `document\json\cJSON_ParseWithLengthOpts`
+- `document\json\cJSON_ParseWithOpts`
+- `document\json\jsmn_parse`
+- `document\json\json_load_callback`
+- `document\json\json_load_file`
+- `document\json\json_loadb`
+- `document\json\json_loadf`
+- `document\json\json_loadfd`
+- `document\json\json_loads`
 
 <a id="example-capi_b68087f984a35ebb"></a>
 ### Example: `document\json\jsmn_parse`
@@ -73,104 +79,116 @@ Conditions of this example:
 
 The example check expects: `3`.
 
-[Example and result check](../../docs/core_catalog/bindings/systems_jsmn.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/systems_jsmn.help.lmx#L71) · [LMX test](../../docs/core_catalog/bindings/systems_jsmn.help.lmx#L133)
 
 <a id="purpose-objects"></a>
 ## Objects and fields
 
-- [`document\json\cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/catalog/systems_cjson.lmx#L51)
-- [`document\json\cJSONUtils_SortObject`](../../docs/core_catalog/catalog/systems_cjson.lmx#L60)
-- [`document\json\cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/catalog/systems_cjson.lmx#L61)
-- [`document\json\cJSON_AddArrayToObject`](../../docs/core_catalog/catalog/systems_cjson.lmx#L62)
-- [`document\json\cJSON_AddBoolToObject`](../../docs/core_catalog/catalog/systems_cjson.lmx#L63)
-- [`document\json\cJSON_AddFalseToObject`](../../docs/core_catalog/catalog/systems_cjson.lmx#L64)
-- [`document\json\cJSON_AddItemReferenceToObject`](../../docs/core_catalog/catalog/systems_cjson.lmx#L66)
-- [`document\json\cJSON_AddItemToObject`](../../docs/core_catalog/catalog/systems_cjson.lmx#L68)
-- [`document\json\cJSON_AddItemToObjectCS`](../../docs/core_catalog/catalog/systems_cjson.lmx#L69)
-- [`document\json\cJSON_AddNullToObject`](../../docs/core_catalog/catalog/systems_cjson.lmx#L70)
-- [`document\json\cJSON_AddNumberToObject`](../../docs/core_catalog/catalog/systems_cjson.lmx#L71)
-- [`document\json\cJSON_AddObjectToObject`](../../docs/core_catalog/catalog/systems_cjson.lmx#L72)
-- [`document\json\cJSON_AddRawToObject`](../../docs/core_catalog/catalog/systems_cjson.lmx#L73)
-- [`document\json\cJSON_AddStringToObject`](../../docs/core_catalog/catalog/systems_cjson.lmx#L74)
-- [`document\json\cJSON_AddTrueToObject`](../../docs/core_catalog/catalog/systems_cjson.lmx#L75)
-- [`document\json\cJSON_CreateObject`](../../docs/core_catalog/catalog/systems_cjson.lmx#L87)
-- [`document\json\cJSON_CreateObjectReference`](../../docs/core_catalog/catalog/systems_cjson.lmx#L88)
-- [`document\json\cJSON_DeleteItemFromObject`](../../docs/core_catalog/catalog/systems_cjson.lmx#L96)
-- [`document\json\cJSON_DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/catalog/systems_cjson.lmx#L97)
-- [`document\json\cJSON_DetachItemFromObject`](../../docs/core_catalog/catalog/systems_cjson.lmx#L99)
-- [`document\json\cJSON_DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/catalog/systems_cjson.lmx#L100)
-- [`document\json\cJSON_GetObjectItem`](../../docs/core_catalog/catalog/systems_cjson.lmx#L107)
-- [`document\json\cJSON_GetObjectItemCaseSensitive`](../../docs/core_catalog/catalog/systems_cjson.lmx#L108)
-- [`document\json\cJSON_HasObjectItem`](../../docs/core_catalog/catalog/systems_cjson.lmx#L110)
-- [`document\json\cJSON_IsObject`](../../docs/core_catalog/catalog/systems_cjson.lmx#L119)
-- [`document\json\cJSON_ReplaceItemInObject`](../../docs/core_catalog/catalog/systems_cjson.lmx#L133)
-- [`document\json\cJSON_ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/catalog/systems_cjson.lmx#L134)
-- [`document\json\json_object`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L112)
-- [`document\json\json_object_clear`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L113)
-- [`document\json\json_object_del`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L114)
-- [`document\json\json_object_deln`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L115)
-- [`document\json\json_object_get`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L118)
-- [`document\json\json_object_getn`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L119)
-- [`document\json\json_object_iter`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L120)
-- [`document\json\json_object_iter_at`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L121)
-- [`document\json\json_object_iter_key`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L122)
-- [`document\json\json_object_iter_key_len`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L123)
-- [`document\json\json_object_iter_next`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L124)
-- [`document\json\json_object_iter_set`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L125)
-- [`document\json\json_object_iter_set_new`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L126)
-- [`document\json\json_object_iter_value`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L127)
-- [`document\json\json_object_key_to_iter`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L128)
-- [`document\json\json_object_seed`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L131)
-- [`document\json\json_object_set`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L132)
-- [`document\json\json_object_set_new`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L133)
-- [`document\json\json_object_set_new_nocheck`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L134)
-- [`document\json\json_object_set_nocheck`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L135)
-- [`document\json\json_object_setn`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L136)
-- [`document\json\json_object_setn_new`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L137)
-- [`document\json\json_object_setn_new_nocheck`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L138)
-- [`document\json\json_object_setn_nocheck`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L139)
-- [`document\json\json_object_size`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L140)
-- [`document\json\json_object_update`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L141)
-- [`document\json\json_object_update_existing`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L142)
-- [`document\json\json_object_update_existing_new`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L143)
-- [`document\json\json_object_update_missing`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L144)
-- [`document\json\json_object_update_missing_new`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L145)
-- [`document\json\json_object_update_new`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L146)
-- [`document\json\json_object_update_recursive`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L147)
+An object maps string keys to values. In cJSON, AddItem transfers node ownership to the container, while AddItemReference adds a reference. In Jansson, _new variants take reference ownership, and lookup normally returns a borrowed reference.
+
+### Creating and populating objects
+
+- `document\json\cJSONUtils_SortObject`
+- `document\json\cJSON_AddArrayToObject`
+- `document\json\cJSON_AddBoolToObject`
+- `document\json\cJSON_AddFalseToObject`
+- `document\json\cJSON_AddItemReferenceToObject`
+- `document\json\cJSON_AddItemToObject`
+- `document\json\cJSON_AddItemToObjectCS`
+- `document\json\cJSON_AddNullToObject`
+- `document\json\cJSON_AddNumberToObject`
+- `document\json\cJSON_AddObjectToObject`
+- `document\json\cJSON_AddRawToObject`
+- `document\json\cJSON_AddStringToObject`
+- `document\json\cJSON_AddTrueToObject`
+- `document\json\cJSON_CreateObject`
+- `document\json\cJSON_CreateObjectReference`
+- `document\json\cJSON_DeleteItemFromObject`
+- `document\json\cJSON_DetachItemFromObject`
+- `document\json\cJSON_IsObject`
+- `document\json\cJSON_ReplaceItemInObject`
+- `document\json\json_object`
+- `document\json\json_object_set`
+- `document\json\json_object_set_new`
+- `document\json\json_object_set_new_nocheck`
+- `document\json\json_object_set_nocheck`
+- `document\json\json_object_setn`
+- `document\json\json_object_setn_new`
+- `document\json\json_object_setn_new_nocheck`
+- `document\json\json_object_setn_nocheck`
+- `document\json\json_object_update`
+- `document\json\json_object_update_existing`
+- `document\json\json_object_update_existing_new`
+- `document\json\json_object_update_missing`
+- `document\json\json_object_update_missing_new`
+- `document\json\json_object_update_new`
+- `document\json\json_object_update_recursive`
+
+### Finding and iterating fields
+
+- `document\json\cJSON_GetObjectItem`
+- `document\json\cJSON_GetObjectItemCaseSensitive`
+- `document\json\cJSON_HasObjectItem`
+- `document\json\json_object_get`
+- `document\json\json_object_getn`
+- `document\json\json_object_iter`
+- `document\json\json_object_iter_at`
+- `document\json\json_object_iter_key`
+- `document\json\json_object_iter_key_len`
+- `document\json\json_object_iter_next`
+- `document\json\json_object_iter_set`
+- `document\json\json_object_iter_set_new`
+- `document\json\json_object_iter_value`
+- `document\json\json_object_key_to_iter`
+- `document\json\json_object_size`
+
+### Updating, detaching and deleting
+
+- `document\json\cJSONUtils_FindPointerFromObjectTo`
+- `document\json\cJSONUtils_SortObjectCaseSensitive`
+- `document\json\cJSON_DeleteItemFromObjectCaseSensitive`
+- `document\json\cJSON_DetachItemFromObjectCaseSensitive`
+- `document\json\cJSON_ReplaceItemInObjectCaseSensitive`
+- `document\json\json_object_clear`
+- `document\json\json_object_del`
+- `document\json\json_object_deln`
+- `document\json\json_object_seed`
 
 <a id="purpose-arrays"></a>
 ## Arrays and elements
 
-- [`document\json\cJSONUtils_AddPatchToArray`](../../docs/core_catalog/catalog/systems_cjson.lmx#L48)
-- [`document\json\cJSON_AddItemReferenceToArray`](../../docs/core_catalog/catalog/systems_cjson.lmx#L65)
-- [`document\json\cJSON_AddItemToArray`](../../docs/core_catalog/catalog/systems_cjson.lmx#L67)
-- [`document\json\cJSON_CreateArray`](../../docs/core_catalog/catalog/systems_cjson.lmx#L78)
-- [`document\json\cJSON_CreateArrayReference`](../../docs/core_catalog/catalog/systems_cjson.lmx#L79)
-- [`document\json\cJSON_CreateDoubleArray`](../../docs/core_catalog/catalog/systems_cjson.lmx#L81)
-- [`document\json\cJSON_CreateFloatArray`](../../docs/core_catalog/catalog/systems_cjson.lmx#L83)
-- [`document\json\cJSON_CreateIntArray`](../../docs/core_catalog/catalog/systems_cjson.lmx#L84)
-- [`document\json\cJSON_CreateStringArray`](../../docs/core_catalog/catalog/systems_cjson.lmx#L91)
-- [`document\json\cJSON_DeleteItemFromArray`](../../docs/core_catalog/catalog/systems_cjson.lmx#L95)
-- [`document\json\cJSON_DetachItemFromArray`](../../docs/core_catalog/catalog/systems_cjson.lmx#L98)
-- [`document\json\cJSON_DetachItemViaPointer`](../../docs/core_catalog/catalog/systems_cjson.lmx#L101)
-- [`document\json\cJSON_GetArrayItem`](../../docs/core_catalog/catalog/systems_cjson.lmx#L103)
-- [`document\json\cJSON_GetArraySize`](../../docs/core_catalog/catalog/systems_cjson.lmx#L104)
-- [`document\json\cJSON_InsertItemInArray`](../../docs/core_catalog/catalog/systems_cjson.lmx#L112)
-- [`document\json\cJSON_IsArray`](../../docs/core_catalog/catalog/systems_cjson.lmx#L113)
-- [`document\json\cJSON_ReplaceItemInArray`](../../docs/core_catalog/catalog/systems_cjson.lmx#L132)
-- [`document\json\cJSON_ReplaceItemViaPointer`](../../docs/core_catalog/catalog/systems_cjson.lmx#L135)
-- [`document\json\json_array`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L56)
-- [`document\json\json_array_append`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L57)
-- [`document\json\json_array_append_new`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L58)
-- [`document\json\json_array_clear`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L59)
-- [`document\json\json_array_extend`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L60)
-- [`document\json\json_array_get`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L62)
-- [`document\json\json_array_insert`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L63)
-- [`document\json\json_array_insert_new`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L64)
-- [`document\json\json_array_remove`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L65)
-- [`document\json\json_array_set`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L66)
-- [`document\json\json_array_set_new`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L67)
-- [`document\json\json_array_size`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L68)
+An array stores ordered values. An index selects an element and size counts elements; insertion, replacement, detachment and deletion differ in how node ownership is handled.
+
+- `document\json\cJSONUtils_AddPatchToArray`
+- `document\json\cJSON_AddItemReferenceToArray`
+- `document\json\cJSON_AddItemToArray`
+- `document\json\cJSON_CreateArray`
+- `document\json\cJSON_CreateArrayReference`
+- `document\json\cJSON_CreateDoubleArray`
+- `document\json\cJSON_CreateFloatArray`
+- `document\json\cJSON_CreateIntArray`
+- `document\json\cJSON_CreateStringArray`
+- `document\json\cJSON_DeleteItemFromArray`
+- `document\json\cJSON_DetachItemFromArray`
+- `document\json\cJSON_DetachItemViaPointer`
+- `document\json\cJSON_GetArrayItem`
+- `document\json\cJSON_GetArraySize`
+- `document\json\cJSON_InsertItemInArray`
+- `document\json\cJSON_IsArray`
+- `document\json\cJSON_ReplaceItemInArray`
+- `document\json\cJSON_ReplaceItemViaPointer`
+- `document\json\json_array`
+- `document\json\json_array_append`
+- `document\json\json_array_append_new`
+- `document\json\json_array_clear`
+- `document\json\json_array_extend`
+- `document\json\json_array_get`
+- `document\json\json_array_insert`
+- `document\json\json_array_insert_new`
+- `document\json\json_array_remove`
+- `document\json\json_array_set`
+- `document\json\json_array_set_new`
+- `document\json\json_array_size`
 
 <a id="example-capi_7996a557560719f4"></a>
 ### Example: `document\json\cJSON_GetArraySize`
@@ -202,133 +220,148 @@ Conditions of this example:
 
 The example check expects: `3`.
 
-[Example and result check](../../docs/core_catalog/bindings/systems_cjson.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/systems_cjson.help.lmx#L49) · [LMX test](../../docs/core_catalog/bindings/systems_cjson.help.lmx#L66)
 
 <a id="purpose-values"></a>
 ## Values and types
 
-- [`document\json\NCJaddstring`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L88)
-- [`document\json\NCJappendstring`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L91)
-- [`document\json\NCJinsertstring`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L106)
-- [`document\json\NCJnewstring`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L110)
-- [`document\json\NCJnewstringn`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L111)
-- [`document\json\cJSON_CreateBool`](../../docs/core_catalog/catalog/systems_cjson.lmx#L80)
-- [`document\json\cJSON_CreateFalse`](../../docs/core_catalog/catalog/systems_cjson.lmx#L82)
-- [`document\json\cJSON_CreateNull`](../../docs/core_catalog/catalog/systems_cjson.lmx#L85)
-- [`document\json\cJSON_CreateNumber`](../../docs/core_catalog/catalog/systems_cjson.lmx#L86)
-- [`document\json\cJSON_CreateString`](../../docs/core_catalog/catalog/systems_cjson.lmx#L90)
-- [`document\json\cJSON_CreateStringReference`](../../docs/core_catalog/catalog/systems_cjson.lmx#L92)
-- [`document\json\cJSON_CreateTrue`](../../docs/core_catalog/catalog/systems_cjson.lmx#L93)
-- [`document\json\cJSON_GetNumberValue`](../../docs/core_catalog/catalog/systems_cjson.lmx#L106)
-- [`document\json\cJSON_GetStringValue`](../../docs/core_catalog/catalog/systems_cjson.lmx#L109)
-- [`document\json\cJSON_IsBool`](../../docs/core_catalog/catalog/systems_cjson.lmx#L114)
-- [`document\json\cJSON_IsFalse`](../../docs/core_catalog/catalog/systems_cjson.lmx#L115)
-- [`document\json\cJSON_IsInvalid`](../../docs/core_catalog/catalog/systems_cjson.lmx#L116)
-- [`document\json\cJSON_IsNull`](../../docs/core_catalog/catalog/systems_cjson.lmx#L117)
-- [`document\json\cJSON_IsNumber`](../../docs/core_catalog/catalog/systems_cjson.lmx#L118)
-- [`document\json\cJSON_IsRaw`](../../docs/core_catalog/catalog/systems_cjson.lmx#L120)
-- [`document\json\cJSON_IsString`](../../docs/core_catalog/catalog/systems_cjson.lmx#L121)
-- [`document\json\cJSON_IsTrue`](../../docs/core_catalog/catalog/systems_cjson.lmx#L122)
-- [`document\json\cJSON_SetNumberHelper`](../../docs/core_catalog/catalog/systems_cjson.lmx#L138)
-- [`document\json\cJSON_SetValuestring`](../../docs/core_catalog/catalog/systems_cjson.lmx#L140)
-- [`document\json\json_false`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L84)
-- [`document\json\json_integer`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L89)
-- [`document\json\json_integer_set`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L90)
-- [`document\json\json_integer_value`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L91)
-- [`document\json\json_null`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L110)
-- [`document\json\json_number_value`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L111)
-- [`document\json\json_real`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L150)
-- [`document\json\json_real_set`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L151)
-- [`document\json\json_real_value`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L152)
-- [`document\json\json_string`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L157)
-- [`document\json\json_string_length`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L158)
-- [`document\json\json_string_nocheck`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L159)
-- [`document\json\json_string_set`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L160)
-- [`document\json\json_string_set_nocheck`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L161)
-- [`document\json\json_string_setn`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L162)
-- [`document\json\json_string_setn_nocheck`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L163)
-- [`document\json\json_string_value`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L164)
-- [`document\json\json_stringn`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L165)
-- [`document\json\json_stringn_nocheck`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L166)
-- [`document\json\json_true`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L167)
+JSON distinguishes numbers, strings, booleans and null. Check the type before reading; string length describes its data rather than the quoted JSON representation.
+
+- `document\json\NCJaddstring`
+- `document\json\NCJappendstring`
+- `document\json\NCJinsertstring`
+- `document\json\NCJnewstring`
+- `document\json\NCJnewstringn`
+- `document\json\cJSON_CreateBool`
+- `document\json\cJSON_CreateFalse`
+- `document\json\cJSON_CreateNull`
+- `document\json\cJSON_CreateNumber`
+- `document\json\cJSON_CreateString`
+- `document\json\cJSON_CreateStringReference`
+- `document\json\cJSON_CreateTrue`
+- `document\json\cJSON_GetNumberValue`
+- `document\json\cJSON_GetStringValue`
+- `document\json\cJSON_IsBool`
+- `document\json\cJSON_IsFalse`
+- `document\json\cJSON_IsInvalid`
+- `document\json\cJSON_IsNull`
+- `document\json\cJSON_IsNumber`
+- `document\json\cJSON_IsRaw`
+- `document\json\cJSON_IsString`
+- `document\json\cJSON_IsTrue`
+- `document\json\cJSON_SetNumberHelper`
+- `document\json\cJSON_SetValuestring`
+- `document\json\json_false`
+- `document\json\json_integer`
+- `document\json\json_integer_set`
+- `document\json\json_integer_value`
+- `document\json\json_null`
+- `document\json\json_number_value`
+- `document\json\json_real`
+- `document\json\json_real_set`
+- `document\json\json_real_value`
+- `document\json\json_string`
+- `document\json\json_string_length`
+- `document\json\json_string_nocheck`
+- `document\json\json_string_set`
+- `document\json\json_string_set_nocheck`
+- `document\json\json_string_setn`
+- `document\json\json_string_setn_nocheck`
+- `document\json\json_string_value`
+- `document\json\json_stringn`
+- `document\json\json_stringn_nocheck`
+- `document\json\json_true`
 
 <a id="purpose-serialization"></a>
 ## JSON serialization and writing
 
-- [`document\json\NCJdump`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L103)
-- [`document\json\NCJoverwrite`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L112)
-- [`document\json\cJSON_Print`](../../docs/core_catalog/catalog/systems_cjson.lmx#L128)
-- [`document\json\cJSON_PrintBuffered`](../../docs/core_catalog/catalog/systems_cjson.lmx#L129)
-- [`document\json\cJSON_PrintPreallocated`](../../docs/core_catalog/catalog/systems_cjson.lmx#L130)
-- [`document\json\cJSON_PrintUnformatted`](../../docs/core_catalog/catalog/systems_cjson.lmx#L131)
-- [`document\json\json_dump_callback`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L75)
-- [`document\json\json_dump_file`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L77)
-- [`document\json\json_dumpb`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L78)
-- [`document\json\json_dumpf`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L79)
-- [`document\json\json_dumpfd`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L80)
-- [`document\json\json_dumps`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L81)
-- [`document\json\json_sprintf`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L156)
-- [`document\json\json_vsprintf`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L172)
+Serialization converts a tree to JSON text. The result can be a new buffer, output written into supplied storage or a sequence of output-callback calls.
+
+- `document\json\NCJdump`
+- `document\json\NCJoverwrite`
+- `document\json\cJSON_Print`
+- `document\json\cJSON_PrintBuffered`
+- `document\json\cJSON_PrintPreallocated`
+- `document\json\cJSON_PrintUnformatted`
+- `document\json\json_dump_callback`
+- `document\json\json_dump_file`
+- `document\json\json_dumpb`
+- `document\json\json_dumpf`
+- `document\json\json_dumpfd`
+- `document\json\json_dumps`
+- `document\json\json_sprintf`
+- `document\json\json_vsprintf`
+- `document\json\NCJunparse`
 
 <a id="purpose-resources"></a>
 ## Contexts, memory and comparison
 
-- [`document\json\NCJappend`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L89)
-- [`document\json\NCJappendint`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L90)
-- [`document\json\NCJclone`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L94)
-- [`document\json\NCJcvt`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L96)
-- [`document\json\NCJdictget`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L97)
-- [`document\json\NCJdictlookup`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L100)
-- [`document\json\NCJdictsort`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L101)
-- [`document\json\NCJinsert`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L104)
-- [`document\json\NCJinsertint`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L105)
-- [`document\json\NCJnew`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L109)
-- [`document\json\NCJreclaim`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L115)
-- [`document\json\NCJtotext`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L123)
-- [`document\json\cJSONUtils_ApplyPatches`](../../docs/core_catalog/catalog/systems_cjson.lmx#L49)
-- [`document\json\cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/catalog/systems_cjson.lmx#L50)
-- [`document\json\cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/catalog/systems_cjson.lmx#L52)
-- [`document\json\cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/catalog/systems_cjson.lmx#L53)
-- [`document\json\cJSONUtils_GeneratePatches`](../../docs/core_catalog/catalog/systems_cjson.lmx#L54)
-- [`document\json\cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/catalog/systems_cjson.lmx#L55)
-- [`document\json\cJSONUtils_GetPointer`](../../docs/core_catalog/catalog/systems_cjson.lmx#L56)
-- [`document\json\cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/catalog/systems_cjson.lmx#L57)
-- [`document\json\cJSONUtils_MergePatch`](../../docs/core_catalog/catalog/systems_cjson.lmx#L58)
-- [`document\json\cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/catalog/systems_cjson.lmx#L59)
-- [`document\json\cJSON_Compare`](../../docs/core_catalog/catalog/systems_cjson.lmx#L77)
-- [`document\json\cJSON_CreateRaw`](../../docs/core_catalog/catalog/systems_cjson.lmx#L89)
-- [`document\json\cJSON_Delete`](../../docs/core_catalog/catalog/systems_cjson.lmx#L94)
-- [`document\json\cJSON_Duplicate`](../../docs/core_catalog/catalog/systems_cjson.lmx#L102)
-- [`document\json\cJSON_GetErrorPtr`](../../docs/core_catalog/catalog/systems_cjson.lmx#L105)
-- [`document\json\cJSON_InitHooks`](../../docs/core_catalog/catalog/systems_cjson.lmx#L111)
-- [`document\json\cJSON_Minify`](../../docs/core_catalog/catalog/systems_cjson.lmx#L123)
-- [`document\json\cJSON_Version`](../../docs/core_catalog/catalog/systems_cjson.lmx#L141)
-- [`document\json\cJSON_free`](../../docs/core_catalog/catalog/systems_cjson.lmx#L142)
-- [`document\json\cJSON_malloc`](../../docs/core_catalog/catalog/systems_cjson.lmx#L143)
-- [`document\json\jansson_version_cmp`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L54)
-- [`document\json\jansson_version_str`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L55)
-- [`document\json\jsmn_init`](../../docs/core_catalog/catalog/systems_jsmn.lmx#L44) — Create JSON parser over an array of tokens
-- [`document\json\json_copy`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L70)
-- [`document\json\json_decref`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L71)
-- [`document\json\json_decrefp`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L72)
-- [`document\json\json_deep_copy`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L73)
-- [`document\json\json_delete`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L74)
-- [`document\json\json_equal`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L82)
-- [`document\json\json_error_code`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L83)
-- [`document\json\json_get_alloc_funcs`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L86)
-- [`document\json\json_get_alloc_funcs2`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L87)
-- [`document\json\json_incref`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L88)
-- [`document\json\json_pack`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L148)
-- [`document\json\json_pack_ex`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L149)
-- [`document\json\json_set_alloc_funcs`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L154)
-- [`document\json\json_set_alloc_funcs2`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L155)
-- [`document\json\json_unpack`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L169)
-- [`document\json\json_unpack_ex`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L170)
-- [`document\json\json_vpack_ex`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L171)
-- [`document\json\json_vunpack_ex`](../../docs/core_catalog/catalog/acoustic_jansson.lmx#L173)
+Copying, comparison and cleanup operate on objects of the selected library. Allocator settings determine memory provenance; NCJ, cJSON and Jansson retain their own ownership rules.
+
+### netCDF JSON helper values
+
+- `document\json\NCJappend`
+- `document\json\NCJappendint`
+- `document\json\NCJclone`
+- `document\json\NCJcvt`
+- `document\json\NCJdictget`
+- `document\json\NCJdictlookup`
+- `document\json\NCJdictsort`
+- `document\json\NCJinsert`
+- `document\json\NCJinsertint`
+- `document\json\NCJnew`
+- `document\json\NCJreclaim`
+- `document\json\NCJtotext`
+
+### Comparison, copying and JSON Patch
+
+- `document\json\cJSONUtils_ApplyPatches`
+- `document\json\cJSONUtils_ApplyPatchesCaseSensitive`
+- `document\json\cJSONUtils_GenerateMergePatch`
+- `document\json\cJSONUtils_GenerateMergePatchCaseSensitive`
+- `document\json\cJSONUtils_GeneratePatches`
+- `document\json\cJSONUtils_GeneratePatchesCaseSensitive`
+- `document\json\cJSONUtils_MergePatch`
+- `document\json\cJSONUtils_MergePatchCaseSensitive`
+- `document\json\cJSON_Compare`
+- `document\json\cJSON_Duplicate`
+- `document\json\json_copy`
+- `document\json\json_deep_copy`
+- `document\json\json_equal`
+
+### Memory, ownership and version information
+
+- `document\json\cJSONUtils_GetPointer`
+- `document\json\cJSONUtils_GetPointerCaseSensitive`
+- `document\json\cJSON_CreateRaw`
+- `document\json\cJSON_Delete`
+- `document\json\cJSON_GetErrorPtr`
+- `document\json\cJSON_InitHooks`
+- `document\json\cJSON_Minify`
+- `document\json\cJSON_Version`
+- `document\json\cJSON_free`
+- `document\json\cJSON_malloc`
+- `document\json\jansson_version_cmp`
+- `document\json\jansson_version_str`
+- `document\json\jsmn_init` — Create JSON parser over an array of tokens
+- `document\json\json_decref`
+- `document\json\json_decrefp`
+- `document\json\json_delete`
+- `document\json\json_error_code`
+- `document\json\json_get_alloc_funcs`
+- `document\json\json_get_alloc_funcs2`
+- `document\json\json_incref`
+- `document\json\json_pack`
+- `document\json\json_pack_ex`
+- `document\json\json_set_alloc_funcs`
+- `document\json\json_set_alloc_funcs2`
+- `document\json\json_unpack`
+- `document\json\json_unpack_ex`
+- `document\json\json_vpack_ex`
+- `document\json\json_vunpack_ex`
 
 <a id="example-capi_49f65f3906c14e7d"></a>
-### Example: `document\json\jansson_version_cmp`
+#### Example: `document\json\jansson_version_cmp`
 
 Compare the pinned Jansson version with 2.15.1.
 
@@ -345,6 +378,13 @@ Examples:
 
 The example check expects: `0`.
 
-[Example and result check](../../docs/core_catalog/bindings/acoustic_jansson.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/acoustic_jansson.help.lmx#L43) · [LMX test](../../docs/core_catalog/bindings/acoustic_jansson.help.lmx#L59)
+
+The help tests cover these input values:
+
+| Arguments | Result |
+| --- | --- |
+| `major := 2, minor := 15, micro := 1` | `0` |
+| `major := 2, minor := 15, micro := 0` | `1` |
 
 [All operator groups](../operators.en.md)

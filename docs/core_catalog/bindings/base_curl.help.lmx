@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_base_curl:
     int: formatVersion 1
@@ -23,6 +23,14 @@ C99Help_base_curl:
         []char: nativeAvailability "declared_source_profile_not_link_checked"
         []char: upstreamNote00 "curl_easy_perform is a blocking operation and must not execute concurrently on the same easy handle."
         []char: upstreamNote01 "Choose an offline URL-parser fixture for deterministic tests; a public HTTP request is environment-dependent."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "libcurl — передача данных"
+            []char: summary "Передача по URL, вспомогательные операции протоколов и дескрипторы easy/multi. Дескрипторы и выделенная память имеют соответствующие функции освобождения; функции обратного вызова заимствуют данные пользователя."
+            []char: operation "Сравнение двух ASCII-имён протоколов без учёта регистра."
+            []char: upstreamNote00 "curl_easy_perform — блокирующая операция; её нельзя выполнять одновременно для одного и того же дескриптора easy."
+            []char: upstreamNote01 "Для воспроизводимых тестов используйте разбор URL без сети; HTTP-запрос к внешнему серверу зависит от окружения."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

@@ -6,99 +6,109 @@
 
 Группа: `document\netcdf`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
-| PnetCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.lm3) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx) |
+| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
+| PnetCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.lm3) | Параллельный NetCDF предоставляет метаданные научных массивов и ввод-вывод через файловые дескрипторы с поддержкой MPI. |
 
 <a id="purpose-attributes"></a>
 ## Атрибуты
 
-- [`document\netcdf\NC_RO_del_att`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L183)
-- [`document\netcdf\NC_RO_put_att`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L184)
-- [`document\netcdf\NC_RO_rename_att`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L187)
-- [`document\netcdf\cdl_hdr_inq_attr`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L106)
-- [`document\netcdf\nc_copy_att`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L263)
-- [`document\netcdf\nc_del_att`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L290)
-- [`document\netcdf\nc_get_att`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L300)
-- [`document\netcdf\nc_get_att_double`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L301)
-- [`document\netcdf\nc_get_att_float`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L302)
-- [`document\netcdf\nc_get_att_int`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L303)
-- [`document\netcdf\nc_get_att_long`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L304)
-- [`document\netcdf\nc_get_att_longlong`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L305)
-- [`document\netcdf\nc_get_att_schar`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L306)
-- [`document\netcdf\nc_get_att_short`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L307)
-- [`document\netcdf\nc_get_att_string`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L308)
-- [`document\netcdf\nc_get_att_text`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L309)
-- [`document\netcdf\nc_get_att_ubyte`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L310)
-- [`document\netcdf\nc_get_att_uchar`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L311)
-- [`document\netcdf\nc_get_att_uint`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L312)
-- [`document\netcdf\nc_get_att_ulonglong`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L313)
-- [`document\netcdf\nc_get_att_ushort`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L314)
-- [`document\netcdf\nc_inq_att`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L396)
-- [`document\netcdf\nc_inq_attid`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L397)
-- [`document\netcdf\nc_inq_attlen`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L398)
-- [`document\netcdf\nc_inq_attname`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L399)
-- [`document\netcdf\nc_inq_atttype`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L400)
-- [`document\netcdf\nc_put_att`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L479)
-- [`document\netcdf\nc_put_att_double`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L480)
-- [`document\netcdf\nc_put_att_float`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L481)
-- [`document\netcdf\nc_put_att_int`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L482)
-- [`document\netcdf\nc_put_att_long`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L483)
-- [`document\netcdf\nc_put_att_longlong`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L484)
-- [`document\netcdf\nc_put_att_schar`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L485)
-- [`document\netcdf\nc_put_att_short`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L486)
-- [`document\netcdf\nc_put_att_string`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L487)
-- [`document\netcdf\nc_put_att_text`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L488)
-- [`document\netcdf\nc_put_att_ubyte`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L489)
-- [`document\netcdf\nc_put_att_uchar`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L490)
-- [`document\netcdf\nc_put_att_uint`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L491)
-- [`document\netcdf\nc_put_att_ulonglong`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L492)
-- [`document\netcdf\nc_put_att_ushort`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L493)
-- [`document\netcdf\nc_rename_att`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L575)
-- [`document\netcdf\ncattcopy`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L592)
-- [`document\netcdf\ncattdel`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L593)
-- [`document\netcdf\ncattget`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L594)
-- [`document\netcdf\ncattinq`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L595)
-- [`document\netcdf\ncattname`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L596)
-- [`document\netcdf\ncattput`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L597)
-- [`document\netcdf\ncattrename`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L598)
-- [`document\netcdf\ncmpi_buffer_attach`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L195)
-- [`document\netcdf\ncmpi_copy_att`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L199)
-- [`document\netcdf\ncmpi_del_att`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L204)
-- [`document\netcdf\ncmpi_get_att`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L210)
-- [`document\netcdf\ncmpi_get_att_double`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L211)
-- [`document\netcdf\ncmpi_get_att_float`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L212)
-- [`document\netcdf\ncmpi_get_att_int`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L213)
-- [`document\netcdf\ncmpi_get_att_long`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L214)
-- [`document\netcdf\ncmpi_get_att_longlong`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L215)
-- [`document\netcdf\ncmpi_get_att_schar`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L216)
-- [`document\netcdf\ncmpi_get_att_short`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L217)
-- [`document\netcdf\ncmpi_get_att_text`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L218)
-- [`document\netcdf\ncmpi_get_att_ubyte`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L219)
-- [`document\netcdf\ncmpi_get_att_uchar`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L220)
-- [`document\netcdf\ncmpi_get_att_uint`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L221)
-- [`document\netcdf\ncmpi_get_att_ulonglong`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L222)
-- [`document\netcdf\ncmpi_get_att_ushort`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L223)
-- [`document\netcdf\ncmpi_inq_att`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L462)
-- [`document\netcdf\ncmpi_inq_attid`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L463)
-- [`document\netcdf\ncmpi_inq_attlen`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L464)
-- [`document\netcdf\ncmpi_inq_attname`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L465)
-- [`document\netcdf\ncmpi_inq_atttype`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L466)
-- [`document\netcdf\ncmpi_put_att`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L845)
-- [`document\netcdf\ncmpi_put_att_double`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L846)
-- [`document\netcdf\ncmpi_put_att_float`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L847)
-- [`document\netcdf\ncmpi_put_att_int`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L848)
-- [`document\netcdf\ncmpi_put_att_long`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L849)
-- [`document\netcdf\ncmpi_put_att_longlong`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L850)
-- [`document\netcdf\ncmpi_put_att_schar`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L851)
-- [`document\netcdf\ncmpi_put_att_short`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L852)
-- [`document\netcdf\ncmpi_put_att_text`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L853)
-- [`document\netcdf\ncmpi_put_att_ubyte`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L854)
-- [`document\netcdf\ncmpi_put_att_uchar`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L855)
-- [`document\netcdf\ncmpi_put_att_uint`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L856)
-- [`document\netcdf\ncmpi_put_att_ulonglong`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L857)
-- [`document\netcdf\ncmpi_put_att_ushort`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L858)
-- [`document\netcdf\ncmpi_rename_att`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L1018)
+Атрибут — именованное значение при переменной или файле. Типизированные get/put-варианты задают представление данных в памяти; копирование и переименование сохраняют отдельные операции над метаданными.
+
+### Чтение значений атрибутов
+
+- `document\netcdf\nc_get_att`
+- `document\netcdf\nc_get_att_double`
+- `document\netcdf\nc_get_att_float`
+- `document\netcdf\nc_get_att_int`
+- `document\netcdf\nc_get_att_long`
+- `document\netcdf\nc_get_att_longlong`
+- `document\netcdf\nc_get_att_schar`
+- `document\netcdf\nc_get_att_short`
+- `document\netcdf\nc_get_att_string`
+- `document\netcdf\nc_get_att_text`
+- `document\netcdf\nc_get_att_ubyte`
+- `document\netcdf\nc_get_att_uchar`
+- `document\netcdf\nc_get_att_uint`
+- `document\netcdf\nc_get_att_ulonglong`
+- `document\netcdf\nc_get_att_ushort`
+- `document\netcdf\ncmpi_get_att`
+- `document\netcdf\ncmpi_get_att_double`
+- `document\netcdf\ncmpi_get_att_float`
+- `document\netcdf\ncmpi_get_att_int`
+- `document\netcdf\ncmpi_get_att_long`
+- `document\netcdf\ncmpi_get_att_longlong`
+- `document\netcdf\ncmpi_get_att_schar`
+- `document\netcdf\ncmpi_get_att_short`
+- `document\netcdf\ncmpi_get_att_text`
+- `document\netcdf\ncmpi_get_att_ubyte`
+- `document\netcdf\ncmpi_get_att_uchar`
+- `document\netcdf\ncmpi_get_att_uint`
+- `document\netcdf\ncmpi_get_att_ulonglong`
+- `document\netcdf\ncmpi_get_att_ushort`
+
+### Запись значений атрибутов
+
+- `document\netcdf\NC_RO_put_att`
+- `document\netcdf\nc_put_att`
+- `document\netcdf\nc_put_att_double`
+- `document\netcdf\nc_put_att_float`
+- `document\netcdf\nc_put_att_int`
+- `document\netcdf\nc_put_att_long`
+- `document\netcdf\nc_put_att_longlong`
+- `document\netcdf\nc_put_att_schar`
+- `document\netcdf\nc_put_att_short`
+- `document\netcdf\nc_put_att_string`
+- `document\netcdf\nc_put_att_text`
+- `document\netcdf\nc_put_att_ubyte`
+- `document\netcdf\nc_put_att_uchar`
+- `document\netcdf\nc_put_att_uint`
+- `document\netcdf\nc_put_att_ulonglong`
+- `document\netcdf\nc_put_att_ushort`
+- `document\netcdf\ncmpi_put_att`
+- `document\netcdf\ncmpi_put_att_double`
+- `document\netcdf\ncmpi_put_att_float`
+- `document\netcdf\ncmpi_put_att_int`
+- `document\netcdf\ncmpi_put_att_long`
+- `document\netcdf\ncmpi_put_att_longlong`
+- `document\netcdf\ncmpi_put_att_schar`
+- `document\netcdf\ncmpi_put_att_short`
+- `document\netcdf\ncmpi_put_att_text`
+- `document\netcdf\ncmpi_put_att_ubyte`
+- `document\netcdf\ncmpi_put_att_uchar`
+- `document\netcdf\ncmpi_put_att_uint`
+- `document\netcdf\ncmpi_put_att_ulonglong`
+- `document\netcdf\ncmpi_put_att_ushort`
+
+### Имена, типы и изменение атрибутов
+
+- `document\netcdf\NC_RO_del_att`
+- `document\netcdf\NC_RO_rename_att`
+- `document\netcdf\cdl_hdr_inq_attr`
+- `document\netcdf\nc_copy_att`
+- `document\netcdf\nc_del_att`
+- `document\netcdf\nc_inq_att`
+- `document\netcdf\nc_inq_attid`
+- `document\netcdf\nc_inq_attlen`
+- `document\netcdf\nc_inq_attname`
+- `document\netcdf\nc_inq_atttype`
+- `document\netcdf\nc_rename_att`
+- `document\netcdf\ncattcopy`
+- `document\netcdf\ncattdel`
+- `document\netcdf\ncattget`
+- `document\netcdf\ncattinq`
+- `document\netcdf\ncattname`
+- `document\netcdf\ncattput`
+- `document\netcdf\ncattrename`
+- `document\netcdf\ncmpi_buffer_attach`
+- `document\netcdf\ncmpi_copy_att`
+- `document\netcdf\ncmpi_del_att`
+- `document\netcdf\ncmpi_inq_att`
+- `document\netcdf\ncmpi_inq_attid`
+- `document\netcdf\ncmpi_inq_attlen`
+- `document\netcdf\ncmpi_inq_attname`
+- `document\netcdf\ncmpi_inq_atttype`
+- `document\netcdf\ncmpi_rename_att`
 
 [Все группы операторов](../operators.ru.md) · [Многомерные научные данные](document-netcdf.ru.md)

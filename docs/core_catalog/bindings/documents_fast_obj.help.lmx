@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_documents_fast_obj:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_documents_fast_obj:
         []char: version "v1.3"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "fast_obj — Wavefront OBJ"
+            []char: summary "Загрузка сеток и материалов Wavefront OBJ через стандартные или пользовательские файловые обработчики. Загруженная сетка владеет массивами и освобождается через fast_obj_destroy."
+            []char: operation "Проверка отказа при отсутствии таблицы файловых обработчиков до начала ввода-вывода."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

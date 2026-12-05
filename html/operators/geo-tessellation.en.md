@@ -6,24 +6,28 @@ Tessellation — the libtess2 library.
 
 Group: `geo\tessellation`.
 
-| Library | Help | Adapters | Catalog |
+Tessellation turns contours into vertices and element indexes. Create a tessellator, add contours, choose the winding rule and output type, then read the vertex and element arrays before releasing the object.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libtess2 | [Help](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text_hash_extra_libtess2.lm3) | [Catalog](../../docs/core_catalog/catalog/text_hash_extra_libtess2.lmx) |
+| libtess2 | [Help](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text_hash_extra_libtess2.lm3) | Polygon tessellation produces vertices and element indices for contours under a selected winding rule. |
 
 <a id="purpose-projection"></a>
-## Coordinates and map projections
+## Contours and tessellation output
 
-- [`geo\tessellation\tessAddContour`](../../docs/core_catalog/catalog/text_hash_extra_libtess2.lmx#L45) — tessAddContour() - Adds a contour to be tesselated.
-- [`geo\tessellation\tessDeleteTess`](../../docs/core_catalog/catalog/text_hash_extra_libtess2.lmx#L46) — tessDeleteTess() - Deletes a tesselator.
-- [`geo\tessellation\tessGetElementCount`](../../docs/core_catalog/catalog/text_hash_extra_libtess2.lmx#L47) — tessGetElementCount() - Returns number of elements in the the tesselated output.
-- [`geo\tessellation\tessGetElements`](../../docs/core_catalog/catalog/text_hash_extra_libtess2.lmx#L48) — tessGetElements() - Returns pointer to the first element.
-- [`geo\tessellation\tessGetStatus`](../../docs/core_catalog/catalog/text_hash_extra_libtess2.lmx#L49)
-- [`geo\tessellation\tessGetVertexCount`](../../docs/core_catalog/catalog/text_hash_extra_libtess2.lmx#L50) — tessGetVertexCount() - Returns number of vertices in the tesselated output.
-- [`geo\tessellation\tessGetVertexIndices`](../../docs/core_catalog/catalog/text_hash_extra_libtess2.lmx#L51) — tessGetVertexIndices() - Returns pointer to first vertex index.
-- [`geo\tessellation\tessGetVertices`](../../docs/core_catalog/catalog/text_hash_extra_libtess2.lmx#L52) — tessGetVertices() - Returns pointer to first coordinate of first vertex.
-- [`geo\tessellation\tessNewTess`](../../docs/core_catalog/catalog/text_hash_extra_libtess2.lmx#L53) — tessNewTess() - Creates a new tesselator.
-- [`geo\tessellation\tessSetOption`](../../docs/core_catalog/catalog/text_hash_extra_libtess2.lmx#L54) — tessSetOption() - Toggles optional tessellation parameters
-- [`geo\tessellation\tessTesselate`](../../docs/core_catalog/catalog/text_hash_extra_libtess2.lmx#L55) — tessTesselate() - tesselate contours.
+`tessAddContour` accepts one contour, `tessTesselate` constructs the result, and `tessGetVertices` and `tessGetElements` expose its arrays. The selected tessellation type determines the element layout.
+
+- `geo\tessellation\tessAddContour` — tessAddContour() - Adds a contour to be tesselated.
+- `geo\tessellation\tessDeleteTess` — tessDeleteTess() - Deletes a tesselator.
+- `geo\tessellation\tessGetElementCount` — tessGetElementCount() - Returns number of elements in the the tesselated output.
+- `geo\tessellation\tessGetElements` — tessGetElements() - Returns pointer to the first element.
+- `geo\tessellation\tessGetStatus`
+- `geo\tessellation\tessGetVertexCount` — tessGetVertexCount() - Returns number of vertices in the tesselated output.
+- `geo\tessellation\tessGetVertexIndices` — tessGetVertexIndices() - Returns pointer to first vertex index.
+- `geo\tessellation\tessGetVertices` — tessGetVertices() - Returns pointer to first coordinate of first vertex.
+- `geo\tessellation\tessNewTess` — tessNewTess() - Creates a new tesselator.
+- `geo\tessellation\tessSetOption` — tessSetOption() - Toggles optional tessellation parameters
+- `geo\tessellation\tessTesselate` — tessTesselate() - tesselate contours.
 
 <a id="example-capi_91d3e09bf582cb8b"></a>
 ### Example: `geo\tessellation\tessGetElementCount`
@@ -55,6 +59,7 @@ Conditions of this example:
 
 The example check expects: `1`.
 
-[Example and result check](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lmx#L45) · [LMX test](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lmx#L62)
+
 
 [All operator groups](../operators.en.md)

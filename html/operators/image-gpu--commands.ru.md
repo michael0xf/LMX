@@ -6,161 +6,164 @@
 
 Группа: `image\gpu`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_sokol.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_sokol.lmx) |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_sokol.lm3) | Окно приложения, ввод, графика и загрузка ресурсов. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="purpose-commands"></a>
 ## Команды и графические pipeline
 
-- [`image\gpu\glCreateStatesNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7009)
-- [`image\gpu\glDeleteStatesNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7065)
-- [`image\gpu\glEnd`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7206)
-- [`image\gpu\glGetAttachedObjectsARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7414)
-- [`image\gpu\glGetBooleanIndexedvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7418)
-- [`image\gpu\glGetBooleani_v`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7419)
-- [`image\gpu\glGetBooleanv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7420)
-- [`image\gpu\glGetCommandHeaderNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7447)
-- [`image\gpu\glGetDoubleIndexedvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7467)
-- [`image\gpu\glGetDoublei_v`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7468)
-- [`image\gpu\glGetDoublei_vEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7469)
-- [`image\gpu\glGetDoublev`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7470)
-- [`image\gpu\glGetFixedvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7478)
-- [`image\gpu\glGetFloatIndexedvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7479)
-- [`image\gpu\glGetFloati_v`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7480)
-- [`image\gpu\glGetFloati_vEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7481)
-- [`image\gpu\glGetFloati_vNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7482)
-- [`image\gpu\glGetFloati_vOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7483)
-- [`image\gpu\glGetFloatv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7484)
-- [`image\gpu\glGetFragDataIndex`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7486)
-- [`image\gpu\glGetFragDataIndexEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7487)
-- [`image\gpu\glGetGraphicsResetStatus`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7502)
-- [`image\gpu\glGetGraphicsResetStatusARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7503)
-- [`image\gpu\glGetGraphicsResetStatusEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7504)
-- [`image\gpu\glGetGraphicsResetStatusKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7505)
-- [`image\gpu\glGetHandleARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7506)
-- [`image\gpu\glGetInfoLogARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7518)
-- [`image\gpu\glGetInteger64i_v`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7520)
-- [`image\gpu\glGetInteger64v`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7521)
-- [`image\gpu\glGetInteger64vAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7522)
-- [`image\gpu\glGetInteger64vEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7523)
-- [`image\gpu\glGetIntegerIndexedvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7524)
-- [`image\gpu\glGetIntegeri_v`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7525)
-- [`image\gpu\glGetIntegeri_vEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7526)
-- [`image\gpu\glGetIntegerui64i_vNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7527)
-- [`image\gpu\glGetIntegerui64vNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7528)
-- [`image\gpu\glGetIntegerv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7529)
-- [`image\gpu\glGetInternalformati64v`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7531)
-- [`image\gpu\glGetInternalformativ`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7532)
-- [`image\gpu\glGetMapParameterfvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7547)
-- [`image\gpu\glGetMapParameterivNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7548)
-- [`image\gpu\glGetMapdv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7549)
-- [`image\gpu\glGetMapfv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7550)
-- [`image\gpu\glGetMapiv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7551)
-- [`image\gpu\glGetMapxvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7552)
-- [`image\gpu\glGetMinmax`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7558)
-- [`image\gpu\glGetMinmaxEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7559)
-- [`image\gpu\glGetMinmaxParameterfv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7560)
-- [`image\gpu\glGetMinmaxParameterfvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7561)
-- [`image\gpu\glGetMinmaxParameteriv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7562)
-- [`image\gpu\glGetMinmaxParameterivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7563)
-- [`image\gpu\glGetObjectParameterfvARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7607)
-- [`image\gpu\glGetObjectParameterivAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7608)
-- [`image\gpu\glGetObjectParameterivARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7609)
-- [`image\gpu\glGetPerfCounterInfoINTEL`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7627)
-- [`image\gpu\glGetStageIndexNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7725)
-- [`image\gpu\glGetUnsignedBytei_vEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7803)
-- [`image\gpu\glGetUnsignedBytevEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7804)
-- [`image\gpu\glGetVideoi64vNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7846)
-- [`image\gpu\glGetVideoivNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7847)
-- [`image\gpu\glGetVideoui64vNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7848)
-- [`image\gpu\glGetVideouivNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7849)
-- [`image\gpu\glGetVkProcAddrNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7850)
-- [`image\gpu\glGetnMapdv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7859)
-- [`image\gpu\glGetnMapdvARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7860)
-- [`image\gpu\glGetnMapfv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7861)
-- [`image\gpu\glGetnMapfvARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7862)
-- [`image\gpu\glGetnMapiv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7863)
-- [`image\gpu\glGetnMapivARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7864)
-- [`image\gpu\glGetnMinmax`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7865)
-- [`image\gpu\glGetnMinmaxARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7866)
-- [`image\gpu\glIsNameAMD`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7970)
-- [`image\gpu\glIsStateNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7991)
-- [`image\gpu\glObjectPurgeableAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8394)
-- [`image\gpu\glObjectUnpurgeableAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8395)
-- [`image\gpu\glStateCaptureNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8913)
-- [`image\gpu\scb_apply_bindings`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2131)
-- [`image\gpu\scb_destroy_cmdbuf`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2138)
-- [`image\gpu\scb_make_cmdbuf`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2144)
-- [`image\gpu\scb_reset`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2147)
-- [`image\gpu\scb_setup`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2148)
-- [`image\gpu\scb_shutdown`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2149)
-- [`image\gpu\scb_submit`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2150)
-- [`image\gpu\sg_alloc_view`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2224)
-- [`image\gpu\sg_apply_bindings`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2225)
-- [`image\gpu\sg_commit`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2236)
-- [`image\gpu\sg_dealloc_view`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2253)
-- [`image\gpu\sg_destroy_view`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2259)
-- [`image\gpu\sg_fail_view`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2273)
-- [`image\gpu\sg_init_view`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2284)
-- [`image\gpu\sg_install_trace_hooks`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2285)
-- [`image\gpu\sg_make_view`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2295)
-- [`image\gpu\sg_mtl_command_queue`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2296)
-- [`image\gpu\sg_mtl_compute_command_encoder`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2297)
-- [`image\gpu\sg_reset_state_cache`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2354)
-- [`image\gpu\sg_setup`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2357)
-- [`image\gpu\sg_shutdown`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2358)
-- [`image\gpu\sg_uninit_view`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2365)
-- [`image\gpu\sg_wgpu_command_encoder`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2366)
-- [`image\gpu\sg_wgpu_compute_pass_encoder`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2367)
-- [`image\gpu\sg_wgpu_queue`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2375)
-- [`image\gpu\sgl_c1i`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2387)
-- [`image\gpu\sgl_c3b`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2388)
-- [`image\gpu\sgl_c3f`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2389)
-- [`image\gpu\sgl_c4b`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2390)
-- [`image\gpu\sgl_c4f`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2391)
-- [`image\gpu\sgl_default_context`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2396)
-- [`image\gpu\sgl_defaults`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2397)
-- [`image\gpu\sgl_deg`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2398)
-- [`image\gpu\sgl_destroy_context`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2399)
-- [`image\gpu\sgl_end`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2405)
-- [`image\gpu\sgl_get_context`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2408)
-- [`image\gpu\sgl_layer`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2409)
-- [`image\gpu\sgl_lookat`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2415)
-- [`image\gpu\sgl_make_context`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2416)
-- [`image\gpu\sgl_num_commands`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2423)
-- [`image\gpu\sgl_num_vertices`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2424)
-- [`image\gpu\sgl_perspective`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2426)
-- [`image\gpu\sgl_rad`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2432)
-- [`image\gpu\sgl_set_context`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2437)
-- [`image\gpu\sgl_setup`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2438)
-- [`image\gpu\sgl_shutdown`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2439)
-- [`image\gpu\sgl_t2f`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2440)
-- [`image\gpu\sgl_v2f`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2443)
-- [`image\gpu\sgl_v2f_c1i`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2444)
-- [`image\gpu\sgl_v2f_c3b`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2445)
-- [`image\gpu\sgl_v2f_c3f`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2446)
-- [`image\gpu\sgl_v2f_c4b`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2447)
-- [`image\gpu\sgl_v2f_c4f`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2448)
-- [`image\gpu\sgl_v2f_t2f`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2449)
-- [`image\gpu\sgl_v2f_t2f_c1i`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2450)
-- [`image\gpu\sgl_v2f_t2f_c3b`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2451)
-- [`image\gpu\sgl_v2f_t2f_c3f`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2452)
-- [`image\gpu\sgl_v2f_t2f_c4b`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2453)
-- [`image\gpu\sgl_v2f_t2f_c4f`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2454)
-- [`image\gpu\sgl_v3f`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2455)
-- [`image\gpu\sgl_v3f_c1i`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2456)
-- [`image\gpu\sgl_v3f_c3b`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2457)
-- [`image\gpu\sgl_v3f_c3f`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2458)
-- [`image\gpu\sgl_v3f_c4b`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2459)
-- [`image\gpu\sgl_v3f_c4f`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2460)
-- [`image\gpu\sgl_v3f_t2f`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2461)
-- [`image\gpu\sgl_v3f_t2f_c1i`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2462)
-- [`image\gpu\sgl_v3f_t2f_c3b`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2463)
-- [`image\gpu\sgl_v3f_t2f_c3f`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2464)
-- [`image\gpu\sgl_v3f_t2f_c4b`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2465)
-- [`image\gpu\sgl_v3f_t2f_c4f`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2466)
-- [`image\gpu\slbx_letterbox`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2471)
+Pipeline объединяет настройки прохода, а командный буфер сохраняет последовательность действий для GPU. Подготовьте ресурсы, запишите команды в нужном порядке и отправьте их на выполнение.
+
+<a id="family-commands-record"></a>
+### Запись и отправка команд
+
+- `image\gpu\glCreateStatesNV`
+- `image\gpu\glDeleteStatesNV`
+- `image\gpu\glGetCommandHeaderNV`
+- `image\gpu\glIsStateNV`
+- `image\gpu\glStateCaptureNV`
+- `image\gpu\scb_destroy_cmdbuf`
+- `image\gpu\scb_make_cmdbuf`
+- `image\gpu\sg_commit`
+- `image\gpu\sg_mtl_command_queue`
+- `image\gpu\sg_mtl_compute_command_encoder`
+- `image\gpu\sg_reset_state_cache`
+- `image\gpu\sg_wgpu_command_encoder`
+- `image\gpu\sgl_end`
+- `image\gpu\sgl_num_commands`
+- `image\gpu\SDL_AcquireGPUCommandBuffer` — Получить командный буфер.
+- `image\gpu\SDL_CancelGPUCommandBuffer` — Отменить командный буфер.
+- `image\gpu\SDL_SubmitGPUCommandBuffer` — Передать буфер команд на выполнение GPU.
+
+<a id="family-commands-bindings"></a>
+### Выбор ресурсов и состояния
+
+- `image\gpu\glGetGraphicsResetStatus`
+- `image\gpu\glGetGraphicsResetStatusARB`
+- `image\gpu\glGetGraphicsResetStatusEXT`
+- `image\gpu\glGetGraphicsResetStatusKHR`
+- `image\gpu\scb_apply_bindings`
+- `image\gpu\scb_reset`
+- `image\gpu\sg_apply_bindings`
+
+<a id="family-commands-query"></a>
+### Чтение текущих параметров
+
+- `image\gpu\glGetBooleanIndexedvEXT`
+- `image\gpu\glGetBooleani_v`
+- `image\gpu\glGetBooleanv`
+- `image\gpu\glGetDoubleIndexedvEXT`
+- `image\gpu\glGetDoublei_v`
+- `image\gpu\glGetDoublei_vEXT`
+- `image\gpu\glGetDoublev`
+- `image\gpu\glGetFixedvOES`
+- `image\gpu\glGetFloatIndexedvEXT`
+- `image\gpu\glGetFloati_v`
+- `image\gpu\glGetFloati_vEXT`
+- `image\gpu\glGetFloati_vNV`
+- `image\gpu\glGetFloati_vOES`
+- `image\gpu\glGetFloatv`
+- `image\gpu\glGetFragDataIndex`
+- `image\gpu\glGetFragDataIndexEXT`
+- `image\gpu\glGetHandleARB`
+- `image\gpu\glGetInfoLogARB`
+- `image\gpu\glGetInteger64i_v`
+- `image\gpu\glGetInteger64v`
+- `image\gpu\glGetInteger64vAPPLE`
+- `image\gpu\glGetInteger64vEXT`
+- `image\gpu\glGetIntegerIndexedvEXT`
+- `image\gpu\glGetIntegeri_v`
+- `image\gpu\glGetIntegeri_vEXT`
+- `image\gpu\glGetIntegerui64i_vNV`
+- `image\gpu\glGetIntegerui64vNV`
+- `image\gpu\glGetIntegerv`
+- `image\gpu\glGetInternalformati64v`
+- `image\gpu\glGetInternalformativ`
+- `image\gpu\glGetMapParameterfvNV`
+- `image\gpu\glGetMapParameterivNV`
+- `image\gpu\glGetMapdv`
+- `image\gpu\glGetMapfv`
+- `image\gpu\glGetMapiv`
+- `image\gpu\glGetMapxvOES`
+- `image\gpu\glGetMinmax`
+- `image\gpu\glGetMinmaxEXT`
+- `image\gpu\glGetMinmaxParameterfv`
+- `image\gpu\glGetMinmaxParameterfvEXT`
+- `image\gpu\glGetMinmaxParameteriv`
+- `image\gpu\glGetMinmaxParameterivEXT`
+- `image\gpu\glGetObjectParameterfvARB`
+- `image\gpu\glGetObjectParameterivAPPLE`
+- `image\gpu\glGetObjectParameterivARB`
+- `image\gpu\glGetPerfCounterInfoINTEL`
+- `image\gpu\glGetStageIndexNV`
+- `image\gpu\glGetUnsignedBytei_vEXT`
+- `image\gpu\glGetUnsignedBytevEXT`
+- `image\gpu\glGetVideoi64vNV`
+- `image\gpu\glGetVideoivNV`
+- `image\gpu\glGetVideoui64vNV`
+- `image\gpu\glGetVideouivNV`
+- `image\gpu\glGetVkProcAddrNV`
+- `image\gpu\glGetnMapdv`
+- `image\gpu\glGetnMapdvARB`
+- `image\gpu\glGetnMapfv`
+- `image\gpu\glGetnMapfvARB`
+- `image\gpu\glGetnMapiv`
+- `image\gpu\glGetnMapivARB`
+- `image\gpu\glGetnMinmax`
+- `image\gpu\glGetnMinmaxARB`
+- `image\gpu\glIsNameAMD`
+- `image\gpu\sgl_get_context`
+
+<a id="family-commands-lifetime"></a>
+### Подготовка и завершение контекста
+
+- `image\gpu\scb_setup`
+- `image\gpu\scb_shutdown`
+- `image\gpu\sg_alloc_view`
+- `image\gpu\sg_dealloc_view`
+- `image\gpu\sg_destroy_view`
+- `image\gpu\sg_fail_view`
+- `image\gpu\sg_init_view`
+- `image\gpu\sg_make_view`
+- `image\gpu\sg_setup`
+- `image\gpu\sg_shutdown`
+- `image\gpu\sg_uninit_view`
+- `image\gpu\sgl_destroy_context`
+- `image\gpu\sgl_make_context`
+- `image\gpu\sgl_setup`
+- `image\gpu\sgl_shutdown`
+
+<a id="family-commands-storage"></a>
+### Разрешение освобождения памяти объектов
+
+- `image\gpu\glObjectPurgeableAPPLE`
+- `image\gpu\glObjectUnpurgeableAPPLE`
+
+<a id="family-commands-submit"></a>
+### Отправка записанных команд
+
+- `image\gpu\scb_submit`
+
+<a id="family-commands-trace"></a>
+### Наблюдение за вызовами
+
+- `image\gpu\sg_install_trace_hooks`
+
+<a id="family-commands-native"></a>
+### Нативная очередь и кодировщик команд
+
+- `image\gpu\sg_wgpu_compute_pass_encoder`
+- `image\gpu\sg_wgpu_queue`
+
+<a id="family-commands-context"></a>
+### Контекст, слой и размер очереди
+
+- `image\gpu\sgl_default_context`
+- `image\gpu\sgl_defaults`
+- `image\gpu\sgl_layer`
+- `image\gpu\sgl_num_vertices`
+- `image\gpu\sgl_set_context`
 
 [Все группы операторов](../operators.ru.md) · [Графика и GPU](image-gpu.ru.md)

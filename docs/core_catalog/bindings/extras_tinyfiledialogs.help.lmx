@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_extras_tinyfiledialogs:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_extras_tinyfiledialogs:
         []char: version "3.22.2"
         []char: license "Zlib"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Настройки диалогов"
+            []char: summary "Tiny File Dialogs предоставляет системные и консольные диалоги и небольшой API настроек. Пример выполняет запрос настройки без открытия диалога."
+            []char: operation "Отклонение неизвестного ключа целочисленной настройки."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

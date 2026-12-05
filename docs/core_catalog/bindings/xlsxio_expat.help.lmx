@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_xlsxio_expat:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_xlsxio_expat:
         []char: version "2.11.0"
         []char: license "MIT (library); upstream-declared KDE BSD buildsystem license for CMake files"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Expat — строка исходника"
+            []char: summary "Потоковый разбор XML с 64-битными методами чтения координат, сохраняющими полный диапазон позиций."
+            []char: operation "Разбор трёхстрочного XML-документа и чтение конечного номера строки с нумерацией от 1."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

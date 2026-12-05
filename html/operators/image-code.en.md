@@ -6,10 +6,10 @@ QR codes — the QR Code Generator and quirc libraries.
 
 Group: `image\code`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| QR Code Generator | [Help](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx) | [Adapters](../../docs/core_catalog/bindings/extras_qrcodegen.lm3) | [Catalog](../../docs/core_catalog/catalog/extras_qrcodegen.lmx) |
-| quirc | [Help](../../docs/core_catalog/bindings/extras_quirc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/extras_quirc.lm3) | [Catalog](../../docs/core_catalog/catalog/extras_quirc.lmx) |
+| QR Code Generator | [Help](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx) | [Adapters](../../docs/core_catalog/bindings/extras_qrcodegen.lm3) | Generate QR symbols with caller-managed work buffers and select compact segment modes. |
+| quirc | [Help](../../docs/core_catalog/bindings/extras_quirc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/extras_quirc.lm3) | Detect and decode QR symbols from grayscale image buffers owned by a quirc decoder. |
 
 ## Contents
 
@@ -20,38 +20,44 @@ Group: `image\code`.
 <a id="purpose-encoding"></a>
 ## Graphical code generation
 
-- [`image\code\qrcodegen_encodeBinary`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L43)
-- [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L44)
-- [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L45)
-- [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L46)
-- [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L51)
-- [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L52)
-- [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L53)
-- [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L54)
+Build a QR symbol from text, bytes or prepared segments. Segments select the encoding modes; error-correction level and allowed versions constrain the result size.
+
+- `image\code\qrcodegen_encodeBinary`
+- `image\code\qrcodegen_encodeSegments`
+- `image\code\qrcodegen_encodeSegmentsAdvanced`
+- `image\code\qrcodegen_encodeText`
+- `image\code\qrcodegen_makeAlphanumeric`
+- `image\code\qrcodegen_makeBytes`
+- `image\code\qrcodegen_makeEci`
+- `image\code\qrcodegen_makeNumeric`
 
 <a id="purpose-modules"></a>
 ## Code modules and geometry
 
-- [`image\code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L42)
-- [`image\code\qrcodegen_getModule`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L47)
-- [`image\code\qrcodegen_getSize`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L48)
-- [`image\code\quirc_resize`](../../docs/core_catalog/catalog/extras_quirc.lmx#L49)
+A module is one square cell of a QR symbol. After encoding, obtain the grid size and read its modules to draw an image; the decoder extracts a grid from input pixels.
+
+- `image\code\qrcodegen_calcSegmentBufferSize`
+- `image\code\qrcodegen_getModule`
+- `image\code\qrcodegen_getSize`
+- `image\code\quirc_resize`
 
 <a id="purpose-configuration"></a>
 ## Data and options
 
-- [`image\code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L49)
-- [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L50)
-- [`image\code\quirc_begin`](../../docs/core_catalog/catalog/extras_quirc.lmx#L41)
-- [`image\code\quirc_count`](../../docs/core_catalog/catalog/extras_quirc.lmx#L42)
-- [`image\code\quirc_decode`](../../docs/core_catalog/catalog/extras_quirc.lmx#L43)
-- [`image\code\quirc_destroy`](../../docs/core_catalog/catalog/extras_quirc.lmx#L44)
-- [`image\code\quirc_end`](../../docs/core_catalog/catalog/extras_quirc.lmx#L45)
-- [`image\code\quirc_extract`](../../docs/core_catalog/catalog/extras_quirc.lmx#L46)
-- [`image\code\quirc_flip`](../../docs/core_catalog/catalog/extras_quirc.lmx#L47)
-- [`image\code\quirc_new`](../../docs/core_catalog/catalog/extras_quirc.lmx#L48)
-- [`image\code\quirc_strerror`](../../docs/core_catalog/catalog/extras_quirc.lmx#L50)
-- [`image\code\quirc_version`](../../docs/core_catalog/catalog/extras_quirc.lmx#L51)
+Numeric and alphanumeric modes accept different character sets. Mode checks help choose a compact segment; size helpers determine working-buffer requirements before encoding.
+
+- `image\code\qrcodegen_isAlphanumeric`
+- `image\code\qrcodegen_isNumeric`
+- `image\code\quirc_begin`
+- `image\code\quirc_count`
+- `image\code\quirc_decode`
+- `image\code\quirc_destroy`
+- `image\code\quirc_end`
+- `image\code\quirc_extract`
+- `image\code\quirc_flip`
+- `image\code\quirc_new`
+- `image\code\quirc_strerror`
+- `image\code\quirc_version`
 
 <a id="example-capi_4768e115539dce6b"></a>
 ### Example: `image\code\qrcodegen_isNumeric`
@@ -78,7 +84,7 @@ The prepared request contains these native arguments:
 
 The example check expects: `1`.
 
-[Example and result check](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx#L43) · [LMX test](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx#L60)
 
 <a id="example-capi_ec93b02db9ed6c17"></a>
 ### Example: `image\code\quirc_count`
@@ -109,6 +115,6 @@ Conditions of this example:
 
 The example check expects: `0`.
 
-[Example and result check](../../docs/core_catalog/bindings/extras_quirc.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/extras_quirc.help.lmx#L44) · [LMX test](../../docs/core_catalog/bindings/extras_quirc.help.lmx#L61)
 
 [All operator groups](../operators.en.md)

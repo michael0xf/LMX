@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_control_extra_lwip:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_control_extra_lwip:
         []char: version "2.2.2 development snapshot (header 2.2.2, exact commit below)"
         []char: license "BSD-3-Clause; required ppp_impl.h also retains permissive MBSI/Global Election Systems notice"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "lwIP — IP-сеть"
+            []char: summary "Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. Операции над адресами не требуют работающего сетевого интерфейса."
+            []char: operation "Проверка полной IPv4-маски подсети 255.255.255.255."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

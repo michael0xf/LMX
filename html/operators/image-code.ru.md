@@ -6,10 +6,10 @@ QR-коды — библиотеки QR Code Generator и quirc.
 
 Группа: `image\code`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| QR Code Generator | [Справка](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/extras_qrcodegen.lm3) | [Каталог](../../docs/core_catalog/catalog/extras_qrcodegen.lmx) |
-| quirc | [Справка](../../docs/core_catalog/bindings/extras_quirc.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/extras_quirc.lm3) | [Каталог](../../docs/core_catalog/catalog/extras_quirc.lmx) |
+| QR Code Generator | [Справка](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/extras_qrcodegen.lm3) | Генерация QR-кодов с рабочими буферами вызывающего и выбором компактного режима сегментов. |
+| quirc | [Справка](../../docs/core_catalog/bindings/extras_quirc.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/extras_quirc.lm3) | Обнаружение и декодирование QR-кодов в полутоновых изображениях из буферов декодера quirc. |
 
 ## Содержание
 
@@ -20,38 +20,44 @@ QR-коды — библиотеки QR Code Generator и quirc.
 <a id="purpose-encoding"></a>
 ## Создание графического кода
 
-- [`image\code\qrcodegen_encodeBinary`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L43)
-- [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L44)
-- [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L45)
-- [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L46)
-- [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L51)
-- [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L52)
-- [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L53)
-- [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L54)
+QR можно построить из текста, бинарных данных или заранее подготовленных сегментов. Выбор сегментов управляет способом кодирования; уровень коррекции и допустимые версии ограничивают размер результата.
+
+- `image\code\qrcodegen_encodeBinary`
+- `image\code\qrcodegen_encodeSegments`
+- `image\code\qrcodegen_encodeSegmentsAdvanced`
+- `image\code\qrcodegen_encodeText`
+- `image\code\qrcodegen_makeAlphanumeric`
+- `image\code\qrcodegen_makeBytes`
+- `image\code\qrcodegen_makeEci`
+- `image\code\qrcodegen_makeNumeric`
 
 <a id="purpose-modules"></a>
 ## Модули и геометрия кода
 
-- [`image\code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L42)
-- [`image\code\qrcodegen_getModule`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L47)
-- [`image\code\qrcodegen_getSize`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L48)
-- [`image\code\quirc_resize`](../../docs/core_catalog/catalog/extras_quirc.lmx#L49)
+Модуль — одна квадратная клетка QR. После кодирования получите размер сетки и считайте её модули, чтобы нарисовать изображение; декодер, наоборот, извлекает сетку из входных пикселей.
+
+- `image\code\qrcodegen_calcSegmentBufferSize`
+- `image\code\qrcodegen_getModule`
+- `image\code\qrcodegen_getSize`
+- `image\code\quirc_resize`
 
 <a id="purpose-configuration"></a>
 ## Данные и параметры
 
-- [`image\code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L49)
-- [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/catalog/extras_qrcodegen.lmx#L50)
-- [`image\code\quirc_begin`](../../docs/core_catalog/catalog/extras_quirc.lmx#L41)
-- [`image\code\quirc_count`](../../docs/core_catalog/catalog/extras_quirc.lmx#L42)
-- [`image\code\quirc_decode`](../../docs/core_catalog/catalog/extras_quirc.lmx#L43)
-- [`image\code\quirc_destroy`](../../docs/core_catalog/catalog/extras_quirc.lmx#L44)
-- [`image\code\quirc_end`](../../docs/core_catalog/catalog/extras_quirc.lmx#L45)
-- [`image\code\quirc_extract`](../../docs/core_catalog/catalog/extras_quirc.lmx#L46)
-- [`image\code\quirc_flip`](../../docs/core_catalog/catalog/extras_quirc.lmx#L47)
-- [`image\code\quirc_new`](../../docs/core_catalog/catalog/extras_quirc.lmx#L48)
-- [`image\code\quirc_strerror`](../../docs/core_catalog/catalog/extras_quirc.lmx#L50)
-- [`image\code\quirc_version`](../../docs/core_catalog/catalog/extras_quirc.lmx#L51)
+Числовой и буквенно-цифровой режимы подходят разным наборам символов. Проверка режима помогает выбрать компактный сегмент; функции размера позволяют подготовить рабочие буферы до кодирования.
+
+- `image\code\qrcodegen_isAlphanumeric`
+- `image\code\qrcodegen_isNumeric`
+- `image\code\quirc_begin`
+- `image\code\quirc_count`
+- `image\code\quirc_decode`
+- `image\code\quirc_destroy`
+- `image\code\quirc_end`
+- `image\code\quirc_extract`
+- `image\code\quirc_flip`
+- `image\code\quirc_new`
+- `image\code\quirc_strerror`
+- `image\code\quirc_version`
 
 <a id="example-capi_4768e115539dce6b"></a>
 ### Пример: `image\code\qrcodegen_isNumeric`
@@ -78,7 +84,7 @@ Examples:
 
 В проверке примера ожидается: `1`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx#L43) · [Тест на LMX](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx#L60)
 
 <a id="example-capi_ec93b02db9ed6c17"></a>
 ### Пример: `image\code\quirc_count`
@@ -109,6 +115,6 @@ Examples:
 
 В проверке примера ожидается: `0`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/extras_quirc.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/extras_quirc.help.lmx#L44) · [Тест на LMX](../../docs/core_catalog/bindings/extras_quirc.help.lmx#L61)
 
 [Все группы операторов](../operators.ru.md)

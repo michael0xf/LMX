@@ -6,149 +6,181 @@
 
 Группа: `audio`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Пространственная обработка связывает положение и направление источника с положением слушателя. Параметры затухания, направленности и Doppler задают изменение громкости и высоты; геометрические данные должны использовать одну систему координат.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_sound | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_sound.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_sound.lmx) |
-| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Каталог](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
+| cute_sound | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_sound.lm3) | Загрузка звуковых источников, воспроизведение и микширование через объекты движка. |
+| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_miniaudio.lm3) | Создание аудиоустройств и обработка PCM с явным владением. |
 
 <a id="purpose-spatial"></a>
 ## Пространственный звук
 
-- [`audio\cs_set_global_pan`](../../docs/core_catalog/catalog/bundles_extra_cute_sound.lmx#L163)
-- [`audio\cs_sound_get_pan`](../../docs/core_catalog/catalog/bundles_extra_cute_sound.lmx#L171)
-- [`audio\cs_sound_set_pan`](../../docs/core_catalog/catalog/bundles_extra_cute_sound.lmx#L179)
-- [`audio\ma_channel_map_contains_channel_position`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1303)
-- [`audio\ma_channel_map_find_channel_position`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1306)
-- [`audio\ma_channel_position_to_string`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1331)
-- [`audio\ma_engine_find_closest_listener`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2558)
-- [`audio\ma_engine_get_listener_count`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2563)
-- [`audio\ma_engine_listener_get_cone`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2573)
-- [`audio\ma_engine_listener_get_direction`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2574)
-- [`audio\ma_engine_listener_get_position`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2575)
-- [`audio\ma_engine_listener_get_velocity`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2576)
-- [`audio\ma_engine_listener_get_world_up`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2577)
-- [`audio\ma_engine_listener_is_enabled`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2578)
-- [`audio\ma_engine_listener_set_cone`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2579)
-- [`audio\ma_engine_listener_set_direction`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2580)
-- [`audio\ma_engine_listener_set_enabled`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2581)
-- [`audio\ma_engine_listener_set_position`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2582)
-- [`audio\ma_engine_listener_set_velocity`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2583)
-- [`audio\ma_engine_listener_set_world_up`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2584)
-- [`audio\ma_panner_config_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3217)
-- [`audio\ma_panner_get_mode`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3218)
-- [`audio\ma_panner_get_pan`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3219)
-- [`audio\ma_panner_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3220)
-- [`audio\ma_panner_process_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3221)
-- [`audio\ma_panner_set_mode`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3222)
-- [`audio\ma_panner_set_pan`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3223)
-- [`audio\ma_sound_get_attenuation_model`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3754)
-- [`audio\ma_sound_get_cone`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3755)
-- [`audio\ma_sound_get_direction`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3761)
-- [`audio\ma_sound_get_direction_to_listener`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3762)
-- [`audio\ma_sound_get_directional_attenuation_factor`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3763)
-- [`audio\ma_sound_get_doppler_factor`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3764)
-- [`audio\ma_sound_get_listener_index`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3768)
-- [`audio\ma_sound_get_pan`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3773)
-- [`audio\ma_sound_get_pan_mode`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3774)
-- [`audio\ma_sound_get_pinned_listener_index`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3775)
-- [`audio\ma_sound_get_position`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3777)
-- [`audio\ma_sound_get_positioning`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3778)
-- [`audio\ma_sound_get_velocity`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3782)
-- [`audio\ma_sound_group_get_attenuation_model`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3786)
-- [`audio\ma_sound_group_get_cone`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3787)
-- [`audio\ma_sound_group_get_direction`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3789)
-- [`audio\ma_sound_group_get_direction_to_listener`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3790)
-- [`audio\ma_sound_group_get_directional_attenuation_factor`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3791)
-- [`audio\ma_sound_group_get_doppler_factor`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3792)
-- [`audio\ma_sound_group_get_listener_index`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3794)
-- [`audio\ma_sound_group_get_pan`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3799)
-- [`audio\ma_sound_group_get_pan_mode`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3800)
-- [`audio\ma_sound_group_get_pinned_listener_index`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3801)
-- [`audio\ma_sound_group_get_position`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3803)
-- [`audio\ma_sound_group_get_positioning`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3804)
-- [`audio\ma_sound_group_get_velocity`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3807)
-- [`audio\ma_sound_group_is_spatialization_enabled`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3812)
-- [`audio\ma_sound_group_set_attenuation_model`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3813)
-- [`audio\ma_sound_group_set_cone`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3814)
-- [`audio\ma_sound_group_set_direction`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3815)
-- [`audio\ma_sound_group_set_directional_attenuation_factor`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3816)
-- [`audio\ma_sound_group_set_doppler_factor`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3817)
-- [`audio\ma_sound_group_set_pan`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3824)
-- [`audio\ma_sound_group_set_pan_mode`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3825)
-- [`audio\ma_sound_group_set_pinned_listener_index`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3826)
-- [`audio\ma_sound_group_set_position`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3828)
-- [`audio\ma_sound_group_set_positioning`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3829)
-- [`audio\ma_sound_group_set_spatialization_enabled`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3831)
-- [`audio\ma_sound_group_set_velocity`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3836)
-- [`audio\ma_sound_is_spatialization_enabled`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3850)
-- [`audio\ma_sound_set_attenuation_model`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3859)
-- [`audio\ma_sound_set_cone`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3860)
-- [`audio\ma_sound_set_direction`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3861)
-- [`audio\ma_sound_set_directional_attenuation_factor`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3862)
-- [`audio\ma_sound_set_doppler_factor`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3863)
-- [`audio\ma_sound_set_pan`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3874)
-- [`audio\ma_sound_set_pan_mode`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3875)
-- [`audio\ma_sound_set_pinned_listener_index`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3876)
-- [`audio\ma_sound_set_position`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3878)
-- [`audio\ma_sound_set_positioning`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3879)
-- [`audio\ma_sound_set_spatialization_enabled`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3881)
-- [`audio\ma_sound_set_velocity`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3888)
-- [`audio\ma_spatializer_config_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3895)
-- [`audio\ma_spatializer_get_attenuation_model`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3897)
-- [`audio\ma_spatializer_get_cone`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3898)
-- [`audio\ma_spatializer_get_direction`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3899)
-- [`audio\ma_spatializer_get_directional_attenuation_factor`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3900)
-- [`audio\ma_spatializer_get_doppler_factor`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3901)
-- [`audio\ma_spatializer_get_heap_size`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3903)
-- [`audio\ma_spatializer_get_input_channels`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3904)
-- [`audio\ma_spatializer_get_master_volume`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3905)
-- [`audio\ma_spatializer_get_max_distance`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3906)
-- [`audio\ma_spatializer_get_max_gain`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3907)
-- [`audio\ma_spatializer_get_min_distance`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3908)
-- [`audio\ma_spatializer_get_min_gain`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3909)
-- [`audio\ma_spatializer_get_output_channels`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3910)
-- [`audio\ma_spatializer_get_position`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3911)
-- [`audio\ma_spatializer_get_positioning`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3912)
-- [`audio\ma_spatializer_get_relative_position_and_direction`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3913)
-- [`audio\ma_spatializer_get_rolloff`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3914)
-- [`audio\ma_spatializer_get_velocity`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3915)
-- [`audio\ma_spatializer_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3916)
-- [`audio\ma_spatializer_init_preallocated`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3917)
-- [`audio\ma_spatializer_listener_config_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3918)
-- [`audio\ma_spatializer_listener_get_channel_map`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3919)
-- [`audio\ma_spatializer_listener_get_cone`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3920)
-- [`audio\ma_spatializer_listener_get_direction`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3921)
-- [`audio\ma_spatializer_listener_get_heap_size`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3923)
-- [`audio\ma_spatializer_listener_get_position`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3924)
-- [`audio\ma_spatializer_listener_get_speed_of_sound`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3925)
-- [`audio\ma_spatializer_listener_get_velocity`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3926)
-- [`audio\ma_spatializer_listener_get_world_up`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3927)
-- [`audio\ma_spatializer_listener_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3928)
-- [`audio\ma_spatializer_listener_init_preallocated`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3929)
-- [`audio\ma_spatializer_listener_is_enabled`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3930)
-- [`audio\ma_spatializer_listener_set_cone`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3931)
-- [`audio\ma_spatializer_listener_set_direction`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3932)
-- [`audio\ma_spatializer_listener_set_enabled`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3933)
-- [`audio\ma_spatializer_listener_set_position`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3934)
-- [`audio\ma_spatializer_listener_set_speed_of_sound`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3935)
-- [`audio\ma_spatializer_listener_set_velocity`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3936)
-- [`audio\ma_spatializer_listener_set_world_up`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3937)
-- [`audio\ma_spatializer_listener_uninit`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3938)
-- [`audio\ma_spatializer_process_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3939)
-- [`audio\ma_spatializer_set_attenuation_model`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3940)
-- [`audio\ma_spatializer_set_cone`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3941)
-- [`audio\ma_spatializer_set_direction`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3942)
-- [`audio\ma_spatializer_set_directional_attenuation_factor`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3943)
-- [`audio\ma_spatializer_set_doppler_factor`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3944)
-- [`audio\ma_spatializer_set_master_volume`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3945)
-- [`audio\ma_spatializer_set_max_distance`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3946)
-- [`audio\ma_spatializer_set_max_gain`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3947)
-- [`audio\ma_spatializer_set_min_distance`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3948)
-- [`audio\ma_spatializer_set_min_gain`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3949)
-- [`audio\ma_spatializer_set_position`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3950)
-- [`audio\ma_spatializer_set_positioning`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3951)
-- [`audio\ma_spatializer_set_rolloff`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3952)
-- [`audio\ma_spatializer_set_velocity`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3953)
-- [`audio\ma_spatializer_uninit`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3954)
+
+<a id="family-audio-gain"></a>
+### Громкость и панорама
+
+- `audio\cs_set_global_pan`
+
+
+<a id="family-audio-sound"></a>
+### Звуки и группы звуков
+
+- `audio\cs_sound_get_pan`
+- `audio\cs_sound_set_pan`
+- `audio\ma_sound_get_attenuation_model`
+- `audio\ma_sound_get_cone`
+- `audio\ma_sound_get_direction`
+- `audio\ma_sound_get_directional_attenuation_factor`
+- `audio\ma_sound_get_doppler_factor`
+- `audio\ma_sound_get_pan`
+- `audio\ma_sound_get_pan_mode`
+- `audio\ma_sound_get_position`
+- `audio\ma_sound_get_positioning`
+- `audio\ma_sound_get_velocity`
+- `audio\ma_sound_group_get_attenuation_model`
+- `audio\ma_sound_group_get_cone`
+- `audio\ma_sound_group_get_direction`
+- `audio\ma_sound_group_get_directional_attenuation_factor`
+- `audio\ma_sound_group_get_doppler_factor`
+- `audio\ma_sound_group_get_pan`
+- `audio\ma_sound_group_get_pan_mode`
+- `audio\ma_sound_group_get_position`
+- `audio\ma_sound_group_get_positioning`
+- `audio\ma_sound_group_get_velocity`
+- `audio\ma_sound_group_is_spatialization_enabled`
+- `audio\ma_sound_group_set_attenuation_model`
+- `audio\ma_sound_group_set_cone`
+- `audio\ma_sound_group_set_direction`
+- `audio\ma_sound_group_set_directional_attenuation_factor`
+- `audio\ma_sound_group_set_doppler_factor`
+- `audio\ma_sound_group_set_pan`
+- `audio\ma_sound_group_set_pan_mode`
+- `audio\ma_sound_group_set_position`
+- `audio\ma_sound_group_set_positioning`
+- `audio\ma_sound_group_set_spatialization_enabled`
+- `audio\ma_sound_group_set_velocity`
+- `audio\ma_sound_is_spatialization_enabled`
+- `audio\ma_sound_set_attenuation_model`
+- `audio\ma_sound_set_cone`
+- `audio\ma_sound_set_direction`
+- `audio\ma_sound_set_directional_attenuation_factor`
+- `audio\ma_sound_set_doppler_factor`
+- `audio\ma_sound_set_pan`
+- `audio\ma_sound_set_pan_mode`
+- `audio\ma_sound_set_position`
+- `audio\ma_sound_set_positioning`
+- `audio\ma_sound_set_spatialization_enabled`
+- `audio\ma_sound_set_velocity`
+
+
+<a id="family-audio-channels"></a>
+### Каналы и их расположение
+
+- `audio\ma_channel_map_contains_channel_position`
+- `audio\ma_channel_map_find_channel_position`
+- `audio\ma_channel_position_to_string`
+- `audio\ma_panner_config_init`
+- `audio\ma_panner_get_mode`
+- `audio\ma_panner_get_pan`
+- `audio\ma_panner_init`
+- `audio\ma_panner_process_pcm_frames`
+- `audio\ma_panner_set_mode`
+- `audio\ma_panner_set_pan`
+
+
+<a id="family-audio-engine"></a>
+### Движок
+
+- `audio\ma_engine_find_closest_listener`
+- `audio\ma_engine_get_listener_count`
+- `audio\ma_engine_listener_get_cone`
+- `audio\ma_engine_listener_get_direction`
+- `audio\ma_engine_listener_get_position`
+- `audio\ma_engine_listener_get_velocity`
+- `audio\ma_engine_listener_get_world_up`
+- `audio\ma_engine_listener_is_enabled`
+- `audio\ma_engine_listener_set_cone`
+- `audio\ma_engine_listener_set_direction`
+- `audio\ma_engine_listener_set_enabled`
+- `audio\ma_engine_listener_set_position`
+- `audio\ma_engine_listener_set_velocity`
+- `audio\ma_engine_listener_set_world_up`
+
+
+<a id="family-audio-listener"></a>
+### Слушатель
+
+- `audio\ma_sound_get_direction_to_listener`
+- `audio\ma_sound_get_listener_index`
+- `audio\ma_sound_get_pinned_listener_index`
+- `audio\ma_sound_group_get_direction_to_listener`
+- `audio\ma_sound_group_get_listener_index`
+- `audio\ma_sound_group_get_pinned_listener_index`
+- `audio\ma_sound_group_set_pinned_listener_index`
+- `audio\ma_sound_set_pinned_listener_index`
+- `audio\ma_spatializer_listener_config_init`
+- `audio\ma_spatializer_listener_get_channel_map`
+- `audio\ma_spatializer_listener_get_cone`
+- `audio\ma_spatializer_listener_get_direction`
+- `audio\ma_spatializer_listener_get_heap_size`
+- `audio\ma_spatializer_listener_get_position`
+- `audio\ma_spatializer_listener_get_speed_of_sound`
+- `audio\ma_spatializer_listener_get_velocity`
+- `audio\ma_spatializer_listener_get_world_up`
+- `audio\ma_spatializer_listener_init`
+- `audio\ma_spatializer_listener_init_preallocated`
+- `audio\ma_spatializer_listener_is_enabled`
+- `audio\ma_spatializer_listener_set_cone`
+- `audio\ma_spatializer_listener_set_direction`
+- `audio\ma_spatializer_listener_set_enabled`
+- `audio\ma_spatializer_listener_set_position`
+- `audio\ma_spatializer_listener_set_speed_of_sound`
+- `audio\ma_spatializer_listener_set_velocity`
+- `audio\ma_spatializer_listener_set_world_up`
+- `audio\ma_spatializer_listener_uninit`
+
+
+<a id="family-audio-spatial"></a>
+### Положение и пространственная обработка
+
+- `audio\ma_spatializer_config_init`
+- `audio\ma_spatializer_get_attenuation_model`
+- `audio\ma_spatializer_get_cone`
+- `audio\ma_spatializer_get_direction`
+- `audio\ma_spatializer_get_directional_attenuation_factor`
+- `audio\ma_spatializer_get_doppler_factor`
+- `audio\ma_spatializer_get_heap_size`
+- `audio\ma_spatializer_get_input_channels`
+- `audio\ma_spatializer_get_master_volume`
+- `audio\ma_spatializer_get_max_distance`
+- `audio\ma_spatializer_get_max_gain`
+- `audio\ma_spatializer_get_min_distance`
+- `audio\ma_spatializer_get_min_gain`
+- `audio\ma_spatializer_get_output_channels`
+- `audio\ma_spatializer_get_position`
+- `audio\ma_spatializer_get_positioning`
+- `audio\ma_spatializer_get_relative_position_and_direction`
+- `audio\ma_spatializer_get_rolloff`
+- `audio\ma_spatializer_get_velocity`
+- `audio\ma_spatializer_init`
+- `audio\ma_spatializer_init_preallocated`
+- `audio\ma_spatializer_process_pcm_frames`
+- `audio\ma_spatializer_set_attenuation_model`
+- `audio\ma_spatializer_set_cone`
+- `audio\ma_spatializer_set_direction`
+- `audio\ma_spatializer_set_directional_attenuation_factor`
+- `audio\ma_spatializer_set_doppler_factor`
+- `audio\ma_spatializer_set_master_volume`
+- `audio\ma_spatializer_set_max_distance`
+- `audio\ma_spatializer_set_max_gain`
+- `audio\ma_spatializer_set_min_distance`
+- `audio\ma_spatializer_set_min_gain`
+- `audio\ma_spatializer_set_position`
+- `audio\ma_spatializer_set_positioning`
+- `audio\ma_spatializer_set_rolloff`
+- `audio\ma_spatializer_set_velocity`
+- `audio\ma_spatializer_uninit`
+
 
 [Все группы операторов](../operators.ru.md) · [Звук](audio.ru.md)

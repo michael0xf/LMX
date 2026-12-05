@@ -6,9 +6,11 @@
 
 Группа: `ml\nnabla`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Для выполнения сети подготовьте контекст, входные тензоры и память, затем запускайте вычисление и читайте выходы. Отдельные операции используют контексты функций; формат сериализованной сети и параметры тензоров описываются отдельно.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| NNabla C Runtime | [Справка](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.lm3) | [Каталог](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx) |
+| NNabla C Runtime | [Справка](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.lm3) | Исполнение сетей NNabla с явными тензорами и контекстами функций. |
 
 ## Содержание
 
@@ -18,236 +20,286 @@
 - [Активации](#purpose-activation)
 - [Свёртки и pooling](#purpose-convolution)
 - [Построение и выполнение модели](#purpose-model)
-- [Обучение и градиенты](#purpose-training)
 - [Параметры и служебные операции](#purpose-utilities)
 
 <a id="purpose-storage"></a>
 ## Тензоры, память и сериализация
 
-- [`ml\nnabla\allocate_flip_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L228)
-- [`ml\nnabla\allocate_identity_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L245)
-- [`ml\nnabla\allocate_matrix_diag_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L274)
-- [`ml\nnabla\allocate_matrix_diag_part_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L275)
-- [`ml\nnabla\allocate_shift_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L342)
-- [`ml\nnabla\free_flip_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L682)
-- [`ml\nnabla\free_identity_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L699)
-- [`ml\nnabla\free_matrix_diag_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L728)
-- [`ml\nnabla\free_matrix_diag_part_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L729)
-- [`ml\nnabla\free_shift_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L796)
-- [`ml\nnabla\lmx_nnabla_initialize_nnb`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L839)
+- `ml\nnabla\allocate_flip_local_context`
+- `ml\nnabla\allocate_identity_local_context`
+- `ml\nnabla\allocate_matrix_diag_local_context`
+- `ml\nnabla\allocate_matrix_diag_part_local_context`
+- `ml\nnabla\allocate_shift_local_context`
+- `ml\nnabla\free_flip_local_context`
+- `ml\nnabla\free_identity_local_context`
+- `ml\nnabla\free_matrix_diag_local_context`
+- `ml\nnabla\free_matrix_diag_part_local_context`
+- `ml\nnabla\free_shift_local_context`
+- `ml\nnabla\lmx_nnabla_initialize_nnb`
 
+<a id="purpose-training"></a>
 <a id="purpose-shape"></a>
 ## Формы и перестановки осей
 
-- [`ml\nnabla\allocate_concatenate_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L202)
-- [`ml\nnabla\allocate_pad_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L303)
-- [`ml\nnabla\allocate_reshape_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L333)
-- [`ml\nnabla\allocate_split_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L357)
-- [`ml\nnabla\allocate_stack_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L359)
-- [`ml\nnabla\allocate_transpose_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L374)
-- [`ml\nnabla\exec_concatenate`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L429)
-- [`ml\nnabla\exec_reshape`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L560)
-- [`ml\nnabla\exec_slice`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L577)
-- [`ml\nnabla\exec_split`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L584)
-- [`ml\nnabla\exec_stack`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L586)
-- [`ml\nnabla\exec_transpose`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L601)
-- [`ml\nnabla\free_concatenate_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L656)
-- [`ml\nnabla\free_pad_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L757)
-- [`ml\nnabla\free_reshape_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L787)
-- [`ml\nnabla\free_split_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L811)
-- [`ml\nnabla\free_stack_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L813)
-- [`ml\nnabla\free_transpose_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L828)
+Форма задаёт размеры осей. Перестановка осей меняет их порядок; reshape задаёт другую форму с согласованным числом элементов. Конкатенация и выделение среза используют явно выбранную ось.
+
+- `ml\nnabla\free_slice_local_context`
+- `ml\nnabla\allocate_slice_local_context`
+- `ml\nnabla\allocate_concatenate_local_context`
+- `ml\nnabla\allocate_pad_local_context`
+- `ml\nnabla\allocate_reshape_local_context`
+- `ml\nnabla\allocate_split_local_context`
+- `ml\nnabla\allocate_stack_local_context`
+- `ml\nnabla\allocate_transpose_local_context`
+- `ml\nnabla\exec_concatenate`
+- `ml\nnabla\exec_reshape`
+- `ml\nnabla\exec_slice`
+- `ml\nnabla\exec_split`
+- `ml\nnabla\exec_stack`
+- `ml\nnabla\exec_transpose`
+- `ml\nnabla\free_concatenate_local_context`
+- `ml\nnabla\free_pad_local_context`
+- `ml\nnabla\free_reshape_local_context`
+- `ml\nnabla\free_split_local_context`
+- `ml\nnabla\free_stack_local_context`
+- `ml\nnabla\free_transpose_local_context`
 
 <a id="purpose-arithmetic"></a>
 ## Поэлементные и матричные вычисления
 
-- [`ml\nnabla\allocate_abs_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L158)
-- [`ml\nnabla\allocate_add2_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L163)
-- [`ml\nnabla\allocate_add_scalar_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L165)
-- [`ml\nnabla\allocate_batch_matmul_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L180)
-- [`ml\nnabla\allocate_batch_normalization_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L181)
-- [`ml\nnabla\allocate_div2_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L216)
-- [`ml\nnabla\allocate_exp_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L224)
-- [`ml\nnabla\allocate_log_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L263)
-- [`ml\nnabla\allocate_maximum2_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L279)
-- [`ml\nnabla\allocate_maximum_scalar_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L280)
-- [`ml\nnabla\allocate_mean_subtraction_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L282)
-- [`ml\nnabla\allocate_minimum2_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L286)
-- [`ml\nnabla\allocate_minimum_scalar_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L287)
-- [`ml\nnabla\allocate_mul2_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L290)
-- [`ml\nnabla\allocate_mul_scalar_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L292)
-- [`ml\nnabla\allocate_pow2_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L306)
-- [`ml\nnabla\allocate_pow_scalar_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L308)
-- [`ml\nnabla\allocate_r_div_scalar_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L313)
-- [`ml\nnabla\allocate_r_pow_scalar_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L314)
-- [`ml\nnabla\allocate_r_sub_scalar_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L315)
-- [`ml\nnabla\allocate_round_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L336)
-- [`ml\nnabla\allocate_sign_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L345)
-- [`ml\nnabla\allocate_sub2_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L361)
-- [`ml\nnabla\allocate_sum_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L362)
-- [`ml\nnabla\exec_abs`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L385)
-- [`ml\nnabla\exec_add2`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L390)
-- [`ml\nnabla\exec_add_scalar`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L392)
-- [`ml\nnabla\exec_batch_matmul`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L407)
-- [`ml\nnabla\exec_batch_normalization`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L408)
-- [`ml\nnabla\exec_div2`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L443)
-- [`ml\nnabla\exec_exp`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L451)
-- [`ml\nnabla\exec_log`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L490)
-- [`ml\nnabla\exec_maximum2`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L506)
-- [`ml\nnabla\exec_maximum_scalar`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L507)
-- [`ml\nnabla\exec_mean_subtraction`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L509)
-- [`ml\nnabla\exec_minimum2`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L513)
-- [`ml\nnabla\exec_minimum_scalar`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L514)
-- [`ml\nnabla\exec_mul2`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L517)
-- [`ml\nnabla\exec_mul_scalar`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L519)
-- [`ml\nnabla\exec_pow2`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L533)
-- [`ml\nnabla\exec_pow_scalar`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L535)
-- [`ml\nnabla\exec_r_div_scalar`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L540)
-- [`ml\nnabla\exec_r_pow_scalar`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L541)
-- [`ml\nnabla\exec_r_sub_scalar`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L542)
-- [`ml\nnabla\exec_round`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L563)
-- [`ml\nnabla\exec_sign`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L572)
-- [`ml\nnabla\exec_sub2`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L588)
-- [`ml\nnabla\exec_sum`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L589)
-- [`ml\nnabla\free_abs_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L612)
-- [`ml\nnabla\free_add2_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L617)
-- [`ml\nnabla\free_add_scalar_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L619)
-- [`ml\nnabla\free_batch_matmul_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L634)
-- [`ml\nnabla\free_batch_normalization_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L635)
-- [`ml\nnabla\free_div2_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L670)
-- [`ml\nnabla\free_exp_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L678)
-- [`ml\nnabla\free_log_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L717)
-- [`ml\nnabla\free_maximum2_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L733)
-- [`ml\nnabla\free_maximum_scalar_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L734)
-- [`ml\nnabla\free_mean_subtraction_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L736)
-- [`ml\nnabla\free_minimum2_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L740)
-- [`ml\nnabla\free_minimum_scalar_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L741)
-- [`ml\nnabla\free_mul2_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L744)
-- [`ml\nnabla\free_mul_scalar_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L746)
-- [`ml\nnabla\free_pow2_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L760)
-- [`ml\nnabla\free_pow_scalar_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L762)
-- [`ml\nnabla\free_r_div_scalar_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L767)
-- [`ml\nnabla\free_r_pow_scalar_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L768)
-- [`ml\nnabla\free_r_sub_scalar_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L769)
-- [`ml\nnabla\free_round_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L790)
-- [`ml\nnabla\free_sign_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L799)
-- [`ml\nnabla\free_sub2_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L815)
-- [`ml\nnabla\free_sum_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L816)
-- [`ml\nnabla\rt_add_callback`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L841) — Добавить callback в контекст runtime.
+Поэлементные операции сопоставляют значения по координатам. Матричное умножение суммирует произведения по внутренней оси; условия совместимости размеров определяются выбранной операцией.
+
+
+<a id="family-nn-pointwise"></a>
+### Поэлементные операции
+
+- `ml\nnabla\allocate_abs_local_context`
+- `ml\nnabla\allocate_add2_local_context`
+- `ml\nnabla\allocate_add_scalar_local_context`
+- `ml\nnabla\allocate_div2_local_context`
+- `ml\nnabla\allocate_exp_local_context`
+- `ml\nnabla\allocate_log_local_context`
+- `ml\nnabla\allocate_maximum2_local_context`
+- `ml\nnabla\allocate_maximum_scalar_local_context`
+- `ml\nnabla\allocate_minimum2_local_context`
+- `ml\nnabla\allocate_minimum_scalar_local_context`
+- `ml\nnabla\allocate_mul2_local_context`
+- `ml\nnabla\allocate_mul_scalar_local_context`
+- `ml\nnabla\allocate_pow2_local_context`
+- `ml\nnabla\allocate_pow_scalar_local_context`
+- `ml\nnabla\allocate_r_div_scalar_local_context`
+- `ml\nnabla\allocate_r_pow_scalar_local_context`
+- `ml\nnabla\allocate_r_sub_scalar_local_context`
+- `ml\nnabla\allocate_round_local_context`
+- `ml\nnabla\allocate_sign_local_context`
+- `ml\nnabla\allocate_sub2_local_context`
+- `ml\nnabla\exec_abs`
+- `ml\nnabla\exec_add2`
+- `ml\nnabla\exec_add_scalar`
+- `ml\nnabla\exec_div2`
+- `ml\nnabla\exec_exp`
+- `ml\nnabla\exec_log`
+- `ml\nnabla\exec_maximum2`
+- `ml\nnabla\exec_maximum_scalar`
+- `ml\nnabla\exec_minimum2`
+- `ml\nnabla\exec_minimum_scalar`
+- `ml\nnabla\exec_mul2`
+- `ml\nnabla\exec_mul_scalar`
+- `ml\nnabla\exec_pow2`
+- `ml\nnabla\exec_pow_scalar`
+- `ml\nnabla\exec_r_div_scalar`
+- `ml\nnabla\exec_r_pow_scalar`
+- `ml\nnabla\exec_r_sub_scalar`
+- `ml\nnabla\exec_round`
+- `ml\nnabla\exec_sign`
+- `ml\nnabla\exec_sub2`
+- `ml\nnabla\free_abs_local_context`
+- `ml\nnabla\free_add2_local_context`
+- `ml\nnabla\free_add_scalar_local_context`
+- `ml\nnabla\free_div2_local_context`
+- `ml\nnabla\free_exp_local_context`
+- `ml\nnabla\free_log_local_context`
+- `ml\nnabla\free_maximum2_local_context`
+- `ml\nnabla\free_maximum_scalar_local_context`
+- `ml\nnabla\free_minimum2_local_context`
+- `ml\nnabla\free_minimum_scalar_local_context`
+- `ml\nnabla\free_mul2_local_context`
+- `ml\nnabla\free_mul_scalar_local_context`
+- `ml\nnabla\free_pow2_local_context`
+- `ml\nnabla\free_pow_scalar_local_context`
+- `ml\nnabla\free_r_div_scalar_local_context`
+- `ml\nnabla\free_r_pow_scalar_local_context`
+- `ml\nnabla\free_r_sub_scalar_local_context`
+- `ml\nnabla\free_round_local_context`
+- `ml\nnabla\free_sign_local_context`
+- `ml\nnabla\free_sub2_local_context`
+
+
+<a id="family-nn-matrix"></a>
+### Матричные произведения
+
+- `ml\nnabla\allocate_batch_matmul_local_context`
+- `ml\nnabla\exec_batch_matmul`
+- `ml\nnabla\free_batch_matmul_local_context`
+
+
+<a id="family-nn-normalize"></a>
+### Нормализация
+
+- `ml\nnabla\allocate_batch_normalization_local_context`
+- `ml\nnabla\exec_batch_normalization`
+- `ml\nnabla\free_batch_normalization_local_context`
+
+
+<a id="family-nn-context"></a>
+### Функции и их контексты
+
+- `ml\nnabla\allocate_mean_subtraction_local_context`
+- `ml\nnabla\exec_mean_subtraction`
+- `ml\nnabla\free_mean_subtraction_local_context`
+
+
+<a id="family-nn-reduce"></a>
+### Сведение по осям
+
+- `ml\nnabla\allocate_sum_local_context`
+- `ml\nnabla\exec_sum`
+- `ml\nnabla\free_sum_local_context`
+
 
 <a id="purpose-activation"></a>
 ## Активации
 
-- [`ml\nnabla\allocate_binary_sigmoid_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L187)
-- [`ml\nnabla\allocate_binary_tanh_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L188)
-- [`ml\nnabla\allocate_celu_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L199)
-- [`ml\nnabla\allocate_crelu_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L208)
-- [`ml\nnabla\allocate_elu_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L218)
-- [`ml\nnabla\allocate_leaky_relu_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L257)
-- [`ml\nnabla\allocate_prelu_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L309)
-- [`ml\nnabla\allocate_relu_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L330)
-- [`ml\nnabla\allocate_selu_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L340)
-- [`ml\nnabla\allocate_sigmoid_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L344)
-- [`ml\nnabla\allocate_softmax_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L352)
-- [`ml\nnabla\allocate_swish_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L364)
-- [`ml\nnabla\allocate_tanh_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L367)
-- [`ml\nnabla\exec_binary_sigmoid`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L414)
-- [`ml\nnabla\exec_binary_tanh`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L415)
-- [`ml\nnabla\exec_celu`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L426)
-- [`ml\nnabla\exec_crelu`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L435)
-- [`ml\nnabla\exec_elu`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L445)
-- [`ml\nnabla\exec_leaky_relu`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L484)
-- [`ml\nnabla\exec_prelu`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L536)
-- [`ml\nnabla\exec_relu`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L556)
-- [`ml\nnabla\exec_selu`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L567)
-- [`ml\nnabla\exec_sigmoid`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L570)
-- [`ml\nnabla\exec_softmax`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L578)
-- [`ml\nnabla\exec_swish`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L591)
-- [`ml\nnabla\exec_tanh`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L594)
-- [`ml\nnabla\free_binary_sigmoid_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L641)
-- [`ml\nnabla\free_binary_tanh_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L642)
-- [`ml\nnabla\free_celu_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L653)
-- [`ml\nnabla\free_crelu_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L662)
-- [`ml\nnabla\free_elu_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L672)
-- [`ml\nnabla\free_leaky_relu_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L711)
-- [`ml\nnabla\free_prelu_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L763)
-- [`ml\nnabla\free_relu_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L784)
-- [`ml\nnabla\free_selu_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L794)
-- [`ml\nnabla\free_sigmoid_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L798)
-- [`ml\nnabla\free_softmax_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L806)
-- [`ml\nnabla\free_swish_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L818)
-- [`ml\nnabla\free_tanh_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L821)
+Активация преобразует выход нейрона или слоя. Для обучения соответствующая производная участвует в распространении градиента.
+
+
+<a id="family-nn-activation"></a>
+### Функции активации
+
+- `ml\nnabla\allocate_binary_sigmoid_local_context`
+- `ml\nnabla\allocate_binary_tanh_local_context`
+- `ml\nnabla\allocate_crelu_local_context`
+- `ml\nnabla\allocate_leaky_relu_local_context`
+- `ml\nnabla\allocate_prelu_local_context`
+- `ml\nnabla\allocate_relu_local_context`
+- `ml\nnabla\allocate_sigmoid_local_context`
+- `ml\nnabla\allocate_tanh_local_context`
+- `ml\nnabla\exec_binary_sigmoid`
+- `ml\nnabla\exec_binary_tanh`
+- `ml\nnabla\exec_crelu`
+- `ml\nnabla\exec_leaky_relu`
+- `ml\nnabla\exec_prelu`
+- `ml\nnabla\exec_relu`
+- `ml\nnabla\exec_sigmoid`
+- `ml\nnabla\exec_tanh`
+- `ml\nnabla\free_binary_sigmoid_local_context`
+- `ml\nnabla\free_binary_tanh_local_context`
+- `ml\nnabla\free_crelu_local_context`
+- `ml\nnabla\free_leaky_relu_local_context`
+- `ml\nnabla\free_prelu_local_context`
+- `ml\nnabla\free_relu_local_context`
+- `ml\nnabla\free_sigmoid_local_context`
+- `ml\nnabla\free_tanh_local_context`
+
+
+<a id="family-nn-context-2"></a>
+### Функции и их контексты
+
+- `ml\nnabla\allocate_celu_local_context`
+- `ml\nnabla\allocate_elu_local_context`
+- `ml\nnabla\allocate_selu_local_context`
+- `ml\nnabla\allocate_swish_local_context`
+- `ml\nnabla\exec_celu`
+- `ml\nnabla\exec_elu`
+- `ml\nnabla\exec_selu`
+- `ml\nnabla\exec_swish`
+- `ml\nnabla\free_celu_local_context`
+- `ml\nnabla\free_elu_local_context`
+- `ml\nnabla\free_selu_local_context`
+- `ml\nnabla\free_swish_local_context`
+
+
+<a id="family-nn-normalize-2"></a>
+### Нормализация
+
+- `ml\nnabla\allocate_softmax_local_context`
+- `ml\nnabla\exec_softmax`
+- `ml\nnabla\free_softmax_local_context`
+
 
 <a id="purpose-convolution"></a>
 ## Свёртки и pooling
 
-- [`ml\nnabla\allocate_average_pooling_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L175)
-- [`ml\nnabla\allocate_binary_connect_convolution_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L184)
-- [`ml\nnabla\allocate_binary_weight_convolution_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L190)
-- [`ml\nnabla\allocate_convolution_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L205)
-- [`ml\nnabla\allocate_deconvolution_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L211)
-- [`ml\nnabla\allocate_depthwise_convolution_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L213)
-- [`ml\nnabla\allocate_max_pooling_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L278)
-- [`ml\nnabla\allocate_sum_pooling_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L363)
-- [`ml\nnabla\allocate_unpooling_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L378)
-- [`ml\nnabla\exec_average_pooling`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L402)
-- [`ml\nnabla\exec_binary_connect_convolution`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L411)
-- [`ml\nnabla\exec_binary_weight_convolution`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L417)
-- [`ml\nnabla\exec_convolution`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L432)
-- [`ml\nnabla\exec_deconvolution`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L438)
-- [`ml\nnabla\exec_depthwise_convolution`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L440)
-- [`ml\nnabla\exec_max_pooling`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L504)
-- [`ml\nnabla\exec_sum_pooling`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L590)
-- [`ml\nnabla\exec_unpooling`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L605)
-- [`ml\nnabla\free_average_pooling_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L629)
-- [`ml\nnabla\free_binary_connect_convolution_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L638)
-- [`ml\nnabla\free_binary_weight_convolution_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L644)
-- [`ml\nnabla\free_convolution_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L659)
-- [`ml\nnabla\free_deconvolution_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L665)
-- [`ml\nnabla\free_depthwise_convolution_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L667)
-- [`ml\nnabla\free_max_pooling_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L732)
-- [`ml\nnabla\free_sum_pooling_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L817)
-- [`ml\nnabla\free_unpooling_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L832)
+Свёртка применяет обучаемое ядро, а pooling собирает значения внутри окна. Размер ядра, шаг и границы определяют форму выходного тензора.
+
+- `ml\nnabla\allocate_average_pooling_local_context`
+- `ml\nnabla\allocate_binary_connect_convolution_local_context`
+- `ml\nnabla\allocate_binary_weight_convolution_local_context`
+- `ml\nnabla\allocate_convolution_local_context`
+- `ml\nnabla\allocate_deconvolution_local_context`
+- `ml\nnabla\allocate_depthwise_convolution_local_context`
+- `ml\nnabla\allocate_max_pooling_local_context`
+- `ml\nnabla\allocate_sum_pooling_local_context`
+- `ml\nnabla\allocate_unpooling_local_context`
+- `ml\nnabla\exec_average_pooling`
+- `ml\nnabla\exec_binary_connect_convolution`
+- `ml\nnabla\exec_binary_weight_convolution`
+- `ml\nnabla\exec_convolution`
+- `ml\nnabla\exec_deconvolution`
+- `ml\nnabla\exec_depthwise_convolution`
+- `ml\nnabla\exec_max_pooling`
+- `ml\nnabla\exec_sum_pooling`
+- `ml\nnabla\exec_unpooling`
+- `ml\nnabla\free_average_pooling_local_context`
+- `ml\nnabla\free_binary_connect_convolution_local_context`
+- `ml\nnabla\free_binary_weight_convolution_local_context`
+- `ml\nnabla\free_convolution_local_context`
+- `ml\nnabla\free_deconvolution_local_context`
+- `ml\nnabla\free_depthwise_convolution_local_context`
+- `ml\nnabla\free_max_pooling_local_context`
+- `ml\nnabla\free_sum_pooling_local_context`
+- `ml\nnabla\free_unpooling_local_context`
 
 <a id="purpose-model"></a>
 ## Построение и выполнение модели
 
-- [`ml\nnabla\allocate_affine_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L167)
-- [`ml\nnabla\allocate_binary_connect_affine_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L183)
-- [`ml\nnabla\allocate_binary_weight_affine_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L189)
-- [`ml\nnabla\allocate_dropout_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L217)
-- [`ml\nnabla\exec_affine`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L393)
-- [`ml\nnabla\exec_binary_connect_affine`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L410)
-- [`ml\nnabla\exec_binary_weight_affine`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L416)
-- [`ml\nnabla\exec_dropout`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L444)
-- [`ml\nnabla\free_affine_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L621)
-- [`ml\nnabla\free_binary_connect_affine_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L637)
-- [`ml\nnabla\free_binary_weight_affine_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L643)
-- [`ml\nnabla\free_dropout_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L671)
-- [`ml\nnabla\rt_allocate_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L842)
-- [`ml\nnabla\rt_c_runtime_version`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L843) — Получить строку версии нативного runtime.
-- [`ml\nnabla\rt_forward`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L844) — Выполнить прямой проход вычислений.
-- [`ml\nnabla\rt_free_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L845)
-- [`ml\nnabla\rt_initialize_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L846) — Инициализировать контекст runtime, разобрав `nn_network_t`.
-- [`ml\nnabla\rt_input_buffer`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L847) — Получить входной буфер по индексу.
-- [`ml\nnabla\rt_input_dimension`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L848) — Получить размерность входных данных по индексу.
-- [`ml\nnabla\rt_input_shape`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L849) — Размер формы с индексом `shape_index`.
-- [`ml\nnabla\rt_input_size`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L850) — Размер входных данных по индексу.
-- [`ml\nnabla\rt_input_variable`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L851) — Получить описание входной переменной по индексу: тип данных, положение точки и другие свойства. Например, 0.5 соответствует `fp = 1`.
-- [`ml\nnabla\rt_nnabla_version`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L852) — Получить строку версии nnabla.
-- [`ml\nnabla\rt_nnb_revision`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L853)
-- [`ml\nnabla\rt_nnb_version`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L854) — Получить номер версии nnb.
-- [`ml\nnabla\rt_num_of_input`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L855) — Получить число входов сети.
-- [`ml\nnabla\rt_num_of_output`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L856) — Получить число выходов сети.
-- [`ml\nnabla\rt_output_buffer`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L857) — Получить выходной буфер по индексу.
-- [`ml\nnabla\rt_output_dimension`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L858) — Получить размерность выходных данных по индексу.
-- [`ml\nnabla\rt_output_shape`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L859) — Размер формы с индексом `shape_index`.
-- [`ml\nnabla\rt_output_size`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L860) — Размер выходных данных по индексу.
-- [`ml\nnabla\rt_output_variable`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L861) — Получить описание выходной переменной по индексу: тип данных, положение точки и другие свойства. Например, 0.5 соответствует `fp = 1`.
-- [`ml\nnabla\rt_set_free`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L862)
-- [`ml\nnabla\rt_set_malloc`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L863)
-- [`ml\nnabla\rt_set_variable_free`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L864)
-- [`ml\nnabla\rt_set_variable_malloc`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L865)
+- `ml\nnabla\rt_add_callback` — Добавить callback в контекст runtime.
+- `ml\nnabla\allocate_affine_local_context`
+- `ml\nnabla\allocate_binary_connect_affine_local_context`
+- `ml\nnabla\allocate_binary_weight_affine_local_context`
+- `ml\nnabla\allocate_dropout_local_context`
+- `ml\nnabla\exec_affine`
+- `ml\nnabla\exec_binary_connect_affine`
+- `ml\nnabla\exec_binary_weight_affine`
+- `ml\nnabla\exec_dropout`
+- `ml\nnabla\free_affine_local_context`
+- `ml\nnabla\free_binary_connect_affine_local_context`
+- `ml\nnabla\free_binary_weight_affine_local_context`
+- `ml\nnabla\free_dropout_local_context`
+- `ml\nnabla\rt_allocate_context`
+- `ml\nnabla\rt_c_runtime_version` — Получить строку версии нативного runtime.
+- `ml\nnabla\rt_forward` — Выполнить прямой проход вычислений.
+- `ml\nnabla\rt_free_context`
+- `ml\nnabla\rt_initialize_context` — Инициализировать контекст runtime, разобрав `nn_network_t`.
+- `ml\nnabla\rt_input_buffer` — Получить входной буфер по индексу.
+- `ml\nnabla\rt_input_dimension` — Получить размерность входных данных по индексу.
+- `ml\nnabla\rt_input_shape` — Размер формы с индексом `shape_index`.
+- `ml\nnabla\rt_input_size` — Размер входных данных по индексу.
+- `ml\nnabla\rt_input_variable` — Получить описание входной переменной по индексу: тип данных, положение точки и другие свойства. Например, 0.5 соответствует `fp = 1`.
+- `ml\nnabla\rt_nnabla_version` — Получить строку версии nnabla.
+- `ml\nnabla\rt_nnb_revision`
+- `ml\nnabla\rt_nnb_version` — Получить номер версии nnb.
+- `ml\nnabla\rt_num_of_input` — Получить число входов сети.
+- `ml\nnabla\rt_num_of_output` — Получить число выходов сети.
+- `ml\nnabla\rt_output_buffer` — Получить выходной буфер по индексу.
+- `ml\nnabla\rt_output_dimension` — Получить размерность выходных данных по индексу.
+- `ml\nnabla\rt_output_shape` — Размер формы с индексом `shape_index`.
+- `ml\nnabla\rt_output_size` — Размер выходных данных по индексу.
+- `ml\nnabla\rt_output_variable` — Получить описание выходной переменной по индексу: тип данных, положение точки и другие свойства. Например, 0.5 соответствует `fp = 1`.
+- `ml\nnabla\rt_set_free`
+- `ml\nnabla\rt_set_malloc`
+- `ml\nnabla\rt_set_variable_free`
+- `ml\nnabla\rt_set_variable_malloc`
 
 <a id="example-capi_ba13fbc7a4db6d45"></a>
 ### Пример: `ml\nnabla\rt_nnb_version`
@@ -262,29 +314,33 @@ Examples:
             return: C99Direct_capi_ba13fbc7a4db6d45\invoke()
 ```
 
+В CODE этот пример можно вызвать с конкретными аргументами:
+
+```lmx
+C99Help_nnabla_c_runtime_nnabla_c_runtime\Examples\usage\run()
+```
+
+Результаты по порядку: `3`.
+
+
 Условия примера:
 
 - Это фиксированное ожидаемое значение относится к используемому снимку runtime с `NN_BINARY_FORMAT_VERSION = 3` и не задаёт версии будущих выпусков.
 
 В проверке примера ожидается: `3`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lmx#L46) · [Тест на LMX](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lmx#L59)
 
-<a id="purpose-training"></a>
-## Обучение и градиенты
-
-- [`ml\nnabla\allocate_slice_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L350)
-- [`ml\nnabla\free_slice_local_context`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L804)
 
 <a id="purpose-utilities"></a>
 ## Параметры и служебные операции
 
-- [`ml\nnabla\exec_flip`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L455)
-- [`ml\nnabla\exec_identity`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L472)
-- [`ml\nnabla\exec_matrix_diag`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L501)
-- [`ml\nnabla\exec_matrix_diag_part`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L502)
-- [`ml\nnabla\exec_pad`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L530)
-- [`ml\nnabla\exec_shift`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L569)
-- [`ml\nnabla\lmx_nnabla_validate_nnb`](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx#L840)
+- `ml\nnabla\exec_flip`
+- `ml\nnabla\exec_identity`
+- `ml\nnabla\exec_matrix_diag`
+- `ml\nnabla\exec_matrix_diag_part`
+- `ml\nnabla\exec_pad`
+- `ml\nnabla\exec_shift`
+- `ml\nnabla\lmx_nnabla_validate_nnb`
 
 [Все группы операторов](../operators.ru.md)

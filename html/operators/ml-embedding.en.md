@@ -6,15 +6,19 @@ Embeddings — the LMX Static Embeddings module.
 
 Group: `ml\embedding`.
 
-| Library | Help | Adapters | Catalog |
+Rows are selected from a prepared vector table by ID and averaged. The `normalize` option enables L2 normalization of the result. Inputs are already available IDs and a `float` table with equally sized rows.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LMX Static Embeddings | [Help](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx) | [Adapters](../../docs/core_catalog/bindings/embeddings_static_embeddings.lm3) | [Catalog](../../docs/core_catalog/catalog/embeddings_static_embeddings.lmx) |
+| LMX Static Embeddings | [Help](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx) | [Adapters](../../docs/core_catalog/bindings/embeddings_static_embeddings.lm3) | Averaging vectors from a table with optional L2 normalization. |
 
 <a id="purpose-utilities"></a>
-## Parameters and support operations
+## Mean vector and operation result
 
-- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/catalog/embeddings_static_embeddings.lmx#L41)
-- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/catalog/embeddings_static_embeddings.lmx#L42)
+`lmx_static_embeddings_encode_ids` writes the vector to the supplied array. `lmx_embedding_status_string` explains the returned status code.
+
+- `ml\embedding\lmx_embedding_status_string`
+- `ml\embedding\lmx_static_embeddings_encode_ids`
 
 <a id="example-capi_1366d11eaa6d7b12"></a>
 ### Example: `ml\embedding\lmx_static_embeddings_encode_ids`
@@ -51,6 +55,7 @@ Conditions of this example:
 
 The example check expects: `0`.
 
-[Example and result check](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx#L70) · [LMX test](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx#L102)
+
 
 [All operator groups](../operators.en.md)

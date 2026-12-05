@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_control_extra_fixkalman:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_control_extra_fixkalman:
         []char: version "snapshot fda184f12e42"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "fixkalman — фильтр Калмана"
+            []char: summary "Фильтр Калмана с фиксированной точкой, матрицами вызывающего и явными размерностями состояния. Полученные указатели ссылаются на матрицы внутри фильтра и отдельно не освобождаются."
+            []char: operation "Получение заимствованной матрицы вектора состояния 2 × 1 инициализированного фильтра."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

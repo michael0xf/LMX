@@ -6,10 +6,12 @@
 
 Группа: `tensor`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Тензор сочетает массив значений с формой. Перед операцией проверьте размеры осей и выберите нужное действие: поэлементную арифметику, матричное умножение или свёртку по оси. Операции модели дополнительно используют параметры слоёв и промежуточное состояние.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| mint | [Справка](../../docs/core_catalog/bindings/tensors_mint.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/tensors_mint.lm3) | [Каталог](../../docs/core_catalog/catalog/tensors_mint.lmx) |
-| utensil | [Справка](../../docs/core_catalog/bindings/tensors_utensil.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/tensors_utensil.lm3) | [Каталог](../../docs/core_catalog/catalog/tensors_utensil.lmx) |
+| mint | [Справка](../../docs/core_catalog/bindings/tensors_mint.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/tensors_mint.lm3) | Компактная реализация тензоров и исполнения нейронных сетей. |
+| utensil | [Справка](../../docs/core_catalog/bindings/tensors_utensil.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/tensors_utensil.lm3) | Тензорные операции и утилиты нейронных сетей. |
 
 ## Содержание
 
@@ -21,95 +23,82 @@
 - [Рекуррентные слои](#purpose-recurrent)
 - [Построение и выполнение модели](#purpose-model)
 - [Обучение и градиенты](#purpose-training)
-- [Параметры и служебные операции](#purpose-utilities)
+- [Генерация случайных значений](#purpose-utilities)
 
 <a id="purpose-storage"></a>
 ## Тензоры, память и сериализация
 
-- [`tensor\ut_alloc`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L103)
-- [`tensor\ut_clone`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L111)
-- [`tensor\ut_free`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L131)
-- [`tensor\ut_from_data`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L133)
-- [`tensor\ut_linear_alloc`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L145)
-- [`tensor\ut_linear_free`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L148)
-- [`tensor\ut_shape_new`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L178)
+- `tensor\ut_metal_ctx`
+- `tensor\ut_to_device`
+- `tensor\ut_sync_gpu`
+- `tensor\ut_sync_cpu`
+- `tensor\ut_retain`
+- `tensor\ut_alloc`
+- `tensor\ut_clone`
+- `tensor\ut_free`
+- `tensor\ut_from_data`
+- `tensor\ut_linear_alloc`
+- `tensor\ut_linear_free`
+- `tensor\ut_shape_new`
 
 <a id="purpose-shape"></a>
 ## Формы и перестановки осей
 
-- [`tensor\mt_concat`](../../docs/core_catalog/catalog/tensors_mint.lmx#L120)
-- [`tensor\mt_image_resize`](../../docs/core_catalog/catalog/tensors_mint.lmx#L126)
-- [`tensor\mt_tensor_permute_dims`](../../docs/core_catalog/catalog/tensors_mint.lmx#L166)
-- [`tensor\mt_tensor_reshape_inplace`](../../docs/core_catalog/catalog/tensors_mint.lmx#L168)
-- [`tensor\mt_tensor_slice`](../../docs/core_catalog/catalog/tensors_mint.lmx#L170)
-- [`tensor\mt_tensor_split`](../../docs/core_catalog/catalog/tensors_mint.lmx#L171)
-- [`tensor\mt_tensor_squeeze_inplace`](../../docs/core_catalog/catalog/tensors_mint.lmx#L172)
-- [`tensor\mt_tensor_unsqueeze_inplace`](../../docs/core_catalog/catalog/tensors_mint.lmx#L173)
-- [`tensor\ut_reshape`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L171)
-- [`tensor\ut_transpose`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L186)
+Форма задаёт размеры осей. Перестановка осей меняет их порядок; reshape задаёт другую форму с согласованным числом элементов. Конкатенация и выделение среза используют явно выбранную ось.
+
+- `tensor\ut_index`
+- `tensor\ut_view`
+- `tensor\mt_concat`
+- `tensor\mt_image_resize`
+- `tensor\mt_tensor_permute_dims`
+- `tensor\mt_tensor_reshape_inplace`
+- `tensor\mt_tensor_slice`
+- `tensor\mt_tensor_split`
+- `tensor\mt_tensor_squeeze_inplace`
+- `tensor\mt_tensor_unsqueeze_inplace`
+- `tensor\ut_reshape`
+- `tensor\ut_transpose`
 
 <a id="purpose-arithmetic"></a>
 ## Поэлементные и матричные вычисления
 
-- [`tensor\ew_add`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L84)
-- [`tensor\ew_div`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L86)
-- [`tensor\ew_exp`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L87)
-- [`tensor\ew_mul`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L90)
-- [`tensor\ew_neg`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L91)
-- [`tensor\ew_sub`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L95)
-- [`tensor\gemm`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L98)
-- [`tensor\mt_add`](../../docs/core_catalog/catalog/tensors_mint.lmx#L117)
-- [`tensor\mt_affine`](../../docs/core_catalog/catalog/tensors_mint.lmx#L118)
-- [`tensor\mt_div`](../../docs/core_catalog/catalog/tensors_mint.lmx#L123)
-- [`tensor\mt_exp`](../../docs/core_catalog/catalog/tensors_mint.lmx#L124)
-- [`tensor\mt_image_standardize`](../../docs/core_catalog/catalog/tensors_mint.lmx#L127)
-- [`tensor\mt_layer_debug_info`](../../docs/core_catalog/catalog/tensors_mint.lmx#L129)
-- [`tensor\mt_layer_kind_to_string`](../../docs/core_catalog/catalog/tensors_mint.lmx#L130)
-- [`tensor\mt_local_response_norm`](../../docs/core_catalog/catalog/tensors_mint.lmx#L132)
-- [`tensor\mt_matmul`](../../docs/core_catalog/catalog/tensors_mint.lmx#L133)
-- [`tensor\mt_max`](../../docs/core_catalog/catalog/tensors_mint.lmx#L134)
-- [`tensor\mt_mean`](../../docs/core_catalog/catalog/tensors_mint.lmx#L136)
-- [`tensor\mt_min`](../../docs/core_catalog/catalog/tensors_mint.lmx#L137)
-- [`tensor\mt_model_free`](../../docs/core_catalog/catalog/tensors_mint.lmx#L138)
-- [`tensor\mt_model_get_output`](../../docs/core_catalog/catalog/tensors_mint.lmx#L139)
-- [`tensor\mt_model_load`](../../docs/core_catalog/catalog/tensors_mint.lmx#L140)
-- [`tensor\mt_model_run`](../../docs/core_catalog/catalog/tensors_mint.lmx#L142)
-- [`tensor\mt_model_set_input`](../../docs/core_catalog/catalog/tensors_mint.lmx#L143)
-- [`tensor\mt_mul`](../../docs/core_catalog/catalog/tensors_mint.lmx#L144)
-- [`tensor\mt_reduce`](../../docs/core_catalog/catalog/tensors_mint.lmx#L146)
-- [`tensor\mt_sub`](../../docs/core_catalog/catalog/tensors_mint.lmx#L152)
-- [`tensor\mt_sum`](../../docs/core_catalog/catalog/tensors_mint.lmx#L153)
-- [`tensor\mt_tensor_alloc`](../../docs/core_catalog/catalog/tensors_mint.lmx#L154)
-- [`tensor\mt_tensor_alloc_fill`](../../docs/core_catalog/catalog/tensors_mint.lmx#L155)
-- [`tensor\mt_tensor_alloc_random`](../../docs/core_catalog/catalog/tensors_mint.lmx#L156)
-- [`tensor\mt_tensor_alloc_values`](../../docs/core_catalog/catalog/tensors_mint.lmx#L157)
-- [`tensor\mt_tensor_clone`](../../docs/core_catalog/catalog/tensors_mint.lmx#L158)
-- [`tensor\mt_tensor_count_element`](../../docs/core_catalog/catalog/tensors_mint.lmx#L159)
-- [`tensor\mt_tensor_debug_info`](../../docs/core_catalog/catalog/tensors_mint.lmx#L160)
-- [`tensor\mt_tensor_free`](../../docs/core_catalog/catalog/tensors_mint.lmx#L162)
-- [`tensor\mt_tensor_load_image`](../../docs/core_catalog/catalog/tensors_mint.lmx#L163)
-- [`tensor\mt_tensor_pad`](../../docs/core_catalog/catalog/tensors_mint.lmx#L165)
-- [`tensor\mt_tensor_print`](../../docs/core_catalog/catalog/tensors_mint.lmx#L167)
-- [`tensor\mt_upsample`](../../docs/core_catalog/catalog/tensors_mint.lmx#L174)
-- [`tensor\ut_add`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L102)
-- [`tensor\ut_batchnorm2d_alloc`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L106)
-- [`tensor\ut_batchnorm2d_cache_free`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L108)
-- [`tensor\ut_batchnorm2d_forward`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L109)
-- [`tensor\ut_batchnorm2d_free`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L110)
-- [`tensor\ut_div`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L124)
-- [`tensor\ut_exp`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L130)
-- [`tensor\ut_layernorm_alloc`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L140)
-- [`tensor\ut_layernorm_cache_free`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L142)
-- [`tensor\ut_layernorm_forward`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L143)
-- [`tensor\ut_layernorm_free`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L144)
-- [`tensor\ut_matmul`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L157)
-- [`tensor\ut_matmul_t`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L158)
-- [`tensor\ut_mul`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L164)
-- [`tensor\ut_neg`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L165)
-- [`tensor\ut_sub`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L181)
+Поэлементные операции сопоставляют значения по координатам. Матричное умножение суммирует произведения по внутренней оси; условия совместимости размеров определяются выбранной операцией.
+
+
+<a id="family-nn-pointwise"></a>
+### Поэлементные операции
+
+- `tensor\ew_unary`
+- `tensor\ew_binary`
+- `tensor\ut_scale`
+- `tensor\ew_add`
+- `tensor\ew_div`
+- `tensor\ew_exp`
+- `tensor\ew_mul`
+- `tensor\ew_neg`
+- `tensor\ew_sub`
+- `tensor\mt_add`
+- `tensor\mt_div`
+- `tensor\mt_exp`
+- `tensor\mt_image_standardize`
+- `tensor\mt_local_response_norm`
+- `tensor\mt_mul`
+- `tensor\mt_sub`
+- `tensor\mt_tensor_clone`
+- `tensor\mt_tensor_count_element`
+- `tensor\mt_tensor_debug_info`
+- `tensor\mt_tensor_pad`
+- `tensor\mt_tensor_print`
+- `tensor\mt_upsample`
+- `tensor\ut_add`
+- `tensor\ut_div`
+- `tensor\ut_exp`
+- `tensor\ut_mul`
+- `tensor\ut_neg`
+- `tensor\ut_sub`
 
 <a id="example-capi_8ec8ab463f0558b0"></a>
-### Пример: `tensor\mt_tensor_count_element`
+#### Пример: `tensor\mt_tensor_count_element`
 
 Подсчёт элементов CPU-тензора формы [2,3,4].
 
@@ -139,112 +128,165 @@ Examples:
 
 В проверке примера ожидается: `24`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/tensors_mint.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/tensors_mint.help.lmx#L46) · [Тест на LMX](../../docs/core_catalog/bindings/tensors_mint.help.lmx#L63)
+
+
+<a id="family-nn-matrix"></a>
+### Матричные произведения
+
+- `tensor\gemm`
+- `tensor\mt_matmul`
+- `tensor\ut_matmul`
+- `tensor\ut_matmul_t`
+
+
+<a id="family-layer"></a>
+### Слои и выполнение модели
+
+- `tensor\mt_affine`
+- `tensor\mt_layer_debug_info`
+- `tensor\mt_layer_kind_to_string`
+- `tensor\mt_model_get_output`
+- `tensor\mt_model_run`
+- `tensor\mt_model_set_input`
+- `tensor\ut_batchnorm2d_forward`
+
+
+<a id="family-nn-reduce"></a>
+### Сведение по осям
+
+- `tensor\mt_max`
+- `tensor\mt_mean`
+- `tensor\mt_min`
+- `tensor\mt_reduce`
+- `tensor\mt_sum`
+
+
+<a id="family-allocate"></a>
+### Подготовка и освобождение памяти
+
+- `tensor\mt_model_free`
+- `tensor\mt_tensor_alloc`
+- `tensor\mt_tensor_alloc_fill`
+- `tensor\mt_tensor_alloc_random`
+- `tensor\mt_tensor_alloc_values`
+- `tensor\mt_tensor_free`
+- `tensor\ut_batchnorm2d_alloc`
+- `tensor\ut_batchnorm2d_cache_free`
+- `tensor\ut_batchnorm2d_free`
+
+
+<a id="family-data"></a>
+### Данные и сериализация
+
+- `tensor\mt_model_load`
+- `tensor\mt_tensor_load_image`
+
+
+<a id="family-nn-normalize"></a>
+### Нормализация
+
+- `tensor\ut_layernorm_alloc`
+- `tensor\ut_layernorm_cache_free`
+- `tensor\ut_layernorm_forward`
+- `tensor\ut_layernorm_free`
+
 
 <a id="purpose-activation"></a>
 ## Активации
 
-- [`tensor\ew_hardsigmoid`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L88)
-- [`tensor\ew_hardswish`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L89)
-- [`tensor\ew_relu`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L92)
-- [`tensor\ew_relu6`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L93)
-- [`tensor\ew_sigmoid`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L94)
-- [`tensor\ew_tanh`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L96)
-- [`tensor\mt_leaky_relu_inplace`](../../docs/core_catalog/catalog/tensors_mint.lmx#L131)
-- [`tensor\mt_relu_inplace`](../../docs/core_catalog/catalog/tensors_mint.lmx#L149)
-- [`tensor\mt_sigmoid_inplace`](../../docs/core_catalog/catalog/tensors_mint.lmx#L150)
-- [`tensor\mt_softmax`](../../docs/core_catalog/catalog/tensors_mint.lmx#L151)
-- [`tensor\ut_hardsigmoid`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L136)
-- [`tensor\ut_hardswish`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L137)
-- [`tensor\ut_relu`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L167)
-- [`tensor\ut_relu6`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L168)
-- [`tensor\ut_sigmoid`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L179)
-- [`tensor\ut_softmax`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L180)
-- [`tensor\ut_tanh`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L184)
+Активация преобразует выход нейрона или слоя. Для обучения соответствующая производная участвует в распространении градиента.
+
+- `tensor\ew_hardsigmoid`
+- `tensor\ew_hardswish`
+- `tensor\ew_relu`
+- `tensor\ew_relu6`
+- `tensor\ew_sigmoid`
+- `tensor\ew_tanh`
+- `tensor\mt_leaky_relu_inplace`
+- `tensor\mt_relu_inplace`
+- `tensor\mt_sigmoid_inplace`
+- `tensor\mt_softmax`
+- `tensor\ut_hardsigmoid`
+- `tensor\ut_hardswish`
+- `tensor\ut_relu`
+- `tensor\ut_relu6`
+- `tensor\ut_sigmoid`
+- `tensor\ut_softmax`
+- `tensor\ut_tanh`
 
 <a id="purpose-convolution"></a>
 ## Свёртки и pooling
 
-- [`tensor\mt_adaptive_avg_pool_2d`](../../docs/core_catalog/catalog/tensors_mint.lmx#L116)
-- [`tensor\mt_avg_pool_2d`](../../docs/core_catalog/catalog/tensors_mint.lmx#L119)
-- [`tensor\mt_convolve_2d`](../../docs/core_catalog/catalog/tensors_mint.lmx#L121)
-- [`tensor\mt_global_avg_pool_2d`](../../docs/core_catalog/catalog/tensors_mint.lmx#L125)
-- [`tensor\mt_maxpool_2d`](../../docs/core_catalog/catalog/tensors_mint.lmx#L135)
-- [`tensor\ut_avgpool2d`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L104)
-- [`tensor\ut_col2im`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L112)
-- [`tensor\ut_conv1d_alloc`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L113)
-- [`tensor\ut_conv1d_cache_free`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L115)
-- [`tensor\ut_conv1d_forward`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L116)
-- [`tensor\ut_conv1d_free`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L117)
-- [`tensor\ut_conv2d_alloc`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L118)
-- [`tensor\ut_conv2d_cache_free`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L120)
-- [`tensor\ut_conv2d_forward`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L121)
-- [`tensor\ut_conv2d_free`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L122)
-- [`tensor\ut_dwconv2d_alloc`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L125)
-- [`tensor\ut_dwconv2d_cache_free`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L127)
-- [`tensor\ut_dwconv2d_forward`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L128)
-- [`tensor\ut_dwconv2d_free`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L129)
-- [`tensor\ut_global_avgpool2d`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L134)
-- [`tensor\ut_im2col`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L138)
-- [`tensor\ut_maxpool2d`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L159)
-- [`tensor\ut_maxpool2d_cache_free`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L161)
+Свёртка применяет обучаемое ядро, а pooling собирает значения внутри окна. Размер ядра, шаг и границы определяют форму выходного тензора.
+
+- `tensor\mt_adaptive_avg_pool_2d`
+- `tensor\mt_avg_pool_2d`
+- `tensor\mt_convolve_2d`
+- `tensor\mt_global_avg_pool_2d`
+- `tensor\mt_maxpool_2d`
+- `tensor\ut_avgpool2d`
+- `tensor\ut_col2im`
+- `tensor\ut_conv1d_alloc`
+- `tensor\ut_conv1d_cache_free`
+- `tensor\ut_conv1d_forward`
+- `tensor\ut_conv1d_free`
+- `tensor\ut_conv2d_alloc`
+- `tensor\ut_conv2d_cache_free`
+- `tensor\ut_conv2d_forward`
+- `tensor\ut_conv2d_free`
+- `tensor\ut_dwconv2d_alloc`
+- `tensor\ut_dwconv2d_cache_free`
+- `tensor\ut_dwconv2d_forward`
+- `tensor\ut_dwconv2d_free`
+- `tensor\ut_global_avgpool2d`
+- `tensor\ut_im2col`
+- `tensor\ut_maxpool2d`
+- `tensor\ut_maxpool2d_cache_free`
 
 <a id="purpose-recurrent"></a>
 ## Рекуррентные слои
 
-- [`tensor\ut_lstm_alloc`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L149)
-- [`tensor\ut_lstm_cache_free`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L152)
-- [`tensor\ut_lstm_forward_seq`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L153)
-- [`tensor\ut_lstm_free`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L154)
-- [`tensor\ut_lstm_seq_cache_free`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L155)
-- [`tensor\ut_lstm_step`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L156)
+- `tensor\ut_lstm_alloc`
+- `tensor\ut_lstm_cache_free`
+- `tensor\ut_lstm_forward_seq`
+- `tensor\ut_lstm_free`
+- `tensor\ut_lstm_seq_cache_free`
+- `tensor\ut_lstm_step`
 
 <a id="purpose-model"></a>
 ## Построение и выполнение модели
 
-- [`tensor\ut_linear_forward`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L147)
+- `tensor\ut_linear_forward`
 
 <a id="purpose-training"></a>
 ## Обучение и градиенты
 
-- [`tensor\mt_instance_normalize`](../../docs/core_catalog/catalog/tensors_mint.lmx#L128)
-- [`tensor\ut_adam_alloc`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L99)
-- [`tensor\ut_adam_free`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L100)
-- [`tensor\ut_adam_step`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L101)
-- [`tensor\ut_avgpool2d_backward`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L105)
-- [`tensor\ut_batchnorm2d_backward`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L107)
-- [`tensor\ut_conv1d_backward`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L114)
-- [`tensor\ut_conv2d_backward`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L119)
-- [`tensor\ut_cross_entropy`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L123)
-- [`tensor\ut_dwconv2d_backward`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L126)
-- [`tensor\ut_global_avgpool2d_backward`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L135)
-- [`tensor\ut_layernorm_backward`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L141)
-- [`tensor\ut_linear_backward`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L146)
-- [`tensor\ut_lstm_backward`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L150)
-- [`tensor\ut_lstm_backward_seq`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L151)
-- [`tensor\ut_maxpool2d_backward`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L160)
-- [`tensor\ut_relu6_backward`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L169)
-- [`tensor\ut_relu_backward`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L170)
-- [`tensor\ut_sgd_alloc`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L174)
-- [`tensor\ut_sgd_free`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L175)
-- [`tensor\ut_sgd_step`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L176)
-- [`tensor\ut_sgd_zero`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L177)
+Прямой проход вычисляет результат модели, функция ошибки сравнивает его с целью, а обратный проход получает градиенты. Обновление параметров использует выбранный алгоритм и его состояние.
 
-<a id="purpose-utilities"></a>
-## Параметры и служебные операции
-
-- [`tensor\ew_binary`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L85)
-- [`tensor\ew_unary`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L97)
-- [`tensor\ut_index`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L139)
-- [`tensor\ut_metal_ctx`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L162)
-- [`tensor\ut_mse`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L163)
-- [`tensor\ut_randn`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L166)
-- [`tensor\ut_retain`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L172)
-- [`tensor\ut_scale`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L173)
-- [`tensor\ut_sync_cpu`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L182)
-- [`tensor\ut_sync_gpu`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L183)
-- [`tensor\ut_to_device`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L185)
-- [`tensor\ut_view`](../../docs/core_catalog/catalog/tensors_utensil.lmx#L187)
+- `tensor\ut_mse`
+- `tensor\mt_instance_normalize`
+- `tensor\ut_adam_alloc`
+- `tensor\ut_adam_free`
+- `tensor\ut_adam_step`
+- `tensor\ut_avgpool2d_backward`
+- `tensor\ut_batchnorm2d_backward`
+- `tensor\ut_conv1d_backward`
+- `tensor\ut_conv2d_backward`
+- `tensor\ut_cross_entropy`
+- `tensor\ut_dwconv2d_backward`
+- `tensor\ut_global_avgpool2d_backward`
+- `tensor\ut_layernorm_backward`
+- `tensor\ut_linear_backward`
+- `tensor\ut_lstm_backward`
+- `tensor\ut_lstm_backward_seq`
+- `tensor\ut_maxpool2d_backward`
+- `tensor\ut_relu6_backward`
+- `tensor\ut_relu_backward`
+- `tensor\ut_sgd_alloc`
+- `tensor\ut_sgd_free`
+- `tensor\ut_sgd_step`
+- `tensor\ut_sgd_zero`
 
 <a id="example-capi_39f1c95ba963d9cb"></a>
 ### Пример: `tensor\ut_mse`
@@ -279,6 +321,12 @@ Examples:
 
 В проверке примера ожидается: `2.0`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/tensors_utensil.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/tensors_utensil.help.lmx#L52) · [Тест на LMX](../../docs/core_catalog/bindings/tensors_utensil.help.lmx#L69)
+
+
+<a id="purpose-utilities"></a>
+## Генерация случайных значений
+
+- `tensor\ut_randn`
 
 [Все группы операторов](../operators.ru.md)

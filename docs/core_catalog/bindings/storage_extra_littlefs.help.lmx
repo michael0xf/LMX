@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_storage_extra_littlefs:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_storage_extra_littlefs:
         []char: version "2.11 (LFS_VERSION 0x0002000b; disk 2.1)"
         []char: license "BSD-3-Clause"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "littlefs — накопительный CRC метаданных"
+            []char: summary "Компактная файловая система, устойчивая к потере питания. Метаданные используют пошаговый расчёт CRC."
+            []char: operation "Обновление CRC с начальным значением 0xffffffff байтами ASCII 123456789 с сохранением неинвертированного аккумулятора."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

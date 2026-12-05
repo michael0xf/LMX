@@ -6,127 +6,140 @@
 
 Группа: `db\document`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| MongoDB C Driver | [Справка](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/databases_mongo_c_driver.lm3) | [Каталог](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx) |
+| MongoDB C Driver | [Справка](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/databases_mongo_c_driver.lm3) | Построение BSON-документов и клиентский API MongoDB. |
 
 <a id="purpose-protocol"></a>
 ## Протокол и сетевые потоки
 
-- [`db\document\mcd_rpc_header_get_message_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1436)
-- [`db\document\mcd_rpc_header_get_op_code`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1437)
-- [`db\document\mcd_rpc_header_get_request_id`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1438)
-- [`db\document\mcd_rpc_header_get_response_to`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1439)
-- [`db\document\mcd_rpc_header_set_message_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1440)
-- [`db\document\mcd_rpc_header_set_op_code`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1441)
-- [`db\document\mcd_rpc_header_set_request_id`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1442)
-- [`db\document\mcd_rpc_header_set_response_to`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1443)
-- [`db\document\mcd_rpc_message_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1448)
-- [`db\document\mcd_rpc_message_from_data`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1450)
-- [`db\document\mcd_rpc_message_from_data_in_place`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1451)
-- [`db\document\mcd_rpc_message_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1454)
-- [`db\document\mcd_rpc_message_reset`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1455)
-- [`db\document\mcd_rpc_message_set_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1456)
-- [`db\document\mcd_rpc_message_to_iovecs`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1457)
-- [`db\document\mcd_rpc_op_compressed_get_compressed_message`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1458)
-- [`db\document\mcd_rpc_op_compressed_get_compressed_message_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1459)
-- [`db\document\mcd_rpc_op_compressed_get_compressor_id`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1460)
-- [`db\document\mcd_rpc_op_compressed_get_original_opcode`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1461)
-- [`db\document\mcd_rpc_op_compressed_get_uncompressed_size`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1462)
-- [`db\document\mcd_rpc_op_compressed_set_compressed_message`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1463)
-- [`db\document\mcd_rpc_op_compressed_set_compressor_id`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1464)
-- [`db\document\mcd_rpc_op_compressed_set_original_opcode`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1465)
-- [`db\document\mcd_rpc_op_compressed_set_uncompressed_size`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1466)
-- [`db\document\mcd_rpc_op_delete_get_flags`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1467)
-- [`db\document\mcd_rpc_op_delete_get_selector`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1469)
-- [`db\document\mcd_rpc_op_delete_set_flags`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1470)
-- [`db\document\mcd_rpc_op_delete_set_selector`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1472)
-- [`db\document\mcd_rpc_op_get_more_get_number_to_return`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1475)
-- [`db\document\mcd_rpc_op_get_more_set_number_to_return`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1478)
-- [`db\document\mcd_rpc_op_insert_get_documents`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1479)
-- [`db\document\mcd_rpc_op_insert_get_documents_len`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1480)
-- [`db\document\mcd_rpc_op_insert_get_flags`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1481)
-- [`db\document\mcd_rpc_op_insert_set_documents`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1483)
-- [`db\document\mcd_rpc_op_insert_set_flags`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1484)
-- [`db\document\mcd_rpc_op_msg_get_checksum`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1489)
-- [`db\document\mcd_rpc_op_msg_get_flag_bits`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1490)
-- [`db\document\mcd_rpc_op_msg_get_sections_count`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1491)
-- [`db\document\mcd_rpc_op_msg_section_get_body`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1492)
-- [`db\document\mcd_rpc_op_msg_section_get_document_sequence`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1493)
-- [`db\document\mcd_rpc_op_msg_section_get_document_sequence_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1494)
-- [`db\document\mcd_rpc_op_msg_section_get_identifier`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1495)
-- [`db\document\mcd_rpc_op_msg_section_get_kind`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1496)
-- [`db\document\mcd_rpc_op_msg_section_get_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1497)
-- [`db\document\mcd_rpc_op_msg_section_set_body`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1498)
-- [`db\document\mcd_rpc_op_msg_section_set_document_sequence`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1499)
-- [`db\document\mcd_rpc_op_msg_section_set_identifier`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1500)
-- [`db\document\mcd_rpc_op_msg_section_set_kind`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1501)
-- [`db\document\mcd_rpc_op_msg_section_set_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1502)
-- [`db\document\mcd_rpc_op_msg_set_checksum`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1503)
-- [`db\document\mcd_rpc_op_msg_set_flag_bits`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1504)
-- [`db\document\mcd_rpc_op_msg_set_sections_count`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1505)
-- [`db\document\mcd_rpc_op_reply_get_documents`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1519)
-- [`db\document\mcd_rpc_op_reply_get_documents_len`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1520)
-- [`db\document\mcd_rpc_op_reply_get_number_returned`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1521)
-- [`db\document\mcd_rpc_op_reply_get_response_flags`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1522)
-- [`db\document\mcd_rpc_op_reply_get_starting_from`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1523)
-- [`db\document\mcd_rpc_op_reply_set_documents`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1525)
-- [`db\document\mcd_rpc_op_reply_set_number_returned`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1526)
-- [`db\document\mcd_rpc_op_reply_set_response_flags`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1527)
-- [`db\document\mcd_rpc_op_reply_set_starting_from`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1528)
-- [`db\document\mcd_rpc_op_update_get_flags`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1529)
-- [`db\document\mcd_rpc_op_update_get_selector`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1531)
-- [`db\document\mcd_rpc_op_update_get_update`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1532)
-- [`db\document\mcd_rpc_op_update_set_flags`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1533)
-- [`db\document\mcd_rpc_op_update_set_selector`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1535)
-- [`db\document\mcd_rpc_op_update_set_update`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1536)
-- [`db\document\mongoc_client_get_handshake_description`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1875)
-- [`db\document\mongoc_client_set_sockettimeoutms`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1933)
-- [`db\document\mongoc_client_set_stream_initiator`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1935)
-- [`db\document\mongoc_handshake_data_append`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2173)
-- [`db\document\mongoc_socket_accept`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2383)
-- [`db\document\mongoc_socket_bind`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2385)
-- [`db\document\mongoc_socket_check_closed`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2386)
-- [`db\document\mongoc_socket_close`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2387)
-- [`db\document\mongoc_socket_connect`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2388)
-- [`db\document\mongoc_socket_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2389)
-- [`db\document\mongoc_socket_errno`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2390)
-- [`db\document\mongoc_socket_getnameinfo`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2391)
-- [`db\document\mongoc_socket_getsockname`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2392)
-- [`db\document\mongoc_socket_inet_ntop`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2393)
-- [`db\document\mongoc_socket_listen`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2394)
-- [`db\document\mongoc_socket_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2395)
-- [`db\document\mongoc_socket_poll`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2396)
-- [`db\document\mongoc_socket_recv`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2397)
-- [`db\document\mongoc_socket_send`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2398)
-- [`db\document\mongoc_socket_sendv`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2399)
-- [`db\document\mongoc_socket_setsockopt`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2400)
-- [`db\document\mongoc_stream_buffered_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2402)
-- [`db\document\mongoc_stream_check_closed`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2403)
-- [`db\document\mongoc_stream_close`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2404)
-- [`db\document\mongoc_stream_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2405)
-- [`db\document\mongoc_stream_failed`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2406)
-- [`db\document\mongoc_stream_file_get_fd`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2407)
-- [`db\document\mongoc_stream_file_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2408)
-- [`db\document\mongoc_stream_file_new_for_path`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2409)
-- [`db\document\mongoc_stream_flush`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2410)
-- [`db\document\mongoc_stream_get_base_stream`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2411)
-- [`db\document\mongoc_stream_get_tls_stream`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2413)
-- [`db\document\mongoc_stream_poll`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2416) — Опросить набор потоков.
-- [`db\document\mongoc_stream_read`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2417)
-- [`db\document\mongoc_stream_readv`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2418)
-- [`db\document\mongoc_stream_setsockopt`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2419)
-- [`db\document\mongoc_stream_should_retry`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2420)
-- [`db\document\mongoc_stream_socket_get_socket`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2421)
-- [`db\document\mongoc_stream_socket_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2422)
-- [`db\document\mongoc_stream_timed_out`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2423)
-- [`db\document\mongoc_stream_tls_handshake`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2424)
-- [`db\document\mongoc_stream_tls_handshake_block`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2425)
-- [`db\document\mongoc_stream_tls_new_with_hostname`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2426)
-- [`db\document\mongoc_stream_tls_openssl_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2438)
-- [`db\document\mongoc_stream_tls_secure_channel_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2440)
-- [`db\document\mongoc_stream_tls_secure_transport_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2442)
-- [`db\document\mongoc_stream_write`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2444)
-- [`db\document\mongoc_stream_writev`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2445)
+Сетевое сообщение состоит из заголовка и полей выбранного opcode. Потоки и сокеты передают его байты; функции RPC читают и заполняют поля сообщения, а не выполняют запрос к коллекции сами по себе.
+
+### Заголовок сообщения
+
+- `db\document\mcd_rpc_header_get_message_length`
+- `db\document\mcd_rpc_header_get_op_code`
+- `db\document\mcd_rpc_header_get_request_id`
+- `db\document\mcd_rpc_header_get_response_to`
+- `db\document\mcd_rpc_header_set_message_length`
+- `db\document\mcd_rpc_header_set_op_code`
+- `db\document\mcd_rpc_header_set_request_id`
+- `db\document\mcd_rpc_header_set_response_to`
+- `db\document\mcd_rpc_message_destroy`
+- `db\document\mcd_rpc_message_from_data`
+- `db\document\mcd_rpc_message_from_data_in_place`
+- `db\document\mcd_rpc_message_new`
+- `db\document\mcd_rpc_message_reset`
+- `db\document\mcd_rpc_message_set_length`
+- `db\document\mcd_rpc_message_to_iovecs`
+
+### Поля протокольных операций
+
+- `db\document\mcd_rpc_op_compressed_get_compressed_message`
+- `db\document\mcd_rpc_op_compressed_get_compressed_message_length`
+- `db\document\mcd_rpc_op_compressed_get_compressor_id`
+- `db\document\mcd_rpc_op_compressed_get_original_opcode`
+- `db\document\mcd_rpc_op_compressed_get_uncompressed_size`
+- `db\document\mcd_rpc_op_compressed_set_compressed_message`
+- `db\document\mcd_rpc_op_compressed_set_compressor_id`
+- `db\document\mcd_rpc_op_compressed_set_original_opcode`
+- `db\document\mcd_rpc_op_compressed_set_uncompressed_size`
+- `db\document\mcd_rpc_op_delete_get_flags`
+- `db\document\mcd_rpc_op_delete_get_selector`
+- `db\document\mcd_rpc_op_delete_set_flags`
+- `db\document\mcd_rpc_op_delete_set_selector`
+- `db\document\mcd_rpc_op_get_more_get_number_to_return`
+- `db\document\mcd_rpc_op_get_more_set_number_to_return`
+- `db\document\mcd_rpc_op_insert_get_documents`
+- `db\document\mcd_rpc_op_insert_get_documents_len`
+- `db\document\mcd_rpc_op_insert_get_flags`
+- `db\document\mcd_rpc_op_insert_set_documents`
+- `db\document\mcd_rpc_op_insert_set_flags`
+- `db\document\mcd_rpc_op_msg_get_checksum`
+- `db\document\mcd_rpc_op_msg_get_flag_bits`
+- `db\document\mcd_rpc_op_msg_get_sections_count`
+- `db\document\mcd_rpc_op_msg_section_get_body`
+- `db\document\mcd_rpc_op_msg_section_get_document_sequence`
+- `db\document\mcd_rpc_op_msg_section_get_document_sequence_length`
+- `db\document\mcd_rpc_op_msg_section_get_identifier`
+- `db\document\mcd_rpc_op_msg_section_get_kind`
+- `db\document\mcd_rpc_op_msg_section_get_length`
+- `db\document\mcd_rpc_op_msg_section_set_body`
+- `db\document\mcd_rpc_op_msg_section_set_document_sequence`
+- `db\document\mcd_rpc_op_msg_section_set_identifier`
+- `db\document\mcd_rpc_op_msg_section_set_kind`
+- `db\document\mcd_rpc_op_msg_section_set_length`
+- `db\document\mcd_rpc_op_msg_set_checksum`
+- `db\document\mcd_rpc_op_msg_set_flag_bits`
+- `db\document\mcd_rpc_op_msg_set_sections_count`
+- `db\document\mcd_rpc_op_reply_get_documents`
+- `db\document\mcd_rpc_op_reply_get_documents_len`
+- `db\document\mcd_rpc_op_reply_get_number_returned`
+- `db\document\mcd_rpc_op_reply_get_response_flags`
+- `db\document\mcd_rpc_op_reply_get_starting_from`
+- `db\document\mcd_rpc_op_reply_set_documents`
+- `db\document\mcd_rpc_op_reply_set_number_returned`
+- `db\document\mcd_rpc_op_reply_set_response_flags`
+- `db\document\mcd_rpc_op_reply_set_starting_from`
+- `db\document\mcd_rpc_op_update_get_flags`
+- `db\document\mcd_rpc_op_update_get_selector`
+- `db\document\mcd_rpc_op_update_get_update`
+- `db\document\mcd_rpc_op_update_set_flags`
+- `db\document\mcd_rpc_op_update_set_selector`
+- `db\document\mcd_rpc_op_update_set_update`
+
+### Сокеты и адреса
+
+- `db\document\mongoc_client_set_sockettimeoutms`
+- `db\document\mongoc_socket_accept`
+- `db\document\mongoc_socket_bind`
+- `db\document\mongoc_socket_check_closed`
+- `db\document\mongoc_socket_close`
+- `db\document\mongoc_socket_connect`
+- `db\document\mongoc_socket_destroy`
+- `db\document\mongoc_socket_errno`
+- `db\document\mongoc_socket_getnameinfo`
+- `db\document\mongoc_socket_getsockname`
+- `db\document\mongoc_socket_inet_ntop`
+- `db\document\mongoc_socket_listen`
+- `db\document\mongoc_socket_new`
+- `db\document\mongoc_socket_poll`
+- `db\document\mongoc_socket_recv`
+- `db\document\mongoc_socket_send`
+- `db\document\mongoc_socket_sendv`
+- `db\document\mongoc_socket_setsockopt`
+- `db\document\mongoc_stream_socket_get_socket`
+- `db\document\mongoc_stream_socket_new`
+
+### Потоки байтов и конфигурация обмена
+
+- `db\document\mongoc_client_get_handshake_description`
+- `db\document\mongoc_client_set_stream_initiator`
+- `db\document\mongoc_handshake_data_append`
+- `db\document\mongoc_stream_buffered_new`
+- `db\document\mongoc_stream_check_closed`
+- `db\document\mongoc_stream_close`
+- `db\document\mongoc_stream_destroy`
+- `db\document\mongoc_stream_failed`
+- `db\document\mongoc_stream_file_get_fd`
+- `db\document\mongoc_stream_file_new`
+- `db\document\mongoc_stream_file_new_for_path`
+- `db\document\mongoc_stream_flush`
+- `db\document\mongoc_stream_get_base_stream`
+- `db\document\mongoc_stream_get_tls_stream`
+- `db\document\mongoc_stream_poll` — Опросить набор потоков.
+- `db\document\mongoc_stream_read`
+- `db\document\mongoc_stream_readv`
+- `db\document\mongoc_stream_setsockopt`
+- `db\document\mongoc_stream_should_retry`
+- `db\document\mongoc_stream_timed_out`
+- `db\document\mongoc_stream_tls_handshake`
+- `db\document\mongoc_stream_tls_handshake_block`
+- `db\document\mongoc_stream_tls_new_with_hostname`
+- `db\document\mongoc_stream_tls_openssl_new`
+- `db\document\mongoc_stream_tls_secure_channel_new`
+- `db\document\mongoc_stream_tls_secure_transport_new`
+- `db\document\mongoc_stream_write`
+- `db\document\mongoc_stream_writev`
 
 [Все группы операторов](../operators.ru.md) · [Документные базы данных](db-document.ru.md)

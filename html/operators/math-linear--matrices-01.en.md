@@ -6,314 +6,336 @@ Matrices and linear systems — the cglm library.
 
 Group: `math\linear`.
 
-| Library | Help | Adapters | Catalog |
+Matrix dimensions are explicit. In cglm names, `matCxR` means C columns and R rows; `mat4` is a 4 × 4 matrix. Matrix multiplication respects the inner dimension and factor order; transposition exchanges rows and columns.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Adapters](../../docs/core_catalog/bindings/extras_cglm.lm3) | [Catalog](../../docs/core_catalog/catalog/extras_cglm.lmx) |
+| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Adapters](../../docs/core_catalog/bindings/extras_cglm.lm3) | Vectors, matrices, quaternions and graphics transforms. |
 
 <a id="purpose-matrices"></a>
 ## Matrices and linear systems
 
 Matrix construction and transformations, matrix arithmetic and linear-system solving.
 
-- [`math\linear\glm_mat2_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L573) — Copy mat2 (mat) to mat2 (dest).
-- [`math\linear\glm_mat2_det`](../../docs/core_catalog/catalog/extras_cglm.lmx#L574)
-- [`math\linear\glm_mat2_identity`](../../docs/core_catalog/catalog/extras_cglm.lmx#L575) — Copy a mat2 identity to mat2 (m), or makes mat2 (m) an identity.
-- [`math\linear\glm_mat2_identity_array`](../../docs/core_catalog/catalog/extras_cglm.lmx#L576) — Given an array of mat2’s (mats) make each matrix an identity matrix.
-- [`math\linear\glm_mat2_inv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L577) — Inverse mat2 (mat) and store in mat2 (dest).
-- [`math\linear\glm_mat2_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L578) — Create mat2 (dest) from pointer (src).
-- [`math\linear\glm_mat2_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L579) — Multiply mat2 (m1) by mat2 (m2) and store in mat2 (dest).
-- [`math\linear\glm_mat2_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L583) — Multiply mat2 (m) by vec2 (v) and store in vec2 (dest).
-- [`math\linear\glm_mat2_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L585)
-- [`math\linear\glm_mat2_rmc`](../../docs/core_catalog/catalog/extras_cglm.lmx#L586) — Helper for R (row vector) * M (matrix) * C (column vector)
-- [`math\linear\glm_mat2_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L587) — Multiply mat2 (m) by scalar constant (s).
-- [`math\linear\glm_mat2_swap_col`](../../docs/core_catalog/catalog/extras_cglm.lmx#L588) — Swap two columns in mat2 (mat) and store in same matrix.
-- [`math\linear\glm_mat2_swap_row`](../../docs/core_catalog/catalog/extras_cglm.lmx#L589) — Swap two rows in mat2 (mat) and store in same matrix.
-- [`math\linear\glm_mat2_trace`](../../docs/core_catalog/catalog/extras_cglm.lmx#L590) — Returns trace of matrix.
-- [`math\linear\glm_mat2_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L593) — Transpose mat2 (m) and store result in the same matrix.
-- [`math\linear\glm_mat2_transpose_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L594) — Transpose mat2 (mat) and store in mat2 (dest).
-- [`math\linear\glm_mat2_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L595) — Zero out the mat2 (m).
-- [`math\linear\glm_mat2x3_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L596) — Copy mat2x3 (src) to mat2x3 (dest).
-- [`math\linear\glm_mat2x3_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L597) — Create mat2x3 (dest) from pointer (src).
-- [`math\linear\glm_mat2x3_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L598) — Multiply mat2x3 (m1) by mat3x2 (m2) and store in mat3 (dest).
-- [`math\linear\glm_mat2x3_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L599) — Multiply mat2x3 (m) by vec2 (v) and store in vec3 (dest).
-- [`math\linear\glm_mat2x3_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L600) — Multiply mat2x3 (m) by scalar constant (s).
-- [`math\linear\glm_mat2x3_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L601) — Transpose mat2x3 (src) and store in mat3x2 (dest).
-- [`math\linear\glm_mat2x3_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L602) — Zero out the mat2x3 (m).
-- [`math\linear\glm_mat2x4_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L603) — Copy mat2x4 (src) to mat2x4 (dest).
-- [`math\linear\glm_mat2x4_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L604) — Create mat2x4 (dest) from pointer (src).
-- [`math\linear\glm_mat2x4_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L605) — Multiply mat2x4 (m1) by mat4x2 (m2) and store in mat4 (dest).
-- [`math\linear\glm_mat2x4_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L606) — Multiply mat2x4 (m) by vec2 (v) and store in vec4 (dest).
-- [`math\linear\glm_mat2x4_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L607) — Multiply mat2x4 (m) by scalar constant (s).
-- [`math\linear\glm_mat2x4_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L608) — Transpose mat2x4 (src) and store in mat4x2 (dest).
-- [`math\linear\glm_mat2x4_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L609) — Zero out the mat2x4 (m).
-- [`math\linear\glm_mat3_applesimd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L610) — converts mat3 to Apple's simd type simd_float3x3
-- [`math\linear\glm_mat3_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L611) — copy all members of [mat] to [dest]
-- [`math\linear\glm_mat3_det`](../../docs/core_catalog/catalog/extras_cglm.lmx#L612)
-- [`math\linear\glm_mat3_identity`](../../docs/core_catalog/catalog/extras_cglm.lmx#L614)
-- [`math\linear\glm_mat3_identity_array`](../../docs/core_catalog/catalog/extras_cglm.lmx#L615) — make given matrix array's each element identity matrix
-- [`math\linear\glm_mat3_inv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L616) — inverse mat3 and store in dest
-- [`math\linear\glm_mat3_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L617) — Create mat3 matrix from pointer
-- [`math\linear\glm_mat3_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L618) — multiply m1 and m2 to dest
-- [`math\linear\glm_mat3_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L621) — multiply mat3 with vec3 (column vector) and store in dest vector
-- [`math\linear\glm_mat3_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L623)
-- [`math\linear\glm_mat3_rmc`](../../docs/core_catalog/catalog/extras_cglm.lmx#L625) — helper for R (row vector) * M (matrix) * C (column vector)
-- [`math\linear\glm_mat3_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L626) — scale (multiply with scalar) matrix
-- [`math\linear\glm_mat3_swap_col`](../../docs/core_catalog/catalog/extras_cglm.lmx#L627) — swap two matrix columns
-- [`math\linear\glm_mat3_swap_row`](../../docs/core_catalog/catalog/extras_cglm.lmx#L628) — swap two matrix rows
-- [`math\linear\glm_mat3_textrans`](../../docs/core_catalog/catalog/extras_cglm.lmx#L629) — Create mat3 matrix from texture transform parameters
-- [`math\linear\glm_mat3_trace`](../../docs/core_catalog/catalog/extras_cglm.lmx#L630)
-- [`math\linear\glm_mat3_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L631) — transpose mat3 and store result in same matrix
-- [`math\linear\glm_mat3_transpose_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L632) — transpose mat3 and store in dest
-- [`math\linear\glm_mat3_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L633) — make given matrix zero.
-- [`math\linear\glm_mat3x2_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L634) — Copy mat3x2 (src) to mat3x2 (dest).
-- [`math\linear\glm_mat3x2_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L635) — Create mat3x2 (dest) from pointer (src).
-- [`math\linear\glm_mat3x2_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L636) — Multiply mat3x2 (m1) by mat2x3 (m2) and store in mat2 (dest).
-- [`math\linear\glm_mat3x2_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L637) — Multiply mat3x2 (m) by vec3 (v) and store in vec2 (dest).
-- [`math\linear\glm_mat3x2_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L638) — Multiply mat3x2 (m) by scalar constant (s).
-- [`math\linear\glm_mat3x2_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L639) — Transpose mat3x2 (src) and store in mat2x3 (dest).
-- [`math\linear\glm_mat3x2_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L640) — Zero out the mat3x2 (m).
-- [`math\linear\glm_mat3x4_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L641) — Copy mat3x4 (src) to mat3x4 (dest).
-- [`math\linear\glm_mat3x4_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L642) — Create mat3x4 (dest) from pointer (src).
-- [`math\linear\glm_mat3x4_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L643) — Multiply mat3x4 (m1) by mat4x3 (m2) and store in mat4 (dest).
-- [`math\linear\glm_mat3x4_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L644) — Multiply mat3x4 (m) by vec3 (v) and store in vec4 (dest).
-- [`math\linear\glm_mat3x4_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L645) — Multiply mat3x4 (m) by scalar constant (s).
-- [`math\linear\glm_mat3x4_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L646) — Transpose mat3x4 (src) and store in mat4x3 (dest).
-- [`math\linear\glm_mat3x4_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L647) — Zero out the mat3x4 (m).
-- [`math\linear\glm_mat4_applesimd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L648) — converts mat4 to Apple's simd type simd_float4x4
-- [`math\linear\glm_mat4_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L649) — copy all members of [mat] to [dest]
-- [`math\linear\glm_mat4_det`](../../docs/core_catalog/catalog/extras_cglm.lmx#L650)
-- [`math\linear\glm_mat4_identity`](../../docs/core_catalog/catalog/extras_cglm.lmx#L655)
-- [`math\linear\glm_mat4_identity_array`](../../docs/core_catalog/catalog/extras_cglm.lmx#L656) — make given matrix array's each element identity matrix
-- [`math\linear\glm_mat4_ins3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L657) — copy mat3 to mat4's upper-left
-- [`math\linear\glm_mat4_inv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L658) — inverse mat4 and store in dest
-- [`math\linear\glm_mat4_inv_fast`](../../docs/core_catalog/catalog/extras_cglm.lmx#L659) — inverse mat4 and store in dest
-- [`math\linear\glm_mat4_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L668) — Create mat4 matrix from pointer
-- [`math\linear\glm_mat4_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L669) — multiply m1 and m2 to dest
-- [`math\linear\glm_mat4_mulN`](../../docs/core_catalog/catalog/extras_cglm.lmx#L670) — mupliply N mat4 matrices and store result in dest
-- [`math\linear\glm_mat4_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L675) — multiply mat4 with vec4 (column vector) and store in dest vector
-- [`math\linear\glm_mat4_mulv3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L676) — multiply vector with mat4
-- [`math\linear\glm_mat4_pick3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L680) — copy upper-left of mat4 to mat3
-- [`math\linear\glm_mat4_pick3t`](../../docs/core_catalog/catalog/extras_cglm.lmx#L681) — copy upper-left of mat4 to mat3 (transposed)
-- [`math\linear\glm_mat4_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L683)
-- [`math\linear\glm_mat4_rmc`](../../docs/core_catalog/catalog/extras_cglm.lmx#L685) — helper for R (row vector) * M (matrix) * C (column vector)
-- [`math\linear\glm_mat4_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L686) — scale (multiply with scalar) matrix
-- [`math\linear\glm_mat4_scale_p`](../../docs/core_catalog/catalog/extras_cglm.lmx#L689) — scale (multiply with scalar) matrix without simd optimization
-- [`math\linear\glm_mat4_swap_col`](../../docs/core_catalog/catalog/extras_cglm.lmx#L692) — swap two matrix columns
-- [`math\linear\glm_mat4_swap_row`](../../docs/core_catalog/catalog/extras_cglm.lmx#L693) — swap two matrix rows
-- [`math\linear\glm_mat4_textrans`](../../docs/core_catalog/catalog/extras_cglm.lmx#L694) — Create mat4 matrix from texture transform parameters
-- [`math\linear\glm_mat4_trace`](../../docs/core_catalog/catalog/extras_cglm.lmx#L695)
-- [`math\linear\glm_mat4_trace3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L696) — trace of matrix (rotation part)
-- [`math\linear\glm_mat4_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L701) — transpose mat4 and store result in same matrix
-- [`math\linear\glm_mat4_transpose_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L702) — transpose mat4 and store in dest
-- [`math\linear\glm_mat4_ucopy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L703) — copy all members of [mat] to [dest]
-- [`math\linear\glm_mat4_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L705) — make given matrix zero.
-- [`math\linear\glm_mat4x2_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L706) — Copy mat4x2 (src) to mat4x2 (dest).
-- [`math\linear\glm_mat4x2_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L707) — Create mat4x2 (dest) from pointer (src).
-- [`math\linear\glm_mat4x2_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L708) — Multiply mat4x2 (m1) by mat2x4 (m2) and store in mat2 (dest).
-- [`math\linear\glm_mat4x2_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L709) — Multiply mat4x2 (m) by vec4 (v) and store in vec2 (dest).
-- [`math\linear\glm_mat4x2_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L710) — Multiply mat4x2 (m) by scalar constant (s).
-- [`math\linear\glm_mat4x2_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L711) — Transpose mat4x2 (src) and store in mat2x4 (dest).
-- [`math\linear\glm_mat4x2_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L712) — Zero out the mat4x2 (m).
-- [`math\linear\glm_mat4x3_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L713) — Copy mat4x3 (src) to mat4x3 (dest).
-- [`math\linear\glm_mat4x3_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L714) — Create mat4x3 (dest) from pointer (src).
-- [`math\linear\glm_mat4x3_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L715) — Multiply mat4x3 (m1) by mat3x4 (m2) and store in mat3 (dest).
-- [`math\linear\glm_mat4x3_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L716) — Multiply mat4x3 (m) by vec4 (v) and store in vec3 (dest).
-- [`math\linear\glm_mat4x3_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L717) — Multiply mat4x3 (m) by scalar constant (s).
-- [`math\linear\glm_mat4x3_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L718) — Transpose mat4x3 (src) and store in mat3x4 (dest).
-- [`math\linear\glm_mat4x3_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L719) — Zero out the mat4x3 (m).
-- [`math\linear\glm_pickmatrix`](../../docs/core_catalog/catalog/extras_cglm.lmx#L848) — define a picking region
-- [`math\linear\glmc_mat2_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1446)
-- [`math\linear\glmc_mat2_det`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1447)
-- [`math\linear\glmc_mat2_identity`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1448)
-- [`math\linear\glmc_mat2_identity_array`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1449)
-- [`math\linear\glmc_mat2_inv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1450)
-- [`math\linear\glmc_mat2_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1451)
-- [`math\linear\glmc_mat2_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1452)
-- [`math\linear\glmc_mat2_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1453)
-- [`math\linear\glmc_mat2_rmc`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1454)
-- [`math\linear\glmc_mat2_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1455)
-- [`math\linear\glmc_mat2_swap_col`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1456)
-- [`math\linear\glmc_mat2_swap_row`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1457)
-- [`math\linear\glmc_mat2_trace`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1458)
-- [`math\linear\glmc_mat2_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1459)
-- [`math\linear\glmc_mat2_transpose_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1460)
-- [`math\linear\glmc_mat2_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1461)
-- [`math\linear\glmc_mat2x3_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1462)
-- [`math\linear\glmc_mat2x3_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1463)
-- [`math\linear\glmc_mat2x3_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1464)
-- [`math\linear\glmc_mat2x3_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1465)
-- [`math\linear\glmc_mat2x3_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1466)
-- [`math\linear\glmc_mat2x3_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1467)
-- [`math\linear\glmc_mat2x3_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1468)
-- [`math\linear\glmc_mat2x4_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1469)
-- [`math\linear\glmc_mat2x4_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1470)
-- [`math\linear\glmc_mat2x4_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1471)
-- [`math\linear\glmc_mat2x4_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1472)
-- [`math\linear\glmc_mat2x4_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1473)
-- [`math\linear\glmc_mat2x4_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1474)
-- [`math\linear\glmc_mat2x4_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1475)
-- [`math\linear\glmc_mat3_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1476)
-- [`math\linear\glmc_mat3_det`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1477)
-- [`math\linear\glmc_mat3_identity`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1479)
-- [`math\linear\glmc_mat3_identity_array`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1480)
-- [`math\linear\glmc_mat3_inv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1481)
-- [`math\linear\glmc_mat3_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1482)
-- [`math\linear\glmc_mat3_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1483)
-- [`math\linear\glmc_mat3_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1484)
-- [`math\linear\glmc_mat3_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1485)
-- [`math\linear\glmc_mat3_rmc`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1487)
-- [`math\linear\glmc_mat3_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1488)
-- [`math\linear\glmc_mat3_swap_col`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1489)
-- [`math\linear\glmc_mat3_swap_row`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1490)
-- [`math\linear\glmc_mat3_textrans`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1491)
-- [`math\linear\glmc_mat3_trace`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1492)
-- [`math\linear\glmc_mat3_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1493)
-- [`math\linear\glmc_mat3_transpose_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1494)
-- [`math\linear\glmc_mat3_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1495)
-- [`math\linear\glmc_mat3x2_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1496)
-- [`math\linear\glmc_mat3x2_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1497)
-- [`math\linear\glmc_mat3x2_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1498)
-- [`math\linear\glmc_mat3x2_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1499)
-- [`math\linear\glmc_mat3x2_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1500)
-- [`math\linear\glmc_mat3x2_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1501)
-- [`math\linear\glmc_mat3x2_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1502)
-- [`math\linear\glmc_mat3x4_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1503)
-- [`math\linear\glmc_mat3x4_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1504)
-- [`math\linear\glmc_mat3x4_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1505)
-- [`math\linear\glmc_mat3x4_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1506)
-- [`math\linear\glmc_mat3x4_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1507)
-- [`math\linear\glmc_mat3x4_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1508)
-- [`math\linear\glmc_mat3x4_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1509)
-- [`math\linear\glmc_mat4_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1510)
-- [`math\linear\glmc_mat4_det`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1511)
-- [`math\linear\glmc_mat4_identity`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1513)
-- [`math\linear\glmc_mat4_identity_array`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1514)
-- [`math\linear\glmc_mat4_ins3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1515)
-- [`math\linear\glmc_mat4_inv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1516)
-- [`math\linear\glmc_mat4_inv_fast`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1517)
-- [`math\linear\glmc_mat4_inv_precise`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1518)
-- [`math\linear\glmc_mat4_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1519)
-- [`math\linear\glmc_mat4_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1520)
-- [`math\linear\glmc_mat4_mulN`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1521)
-- [`math\linear\glmc_mat4_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1522)
-- [`math\linear\glmc_mat4_mulv3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1523)
-- [`math\linear\glmc_mat4_pick3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1524)
-- [`math\linear\glmc_mat4_pick3t`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1525)
-- [`math\linear\glmc_mat4_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1526)
-- [`math\linear\glmc_mat4_rmc`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1528)
-- [`math\linear\glmc_mat4_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1529)
-- [`math\linear\glmc_mat4_scale_p`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1530)
-- [`math\linear\glmc_mat4_swap_col`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1531)
-- [`math\linear\glmc_mat4_swap_row`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1532)
-- [`math\linear\glmc_mat4_textrans`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1533)
-- [`math\linear\glmc_mat4_trace`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1534)
-- [`math\linear\glmc_mat4_trace3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1535)
-- [`math\linear\glmc_mat4_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1536)
-- [`math\linear\glmc_mat4_transpose_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1537)
-- [`math\linear\glmc_mat4_ucopy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1538)
-- [`math\linear\glmc_mat4_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1540)
-- [`math\linear\glmc_mat4x2_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1541)
-- [`math\linear\glmc_mat4x2_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1542)
-- [`math\linear\glmc_mat4x2_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1543)
-- [`math\linear\glmc_mat4x2_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1544)
-- [`math\linear\glmc_mat4x2_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1545)
-- [`math\linear\glmc_mat4x2_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1546)
-- [`math\linear\glmc_mat4x2_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1547)
-- [`math\linear\glmc_mat4x3_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1548)
-- [`math\linear\glmc_mat4x3_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1549)
-- [`math\linear\glmc_mat4x3_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1550)
-- [`math\linear\glmc_mat4x3_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1551)
-- [`math\linear\glmc_mat4x3_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1552)
-- [`math\linear\glmc_mat4x3_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1553)
-- [`math\linear\glmc_mat4x3_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1554)
-- [`math\linear\glmc_pickmatrix`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1658)
-- [`math\linear\glms_mat2_`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2252)
-- [`math\linear\glms_mat2_det`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2253)
-- [`math\linear\glms_mat2_identity`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2254)
-- [`math\linear\glms_mat2_identity_array`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2255)
-- [`math\linear\glms_mat2_inv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2256)
-- [`math\linear\glms_mat2_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2257)
-- [`math\linear\glms_mat2_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2258)
-- [`math\linear\glms_mat2_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2259)
-- [`math\linear\glms_mat2_rmc`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2260)
-- [`math\linear\glms_mat2_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2261)
-- [`math\linear\glms_mat2_swap_col`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2262)
-- [`math\linear\glms_mat2_swap_row`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2263)
-- [`math\linear\glms_mat2_trace`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2264)
-- [`math\linear\glms_mat2_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2265)
-- [`math\linear\glms_mat2_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2266)
-- [`math\linear\glms_mat2x3_`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2268)
-- [`math\linear\glms_mat2x3_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2269)
-- [`math\linear\glms_mat2x3_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2270)
-- [`math\linear\glms_mat2x3_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2271)
-- [`math\linear\glms_mat2x3_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2272)
-- [`math\linear\glms_mat2x3_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2273)
-- [`math\linear\glms_mat2x3_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2274)
-- [`math\linear\glms_mat2x4_`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2276)
-- [`math\linear\glms_mat2x4_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2277)
-- [`math\linear\glms_mat2x4_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2278)
-- [`math\linear\glms_mat2x4_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2279)
-- [`math\linear\glms_mat2x4_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2280)
-- [`math\linear\glms_mat2x4_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2281)
-- [`math\linear\glms_mat2x4_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2282)
-- [`math\linear\glms_mat3_`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2284)
-- [`math\linear\glms_mat3_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2285)
-- [`math\linear\glms_mat3_det`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2286)
-- [`math\linear\glms_mat3_identity`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2287)
-- [`math\linear\glms_mat3_identity_array`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2288)
-- [`math\linear\glms_mat3_inv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2289)
-- [`math\linear\glms_mat3_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2290)
-- [`math\linear\glms_mat3_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2291)
-- [`math\linear\glms_mat3_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2292)
-- [`math\linear\glms_mat3_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2293)
-- [`math\linear\glms_mat3_rmc`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2295)
-- [`math\linear\glms_mat3_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2296)
-- [`math\linear\glms_mat3_swap_col`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2297)
-- [`math\linear\glms_mat3_swap_row`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2298)
-- [`math\linear\glms_mat3_textrans`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2299)
-- [`math\linear\glms_mat3_trace`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2300)
-- [`math\linear\glms_mat3_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2301)
-- [`math\linear\glms_mat3_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2302)
-- [`math\linear\glms_mat3x2_`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2304)
-- [`math\linear\glms_mat3x2_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2305)
-- [`math\linear\glms_mat3x2_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2306)
-- [`math\linear\glms_mat3x2_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2307)
-- [`math\linear\glms_mat3x2_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2308)
-- [`math\linear\glms_mat3x2_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2309)
-- [`math\linear\glms_mat3x2_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2310)
-- [`math\linear\glms_mat3x4_`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2312)
-- [`math\linear\glms_mat3x4_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2313)
-- [`math\linear\glms_mat3x4_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2314)
-- [`math\linear\glms_mat3x4_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2315)
-- [`math\linear\glms_mat3x4_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2316)
-- [`math\linear\glms_mat3x4_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2317)
-- [`math\linear\glms_mat3x4_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2318)
-- [`math\linear\glms_mat4_`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2320)
-- [`math\linear\glms_mat4_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2321)
-- [`math\linear\glms_mat4_det`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2322)
-- [`math\linear\glms_mat4_identity`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2323)
-- [`math\linear\glms_mat4_identity_array`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2324)
-- [`math\linear\glms_mat4_ins3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2325)
-- [`math\linear\glms_mat4_inv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2326)
-- [`math\linear\glms_mat4_inv_fast`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2327)
-- [`math\linear\glms_mat4_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2328)
-- [`math\linear\glms_mat4_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2329)
-- [`math\linear\glms_mat4_mulN`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2330)
-- [`math\linear\glms_mat4_mulv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2331)
-- [`math\linear\glms_mat4_mulv3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2332)
-- [`math\linear\glms_mat4_pick3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2333)
-- [`math\linear\glms_mat4_pick3t`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2334)
-- [`math\linear\glms_mat4_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2335)
-- [`math\linear\glms_mat4_rmc`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2337)
-- [`math\linear\glms_mat4_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2338)
-- [`math\linear\glms_mat4_scale_p`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2339)
-- [`math\linear\glms_mat4_swap_col`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2340)
-- [`math\linear\glms_mat4_swap_row`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2341)
-- [`math\linear\glms_mat4_textrans`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2342)
-- [`math\linear\glms_mat4_trace`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2343)
-- [`math\linear\glms_mat4_trace3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2344)
-- [`math\linear\glms_mat4_transpose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2345)
-- [`math\linear\glms_mat4_ucopy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2346)
-- [`math\linear\glms_mat4_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2347)
+
+<a id="family-matrix2"></a>
+### 2 × 2 matrices
+
+- `math\linear\glm_mat2_copy` — Copy mat2 (mat) to mat2 (dest).
+- `math\linear\glm_mat2_det`
+- `math\linear\glm_mat2_identity` — Copy a mat2 identity to mat2 (m), or makes mat2 (m) an identity.
+- `math\linear\glm_mat2_identity_array` — Given an array of mat2’s (mats) make each matrix an identity matrix.
+- `math\linear\glm_mat2_inv` — Inverse mat2 (mat) and store in mat2 (dest).
+- `math\linear\glm_mat2_make` — Create mat2 (dest) from pointer (src).
+- `math\linear\glm_mat2_mul` — Multiply mat2 (m1) by mat2 (m2) and store in mat2 (dest).
+- `math\linear\glm_mat2_mulv` — Multiply mat2 (m) by vec2 (v) and store in vec2 (dest).
+- `math\linear\glm_mat2_print`
+- `math\linear\glm_mat2_rmc` — Helper for R (row vector) * M (matrix) * C (column vector)
+- `math\linear\glm_mat2_scale` — Multiply mat2 (m) by scalar constant (s).
+- `math\linear\glm_mat2_swap_col` — Swap two columns in mat2 (mat) and store in same matrix.
+- `math\linear\glm_mat2_swap_row` — Swap two rows in mat2 (mat) and store in same matrix.
+- `math\linear\glm_mat2_trace` — Returns trace of matrix.
+- `math\linear\glm_mat2_transpose` — Transpose mat2 (m) and store result in the same matrix.
+- `math\linear\glm_mat2_transpose_to` — Transpose mat2 (mat) and store in mat2 (dest).
+- `math\linear\glm_mat2_zero` — Zero out the mat2 (m).
+- `math\linear\glmc_mat2_copy`
+- `math\linear\glmc_mat2_det`
+- `math\linear\glmc_mat2_identity`
+- `math\linear\glmc_mat2_identity_array`
+- `math\linear\glmc_mat2_inv`
+- `math\linear\glmc_mat2_make`
+- `math\linear\glmc_mat2_mul`
+- `math\linear\glmc_mat2_mulv`
+- `math\linear\glmc_mat2_rmc`
+- `math\linear\glmc_mat2_scale`
+- `math\linear\glmc_mat2_swap_col`
+- `math\linear\glmc_mat2_swap_row`
+- `math\linear\glmc_mat2_trace`
+- `math\linear\glmc_mat2_transpose`
+- `math\linear\glmc_mat2_transpose_to`
+- `math\linear\glmc_mat2_zero`
+- `math\linear\glms_mat2_`
+- `math\linear\glms_mat2_det`
+- `math\linear\glms_mat2_identity`
+- `math\linear\glms_mat2_identity_array`
+- `math\linear\glms_mat2_inv`
+- `math\linear\glms_mat2_make`
+- `math\linear\glms_mat2_mul`
+- `math\linear\glms_mat2_mulv`
+- `math\linear\glms_mat2_rmc`
+- `math\linear\glms_mat2_scale`
+- `math\linear\glms_mat2_swap_col`
+- `math\linear\glms_mat2_swap_row`
+- `math\linear\glms_mat2_trace`
+- `math\linear\glms_mat2_transpose`
+- `math\linear\glms_mat2_zero`
+
+
+<a id="family-rectangular"></a>
+### Rectangular matrices
+
+- `math\linear\glm_mat2x3_copy` — Copy mat2x3 (src) to mat2x3 (dest).
+- `math\linear\glm_mat2x3_make` — Create mat2x3 (dest) from pointer (src).
+- `math\linear\glm_mat2x3_mul` — Multiply mat2x3 (m1) by mat3x2 (m2) and store in mat3 (dest).
+- `math\linear\glm_mat2x3_mulv` — Multiply mat2x3 (m) by vec2 (v) and store in vec3 (dest).
+- `math\linear\glm_mat2x3_scale` — Multiply mat2x3 (m) by scalar constant (s).
+- `math\linear\glm_mat2x3_transpose` — Transpose mat2x3 (src) and store in mat3x2 (dest).
+- `math\linear\glm_mat2x3_zero` — Zero out the mat2x3 (m).
+- `math\linear\glm_mat2x4_copy` — Copy mat2x4 (src) to mat2x4 (dest).
+- `math\linear\glm_mat2x4_make` — Create mat2x4 (dest) from pointer (src).
+- `math\linear\glm_mat2x4_mul` — Multiply mat2x4 (m1) by mat4x2 (m2) and store in mat4 (dest).
+- `math\linear\glm_mat2x4_mulv` — Multiply mat2x4 (m) by vec2 (v) and store in vec4 (dest).
+- `math\linear\glm_mat2x4_scale` — Multiply mat2x4 (m) by scalar constant (s).
+- `math\linear\glm_mat2x4_transpose` — Transpose mat2x4 (src) and store in mat4x2 (dest).
+- `math\linear\glm_mat2x4_zero` — Zero out the mat2x4 (m).
+- `math\linear\glm_mat3x2_copy` — Copy mat3x2 (src) to mat3x2 (dest).
+- `math\linear\glm_mat3x2_make` — Create mat3x2 (dest) from pointer (src).
+- `math\linear\glm_mat3x2_mul` — Multiply mat3x2 (m1) by mat2x3 (m2) and store in mat2 (dest).
+- `math\linear\glm_mat3x2_mulv` — Multiply mat3x2 (m) by vec3 (v) and store in vec2 (dest).
+- `math\linear\glm_mat3x2_scale` — Multiply mat3x2 (m) by scalar constant (s).
+- `math\linear\glm_mat3x2_transpose` — Transpose mat3x2 (src) and store in mat2x3 (dest).
+- `math\linear\glm_mat3x2_zero` — Zero out the mat3x2 (m).
+- `math\linear\glm_mat3x4_copy` — Copy mat3x4 (src) to mat3x4 (dest).
+- `math\linear\glm_mat3x4_make` — Create mat3x4 (dest) from pointer (src).
+- `math\linear\glm_mat3x4_mul` — Multiply mat3x4 (m1) by mat4x3 (m2) and store in mat4 (dest).
+- `math\linear\glm_mat3x4_mulv` — Multiply mat3x4 (m) by vec3 (v) and store in vec4 (dest).
+- `math\linear\glm_mat3x4_scale` — Multiply mat3x4 (m) by scalar constant (s).
+- `math\linear\glm_mat3x4_transpose` — Transpose mat3x4 (src) and store in mat4x3 (dest).
+- `math\linear\glm_mat3x4_zero` — Zero out the mat3x4 (m).
+- `math\linear\glm_mat4x2_copy` — Copy mat4x2 (src) to mat4x2 (dest).
+- `math\linear\glm_mat4x2_make` — Create mat4x2 (dest) from pointer (src).
+- `math\linear\glm_mat4x2_mul` — Multiply mat4x2 (m1) by mat2x4 (m2) and store in mat2 (dest).
+- `math\linear\glm_mat4x2_mulv` — Multiply mat4x2 (m) by vec4 (v) and store in vec2 (dest).
+- `math\linear\glm_mat4x2_scale` — Multiply mat4x2 (m) by scalar constant (s).
+- `math\linear\glm_mat4x2_transpose` — Transpose mat4x2 (src) and store in mat2x4 (dest).
+- `math\linear\glm_mat4x2_zero` — Zero out the mat4x2 (m).
+- `math\linear\glm_mat4x3_copy` — Copy mat4x3 (src) to mat4x3 (dest).
+- `math\linear\glm_mat4x3_make` — Create mat4x3 (dest) from pointer (src).
+- `math\linear\glm_mat4x3_mul` — Multiply mat4x3 (m1) by mat3x4 (m2) and store in mat3 (dest).
+- `math\linear\glm_mat4x3_mulv` — Multiply mat4x3 (m) by vec4 (v) and store in vec3 (dest).
+- `math\linear\glm_mat4x3_scale` — Multiply mat4x3 (m) by scalar constant (s).
+- `math\linear\glm_mat4x3_transpose` — Transpose mat4x3 (src) and store in mat3x4 (dest).
+- `math\linear\glm_mat4x3_zero` — Zero out the mat4x3 (m).
+- `math\linear\glmc_mat2x3_copy`
+- `math\linear\glmc_mat2x3_make`
+- `math\linear\glmc_mat2x3_mul`
+- `math\linear\glmc_mat2x3_mulv`
+- `math\linear\glmc_mat2x3_scale`
+- `math\linear\glmc_mat2x3_transpose`
+- `math\linear\glmc_mat2x3_zero`
+- `math\linear\glmc_mat2x4_copy`
+- `math\linear\glmc_mat2x4_make`
+- `math\linear\glmc_mat2x4_mul`
+- `math\linear\glmc_mat2x4_mulv`
+- `math\linear\glmc_mat2x4_scale`
+- `math\linear\glmc_mat2x4_transpose`
+- `math\linear\glmc_mat2x4_zero`
+- `math\linear\glmc_mat3x2_copy`
+- `math\linear\glmc_mat3x2_make`
+- `math\linear\glmc_mat3x2_mul`
+- `math\linear\glmc_mat3x2_mulv`
+- `math\linear\glmc_mat3x2_scale`
+- `math\linear\glmc_mat3x2_transpose`
+- `math\linear\glmc_mat3x2_zero`
+- `math\linear\glmc_mat3x4_copy`
+- `math\linear\glmc_mat3x4_make`
+- `math\linear\glmc_mat3x4_mul`
+- `math\linear\glmc_mat3x4_mulv`
+- `math\linear\glmc_mat3x4_scale`
+- `math\linear\glmc_mat3x4_transpose`
+- `math\linear\glmc_mat3x4_zero`
+- `math\linear\glmc_mat4x2_copy`
+- `math\linear\glmc_mat4x2_make`
+- `math\linear\glmc_mat4x2_mul`
+- `math\linear\glmc_mat4x2_mulv`
+- `math\linear\glmc_mat4x2_scale`
+- `math\linear\glmc_mat4x2_transpose`
+- `math\linear\glmc_mat4x2_zero`
+- `math\linear\glmc_mat4x3_copy`
+- `math\linear\glmc_mat4x3_make`
+- `math\linear\glmc_mat4x3_mul`
+- `math\linear\glmc_mat4x3_mulv`
+- `math\linear\glmc_mat4x3_scale`
+- `math\linear\glmc_mat4x3_transpose`
+- `math\linear\glmc_mat4x3_zero`
+- `math\linear\glms_mat2x3_`
+- `math\linear\glms_mat2x3_make`
+- `math\linear\glms_mat2x3_mul`
+- `math\linear\glms_mat2x3_mulv`
+- `math\linear\glms_mat2x3_scale`
+- `math\linear\glms_mat2x3_transpose`
+- `math\linear\glms_mat2x3_zero`
+- `math\linear\glms_mat2x4_`
+- `math\linear\glms_mat2x4_make`
+- `math\linear\glms_mat2x4_mul`
+- `math\linear\glms_mat2x4_mulv`
+- `math\linear\glms_mat2x4_scale`
+- `math\linear\glms_mat2x4_transpose`
+- `math\linear\glms_mat2x4_zero`
+- `math\linear\glms_mat3x2_`
+- `math\linear\glms_mat3x2_make`
+- `math\linear\glms_mat3x2_mul`
+- `math\linear\glms_mat3x2_mulv`
+- `math\linear\glms_mat3x2_scale`
+- `math\linear\glms_mat3x2_transpose`
+- `math\linear\glms_mat3x2_zero`
+- `math\linear\glms_mat3x4_`
+- `math\linear\glms_mat3x4_make`
+- `math\linear\glms_mat3x4_mul`
+- `math\linear\glms_mat3x4_mulv`
+- `math\linear\glms_mat3x4_scale`
+- `math\linear\glms_mat3x4_transpose`
+- `math\linear\glms_mat3x4_zero`
+
+
+<a id="family-matrix3"></a>
+### 3 × 3 matrices
+
+- `math\linear\glm_mat3_applesimd` — converts mat3 to Apple's simd type simd_float3x3
+- `math\linear\glm_mat3_copy` — copy all members of [mat] to [dest]
+- `math\linear\glm_mat3_det`
+- `math\linear\glm_mat3_identity`
+- `math\linear\glm_mat3_identity_array` — make given matrix array's each element identity matrix
+- `math\linear\glm_mat3_inv` — inverse mat3 and store in dest
+- `math\linear\glm_mat3_make` — Create mat3 matrix from pointer
+- `math\linear\glm_mat3_mul` — multiply m1 and m2 to dest
+- `math\linear\glm_mat3_mulv` — multiply mat3 with vec3 (column vector) and store in dest vector
+- `math\linear\glm_mat3_print`
+- `math\linear\glm_mat3_rmc` — helper for R (row vector) * M (matrix) * C (column vector)
+- `math\linear\glm_mat3_scale` — scale (multiply with scalar) matrix
+- `math\linear\glm_mat3_swap_col` — swap two matrix columns
+- `math\linear\glm_mat3_swap_row` — swap two matrix rows
+- `math\linear\glm_mat3_textrans` — Create mat3 matrix from texture transform parameters
+- `math\linear\glm_mat3_trace`
+- `math\linear\glm_mat3_transpose` — transpose mat3 and store result in same matrix
+- `math\linear\glm_mat3_transpose_to` — transpose mat3 and store in dest
+- `math\linear\glm_mat3_zero` — make given matrix zero.
+- `math\linear\glmc_mat3_copy`
+- `math\linear\glmc_mat3_det`
+- `math\linear\glmc_mat3_identity`
+- `math\linear\glmc_mat3_identity_array`
+- `math\linear\glmc_mat3_inv`
+- `math\linear\glmc_mat3_make`
+- `math\linear\glmc_mat3_mul`
+- `math\linear\glmc_mat3_mulv`
+- `math\linear\glmc_mat3_print`
+- `math\linear\glmc_mat3_rmc`
+- `math\linear\glmc_mat3_scale`
+- `math\linear\glmc_mat3_swap_col`
+- `math\linear\glmc_mat3_swap_row`
+- `math\linear\glmc_mat3_textrans`
+- `math\linear\glmc_mat3_trace`
+- `math\linear\glmc_mat3_transpose`
+- `math\linear\glmc_mat3_transpose_to`
+- `math\linear\glmc_mat3_zero`
+- `math\linear\glms_mat3_`
+- `math\linear\glms_mat3_copy`
+- `math\linear\glms_mat3_det`
+- `math\linear\glms_mat3_identity`
+- `math\linear\glms_mat3_identity_array`
+- `math\linear\glms_mat3_inv`
+- `math\linear\glms_mat3_make`
+- `math\linear\glms_mat3_mul`
+- `math\linear\glms_mat3_mulv`
+- `math\linear\glms_mat3_print`
+- `math\linear\glms_mat3_rmc`
+- `math\linear\glms_mat3_scale`
+- `math\linear\glms_mat3_swap_col`
+- `math\linear\glms_mat3_swap_row`
+- `math\linear\glms_mat3_textrans`
+- `math\linear\glms_mat3_trace`
+- `math\linear\glms_mat3_transpose`
+- `math\linear\glms_mat3_zero`
+
+
+<a id="family-matrix4"></a>
+### 4 × 4 matrices
+
+- `math\linear\glm_mat4_applesimd` — converts mat4 to Apple's simd type simd_float4x4
+- `math\linear\glm_mat4_copy` — copy all members of [mat] to [dest]
+- `math\linear\glm_mat4_det`
+- `math\linear\glm_mat4_identity`
+- `math\linear\glm_mat4_identity_array` — make given matrix array's each element identity matrix
+- `math\linear\glm_mat4_ins3` — copy mat3 to mat4's upper-left
+- `math\linear\glm_mat4_inv` — inverse mat4 and store in dest
+- `math\linear\glm_mat4_inv_fast` — inverse mat4 and store in dest
+- `math\linear\glm_mat4_make` — Create mat4 matrix from pointer
+- `math\linear\glm_mat4_mul` — multiply m1 and m2 to dest
+- `math\linear\glm_mat4_mulN` — mupliply N mat4 matrices and store result in dest
+- `math\linear\glm_mat4_mulv` — multiply mat4 with vec4 (column vector) and store in dest vector
+- `math\linear\glm_mat4_mulv3` — multiply vector with mat4
+- `math\linear\glm_mat4_pick3` — copy upper-left of mat4 to mat3
+- `math\linear\glm_mat4_pick3t` — copy upper-left of mat4 to mat3 (transposed)
+- `math\linear\glm_mat4_print`
+- `math\linear\glm_mat4_rmc` — helper for R (row vector) * M (matrix) * C (column vector)
+- `math\linear\glm_mat4_scale` — scale (multiply with scalar) matrix
+- `math\linear\glm_mat4_scale_p` — scale (multiply with scalar) matrix without simd optimization
+- `math\linear\glm_mat4_swap_col` — swap two matrix columns
+- `math\linear\glm_mat4_swap_row` — swap two matrix rows
+- `math\linear\glm_mat4_textrans` — Create mat4 matrix from texture transform parameters
+- `math\linear\glm_mat4_trace`
+- `math\linear\glm_mat4_trace3` — trace of matrix (rotation part)
+- `math\linear\glm_mat4_transpose` — transpose mat4 and store result in same matrix
+- `math\linear\glm_mat4_transpose_to` — transpose mat4 and store in dest
+- `math\linear\glm_mat4_ucopy` — copy all members of [mat] to [dest]
+- `math\linear\glm_mat4_zero` — make given matrix zero.
+- `math\linear\glm_pickmatrix` — define a picking region
+- `math\linear\glmc_mat4_copy`
+- `math\linear\glmc_mat4_det`
+- `math\linear\glmc_mat4_identity`
+- `math\linear\glmc_mat4_identity_array`
+- `math\linear\glmc_mat4_ins3`
+- `math\linear\glmc_mat4_inv`
+- `math\linear\glmc_mat4_inv_fast`
+- `math\linear\glmc_mat4_inv_precise`
+- `math\linear\glmc_mat4_make`
+- `math\linear\glmc_mat4_mul`
+- `math\linear\glmc_mat4_mulN`
+- `math\linear\glmc_mat4_mulv`
+- `math\linear\glmc_mat4_mulv3`
+- `math\linear\glmc_mat4_pick3`
+- `math\linear\glmc_mat4_pick3t`
+- `math\linear\glmc_mat4_print`
+- `math\linear\glmc_mat4_rmc`
+- `math\linear\glmc_mat4_scale`
+- `math\linear\glmc_mat4_scale_p`
+- `math\linear\glmc_mat4_swap_col`
+- `math\linear\glmc_mat4_swap_row`
+- `math\linear\glmc_mat4_textrans`
+- `math\linear\glmc_mat4_trace`
+- `math\linear\glmc_mat4_trace3`
+- `math\linear\glmc_mat4_transpose`
+- `math\linear\glmc_mat4_transpose_to`
+- `math\linear\glmc_mat4_ucopy`
+- `math\linear\glmc_mat4_zero`
+- `math\linear\glmc_pickmatrix`
+- `math\linear\glms_mat4_`
+- `math\linear\glms_mat4_copy`
+- `math\linear\glms_mat4_det`
+- `math\linear\glms_mat4_identity`
+- `math\linear\glms_mat4_identity_array`
+- `math\linear\glms_mat4_ins3`
+- `math\linear\glms_mat4_inv`
+- `math\linear\glms_mat4_inv_fast`
+- `math\linear\glms_mat4_make`
+- `math\linear\glms_mat4_mul`
+- `math\linear\glms_mat4_mulN`
+- `math\linear\glms_mat4_mulv`
+- `math\linear\glms_mat4_mulv3`
+- `math\linear\glms_mat4_pick3`
+- `math\linear\glms_mat4_pick3t`
+- `math\linear\glms_mat4_print`
+- `math\linear\glms_mat4_rmc`
+- `math\linear\glms_mat4_scale`
+- `math\linear\glms_mat4_scale_p`
+- `math\linear\glms_mat4_swap_col`
+- `math\linear\glms_mat4_swap_row`
+- `math\linear\glms_mat4_textrans`
+- `math\linear\glms_mat4_trace`
+- `math\linear\glms_mat4_trace3`
+- `math\linear\glms_mat4_transpose`
+- `math\linear\glms_mat4_ucopy`
+- `math\linear\glms_mat4_zero`
+
 
 [All operator groups](../operators.en.md) · [Linear algebra](math-linear.en.md)

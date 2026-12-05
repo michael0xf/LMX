@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_geospatial_h3:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_geospatial_h3:
         []char: version "4.6.0"
         []char: license "Apache-2.0"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Угловые единицы H3"
+            []char: summary "H3 индексирует положения на иерархической шестиугольной сетке. API координат использует радианы."
+            []char: operation "Перевод нуля градусов точно в ноль радиан."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

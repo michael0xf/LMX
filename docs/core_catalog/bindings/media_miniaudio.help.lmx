@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_media_miniaudio:
     int: formatVersion 1
@@ -23,6 +23,14 @@ C99Help_media_miniaudio:
         []char: nativeAvailability "declared_source_profile_not_link_checked"
         []char: upstreamNote00 "An initialized object must keep the same memory address for its lifetime; copying the native structure is not a valid ownership transfer."
         []char: upstreamNote01 "Do not initialize, start, stop or uninitialize a device from its data callback. A callback must deliver the requested buffer synchronously."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Преобразование усиления звука"
+            []char: summary "Создание аудиоустройств и обработка PCM с явным владением. Скалярное преобразование усиления не требует аудиоустройства."
+            []char: operation "Нулю децибел соответствует линейное усиление амплитуды 1."
+            []char: upstreamNote00 "Инициализированный объект должен оставаться по одному адресу до конца своего времени жизни; копирование нативной структуры не передаёт владение."
+            []char: upstreamNote01 "В обработчике аудиоданных нельзя инициализировать, запускать, останавливать или освобождать устройство. Обработчик должен синхронно предоставить запрошенный буфер."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

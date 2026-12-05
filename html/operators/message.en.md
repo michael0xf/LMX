@@ -4,11 +4,13 @@
 
 Group: `message`.
 
+Messaging separates sending a request from receiving its outcome. A post description specifies an addressed call, reply destinations, and delivery or timeout handlers. The isolated Message graph retains the exchange data.
+
 ## Standard methods
 
 | Method | Form | Action |
 | --- | --- | --- |
-| [`message\retryPost`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx#L343) | `retryPost(request, retryOn, attempts, delay, firstDelay, maxDelay, timeoutMs, complete)` | Retry posting under a bounded policy with backoff, timeout and retained final outcome. |
+| `message\retryPost` | `retryPost(request, retryOn, attempts, delay, firstDelay, maxDelay, timeoutMs, complete)` | Retry posting under a bounded policy with backoff, timeout and retained final outcome. |
 
 [Complete method contracts](../../docs/core_catalog/core/inventory.lmx)
 

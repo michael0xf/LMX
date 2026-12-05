@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_bundles_extra_cute_c2:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_bundles_extra_cute_c2:
         []char: version "1.10"
         []char: license "zlib (selected alternative; public-domain alternative also retained)"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "cute_c2 — столкновения"
+            []char: summary "Двумерные проверки столкновений, контактные данные и расстояния между простыми выпуклыми фигурами. Фигуры передаются по значению с точным размещением полей структур C."
+            []char: operation "Проверка пересечения двух единичных кругов с расстоянием между центрами 1."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

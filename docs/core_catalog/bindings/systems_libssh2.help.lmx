@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_systems_libssh2:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_systems_libssh2:
         []char: version "libssh2-1.11.1"
         []char: license "BSD-3-Clause"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "libssh2 — неблокирующая сессия"
+            []char: summary "Сессии SSH2 имеют явную настройку блокирующего режима. Сетевое согласование и каналы обслуживаются отдельными операциями."
+            []char: operation "Переключение новой сессии в неблокирующий режим и чтение флага режима."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

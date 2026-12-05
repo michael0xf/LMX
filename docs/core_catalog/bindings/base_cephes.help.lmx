@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_base_cephes:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_base_cephes:
         []char: version "Netlib Cephes double suite (release 2.8-era sources; primary archives verified 2026-11-25)"
         []char: license "LicenseRef-Cephes-Netlib"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Cephes — специальные функции"
+            []char: summary "Вещественные элементарные, вероятностные и специальные функции в пространстве имён коллекции. Для каждой функции учитываются область определения и численные ошибки."
+            []char: operation "Вычисление нечётной функции ошибок в нуле."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

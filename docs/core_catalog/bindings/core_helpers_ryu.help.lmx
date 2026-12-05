@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_core_helpers_ryu:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_core_helpers_ryu:
         []char: version "pinned snapshot 2026-02-09 (upstream CMake version 2.0)"
         []char: license "Apache-2.0"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Ryu — форматирование чисел"
+            []char: summary "Кратчайшая запись числа с плавающей точкой, восстанавливающая исходное значение, а также фиксированный и экспоненциальный форматы. Буферные функции пишут в память вызывающего и возвращают длину без завершающего нуля."
+            []char: operation "Запись double со значением 1 в кратчайшем экспоненциальном формате с точным обратным преобразованием."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

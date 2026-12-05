@@ -6,104 +6,85 @@
 
 Группа: `net`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Адрес включает IP и, для транспортного соединения, порт. Эти методы переводят адреса между строкой и структурным представлением, сопоставляют их и проверяют принадлежность подсети. Разрешение имени может требовать отдельного сетевого запроса.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx) |
-| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | [Каталог](../../docs/core_catalog/catalog/control_extra_lwip.lmx) |
-| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
-| Dyad | [Справка](../../docs/core_catalog/bindings/systems_dyad.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_dyad.lm3) | [Каталог](../../docs/core_catalog/catalog/systems_dyad.lmx) |
-| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_enet.lm3) | [Каталог](../../docs/core_catalog/catalog/systems_enet.lmx) |
+| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
+| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
+| Dyad | [Справка](../../docs/core_catalog/bindings/systems_dyad.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_dyad.lm3) | Асинхронные TCP-соединения, приём и отправка данных через события. |
+| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_enet.lm3) | Надёжная передача пакетов по UDP и управление соединениями. |
 
 <a id="purpose-address"></a>
 ## Адреса и разрешение имён
 
-- [`net\acd_netif_ip_addr_changed`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L403)
-- [`net\altcp_get_tcp_addrinfo`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L430)
-- [`net\apr_gethostname`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L408) — Получить имя текущей машины.
-- [`net\apr_getnameinfo`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L409) — Получить имя узла по `apr_sockaddr_t`.
-- [`net\apr_getservbyname`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L414) — Задать порт службы по `apr_sockaddr_t` и имени службы.
-- [`net\apr_ipsubnet_create`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L458) — Построить представление IP-подсети по адресу и необязательной маске или числу битов.
-- [`net\apr_ipsubnet_test`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L459) — Проверить IP-адрес в `apr_sockaddr_t` на принадлежность заранее заданной IP-подсети.
-- [`net\apr_parse_addr_port`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L523) — Разобрать имя узла или IP-адрес с идентификатором области и портом.
-- [`net\apr_sockaddr_equal`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L728) — Проверить эквивалентность IP-адресов двух сокетных адресов APR.
-- [`net\apr_sockaddr_info_copy`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L729) — Скопировать `apr_sockaddr_t` из `src` в `dst` в пуле `p`.
-- [`net\apr_sockaddr_info_get`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L730) — Создать `apr_sockaddr_t` по имени узла, семейству адресов и порту.
-- [`net\apr_sockaddr_ip_get`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L731)
-- [`net\apr_sockaddr_ip_getbuf`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L732) — Записать IP-адрес APR-сокета `sockaddr` в числовой строковой форме в `buf` размером `buflen`.
-- [`net\apr_sockaddr_is_wildcard`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L733) — Проверить, задаёт ли IP-адрес в сокетном адресе APR любой адрес семейства, например `INADDR_ANY` для IPv4.
-- [`net\apr_sockaddr_zone_get`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L734) — Получить зону локального IPv6-адреса канала.
-- [`net\apr_sockaddr_zone_set`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L735) — Задать зону IPv6-адреса локального канала.
-- [`net\apr_socket_addr_get`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L738)
-- [`net\autoip_supplied_address`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L500)
-- [`net\cn_endpoint_equals`](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx#L190)
-- [`net\cn_endpoint_init`](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx#L191)
-- [`net\cn_endpoint_to_string`](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx#L192)
-- [`net\dhcp_supplied_address`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L527)
-- [`net\dns_gethostbyname`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L529)
-- [`net\dns_gethostbyname_addrtype`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L530)
-- [`net\dns_getserver`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L531)
-- [`net\dns_init`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L532)
-- [`net\dns_local_addhost`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L533)
-- [`net\dns_local_iterate`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L534)
-- [`net\dns_local_lookup`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L535)
-- [`net\dns_local_removehost`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L536)
-- [`net\dns_setserver`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L537)
-- [`net\dns_tmr`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L538)
-- [`net\dyad_getAddress`](../../docs/core_catalog/catalog/systems_dyad.lmx#L48)
-- [`net\enet_address_get_host`](../../docs/core_catalog/catalog/systems_enet.lmx#L76) — Выполнить обратное разрешение имени для поля `host` параметра `address`.
-- [`net\enet_address_get_host_ip`](../../docs/core_catalog/catalog/systems_enet.lmx#L77) — Получить текстовое представление IP-адреса из параметра `address`.
-- [`net\enet_address_set_host`](../../docs/core_catalog/catalog/systems_enet.lmx#L78) — Разрешить имя узла `hostName` и при успехе записать адрес в поле `host` параметра `address`.
-- [`net\enet_address_set_host_ip`](../../docs/core_catalog/catalog/systems_enet.lmx#L79) — Разобрать текстовый IP-адрес из `hostName` и при успехе записать его в поле `host` параметра `address`.
-- [`net\enet_socket_get_address`](../../docs/core_catalog/catalog/systems_enet.lmx#L147)
-- [`net\etharp_find_addr`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L544)
-- [`net\icmp6_time_exceeded_with_addrs`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L571)
-- [`net\inet_chksum`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L598)
-- [`net\inet_chksum_pbuf`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L599)
-- [`net\inet_chksum_pseudo`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L600)
-- [`net\inet_chksum_pseudo_partial`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L601)
-- [`net\ip4_addr_isbroadcast_u32`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L638)
-- [`net\ip4_addr_netmask_valid`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L644)
-- [`net\ip4addr_aton`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L670)
-- [`net\ip4addr_ntoa`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L671)
-- [`net\ip4addr_ntoa_r`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L672)
-- [`net\ip6_chksum_pseudo`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L746)
-- [`net\ip6_chksum_pseudo_partial`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L747)
-- [`net\ip6_select_source_address`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L766)
-- [`net\ip6addr_aton`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L767)
-- [`net\ip6addr_ntoa`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L768)
-- [`net\ip6addr_ntoa_r`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L769)
-- [`net\ip_chksum_pseudo`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L805)
-- [`net\ip_chksum_pseudo_partial`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L806)
-- [`net\ipaddr_addr`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L834)
-- [`net\ipaddr_aton`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L835)
-- [`net\ipaddr_ntoa`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L837)
-- [`net\ipaddr_ntoa_r`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L839)
-- [`net\lwip_chksum_copy`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L844)
-- [`net\lwip_freeaddrinfo`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L850)
-- [`net\lwip_getaddrinfo`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L852)
-- [`net\lwip_gethostbyname`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L853)
-- [`net\lwip_gethostbyname_r`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L854)
-- [`net\lwip_inet_ntop`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L865)
-- [`net\lwip_inet_pton`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L866)
-- [`net\nd6_get_next_hop_addr_or_queue`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L952)
-- [`net\netconn_getaddr`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L993)
-- [`net\netconn_gethostbyname`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L994)
-- [`net\netconn_gethostbyname_addrtype`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L996)
-- [`net\netif_add_ip6_address`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1037)
-- [`net\netif_add_noaddr`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1038)
-- [`net\netif_create_ip6_linklocal_address`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1042)
-- [`net\netif_get_ip6_addr_match`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1052)
-- [`net\netif_ip6_addr_set`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1070)
-- [`net\netif_ip6_addr_set_parts`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1071)
-- [`net\netif_ip6_addr_set_state`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1073)
-- [`net\netif_set_addr`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1098)
-- [`net\netif_set_ipaddr`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1107)
-- [`net\netifapi_netif_set_addr`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1132)
-- [`net\tcp_tcp_get_tcp_addrinfo`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1369)
-- [`net\udp_netif_ip_addr_changed`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1401)
+### Адреса, порты и подсети
+
+Преобразования связывают строковую запись с полями адреса; сравнение и проверка подсети используют эти поля.
+
+- `net\acd_netif_ip_addr_changed`
+- `net\apr_ipsubnet_create` — Построить представление IP-подсети по адресу и необязательной маске или числу битов.
+- `net\apr_ipsubnet_test` — Проверить IP-адрес в `apr_sockaddr_t` на принадлежность заранее заданной IP-подсети.
+- `net\apr_parse_addr_port` — Разобрать имя узла или IP-адрес с идентификатором области и портом.
+- `net\apr_sockaddr_equal` — Проверить эквивалентность IP-адресов двух сокетных адресов APR.
+- `net\apr_sockaddr_info_copy` — Скопировать `apr_sockaddr_t` из `src` в `dst` в пуле `p`.
+- `net\apr_sockaddr_info_get` — Создать `apr_sockaddr_t` по имени узла, семейству адресов и порту.
+- `net\apr_sockaddr_ip_get`
+- `net\apr_sockaddr_ip_getbuf` — Записать IP-адрес APR-сокета `sockaddr` в числовой строковой форме в `buf` размером `buflen`.
+- `net\apr_sockaddr_is_wildcard` — Проверить, задаёт ли IP-адрес в сокетном адресе APR любой адрес семейства, например `INADDR_ANY` для IPv4.
+- `net\apr_sockaddr_zone_get` — Получить зону локального IPv6-адреса канала.
+- `net\apr_sockaddr_zone_set` — Задать зону IPv6-адреса локального канала.
+- `net\apr_socket_addr_get`
+- `net\autoip_supplied_address`
+- `net\cn_endpoint_equals`
+- `net\cn_endpoint_init`
+- `net\cn_endpoint_to_string`
+- `net\dhcp_supplied_address`
+- `net\dns_gethostbyname`
+- `net\dns_gethostbyname_addrtype`
+- `net\dns_init`
+- `net\dns_local_addhost`
+- `net\dns_local_iterate`
+- `net\dns_local_lookup`
+- `net\dns_local_removehost`
+- `net\dns_setserver`
+- `net\dns_tmr`
+- `net\dyad_getAddress`
+- `net\enet_address_get_host` — Выполнить обратное разрешение имени для поля `host` параметра `address`.
+- `net\enet_address_get_host_ip` — Получить текстовое представление IP-адреса из параметра `address`.
+- `net\enet_address_set_host` — Разрешить имя узла `hostName` и при успехе записать адрес в поле `host` параметра `address`.
+- `net\enet_address_set_host_ip` — Разобрать текстовый IP-адрес из `hostName` и при успехе записать его в поле `host` параметра `address`.
+- `net\enet_socket_get_address`
+- `net\etharp_find_addr`
+- `net\icmp6_time_exceeded_with_addrs`
+- `net\inet_chksum`
+- `net\inet_chksum_pbuf`
+- `net\inet_chksum_pseudo`
+- `net\inet_chksum_pseudo_partial`
+- `net\ip_chksum_pseudo`
+- `net\ip_chksum_pseudo_partial`
+- `net\ipaddr_addr`
+- `net\ipaddr_aton`
+- `net\ipaddr_ntoa`
+- `net\ipaddr_ntoa_r`
+- `net\lwip_chksum_copy`
+- `net\lwip_gethostbyname`
+- `net\lwip_gethostbyname_r`
+- `net\lwip_inet_ntop`
+- `net\lwip_inet_pton`
+- `net\nd6_get_next_hop_addr_or_queue`
+- `net\netconn_getaddr`
+- `net\netconn_gethostbyname`
+- `net\netconn_gethostbyname_addrtype`
+- `net\netif_add_noaddr`
+- `net\netif_set_addr`
+- `net\netif_set_ipaddr`
+- `net\netifapi_netif_set_addr`
+- `net\udp_netif_ip_addr_changed`
 
 <a id="example-capi_250538f5fde876c0"></a>
-### Пример: `net\cn_endpoint_equals`
+#### Пример: `net\cn_endpoint_equals`
 
 Сравнение двух одинаковых IPv4 loopback-адресов без открытия сокета.
 
@@ -128,10 +109,34 @@ Examples:
 
 В проверке примера ожидается: `1`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx#L46) · [Тест на LMX](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx#L63)
+
+
+### Разрешение имён
+
+Имена узлов и сервисов сопоставляются сетевым адресам и портам.
+
+- `net\altcp_get_tcp_addrinfo`
+- `net\apr_gethostname` — Получить имя текущей машины.
+- `net\apr_getnameinfo` — Получить имя узла по `apr_sockaddr_t`.
+- `net\apr_getservbyname` — Задать порт службы по `apr_sockaddr_t` и имени службы.
+- `net\dns_getserver`
+- `net\lwip_freeaddrinfo`
+- `net\lwip_getaddrinfo`
+- `net\tcp_tcp_get_tcp_addrinfo`
+
+### Адреса IPv4
+
+Семейство работает с числовым адресом IPv4, его строковой формой и маской подсети.
+
+- `net\ip4_addr_isbroadcast_u32`
+- `net\ip4_addr_netmask_valid`
+- `net\ip4addr_aton`
+- `net\ip4addr_ntoa`
+- `net\ip4addr_ntoa_r`
 
 <a id="example-capi_d07e10ad3700a329"></a>
-### Пример: `net\ip4_addr_netmask_valid`
+#### Пример: `net\ip4_addr_netmask_valid`
 
 Проверка полной IPv4-маски подсети 255.255.255.255.
 
@@ -155,6 +160,24 @@ Examples:
 
 В проверке примера ожидается: `1`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx#L44) · [Тест на LMX](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx#L61)
+
+
+### Адреса IPv6
+
+Семейство работает с адресами IPv6, их строковой формой и состоянием на интерфейсе.
+
+- `net\ip6_chksum_pseudo`
+- `net\ip6_chksum_pseudo_partial`
+- `net\ip6_select_source_address`
+- `net\ip6addr_aton`
+- `net\ip6addr_ntoa`
+- `net\ip6addr_ntoa_r`
+- `net\netif_add_ip6_address`
+- `net\netif_create_ip6_linklocal_address`
+- `net\netif_get_ip6_addr_match`
+- `net\netif_ip6_addr_set`
+- `net\netif_ip6_addr_set_parts`
+- `net\netif_ip6_addr_set_state`
 
 [Все группы операторов](../operators.ru.md) · [Сетевые операции](net.ru.md)

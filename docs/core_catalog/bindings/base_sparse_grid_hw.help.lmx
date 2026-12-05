@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_base_sparse_grid_hw:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_base_sparse_grid_hw:
         []char: version "upstream-snapshot-2026-11-25"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Квадратуры на разреженных сетках"
+            []char: summary "Правила Кленшоу — Кёртиса и другие разреженные сетки для многомерного интегрирования. Уровень правила и размерность должны входить в допустимую область."
+            []char: operation "Вычисление порядка экспоненциального правила Кленшоу — Кёртиса для уровня 3."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

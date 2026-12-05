@@ -6,18 +6,20 @@
 
 Группа: `math\optimize`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+L-BFGS минимизирует функцию нескольких переменных, используя её значение и градиент. Задайте начальный вектор и параметры, передайте синхронный метод вычисления функции и градиента, затем прочитайте найденный вектор и код завершения.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libLBFGS | [Справка](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3) | [Каталог](../../docs/core_catalog/catalog/knowledge_extra_liblbfgs.lmx) |
+| libLBFGS | [Справка](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3) | Минимизация дифференцируемой функции через синхронную функцию вычисления значения и градиента. |
 
 <a id="purpose-operations"></a>
 ## Минимизация и поиск оптимума
 
-- [`math\optimize\lbfgs`](../../docs/core_catalog/catalog/knowledge_extra_liblbfgs.lmx#L41) — Запустить оптимизацию L-BFGS.
-- [`math\optimize\lbfgs_free`](../../docs/core_catalog/catalog/knowledge_extra_liblbfgs.lmx#L43) — Освободить массив переменных.
-- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/catalog/knowledge_extra_liblbfgs.lmx#L44) — Выделить массив переменных.
-- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/catalog/knowledge_extra_liblbfgs.lmx#L45) — Инициализировать параметры L-BFGS значениями по умолчанию.
-- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/catalog/knowledge_extra_liblbfgs.lmx#L47) — Получить строковое описание кода результата `lbfgs()`.
+- `math\optimize\lbfgs` — Запустить оптимизацию L-BFGS.
+- `math\optimize\lbfgs_free` — Освободить массив переменных.
+- `math\optimize\lbfgs_malloc` — Выделить массив переменных.
+- `math\optimize\lbfgs_parameter_init` — Инициализировать параметры L-BFGS значениями по умолчанию.
+- `math\optimize\lbfgs_strerror` — Получить строковое описание кода результата `lbfgs()`.
 
 <a id="example-capi_3269b6dba5e31cab"></a>
 ### Пример: `math\optimize\lbfgs`
@@ -54,6 +56,7 @@ Examples:
 
 В проверке примера ожидается: `2`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx#L68) · [Тест на LMX](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx#L90)
+
 
 [Все группы операторов](../operators.ru.md)

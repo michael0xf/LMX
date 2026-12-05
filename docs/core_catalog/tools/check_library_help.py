@@ -45,6 +45,123 @@ def block(text, path):
     return '\n'.join(lines)
 
 
+def direct_strings(text, path, strict=False):
+    """Read fields owned by this block, never fields in a nested translation."""
+    prefix = '    ' * len(path.split('\\'))
+    result = {}
+    for line in block(text, path).splitlines():
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        if not line.startswith(prefix) or line.startswith(prefix + ' '):
+            if strict:
+                raise ValueError('unexpected nested content in ' + path)
+            continue
+        match = STRINGS.fullmatch(line)
+        if match:
+            name, value = match.groups()
+            if name in result:
+                raise ValueError('duplicate string field ' + path + '\\' + name)
+            result[name] = json.loads(value)
+        elif strict:
+            raise ValueError('unexpected field in ' + path + ': ' + line.strip())
+    return result
+
+
+def child_blocks(text, path, strict=False):
+    prefix = '    ' * len(path.split('\\'))
+    result = []
+    for line in block(text, path).splitlines():
+        if not line.startswith(prefix) or line.startswith(prefix + ' '):
+            continue
+        value = line[len(prefix):]
+        if not value or value.startswith('#') or value == '---':
+            continue
+        if value.endswith(':') and not any(char.isspace() for char in value[:-1]):
+            result.append(value[:-1])
+        elif strict:
+            raise ValueError('expected a language block in ' + path + ': ' + value)
+    if len(result) != len(set(result)):
+        raise ValueError('duplicate child block in ' + path)
+    return result
+
+
+def brief_languages(manifest):
+    default = manifest['language']
+    languages = manifest.get('brief_languages', [default])
+    if not isinstance(languages, list) or not languages:
+        raise ValueError('brief_languages must be a nonempty list')
+    if any(not isinstance(tag, str) or not re.fullmatch(r'[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*', tag)
+           for tag in languages):
+        raise ValueError('invalid Brief language tag')
+    if len(set(tag.casefold() for tag in languages)) != len(languages) or default not in languages:
+        raise ValueError('Brief languages must be unique and include the default language')
+    return languages
+
+
+def audit_brief(text, root, topic, languages, default):
+    """Compare source and translated prose independently of the generator."""
+    selected = topic['selected_candidate']
+    original = {'title': topic['title'], 'summary': topic['brief'], 'operation': topic['operation'],
+                'nativeSymbol': selected['symbol'], 'cDeclaration': selected['signature'],
+                'nativeResult': selected['native_return_c'], 'resultModel': selected['native_return_lmx'],
+                'adapterResult': selected['exposed_return_lmx'],
+                'version': topic.get('version') or 'Recorded source snapshot',
+                'license': topic.get('license') or 'See the retained license notices',
+                'nativeAvailability': selected['availability']}
+    original.update((f'upstreamNote{i:02}', note) for i, note in enumerate(topic.get('upstream_notes', [])))
+    if topic.get('native_result_note'):
+        original['resultNote'] = topic['native_result_note']
+    if direct_strings(text, root + '\\Brief', strict=True) != original:
+        raise ValueError('Brief differs from its original source fields')
+    translations = topic.get('brief_translations', {})
+    expected_languages = set(languages) - {default}
+    if not isinstance(translations, dict) or set(translations) != expected_languages:
+        raise ValueError('Brief translation language coverage differs from brief_languages')
+    blocks = child_blocks(text, root)
+    if not expected_languages:
+        if 'BriefTranslations' in blocks:
+            raise ValueError('unexpected BriefTranslations block')
+        return 0
+    if 'Brief' not in blocks or 'BriefTranslations' not in blocks or blocks.index('BriefTranslations') != blocks.index('Brief') + 1:
+        raise ValueError('BriefTranslations must immediately follow Brief')
+    root_lines = block(text, root).splitlines()
+    following = root_lines[root_lines.index('    Brief:') + 1:]
+    next_sibling = next((line for line in following
+                         if line.startswith('    ') and not line.startswith('        ')
+                         and line.strip() != '---' and not line.lstrip().startswith('#')), None)
+    if next_sibling != '    BriefTranslations:':
+        raise ValueError('a field separates Brief from BriefTranslations')
+    path = root + '\\BriefTranslations'
+    keys = child_blocks(text, path, strict=True)
+    expected_keys = {('`' + tag + '`') if '-' in tag else tag for tag in expected_languages}
+    if set(keys) != expected_keys:
+        raise ValueError('generated Brief language blocks differ from the source')
+    total = 0
+    for language, translation in translations.items():
+        required = {'title', 'brief', 'operation'}
+        if topic.get('upstream_notes'):
+            required.add('upstream_notes')
+        if topic.get('native_result_note'):
+            required.add('native_result_note')
+        if not isinstance(translation, dict) or set(translation) != required:
+            raise ValueError('incomplete or unexpected Brief translation fields: ' + language)
+        translated = {'title': translation['title'], 'summary': translation['brief'], 'operation': translation['operation']}
+        if 'upstream_notes' in required:
+            notes = translation['upstream_notes']
+            if not isinstance(notes, list) or len(notes) != len(topic['upstream_notes']):
+                raise ValueError('Brief translation note count differs: ' + language)
+            translated.update((f'upstreamNote{i:02}', note) for i, note in enumerate(notes))
+        if 'native_result_note' in required:
+            translated['resultNote'] = translation['native_result_note']
+        if any(not isinstance(value, str) or not value.strip() for value in translated.values()):
+            raise ValueError('empty or non-text Brief translation: ' + language)
+        key = ('`' + language + '`') if '-' in language else language
+        if direct_strings(text, path + '\\' + key, strict=True) != translated:
+            raise ValueError('generated Brief translation differs from its source: ' + language)
+        total += len(translated)
+    return total
+
+
 def header(text, root):
     parent = block(text, root)
     before, separator, _ = parent.partition('    invoke:')
@@ -121,18 +238,20 @@ def run(project):
     try:
         manifest = json.loads(read(core / 'help/library_topics.json'))
         topics = manifest['topics']
+        languages = brief_languages(manifest)
         source_ids = [row['id'] for row in json.loads(read(project / 'third_party/lmx_c99_compact/SOURCES.json'))['components']]
         actual_ids = [topic['component'] for topic in topics]
         require(len(source_ids) == 181 and len(set(source_ids)) == 181, 'coverage', 'expected exactly 181 unique SOURCES components')
         require(sorted(actual_ids) == sorted(source_ids), 'coverage', 'help coverage differs from current SOURCES')
-        require(manifest['language'] == 'en' and manifest['execution'] == 'NOT_RUN', 'manifest', 'language/execution status changed')
+        require(manifest['execution'] == 'NOT_RUN', 'manifest', 'execution status changed')
         index_path = core / 'bindings/_help_index.lmx'
         index_text = read(index_path)
+        require(direct_strings(index_text, 'C99LibraryHelpIndex').get('language') == manifest['language'], 'index', 'default language differs')
         index_fields = [(k, json.loads(v)) for k, v in STRINGS.findall(index_text)]
         require(sorted(v for k, v in index_fields if k == 'component') == sorted(source_ids), 'index', 'index component coverage differs')
         index_entries = {}
         for name in re.findall(r'^        (item[0-9]+):$', index_text, re.M):
-            record = {k: json.loads(v) for k, v in STRINGS.findall(block(index_text, 'C99LibraryHelpIndex\\Entries\\' + name))}
+            record = direct_strings(index_text, 'C99LibraryHelpIndex\\Entries\\' + name)
             require(record['component'] not in index_entries, 'index', 'duplicate index component')
             index_entries[record['component']] = record
         help_paths = [index_path]
@@ -184,9 +303,12 @@ def run(project):
                 text = read(help_path)
                 help_paths.append(help_path)
                 fields = [(k, json.loads(v)) for k, v in STRINGS.findall(text)]
-                require(('language', 'en') in fields and ('component', cid) in fields, cid, 'help identity/language differs')
+                root_fields = direct_strings(text, root)
+                require(root_fields.get('language') == manifest['language'] and root_fields.get('component') == cid, cid, 'help identity/language differs')
+                counts['translated_brief_fields'] += audit_brief(text, root, topic, languages, manifest['language'])
+                counts['brief_translations'] += len(languages) - 1
                 for field, location in (('adapterFile', key + '.lm3'), ('catalogFile', '../catalog/' + key + '.lmx'), ('plansFile', '../adapter_plans/' + key + '.lmx'), ('signaturesFile', '../signatures/components/' + key + '.lmx')):
-                    require((field, location) in fields, cid, 'wrong adjacent companion link: ' + field)
+                    require(root_fields.get(field) == location, cid, 'wrong adjacent companion link: ' + field)
                 for name, value in fields:
                     if name in ('file', 'adapterFile', 'catalogFile', 'plansFile', 'signaturesFile'):
                         target = (help_path.parent / value).resolve()
@@ -200,6 +322,7 @@ def run(project):
                 require(('entry', test_path) in fields and ('exampleEntry', example_path) in fields, cid, 'missing executable test/example links')
                 require(('status', 'NOT_RUN') in fields, cid, 'LMX test execution status must stay NOT_RUN')
                 require(index_entries.get(cid, {}).get('file') == help_path.name and index_entries.get(cid, {}).get('entry') == root, cid, 'wrong index link for component')
+                require(index_entries.get(cid, {}).get('title') == topic['title'], cid, 'index title differs from default Brief')
                 require(example_path + '(' in check and 'return: 1' in check, cid, 'test does not invoke its real example and return success')
                 require(bool(topic['evidence']), cid, 'no source evidence')
                 for evidence in topic['evidence']:

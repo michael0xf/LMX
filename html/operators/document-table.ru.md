@@ -6,45 +6,51 @@
 
 Группа: `document\table`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx) |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
 
 ## Содержание
 
-- [Чтение и разбор таблицы](#purpose-reading)
-- [Запись таблицы](#purpose-writing)
-- [Параметры разбора и ресурсы](#purpose-configuration)
+- [Поля и чтение таблицы](#purpose-reading)
+- [Запись данных](#purpose-writing)
+- [Создание и изменение записей](#purpose-configuration)
 
 <a id="purpose-reading"></a>
-## Чтение и разбор таблицы
+## Поля и чтение таблицы
 
-- [`document\table\H5TBAget_fill`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1397) — Прочитать значения заполнения из атрибутов таблицы.
-- [`document\table\H5TBAget_title`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1398) — Прочитать заголовок таблицы.
-- [`document\table\H5TBdelete_field`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1402) — Удалить поле field_name из таблицы dset_name.
-- [`document\table\H5TBget_field_info`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1404) — Получить сведения о полях набора dset_name объекта loc_id.
-- [`document\table\H5TBget_table_info`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1405) — Получить размеры таблицы dset_name объекта loc_id.
-- [`document\table\H5TBinsert_field`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1406) — Вставить поле field_name в таблицу dset_name.
-- [`document\table\H5TBread_fields_index`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1409) — Прочитать поля field_index таблицы dset_name объекта loc_id.
-- [`document\table\H5TBread_fields_name`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1410) — Прочитать поля field_names таблицы dset_name объекта loc_id.
-- [`document\table\H5TBread_records`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1411) — Прочитать выбранные записи таблицы dset_name объекта loc_id.
-- [`document\table\H5TBread_table`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1412) — Прочитать таблицу dset_name объекта loc_id.
-- [`document\table\H5TBwrite_fields_index`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1413) — Перезаписать поля field_index таблицы dset_name данными из buf.
-- [`document\table\H5TBwrite_fields_name`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1414) — Перезаписать поля field_names таблицы dset_name данными из buf.
+H5TB представляет таблицу HDF5 как записи с именованными полями. Можно прочитать всю таблицу, диапазон записей или выбранные поля по именам либо индексам; описание полей задаёт размещение результата в памяти.
+
+- `document\table\H5TBAget_fill` — Прочитать значения заполнения из атрибутов таблицы.
+- `document\table\H5TBAget_title` — Прочитать заголовок таблицы.
+- `document\table\H5TBdelete_field` — Удалить поле field_name из таблицы dset_name.
+- `document\table\H5TBget_field_info` — Получить сведения о полях набора dset_name объекта loc_id.
+- `document\table\H5TBget_table_info` — Получить размеры таблицы dset_name объекта loc_id.
+- `document\table\H5TBinsert_field` — Вставить поле field_name в таблицу dset_name.
+- `document\table\H5TBread_fields_index` — Прочитать поля field_index таблицы dset_name объекта loc_id.
+- `document\table\H5TBread_fields_name` — Прочитать поля field_names таблицы dset_name объекта loc_id.
+- `document\table\H5TBread_records` — Прочитать выбранные записи таблицы dset_name объекта loc_id.
+- `document\table\H5TBread_table` — Прочитать таблицу dset_name объекта loc_id.
 
 <a id="purpose-writing"></a>
-## Запись таблицы
+## Запись данных
 
-- [`document\table\H5TBwrite_records`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1415) — Перезаписать записи таблицы dset_name начиная с индекса start, считая с нуля.
+Перезапись записей сохраняет структуру таблицы и заменяет данные начиная с указанного индекса. Для записи отдельных полей передают их имена или индексы и соответствующее размещение буфера.
+
+- `document\table\H5TBwrite_records` — Перезаписать записи таблицы dset_name начиная с индекса start, считая с нуля.
+- `document\table\H5TBwrite_fields_index` — Перезаписать поля field_index таблицы dset_name данными из buf.
+- `document\table\H5TBwrite_fields_name` — Перезаписать поля field_names таблицы dset_name данными из buf.
 
 <a id="purpose-configuration"></a>
-## Параметры разбора и ресурсы
+## Создание и изменение записей
 
-- [`document\table\H5TBadd_records_from`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1399) — Добавить записи набора dset_name1 в набор dset_name2.
-- [`document\table\H5TBappend_records`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1400) — Добавить записи в конец таблицы dset_name объекта loc_id.
-- [`document\table\H5TBcombine_tables`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1401) — Объединить записи dset_name1 и dset_name2 в новую таблицу dset_name3.
-- [`document\table\H5TBdelete_record`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1403) — Удалить nrecords записей начиная со start, сдвинув следующие записи к началу таблицы.
-- [`document\table\H5TBinsert_record`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1407) — Вставить записи в середину таблицы, сдвинув последующие записи к концу.
-- [`document\table\H5TBmake_table`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1408) — Создать и записать таблицу dset_name объекта loc_id.
+Создание задаёт поля и исходные записи таблицы. Добавление, вставка и удаление меняют набор записей; объединение создаёт таблицу из данных двух источников.
+
+- `document\table\H5TBadd_records_from` — Добавить записи набора dset_name1 в набор dset_name2.
+- `document\table\H5TBappend_records` — Добавить записи в конец таблицы dset_name объекта loc_id.
+- `document\table\H5TBcombine_tables` — Объединить записи dset_name1 и dset_name2 в новую таблицу dset_name3.
+- `document\table\H5TBdelete_record` — Удалить nrecords записей начиная со start, сдвинув следующие записи к началу таблицы.
+- `document\table\H5TBinsert_record` — Вставить записи в середину таблицы, сдвинув последующие записи к концу.
+- `document\table\H5TBmake_table` — Создать и записать таблицу dset_name объекта loc_id.
 
 [Все группы операторов](../operators.ru.md)

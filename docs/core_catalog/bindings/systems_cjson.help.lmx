@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_systems_cjson:
     int: formatVersion 1
@@ -23,6 +23,14 @@ C99Help_systems_cjson:
         []char: nativeAvailability "declared_source_profile_not_link_checked"
         []char: upstreamNote00 "Adding an item to an object or array transfers ownership; releasing that container releases its owned children."
         []char: upstreamNote01 "Use a borrowed lookup result only while its owning tree remains alive."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "cJSON — длина разобранного массива"
+            []char: summary "Разбор и построение JSON через дерево узлов cJSON с явным владением."
+            []char: operation "Разбор [1,2,3] и подсчёт трёх дочерних элементов."
+            []char: upstreamNote00 "Добавление элемента в объект или массив передаёт владение контейнеру. Освобождение контейнера освобождает и принадлежащие ему дочерние элементы."
+            []char: upstreamNote01 "Заимствованным результатом поиска можно пользоваться, только пока существует владеющее им дерево."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

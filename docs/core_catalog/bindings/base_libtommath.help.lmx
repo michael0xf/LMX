@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_base_libtommath:
     int: formatVersion 1
@@ -23,6 +23,14 @@ C99Help_base_libtommath:
         []char: nativeAvailability "declared_source_profile_not_link_checked"
         []char: upstreamNote00 "Initialize each mp_int before use and clear every successfully initialized object."
         []char: upstreamNote01 "A text conversion needs a sized output buffer including its NUL terminator; a scalar char is not sufficient."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "LibTomMath — целые произвольной точности"
+            []char: summary "Знаковые целые произвольной точности с явной инициализацией и освобождением. Буферы преобразования и объекты результатов принадлежат вызывающему."
+            []char: operation "Чтение рекомендуемого числа проверок Миллера — Рабина для 2048-битного числа."
+            []char: upstreamNote00 "Инициализируйте каждый mp_int перед использованием и освобождайте каждый успешно инициализированный объект."
+            []char: upstreamNote01 "При преобразовании в текст выходной буфер должен вмещать результат и завершающий NUL; одной переменной char недостаточно."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

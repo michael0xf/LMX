@@ -6,9 +6,11 @@ Machine-code generation — the SLJIT library.
 
 Group: `code\jit`.
 
-| Library | Help | Adapters | Catalog |
+A JIT builds machine code while the program runs. Create a compiler, describe its inputs and working registers, emit instructions and branches, then obtain the generated code. The compiler and the generated code have separate lifetimes.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SLJIT | [Help](../../docs/core_catalog/bindings/base_sljit.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_sljit.lm3) | [Catalog](../../docs/core_catalog/catalog/base_sljit.lmx) |
+| SLJIT | [Help](../../docs/core_catalog/bindings/base_sljit.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_sljit.lm3) | Portable low-level JIT code generation through an owned compiler object. |
 
 ## Contents
 
@@ -21,108 +23,137 @@ Group: `code\jit`.
 <a id="purpose-instructions"></a>
 ## Instruction generation
 
-- [`code\jit\sljit_emit_aligned_label`](../../docs/core_catalog/catalog/base_sljit.lmx#L99)
-- [`code\jit\sljit_emit_atomic_load`](../../docs/core_catalog/catalog/base_sljit.lmx#L100)
-- [`code\jit\sljit_emit_atomic_store`](../../docs/core_catalog/catalog/base_sljit.lmx#L101)
-- [`code\jit\sljit_emit_call`](../../docs/core_catalog/catalog/base_sljit.lmx#L102)
-- [`code\jit\sljit_emit_cmp`](../../docs/core_catalog/catalog/base_sljit.lmx#L103)
-- [`code\jit\sljit_emit_const`](../../docs/core_catalog/catalog/base_sljit.lmx#L104)
-- [`code\jit\sljit_emit_enter`](../../docs/core_catalog/catalog/base_sljit.lmx#L105)
-- [`code\jit\sljit_emit_fcmp`](../../docs/core_catalog/catalog/base_sljit.lmx#L106)
-- [`code\jit\sljit_emit_fcopy`](../../docs/core_catalog/catalog/base_sljit.lmx#L107)
-- [`code\jit\sljit_emit_fmem`](../../docs/core_catalog/catalog/base_sljit.lmx#L108)
-- [`code\jit\sljit_emit_fmem_update`](../../docs/core_catalog/catalog/base_sljit.lmx#L109)
-- [`code\jit\sljit_emit_fop1`](../../docs/core_catalog/catalog/base_sljit.lmx#L110)
-- [`code\jit\sljit_emit_fop2`](../../docs/core_catalog/catalog/base_sljit.lmx#L111)
-- [`code\jit\sljit_emit_fop2r`](../../docs/core_catalog/catalog/base_sljit.lmx#L112)
-- [`code\jit\sljit_emit_fselect`](../../docs/core_catalog/catalog/base_sljit.lmx#L113)
-- [`code\jit\sljit_emit_fset32`](../../docs/core_catalog/catalog/base_sljit.lmx#L114)
-- [`code\jit\sljit_emit_fset64`](../../docs/core_catalog/catalog/base_sljit.lmx#L115)
-- [`code\jit\sljit_emit_icall`](../../docs/core_catalog/catalog/base_sljit.lmx#L116)
-- [`code\jit\sljit_emit_ijump`](../../docs/core_catalog/catalog/base_sljit.lmx#L117)
-- [`code\jit\sljit_emit_jump`](../../docs/core_catalog/catalog/base_sljit.lmx#L118)
-- [`code\jit\sljit_emit_label`](../../docs/core_catalog/catalog/base_sljit.lmx#L119)
-- [`code\jit\sljit_emit_mem`](../../docs/core_catalog/catalog/base_sljit.lmx#L120)
-- [`code\jit\sljit_emit_mem_update`](../../docs/core_catalog/catalog/base_sljit.lmx#L121)
-- [`code\jit\sljit_emit_op0`](../../docs/core_catalog/catalog/base_sljit.lmx#L122)
-- [`code\jit\sljit_emit_op1`](../../docs/core_catalog/catalog/base_sljit.lmx#L123)
-- [`code\jit\sljit_emit_op2`](../../docs/core_catalog/catalog/base_sljit.lmx#L124)
-- [`code\jit\sljit_emit_op2_shift`](../../docs/core_catalog/catalog/base_sljit.lmx#L125)
-- [`code\jit\sljit_emit_op2cmpz`](../../docs/core_catalog/catalog/base_sljit.lmx#L126)
-- [`code\jit\sljit_emit_op2r`](../../docs/core_catalog/catalog/base_sljit.lmx#L127)
-- [`code\jit\sljit_emit_op2u`](../../docs/core_catalog/catalog/base_sljit.lmx#L128)
-- [`code\jit\sljit_emit_op_addr`](../../docs/core_catalog/catalog/base_sljit.lmx#L129)
-- [`code\jit\sljit_emit_op_custom`](../../docs/core_catalog/catalog/base_sljit.lmx#L130)
-- [`code\jit\sljit_emit_op_dst`](../../docs/core_catalog/catalog/base_sljit.lmx#L131)
-- [`code\jit\sljit_emit_op_flags`](../../docs/core_catalog/catalog/base_sljit.lmx#L132)
-- [`code\jit\sljit_emit_op_src`](../../docs/core_catalog/catalog/base_sljit.lmx#L133)
-- [`code\jit\sljit_emit_return`](../../docs/core_catalog/catalog/base_sljit.lmx#L134)
-- [`code\jit\sljit_emit_return_to`](../../docs/core_catalog/catalog/base_sljit.lmx#L135)
-- [`code\jit\sljit_emit_return_void`](../../docs/core_catalog/catalog/base_sljit.lmx#L136)
-- [`code\jit\sljit_emit_select`](../../docs/core_catalog/catalog/base_sljit.lmx#L137)
-- [`code\jit\sljit_emit_shift_into`](../../docs/core_catalog/catalog/base_sljit.lmx#L138)
-- [`code\jit\sljit_emit_simd_extend`](../../docs/core_catalog/catalog/base_sljit.lmx#L139)
-- [`code\jit\sljit_emit_simd_lane_mov`](../../docs/core_catalog/catalog/base_sljit.lmx#L140)
-- [`code\jit\sljit_emit_simd_lane_replicate`](../../docs/core_catalog/catalog/base_sljit.lmx#L141)
-- [`code\jit\sljit_emit_simd_mov`](../../docs/core_catalog/catalog/base_sljit.lmx#L142)
-- [`code\jit\sljit_emit_simd_op2`](../../docs/core_catalog/catalog/base_sljit.lmx#L143)
-- [`code\jit\sljit_emit_simd_replicate`](../../docs/core_catalog/catalog/base_sljit.lmx#L144)
-- [`code\jit\sljit_emit_simd_sign`](../../docs/core_catalog/catalog/base_sljit.lmx#L145)
-- [`code\jit\sljit_jump_is_mov_addr`](../../docs/core_catalog/catalog/base_sljit.lmx#L173)
+Emit methods append instructions to the current compiler. Choose the form for integer, floating-point, memory or SIMD operands.
+
+### Branches, calls and returns
+
+Branches are bound to labels or addresses; return completes a generated call.
+
+- `code\jit\sljit_emit_aligned_label`
+- `code\jit\sljit_jump_is_mov_addr`
+
+### SIMD and atomic access
+
+SIMD processes multiple register elements, while atomic forms provide specific memory-access operations.
+
+- `code\jit\sljit_emit_atomic_load`
+- `code\jit\sljit_emit_atomic_store`
+- `code\jit\sljit_emit_simd_extend`
+- `code\jit\sljit_emit_simd_lane_mov`
+- `code\jit\sljit_emit_simd_lane_replicate`
+- `code\jit\sljit_emit_simd_mov`
+- `code\jit\sljit_emit_simd_op2`
+- `code\jit\sljit_emit_simd_replicate`
+- `code\jit\sljit_emit_simd_sign`
+
+### Integer instructions
+
+This family specifies operations on registers, immediate values and memory operands.
+
+- `code\jit\sljit_emit_cmp`
+- `code\jit\sljit_emit_mem`
+- `code\jit\sljit_emit_mem_update`
+- `code\jit\sljit_emit_op0`
+- `code\jit\sljit_emit_op1`
+- `code\jit\sljit_emit_op2`
+- `code\jit\sljit_emit_op2_shift`
+- `code\jit\sljit_emit_op2cmpz`
+- `code\jit\sljit_emit_op2r`
+- `code\jit\sljit_emit_op2u`
+- `code\jit\sljit_emit_op_addr`
+- `code\jit\sljit_emit_op_custom`
+- `code\jit\sljit_emit_op_dst`
+- `code\jit\sljit_emit_op_flags`
+- `code\jit\sljit_emit_op_src`
+- `code\jit\sljit_emit_select`
+- `code\jit\sljit_emit_shift_into`
+
+### Floating-point instructions
+
+These variants use floating-point registers, values and comparisons.
+
+- `code\jit\sljit_emit_fcmp`
+- `code\jit\sljit_emit_fcopy`
+- `code\jit\sljit_emit_fmem`
+- `code\jit\sljit_emit_fmem_update`
+- `code\jit\sljit_emit_fop1`
+- `code\jit\sljit_emit_fop2`
+- `code\jit\sljit_emit_fop2r`
+- `code\jit\sljit_emit_fselect`
 
 <a id="purpose-flow"></a>
 ## Branches, calls and labels
 
-- [`code\jit\sljit_get_first_jump`](../../docs/core_catalog/catalog/base_sljit.lmx#L155)
-- [`code\jit\sljit_get_first_label`](../../docs/core_catalog/catalog/base_sljit.lmx#L156)
-- [`code\jit\sljit_get_jump_addr`](../../docs/core_catalog/catalog/base_sljit.lmx#L158)
-- [`code\jit\sljit_get_label_abs_addr`](../../docs/core_catalog/catalog/base_sljit.lmx#L159)
-- [`code\jit\sljit_get_label_addr`](../../docs/core_catalog/catalog/base_sljit.lmx#L160)
-- [`code\jit\sljit_get_label_index`](../../docs/core_catalog/catalog/base_sljit.lmx#L161)
-- [`code\jit\sljit_get_next_jump`](../../docs/core_catalog/catalog/base_sljit.lmx#L164)
-- [`code\jit\sljit_get_next_label`](../../docs/core_catalog/catalog/base_sljit.lmx#L165)
-- [`code\jit\sljit_jump_get_label`](../../docs/core_catalog/catalog/base_sljit.lmx#L169)
-- [`code\jit\sljit_jump_get_target`](../../docs/core_catalog/catalog/base_sljit.lmx#L170)
-- [`code\jit\sljit_jump_has_label`](../../docs/core_catalog/catalog/base_sljit.lmx#L171)
-- [`code\jit\sljit_jump_has_target`](../../docs/core_catalog/catalog/base_sljit.lmx#L172)
-- [`code\jit\sljit_set_jump_addr`](../../docs/core_catalog/catalog/base_sljit.lmx#L182)
-- [`code\jit\sljit_set_label`](../../docs/core_catalog/catalog/base_sljit.lmx#L183)
+A label records a code position; a branch or call is associated with it or with a target address.
+
+Branches are bound to labels or addresses; return completes a generated call.
+
+- `code\jit\sljit_get_first_jump`
+- `code\jit\sljit_get_first_label`
+- `code\jit\sljit_get_jump_addr`
+- `code\jit\sljit_get_label_abs_addr`
+- `code\jit\sljit_get_label_addr`
+- `code\jit\sljit_get_label_index`
+- `code\jit\sljit_get_next_jump`
+- `code\jit\sljit_get_next_label`
+- `code\jit\sljit_jump_get_label`
+- `code\jit\sljit_jump_get_target`
+- `code\jit\sljit_jump_has_label`
+- `code\jit\sljit_jump_has_target`
+- `code\jit\sljit_set_jump_addr`
+- `code\jit\sljit_set_label`
+- `code\jit\sljit_emit_call`
+- `code\jit\sljit_emit_icall`
+- `code\jit\sljit_emit_ijump`
+- `code\jit\sljit_emit_jump`
+- `code\jit\sljit_emit_label`
+- `code\jit\sljit_emit_return`
+- `code\jit\sljit_emit_return_to`
+- `code\jit\sljit_emit_return_void`
 
 <a id="purpose-registers"></a>
 ## Registers, stack and constants
 
-- [`code\jit\sljit_allocate_stack`](../../docs/core_catalog/catalog/base_sljit.lmx#L91)
-- [`code\jit\sljit_free_stack`](../../docs/core_catalog/catalog/base_sljit.lmx#L148)
-- [`code\jit\sljit_get_const_addr`](../../docs/core_catalog/catalog/base_sljit.lmx#L152)
-- [`code\jit\sljit_get_first_const`](../../docs/core_catalog/catalog/base_sljit.lmx#L154)
-- [`code\jit\sljit_get_local_base`](../../docs/core_catalog/catalog/base_sljit.lmx#L162)
-- [`code\jit\sljit_get_next_const`](../../docs/core_catalog/catalog/base_sljit.lmx#L163)
-- [`code\jit\sljit_get_register_index`](../../docs/core_catalog/catalog/base_sljit.lmx#L167)
-- [`code\jit\sljit_set_const`](../../docs/core_catalog/catalog/base_sljit.lmx#L178)
-- [`code\jit\sljit_set_context`](../../docs/core_catalog/catalog/base_sljit.lmx#L179)
-- [`code\jit\sljit_set_function_context`](../../docs/core_catalog/catalog/base_sljit.lmx#L181)
-- [`code\jit\sljit_set_target`](../../docs/core_catalog/catalog/base_sljit.lmx#L184)
-- [`code\jit\sljit_stack_resize`](../../docs/core_catalog/catalog/base_sljit.lmx#L185)
+The call context defines available registers and stack space, while constants and addresses supply values to the code.
+
+- `code\jit\sljit_allocate_stack`
+- `code\jit\sljit_free_stack`
+- `code\jit\sljit_get_const_addr`
+- `code\jit\sljit_get_first_const`
+- `code\jit\sljit_get_local_base`
+- `code\jit\sljit_get_next_const`
+- `code\jit\sljit_get_register_index`
+- `code\jit\sljit_set_const`
+- `code\jit\sljit_set_context`
+- `code\jit\sljit_set_function_context`
+- `code\jit\sljit_set_target`
+- `code\jit\sljit_stack_resize`
+- `code\jit\sljit_emit_const`
+- `code\jit\sljit_emit_enter`
+- `code\jit\sljit_emit_fset32`
+- `code\jit\sljit_emit_fset64`
 
 <a id="purpose-code"></a>
 ## Code, memory and execution
 
-- [`code\jit\sljit_alloc_memory`](../../docs/core_catalog/catalog/base_sljit.lmx#L90)
-- [`code\jit\sljit_compiler_get_allocator_data`](../../docs/core_catalog/catalog/base_sljit.lmx#L93)
-- [`code\jit\sljit_compiler_get_user_data`](../../docs/core_catalog/catalog/base_sljit.lmx#L94)
-- [`code\jit\sljit_compiler_set_user_data`](../../docs/core_catalog/catalog/base_sljit.lmx#L95)
-- [`code\jit\sljit_compiler_verbose`](../../docs/core_catalog/catalog/base_sljit.lmx#L96)
-- [`code\jit\sljit_create_compiler`](../../docs/core_catalog/catalog/base_sljit.lmx#L97)
-- [`code\jit\sljit_deserialize_compiler`](../../docs/core_catalog/catalog/base_sljit.lmx#L98)
-- [`code\jit\sljit_free_code`](../../docs/core_catalog/catalog/base_sljit.lmx#L146)
-- [`code\jit\sljit_free_compiler`](../../docs/core_catalog/catalog/base_sljit.lmx#L147)
-- [`code\jit\sljit_free_unused_memory_exec`](../../docs/core_catalog/catalog/base_sljit.lmx#L149)
-- [`code\jit\sljit_generate_code`](../../docs/core_catalog/catalog/base_sljit.lmx#L150)
-- [`code\jit\sljit_get_compiler_error`](../../docs/core_catalog/catalog/base_sljit.lmx#L151)
-- [`code\jit\sljit_get_executable_offset`](../../docs/core_catalog/catalog/base_sljit.lmx#L153)
-- [`code\jit\sljit_get_generated_code_size`](../../docs/core_catalog/catalog/base_sljit.lmx#L157)
-- [`code\jit\sljit_serialize_compiler`](../../docs/core_catalog/catalog/base_sljit.lmx#L176)
-- [`code\jit\sljit_set_compiler_memory_error`](../../docs/core_catalog/catalog/base_sljit.lmx#L177)
+After emitting instructions, obtain an executable block. Retain its memory during calls and release it separately from the compiler.
+
+- `code\jit\sljit_alloc_memory`
+- `code\jit\sljit_compiler_get_allocator_data`
+- `code\jit\sljit_compiler_get_user_data`
+- `code\jit\sljit_compiler_set_user_data`
+- `code\jit\sljit_compiler_verbose`
+- `code\jit\sljit_create_compiler`
+- `code\jit\sljit_deserialize_compiler`
+- `code\jit\sljit_free_code`
+- `code\jit\sljit_free_compiler`
+- `code\jit\sljit_free_unused_memory_exec`
+- `code\jit\sljit_generate_code`
+- `code\jit\sljit_get_compiler_error`
+- `code\jit\sljit_get_executable_offset`
+- `code\jit\sljit_get_generated_code_size`
+- `code\jit\sljit_serialize_compiler`
+- `code\jit\sljit_set_compiler_memory_error`
 
 <a id="example-capi_b9a63a4225f0c477"></a>
 ### Example: `code\jit\sljit_get_compiler_error`
@@ -154,16 +185,19 @@ Conditions of this example:
 
 The example check expects: `0`.
 
-[Example and result check](../../docs/core_catalog/bindings/base_sljit.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/base_sljit.help.lmx#L50) · [LMX test](../../docs/core_catalog/bindings/base_sljit.help.lmx#L72)
+
 
 <a id="purpose-configuration"></a>
 ## Capabilities and diagnostics
 
-- [`code\jit\sljit_cmp_info`](../../docs/core_catalog/catalog/base_sljit.lmx#L92)
-- [`code\jit\sljit_get_platform_name`](../../docs/core_catalog/catalog/base_sljit.lmx#L166)
-- [`code\jit\sljit_has_cpu_feature`](../../docs/core_catalog/catalog/base_sljit.lmx#L168)
-- [`code\jit\sljit_read_only_buffer_end_writing`](../../docs/core_catalog/catalog/base_sljit.lmx#L174)
-- [`code\jit\sljit_read_only_buffer_start_writing`](../../docs/core_catalog/catalog/base_sljit.lmx#L175)
-- [`code\jit\sljit_set_current_flags`](../../docs/core_catalog/catalog/base_sljit.lmx#L180)
+Check compiler state and required instruction support before using a code variant.
+
+- `code\jit\sljit_cmp_info`
+- `code\jit\sljit_get_platform_name`
+- `code\jit\sljit_has_cpu_feature`
+- `code\jit\sljit_read_only_buffer_end_writing`
+- `code\jit\sljit_read_only_buffer_start_writing`
+- `code\jit\sljit_set_current_flags`
 
 [All operator groups](../operators.en.md)

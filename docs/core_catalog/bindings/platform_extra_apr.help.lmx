@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_platform_extra_apr:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_platform_extra_apr:
         []char: version "1.7.6"
         []char: license "Apache-2.0; bundled permissive notices retained"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "APR — элементы хеш-таблицы в пуле"
+            []char: summary "Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. Хеш-таблицы принадлежат пулу."
+            []char: operation "Подсчёт двух разных ключей после вставки alpha и beta в новую хеш-таблицу APR."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

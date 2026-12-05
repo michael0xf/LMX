@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_archives_lzma_sdk:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_archives_lzma_sdk:
         []char: version "26.06"
         []char: license "Public domain with explicit unrestricted SDK permission grant"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "LZMA SDK — сжатие"
+            []char: summary "Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. Объекты кодека используют выбранные вызывающим аллокаторы и явную инициализацию."
+            []char: operation "Вычисление стандартной CRC-32 для девяти ASCII-байтов 123456789."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

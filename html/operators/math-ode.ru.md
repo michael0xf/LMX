@@ -6,11 +6,13 @@
 
 Группа: `math\ode`.
 
+Подготовьте контекст и параметры, задайте начальные `y` и `t`, затем вызывайте `lsoda` для требуемого времени `tout`. Метод производной синхронно записывает производные в выходной массив; состояние интегратора сохраняется между вызовами.
+
 Адаптивное интегрирование обыкновенных дифференциальных уравнений с автоматическим выбором метода для жёстких и нежёстких задач.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| liblsoda | [Справка](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/science_extra_liblsoda.lm3) | [Каталог](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx) |
+| liblsoda | [Справка](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/science_extra_liblsoda.lm3) | Адаптивное интегрирование обыкновенных дифференциальных уравнений с автоматическим выбором метода для жёстких и нежёстких задач. |
 
 ## Содержание
 
@@ -23,16 +25,16 @@
 
 Создание контекста, настройка параметров и подготовка задачи к интегрированию.
 
-- [`math\ode\lsoda_create_ctx`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L43) — Выделить память для контекста решателя.
-- [`math\ode\lsoda_create_opt`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L44) — Выделить память для параметров решателя.
-- [`math\ode\lsoda_prepare`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L47) — Проверить параметры и выделить рабочую память решателя.
+- `math\ode\lsoda_create_ctx` — Выделить память для контекста решателя.
+- `math\ode\lsoda_create_opt` — Выделить память для параметров решателя.
+- `math\ode\lsoda_prepare` — Проверить параметры и выделить рабочую память решателя.
 
 <a id="purpose-integration"></a>
 ## Интегрирование системы уравнений
 
 Вычисление решения системы обыкновенных дифференциальных уравнений до заданного момента.
 
-- [`math\ode\lsoda`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L42) — Численно интегрировать систему обыкновенных дифференциальных уравнений до указанного времени.
+- `math\ode\lsoda` — Численно интегрировать систему обыкновенных дифференциальных уравнений до указанного времени.
 
 <a id="example-capi_beaed5e4b0c57a46"></a>
 ### Пример: `math\ode\lsoda`
@@ -68,15 +70,16 @@ Examples:
 
 В проверке примера ожидается: `2`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx#L62) · [Тест на LMX](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx#L89)
+
 
 <a id="purpose-cleanup"></a>
 ## Сброс и освобождение ресурсов
 
 Сброс состояния интегратора и освобождение контекста и его параметров.
 
-- [`math\ode\lsoda_free`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L45) — Освободить рабочую память решателя; сам объект контекста остаётся у вызывающего.
-- [`math\ode\lsoda_free_opt`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L46) — Освободить массивы допусков `atol`, `rtol` и блок параметров.
-- [`math\ode\lsoda_reset`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L48) — Подготовить контекст к новой задаче, сохранив параметры и выделенную память.
+- `math\ode\lsoda_free` — Освободить рабочую память решателя; сам объект контекста остаётся у вызывающего.
+- `math\ode\lsoda_free_opt` — Освободить массивы допусков `atol`, `rtol` и блок параметров.
+- `math\ode\lsoda_reset` — Подготовить контекст к новой задаче, сохранив параметры и выделенную память.
 
 [Все группы операторов](../operators.ru.md)

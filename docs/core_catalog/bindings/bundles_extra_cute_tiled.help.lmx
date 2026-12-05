@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_bundles_extra_cute_tiled:
     int: formatVersion 1
@@ -22,6 +22,13 @@ C99Help_bundles_extra_cute_tiled:
         []char: license "zlib (selected alternative; public-domain alternative also retained)"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
         []char: resultNote "The generic C declaration scanner recorded NativeValue because of CUTE_TILED_INLINE/FUSION_INLINE; the existing C99Direct adapter explicitly returns the scalar shown here."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "cute_tiled — карты"
+            []char: summary "Чтение карт и наборов тайлов Tiled, просмотр слоёв, объектов и идентификаторов тайлов. Загруженная карта владеет разобранными данными и освобождается своей операцией free."
+            []char: operation "Удаление бита вертикального отражения из GID тайла 0x40000007."
+            []char: resultNote "Общий анализатор объявлений C указал NativeValue из-за CUTE_TILED_INLINE/FUSION_INLINE. Адаптер C99Direct явно возвращает приведённый здесь скалярный тип."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

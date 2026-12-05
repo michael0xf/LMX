@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_numeric_extra_fp16:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_numeric_extra_fp16:
         []char: version "snapshot 782eea126dc5"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "FP16 — декодирование IEEE binary16"
+            []char: summary "Преобразования половинной точности IEEE и альтернативного формата ARM. Биты binary16 представляют код числа и обрабатываются отдельно от значения float."
+            []char: operation "Декодирование битов IEEE binary16 0x3e00 в точно представимое float 1.5."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

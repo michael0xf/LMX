@@ -552,9 +552,31 @@ end: lmx_graph_store_source
 # (lmx_graph_slot_materialize) and of the frame row (lmx_graph_work_open_declaration). 0, or the answer of the walk and of the admission.
 fn: lmx_graph_leaf_from_value (c.LmxGraph@: g; c.Lmx@: model; @: value; @@: out) int
     c.LmxWalkValue: walked
+    c.Lmx@: requirement 0
+    @: target void 0
+    int: answer c.LMX_IMPLEMENTS_UNKNOWN
+    int: status 0
     if: lmx_graph_store_source(g, value, @ walked) != 0
         return: 4
-    return: c.lmx_graph_leaf_with_value(g, model, @ walked, out)
+    status := c.lmx_graph_leaf_with_value(g, model, @ walked, out)
+    # Answer 2: admit the Structure against the model pointer, then hold (INTERFACE item 2).
+    if: status = 2
+        requirement := lmx_graph_pointer_model(g, model)
+        target := walked\ref
+        if: walked\present = 0 || walked\kind != c.LMX_WALK_VALUE_REFERENCE
+            target := c.lmx_graph_reference_target(g, value)
+        ---
+        if: requirement = 0 || target = 0
+            return: 4
+        status := lmx_graph_source_interface(g, (cast: (c.Lmx@) target), requirement, @ answer)
+        if: status != c.LMX_WALK_OK || answer != c.LMX_IMPLEMENTS_YES
+            return: 4
+        out[0] := c.lmx_graph_pointer_holding(g, model, target)
+        if: out[0] = 0
+            return: 3
+        return: 0
+    ---
+    return: status
 end: lmx_graph_leaf_from_value
 
 # A frame row whose cell is still a declaration record (class DECLARATION: `@int: q @x` of the DATA of a call, opened by no statement): 1 or 0.
@@ -680,8 +702,12 @@ fn: lmx_graph_operator_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: holder; siz
             ty := c.lmx_graph_scalar_type((cast: (const: c.LmxScalarABI@) out\scalar_abi))
             if: ty != c.LMX_TYPE_NONE && ty != c.LMX_TYPE_FOREIGN
                 return: lmx_graph_result_receive_as(g, ty, (cast: (@) out\scalar_abi), out)
+            # double/float (and other C scalars): keep FOREIGN for walk_value_bin EQ (V8c/d/e).
+            return: 0
         ---
         if: c.lmx_walk_value_numeric(out) = c.LMX_WALK_OK
+            return: 0
+        if: out\kind = c.LMX_WALK_VALUE_REFERENCE
             return: 0
         if: slot_read != 0
             status := c.lmx_graph_int_value(g, cell, @ number)
@@ -1563,9 +1589,8 @@ fn: lmx_graph_work_site (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.Lmx@: holder
         row\slot := (cast: (size_t) -1)
         row\expected_kind := required
         row\declared := c.lmx_graph_get_in(g, holder, index)
-        # This branch declares a distinct CODE local, with no retained DATA source selected.
-        # It does not cancel ordinary lexical binding to an existing active DATA owner;
-        # source uninit alone is no reason to reject that binding (#binding-autofill).
+        # A new place with no value of its own takes the autofill of the immediate caller of this activation, never a
+        # place of an enclosing level of the same activation (the book, #binding-autofill, #inline-declaration-control; Р114).
         if: lmx_graph_place_without_value(g, raw) != 0
             filled := lmx_graph_work_autofill(g, frame, row, name, raw, lmx_graph_written_of(g, holder, index), @ status)
         if: filled = 0 && status = 0
@@ -2119,9 +2144,12 @@ fn: lmx_graph_formal_ordinal (c.LmxGraph@: g; c.Lmx@: data; char@: name) size_t
         p := p + 1U
     return: width
 
-# A required formal needs an explicit actual on every call, including when its DATA
-# has a default or a retained value. Both a declaration modifier and a DATA line
-# `required: name` describe that same obligation; neither evaluates the default.
+# Is the p-th formal of data declared `required` -- a modifier `required` above its declaration in its field
+# (lmx_graph_record_mark, M1) -- with no written default? A formal declared so that is given nothing makes the pair fail;
+# any other formal given nothing takes its default or stays without a value (the book #declaration-selection, item 3; the
+# author 2026-11-18, #no-count-preference). A required formal with a written default takes it and is not left without a
+# value (opus's reading, sent to fable: marks_required_data and marks_data_dynamic_read call main() with no actuals for
+# `required: int: a 1`). 1 or 0.
 fn: lmx_graph_formal_required (c.LmxGraph@: g; c.Lmx@: data; size_t: p) int
     c.Lmx@: inner 0
     @: field_raw void 0
@@ -2131,29 +2159,13 @@ fn: lmx_graph_formal_required (c.LmxGraph@: g; c.Lmx@: data; size_t: p) int
     size_t: field 0U
     if: lmx_graph_formal_place(g, data, p, @ inner, @ at, @ field) != 0
         return: 0
+    if: c.lmx_graph_declaration_default(g, c.lmx_graph_get_in(g, inner, at)) = 1
+        return: 0
     size_t: physical 0U
     c.Lmx@: holder lmx_graph_data_holder(lmx_graph_received(g, data), data, field, @ physical, 0)
     field_raw := c.lmx_graph_get_in(g, holder, physical)
     name := lmx_graph_formal_name_at(g, data, p)
-    if: name = 0
-        return: 0
-    if: c.lmx_graph_record_mark(g, field_raw, name, mark) != 0
-        return: 1
-    size_t: i 0U
-    size_t: j 0U
-    size_t: count 0U
-    c.LmxGraphReceivedData@: view lmx_graph_received(g, data)
-    while: i < lmx_graph_data_length(view, data)
-        holder := lmx_graph_data_holder(view, data, i, @ physical, 0)
-        field_raw := c.lmx_graph_get_in(g, holder, physical)
-        count := lmx_graph_required_names(g, field_raw)
-        j := 0U
-        while: j < count
-            if: c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, field_raw, j)) = name
-                return: 1
-            j := j + 1U
-        i := i + 1U
-    return: 0
+    return: c.lmx_graph_record_mark(g, field_raw, name, mark)
 
 # The declaration of the p-th formal of data (lmx_graph_formal_place), or 0.
 fn: lmx_graph_formal_raw (c.LmxGraph@: g; c.Lmx@: data; size_t: p) @
@@ -2594,11 +2606,6 @@ fn: lmx_graph_work_open_row (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.Lmx@: da
             row\loaded := row\loaded | 32
         ---
     ---
-    size_t: required_ordinal ordinal
-    if: compiled_name != 0
-        required_ordinal := lmx_graph_formal_ordinal(g, data, compiled_name)
-    if: (row\loaded & 32) = 0 && lmx_graph_formal_required(g, data, required_ordinal) != 0
-        return: 5
     if: owner != 0
         if: (row\loaded & 32) = 0 && (scalar_type != 0 || c.lmx_graph_is_nil(g, owner\cell) = 0)
             lmx_graph_retain_place(row, retained, retained_at)
@@ -2630,6 +2637,8 @@ fn: lmx_graph_work_open_row (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.Lmx@: da
         if: supplied\present != 0
             status := c.lmx_graph_leaf_with_value(g, pointer_type, supplied, @ made)
         else:
+            if: compiled_name = 0 && lmx_graph_formal_required(g, data, ordinal) != 0
+                return: 5
             status := c.lmx_graph_leaf_write(g, pointer_type, 0, @ made)
         ---
         if: status != 0
@@ -2658,9 +2667,11 @@ fn: lmx_graph_work_open_row (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.Lmx@: da
     # L1.3 (Fable 22; OPUS-HELPER-L1-3-SITES-20261130-03): the actual is absence -- the
     # binding fills the formal with absence, its default is suppressed, and the payload is
     # not read. The row keeps its absent frame leaf and stays unloaded, so a read of the
-    # formal answers absence (5) until a write establishes it (Fable 21). Its explicit
-    # supply satisfies required; absence is checked only by the ordinary consumer.
+    # formal answers absence (5) until a write establishes it (Fable 21). A required formal
+    # is not given a value: the refusal is the required marker's, before any effect.
     if: (row\loaded & 32) != 0 && supplied != 0 && supplied\present = 0
+        if: compiled_name = 0 && lmx_graph_formal_required(g, data, ordinal) != 0
+            return: 5
         status := lmx_graph_work_snapshot(g, row, raw)
         if: status = 0
             row\expected_kind := expected
@@ -3117,7 +3128,9 @@ fn: lmx_graph_numeric_name (c.LmxGraph@: g; c.Lmx@: scope; char@: name; c.LmxWal
             return: status
         if: out\present = 0
             return: 5
-        if: out\kind = c.LMX_WALK_VALUE_NUMBER
+        # A pointer leaf (REFERENCE) and a C scalar leaf (FOREIGN) stay as walker values so
+        # `q = 0` / `a[1] = 2.5` can compare by address or ABI bytes (walk_value_bin EQ).
+        if: out\kind = c.LMX_WALK_VALUE_NUMBER || out\kind = c.LMX_WALK_VALUE_REFERENCE || out\kind = c.LMX_WALK_VALUE_FOREIGN
             return: 0
         if: c.lmx_type_base(out\type) != c.LMX_TYPE_LMX
             return: 4
@@ -3394,6 +3407,12 @@ fn: lmx_graph_place_store_reference (c.LmxGraph@: g; c.Lmx@: code; size_t: token
     c.LmxGraphWork@: row 0
     @: cell void 0
     @: target void 0
+    @: ready void 0
+    @: former_addr void 0
+    c.Lmx@: requirement 0
+    c.Lmx@: held_desc 0
+    int: answer c.LMX_IMPLEMENTS_UNKNOWN
+    int: ps 0
     int: status 0
     if: active = 0 || active\code != code || active\frame = 0
         return: 5
@@ -3463,6 +3482,20 @@ fn: lmx_graph_place_store_reference (c.LmxGraph@: g; c.Lmx@: code; size_t: token
         status := c.lmx_graph_leaf_with_value(g, head_model, @ walked, @ fresh)
         if: status = 3
             return: 4
+        # Answer 2: admit the Structure against the model, then hold (INTERFACE item 2 / assign_reference).
+        if: status = 2
+            requirement := lmx_graph_pointer_model(g, head_model)
+            target := c.lmx_graph_reference_target(g, value)
+            if: requirement = 0 || target = 0
+                return: 4
+            status := lmx_graph_source_interface(g, (cast: (c.Lmx@) target), requirement, @ answer)
+            if: status != c.LMX_WALK_OK || answer != c.LMX_IMPLEMENTS_YES
+                return: 4
+            fresh := c.lmx_graph_pointer_holding(g, head_model, target)
+            if: fresh = 0
+                return: 3
+            status := 0
+        ---
         if: status = 0
             row\cell := fresh
             row\expected_kind := lmx_graph_own_kind(g, fresh)
@@ -3470,6 +3503,31 @@ fn: lmx_graph_place_store_reference (c.LmxGraph@: g; c.Lmx@: code; size_t: token
     else:
         # The one pointer-assign operation of step 4 (the first write into a pointer without a value included).
         status := c.lmx_graph_pointer_assign(g, cell, value)
+        # Answer 2: admit the Structure against the model, then set or replace the leaf (INTERFACE item 2).
+        if: status = 2
+            target := c.lmx_graph_reference_target(g, value)
+            ps := c.lmx_graph_pointer_read(g, cell, @ held_desc, @ former_addr)
+            if: ps != 0 && ps != 1
+                return: 4
+            if: ps = 1
+                held_desc := c.lmx_types_absent_of(held_desc)
+            requirement := lmx_graph_pointer_model(g, held_desc)
+            if: requirement = 0 || target = 0 || held_desc = 0
+                return: 4
+            status := lmx_graph_source_interface(g, (cast: (c.Lmx@) target), requirement, @ answer)
+            if: status != c.LMX_WALK_OK || answer != c.LMX_IMPLEMENTS_YES
+                return: 4
+            if: ps = 1
+                ready := c.lmx_graph_pointer_holding(g, held_desc, target)
+                if: ready = 0
+                    return: 3
+                if: row != 0
+                    row\cell := ready
+                status := 0
+            else:
+                status := c.lmx_graph_pointer_set(g, cell, target)
+            ---
+        ---
     ---
     # The row's Value names the address the leaf holds now (lmx_graph_work_load compares them on every load): the write moved it,
     # so the row takes the walk of the leaf again (graph_call_frames' leaf store does the same). L08_later: `@: p`, `p := myModel`,
@@ -3816,6 +3874,13 @@ end: lmx_graph_store_path_reference
 # the value after it (ARRAY_STORAGE.en.md:537). An Array value into a pointer without a value is 4 (no target to write through).
 fn: lmx_graph_pointer_assign_slot (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: value) int
     @: leaf void c.lmx_graph_get_in(g, owner, slot)
+    @: target void 0
+    @: ready void 0
+    @: former_addr void 0
+    c.Lmx@: held_desc 0
+    c.Lmx@: requirement 0
+    int: answer c.LMX_IMPLEMENTS_UNKNOWN
+    int: ps 0
     int: status 0
     if: leaf = 0
         return: 4
@@ -3830,7 +3895,33 @@ fn: lmx_graph_pointer_assign_slot (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; 
             return: 4
         ---
     ---
-    return: c.lmx_graph_pointer_assign(g, leaf, value)
+    status := c.lmx_graph_pointer_assign(g, leaf, value)
+    # Answer 2: admit the Structure against the model, then set or replace the leaf (INTERFACE item 2).
+    if: status = 2
+        target := c.lmx_graph_reference_target(g, value)
+        ps := c.lmx_graph_pointer_read(g, leaf, @ held_desc, @ former_addr)
+        if: ps != 0 && ps != 1
+            return: 4
+        if: ps = 1
+            held_desc := c.lmx_types_absent_of(held_desc)
+        ---
+        requirement := lmx_graph_pointer_model(g, held_desc)
+        if: requirement = 0 || target = 0 || held_desc = 0
+            return: 4
+        status := lmx_graph_source_interface(g, (cast: (c.Lmx@) target), requirement, @ answer)
+        if: status != c.LMX_WALK_OK || answer != c.LMX_IMPLEMENTS_YES
+            return: 4
+        if: ps = 1
+            ready := c.lmx_graph_pointer_holding(g, held_desc, target)
+            if: ready = 0
+                return: 3
+            if: lmx_graph_slot_leaf_store(g, owner, slot, ready) != 0
+                return: 4
+            return: 0
+        ---
+        return: c.lmx_graph_pointer_set(g, leaf, target)
+    ---
+    return: status
 end: lmx_graph_pointer_assign_slot
 
 # The leaf of a declaration record of the graph (a DECLARATION record with its head's TypeRef, `@[]int: p @s`, not opened by any activation): the written value is read once in the scope of the
@@ -6798,7 +6889,7 @@ end: lmx_graph_bind_formals
 # are taken by the one pass (lmx_graph_input_next): the position of an input is its ordinal among the inputs, its number
 # the number the formals of the data give it. A positional field takes the input of its position, a named actual
 # `name := value` the input of that name, after which no positional field comes. An input is bound at most once, and an
-# input declared `required` must be explicitly bound on every call. code_actuals 1: the fields are actuals written in the
+# input declared `required` with no written default must be bound. code_actuals 1: the fields are actuals written in the
 # code of a call -- a declaration among them is a form, one Structure at its position, and the name it declares is not
 # looked up (the book #declaration-arguments; Р157); 0: they are the fields of a value -- a declaration gives the input of
 # its name. bindings[i]: the formal number of the input of field i; seen[that number] 1 for a bound input (an array of
@@ -9652,12 +9743,6 @@ fn: lmx_graph_block_declaration (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: holder; s
     int: required_kind 0
     int: supplied 0
     int: status 0
-    if: declared != 0 && c.lmx_graph_record_mark(g, declared, name, c.lmx_graph_intern("required", 8U)) != 0
-        status := lmx_graph_required_actual(g, code, name, declared)
-        if: status != 0
-            return: status
-        ---
-    ---
     if: declared != 0
         status := lmx_graph_written_reference_check(g, code, 0, raw)
         if: status != 0
@@ -11089,7 +11174,7 @@ fn: lmx_graph_array_literal_described (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: pa
     ---
     int: element_ctor 0
     int: evaluated 0
-    if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), element, @ element_ctor, 0, 0, 0) != 0 && (element_ctor = c.LMX_TYPE_CTOR_LINK || element_ctor = c.LMX_TYPE_CTOR_POINTER)
+    if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), element, @ element_ctor, 0, 0, 0) != 0 && (element_ctor = c.LMX_TYPE_CTOR_LINK || element_ctor = c.LMX_TYPE_CTOR_POINTER || element_ctor = c.LMX_TYPE_CTOR_MODEL)
         if: scope = 0
             return: -1
         evaluated := 1
@@ -11161,8 +11246,13 @@ end: lmx_graph_array_literal_described
 # the place's row does not take.
 fn: lmx_graph_literal_places (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: region; c.LmxArray@: array; int: evaluated; size_t@: cursor) int
     c.LmxWalkValue: element_value
+    c.LmxWalkValue: null_ref
+    c.Lmx@: held_desc 0
+    c.Lmx@: requirement 0
+    size_t: held_size 0U
     size_t: count c.lmx_graph_count(region)
     size_t: i 0U
+    int: answer c.LMX_IMPLEMENTS_UNKNOWN
     int: status 0
     @: item void 0
     @: place void 0
@@ -11178,7 +11268,53 @@ fn: lmx_graph_literal_places (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: region; c.L
                 if: evaluated != 0
                     status := lmx_graph_eval_record(g, scope, item, @ element_value)
                     if: status = 0
-                        status := c.lmx_graph_leaf_store(g, place, @ element_value)
+                        held_desc := 0
+                        held_size := 0U
+                        # Flat Lmx / Model element (T05/T06): keep Structure identity — copy the header only.
+                        if: c.lmx_graph_leaf_read(g, place, @ held_desc, @ held_size) = 0 && c.lmx_graph_leaf_kind(held_desc) = 3
+                            if: element_value\present != 0 && element_value\kind = c.LMX_WALK_VALUE_REFERENCE && element_value\ref != 0 && held_size = c.sizeof(c.Lmx)
+                                c.memcpy(place, (cast: (const: @) element_value\ref), held_size)
+                                status := 0
+                            else:
+                                status := 4
+                            ---
+                        else:
+                            status := c.lmx_graph_leaf_store(g, place, @ element_value)
+                            # Answer 2: Model pointer element — admit the Structure, then hold.
+                            if: status = 2 && element_value\present != 0 && element_value\kind = c.LMX_WALK_VALUE_REFERENCE && element_value\ref != 0
+                                held_desc := 0
+                                held_size := 0U
+                                requirement := 0
+                                answer := c.LMX_IMPLEMENTS_UNKNOWN
+                                if: c.lmx_graph_leaf_read(g, place, @ held_desc, @ held_size) = 0
+                                    held_desc := c.lmx_types_absent_of(held_desc)
+                                    if: held_desc = 0
+                                        status := c.lmx_graph_leaf_read(g, place, @ held_desc, @ held_size)
+                                    ---
+                                ---
+                                if: status = 2
+                                    requirement := lmx_graph_pointer_model(g, held_desc)
+                                    if: requirement = 0
+                                        status := 4
+                                    else:
+                                        status := lmx_graph_source_interface(g, (cast: (c.Lmx@) element_value\ref), requirement, @ answer)
+                                        if: status != c.LMX_WALK_OK || answer != c.LMX_IMPLEMENTS_YES
+                                            status := 4
+                                        else:
+                                            c.lmx_walk_value_clear(@ null_ref)
+                                            null_ref\present := 1
+                                            null_ref\kind := c.LMX_WALK_VALUE_REFERENCE
+                                            null_ref\ref := 0
+                                            null_ref\type := c.LMX_TYPE_GRAPH_LMX_REF
+                                            status := c.lmx_graph_leaf_establish_in((cast: (c.LmxArena@) g\arena), place, @ null_ref)
+                                            if: status = 0
+                                                status := c.lmx_graph_pointer_set(g, place, element_value\ref)
+                                            ---
+                                        ---
+                                    ---
+                                ---
+                            ---
+                        ---
                     ---
                 else:
                     status := c.lmx_graph_leaf_store_atom(g, place, item)
@@ -11296,6 +11432,52 @@ fn: lmx_graph_literal_cells (c.LmxGraph@: g; c.Lmx@: region; size_t@: shape; siz
     return: 1
 end: lmx_graph_literal_cells
 
+# Resolve a program-name base that may be qualified (`Lib\T`): walk each `\` step from code.
+fn: lmx_graph_array_base_path (c.LmxGraph@: g; c.Lmx@: code; char@: word; int: lexical) @
+    c.LmxGraphWork@: selected 0
+    c.LmxWalkValue@: held 0
+    @: declared void 0
+    char@: mark 0
+    char@: head 0
+    size_t: len 0U
+    size_t: at 0U
+    size_t: found 0U
+    @: model void 0
+    @: next void 0
+    int: status 0
+    if: word = 0
+        return: 0
+    mark := c.strchr(word, 92)
+    if: mark = 0
+        if: lexical != 0
+            model := lmx_graph_lexical_binding(g, code, word, @ selected, @ held, @ declared, 0, @ status)
+            if: status != 0
+                return: 0
+            ---
+        else:
+            model := lmx_graph_resolve(g, code, word)
+        ---
+        return: model
+    ---
+    len := (cast: (size_t) (mark - word))
+    if: len = 0U || mark[1] = 0
+        return: 0
+    head := (cast: (char@) c.malloc(len + 1U))
+    if: head = 0
+        return: 0
+    c.memcpy((cast: (@) head), (cast: (const: @) word), len)
+    head[len] := 0
+    model := lmx_graph_array_base_path(g, code, head, lexical)
+    c.free((cast: (@) head))
+    if: model = 0 || c.lmx_graph_kind(g, model) != 4
+        return: 0
+    found := lmx_graph_data_find(g, (cast: (c.Lmx@) model), mark + 1, 0, 0U, @ at)
+    if: found != 1U
+        return: 0
+    next := c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) model), at))
+    return: next
+end: lmx_graph_array_base_path
+
 # The description of the base word the pieces of an Array declaration end in, for the composition at the reach (plan 29.12 step 2): a row of the language is its own description, a program name the
 # model it resolves to from code. 0 when the pieces end in a prefix (a void Array) or in a word that is neither. Without it the composition left every element void, which an instance cannot hold.
 fn: lmx_graph_array_base (c.LmxGraph@: g; c.Lmx@: code; @: pieces; int: lexical) c.Lmx@
@@ -11311,19 +11493,10 @@ fn: lmx_graph_array_base (c.LmxGraph@: g; c.Lmx@: code; @: pieces; int: lexical)
     row := c.lmx_graph_row_description(g, word)
     if: row != 0
         return: row
-    if: lexical != 0
-        c.LmxGraphWork@: selected 0
-        c.LmxWalkValue@: held 0
-        @: declared void 0
-        int: status 0
-        model := lmx_graph_lexical_binding(g, code, word, @ selected, @ held, @ declared, 0, @ status)
-        if: status != 0 || c.lmx_graph_kind(g, model) != 4
-            return: 0
-        ---
-    else:
-        model := lmx_graph_resolve(g, code, word)
-    ---
+    model := lmx_graph_array_base_path(g, code, word, lexical)
     if: model = 0
+        return: 0
+    if: c.lmx_graph_kind(g, model) != 4
         return: 0
     return: c.lmx_types_model_description((cast: (c.LmxArena@) g\arena), (cast: (c.Lmx@) model))
 end: lmx_graph_array_base
@@ -11364,14 +11537,21 @@ fn: lmx_graph_pointer_declared (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: reference;
     ---
     c.Lmx@: requirement lmx_graph_pointer_model(g, reference)
     c.Lmx@: offered 0
+    @: structure void 0
     if: requirement != 0 && walked\present != 0 && walked\kind = c.LMX_WALK_VALUE_REFERENCE && walked\ref != 0
         offered := lmx_graph_pointer_model(g, (cast: (c.Lmx@) walked\source_type))
+        if: offered = 0 && c.lmx_graph_kind(g, walked\ref) = 4
+            structure := walked\ref
+        ---
     ---
-    if: offered != 0 && offered != requirement
-        # The source TypeRef supplies the interface. Its payload stays the same
-        # address, and the receiving leaf keeps its declared TypeRef.
+    if: (offered != 0 && offered != requirement) || structure != 0
+        # Model pointer: admit the Structure (or the source interface of another model pointer) then hold the address.
         int: answer c.LMX_IMPLEMENTS_UNKNOWN
-        status := lmx_graph_source_interface(g, offered, requirement, @ answer)
+        @: admitted void structure
+        if: offered != 0
+            admitted := (cast: (@) offered)
+        ---
+        status := lmx_graph_source_interface(g, (cast: (c.Lmx@) admitted), requirement, @ answer)
         if: status != c.LMX_WALK_OK || answer != c.LMX_IMPLEMENTS_YES
             return: 4
         fresh := c.lmx_graph_pointer_holding(g, reference, walked\ref)
@@ -11380,6 +11560,17 @@ fn: lmx_graph_pointer_declared (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: reference;
         ---
     else:
         status := c.lmx_graph_leaf_with_value(g, reference, @ walked, @ fresh)
+        # Answer 2: graph leaves model admission to the interpreter (INTERFACE item 2).
+        if: status = 2 && requirement != 0 && walked\present != 0 && walked\kind = c.LMX_WALK_VALUE_REFERENCE && walked\ref != 0
+            int: answer c.LMX_IMPLEMENTS_UNKNOWN
+            status := lmx_graph_source_interface(g, (cast: (c.Lmx@) walked\ref), requirement, @ answer)
+            if: status != c.LMX_WALK_OK || answer != c.LMX_IMPLEMENTS_YES
+                return: 4
+            fresh := c.lmx_graph_pointer_holding(g, reference, walked\ref)
+            if: fresh = 0
+                return: 3
+            status := 0
+        ---
     ---
     if: status != 0
         return: status
@@ -11424,7 +11615,7 @@ fn: lmx_graph_array_place (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: declaration; @@
             int: written_ctor 0
             if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), reference, @ written_ctor, 0, 0, 0) != 0 && written_ctor = c.LMX_TYPE_CTOR_POINTER
                 return: lmx_graph_pointer_declared(g, code, reference, literal, out)
-            if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), c.lmx_types_array_element(reference), @ written_ctor, 0, 0, 0) != 0 && (written_ctor = c.LMX_TYPE_CTOR_LINK || written_ctor = c.LMX_TYPE_CTOR_POINTER)
+            if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), c.lmx_types_array_element(reference), @ written_ctor, 0, 0, 0) != 0 && (written_ctor = c.LMX_TYPE_CTOR_LINK || written_ctor = c.LMX_TYPE_CTOR_POINTER || written_ctor = c.LMX_TYPE_CTOR_MODEL)
                 status := lmx_graph_array_literal_described(g, code, (cast: (c.Lmx@) declaration\parent), reference, literal, out)
             else:
                 status := lmx_graph_array_literal(g, (cast: (c.Lmx@) declaration\parent), reference, literal, out)
@@ -13781,6 +13972,22 @@ fn: lmx_graph_eval_application_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: app
         if: status != 0 || want_result = 0
             return: status
         return: c.lmx_expr_make_int(priority, out)
+    ---
+    # sys\capacity(a): dynamic Array reserve, or length when no reserve entry (ARRAY_STORAGE / L1).
+    if: lmx_graph_sys_member(g, head) = c.lmx_graph_intern("capacity", 8U)
+        @: array_value void 0
+        int: capacity 0
+        if: c.lmx_graph_count(args) != 1U
+            return: 5
+        status := lmx_graph_read_received_value(g, scope, c.lmx_graph_get_in(g, args, 0U), 2, @ array_value)
+        if: status != 0
+            return: status
+        if: c.lmx_graph_dense_array(g, array_value) = 0
+            return: 3
+        status := c.lmx_graph_length(g, array_value, @ capacity)
+        if: status != 0 || want_result = 0
+            return: status
+        return: c.lmx_expr_make_int(capacity, out)
     ---
     if: name != 0
         status := lmx_graph_eval_selected(g, scope, name, args, want_result, out)
@@ -18282,34 +18489,29 @@ fn: lmx_graph_required_names (c.LmxGraph@: g; @: raw) size_t
         j := j + 1U
     return: n
 
-# `required` asks about this invocation's explicit actual, never a value read.
-# Keep the selected local row: following retained/dynamic links would accept another call's input.
-# A declaration under the mark must be that same DATA declaration, not a new CODE local.
-fn: lmx_graph_required_actual (c.LmxGraph@: g; c.Lmx@: code; char@: name; @: declared) int
-    c.LmxActivation@: active (cast: (c.LmxActivation@) g\arena\activation)
-    c.LmxGraphFrame@: frame 0
-    c.LmxGraphWork@: row 0
-    if: active = 0 || active\code != code || active\frame = 0 || name = 0
-        return: 5
-    frame := (cast: (c.LmxGraphFrame@) active\frame)
-    row := lmx_graph_work_row(g, frame, name)
-    if: row = 0 || row\slot = (cast: (size_t) -1) || (row\loaded & 32) = 0
-        return: 5
-    if: declared != 0 && row\declared != declared
-        return: 5
-    return: 0
-end: lmx_graph_required_actual
-
-# A reached `required: a b` checks explicit supply in the current invocation.
-# Defaults, retained values and lexical/dynamic bindings do not supply an actual.
-# Presence and type remain the ordinary receiving/reading contracts.
+# A reached line `required: a b` (the book, #required-receiver): each name is used on this
+# line as a read uses it -- the binding is chosen now, the transparent place of the caller included -- and the place it
+# denotes must be initialized: a place without a value refuses 5, a name with no place 3, as a read of it does. A place
+# with its own initializer is initialized by its declaration and is not computed here. It declares no place.
 fn: lmx_graph_block_required (c.LmxGraph@: g; c.Lmx@: code; @: raw; size_t: n) int
+    c.LmxGraphWork@: row 0
+    c.LmxWalkValue@: held 0
+    @: declared void 0
+    @: value void 0
     char@: name 0
     size_t: j 0U
     int: status 0
     while: j < n && status = 0
         name := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, raw, j))
-        status := lmx_graph_required_actual(g, code, name, 0)
+        status := lmx_graph_input_take(g, name)
+        if: status = 0
+            value := lmx_graph_select_binding(g, code, name, @ row, @ held, @ declared, 0, @ status)
+        if: status = 0 && value = 0 && held = 0
+            status := 3
+        if: status = 0 && held != 0 && held\present = 0
+            status := 5
+        if: status = 0 && row != 0 && (row\loaded & 1) = 0 && lmx_graph_deferred_kind(g, (cast: (@) row\cell)) = 0
+            status := 5
         j := j + 1U
     return: status
 

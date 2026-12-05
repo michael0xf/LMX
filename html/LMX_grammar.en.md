@@ -120,6 +120,15 @@ plainName
 
 The name includes the entire **token**, including its enclosing backticks. Thus bare `x` and exact `` `x` `` are different names, and two backticks alone form a two-byte name. A doubled internal backtick also retains both characters.
 
+```lmx
+Names:
+    x: first
+    `x`: second
+    `x y`: third
+```
+
+`Names` contains three Frames with different heads. The third head is one exact name containing a space; its body contains only the atom `third`.
+
 Case, Unicode, spaces and line breaks remain as written. A backslash inside the name is an ordinary character. The closing backtick is required; the character with code 0 is not allowed in a name.
 
 The structural grammar has no reserved names: `node` is parsed in the same way as `field`. Semantics determines a name's meaning during execution; this section determines its spelling and boundaries.
@@ -186,6 +195,15 @@ For example, here N = 4 and the value is `hello`:
 ```lmx
 text: """"hello""""
 ```
+
+With the same N = 4, an interior run of five quotes contributes four quotes to the value:
+
+```lmx
+text: """"a"""""b""""
+text: ''''a'''''b''''
+```
+
+The values are `a""""b` and `a''''b`. In both cases, only the four-quote run after `b` closes the literal.
 
 To begin the text with quotes of the same kind, choose a different delimiter; otherwise those quotes become part of the opening run. Both forms allow quotes of the other kind to be written freely:
 
@@ -496,6 +514,16 @@ print: count # current count
 
 `%` after indentation disables an item and its vertical body while retaining them in the graph. Space after `%` is optional. The disabled fragment must remain grammatically valid: levels, brackets and literals follow the ordinary rules.
 
+```lmx
+% Draft:
+    title: "Draft"
+    pages: 12
+Published:
+    title: "First edition"
+```
+
+The `%` applies to `Draft` together with its two nested lines. `Published` begins at the same level as `Draft`, outside the disabled fragment.
+
 A pure column-zero line of N asterisks, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it. Only trailing spaces or tabs are allowed on those fences. Inside, any characters are allowed, including the character with code 0; brackets and indentation remain text. A word of M asterisks, where M > N, loses one character: M − 1 remain, and the word stays content. Shorter runs are kept in full. Fences do not nest; a closing fence is required.
 
 Within a Mix document, the closing `}` ends a line comment. Consequently `{#)}` is valid: the `)` is comment text and `}` closes the local document.
@@ -631,6 +659,53 @@ At the current structural level, the colon matches the nearest question mark tha
 
 The same rule applies inside square brackets: in `values[flag ? 1 : 2:6]`, the first colon completes the conditional part and the second separates slice fields. Further slice forms appear [below](#array-slices).
 
+<a id="custom-operator-example"></a>
+### 3.6 A user-defined operator
+
+The following example demonstrates **Expression evaluation**. The method `addPercent` increases the left value by the percentage on the right. Its parent Structure `Percent` holds the argument fields and result description — the method's **DATA**. Its child Structure `addPercent` contains the executable body — **CODE**:
+
+```lmx
+Percent:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY sys\priority("+")
+    return: int
+    addPercent:
+        return: \left + \left * \right / 100
+
+Example:
+    return: int
+    run:
+        return: 200 Percent\addPercent 5 * 2
+```
+
+The fields `left` and `right` receive pointers to operands of type `int`; `\left` and `\right` read their values. `depth` is provided for the `.(d)` modifier; no modifier is supplied here. The `PRIORITY` constant gives the method the same precedence as `+`, so the right operand of `addPercent` is the result of `5 * 2`, or `10`.
+
+`Example\run()` returns **220**: `200 + 200 * 10 / 100`. In the expression, `Percent\addPercent` selects the method defined above with its DATA. The rules for recognizing this form are covered in [user-defined operator semantics](LMX_semantics.en.md#operand-receiver).
+
+<a id="linked-expression-blocks"></a>
+### 3.7 An expression built from named blocks
+
+Links to Structures let an expression be assembled from blocks. Bare `Width`, `Height` and `Area` in this example are **links of type `lmx`**. During Expression evaluation, each link forms its own subgroup:
+
+```lmx
+Width: 8 + 2
+
+Height: 3 + 1
+
+Area: Width * Height
+
+Calculation:
+    return: int
+    run:
+        return: 2 * Area + 5
+```
+
+`Area` combines the `Width` and `Height` blocks through multiplication. The expression in `Calculation\run()` groups as `2 * ((8 + 2) * (3 + 1)) + 5` and yields **85**. The inner groups produce `10` and `4`, then `Area` produces `40`.
+
+The graph retains the written Structures and the links between them. The grouping above describes runtime Expression evaluation. A bare block name supplies an `lmx` link; `@Area` would supply an ordinary pointer to the entire Structure. See [grouping semantics](LMX_semantics.en.md#expression-structural-grouping) and [`lmx` links](LMX_semantics.en.md#lmx-link) for details.
+
 <a id="paths"></a>
 ## 4. Composite heads
 
@@ -743,6 +818,20 @@ Struct: (a b c) (a b d) (a b c d)
 
 Each line gives `Struct` a body containing three anonymous Structures of lengths 3, 3 and 4. The grammar retains these lengths. Requirements for using such data as an Array initializer are explained in [Array semantics](LMX_semantics.en.md#arrays).
 
+All four body forms can be combined inside a square region:
+
+```lmx
+[
+    round(1 2)
+    short: 3 4
+    block:
+        5 6
+    [7 8]
+]
+```
+
+There are four fields: the Frames `round`, `short` and `block`, followed by an anonymous square Structure. Each of these four Structures contains two numeric fields. The graph retains their boundaries and the written form of each body.
+
 An ordinary nonblank line break inside a continuing bounded form adds no group boundary. A change in source level follows the common nesting rules from the [section on levels](#levels).
 
 ### 5.5 Index suffixes
@@ -824,6 +913,21 @@ s\[myIndex()]field
 
 In the last two lines, the square region and the name `field` belong to one path step. The bracket contents are a complete source form: `myIndex()` is retained as a Frame. How the index selects a field occurrence is described in the [semantics of paths](LMX_semantics.en.md#graph-field-occurrences).
 
+An occurrence index distinguishes repeated names in data:
+
+```lmx
+Record:
+    int: x 10
+    int: y 20
+    int: x 30
+end: Record
+
+Record\[0]x
+Record\[1]x
+```
+
+`Record` retains both `x` fields and the `y` field between them. `[0]x` and `[1]x` specify the first and second occurrences of the name `x`: the index counts fields with that name. In each path, the square region and `x` form one step.
+
 Adjacent square suffixes and backslash-separated steps have different boundaries: `s[i][j]` and `s[i]\[j]` are retained differently in the graph. The prefix forms `@x` and `\x` also differ from the path `x\field` in their position relative to the name.
 
 ### 6.2 Colons and operator symbols
@@ -875,6 +979,16 @@ The document end completes short and vertical forms. Open brackets, quotes, and 
 Parsing retains field order, nesting, heads, written boundaries, comments and Mix markup. This representation can be used to reconstruct the source form.
 
 The terminal primitive field `int: value 5` retains the name `value` and the pair `{int 5}`. `int: value other` retains its full structural form. The compact primitive record is described under [value representation](LMX_semantics.en.md#type-reference-layout).
+
+```lmx
+Plain:
+    int: value 5
+
+Structured:
+    int: value other
+```
+
+In `Plain`, the name `value` is linked to the pair `{int 5}`: the written `int` remains part of the data. `Structured` contains a complete Frame headed by `int`, with two fields, `value` and `other`. In both cases, the graph can reconstruct the entire written form.
 
 <a id="foreign"></a>
 ### 7.3 Compact heads with dots

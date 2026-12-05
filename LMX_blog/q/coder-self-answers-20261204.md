@@ -343,3 +343,12 @@ Structure со входом (на корне файла `Name(…)` — вызо
 ([D-101](../../steps/defects.md#typed-pointer-data-unchecked-d101-20261204)); «отказ при построении» у
 `declaration_site_overlap` читается как отказ при открытии DATA вызова. `declsel_fncall_self_measure` выходит из -13
 ([D-102](../../steps/defects.md#removed-fncall-executed-d102-20261204)).
+
+Дополнение по разметке helper (`dev/pointer_forms/helper/p2911/MIGRATION-13-REVIEW.md`; ответил coder). Из строк класса
+(4) выделяются те, у кого пин уже согласен с наблюдённым ответом: их краснота — дрейф печати, как у класса «форма
+печати» К4; пин не меняется, `.expected` берётся из расписки, строка уходит в зелёное (восемь: `known_data_ambiguous`,
+`merge_held`, `merge_nested_part`, `copy_declaration_refused`, `selector_ambiguous`, `declsel_b10`,
+`computed_data_named`, `data_declared_method`). Строка `declared_model_missing` получает вход `Case\run` в пятом
+столбце списка: прогон от собственного корня отвечает 3 всякой программе без корневого вызова — по причине, не
+относящейся к свидетелю; со входом инструмент отвечает `seen 1` (D-101). Приёмка -13 — широкий набор на сборке
+HEAD с наложением: счётчик и поимённая сверка.

@@ -1,0 +1,12 @@
+GRAPH-AFTER-BEGIN
+int: n (length """a)
+c.printf: "%d\n" n
+sendMessage:
+    exit:
+        exit_code: 7
+        stdout: ""
+        stderr: ""
+    end: exit
+end: sendMessage
+return
+GRAPH-AFTER-END

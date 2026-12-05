@@ -1,0 +1,601 @@
+frontend	generation	tier-or-route	host	unit	rc	secs	result	detail (first refusal)
+codex:sol-k3s-build-14/sol-k3sj-feh01	8c60899acde4661f	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-k3s-build-14/sol-k3sj-feh01	8c60899acde4661f	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:3263:26: unknown type |l2trans detail: frame=@c.LmP0Field |
+codex:sol-m14-field-values-01/codex-k3-typed-feh01	56f3058fe525046e	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/codex-k3-typed-feh01	56f3058fe525046e	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:3263:26: unknown type |l2trans detail: frame=@c.LmP0Field |
+codex:sol-m14-field-values-01/codex-numeric-s2126d-feh01	39706a0e340b712b	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/codex-numeric-s2126d-feh01	39706a0e340b712b	FAST	win	p0_parser	1	1	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:3263:26: unknown type |l2trans detail: frame=@c.LmP0Field |
+codex:sol-m14-field-values-01/codex-path-s2126c-feh01	0bf9d8433257dfa4	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/codex-path-s2126c-feh01	0bf9d8433257dfa4	FAST	win	p0_parser	1	1	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:3263:26: unknown type |l2trans detail: frame=@c.LmP0Field |
+codex:sol-m14-field-values-01/codex-s2126br2-feh01	2adbb12f6bfc2b82	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/codex-s2126br2-feh01	2adbb12f6bfc2b82	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:3263:26: unknown type |l2trans detail: frame=@c.LmP0Field |
+codex:sol-m14-field-values-01/codex-w3-s2126i-feh01	ae92b973c49e8e6a	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/codex-w3-s2126i-feh01	ae92b973c49e8e6a	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:3263:26: unknown type |l2trans detail: frame=@c.LmP0Field |
+codex:sol-m14-field-values-01/codex-w4-s2126j-feh01	11d9e81097588822	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/codex-w4-s2126j-feh01	11d9e81097588822	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:3263:26: unknown type |l2trans detail: frame=@c.LmP0Field |
+codex:sol-m14-field-values-01/fable-9a-feh01	d7a8db3b643023fd	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/fable-9a-feh01	d7a8db3b643023fd	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/fable-b3-feh01	cfbf530f49259f7c	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/fable-b3-feh01	cfbf530f49259f7c	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/fable-b4-feh01	9772e0000d5f85c5	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/fable-b4-feh01	9772e0000d5f85c5	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/fable-e6-feh01	800016b7c08df3ac	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/fable-e6-feh01	800016b7c08df3ac	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/fable-k1a-feh01	a7a494504b867098	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/fable-k1a-feh01	a7a494504b867098	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/fable-k1b2-feh01	f0b6c521c4bfea4d	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/fable-k1b2-feh01	f0b6c521c4bfea4d	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:3263:26: unknown type |l2trans detail: frame=@c.LmP0Field |
+codex:sol-m14-field-values-01/fable-kw-feh01	e48265363dce8683	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/fable-kw-feh01	e48265363dce8683	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/fable-p157-feh01	14e02a7068bf0853	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/fable-p157-feh01	14e02a7068bf0853	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:3263:26: unknown type |l2trans detail: frame=@c.LmP0Field |
+codex:sol-m14-field-values-01/fable-p4-feh01	4e95f91904e48003	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/fable-p4-feh01	4e95f91904e48003	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/fable-p7-feh01	2742763e9f285ff9	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/fable-p7-feh01	2742763e9f285ff9	FAST	win	p0_parser	1	1	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/fable-s2126a-feh01	33950d88b73d63a1	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/fable-s2126a-feh01	33950d88b73d63a1	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:3263:26: unknown type |l2trans detail: frame=@c.LmP0Field |
+codex:sol-m14-field-values-01/fable-s3-feh01	37cffd0111672cf4	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/fable-s3-feh01	37cffd0111672cf4	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/fable-s33-feh01	00f091ee45813c5f	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/fable-s33-feh01	00f091ee45813c5f	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/fable-s36-feh01	467bde09feb939bd	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/fable-s36-feh01	467bde09feb939bd	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:3263:26: unknown type |l2trans detail: frame=@c.LmP0Field |
+codex:sol-m14-field-values-01/fable-s36b-feh01	ebc3181d7a81088b	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/fable-s36b-feh01	ebc3181d7a81088b	FAST	win	p0_parser	1	1	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:3263:26: unknown type |l2trans detail: frame=@c.LmP0Field |
+codex:sol-m14-field-values-01/fable-s4-feh01	aa4b75fbbf84c600	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/fable-s4-feh01	aa4b75fbbf84c600	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/fable-s5-feh01	89ee544b813d1dd8	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/fable-s5-feh01	89ee544b813d1dd8	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/opus-k1b2-e1-feh01	b25d37531f5435eb	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/opus-k1b2-e1-feh01	b25d37531f5435eb	FAST	win	p0_parser	1	1	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:3263:26: unknown type |l2trans detail: frame=@c.LmP0Field |
+codex:sol-m14-field-values-01/opus-s5b-feh01	29ec30465d89090c	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/opus-s5b-feh01	29ec30465d89090c	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/opus-s5f-feh01	4f7fdf80abcd3112	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/opus-s5f-feh01	4f7fdf80abcd3112	FAST	win	p0_parser	1	1	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/opus-s5g-feh01	6ce7521653d3f159	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/opus-s5g-feh01	6ce7521653d3f159	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/opus-s5j-feh01	9fa5b84c64f15a7c	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/opus-s5j-feh01	9fa5b84c64f15a7c	FAST	win	p0_parser	1	1	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/opus-s5m-feh01	69f8d00ee4e77924	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/opus-s5m-feh01	69f8d00ee4e77924	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/opus-w23k-e1-feh01	db2b3cd90467afc8	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/opus-w23k-e1-feh01	db2b3cd90467afc8	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/son-a-feh01	1e94e54205a748fc	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/son-a-feh01	1e94e54205a748fc	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/son-b-feh01	4a4cd937c21fdd71	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/son-b-feh01	4a4cd937c21fdd71	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/sonnet-21-7g-feh01	997bbef73c6eca58	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/sonnet-21-7g-feh01	997bbef73c6eca58	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/sonnet-21-7j-feh01	61c7cf332ecb4628	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/sonnet-21-7j-feh01	61c7cf332ecb4628	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/sonnet-23-3a-feh01	bfec4ab2e2cb1e55	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/sonnet-23-3a-feh01	bfec4ab2e2cb1e55	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+codex:sol-m14-field-values-01/sonnet-23-6a-feh01	f91f7db8a21e8b69	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/sonnet-23-6a-feh01	f91f7db8a21e8b69	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:3263:26: unknown type |l2trans detail: frame=@c.LmP0Field |
+codex:sol-m14-field-values-01/sonnet-23-6b-feh01	77f3e12d38d7f227	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/sonnet-23-6b-feh01	77f3e12d38d7f227	FAST	win	p0_parser	1	1	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:3263:26: unknown type |l2trans detail: frame=@c.LmP0Field |
+codex:sol-m14-field-values-01/sonnet-9a8-feh01	8235242c958154a3	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+codex:sol-m14-field-values-01/sonnet-9a8-feh01	8235242c958154a3	FAST	win	p0_parser	1	0	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:12:33: unknown type |l2trans detail: frame=c.LmP0Document@ |
+opt-seed:seed-linux-07ca67a80e5d/opus-seed-feh01	04448397e83cecb2	FAST	elf	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+opt-seed:seed-linux-07ca67a80e5d/opus-seed-feh01	04448397e83cecb2	FAST	elf	lmx_graph	1	5	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method|l2trans detail: frame=int_converter|
+opt-seed:seed-linux-07ca67a80e5d/opus-seed-feh01	04448397e83cecb2	FAST	elf	p0_parser	0	21	PASS	out 1125590B
+opt:stage-linux-s5-02/opus-linux-s5-02-feh01	db8b3cd5fa59fe6d	FAST	elf	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+opt:stage-linux-s5-02/opus-linux-s5-02-feh01	db8b3cd5fa59fe6d	FAST	elf	lmx_graph	1	4	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method|l2trans detail: frame=int_converter|
+opt:stage-linux-s5-02/opus-linux-s5-02-feh01	db8b3cd5fa59fe6d	FAST	elf	p0_parser	0	19	PASS	out 1125590B
+opt:stage-linux-s5-10/opus-linux-s5-10-feh01	1681a3eb705f8045	FAST	elf	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+opt:stage-linux-s5-10/opus-linux-s5-10-feh01	1681a3eb705f8045	FAST	elf	lmx_graph	1	4	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method|l2trans detail: frame=int_converter|
+opt:stage-linux-s5-10/opus-linux-s5-10-feh01	1681a3eb705f8045	FAST	elf	p0_parser	0	19	PASS	out 1125590B
+opt:stage-linux-s5-12/opus-linux-s5-12-feh01	a4c639b6a41eee6d	FAST	elf	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+opt:stage-linux-s5-12/opus-linux-s5-12-feh01	a4c639b6a41eee6d	FAST	elf	lmx_graph	1	4	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method|l2trans detail: frame=int_converter|
+opt:stage-linux-s5-12/opus-linux-s5-12-feh01	a4c639b6a41eee6d	FAST	elf	p0_parser	0	18	PASS	out 1125590B
+opt:stage-linux-s5-13/opus-linux-s5-13-feh01	b728145453862f5f	FAST	elf	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+opt:stage-linux-s5-13/opus-linux-s5-13-feh01	b728145453862f5f	FAST	elf	lmx_graph	1	4	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method|l2trans detail: frame=int_converter|
+opt:stage-linux-s5-13/opus-linux-s5-13-feh01	b728145453862f5f	FAST	elf	p0_parser	0	20	PASS	out 1125590B
+opt:stage-linux-s5-14-g2/opus-linux-s5-14-g2-feh01	407fb6402c5f3f26	FULL	elf	l1_backend_emit	0	2	PASS	out 433473B
+opt:stage-linux-s5-14-g2/opus-linux-s5-14-g2-feh01	407fb6402c5f3f26	FULL	elf	l1_backend_state_helpers	0	1	PASS	out 182253B
+opt:stage-linux-s5-14-g2/opus-linux-s5-14-g2-feh01	407fb6402c5f3f26	FULL	elf	l1_backend_text	0	0	PASS	out 187310B
+opt:stage-linux-s5-14-g2/opus-linux-s5-14-g2-feh01	407fb6402c5f3f26	FULL	elf	l2_graph_build	1	1	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/l2_graph_build.lm2:1022:1: a machine function reads a name of its unit: it has no unit|l2trans detail: frame=fn|
+opt:stage-linux-s5-14-g2/opus-linux-s5-14-g2-feh01	407fb6402c5f3f26	corrected	elf	l2_graph_build	0	1	PASS	out 290728B
+opt:stage-linux-s5-14-g2/opus-linux-s5-14-g2-feh01	407fb6402c5f3f26	FULL	elf	l2_graph_emit	0	2	PASS	out 468262B
+opt:stage-linux-s5-14-g2/opus-linux-s5-14-g2-feh01	407fb6402c5f3f26	FULL	elf	l2_graph_tool	0	2	PASS	out 226284B
+opt:stage-linux-s5-14-g2/opus-linux-s5-14-g2-feh01	407fb6402c5f3f26	FULL	elf	lmx_fixed	0	65	PASS	out 2924237B
+opt:stage-linux-s5-14-g2/opus-linux-s5-14-g2-feh01	407fb6402c5f3f26	FULL	elf	lmx_graph	1	4	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method|l2trans detail: frame=int_converter|
+opt:stage-linux-s5-14-g2/opus-linux-s5-14-g2-feh01	407fb6402c5f3f26	corrected	elf	lmx_graph	0	11	PASS	out 732203B
+opt:stage-linux-s5-14-g2/opus-linux-s5-14-g2-feh01	407fb6402c5f3f26	FULL	elf	lmx_graph_run	1	75	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph_run.lm2:3055:1: a machine function reads a name of its unit: it has no unit|l2trans detail: frame=fn|
+opt:stage-linux-s5-14-g2/opus-linux-s5-14-g2-feh01	407fb6402c5f3f26	corrected	elf	lmx_graph_run	0	112	PASS	out 2075545B
+opt:stage-linux-s5-14-g2/opus-linux-s5-14-g2-feh01	407fb6402c5f3f26	FULL	elf	lmx_walk_values	0	39	PASS	out 1182637B
+opt:stage-linux-s5-14-g2/opus-linux-s5-14-g2-feh01	407fb6402c5f3f26	FULL	elf	lmxtool_methods	1	109	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/tools/lmxtool_methods.lm2:1233:9: a reference where a number is asked|l2trans detail: atom=pe 0|
+opt:stage-linux-s5-14-g2/opus-linux-s5-14-g2-feh01	407fb6402c5f3f26	FULL	elf	p0_parser	0	18	PASS	out 1125590B
+opt:stage-linux-s5-14-g3/opus-linux-s5-14-g3-feh01	e32e37eefa44e7d5	FULL	elf	l1_backend_emit	0	2	PASS	out 433473B
+opt:stage-linux-s5-14-g3/opus-linux-s5-14-g3-feh01	e32e37eefa44e7d5	FULL	elf	l1_backend_state_helpers	0	1	PASS	out 182253B
+opt:stage-linux-s5-14-g3/opus-linux-s5-14-g3-feh01	e32e37eefa44e7d5	FULL	elf	l1_backend_text	0	1	PASS	out 187310B
+opt:stage-linux-s5-14-g3/opus-linux-s5-14-g3-feh01	e32e37eefa44e7d5	FULL	elf	l2_graph_build	1	2	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/l2_graph_build.lm2:1022:1: a machine function reads a name of its unit: it has no unit|l2trans detail: frame=fn|
+opt:stage-linux-s5-14-g3/opus-linux-s5-14-g3-feh01	e32e37eefa44e7d5	corrected	elf	l2_graph_build	0	2	PASS	out 290728B
+opt:stage-linux-s5-14-g3/opus-linux-s5-14-g3-feh01	e32e37eefa44e7d5	FULL	elf	l2_graph_emit	0	2	PASS	out 468262B
+opt:stage-linux-s5-14-g3/opus-linux-s5-14-g3-feh01	e32e37eefa44e7d5	FULL	elf	l2_graph_tool	0	2	PASS	out 226284B
+opt:stage-linux-s5-14-g3/opus-linux-s5-14-g3-feh01	e32e37eefa44e7d5	FULL	elf	lmx_fixed	0	74	PASS	out 2924237B
+opt:stage-linux-s5-14-g3/opus-linux-s5-14-g3-feh01	e32e37eefa44e7d5	FULL	elf	lmx_graph	1	6	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method|l2trans detail: frame=int_converter|
+opt:stage-linux-s5-14-g3/opus-linux-s5-14-g3-feh01	e32e37eefa44e7d5	corrected	elf	lmx_graph	0	10	PASS	out 732203B
+opt:stage-linux-s5-14-g3/opus-linux-s5-14-g3-feh01	e32e37eefa44e7d5	FULL	elf	lmx_graph_run	1	86	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph_run.lm2:3055:1: a machine function reads a name of its unit: it has no unit|l2trans detail: frame=fn|
+opt:stage-linux-s5-14-g3/opus-linux-s5-14-g3-feh01	e32e37eefa44e7d5	corrected	elf	lmx_graph_run	0	102	PASS	out 2075545B
+opt:stage-linux-s5-14-g3/opus-linux-s5-14-g3-feh01	e32e37eefa44e7d5	FULL	elf	lmx_walk_values	0	42	PASS	out 1182637B
+opt:stage-linux-s5-14-g3/opus-linux-s5-14-g3-feh01	e32e37eefa44e7d5	FULL	elf	lmxtool_methods	1	116	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/tools/lmxtool_methods.lm2:1233:9: a reference where a number is asked|l2trans detail: atom=pe 0|
+opt:stage-linux-s5-14-g3/opus-linux-s5-14-g3-feh01	e32e37eefa44e7d5	FULL	elf	p0_parser	0	19	PASS	out 1125590B
+opt:stage-linux-s5-14/opus-linux-s5-14-feh01	66df41d9ef382d99	FULL	elf	l1_backend_emit	0	2	PASS	out 433473B
+opt:stage-linux-s5-14/opus-linux-s5-14-feh01	66df41d9ef382d99	FULL	elf	l1_backend_state_helpers	0	1	PASS	out 182253B
+opt:stage-linux-s5-14/opus-linux-s5-14-feh01	66df41d9ef382d99	FULL	elf	l1_backend_text	0	0	PASS	out 187310B
+opt:stage-linux-s5-14/opus-linux-s5-14-feh01	66df41d9ef382d99	FULL	elf	l2_graph_build	1	1	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/l2_graph_build.lm2:1022:1: a machine function reads a name of its unit: it has no unit|l2trans detail: frame=fn|
+opt:stage-linux-s5-14/opus-linux-s5-14-feh01	66df41d9ef382d99	corrected	elf	l2_graph_build	0	2	PASS	out 290728B
+opt:stage-linux-s5-14/opus-linux-s5-14-feh01	66df41d9ef382d99	FULL	elf	l2_graph_emit	0	4	PASS	out 468262B
+opt:stage-linux-s5-14/opus-linux-s5-14-feh01	66df41d9ef382d99	FULL	elf	l2_graph_tool	0	2	PASS	out 226284B
+opt:stage-linux-s5-14/opus-linux-s5-14-feh01	66df41d9ef382d99	FULL	elf	lmx_fixed	0	107	PASS	out 2924237B
+opt:stage-linux-s5-14/opus-linux-s5-14-feh01	66df41d9ef382d99	FULL	elf	lmx_graph	1	4	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method|l2trans detail: frame=int_converter|
+opt:stage-linux-s5-14/opus-linux-s5-14-feh01	66df41d9ef382d99	corrected	elf	lmx_graph	0	11	PASS	out 732203B
+opt:stage-linux-s5-14/opus-linux-s5-14-feh01	66df41d9ef382d99	FULL	elf	lmx_graph_run	1	77	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph_run.lm2:3055:1: a machine function reads a name of its unit: it has no unit|l2trans detail: frame=fn|
+opt:stage-linux-s5-14/opus-linux-s5-14-feh01	66df41d9ef382d99	corrected	elf	lmx_graph_run	0	98	PASS	out 2075545B
+opt:stage-linux-s5-14/opus-linux-s5-14-feh01	66df41d9ef382d99	FULL	elf	lmx_walk_values	0	40	PASS	out 1182637B
+opt:stage-linux-s5-14/opus-linux-s5-14-feh01	66df41d9ef382d99	FULL	elf	lmxtool_methods	1	110	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/tools/lmxtool_methods.lm2:1233:9: a reference where a number is asked|l2trans detail: atom=pe 0|
+opt:stage-linux-s5-14/opus-linux-s5-14-feh01	66df41d9ef382d99	FULL	elf	p0_parser	0	20	PASS	out 1125590B
+opt:stage-linux-s5-15-g2/opus-linux-s5-15-g2-feh01	6ace9408138748df	FULL	elf	l1_backend_emit	0	3	PASS	out 433473B
+opt:stage-linux-s5-15-g2/opus-linux-s5-15-g2-feh01	6ace9408138748df	FULL	elf	l1_backend_state_helpers	0	1	PASS	out 182253B
+opt:stage-linux-s5-15-g2/opus-linux-s5-15-g2-feh01	6ace9408138748df	FULL	elf	l1_backend_text	0	1	PASS	out 187310B
+opt:stage-linux-s5-15-g2/opus-linux-s5-15-g2-feh01	6ace9408138748df	FULL	elf	l2_graph_build	1	1	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/l2_graph_build.lm2:1022:1: a machine function reads a name of its unit: it has no unit|l2trans detail: frame=fn|
+opt:stage-linux-s5-15-g2/opus-linux-s5-15-g2-feh01	6ace9408138748df	corrected	elf	l2_graph_build	0	1	PASS	out 290728B
+opt:stage-linux-s5-15-g2/opus-linux-s5-15-g2-feh01	6ace9408138748df	FULL	elf	l2_graph_emit	0	3	PASS	out 468262B
+opt:stage-linux-s5-15-g2/opus-linux-s5-15-g2-feh01	6ace9408138748df	FULL	elf	l2_graph_tool	0	1	PASS	out 226284B
+opt:stage-linux-s5-15-g2/opus-linux-s5-15-g2-feh01	6ace9408138748df	FULL	elf	lmx_fixed	0	101	PASS	out 2924237B
+opt:stage-linux-s5-15-g2/opus-linux-s5-15-g2-feh01	6ace9408138748df	FULL	elf	lmx_graph	1	4	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method|l2trans detail: frame=int_converter|
+opt:stage-linux-s5-15-g2/opus-linux-s5-15-g2-feh01	6ace9408138748df	corrected	elf	lmx_graph	0	11	PASS	out 732203B
+opt:stage-linux-s5-15-g2/opus-linux-s5-15-g2-feh01	6ace9408138748df	FULL	elf	lmx_graph_run	1	73	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph_run.lm2:3055:1: a machine function reads a name of its unit: it has no unit|l2trans detail: frame=fn|
+opt:stage-linux-s5-15-g2/opus-linux-s5-15-g2-feh01	6ace9408138748df	corrected	elf	lmx_graph_run	0	108	PASS	out 2075545B
+opt:stage-linux-s5-15-g2/opus-linux-s5-15-g2-feh01	6ace9408138748df	FULL	elf	lmx_walk_values	0	41	PASS	out 1182637B
+opt:stage-linux-s5-15-g2/opus-linux-s5-15-g2-feh01	6ace9408138748df	FULL	elf	lmxtool_methods	1	113	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/tools/lmxtool_methods.lm2:1233:9: a reference where a number is asked|l2trans detail: atom=pe 0|
+opt:stage-linux-s5-15-g2/opus-linux-s5-15-g2-feh01	6ace9408138748df	FULL	elf	p0_parser	0	19	PASS	out 1125590B
+opt:stage-linux-str02/opus-linux-str02-feh01	e7a1c938b9c1779d	FAST	elf	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+opt:stage-linux-str02/opus-linux-str02-feh01	e7a1c938b9c1779d	FAST	elf	p0_parser	1	7	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:230:25: unsupported body|l2trans detail: atom='\r'|
+opt:stage-linux-str03/opus-linux-str03-feh01	264d958b9a338a57	FAST	elf	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+opt:stage-linux-str03/opus-linux-str03-feh01	264d958b9a338a57	FAST	elf	p0_parser	1	7	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:230:25: unsupported body|l2trans detail: atom='\r'|
+opt:stage-linux-str06/opus-linux-str06-feh01	20c07c85513538e6	FAST	elf	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+opt:stage-linux-str06/opus-linux-str06-feh01	20c07c85513538e6	FAST	elf	lmx_graph	1	4	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method|l2trans detail: frame=int_converter|
+opt:stage-linux-str06/opus-linux-str06-feh01	20c07c85513538e6	FAST	elf	p0_parser	0	20	PASS	out 1125590B
+opt:stage-linux-str07/opus-linux-str07-feh01	bac5f8ae140b1a4c	FAST	elf	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+opt:stage-linux-str07/opus-linux-str07-feh01	bac5f8ae140b1a4c	FAST	elf	lmx_graph	1	5	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method|l2trans detail: frame=int_converter|
+opt:stage-linux-str07/opus-linux-str07-feh01	bac5f8ae140b1a4c	FAST	elf	p0_parser	0	20	PASS	out 1125590B
+opt:stage-linux-str08/opus-linux-str08-feh01	a9c3f859c5868959	FAST	elf	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+opt:stage-linux-str08/opus-linux-str08-feh01	a9c3f859c5868959	FAST	elf	lmx_graph	1	4	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method|l2trans detail: frame=int_converter|
+opt:stage-linux-str08/opus-linux-str08-feh01	a9c3f859c5868959	FAST	elf	p0_parser	0	18	PASS	out 1125590B
+opt:stage-linux-str09/opus-linux-str09-feh01	a5af482ae8bd0c8f	FAST	elf	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+opt:stage-linux-str09/opus-linux-str09-feh01	a5af482ae8bd0c8f	FAST	elf	lmx_graph	1	4	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method|l2trans detail: frame=int_converter|
+opt:stage-linux-str09/opus-linux-str09-feh01	a5af482ae8bd0c8f	FAST	elf	p0_parser	0	19	PASS	out 1125590B
+opt:stage-linux-str10/opus-linux-str10-feh01	ee5aa45de740d8fd	FULL	elf	l1_backend_emit	0	2	PASS	out 433473B
+opt:stage-linux-str10/opus-linux-str10-feh01	ee5aa45de740d8fd	FULL	elf	l1_backend_state_helpers	0	1	PASS	out 182253B
+opt:stage-linux-str10/opus-linux-str10-feh01	ee5aa45de740d8fd	FULL	elf	l1_backend_text	0	1	PASS	out 187310B
+opt:stage-linux-str10/opus-linux-str10-feh01	ee5aa45de740d8fd	FULL	elf	l2_graph_build	1	2	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/l2_graph_build.lm2:1022:1: a machine function reads a name of its unit: it has no unit|l2trans detail: frame=fn|
+opt:stage-linux-str10/opus-linux-str10-feh01	ee5aa45de740d8fd	corrected	elf	l2_graph_build	0	2	PASS	out 290728B
+opt:stage-linux-str10/opus-linux-str10-feh01	ee5aa45de740d8fd	FULL	elf	l2_graph_emit	0	2	PASS	out 468262B
+opt:stage-linux-str10/opus-linux-str10-feh01	ee5aa45de740d8fd	FULL	elf	l2_graph_tool	0	2	PASS	out 226284B
+opt:stage-linux-str10/opus-linux-str10-feh01	ee5aa45de740d8fd	FULL	elf	lmx_fixed	0	70	PASS	out 2924237B
+opt:stage-linux-str10/opus-linux-str10-feh01	ee5aa45de740d8fd	FULL	elf	lmx_graph	1	6	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method|l2trans detail: frame=int_converter|
+opt:stage-linux-str10/opus-linux-str10-feh01	ee5aa45de740d8fd	corrected	elf	lmx_graph	0	12	PASS	out 732203B
+opt:stage-linux-str10/opus-linux-str10-feh01	ee5aa45de740d8fd	FULL	elf	lmx_graph_run	1	83	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph_run.lm2:3055:1: a machine function reads a name of its unit: it has no unit|l2trans detail: frame=fn|
+opt:stage-linux-str10/opus-linux-str10-feh01	ee5aa45de740d8fd	corrected	elf	lmx_graph_run	0	101	PASS	out 2075545B
+opt:stage-linux-str10/opus-linux-str10-feh01	ee5aa45de740d8fd	FULL	elf	lmx_walk_values	0	41	PASS	out 1182637B
+opt:stage-linux-str10/opus-linux-str10-feh01	ee5aa45de740d8fd	FULL	elf	lmxtool_methods	1	122	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/tools/lmxtool_methods.lm2:1233:9: a reference where a number is asked|l2trans detail: atom=pe 0|
+opt:stage-linux-str10/opus-linux-str10-feh01	ee5aa45de740d8fd	FULL	elf	p0_parser	0	19	PASS	out 1125590B
+opt:stage-linux-str11/opus-linux-str11-feh01	1cb0db0c7fd81361	FULL	elf	l1_backend_emit	0	2	PASS	out 433473B
+opt:stage-linux-str11/opus-linux-str11-feh01	1cb0db0c7fd81361	FULL	elf	l1_backend_state_helpers	0	1	PASS	out 182253B
+opt:stage-linux-str11/opus-linux-str11-feh01	1cb0db0c7fd81361	FULL	elf	l1_backend_text	0	0	PASS	out 187310B
+opt:stage-linux-str11/opus-linux-str11-feh01	1cb0db0c7fd81361	FULL	elf	l2_graph_build	1	2	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/l2_graph_build.lm2:1022:1: a machine function reads a name of its unit: it has no unit|l2trans detail: frame=fn|
+opt:stage-linux-str11/opus-linux-str11-feh01	1cb0db0c7fd81361	corrected	elf	l2_graph_build	0	2	PASS	out 290728B
+opt:stage-linux-str11/opus-linux-str11-feh01	1cb0db0c7fd81361	FULL	elf	l2_graph_emit	0	3	PASS	out 468262B
+opt:stage-linux-str11/opus-linux-str11-feh01	1cb0db0c7fd81361	FULL	elf	l2_graph_tool	0	1	PASS	out 226284B
+opt:stage-linux-str11/opus-linux-str11-feh01	1cb0db0c7fd81361	FULL	elf	lmx_fixed	0	75	PASS	out 2924237B
+opt:stage-linux-str11/opus-linux-str11-feh01	1cb0db0c7fd81361	FULL	elf	lmx_graph	1	4	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method|l2trans detail: frame=int_converter|
+opt:stage-linux-str11/opus-linux-str11-feh01	1cb0db0c7fd81361	corrected	elf	lmx_graph	0	11	PASS	out 732203B
+opt:stage-linux-str11/opus-linux-str11-feh01	1cb0db0c7fd81361	FULL	elf	lmx_graph_run	1	70	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph_run.lm2:3055:1: a machine function reads a name of its unit: it has no unit|l2trans detail: frame=fn|
+opt:stage-linux-str11/opus-linux-str11-feh01	1cb0db0c7fd81361	corrected	elf	lmx_graph_run	0	109	PASS	out 2075545B
+opt:stage-linux-str11/opus-linux-str11-feh01	1cb0db0c7fd81361	FULL	elf	lmx_walk_values	0	39	PASS	out 1182637B
+opt:stage-linux-str11/opus-linux-str11-feh01	1cb0db0c7fd81361	FULL	elf	lmxtool_methods	1	121	REFUSED	l2trans error: /mnt/c/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/tools/lmxtool_methods.lm2:1233:9: a reference where a number is asked|l2trans detail: atom=pe 0|
+opt:stage-linux-str11/opus-linux-str11-feh01	1cb0db0c7fd81361	FULL	elf	p0_parser	0	18	PASS	out 1125590B
+win-seed:a4e-check/opus-seed-feh01	5e0fb69273e4e1a6	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win-seed:a4e-check/opus-seed-feh01	5e0fb69273e4e1a6	FAST	win	lmx_graph	1	6	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win-seed:a4e-check/opus-seed-feh01	5e0fb69273e4e1a6	FAST	win	p0_parser	0	26	PASS	out 1125480B
+win-seed:seed-b929b387027f/opus-seed-feh01	6a09994d92d98bb6	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win-seed:seed-b929b387027f/opus-seed-feh01	6a09994d92d98bb6	corrected	win	l2_graph_build	0	2	PASS	out 290713B
+win-seed:seed-b929b387027f/opus-seed-feh01	6a09994d92d98bb6	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win-seed:seed-b929b387027f/opus-seed-feh01	6a09994d92d98bb6	corrected	win	lmx_graph	0	11	PASS	out 732048B
+win-seed:seed-b929b387027f/opus-seed-feh01	6a09994d92d98bb6	corrected	win	lmx_graph_run	0	111	PASS	out 2075115B
+win-seed:seed-b929b387027f/opus-seed-feh01	6a09994d92d98bb6	FAST	win	p0_parser	0	18	PASS	out 1125480B
+win-seed:seed-build/seed-b929b387027f/opus-seed-feh01	6a09994d92d98bb6	FULL	win	l1_backend_emit	0	2	PASS	out 433473B
+win-seed:seed-build/seed-b929b387027f/opus-seed-feh01	6a09994d92d98bb6	FULL	win	l1_backend_state_helpers	0	0	PASS	out 182193B
+win-seed:seed-build/seed-b929b387027f/opus-seed-feh01	6a09994d92d98bb6	FULL	win	l1_backend_text	0	1	PASS	out 187300B
+win-seed:seed-build/seed-b929b387027f/opus-seed-feh01	6a09994d92d98bb6	FULL	win	l2_graph_build	1	1	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/l2_graph_build.lm2:1022:1: a machine function reads a name of its unit: it has no unit |l2trans detail: frame=fn |
+win-seed:seed-build/seed-b929b387027f/opus-seed-feh01	6a09994d92d98bb6	FULL	win	l2_graph_emit	0	3	PASS	out 468832B
+win-seed:seed-build/seed-b929b387027f/opus-seed-feh01	6a09994d92d98bb6	FULL	win	l2_graph_tool	0	1	PASS	out 226164B
+win-seed:seed-build/seed-b929b387027f/opus-seed-feh01	6a09994d92d98bb6	FULL	win	lmx_fixed	0	45	PASS	out 2996774B
+win-seed:seed-build/seed-b929b387027f/opus-seed-feh01	6a09994d92d98bb6	FULL	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win-seed:seed-build/seed-b929b387027f/opus-seed-feh01	6a09994d92d98bb6	FULL	win	lmx_graph_run	1	67	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph_run.lm2:3055:1: a machine function reads a name of its unit: it has no unit |l2trans detail: frame=fn |
+win-seed:seed-build/seed-b929b387027f/opus-seed-feh01	6a09994d92d98bb6	FULL	win	lmx_walk_values	0	24	PASS	out 1182127B
+win-seed:seed-build/seed-b929b387027f/opus-seed-feh01	6a09994d92d98bb6	FULL	win	lmxtool_methods	1	48	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/tools/lmxtool_methods.lm2:1233:9: a reference where a number is asked |l2trans detail: atom=pe 0 |
+win-seed:seed-build/seed-b929b387027f/opus-seed-feh01	6a09994d92d98bb6	FULL	win	p0_parser	0	15	PASS	out 1125480B
+win-seed:seed-e4b7b6f56d37/opus-seed-feh01	af83ae6540151fc3	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win-seed:seed-e4b7b6f56d37/opus-seed-feh01	af83ae6540151fc3	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win-seed:seed-e4b7b6f56d37/opus-seed-feh01	af83ae6540151fc3	FAST	win	p0_parser	0	26	PASS	out 1125480B
+win-seed:seed-ed2671748f01/opus-seed-feh01	608195741e3d271d	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win-seed:seed-ed2671748f01/opus-seed-feh01	608195741e3d271d	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win-seed:seed-ed2671748f01/opus-seed-feh01	608195741e3d271d	FAST	win	p0_parser	0	27	PASS	out 1125480B
+win-seed:seed-fa9350098a6c/opus-seed-feh01	a7e7df635f66c326	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win-seed:seed-fa9350098a6c/opus-seed-feh01	a7e7df635f66c326	FAST	win	lmx_graph	1	6	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win-seed:seed-fa9350098a6c/opus-seed-feh01	a7e7df635f66c326	FAST	win	p0_parser	0	28	PASS	out 1125480B
+win-seed:seed-regress-portable/opus-seed-feh01	500168c0fcec1e5c	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win-seed:seed-regress-portable/opus-seed-feh01	500168c0fcec1e5c	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win-seed:seed-regress-portable/opus-seed-feh01	500168c0fcec1e5c	FAST	win	p0_parser	0	26	PASS	out 1125480B
+win:stage-a2a/opus-a2a-feh01	dc797e0465718cae	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-a2a/opus-a2a-feh01	dc797e0465718cae	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-a2a/opus-a2a-feh01	dc797e0465718cae	FAST	win	p0_parser	0	22	PASS	out 1125480B
+win:stage-a3a/opus-a3a-feh01	2cfa559b5a59569f	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-a3a/opus-a3a-feh01	2cfa559b5a59569f	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-a3a/opus-a3a-feh01	2cfa559b5a59569f	FAST	win	p0_parser	0	24	PASS	out 1125480B
+win:stage-a3b/opus-a3b-feh01	b0e747579d6c0ad7	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-a3b/opus-a3b-feh01	b0e747579d6c0ad7	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-a3b/opus-a3b-feh01	b0e747579d6c0ad7	FAST	win	p0_parser	0	24	PASS	out 1125480B
+win:stage-a3c/opus-a3c-feh01	40668b9e79f1eeed	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-a3c/opus-a3c-feh01	40668b9e79f1eeed	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-a3c/opus-a3c-feh01	40668b9e79f1eeed	FAST	win	p0_parser	0	26	PASS	out 1125480B
+win:stage-a4a/opus-a4a-feh01	d87a3f4e1987dd4d	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-a4a/opus-a4a-feh01	d87a3f4e1987dd4d	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-a4a/opus-a4a-feh01	d87a3f4e1987dd4d	FAST	win	p0_parser	0	26	PASS	out 1125480B
+win:stage-a4b/opus-a4b-feh01	339c2b4348e4d716	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-a4b/opus-a4b-feh01	339c2b4348e4d716	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-a4b/opus-a4b-feh01	339c2b4348e4d716	FAST	win	p0_parser	0	25	PASS	out 1125480B
+win:stage-a4c/opus-a4c-feh01	3567e26f2307fafa	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-a4c/opus-a4c-feh01	3567e26f2307fafa	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-a4c/opus-a4c-feh01	3567e26f2307fafa	FAST	win	p0_parser	0	25	PASS	out 1125480B
+win:stage-ae02/opus-ae02-feh01	90b4daf4856a4ddb	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-ae02/opus-ae02-feh01	90b4daf4856a4ddb	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-ae02/opus-ae02-feh01	90b4daf4856a4ddb	FAST	win	p0_parser	0	26	PASS	out 1125480B
+win:stage-c1abs1/opus-c1abs1-feh01	7ef51dbb92e54f05	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-c1abs1/opus-c1abs1-feh01	7ef51dbb92e54f05	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-c1abs1/opus-c1abs1-feh01	7ef51dbb92e54f05	FAST	win	p0_parser	0	26	PASS	out 1125480B
+win:stage-c1shallow3/opus-c1shallow3-feh01	0bf3fde115fea56e	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-c1shallow3/opus-c1shallow3-feh01	0bf3fde115fea56e	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-c1shallow3/opus-c1shallow3-feh01	0bf3fde115fea56e	FAST	win	p0_parser	0	25	PASS	out 1125480B
+win:stage-c1sources1/opus-c1sources1-feh01	12dab119d11ced6e	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-c1sources1/opus-c1sources1-feh01	12dab119d11ced6e	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-c1sources1/opus-c1sources1-feh01	12dab119d11ced6e	FAST	win	p0_parser	0	25	PASS	out 1125480B
+win:stage-c3index1/opus-c3index1-feh01	7ddc417ddd671963	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-c3index1/opus-c3index1-feh01	7ddc417ddd671963	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-c3index1/opus-c3index1-feh01	7ddc417ddd671963	FAST	win	p0_parser	0	27	PASS	out 1125480B
+win:stage-c5compound2/opus-c5compound2-feh01	9c0ecea38bfb4c5b	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-c5compound2/opus-c5compound2-feh01	9c0ecea38bfb4c5b	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-c5compound2/opus-c5compound2-feh01	9c0ecea38bfb4c5b	FAST	win	p0_parser	0	25	PASS	out 1125480B
+win:stage-c5demand2/opus-c5demand2-feh01	bb9474cf2149bbee	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-c5demand2/opus-c5demand2-feh01	bb9474cf2149bbee	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-c5demand2/opus-c5demand2-feh01	bb9474cf2149bbee	FAST	win	p0_parser	0	25	PASS	out 1125480B
+win:stage-c5deref1/opus-c5deref1-feh01	b4d0b76ac1561818	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-c5deref1/opus-c5deref1-feh01	b4d0b76ac1561818	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-c5deref1/opus-c5deref1-feh01	b4d0b76ac1561818	FAST	win	p0_parser	0	24	PASS	out 1125480B
+win:stage-c5dir2/opus-c5dir2-feh01	460e6137ac7de3db	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-c5dir2/opus-c5dir2-feh01	460e6137ac7de3db	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-c5dir2/opus-c5dir2-feh01	460e6137ac7de3db	FAST	win	p0_parser	0	25	PASS	out 1125480B
+win:stage-c5form1/opus-c5form1-feh01	7e2fe7af3ee8ea9a	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-c5form1/opus-c5form1-feh01	7e2fe7af3ee8ea9a	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-c5form1/opus-c5form1-feh01	7e2fe7af3ee8ea9a	FAST	win	p0_parser	0	24	PASS	out 1125480B
+win:stage-c5joint2/opus-c5joint2-feh01	302c1738054e0c48	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-c5joint2/opus-c5joint2-feh01	302c1738054e0c48	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-c5joint2/opus-c5joint2-feh01	302c1738054e0c48	FAST	win	p0_parser	0	25	PASS	out 1125480B
+win:stage-c5joint3/opus-c5joint3-feh01	194140ad19f6dc9c	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-c5joint3/opus-c5joint3-feh01	194140ad19f6dc9c	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-c5joint3/opus-c5joint3-feh01	194140ad19f6dc9c	FAST	win	p0_parser	0	27	PASS	out 1125480B
+win:stage-c5local5/opus-c5local5-feh01	29d602ff02ca05b9	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-c5local5/opus-c5local5-feh01	29d602ff02ca05b9	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-c5local5/opus-c5local5-feh01	29d602ff02ca05b9	FAST	win	p0_parser	0	26	PASS	out 1125480B
+win:stage-c5rect2/opus-c5rect2-feh01	e2d47ab654716c68	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-c5rect2/opus-c5rect2-feh01	e2d47ab654716c68	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-c5rect2/opus-c5rect2-feh01	e2d47ab654716c68	FAST	win	p0_parser	0	26	PASS	out 1125480B
+win:stage-c5slot1/opus-c5slot1-feh01	1aaff30d9b967b1b	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-c5slot1/opus-c5slot1-feh01	1aaff30d9b967b1b	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-c5slot1/opus-c5slot1-feh01	1aaff30d9b967b1b	FAST	win	p0_parser	0	26	PASS	out 1125480B
+win:stage-c5source1/opus-c5source1-feh01	03889f3a4a3893ab	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-c5source1/opus-c5source1-feh01	03889f3a4a3893ab	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-c5source1/opus-c5source1-feh01	03889f3a4a3893ab	FAST	win	p0_parser	0	26	PASS	out 1125480B
+win:stage-c5stream3/opus-c5stream3-feh01	df63f034d5bfdc76	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-c5stream3/opus-c5stream3-feh01	df63f034d5bfdc76	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-c5stream3/opus-c5stream3-feh01	df63f034d5bfdc76	FAST	win	p0_parser	0	25	PASS	out 1125480B
+win:stage-c5unary1/opus-c5unary1-feh01	1f249fe7de034938	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-c5unary1/opus-c5unary1-feh01	1f249fe7de034938	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-c5unary1/opus-c5unary1-feh01	1f249fe7de034938	FAST	win	p0_parser	0	27	PASS	out 1125480B
+win:stage-c5value1/opus-c5value1-feh01	6fc7119f410ac317	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-c5value1/opus-c5value1-feh01	6fc7119f410ac317	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-c5value1/opus-c5value1-feh01	6fc7119f410ac317	FAST	win	p0_parser	0	26	PASS	out 1125480B
+win:stage-cfb01/opus-cfb01-feh01	2de9920171b8d5e2	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-cfb01/opus-cfb01-feh01	2de9920171b8d5e2	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-cfb01/opus-cfb01-feh01	2de9920171b8d5e2	FAST	win	p0_parser	0	26	PASS	out 1125480B
+win:stage-cfbproof03x/opus-cfbproof03x-feh01	4a62d101b60d6e37	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-cfbproof03x/opus-cfbproof03x-feh01	4a62d101b60d6e37	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-cfbproof03x/opus-cfbproof03x-feh01	4a62d101b60d6e37	FAST	win	p0_parser	0	26	PASS	out 1125480B
+win:stage-coder-ptrfix01/opus-coder-ptrfix01-feh01	cc9c827e5ff02242	FULL	win	l1_backend_emit	0	2	PASS	out 433473B
+win:stage-coder-ptrfix01/opus-coder-ptrfix01-feh01	cc9c827e5ff02242	FULL	win	l1_backend_state_helpers	0	0	PASS	out 182253B
+win:stage-coder-ptrfix01/opus-coder-ptrfix01-feh01	cc9c827e5ff02242	FULL	win	l1_backend_text	0	1	PASS	out 187310B
+win:stage-coder-ptrfix01/opus-coder-ptrfix01-feh01	cc9c827e5ff02242	FULL	win	l2_graph_build	1	1	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/l2_graph_build.lm2:1022:1: a machine function reads a name of its unit: it has no unit |l2trans detail: frame=fn |
+win:stage-coder-ptrfix01/opus-coder-ptrfix01-feh01	cc9c827e5ff02242	corrected	win	l2_graph_build	0	2	PASS	out 290728B
+win:stage-coder-ptrfix01/opus-coder-ptrfix01-feh01	cc9c827e5ff02242	FULL	win	l2_graph_emit	0	3	PASS	out 469047B
+win:stage-coder-ptrfix01/opus-coder-ptrfix01-feh01	cc9c827e5ff02242	FULL	win	l2_graph_tool	0	1	PASS	out 226284B
+win:stage-coder-ptrfix01/opus-coder-ptrfix01-feh01	cc9c827e5ff02242	FULL	win	lmx_fixed	0	102	PASS	out 2997904B
+win:stage-coder-ptrfix01/opus-coder-ptrfix01-feh01	cc9c827e5ff02242	FULL	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-coder-ptrfix01/opus-coder-ptrfix01-feh01	cc9c827e5ff02242	corrected	win	lmx_graph	0	15	PASS	out 732203B
+win:stage-coder-ptrfix01/opus-coder-ptrfix01-feh01	cc9c827e5ff02242	FULL	win	lmx_graph_run	1	133	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph_run.lm2:3055:1: a machine function reads a name of its unit: it has no unit |l2trans detail: frame=fn |
+win:stage-coder-ptrfix01/opus-coder-ptrfix01-feh01	cc9c827e5ff02242	corrected	win	lmx_graph_run	0	203	PASS	out 2075545B
+win:stage-coder-ptrfix01/opus-coder-ptrfix01-feh01	cc9c827e5ff02242	FULL	win	lmx_walk_values	0	40	PASS	out 1182637B
+win:stage-coder-ptrfix01/opus-coder-ptrfix01-feh01	cc9c827e5ff02242	FULL	win	lmxtool_methods	1	50	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/tools/lmxtool_methods.lm2:1233:9: a reference where a number is asked |l2trans detail: atom=pe 0 |
+win:stage-coder-ptrfix01/opus-coder-ptrfix01-feh01	cc9c827e5ff02242	FULL	win	p0_parser	0	23	PASS	out 1125590B
+win:stage-l14a/opus-l14a-feh01	1d99edc6fd6127b9	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-l14a/opus-l14a-feh01	1d99edc6fd6127b9	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-l14a/opus-l14a-feh01	1d99edc6fd6127b9	FAST	win	p0_parser	0	27	PASS	out 1125480B
+win:stage-l14d/opus-l14d-feh01	ee7061d068dc2ec4	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-l14d/opus-l14d-feh01	ee7061d068dc2ec4	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-l14d/opus-l14d-feh01	ee7061d068dc2ec4	FAST	win	p0_parser	0	29	PASS	out 1125480B
+win:stage-lw11a/opus-lw11a-feh01	64307e39c9649d67	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-lw11a/opus-lw11a-feh01	64307e39c9649d67	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-lw11a/opus-lw11a-feh01	64307e39c9649d67	FAST	win	p0_parser	0	20	PASS	out 1128640B
+win:stage-lw11b/opus-lw11b-feh01	8a106d5e94cc884e	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-lw11b/opus-lw11b-feh01	8a106d5e94cc884e	FAST	win	lmx_graph	1	6	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-lw11b/opus-lw11b-feh01	8a106d5e94cc884e	FAST	win	p0_parser	0	22	PASS	out 1128640B
+win:stage-lw12f/opus-lw12f-feh01	1aefef220694c106	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-lw12f/opus-lw12f-feh01	1aefef220694c106	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-lw12f/opus-lw12f-feh01	1aefef220694c106	FAST	win	p0_parser	0	21	PASS	out 1128640B
+win:stage-lw12g/opus-lw12g-feh01	102f67fc52404d5b	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-lw12g/opus-lw12g-feh01	102f67fc52404d5b	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-lw12g/opus-lw12g-feh01	102f67fc52404d5b	FAST	win	p0_parser	0	22	PASS	out 1128640B
+win:stage-lw12h/opus-lw12h-feh01	7b963c4b8f5c1bfd	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-lw12h/opus-lw12h-feh01	7b963c4b8f5c1bfd	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-lw12h/opus-lw12h-feh01	7b963c4b8f5c1bfd	FAST	win	p0_parser	0	22	PASS	out 1128640B
+win:stage-lw12i/opus-lw12i-feh01	ed96965d48a5d7e1	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-lw12i/opus-lw12i-feh01	ed96965d48a5d7e1	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-lw12i/opus-lw12i-feh01	ed96965d48a5d7e1	FAST	win	p0_parser	0	22	PASS	out 1128640B
+win:stage-lw12j/opus-lw12j-feh01	c8d2ff4b8e8ad45f	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-lw12j/opus-lw12j-feh01	c8d2ff4b8e8ad45f	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-lw12j/opus-lw12j-feh01	c8d2ff4b8e8ad45f	FAST	win	p0_parser	0	22	PASS	out 1128640B
+win:stage-lw12k/opus-lw12k-feh01	a1f87de0897e9c3c	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-lw12k/opus-lw12k-feh01	a1f87de0897e9c3c	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-lw12k/opus-lw12k-feh01	a1f87de0897e9c3c	FAST	win	p0_parser	0	19	PASS	out 1128640B
+win:stage-lw13a/opus-lw13a-feh01	32df45ab52812402	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-lw13a/opus-lw13a-feh01	32df45ab52812402	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-lw13a/opus-lw13a-feh01	32df45ab52812402	FAST	win	p0_parser	0	23	PASS	out 1128640B
+win:stage-lw13b/opus-lw13b-feh01	cf8c0a6abfc9abca	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-lw13b/opus-lw13b-feh01	cf8c0a6abfc9abca	FAST	win	lmx_graph	1	6	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-lw13b/opus-lw13b-feh01	cf8c0a6abfc9abca	FAST	win	p0_parser	0	22	PASS	out 1128640B
+win:stage-lw13c/opus-lw13c-feh01	cca082e7b11afc62	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-lw13c/opus-lw13c-feh01	cca082e7b11afc62	FAST	win	lmx_graph	1	6	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-lw13c/opus-lw13c-feh01	cca082e7b11afc62	FAST	win	p0_parser	0	23	PASS	out 1128640B
+win:stage-lw13f/opus-lw13f-feh01	f77b598ed22fa2bd	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-lw13f/opus-lw13f-feh01	f77b598ed22fa2bd	FAST	win	lmx_graph	1	6	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-lw13f/opus-lw13f-feh01	f77b598ed22fa2bd	FAST	win	p0_parser	0	22	PASS	out 1128640B
+win:stage-lw13h/opus-lw13h-feh01	6edfdb8aeeb9a622	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-lw13h/opus-lw13h-feh01	6edfdb8aeeb9a622	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-lw13h/opus-lw13h-feh01	6edfdb8aeeb9a622	FAST	win	p0_parser	0	19	PASS	out 1128640B
+win:stage-lw13j/opus-lw13j-feh01	e9a5059ebcacc57b	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-lw13j/opus-lw13j-feh01	e9a5059ebcacc57b	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-lw13j/opus-lw13j-feh01	e9a5059ebcacc57b	FAST	win	p0_parser	0	19	PASS	out 1128640B
+win:stage-lw13k/opus-lw13k-feh01	8ff5cb02ce313761	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-lw13k/opus-lw13k-feh01	8ff5cb02ce313761	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-lw13k/opus-lw13k-feh01	8ff5cb02ce313761	FAST	win	p0_parser	0	20	PASS	out 1128640B
+win:stage-lw13l/opus-lw13l-feh01	b8ec8d002e63e226	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-lw13l/opus-lw13l-feh01	b8ec8d002e63e226	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-lw13l/opus-lw13l-feh01	b8ec8d002e63e226	FAST	win	p0_parser	0	19	PASS	out 1128640B
+win:stage-lw13m/opus-lw13m-feh01	8fa034373d0e0173	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-lw13m/opus-lw13m-feh01	8fa034373d0e0173	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-lw13m/opus-lw13m-feh01	8fa034373d0e0173	FAST	win	p0_parser	0	20	PASS	out 1128640B
+win:stage-lw13n/opus-lw13n-feh01	94372d8249661cc8	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-lw13n/opus-lw13n-feh01	94372d8249661cc8	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-lw13n/opus-lw13n-feh01	94372d8249661cc8	FAST	win	p0_parser	0	21	PASS	out 1128640B
+win:stage-lw13o/opus-lw13o-feh01	359fa9819898d39a	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-lw13o/opus-lw13o-feh01	359fa9819898d39a	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-lw13o/opus-lw13o-feh01	359fa9819898d39a	FAST	win	p0_parser	0	19	PASS	out 1128640B
+win:stage-lw13p/opus-lw13p-feh01	40a5bd299992fb99	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-lw13p/opus-lw13p-feh01	40a5bd299992fb99	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-lw13p/opus-lw13p-feh01	40a5bd299992fb99	FAST	win	p0_parser	0	21	PASS	out 1128640B
+win:stage-pf02/opus-pf02-feh01	35fa502dd0fcf467	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf02/opus-pf02-feh01	35fa502dd0fcf467	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf02/opus-pf02-feh01	35fa502dd0fcf467	FAST	win	p0_parser	0	21	PASS	out 1128640B
+win:stage-pf03/opus-pf03-feh01	4103b60c6cc8a659	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf03/opus-pf03-feh01	4103b60c6cc8a659	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf03/opus-pf03-feh01	4103b60c6cc8a659	FAST	win	p0_parser	0	20	PASS	out 1128640B
+win:stage-pf04/opus-pf04-feh01	9475c4a398791f5e	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf04/opus-pf04-feh01	9475c4a398791f5e	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf04/opus-pf04-feh01	9475c4a398791f5e	FAST	win	p0_parser	0	20	PASS	out 1128640B
+win:stage-pf05/opus-pf05-feh01	7bdccf2a53c50a96	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf05/opus-pf05-feh01	7bdccf2a53c50a96	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf05/opus-pf05-feh01	7bdccf2a53c50a96	FAST	win	p0_parser	0	19	PASS	out 1128640B
+win:stage-pf06/opus-pf06-feh01	17eb0025dcd11227	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf06/opus-pf06-feh01	17eb0025dcd11227	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf06/opus-pf06-feh01	17eb0025dcd11227	FAST	win	p0_parser	0	19	PASS	out 1128640B
+win:stage-pf07b/opus-pf07b-feh01	f88554392ed4c4c1	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf07b/opus-pf07b-feh01	f88554392ed4c4c1	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf07b/opus-pf07b-feh01	f88554392ed4c4c1	FAST	win	p0_parser	0	27	PASS	out 1125480B
+win:stage-pf07d/opus-pf07d-feh01	fe8f02972143cddd	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf07d/opus-pf07d-feh01	fe8f02972143cddd	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf07d/opus-pf07d-feh01	fe8f02972143cddd	FAST	win	p0_parser	0	24	PASS	out 1125480B
+win:stage-pf07e/opus-pf07e-feh01	0a37786b85e3ec63	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf07e/opus-pf07e-feh01	0a37786b85e3ec63	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf07e/opus-pf07e-feh01	0a37786b85e3ec63	FAST	win	p0_parser	0	22	PASS	out 1125480B
+win:stage-pf07f/opus-pf07f-feh01	4e82629e0a3b8afa	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf07f/opus-pf07f-feh01	4e82629e0a3b8afa	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf07f/opus-pf07f-feh01	4e82629e0a3b8afa	FAST	win	p0_parser	0	23	PASS	out 1125480B
+win:stage-pf07g/opus-pf07g-feh01	9c65aed68fc446b1	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf07g/opus-pf07g-feh01	9c65aed68fc446b1	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf07g/opus-pf07g-feh01	9c65aed68fc446b1	FAST	win	p0_parser	0	22	PASS	out 1125480B
+win:stage-pf07h/opus-pf07h-feh01	ff9057bd5a1f3049	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf07h/opus-pf07h-feh01	ff9057bd5a1f3049	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf07h/opus-pf07h-feh01	ff9057bd5a1f3049	FAST	win	p0_parser	0	19	PASS	out 1125480B
+win:stage-pf07i/opus-pf07i-feh01	6694c48703d14a57	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf07i/opus-pf07i-feh01	6694c48703d14a57	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf07i/opus-pf07i-feh01	6694c48703d14a57	FAST	win	p0_parser	0	22	PASS	out 1125480B
+win:stage-pf07j/opus-pf07j-feh01	1b021573243d09c8	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf07j/opus-pf07j-feh01	1b021573243d09c8	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf07j/opus-pf07j-feh01	1b021573243d09c8	FAST	win	p0_parser	0	23	PASS	out 1125480B
+win:stage-pf07k/opus-pf07k-feh01	aa8ef90127b7b07b	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf07k/opus-pf07k-feh01	aa8ef90127b7b07b	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf07k/opus-pf07k-feh01	aa8ef90127b7b07b	FAST	win	p0_parser	0	20	PASS	out 1125480B
+win:stage-pf07l/opus-pf07l-feh01	7823c9408be250cb	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf07l/opus-pf07l-feh01	7823c9408be250cb	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf07l/opus-pf07l-feh01	7823c9408be250cb	FAST	win	p0_parser	0	23	PASS	out 1125480B
+win:stage-pf07m/opus-pf07m-feh01	a4a31115535e77f6	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf07m/opus-pf07m-feh01	a4a31115535e77f6	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf07m/opus-pf07m-feh01	a4a31115535e77f6	FAST	win	p0_parser	0	22	PASS	out 1125480B
+win:stage-pf07n/opus-pf07n-feh01	941e549876d9333c	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf07n/opus-pf07n-feh01	941e549876d9333c	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf07n/opus-pf07n-feh01	941e549876d9333c	FAST	win	p0_parser	0	25	PASS	out 1125480B
+win:stage-pf07o/opus-pf07o-feh01	dd46cb649f187d27	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf07o/opus-pf07o-feh01	dd46cb649f187d27	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf07o/opus-pf07o-feh01	dd46cb649f187d27	FAST	win	p0_parser	0	25	PASS	out 1125480B
+win:stage-pf08b/opus-pf08b-feh01	8f9717fb08e20f72	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf08b/opus-pf08b-feh01	8f9717fb08e20f72	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf08b/opus-pf08b-feh01	8f9717fb08e20f72	FAST	win	p0_parser	0	20	PASS	out 1128640B
+win:stage-pf08c/opus-pf08c-feh01	aec44a0e557e36e5	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf08c/opus-pf08c-feh01	aec44a0e557e36e5	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf08c/opus-pf08c-feh01	aec44a0e557e36e5	FAST	win	p0_parser	0	20	PASS	out 1128640B
+win:stage-pf09/opus-pf09-feh01	5b17716f4ad2c04c	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf09/opus-pf09-feh01	5b17716f4ad2c04c	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf09/opus-pf09-feh01	5b17716f4ad2c04c	FAST	win	p0_parser	0	25	PASS	out 1125480B
+win:stage-pf10/opus-pf10-feh01	18068f6cd60ccd18	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf10/opus-pf10-feh01	18068f6cd60ccd18	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf10/opus-pf10-feh01	18068f6cd60ccd18	FAST	win	p0_parser	0	24	PASS	out 1125480B
+win:stage-pf11/opus-pf11-feh01	db578cd7c04eb0c9	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-pf11/opus-pf11-feh01	db578cd7c04eb0c9	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-pf11/opus-pf11-feh01	db578cd7c04eb0c9	FAST	win	p0_parser	0	27	PASS	out 1125480B
+win:stage-r1a/opus-r1a-feh01	39faeec26077c5c7	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-r1a/opus-r1a-feh01	39faeec26077c5c7	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-r1a/opus-r1a-feh01	39faeec26077c5c7	FAST	win	p0_parser	0	30	PASS	out 1125480B
+win:stage-s5-compiled-arguments-v4-20261204-041835/opus-s5-compiled-arguments-v4-20261204-041835-feh01	ef5ef94f9abe4d42	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-s5-compiled-arguments-v4-20261204-041835/opus-s5-compiled-arguments-v4-20261204-041835-feh01	ef5ef94f9abe4d42	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-s5-compiled-arguments-v4-20261204-041835/opus-s5-compiled-arguments-v4-20261204-041835-feh01	ef5ef94f9abe4d42	FAST	win	p0_parser	0	26	PASS	out 1125590B
+win:stage-s5-compiled-result-v2-20261204-033707/opus-s5-compiled-result-v2-20261204-033707-feh01	1ce962cad3fb8c8d	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-s5-compiled-result-v2-20261204-033707/opus-s5-compiled-result-v2-20261204-033707-feh01	1ce962cad3fb8c8d	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-s5-compiled-result-v2-20261204-033707/opus-s5-compiled-result-v2-20261204-033707-feh01	1ce962cad3fb8c8d	FAST	win	p0_parser	0	25	PASS	out 1125590B
+win:stage-s5-held-nested-call-20261204-044131/opus-s5-held-nested-call-20261204-044131-feh01	ca583e18dbe6ad18	FULL	win	l1_backend_emit	0	2	PASS	out 433473B
+win:stage-s5-held-nested-call-20261204-044131/opus-s5-held-nested-call-20261204-044131-feh01	ca583e18dbe6ad18	FULL	win	l1_backend_state_helpers	0	1	PASS	out 182253B
+win:stage-s5-held-nested-call-20261204-044131/opus-s5-held-nested-call-20261204-044131-feh01	ca583e18dbe6ad18	FULL	win	l1_backend_text	0	1	PASS	out 187310B
+win:stage-s5-held-nested-call-20261204-044131/opus-s5-held-nested-call-20261204-044131-feh01	ca583e18dbe6ad18	FULL	win	l2_graph_build	1	1	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/l2_graph_build.lm2:1022:1: a machine function reads a name of its unit: it has no unit |l2trans detail: frame=fn |
+win:stage-s5-held-nested-call-20261204-044131/opus-s5-held-nested-call-20261204-044131-feh01	ca583e18dbe6ad18	corrected	win	l2_graph_build	0	2	PASS	out 290728B
+win:stage-s5-held-nested-call-20261204-044131/opus-s5-held-nested-call-20261204-044131-feh01	ca583e18dbe6ad18	FULL	win	l2_graph_emit	0	4	PASS	out 469047B
+win:stage-s5-held-nested-call-20261204-044131/opus-s5-held-nested-call-20261204-044131-feh01	ca583e18dbe6ad18	FULL	win	l2_graph_tool	0	1	PASS	out 226284B
+win:stage-s5-held-nested-call-20261204-044131/opus-s5-held-nested-call-20261204-044131-feh01	ca583e18dbe6ad18	FULL	win	lmx_fixed	0	119	PASS	out 2997904B
+win:stage-s5-held-nested-call-20261204-044131/opus-s5-held-nested-call-20261204-044131-feh01	ca583e18dbe6ad18	FULL	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-s5-held-nested-call-20261204-044131/opus-s5-held-nested-call-20261204-044131-feh01	ca583e18dbe6ad18	corrected	win	lmx_graph	0	17	PASS	out 732203B
+win:stage-s5-held-nested-call-20261204-044131/opus-s5-held-nested-call-20261204-044131-feh01	ca583e18dbe6ad18	FULL	win	lmx_graph_run	1	153	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph_run.lm2:3055:1: a machine function reads a name of its unit: it has no unit |l2trans detail: frame=fn |
+win:stage-s5-held-nested-call-20261204-044131/opus-s5-held-nested-call-20261204-044131-feh01	ca583e18dbe6ad18	corrected	win	lmx_graph_run	1	28	REFUSED	
+win:stage-s5-held-nested-call-20261204-044131/opus-s5-held-nested-call-20261204-044131-feh01	ca583e18dbe6ad18	FULL	win	lmx_walk_values	0	48	PASS	out 1182637B
+win:stage-s5-held-nested-call-20261204-044131/opus-s5-held-nested-call-20261204-044131-feh01	ca583e18dbe6ad18	FULL	win	lmxtool_methods	0	121	PASS	out 2997910B
+win:stage-s5-held-nested-call-20261204-044131/opus-s5-held-nested-call-20261204-044131-feh01	ca583e18dbe6ad18	FULL	win	p0_parser	0	28	PASS	out 1125590B
+win:stage-s5-native-variant-v3-20261204-031731/opus-s5-native-variant-v3-20261204-031731-feh01	360d0655c6bb5637	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-s5-native-variant-v3-20261204-031731/opus-s5-native-variant-v3-20261204-031731-feh01	360d0655c6bb5637	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-s5-native-variant-v3-20261204-031731/opus-s5-native-variant-v3-20261204-031731-feh01	360d0655c6bb5637	FAST	win	p0_parser	0	26	PASS	out 1125590B
+win:stage-s5-ordinary-boundary-20261204-015515/opus-s5-ordinary-boundary-20261204-015515-feh01	9cbb13750b7a6305	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-s5-ordinary-boundary-20261204-015515/opus-s5-ordinary-boundary-20261204-015515-feh01	9cbb13750b7a6305	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-s5-ordinary-boundary-20261204-015515/opus-s5-ordinary-boundary-20261204-015515-feh01	9cbb13750b7a6305	FAST	win	p0_parser	0	25	PASS	out 1125590B
+win:stage-s5-pointer-formal-abi-v2-20261204-051134/opus-s5-pointer-formal-abi-v2-20261204-051134-feh01	ca1a9f21249e073d	FULL	win	l1_backend_emit	0	2	PASS	out 433473B
+win:stage-s5-pointer-formal-abi-v2-20261204-051134/opus-s5-pointer-formal-abi-v2-20261204-051134-feh01	ca1a9f21249e073d	FULL	win	l1_backend_state_helpers	0	1	PASS	out 182253B
+win:stage-s5-pointer-formal-abi-v2-20261204-051134/opus-s5-pointer-formal-abi-v2-20261204-051134-feh01	ca1a9f21249e073d	FULL	win	l1_backend_text	0	0	PASS	out 187310B
+win:stage-s5-pointer-formal-abi-v2-20261204-051134/opus-s5-pointer-formal-abi-v2-20261204-051134-feh01	ca1a9f21249e073d	FULL	win	l2_graph_build	1	1	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/l2_graph_build.lm2:1022:1: a machine function reads a name of its unit: it has no unit |l2trans detail: frame=fn |
+win:stage-s5-pointer-formal-abi-v2-20261204-051134/opus-s5-pointer-formal-abi-v2-20261204-051134-feh01	ca1a9f21249e073d	corrected	win	l2_graph_build	0	2	PASS	out 290728B
+win:stage-s5-pointer-formal-abi-v2-20261204-051134/opus-s5-pointer-formal-abi-v2-20261204-051134-feh01	ca1a9f21249e073d	FULL	win	l2_graph_emit	0	4	PASS	out 469047B
+win:stage-s5-pointer-formal-abi-v2-20261204-051134/opus-s5-pointer-formal-abi-v2-20261204-051134-feh01	ca1a9f21249e073d	FULL	win	l2_graph_tool	0	1	PASS	out 226284B
+win:stage-s5-pointer-formal-abi-v2-20261204-051134/opus-s5-pointer-formal-abi-v2-20261204-051134-feh01	ca1a9f21249e073d	FULL	win	lmx_fixed	0	117	PASS	out 2997904B
+win:stage-s5-pointer-formal-abi-v2-20261204-051134/opus-s5-pointer-formal-abi-v2-20261204-051134-feh01	ca1a9f21249e073d	FULL	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-s5-pointer-formal-abi-v2-20261204-051134/opus-s5-pointer-formal-abi-v2-20261204-051134-feh01	ca1a9f21249e073d	corrected	win	lmx_graph	0	15	PASS	out 732203B
+win:stage-s5-pointer-formal-abi-v2-20261204-051134/opus-s5-pointer-formal-abi-v2-20261204-051134-feh01	ca1a9f21249e073d	FULL	win	lmx_graph_run	1	153	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph_run.lm2:3055:1: a machine function reads a name of its unit: it has no unit |l2trans detail: frame=fn |
+win:stage-s5-pointer-formal-abi-v2-20261204-051134/opus-s5-pointer-formal-abi-v2-20261204-051134-feh01	ca1a9f21249e073d	corrected	win	lmx_graph_run	0	180	PASS	out 2075545B
+win:stage-s5-pointer-formal-abi-v2-20261204-051134/opus-s5-pointer-formal-abi-v2-20261204-051134-feh01	ca1a9f21249e073d	FULL	win	lmx_walk_values	0	48	PASS	out 1182637B
+win:stage-s5-pointer-formal-abi-v2-20261204-051134/opus-s5-pointer-formal-abi-v2-20261204-051134-feh01	ca1a9f21249e073d	FULL	win	lmxtool_methods	0	122	PASS	out 2997910B
+win:stage-s5-pointer-formal-abi-v2-20261204-051134/opus-s5-pointer-formal-abi-v2-20261204-051134-feh01	ca1a9f21249e073d	FULL	win	p0_parser	0	28	PASS	out 1125590B
+win:stage-s5-sys-translate-v2-20261204-024115/opus-s5-sys-translate-v2-20261204-024115-feh01	1c37e6a17d30db2b	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-s5-sys-translate-v2-20261204-024115/opus-s5-sys-translate-v2-20261204-024115-feh01	1c37e6a17d30db2b	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-s5-sys-translate-v2-20261204-024115/opus-s5-sys-translate-v2-20261204-024115-feh01	1c37e6a17d30db2b	FAST	win	p0_parser	0	24	PASS	out 1125590B
+win:stage-s5expr02/opus-s5expr02-feh01	98145fb96d117333	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-s5expr02/opus-s5expr02-feh01	98145fb96d117333	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-s5expr02/opus-s5expr02-feh01	98145fb96d117333	FAST	win	p0_parser	0	27	PASS	out 1125480B
+win:stage-s5i03/opus-s5i03-feh01	b8331c1ecbc704a7	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-s5i03/opus-s5i03-feh01	b8331c1ecbc704a7	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-s5i03/opus-s5i03-feh01	b8331c1ecbc704a7	FAST	win	p0_parser	0	26	PASS	out 1125480B
+win:stage-s5p0seg1/opus-s5p0seg1-feh01	8b5d5a0c523ed02a	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-s5p0seg1/opus-s5p0seg1-feh01	8b5d5a0c523ed02a	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-s5p0seg1/opus-s5p0seg1-feh01	8b5d5a0c523ed02a	FAST	win	p0_parser	0	26	PASS	out 1125480B
+win:stage-s5p0seg2/opus-s5p0seg2-feh01	0d6bacb6a1f45f15	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-s5p0seg2/opus-s5p0seg2-feh01	0d6bacb6a1f45f15	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-s5p0seg2/opus-s5p0seg2-feh01	0d6bacb6a1f45f15	FAST	win	p0_parser	0	26	PASS	out 1125480B
+win:stage-sclevels1/opus-sclevels1-feh01	eeb1a1864af85f60	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-sclevels1/opus-sclevels1-feh01	eeb1a1864af85f60	FAST	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-sclevels1/opus-sclevels1-feh01	eeb1a1864af85f60	FAST	win	p0_parser	0	27	PASS	out 1125480B
+win:stage-scscope9/opus-scscope9-feh01	f28cc3d59b125286	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-scscope9/opus-scscope9-feh01	f28cc3d59b125286	FAST	win	lmx_graph	1	6	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-scscope9/opus-scscope9-feh01	f28cc3d59b125286	FAST	win	p0_parser	0	25	PASS	out 1125480B
+win:stage-seed-c1-20261204/opus-seed-c1-20261204-feh01	a0ca6d1d85ff995b	FULL	win	l1_backend_emit	0	2	PASS	out 433473B
+win:stage-seed-c1-20261204/opus-seed-c1-20261204-feh01	a0ca6d1d85ff995b	FULL	win	l1_backend_state_helpers	0	1	PASS	out 182253B
+win:stage-seed-c1-20261204/opus-seed-c1-20261204-feh01	a0ca6d1d85ff995b	FULL	win	l1_backend_text	0	0	PASS	out 187310B
+win:stage-seed-c1-20261204/opus-seed-c1-20261204-feh01	a0ca6d1d85ff995b	FULL	win	l2_graph_build	1	1	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/l2_graph_build.lm2:1022:1: a machine function reads a name of its unit: it has no unit |l2trans detail: frame=fn |
+win:stage-seed-c1-20261204/opus-seed-c1-20261204-feh01	a0ca6d1d85ff995b	corrected	win	l2_graph_build	0	1	PASS	out 290728B
+win:stage-seed-c1-20261204/opus-seed-c1-20261204-feh01	a0ca6d1d85ff995b	FULL	win	l2_graph_emit	0	3	PASS	out 469047B
+win:stage-seed-c1-20261204/opus-seed-c1-20261204-feh01	a0ca6d1d85ff995b	FULL	win	l2_graph_tool	0	2	PASS	out 226284B
+win:stage-seed-c1-20261204/opus-seed-c1-20261204-feh01	a0ca6d1d85ff995b	FULL	win	lmx_fixed	0	103	PASS	out 2997904B
+win:stage-seed-c1-20261204/opus-seed-c1-20261204-feh01	a0ca6d1d85ff995b	FULL	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-seed-c1-20261204/opus-seed-c1-20261204-feh01	a0ca6d1d85ff995b	corrected	win	lmx_graph	0	13	PASS	out 732203B
+win:stage-seed-c1-20261204/opus-seed-c1-20261204-feh01	a0ca6d1d85ff995b	FULL	win	lmx_graph_run	1	136	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph_run.lm2:3055:1: a machine function reads a name of its unit: it has no unit |l2trans detail: frame=fn |
+win:stage-seed-c1-20261204/opus-seed-c1-20261204-feh01	a0ca6d1d85ff995b	corrected	win	lmx_graph_run	0	113	PASS	out 2075545B
+win:stage-seed-c1-20261204/opus-seed-c1-20261204-feh01	a0ca6d1d85ff995b	FULL	win	lmx_walk_values	0	40	PASS	out 1182637B
+win:stage-seed-c1-20261204/opus-seed-c1-20261204-feh01	a0ca6d1d85ff995b	FULL	win	lmxtool_methods	0	98	PASS	out 2997910B
+win:stage-seed-c1-20261204/opus-seed-c1-20261204-feh01	a0ca6d1d85ff995b	FULL	win	p0_parser	0	20	PASS	out 1125590B
+win:stage-sol-call-segments-20261203-191835/opus-sol-call-segments-20261203-191835-feh01	693efc4f151e04d9	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-sol-call-segments-20261203-191835/opus-sol-call-segments-20261203-191835-feh01	693efc4f151e04d9	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-sol-call-segments-20261203-191835/opus-sol-call-segments-20261203-191835-feh01	693efc4f151e04d9	FAST	win	p0_parser	0	26	PASS	out 1125480B
+win:stage-sol-expression-assignment-20261203-225846/opus-sol-expression-assignment-20261203-225846-feh01	95bce964dfb66e19	FULL	win	l1_backend_emit	0	2	PASS	out 433473B
+win:stage-sol-expression-assignment-20261203-225846/opus-sol-expression-assignment-20261203-225846-feh01	95bce964dfb66e19	FULL	win	l1_backend_state_helpers	0	1	PASS	out 182253B
+win:stage-sol-expression-assignment-20261203-225846/opus-sol-expression-assignment-20261203-225846-feh01	95bce964dfb66e19	FULL	win	l1_backend_text	0	0	PASS	out 187310B
+win:stage-sol-expression-assignment-20261203-225846/opus-sol-expression-assignment-20261203-225846-feh01	95bce964dfb66e19	FULL	win	l2_graph_build	1	1	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/l2_graph_build.lm2:1022:1: a machine function reads a name of its unit: it has no unit |l2trans detail: frame=fn |
+win:stage-sol-expression-assignment-20261203-225846/opus-sol-expression-assignment-20261203-225846-feh01	95bce964dfb66e19	corrected	win	l2_graph_build	0	1	PASS	out 290728B
+win:stage-sol-expression-assignment-20261203-225846/opus-sol-expression-assignment-20261203-225846-feh01	95bce964dfb66e19	FULL	win	l2_graph_emit	0	3	PASS	out 469047B
+win:stage-sol-expression-assignment-20261203-225846/opus-sol-expression-assignment-20261203-225846-feh01	95bce964dfb66e19	FULL	win	l2_graph_tool	0	2	PASS	out 226284B
+win:stage-sol-expression-assignment-20261203-225846/opus-sol-expression-assignment-20261203-225846-feh01	95bce964dfb66e19	FULL	win	lmx_fixed	0	108	PASS	out 2997904B
+win:stage-sol-expression-assignment-20261203-225846/opus-sol-expression-assignment-20261203-225846-feh01	95bce964dfb66e19	FULL	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-sol-expression-assignment-20261203-225846/opus-sol-expression-assignment-20261203-225846-feh01	95bce964dfb66e19	corrected	win	lmx_graph	0	15	PASS	out 732203B
+win:stage-sol-expression-assignment-20261203-225846/opus-sol-expression-assignment-20261203-225846-feh01	95bce964dfb66e19	FULL	win	lmx_graph_run	1	154	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph_run.lm2:3055:1: a machine function reads a name of its unit: it has no unit |l2trans detail: frame=fn |
+win:stage-sol-expression-assignment-20261203-225846/opus-sol-expression-assignment-20261203-225846-feh01	95bce964dfb66e19	corrected	win	lmx_graph_run	0	213	PASS	out 2075545B
+win:stage-sol-expression-assignment-20261203-225846/opus-sol-expression-assignment-20261203-225846-feh01	95bce964dfb66e19	FULL	win	lmx_walk_values	0	46	PASS	out 1182637B
+win:stage-sol-expression-assignment-20261203-225846/opus-sol-expression-assignment-20261203-225846-feh01	95bce964dfb66e19	FULL	win	lmxtool_methods	1	81	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/tools/lmxtool_methods.lm2:1233:9: a reference where a number is asked |l2trans detail: atom=pe 0 |
+win:stage-sol-expression-assignment-20261203-225846/opus-sol-expression-assignment-20261203-225846-feh01	95bce964dfb66e19	FULL	win	p0_parser	0	27	PASS	out 1125590B
+win:stage-sol-expression-operators-20261203-211259/opus-sol-expression-operators-20261203-211259-feh01	ae1d4f06769d5e74	FULL	win	l1_backend_emit	0	3	PASS	out 433473B
+win:stage-sol-expression-operators-20261203-211259/opus-sol-expression-operators-20261203-211259-feh01	ae1d4f06769d5e74	FULL	win	l1_backend_state_helpers	0	1	PASS	out 182253B
+win:stage-sol-expression-operators-20261203-211259/opus-sol-expression-operators-20261203-211259-feh01	ae1d4f06769d5e74	FULL	win	l1_backend_text	0	0	PASS	out 187310B
+win:stage-sol-expression-operators-20261203-211259/opus-sol-expression-operators-20261203-211259-feh01	ae1d4f06769d5e74	FULL	win	l2_graph_build	1	2	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/l2_graph_build.lm2:1022:1: a machine function reads a name of its unit: it has no unit |l2trans detail: frame=fn |
+win:stage-sol-expression-operators-20261203-211259/opus-sol-expression-operators-20261203-211259-feh01	ae1d4f06769d5e74	corrected	win	l2_graph_build	0	1	PASS	out 290728B
+win:stage-sol-expression-operators-20261203-211259/opus-sol-expression-operators-20261203-211259-feh01	ae1d4f06769d5e74	FULL	win	l2_graph_emit	0	4	PASS	out 469047B
+win:stage-sol-expression-operators-20261203-211259/opus-sol-expression-operators-20261203-211259-feh01	ae1d4f06769d5e74	FULL	win	l2_graph_tool	0	1	PASS	out 226284B
+win:stage-sol-expression-operators-20261203-211259/opus-sol-expression-operators-20261203-211259-feh01	ae1d4f06769d5e74	FULL	win	lmx_fixed	0	105	PASS	out 2997904B
+win:stage-sol-expression-operators-20261203-211259/opus-sol-expression-operators-20261203-211259-feh01	ae1d4f06769d5e74	FULL	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-sol-expression-operators-20261203-211259/opus-sol-expression-operators-20261203-211259-feh01	ae1d4f06769d5e74	corrected	win	lmx_graph	0	16	PASS	out 732203B
+win:stage-sol-expression-operators-20261203-211259/opus-sol-expression-operators-20261203-211259-feh01	ae1d4f06769d5e74	FULL	win	lmx_graph_run	1	110	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph_run.lm2:3055:1: a machine function reads a name of its unit: it has no unit |l2trans detail: frame=fn |
+win:stage-sol-expression-operators-20261203-211259/opus-sol-expression-operators-20261203-211259-feh01	ae1d4f06769d5e74	corrected	win	lmx_graph_run	0	209	PASS	out 2075545B
+win:stage-sol-expression-operators-20261203-211259/opus-sol-expression-operators-20261203-211259-feh01	ae1d4f06769d5e74	FULL	win	lmx_walk_values	0	34	PASS	out 1182637B
+win:stage-sol-expression-operators-20261203-211259/opus-sol-expression-operators-20261203-211259-feh01	ae1d4f06769d5e74	FULL	win	lmxtool_methods	1	54	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/tools/lmxtool_methods.lm2:1233:9: a reference where a number is asked |l2trans detail: atom=pe 0 |
+win:stage-sol-expression-operators-20261203-211259/opus-sol-expression-operators-20261203-211259-feh01	ae1d4f06769d5e74	FULL	win	p0_parser	0	18	PASS	out 1125590B
+win:stage-sol-expression-updates-20261203-220505/opus-sol-expression-updates-20261203-220505-feh01	c6dfec537ff30c98	FULL	win	l1_backend_emit	0	2	PASS	out 433473B
+win:stage-sol-expression-updates-20261203-220505/opus-sol-expression-updates-20261203-220505-feh01	c6dfec537ff30c98	FULL	win	l1_backend_state_helpers	0	0	PASS	out 182253B
+win:stage-sol-expression-updates-20261203-220505/opus-sol-expression-updates-20261203-220505-feh01	c6dfec537ff30c98	FULL	win	l1_backend_text	0	1	PASS	out 187310B
+win:stage-sol-expression-updates-20261203-220505/opus-sol-expression-updates-20261203-220505-feh01	c6dfec537ff30c98	FULL	win	l2_graph_build	1	1	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/l2_graph_build.lm2:1022:1: a machine function reads a name of its unit: it has no unit |l2trans detail: frame=fn |
+win:stage-sol-expression-updates-20261203-220505/opus-sol-expression-updates-20261203-220505-feh01	c6dfec537ff30c98	corrected	win	l2_graph_build	0	2	PASS	out 290728B
+win:stage-sol-expression-updates-20261203-220505/opus-sol-expression-updates-20261203-220505-feh01	c6dfec537ff30c98	FULL	win	l2_graph_emit	0	4	PASS	out 469047B
+win:stage-sol-expression-updates-20261203-220505/opus-sol-expression-updates-20261203-220505-feh01	c6dfec537ff30c98	FULL	win	l2_graph_tool	0	1	PASS	out 226284B
+win:stage-sol-expression-updates-20261203-220505/opus-sol-expression-updates-20261203-220505-feh01	c6dfec537ff30c98	FULL	win	lmx_fixed	0	102	PASS	out 2997904B
+win:stage-sol-expression-updates-20261203-220505/opus-sol-expression-updates-20261203-220505-feh01	c6dfec537ff30c98	FULL	win	lmx_graph	1	4	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-sol-expression-updates-20261203-220505/opus-sol-expression-updates-20261203-220505-feh01	c6dfec537ff30c98	corrected	win	lmx_graph	0	14	PASS	out 732203B
+win:stage-sol-expression-updates-20261203-220505/opus-sol-expression-updates-20261203-220505-feh01	c6dfec537ff30c98	FULL	win	lmx_graph_run	1	154	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph_run.lm2:3055:1: a machine function reads a name of its unit: it has no unit |l2trans detail: frame=fn |
+win:stage-sol-expression-updates-20261203-220505/opus-sol-expression-updates-20261203-220505-feh01	c6dfec537ff30c98	corrected	win	lmx_graph_run	0	206	PASS	out 2075545B
+win:stage-sol-expression-updates-20261203-220505/opus-sol-expression-updates-20261203-220505-feh01	c6dfec537ff30c98	FULL	win	lmx_walk_values	0	46	PASS	out 1182637B
+win:stage-sol-expression-updates-20261203-220505/opus-sol-expression-updates-20261203-220505-feh01	c6dfec537ff30c98	FULL	win	lmxtool_methods	1	82	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/tools/lmxtool_methods.lm2:1233:9: a reference where a number is asked |l2trans detail: atom=pe 0 |
+win:stage-sol-expression-updates-20261203-220505/opus-sol-expression-updates-20261203-220505-feh01	c6dfec537ff30c98	FULL	win	p0_parser	0	26	PASS	out 1125590B
+win:stage-sol-model-head-20261203-201545/opus-sol-model-head-20261203-201545-feh01	15c027bb7ebb651c	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: lmx_graph (REFUSED)
+win:stage-sol-model-head-20261203-201545/opus-sol-model-head-20261203-201545-feh01	15c027bb7ebb651c	FAST	win	lmx_graph	1	5	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/lmx_graph.lm2:591:9: unknown method |l2trans detail: frame=int_converter |
+win:stage-sol-model-head-20261203-201545/opus-sol-model-head-20261203-201545-feh01	15c027bb7ebb651c	FAST	win	p0_parser	0	24	PASS	out 1125480B
+win:stage-sol-parser-groups-20261203-204454/opus-sol-parser-groups-20261203-204454-feh01	885d408b261331d6	FAST	win	REMAINING	-	-	SKIPPED	stopped after first non-PASS unit: p0_parser (REFUSED)
+win:stage-sol-parser-groups-20261203-204454/opus-sol-parser-groups-20261203-204454-feh01	885d408b261331d6	FAST	win	p0_parser	1	11	REFUSED	l2trans error: C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-15/src/l2src/p0_parser.lm2:287:19: unsupported cast contract |l2trans detail: frame=cast |

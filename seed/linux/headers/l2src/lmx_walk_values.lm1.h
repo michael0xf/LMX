@@ -14,7 +14,7 @@
 #include <string.h>
 #include <limits.h>
 #include <stdint.h>
-typedef unsigned long long L2S407943E83DC5CBFC_unsigned_20long_20long;
+typedef unsigned long long L2SB83DBE7E6B865673_unsigned_20long_20long;
 
 int lmx_walk_store_size(LmxArena * l2_p2_0_arena, Lmx * l2_p2_1_code, size_t l2_p2_2_slot, size_t l2_p2_3_value);
 int lmx_walk_store_int(LmxArena * l2_p3_0_arena, Lmx * l2_p3_1_code, size_t l2_p3_2_slot, int l2_p3_3_value);
@@ -45,12 +45,12 @@ int lmx_walk_values_arg_place_scalar(LmxArena * l2_p39_0_arena, LmxWalkValue * l
 int lmx_walk_values_arg_read_scalar(LmxArena * l2_p40_0_arena, LmxWalkValue * l2_p40_1_owned, void ** l2_p40_2_refs, size_t l2_p40_3_width, size_t l2_p40_4_k, LmxWalkValue * l2_p40_5_out);
 int lmx_call_scalar_result(LmxArena * l2_p41_0_arena, Lmx * l2_p41_1_code, LmxWalkValue * l2_p41_2_value, void * l2_p41_3_dest, void ** l2_p41_4_out);
 int lmx_call_result_value(LmxArena * l2_p42_0_arena, Lmx * l2_p42_1_code, LmxWalkValue * l2_p42_2_value, void * l2_p42_3_dest, void ** l2_p42_4_out, LmxWalkValue * l2_p42_5_context);
-int lmx_walk_value_lit(LmxWalkValue * l2_p43_0_out, L2S407943E83DC5CBFC_unsigned_20long_20long l2_p43_1_magnitude, int l2_p43_2_usuf, int l2_p43_3_negative);
+int lmx_walk_value_lit(LmxWalkValue * l2_p43_0_out, L2SB83DBE7E6B865673_unsigned_20long_20long l2_p43_1_magnitude, int l2_p43_2_usuf, int l2_p43_3_negative);
 int lmx_walk_value_num(LmxWalkValue * l2_p44_0_out, int l2_p44_1_ty, size_t l2_p44_2_number);
 int lmx_walk_value_numeric(LmxWalkValue * l2_p45_0_value);
 int lmx_walk_value_truth(LmxWalkValue * l2_p46_0_value, int * l2_p46_1_out);
-void lmx_walk_value_integer_parts(LmxWalkValue * l2_p47_0_value, L2S407943E83DC5CBFC_unsigned_20long_20long * l2_p47_1_magnitude, int * l2_p47_2_negative);
-int lmx_walk_value_magnitude(LmxWalkValue * l2_p48_0_value, L2S407943E83DC5CBFC_unsigned_20long_20long * l2_p48_1_magnitude, int * l2_p48_2_negative);
+void lmx_walk_value_integer_parts(LmxWalkValue * l2_p47_0_value, L2SB83DBE7E6B865673_unsigned_20long_20long * l2_p47_1_magnitude, int * l2_p47_2_negative);
+int lmx_walk_value_magnitude(LmxWalkValue * l2_p48_0_value, L2SB83DBE7E6B865673_unsigned_20long_20long * l2_p48_1_magnitude, int * l2_p48_2_negative);
 int lmx_walk_value_number(LmxWalkValue * l2_p49_0_value, size_t * l2_p49_1_number, int * l2_p49_2_ty);
 int lmx_walk_value_receive(LmxWalkValue * l2_p54_0_value, int l2_p54_1_ty, LmxWalkValue * l2_p54_2_out);
 int lmx_walk_value_receive_graph(LmxArena * l2_p55_0_arena, LmxWalkValue * l2_p55_1_value, LmxWalkValue * l2_p55_2_out);
@@ -118,9 +118,9 @@ int lmx_walk_value_prepare_scalar_place(LmxArena * l2_p135_0_arena, LmxWalkPlace
 int lmx_walk_value_store_with_writer(LmxArena * l2_p136_0_arena, LmxWalkPlace * l2_p136_1_place, LmxWalkValue * l2_p136_2_value, LmxPointerCellWrite l2_p136_3_write);
 int lmx_walk_value_store_place(LmxArena * l2_p137_0_arena, LmxWalkPlace * l2_p137_1_place, LmxWalkValue * l2_p137_2_value, LmxPointerCellWrite l2_p137_3_write, int l2_p137_4_barrier);
 int lmx_walk_value_field_store(LmxArena * l2_p139_0_arena, Lmx * l2_p139_1_root, size_t l2_p139_2_index, LmxWalkPlace * l2_p139_3_place, LmxWalkValue * l2_p139_4_value);
-int lmx_value_array_place(LmxArena * l2_p142_0_arena, LmxArray * l2_p142_1_array, L2S407943E83DC5CBFC_unsigned_20long_20long l2_p142_2_magnitude, int l2_p142_3_negative, LmxWalkPlace * l2_p142_4_out);
-int lmx_walk_value_index_at(LmxArena * l2_p144_0_arena, LmxWalkValue * l2_p144_1_holder, L2S407943E83DC5CBFC_unsigned_20long_20long l2_p144_2_magnitude, int l2_p144_3_negative, LmxWalkPlace * l2_p144_4_out);
-int lmx_walk_value_index_place(LmxArena * l2_p145_0_arena, LmxWalkValue * l2_p145_1_holder, L2S407943E83DC5CBFC_unsigned_20long_20long l2_p145_2_magnitude, int l2_p145_3_negative, LmxWalkPlace * l2_p145_4_out);
+int lmx_value_array_place(LmxArena * l2_p142_0_arena, LmxArray * l2_p142_1_array, L2SB83DBE7E6B865673_unsigned_20long_20long l2_p142_2_magnitude, int l2_p142_3_negative, LmxWalkPlace * l2_p142_4_out);
+int lmx_walk_value_index_at(LmxArena * l2_p144_0_arena, LmxWalkValue * l2_p144_1_holder, L2SB83DBE7E6B865673_unsigned_20long_20long l2_p144_2_magnitude, int l2_p144_3_negative, LmxWalkPlace * l2_p144_4_out);
+int lmx_walk_value_index_place(LmxArena * l2_p145_0_arena, LmxWalkValue * l2_p145_1_holder, L2SB83DBE7E6B865673_unsigned_20long_20long l2_p145_2_magnitude, int l2_p145_3_negative, LmxWalkPlace * l2_p145_4_out);
 int lmx_walk_value_size(LmxWalkValue * l2_p146_0_value, size_t * l2_p146_1_out);
 int lmx_walk_value_cast_address(LmxWalkValue * l2_p147_0_value, void ** l2_p147_1_out);
 int lmx_walk_value_cast_operand(LmxWalkValue * l2_p148_0_value, LmxWalkValue * l2_p148_1_out);
@@ -178,7 +178,7 @@ int lmx_walk_actual_shape(LmxArena * l2_p219_0_arena, void * l2_p219_1_operand, 
 int lmx_walk_actuals_values(LmxWalkFrame * l2_p229_0_f, Lmx * l2_p229_1_code, size_t l2_p229_2_first, size_t l2_p229_3_n, Lmx * l2_p229_4_contract, Lmx * l2_p229_5_receiver, size_t * l2_p229_6_order, void *** l2_p229_7_refs_out, LmxWalkValue ** l2_p229_8_values_out);
 int lmx_walk_actuals(LmxWalkFrame * l2_p230_0_f, Lmx * l2_p230_1_code, size_t l2_p230_2_first, size_t l2_p230_3_n, Lmx * l2_p230_4_contract, Lmx * l2_p230_5_receiver, size_t * l2_p230_6_order, void *** l2_p230_7_refs_out);
 int lmx_walk_exec_data(LmxWalkFrame * l2_p231_0_f, void * l2_p231_1_operand, Lmx ** l2_p231_2_out, char ** l2_p231_3_tokens, size_t ** l2_p231_4_place_map);
-int lmx_walk_index(LmxWalkFrame * l2_p232_0_f, void * l2_p232_1_operand, L2S407943E83DC5CBFC_unsigned_20long_20long * l2_p232_2_magnitude, int * l2_p232_3_negative);
+int lmx_walk_index(LmxWalkFrame * l2_p232_0_f, void * l2_p232_1_operand, L2SB83DBE7E6B865673_unsigned_20long_20long * l2_p232_2_magnitude, int * l2_p232_3_negative);
 int lmx_walk_throw(LmxWalkFrame * l2_p233_0_f, Lmx * l2_p233_1_code, LmxWalkValue * l2_p233_2_out);
 Lmx * lmx_walk_pad_find(LmxWalkFrame * l2_p235_0_f, Lmx * l2_p235_1_body, size_t l2_p235_2_key, Lmx * l2_p235_3_exclude);
 int lmx_call_obligation(LmxArena * l2_p236_0_arena, Lmx * l2_p236_1_callee, Lmx * l2_p236_2_caller, Lmx * l2_p236_3_operation);

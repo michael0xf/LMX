@@ -7,7 +7,7 @@ predef: "l2src/l2_frontend_values.h.lm1"
 include: "<stddef.h>" "<stdio.h>" "<stdlib.h>" "<string.h>" "<limits.h>"
 
 include: "<stdint.h>"
-type: L2S867E8C36CD453386_unsigned_20long_20long unsigned long long
+type: L2SF3557575E0C3A849_unsigned_20long_20long unsigned long long
 prototype:
     fn: lm_compiler_head_source_node (const: @(LmP0Node l2_p0_0_source_node)) const: @(LmP0Node)
     fn: lm_compiler_dn (int: l2_p1_0_mi; int: l2_p1_1_k) @: LmP0Text

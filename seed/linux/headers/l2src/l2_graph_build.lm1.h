@@ -16,7 +16,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
-typedef unsigned long long L2SB6ACF63ED4BA593F_unsigned_20long_20long;
+typedef unsigned long long L2S2C9B0710B75CC108_unsigned_20long_20long;
 
 int lm_graph_build_root(LmxGraph * l2_p77_0_g, LmP0Document * l2_p77_1_doc, int l2_p77_2_level2, Lmx ** l2_p77_3_out);
 int lm_graph_build_file(LmxGraph * l2_p78_0_g, const char * l2_p78_1_path, Lmx ** l2_p78_2_out);

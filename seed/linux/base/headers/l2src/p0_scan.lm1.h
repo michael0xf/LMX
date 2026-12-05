@@ -7,7 +7,7 @@
 #include "l2src/p0_text.lm1.h"
 #include <ctype.h>
 #include <stdint.h>
-typedef unsigned long long L2SE3819CC05A0105C8_unsigned_20long_20long;
+typedef unsigned long long L2S4B2AF296773A3E3F_unsigned_20long_20long;
 
 int lm_p0_starts_c_prefixed_quote(const char * l2_p6_0_text, size_t l2_p6_1_end_index, size_t l2_p6_2_start);
 size_t lm_p0_scan_c_char_token(const char * l2_p7_0_text, size_t l2_p7_1_end_index, size_t l2_p7_2_start);

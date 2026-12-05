@@ -7,7 +7,7 @@ predef: "l2src/l1_backend_state_helpers.h.lm1"
 include: "<stddef.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
 
 include: "<stdint.h>"
-type: L2SE87B04409DE46C24_unsigned_20long_20long unsigned long long
+type: L2SECC645A70FB7D267_unsigned_20long_20long unsigned long long
 prototype:
     fn: l1_emit_call_frame (@: FILE l2_p0_0_out; const: @(LmP0Frame l2_p0_1_frame); const: @(char l2_p0_2_path); const: @(LmP0Node l2_p0_3_source_node)) int
     fn: l1_emit_assign_index (@: FILE l2_p1_0_out; const: @(char l2_p1_1_data); size_t: l2_p1_2_n; const: @(char l2_p1_3_path); const: @(LmP0Node l2_p1_4_source_node)) int

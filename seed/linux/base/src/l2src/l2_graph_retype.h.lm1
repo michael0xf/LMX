@@ -4,7 +4,7 @@ predef: "l1src/p0.h.lm1"
 include: "<stdio.h>" "<stdlib.h>" "<string.h>"
 
 include: "<stdint.h>"
-type: L2S813DB773D5CF6343_unsigned_20long_20long unsigned long long
+type: L2SF9023209038FEDBA_unsigned_20long_20long unsigned long long
 prototype:
     fn: lm_graph_retype_main (@@: char l2_p21_0_args; int: l2_p21_1_n) int
 end: prototype

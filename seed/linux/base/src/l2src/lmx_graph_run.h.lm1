@@ -23,7 +23,7 @@ predef: "l2src/l2_graph_emit.h.lm1"
 include: "<stdlib.h>" "<stdio.h>" "<string.h>"
 
 include: "<stdint.h>"
-type: L2S84CD41EE393D69DE_unsigned_20long_20long unsigned long long
+type: L2SE2613914E3177FD5_unsigned_20long_20long unsigned long long
 prototype:
     fn: lmx_graph_reference_value (@: LmxGraph l2_p12_0_g; @: void l2_p12_1_value) @: void
     fn: lmx_graph_copy_value (@: LmxGraph l2_p13_0_g; @: void l2_p13_1_source; @@: void l2_p13_2_out) int
@@ -56,7 +56,7 @@ prototype:
     fn: lmx_graph_store_path_scalar (@: LmxGraph l2_p139_0_g; @: Lmx l2_p139_1_owner; size_t: l2_p139_2_slot; @: void l2_p139_3_value) int
     fn: lmx_graph_store_reference (@: LmxGraph l2_p140_0_g; @: Lmx l2_p140_1_code; @: char l2_p140_2_name; int: l2_p140_3_mode; @: void l2_p140_4_value) int
     fn: lmx_graph_store_field (@: LmxGraph l2_p141_0_g; @: Lmx l2_p141_1_owner; size_t: l2_p141_2_slot; int: l2_p141_3_number) int
-    fn: lmx_graph_write_index_at (@: LmxGraph l2_p146_0_g; @: Lmx l2_p146_1_code; @: void l2_p146_2_base; L2S84CD41EE393D69DE_unsigned_20long_20long: l2_p146_3_magnitude; int: l2_p146_4_negative; @: void l2_p146_5_operand) int
+    fn: lmx_graph_write_index_at (@: LmxGraph l2_p146_0_g; @: Lmx l2_p146_1_code; @: void l2_p146_2_base; L2SE2613914E3177FD5_unsigned_20long_20long: l2_p146_3_magnitude; int: l2_p146_4_negative; @: void l2_p146_5_operand) int
     fn: lmx_graph_eval_assignment (@: LmxGraph l2_p168_0_g; @: Lmx l2_p168_1_code; @: Lmx l2_p168_2_statement; int: l2_p168_3_mode) int
     fn: lmx_graph_store_name (@: LmxGraph l2_p169_0_g; @: Lmx l2_p169_1_code; @: char l2_p169_2_name; int: l2_p169_3_number) int
     fn: lmx_graph_step (@: LmxGraph l2_p186_0_g; @: void l2_p186_1_value; @: void l2_p186_2_step; @@: void l2_p186_3_out) int
@@ -135,16 +135,16 @@ prototype:
     fn: lmx_graph_place_slot (@: LmxGraph l2_p465_0_g; @: Lmx l2_p465_1_lmx; @: char l2_p465_2_name) size_t
     fn: lmx_graph_own_kind (@: LmxGraph l2_p467_0_g; @: void l2_p467_1_value) int
     fn: lmx_graph_fn_make (@: LmxGraph l2_p471_0_g; @: Lmx l2_p471_1_decl; @: char l2_p471_2_name; @: Lmx l2_p471_3_args; @: void l2_p471_4_result; @: Lmx l2_p471_5_written; @: Lmx l2_p471_6_body; int: l2_p471_7_with_result; @@: Lmx l2_p471_8_out) int
-    fn: lmx_graph_description_value (@: LmxGraph l2_p497_0_g; @: void l2_p497_1_value) @: void
-    fn: lmx_graph_fn_decl_name (@: LmxGraph l2_p506_0_g; @: Lmx l2_p506_1_decl) @: char
-    fn: lmx_graph_fn_written (@: LmxGraph l2_p507_0_g; @: Lmx l2_p507_1_decl) int
-    fn: lmx_graph_space_declarations (@: LmxGraph l2_p511_0_g; @: Lmx l2_p511_1_block) int
-    fn: lmx_graph_fn_part (@: LmxGraph l2_p512_0_g; @: Lmx l2_p512_1_structure; @: char l2_p512_2_name) @: void
-    fn: lmx_graph_fn_apply (@: LmxGraph l2_p513_0_g; @: Lmx l2_p513_1_scope; size_t: l2_p513_2_index) int
-    fn: lmx_graph_visible_slot (@: LmxGraph l2_p515_0_g; @: Lmx l2_p515_1_block; @: char l2_p515_2_name) size_t
-    fn: lmx_graph_space_open (@: LmxGraph l2_p516_0_g; @: Lmx l2_p516_1_root; @: int l2_p516_2_opened) int
-    sub: lmx_graph_space_close (@: LmxGraph l2_p517_0_g; int: l2_p517_1_opened)
-    fn: lmx_graph_required_names (@: LmxGraph l2_p523_0_g; @: void l2_p523_1_raw) size_t
-    fn: lmx_graph_block_required (@: LmxGraph l2_p524_0_g; @: Lmx l2_p524_1_code; @: void l2_p524_2_raw; size_t: l2_p524_3_n) int
+    fn: lmx_graph_description_value (@: LmxGraph l2_p498_0_g; @: void l2_p498_1_value) @: void
+    fn: lmx_graph_fn_decl_name (@: LmxGraph l2_p507_0_g; @: Lmx l2_p507_1_decl) @: char
+    fn: lmx_graph_fn_written (@: LmxGraph l2_p508_0_g; @: Lmx l2_p508_1_decl) int
+    fn: lmx_graph_space_declarations (@: LmxGraph l2_p512_0_g; @: Lmx l2_p512_1_block) int
+    fn: lmx_graph_fn_part (@: LmxGraph l2_p513_0_g; @: Lmx l2_p513_1_structure; @: char l2_p513_2_name) @: void
+    fn: lmx_graph_fn_apply (@: LmxGraph l2_p514_0_g; @: Lmx l2_p514_1_scope; size_t: l2_p514_2_index) int
+    fn: lmx_graph_visible_slot (@: LmxGraph l2_p516_0_g; @: Lmx l2_p516_1_block; @: char l2_p516_2_name) size_t
+    fn: lmx_graph_space_open (@: LmxGraph l2_p517_0_g; @: Lmx l2_p517_1_root; @: int l2_p517_2_opened) int
+    sub: lmx_graph_space_close (@: LmxGraph l2_p518_0_g; int: l2_p518_1_opened)
+    fn: lmx_graph_required_names (@: LmxGraph l2_p524_0_g; @: void l2_p524_1_raw) size_t
+    fn: lmx_graph_block_required (@: LmxGraph l2_p525_0_g; @: Lmx l2_p525_1_code; @: void l2_p525_2_raw; size_t: l2_p525_3_n) int
 end: prototype
 

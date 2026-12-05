@@ -4,7 +4,7 @@ predef: "l1src/p0.h.lm1"
 include: "<stdlib.h>" "<string.h>"
 
 include: "<stdint.h>"
-type: L2S1B7D4535BC9C88A2_unsigned_20long_20long unsigned long long
+type: L2S763915C7E0BAC26B_unsigned_20long_20long unsigned long long
 prototype:
     fn: lm_own_should_fail () int
     fn: lm_own_new_zero (size_t: l2_p1_0_size) @: void

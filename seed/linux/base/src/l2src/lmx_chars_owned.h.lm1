@@ -5,7 +5,7 @@ predef: "l2src/lmx_pool.h.lm1"
 include: "<stdlib.h>"
 
 include: "<stdint.h>"
-type: L2SBFF245236DDE97E7_unsigned_20long_20long unsigned long long
+type: L2S37B6BFB99B9F225E_unsigned_20long_20long unsigned long long
 prototype:
     fn: lmx_chars_new_owned (@: LmxArena l2_p0_0_arena) @: char
     fn: lmx_char_cell_known (@: char l2_p1_0_chars; int: l2_p1_1_value) @: void

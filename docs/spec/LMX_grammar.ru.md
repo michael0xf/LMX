@@ -27,15 +27,15 @@
 - [22. Адресные, индексные и путевые формы](#paths)
 - [23. Границы профилей, ворота C и Python](#foreign)
 - [24. Единый автомат P0](#automaton)
-- [25. EBNF исходных форм](#ebnf)
-- [26. EBNF структурного результата](#normal-form)
-- [27. Исходные примеры границ литералов](#fixtures)
-- [28. Синтаксис библиотеки методов, 22 ноября 2026](#receiver-library-syntax)
-- [29. Префиксные типы и операнды Pattern](#postfix-pattern-grammar)
-- [30. Условные выражения, срезы, depth и квадратные операции](#conditional-slice-grammar)
-- [31. Мерность плоского Array и квадратное VALUE](#array-rank-and-values)
-- [32. Динамическое число префиксов типа](#dynamic-type-postfix)
-- [33. Размеры осей в префиксах TYPE](#sized-array-postfix)
+- [25. Исходные примеры границ литералов](#fixtures)
+- [26. Синтаксис библиотеки методов, 22 ноября 2026](#receiver-library-syntax)
+- [27. Префиксные типы и операнды Pattern](#postfix-pattern-grammar)
+- [28. Условные выражения, срезы, depth и квадратные операции](#conditional-slice-grammar)
+- [29. Мерность плоского Array и квадратное VALUE](#array-rank-and-values)
+- [30. Динамическое число префиксов типа](#dynamic-type-postfix)
+- [31. Размеры осей в префиксах TYPE](#sized-array-postfix)
+- [32. EBNF исходных форм](#ebnf)
+- [33. EBNF структурного результата](#normal-form)
 
 <a id="scope"></a>
 
@@ -63,7 +63,7 @@ P0 строит упорядоченные Structure, Frame с полными з
 
 Позиционные поля сохраняют порядок. Вложенный Frame остаётся обычным Frame и сам по себе не именует формал; именованная подача аргумента callable записывается оператором `:=` ([§21](#operators)), её смысл определяет семантика после P0. Имена параметров, смысл таблицы, число её столбцов, проверка именованных аргументов и исполнение не выводятся P0 из визуального выравнивания. Синтаксис не имеет отдельной формы анонимной функции или метки; `outerLoop:` с телом — обычный Frame.
 
-Левой частью `:=` может быть безымянная Structure мест: `(a b c) := (c, a, b)` и `(a b) := (copy(@Pair))`. Правая сторона должна удовлетворять договору одного аргумента группового присваивания; группировка вычисленного lmx-link сохраняет его собственную область по общей семантике. Непустая ограниченная Structure, за которой стоит `:=`, является левой частью записи; правая часть разбирается по общим правилам выражений. Этот случай присваивания отделён от группы в голове Frame: общая грамматика голов допускает записанную ограниченную группу, в том числе непустую, как голову перед `:`. Так, `(Model): p` сохраняется как Frame с полной сгруппированной головой; допустимость этого описания решает потребитель головы. Группа после префикса типа базой головы не является: это счётчик префикса ([§32](#dynamic-type-postfix)). `(): value` сохраняет свою обычную форму пустой головы ([§14](#bounded)). Групповое позиционное присваивание в форме `(a b) := (copy(@Pair))` следует [семантике](LMX_semantics.ru.md#group-assign): значения получаются до первой записи, а написанная RHS-группа является одним аргументом. Удаление группы не является универсально эквивалентным преобразованием. `@Pair` передаёт в copy целый именованный источник, а вычисленный lmx-link сохраняет собственную область внутри RHS-группы. Эти договоры потребления не меняют P0. Обычный `:=` записывает соответствующие элементы, включая группу мест, и поддерживает разрешённое скалярное заполнение. `.:` — самостоятельное присваивание срезу с бродкастингом (broadcasting) к фиксированной форме назначения; ни одно имя не является rank-декорацией другого.
+Левой частью `:=` может быть безымянная Structure мест: `(a b c) := (c, a, b)` и `(a b) := (copy(@Pair))`. Правая сторона должна удовлетворять договору одного аргумента группового присваивания; группировка вычисленного lmx-link сохраняет его собственную область по общей семантике. Непустая ограниченная Structure, за которой стоит `:=`, является левой частью записи; правая часть разбирается по общим правилам выражений. Этот случай присваивания отделён от группы в голове Frame: общая грамматика голов допускает записанную ограниченную группу, в том числе непустую, как голову перед `:`. Так, `(Model): p` сохраняется как Frame с полной сгруппированной головой; допустимость этого описания решает потребитель головы. Группа после префикса типа базой головы не является: это счётчик префикса ([§30](#dynamic-type-postfix)). `(): value` сохраняет свою обычную форму пустой головы ([§14](#bounded)). Групповое позиционное присваивание в форме `(a b) := (copy(@Pair))` следует [семантике](LMX_semantics.ru.md#group-assign): значения получаются до первой записи, а написанная RHS-группа является одним аргументом. Удаление группы не является универсально эквивалентным преобразованием. `@Pair` передаёт в copy целый именованный источник, а вычисленный lmx-link сохраняет собственную область внутри RHS-группы. Эти договоры потребления не меняют P0. Обычный `:=` записывает соответствующие элементы, включая группу мест, и поддерживает разрешённое скалярное заполнение. `.:` — самостоятельное присваивание срезу с бродкастингом (broadcasting) к фиксированной форме назначения; ни одно имя не является rank-декорацией другого.
 
 **Исходный фрагмент** — `Lingvamyxa_spec.txt`, 2148–2148.
 
@@ -461,7 +461,7 @@ call(
 
 Состояние реализации отделено от этой нормативной грамматики: см. [заметки реализации](implementation-notes.ru.md), не принимая более ранние записи сборок за приёмку этих требований.
 
-`target[index]` в роли VALUE/PLACE — записанный непустой индексный суффикс. В полном требовании TYPE `[]T` добавляет ось без заданного размера, а `[extent]T` — ось с явно заданным размером ([§33](#sized-array-postfix)). Обе формы используют общий механизм разделителей P0. В роли индекса `a[()]` остаётся вхождением индекса: пустой результат не превращает его в префикс TYPE. Роль не выбирается по успеху вычисления. Квадратная группа `[data]` сохраняет существующую роль явного инициализатора в `[]: [data]`, `[]T: [data]` и именованных формах. Самостоятельная `[data]` в позиции VALUE также создаёт один анонимный Array со свободными типами элементов, как `[]@: [data]`; это не круглая группа. `[]` создаёт присутствующий пустой Array, `[arr2]` — один элемент с целым значением arr2, без раскрытия или неявного broadcasting. `[]:` остаётся символической головой объявления. В DATA обычные безымянные поля допускают квадратные и круглые ограниченные формы с тем же структурным смыслом; в typed rank-инициализаторе строки могут отделяться `;`. Их различие задаёт принимающий договор ([§31](#array-rank-and-values)). Всё содержимое квадратных скобок разбирается тем же P0 и может содержать вложенные исходные формы. Роли NAME/TYPE/VALUE устанавливает обычный потребляющий контракт до поиска имени, вычисления инициализатора или присоединения в этой роли.
+`target[index]` в роли VALUE/PLACE — записанный непустой индексный суффикс. В полном требовании TYPE `[]T` добавляет ось без заданного размера, а `[extent]T` — ось с явно заданным размером ([§31](#sized-array-postfix)). Обе формы используют общий механизм разделителей P0. В роли индекса `a[()]` остаётся вхождением индекса: пустой результат не превращает его в префикс TYPE. Роль не выбирается по успеху вычисления. Квадратная группа `[data]` сохраняет существующую роль явного инициализатора в `[]: [data]`, `[]T: [data]` и именованных формах. Самостоятельная `[data]` в позиции VALUE также создаёт один анонимный Array со свободными типами элементов, как `[]@: [data]`; это не круглая группа. `[]` создаёт присутствующий пустой Array, `[arr2]` — один элемент с целым значением arr2, без раскрытия или неявного broadcasting. `[]:` остаётся символической головой объявления. В DATA обычные безымянные поля допускают квадратные и круглые ограниченные формы с тем же структурным смыслом; в typed rank-инициализаторе строки могут отделяться `;`. Их различие задаёт принимающий договор ([§29](#array-rank-and-values)). Всё содержимое квадратных скобок разбирается тем же P0 и может содержать вложенные исходные формы. Роли NAME/TYPE/VALUE устанавливает обычный потребляющий контракт до поиска имени, вычисления инициализатора или присоединения в этой роли.
 
 Непустая группа перед `:=` задаёт левую часть поэлементной записи ([§2](#structure)); P0 сохраняет группу, а общий механизм Expression подготавливает её. Пустая `(): value` остаётся отдельной формой головы `()`.
 
@@ -493,7 +493,7 @@ call(
 
 Уровень исходника — положение в строящемся дереве, а не уровень языка L1/L2/L3 и не номер отступа, оторванный от остального синтаксиса. P0 читает поток элементов и структурных событий. Двоеточие, скобки, разделители, переносы вне защищённых литералов и видимые маркеры участвуют в одной модели; они не запускают независимые грамматики. Физическая строка — фрагмент входа, не контейнер дерева. Поэтому на одной строке могут находиться несколько вложенных Frame, а один Frame может продолжаться на нескольких строках.
 
-Каноническая ведущая зона содержит точки, пробелы и табуляции; число точек задаёт абсолютный уровень, пробелы и табуляции глубину не меняют. В свободной записи стек колонок отступа отображается на те же целочисленные уровни. Первая более глубокая колонка создаёт один следующий уровень независимо от числа добавленных пробелов. Точечные разделители остаются допустимыми в свободной записи. Обе записи описывают одно дерево, а не два способа определять принадлежность тела. В обычном лексическом режиме ведущая зона заканчивается перед непосредственной парой `.(`: она начинает модификатор оператора/функции и не увеличивает счётчик уровня ([§30](#conditional-slice-grammar)).
+Каноническая ведущая зона содержит точки, пробелы и табуляции; число точек задаёт абсолютный уровень, пробелы и табуляции глубину не меняют. В свободной записи стек колонок отступа отображается на те же целочисленные уровни. Первая более глубокая колонка создаёт один следующий уровень независимо от числа добавленных пробелов. Точечные разделители остаются допустимыми в свободной записи. Обе записи описывают одно дерево, а не два способа определять принадлежность тела. В обычном лексическом режиме ведущая зона заканчивается перед непосредственной парой `.(`: она начинает модификатор оператора/функции и не увеличивает счётчик уровня ([§28](#conditional-slice-grammar)).
 
 ### Подъём открывает, срез завершает
 
@@ -886,7 +886,7 @@ P0 сохраняет написанный граф выражения, груп
 
 ## 22. Адресные, индексные и путевые формы
 
-Головы `@:`, `@@:`, `@@@:` и следующие глубины используют один параметризованный механизм обычного метода. Префиксные головы типов включают `[]Model:`, `@Model:`, `[](R)Model:` и `@(P)Model:`; в TYPE группа после `[]` задаёт ранг или массив размеров осей, после `@` — глубину, описанием основы она не бывает. Последующий базовый тип необязателен и не определяет это чтение: `[](3)` — полный TYPE void-массива с тремя незаданными осями, а `[](3)int` дополнительно требует элементы int ([§32](#dynamic-type-postfix)). Полные записанные описания типа сохраняются. Конструктор типа возвращает каноническую TypeRef и без следующего двоеточия; двоеточие начинает обычный Frame объявления с этой разрешённой головой.
+Головы `@:`, `@@:`, `@@@:` и следующие глубины используют один параметризованный механизм обычного метода. Префиксные головы типов включают `[]Model:`, `@Model:`, `[](R)Model:` и `@(P)Model:`; в TYPE группа после `[]` задаёт ранг или массив размеров осей, после `@` — глубину, описанием основы она не бывает. Последующий базовый тип необязателен и не определяет это чтение: `[](3)` — полный TYPE void-массива с тремя незаданными осями, а `[](3)int` дополнительно требует элементы int ([§30](#dynamic-type-postfix)). Полные записанные описания типа сохраняются. Конструктор типа возвращает каноническую TypeRef и без следующего двоеточия; двоеточие начинает обычный Frame объявления с этой разрешённой головой.
 
 В `@: ptr @myModel` голова `@` объявляет void-указатель. В `@Model: ptr @myModel` голова `@Model` требует соответствия цели `Model`. В обеих записях `ptr` — имя места, а `@myModel` в позиции VALUE задаёт обычный указатель цели. Голый myModel имеет тип lmx-link и не становится таким указателем неявно. Прежняя трёхаргументная сокращённая запись «требование и кандидат» снята. `@int: p @value` имеет голову TYPE, сырое NAME объявления и инициализатор VALUE с адресом. `F(@T; @x)` имеет два фактических аргумента, разделённых обычным синтаксисом. Ни будущие сигнатуры, ни пробное исполнение эти границы не определяют. В завершённом объявляющем Frame `@(name)` и `[](name)` принимают NAME по договорам `@: name` и `[]: name`; чтение TYPE не заменяет этот договор компактного объявления. В `@(N)Lib\T` N задаёт глубину, а следующее квалифицированное имя — базовый тип.
 
@@ -896,7 +896,7 @@ P0 сохраняет написанный граф выражения, груп
 
 Полная голова объявления и порядок конструкторов сохраняются для `[]@int: pointers`, `@[]int: arrayPtr`, `[][]int: rows`, `[][3]int: matrix`, `[2][5]int: fixed` и любой поддерживаемой конечной глубины указателей. Квадратный инициализатор объявления — допустимая форма построения массива наряду с префиксами типа и суффиксами индекса; имя необязательно лишь там, где контракт метода явно допускает безымянную форму. См. [матрицу положительных форм и композиции](TYPE_DECLARATION_FORMS.md).
 
-Префиксный `@x` (адрес VALUE), префиксный `@T` (конструктор TYPE) и `\x` отличаются от голов объявления `@:` и путей `x\field`. `@x` явно получает числовой адрес; целая структурная ссылка в актуалах передаётся через `@Struct`. `\x` разыменовывает и не исполняет код. Зарезервированное `node` лексическое и остаётся неизменным во вложенных телах; оно не является синонимом текущего получателя DATA/потока или динамически выбранного пространства имён. Цепочки полей и индексов связываются сильнее префиксных операторов. Скалярный индекс Array должен быть неотрицательным и находиться в допустимых границах. Заведомо отрицательный индекс диагностируется при подготовке; L3 и интерпретируемое L2 проверяют достигнутый вычисленный индекс. Нативное L2 не добавляет автоматических проверок, но выход за границы от этого не становится корректным. Для смещения назад от существующего адреса используется указатель, например `@int: p @values[1]` и `\(p - 1)` в допустимом хранилище. Отсчёт отрицательных границ среза от конца определён отдельно в [§30](#conditional-slice-grammar). В L3 соседние индексы сводятся к одному линейному индексу с одной проверкой длины; это семантика общего индексного пути, а не отдельный разбор P0. `arr[k]` адресует один линейный элемент при любом rank, а полная соседняя цепочка `arr[i][j][k]` адресует координаты одного плоского Array. `struct[i]\[j]\[k]` использует обычный путь по индексам элементов Structure. Если i выбирает struct2, а j выбирает field, `struct\struct2\field` соответствует `struct[i]\[j]`, а `struct\struct2\field[k]` — `struct[i]\[j]\[k]`; дополнительный выбор k не теряется. `[]lmx` — обычный массив значений lmx-link; графовый обход отличен от плоских прямоугольных осей Array. P0 сохраняет все написанные структуры и литералы, включая повторы. В `struct\[index]field` значение выражения `index` типа `size_t` выбирает одноимённое поле по номеру, начиная с нуля. При нескольких вхождениях имя требует индекса. `struct[i]` выбирает физический слот по его позиции. Запрет повторно объявлять переменную одного уровня действует при [компиляции и исполнении вызова](LMX_semantics.ru.md#shadowing-levels). Доступ к полям не использует C-записи `.` и `->`. Семантика адреса и типа определена в [L3](LMX_semantics.ru.md) и [L2](L2_spec_ru.md). Индексный суффикс у Structure, `S[i]`, — та же присоединённая форма; он читает место Structure как ссылку `@` ([семантика](LMX_semantics.ru.md#structure-index)).
+Префиксный `@x` (адрес VALUE), префиксный `@T` (конструктор TYPE) и `\x` отличаются от голов объявления `@:` и путей `x\field`. `@x` явно получает числовой адрес; целая структурная ссылка в актуалах передаётся через `@Struct`. `\x` разыменовывает и не исполняет код. Зарезервированное `node` лексическое и остаётся неизменным во вложенных телах; оно не является синонимом текущего получателя DATA/потока или динамически выбранного пространства имён. Цепочки полей и индексов связываются сильнее префиксных операторов. Скалярный индекс Array должен быть неотрицательным и находиться в допустимых границах. Заведомо отрицательный индекс диагностируется при подготовке; L3 и интерпретируемое L2 проверяют достигнутый вычисленный индекс. Нативное L2 не добавляет автоматических проверок, но выход за границы от этого не становится корректным. Для смещения назад от существующего адреса используется указатель, например `@int: p @values[1]` и `\(p - 1)` в допустимом хранилище. Отсчёт отрицательных границ среза от конца определён отдельно в [§28](#conditional-slice-grammar). В L3 соседние индексы сводятся к одному линейному индексу с одной проверкой длины; это семантика общего индексного пути, а не отдельный разбор P0. `arr[k]` адресует один линейный элемент при любом rank, а полная соседняя цепочка `arr[i][j][k]` адресует координаты одного плоского Array. `struct[i]\[j]\[k]` использует обычный путь по индексам элементов Structure. Если i выбирает struct2, а j выбирает field, `struct\struct2\field` соответствует `struct[i]\[j]`, а `struct\struct2\field[k]` — `struct[i]\[j]\[k]`; дополнительный выбор k не теряется. `[]lmx` — обычный массив значений lmx-link; графовый обход отличен от плоских прямоугольных осей Array. P0 сохраняет все написанные структуры и литералы, включая повторы. В `struct\[index]field` значение выражения `index` типа `size_t` выбирает одноимённое поле по номеру, начиная с нуля. При нескольких вхождениях имя требует индекса. `struct[i]` выбирает физический слот по его позиции. Запрет повторно объявлять переменную одного уровня действует при [компиляции и исполнении вызова](LMX_semantics.ru.md#shadowing-levels). Доступ к полям не использует C-записи `.` и `->`. Семантика адреса и типа определена в [L3](LMX_semantics.ru.md) и [L2](L2_spec_ru.md). Индексный суффикс у Structure, `S[i]`, — та же присоединённая форма; он читает место Structure как ссылку `@` ([семантика](LMX_semantics.ru.md#structure-index)).
 
 **Исходный фрагмент** — `Lingvamyxa_spec.txt`, 7458–7460.
 
@@ -966,469 +966,9 @@ EOF завершает корень после всех форм, допуска
 
 Компонент квадратных форм — делегированная часть этого же автомата, не второй P0. Полное делегирование выражений, разделители собственного уровня и возвращаемая `nextPosition` описаны в [BRACKET_SUBPARSER](BRACKET_SUBPARSER.ru.md). Он не просматривает вложенные `{...}` и не ищет их `}`; эти области потребляет общий парсер.
 
-<a id="ebnf"></a>
-
-## 25. EBNF исходных форм
-
-EBNF компактно записывает описанные выше формы. Знак `::=` вводит правило, `|` разделяет варианты, квадратные скобки без кавычек означают необязательную часть, фигурные — повторение. Суффиксы `*` и `+` означают соответственно ноль или больше и одно или больше повторений. Символы LMX заключены в кавычки; `? … ?` поясняет условие словами.
-
-Лексические классы читаются по правилам [имён](#identifiers), [литералов](#c-strings), [сырых блоков](#raw-quotes) и [комментариев](#comments). Переводы строк вне защищённых форм подчиняются общим [уровням](#levels): пустая физическая строка завершает блоки до локального корня и сбрасывает уровень на 0.
-
-Граф сохраняет все написанные группы. У пустых `f()`, `f:` и вертикальной формы одинаковое пустое тело; `f: ()` содержит одно поле — пустую структуру. Имена правил PREFIX, GROUP и INDEX обозначают положение исходных частей, а не роли исполнения. Правило `expression ::= source_region` именует ту же LMX-структуру. Снятие одноэлементных оболочек при вычислении описано в [семантике Expression](LMX_semantics.ru.md#expression-structural-grouping); в этой грамматической проекции ничего не раскрывается.
-
-```ebnf
-    program             ::= { empty_line | physical_item }
-
-    // Unicode is accepted. Written line endings are retained, not normalized.
-    newline             ::= CRLF | LF | CR
-    // CRLF is one line ending. A protected literal's line endings are content.
-
-    physical_item       ::= raw_file_comment_block
-                          | block_string_literal
-                          | logical_line
-
-    raw_file_comment_block
-                        ::= raw_comment_fence(N) trailing_horizontal_space newline
-                              raw_block_content("*", N)
-                            raw_comment_fence(N) trailing_horizontal_space
-                              (newline | EOF)
-                            where 3 <= N <= 80
-
-    raw_comment_fence(N)
-                        ::= exactly N "*" characters at column 0
-
-    block_string_literal
-                        ::= block_string_fence(N) trailing_horizontal_space newline
-                              raw_block_content("=", N)
-                            block_string_fence(N) trailing_horizontal_space
-                              (newline | EOF)
-                            where 3 <= N <= 80
-
-    block_string_fence(N)
-                        ::= exactly N "=" characters at column 0
-
-    raw_block_content(C, N)
-                        ::= ? all characters before the matching closing fence;
-                            the closing fence itself is excluded ?
-
-    // The closing fence is a pure column-zero line of exactly N characters C,
-    // followed only by optional spaces/tabs and the line or input end.
-    // Fences do not nest. Inside the content, a word made entirely of M
-    // delimiter characters, M > N, contributes M - 1 characters to the value.
-    // Such a longer word stays content; shorter words stay unchanged.
-
-    raw_quoted_literal  ::= quote_run(Q, N) raw_quoted_content(Q, N)
-                            quote_run(Q, N)
-                            where Q is DOUBLE_QUOTE or SINGLE_QUOTE
-                            and 3 <= N <= 80
-
-    quote_run(Q, N)      ::= ? a complete consecutive run of N characters Q ?
-
-    raw_quoted_content(Q, N)
-                        ::= { raw_character_other_than(Q)
-                            | interior_quote_run(Q, N) }
-
-    raw_character_other_than(Q)
-                        ::= ? any character other than the chosen quote Q ?
-
-    interior_quote_run(Q, N)
-                        ::= quote_run(Q, M)
-                            where M != N
-
-    // DOUBLE_QUOTE is U+0022; SINGLE_QUOTE is U+0027.
-    // The entire opening run determines N. Exactly N matching quotes close.
-    // An interior run M > N contributes M - 1 quotes and remains content;
-    // a shorter run contributes all M quotes. No run is split to find a closer.
-    // For text beginning with the chosen quote, use another delimiter.
-    // All raw contents admit any character, including code 0.
-    // A backslash is ordinary. Internal indentation, blank lines and other
-    // source-looking text neither create levels nor close outer Structures.
-    // The written spelling is retained alongside the literal's value rules.
-
-    atom_or_value       ::= numeric_literal
-                          | ordinary_string_literal
-                          | character_literal
-                          | raw_quoted_literal
-                          | bare_identifier
-                          | exact_identifier
-                          | symbolic_head
-
-    numeric_literal     ::= ? a numeric spelling under the number rules ?
-    ordinary_string_literal
-                        ::= ? an ordinary C99 double-quoted literal,
-                            including its optional L prefix and escapes ?
-    character_literal   ::= ? a C99 single-quoted character constant,
-                            including its optional L prefix and escapes ?
-    bare_identifier     ::= ? an unquoted identifier under the name rules ?
-    exact_identifier    ::= ? a complete backtick-delimited identifier ?
-    symbolic_head       ::= ? a complete symbolic token under the lexical rules ?
-    name                ::= bare_identifier | exact_identifier
-
-    // These lexical classes do not reserve names or decide method roles.
-    // Adjacent ordinary string literals require a separator and remain
-    // distinct fields; combining their values belongs to their consumer.
-    // Raw quote runs are recognized as complete runs, before ordinary quotes.
-
-    trailing_horizontal_space
-                        ::= { " " | tab }
-
-    horizontal_space    ::= " " | tab
-
-    logical_line        ::= source_level line_content (newline | EOF)
-
-    indentation         ::= { "." | " " | tab }
-
-    source_level        ::= ? the level determined by the source notation ?
-
-    // Canonical leading dots give the level; the leading zone stops before .(.
-    // In indented notation, the established indentation columns give levels.
-    // These are the common structural level rules, not fields in the graph.
-    // Protected literal and raw-comment contents produce no outer level events.
-
-    empty_line          ::= trailing_horizontal_space newline
-                            BLANK_LINE: complete all blocks to this document's root
-                            and reset the source level to 0; emit no field;
-                            retain lexical shielding and reject unmatched
-                            internal bracket pairs
-
-    line_content        ::= dot_only_marker [ comment_body ]
-                          | level_fence [ comment_body ]
-                          | named_trailer [ comment_body ]
-                          | comment_body
-                          | disabled_body [ comment_body ]
-                          | line_item_sequence [ comment_body ]
-
-    dot_only_marker     ::= empty content after indentation
-                            valid only if source_level > 0;
-                            may delimit/open an anonymous Structure at that level
-
-    level_fence         ::= ? a run of N "-" characters after the leading zone,
-                            where 3 <= N <= 80, with the permitted trailing
-                            whitespace, comment and attached Mix markup ?
-
-    named_trailer       ::= "end" ":" closing_head
-
-    closing_head        ::= head
-                            ? the literal head of an open Structure, selected
-                            at the closing line's source level ?
-
-    // A closing target is the complete written head, never a body field:
-    // dataset: harvest closes with end: dataset; []: matrix with end: [].
-    // A named trailer completes the selected open tail but supplies no
-    // missing ) or ]. An isolated end: blue in its own Mix document remains
-    // an ordinary Frame; connecting Mix marks belongs to their semantics.
-    // Bare end and end head do not form this trailer.
-
-    comment_body        ::= "#" ignored_until_newline_or_document_end
-
-    disabled_body       ::= "%" enabled_line_body
-
-    enabled_line_body   ::= line_item_sequence
-
-    compact_frame       ::= head "(" [ field_list ] ")"
-
-    line_frame          ::= source_level line_item_sequence newline
-
-    line_item_sequence  ::= retained_field_sequence
-                            { semicolon_boundary retained_field_sequence }
-                            [ semicolon_boundary ]
-
-    retained_field_sequence
-                        ::= source_item { field_boundary source_item }
-                            [ comma_field_separator ]
-
-    field_boundary      ::= horizontal_space+
-                          | comma_field_separator
-                          | lexical_token_boundary
-
-    lexical_token_boundary
-                        ::= ? a scanner boundary between adjacent tokens,
-                            as between 1, + and 2 in the source 1+2 ?
-
-    source_item         ::= colon_frame_body
-                          | bare_atom_body
-                          | structural_value
-
-    colon_frame_body    ::= head ":" [ line_fields ]
-                            inline tail and following vertical children at
-                            N+1 together form the assembled body; zero fields
-                            give the same empty Frame-body as name(). A blank
-                            physical line completes the entire current block.
-
-    semicolon_boundary  ::= ";"
-                            ? close the open short form at this depth;
-                            otherwise delimit anonymous Structure segments ?
-
-    // At the current scan depth, semicolon closes an open short form.
-    // Otherwise it separates anonymous Structure segments in the surrounding
-    // bounded or vertical body. This includes compact_frame bodies and
-    // square regions handled by the common parser. Comma separates fields
-    // within the current form, including an open short form.
-    // Repeated comma/semicolon boundaries retain missing positions under
-    // the common separator rule. Repeated spaces alone create no omission.
-
-    head                ::= { prefix_form } head_base
-                          | prefix_form { prefix_form }
-                          | common_composed_head
-
-    head_base           ::= bare_identifier | exact_identifier | foreign_head
-                          | symbolic_head | square_form(HEAD)
-                          | bounded_structure
-
-    foreign_head        ::= ("c." | "py.") compact_foreign_tail
-    compact_foreign_tail ::= ? nonempty foreign spelling up to the common LMX lexical boundary ?
-
-    prefix_form         ::= square_prefix | attached_square_prefix
-                          | at_prefix | attached_at_prefix
-    square_prefix       ::= square_form(PREFIX)
-    attached_square_prefix ::= square_form(EMPTY_PREFIX) bounded_structure
-    at_prefix           ::= "@"
-    attached_at_prefix  ::= "@" bounded_structure
-    // Prefixes and their attached groups are retained as written.
-    // The base after a prefix may be absent. Each nested region uses
-    // the common parser. A bounded head retains its complete group.
-
-    common_composed_head
-                        ::= ? a complete retained head with its written
-                            prefixes, base, path steps and index suffixes ?
-
-    bare_atom_body      ::= name
-                            one ordinary atom with no attached body
-
-    line_fields         ::= short_tail
-
-    short_tail          ::= short_field
-                            { short_tail_field_separator short_field }
-                            [ "," ]
-
-    short_tail_field_separator
-                         ::= horizontal_space+
-                          | ","
-                          | lexical_token_boundary
-
-    short_field         ::= colon_frame_body
-                          | structural_value
-
-    // In ordinary physical short-line form, comma separates fields in the
-    // current short form. Semicolon is not a short-tail field separator: it
-    // terminates the current short form and exposes the following segment at
-    // the surrounding scan depth.
-    // Physical newline is not a short-form trailer; after newline, the next
-    // source-level event decides whether the open frame receives more fields
-    // or is completed by level rules. A blank physical line is a distinct
-    // complete boundary that resets the level to 0.
-    // The token :: remains one symbol between source fields; it is
-    // not two colon_frame_body separators and preserves group boundaries.
-
-    field_list          ::= bounded_item_sequence
-
-    bounded_item_sequence
-                         ::= bounded_item { bounded_item_boundary bounded_item }
-                             [ bounded_item_boundary ]
-
-    bounded_item_boundary
-                         ::= horizontal_space+
-                          | comma_field_separator
-                          | semicolon_boundary
-                          | lexical_token_boundary
-                          | newline/source-level composition
-
-    comma_field_separator
-                         ::= ","
-
-    bounded_item        ::= colon_frame_body
-                          | bare_atom_body
-                          | structural_value
-
-    // Inside bounded Structures, short colon-forms may appear inline.
-    // Horizontal whitespace separates simple bounded fields only when no
-    // short colon-form is open. Inside an open short colon-form it remains
-    // the short-tail field separator. Comma is also a short-tail field
-    // separator within that form. Semicolon closes the open short form.
-    // With no short form open at that depth, semicolon delimits anonymous
-    // Structure segments inside the bounded body. compact_frame and
-    // bounded_structure bodies follow this same rule.
-    // Newline/source-level composition is not a short-form
-    // trailer by itself; the following source level determines continuation
-    // or closure. Inside a bounded form that continues across a physical
-    // newline, the next physical line must remain inside that bounded form:
-    // it must be at the corresponding deeper dotted source level or, in
-    // relaxed notation, at an indentation column deeper than the line that
-    // opened the bounded form. A line whose next source token is the matching
-    // RPAREN/RBRACKET is the closing line and may return to the opener level.
-    // The matching RPAREN/RBRACKET closes the bounded Structure; if a short
-    // form is still open inside it, that short form is completed as part of
-    // closing the bounded context.
-
-    bounded_structure   ::= "(" [ field_list | vertical_field_list ] ")"
-
-    source_fragment     ::= P0 source parsed in a local level-0 context
-
-    mix_structure       ::= "{" source_fragment "}"
-                            parsed by the same P0 source/token rules in a
-                            local level-0 context and stored as a Mix-flagged
-                            Structure node
-
-    access_suffix       ::= index_access_suffix | path_step
-                            attached to the preceding source item
-    index_access_suffix ::= square_form(INDEX)
-    path_step           ::= "\" name
-                          | "\" square_form(INDEX)
-                          | "\" square_form(OCCURRENCE) name
-    // A backslash separates path steps. The name following an occurrence
-    // region belongs to that same step, rather than to the next field.
-
-    square_form(context) ::= "[" square_body(context) "]"
-    // Every structural [ enters this same subparser. The common P0
-    // validates the recognized production against the enclosing position.
-    // Recognize the full compact operation production first; a leading
-    // sign alone is insufficient. Whitespace before the designator keeps
-    // the ordinary group production. The helper owns its final ] and
-    // delegates each source_region and nested region to the common P0.
-    square_body(PREFIX)           ::= [ source_region ]
-    square_body(EMPTY_PREFIX)     ::= empty
-    square_body(HEAD)             ::= empty
-    square_body(GROUP)            ::= [ field_list | vertical_field_list ]
-    square_body(INDEX)             ::= index_body
-    square_body(OCCURRENCE)        ::= source_region
-    square_body(OPERATION)         ::= square_operation_body
-
-    index_body          ::= source_region
-                          | [ source_region ] ":" [ source_region ]
-                            [ ":" [ source_region ] ]
-    // A pending conditional consumes its own colon first. At the current
-    // INDEX level :: is two slice separators; nested :: remains one operator token.
-    // := and .: are complete tokens, never split into these colons.
-
-    square_operation_body ::= operation_designator
-                              [ explicit_axis_rules ]
-                              [ output_permutation ] { ordinary_option }
-    // An absent list and a written empty () remain distinct. An option
-    // or -> part adds no implicit list. Nested fields use the common P0.
-
-    modified_form       ::= "." bounded_structure source_item
-                            ? the .( region is attached to the following
-                            operator token or Frame head ?
-
-    // The immediate .( is one modifier opening, not a level dot or part
-    // of a number. The attached region uses the same structural parser.
-
-    source_line         ::= empty_line | physical_item
-
-    vertical_field_list
-                         ::= newline source_line { source_line }
-                            where each contained source_line follows the same
-                            source-level rules as ordinary vertical composition
-
-    structural_value
-                         ::= compact_frame
-                          | bounded_structure
-                          | square_form(GROUP)
-                          | square_form(OPERATION)
-                          | item_with_suffixes
-                          | modified_form
-                          | mix_structure
-                          | atom_or_value
-
-    item_with_suffixes  ::= preceding_item access_suffix
-                            { access_suffix }
-
-    preceding_item      ::= ? the source item immediately before an attached
-                            suffix, with its complete groups and prefixes ?
-
-    source_region       ::= line_item_sequence
-    // One common parser retains the bounded region and its groups.
-    // Source-region labels describe retained fields, not a distinct graph kind.
-
-    expression          ::= source_region
-    // A descriptive name for the same Structure considered as an Expression.
-    // Round, short, vertical and square forms retain all written fields
-    // and nesting. Square regions recursively admit the other forms.
-    // Runtime grouping and removal of single-element Expression wrappers
-    // are evaluation semantics, not productions or graph rewrites here.
-```
-
-<a id="normal-form"></a>
-
-## 26. EBNF структурного результата
-
-В проекции `Structure(...)` и `Frame(...)` обозначают результат разбора. Frame сохраняет голову, тело и причину завершения отдельно. Запятая разделяет поля; `;` закрывает короткую форму на своей глубине, а при её отсутствии отделяет безымянные структуры. Скобки, изменения уровня, пустая строка, EOF и закрытие по голове сохраняют свои причины завершения. Это описание хранимой структуры; смысл её последующего использования задаёт семантика.
-
-```ebnf
-    SourceFile
-        ::= RootBlock
-
-    RootBlock
-        ::= Block(0)
-
-    Block(K)
-        ::= Structure({ BlockElement(K) })
-
-    BlockElement(K)
-        ::= FrameElement(K)
-         |  AtomElement(K)
-         |  BoundedStructure
-         |  AnonymousStructure(K)
-         |  ComposedForm
-         |  MixStructure
-
-    FrameElement(K)
-        ::= Frame(Head, BodyStructure, FrameTrailer)
-
-    Head
-        ::= BareIdentifier
-         |  ExactIdentifier
-         |  SymbolicHead
-         |  CompactDottedHead
-         |  RetainedComposedHeadForm
-
-    BodyStructure
-        ::= Structure({ BlockElement(current) })
-
-    AtomElement(K)
-        ::= NumericLiteral
-         |  StringLiteral
-         |  CharacterLiteral
-         |  BareIdentifier
-         |  ExactIdentifier
-         |  OperatorToken
-
-    BoundedStructure
-        ::= Structure({ BlockElement(bounded) },
-                      RPAREN_BOUNDED | RBRACKET_BOUNDED)
-
-    AnonymousStructure(K)
-        ::= Structure({ BlockElement(K + 1) })
-
-    ComposedForm
-        ::= RetainedPrefixesAndBase
-         |  RetainedItemWithSuffixes
-         |  RetainedSquareOperation
-         |  RetainedModifiedForm
-
-    MixStructure
-        ::= Structure(LocalRootBlock, MIX_BRACES)
-
-    FrameTrailer
-        ::= SEMICOLON_SHORT
-         |  RPAREN_BOUNDED
-         |  RBRACKET_BOUNDED
-         |  LEVEL_DECREASE
-         |  LEVEL_MARKER
-         |  NAMED_TRAILER
-         |  TERMINAL_TRAILER
-         |  BLANK_LINE_TO_ROOT
-         |  EOF
-
-    // NAMED_TRAILER records closure by the complete written head and level.
-    // It does not use a body's name-like argument as the closing target.
-    // All Structures and literal spellings remain as written; evaluating
-    // an Expression later does not modify this grammatical result.
-```
-
 <a id="fixtures"></a>
 
-## 27. Исходные примеры границ литералов
+## 25. Исходные примеры границ литералов
 
 Эти сохранённые лексические примеры иллюстрируют границы литералов. Они не переопределяют действующий автомат и не устанавливают результаты тестов реализации; ожидания проверки заданы в этой грамматике, в частности в [наблюдениях о закрытии пустой строкой](#levels).
 
@@ -1458,7 +998,7 @@ EBNF компактно записывает описанные выше фор�
 
 <a id="receiver-library-syntax"></a>
 
-## 28. Синтаксис библиотеки методов, 22 ноября 2026
+## 26. Синтаксис библиотеки методов, 22 ноября 2026
 
 Библиотека общих методов не добавляет ни новых разделителей, ни нового вида узла, ни парсера аргументов, ни раскрытия в P0. Её прямые имена разрешаются через существующий namespace единого текущего ядра. Текущее написание метода допуска — `satisfies`; структура его аргументов прежняя.
 
@@ -1470,15 +1010,15 @@ Expression использует общий граф и группировку в
 
 <a id="postfix-pattern-grammar"></a>
 
-## 29. Префиксные типы и операнды Pattern
+## 27. Префиксные типы и операнды Pattern
 
-[Единый контракт](CORE_SEQUENCES_REGEX.ru.md#types) задаёт роли NAME/TYPE/VALUE после общего структурного разбора. Пустые и непустые квадратные области остаются различимыми в графе, включая исходные диапазоны и roundtrip. Квадратный префикс TYPE может задавать размер, квадратный суффикс VALUE — индекс или срез. Шаг `\[N]name` потребляет написанное имя вместе с номером вхождения ([§33](#sized-array-postfix)). Префиксный @ перед VALUE берёт адрес; префиксный @ перед полным требованием TYPE строит ссылочный тип. Символический атом TYPE @ в []@ принимает общий нормализатор. Интернирование типов, создание массивов и исполнение инициализаторов в P0 не происходят.
+[Единый контракт](CORE_SEQUENCES_REGEX.ru.md#types) задаёт роли NAME/TYPE/VALUE после общего структурного разбора. Пустые и непустые квадратные области остаются различимыми в графе, включая исходные диапазоны и roundtrip. Квадратный префикс TYPE может задавать размер, квадратный суффикс VALUE — индекс или срез. Шаг `\[N]name` потребляет написанное имя вместе с номером вхождения ([§31](#sized-array-postfix)). Префиксный @ перед VALUE берёт адрес; префиксный @ перед полным требованием TYPE строит ссылочный тип. Символический атом TYPE @ в []@ принимает общий нормализатор. Интернирование типов, создание массивов и исполнение инициализаторов в P0 не происходят.
 
 `then`, `times`, `atLeast`, `atMost` и `optional` — обычные операнды выражения, найденные по обычному правилу. Повторение имеет приоритет умножения; then — приоритет сложения; существующий | сохраняет свой приоритет и получает ветвь Pattern. Арность проверяется после группировки. Ни эти слова, ни обычные имена методов последовательностей не создают новой грамматики и не меняют общую структурную группировку или подготовку применения. Все точные контракты и примеры — в [разделах о выражениях и Pattern](CORE_SEQUENCES_REGEX.ru.md#patterns).
 
 <a id="conditional-slice-grammar"></a>
 
-## 30. Условные выражения, срезы, depth и квадратные операции
+## 28. Условные выражения, срезы, depth и квадратные операции
 
 Это исходные формы существующего механизма Expression/методов. [Квадратный подпарсер](BRACKET_SUBPARSER.ru.md) описывает дополнительный делегированный компонент исходного разбора. [Тензорная норма](TENSOR_EXPRESSIONS.md) определяет арифметику, присваивание, правила осей и исполнение после разбора. Производственная поддержка остаётся **NOT_RUN**.
 
@@ -1570,7 +1110,7 @@ matrix[:][:] .: row
 
 <a id="array-rank-and-values"></a>
 
-## 31. Мерность плоского Array и квадратное VALUE
+## 29. Мерность плоского Array и квадратное VALUE
 
 `[][][]int: arr` сохраняет полную голову с тремя незаданными осями Array: это тот же TYPE, что `[](3)int`. P0 сохраняет источник, не создаёт объектов строк/слоёв и не исполняет инициализатор. Потребление объявления создаёт настоящий дескриптор Array в value и без инициализатора; uninit:Array не существует. Полные явные длины всех осей, включая ноль, сразу выбирают fixed storage с неизменным размером и без capacity. Любой незаданный размер выбирает dynamic с резервом, пропорциональным указанным осям, без заданного числового множителя. Только у dynamic при capacity=length отдельная reserve-entry может отсутствовать. Любой TYPE Array интернируется при упоминании, включая TYPE цели указателя; объявление одного указателя не создаёт экземпляр цели. [Хранение](ARRAY_STORAGE.ru.md#side-metadata). Допуск типов отделён от копирующего присваивания точной формы в существующий Array.
 
@@ -1665,7 +1205,7 @@ Production P0/транслятор/runtime для этих дополнений:
 
 <a id="dynamic-type-postfix"></a>
 
-## 32. Динамическое число префиксов типа
+## 30. Динамическое число префиксов типа
 
 **DOC_SPEC_ADDITION: только дополнение спецификации.** `[](N)T` задаёт
 то же полное требование, что N последовательных префиксов `[]` перед T;
@@ -1728,7 +1268,7 @@ Production P0/транслятор/runtime: **NOT_RUN**; прежние 14 host-
 
 <a id="sized-array-postfix"></a>
 
-## 33. Размеры осей в префиксах TYPE
+## 31. Размеры осей в префиксах TYPE
 
 **DOC_SPEC_ADDITION_ONLY.** Каждый соседний `[]` или `[extent_expression]` в
 полном требовании TYPE добавляет одну логическую ось Array, от внешней к
@@ -1861,3 +1401,461 @@ Array/Structure сохраняет результат трёх адресов н
 [вывод формы и диагностика](ARRAY_STORAGE.ru.md#shape-inference).
 Production P0, транслятор и LMX runtime для этих дополнений: **NOT_RUN**.
 Примеры документации не являются свидетельством производственного исполнения.
+
+<a id="ebnf"></a>
+
+## 32. EBNF исходных форм
+
+EBNF компактно записывает описанные выше формы. Знак `::=` вводит правило, `|` разделяет варианты, квадратные скобки без кавычек означают необязательную часть, фигурные — повторение. Суффиксы `*` и `+` означают соответственно ноль или больше и одно или больше повторений. Символы LMX заключены в кавычки; `? … ?` поясняет условие словами.
+
+Лексические классы читаются по правилам [имён](#identifiers), [литералов](#c-strings), [сырых блоков](#raw-quotes) и [комментариев](#comments). Переводы строк вне защищённых форм подчиняются общим [уровням](#levels): пустая физическая строка завершает блоки до локального корня и сбрасывает уровень на 0.
+
+Граф сохраняет все написанные группы. У пустых `f()`, `f:` и вертикальной формы одинаковое пустое тело; `f: ()` содержит одно поле — пустую структуру. Имена правил PREFIX, GROUP и INDEX обозначают положение исходных частей, а не роли исполнения. Правило `expression ::= source_region` именует ту же LMX-структуру. Снятие одноэлементных оболочек при вычислении описано в [семантике Expression](LMX_semantics.ru.md#expression-structural-grouping); в этой грамматической проекции ничего не раскрывается.
+
+```ebnf
+    program             ::= { empty_line | physical_item }
+
+    // Unicode принимается. Записанные переводы строк сохраняются без нормализации.
+    newline             ::= CRLF | LF | CR
+    // CRLF — один перевод строки. Внутри защищённого литерала переводы строк — содержимое.
+
+    physical_item       ::= raw_file_comment_block
+                          | block_string_literal
+                          | logical_line
+
+    raw_file_comment_block
+                        ::= raw_comment_fence(N) trailing_horizontal_space newline
+                              raw_block_content("*", N)
+                            raw_comment_fence(N) trailing_horizontal_space
+                              (newline | EOF)
+                            где 3 <= N <= 80
+
+    raw_comment_fence(N)
+                        ::= ровно N символов "*" в колонке 0
+
+    block_string_literal
+                        ::= block_string_fence(N) trailing_horizontal_space newline
+                              raw_block_content("=", N)
+                            block_string_fence(N) trailing_horizontal_space
+                              (newline | EOF)
+                            где 3 <= N <= 80
+
+    block_string_fence(N)
+                        ::= ровно N символов "=" в колонке 0
+
+    raw_block_content(C, N)
+                        ::= ? все символы до соответствующей закрывающей ограды;
+                            сама закрывающая ограда не входит в содержимое ?
+
+    // Закрывающая ограда — строка из ровно N символов C начиная с колонки 0;
+    // далее допустимы только пробелы, табуляции и конец строки или ввода.
+    // Ограды не вкладываются. В содержимом слово из M символов ограничителя
+    // при M > N даёт M - 1 символов значения и остаётся содержимым;
+    // более короткие слова сохраняются без изменений.
+
+    raw_quoted_literal  ::= quote_run(Q, N) raw_quoted_content(Q, N)
+                            quote_run(Q, N)
+                            где Q — DOUBLE_QUOTE или SINGLE_QUOTE
+                            и 3 <= N <= 80
+
+    quote_run(Q, N)      ::= ? целая непрерывная серия из N символов Q ?
+
+    raw_quoted_content(Q, N)
+                        ::= { raw_character_other_than(Q)
+                            | interior_quote_run(Q, N) }
+
+    raw_character_other_than(Q)
+                        ::= ? любой символ, кроме выбранной кавычки Q ?
+
+    interior_quote_run(Q, N)
+                        ::= quote_run(Q, M)
+                            где M != N
+
+    // DOUBLE_QUOTE — U+0022; SINGLE_QUOTE — U+0027.
+    // Вся открывающая серия определяет N. Ровно N таких кавычек закрывают литерал.
+    // Внутренняя серия при M > N даёт M - 1 кавычек и остаётся содержимым;
+    // более короткая даёт все M кавычек. Серию не делят ради поиска закрытия.
+    // Для текста, начинающегося с выбранной кавычки, нужен другой ограничитель.
+    // В raw-содержимом допустимы любые символы, включая код 0.
+    // Обратная косая черта — обычный символ. Внутренние отступы, пустые строки
+    // и текст, похожий на код, не создают уровней и не закрывают внешние структуры.
+    // Исходная запись сохраняется наряду с правилами получения значения литерала.
+
+    atom_or_value       ::= numeric_literal
+                          | ordinary_string_literal
+                          | character_literal
+                          | raw_quoted_literal
+                          | bare_identifier
+                          | exact_identifier
+                          | symbolic_head
+
+    numeric_literal     ::= ? запись числа по правилам числовых литералов ?
+    ordinary_string_literal
+                        ::= ? обычный литерал C99 в двойных кавычках,
+                            включая необязательный префикс L и escape-последовательности ?
+    character_literal   ::= ? символьная константа C99 в одинарных кавычках,
+                            включая необязательный префикс L и escape-последовательности ?
+    bare_identifier     ::= ? идентификатор без кавычек по правилам имён ?
+    exact_identifier    ::= ? целый идентификатор в обратных кавычках ?
+    symbolic_head       ::= ? целый знаковый токен по лексическим правилам ?
+    name                ::= bare_identifier | exact_identifier
+
+    // Эти лексические классы не резервируют имена и не задают роли методов.
+    // Между соседними обычными строковыми литералами нужен разделитель;
+    // они остаются отдельными полями, а их значения объединяет потребитель.
+    // Серии raw-кавычек распознаются целиком, до обычных кавычек.
+
+    trailing_horizontal_space
+                        ::= { " " | tab }
+
+    horizontal_space    ::= " " | tab
+
+    logical_line        ::= source_level line_content (newline | EOF)
+
+    indentation         ::= { "." | " " | tab }
+
+    source_level        ::= ? уровень, определяемый записью исходника ?
+
+    // Начальные точки задают уровень; начальная зона заканчивается перед .(.
+    // В записи с отступами уровни задаются установленными колонками отступов.
+    // Это общие правила структурных уровней, а не поля графа.
+    // Содержимое защищённых литералов и raw-комментариев не меняет внешние уровни.
+
+    empty_line          ::= trailing_horizontal_space newline
+                            BLANK_LINE: завершить все блоки до корня этого документа
+                            и сбросить уровень исходника на 0; не создавать поле;
+                            сохранить лексическую защиту содержимого и отвергнуть
+                            незакрытые внутренние пары скобок
+
+    line_content        ::= dot_only_marker [ comment_body ]
+                          | level_fence [ comment_body ]
+                          | named_trailer [ comment_body ]
+                          | comment_body
+                          | disabled_body [ comment_body ]
+                          | line_item_sequence [ comment_body ]
+
+    dot_only_marker     ::= пустое содержимое после отступа
+                            допустимо только при source_level > 0;
+                            может отделять или открывать безымянную структуру на этом уровне
+
+    level_fence         ::= ? серия из N символов "-" после начальной зоны,
+                            где 3 <= N <= 80, с допустимыми последующими пробелами,
+                            комментарием и прикреплённой разметкой Mix ?
+
+    named_trailer       ::= "end" ":" closing_head
+
+    closing_head        ::= head
+                            ? записанная голова открытой структуры, выбираемой
+                            на уровне строки закрытия ?
+
+    // Цель закрытия — полная записанная голова, а не поле тела:
+    // dataset: harvest закрывается через end: dataset; []: matrix — через end: [].
+    // Именованный трейлер завершает выбранный открытый хвост, но не подставляет
+    // пропущенные ) или ]. Одиночный end: blue в отдельном документе Mix остаётся
+    // обычным Frame; связывание меток Mix относится к их семантике.
+    // Голое end и запись end head не образуют этот трейлер.
+
+    comment_body        ::= "#" ignored_until_newline_or_document_end
+
+    disabled_body       ::= "%" enabled_line_body
+
+    enabled_line_body   ::= line_item_sequence
+
+    compact_frame       ::= head "(" [ field_list ] ")"
+
+    line_frame          ::= source_level line_item_sequence newline
+
+    line_item_sequence  ::= retained_field_sequence
+                            { semicolon_boundary retained_field_sequence }
+                            [ semicolon_boundary ]
+
+    retained_field_sequence
+                        ::= source_item { field_boundary source_item }
+                            [ comma_field_separator ]
+
+    field_boundary      ::= horizontal_space+
+                          | comma_field_separator
+                          | lexical_token_boundary
+
+    lexical_token_boundary
+                        ::= ? лексическая граница соседних токенов,
+                            как между 1, + и 2 в записи 1+2 ?
+
+    source_item         ::= colon_frame_body
+                          | bare_atom_body
+                          | structural_value
+
+    colon_frame_body    ::= head ":" [ line_fields ]
+                            хвост той же строки и последующие дочерние элементы
+                            уровня N+1 вместе образуют тело; отсутствие полей даёт
+                            такое же пустое тело Frame, как name(). Пустая
+                            физическая строка завершает весь текущий блок.
+
+    semicolon_boundary  ::= ";"
+                            ? закрыть открытую короткую форму на этой глубине;
+                            иначе отделить сегменты безымянных структур ?
+
+    // На текущей глубине разбора точка с запятой закрывает открытую короткую форму.
+    // Иначе она разделяет сегменты безымянных структур в окружающем ограниченном
+    // или вертикальном теле, включая тела compact_frame и квадратные области,
+    // которые разбирает общий парсер. Запятая разделяет поля внутри текущей формы,
+    // в том числе открытой короткой формы.
+    // Повторяющиеся запятые и точки с запятой сохраняют пропущенные позиции
+    // по общему правилу разделителей. Одни лишь повторяющиеся пробелы пропуск не создают.
+
+    head                ::= { prefix_form } head_base
+                          | prefix_form { prefix_form }
+                          | common_composed_head
+
+    head_base           ::= bare_identifier | exact_identifier | foreign_head
+                          | symbolic_head | square_form(HEAD)
+                          | bounded_structure
+
+    foreign_head        ::= ("c." | "py.") compact_foreign_tail
+    compact_foreign_tail ::= ? непустая запись внешнего имени до общей лексической границы LMX ?
+
+    prefix_form         ::= square_prefix | attached_square_prefix
+                          | at_prefix | attached_at_prefix
+    square_prefix       ::= square_form(PREFIX)
+    attached_square_prefix ::= square_form(EMPTY_PREFIX) bounded_structure
+    at_prefix           ::= "@"
+    attached_at_prefix  ::= "@" bounded_structure
+    // Префиксы и прикреплённые группы сохраняются как написаны.
+    // Основа после префикса может отсутствовать. Каждая вложенная область
+    // использует общий парсер. Ограниченная голова сохраняет всю свою группу.
+
+    common_composed_head
+                        ::= ? полная сохранённая голова с записанными
+                            префиксами, основой, шагами пути и индексными суффиксами ?
+
+    bare_atom_body      ::= name
+                            один обычный атом без прикреплённого тела
+
+    line_fields         ::= short_tail
+
+    short_tail          ::= short_field
+                            { short_tail_field_separator short_field }
+                            [ "," ]
+
+    short_tail_field_separator
+                         ::= horizontal_space+
+                          | ","
+                          | lexical_token_boundary
+
+    short_field         ::= colon_frame_body
+                          | structural_value
+
+    // В короткой форме запятая разделяет поля текущей формы.
+    // Точка с запятой завершает короткую форму; следующий сегмент
+    // относится к окружающей глубине разбора.
+    // Сам перевод строки короткую форму не закрывает. Следующее событие уровня
+    // определяет, получит ли открытый Frame новые поля или завершится по правилам
+    // уровней. Пустая физическая строка — отдельная полная граница,
+    // сбрасывающая уровень на 0.
+    // Токен :: остаётся одним знаком между полями исходника;
+    // он не образует два разделителя colon_frame_body и сохраняет границы групп.
+
+    field_list          ::= bounded_item_sequence
+
+    bounded_item_sequence
+                         ::= bounded_item { bounded_item_boundary bounded_item }
+                             [ bounded_item_boundary ]
+
+    bounded_item_boundary
+                         ::= horizontal_space+
+                          | comma_field_separator
+                          | semicolon_boundary
+                          | lexical_token_boundary
+                          | newline / сочетание по уровням исходника
+
+    comma_field_separator
+                         ::= ","
+
+    bounded_item        ::= colon_frame_body
+                          | bare_atom_body
+                          | structural_value
+
+    // Внутри ограниченных структур короткие формы могут начинаться в той же строке.
+    // Пока короткая форма не открыта, горизонтальные пробелы разделяют простые
+    // поля ограниченного тела. В открытой короткой форме они разделяют поля
+    // её хвоста. Запятая также разделяет поля этой формы, а точка с запятой закрывает её.
+    // Если на этой глубине короткая форма не открыта, точка с запятой отделяет
+    // сегменты безымянных структур внутри ограниченного тела.
+    // Тела compact_frame и bounded_structure следуют одному правилу.
+    // Перевод строки сам по себе короткую форму не закрывает:
+    // продолжение или завершение определяется следующим уровнем исходника.
+    // Если ограниченная форма продолжается после перевода строки, следующая
+    // строка должна оставаться внутри неё: на соответствующем более глубоком
+    // уровне точек или, в записи с отступами, глубже строки открытия формы.
+    // Строка с соответствующим закрывающим токеном RPAREN/RBRACKET может
+    // вернуться к уровню открытия.
+    // Соответствующий RPAREN/RBRACKET закрывает ограниченную структуру;
+    // если внутри ещё открыта короткая форма, она завершается
+    // вместе с ограничивающим контекстом.
+
+    bounded_structure   ::= "(" [ field_list | vertical_field_list ] ")"
+
+    source_fragment     ::= исходник P0, разобранный в локальном контексте уровня 0
+
+    mix_structure       ::= "{" source_fragment "}"
+                            разбирается по тем же правилам исходника и токенов P0
+                            в локальном контексте уровня 0 и сохраняется
+                            как узел Structure с признаком Mix
+
+    access_suffix       ::= index_access_suffix | path_step
+                            прикрепляется к предшествующему элементу исходника
+    index_access_suffix ::= square_form(INDEX)
+    path_step           ::= "\" name
+                          | "\" square_form(INDEX)
+                          | "\" square_form(OCCURRENCE) name
+    // Обратная косая черта разделяет шаги пути. Имя после области выбора
+    // вхождения относится к тому же шагу, а не к следующему полю.
+
+    square_form(context) ::= "[" square_body(context) "]"
+    // Каждая структурная [ входит в один и тот же подпарсер. Общий P0
+    // проверяет, допустима ли распознанная форма в окружающей позиции.
+    // Сначала распознаётся полная форма компактной операции;
+    // одного начального знака недостаточно. Пробел перед обозначением
+    // сохраняет обычную форму группы. Подпарсер закрывает собственную ]
+    // и передаёт каждую source_region и вложенную область общему P0.
+    square_body(PREFIX)           ::= [ source_region ]
+    square_body(EMPTY_PREFIX)     ::= empty
+    square_body(HEAD)             ::= empty
+    square_body(GROUP)            ::= [ field_list | vertical_field_list ]
+    square_body(INDEX)             ::= index_body
+    square_body(OCCURRENCE)        ::= source_region
+    square_body(OPERATION)         ::= square_operation_body
+
+    index_body          ::= source_region
+                          | [ source_region ] ":" [ source_region ]
+                            [ ":" [ source_region ] ]
+    // Незавершённое условное выражение первым забирает своё двоеточие.
+    // На текущем уровне INDEX запись :: — два разделителя среза;
+    // вложенное :: остаётся одним токеном оператора.
+    // := и .: — целые токены, которые не делятся на эти двоеточия.
+
+    square_operation_body ::= operation_designator
+                              [ explicit_axis_rules ]
+                              [ output_permutation ] { ordinary_option }
+    // Отсутствие списка и записанное пустое () различаются.
+    // Опция или часть -> не добавляет неявный список. Вложенные поля разбирает общий P0.
+
+    modified_form       ::= "." bounded_structure source_item
+                            ? область .( прикрепляется к следующему
+                            токену оператора или голове Frame ?
+
+    // Слитное .( — начало одного модификатора, а не точка уровня или часть числа.
+    // Прикреплённая область использует тот же структурный парсер.
+
+    source_line         ::= empty_line | physical_item
+
+    vertical_field_list
+                         ::= newline source_line { source_line }
+                            где каждая вложенная source_line следует тем же
+                            правилам уровней, что и обычная вертикальная запись
+
+    structural_value
+                         ::= compact_frame
+                          | bounded_structure
+                          | square_form(GROUP)
+                          | square_form(OPERATION)
+                          | item_with_suffixes
+                          | modified_form
+                          | mix_structure
+                          | atom_or_value
+
+    item_with_suffixes  ::= preceding_item access_suffix
+                            { access_suffix }
+
+    preceding_item      ::= ? элемент исходника непосредственно перед прикреплённым
+                            суффиксом, со всеми своими группами и префиксами ?
+
+    source_region       ::= line_item_sequence
+    // Один общий парсер сохраняет ограниченную область и её группы.
+    // Названия областей исходника описывают сохранённые поля, а не отдельный вид графа.
+
+    expression          ::= source_region
+    // Название той же структуры, рассматриваемой как Expression.
+    // Круглая, короткая, вертикальная и квадратная формы сохраняют все записанные
+    // поля и вложенность. Квадратные области рекурсивно допускают остальные формы.
+    // Группировка и снятие одноэлементных оболочек Expression во время исполнения
+    // относятся к семантике вычисления; здесь они не меняют грамматику или граф.
+```
+
+<a id="normal-form"></a>
+
+## 33. EBNF структурного результата
+
+В проекции `Structure(...)` и `Frame(...)` обозначают результат разбора. Frame сохраняет голову, тело и причину завершения отдельно. Запятая разделяет поля; `;` закрывает короткую форму на своей глубине, а при её отсутствии отделяет безымянные структуры. Скобки, изменения уровня, пустая строка, EOF и закрытие по голове сохраняют свои причины завершения. Это описание хранимой структуры; смысл её последующего использования задаёт семантика.
+
+```ebnf
+    SourceFile
+        ::= RootBlock
+
+    RootBlock
+        ::= Block(0)
+
+    Block(K)
+        ::= Structure({ BlockElement(K) })
+
+    BlockElement(K)
+        ::= FrameElement(K)
+         |  AtomElement(K)
+         |  BoundedStructure
+         |  AnonymousStructure(K)
+         |  ComposedForm
+         |  MixStructure
+
+    FrameElement(K)
+        ::= Frame(Head, BodyStructure, FrameTrailer)
+
+    Head
+        ::= BareIdentifier
+         |  ExactIdentifier
+         |  SymbolicHead
+         |  CompactDottedHead
+         |  RetainedComposedHeadForm
+
+    BodyStructure
+        ::= Structure({ BlockElement(current) })
+
+    AtomElement(K)
+        ::= NumericLiteral
+         |  StringLiteral
+         |  CharacterLiteral
+         |  BareIdentifier
+         |  ExactIdentifier
+         |  OperatorToken
+
+    BoundedStructure
+        ::= Structure({ BlockElement(bounded) },
+                      RPAREN_BOUNDED | RBRACKET_BOUNDED)
+
+    AnonymousStructure(K)
+        ::= Structure({ BlockElement(K + 1) })
+
+    ComposedForm
+        ::= RetainedPrefixesAndBase
+         |  RetainedItemWithSuffixes
+         |  RetainedSquareOperation
+         |  RetainedModifiedForm
+
+    MixStructure
+        ::= Structure(LocalRootBlock, MIX_BRACES)
+
+    FrameTrailer
+        ::= SEMICOLON_SHORT
+         |  RPAREN_BOUNDED
+         |  RBRACKET_BOUNDED
+         |  LEVEL_DECREASE
+         |  LEVEL_MARKER
+         |  NAMED_TRAILER
+         |  TERMINAL_TRAILER
+         |  BLANK_LINE_TO_ROOT
+         |  EOF
+
+    // NAMED_TRAILER сохраняет закрытие по полной записанной голове и уровню.
+    // Похожий на имя аргумент тела не служит целью закрытия.
+    // Все структуры и записи литералов остаются как написаны;
+    // последующее вычисление Expression не меняет этот грамматический результат.
+```

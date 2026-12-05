@@ -712,7 +712,7 @@ A signature-constrained callable keeps the established public-label-to-position
 mapping. Names may label explicit actuals, but neither names nor defaults reorder
 or change the signature's type positions. Defaults, requiredness, dynamic policy
 and body belong to the selected implementation. An ordinary structural model
-still requires its stated named tree. This is one `satisfies` engine, not target
+matches only used fields, by name. This is one `satisfies` engine, not target
 overload selection or an evaluator for DATA. [Signature contract](LMX_semantics.en.md#fn-signature).
 
 <a id="declaration-selection"></a>
@@ -769,7 +769,7 @@ Source lookup does not merge namespaces or modify the lexical graph. Explicit pa
 
 DATA is the selected CODE's actual `parent(C)`, possibly `0`. Every invocation has separate CODE locals/control/result. At any call depth, when the retained execution context already has an active frame for that DATA, its DATA places are reused; otherwise the ordinary call creates them. Same-level methods with the same active DATA are one example of shared argument places. A source-graph pointer alone does not share an activation across unrelated contexts or Threads.
 
-Every call repeats the existing ordinary actual-selection, evaluation, binding, admission and applicable `required` mechanism over those places. An admitted explicit actual updates the shared DATA field in the namespace/frame, not its source-graph declaration/default. An omitted actual keeps an existing value or retained computed description; it does not reinstall a source default. Default, dynamic-fill and uninitialized rules apply where no source/value is established. Signatures, arity and optional inputs are unchanged; all DATA fields need not be passed explicitly. Calls do not restore old DATA values at return or copy them back into source graph. Recursive calls follow this same reuse rule, without a fresh-DATA exception; a caller can explicitly keep a needed old value in its own CODE local.
+Every call repeats the existing ordinary actual-selection, evaluation, binding, admission according to the execution mode, and applicable `required` mechanism over those places. An admitted explicit actual updates the shared DATA field in the namespace/frame, not its source-graph declaration/default. An omitted actual keeps an existing value or retained computed description; it does not reinstall a source default. Default, dynamic-fill and uninitialized rules apply where no source/value is established. Signatures, arity and optional inputs are unchanged; all DATA fields need not be passed explicitly. Calls do not restore old DATA values at return or copy them back into source graph. Recursive calls follow this same reuse rule, without a fresh-DATA exception; a caller can explicitly keep a needed old value in its own CODE local.
 
 Active outer lexical DATA owners are retained at arbitrary depth and across descendant branches. Own declarations still shadow farther owners; inactive intermediate DATA is not initialized. A saved CODE reference does not keep an ended frame alive, and an independent later call does not reuse an ended activation. Executable CODE declares no nested functions and implicitly captures no non-dynamic CODE locals. Explicit values/references/addresses and passed RAW/body source contexts keep their established contracts. See the [full DATA-frame rule](LMX_semantics.en.md#retained-data-frame) and [paired witness](examples/data_frames/README.md#own-and-retained-outer).
 
@@ -915,6 +915,8 @@ requirement merely because the slot previously addressed another record.
 
 ### 5.2. Service tables for concrete work
 
+`satisfies` checks used fields at every nesting level explicitly accessed by Consumer and primitive compatibility under the actor's conversion table. A child actor inherits that table. A specified `test` executes after interface checking and supplies the analytical part of typing. The `satisfies` result, including executed `test` checks, is cached; results established during compilation are already in the cache. After compilation, native L2 executes `satisfies` only when explicitly called in user code. The interpreter and native L3 perform maximal checks at reached operations.
+
 Namespace mappings and local places belong to the actual traversal/call. Construction, expression,
 copy, and concrete traversal-correspondence tables live for the operation that needs them and are
 destroyed on its exits. Concrete field maps and value-dependent admission facts owned by
@@ -927,7 +929,7 @@ The prepared DATA/actual map remains until the chosen call is executed; it is no
 reading. An satisfies correspondence maps required model fields to physical candidate fields,
 including reordered layouts, for the reads, addresses, and explicit writes it serves. The next
 independent traversal rebuilds its correspondence from the graph. An ordinary explicit model
-uses its full described tree; a signature requirement uses the positional rule of §3.4.
+matches used fields at every nesting level explicitly accessed by Consumer; a signature requirement uses the positional rule of §3.4.
 
 The correspondence neither copies the candidate, publishes locals, nor waives a new receiving
 site's checks. No persistent arena store of all resolutions/admissions, automatic invalidation,
@@ -1312,7 +1314,7 @@ only checks actually run. Historical receipts do not prove this edition's behavi
 | Records and storage | Initialized value layout and alignment; TypeRef-only uninit with zero payload; explicit graph-fragment replacement; no stable raw payload promise across replacement; no type-by-range lookup; dense numeric Array and native-local distinctions |
 | Source graph | Full source including primitive leaves and every receiver/group; namespace processing preserves it; ordinary explicit graph assignment can replace receiver fragments; native (machine-code) updates use the existing compile/endturn boundary |
 | Parser closure | Empty/whitespace-only physical lines close to local root; comments/literals/Mix/pairs/EOF/source coordinates retain their contracts |
-| Calls and signatures | Actual parent, no-data R0, no executable fn/sub/fncall; `Name :: DATA` has one left declaration identifier and one intact right template; positional type comparison remains distinct from full structural models |
+| Calls and signatures | Actual parent, no-data R0, no executable fn/sub/fncall; `Name :: DATA` has one left declaration identifier and one intact right template; positional type comparison remains distinct from matching used fields by name |
 | Selection | One resolved target; common lmx expansion; known ordered DATA places; named-position counter and once-only demanded effects |
 | Binding/dynamic | Own filling, external caller alias, fallback copy, receiving opt-in, negative plain receivers, computed-type formal/local positions, A→B→C transit, shadowing, immediate initialization-state writes |
 | Declaration arguments | DATA form retained without execution; positional supply regardless of internal-name coincidence; outer named supply; ordinary admission; repeated root execution; body using the established item and its live source-context total |

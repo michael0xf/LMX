@@ -1,7 +1,7 @@
 # Lingvamyxa (LMX) grammar
 
 <a id="scope"></a>
-Lingvamyxa (LMX) uses one notation for data, executable programs, type descriptions and marked-up text. Its basic unit is a **Structure**: an ordered collection of fields. A field may be a name, a number, text or another Structure. This is enough to describe records, trees, configurations, messages and tables.
+Lingvamyxa (LMX) uses one notation for data, programs, type descriptions and marked-up text. Its basic unit is a **Structure**: an ordered collection of fields. A field contains a name, a number, text or another Structure.
 
 The **pure graph** is the grammatical representation of the written Structures and their links. Parsing preserves field order, nesting and the boundaries of source forms. The graph can contain any grammatically valid data, including repeated names, literals and Structures.
 
@@ -9,7 +9,7 @@ The entire grammar describes Structures. For example, `f(1)` is a Structure with
 
 ## One notation for data and marks
 
-The same notation can present a hierarchy and a table together. Here `meta` describes the report, `columns` describes five table fields, and `rows` supplies their values in order.
+The following record contains a hierarchy and a table: `meta` describes the report, `columns` describes five table fields, and `rows` supplies their values in order.
 
 ```lmx
 dataset: harvest
@@ -71,7 +71,7 @@ end: dataset
 {end: system}
 ```
 
-Marks can overlap: `{end: blue}` ends the `blue` range while retaining the others. Marks inside a string literal form separate markup and remain in its text. The [Mix section](#mix) explains their placement and boundaries.
+`{end: blue}` ends only the `blue` range; the other ranges remain open. Marks inside a string literal form separate markup and remain in its text. See [Mix](#mix) for their placement and boundaries.
 
 ## Contents
 
@@ -82,21 +82,22 @@ Marks can overlap: `{end: blue}` ends the `blue` range while retaining the other
 5. [Square regions and modifiers](#array-rank-and-values)
 6. [Paths and assignment notation](#field-paths-and-updates)
 7. [Structural grammar reference](#grammar-reference)
+8. [Formal grammar (EBNF)](#ebnf)
 
-The [semantics](LMX_semantics.en.md) explains execution and the [guide](LMX_semantics_guide.en.md) develops complete programs. Here the progression is from the visible source to the structure it describes.
+The [semantics](LMX_semantics.en.md) explains execution and the [guide](LMX_semantics_guide.en.md) develops complete programs.
 
 <a id="structure"></a>
 ## 1. Structures and elementary values
 
 ### 1.1 Fields, Structures and Frames
 
-A Structure keeps its fields in order. A field can contain another Structure, so the same rule describes both a short record and a large tree. For a Structure written inside another, the enclosing Structure is its **parent**.
+A Structure retains field order and nesting. The enclosing Structure is the **parent** of a nested Structure.
 
 Each field position is a separate **occurrence**, even when its name or value is repeated. Anonymous fields also have their own positions. A **primitive value**, such as a number, ends the nesting: it does not itself consist of fields.
 
 A **Frame** is a form with a **head** and a **body**, which is a Structure of fields. In `print(1 2 3)`, `print` is the head and the body contains three fields. The head is stored separately from the body fields.
 
-The same forms can describe a model, expression, query or configuration. Parsing preserves their structure independently of their later use. See [the retained Structure](#graph-records-and-execution) for details.
+Models, expressions, queries and configurations follow these same rules. See [the retained Structure](#graph-records-and-execution) for the parsing result.
 
 <a id="atoms"></a>
 <a id="identifiers"></a>
@@ -135,11 +136,11 @@ Numeric literals use the ANSI C/C99 model: decimal, octal and hexadecimal intege
 
 Whitespace separates neighboring numeric fields. Operator characters remain part of the common token stream: `1+2` contains two numbers and `+`. Numeric-looking text enclosed in backticks is an exact name.
 
-One boundary deserves attention when reading compact expressions. The immediate pair `.(` starts an [operation modifier](#operation-depth) before its dot can become part of a number. Thus `1.(2)+3` begins with number `1`, while `1.+2` begins with number `1.`. The ordinary decimals `1.5`, `.5` and `1.` remain valid.
+The pair `.(` starts an [operation modifier](#operation-depth): its dot is not part of the preceding number. Thus `1.(2)+3` begins with number `1`, while `1.+2` begins with number `1.`. The ordinary decimals `1.5`, `.5` and `1.` are valid.
 
 ### 1.4 Text and character values
 
-LMX provides quoted literals for short text and raw forms for text that should keep its contents without escapes. Every literal is one atom, even when its source occupies several lines. Lines inside a protected literal do not create levels or close an outer Structure.
+Ordinary quotes support escapes; raw forms retain contents without escaping. Every literal occupies one field. Its internal lines neither create levels nor close an outer Structure.
 
 <a id="c-strings"></a>
 #### 1.4.1 Ordinary quotes
@@ -247,7 +248,7 @@ In all three examples, the Frame headed by `f` contains the same three ordered f
 
 The head is retained in full. For example, `int: i 5` has head `int` and two fields; `@Model: ptr @myModel` has the complete head `@Model`. The fields after the head and colon are called its **tail**. In `@: ptr Model: Other`, the first Frame's head is only `@`, and its tail contains a second Frame, `Model: Other`. The colon's position determines this boundary.
 
-A colon form at source level N opens an implicit body at N + 1. A newline alone does not finish it. The next visible level, delimiter or completion event determines whether the body continues. If vertical children follow an existing inline tail, their down/up transition preserves a new Structure field; it does not flatten their tokens into that tail. The level rules below explain the boundary.
+A colon form at source level N opens a body at N + 1. A newline alone does not close it: continuation depends on the next line’s level and the delimiters. When vertical children follow an inline tail, entering and leaving their level creates a separate Structure field. Those fields are not merged into the inline tail. See the [level rules](#levels).
 
 <a id="anonymous"></a>
 ### 2.2 Anonymous groups and empty bodies
@@ -304,7 +305,7 @@ Separators inside a nested region belong to that region. One trailing separator 
 <a id="levels"></a>
 ### 2.4 One tree, two vertical notations
 
-A **source level** is depth in the tree being written. Vertical composition has one source-level tree model and two surface notations.
+A **level** is depth in the tree being written, specified by leading dots or indentation.
 
 In dotted notation, leading dots set the level; spaces and tabs between them do not change it. In indented notation, each new, deeper indentation opens one level regardless of the number of spaces. A dedent returns to one of the established levels. Dotted delimiters can also be used with indented notation.
 
@@ -331,7 +332,7 @@ Both forms put two fields in the body of `Point`: `int: x 4` and `int: y 5`. One
 | Decrease by more than one | Requires an admitted completion marker |
 | Blank physical line | Complete all open short/vertical forms to this document's root |
 
-A scalar does not become a named head merely because a deeper line follows it; the increase opens an anonymous Structure field. A one-level cut closes the preceding block without a separate closing word. The next item is then read normally at its own level.
+A deeper line after a scalar opens an anonymous Structure field. A one-level decrease closes the preceding block without a separate closing word.
 
 Nested forms within a line do not change that line’s own level. The next indentation is relative to that level, so extra colons do not allow a nesting level to be skipped.
 
@@ -351,7 +352,7 @@ r: twice:
 ---
 ```
 
-Here the marker at level 1 completes the empty `twice` Frame. The following level 2 opens an anonymous sibling under `r`, containing `3`. The marker keeps `twice` and the following anonymous section as separate fields.
+The marker at level 1 completes the empty `twice` Frame. The following level 2 creates an anonymous Structure containing `3` alongside it; both fields belong to `r`.
 
 <a id="bounded"></a>
 ### 2.5 Boundaries inside parentheses and square brackets
@@ -367,7 +368,7 @@ D: (
 )
 ```
 
-The body has four fields: `a`, `b`, an anonymous Structure containing `c`, and the separate field `d`. The deeper line is a real structural increase, not merely visual continuation. A dot after relaxed indentation spaces is an ordinary `.` atom; dots in the canonical leading zone give levels. An immediate `.(` is recognized first as a modifier.
+The body has four fields: `a`, `b`, an anonymous Structure containing `c`, and `d`. The line containing `c` creates a nested Structure because it is one level deeper. A dot after indentation spaces is an ordinary `.` atom; leading dots in canonical notation set levels. The pair `.(` is recognized as a modifier.
 
 Empty `()` is a bounded Structure. `(): value` instead has the distinct head `()` and a body containing `value`, just as `[]: value` has a symbolic head. A nonempty bounded group can also be a complete head before a colon, as in `(Model): p`; the group is retained as the complete head.
 
@@ -378,7 +379,7 @@ A square region can stand alone, precede a head or follow another item. Parsing 
 <a id="trailers"></a>
 ### 2.6 Trailers: completing Structures
 
-A **trailer** is a boundary that completes an open Structure. It can be a character, a line or the end-of-input event; a separate closing word is not always needed. The trailer is retained separately from the body's fields.
+A **trailer** completes an open Structure and is retained separately from its body fields.
 
 | Boundary | What it completes |
 |---|---|
@@ -391,7 +392,7 @@ A **trailer** is a boundary that completes an open Structure. It can be a charac
 | A blank physical line | All blocks down to the document root, resetting the level to 0 |
 | End of input, EOF | Remaining forms that need no matching closing bracket |
 
-An ordinary newline merely moves reading to the next line. That line's level and the open forms determine its nesting. A blank physical line creates a distinct, complete boundary, described [below](#blank-line-boundary).
+After an ordinary newline, nesting depends on the next line’s level and the open forms. A blank physical line closes blocks [to the document root](#blank-line-boundary).
 
 <a id="markers"></a>
 #### 2.6.1 Level markers and fences
@@ -411,7 +412,7 @@ match: value
 ---
 ```
 
-The indented fences delimit two anonymous child sections within `match`. The final fence is at level 0 and completes `match` as a whole. The fence's depth therefore determines the boundary: `---` inside a block and `---` at the root make different transitions.
+The indented fences delimit two anonymous child sections within `match`. The final fence is at level 0 and completes `match` as a whole.
 
 An anonymous section ends at another marker at K, an ordinary item at K − 1, an appropriate named or terminal trailer, a blank line or EOF. A blank line closes to the document root without opening the next anonymous sibling at K.
 
@@ -518,12 +519,12 @@ Inline and trailing marks belong to the current field sequence. A leading mark i
 
 Marks on separate, unindented lines belong to the next ordinary item. If a blank line or the document end comes first, they remain in the current block. Indented standalone Mix lines follow the ordinary levels.
 
-Braces are parsed source. Malformed marks outside strings are errors, and a delimiter inside a mark cannot match an outer opener. Internal line endings do not become outer level events. A blank line completes the current local block without closing the Mix wrapper or the enclosing outer form. A protected `}` inside a literal is content.
+A grammar error inside Mix outside a string makes the source invalid. A bracket inside Mix cannot close an outer bracket; internal line endings do not change outer nesting. A blank line closes blocks to the local Mix root while retaining the Mix wrapper and the outer form. A `}` inside a literal remains text.
 
 <a id="mix-overlay"></a>
 #### 2.8.2 Intersecting intervals
 
-`{color: red}` opens a mark with head `color` and value `red`, which can later be used to close it. This is its **closing value**. `{end}` closes the latest active explicit mark; `{end: red}` closes the latest active mark with value `red`, regardless of its head.
+`{color: red}` opens a mark with head `color` and value `red`. `{end: red}` closes the latest active mark with value `red`, regardless of its head; `{end}` closes the latest active explicit mark.
 
 ```lmx
 {color: red}
@@ -533,7 +534,7 @@ text
 {end: green}
 ```
 
-Closing `red` leaves `green` active, so the intervals intersect. Repeated closing values are selected latest-first. The markup preserves the full chain of overlapping intervals. Their display and the handling of an unfinished interval are described in [Mix semantics](LMX_semantics.en.md#mix). The form `{end}` is bounded by its own braces and is distinct from an outer `end: head` trailer.
+Closing `red` leaves `green` active, so the intervals intersect. Marks with the same value close latest-first. All intervals are retained in the markup. Their display and the handling of an unfinished interval are described in [Mix semantics](LMX_semantics.en.md#mix). The form `{end}` has its own braces; an outer Structure closes under the `end: head` rule.
 
 #### 2.8.3 Marks inside strings
 
@@ -550,9 +551,9 @@ This remains one string with one Mix tree, for `{mix}`. Its marks do not join th
 <a id="expression"></a>
 ## 3. Expressions
 
-An **Expression** consists of ordinary LMX fields: names, literals, operator symbols and nested Structures. It is an LMX Structure with all the properties of a Structure. For example, `1 + 2` retains three fields: `1`, `+` and `2`.
+An **Expression** is a Structure containing names, literals, operator symbols and nested Structures. For example, `1 + 2` retains three fields: `1`, `+` and `2`.
 
-This chapter introduces Expression notation before the semantic section [“Expressions and operations”](LMX_semantics.en.md#assignment-inside-expression). Within an evaluated expression, parenthesized, short and block forms are fully equivalent: they establish grouping. Square brackets retain array operations in the same structural LMX form; the other forms are recursively allowed inside them. The parser retains the nesting and boundaries of all four forms.
+The parser retains the nesting and boundaries of all four written forms. **During Expression evaluation**, parentheses, short forms and block forms are equivalent: they establish grouping. Square brackets retain array operations in the same LMX form, with the other forms nested inside. Evaluation is described in [Expression semantics](LMX_semantics.en.md#assignment-inside-expression).
 
 <a id="no-inference"></a>
 ### 3.1 Fields and nested forms
@@ -615,7 +616,7 @@ Spaces around `::` are optional: `SumSignature::(int: a; int: b; return: int)` r
 <a id="postfix-pattern-grammar"></a>
 ### 3.4 Names use the common form
 
-`linear(2 + 3 * 4)` is a Frame with head `linear` and an ordinary sequence of body fields. `P times 3` consists of the names `P` and `times` and the number `3`. These names introduce no separate grammar mode: their spelling, parentheses and nesting follow the rules already described. Their meanings are covered in the semantics sections on [`linear`](LMX_semantics.en.md#expression-notation) and [sequence operations](LMX_semantics.en.md#functional-receivers).
+`linear(2 + 3 * 4)` is a Frame with head `linear` and fields `2`, `+`, `3`, `*`, `4`. `P times 3` contains the names `P` and `times` and the number `3`. Both use the common grammar. Their meanings are described in the semantics of [`linear`](LMX_semantics.en.md#expression-notation) and [sequence operations](LMX_semantics.en.md#functional-receivers).
 
 <a id="conditional-slice-grammar"></a>
 ### 3.5 The `?` and `:` form
@@ -821,7 +822,7 @@ s\[2]field
 s\[myIndex()]field
 ```
 
-In the last two lines, the square region and the following name `field` belong to one path step. The brackets can contain a complete source form, so `myIndex()` is retained as a Frame. For a later operation, this is occurrence-selection notation; lookup, numbering and index-type rules are explained in the [semantics of paths](LMX_semantics.en.md#graph-field-occurrences).
+In the last two lines, the square region and the name `field` belong to one path step. The bracket contents are a complete source form: `myIndex()` is retained as a Frame. How the index selects a field occurrence is described in the [semantics of paths](LMX_semantics.en.md#graph-field-occurrences).
 
 Adjacent square suffixes and backslash-separated steps have different boundaries: `s[i][j]` and `s[i]\[j]` are retained differently in the graph. The prefix forms `@x` and `\x` also differ from the path `x\field` in their position relative to the name.
 
@@ -849,7 +850,7 @@ values[:] := 0
 matrix[:][:] .: row
 ```
 
-The first two lines have a separately bounded group on each side. In the remaining examples, the square regions belong to the item on the left of `:=` or `.:`. Colons inside these regions separate slice fields, while the outer operator stays one token. Value-evaluation order, writes to locations and slice broadcasting are explained under [group assignment](LMX_semantics.en.md#group-assign) and [Array operations](LMX_semantics.en.md#array-operations).
+The first two lines have a separately bounded group on each side. In the remaining examples, the square regions belong to the item on the left of `:=` or `.:`. Colons inside these regions separate slice fields, while the outer operator stays one token. Evaluation order, assignment and slice broadcasting are described under [group assignment](LMX_semantics.en.md#group-assign) and [Array operations](LMX_semantics.en.md#array-operations).
 
 <a id="grammar-reference"></a>
 ## 7. Structural grammar reference
@@ -873,7 +874,7 @@ The document end completes short and vertical forms. Open brackets, quotes, and 
 
 Parsing retains field order, nesting, heads, written boundaries, comments and Mix markup. This representation can be used to reconstruct the source form.
 
-This also applies to terminal primitive data. For example, `int: value 5` retains the name `value`, the description `int` and the number `5`, although their representation can be more compact than an ordinary nested Structure. `int: value other` retains its full structural form. The compact representation is described under [value representation](LMX_semantics.en.md#type-reference-layout).
+The terminal primitive field `int: value 5` retains the name `value` and the pair `{int 5}`. `int: value other` retains its full structural form. The compact primitive record is described under [value representation](LMX_semantics.en.md#type-reference-layout).
 
 <a id="foreign"></a>
 ### 7.3 Compact heads with dots
@@ -889,10 +890,46 @@ The first head is `c.sqrt`, the second is `py.math.sqrt`; each has one body cont
 
 Exact `` `py.abs` `` is an ordinary exact identifier, including its backticks. Its dot belongs to the protected token. The use of `c.` and `py.` heads for external environments is explained in the semantics of [C](LMX_semantics.en.md#c-boundary) and [Python](LMX_semantics.en.md#python-gateway).
 
-<a id="ebnf"></a>
-### 7.4 Formal projection
+<a id="fixtures"></a>
 
-#### 7.4.1 Source forms
+### 7.4 Literals and the outer Structure
+
+Here N = 3. Parentheses and `#` inside raw text remain contents; a four-quote run contributes three quotes without closing the literal:
+
+```lmx
+f("""a
+) # not syntax
+"""" stays data
+b""", '''c
+( # not syntax
+'''' stays data
+d''', tail)
+```
+
+A block fence closes only with its original length. Here the shorter `===` line is text:
+
+```lmx
+doc:
+====
+alpha
+=== literal content
+beta
+====
+end: doc
+```
+
+All text between the fences forms one field of `doc`. Although the fences are unindented, the value remains inside `doc`.
+
+The [factory example](LMX_semantics_guide.en.md#factory-result) also shows block ownership: `Product`, `Factory` and `Demo` remain three root Structures separated by blank lines. Replacing each such boundary with a `---` fence at level 0 preserves the tree.
+
+### Reading further
+
+[Semantics](LMX_semantics.en.md) describes values, methods, execution and ownership; the [guide](LMX_semantics_guide.en.md) shows them in complete examples. The source specification is in the [canonical grammar](https://github.com/michael0xf/lmx/blob/main/docs/spec/LMX_grammar.en.md). Further details: [square-form parsing](../docs/spec/BRACKET_SUBPARSER.en.md), [type declarations](../docs/spec/TYPE_DECLARATION_FORMS.md), [Array storage](../docs/spec/ARRAY_STORAGE.en.md) and [Expression grouping](../docs/spec/EXPRESSION_ALGORITHM.md).
+
+<a id="ebnf"></a>
+## 8. Formal grammar (EBNF)
+
+### 8.1 Source forms
 
 The EBNF records the forms described above. `::=` introduces a rule, `|` separates alternatives, unquoted square brackets mark an optional part, and braces mark repetition. The suffixes `*` and `+` mean zero or more and one or more repetitions. LMX characters appear in quotes; `? … ?` describes a condition in words.
 
@@ -1273,7 +1310,7 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 ```
 
 <a id="normal-form"></a>
-#### 7.4.2 Structural result
+### 8.2 Structural result
 
 In this projection, `Structure(...)` and `Frame(...)` describe the parse result. A Frame retains its head, body and completion reason separately. A comma separates fields; `;` closes a short form at its depth or, with no such form open, delimits anonymous Structures. Brackets, level changes, a blank line, EOF and closure by head retain their completion reasons. This describes the stored Structure; semantics determines its later use.
 
@@ -1348,39 +1385,3 @@ In this projection, `Structure(...)` and `Frame(...)` describe the parse result.
     // All Structures and literal spellings remain as written; evaluating
     // an Expression later does not modify this grammatical result.
 ```
-
-<a id="fixtures"></a>
-
-### 7.5 Reading protected boundaries
-
-The following examples combine the literal rules. In this example with N = 3, parentheses and `#` within raw text are contents; a four-quote run contributes three quotes without closing the literal:
-
-```lmx
-f("""a
-) # not syntax
-"""" stays data
-b""", '''c
-( # not syntax
-'''' stays data
-d''', tail)
-```
-
-A block fence closes only with its original length. Here the shorter `===` line is text:
-
-```lmx
-doc:
-====
-alpha
-=== literal content
-beta
-====
-end: doc
-```
-
-All text between the fences forms one field of `doc`. Although the fences are unindented, the value remains inside `doc`.
-
-The [factory example](LMX_semantics_guide.en.md#factory-result) also shows block ownership: `Product`, `Factory` and `Demo` remain three root Structures separated by blank lines. Replacing each such boundary with a `---` fence at level 0 preserves the tree.
-
-### Reading further
-
-[Semantics](LMX_semantics.en.md) develops values, methods, execution and ownership. The [guide](LMX_semantics_guide.en.md) connects those rules through complete examples. The [canonical grammar](https://github.com/michael0xf/lmx/blob/main/docs/spec/LMX_grammar.en.md) contains the source specification; [square parsing](../docs/spec/BRACKET_SUBPARSER.en.md), [type declarations](../docs/spec/TYPE_DECLARATION_FORMS.md), [Array storage](../docs/spec/ARRAY_STORAGE.en.md) and [expression grouping](../docs/spec/EXPRESSION_ALGORITHM.md) give the specialised contracts referenced here.

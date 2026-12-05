@@ -9,7 +9,7 @@
 | Section | Case families | Main observations |
 |---|---:|---|
 | [Binding, declarations, and import](#binding) | 18 | Defaults, receiver dynamic, alias/copy distinction, signature labels, repeated declaration arguments |
-| [Typing](#typing) | 7 | Physical field maps, complete models, callable contracts, behavior, nil and conversions |
+| [Typing](#typing) | 7 | Physical field maps, used fields, callable contracts, behavior, nil and conversions |
 | [Operands and evaluation](#operands) | 18 | Prepared/raw modes, effect counts, argument boundaries, precedence, source graph |
 | [Validation and integration](#validation) | 5 | String checker, mock, catch, command/feedback, separate admission/test phases |
 | [All 23 patterns](#patterns) | 23 | Complete independent source programs and distinguishing observations |
@@ -719,7 +719,7 @@ Run the public code in interpreted and native execution where supported. Test
 the presence/absence of any automatic admission invocation separately under the
 phase-specific cases in V05/Q01; this result oracle checks the admitted program's values and places.
 
-**Basis:** [the positional branch of `satisfies`](../LMX_semantics.en.md#fn-satisfies) (all explicit requirements, extra candidate fields
+**Basis:** [the positional branch of `satisfies`](../LMX_semantics.en.md#fn-satisfies) (used field requirements, extra candidate fields
 permitted); [S] §7 (physical correspondence); [L2] §14
 (correspondence belongs to the reception/traversal, not a persistent arena map).
 
@@ -769,7 +769,7 @@ about all possible inputs or a reason to accept the decrementing implementation.
 (ordinary checker candidate, integer verdict). This is the direct analogue of
 distinguishing a type-correct function from a function with the required behavior.
 
-### T03 — An explicit ordinary model checks every requirement written in it
+### T03 — An explicit model checks used fields at every accessed nesting level
 
 Use graph fixtures corresponding to these ordinary declarations:
 
@@ -789,23 +789,18 @@ Both:
     int: x 12
     int: spare 100
 ```
-Invoke the public `satisfies` receiver explicitly in the harness, preserving
-the distinction between success and the receiver's implementation-specific
-representation of its result:
+Invoke `satisfies` explicitly in the harness. `ConsumerReadingOnlyX` uses `x`; `ConsumerReadingXAndY` uses both `x` and `y`. Pass the Structures by address and distinguish success from the implementation's representation of its result:
 
 | Direct check | Required outcome |
 |---|---|
-| `satisfies(OnlyX, Minimal)` | Success |
-| `satisfies(OnlyX, Richer)` | Failure: missing `y` |
-| `satisfies(Both, Richer)` | Success: order and extra `spare` do not invalidate the model |
-| `satisfies(OnlyX, Richer, ConsumerReadingOnlyX)` | Failure for the explicitly supplied richer model; do not delete its `y` requirement |
+| `satisfies(@OnlyX, @Minimal, @ConsumerReadingOnlyX)` | Success |
+| `satisfies(@OnlyX, @Richer, @ConsumerReadingXAndY)` | Failure: the used field `y` is missing |
+| `satisfies(@Both, @Richer, @ConsumerReadingXAndY)` | Success: field order and unused `spare` do not affect the check |
+| `satisfies(@OnlyX, @Richer, @ConsumerReadingOnlyX)` | Success: the used field `x` is present and compatible |
 
-If an ordinary model explicitly contains a method and requirements within its
-body subtree, include them in the structural comparison. A matching pair of
-input/result types does not justify dropping that subtree. An actual `Name :: DATA`
-requirement instead uses the positional callable rule illustrated by T02.
+Used fields are checked at every nesting level explicitly accessed by Consumer. A named `Name :: DATA` requirement compares ordered input types and the result, as in T02.
 
-**Scope:** current [SEM] §7 distinguishes a Consumer-derived used interface from an explicitly selected structural template. The latter retains every stated requirement. A Consumer that happens to read only `x` does not delete `y` from an explicitly supplied `Richer` model.
+**Scope:** [SEM] §7 applies this rule to explicit structural models at every nesting level accessed by Consumer. The graph retains both `x` and `y` in `Richer`; `ConsumerReadingOnlyX` checks `x`, while `ConsumerReadingXAndY` checks both fields.
 
 No check above materializes a missing `y` or fills it from a default in the model.
 Constructing a richer candidate is a separate explicit composition operation.
@@ -834,10 +829,7 @@ UseProbe:
     run:
         return: XReader\read(object := @Point) * 100 + XReader\read(object := @LargerPoint)
 ```
-Run `UseProbe\run()`. Expect **1227**. `XReader` consumes the field it actually
-uses. No full `Richer` requirement from T03 has been supplied here, so the
-program does not demand an unrelated `y`. The extra candidate field has no
-effect on the read.
+Run `UseProbe\run()`. Expect **1227**. `XReader` consumes `x`; both candidates provide a compatible `x` field. T03 applies the same rule when a model is supplied explicitly.
 
 Negative fixture: supply a Structure with no `x`, reach the read, and require
 ordinary refusal of the unsatisfied used access. Do not assign a default zero or
@@ -845,9 +837,7 @@ reinterpret an arbitrary physical slot as `x`. Keep admission timing and whether
 a statically known failure is diagnosed before that execution in the separate
 phase-specific tests.
 
-**Basis:** [S] §§6–7 (structural genericity and used accesses), scoped
-by [the rule for an explicitly supplied ordinary model](../LMX_semantics.en.md#fn-satisfies). This example has no
-larger explicit model whose requirements could be removed.
+**Basis:** [S] §§6–7 (structural genericity and used accesses) and [ordinary structural models](../LMX_semantics.en.md#fn-satisfies).
 
 ### T05 — Zero, an omitted input and an explicit nil are distinguishable
 
@@ -1707,7 +1697,7 @@ For a connected implementation, bind `candidate` to the real supplied object wit
 
 ### V05. `test` association and the current execution phases
 
-The ordinary receiver `test: op checkIncrement` associates the receiving place with an ordinary checker. The checker receives the actual candidate and returns `int` 1/0. The current [SEM] §7 and `explicit-compilation` contract separate interface construction, the pre-C build-test stage, and reached runtime admission. Q01 below records those phases; the old list of contradictory source-snapshot quotations is no longer the governing contract.
+The ordinary receiver `test: op checkIncrement` associates the receiving place with an ordinary checker. The checker receives the actual candidate and returns `int` 1/0. The current [SEM] §7 and `explicit-compilation` contract separate interface construction, the build-test stage after L1/C generation and before machine compilation, and reached runtime admission. Q01 below records those phases; the old list of contradictory source-snapshot quotations is no longer the governing contract.
 
 Use one fresh visible counter per independent fixture. Instrument the existing build/admission harness rather than inventing a new language API:
 
@@ -1716,13 +1706,14 @@ Use one fresh visible counter per independent fixture. Instrument the existing b
 | Construct a graph containing a candidate/checker association, with no executing code | Checker count `0`; no candidate body or computed default is run by interface matching |
 | In the explicit build-test stage, reach one ordinary successful checker invocation | Count `1`; its effects are real and failure would prevent accepting that build |
 | Put a `test` record in an unconsumed nested DATA branch | Its mere presence causes no checker call and no recursive test-discovery pass |
-| Explicitly invoke the same direct checker twice | Count `2`, with ordinary execution and no invented permanent behavioral-result cache |
-| Enter a prepared native path with no written explicit `satisfies` | No added automatic runtime `satisfies` layer |
-| Execute a reached interpreted call | Uses the standard `satisfies` mechanism; unexecuted branches are not pre-walked |
-| Receiving admission has checkers returning `1`, then `0`, then `1` | Only the first two run; the receiving admission fails |
+| Explicitly invoke the same direct checker twice | Count `2`: these are direct method calls, not requests to reuse a cached `satisfies` result |
+| Enter compiled L2 with no explicit `satisfies` call | No automatic runtime `satisfies` call |
+| Execute a reached native L3 operation | Maximal checks, reusing applicable cached `satisfies` results |
+| Execute a reached interpreted call | Standard `satisfies` checks used fields at every nesting level explicitly accessed by Consumer |
+| An uncached receiving check has checkers returning `1`, then `0`, then `1` | Only the first two run; the receiving check fails |
 | Candidate advertises a different permissive checker | It does not replace the receiver's required checks |
 
-An empty set of checks supplies no behavioral evidence. Running a checker completes the admission already in progress; recursively encountering that same unfinished admission is not a pass. Expected recoverable failures use ordinary `catch`; arbitrary exceptions and diagnostic failures are not successes. The checker's own calls use ordinary native/walker dispatch, so a build-test entry through the interpreter does not force every candidate/dependency call through the walker.
+The `satisfies` result, including executed `test` checks, is cached; results established during compilation are already in the cache. An empty set of checks supplies no behavioral evidence. Running a checker completes the admission already in progress; recursively encountering that same unfinished admission is not a pass. Expected recoverable failures use ordinary `catch`; arbitrary exceptions and diagnostic failures are not successes. The checker's own calls use ordinary native/walker dispatch, so a build-test entry through the interpreter does not force every candidate/dependency call through the walker.
 
 Report build-test calls, reached runtime admission events and explicit checker invocations separately. Their counts come from the exercised fixture's specified events; the phrase “two uses” alone does not identify two new admission events. Effects such as V04's device commands are not automatically cloned or rolled back.
 
@@ -2854,12 +2845,14 @@ This retained section ID now records the current phase contract. The older corpu
 
 | Stage or event | Contract to observe |
 |---|---|
-| Structural graph construction | Known candidate interfaces are checked; candidate bodies, computed defaults and analytical tests do not execute merely for matching |
-| Explicit pre-C build-test phase | The interpreter executes the build's reached tests on the clean graph; a failed test prevents acceptance/compilation of that build |
+| Structural graph construction | Written DATA is preserved; candidate bodies, computed defaults and `test` do not execute merely by being present |
+| Compiling a reached call | Used interfaces and primitive compatibility are checked; the result is cached |
+| Build-test phase after L1/C generation and before machine compilation | The interpreter executes the build's reached tests; their results enter the `satisfies` cache, and a failed test prevents acceptance/compilation |
 | DATA namespace preparation | Root declarations and required stream receivers are interpreted; an arbitrary nested `test` record is not executed merely because it exists |
-| Prepared native execution | No additional automatic runtime `satisfies` layer; written explicit checks remain ordinary code |
-| Reached interpreted operation | Standard admission through the common mechanism; no pre-walk of unexecuted branches |
-| Admission requiring analytical checks | The receiving expression's specified checkers execute against the actual candidate; the first `0` stops the sequence |
+| Compiled L2 execution | No automatic `satisfies` call; explicit user-code calls execute normally |
+| Native L3 execution | Maximal checks at reached operations, reusing applicable cached results |
+| Reached interpreted operation | Standard `satisfies` checks used fields at every nesting level explicitly accessed by Consumer |
+| Uncached `satisfies` with `test` | After interface checking, the receiving expression's specified checkers execute; the first `0` stops the sequence, and the result is cached |
 | Calls made by a checker | Ordinary native/walker dispatch; no hidden forced-walker mode, rollback or mock candidate |
 
 V05 instruments these distinct events rather than assigning one global count to every possible use of a candidate. A build stage and a later dynamic reception are separate events; a native dispatch by itself is not an instruction to rerun every test in the graph. Explicit checker programs V01–V04 retain their concrete expected results.
@@ -2880,7 +2873,7 @@ V05 instruments these distinct events rather than assigning one global count to 
 | User operands require a private registry or an input-template result type | Ordinary method/header discovery; P23 copies the shared header and declares its concrete result once |
 | Grouping a copied stream forces its wrapper to be the source-root copy | The wrapper has new storage slots holding the original target addresses; target parent links and cycles are retained; G04/G13 |
 
-An explicitly supplied full structural template still requires its complete stated tree. A named `Name :: DATA` requirement compares ordered input types and the result; a Consumer-derived used interface is a different stated requirement. These are current branches of one admission mechanism. The old load-dirty publication, source initializer replacement, automatic native clearing and fixed-Array/separate-List rules are not restored.
+An explicit structural model checks used fields at every nesting level explicitly accessed by Consumer. A named `Name :: DATA` requirement compares ordered input types and the result. Both use the common `satisfies` mechanism, followed by a specified `test`; its result is cached. Compiled L2 runs subsequent `satisfies` only when explicitly called in user code; the interpreter and native L3 perform maximal checks.
 
 ## Suggested implementation sequence and evidence
 

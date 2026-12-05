@@ -489,7 +489,7 @@ A minimal acceptance set covers:
 | Selection | Explicit target/index, ordered DATA filling, named cursor, no speculative effects |
 | Binding | Own values, transparent cells, fallback copies, receiving dynamic opt-in and unmarked lexical controls, lifetimes |
 | Declaration actuals | Retained DATA form without eager execution; positional supply even when the inner name matches an input; explicit outer named supply; ordinary admission; repeated step; body sees the receiving item and live source-context total |
-| Signatures | Positional types, public signature names, candidate names/defaults, whole-tree templates |
+| Signatures | Positional types, public signature names, candidate names/defaults, Used fields at every nesting level explicitly accessed by Consumer |
 | Streams | Input count versus output count, grouping, empty output, no destination model |
 | Graph copying | Copied stored addresses, shared targets, stable slot names and unchanged parents |
 | Expressions | Three shapes, one right, consumer-directed evaluation, computed lmx continuation, short-circuiting |

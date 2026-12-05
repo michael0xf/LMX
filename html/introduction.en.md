@@ -8,7 +8,7 @@
 
 **A unified syntax for all data.** With a minimal set of rules and markup symbols, the LMX grammar supports the description of hierarchical and tabular structures, as well as overlapping sets — which is particularly useful for complex text markup. As a result, LMX applications do not need external formats such as JSON, XML, or CSV: configurations, knowledge bases, and user data can all be described directly in the language itself.
 
-**Analytical typing.** Type checking operates at the level of lexical branches. When an argument is passed, the actual interfaces of the fields required for specific calls (`Consumer`) are checked, along with explicit contracts (`test`) defined in the receiving expression. Successfully verified access bindings are cached by the runtime.
+**Analytical typing.** `satisfies` checks the used fields at every nesting level explicitly accessed by the receiving expression (`Consumer`) and primitive compatibility under the actor’s conversion table. A child actor inherits that table. `satisfies` then runs the specified `test`, the analytical check of behavior. The `satisfies` result is cached, including checks made during compilation.
 
 **Two levels of abstraction and hybrid execution.** The language combines two subsets:
 

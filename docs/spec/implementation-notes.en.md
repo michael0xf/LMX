@@ -212,6 +212,8 @@ context as another source, and separate operations do not share an implicit comb
 <a id="l3-status"></a>
 ## 4. Interpreter and admission
 
+`satisfies` checks used fields at every nesting level explicitly accessed by Consumer and primitive compatibility under the actor's conversion table. A child actor inherits that table. A specified `test` executes after interface checking and supplies the analytical part of typing. The `satisfies` result, including executed `test` checks, is cached; results established during compilation are already in the cache. After compilation, native L2 executes `satisfies` only when explicitly called in user code. The interpreter and native L3 perform maximal checks at reached operations.
+
 The interpreter consumes the current source graph under the ordinary role and namespace rules;
 it does not depend on saved translator preparation. Construction establishes known candidate
 interface facts without executing bodies, initializers, or `test`. Reached interpreted calls
@@ -227,9 +229,7 @@ ordinary build/test contracts, without launching the selected graph's applicatio
 `sys\check`, `sys\checkL3`, and `sys\translate` do not execute application code or `test`.
 No phase means that every later primitive write or graph edit reruns all checks.
 
-For ordinary explicit structural models, the entire specified tree is a requirement. Where the
-established receiving contract is relative to a particular Consumer, its ordinary projected
-requirements remain. A signature requirement selects the accepted positional-signature rule inside the common satisfies
+For an ordinary structural model, used fields are checked at every nesting level explicitly accessed by Consumer. A signature requirement selects the accepted positional-signature rule inside the common satisfies
 engine; it does not replace structural matching, invent a second admission system, or overlay the
 candidate's DATA/defaults.
 

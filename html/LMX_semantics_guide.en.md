@@ -1,6 +1,6 @@
 # Lingvamyxa (LMX): semantics through examples
 
-LMX uses one notation for data and programs. A **Structure** is an ordered set of fields; a field stores a value or a reference to another part of the program. A Structure can describe a configuration, an expression or a **method**—an operation on supplied arguments. The method's rules are its **contract**: they specify which arguments are admissible, what to do with them and what result to return. The meaning of a written Structure therefore depends on the method that receives it.
+LMX uses one notation for data and programs. A **Structure** is an ordered set of fields holding values or references. It can describe a configuration, an expression or a **method**, an operation on arguments. A method's contract specifies its arguments, actions and result, determining how it reads a supplied Structure.
 
 The clean graph is built by grammar and may contain any Structures, literals or other data. Semantic rules apply during compilation or execution when those data affect calls. Their mere presence is not a reason to reject the graph.
 
@@ -14,7 +14,7 @@ LMX has two source profiles. **L2** includes low-level machine operations and di
 2. [Writing a Structure](#guide-forms)
 3. [From a written form to a computation](#guide-consumption)
 4. [Methods, arguments and results](#guide-calls)
-5. [Requirements, names and control](#guide-contracts)
+5. [`satisfies`, names and control](#guide-contracts)
 6. [Addresses, Arrays and graph fields](#guide-storage)
 7. [Composing values and methods](#guide-composition)
 8. [Messages and program execution](#guide-messages)
@@ -23,15 +23,15 @@ LMX has two source profiles. **L2** includes low-level machine operations and di
 <a id="guide-values"></a>
 ## 1. Values and relationships
 
-An integer such as 5 is a primitive value. A Structure groups fields in a definite order. An **Array** stores a sequence of elements under one element requirement, such as integers or pointers. A reference points to an existing value without copying its contents.
+An integer such as 5 is a primitive value. A Structure groups fields in a definite order. An **Array** stores elements under one type requirement, such as integers or pointers. A reference points to an existing value without copying its contents.
 
-These distinctions matter when values are stored and passed. Two references can reach the same Structure. Two separate integer cells can contain the same number. Equality of their contents alone does not make those cells identical.
+Two references to one Structure share a target. Two cells holding the same number remain distinct cells.
 
 <a id="declarations-and-values"></a>
 <a id="receiver-arities"></a>
 ### 1.1 Declaring a place
 
-A **place** is a location from which an operation can read a value or to which it can write one. A declaration names the place and specifies a **requirement** for admissible values. For example, `int` requires an integer. The following are two independent declaration variants:
+A **place** is a location for reading or writing a value. A declaration gives it a name and a value requirement: for example, `int` requires an integer. These are two independent variants:
 
 ```lmx
 int: x
@@ -90,7 +90,7 @@ Every LMX Structure is represented by an Array; the type `lmx` is a link to that
 lmx: link @Model
 ```
 
-If the value satisfies the lmx requirement, link stores the address of the same Model. No new Structure is created: the parent, length and field storage belong to one shared target. An ordinary pointer can also refer to Model, but pointers and lmx references follow different rules, described in §6.1.
+link stores Model's address; its parent, length and storage belong to one shared target. §6.1 explains how lmx differs from an ordinary pointer.
 
 Ordinary Arrays store their declared elements directly:
 
@@ -123,7 +123,7 @@ The path `Point\x` selects x. A nested Structure also has an actual **parent** l
 
 In `head: contents`, the **head** names the Structure and the contents follow the colon. For example, `f(1)` is a Structure named f containing one atom, 1. Grammar retains that Structure without marking it as a call or declaration. In the role of executable code (**CODE**), it calls method f; when read as data, it remains Structure f.
 
-Compact, short and vertical forms can describe the same Structure. These three spellings have the head int and the contents count, 3:
+The following compact, short and vertical forms describe one Structure with head int and contents count, 3:
 
 ```lmx
 int(count 3)
@@ -139,7 +139,7 @@ int:
     3
 ```
 
-When the Structure is used as a declaration, method int receives the name count and initial value 3. For execution, choose one of the three alternatives.
+When the Structure is used as a declaration, method int receives the name count and initial value 3.
 
 Structural parsing retains names, fields, group boundaries and source order. When these data are used, the receiving method determines the fields' roles: for example, a value, a name or a body to execute.
 
@@ -204,12 +204,12 @@ Within an expression, parentheses, short form and block form are **fully equival
 
 The graph retains the Structure’s contents and boundaries; writing `2 + 3` does not by itself request execution. The receiving operation determines whether to evaluate that Structure or read it as data. The full rules appear in [expressions and operations](LMX_semantics.en.md#assignment-inside-expression).
 
-Each method defines what it needs from its arguments. One argument may supply a value, another a place to write, a name, a type description or a body retained for later execution. The receiving role determines what happens to the written form.
+A method assigns each argument a role: value, place to write, name, type description or body for later execution. That role determines whether the argument is evaluated or read as data.
 
 <a id="data-receiver-execution"></a>
-### 3.1 Preparation preserves the program
+### 3.1 The graph and execution
 
-The source graph retains forms that may be used as methods, modifiers or operators, as well as written groups. For example, `if`, `copy`, `merge` and `import` with their contents are stored as ordinary Structures. Explicit graph operations can inspect or replace them under the Structure and Array rules.
+The graph stores `if`, `copy`, `merge`, `import`, modifiers and groups as ordinary Structures with all their written contents. Ordinary Structure and Array operations read and change them.
 
 Constructing the clean graph retains its initializers and methods as data:
 
@@ -220,11 +220,11 @@ int: y makeValue()
 
 In executable code, mark is called first; the declaration of y then obtains the result of makeValue. Graph construction retains that order. If `int: y makeValue()` instead describes data, the call to makeValue is deferred until the receiving method needs y. An explicitly supplied argument establishes y directly, so that initializer is no longer needed.
 
-A primitive declaration with a ready value stores it directly, as shown in chapter 1. A declaration with a computed initializer stores the computation description. If copy, merge or import provides fields needed by a call, processing visits that method's explicit sources. A call required to obtain such a source may run during compilation or call processing; other nested bodies remain data until they are used.
+A primitive declaration stores a ready value directly or retains its computed initializer as a description. Fields supplied by copy, merge and import come from explicit sources. A source that needs computation runs its producer when those fields are needed, during compilation or execution of the call. Other nested bodies remain data.
 
 <a id="expressions-and-effects"></a>
 <a id="expression-priority"></a>
-### 3.2 Expressions group before they consume
+### 3.2 Grouping and evaluation
 
 Grouping determines which occurrences form each operator's operands, using its form and priority. The operation's method then obtains what it needs—for example, a number for addition or a place for assignment. Selecting an operand does not by itself require executing it.
 
@@ -262,9 +262,9 @@ A binary operation is written between two operands: **left** on its left and **r
 
 To use an lmx as an operator, its method's structure is checked against the bilateral form first, then the unilateral forms. The predefined constant `PRIORITY` specifies priority. Each side accepts exactly one argument, which may be a whole group or Array.
 
-For example, `(a b c) op (d e f)` supplies method op with two whole groups. In `(a b c) := (a c b)`, the left group has the **PLACE** role, selecting locations to write, while the right group supplies the values to store. Several right-hand groups must first be combined if they are to form one argument of the operation. Each group is itself an LMX Array. The **VALUE** role obtains a value; a name or type role reads the corresponding description. A **retained expression** keeps the written form for execution when the method needs it.
+For example, `(a b c) op (d e f)` supplies method op with two whole groups. In `(a b c) := (a c b)`, the left group has the **PLACE** role, selecting locations to write, while the right group supplies the values to store. Several right-hand groups must first be combined if they are to form one argument of the operation. Each group is itself an LMX Array. The **VALUE** role obtains a value; a name or type role reads the corresponding description. A **retained expression** is a written form that the method executes when needed.
 
-Short-circuiting follows this consumption order. In `0 && (x := 1)` and `1 || (x := 1)`, the assignment is not executed. On a later evaluation of the same source, the methods obtain the values needed for that evaluation again.
+**Short-circuiting** skips an unneeded operand: in `0 && (x := 1)` and `1 || (x := 1)`, the assignment is not executed. On a later evaluation of the same source, the methods obtain the values needed for that evaluation again.
 
 <a id="operand-references"></a>
 ### 3.4 Grouping arrays within an expression
@@ -323,7 +323,7 @@ Producer:
 
 The return supplies the address of S. In `10 * Producer\make()`, make runs once, then the returned reference is used as group S: `10 * (2 + 3)` gives 50. Determining argument roles does not by itself call make.
 
-Structural data are non-primitive values: functions, Structures and Arrays. A typed pointer supports its target's operations: it can be used to call a function, select a Structure field or access an Array element. Pointer assignment has the separate rules in [§6.1](#guide-storage). Explicit `@S` supplies the address of Structure S as one argument. An ordinary Array is processed as required by the receiving operation.
+Structural data are non-primitive values: functions, Structures and Arrays. A typed pointer supports its target's operations: it can be used to call a function, select a Structure field or access an Array element. Pointer assignment has the separate rules in [§6.1](#guide-storage). Explicit `@S` supplies the address of Structure S as one argument.
 
 <a id="operand-name-priority"></a>
 ### 3.5 Operator spelling and one selected place
@@ -348,7 +348,7 @@ The increment determines its indexed place once, updates it and returns the prev
 <a id="structural-call"></a>
 ## 4. Methods, arguments and results
 
-A call selects an ordinary Structure as its executable body. That body has the role **CODE**. Its actual parent supplies **DATA**: the declarations of its inputs and, when present, its result. A Structure can participate in different calls; its role follows its particular use.
+A call selects an ordinary Structure as its executable body. That body has the role **CODE**. Its actual parent supplies **DATA**: the declarations of its inputs and, when present, its result. For each call, CODE is the selected body and DATA is its parent.
 
 ```lmx
 SumContext:
@@ -396,7 +396,7 @@ The first line stores myFunc's address in ptr. The second calls its target. The 
 
 <a id="argument-sequences"></a>
 <a id="whole-arguments"></a>
-### 4.2 One target receives one sequence
+### 4.2 Argument order
 
 The call resolves one target by name or reference before filling its inputs. Same-named methods require an explicit occurrence, such as `S\[selectIndex()]func()` with a size_t-valued selectIndex; argument types do not choose among those declarations.
 
@@ -459,7 +459,7 @@ Here the semicolon closes the short right side of `:=`; it is not a plain separa
 
 If f has inputs a followed by b, both forms supply them with 1 and 2. In `f(b := 2; 1)`, the second input is selected first, so the unnamed 1 is inadmissible: the remaining input must be named explicitly. Positional supply cannot resume after that jump.
 
-An unknown name, repeated supply of one place, an excess argument or failure to meet an input requirement causes the call to fail. An omitted argument differs from an explicit zero. Failure retains the selected target and argument boundaries: it does not select another target or turn several arguments into one structural argument.
+Call checking rejects an unknown name, repeated supply of one place, an excess argument or an incompatible input type. An omitted argument differs from an explicit zero. Failure retains the selected target and argument boundaries: it does not select another target or turn several arguments into one structural argument.
 
 <a id="selection-examples"></a>
 An explicit argument establishes the selected input instead of using its initializer. A computed default that is not needed therefore remains unevaluated. Requiredness, defaults and obtaining a value from context are checked for the already selected target. In a call through a typed reference, the signature's public names denote known positions in that target; chapter 5 shows this mapping.
@@ -487,7 +487,7 @@ The return branch specifies requirements for fields x and y. Each execution of a
 <a id="retained-data-frame"></a>
 ### 4.5 Active DATA and call-local state
 
-An **activation** is one executing invocation of a method. Its **execution frame** stores working places, and its **namespace** associates visible names with places, values and descriptions. Each invoked CODE has its own local variables, control state and result. Its parent DATA's working places may already exist in an applicable active frame; a nested call then reuses them.
+An **activation** is one execution of a method. Its **call frame** stores working places, and its **namespace** binds visible names to places, values and descriptions. Each invoked CODE has its own locals, control state and result. If the parent DATA already has an active frame, a nested call reuses its working places.
 
 ```lmx
 Shared:
@@ -504,7 +504,7 @@ During `Shared\update()`, read uses the same active DATA owner, Shared. The expl
 
 The same rule applies at greater call depth and in recursion: after return, the caller sees changes that a nested call made to shared DATA. To retain an earlier value, it can save it in its own CODE local. Nested calls use the active contexts available to them while retaining a separate local part for each invoked CODE.
 
-Reusing DATA retains ordinary argument and requiredness checks. An omitted argument leaves the place's current value or already retained computation description intact. A default, caller lookup or absence is considered only where no source has been established. Shared active DATA therefore does not make optional inputs required.
+Reusing DATA retains argument order and required; [§9.2](#admission-stages) describes the checking modes. An omitted argument leaves the place's current value or already retained computation description intact. A default, caller lookup or absence is considered only where no source has been established. Shared active DATA therefore does not make optional inputs required.
 
 If a typed Array already exists in DATA, supplying a new Array first checks that their shapes match and saves the required source values, then copies them into the existing storage. Descriptor, parent, declared type, length and storage pointer remain unchanged; initial construction of the Array is a separate operation. A pointer formal receives an admitted reference and can retain a shared target.
 
@@ -525,9 +525,9 @@ An already selected working value or initializer description is retained even if
 
 In executable CODE, a nested user form is applied as a call rather than declaring a new nested method. Passing state to another call requires explicit values, references or retained bodies. They retain the context prescribed by their contracts; there is no automatic capture of all locals, and a retained stack address is valid only for its place's lifetime.
 
-### 4.7 An assignment can supply an argument value
+### 4.7 An assignment result as an argument
 
-Assignment can participate in an expression as a value. It processes its entire right-hand side and returns the value written by that particular assignment. In the following examples, v names an input place of method f:
+Assignment evaluates its entire right-hand side, performs the write and returns the written value to the enclosing expression. In the following examples, v names an input place of method f:
 
 | Expression | Effect on v | Value supplied to f |
 | --- | --- | --- |
@@ -542,22 +542,22 @@ Within f's argument, v selects that call's input. The assignments in the table t
 
 <a id="guide-contracts"></a>
 <a id="callable-contracts"></a>
-## 5. Requirements, names and control
+## 5. `satisfies`, names and control
 
-A receiving place specifies a requirement, and **admission** checks whether the supplied value satisfies it. The check is directed from the actual value to the requirement: a more specific type may fit a general input, but that does not establish admission in the reverse direction.
+**Consumer** is the expression using the supplied value. `satisfies` checks the used fields at every nesting level explicitly accessed by Consumer and primitive compatibility under the actor’s conversion table. It then runs the specified `test`, the analytical part of the check.
 
-The predicate **satisfies** performs this check. When a value is checked for a particular use, **Consumer** denotes the receiving operations: the fields and actions they actually access are required. An explicit **structural model** requires the entire tree it describes. A method's **signature** specifies another kind of requirement: ordered input types and a result. In each case, admission checks the chosen requirement.
+The `satisfies` result is cached. A check completed during compilation is already in that cache. Compiled L2 calls `satisfies` afterwards only when user code explicitly requests it; the interpreter and L3 perform the full checks. [§9.2](#admission-stages) gives the execution order.
 
 <a id="callable-admission"></a>
-### 5.1 A used interface and an explicit model
+### 5.1 Checking the fields in use
 
-A model with fields x and y also requires the subtrees it explicitly describes. A candidate must contain every required branch; additional fields are allowed. Adding a lookup method to an input/result model makes that method another required part of the model.
+If Consumer reads only x, a compatible x field suffices. An access to `x\y` checks x and the used nested field y. If Consumer calls lookup, the check requires lookup and compatible types for the inputs and result being used.
 
-Compare two separate implementations of f: one has inputs `(int: x; int: y 5)`, and the other only `(int: x)`. Once either target has been selected, `f(1)` can pass admission. A call that also supplies `y := 25` needs a target with a y input. This checks a particular call; when an explicit model supplies the requirement, its whole tree is checked. Behavioral `test` checks specified by the contract also participate in admission.
+Compare two separate implementations of f: one has inputs `(int: x; int: y 5)`, and the other only `(int: x)`. Both match the inputs supplied by `f(1)`; the first uses its own default y = 5. The call `f(x := 1; y := 25)` needs a y input. The particular method is selected first, then its interface is checked.
 
-As an Array type example, `[2][3]int` meets the compatible flat requirement `[]int`; the admitted flat input's `length(a)` is 6. Admission preserves the existing value's actual type. A subsequent Array copy has separate destination-shape and storage rules, while pointer transport can retain the original object as an alias.
+The Array type `[2][3]int` is compatible with the flat requirement `[]int`; that input's `length(a)` is 6. The check preserves the value's actual type. Array assignment copies elements under the destination's shape and storage rules, while pointer transport retains a shared target—an **alias**.
 
-The complete type description referenced by a TypeRef is shared and immutable. Normalization maps equivalent type notations to the same description and reference. Equal TypeRefs establish type identity; distinct types can also be compatible. An Array's current length, reserved storage and initializer row layout do not by themselves change its type.
+A **TypeRef** refers to a shared immutable type description. Equivalent notations normalize to one description. Equal TypeRefs mean identical types; distinct types can also be compatible. Current Array length, reserved storage and initializer row layout do not change the type.
 
 <a id="fn-signature"></a>
 ### 5.2 Describing a callable interface
@@ -594,7 +594,7 @@ SelectSignature :: (int: count; []char: text; return: int)
 
 A method with an int input followed by a character array can match SelectSignature under different parameter names. Reversing those types no longer matches the signature, although a direct named call could supply values in a different order. An optional input or a computed-type input `dynamic: x` occupies its ordinary position. CODE locals, external bindings and internal native parameters do not become signature inputs.
 
-Signature compatibility compares inputs and result, rather than executable body trees. Defaults, requiredness, declared failures and obtaining values from context remain rules of the selected method. A default in the signature template is neither compared as a value nor substituted for the method's default. If an input type is specified by a structural model, that model's named fields remain required.
+A signature matches input and result types by position. Defaults, required, throws and value sources belong to the selected method. A template default is neither compared as a value nor substituted for the method's default. A structural input is checked for the named fields in use.
 
 The distinction from a structural model is visible here:
 
@@ -614,7 +614,7 @@ PriorityProvider:
 @PrioritySignature: priorityCall @PriorityProvider\lookup
 ```
 
-PrioritySignature requires one character-array input and an int result, so lookup satisfies it. In `priorityCall(name := "+")`, name denotes the query position. A structural model requiring a field named name would check that exact name and would not accept query instead. An additional method or subtree in such a model would also be required. Under either kind of check, PriorityProvider remains the method's actual DATA.
+PrioritySignature requires one character-array input and an int result, so lookup satisfies it. In `priorityCall(name := "+")`, name denotes the query position. But if Consumer accesses a Structure field named name, query cannot replace it: that required name is checked. The method's DATA remains PriorityProvider in both cases.
 
 `PairSignature :: @PairData` uses the description from §4.4: count becomes an input, and the return branch describes the composite result. Only PairData's immediate declarations are read; their initializers are not executed, and nested Structures do not recursively become additional inputs.
 
@@ -668,7 +668,7 @@ dynamic: x
 
 The first form fixes the int requirement. The second is a complete declaration whose type is computed under the rules for an admitted actual or source. In actual DATA, both forms occupy an argument position; in CODE, both create a local variable owned by that call.
 
-In an explicitly typed declaration, the type expression and initial value may also be computed. Such a declaration retains its position, type-computation description and original context during signature matching, **reflection**—inspection of program descriptions—and **partial application**, which supplies some arguments of a future call in advance. Retaining the description does not itself compute the type.
+In an explicitly typed declaration, the type expression and initial value may also be computed. Such a declaration retains its position, type-computation description and original context during signature matching, **reflection**, inspection of program descriptions, and **partial application**, supplying some arguments of a future call. Retaining the description does not itself compute the type.
 
 The modifier remains part of the physical graph: a path to the nested x has the form `S\dynamic\x`. Dynamic on the receiving declaration suffices to read a caller value or fill a place belonging to the receiver. To modify the caller's place directly, the selected source declaration must also have dynamic, together with ordinary permission for lexical writes. An explicit path or explicitly supplied reference follows its ordinary access rules.
 
@@ -677,7 +677,7 @@ The modifier remains part of the physical graph: a path to the nested x has the 
 
 For an input or local belonging to the receiver, sources are considered in order: an explicit argument, then an established value or written initializer. Only when no such source exists may a receiving dynamic declaration be filled from the caller. If that also fails, the value remains absent or the name unresolved. A computed initializer already counts as a source even before it runs.
 
-After filling, the place belongs to the receiver, and subsequent writes modify that place. A caller variable of the same name does not replace an explicit argument or established source. Requiredness and admission still apply. An applicable active lexical DATA place is accessible without dynamic; permission is needed for the additional search in another caller's namespace.
+After filling, the place belongs to the receiver, and subsequent writes modify that place. A caller variable of the same name does not replace an explicit argument or established source. The required and `satisfies` rules still apply according to the [execution mode](#admission-stages). An applicable active lexical DATA place is accessible without dynamic; permission is needed for the additional search in another caller's namespace.
 
 A caller variable initially declared without a value may acquire one in its working frame and then pass it explicitly or through admitted binding. Its original source record remains uninitialized; that source payload has not been created by the local assignment.
 
@@ -698,7 +698,7 @@ Suppose A calls B, and B calls C. For C to look up a name along that chain, its 
 <a id="private-examples"></a>
 This lookup selects a place while retaining separate namespaces and physical parent links. A write follows type, const/immutable, initialization and lifetime requirements. If the write is forbidden, the operation fails without selecting a different place to write.
 
-For computed-type `dynamic: x`, the received typed record carries its actual type. A statically known incompatible use is rejected. The interpreter checks reached operations; native L3 checks outstanding requirements before use. Native L2 uses the actual type information needed by its method core without a mandatory check at every operation. The explicit satisfies predicate remains an ordinary executable check.
+For `dynamic: x`, the received record contains the value's actual type. An incompatibility known during compilation is an error. The interpreter and L3 perform the full checks; compiled L2 uses the actual type and calls `satisfies` only explicitly. [Checks and caching](#admission-stages)
 
 <a id="dynamic-fallback"></a>
 For example, suppose the lexical graph stores x = 10, and an external receiving declaration permits dynamic lookup. If the caller supplies a place containing 25, a dynamic read obtains 25; explicit `node\x` still reads the source value 10. Another caller containing 40 supplies 40. When no dynamic source is selected, active lexical DATA supplies its current place. Only in the absence of such an active owner does the fallback source record provide the call with its own working value from 10.
@@ -780,7 +780,7 @@ A loop's condition is evaluated at every check. In `(c := getchar()) != EOF`, ge
 <a id="guide-storage"></a>
 ## 6. Addresses, Arrays and graph fields
 
-An address selects an existing place or object. The selected type and receiving operation determine whether the address itself is passed, a target is read, or a target is updated. This is why pointer assignment, element copying and field replacement need distinct explanations.
+An address points to an existing place or object. The operation determines what to do with it: pass the address, read the value or write a new one.
 
 ### 6.1 Reading and assigning pointers
 
@@ -792,9 +792,9 @@ p := 16384
 p := 0
 ```
 
-The first assignment checks address 16384 against the pointer requirement. It does not check the integer 16384 as an int pointee value, and it can fail admission. Zero is admitted by the ordinary address rule. Bare `@` also accepts numeric addresses.
+For a typed pointer, `satisfies` checks address 16384 and the type of the value at that address. The number denotes an address, not an int value to store. Zero is valid under the ordinary address rule. Bare `@` also accepts numeric addresses. Automatic checks depend on the [execution mode](#admission-stages).
 
-The right side is obtained once. A failed address admission is not retried as assignment to the pointee. To write a scalar target, explicitly select its dereferenced place. An Array right side through a pointer-to-Array instead copies elements into that existing target's storage under the Array assignment contract.
+The right side is obtained once. If `satisfies` rejects the address, assignment fails; it does not attempt to write a value through that address. To write a scalar target, explicitly select its dereferenced place. An Array right side through a pointer-to-Array instead copies elements into that existing target's storage under the Array assignment contract.
 
 Address-taking differs for an lmx reference and a pointer variable. `@link` gives an ordinary pointer to the same Structure as link. For a pointer variable p, `@p` gives the address of p’s cell, while reading p obtains the target address stored there. Thus `p := @link` assigns the Structure’s address without copying its contents or adding another pointer level.
 
@@ -805,7 +805,7 @@ Typed paths and dereferences can also select pointer and function-pointer places
 <a id="sized-array-declarations"></a>
 ### 6.2 The complete Array requirement
 
-An Array's **rank** is its number of logical axes. An axis's **extent** is its size. The full declaration head supplies both the element requirement and any written dimensions:
+**Rank** is an Array's number of logical axes. **Extent** is an axis's size. The full declaration head supplies both the element requirement and any written dimensions:
 
 ```lmx
 @Model: p
@@ -875,13 +875,13 @@ Here Struct denotes an existing indexable value: the statement changes its third
 
 A constructed Array has its own descriptor, a record describing its storage. If all dimensions are specified, including zero dimensions, storage is allocated immediately and remains fixed. With at least one unspecified axis, the Array is dynamic and can be resized within its written constraints.
 
-**Capacity** is the number of elements for which a dynamic Array has reserved memory; it is at least the Array’s current length. `sys\capacity` returns this number. A fixed Array has no separate capacity, and the query does not apply to it.
+**Capacity** is the number of elements for which a dynamic Array has reserved memory; it is at least length. `sys\capacity` returns capacity. A fixed Array has no capacity, so this query does not apply to it.
 
 Here S denotes the supplied Array or an already obtained reference to it. `sys\resize(S,n)` changes a dynamic Array's size under its original type and written axis constraints. `sys\reserve(S,n)` changes reserve. Storage may move while descriptor identity and TypeRef remain. A saved raw L2 storage address is not repaired by that move; an L3 element reference retains the Array descriptor and index instead.
 
 Typed Array assignment copies admitted elements into existing destination storage. It checks exact shape and saves demanded right-side values before writing. Descriptor, parent, TypeRef, length and storage pointer remain unchanged; resize is explicit. Passing an Array as an input for the first time constructs its receiving place, while later writes into active Array DATA use this copying rule.
 
-The elements of `[]@` store raw addresses; an address alone does not guarantee that it points to a typed value record. The Array's type is determined by its complete declaration head. The variable name, initializer rows and reserved storage are not part of type identity. Admission retains the source's actual type; checking its current length does not by itself turn it into a type with a stricter dimension requirement.
+The elements of `[]@` store raw addresses; an address alone does not guarantee that it points to a typed value record. The Array's type is determined by its complete declaration head. The variable name, initializer rows and reserved storage are not part of type identity. `satisfies` preserves the source's actual type. Checking length does not add a fixed extent to its type description.
 
 Indexing uses the selected Array and its element requirement. A negative scalar index is invalid; negative slice bounds count from the end under their slice contract. Backward raw address offsets use pointers. Adjacent coordinate indices are reduced to a linear index: L3 and interpreted L2 check the final element, while native L2 adds no automatic check. Required dimensions come from TYPE plus current length where uniquely derivable, not from remembered initializer rows.
 
@@ -889,7 +889,7 @@ Indexing uses the selected Array and its element requirement. A negative scalar 
 
 For an operation as a whole, omitted depth means that operation's own default, so absence is retained separately from the number 0. A user method may define other depth rules or use no Map at all. The signed parameter form allows such contracts; standard Map's nonnegative and rank limits are not universal syntax restrictions.
 
-Pointwise assignment `:=` and **slice assignment with broadcasting**, `.:`, remain distinct methods. Broadcasting aligns RHS axes with the destination from the right: each extent must match or be 1, while the destination shape stays fixed. Changing depth does not turn one method into the other. See the [detailed slice contract](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values) and [Array and depth contracts](LMX_semantics.en.md#arrays).
+`:=` performs pointwise assignment; `.:` performs slice assignment with **broadcasting**. Broadcasting aligns RHS axes with the destination from the right: each extent must match or be 1, while the destination shape stays fixed. Changing depth does not turn one method into the other. See the [detailed slice contract](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values) and [Array and depth contracts](LMX_semantics.en.md#arrays).
 
 <a id="reflection-examples"></a>
 <a id="header-receivers"></a>
@@ -928,7 +928,7 @@ Let d hold that result, n be a new length, and p another address of a length fie
 @: primitiveTypeInfo sys\descriptor(int)
 ```
 
-Here `valueFields` contains addresses of the ordinary obj's header fields. `savedType` already points to its canonical type description, so `typeInfo` and `currentTypeInfo` denote that same description. It provides primitive or element storage information, Array rank, declared axis constraints and type compatibility.
+Here `valueFields` contains addresses of the ordinary obj's header fields. `savedType` already points to its canonical type description, so `typeInfo` and `currentTypeInfo` denote that same description. The description contains primitive or element storage information, rank, axis constraints and type-compatibility information.
 
 For a system TYPE, the method returns its immutable description. An ordinary user Structure remains a value even when its fields resemble a type description. The query preserves the written constraints: unspecified axes remain unspecified.
 
@@ -943,7 +943,7 @@ In `sys\indexof(field parent)`, field is the reference to find, and parent is th
 
 If one reference appears at physical positions 2 and 5, occurrence 1 gives physical index 5. Both forms require an explicit parent. Lookup compares the references themselves among the immediate elements of a Structure or pointer Array; names, values and nested fields do not participate in that comparison.
 
-A system method can obtain a name from a known address. Reverse lookup needs a scope and, for repeated names, an occurrence choice. During compilation, the graph's occurrences are catalogued in a database, where name search returns all matches. `sys\name(NAME)` remains the separate operation that returns the written identifier token.
+A name is queried from the kernel by its known address. Reverse lookup needs a scope and, for repeated names, an occurrence number. During compilation, the graph's occurrences are catalogued in a database, where name search returns all matches. `sys\name(NAME)` remains the separate operation that returns the written identifier token.
 
 Let newField be an existing named Structure. `struct[5] := @newField` places a reference to it in struct's sixth cell while retaining newField's existing parent. To change only the parent, use `sys\changeParent(@Struct, @Parent)`, where Struct names the Structure being changed and Parent names its new parent. `moveField` moves the field, updating its placement and parent while retaining its existing name. Moving an already named Structure therefore needs no new name registration; associating an address with a new name is a separate core operation.
 
@@ -982,9 +982,9 @@ For the const version, with D resolving to the original Structure:
 
 | Selection inside Call | Outcome |
 | --- | --- |
-| `Inner()` | Finds Inner; result admission fails at its const parent |
+| `Inner()` | Finds Inner, but its parent const has no return description |
 | `D\Inner()` | Field selection fails: D has no direct Inner field |
-| `D\const\Inner()` | Finds the same Inner; result admission fails |
+| `D\const\Inner()` | Finds the same Inner whose parent has no return description |
 | A pointer to that Inner, or `call(@D\const\Inner)` | Keeps the same parent and the same failed result contract |
 
 A result-consuming call from the program root follows the same rule. Two pointers to one Inner address use the same DATA, however they obtained the address. The two-argument call supplies actuals without substituting a parent.
@@ -997,7 +997,7 @@ Two kinds of write also differ. A named write to a graph field preserves the sel
 <a id="composition-examples"></a>
 ## 7. Composing values and methods
 
-A Structure's slots hold addresses. Copying those slots shares their targets; copying the used graph can create independent state. The choice becomes visible when one of the values changes.
+A Structure's slots hold addresses. `copy` copies slots that share their targets; `merge` copies the used graph. The examples below show which changes are visible through each kind of copy.
 
 <a id="field-streams"></a>
 ### 7.1 Copying slots
@@ -1068,11 +1068,11 @@ A returned lmx is consumed according to its receiving role: as an Expression, wi
 <a id="general-receiver-guide"></a>
 ### 7.3 Working with returned values and methods
 
-Standard methods are available through the kernel's ordinary constant namespace. Word names use lowerCamelCase; symbolic names use exact identifiers in explicit method calls. Each method receives its target's actual parent DATA and follows ordinary admission and failure handling.
+Standard methods are available through the kernel's ordinary constant namespace. Word names use lowerCamelCase; symbolic names use exact identifiers in explicit method calls. Each method uses its parent's DATA and follows its execution mode's checking and failure-handling rules.
 
 A Structure provides a reference sequence through `length(S)` and `S[i]`. It can therefore represent a list (**List**) or hold initial arguments of a future call for partial. Dense primitive Arrays retain their own physical element layout.
 
-**Maybe** holds either a present value or absence. **Result** holds a successful value or failure data. An Array instead holds a sequence of elements. These families can share a structural representation but follow different processing rules. Capturing a whole value retains a nested Array as one value and preserves the target of a reference result.
+**Maybe** holds either a present value or absence. **Result** holds a successful value or failure data. An Array instead holds a sequence of elements. Sharing a structural representation does not change each type's meaning. Capturing a whole value retains a nested Array as one value and preserves the target of a reference result.
 
 `apply` calls a method with a supplied argument sequence and returns a reference to a typed result record—the value together with its type information. The caller reads it according to its actual type.
 
@@ -1132,7 +1132,7 @@ wholeMatch(utf8Text("AB-09"), ((within("A", "Z") times 2) then "-" then (asciiDi
 
 This Pattern requires two letters from A to Z, a literal hyphen and two ASCII digits. `utf8Text` reads input as Unicode scalar values, each of which may occupy several UTF-8 bytes. `wholeMatch` checks the entire input. AB-09 matches all three parts of the description.
 
-Building a Pattern and matching text are separate operations. The string supplies literal input for matching. The Pattern is built with the same expression, grouping and consumption mechanisms as the earlier arithmetic and method examples. [Sequences and Patterns](../docs/spec/CORE_SEQUENCES_REGEX.en.md)
+Building a Pattern and matching text are separate operations. The string supplies literal input for matching. An ordinary Expression builds the Pattern: operators combine its parts according to their priorities. [Sequences and Patterns](../docs/spec/CORE_SEQUENCES_REGEX.en.md)
 
 <a id="guide-messages"></a>
 <a id="message-examples"></a>
@@ -1140,7 +1140,7 @@ Building a Pattern and matching text are separate operations. The string supplie
 
 A **Message** is an isolated graph with its own data and ownership rules. It may be non-executable, such as a letter or template. An executable Message is created as a **Thread**, also called **L3Thread** in the runtime: an actor with sequential execution. A letter it receives remains data and does not by itself create another actor.
 
-Records owned by a Thread reside in its **arena**, a storage region. Execution is divided into **turns**: at most one such segment of work is active for an owner at a time. Different owners can run in parallel. A logical Thread need not have a dedicated operating-system thread; the platform can schedule turns while retaining their sequence. [Ownership and scheduling](LMX_semantics.en.md#messages)
+A Thread stores its records in an **arena**, a memory region. Execution is divided into **turns**: at most one turn runs per Thread at a time. Parallel execution is allowed for different Threads. The scheduler distributes turns across operating-system threads while preserving each Thread's sequence. [Ownership and scheduling](LMX_semantics.en.md#messages)
 
 <a id="root-entry"></a>
 ### 8.1 Starting the program
@@ -1161,13 +1161,13 @@ return
 Here a is 7, so the message carries exit_code 7. In the version with Inner below const, the result-consuming call fails before reaching these lines. Sending a result does not alter the earlier call's DATA or result requirement. [Root entry](LMX_semantics.en.md#source-entry-profiles)
 
 <a id="message-conversion-context"></a>
-### 8.2 Conversions belong to a Message
+### 8.2 An actor's conversion table
 
-A receiving requirement can use the conversions available in its current Message. Delivery does not automatically import the sender's conversion context.
+Each actor has its own primitive compatibility and conversion table. A child actor inherits the table and can set its own. Sending a Message to another actor does not transfer the sender's table: the recipient's checks use its own table.
 
-For illustration, let a denote a user requirement. Message A may provide a route `a → int`, while Message B provides `a → String`, where String denotes the application's string type. These arrows schematically show conversions: the available route depends on the current Message. Likewise, converting Foot values to Meter values—feet to metres—does not by itself establish satisfies between two arbitrary Structures.
+For example, actor A's table specifies `a → int` for a user type a, while B's table specifies `a → String`, where String is the application's string type. These arrows denote table entries, not LMX syntax. For Structures, `satisfies` checks the fields in use; no separate conversion between each pair of Structure names is required.
 
-Input and output conversion are separate. A call that supplies int to a double input and consumes the result as int may require both `int → double` and `double → int` in the current Message. One route does not imply the other.
+Input and result conversions have independent directions. Passing int to a double input requires `int → double`; obtaining int from a double result requires `double → int`. The first entry does not establish the second.
 
 <a id="post-transport"></a>
 ### 8.3 One request and several deliveries
@@ -1181,7 +1181,7 @@ On delivery failure, **undelivered** receives the original request's already pre
 <a id="guide-live-program"></a>
 ## 9. Editing, persistence and external interfaces
 
-A running program contains a source graph, active execution frames and compiled implementations. Each has a distinct role. The graph retains the written structures. A frame holds the current working values and bindings of a call. A native implementation executes compiled behavior for a selected callable occurrence.
+A running program contains a graph of written Structures, active call frames with working values and bindings, and compiled method implementations.
 
 An explicit graph write changes the addressed record immediately. A subsequent direct read sees that change under the ordinary alias and execution-order rules; subsequent interpretation reads the changed graph too. The write does not automatically replace values already established in an active frame. Updating compiled behavior has its own explicit compilation and turn boundary.
 
@@ -1198,26 +1198,23 @@ A transparent reference is valid only for its selected place's lifetime. Suspens
 <a id="flush-receiver-contract"></a>
 <a id="direct-access-cache"></a>
 
-Explicit operations change the source graph. Working values and namespace bindings belong to their execution context, so return and the end of a turn do not copy locals into the graph. A later pass over the same expression obtains values again on demand. Previously established admission results apply only while their checking conditions remain valid, as described next. A changed graph is compiled by the explicit call in §9.3.
+Explicit operations change the source graph. Working values and namespace bindings belong to their execution context, so return and the end of a turn do not copy locals into the graph. A later pass over the same expression obtains values again on demand. The `satisfies` results are retained in the cache described below. A changed graph is compiled by the explicit call in §9.3.
 
 The complete program consists of the clean graph and its compiled binary. Native execution and interpretation use this graph and preserve the R0 root-entry contract described in §8.1.
 
 <a id="admission-stages"></a>
-### 9.2 Checking without running the application
+### 9.2 Checks during compilation and execution
 
-When compiling an affected call, static analysis can establish an interface match from known descriptions. It does not execute the candidate body, its initializers or test merely to discover those descriptions. Checks that depend on a reached value remain part of the receiving operation.
+`satisfies` first checks the used fields at every nesting level explicitly accessed by Consumer and primitive compatibility under the actor's table, then runs the specified `test`. It caches the result; checks completed during compilation populate that same cache.
 
-| Stage or path | Admission behavior |
+| Mode | When `satisfies` runs |
 | --- | --- |
-| Compilation of an affected call with a known candidate | Checks the applicable interface without executing the candidate, initializers or test |
-| Reached interpreted call | Invokes standard satisfies, including the checks required at that receiving site |
-| Prepared native call | Reuses an established match within its scope and retains required actual-value checks |
-| Explicit satisfies | Executes the written operation in native and interpreted code |
-| A required check returns 0 | Stops that admission immediately; later checks do not execute |
+| Compilation | Checks the calls in use and caches the results |
+| Compiled L2 | Only when explicitly called by user code; no automatic repeat checks |
+| Interpreted L2 or L3 | Full checks, using cached results |
+| Compiled L3 | Full checks, using cached results |
 
-For operations on dynamic values, the interpreter in either profile and native L3 perform the required satisfies checks and propagate specified failures through throws. Native L2 uses the actual value type without mandatory checks at every operation. Required conversions remain in every case. Interface compatibility does not remove requirements on a particular value.
-
-An established type match can be reused while the requirements and conversion context remain applicable. It does not replace checks on a particular value, range, access or lifetime.
+A zero result means the value failed the check. The first failing `test` ends it; remaining tests do not run. An explicit `satisfies` remains an ordinary predicate in every mode. Value conversion follows the actor's table whether the check uses a cached result or a fresh one.
 
 ### 9.3 Compiling a changed graph
 
@@ -1241,7 +1238,7 @@ A graph write leaves the existing native implementation in place, without automa
 
 `sys\endturn()` runs the registered finally blocks of cleanup actions and exits to the normal turn boundary. `catch` does not intercept it, and execution does not return to that call site. It does not itself finish the Message or Thread, compile code or publish locals.
 
-Successful explicit compilation followed by the boundary guarantees the updated implementation at the next entry. Before that boundary, the point at which updated machine code becomes active is unspecified. This qualification concerns executable implementation selection; explicit graph reads and subsequent interpretation already observe graph writes. [Compilation and turn boundary](LMX_semantics.en.md#explicit-compilation)
+Successful explicit compilation followed by the boundary guarantees the updated implementation at the next entry. Before that boundary, the point at which updated machine code becomes active is unspecified. Direct graph reads and interpretation observe graph changes immediately. [Compilation and turn boundary](LMX_semantics.en.md#explicit-compilation)
 
 ### 9.5 Saving state and finding source fields
 
@@ -1254,7 +1251,7 @@ The kernel itself is written in LMX. Its methods are available through ordinary 
 <a id="tables-and-registries"></a>
 ### 9.6 Mapping tables
 
-A **Table** is data read by a selected method. For example, `u8 → "uint8_t"` may specify a type's C spelling, while `plus[decimal][int] → decimal_int_add` may select an addition implementation for the decimal/int type pair. The arrows here show table mappings. The reading method's rules determine source priority, conflicting-entry handling and the marker for a missing cell.
+A **Table** is data read by a selected method. For example, the illustrative entry `u8 → "uint8_t"` specifies a type's C spelling, while `plus[decimal][int] → decimal_int_add` selects the addition implementation for decimal and int. The arrows here show table mappings. The reading method's rules determine source priority, conflicting-entry handling and the marker for a missing cell.
 
 ### 9.7 Shared source-processing rules
 

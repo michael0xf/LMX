@@ -13781,8 +13781,16 @@ fn: lmx_graph_actual_receive (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx
     c.LmxWalkValue: stored
     c.Lmx@: target 0
     int: kind c.lmx_graph_kind(g, raw)
+    # D-113: the record the form-1 test and the DATA receiver see -- raw, or the one written declaration that an unnamed one-field
+    # wrapper holds (the parenthesized spelling of an actual: `(int: member 1)`); given is what the receiver gets.
+    @: form_record void raw
+    @: given void raw
+    int: decl_form 0
     int: status 0
     int: form 0
+    if: kind = 4
+        form_record := lmx_graph_ungroup(g, raw)
+    ---
     if: actuals\source_roots = 0 && pending[0] != 0
         p := 0U
         input := actuals\inputs
@@ -13800,8 +13808,16 @@ fn: lmx_graph_actual_receive (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx
     ---
     # A declaration written in the call is one form. The declared field of an expanded
     # data source supplies its stored value. An anonymous expression has its own group.
-    if: (kind = 1 && c.lmx_graph_name_of(g, raw) != 0) || ((kind = 4 || kind = 10) && c.lmx_graph_declaration_place_name(g, raw) != 0)
+    # D-113: the one-field group around a written declaration (the only parenthesized
+    # spelling of an actual) does not hide it from this test -- the norm reads the
+    # supplied declaration as DATA, never as the evaluated initializer
+    # (L2 #declaration-arguments; LMX_semantics #structural-call: a supplied declaration
+    # remains DATA); the test and the receiver both read through the wrapper.
+    if: (kind = 1 && c.lmx_graph_name_of(g, raw) != 0) || ((kind = 4 || kind = 10) && c.lmx_graph_declaration_place_name(g, form_record) != 0)
         form := 1
+        if: kind != 1
+            decl_form := 1
+        ---
     ---
     if: form = 0 && kind = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_application_parts(g, raw, 0, 0, 0) = 0 && lmx_graph_written_group(g, raw) != 0
         if: (input != 0 && lmx_graph_formal_contract(g, lmx_graph_call_formal_raw(g, data, (cast: (c.Lmx@) actuals\args), slot)) = 2) || lmx_graph_group_expression(g, scope, raw) = 0
@@ -13851,8 +13867,11 @@ fn: lmx_graph_actual_receive (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx
     if: input = 0 || actuals\seen[slot] != 0 || (pending[0] = 0 && actuals\named != 0)
         return: 5
     ---
+    if: decl_form != 0
+        given := form_record
+    ---
     if: form != 0
-        status := lmx_graph_read_formal_value_in(g, scope, code, data, (cast: (c.Lmx@) actuals\args), slot, raw, actuals\values + actuals\used, (cast: (int) (path\prior = 0)))
+        status := lmx_graph_read_formal_value_in(g, scope, code, data, (cast: (c.Lmx@) actuals\args), slot, given, actuals\values + actuals\used, (cast: (int) (path\prior = 0)))
     else:
         status := lmx_graph_admit_value_in(g, code, data, (cast: (c.Lmx@) actuals\args), slot, @ value, actuals\values + actuals\used)
     ---

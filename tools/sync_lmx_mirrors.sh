@@ -25,54 +25,103 @@ for repo in "$bitbucket" "$gitlab" "$public_repo"; do
     fi
 done
 
-# Проверяются только ресурсы сайта и скрипты. Ссылки в документации — часть текста.
-site_url='michael0xf\.github\.io|michael0xf\.gitlab\.io|lmx-ff21e8\.gitlab\.io|mtkravchenko\.bitbucket\.io|(github\.com/michael0xf|gitlab\.com/michael0xf|bitbucket\.org/mtkravchenko)/(lmx|lastcontact)([^[:alnum:]_-]|$)'
 work=$(mktemp -d "${TMPDIR:-/tmp}/sync-lmx.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 cd "$source_dir"
 
+# Локализует адрес сайта и репозитория в ресурсах html/ после копирования зеркала.
+localize_mirror() {
+    python3 - "$1" "$2" <<'PY'
+import sys
+from pathlib import Path
+
+mirror, host = sys.argv[1], sys.argv[2]
+root = Path(mirror)
+
+if host == "gitlab":
+    replacements = [
+        ("https://michael0xf.github.io/LMX", "https://michael0xf.gitlab.io/lmx"),
+        ("https://michael0xf.github.io/lastcontact", "https://michael0xf.gitlab.io/lastcontact"),
+        ("https://github.com/michael0xf/LMX/blob/main/", "https://gitlab.com/michael0xf/lmx/-/blob/main/"),
+        ("https://github.com/michael0xf/LMX/tree/main/", "https://gitlab.com/michael0xf/lmx/-/tree/main/"),
+        ("https://github.com/michael0xf/LMX", "https://gitlab.com/michael0xf/lmx"),
+        ("https://github.com/michael0xf/lmx/blob/main/", "https://gitlab.com/michael0xf/lmx/-/blob/main/"),
+        ("https://github.com/michael0xf/lmx/tree/main/", "https://gitlab.com/michael0xf/lmx/-/tree/main/"),
+        ("https://github.com/michael0xf/lmx", "https://gitlab.com/michael0xf/lmx"),
+        ("https://lmx-ff21e8.gitlab.io", "https://michael0xf.gitlab.io/lmx"),
+    ]
+    not_found = ("/LMX/", "/lmx/")
+elif host == "bitbucket":
+    replacements = [
+        ("https://michael0xf.github.io/LMX", "https://mtkravchenko.bitbucket.io/lmx"),
+        ("https://michael0xf.github.io/lastcontact/michael0xf.html",
+         "https://mtkravchenko.bitbucket.io/michael0xf.html"),
+        ("https://michael0xf.github.io/lastcontact", "https://mtkravchenko.bitbucket.io"),
+        ("https://github.com/michael0xf/LMX/blob/main/", "https://bitbucket.org/mtkravchenko/lmx/src/main/"),
+        ("https://github.com/michael0xf/LMX/tree/main/", "https://bitbucket.org/mtkravchenko/lmx/src/main/"),
+        ("https://github.com/michael0xf/LMX", "https://bitbucket.org/mtkravchenko/lmx"),
+        ("https://github.com/michael0xf/lmx/blob/main/", "https://bitbucket.org/mtkravchenko/lmx/src/main/"),
+        ("https://github.com/michael0xf/lmx/tree/main/", "https://bitbucket.org/mtkravchenko/lmx/src/main/"),
+        ("https://github.com/michael0xf/lmx", "https://bitbucket.org/mtkravchenko/lmx"),
+    ]
+    not_found = ("/LMX/", "/lmx/")
+else:
+    raise SystemExit(f"unknown mirror host: {host}")
+
+# Только ресурсы сайта: документация может упоминать GitHub как текст.
+targets = [root / name for name in ("index.html", "404.html", "robots.txt", "LICENSE")]
+html = root / "html"
+if html.is_dir():
+    targets.extend(path for path in html.rglob("*") if path.is_file())
+
+for path in targets:
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (UnicodeDecodeError, OSError):
+        continue
+    updated = text
+    for old, new in replacements:
+        updated = updated.replace(old, new)
+    if path.name == "404.html":
+        updated = updated.replace(f'url={not_found[0]}', f'url={not_found[1]}')
+        updated = updated.replace(f'href="{not_found[0]}"', f'href="{not_found[1]}"')
+        updated = updated.replace(f"href='{not_found[0]}'", f"href='{not_found[1]}'")
+    if updated != text:
+        path.write_text(updated, encoding="utf-8")
+PY
+}
+
 for mirror in "$bitbucket" "$gitlab"; do
     list=$work/$(basename "$(dirname "$mirror")").files
-    # В список входят также скрытые, новые и игнорируемые Git файлы.
-    # Каталог и грамматика содержат ссылки зеркала в обеих языковых версиях.
-    # Настройки публикации и служебные данные Git также остаются локальными.
+    # Чёрный список: не переносим VCS и локальные настройки хоста публикации.
+    # Остальные пути, включая новые и игнорируемые Git файлы, копируются.
     find . \( -name .git -o -path './.github' -o -path './.gitlab' \
         -o -path './.gitlab-ci.yml' -o -path './bitbucket-pipelines.yml' \
-        -o -path './_config.yml' -o -path './.nojekyll' -o -path './CNAME' \
-        -o -path './robots.txt' -o -path './sitemap.xml' -o -path './LICENSE' \
-        -o -path './html/catalog.en.md' -o -path './html/catalog.ru.md' \
-        -o -path './html/LMX_grammar.en.md' -o -path './html/LMX_grammar.ru.md' \
-        -o -path './index.html' -o -path './404.html' \) -prune -o \
-        \( -type f ! -iname '*.md' \( -path './html/*' -o -name '*.js' \
-            -o -name '*.html' -o -path './tools/build_site_index.py' \) \) \
-        -exec sh -c '
-            mirror=$1
-            pattern=$2
-            shift 2
-            for file do
-                for version in "$file" "$mirror/${file#./}"; do
-                    [ -f "$version" ] || continue
-                    if LC_ALL=C grep -Eiq "$pattern" "$version"; then
-                        continue 2
-                    else
-                        status=$?
-                        [ "$status" -eq 1 ] || exit "$status"
-                    fi
-                done
-                printf "%s\0" "$file"
-            done
-        ' sh "$mirror" "$site_url" {} + -o ! -path . -print0 > "$list"
+        -o -path './.nojekyll' -o -path './CNAME' \) -prune -o \
+        ! -path . -print0 > "$list"
 
     printf 'LMX → %s\n' "$mirror"
     # Директории копируются без рекурсивного обхода rsync: каждый путь уже в списке.
     rsync -dltpc -0 --files-from="$list" -- "$source_dir/" "$mirror/"
+    if [ "$mirror" = "$gitlab" ]; then
+        localize_mirror "$mirror" gitlab
+    else
+        localize_mirror "$mirror" bitbucket
+    fi
+    # Sitemap берёт базовый адрес из локализованного robots.txt зеркала.
+    python3 "$mirror/tools/build_site_index.py"
 done
 
 printf '%s → %s/lmx/\n' "$bitbucket" "$public_repo"
 # Сборщик берёт документы и адреса сайта из зеркала Bitbucket.
 python3 "$bitbucket/tools/build_site_index.py" --publish-to "$work/site"
-rsync -rltpc --delay-updates -- "$work/site/" "$public_repo/lmx/"
+# Только файлы сайта; --delete убирает прежний полный слепок проекта.
+rsync -rltpc --delete --delay-updates -- "$work/site/" "$public_repo/lmx/"
+
+printf '%s/lmx/ → %s\n' "$public_repo" "$bitbucket"
+# Опубликованный сайт перекрывает те же пути в проектном зеркале Bitbucket.
+rsync -rltpc --delay-updates -- "$public_repo/lmx/" "$bitbucket/"
 
 (cd "$work/site" && find . \( -type f -o -type l \) -print0) > "$work/site.files"
 
@@ -113,12 +162,17 @@ for repo in "$bitbucket" "$gitlab" "$public_repo"; do
         scope=lmx/
         message='Update the public LMX site'
         add_new_files "$bitbucket" "$scope" "$work/site.files"
+        # Удаляем из индекса прежний не-сайтовый мусор под lmx/.
+        git add -A -- "$scope"
     else
         scope=.
         message='Sync the LMX mirror'
         add_new_files "$source_dir" "" "$work/$(basename "$(dirname "$repo")").files"
+        git add -u -- "$scope"
+        # Локализованные и перекрытые сайтом пути тоже входят в коммит.
+        git add -u -- html index.html 404.html robots.txt LICENSE sitemap.xml _config.yml \
+            tools/sync_lmx_mirrors.sh tools/build_site_index.py 2>/dev/null || true
     fi
-    git add -u -- "$scope"
     if git diff --cached --quiet -- "$scope"; then
         printf '%s: нет изменений для коммита.\n' "$repo"
     else

@@ -156,7 +156,10 @@ def main():
     sitemap_url, = [line.split(None, 1)[1] for line in (ROOT / "robots.txt").read_text().splitlines()
                     if line.startswith("Sitemap: ")]
     base = urljoin(sitemap_url, "./")
-    check_jekyll_links(base)
+    # Jekyll include rules apply to GitHub Pages builds of the project tree, not to the
+    # staged Bitbucket site tree which already contains only published paths.
+    if not output:
+        check_jekyll_links(base)
     manifest = json.loads((ROOT / "html/patterns-documents.json").read_text())
     ET.register_namespace("", SITEMAP)
     ET.register_namespace("xhtml", XHTML)
@@ -203,8 +206,19 @@ def main():
         if not source.is_file():
             raise FileNotFoundError(source)
     if output:
+        # Site tree only: html/, sitemap seeds under docs/spec/, and images they reference.
         seeds = [*docs, *(p.relative_to(ROOT) for p in (ROOT / "html").rglob("*.md"))]
+        site_docs = {Path(name) for name in docs}
+
+        def publishable(relative):
+            if relative in site_docs or relative.suffix.lower() in IMAGE_SUFFIXES:
+                return True
+            parts = relative.parts
+            return bool(parts) and parts[0] == "docs" and len(parts) > 1 and parts[1] == "spec"
+
         for name in linked_documents(seeds, base):
+            if not publishable(name):
+                continue
             dest = target / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / name, dest)

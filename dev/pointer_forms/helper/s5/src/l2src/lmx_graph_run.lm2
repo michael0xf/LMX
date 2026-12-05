@@ -611,18 +611,6 @@ fn: lmx_graph_initializer_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: declarat
             return: lmx_graph_result_cell(g, @ value, out)
         ---
     ---
-    # D-114: a composition receiver written in DATA composes at the record opening, by
-    # the same tests and the same executor the value route uses (L1 copy-merge: copy
-    # transfers the addresses and clones nothing; the book's DATA example is
-    # `Copied: copy(@Original)`). The composed result replaces the candidate read.
-    if: c.lmx_graph_kind(g, (cast: (@) candidate)) = 4
-        if: lmx_graph_composition_field(g, (cast: (@) candidate)) = 1
-            return: lmx_graph_copy_group(g, scope, (cast: (c.Lmx@) candidate), 1, out)
-        ---
-        if: lmx_graph_group_composes(g, (cast: (@) candidate)) != 0
-            return: lmx_graph_copy_group(g, scope, (cast: (c.Lmx@) candidate), 0, out)
-        ---
-    ---
     return: lmx_graph_read_received_value(g, scope, (cast: (@) candidate), 0, out)
 end: lmx_graph_initializer_value
 
@@ -8887,11 +8875,7 @@ fn: lmx_graph_admit_field (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: args; size_t: i
         # Fable 19.2: the pair is checked here -- the value itself goes to the frame, into the
         # frame's own copy of the formal (work_open_row, the frame leaf store).
         source_description := c.lmx_graph_value_description_in(g\arena, @ leaf_actual)
-        # D-113: the scalar place admits by its row of the conversion table -- a value
-        # whose description the row does not admit (a Structure value, a declaration
-        # record) never satisfies it, even when the canonical spellings agree (the
-        # canonical of a declaration collapses to its leaf row; the row admission does not).
-        if: source_description = 0 || c.lmx_types_admits(g\arena, held_description, source_description) = 0
+        if: source_description = 0 || c.lmx_graph_leaf_canonical(source_description) != c.lmx_graph_leaf_canonical(held_description)
             return: 4
         out[0] := actual
         return: 0
@@ -9059,8 +9043,7 @@ fn: lmx_graph_admit_value_in (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; c.Lmx@
             ---
         ---
         source_description := c.lmx_graph_value_description_in(g\arena, out)
-        # D-113: the same row admission as admit_field's leaf branch (see there).
-        if: source_description = 0 || c.lmx_types_admits(g\arena, held_description, source_description) = 0
+        if: source_description = 0 || c.lmx_graph_leaf_canonical(source_description) != c.lmx_graph_leaf_canonical(held_description)
             return: 4
         status := c.lmx_graph_leaf_store(g, fresh, out)
         if: status != 0

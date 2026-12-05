@@ -1,0 +1,7 @@
+declaration_site_overlap	K4	exit 1 | interp=PASS native=FAIL forced=FAIL | interp:ans2 native:? forced:? | interp:a9f99a29181ce225 native:- forced:-
+declaration_site_reference	2	exit 1 | interp=PASS native=FAIL forced=FAIL | interp:ans2 native:? forced:? | interp:1786adb0e034fb40 native:- forced:-
+declare_merge	2	exit 1 | interp=PASS native=FAIL forced=FAIL | interp:ans2 native:? forced:? | interp:af275f9e505f498d native:- forced:-
+declsel_b10	4a	exit 1 | interp=PASS native=FAIL forced=PASS | interp:ok native:stop forced:ok | interp:45f3eeb7660693ac native:52343687603b6d3f forced:45f3eeb7660693ac
+root_occurrence_index	2	exit 1 | interp=PASS native=FAIL forced=FAIL | interp:ans2 native:? forced:? | interp:693032d6aca5b93a native:- forced:-
+root_repeat_refused	2	exit 1 | interp=PASS native=FAIL forced=FAIL | interp:ans2 native:? forced:? | interp:8f1b5c893b0d434a native:- forced:-
+whole_empty	K4	exit 1 | interp=PASS native=FAIL forced=FAIL | interp:ans5 native:? forced:? | interp:5fa6dcc039a28644 native:- forced:-

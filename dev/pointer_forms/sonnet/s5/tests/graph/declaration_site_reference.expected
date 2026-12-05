@@ -1,9 +1,5 @@
-A:
-    int: x 7
-end: A
-B:
-    int: x 9
-end: B
+@: A ((int x 7))
+@: B ((int x 9))
 fn: declaration (@int: p) int (
     @int: p (@ (A \ x))
 )

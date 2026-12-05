@@ -18,10 +18,10 @@ bind_private_inner_shadows	graph	tests/graph/bind_private_inner_shadows.lm3	0 1 
 bind_private_skip_continue	graph	tests/graph/bind_private_skip_continue.lm3	0 1 0	
 body_fields	graph	tests/graph/body_fields.lm3	0 1 0	
 bridge_fn_dispatch	graph	tests/graph/bridge_fn_dispatch.lm3	0 1 0	
-c6_call_argument	graph	tests/graph/c6_call_argument.lm3	1 1 5	
-c6_effect_in_expression	graph	tests/graph/c6_effect_in_expression.lm3	0 1 0	
+c6_call_argument	graph	tests/graph/c6_call_argument.lm3	1 1 3	
+c6_effect_in_expression	graph	tests/graph/c6_effect_in_expression.lm3	1 1 3	
 c6_no_effect_no_pair	graph	tests/graph/c6_no_effect_no_pair.lm3	1 1 4	
-c6_sub_argument	graph	tests/graph/c6_sub_argument.lm3	1 1 5	
+c6_sub_argument	graph	tests/graph/c6_sub_argument.lm3	1 1 3	
 call_receivers	graph	tests/graph/call_receivers.lm3	0 1 0	
 callable_data_shadow	graph	tests/graph/callable_data_shadow.lm3	0 1 0	
 callable_over_given_data	graph	tests/graph/callable_over_given_data.lm3	0 1 0	
@@ -40,15 +40,15 @@ computed_body_number_refused	graph	tests/graph/computed_body_number_refused.lm3	
 computed_body_subs	graph	tests/graph/computed_body_subs.lm3	0 1 0	
 computed_data_reentry	graph	tests/graph/computed_data_reentry.lm3	0 1 0	
 construction_paths	graph	tests/graph/construction_paths.lm3	0 1 0	
-construction_shape_controls	graph	tests/graph/construction_shape_controls.lm2	0 1 0	
+construction_shape_controls	graph	tests/graph/construction_shape_controls.lm2	1 1 4	
 construction_shape_runtime_guard	graph	tests/graph/construction_shape_runtime_guard.lm2	1 1 5	
 copy_callable_current	graph	tests/graph/copy_callable_current.lm3	0 1 0	
 copy_named_parts	graph	tests/graph/copy_named_parts.lm3	0 1 0	
 data_declared_method	graph	tests/graph/data_declared_method.lm3	0 1 0	
 declaration_site_auto	graph	tests/graph/declaration_site_auto.lm3	0 1 0	
 declaration_site_projection	graph	tests/graph/declaration_site_projection.lm3	0 1 0	
-declare_merge	graph	tests/graph/declare_merge.lm3	0 1 0	
-declared_model_missing	graph	tests/graph/declared_model_missing.lm3	2 1 4	
+declare_merge	graph	tests/graph/declare_merge.lm3	1 1 2	
+declared_model_missing	graph	tests/graph/declared_model_missing.lm3	1 1 4	Case\run
 declarg_a03_absent_name_then_positional	graph	tests/graph/declarg_a03_absent_name_then_positional.lm3	0 1 0	
 declarg_a03c_then_named_own_position	graph	tests/graph/declarg_a03c_then_named_own_position.lm3	0 1 0	
 declarg_a03r_reference_declaration_absent_name	graph	tests/graph/declarg_a03r_reference_declaration_absent_name.lm3	0 1 0	
@@ -59,16 +59,16 @@ declarg_outer_name_same_inner	graph	tests/graph/declarg_outer_name_same_inner.lm
 declsel_b01b	graph	tests/graph/declsel_b01b.lm3	1 1 3	
 declsel_b05	graph	tests/graph/declsel_b05.lm3	0 1 0	
 declsel_b09	graph	tests/graph/declsel_b09.lm3	0 1 0	
-declsel_b12	graph	tests/graph/declsel_b12.lm3	0 1 0	
+declsel_b12	graph	tests/graph/declsel_b12.lm3	1 1 3	
 declsel_c03	graph	tests/graph/declsel_c03.lm3	0 1 0	
 declsel_c07	graph	tests/graph/declsel_c07.lm3	0 1 0	
 declsel_c09_data	graph	tests/graph/declsel_c09_data.lm3	0 1 0	
 declsel_fncall_self_measure	graph	tests/graph/declsel_fncall_self_measure.lm3	1 1 4	
 declsel_g04	graph	tests/graph/declsel_g04.lm3	1 1 3	
-declsel_t02b	graph	tests/graph/declsel_t02b.lm3	0 1 0	
+declsel_t02b	graph	tests/graph/declsel_t02b.lm3	1 1 4	
 declsel_t04	graph	tests/graph/declsel_t04.lm3	0 1 0	
 declsel_t08	graph	tests/graph/declsel_t08.lm3	0 1 0	
-declsel_t12	graph	tests/graph/declsel_t12.lm3	0 1 0	
+declsel_t12	graph	tests/graph/declsel_t12.lm3	1 1 3	
 deferred_numeric_type_refused	graph	tests/graph/deferred_numeric_type_refused.lm3	1 1 4	
 deferred_reference_type_refused	graph	tests/graph/deferred_reference_type_refused.lm3	1 1 4	
 descriptor_merge	graph	tests/graph/descriptor_merge.lm3	0 1 0	
@@ -124,7 +124,7 @@ private_binding	graph	tests/graph/private_binding.lm3	0 1 0
 received_assignment_preflight_refused	graph	tests/graph/received_assignment_preflight_refused.lm3	1 1 4	
 receiver_actual_order	graph	tests/graph/receiver_actual_order.lm3	1 1 5	
 receiver_data_refused	graph	tests/graph/receiver_data_refused.lm3	1 1 3	
-receiving_bare_read	graph	tests/graph/receiving_bare_read.lm3	1 1 3	
+receiving_bare_read	graph	tests/graph/receiving_bare_read.lm3	0 1 0	
 receiving_unknown_door	graph	tests/graph/receiving_unknown_door.lm2	0 1 0	
 reference_int_work	graph	tests/graph/reference_int_work.lm3	0 1 0	
 root_callable_before_line	graph	tests/graph/root_callable_before_line.lm3	0 1 0	
@@ -147,12 +147,12 @@ sc_typed_place_char	graph	tests/graph/sc_typed_place_char.lm3	0 1 0	Main
 sc_typed_place_wide_copy	graph	tests/graph/sc_typed_place_wide_copy.lm3	0 1 0	Main
 scan_free_name_held	graph	tests/graph/scan_free_name_held.lm3	0 1 0	
 scan_unknown_after_effect	graph	tests/graph/scan_unknown_after_effect.lm3	1 1 3	
-select_both_one_decl	graph	tests/graph/select_both_one_decl.lm3	1 1 3	
+select_both_one_decl	graph	tests/graph/select_both_one_decl.lm3	0 1 0	
 select_group_receiver	graph	tests/graph/select_group_receiver.lm3	0 1 0	
 select_nested_inner_ambiguous	graph	tests/graph/select_nested_inner_ambiguous.lm3	1 1 3	
-select_opened_value_field	graph	tests/graph/select_opened_value_field.lm3	0 1 0	
+select_opened_value_field	graph	tests/graph/select_opened_value_field.lm3	1 1 3	
 select_receiver_two_ref	graph	tests/graph/select_receiver_two_ref.lm3	0 1 0	
-select_sub_two_decls	graph	tests/graph/select_sub_two_decls.lm3	1 1 5	
+select_sub_two_decls	graph	tests/graph/select_sub_two_decls.lm3	1 1 3	
 selector_admission_missing	graph	tests/graph/selector_admission_missing.lm3	1 1 4	
 selector_colon	graph	tests/graph/selector_colon.lm3	0 1 0	
 selector_overflow	graph	tests/graph/selector_overflow.lm3	1 1 3	

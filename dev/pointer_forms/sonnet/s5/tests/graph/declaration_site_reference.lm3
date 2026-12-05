@@ -1,4 +1,7 @@
 # Reference receiver destinations are DATA; bare reference bindings are formal-first.
+# Migration (K13, coder 4 Dec 2026): a second declaration of the variable p on one level (the head formal of
+# fn: declaration and its body @int: p) is forbidden -- answer 2 at the data opening (book :813, :2526;
+# decision К12, the 1 Dec revision); the header's «formal-first» reading is the superseded reading; nothing runs.
 @: A (int: x 7)
 @: B (int: x 9)
 fn: declaration (@int: p) int (@int: p @(A\x))

@@ -1,0 +1,20 @@
+# A Structure field of a value is a value when the value is opened, not an application judged by description: of
+# f(int: y; @: Inner Model) and f(int: y; int: Inner) only the first admits Holder opened (#declaration-selection), seen 21.
+# Migration (K13, coder 4 Dec 2026): two same-named fn: f on one level do not compile -- the call name has several
+# declarations, answer 3 before effects (the author 4 Dec 2026, К2; book :1584, :1598); nothing runs; the header's
+# opened-field reading seen 21 is history.
+(
+    Observed:
+        int: seen 0
+)
+@: Model ()
+fn: f (int: y; @: Inner Model) int
+    return: y * 10 + length(Inner)
+fn: f (int: y; int: Inner) int
+    return: 99
+sub: main () (
+    Holder(Inner(int: x 1); int: y 2)
+)
+    @: shared node[0]
+    shared\Observed\seen := f(Holder)
+main()

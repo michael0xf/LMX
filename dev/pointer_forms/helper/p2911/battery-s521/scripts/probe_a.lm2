@@ -1,0 +1,14 @@
+# probe a -- ordinary only, no required anywhere (battery-s521 item 5 diagnostic).
+# The package rule in check: ordinary inputs keep lexical binding; nothing here is required.
+Observed:
+    int: entered 0
+end: Observed
+OrdinaryLexical:
+    int: value
+    return: int
+    read:
+        return: value
+    retained:
+        int: first OrdinaryLexical\read(value := 17)
+        return: OrdinaryLexical\read()
+end: OrdinaryLexical

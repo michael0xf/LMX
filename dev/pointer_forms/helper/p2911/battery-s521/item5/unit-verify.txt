@@ -1,0 +1,4 @@
+unit copied from /mnt/c/Nyasha_Planet/LMX/tests/required_actual at 2026-12-05 16:34:12 -0300
+8e543300983ef056aab8d742dc28d20a078d5f6cc0be12c4107d4745bd46ad28  /home/mtk/bats521/item5/required_actual.lm2
+pinned sha256: 8e543300983ef056aab8d742dc28d20a078d5f6cc0be12c4107d4745bd46ad28
+VERIFY: unit sha256 matches the pending JSON's pin

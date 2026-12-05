@@ -31,22 +31,44 @@ The unified build compares against THIS control, not against s5-15.
 (The helper/haiku s5 and pf folders hold none of the ten. The base stage s3-01 blobs are
 holders of ANOTHER chain — listed separately below, not touched.)
 
-## 2. The assignment (в): the astra bytes go to the TOPMOST standard-chain holder; the other chain holders of the same path are removed in the same commit
+## 2. The assignment (в), v3 — the astra bytes go to the TOPMOST standard-chain holder; in the s5 chain only the PF-layer copies are removed
 
 | path | single holder after the move | action |
 | --- | --- | --- |
-| tools/build.lm2 | dev/pointer_forms/sonnet/s5/tools/build.lm2 | REPLACE 90c23ad7 → a8caefa8 (+150/−36 one-way); REMOVE the chain copies: pf-sonnet tools/build.lm2, sonnet/l1_3/tools/build.lm2, tree1c/tools/build.lm2 |
-| tools/lmxtool_methods.lm2 | dev/leaf_writer/opus/l1/tree1c/tools/lmxtool_methods.lm2 | REPLACE e5b6265e → dcd978ae (the К27b setter + the canonical graph-check comparison — the carrier catches up) |
-| tools/replay.lm2 | dev/pointer_forms/sonnet/s5/tools/replay.lm2 | NEW FILE (astra bytes; +8 lines carry file_copy_executable — the D-110 break); NEW-FILES.txt |
+| tools/build.lm2 | dev/pointer_forms/sonnet/s5/tools/build.lm2 | REPLACE 90c23ad7 → a8caefa8 (+150/−36 one-way); REMOVE only dev/pointer_forms/sonnet/tools/build.lm2 (the pf layer) |
+| tools/lmxtool_methods.lm2 | dev/leaf_writer/opus/l1/tree1c/tools/lmxtool_methods.lm2 | REPLACE e5b6265e → dcd978ae (the К27b setter + the canonical graph-check comparison); tree1c/inputs.sha256 line updated in the SAME commit |
+| tools/replay.lm2 | dev/pointer_forms/sonnet/s5/tools/replay.lm2 | NEW FILE (astra bytes; +8 lines carry file_copy_executable — the D-110 break) |
 | tools/suite.lm2 | dev/leaf_writer/opus/l1/tree1c/tools/suite.lm2 | no action (one content already) |
-| src/l2src/l2_frontend_lower.lm2 | dev/pointer_forms/sonnet/s5/src/l2src/l2_frontend_lower.lm2 | no action (the topmost already holds the astra bytes); REMOVE the shadowed older copy pf-sonnet src 741921b6 |
-| lmx_clock, lmx_manager_running, lmx_manager_running_lane, lmx_platform, lmx_process_deadline | dev/pointer_forms/sonnet/s5/src/l2src/<name> | FIVE NEW FILES (the astra bytes); NEW-FILES.txt |
+| src/l2src/l2_frontend_lower.lm2 | dev/pointer_forms/sonnet/s5/src/l2src/l2_frontend_lower.lm2 | no action (the topmost already holds the astra bytes); REMOVE only dev/pointer_forms/sonnet/src/l2src/l2_frontend_lower.lm2 (the pf layer, 741921b6) |
+| lmx_clock, lmx_manager_running, lmx_manager_running_lane, lmx_platform, lmx_process_deadline | dev/pointer_forms/sonnet/s5/src/l2src/<name> | FIVE NEW FILES (the astra bytes) |
 
-Holders of OTHER chains (not touched): selfbuild/tools + selfbuild/src/l2src (the base
-generation; its clock/platform/deadline/replay blobs already equal the astra bytes), the base
-stage s3-01 blobs, the historical tree1c/l1_3 standalone generations. Caveat for the review:
-tree1c and l1_3 as STANDALONE generators keep their build.lm2 copies in git history; the
-removals concern the overlay chain only.
+**Holders of OTHER chains (kept, per the review):** tree1c/tools/build.lm2 and
+sonnet/l1_3/tools/build.lm2 serve the L1-chain compositions (tree1c alone = the L1 chain;
+tree1c + l1_3 = PLAN-L1). The fact requested: the live overlay callers
+(start_pf_s5.sh, make_wt_tree.sh) always lay ALL layers (tree1c + l1_3×3 + pf×3 + s5×3
+[+ astra on linux today]); no live composition lays tree1c/l1_3 without s5 — but the L1-chain
+compositions exist as separate producers, so the copies stay and are listed here as
+other-chain holders. Also kept: selfbuild/tools + selfbuild/src/l2src (the base generation;
+its clock/platform/deadline/replay blobs already equal the astra bytes), the base stage
+s3-01 blobs, the historical dev/from_build2/sol-* scratch overlays.
+
+NEW-FILES.txt: only for the files absent from the published list (selfbuild/inputs.sha256) —
+the laying tool refuses first and the line goes in per its refusal (replay, lmx_clock,
+lmx_platform, lmx_process_deadline are in the list per §2 of v1; lmx_manager_running,
+lmx_manager_running_lane, and the s5 tools/replay.lm2 may not be — let the tool decide).
+
+## 2b. The astra delivery leaves git (git rm, the same commit)
+
+`git rm` of the ten files under dev/linux_bootstrap/sonnet/astra_port/ (the delivery docs —
+WSL-BUILD.md and neighbors — stay). The live references to astra_port as a layer, updated in
+the same commit (the grep of 5 Dec):
+- tools/seed_tool.py:39 — EXTRA_OVERLAY_ROOTS (the linux root list);
+- dev/leaf_writer/opus/l1/make_wt_tree.sh — the LW_EXTRA_OVERLAY block (:40-41) + the header;
+- dev/leaf_writer/opus/l1/start_pf_s5.sh — the LW_EXTRA_OVERLAY branch (:61-63) + the header;
+- seed/README.md:51 — the astra_port mention;
+- to_fable2_fast_build.md — the mentions (checked next pass);
+- CODER'S TOOLS, his call: shadow_check.py:27, tree_manifest_check.sh:25,
+  verify_fail_census.sh:24-26, exports_check.py (two build.lm2 copies → one, s5).
 
 ## 3. The scripts
 
@@ -74,3 +96,10 @@ hardcoded -lshell32/-lbcrypt — test on the win attempt, add to the win branch 
 compiler discovery (LM_CC/PATH instead of the hardcoded mingw path — record in the recipe);
 the manifests regenerate (no product bytes change — proven by §4); the layer sweep must be
 re-run at the move commit (no new holder appears between now and then).
+
+## 6. The Windows note (coder, 5 Dec)
+
+After the move the laid trees are equal BY CONSTRUCTION (the same bytes at the same paths) —
+but a Windows build still needs an FE0 of the line generation: the frontend-sweep table
+(D-110 step 2) decides which on-disk frontend translates the HEAD sources entirely, or the
+R2 cross-translation packages one. The composition alone does not close D-110.

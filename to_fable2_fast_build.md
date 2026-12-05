@@ -272,6 +272,12 @@ Linux; затем сверяется файл против манифеста д
    останавливается на build-self: инструмент переводит `tools/build.lm2` новый frontend, он пишет вызовы, которых в
    заголовках базовой стадии ещё нет (4 декабря: `linux-str01` на `lmx_native_install_spec`); первая полная сборка от
    этого свободна — её build-self идёт принятым frontend, а заголовки стадии пишет runtime-фаза после него.
+   То же — у запуска `--quick FULL_BASE`, план которого стал полным (`plan: full build build build`: изменились
+   инструмент или источники frontend): его build-self идёт frontend ссылки — нового поколения линии — и останавливается
+   на старых заголовках (5 декабря 2026: `linux-s5-11` о `lmx_native_install_spec`). Когда меняются производители,
+   полный прогон идёт без ссылки, с frontend отпечатка в роли FE0:
+   `FE0_OVERRIDE=<frontend отпечатка> LW_SKIP_PARTS=1 bash dev/leaf_writer/opus/l1/start_pf_s5.sh LABEL` (на WSL —
+   `bash dev/pointer_forms/coder/p2911/wsl_s5_full.sh LABEL`), широкий набор — отдельным запуском `wsl_wide_run.sh`.
 5. Свидетельство `steps/witnesses/<шаг>-<дата>/README.md` с хешами и расписками; `steps/current.md` называет
    принятую сборку и дату.
 

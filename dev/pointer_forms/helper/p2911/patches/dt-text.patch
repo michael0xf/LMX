@@ -1,0 +1,23 @@
+diff --git a/mnt/c/Nyasha_Planet/LMX/selfbuild/tools/docs_text.lm2 b/tmp/dtext/src/tools/docs_text.lm2
+index 52b61c162..63cd8054b 100755
+--- a/mnt/c/Nyasha_Planet/LMX/selfbuild/tools/docs_text.lm2
++++ b/tmp/dtext/src/tools/docs_text.lm2
+@@ -96,13 +96,13 @@ fn: dt_text (char@: raw; size_t: count; int: drop_bom; char@@: out; size_t@: out
+             c.free(result)
+             return: 1
+         ---
+-        if: point = 13U
++        # K35: a line ending is CR LF or a single LF -> LF; a lone CR is content and stays
++        # the CR byte.
++        if: point = 13U && scan + width < count && raw[scan + width] = (cast: (char) 10)
+             result[used] := (cast: (char) 10)
+             used := used + 1U
+-            scan := scan + 1U
+-            if: scan < count && raw[scan] = (cast: (char) 10)
+-                scan := scan + 1U
+-            ---
++            scan := scan + width + 1U
++        ---
+         else:
+             c.memcpy(result + used, raw + scan, width)
+             used := used + width

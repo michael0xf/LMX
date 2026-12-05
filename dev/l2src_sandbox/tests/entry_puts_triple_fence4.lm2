@@ -1,2 +1,7 @@
+# Rewrite (strings-2, К28 — coder, 5 Dec 2026: the family form for the D-96 print)
+# Rule: fence 4, the value `hello` decodes by the one-series rule; the old trailing return: 0
+# refused as a valued return in a non-returning callable (entry_ret_tr_puts), so the exit goes
+# through sendMessage like the family.
 c.puts(""""hello"""")
-return: 0
+sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
+return

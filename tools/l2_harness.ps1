@@ -2947,10 +2947,9 @@ $fixtures = @(
     # were never run by any row -- gated here with what l2trans actually gives each today, same
     # class as the five rows above. entry_puts_after_return refuses earlier, at its own `return: 0`
     # (root doesn't allow a value there at all, before the c.puts line is even reached).
-    # entry_puts_triple_fence4 is a genuine P0 parse failure, not the semantic refusal the other
-    # triple-quote forms get: the source is spec-correct (docs/LMX_grammar.en.md :413,433-435,
-    # "four quotes produce three" -- measured to work MID-string; only the symmetric 4-open/
-    # 4-close case at end of input fails) -- pin of defect D-96, not of a norm, not fixed here.
+    # entry_puts_triple_fence4 prints hello since strings-2: the fence 4 value decodes by the
+    # one-series rule (K16); the old row pinned the D-96 parse refusal -- the defect closes by
+    # this row's green run on win-s5-15. Says is derived by rule (K17/4), not from a run.
     [pscustomobject]@{ Name = 'entry_puts_after_return.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'entry_puts_after_return.lm2:1:1: return with a value in a callable that returns nothing'; Args = @('0'); Absent = @(); Debt = @() },
     # These three sources fail on their valued root return, not on any named C function.
     # Do not execute their undefined/constraint-violating C calls to test this diagnostic.
@@ -2958,13 +2957,13 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'entry_puts_extra_arg.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'entry_puts_extra_arg.lm2:2:1: return with a value in a callable that returns nothing'; Args = @('0'); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'entry_puts_nested.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'entry_puts_nested.lm2:2:1: return with a value in a callable that returns nothing'; Args = @('0'); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'entry_puts_triple.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @('a"""b'); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'entry_puts_triple_fence4.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'unterminated python-like string literal'; Args = @('0'); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'entry_puts_triple_lead.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @('"hello'); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'entry_puts_triple_lead_sq.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @("'hello"); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'entry_puts_triple_fence4.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @('hello'); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'entry_puts_triple_lead.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @('"x'); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'entry_puts_triple_lead_sq.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @("'x"); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'entry_puts_triple_long.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @('x' * 100); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'entry_puts_triple_runs.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @('a"b""c"""d'); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'entry_puts_triple_seven.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @('"""x'); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'entry_puts_triple_seven_sq.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @("'''x"); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'entry_puts_triple_seven.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @('x'); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'entry_puts_triple_seven_sq.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @('x'); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'entry_puts_triple_single.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @("a'''b"); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'entry_ret_tr_puts.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'entry_ret_tr_puts.lm2:2:1: return with a value in a callable that returns nothing'; Args = @('0'); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'entry_ret_tr_two.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'entry_ret_tr_two.lm2:3:1: return with a value in a callable that returns nothing'; Args = @('0'); Absent = @(); Debt = @() },

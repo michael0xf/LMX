@@ -5416,7 +5416,10 @@ fn: lmx_graph_dump_token (c.LmxGraph@: g; @: value; c.FILE@: f; @@: path) int
         text := lmx_graph_word_text(g, value)
         if: text = 0
             return: 1
-        c.fputs(text, f)
+        # D-108 (5 Dec 2026): a word may hold a code 0 byte (K16: value data); the dump
+        # writes the word by its own length (lmx_graph_word_text_length), never by strlen --
+        # fputs would cut the printed value at the byte 0.
+        c.fwrite(text, 1U, lmx_graph_word_text_length(g, value), f)
         return: 0
     if: kind = 1
         c.fprintf(f, "%d", c.lmx_int_value_known(value))

@@ -1,0 +1,39 @@
+line 1 len=17
+  repr: b'GRAPH-AFTER-BEGIN'
+  hex : 47 52 41 50 48 2d 41 46 54 45 52 2d 42 45 47 49 4e
+line 2 len=20
+  repr: b'int: n (length """a)'
+  hex : 69 6e 74 3a 20 6e 20 28 6c 65 6e 67 74 68 20 22 22 22 61 29
+line 3 len=18
+  repr: b'c.printf: "%d\\n" n'
+  hex : 63 2e 70 72 69 6e 74 66 3a 20 22 25 64 5c 6e 22 20 6e
+line 4 len=12
+  repr: b'sendMessage:'
+  hex : 73 65 6e 64 4d 65 73 73 61 67 65 3a
+line 5 len=9
+  repr: b'    exit:'
+  hex : 20 20 20 20 65 78 69 74 3a
+line 6 len=20
+  repr: b'        exit_code: 7'
+  hex : 20 20 20 20 20 20 20 20 65 78 69 74 5f 63 6f 64 65 3a 20 37
+line 7 len=18
+  repr: b'        stdout: ""'
+  hex : 20 20 20 20 20 20 20 20 73 74 64 6f 75 74 3a 20 22 22
+line 8 len=18
+  repr: b'        stderr: ""'
+  hex : 20 20 20 20 20 20 20 20 73 74 64 65 72 72 3a 20 22 22
+line 9 len=13
+  repr: b'    end: exit'
+  hex : 20 20 20 20 65 6e 64 3a 20 65 78 69 74
+line 10 len=16
+  repr: b'end: sendMessage'
+  hex : 65 6e 64 3a 20 73 65 6e 64 4d 65 73 73 61 67 65
+line 11 len=6
+  repr: b'return'
+  hex : 72 65 74 75 72 6e
+line 12 len=15
+  repr: b'GRAPH-AFTER-END'
+  hex : 47 52 41 50 48 2d 41 46 54 45 52 2d 45 4e 44
+line 13 len=0
+  repr: b''
+  hex : 

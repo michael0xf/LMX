@@ -1,0 +1,9 @@
+# mm_v7: the control: the pointer type matches the target.
+Case:
+    FactModel(char: missing)
+    FactValue(int: x 11)
+    @FactValue: held @FactValue
+    int: done 1
+    int: seen 0
+    run:
+        data\seen := 1

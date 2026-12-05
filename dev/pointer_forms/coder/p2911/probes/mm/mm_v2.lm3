@@ -1,0 +1,5 @@
+# mm_v2: the pointer type matches the target (no missing place).
+FactModel(char: missing)
+FactValue(int: x 11)
+@FactValue: held @FactValue
+int: done 1

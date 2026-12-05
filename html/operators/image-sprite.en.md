@@ -4,6 +4,8 @@ Sprites — the cute_aseprite and cute_spritebatch libraries.
 
 [All operator groups](../operators.en.md)
 
+Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+
 Group: `image\sprite`.
 
 | Library | Help | Adapters | What it does |
@@ -21,28 +23,45 @@ Group: `image\sprite`.
 
 An atlas packs several images into one texture. Register a premade atlas when available; each fragment’s coordinates are then used to build sprite batches.
 
-- `image\sprite\spritebatch_register_premade_atlas`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `sb` | Sprite-batch builder state. |
+| `texture_id`, `w`, `h` | Existing atlas texture ID and dimensions. |
+| `sprites`, `sprite_count` | Atlas sprite descriptions and their count. |
+
+- [`image\sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L232)
 
 <a id="purpose-sprites"></a>
 ## Sprites and animation
 
 Sprites are queued, then flush submits the assembled batches for drawing. Aseprite data describes source-animation frames and layers; their lifetime follows the loaded document.
 
-- `image\sprite\cute_aseprite_free`
-- `image\sprite\cute_aseprite_load_from_file`
-- `image\sprite\cute_aseprite_load_from_memory`
-- `image\sprite\spritebatch_clear`
-- `image\sprite\spritebatch_defrag`
-- `image\sprite\spritebatch_fetch`
-- `image\sprite\spritebatch_flush`
-- `image\sprite\spritebatch_init`
-- `image\sprite\spritebatch_invalidate`
-- `image\sprite\spritebatch_prefetch`
-- `image\sprite\spritebatch_push`
-- `image\sprite\spritebatch_reset_function_ptrs`
-- `image\sprite\spritebatch_set_default_config`
-- `image\sprite\spritebatch_term`
-- `image\sprite\spritebatch_tick`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `sb`, `config` | Batch builder and its configuration. |
+| `sprite`, `image_id`, `w`, `h` | Sprite to queue, its image identifier and dimensions. |
+| `generate_texture_callback`, `delete_texture_callback`, `get_pixels_callback`, `batch_callback`, `sprites_sorter_callback`, `udata` | Callbacks for texture creation/release, pixel access, batch output and sorting; udata carries application data. |
+| `aseprite`, `memory`, `size`, `path`, `mem_ctx` | Aseprite document, memory/file source and allocation context. |
+
+- [`image\sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.lm3#L36)
+- [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.lm3#L48)
+- [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.lm3#L61)
+- [`image\sprite\spritebatch_clear`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L126)
+- [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L138)
+- [`image\sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L150)
+- [`image\sprite\spritebatch_flush`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L165)
+- [`image\sprite\spritebatch_init`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L177)
+- [`image\sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L191)
+- [`image\sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L204)
+- [`image\sprite\spritebatch_push`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L219)
+- [`image\sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L249)
+- [`image\sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L266)
+- [`image\sprite\spritebatch_term`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L278)
+- [`image\sprite\spritebatch_tick`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L290)
 
 <a id="example-capi_b2567857a78fadec"></a>
 ### Example: `image\sprite\cute_aseprite_load_from_file`

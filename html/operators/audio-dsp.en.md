@@ -4,6 +4,8 @@ Signal processing — the liquid-dsp library.
 
 [All operator groups](../operators.en.md)
 
+Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+
 Group: `audio\dsp`.
 
 Streaming processing operates on a sequence of samples. A filter, synchronizer or generator retains state between calls; preparation, block processing, reset and release form its usual lifecycle.
@@ -43,157 +45,187 @@ Streaming processing operates on a sequence of samples. A filter, synchronizer o
 
 Known sequences serve as test signals or reference patterns. Correlation measures similarity and relative displacement between sequences.
 
-- `audio\dsp\autocorr_cccf_create` — Create auto-correlator object with a particular window length and delay
-- `audio\dsp\autocorr_cccf_destroy` — Destroy auto-correlator object, freeing internal memory
-- `audio\dsp\autocorr_cccf_execute` — Compute single auto-correlation output
-- `audio\dsp\autocorr_cccf_execute_block` — Compute auto-correlation on block of samples; the input and output arrays may have the same pointer
-- `audio\dsp\autocorr_cccf_get_energy`
-- `audio\dsp\autocorr_cccf_print` — Print auto-correlator parameters to stdout
-- `audio\dsp\autocorr_cccf_push` — Push sample into auto-correlator object
-- `audio\dsp\autocorr_cccf_reset` — Reset auto-correlator object's internals
-- `audio\dsp\autocorr_cccf_write` — Write block of samples to auto-correlator object
-- `audio\dsp\autocorr_rrrf_create` — Create auto-correlator object with a particular window length and delay
-- `audio\dsp\autocorr_rrrf_destroy` — Destroy auto-correlator object, freeing internal memory
-- `audio\dsp\autocorr_rrrf_execute` — Compute single auto-correlation output
-- `audio\dsp\autocorr_rrrf_execute_block` — Compute auto-correlation on block of samples; the input and output arrays may have the same pointer
-- `audio\dsp\autocorr_rrrf_get_energy`
-- `audio\dsp\autocorr_rrrf_print` — Print auto-correlator parameters to stdout
-- `audio\dsp\autocorr_rrrf_push` — Push sample into auto-correlator object
-- `audio\dsp\autocorr_rrrf_reset` — Reset auto-correlator object's internals
-- `audio\dsp\autocorr_rrrf_write` — Write block of samples to auto-correlator object
-- `audio\dsp\bsequence_accumulate` — accumulate the 1's in a binary sequence
-- `audio\dsp\bsequence_add` — compute the binary addition of two bit sequences
-- `audio\dsp\bsequence_circshift`
-- `audio\dsp\bsequence_correlate` — Correlate two binary sequences together
-- `audio\dsp\bsequence_create` — Create a binary sequence of a specific length (number of bits)
-- `audio\dsp\bsequence_create_ccodes` — initialize two sequences to complementary codes. sequences must be of length at least 8 and a power of 2 (e.g. 8, 16, 32, 64,...)
-- `audio\dsp\bsequence_destroy` — Free memory in a binary sequence
-- `audio\dsp\bsequence_get_length` — Gen length of binary sequence object (number of bits)
-- `audio\dsp\bsequence_index` — Gen bit value of binary sequence indexed a particular bit
-- `audio\dsp\bsequence_init` — initialize sequence on external array
-- `audio\dsp\bsequence_init_msequence` — Initialize a bsequence object on an msequence object
-- `audio\dsp\bsequence_mul` — compute the binary multiplication of two bit sequences
-- `audio\dsp\bsequence_print` — Print sequence to the screen
-- `audio\dsp\bsequence_push` — Push bit into to back of a binary sequence
-- `audio\dsp\bsequence_reset` — Clear binary sequence (set to 0's)
-- `audio\dsp\msequence_advance` — Advance msequence on shift register, returning output bit
-- `audio\dsp\msequence_copy` — Copy maximal-length sequence (m-sequence) object
-- `audio\dsp\msequence_create` — Create a maximal-length sequence (m-sequence) object with an internal shift register length of _m bits.
-- `audio\dsp\msequence_create_default` — Creates a default maximal-length sequence
-- `audio\dsp\msequence_create_genpoly` — create a maximal-length sequence (m-sequence) object from a generator polynomial
-- `audio\dsp\msequence_destroy` — Destroy an msequence object, freeing all internal memory
-- `audio\dsp\msequence_generate_symbol` — Generate pseudo-random symbol from shift register by advancing _bps bits and returning compacted symbol
-- `audio\dsp\msequence_genpoly_period` — Measure the period of a generator polynomial
-- `audio\dsp\msequence_get_genpoly` — Get the generator polynomial, g
-- `audio\dsp\msequence_get_genpoly_length` — Get the length of the generator polynomial, g (m)
-- `audio\dsp\msequence_get_length` — Get the length of the sequence (n=2^m-1)
-- `audio\dsp\msequence_get_state` — Get the internal state of the sequence
-- `audio\dsp\msequence_measure_period` — Measure the period the shift register (should be 2^m-1 with a proper generator polynomial)
-- `audio\dsp\msequence_print` — Prints the sequence's internal state to the screen
-- `audio\dsp\msequence_reset` — Reset msequence shift register to original state, typically '1'
-- `audio\dsp\msequence_set_state` — Set the internal state of the sequence
+| Arguments | Meaning and use |
+| --- | --- |
+| `_q`, `q_orig` | Processing object with current settings and history; `copy` takes the original object, `reset` resets its state. |
+| `_bs`, `_bs1`, `_bs2`, `_bs3`, `_ms` | Bit sequences and m-sequence generator; comparison operations read both sequences. |
+| `_m`, `_g`, `_a` | Register bit width, generator polynomial and initial state. |
+| `_x`, `_n`, `_window_size`, `_delay` | Input samples/count, correlation-window size and sample delay. |
+| `_rxx` | Destination for the computed autocorrelation value. |
+| `_i`, `_v`, `_bit`, `num_bits` | Bit index, value to write or number of bits generated per step. |
+
+- [`audio\dsp\autocorr_cccf_create`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L22679) — Create auto-correlator object with a particular window length and delay
+- [`audio\dsp\autocorr_cccf_destroy`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L22692) — Destroy auto-correlator object, freeing internal memory
+- [`audio\dsp\autocorr_cccf_execute`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L22704) — Compute single auto-correlation output
+- [`audio\dsp\autocorr_cccf_execute_block`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L22717) — Compute auto-correlation on block of samples; the input and output arrays may have the same pointer
+- [`audio\dsp\autocorr_cccf_get_energy`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L22732)
+- [`audio\dsp\autocorr_cccf_print`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L22744) — Print auto-correlator parameters to stdout
+- [`audio\dsp\autocorr_cccf_push`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L22756) — Push sample into auto-correlator object
+- [`audio\dsp\autocorr_cccf_reset`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L22769) — Reset auto-correlator object's internals
+- [`audio\dsp\autocorr_cccf_write`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L22781) — Write block of samples to auto-correlator object
+- [`audio\dsp\autocorr_rrrf_create`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L22795) — Create auto-correlator object with a particular window length and delay
+- [`audio\dsp\autocorr_rrrf_destroy`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L22808) — Destroy auto-correlator object, freeing internal memory
+- [`audio\dsp\autocorr_rrrf_execute`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L22820) — Compute single auto-correlation output
+- [`audio\dsp\autocorr_rrrf_execute_block`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L22833) — Compute auto-correlation on block of samples; the input and output arrays may have the same pointer
+- [`audio\dsp\autocorr_rrrf_get_energy`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L22848)
+- [`audio\dsp\autocorr_rrrf_print`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L22860) — Print auto-correlator parameters to stdout
+- [`audio\dsp\autocorr_rrrf_push`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L22872) — Push sample into auto-correlator object
+- [`audio\dsp\autocorr_rrrf_reset`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L22885) — Reset auto-correlator object's internals
+- [`audio\dsp\autocorr_rrrf_write`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L22897) — Write block of samples to auto-correlator object
+- [`audio\dsp\bsequence_accumulate`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L23268) — accumulate the 1's in a binary sequence
+- [`audio\dsp\bsequence_add`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L23280) — compute the binary addition of two bit sequences
+- [`audio\dsp\bsequence_circshift`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L23294)
+- [`audio\dsp\bsequence_correlate`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L23306) — Correlate two binary sequences together
+- [`audio\dsp\bsequence_create`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L23319) — Create a binary sequence of a specific length (number of bits)
+- [`audio\dsp\bsequence_create_ccodes`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L23331) — initialize two sequences to complementary codes. sequences must be of length at least 8 and a power of 2 (e.g. 8, 16, 32, 64,...)
+- [`audio\dsp\bsequence_destroy`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L23344) — Free memory in a binary sequence
+- [`audio\dsp\bsequence_get_length`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L23356) — Gen length of binary sequence object (number of bits)
+- [`audio\dsp\bsequence_index`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L23368) — Gen bit value of binary sequence indexed a particular bit
+- [`audio\dsp\bsequence_init`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L23381) — initialize sequence on external array
+- [`audio\dsp\bsequence_init_msequence`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L23394) — Initialize a bsequence object on an msequence object
+- [`audio\dsp\bsequence_mul`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L23407) — compute the binary multiplication of two bit sequences
+- [`audio\dsp\bsequence_print`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L23421) — Print sequence to the screen
+- [`audio\dsp\bsequence_push`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L23433) — Push bit into to back of a binary sequence
+- [`audio\dsp\bsequence_reset`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L23446) — Clear binary sequence (set to 0's)
+- [`audio\dsp\msequence_advance`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L41483) — Advance msequence on shift register, returning output bit
+- [`audio\dsp\msequence_copy`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L41495) — Copy maximal-length sequence (m-sequence) object
+- [`audio\dsp\msequence_create`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L41507) — Create a maximal-length sequence (m-sequence) object with an internal shift register length of _m bits.
+- [`audio\dsp\msequence_create_default`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L41521) — Creates a default maximal-length sequence
+- [`audio\dsp\msequence_create_genpoly`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L41533) — create a maximal-length sequence (m-sequence) object from a generator polynomial
+- [`audio\dsp\msequence_destroy`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L41545) — Destroy an msequence object, freeing all internal memory
+- [`audio\dsp\msequence_generate_symbol`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L41557) — Generate pseudo-random symbol from shift register by advancing _bps bits and returning compacted symbol
+- [`audio\dsp\msequence_genpoly_period`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L41570) — Measure the period of a generator polynomial
+- [`audio\dsp\msequence_get_genpoly`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L41582) — Get the generator polynomial, g
+- [`audio\dsp\msequence_get_genpoly_length`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L41594) — Get the length of the generator polynomial, g (m)
+- [`audio\dsp\msequence_get_length`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L41606) — Get the length of the sequence (n=2^m-1)
+- [`audio\dsp\msequence_get_state`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L41618) — Get the internal state of the sequence
+- [`audio\dsp\msequence_measure_period`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L41630) — Measure the period the shift register (should be 2^m-1 with a proper generator polynomial)
+- [`audio\dsp\msequence_print`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L41642) — Prints the sequence's internal state to the screen
+- [`audio\dsp\msequence_reset`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L41654) — Reset msequence shift register to original state, typically '1'
+- [`audio\dsp\msequence_set_state`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L41666) — Set the internal state of the sequence
 
 <a id="purpose-windows"></a>
 ## Window functions
 
 A window function gives a sample's weight within a finite block. Spectral analysis applies those weights to the samples of the selected window.
 
-- `audio\dsp\blackmanharris`
-- `audio\dsp\blackmanharris7`
-- `audio\dsp\flattop`
-- `audio\dsp\hann`
-- `audio\dsp\kaiser`
-- `audio\dsp\kaiser_beta_As`
-- `audio\dsp\kbd`
-- `audio\dsp\kbd_window`
-- `audio\dsp\liquid_blackmanharris`
-- `audio\dsp\liquid_blackmanharris7` — 7th order Blackman-harris window
-- `audio\dsp\liquid_flattop`
-- `audio\dsp\liquid_hann`
-- `audio\dsp\liquid_kaiser`
-- `audio\dsp\liquid_kbd` — Kaiser-Bessel derived window (single sample)
-- `audio\dsp\liquid_kbd_window` — Kaiser-Bessel derived window (full window)
-- `audio\dsp\liquid_rcostaper_window`
-- `audio\dsp\liquid_rcostaper_windowf`
-- `audio\dsp\liquid_windowf` — generic window function given type
-- `audio\dsp\windowcf_copy` — Copy object including all internal objects and state
-- `audio\dsp\windowcf_create` — Create window buffer object of a fixed length.
-- `audio\dsp\windowcf_debug_print` — Print window object to stdout (with extra information)
-- `audio\dsp\windowcf_destroy` — Destroy window object, freeing all internally memory
-- `audio\dsp\windowcf_index` — Index single element in buffer at a particular index This retrieves the \(i^{th}\) sample in the window, storing the output value in _v.
-- `audio\dsp\windowcf_print` — Print window object to stdout
-- `audio\dsp\windowcf_push` — Shifts a single sample into the right side of the window, pushing the oldest (left-most) sample out of the end.
-- `audio\dsp\windowcf_read` — Read the contents of the window by returning a pointer to the aligned internal memory array.
-- `audio\dsp\windowcf_recreate` — Recreate window buffer object with new length.
-- `audio\dsp\windowcf_reset` — Reset window object (initialize to zeros)
-- `audio\dsp\windowcf_write` — Write array of elements onto window buffer Effectively, this is equivalent to pushing each sample one at a time, but executes much faster.
-- `audio\dsp\windowf_copy` — Copy object including all internal objects and state
-- `audio\dsp\windowf_create` — Create window buffer object of a fixed length.
-- `audio\dsp\windowf_debug_print` — Print window object to stdout (with extra information)
-- `audio\dsp\windowf_destroy` — Destroy window object, freeing all internally memory
-- `audio\dsp\windowf_index` — Index single element in buffer at a particular index This retrieves the \(i^{th}\) sample in the window, storing the output value in _v.
-- `audio\dsp\windowf_print` — Print window object to stdout
-- `audio\dsp\windowf_push` — Shifts a single sample into the right side of the window, pushing the oldest (left-most) sample out of the end.
-- `audio\dsp\windowf_read` — Read the contents of the window by returning a pointer to the aligned internal memory array.
-- `audio\dsp\windowf_recreate` — Recreate window buffer object with new length.
-- `audio\dsp\windowf_reset` — Reset window object (initialize to zeros)
-- `audio\dsp\windowf_write` — Write array of elements onto window buffer Effectively, this is equivalent to pushing each sample one at a time, but executes much faster.
+| Arguments | Meaning and use |
+| --- | --- |
+| `_q` | Processing object with current settings and history; `copy` takes the original object, `reset` resets its state. |
+| `_i`, `_wlen` | Window sample index and full window length in samples. |
+| `_beta`, `_as`, `_t`, `_dt`, `_arg`, `_type` | Selected window parameters: shape, attenuation in dB or fractional offset; `_type` selects the window family. |
+| `_v`, `_n` | For a `window` object, samples being appended and their count; reading returns the current contiguous window region. |
+
+- [`audio\dsp\blackmanharris`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L22977)
+- [`audio\dsp\blackmanharris7`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L22990)
+- [`audio\dsp\flattop`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L32194)
+- [`audio\dsp\hann`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L34163)
+- [`audio\dsp\kaiser`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L36643)
+- [`audio\dsp\kaiser_beta_As`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L36658)
+- [`audio\dsp\kbd`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L36670)
+- [`audio\dsp\kbd_window`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L36684)
+- [`audio\dsp\liquid_blackmanharris`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L36864)
+- [`audio\dsp\liquid_blackmanharris7`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L36877) — 7th order Blackman-harris window
+- [`audio\dsp\liquid_flattop`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L37467)
+- [`audio\dsp\liquid_hann`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L37634)
+- [`audio\dsp\liquid_kaiser`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L37694)
+- [`audio\dsp\liquid_kbd`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L37708) — Kaiser-Bessel derived window (single sample)
+- [`audio\dsp\liquid_kbd_window`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L37722) — Kaiser-Bessel derived window (full window)
+- [`audio\dsp\liquid_rcostaper_window`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L38523)
+- [`audio\dsp\liquid_rcostaper_windowf`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L38537)
+- [`audio\dsp\liquid_windowf`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L39276) — generic window function given type
+- [`audio\dsp\windowcf_copy`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L52816) — Copy object including all internal objects and state
+- [`audio\dsp\windowcf_create`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L52828) — Create window buffer object of a fixed length.
+- [`audio\dsp\windowcf_debug_print`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L52840) — Print window object to stdout (with extra information)
+- [`audio\dsp\windowcf_destroy`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L52852) — Destroy window object, freeing all internally memory
+- [`audio\dsp\windowcf_index`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L52864) — Index single element in buffer at a particular index This retrieves the \(i^{th}\) sample in the window, storing the output value in _v.
+- [`audio\dsp\windowcf_print`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L52878) — Print window object to stdout
+- [`audio\dsp\windowcf_push`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L52890) — Shifts a single sample into the right side of the window, pushing the oldest (left-most) sample out of the end.
+- [`audio\dsp\windowcf_read`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L52903) — Read the contents of the window by returning a pointer to the aligned internal memory array.
+- [`audio\dsp\windowcf_recreate`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L52916) — Recreate window buffer object with new length.
+- [`audio\dsp\windowcf_reset`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L52929) — Reset window object (initialize to zeros)
+- [`audio\dsp\windowcf_write`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L52941) — Write array of elements onto window buffer Effectively, this is equivalent to pushing each sample one at a time, but executes much faster.
+- [`audio\dsp\windowf_copy`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L52955) — Copy object including all internal objects and state
+- [`audio\dsp\windowf_create`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L52967) — Create window buffer object of a fixed length.
+- [`audio\dsp\windowf_debug_print`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L52979) — Print window object to stdout (with extra information)
+- [`audio\dsp\windowf_destroy`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L52991) — Destroy window object, freeing all internally memory
+- [`audio\dsp\windowf_index`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L53003) — Index single element in buffer at a particular index This retrieves the \(i^{th}\) sample in the window, storing the output value in _v.
+- [`audio\dsp\windowf_print`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L53017) — Print window object to stdout
+- [`audio\dsp\windowf_push`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L53029) — Shifts a single sample into the right side of the window, pushing the oldest (left-most) sample out of the end.
+- [`audio\dsp\windowf_read`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L53042) — Read the contents of the window by returning a pointer to the aligned internal memory array.
+- [`audio\dsp\windowf_recreate`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L53055) — Recreate window buffer object with new length.
+- [`audio\dsp\windowf_reset`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L53068) — Reset window object (initialize to zeros)
+- [`audio\dsp\windowf_write`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L53080) — Write array of elements onto window buffer Effectively, this is equivalent to pushing each sample one at a time, but executes much faster.
 
 <a id="purpose-quantization"></a>
 ## Quantization and sample conversion
 
-- `audio\dsp\cvsd_create` — Create cvsd object for encoding/decoding audio signal
-- `audio\dsp\cvsd_decode` — Decode a single sample from input bit, returning the output sample value
-- `audio\dsp\cvsd_decode8` — Decode eight samples at a time
-- `audio\dsp\cvsd_destroy` — Destroy cvsd object, freeing all internal memory
-- `audio\dsp\cvsd_encode` — Encode a single sample, returning a single bit for encoding
-- `audio\dsp\cvsd_encode8` — Encode eight samples at a time
-- `audio\dsp\cvsd_print` — Print cvsd object parameters to stdout
-- `audio\dsp\quantize_adc` — inline quantizer: 'analog' signal in [-1, 1]
-- `audio\dsp\quantize_dac`
-- `audio\dsp\quantizercf_create` — Create quantizer object given compander type, input range, and the number of bits to represent the output
-- `audio\dsp\quantizercf_destroy` — Destroy object, freeing all internally-allocated memory.
-- `audio\dsp\quantizercf_execute_adc` — Execute quantizer as analog-to-digital converter, accepting input sample and returning digitized output bits
-- `audio\dsp\quantizercf_execute_dac` — Execute quantizer as digital-to-analog converter, accepting input bits and returning representation of original input sample
-- `audio\dsp\quantizercf_print` — Print object properties to stdout, including compander type and number of bits per sample
-- `audio\dsp\quantizerf_create` — Create quantizer object given compander type, input range, and the number of bits to represent the output
-- `audio\dsp\quantizerf_destroy` — Destroy object, freeing all internally-allocated memory.
-- `audio\dsp\quantizerf_execute_adc` — Execute quantizer as analog-to-digital converter, accepting input sample and returning digitized output bits
-- `audio\dsp\quantizerf_execute_dac` — Execute quantizer as digital-to-analog converter, accepting input bits and returning representation of original input sample
-- `audio\dsp\quantizerf_print` — Print object properties to stdout, including compander type and number of bits per sample
+| Arguments | Meaning and use |
+| --- | --- |
+| `_q` | Processing object with current settings and history; `copy` takes the original object, `reset` resets its state. |
+| `_ctype`, `_num_bits` | Compander type and bits per quantized sample. |
+| `_x`, `_s` | In `execute_adc`, `_x` is the input sample and `_s` the output code; `execute_dac` reverses their roles. |
+| `_data`, `_audio`, `_audio_sample`, `_bit` | Data/audio sample or bit for the selected quantized-signal conversion. |
+
+- [`audio\dsp\cvsd_create`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L24971) — Create cvsd object for encoding/decoding audio signal
+- [`audio\dsp\cvsd_decode`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L24985) — Decode a single sample from input bit, returning the output sample value
+- [`audio\dsp\cvsd_decode8`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L24998) — Decode eight samples at a time
+- [`audio\dsp\cvsd_destroy`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L25012) — Destroy cvsd object, freeing all internal memory
+- [`audio\dsp\cvsd_encode`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L25024) — Encode a single sample, returning a single bit for encoding
+- [`audio\dsp\cvsd_encode8`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L25037) — Encode eight samples at a time
+- [`audio\dsp\cvsd_print`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L25051) — Print cvsd object parameters to stdout
+- [`audio\dsp\quantize_adc`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L46434) — inline quantizer: 'analog' signal in [-1, 1]
+- [`audio\dsp\quantize_dac`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L46447)
+- [`audio\dsp\quantizercf_create`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L46460) — Create quantizer object given compander type, input range, and the number of bits to represent the output
+- [`audio\dsp\quantizercf_destroy`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L46474) — Destroy object, freeing all internally-allocated memory.
+- [`audio\dsp\quantizercf_execute_adc`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L46486) — Execute quantizer as analog-to-digital converter, accepting input sample and returning digitized output bits
+- [`audio\dsp\quantizercf_execute_dac`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L46500) — Execute quantizer as digital-to-analog converter, accepting input bits and returning representation of original input sample
+- [`audio\dsp\quantizercf_print`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L46514) — Print object properties to stdout, including compander type and number of bits per sample
+- [`audio\dsp\quantizerf_create`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L46526) — Create quantizer object given compander type, input range, and the number of bits to represent the output
+- [`audio\dsp\quantizerf_destroy`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L46540) — Destroy object, freeing all internally-allocated memory.
+- [`audio\dsp\quantizerf_execute_adc`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L46552) — Execute quantizer as analog-to-digital converter, accepting input sample and returning digitized output bits
+- [`audio\dsp\quantizerf_execute_dac`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L46566) — Execute quantizer as digital-to-analog converter, accepting input bits and returning representation of original input sample
+- [`audio\dsp\quantizerf_print`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L46580) — Print object properties to stdout, including compander type and number of bits per sample
 
 <a id="purpose-utilities"></a>
 ## Options, memory and diagnostics
 
-- `audio\dsp\liquid_aligned_alloc` — portable aligned memory allocation
-- `audio\dsp\liquid_aligned_free`
-- `audio\dsp\liquid_build_info_print`
-- `audio\dsp\liquid_error_config_fl` — report error specifically for invalid object configuration
-- `audio\dsp\liquid_error_fl`
-- `audio\dsp\liquid_error_info`
-- `audio\dsp\liquid_get_cpuinfo` — check which instruction extensions are supported on this system
-- `audio\dsp\liquid_getopt_str2crc`
-- `audio\dsp\liquid_getopt_str2fec`
-- `audio\dsp\liquid_getopt_str2firfilt`
-- `audio\dsp\liquid_getopt_str2mod`
-- `audio\dsp\liquid_getopt_str2window`
-- `audio\dsp\liquid_keywords_subset` — determine if all requested keywords are present in the existing keywords
-- `audio\dsp\liquid_libversion`
-- `audio\dsp\liquid_libversion_number`
-- `audio\dsp\liquid_malloc_copy` — allocate memory and copy from original location
-- `audio\dsp\liquid_print_bitstring` — Print string of bits to stdout
-- `audio\dsp\liquid_print_crc_schemes` — Print compact list of existing and available CRC schemes
-- `audio\dsp\liquid_print_fec_schemes` — Print compact list of existing and available FEC schemes
-- `audio\dsp\liquid_print_modulation_schemes` — Print compact list of existing and available modulation schemes
-- `audio\dsp\liquid_print_windows` — Print compact list of existing and available windowing functions
-- `audio\dsp\liquid_runtime_detect` — detect best runtime hardware acceleration mode
-- `audio\dsp\liquid_runtime_supported` — check which instruction extensions are supported on this system
-- `audio\dsp\liquid_tic`
-- `audio\dsp\liquid_timer_create` — create and start timer
-- `audio\dsp\liquid_timer_destroy`
-- `audio\dsp\liquid_timer_tic`
-- `audio\dsp\liquid_timer_toc` — retrieve runtime in seconds since last tic
-- `audio\dsp\liquid_toc`
+| Arguments | Meaning and use |
+| --- | --- |
+| `_q`, `_orig` | Processing object with current settings and history; `copy` takes the original object, `reset` resets its state. |
+| `_str`, `_type`, `_impl` | Text name used to select an operation type or implementation. |
+| `_size`, `_alignment`, `_p` | Allocation byte size, alignment and pointer being freed. |
+| `_code`, `_file`, `_line`, `_format`, `varargs` | Diagnostic code, source location and message format/arguments. |
+
+- [`audio\dsp\liquid_aligned_alloc`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L36737) — portable aligned memory allocation
+- [`audio\dsp\liquid_aligned_free`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L36750)
+- [`audio\dsp\liquid_build_info_print`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L36890)
+- [`audio\dsp\liquid_error_config_fl`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L37010) — report error specifically for invalid object configuration
+- [`audio\dsp\liquid_error_fl`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L37025)
+- [`audio\dsp\liquid_error_info`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L37041)
+- [`audio\dsp\liquid_get_cpuinfo`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L37535) — check which instruction extensions are supported on this system
+- [`audio\dsp\liquid_getopt_str2crc`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L37561)
+- [`audio\dsp\liquid_getopt_str2fec`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L37573)
+- [`audio\dsp\liquid_getopt_str2firfilt`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L37585)
+- [`audio\dsp\liquid_getopt_str2mod`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L37597)
+- [`audio\dsp\liquid_getopt_str2window`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L37609)
+- [`audio\dsp\liquid_keywords_subset`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L37736) — determine if all requested keywords are present in the existing keywords
+- [`audio\dsp\liquid_libversion`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L37806)
+- [`audio\dsp\liquid_libversion_number`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L37817)
+- [`audio\dsp\liquid_malloc_copy`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L38215) — allocate memory and copy from original location
+- [`audio\dsp\liquid_print_bitstring`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L38424) — Print string of bits to stdout
+- [`audio\dsp\liquid_print_crc_schemes`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L38437) — Print compact list of existing and available CRC schemes
+- [`audio\dsp\liquid_print_fec_schemes`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L38448) — Print compact list of existing and available FEC schemes
+- [`audio\dsp\liquid_print_modulation_schemes`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L38459) — Print compact list of existing and available modulation schemes
+- [`audio\dsp\liquid_print_windows`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L38470) — Print compact list of existing and available windowing functions
+- [`audio\dsp\liquid_runtime_detect`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L38645) — detect best runtime hardware acceleration mode
+- [`audio\dsp\liquid_runtime_supported`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L38657) — check which instruction extensions are supported on this system
+- [`audio\dsp\liquid_tic`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L38723)
+- [`audio\dsp\liquid_timer_create`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L38734) — create and start timer
+- [`audio\dsp\liquid_timer_destroy`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L38746)
+- [`audio\dsp\liquid_timer_tic`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L38758)
+- [`audio\dsp\liquid_timer_toc`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L38770) — retrieve runtime in seconds since last tic
+- [`audio\dsp\liquid_toc`](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3#L38782)
 
 <a id="example-capi_39a0f53f6dcd0327"></a>
 ### Example: `audio\dsp\liquid_libversion_number`

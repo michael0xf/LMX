@@ -4,6 +4,8 @@ Optimization — the libLBFGS library.
 
 [All operator groups](../operators.en.md)
 
+Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+
 Group: `math\optimize`.
 
 L-BFGS minimizes a multivariable function using its value and gradient. Supply an initial vector, parameters and a synchronous value-and-gradient method, then inspect the resulting vector and completion code.
@@ -15,11 +17,19 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 <a id="purpose-operations"></a>
 ## Minimization and optimization
 
-- `math\optimize\lbfgs` — Start a L-BFGS optimization.
-- `math\optimize\lbfgs_free` — Free an array of variables.
-- `math\optimize\lbfgs_malloc` — Allocate an array for variables.
-- `math\optimize\lbfgs_parameter_init` — Initialize L-BFGS parameters to the default values.
-- `math\optimize\lbfgs_strerror` — Get string description of an lbfgs() return code.
+| Arguments | Meaning and use |
+| --- | --- |
+| `n`, `x` | Dimension and mutable parameter vector: starting point on input, minimizer on output. |
+| `proc_evaluate`, `instance` | Callback computes the objective and n-element gradient; `instance` passes problem data. |
+| `proc_progress` | Optional progress callback called after iterations. |
+| `param`, `ptr_fx` | Stopping/line-search parameters and final objective-value destination. |
+| `err` | Completion code to obtain its textual description. |
+
+- [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3#L54) — Start a L-BFGS optimization.
+- [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3#L72) — Free an array of variables.
+- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3#L84) — Allocate an array for variables.
+- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3#L96) — Initialize L-BFGS parameters to the default values.
+- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3#L108) — Get string description of an lbfgs() return code.
 
 <a id="example-capi_3269b6dba5e31cab"></a>
 ### Example: `math\optimize\lbfgs`

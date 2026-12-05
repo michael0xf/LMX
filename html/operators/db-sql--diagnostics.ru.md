@@ -4,6 +4,8 @@
 
 [Все группы операторов](../operators.ru.md) · [Базы данных SQL](db-sql.ru.md)
 
+Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+
 Группа: `db\sql`.
 
 | Библиотека | Справка | Адаптеры | Что делает |
@@ -19,121 +21,154 @@
 
 ### Коды, сообщения и статусы
 
-- `db\sql\PQcancelErrorMessage`
-- `db\sql\PQcancelStatus`
-- `db\sql\PQerrorMessage`
-- `db\sql\PQpipelineStatus`
-- `db\sql\PQresStatus`
-- `db\sql\PQsetErrorContextVisibility`
-- `db\sql\PQsetErrorVerbosity`
-- `db\sql\PQsetNoticeProcessor`
-- `db\sql\PQsetNoticeReceiver`
-- `db\sql\apr_dbd_error`
-- `db\sql\sqlite3_errcode` — Получить коды и сообщения ошибок.
-- `db\sql\sqlite3_errmsg`
-- `db\sql\sqlite3_errmsg16`
-- `db\sql\sqlite3_error_offset`
-- `db\sql\sqlite3_errstr`
-- `db\sql\sqlite3_extended_errcode`
-- `db\sql\sqlite3_set_errmsg` — Задать код и сообщение ошибки.
-- `db\sql\sqlite3_status` — Получить состояние SQLite во время выполнения.
-- `db\sql\sqlite3_status64`
-- `db\sql\sqlite3_str_errcode` — Получить состояние динамической строки.
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `conn`, `db`, `handle` | Открытое соединение с базой данных, в котором выполняется операция. |
+| `driver` | Driver выбирает реализацию SQL-доступа APR; pool задаёт время жизни создаваемых объектов APR. |
+| `conn`, `db`, `cancelConn`, `errnum`, `errcode`, `zErrMsg` | Соединение/объект отмены и диагностика операции. errbuf с errbufsize предоставляет место для текста ошибки отмены. |
+| `op`, `pCurrent`, `pHighwater`, `resetFlag`, `status`, `verbosity`, `show_context` | Код измеряемого показателя, места для текущего/пикового значения и флаг сброса пика; verbosity/show_context выбирают подробность сообщения. |
+
+- [`db\sql\PQcancelErrorMessage`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L1798)
+- [`db\sql\PQcancelStatus`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L1870)
+- [`db\sql\PQerrorMessage`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2291)
+- [`db\sql\PQpipelineStatus`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3072)
+- [`db\sql\PQresStatus`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3259)
+- [`db\sql\PQsetErrorContextVisibility`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3602)
+- [`db\sql\PQsetErrorVerbosity`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3615)
+- [`db\sql\PQsetNoticeProcessor`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3642)
+- [`db\sql\PQsetNoticeReceiver`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3656)
+- [`db\sql\apr_dbd_error`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4131)
+- [`db\sql\sqlite3_errcode`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4632) — Получить коды и сообщения ошибок.
+- [`db\sql\sqlite3_errmsg`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4644)
+- [`db\sql\sqlite3_errmsg16`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4656)
+- [`db\sql\sqlite3_error_offset`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4668)
+- [`db\sql\sqlite3_errstr`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4680)
+- [`db\sql\sqlite3_extended_errcode`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4732)
+- [`db\sql\sqlite3_set_errmsg`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5965) — Задать код и сообщение ошибки.
+- [`db\sql\sqlite3_status`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6122) — Получить состояние SQLite во время выполнения.
+- [`db\sql\sqlite3_status64`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6137)
+- [`db\sql\sqlite3_str_errcode`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6325) — Получить состояние динамической строки.
 
 ### Отмена и завершение запроса
 
-- `db\sql\PQcancel`
-- `db\sql\PQcancelBlocking`
-- `db\sql\PQcancelCreate`
-- `db\sql\PQcancelFinish`
-- `db\sql\PQcancelPoll`
-- `db\sql\PQcancelSocket`
-- `db\sql\PQcancelStart`
-- `db\sql\PQconsumeInput`
-- `db\sql\PQflush`
-- `db\sql\PQfreeCancel`
-- `db\sql\PQrequestCancel`
-- `db\sql\PQsendFlushRequest`
-- `db\sql\sqlite3_interrupt` — Прервать длительный запрос.
-- `db\sql\sqlite3_is_interrupted`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `conn` | Открытое соединение с базой данных, в котором выполняется операция. |
+| `conn`, `cancelConn`, `cancel`, `errbuf`, `errbufsize` | Соединение/объект отмены и диагностика операции. errbuf с errbufsize предоставляет место для текста ошибки отмены. |
+
+- [`db\sql\PQcancel`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L1760)
+- [`db\sql\PQcancelBlocking`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L1774)
+- [`db\sql\PQcancelCreate`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L1786)
+- [`db\sql\PQcancelFinish`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L1810)
+- [`db\sql\PQcancelPoll`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L1822)
+- [`db\sql\PQcancelSocket`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L1846)
+- [`db\sql\PQcancelStart`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L1858)
+- [`db\sql\PQconsumeInput`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2118)
+- [`db\sql\PQflush`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2490)
+- [`db\sql\PQfreeCancel`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2559)
+- [`db\sql\PQrequestCancel`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3247)
+- [`db\sql\PQsendFlushRequest`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3462)
+- [`db\sql\sqlite3_interrupt`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4935) — Прервать длительный запрос.
+- [`db\sql\sqlite3_is_interrupted`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4947)
 
 ### Память и аллокаторы
 
-- `db\sql\PQfreemem`
-- `db\sql\sqlite3_free`
-- `db\sql\sqlite3_free_table`
-- `db\sql\sqlite3_malloc` — Управление выделением памяти.
-- `db\sql\sqlite3_malloc64`
-- `db\sql\sqlite3_memory_alarm`
-- `db\sql\sqlite3_memory_highwater`
-- `db\sql\sqlite3_memory_used` — Статистика распределителя памяти.
-- `db\sql\sqlite3_mprintf` — Форматировать строку.
-- `db\sql\sqlite3_mutex_alloc` — Работа с mutex.
-- `db\sql\sqlite3_mutex_free`
-- `db\sql\sqlite3_realloc`
-- `db\sql\sqlite3_realloc64`
-- `db\sql\sqlite3_release_memory` — Попытаться освободить память в куче.
-- `db\sql\sqlite3_snprintf`
-- `db\sql\sqlite3_str_free`
-- `db\sql\sqlite3_vmprintf`
-- `db\sql\sqlite3_vsnprintf`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `arg1`, `arg2`, `arg3`, `varargs`, `arg4`, `ptr`, `resetFlag` | У sqlite3_malloc arg1 — размер, у free — адрес, у realloc arg1/arg2 — адрес и новый размер. В printf-вариантах позиции задают формат, буфер и значения по сигнатуре метода. |
+
+- [`db\sql\PQfreemem`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2571)
+- [`db\sql\sqlite3_free`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4820)
+- [`db\sql\sqlite3_free_table`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4844)
+- [`db\sql\sqlite3_malloc`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5052) — Управление выделением памяти.
+- [`db\sql\sqlite3_malloc64`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5064)
+- [`db\sql\sqlite3_memory_alarm`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5076)
+- [`db\sql\sqlite3_memory_highwater`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5090)
+- [`db\sql\sqlite3_memory_used`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5102) — Статистика распределителя памяти.
+- [`db\sql\sqlite3_mprintf`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5113) — Форматировать строку.
+- [`db\sql\sqlite3_mutex_alloc`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5138) — Работа с mutex.
+- [`db\sql\sqlite3_mutex_free`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5162)
+- [`db\sql\sqlite3_realloc`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5520)
+- [`db\sql\sqlite3_realloc64`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5533)
+- [`db\sql\sqlite3_release_memory`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L3231) — Попытаться освободить память в куче.
+- [`db\sql\sqlite3_snprintf`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6072)
+- [`db\sql\sqlite3_str_free`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6349)
+- [`db\sql\sqlite3_vmprintf`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6974)
+- [`db\sql\sqlite3_vsnprintf`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6987)
 
 ### Файловая подсистема и синхронизация
 
-- `db\sql\sqlite3_file_control` — Управлять файлами базы данных на низком уровне.
-- `db\sql\sqlite3_mutex_enter`
-- `db\sql\sqlite3_mutex_held`
-- `db\sql\sqlite3_mutex_leave`
-- `db\sql\sqlite3_mutex_notheld`
-- `db\sql\sqlite3_mutex_try`
-- `db\sql\sqlite3_sleep` — Ненадолго приостановить выполнение.
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `arg1`, `zDbName`, `op`, `arg4` | В sqlite3_file_control arg1 — соединение, zDbName — база, op — управляющая операция, arg4 — её данные. Mutex-методы принимают mutex в arg1; sqlite3_sleep — число миллисекунд. |
+
+- [`db\sql\sqlite3_file_control`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4757) — Управлять файлами базы данных на низком уровне.
+- [`db\sql\sqlite3_mutex_enter`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5150)
+- [`db\sql\sqlite3_mutex_held`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5174)
+- [`db\sql\sqlite3_mutex_leave`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5186)
+- [`db\sql\sqlite3_mutex_notheld`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5198)
+- [`db\sql\sqlite3_mutex_try`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5210)
+- [`db\sql\sqlite3_sleep`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L3250) — Ненадолго приостановить выполнение.
 
 ### Подготовка, описание и выполнение запроса
 
-- `db\sql\PQdescribePortal`
-- `db\sql\PQfn`
-- `db\sql\PQsendDescribePortal`
-- `db\sql\apr_dbd_pbquery`
-- `db\sql\apr_dbd_pbselect`
-- `db\sql\apr_dbd_pvbquery`
-- `db\sql\apr_dbd_pvbselect`
-- `db\sql\apr_dbd_pvquery`
-- `db\sql\apr_dbd_pvselect`
-- `db\sql\apr_dbd_select`
-- `db\sql\sqlite3_complete` — Проверить завершённость SQL-запроса.
-- `db\sql\sqlite3_complete16`
-- `db\sql\sqlite3_expanded_sql`
-- `db\sql\sqlite3_expired`
-- `db\sql\sqlite3_get_table` — Выполнить запрос и получить таблицу результата.
-- `db\sql\sqlite3_incomplete`
-- `db\sql\sqlite3_normalized_sql`
-- `db\sql\sqlite3_sql` — Получить текст SQL-запроса.
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `handle`, `conn`, `db` | Открытое соединение с базой данных, в котором выполняется операция. |
+| `driver`, `pool` | Driver выбирает реализацию SQL-доступа APR; pool задаёт время жизни создаваемых объектов APR. |
+| `statement`, `sql`, `pStmt`, `zSql` | Текст SQL и подготовленный запрос. SQLite prepare получает nByte байтов, возвращает запрос через ppStmt, а pzTail указывает на оставшийся текст. |
+| `res`, `args`, `nrows`, `nargs`, `result_buf`, `result_len`, `result_is_int`, `pazResult` | Аргументы запроса и места для результата: число изменённых строк, объект результата или плоская таблица SQLite с размерами. |
+| `random` | Флаги подготовки, обработчик строк и его состояние; errmsg получает текст ошибки. Label именует подготовленный запрос APR, random выбирает способ доступа к строкам. |
+
+- [`db\sql\PQdescribePortal`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2183)
+- [`db\sql\PQfn`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2515)
+- [`db\sql\PQsendDescribePortal`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3436)
+- [`db\sql\apr_dbd_pbquery`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4312)
+- [`db\sql\apr_dbd_pbselect`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4329)
+- [`db\sql\apr_dbd_pvbquery`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4401)
+- [`db\sql\apr_dbd_pvbselect`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4418)
+- [`db\sql\apr_dbd_pvquery`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4436)
+- [`db\sql\apr_dbd_pvselect`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4453)
+- [`db\sql\apr_dbd_select`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4486)
+- [`db\sql\sqlite3_complete`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4195) — Проверить завершённость SQL-запроса.
+- [`db\sql\sqlite3_complete16`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4207)
+- [`db\sql\sqlite3_expanded_sql`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4708)
+- [`db\sql\sqlite3_expired`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4720)
+- [`db\sql\sqlite3_get_table`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4894) — Выполнить запрос и получить таблицу результата.
+- [`db\sql\sqlite3_incomplete`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4923)
+- [`db\sql\sqlite3_normalized_sql`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5235)
+- [`db\sql\sqlite3_sql`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6110) — Получить текст SQL-запроса.
 
 ### Строковые буферы, кодировки и вывод
 
-- `db\sql\PQdisplayTuples`
-- `db\sql\PQdsplen`
-- `db\sql\PQenv2encoding`
-- `db\sql\PQmblen`
-- `db\sql\PQmblenBounded`
-- `db\sql\PQprint`
-- `db\sql\PQprintTuples`
-- `db\sql\pg_char_to_encoding`
-- `db\sql\pg_encoding_to_char`
-- `db\sql\pg_valid_server_encoding_id`
-- `db\sql\sqlite3_str_append`
-- `db\sql\sqlite3_str_appendall`
-- `db\sql\sqlite3_str_appendchar`
-- `db\sql\sqlite3_str_appendf` — Добавить содержимое в динамическую строку.
-- `db\sql\sqlite3_str_finish` — Завершить построение динамической строки.
-- `db\sql\sqlite3_str_length`
-- `db\sql\sqlite3_str_new` — Создать объект динамической строки.
-- `db\sql\sqlite3_str_truncate`
-- `db\sql\sqlite3_str_vappendf`
-- `db\sql\sqlite3_strglob` — Сопоставить строку с шаблоном glob.
-- `db\sql\sqlite3_stricmp` — Сравнить строки.
-- `db\sql\sqlite3_strlike` — Сопоставить строку с шаблоном `LIKE`.
-- `db\sql\sqlite3_strnicmp`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `arg1`, `encoding`, `s`, `N`, `arg2`, `arg3`, `zIn`, `zFormat` | Строка или builder и формат/шаблон. В sqlite3_str_append arg1 — builder, zIn — добавляемые байты, N — их число; glob/like получают шаблон и сравниваемую строку. |
+| `res`, `fout`, `fp`, `fillAlign`, `fieldSep`, `printHeader`, `quiet`, `colWidth` | Результат запроса, выходной файловый поток и настройки табличного вывода: разделитель, заголовок и ширина столбцов. |
+
+- [`db\sql\PQdisplayTuples`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2209)
+- [`db\sql\PQdsplen`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2226)
+- [`db\sql\PQenv2encoding`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L1693)
+- [`db\sql\PQmblen`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2898)
+- [`db\sql\PQmblenBounded`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2911)
+- [`db\sql\PQprint`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3124)
+- [`db\sql\PQprintTuples`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3138)
+- [`db\sql\pg_char_to_encoding`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L4152)
+- [`db\sql\pg_encoding_to_char`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L4164)
+- [`db\sql\pg_valid_server_encoding_id`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L1726)
+- [`db\sql\sqlite3_str_append`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6270)
+- [`db\sql\sqlite3_str_appendall`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6284)
+- [`db\sql\sqlite3_str_appendchar`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6297)
+- [`db\sql\sqlite3_str_appendf`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6311) — Добавить содержимое в динамическую строку.
+- [`db\sql\sqlite3_str_finish`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6337) — Завершить построение динамической строки.
+- [`db\sql\sqlite3_str_length`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6361)
+- [`db\sql\sqlite3_str_new`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6373) — Создать объект динамической строки.
+- [`db\sql\sqlite3_str_truncate`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6397)
+- [`db\sql\sqlite3_str_vappendf`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6422)
+- [`db\sql\sqlite3_strglob`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6436) — Сопоставить строку с шаблоном glob.
+- [`db\sql\sqlite3_stricmp`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6449) — Сравнить строки.
+- [`db\sql\sqlite3_strlike`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6462) — Сопоставить строку с шаблоном `LIKE`.
+- [`db\sql\sqlite3_strnicmp`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6476)
 
 <a id="example-capi_167abcbd36f69441"></a>
 #### Пример: `db\sql\PQmblen`
@@ -170,96 +205,123 @@ Examples:
 
 ### Обработчики, пользовательские данные и tracing
 
-- `db\sql\PQdefaultAuthDataHook`
-- `db\sql\PQinstanceData`
-- `db\sql\PQnotifies`
-- `db\sql\PQregisterEventProc`
-- `db\sql\PQsetAuthDataHook`
-- `db\sql\PQsetInstanceData`
-- `db\sql\PQsetTraceFlags`
-- `db\sql\PQtrace`
-- `db\sql\PQuntrace`
-- `db\sql\sqlite3_get_auxdata` — Вспомогательные данные SQL-функции.
-- `db\sql\sqlite3_get_clientdata` — Клиентские данные соединения с базой данных.
-- `db\sql\sqlite3_preupdate_hook`
-- `db\sql\sqlite3_profile`
-- `db\sql\sqlite3_progress_handler`
-- `db\sql\sqlite3_rtree_geometry_callback`
-- `db\sql\sqlite3_set_authorizer` — Задать callback проверки прав при компиляции SQL.
-- `db\sql\sqlite3_set_auxdata`
-- `db\sql\sqlite3_set_clientdata`
-- `db\sql\sqlite3_trace`
-- `db\sql\sqlite3_trace_v2` — Задать обработчик трассировки SQL.
-- `db\sql\sqlite3_unlock_notify` — Получить уведомление о снятии блокировки.
-- `db\sql\sqlite3_update_hook` — Задать callback уведомления об изменении данных.
-- `db\sql\sqlite3_user_data` — Получить пользовательские данные SQL-функции.
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `conn`, `db` | Открытое соединение с базой данных, в котором выполняется операция. |
+| `proc`, `data`, `hook`, `xPreUpdate`, `xProfile`, `xAuth`, `xTrace`, `xCallback` | Обработчик события и его пользовательское состояние. Callback получает сведения об обновлении, авторизации, tracing или разблокировке согласно выбранному hook. |
+| `arg1`, `arg3`, `arg2`, `arg4`, `N`, `flags`, `uMask`, `debug_port` | В hook-операциях SQLite arg1 — соединение, последующие позиции — callback и его состояние. Маска flags/uMask выбирает события; N задаёт интервал progress-handler. |
+
+- [`db\sql\PQdefaultAuthDataHook`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2155)
+- [`db\sql\PQinstanceData`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2848)
+- [`db\sql\PQnotifies`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2936)
+- [`db\sql\PQregisterEventProc`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3220)
+- [`db\sql\PQsetAuthDataHook`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3564)
+- [`db\sql\PQsetInstanceData`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3628)
+- [`db\sql\PQsetTraceFlags`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3708)
+- [`db\sql\PQtrace`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3857)
+- [`db\sql\PQuntrace`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3907)
+- [`db\sql\sqlite3_get_auxdata`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4868) — Вспомогательные данные SQL-функции.
+- [`db\sql\sqlite3_get_clientdata`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4881) — Клиентские данные соединения с базой данных.
+- [`db\sql\sqlite3_preupdate_hook`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5436)
+- [`db\sql\sqlite3_profile`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5478)
+- [`db\sql\sqlite3_progress_handler`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5492)
+- [`db\sql\sqlite3_rtree_geometry_callback`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5875)
+- [`db\sql\sqlite3_set_authorizer`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5921) — Задать callback проверки прав при компиляции SQL.
+- [`db\sql\sqlite3_set_auxdata`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5935)
+- [`db\sql\sqlite3_set_clientdata`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5950)
+- [`db\sql\sqlite3_trace`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6559)
+- [`db\sql\sqlite3_trace_v2`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6573) — Задать обработчик трассировки SQL.
+- [`db\sql\sqlite3_unlock_notify`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6614) — Получить уведомление о снятии блокировки.
+- [`db\sql\sqlite3_update_hook`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6628) — Задать callback уведомления об изменении данных.
+- [`db\sql\sqlite3_user_data`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6696) — Получить пользовательские данные SQL-функции.
 
 ### Протокол, pipeline и режим обмена
 
-- `db\sql\PQendcopy`
-- `db\sql\PQenterPipelineMode`
-- `db\sql\PQexitPipelineMode`
-- `db\sql\PQftable`
-- `db\sql\PQftablecol`
-- `db\sql\PQfullProtocolVersion`
-- `db\sql\PQisnonblocking`
-- `db\sql\PQpipelineSync`
-- `db\sql\PQputnbytes`
-- `db\sql\PQsendPipelineSync`
-- `db\sql\PQsetnonblocking`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `conn` | Открытое соединение с базой данных, в котором выполняется операция. |
+| `conn`, `res`, `field_num`, `buffer`, `nbytes`, `arg` | Соединение и режим обмена; buffer/nbytes передают порцию COPY. res/field_num выбирают поле результата для сведений о его исходной таблице. |
+
+- [`db\sql\PQendcopy`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2267)
+- [`db\sql\PQenterPipelineMode`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2279)
+- [`db\sql\PQexitPipelineMode`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2440)
+- [`db\sql\PQftable`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2596)
+- [`db\sql\PQftablecol`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2609)
+- [`db\sql\PQfullProtocolVersion`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2635)
+- [`db\sql\PQisnonblocking`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2873)
+- [`db\sql\PQpipelineSync`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3084)
+- [`db\sql\PQputnbytes`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3206)
+- [`db\sql\PQsendPipelineSync`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3474)
+- [`db\sql\PQsetnonblocking`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3739)
 
 ### Сериализация, файлы и состояние транзакции
 
-- `db\sql\sqlite3_autovacuum_pages` — Задать callback, определяющий объём уплотнения при autovacuum.
-- `db\sql\sqlite3_database_file_object` — Получить файл базы данных, соответствующий журналу.
-- `db\sql\sqlite3_deserialize` — Десериализовать базу данных.
-- `db\sql\sqlite3_serialize` — Сериализовать базу данных.
-- `db\sql\sqlite3_txn_state` — Получить состояние транзакции базы данных.
-- `db\sql\sqlite3_win32_set_directory` — Настройка интерфейса для Win32.
-- `db\sql\sqlite3_win32_set_directory16`
-- `db\sql\sqlite3_win32_set_directory8`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `db` | Открытое соединение с базой данных, в котором выполняется операция. |
+| `db`, `zSchema`, `type`, `zValue`, `mFlags`, `pData`, `szDb`, `szBuf` | Схема базы и её байтовое представление. szDb — размер образа, szBuf — ёмкость буфера, piSize получает размер сериализации; mFlags задаёт режим использования памяти. |
+
+- [`db\sql\sqlite3_autovacuum_pages`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L3327) — Задать callback, определяющий объём уплотнения при autovacuum.
+- [`db\sql\sqlite3_database_file_object`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4431) — Получить файл базы данных, соответствующий журналу.
+- [`db\sql\sqlite3_deserialize`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4589) — Десериализовать базу данных.
+- [`db\sql\sqlite3_serialize`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5906) — Сериализовать базу данных.
+- [`db\sql\sqlite3_txn_state`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6601) — Получить состояние транзакции базы данных.
+- [`db\sql\sqlite3_win32_set_directory`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L7175) — Настройка интерфейса для Win32.
+- [`db\sql\sqlite3_win32_set_directory16`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L7188)
+- [`db\sql\sqlite3_win32_set_directory8`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L7201)
 
 ### Пароли и инициализация TLS
 
-- `db\sql\PQchangePassword`
-- `db\sql\PQencryptPassword`
-- `db\sql\PQencryptPasswordConn`
-- `db\sql\PQinitSSL`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `conn` | Открытое соединение с базой данных, в котором выполняется операция. |
+| `user`, `passwd`, `conn`, `algorithm`, `do_init` | Пользователь, пароль и алгоритм для подготовки пароля PostgreSQL. do_init у PQinitSSL выбирает инициализацию TLS библиотекой. |
+
+- [`db\sql\PQchangePassword`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L1882)
+- [`db\sql\PQencryptPassword`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2239)
+- [`db\sql\PQencryptPasswordConn`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L2252)
+- [`db\sql\PQinitSSL`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L1707)
 
 ### Версия, инициализация и возможности
 
-- `db\sql\PQbackendPID`
-- `db\sql\PQisthreadsafe`
-- `db\sql\PQlibVersion`
-- `db\sql\PQregisterThreadLock`
-- `db\sql\apr_dbd_get_driver`
-- `db\sql\apr_dbd_get_name`
-- `db\sql\apr_dbd_init`
-- `db\sql\apr_dbd_name`
-- `db\sql\apr_dbd_native_handle`
-- `db\sql\sqlite3_activate_cerod`
-- `db\sql\sqlite3_global_recover`
-- `db\sql\sqlite3_initialize` — Инициализировать библиотеку SQLite.
-- `db\sql\sqlite3_keyword_check`
-- `db\sql\sqlite3_keyword_count` — Проверка ключевых слов SQL.
-- `db\sql\sqlite3_keyword_name`
-- `db\sql\sqlite3_libversion`
-- `db\sql\sqlite3_libversion_number`
-- `db\sql\sqlite3_log` — Записать сообщение в журнал ошибок.
-- `db\sql\sqlite3_msize`
-- `db\sql\sqlite3_os_end`
-- `db\sql\sqlite3_os_init`
-- `db\sql\sqlite3_preupdate_count`
-- `db\sql\sqlite3_preupdate_depth`
-- `db\sql\sqlite3_preupdate_new`
-- `db\sql\sqlite3_preupdate_old`
-- `db\sql\sqlite3_randomness` — Сгенерировать псевдослучайные числа.
-- `db\sql\sqlite3_shutdown`
-- `db\sql\sqlite3_sourceid`
-- `db\sql\sqlite3_system_errno` — Получить низкоуровневый системный код ошибки.
-- `db\sql\sqlite3_test_control` — Управление тестированием.
-- `db\sql\sqlite3_thread_cleanup`
-- `db\sql\sqlite3_threadsafe` — Проверить поддержку безопасной работы библиотеки из нескольких потоков.
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `conn`, `handle` | Открытое соединение с базой данных, в котором выполняется операция. |
+| `driver`, `pool` | Driver выбирает реализацию SQL-доступа APR; pool задаёт время жизни создаваемых объектов APR. |
+| `arg1`, `arg2`, `arg3`, `op`, `N`, `P`, `zPassPhrase`, `iErrCode` | Параметры конкретной служебной операции: sqlite3_randomness получает число байтов N и буфер P; keyword_check — текст и длину; log — код ошибки и формат. |
+
+- [`db\sql\PQbackendPID`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L1736)
+- [`db\sql\PQisthreadsafe`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L1714)
+- [`db\sql\PQlibVersion`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L1720)
+- [`db\sql\PQregisterThreadLock`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3#L3235)
+- [`db\sql\apr_dbd_get_driver`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4160)
+- [`db\sql\apr_dbd_get_name`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4188)
+- [`db\sql\apr_dbd_init`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4218)
+- [`db\sql\apr_dbd_name`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4230)
+- [`db\sql\apr_dbd_native_handle`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4242)
+- [`db\sql\sqlite3_activate_cerod`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L3278)
+- [`db\sql\sqlite3_global_recover`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L3195)
+- [`db\sql\sqlite3_initialize`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L3201) — Инициализировать библиотеку SQLite.
+- [`db\sql\sqlite3_keyword_check`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4959)
+- [`db\sql\sqlite3_keyword_count`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L3207) — Проверка ключевых слов SQL.
+- [`db\sql\sqlite3_keyword_name`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4972)
+- [`db\sql\sqlite3_libversion`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L4998)
+- [`db\sql\sqlite3_libversion_number`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L3213)
+- [`db\sql\sqlite3_log`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5038) — Записать сообщение в журнал ошибок.
+- [`db\sql\sqlite3_msize`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5126)
+- [`db\sql\sqlite3_os_end`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L3219)
+- [`db\sql\sqlite3_os_init`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L3225)
+- [`db\sql\sqlite3_preupdate_count`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5412)
+- [`db\sql\sqlite3_preupdate_depth`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5424)
+- [`db\sql\sqlite3_preupdate_new`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5450)
+- [`db\sql\sqlite3_preupdate_old`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5464)
+- [`db\sql\sqlite3_randomness`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L5507) — Сгенерировать псевдослучайные числа.
+- [`db\sql\sqlite3_shutdown`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L3244)
+- [`db\sql\sqlite3_sourceid`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6099)
+- [`db\sql\sqlite3_system_errno`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6490) — Получить низкоуровневый системный код ошибки.
+- [`db\sql\sqlite3_test_control`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L6522) — Управление тестированием.
+- [`db\sql\sqlite3_thread_cleanup`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L3265)
+- [`db\sql\sqlite3_threadsafe`](../../docs/core_catalog/bindings/base_sqlite3.lm3#L3270) — Проверить поддержку безопасной работы библиотеки из нескольких потоков.
 
 <a id="example-capi_606884d65faa1050"></a>
 #### Пример: `db\sql\sqlite3_libversion_number`

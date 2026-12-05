@@ -4,6 +4,8 @@ SVG vector images — the LibSVGTiny library.
 
 [All operator groups](../operators.en.md)
 
+Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+
 Group: `image\svg`.
 
 | Library | Help | Adapters | What it does |
@@ -15,9 +17,18 @@ Group: `image\svg`.
 
 The SVG parser produces vector shapes and paths. Allocate a diagram, parse the text and consume the geometry; release the diagram and its shapes when finished.
 
-- `image\svg\svgtiny_create`
-- `image\svg\svgtiny_free`
-- `image\svg\svgtiny_parse`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `width`, `height` | Viewport dimensions in pixels used when parsing SVG. |
+| `diagram`, `svg` | Diagram description to populate or release. |
+| `buffer`, `size` | SVG source bytes and length. |
+| `url` | Document base URL. |
+
+- [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3#L36)
+- [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3#L47)
+- [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3#L59)
 
 <a id="example-capi_58bd4a7e8160fa7a"></a>
 ### Example: `image\svg\svgtiny_parse`

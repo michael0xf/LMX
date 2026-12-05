@@ -4,6 +4,8 @@
 
 [Все группы операторов](../operators.ru.md)
 
+Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+
 Группа: `db\sql\vector`.
 
 | Библиотека | Справка | Адаптеры | Что делает |
@@ -15,9 +17,13 @@
 
 Инициализация sqlite-vec добавляет в соединение SQLite векторные функции и виртуальные таблицы. Варианты NumPy и static blobs подключают соответствующие способы предоставления данных.
 
-- `db\sql\vector\sqlite3_vec_init`
-- `db\sql\vector\sqlite3_vec_numpy_init`
-- `db\sql\vector\sqlite3_vec_static_blobs_init`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `db`, `pzErrMsg`, `pApi` | Соединение SQLite для регистрации расширения, место для текста ошибки и таблица API, передаваемая SQLite в точку входа. |
+
+- [`db\sql\vector\sqlite3_vec_init`](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.lm3#L36)
+- [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.lm3#L50)
+- [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.lm3#L64)
 
 <a id="example-capi_ed587c8c4b279f1f"></a>
 ### Пример: `db\sql\vector\sqlite3_vec_init`

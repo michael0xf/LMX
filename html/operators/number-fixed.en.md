@@ -4,6 +4,8 @@ Fixed-point arithmetic — the libfixmath library.
 
 [All operator groups](../operators.en.md)
 
+Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+
 Group: `number\fixed`.
 
 In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `65536` to obtain its value. Use conversion operations for input and output and `fix16` arithmetic to retain that scale during calculations.
@@ -26,16 +28,22 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 <a id="purpose-conversion"></a>
 ## Conversion and formatting
 
-- `number\fixed\fix16_deg_to_rad`
-- `number\fixed\fix16_from_dbl`
-- `number\fixed\fix16_from_float`
-- `number\fixed\fix16_from_int`
-- `number\fixed\fix16_from_str` — Convert string to a fix16_t value Ignores spaces at beginning and end.
-- `number\fixed\fix16_rad_to_deg`
-- `number\fixed\fix16_to_dbl`
-- `number\fixed\fix16_to_float`
-- `number\fixed\fix16_to_int`
-- `number\fixed\fix16_to_str` — Convert fix16_t value to a string.
+| Arguments | Meaning and use |
+| --- | --- |
+| `a`, `value` | Value to convert; Q16.16 stores the number multiplied by 65536. |
+| `degrees`, `radians` | Angle in the indicated units, represented as Q16.16. |
+| `buf`, `decimals` | Text buffer and number of fractional digits for formatting. |
+
+- [`number\fixed\fix16_deg_to_rad`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L553)
+- [`number\fixed\fix16_from_dbl`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L602)
+- [`number\fixed\fix16_from_float`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L614)
+- [`number\fixed\fix16_from_int`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L626)
+- [`number\fixed\fix16_from_str`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L638) — Convert string to a fix16_t value Ignores spaces at beginning and end.
+- [`number\fixed\fix16_rad_to_deg`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L768)
+- [`number\fixed\fix16_to_dbl`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L917)
+- [`number\fixed\fix16_to_float`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L929)
+- [`number\fixed\fix16_to_int`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L941)
+- [`number\fixed\fix16_to_str`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L953) — Convert fix16_t value to a string.
 
 <a id="example-capi_1dd2bf772f44f74d"></a>
 ### Example: `number\fixed\fix16_to_float`
@@ -72,69 +80,91 @@ The example check expects: `1.5`.
 <a id="purpose-comparison"></a>
 ## Comparison and number classification
 
-- `number\fixed\fix16_clamp`
-- `number\fixed\fix16_max`
-- `number\fixed\fix16_min`
+**Arguments:** `x`, `y`, `lo`, `hi` — Q16.16 values to compare; `lo`/`hi` specify clamp bounds.
+
+- [`number\fixed\fix16_clamp`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L527)
+- [`number\fixed\fix16_max`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L716)
+- [`number\fixed\fix16_min`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L729)
 
 <a id="purpose-arithmetic"></a>
 ## Arithmetic
 
 Ordinary and saturating variants handle overflow differently. Choose according to whether the application needs an overflow indication or a result clamped to the representable boundary.
 
-- `number\fixed\fix16_abs`
-- `number\fixed\fix16_add`
-- `number\fixed\fix16_div` — Divides the first given fix16_t by the second and returns the result.
-- `number\fixed\fix16_lerp16`
-- `number\fixed\fix16_lerp32`
-- `number\fixed\fix16_lerp8`
-- `number\fixed\fix16_mod` — Divides the first given fix16_t by the second and returns the result.
-- `number\fixed\fix16_mul` — Multiplies the two given fix16_t's and returns the result.
-- `number\fixed\fix16_sadd`
-- `number\fixed\fix16_sdiv` — Performs a saturated division (overflow-protected) of the first fix16_t by the second and returns the result.
-- `number\fixed\fix16_smul` — Performs a saturated multiplication (overflow-protected) of the two given fix16_t's and returns the result.
-- `number\fixed\fix16_sq`
-- `number\fixed\fix16_ssub`
-- `number\fixed\fix16_sub`
-- `number\fixed\fix_abs`
-- `number\fixed\fract32_invert` — Inverts the given fraction, swapping the numerator and the denominator.
-- `number\fixed\fract32_smul` — Performs saturated (overflow-protected) multiplication with the two given fractions and returns the result as a signed integer.
-- `number\fixed\fract32_usmul` — Performs unsigned saturated (overflow-protected) multiplication with the two given fractions and returns the result as an unsigned integer.
+| Arguments | Meaning and use |
+| --- | --- |
+| `a`, `b`, `x`, `y`, `inArg0`, `inArg1` | `fix16_*` operands use Q16.16 and the result keeps that format. |
+| `inFract` | `fix16_lerp8/16/32` weights use 8/16/32 fractional bits. In `fract32_*`, this is an unsigned 32-bit fraction. |
+| `inVal` | In `fract32_smul/usmul`, an ordinary integer multiplied by the fraction; the result is also an integer. |
+| `in` | In `fix_abs`, the signed representation whose unsigned magnitude is returned. |
+
+- [`number\fixed\fix16_abs`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L441)
+- [`number\fixed\fix16_add`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L465)
+- [`number\fixed\fix16_div`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L565) — Divides the first given fix16_t by the second and returns the result.
+- [`number\fixed\fix16_lerp16`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L650)
+- [`number\fixed\fix16_lerp32`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L664)
+- [`number\fixed\fix16_lerp8`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L678)
+- [`number\fixed\fix16_mod`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L742) — Divides the first given fix16_t by the second and returns the result.
+- [`number\fixed\fix16_mul`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L755) — Multiplies the two given fix16_t's and returns the result.
+- [`number\fixed\fix16_sadd`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L780)
+- [`number\fixed\fix16_sdiv`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L793) — Performs a saturated division (overflow-protected) of the first fix16_t by the second and returns the result.
+- [`number\fixed\fix16_smul`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L842) — Performs a saturated multiplication (overflow-protected) of the two given fix16_t's and returns the result.
+- [`number\fixed\fix16_sq`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L855)
+- [`number\fixed\fix16_ssub`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L879)
+- [`number\fixed\fix16_sub`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L892)
+- [`number\fixed\fix_abs`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L967)
+- [`number\fixed\fract32_invert`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L992) — Inverts the given fraction, swapping the numerator and the denominator.
+- [`number\fixed\fract32_smul`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L1004) — Performs saturated (overflow-protected) multiplication with the two given fractions and returns the result as a signed integer.
+- [`number\fixed\fract32_usmul`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L1017) — Performs unsigned saturated (overflow-protected) multiplication with the two given fractions and returns the result as an unsigned integer.
 
 <a id="purpose-bits"></a>
 ## Bit operations and shifts
 
-- `number\fixed\uint32_log2` — Performs an unsigned log-base2 on the specified unsigned integer and returns the result.
+**Arguments:** `inVal` — Unsigned integer for `uint32_log2`; the result is the integer part of its base-2 logarithm.
+
+- [`number\fixed\uint32_log2`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L1030) — Performs an unsigned log-base2 on the specified unsigned integer and returns the result.
 
 <a id="purpose-rounding"></a>
 ## Rounding and precision
 
-- `number\fixed\fix16_ceil`
-- `number\fixed\fix16_floor`
+**Arguments:** `x` — Q16.16 value; floor/ceil return an integer value still encoded as Q16.16.
+
+- [`number\fixed\fix16_ceil`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L515)
+- [`number\fixed\fix16_floor`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L590)
 
 <a id="purpose-trigonometry"></a>
 ## Trigonometric functions
 
-- `number\fixed\fix16_acos`
-- `number\fixed\fix16_asin`
-- `number\fixed\fix16_atan`
-- `number\fixed\fix16_atan2`
-- `number\fixed\fix16_cos`
-- `number\fixed\fix16_sin`
-- `number\fixed\fix16_sin_parabola`
-- `number\fixed\fix16_tan`
+| Arguments | Meaning and use |
+| --- | --- |
+| `inAngle` | Angle in radians, represented as Q16.16. |
+| `inValue`, `inX`, `inY` | Inverse-trigonometric input or atan2 coordinates; the result is radians in Q16.16. |
+
+- [`number\fixed\fix16_acos`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L453)
+- [`number\fixed\fix16_asin`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L478)
+- [`number\fixed\fix16_atan`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L490)
+- [`number\fixed\fix16_atan2`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L502)
+- [`number\fixed\fix16_cos`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L541)
+- [`number\fixed\fix16_sin`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L806)
+- [`number\fixed\fix16_sin_parabola`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L818)
+- [`number\fixed\fix16_tan`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L905)
 
 <a id="purpose-transcendental"></a>
 ## Powers, roots and special functions
 
-- `number\fixed\fix16_exp`
-- `number\fixed\fix16_log`
-- `number\fixed\fix16_log2`
-- `number\fixed\fix16_slog2`
-- `number\fixed\fix16_sqrt`
+**Arguments:** `inValue`, `x` — Q16.16 input to exp/log/sqrt; result uses the same format.
+
+- [`number\fixed\fix16_exp`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L578)
+- [`number\fixed\fix16_log`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L692)
+- [`number\fixed\fix16_log2`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L704)
+- [`number\fixed\fix16_slog2`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L830)
+- [`number\fixed\fix16_sqrt`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L867)
 
 <a id="purpose-context"></a>
 ## Contexts, memory and diagnostics
 
-- `number\fixed\fract32_create` — Creates a fraction using unsigned integers.
+**Arguments:** `inNumerator`, `inDenominator` — Unsigned numerator and denominator; `fract32_create` encodes their ratio as a 32-bit fraction.
+
+- [`number\fixed\fract32_create`](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3#L979) — Creates a fraction using unsigned integers.
 
 [All operator groups](../operators.en.md)

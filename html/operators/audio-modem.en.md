@@ -4,6 +4,8 @@ Data over audio — the Quiet library.
 
 [All operator groups](../operators.en.md)
 
+Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+
 Group: `audio\modem`.
 
 An audio modem carries byte frames as sound. A profile specifies modulation and coding parameters; the encoder accepts bytes and emits samples, while the decoder accepts samples and emits recovered frames. Both objects retain state between blocks.
@@ -24,47 +26,55 @@ An audio modem carries byte frames as sound. A profile specifies modulation and 
 
 Payload size and profile parameters define the frame. Supply data to the encoder, then retrieve the generated audio samples.
 
-- `audio\modem\constrained_write`
-- `audio\modem\demodulator_create`
-- `audio\modem\demodulator_destroy`
-- `audio\modem\demodulator_flush`
-- `audio\modem\demodulator_flush_symbol_len`
-- `audio\modem\demodulator_recv`
-- `audio\modem\encoder_fillsymbols`
-- `audio\modem\encoder_is_assembled`
-- `audio\modem\encoder_modem_create`
-- `audio\modem\encoder_ofdm_create`
-- `audio\modem\modulator_create`
-- `audio\modem\modulator_destroy`
-- `audio\modem\modulator_emit` — modulator_emit assumes that samples is large enough to store symbol_len * samples_per_symbol samples returns number of samples written to *samples
-- `audio\modem\modulator_flush`
-- `audio\modem\modulator_flush_sample_len`
-- `audio\modem\modulator_reset`
-- `audio\modem\modulator_sample_len`
-- `audio\modem\modulator_symbol_len`
-- `audio\modem\quiet_encoder_clamp_frame_len` — Clamp frame length to largest possible for sample length
-- `audio\modem\quiet_encoder_close`
-- `audio\modem\quiet_encoder_create`
-- `audio\modem\quiet_encoder_destroy`
-- `audio\modem\quiet_encoder_emit`
-- `audio\modem\quiet_encoder_get_frame_len` — Retrieve encoder frame length
-- `audio\modem\quiet_encoder_profile_file` — Get encoder profile from file
-- `audio\modem\quiet_encoder_profile_filename` — Get encoder profile from filename
-- `audio\modem\quiet_encoder_profile_str` — Get encoder profile from string
-- `audio\modem\quiet_encoder_sample_len`
-- `audio\modem\quiet_encoder_send` — Send a single frame
-- `audio\modem\quiet_encoder_set_blocking` — Set blocking mode of quiet_encoder_send
-- `audio\modem\quiet_encoder_set_emit_blocking` — Set blocking mode of quiet_encoder_emit
-- `audio\modem\quiet_encoder_set_emit_nonblocking` — Set nonblocking mode of quiet_encoder_emit
-- `audio\modem\quiet_encoder_set_nonblocking` — Set nonblocking mode of quiet_encoder_send
-- `audio\modem\ring_set_writer_blocking`
-- `audio\modem\ring_set_writer_nonblocking`
-- `audio\modem\ring_write`
-- `audio\modem\ring_write_partial`
-- `audio\modem\ring_write_partial_commit`
-- `audio\modem\ring_write_partial_init`
-- `audio\modem\ring_writer_lock`
-- `audio\modem\ring_writer_unlock`
+| Arguments | Meaning and use |
+| --- | --- |
+| `e`, `m`, `r`, `opt` | Encoder, modulator or ring buffer and transmission-profile settings. |
+| `src`, `src_len`, `dst`, `dest_len`, `buf`, `len`, `requested_length` | Payload byte buffers and their sizes/capacities; send submits bytes to the encoder. |
+| `symbols`, `symbol_len`, `samples`, `sample_len` | Modulation symbols, audio samples and their respective array sizes. |
+| `sample_rate` | Audio sample rate in Hz. |
+| `sec`, `nano` | Wait timeout: seconds and nanoseconds. |
+
+- [`audio\modem\constrained_write`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L747)
+- [`audio\modem\demodulator_create`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L818)
+- [`audio\modem\demodulator_destroy`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L830)
+- [`audio\modem\demodulator_flush`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L842)
+- [`audio\modem\demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L855)
+- [`audio\modem\demodulator_recv`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L867)
+- [`audio\modem\encoder_fillsymbols`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L882)
+- [`audio\modem\encoder_is_assembled`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L895)
+- [`audio\modem\encoder_modem_create`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L907)
+- [`audio\modem\encoder_ofdm_create`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L920)
+- [`audio\modem\modulator_create`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L933)
+- [`audio\modem\modulator_destroy`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L945)
+- [`audio\modem\modulator_emit`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L957) — modulator_emit assumes that samples is large enough to store symbol_len * samples_per_symbol samples returns number of samples written to *samples
+- [`audio\modem\modulator_flush`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L972)
+- [`audio\modem\modulator_flush_sample_len`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L985)
+- [`audio\modem\modulator_reset`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L997)
+- [`audio\modem\modulator_sample_len`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1009)
+- [`audio\modem\modulator_symbol_len`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1022)
+- [`audio\modem\quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1288) — Clamp frame length to largest possible for sample length
+- [`audio\modem\quiet_encoder_close`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1301)
+- [`audio\modem\quiet_encoder_create`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1313)
+- [`audio\modem\quiet_encoder_destroy`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1326)
+- [`audio\modem\quiet_encoder_emit`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1338)
+- [`audio\modem\quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1352) — Retrieve encoder frame length
+- [`audio\modem\quiet_encoder_profile_file`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1364) — Get encoder profile from file
+- [`audio\modem\quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1377) — Get encoder profile from filename
+- [`audio\modem\quiet_encoder_profile_str`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1390) — Get encoder profile from string
+- [`audio\modem\quiet_encoder_sample_len`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1403)
+- [`audio\modem\quiet_encoder_send`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1416) — Send a single frame
+- [`audio\modem\quiet_encoder_set_blocking`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1430) — Set blocking mode of quiet_encoder_send
+- [`audio\modem\quiet_encoder_set_emit_blocking`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1444) — Set blocking mode of quiet_encoder_emit
+- [`audio\modem\quiet_encoder_set_emit_nonblocking`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1458) — Set nonblocking mode of quiet_encoder_emit
+- [`audio\modem\quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1470) — Set nonblocking mode of quiet_encoder_send
+- [`audio\modem\ring_set_writer_blocking`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1697)
+- [`audio\modem\ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1711)
+- [`audio\modem\ring_write`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1723)
+- [`audio\modem\ring_write_partial`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1737)
+- [`audio\modem\ring_write_partial_commit`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1751)
+- [`audio\modem\ring_write_partial_init`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1763)
+- [`audio\modem\ring_writer_lock`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1776)
+- [`audio\modem\ring_writer_unlock`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1788)
 
 <a id="example-capi_c3ffab0581b752ae"></a>
 ### Example: `audio\modem\quiet_encoder_get_frame_len`
@@ -103,54 +113,70 @@ The example check expects: `64`.
 
 Feed successive portions of input audio to the same decoder. Read completed frames after enough samples have been processed.
 
-- `audio\modem\decoder_max_len`
-- `audio\modem\decoder_modem_create`
-- `audio\modem\decoder_ofdm_create`
-- `audio\modem\decoder_on_decode`
-- `audio\modem\quiet_decoder_checksum_fails`
-- `audio\modem\quiet_decoder_close`
-- `audio\modem\quiet_decoder_consume` — Feed received sound samples to decoder
-- `audio\modem\quiet_decoder_consume_stats` — Fetch stats from last call to quiet_decoder_consume
-- `audio\modem\quiet_decoder_create`
-- `audio\modem\quiet_decoder_destroy`
-- `audio\modem\quiet_decoder_disable_stats`
-- `audio\modem\quiet_decoder_enable_stats`
-- `audio\modem\quiet_decoder_flush` — Flush existing state through decoder
-- `audio\modem\quiet_decoder_frame_in_progress` — Check if a frame is likely being received
-- `audio\modem\quiet_decoder_profile_file` — Get decoder profile from file
-- `audio\modem\quiet_decoder_profile_filename` — Get decoder profile from filename
-- `audio\modem\quiet_decoder_profile_str` — Get decoder profile from string
-- `audio\modem\quiet_decoder_recv` — Try to receive a single frame
-- `audio\modem\quiet_decoder_recv_stats`
-- `audio\modem\quiet_decoder_set_blocking` — Set blocking mode of quiet_decoder_recv
-- `audio\modem\quiet_decoder_set_nonblocking` — Set nonblocking mode of quiet_decoder_recv
-- `audio\modem\quiet_decoder_set_stats_blocking`
-- `audio\modem\quiet_decoder_set_stats_nonblocking`
-- `audio\modem\ring_advance_reader`
-- `audio\modem\ring_read`
-- `audio\modem\ring_reader_lock`
-- `audio\modem\ring_reader_unlock`
-- `audio\modem\ring_set_reader_blocking`
-- `audio\modem\ring_set_reader_nonblocking`
+| Arguments | Meaning and use |
+| --- | --- |
+| `d`, `r`, `opt` | Decoder/ring buffer and reception-profile settings. |
+| `samplebuf`, `sample_len`, `sample_rate` | Input audio samples, their count and sample rate in Hz. |
+| `len`, `payload`, `payload_len` | Received-byte buffer, capacity or payload length. |
+| `header`, `header_valid`, `payload_valid`, `stats` | Header, validation flags and received-frame statistics. |
+| `sec`, `nano` | Wait timeout in seconds and nanoseconds. |
+
+- [`audio\modem\decoder_max_len`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L762)
+- [`audio\modem\decoder_modem_create`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L774)
+- [`audio\modem\decoder_ofdm_create`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L787)
+- [`audio\modem\decoder_on_decode`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L800)
+- [`audio\modem\quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1047)
+- [`audio\modem\quiet_decoder_close`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1059)
+- [`audio\modem\quiet_decoder_consume`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1071) — Feed received sound samples to decoder
+- [`audio\modem\quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1085) — Fetch stats from last call to quiet_decoder_consume
+- [`audio\modem\quiet_decoder_create`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1098)
+- [`audio\modem\quiet_decoder_destroy`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1111)
+- [`audio\modem\quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1123)
+- [`audio\modem\quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1135)
+- [`audio\modem\quiet_decoder_flush`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1147) — Flush existing state through decoder
+- [`audio\modem\quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1159) — Check if a frame is likely being received
+- [`audio\modem\quiet_decoder_profile_file`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1171) — Get decoder profile from file
+- [`audio\modem\quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1184) — Get decoder profile from filename
+- [`audio\modem\quiet_decoder_profile_str`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1197) — Get decoder profile from string
+- [`audio\modem\quiet_decoder_recv`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1210) — Try to receive a single frame
+- [`audio\modem\quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1224)
+- [`audio\modem\quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1236) — Set blocking mode of quiet_decoder_recv
+- [`audio\modem\quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1250) — Set nonblocking mode of quiet_decoder_recv
+- [`audio\modem\quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1262)
+- [`audio\modem\quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1276)
+- [`audio\modem\ring_advance_reader`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1544)
+- [`audio\modem\ring_read`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1633)
+- [`audio\modem\ring_reader_lock`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1647)
+- [`audio\modem\ring_reader_unlock`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1659)
+- [`audio\modem\ring_set_reader_blocking`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1671)
+- [`audio\modem\ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1685)
 
 <a id="purpose-framing"></a>
 ## Frames, synchronization and errors
 
-- `audio\modem\quiet_get_last_error` — Get last error set by libquiet
-- `audio\modem\quiet_set_last_error`
+**Arguments:** `err` — Error code to store; the no-argument getter returns the last error.
+
+- [`audio\modem\quiet_get_last_error`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1482) — Get last error set by libquiet
+- [`audio\modem\quiet_set_last_error`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1532)
 
 <a id="purpose-configuration"></a>
 ## Modem contexts and options
 
-- `audio\modem\ofdm_subcarriers_create`
-- `audio\modem\quiet_profile_keys_file` — Get list of profile keys from file
-- `audio\modem\quiet_profile_keys_filename` — Get list of profile keys from filename
-- `audio\modem\quiet_profile_keys_str` — Get list of profile keys from string
-- `audio\modem\ring_calculate_advance`
-- `audio\modem\ring_calculate_distance`
-- `audio\modem\ring_close`
-- `audio\modem\ring_create`
-- `audio\modem\ring_destroy`
-- `audio\modem\ring_is_closed`
+| Arguments | Meaning and use |
+| --- | --- |
+| `r`, `p`, `adv` | Ring buffer, available region and byte count for advancing a position. |
+| `src`, `dst`, `length` | Source/destination buffers and copy length in bytes. |
+| `f`, `fname`, `input`, `numkeys`, `opt` | Profile source, number of discovered keys and modem options. |
+
+- [`audio\modem\ofdm_subcarriers_create`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1035)
+- [`audio\modem\quiet_profile_keys_file`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1493) — Get list of profile keys from file
+- [`audio\modem\quiet_profile_keys_filename`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1506) — Get list of profile keys from filename
+- [`audio\modem\quiet_profile_keys_str`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1519) — Get list of profile keys from string
+- [`audio\modem\ring_calculate_advance`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1557)
+- [`audio\modem\ring_calculate_distance`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1571)
+- [`audio\modem\ring_close`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1585)
+- [`audio\modem\ring_create`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1597)
+- [`audio\modem\ring_destroy`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1609)
+- [`audio\modem\ring_is_closed`](../../docs/core_catalog/bindings/acoustic_quiet.lm3#L1621)
 
 [All operator groups](../operators.en.md)

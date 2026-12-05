@@ -4,6 +4,8 @@ Tessellation — the libtess2 library.
 
 [All operator groups](../operators.en.md)
 
+Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+
 Group: `geo\tessellation`.
 
 Tessellation turns contours into vertices and element indexes. Create a tessellator, add contours, choose the winding rule and output type, then read the vertex and element arrays before releasing the object.
@@ -17,17 +19,25 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
 `tessAddContour` accepts one contour, `tessTesselate` constructs the result, and `tessGetVertices` and `tessGetElements` expose its arrays. The selected tessellation type determines the element layout.
 
-- `geo\tessellation\tessAddContour` — tessAddContour() - Adds a contour to be tesselated.
-- `geo\tessellation\tessDeleteTess` — tessDeleteTess() - Deletes a tesselator.
-- `geo\tessellation\tessGetElementCount` — tessGetElementCount() - Returns number of elements in the the tesselated output.
-- `geo\tessellation\tessGetElements` — tessGetElements() - Returns pointer to the first element.
-- `geo\tessellation\tessGetStatus`
-- `geo\tessellation\tessGetVertexCount` — tessGetVertexCount() - Returns number of vertices in the tesselated output.
-- `geo\tessellation\tessGetVertexIndices` — tessGetVertexIndices() - Returns pointer to first vertex index.
-- `geo\tessellation\tessGetVertices` — tessGetVertices() - Returns pointer to first coordinate of first vertex.
-- `geo\tessellation\tessNewTess` — tessNewTess() - Creates a new tesselator.
-- `geo\tessellation\tessSetOption` — tessSetOption() - Toggles optional tessellation parameters
-- `geo\tessellation\tessTesselate` — tessTesselate() - tesselate contours.
+| Arguments | Meaning and use |
+| --- | --- |
+| `tess`, `alloc` | Tessellator state and optional allocation callbacks. |
+| `pointer`, `size`, `stride`, `count` | Input contour vertices: `size` is 2 or 3 coordinates per vertex, `stride` is bytes between vertices and `count` is vertex count. |
+| `windingRule`, `elementType`, `polySize` | Winding rule, output type and maximum output-polygon vertex count. |
+| `vertexSize`, `normal` | Output vertex coordinate count (2/3) and plane normal; a null pointer requests normal calculation. |
+| `option`, `value` | Algorithm option and 0/1 to disable/enable it. |
+
+- [`geo\tessellation\tessAddContour`](../../docs/core_catalog/bindings/text_hash_extra_libtess2.lm3#L108) — tessAddContour() - Adds a contour to be tesselated.
+- [`geo\tessellation\tessDeleteTess`](../../docs/core_catalog/bindings/text_hash_extra_libtess2.lm3#L124) — tessDeleteTess() - Deletes a tesselator.
+- [`geo\tessellation\tessGetElementCount`](../../docs/core_catalog/bindings/text_hash_extra_libtess2.lm3#L136) — tessGetElementCount() - Returns number of elements in the the tesselated output.
+- [`geo\tessellation\tessGetElements`](../../docs/core_catalog/bindings/text_hash_extra_libtess2.lm3#L148) — tessGetElements() - Returns pointer to the first element.
+- [`geo\tessellation\tessGetStatus`](../../docs/core_catalog/bindings/text_hash_extra_libtess2.lm3#L160)
+- [`geo\tessellation\tessGetVertexCount`](../../docs/core_catalog/bindings/text_hash_extra_libtess2.lm3#L172) — tessGetVertexCount() - Returns number of vertices in the tesselated output.
+- [`geo\tessellation\tessGetVertexIndices`](../../docs/core_catalog/bindings/text_hash_extra_libtess2.lm3#L184) — tessGetVertexIndices() - Returns pointer to first vertex index.
+- [`geo\tessellation\tessGetVertices`](../../docs/core_catalog/bindings/text_hash_extra_libtess2.lm3#L196) — tessGetVertices() - Returns pointer to first coordinate of first vertex.
+- [`geo\tessellation\tessNewTess`](../../docs/core_catalog/bindings/text_hash_extra_libtess2.lm3#L208) — tessNewTess() - Creates a new tesselator.
+- [`geo\tessellation\tessSetOption`](../../docs/core_catalog/bindings/text_hash_extra_libtess2.lm3#L220) — tessSetOption() - Toggles optional tessellation parameters
+- [`geo\tessellation\tessTesselate`](../../docs/core_catalog/bindings/text_hash_extra_libtess2.lm3#L234) — tessTesselate() - tesselate contours.
 
 <a id="example-capi_91d3e09bf582cb8b"></a>
 ### Example: `geo\tessellation\tessGetElementCount`

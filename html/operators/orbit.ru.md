@@ -4,6 +4,8 @@
 
 [Все группы операторов](../operators.ru.md)
 
+Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+
 Группа: `orbit`.
 
 Пара строк TLE задаёт элементы орбиты и эпоху. После разбора и инициализации SGP4 вычисляет положение и скорость для нужного времени; функции календаря и звёздного времени подготавливают временные аргументы.
@@ -20,16 +22,23 @@
 <a id="purpose-propagation"></a>
 ## Расчёт положения на орбите
 
-- `orbit\dpper`
-- `orbit\dscom`
-- `orbit\dsinit`
-- `orbit\dspace`
-- `orbit\getgravconst`
-- `orbit\gstime`
-- `orbit\initl`
-- `orbit\jday`
-- `orbit\sgp4`
-- `orbit\sgp4init`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `rec`, `satrec` | Подготовленное состояние SGP4 с элементами орбиты и выбранными гравитационными константами; вычисление обновляет рабочие поля. |
+| `tsince`, `tc` | Время относительно эпохи орбиты в минутах в процедурах распространения. |
+| `r`, `v` | Выходные массивы по три координаты: положение в km, скорость в km/s. |
+| `epoch`, `opsmode` | Эпоха и выбранный режим SGP4 при инициализации. |
+
+- [`orbit\dpper`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L137)
+- [`orbit\dscom`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L183)
+- [`orbit\dsinit`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L202)
+- [`orbit\dspace`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L216)
+- [`orbit\getgravconst`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L259)
+- [`orbit\gstime`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L127)
+- [`orbit\initl`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L272)
+- [`orbit\jday`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L285)
+- [`orbit\sgp4`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L331)
+- [`orbit\sgp4init`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L346)
 
 <a id="example-capi_321d925afa0ec545"></a>
 ### Пример: `orbit\gstime`
@@ -66,9 +75,16 @@ C99Help_orbits_sgp4\Examples\usage\run(2451545.0)
 <a id="purpose-elements"></a>
 ## Элементы орбиты и время
 
-- `orbit\getRV`
-- `orbit\getRVForDate`
-- `orbit\parseEpoch`
-- `orbit\parseLines`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `tle`, `line1`, `line2` | Структура орбиты и две строки TLE, из которых она заполняется. |
+| `minutesAfterEpoch`, `millisSince1970` | Момент вычисления: минуты после эпохи TLE либо миллисекунды после Unix epoch. |
+| `r`, `v` | Выходные массивы из трёх координат: km и km/s. |
+| `rec`, `str` | Состояние орбиты и текст эпохи TLE для `parseEpoch`. |
+
+- [`orbit\getRV`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L229)
+- [`orbit\getRVForDate`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L244)
+- [`orbit\parseEpoch`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L304)
+- [`orbit\parseLines`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L317)
 
 [Все группы операторов](../operators.ru.md)

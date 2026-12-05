@@ -688,9 +688,13 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 <a id="adapter-use"></a>
 ## Calling through adapters
 
-An adapter defines the LMX arguments, result and ownership requirements for a native function. Each section links to its help, adapters and operation catalog; these files open in the same reader as source text.
+A method name in a list links to its definition in the file from the Adapters column. The reader opens the source at the corresponding line. Each list starts with argument explanations: what to pass, where results are written and which units sizes use.
 
-The examples use a prepared CallRequest with the native arguments described beside the listing. Direct scalar adapters accept their declared arguments. Keep buffers, resources and callbacks alive for the required duration.
+Tables retain native parameter names. A `C99Typed_*` definition adds the `arg_` prefix: for example, `key` becomes `arg_key`, and `arg1` becomes `arg_arg1`. Direct adapters, `C99Direct_*`, retain names without this prefix. Where the original declaration supplies only types, the meaning of `arg1`, `arg2` and later positions is explained for the specific method. Each adapter field’s type defines the argument’s LMX representation.
+
+`C99Typed_*` also takes `context`, the prepared call environment with selected conversions and resources. A native function’s own `ctx` or `context` parameter is passed separately as `arg_ctx` or `arg_context`. The typed adapter returns `BridgeData\CallResult`: `ok` reports adapter success, `value` contains the function’s return value and `error` describes a failure. Native output parameters write to the supplied result destinations.
+
+In the examples, `C99Calls_*` takes a prepared `CallRequest` containing `context` and an `arguments` array. Direct adapters, `C99Direct_*`, take their declared arguments and return the result directly. Keep buffers, resources and callbacks alive for the duration specified by the method; provide the required storage for output buffers beforehand.
 
 [Adapter contracts](../docs/core_catalog/CATALOG_FORMAT.ru.md) · [Examples and request layout](../docs/core_catalog/help/FORMAT.md) · [Standard-method catalog](../docs/core_catalog/core/inventory.lmx)
 

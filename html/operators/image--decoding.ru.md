@@ -4,6 +4,8 @@
 
 [Все группы операторов](../operators.ru.md) · [Изображения](image.ru.md)
 
+Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+
 Группа: `image`.
 
 | Библиотека | Справка | Адаптеры | Что делает |
@@ -29,66 +31,108 @@
 <a id="family-decoding-decoder"></a>
 ### Подготовка декодера и сведения о результате
 
-- `image\WebPAnimDecoderDelete`
-- `image\WebPAnimDecoderGetInfo`
-- `image\WebPAnimDecoderNew`
-- `image\WebPAnimDecoderNewInternal`
-- `image\WebPAnimDecoderReset`
-- `image\WebPGetFeatures`
-- `image\WebPGetFeaturesInternal`
-- `image\WebPGetInfo`
-- `image\WebPIDecGetRGB`
-- `image\WebPIDecGetYUV`
-- `image\WebPIDecGetYUVA`
-- `image\stbi_zlib_decode_malloc_guesssize_headerflag`
-- `image\stbi_zlib_decode_noheader_buffer`
-- `image\stbi_zlib_decode_noheader_malloc`
+**Аргументы**
+
+| Параметры | Назначение и использование |
+| --- | --- |
+| `dec`, `idec`, `dec_options`, `info`, `features` | Состояние декодера, его настройки или выходное описание изображения. Метод Init готовит настройки, Decode читает подготовленное состояние. |
+| `data`, `data_size`, `buffer`, `len`, `ibuffer`, `ilen` | Входные закодированные байты и их длина. У spng_decode_image/row len задаёт ёмкость выходной памяти; spng_decoded_image_size записывает туда требуемый размер. |
+| `outlen`, `obuffer`, `olen`, `u`, `v`, `a` | Результат декодирования: готовый буфер либо выходной указатель на выделенную память. *_size и olen у Into/New ограничивают доступную память в байтах; outsize/outlen возвращают размер выделенного результата. |
+| `width`, `height` | Ширина и высота в пикселях: чтение сведений/декодирование заполняет их; cp_load_blank получает требуемый размер пустого изображения. |
+| `stride`, `uv_stride`, `a_stride` | Шаг строки пикселей или отдельной плоскости в байтах. GetRGB/GetYUV возвращает шаг вместе с адресами готового результата; Into/New принимает шаг предоставленной памяти. |
+| `initial_size`, `parse_header` | Начальная ёмкость выделяемого буфера и признак наличия заголовка zlib. |
+| `last_y` | Количество уже декодированных строк, доступных через текущий выходной буфер. |
+| `webp_data` | Описание входного массива байтов WebP-анимации. |
+| `arg1`, `arg2`, `arg3`, `arg4` | У WebPAnimDecoderNewInternal: данные WebP, настройки, версия ABI. У WebPGetFeaturesInternal: входные байты, их длина, выходные характеристики, версия ABI — в порядке arg1…arg4. |
+
+- [`image\WebPAnimDecoderDelete`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1439)
+- [`image\WebPAnimDecoderGetInfo`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1463)
+- [`image\WebPAnimDecoderNew`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1502)
+- [`image\WebPAnimDecoderNewInternal`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1515)
+- [`image\WebPAnimDecoderReset`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1554)
+- [`image\WebPGetFeatures`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2375)
+- [`image\WebPGetFeaturesInternal`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2389)
+- [`image\WebPGetInfo`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2404)
+- [`image\WebPIDecGetRGB`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2433)
+- [`image\WebPIDecGetYUV`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2449)
+- [`image\WebPIDecGetYUVA`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2468)
+- [`image\stbi_zlib_decode_malloc_guesssize_headerflag`](../../docs/core_catalog/bindings/base_stb.lm3#L4323)
+- [`image\stbi_zlib_decode_noheader_buffer`](../../docs/core_catalog/bindings/base_stb.lm3#L4339)
+- [`image\stbi_zlib_decode_noheader_malloc`](../../docs/core_catalog/bindings/base_stb.lm3#L4354)
 
 <a id="family-decoding-incremental"></a>
 ### Чтение кадрами и порциями
 
-- `image\WebPAnimDecoderGetNext`
-- `image\WebPAnimDecoderHasMoreFrames`
-- `image\WebPIAppend`
-- `image\WebPIDecode`
-- `image\WebPIDecodedArea`
-- `image\WebPIDelete`
-- `image\WebPINewDecoder`
-- `image\WebPINewRGB`
-- `image\WebPINewYUV`
-- `image\WebPINewYUVA`
-- `image\WebPIUpdate`
-- `image\WebPInitDecBuffer`
-- `image\WebPInitDecBufferInternal`
-- `image\WebPInitDecoderConfig`
-- `image\WebPInitDecoderConfigInternal`
-- `image\WebPIsAlphaMode`
-- `image\WebPIsPremultipliedMode`
-- `image\WebPIsRGBMode`
-- `image\spng_decode_row`
-- `image\spng_decode_scanline`
-- `image\stbi_load_gif_from_memory`
+**Аргументы**
+
+| Параметры | Назначение и использование |
+| --- | --- |
+| `output_buffer` | В WebPINewDecoder — описание WebPDecBuffer; в WebPINewRGB — память пикселей с указанными ёмкостью и шагом строки. |
+| `ctx`, `dec`, `idec`, `config` | Состояние декодера, его настройки или выходное описание изображения. Метод Init готовит настройки, Decode читает подготовленное состояние. |
+| `data`, `data_size` | Для Append — новая порция байтов; для Update — весь доступный префикс потока. data_size задаёт его текущую длину. |
+| `buffer`, `len` | Для stbi_load_gif_from_memory — входные байты GIF и длина. WebPInitDecBuffer инициализирует описание buffer; у spng_decode_row/scanline len — ёмкость выходной строки. |
+| `buf`, `timestamp` | WebPAnimDecoderGetNext возвращает адрес кадра и время конца его показа в миллисекундах. Буфер принадлежит декодеру. |
+| `left`, `top`, `width`, `height` | Выходные положение и размеры уже декодированной области. |
+| `x`, `y`, `z`, `delays`, `comp`, `req_comp` | У stbi_load_gif_from_memory: выходные ширина, высота, число кадров и задержки кадров в миллисекундах; comp сообщает исходные каналы, req_comp выбирает выходные. |
+| `out`, `output_buffer_size`, `luma`, `luma_size`, `u`, `u_size`, `v`, `v_size`, `a`, `a_size` | Результат декодирования: готовый буфер либо выходной указатель на выделенную память. *_size и olen у Into/New ограничивают доступную память в байтах; outsize/outlen возвращают размер выделенного результата. |
+| `csp`, `mode` | Число/состав каналов результата. У stbi channels_in_file/comp возвращает число каналов исходного файла, desired_channels/req_comp выбирает выход; bitdepth задаёт биты компонента. |
+| `output_stride`, `luma_stride`, `u_stride`, `v_stride`, `a_stride` | Шаг строки пикселей или отдельной плоскости в байтах. GetRGB/GetYUV возвращает шаг вместе с адресами готового результата; Into/New принимает шаг предоставленной памяти. |
+| `arg1`, `arg2` | У WebPInitDecBufferInternal/WebPInitDecoderConfigInternal: arg1 — заполняемое описание буфера/конфигурации, arg2 — версия ABI декодера. |
+
+- [`image\WebPAnimDecoderGetNext`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1476)
+- [`image\WebPAnimDecoderHasMoreFrames`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1490)
+- [`image\WebPIAppend`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2419)
+- [`image\WebPIDecode`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2489)
+- [`image\WebPIDecodedArea`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2503)
+- [`image\WebPIDelete`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2519)
+- [`image\WebPINewDecoder`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2531)
+- [`image\WebPINewRGB`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2543)
+- [`image\WebPINewYUV`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2558)
+- [`image\WebPINewYUVA`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2578)
+- [`image\WebPIUpdate`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2601)
+- [`image\WebPInitDecBuffer`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2615)
+- [`image\WebPInitDecBufferInternal`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2627)
+- [`image\WebPInitDecoderConfig`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2640)
+- [`image\WebPInitDecoderConfigInternal`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2652)
+- [`image\WebPIsAlphaMode`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2665)
+- [`image\WebPIsPremultipliedMode`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2677)
+- [`image\WebPIsRGBMode`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2689)
+- [`image\spng_decode_row`](../../docs/core_catalog/bindings/graphics_libspng.lm3#L650)
+- [`image\spng_decode_scanline`](../../docs/core_catalog/bindings/graphics_libspng.lm3#L664)
+- [`image\stbi_load_gif_from_memory`](../../docs/core_catalog/bindings/base_stb.lm3#L3835)
 
 <a id="family-decoding-files"></a>
 ### Чтение из файла или потока
 
-- `image\SDL_LoadBMP` — Загрузить изображение BMP из файла.
-- `image\SDL_LoadBMP_IO` — Загрузить изображение BMP из потока SDL с поддержкой изменения позиции.
-- `image\SDL_LoadPNG` — Загрузить изображение PNG из файла.
-- `image\SDL_LoadPNG_IO` — Загрузить изображение PNG из потока SDL с поддержкой изменения позиции.
-- `image\SDL_LoadSurface` — Загрузить изображение BMP или PNG из файла.
-- `image\SDL_LoadSurface_IO` — Загрузить изображение BMP или PNG из потока SDL с поддержкой изменения позиции.
-- `image\jd_prepare`
-- `image\lodepng_decode24_file`
-- `image\lodepng_decode32_file`
-- `image\lodepng_decode_file`
-- `image\lodepng_load_file`
-- `image\stbi_load_16_from_callbacks`
-- `image\stbi_load_from_callbacks`
-- `image\stbi_load_from_file`
-- `image\stbi_load_from_file_16`
-- `image\stbi_loadf_from_callbacks`
-- `image\stbi_loadf_from_file`
+**Аргументы**
+
+| Параметры | Назначение и использование |
+| --- | --- |
+| `f`, `file`, `filename`, `src`, `clbk`, `user`, `closeio` | Файл, поток или callbacks чтения; user передаётся callbacks, closeio задаёт закрытие потока после загрузки. |
+| `jd` | Состояние декодера, его настройки или выходное описание изображения. Метод Init готовит настройки, Decode читает подготовленное состояние. |
+| `out`, `outsize` | Результат декодирования: готовый буфер либо выходной указатель на выделенную память. *_size и olen у Into/New ограничивают доступную память в байтах; outsize/outlen возвращают размер выделенного результата. |
+| `w`, `h` | Ширина и высота в пикселях: чтение сведений/декодирование заполняет их; cp_load_blank получает требуемый размер пустого изображения. |
+| `channels_in_file`, `desired_channels`, `bitdepth`, `colortype` | Число/состав каналов результата. У stbi channels_in_file/comp возвращает число каналов исходного файла, desired_channels/req_comp выбирает выход; bitdepth задаёт биты компонента. |
+| `x`, `y` | Выходные размеры изображения в stbi_load*. |
+| `infunc`, `dev`, `pool`, `sz_pool` | Callback чтения JPEG, его контекст и рабочая память с размером в байтах. pool сохраняется на время работы декодера jd. |
+
+- [`image\SDL_LoadBMP`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51459) — Загрузить изображение BMP из файла.
+- [`image\SDL_LoadBMP_IO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51471) — Загрузить изображение BMP из потока SDL с поддержкой изменения позиции.
+- [`image\SDL_LoadPNG`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51550) — Загрузить изображение PNG из файла.
+- [`image\SDL_LoadPNG_IO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51562) — Загрузить изображение PNG из потока SDL с поддержкой изменения позиции.
+- [`image\SDL_LoadSurface`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51575) — Загрузить изображение BMP или PNG из файла.
+- [`image\SDL_LoadSurface_IO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51587) — Загрузить изображение BMP или PNG из потока SDL с поддержкой изменения позиции.
+- [`image\jd_prepare`](../../docs/core_catalog/bindings/graphics_tjpgdec.lm3#L41)
+- [`image\lodepng_decode24_file`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1142)
+- [`image\lodepng_decode32_file`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1173)
+- [`image\lodepng_decode_file`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1188)
+- [`image\lodepng_load_file`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1586)
+- [`image\stbi_load_16_from_callbacks`](../../docs/core_catalog/bindings/base_stb.lm3#L3735)
+- [`image\stbi_load_from_callbacks`](../../docs/core_catalog/bindings/base_stb.lm3#L3769)
+- [`image\stbi_load_from_file`](../../docs/core_catalog/bindings/base_stb.lm3#L3786)
+- [`image\stbi_load_from_file_16`](../../docs/core_catalog/bindings/base_stb.lm3#L3802)
+- [`image\stbi_loadf_from_callbacks`](../../docs/core_catalog/bindings/base_stb.lm3#L3870)
+- [`image\stbi_loadf_from_file`](../../docs/core_catalog/bindings/base_stb.lm3#L3887)
 
 <a id="example-capi_2d369764c2d816c7"></a>
 #### Пример: `image\jd_prepare`
@@ -129,61 +173,80 @@ Examples:
 <a id="family-decoding-memory"></a>
 ### Декодирование памяти и чтение пикселей
 
-- `image\SDL_ReadSurfacePixel` — Прочитать один пиксель поверхности.
-- `image\SDL_ReadSurfacePixelFloat` — Прочитать один пиксель поверхности.
-- `image\WebPAnimDecoderGetDemuxer`
-- `image\WebPAnimDecoderOptionsInit`
-- `image\WebPAnimDecoderOptionsInitInternal`
-- `image\WebPDecode`
-- `image\WebPDecodeARGB`
-- `image\WebPDecodeARGBInto`
-- `image\WebPDecodeBGR`
-- `image\WebPDecodeBGRA`
-- `image\WebPDecodeBGRAInto`
-- `image\WebPDecodeBGRInto`
-- `image\WebPDecodeRGB`
-- `image\WebPDecodeRGBA`
-- `image\WebPDecodeRGBAInto`
-- `image\WebPDecodeRGBInto`
-- `image\WebPDecodeYUV`
-- `image\WebPDecodeYUVInto` — Декодировать WebP в YUV непосредственно в заранее выделенные буферы яркости и цветности.
-- `image\WebPGetDecoderVersion`
-- `image\WebPValidateDecoderConfig`
-- `image\bmp_decode`
-- `image\bmp_decode_trans` — Декодировать BMP с ограниченной прозрачностью.
-- `image\cp_inflate`
-- `image\cp_load_blank`
-- `image\cp_load_indexed_png`
-- `image\cp_load_indexed_png_mem`
-- `image\cp_load_png`
-- `image\cp_load_png_mem`
-- `image\cp_load_png_wh`
-- `image\jd_decomp`
-- `image\lodepng_decode`
-- `image\lodepng_decode24`
-- `image\lodepng_decode32`
-- `image\lodepng_decode_memory`
-- `image\lodepng_decoder_settings_init`
-- `image\lodepng_inflate`
-- `image\njDecode`
-- `image\nsgif_frame_decode` — Декодировать кадр GIF.
-- `image\qoi_decode`
-- `image\spng_decode_chunks`
-- `image\spng_decode_image`
-- `image\spng_decoded_image_size`
-- `image\stbi_load`
-- `image\stbi_load_16`
-- `image\stbi_load_16_from_memory`
-- `image\stbi_load_from_memory`
-- `image\stbi_loadf`
-- `image\stbi_loadf_from_memory`
-- `image\stbi_set_flip_vertically_on_load`
-- `image\stbi_set_flip_vertically_on_load_thread`
-- `image\stbi_set_unpremultiply_on_load`
-- `image\stbi_set_unpremultiply_on_load_thread`
-- `image\stbi_zlib_decode_buffer`
-- `image\stbi_zlib_decode_malloc`
-- `image\stbi_zlib_decode_malloc_guesssize`
+**Аргументы**
+
+| Параметры | Назначение и использование |
+| --- | --- |
+| `ctx`, `state`, `dec`, `jd`, `bmp`, `gif`, `config`, `dec_options`, `desc`, `settings` | Состояние декодера, его настройки или выходное описание изображения. Метод Init готовит настройки, Decode читает подготовленное состояние. |
+| `data`, `data_size`, `buffer`, `len`, `in`, `insize`, `ibuffer`, `ilen`, `jpeg`, `png_data`, `png_length`, `in_bytes`, `size` | Входные закодированные байты и их длина. У spng_decode_image/row len задаёт ёмкость выходной памяти; spng_decoded_image_size записывает туда требуемый размер. |
+| `out`, `outsize`, `outlen`, `obuffer`, `olen`, `output_buffer`, `output_buffer_size`, `out_bytes`, `luma`, `luma_size`, `u`, `u_size`, `v`, `v_size`, `a`, `bitmap` | Результат декодирования: готовый буфер либо выходной указатель на выделенную память. *_size и olen у Into/New ограничивают доступную память в байтах; outsize/outlen возвращают размер выделенного результата. |
+| `width`, `height`, `w`, `h` | Ширина и высота в пикселях: чтение сведений/декодирование заполняет их; cp_load_blank получает требуемый размер пустого изображения. |
+| `channels`, `channels_in_file`, `desired_channels`, `bitdepth`, `colortype`, `fmt` | Число/состав каналов результата. У stbi channels_in_file/comp возвращает число каналов исходного файла, desired_channels/req_comp выбирает выход; bitdepth задаёт биты компонента. |
+| `stride`, `output_stride`, `luma_stride`, `u_stride`, `v_stride`, `uv_stride` | Шаг строки пикселей или отдельной плоскости в байтах. GetRGB/GetYUV возвращает шаг вместе с адресами готового результата; Into/New принимает шаг предоставленной памяти. |
+| `filename`, `file_name` | Файл, поток или callbacks чтения; user передаётся callbacks, closeio задаёт закрытие потока после загрузки. |
+| `initial_size` | Начальная ёмкость выделяемого буфера и признак наличия заголовка zlib. |
+| `surface`, `r`, `g`, `b` | Поверхность SDL и выходные компоненты прочитанного пикселя; параметр a получает alpha. |
+| `x`, `y` | В SDL_ReadSurfacePixel — координаты читаемого пикселя; в stbi_load* — выходные ширина и высота изображения. |
+| `frame`, `transparent_colour` | Номер декодируемого кадра GIF или цвет, используемый для прозрачных пикселей BMP. |
+| `outfunc`, `scale` | Callback вывода JPEG-блоков и коэффициент уменьшения декодируемого изображения. |
+| `flags`, `flag_true_if_should_flip`, `flag_true_if_should_unpremultiply` | Флаги декодирования и включение вертикального отражения/снятия premultiplied alpha в stb_image. |
+| `arg1`, `arg2` | У WebPAnimDecoderOptionsInitInternal: arg1 — заполняемые настройки анимации, arg2 — версия ABI. |
+
+- [`image\SDL_ReadSurfacePixel`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52703) — Прочитать один пиксель поверхности.
+- [`image\SDL_ReadSurfacePixelFloat`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52721) — Прочитать один пиксель поверхности.
+- [`image\WebPAnimDecoderGetDemuxer`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1451)
+- [`image\WebPAnimDecoderOptionsInit`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1529)
+- [`image\WebPAnimDecoderOptionsInitInternal`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1541)
+- [`image\WebPDecode`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1830)
+- [`image\WebPDecodeARGB`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1844)
+- [`image\WebPDecodeARGBInto`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1859)
+- [`image\WebPDecodeBGR`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1875)
+- [`image\WebPDecodeBGRA`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1890)
+- [`image\WebPDecodeBGRAInto`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1905)
+- [`image\WebPDecodeBGRInto`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1921)
+- [`image\WebPDecodeRGB`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1937)
+- [`image\WebPDecodeRGBA`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1952)
+- [`image\WebPDecodeRGBAInto`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1967)
+- [`image\WebPDecodeRGBInto`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1983)
+- [`image\WebPDecodeYUV`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1999)
+- [`image\WebPDecodeYUVInto`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2018) — Декодировать WebP в YUV непосредственно в заранее выделенные буферы яркости и цветности.
+- [`image\WebPGetDecoderVersion`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1307)
+- [`image\WebPValidateDecoderConfig`](../../docs/core_catalog/bindings/media_libwebp.lm3#L3332)
+- [`image\bmp_decode`](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.lm3#L117)
+- [`image\bmp_decode_trans`](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.lm3#L129) — Декодировать BMP с ограниченной прозрачностью.
+- [`image\cp_inflate`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L218)
+- [`image\cp_load_blank`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L233)
+- [`image\cp_load_indexed_png`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L246)
+- [`image\cp_load_indexed_png_mem`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L258)
+- [`image\cp_load_png`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L271)
+- [`image\cp_load_png_mem`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L283)
+- [`image\cp_load_png_wh`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L296)
+- [`image\jd_decomp`](../../docs/core_catalog/bindings/graphics_tjpgdec.lm3#L27)
+- [`image\lodepng_decode`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1109)
+- [`image\lodepng_decode24`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1126)
+- [`image\lodepng_decode32`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1157)
+- [`image\lodepng_decode_memory`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1205)
+- [`image\lodepng_decoder_settings_init`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1223)
+- [`image\lodepng_inflate`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1466)
+- [`image\njDecode`](../../docs/core_catalog/bindings/graphics_nanojpeg.lm3#L81)
+- [`image\nsgif_frame_decode`](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3#L187) — Декодировать кадр GIF.
+- [`image\qoi_decode`](../../docs/core_catalog/bindings/graphics_qoi.lm3#L45)
+- [`image\spng_decode_chunks`](../../docs/core_catalog/bindings/graphics_libspng.lm3#L622)
+- [`image\spng_decode_image`](../../docs/core_catalog/bindings/graphics_libspng.lm3#L634)
+- [`image\spng_decoded_image_size`](../../docs/core_catalog/bindings/graphics_libspng.lm3#L678)
+- [`image\stbi_load`](../../docs/core_catalog/bindings/base_stb.lm3#L3703)
+- [`image\stbi_load_16`](../../docs/core_catalog/bindings/base_stb.lm3#L3719)
+- [`image\stbi_load_16_from_memory`](../../docs/core_catalog/bindings/base_stb.lm3#L3752)
+- [`image\stbi_load_from_memory`](../../docs/core_catalog/bindings/base_stb.lm3#L3818)
+- [`image\stbi_loadf`](../../docs/core_catalog/bindings/base_stb.lm3#L3854)
+- [`image\stbi_loadf_from_memory`](../../docs/core_catalog/bindings/base_stb.lm3#L3903)
+- [`image\stbi_set_flip_vertically_on_load`](../../docs/core_catalog/bindings/base_stb.lm3#L3920)
+- [`image\stbi_set_flip_vertically_on_load_thread`](../../docs/core_catalog/bindings/base_stb.lm3#L3932)
+- [`image\stbi_set_unpremultiply_on_load`](../../docs/core_catalog/bindings/base_stb.lm3#L3944)
+- [`image\stbi_set_unpremultiply_on_load_thread`](../../docs/core_catalog/bindings/base_stb.lm3#L3956)
+- [`image\stbi_zlib_decode_buffer`](../../docs/core_catalog/bindings/base_stb.lm3#L4279)
+- [`image\stbi_zlib_decode_malloc`](../../docs/core_catalog/bindings/base_stb.lm3#L4294)
+- [`image\stbi_zlib_decode_malloc_guesssize`](../../docs/core_catalog/bindings/base_stb.lm3#L4308)
 
 <a id="example-capi_b4fa37c89c11a23d"></a>
 #### Пример: `image\WebPGetDecoderVersion`
@@ -306,10 +369,20 @@ Examples:
 <a id="family-decoding-container"></a>
 ### Подготовка изображения и освобождение буфера
 
-- `image\WebPFreeDecBuffer`
-- `image\bmp_analyse` — Проанализировать BMP перед декодированием.
-- `image\gd_open_gif`
-- `image\ico_analyse` — Проанализировать ICO перед декодированием.
-- `image\qoi_read`
+**Аргументы**
+
+| Параметры | Назначение и использование |
+| --- | --- |
+| `bmp`, `ico` | Описание BMP либо контейнера ICO, заполняемое анализом входных данных. |
+| `data`, `size` | Входные байты BMP/ICO и их длина. |
+| `fname`, `filename` | Имя загружаемого файла GIF/QOI. |
+| `desc`, `channels` | Выходное описание QOI и требуемое число цветовых каналов. |
+| `buffer` | Описание декодированного буфера WebP, память которого освобождает WebPFreeDecBuffer. |
+
+- [`image\WebPFreeDecBuffer`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2363)
+- [`image\bmp_analyse`](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.lm3#L90) — Проанализировать BMP перед декодированием.
+- [`image\gd_open_gif`](../../docs/core_catalog/bindings/graphics_gifdec.lm3#L100)
+- [`image\ico_analyse`](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.lm3#L154) — Проанализировать ICO перед декодированием.
+- [`image\qoi_read`](../../docs/core_catalog/bindings/graphics_qoi.lm3#L74)
 
 [Все группы операторов](../operators.ru.md) · [Изображения](image.ru.md)

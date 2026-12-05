@@ -4,6 +4,8 @@
 
 [Все группы операторов](../operators.ru.md)
 
+Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+
 Группа: `control`.
 
 PID-регулятор хранит состояние между измерениями. Задайте коэффициенты, период `T` и ограничения, вызовите `PIDController_Init`, затем передавайте заданное и измеренное значения в `PIDController_Update` на каждом шаге.
@@ -17,8 +19,13 @@ PID-регулятор хранит состояние между измерен
 
 `Init` обнуляет накопленный интеграл, историю измерений и выход. `Update` вычисляет ошибку `setpoint − measurement`, обновляет состояние и возвращает управляющее воздействие.
 
-- `control\PIDController_Init`
-- `control\PIDController_Update`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `pid` | Состояние PID. До первого обновления задают `Kp`, `Ki`, `Kd`, период `T` в секундах и ограничения выхода/интегратора. |
+| `setpoint`, `measurement` | Желаемое и измеренное значения; ошибка вычисляется как `setpoint − measurement`, результат — новое управление. |
+
+- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control_extra_pid.lm3#L27)
+- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control_extra_pid.lm3#L39)
 
 <a id="example-capi_939f3e869425716a"></a>
 ### Пример: `control\PIDController_Update`

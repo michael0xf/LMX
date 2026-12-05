@@ -4,6 +4,8 @@
 
 [Все группы операторов](../operators.ru.md)
 
+Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+
 Группа: `document\json`.
 
 | Библиотека | Справка | Адаптеры | Что делает |
@@ -32,19 +34,24 @@
 
 Jansson и cJSON строят дерево значений. jsmn выдаёт токены со смещениями в исходном тексте; этот текст должен сохраняться при чтении токенов. NCJ обслуживает JSON-представление внутри netCDF.
 
-- `document\json\NCJparse`
-- `document\json\NCJparsen`
-- `document\json\cJSON_Parse`
-- `document\json\cJSON_ParseWithLength`
-- `document\json\cJSON_ParseWithLengthOpts`
-- `document\json\cJSON_ParseWithOpts`
-- `document\json\jsmn_parse`
-- `document\json\json_load_callback`
-- `document\json\json_load_file`
-- `document\json\json_loadb`
-- `document\json\json_loadf`
-- `document\json\json_loadfd`
-- `document\json\json_loads`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `value`, `input`, `text`, `len`, `buffer_length`, `require_null_terminated`, `return_parse_end`, `js` | Текст JSON и его длина; return_parse_end получает место остановки, require_null_terminated требует конец строки после JSON. Jsmn использует parser и предоставленный массив tokens ёмкости num_tokens. |
+| `flags`, `error`, `buffer`, `buflen`, `callback`, `data`, `path` | Режим разбора/вывода, диагностическая ошибка и текстовый буфер либо callback. Jansson callback получает пользовательское data; output/textp получает выделенный текст там, где это предусмотрено. |
+
+- [`document\json\NCJparse`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4867)
+- [`document\json\NCJparsen`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4881)
+- [`document\json\cJSON_Parse`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1786)
+- [`document\json\cJSON_ParseWithLength`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1798)
+- [`document\json\cJSON_ParseWithLengthOpts`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1811)
+- [`document\json\cJSON_ParseWithOpts`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1826)
+- [`document\json\jsmn_parse`](../../docs/core_catalog/bindings/systems_jsmn.lm3#L39)
+- [`document\json\json_load_callback`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1317)
+- [`document\json\json_load_file`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1332)
+- [`document\json\json_loadb`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1346)
+- [`document\json\json_loadf`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1361)
+- [`document\json\json_loadfd`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1375)
+- [`document\json\json_loads`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1389)
 
 <a id="example-capi_b68087f984a35ebb"></a>
 ### Пример: `document\json\jsmn_parse`
@@ -88,107 +95,129 @@ Examples:
 
 ### Создание и заполнение объекта
 
-- `document\json\cJSONUtils_SortObject`
-- `document\json\cJSON_AddArrayToObject`
-- `document\json\cJSON_AddBoolToObject`
-- `document\json\cJSON_AddFalseToObject`
-- `document\json\cJSON_AddItemReferenceToObject`
-- `document\json\cJSON_AddItemToObject`
-- `document\json\cJSON_AddItemToObjectCS`
-- `document\json\cJSON_AddNullToObject`
-- `document\json\cJSON_AddNumberToObject`
-- `document\json\cJSON_AddObjectToObject`
-- `document\json\cJSON_AddRawToObject`
-- `document\json\cJSON_AddStringToObject`
-- `document\json\cJSON_AddTrueToObject`
-- `document\json\cJSON_CreateObject`
-- `document\json\cJSON_CreateObjectReference`
-- `document\json\cJSON_DeleteItemFromObject`
-- `document\json\cJSON_DetachItemFromObject`
-- `document\json\cJSON_IsObject`
-- `document\json\cJSON_ReplaceItemInObject`
-- `document\json\json_object`
-- `document\json\json_object_set`
-- `document\json\json_object_set_new`
-- `document\json\json_object_set_new_nocheck`
-- `document\json\json_object_set_nocheck`
-- `document\json\json_object_setn`
-- `document\json\json_object_setn_new`
-- `document\json\json_object_setn_new_nocheck`
-- `document\json\json_object_setn_nocheck`
-- `document\json\json_object_update`
-- `document\json\json_object_update_existing`
-- `document\json\json_object_update_existing_new`
-- `document\json\json_object_update_missing`
-- `document\json\json_object_update_missing_new`
-- `document\json\json_object_update_new`
-- `document\json\json_object_update_recursive`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `object`, `value`, `item`, `child`, `newitem` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
+| `name`, `key`, `string`, `key_len` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
+| `number`, `boolean`, `raw` | Скалярное значение, исходный текст или массив значений для создания JSON. Sort в NCJ обозначает разновидность JSON-узла. |
+
+- [`document\json\cJSONUtils_SortObject`](../../docs/core_catalog/bindings/systems_cjson.lm3#L995)
+- [`document\json\cJSON_AddArrayToObject`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1019)
+- [`document\json\cJSON_AddBoolToObject`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1032)
+- [`document\json\cJSON_AddFalseToObject`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1046)
+- [`document\json\cJSON_AddItemReferenceToObject`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1072)
+- [`document\json\cJSON_AddItemToObject`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1099)
+- [`document\json\cJSON_AddItemToObjectCS`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1113)
+- [`document\json\cJSON_AddNullToObject`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1127)
+- [`document\json\cJSON_AddNumberToObject`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1140)
+- [`document\json\cJSON_AddObjectToObject`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1154)
+- [`document\json\cJSON_AddRawToObject`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1167)
+- [`document\json\cJSON_AddStringToObject`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1181)
+- [`document\json\cJSON_AddTrueToObject`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1195)
+- [`document\json\cJSON_CreateObject`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1330)
+- [`document\json\cJSON_CreateObjectReference`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1341)
+- [`document\json\cJSON_DeleteItemFromObject`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1438)
+- [`document\json\cJSON_DetachItemFromObject`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1477)
+- [`document\json\cJSON_IsObject`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1726)
+- [`document\json\cJSON_ReplaceItemInObject`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1907)
+- [`document\json\json_object`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1426)
+- [`document\json\json_object_set`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1617)
+- [`document\json\json_object_set_new`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1631)
+- [`document\json\json_object_set_new_nocheck`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1645)
+- [`document\json\json_object_set_nocheck`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1659)
+- [`document\json\json_object_setn`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1673)
+- [`document\json\json_object_setn_new`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1688)
+- [`document\json\json_object_setn_new_nocheck`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1703)
+- [`document\json\json_object_setn_nocheck`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1718)
+- [`document\json\json_object_update`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1745)
+- [`document\json\json_object_update_existing`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1758)
+- [`document\json\json_object_update_existing_new`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1771)
+- [`document\json\json_object_update_missing`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1784)
+- [`document\json\json_object_update_missing_new`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1797)
+- [`document\json\json_object_update_new`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1810)
+- [`document\json\json_object_update_recursive`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1823)
 
 ### Поиск и обход полей
 
-- `document\json\cJSON_GetObjectItem`
-- `document\json\cJSON_GetObjectItemCaseSensitive`
-- `document\json\cJSON_HasObjectItem`
-- `document\json\json_object_get`
-- `document\json\json_object_getn`
-- `document\json\json_object_iter`
-- `document\json\json_object_iter_at`
-- `document\json\json_object_iter_key`
-- `document\json\json_object_iter_key_len`
-- `document\json\json_object_iter_next`
-- `document\json\json_object_iter_set`
-- `document\json\json_object_iter_set_new`
-- `document\json\json_object_iter_value`
-- `document\json\json_object_key_to_iter`
-- `document\json\json_object_size`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `object`, `value` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
+| `iter`, `key`, `string`, `key_len` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
+
+- [`document\json\cJSON_GetObjectItem`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1577)
+- [`document\json\cJSON_GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1590)
+- [`document\json\cJSON_HasObjectItem`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1615)
+- [`document\json\json_object_get`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1476)
+- [`document\json\json_object_getn`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1489)
+- [`document\json\json_object_iter`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1503)
+- [`document\json\json_object_iter_at`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1515)
+- [`document\json\json_object_iter_key`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1528)
+- [`document\json\json_object_iter_key_len`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1540)
+- [`document\json\json_object_iter_next`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1552)
+- [`document\json\json_object_iter_set`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1565)
+- [`document\json\json_object_iter_set_new`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1579)
+- [`document\json\json_object_iter_value`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1593)
+- [`document\json\json_object_key_to_iter`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1605)
+- [`document\json\json_object_size`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1733)
 
 ### Изменение, извлечение и удаление
 
-- `document\json\cJSONUtils_FindPointerFromObjectTo`
-- `document\json\cJSONUtils_SortObjectCaseSensitive`
-- `document\json\cJSON_DeleteItemFromObjectCaseSensitive`
-- `document\json\cJSON_DetachItemFromObjectCaseSensitive`
-- `document\json\cJSON_ReplaceItemInObjectCaseSensitive`
-- `document\json\json_object_clear`
-- `document\json\json_object_del`
-- `document\json\json_object_deln`
-- `document\json\json_object_seed`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `object`, `newitem`, `target` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
+| `string`, `key`, `key_len` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
+
+- [`document\json\cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/systems_cjson.lm3#L878)
+- [`document\json\cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1007)
+- [`document\json\cJSON_DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1451)
+- [`document\json\cJSON_DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1490)
+- [`document\json\cJSON_ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1921)
+- [`document\json\json_object_clear`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1437)
+- [`document\json\json_object_del`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1449)
+- [`document\json\json_object_deln`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1462)
+- [`document\json\json_object_seed`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L884)
 
 <a id="purpose-arrays"></a>
 ## Массивы и элементы
 
 Массив хранит упорядоченные значения. Индекс выбирает элемент, размер считает элементы; добавление, замена, извлечение и удаление различаются тем, что происходит с владением узлом.
 
-- `document\json\cJSONUtils_AddPatchToArray`
-- `document\json\cJSON_AddItemReferenceToArray`
-- `document\json\cJSON_AddItemToArray`
-- `document\json\cJSON_CreateArray`
-- `document\json\cJSON_CreateArrayReference`
-- `document\json\cJSON_CreateDoubleArray`
-- `document\json\cJSON_CreateFloatArray`
-- `document\json\cJSON_CreateIntArray`
-- `document\json\cJSON_CreateStringArray`
-- `document\json\cJSON_DeleteItemFromArray`
-- `document\json\cJSON_DetachItemFromArray`
-- `document\json\cJSON_DetachItemViaPointer`
-- `document\json\cJSON_GetArrayItem`
-- `document\json\cJSON_GetArraySize`
-- `document\json\cJSON_InsertItemInArray`
-- `document\json\cJSON_IsArray`
-- `document\json\cJSON_ReplaceItemInArray`
-- `document\json\cJSON_ReplaceItemViaPointer`
-- `document\json\json_array`
-- `document\json\json_array_append`
-- `document\json\json_array_append_new`
-- `document\json\json_array_clear`
-- `document\json\json_array_extend`
-- `document\json\json_array_get`
-- `document\json\json_array_insert`
-- `document\json\json_array_insert_new`
-- `document\json\json_array_remove`
-- `document\json\json_array_set`
-- `document\json\json_array_set_new`
-- `document\json\json_array_size`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `array`, `value`, `item`, `parent`, `newitem`, `child`, `replacement` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
+| `index`, `which`, `count`, `ind` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
+| `numbers`, `strings` | Скалярное значение, исходный текст или массив значений для создания JSON. Sort в NCJ обозначает разновидность JSON-узла. |
+
+- [`document\json\cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/systems_cjson.lm3#L837)
+- [`document\json\cJSON_AddItemReferenceToArray`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1059)
+- [`document\json\cJSON_AddItemToArray`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1086)
+- [`document\json\cJSON_CreateArray`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1222)
+- [`document\json\cJSON_CreateArrayReference`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1233)
+- [`document\json\cJSON_CreateDoubleArray`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1257)
+- [`document\json\cJSON_CreateFloatArray`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1281)
+- [`document\json\cJSON_CreateIntArray`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1294)
+- [`document\json\cJSON_CreateStringArray`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1377)
+- [`document\json\cJSON_DeleteItemFromArray`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1425)
+- [`document\json\cJSON_DetachItemFromArray`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1464)
+- [`document\json\cJSON_DetachItemViaPointer`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1503)
+- [`document\json\cJSON_GetArrayItem`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1529)
+- [`document\json\cJSON_GetArraySize`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1542)
+- [`document\json\cJSON_InsertItemInArray`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1640)
+- [`document\json\cJSON_IsArray`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1654)
+- [`document\json\cJSON_ReplaceItemInArray`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1893)
+- [`document\json\cJSON_ReplaceItemViaPointer`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1935)
+- [`document\json\json_array`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L904)
+- [`document\json\json_array_append`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L915)
+- [`document\json\json_array_append_new`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L928)
+- [`document\json\json_array_clear`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L941)
+- [`document\json\json_array_extend`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L953)
+- [`document\json\json_array_get`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L966)
+- [`document\json\json_array_insert`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L979)
+- [`document\json\json_array_insert_new`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L993)
+- [`document\json\json_array_remove`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1007)
+- [`document\json\json_array_set`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1020)
+- [`document\json\json_array_set_new`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1034)
+- [`document\json\json_array_size`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1048)
 
 <a id="example-capi_7996a557560719f4"></a>
 ### Пример: `document\json\cJSON_GetArraySize`
@@ -227,71 +256,83 @@ Examples:
 
 JSON различает числа, строки, логические значения и null. Для чтения сначала проверяют тип; строковая длина относится к данным строки, а не к её записи с кавычками.
 
-- `document\json\NCJaddstring`
-- `document\json\NCJappendstring`
-- `document\json\NCJinsertstring`
-- `document\json\NCJnewstring`
-- `document\json\NCJnewstringn`
-- `document\json\cJSON_CreateBool`
-- `document\json\cJSON_CreateFalse`
-- `document\json\cJSON_CreateNull`
-- `document\json\cJSON_CreateNumber`
-- `document\json\cJSON_CreateString`
-- `document\json\cJSON_CreateStringReference`
-- `document\json\cJSON_CreateTrue`
-- `document\json\cJSON_GetNumberValue`
-- `document\json\cJSON_GetStringValue`
-- `document\json\cJSON_IsBool`
-- `document\json\cJSON_IsFalse`
-- `document\json\cJSON_IsInvalid`
-- `document\json\cJSON_IsNull`
-- `document\json\cJSON_IsNumber`
-- `document\json\cJSON_IsRaw`
-- `document\json\cJSON_IsString`
-- `document\json\cJSON_IsTrue`
-- `document\json\cJSON_SetNumberHelper`
-- `document\json\cJSON_SetValuestring`
-- `document\json\json_false`
-- `document\json\json_integer`
-- `document\json\json_integer_set`
-- `document\json\json_integer_value`
-- `document\json\json_null`
-- `document\json\json_number_value`
-- `document\json\json_real`
-- `document\json\json_real_set`
-- `document\json\json_real_value`
-- `document\json\json_string`
-- `document\json\json_string_length`
-- `document\json\json_string_nocheck`
-- `document\json\json_string_set`
-- `document\json\json_string_set_nocheck`
-- `document\json\json_string_setn`
-- `document\json\json_string_setn_nocheck`
-- `document\json\json_string_value`
-- `document\json\json_stringn`
-- `document\json\json_stringn_nocheck`
-- `document\json\json_true`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `value`, `item`, `object`, `json` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
+| `string`, `key` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
+| `len`, `sort`, `integer`, `real`, `number`, `boolean`, `valuestring` | Скалярное значение, исходный текст или массив значений для создания JSON. Sort в NCJ обозначает разновидность JSON-узла. |
+
+- [`document\json\NCJaddstring`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4635)
+- [`document\json\NCJappendstring`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4675)
+- [`document\json\NCJinsertstring`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4797)
+- [`document\json\NCJnewstring`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4824)
+- [`document\json\NCJnewstringn`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4838)
+- [`document\json\cJSON_CreateBool`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1245)
+- [`document\json\cJSON_CreateFalse`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1270)
+- [`document\json\cJSON_CreateNull`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1307)
+- [`document\json\cJSON_CreateNumber`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1318)
+- [`document\json\cJSON_CreateString`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1365)
+- [`document\json\cJSON_CreateStringReference`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1390)
+- [`document\json\cJSON_CreateTrue`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1402)
+- [`document\json\cJSON_GetNumberValue`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1565)
+- [`document\json\cJSON_GetStringValue`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1603)
+- [`document\json\cJSON_IsBool`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1666)
+- [`document\json\cJSON_IsFalse`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1678)
+- [`document\json\cJSON_IsInvalid`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1690)
+- [`document\json\cJSON_IsNull`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1702)
+- [`document\json\cJSON_IsNumber`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1714)
+- [`document\json\cJSON_IsRaw`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1738)
+- [`document\json\cJSON_IsString`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1750)
+- [`document\json\cJSON_IsTrue`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1762)
+- [`document\json\cJSON_SetNumberHelper`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1949)
+- [`document\json\cJSON_SetValuestring`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1962)
+- [`document\json\json_false`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1230)
+- [`document\json\json_integer`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1280)
+- [`document\json\json_integer_set`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1292)
+- [`document\json\json_integer_value`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1305)
+- [`document\json\json_null`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1403)
+- [`document\json\json_number_value`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1414)
+- [`document\json\json_real`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1864)
+- [`document\json\json_real_set`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1876)
+- [`document\json\json_real_value`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1889)
+- [`document\json\json_string`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1941)
+- [`document\json\json_string_length`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1953)
+- [`document\json\json_string_nocheck`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1965)
+- [`document\json\json_string_set`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1977)
+- [`document\json\json_string_set_nocheck`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1990)
+- [`document\json\json_string_setn`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L2003)
+- [`document\json\json_string_setn_nocheck`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L2017)
+- [`document\json\json_string_value`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L2031)
+- [`document\json\json_stringn`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L2043)
+- [`document\json\json_stringn_nocheck`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L2056)
+- [`document\json\json_true`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L2069)
 
 <a id="purpose-serialization"></a>
 ## Сериализация и запись JSON
 
 Сериализация преобразует дерево в текст JSON. Результат может быть новым буфером, записью в предоставленный буфер или последовательностью вызовов обработчика вывода.
 
-- `document\json\NCJdump`
-- `document\json\NCJoverwrite`
-- `document\json\cJSON_Print`
-- `document\json\cJSON_PrintBuffered`
-- `document\json\cJSON_PrintPreallocated`
-- `document\json\cJSON_PrintUnformatted`
-- `document\json\json_dump_callback`
-- `document\json\json_dump_file`
-- `document\json\json_dumpb`
-- `document\json\json_dumpf`
-- `document\json\json_dumpfd`
-- `document\json\json_dumps`
-- `document\json\json_sprintf`
-- `document\json\json_vsprintf`
-- `document\json\NCJunparse`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `json`, `item`, `object`, `value` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
+| `key` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
+| `flags`, `fmt`, `buffer`, `output`, `length`, `prebuffer`, `format`, `callback` | Режим разбора/вывода, диагностическая ошибка и текстовый буфер либо callback. Jansson callback получает пользовательское data; output/textp получает выделенный текст там, где это предусмотрено. |
+
+- [`document\json\NCJdump`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4755)
+- [`document\json\NCJoverwrite`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4853)
+- [`document\json\cJSON_Print`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1840)
+- [`document\json\cJSON_PrintBuffered`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1852)
+- [`document\json\cJSON_PrintPreallocated`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1866)
+- [`document\json\cJSON_PrintUnformatted`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1881)
+- [`document\json\json_dump_callback`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1120)
+- [`document\json\json_dump_file`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1135)
+- [`document\json\json_dumpb`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1149)
+- [`document\json\json_dumpf`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1164)
+- [`document\json\json_dumpfd`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1178)
+- [`document\json\json_dumps`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1192)
+- [`document\json\json_sprintf`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1928)
+- [`document\json\json_vsprintf`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L2125)
+- [`document\json\NCJunparse`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4921)
 
 <a id="purpose-resources"></a>
 ## Контексты, память и сравнение
@@ -300,65 +341,81 @@ JSON различает числа, строки, логические знач�
 
 ### Вспомогательные JSON-значения netCDF
 
-- `document\json\NCJappend`
-- `document\json\NCJappendint`
-- `document\json\NCJclone`
-- `document\json\NCJcvt`
-- `document\json\NCJdictget`
-- `document\json\NCJdictlookup`
-- `document\json\NCJdictsort`
-- `document\json\NCJinsert`
-- `document\json\NCJinsertint`
-- `document\json\NCJnew`
-- `document\json\NCJreclaim`
-- `document\json\NCJtotext`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `object`, `json`, `value` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
+| `key`, `n` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
+| `object`, `key`, `json`, `value`, `dict`, `clonep`, `valuep`, `outsort` | Значение NCJ, ключ словаря и места для полученного узла/копии/вида. Копирование возвращает независимое представление через clonep. |
+
+- [`document\json\NCJappend`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4649)
+- [`document\json\NCJappendint`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4662)
+- [`document\json\NCJclone`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4689)
+- [`document\json\NCJcvt`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4702)
+- [`document\json\NCJdictget`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4716)
+- [`document\json\NCJdictlookup`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4730)
+- [`document\json\NCJdictsort`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4743)
+- [`document\json\NCJinsert`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4769)
+- [`document\json\NCJinsertint`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4783)
+- [`document\json\NCJnew`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4811)
+- [`document\json\NCJreclaim`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4896)
+- [`document\json\NCJtotext`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L4908)
 
 ### Сравнение, копирование и JSON Patch
 
-- `document\json\cJSONUtils_ApplyPatches`
-- `document\json\cJSONUtils_ApplyPatchesCaseSensitive`
-- `document\json\cJSONUtils_GenerateMergePatch`
-- `document\json\cJSONUtils_GenerateMergePatchCaseSensitive`
-- `document\json\cJSONUtils_GeneratePatches`
-- `document\json\cJSONUtils_GeneratePatchesCaseSensitive`
-- `document\json\cJSONUtils_MergePatch`
-- `document\json\cJSONUtils_MergePatchCaseSensitive`
-- `document\json\cJSON_Compare`
-- `document\json\cJSON_Duplicate`
-- `document\json\json_copy`
-- `document\json\json_deep_copy`
-- `document\json\json_equal`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `object`, `value`, `target`, `item` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
+| `from`, `to`, `patches`, `patch`, `a`, `b`, `value1`, `value2` | Исходный/целевой документ, JSON Patch либо два значения для сравнения. Recurse выбирает глубокую копию; case_sensitive задаёт сравнение ключей cJSON. |
+
+- [`document\json\cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/systems_cjson.lm3#L852)
+- [`document\json\cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/systems_cjson.lm3#L865)
+- [`document\json\cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/systems_cjson.lm3#L891)
+- [`document\json\cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/systems_cjson.lm3#L904)
+- [`document\json\cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/systems_cjson.lm3#L917)
+- [`document\json\cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/systems_cjson.lm3#L930)
+- [`document\json\cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/systems_cjson.lm3#L969)
+- [`document\json\cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/systems_cjson.lm3#L982)
+- [`document\json\cJSON_Compare`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1208)
+- [`document\json\cJSON_Duplicate`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1516)
+- [`document\json\json_copy`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1060)
+- [`document\json\json_deep_copy`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1096)
+- [`document\json\json_equal`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1205)
 
 ### Память, владение и сведения о версии
 
-- `document\json\cJSONUtils_GetPointer`
-- `document\json\cJSONUtils_GetPointerCaseSensitive`
-- `document\json\cJSON_CreateRaw`
-- `document\json\cJSON_Delete`
-- `document\json\cJSON_GetErrorPtr`
-- `document\json\cJSON_InitHooks`
-- `document\json\cJSON_Minify`
-- `document\json\cJSON_Version`
-- `document\json\cJSON_free`
-- `document\json\cJSON_malloc`
-- `document\json\jansson_version_cmp`
-- `document\json\jansson_version_str`
-- `document\json\jsmn_init` — Создать парсер JSON на массиве токенов.
-- `document\json\json_decref`
-- `document\json\json_decrefp`
-- `document\json\json_delete`
-- `document\json\json_error_code`
-- `document\json\json_get_alloc_funcs`
-- `document\json\json_get_alloc_funcs2`
-- `document\json\json_incref`
-- `document\json\json_pack`
-- `document\json\json_pack_ex`
-- `document\json\json_set_alloc_funcs`
-- `document\json\json_set_alloc_funcs2`
-- `document\json\json_unpack`
-- `document\json\json_unpack_ex`
-- `document\json\json_vpack_ex`
-- `document\json\json_vunpack_ex`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `json`, `object`, `item` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
+| `fmt`, `malloc_fn`, `free_fn`, `error`, `flags`, `realloc_fn`, `pointer`, `hooks` | Согласованные аллокаторы и выделенная память, format-описание pack/unpack либо тройка версии для сравнения. |
+
+- [`document\json\cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/systems_cjson.lm3#L943)
+- [`document\json\cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/systems_cjson.lm3#L956)
+- [`document\json\cJSON_CreateRaw`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1353)
+- [`document\json\cJSON_Delete`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1413)
+- [`document\json\cJSON_GetErrorPtr`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1554)
+- [`document\json\cJSON_InitHooks`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1628)
+- [`document\json\cJSON_Minify`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1774)
+- [`document\json\cJSON_Version`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1975)
+- [`document\json\cJSON_free`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1986)
+- [`document\json\cJSON_malloc`](../../docs/core_catalog/bindings/systems_cjson.lm3#L1998)
+- [`document\json\jansson_version_cmp`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L874)
+- [`document\json\jansson_version_str`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L893)
+- [`document\json\jsmn_init`](../../docs/core_catalog/bindings/systems_jsmn.lm3#L27) — Создать парсер JSON на массиве токенов.
+- [`document\json\json_decref`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1072)
+- [`document\json\json_decrefp`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1084)
+- [`document\json\json_delete`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1108)
+- [`document\json\json_error_code`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1218)
+- [`document\json\json_get_alloc_funcs`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1241)
+- [`document\json\json_get_alloc_funcs2`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1254)
+- [`document\json\json_incref`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1268)
+- [`document\json\json_pack`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1836)
+- [`document\json\json_pack_ex`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1849)
+- [`document\json\json_set_alloc_funcs`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1901)
+- [`document\json\json_set_alloc_funcs2`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L1914)
+- [`document\json\json_unpack`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L2080)
+- [`document\json\json_unpack_ex`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L2094)
+- [`document\json\json_vpack_ex`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L2110)
+- [`document\json\json_vunpack_ex`](../../docs/core_catalog/bindings/acoustic_jansson.lm3#L2138)
 
 <a id="example-capi_49f65f3906c14e7d"></a>
 #### Пример: `document\json\jansson_version_cmp`

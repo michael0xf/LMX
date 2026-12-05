@@ -4,6 +4,8 @@
 
 [Все группы операторов](../operators.ru.md)
 
+Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+
 Группа: `ml\embedding`.
 
 Из готовой таблицы векторов выбираются строки по идентификаторам и вычисляется их среднее. Параметр `normalize` включает L2-нормализацию результата. Входом служат уже полученные идентификаторы и таблица `float` со строками одинаковой длины.
@@ -17,8 +19,16 @@
 
 `lmx_static_embeddings_encode_ids` записывает вектор в предоставленный массив. `lmx_embedding_status_string` поясняет возвращённый код результата.
 
-- `ml\embedding\lmx_embedding_status_string`
-- `ml\embedding\lmx_static_embeddings_encode_ids`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `table` | Таблица: `vocabulary_size` строк по `dimensions` float-значений, последовательно по строкам. |
+| `ids`, `token_count` | Массив ID и его длина. Выбираются соответствующие строки; повторяющийся ID учитывается повторно. |
+| `normalize` | 0 — средний вектор, 1 — его L2-нормализация; нулевой вектор сохраняется. |
+| `output`, `output_count` | Буфер минимум из `dimensions` float-элементов; вместимость задаётся в элементах. |
+| `status` | Код результата для текстового описания. |
+
+- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/embeddings_static_embeddings.lm3#L27)
+- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/embeddings_static_embeddings.lm3#L39)
 
 <a id="example-capi_1366d11eaa6d7b12"></a>
 ### Пример: `ml\embedding\lmx_static_embeddings_encode_ids`

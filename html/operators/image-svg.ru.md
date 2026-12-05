@@ -4,6 +4,8 @@
 
 [Все группы операторов](../operators.ru.md)
 
+Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+
 Группа: `image\svg`.
 
 | Библиотека | Справка | Адаптеры | Что делает |
@@ -15,9 +17,18 @@
 
 Парсер SVG создаёт набор векторных фигур и путей. Сначала выделите diagram, разберите текст и используйте полученную геометрию; после обработки освободите diagram вместе с его фигурами.
 
-- `image\svg\svgtiny_create`
-- `image\svg\svgtiny_free`
-- `image\svg\svgtiny_parse`
+**Аргументы**
+
+| Параметры | Назначение и использование |
+| --- | --- |
+| `width`, `height` | Размер viewport в пикселях, используемый при разборе SVG. |
+| `diagram`, `svg` | Описание диаграммы для заполнения или освобождения. |
+| `buffer`, `size` | Исходные байты SVG и их длина. |
+| `url` | Базовый адрес документа. |
+
+- [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3#L36)
+- [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3#L47)
+- [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3#L59)
 
 <a id="example-capi_58bd4a7e8160fa7a"></a>
 ### Пример: `image\svg\svgtiny_parse`

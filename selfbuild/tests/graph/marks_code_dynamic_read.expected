@@ -14,10 +14,10 @@ sub: main () (
         int: a 1
         int: b 2
     end: const
-    required:
+    const:
         int: c 3
         int: d 4
-    end: required
+    end: const
     immutable:
         int: e 5
         int: f 6

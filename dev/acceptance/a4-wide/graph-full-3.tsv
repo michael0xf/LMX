@@ -12,7 +12,7 @@ bind_place_code_autofill_source_private	graph	tests/graph/bind_place_code_autofi
 bind_place_const	graph	tests/graph/bind_place_const.lm3	1 1 4	
 bind_place_free_write	graph	tests/graph/bind_place_free_write.lm3	0 1 0	
 bind_place_reference	graph	tests/graph/bind_place_reference.lm3	0 1 0	
-bind_place_required_connected	graph	tests/graph/bind_place_required_connected.lm3	0 1 0	
+bind_place_required_connected	graph	tests/graph/bind_place_required_connected.lm3	1 1 5	
 bind_place_stale_caller	graph	tests/graph/bind_place_stale_caller.lm3	0 1 0	
 bind_private_formal_explicit	graph	tests/graph/bind_private_formal_explicit.lm3	0 1 0	
 bind_private_receiver_write	graph	tests/graph/bind_private_receiver_write.lm3	0 1 0	
@@ -107,7 +107,7 @@ marks_data_dynamic_public	graph	tests/graph/marks_data_dynamic_public.lm3	0 1 0
 marks_immutable_data	graph	tests/graph/marks_immutable_data.lm3	0 1 0	
 marks_independent_supplied	graph	tests/graph/marks_independent_supplied.lm3	0 1 0	
 marks_private_supplied	graph	tests/graph/marks_private_supplied.lm3	0 1 0	
-marks_required_code	graph	tests/graph/marks_required_code.lm3	0 1 0	
+marks_required_code	graph	tests/graph/marks_required_code.lm3	1 1 5	
 merge_arguments	graph	tests/graph/merge_arguments.lm3	0 1 0	
 merge_nested_part	graph	tests/graph/merge_nested_part.lm3	1 1 3	
 named_arguments	graph	tests/graph/named_arguments.lm3	0 1 0	

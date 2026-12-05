@@ -3,6 +3,9 @@
 # of its caller (seen 1234567).
 # Norm: the book #data-root-declaration-execution, #qualification; the author 2026-11-18 #marking-receivers-execute, #two-kinds-of-receivers.
 # Slice M1 (plan #one-graph-plan): the declarations of a field under its modifiers.
+# Since 2026-12-05 (the author, next_core_tasks_v3.md#required-explicit-actual-20261205): `required` asks an explicit actual of the
+# current call, and a CODE local has none -- `required` is not written on a local (its refusal in CODE is marks_required_code).
+# The compact form is const's; the witness is the same: the arguments of a marking receiver in code execute and are read.
 (
     Observed:
         int: seen 0
@@ -14,7 +17,7 @@ sub: main () (
 )
     @: shared node[0]
     const: int: a 1; int: b 2
-    required(int: c 3; int: d 4)
+    const(int: c 3; int: d 4)
     immutable:
         int: e 5
         int: f 6

@@ -9,7 +9,15 @@
 set -u
 L=$1
 cd /opt/apps/LMX || exit 2
+git fetch origin main 2>&1 | tail -n 1
 git pull --ff-only 2>&1 | tail -n 2
+# coder, 5 December (linux-s5-18): a refused pull printed one line and the build went on from the OLD HEAD -- a build
+# of a tree nobody asked for. The build starts only when the clone stands at origin/main.
+if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+  echo "PULL FAILED: the clone is not at origin/main ($(git rev-parse --short HEAD) against $(git rev-parse --short origin/main)); nothing is built"
+  git status --short --untracked-files=no | head -n 10
+  exit 3
+fi
 git log --oneline -1 | cut -c1-90
 E=$(bash tools/build_from_seed.sh --env) || exit 2
 . "$E"

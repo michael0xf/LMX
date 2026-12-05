@@ -49,9 +49,10 @@ separately, the copy head alone is one line to gate — say which and I cut it.
 
 l2_check: `ok lmx_graph_run` (the linux-s5-23 frontend, the scratch copy
 build2/coder-probes/d114-patch/). The run proof = the candidate linux-s5-24, yours.
+
 ## The second iteration (after the first patch proved off the path; ad5d44ad2)
 
-The chain (named line by line): `CopiedMethodsead(value := 43)` -> the head atom
+The chain (named line by line): `CopiedMethods\read(value := 43)` -> the head atom
 resolves to the record -> `lmx_graph_step_in` (lmx_graph_run.lm2:5521) ->
 `lmx_graph_slot_materialize` (:3945) -> the DECLARATION class check passes ->
 `lmx_graph_declaration_parts` (lmx_graph.lm2:4144; leaf/model/candidate = the copy call,

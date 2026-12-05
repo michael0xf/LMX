@@ -611,6 +611,18 @@ fn: lmx_graph_initializer_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: declarat
             return: lmx_graph_result_cell(g, @ value, out)
         ---
     ---
+    # D-114: a composition receiver written in DATA composes at the record opening, by
+    # the same tests and the same executor the value route uses (L1 copy-merge: copy
+    # transfers the addresses and clones nothing; the book's DATA example is
+    # `Copied: copy(@Original)`). The composed result replaces the candidate read.
+    if: c.lmx_graph_kind(g, (cast: (@) candidate)) = 4
+        if: lmx_graph_composition_field(g, (cast: (@) candidate)) = 1
+            return: lmx_graph_copy_group(g, scope, (cast: (c.Lmx@) candidate), 1, out)
+        ---
+        if: lmx_graph_group_composes(g, (cast: (@) candidate)) != 0
+            return: lmx_graph_copy_group(g, scope, (cast: (c.Lmx@) candidate), 0, out)
+        ---
+    ---
     return: lmx_graph_read_received_value(g, scope, (cast: (@) candidate), 0, out)
 end: lmx_graph_initializer_value
 
@@ -8875,7 +8887,11 @@ fn: lmx_graph_admit_field (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: args; size_t: i
         # Fable 19.2: the pair is checked here -- the value itself goes to the frame, into the
         # frame's own copy of the formal (work_open_row, the frame leaf store).
         source_description := c.lmx_graph_value_description_in(g\arena, @ leaf_actual)
-        if: source_description = 0 || c.lmx_graph_leaf_canonical(source_description) != c.lmx_graph_leaf_canonical(held_description)
+        # D-113: the scalar place admits by its row of the conversion table -- a value
+        # whose description the row does not admit (a Structure value, a declaration
+        # record) never satisfies it, even when the canonical spellings agree (the
+        # canonical of a declaration collapses to its leaf row; the row admission does not).
+        if: source_description = 0 || c.lmx_types_admits(g\arena, held_description, source_description) = 0
             return: 4
         out[0] := actual
         return: 0
@@ -9043,7 +9059,8 @@ fn: lmx_graph_admit_value_in (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; c.Lmx@
             ---
         ---
         source_description := c.lmx_graph_value_description_in(g\arena, out)
-        if: source_description = 0 || c.lmx_graph_leaf_canonical(source_description) != c.lmx_graph_leaf_canonical(held_description)
+        # D-113: the same row admission as admit_field's leaf branch (see there).
+        if: source_description = 0 || c.lmx_types_admits(g\arena, held_description, source_description) = 0
             return: 4
         status := c.lmx_graph_leaf_store(g, fresh, out)
         if: status != 0
@@ -11263,7 +11280,7 @@ fn: lmx_graph_array_literal_described (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: pa
     c.LmxExecutionRoots: roots
     c.LmxExecutionRoots@: mark c.lmx_execution_roots_mark(g\arena)
     c.lmx_execution_roots_push(g\arena, @ roots, 0, 0U, 0, 0U, (cast: (@) array), 0)
-    status := lmx_graph_literal_places(g, scope, region, array, evaluated, @ cursor)
+    status := lmx_graph_literal_places(g, scope, region, array, element, evaluated, @ cursor)
     c.lmx_execution_roots_restore(g\arena, mark)
     if: status != 0 && evaluated != 0
         return: status
@@ -11276,9 +11293,10 @@ fn: lmx_graph_array_literal_described (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: pa
 end: lmx_graph_array_literal_described
 
 # Each literal of the written region, in the order of the Array, received by the row of its element place; the groups (an anonymous
-# Structure without a name) are entered as lmx_graph_literal_cells entered them. 0; 4 for a cell outside the Array or a literal
-# the place's row does not take.
-fn: lmx_graph_literal_places (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: region; c.LmxArray@: array; int: evaluated; size_t@: cursor) int
+# Structure without a name) are entered as lmx_graph_literal_cells entered them. element: the element description of the Array's own
+# TypeRef -- the description of every cell, which no cell of a flat or pointer store carries before it. 0; 4 for a cell outside the
+# Array or a literal the place's row does not take.
+fn: lmx_graph_literal_places (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: region; c.LmxArray@: array; c.Lmx@: element; int: evaluated; size_t@: cursor) int
     c.LmxWalkValue: element_value
     c.LmxWalkValue: null_ref
     c.Lmx@: held_desc 0
@@ -11293,7 +11311,7 @@ fn: lmx_graph_literal_places (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: region; c.L
     while: i < count && status = 0
         item := c.lmx_graph_get_in(g, region, i)
         if: lmx_graph_literal_group(g, item, evaluated) != 0
-            status := lmx_graph_literal_places(g, scope, (cast: (c.Lmx@) item), array, evaluated, cursor)
+            status := lmx_graph_literal_places(g, scope, (cast: (c.Lmx@) item), array, element, evaluated, cursor)
         else:
             place := c.lmx_array_cell_in(g\arena, array, cursor[0])
             if: place = 0
@@ -11302,10 +11320,13 @@ fn: lmx_graph_literal_places (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: region; c.L
                 if: evaluated != 0
                     status := lmx_graph_eval_record(g, scope, item, @ element_value)
                     if: status = 0
-                        held_desc := 0
+                        held_desc := element
                         held_size := 0U
-                        # Flat Lmx / Model element (T05/T06): keep Structure identity — copy the header only.
-                        if: c.lmx_graph_leaf_read(g, place, @ held_desc, @ held_size) = 0 && c.lmx_graph_leaf_kind(held_desc) = 3
+                        # Flat Lmx / Model element (T05/T06): keep Structure identity -- copy the header only. The element is
+                        # told by its payload kind, the one that chose the store (lmx_array_new_dense); the cell of a flat
+                        # store has no TypeRef before it (lmx_arena_take_flat), so the cell is never read for its description.
+                        if: held_desc != 0 && c.lmx_types_payload_kind(held_desc) = 3
+                            held_size := (cast: (size_t) c.lmx_types_size(held_desc))
                             if: element_value\present != 0 && element_value\kind = c.LMX_WALK_VALUE_REFERENCE && element_value\ref != 0 && held_size = c.sizeof(c.Lmx)
                                 c.memcpy(place, (cast: (const: @) element_value\ref), held_size)
                                 status := 0

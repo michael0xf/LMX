@@ -1,0 +1,22 @@
+# Ordinary L2 frontend: all remaining original functions; no maintained L1 bodies.
+# Address aliases borrow the existing compiler cells; they do not copy state.
+predef: "l1src/p0.h.lm1"
+predef: "l2src/l2_application.h.lm1"
+predef: "l2src/l2_frontend_coords.h.lm1"
+predef: "l2src/l2_frontend_resolve.h.lm1"
+predef: "l2src/l2_frontend_helpers.h.lm1"
+predef: "l2src/l2_frontend_values.h.lm1"
+predef: "l2src/l2_frontend_types.h.lm1"
+predef: "l2src/l2_frontend_views.h.lm1"
+predef: "l2src/l2_frontend_useplan.h.lm1"
+predef: "l2src/l2_frontend_lower.h.lm1"
+predef: "l2src/l2_frontend_context.h.lm1"
+predef: "l2src/l2_frontend_alloc.h.lm1"
+predef: "l2src/l2_consumer_uses.lm1"
+predef: "l2src/l2_frontend_intern.h.lm1"
+predef: "l2src/l2_machine_types.lm1"
+predef: "l2src/l2_receiving_source.lm1"
+predef: "l2src/l2_frontend_core.h.lm1"
+include: "<stddef.h>" "<string.h>" "<stdlib.h>" "<stdio.h>"
+
+# Original: l2src/l2trans.lm1:0

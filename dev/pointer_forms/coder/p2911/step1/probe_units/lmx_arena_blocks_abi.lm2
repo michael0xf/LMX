@@ -1,0 +1,43 @@
+# The registry of the C interface lmx_arena_blocks -- the example of the L1-to-L2 transition (step 1).
+# The parts in the order of the twin: the lines as written, the groups by receiver.
+# The receiver calls carry a colon: in today's grammar a line is a call by its colon.
+include: "<stddef.h>"
+
+table:
+    source
+    name: `define.value`
+    columns: (@: char: key) (@: char: value)
+    rows:
+             LMX_ARENA_BLOCKS_OK       0
+             LMX_ARENA_BLOCKS_INVALID  1
+end: `define.value`
+
+# A function-pointer type: the formals as fields, the result as the return line.
+fnptr:
+    LmxArenaBlockDisposer:
+        @: void base
+        size_t: n
+        return: void
+    ---
+
+# A C record: its fields in C order, as the header writes them.
+layout:
+    LmxArenaBlock:
+        @: void base
+        size_t: n
+        unsigned: class
+        LmxArenaBlockDisposer: dispose
+        @: LmxArenaBlock next
+    ---
+
+# The prototypes: signatures without bodies.
+fn: lmx_arena_blocks_push (@@: LmxArenaBlock head; @: LmxArenaBlock node) int
+fn: lmx_arena_blocks_remove (@@: LmxArenaBlock head; @: LmxArenaBlock node) int
+fn: lmx_arena_blocks_can_move (@@: LmxArenaBlock dst; @@: LmxArenaBlock src) int
+fn: lmx_arena_blocks_move_all (@@: LmxArenaBlock dst; @@: LmxArenaBlock src) int
+fn: lmx_arena_blocks_dispose_all (@@: LmxArenaBlock head) int
+
+sys\c\define:
+sys\c\fn:
+sys\c\layout:
+sys\c\prototype:

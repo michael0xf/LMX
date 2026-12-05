@@ -1,0 +1,5 @@
+include: "<stddef.h>"
+
+fn: f (@: char text) int
+    return: 7
+end: f

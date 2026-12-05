@@ -1,0 +1,3 @@
+include: "<stddef.h>"
+
+define: LMX_X 1

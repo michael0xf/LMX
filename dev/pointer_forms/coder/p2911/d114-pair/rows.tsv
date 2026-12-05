@@ -2,7 +2,10 @@ a1_copy_colon	Wrap\five	-	Seen	value
 a2_copy_at	Wrap\five	-	Seen	value
 c1_original_data	Wrap\five	-	Seen	value
 c2_no_actual_refuses	Wrap\five	-	Seen	value
+b4_merge_head	Wrap\five	-	Seen	value
+m2_merge_is_deep_copy	Wrap\five	-	Seen	value
+m3_merge_takes_opening_state	Wrap\five	-	Seen	value
+m4_merge_later_source_overlays	Wrap\five	-	Seen	value
 b1_plain_literal	Wrap\five	-	Seen	value
 b2_call_deferred_path	Wrap\five	-	Seen	value
 b3_call_bare_name	Wrap\five	-	Seen	value
-b4_merge_head	Wrap\five	-	Seen	value

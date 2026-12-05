@@ -1,5 +1,5 @@
-# Unselected ordinary L2 port of check_docs.py exact opening assertions.
-# The three strings below are the original expected bytes, not a new norm.
+# L2 counterpart of check_docs.py exact opening assertions.
+# Keep these strings aligned with the author-approved specification opening.
 # Normal text reads retain BOM and normalize CR/CRLF as read_text(utf-8) does.
 
 fn: dc_text_file (char@: path; char@@: out; size_t@: out_count) int
@@ -43,7 +43,7 @@ fn: dc_author_opening (char@: ru; size_t: count) int
             if: paragraph = 1U
                 expected := "**И данные, и исполняемые тела являются массивами**, представленными одними и теми же простыми универсальными структурами; каждое исполняемое тело — полноценное абстрактное выражение."
             else:
-                expected := "**Типизация аналитическая, на уровне лексических ветвей.** Допуск любого кандидата в аргументы любого выражения сначала проверяет используемые поля и их интерфейсы для реальных Consumer-вызовов; дополнительную аналитическую часть (`test`) программист явно задаёт в принимающем выражении. Протестированные кандидаты и проверяющие выражения однозначно идентифицируются своими физическими адресами."
+                expected := "**`satisfies` проверяет используемые поля на всех уровнях вложенности, к которым явно обращается Consumer, и совместимость примитивов по таблице конвертации актора.** Дочерний актор наследует таблицу и может задать свою. Если задан `test`, он выполняется после этой проверки; именно `test` составляет её аналитическую часть. Результат `satisfies` кешируется, включая проверки при компиляции."
             ---
         ---
         last := dt_find(ru, count, first, "\n\n", 2U)

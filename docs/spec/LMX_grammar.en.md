@@ -27,15 +27,15 @@ Building the pure graph is a grammatical operation. All written Structures and l
 - [22. Address, index, and path forms](#paths)
 - [23. C and Python gateways and profile boundaries](#foreign)
 - [24. The single P0 automaton](#automaton)
-- [25. Surface-form EBNF](#ebnf)
-- [26. Structural-result EBNF](#normal-form)
-- [27. Original literal-boundary examples](#fixtures)
-- [28. Method library syntax, 22 November 2026](#receiver-library-syntax)
-- [29. Prefix types and Pattern operands](#postfix-pattern-grammar)
-- [30. Conditional expressions, slices, depth and square operations](#conditional-slice-grammar)
-- [31. Flat Array rank and square VALUE constructors](#array-rank-and-values)
-- [32. Dynamic type-prefix counts](#dynamic-type-postfix)
-- [33. Array axis sizes in TYPE prefixes](#sized-array-postfix)
+- [25. Original literal-boundary examples](#fixtures)
+- [26. Method library syntax, 22 November 2026](#receiver-library-syntax)
+- [27. Prefix types and Pattern operands](#postfix-pattern-grammar)
+- [28. Conditional expressions, slices, depth and square operations](#conditional-slice-grammar)
+- [29. Flat Array rank and square VALUE constructors](#array-rank-and-values)
+- [30. Dynamic type-prefix counts](#dynamic-type-postfix)
+- [31. Array axis sizes in TYPE prefixes](#sized-array-postfix)
+- [32. Surface-form EBNF](#ebnf)
+- [33. Structural-result EBNF](#normal-form)
 
 <a id="scope"></a>
 
@@ -63,7 +63,7 @@ The colon separates a head from its argument Structure. It does not by itself me
 
 Positional fields retain their order. A nested Frame stays an ordinary Frame and does not by itself name a formal; a named argument of a callable is written with the operator `:=` ([§21](#operators)), whose meaning the semantics defines after P0. Parameter names, table meaning, column count, named-argument validation, and execution are not inferred by P0 from visual alignment. There is no separate anonymous-function or label grammar; `outerLoop:` with a body is an ordinary Frame.
 
-The left side of `:=` may be an unnamed Structure of places: `(a b c) := (c, a, b)` and `(a b) := (copy(@Pair))`. The RHS must satisfy the one-argument group-assignment contract; grouping of a computed lmx preserves its own region under the common semantics. A nonempty bounded Structure followed by `:=` is the left side of the write; the right side is parsed by the common expression rules. That assignment case is separate from a group in a Frame head: the common head grammar admits a written bounded group, including a nonempty one, as a head before `:`. Thus `(Model): p` is retained as a Frame with the complete grouped head; the head consumer decides whether that description is admissible. A group after a type prefix is not the base of a head: it is the count of the prefix ([§32](#dynamic-type-postfix)). `(): value` retains its ordinary empty-head form ([§14](#bounded)). Group positional assignment written `(a b) := (copy(@Pair))` follows [semantics](LMX_semantics.en.md#group-assign): values are obtained before the first write, and the written RHS group is one argument. Removing that group is not a universal equivalence. `@Pair` supplies the whole named source to copy, and its computed lmx-link result retains its own region inside the RHS group. These consuming rules do not change P0. Ordinary `:=` assigns corresponding elements, including a group of places, and supports its declared scalar fill. `.:` is a separate slice assignment with broadcasting to the fixed destination shape; neither name is a rank decoration of the other.
+The left side of `:=` may be an unnamed Structure of places: `(a b c) := (c, a, b)` and `(a b) := (copy(@Pair))`. The RHS must satisfy the one-argument group-assignment contract; grouping of a computed lmx preserves its own region under the common semantics. A nonempty bounded Structure followed by `:=` is the left side of the write; the right side is parsed by the common expression rules. That assignment case is separate from a group in a Frame head: the common head grammar admits a written bounded group, including a nonempty one, as a head before `:`. Thus `(Model): p` is retained as a Frame with the complete grouped head; the head consumer decides whether that description is admissible. A group after a type prefix is not the base of a head: it is the count of the prefix ([§30](#dynamic-type-postfix)). `(): value` retains its ordinary empty-head form ([§14](#bounded)). Group positional assignment written `(a b) := (copy(@Pair))` follows [semantics](LMX_semantics.en.md#group-assign): values are obtained before the first write, and the written RHS group is one argument. Removing that group is not a universal equivalence. `@Pair` supplies the whole named source to copy, and its computed lmx-link result retains its own region inside the RHS group. These consuming rules do not change P0. Ordinary `:=` assigns corresponding elements, including a group of places, and supports its declared scalar fill. `.:` is a separate slice assignment with broadcasting to the fixed destination shape; neither name is a rank decoration of the other.
 
 **Source excerpt** — `Lingvamyxa_spec.txt`, 2148–2148.
 
@@ -461,7 +461,7 @@ A closing bracket without an opener is a parse error in the main document and in
 
 Implementation status is separate from this normative grammar; consult the [implementation notes](implementation-notes.en.md) without treating earlier build records as acceptance of these requirements.
 
-`target[index]` in VALUE/PLACE role is a written nonempty index suffix. In a complete TYPE requirement, `[]T` adds an axis with an unspecified extent and `[extent]T` adds an axis with an explicit extent ([§33](#sized-array-postfix)). Both use the same P0 delimiter machinery. In an index role `a[()]` remains an index occurrence; an empty result does not turn it into a TYPE prefix. The role is not inferred from whether evaluation succeeds. Square `[data]` retains its existing initializer role in `[]: [data]`, `[]T: [data]`, and named counterparts. Standalone `[data]` in VALUE position also constructs one anonymous Array of unrestricted element types, as `[]@: [data]` does; it is not a round group. `[]` gives a present empty Array; `[arr2]` gives one whole arr2 element, without flattening or implicit broadcasting. `[]:` remains a symbolic declaration head. In DATA, ordinary anonymous fields accept square and round bounded forms with the same structural meaning; typed rank-initializer rows may be separated by `;`. Their receiving contracts determine this use ([§31](#array-rank-and-values)). All square content uses the same P0 and can contain nested source forms. NAME/TYPE/VALUE roles are established by the ordinary consuming contract before name lookup, initializer evaluation, or attachment in that role.
+`target[index]` in VALUE/PLACE role is a written nonempty index suffix. In a complete TYPE requirement, `[]T` adds an axis with an unspecified extent and `[extent]T` adds an axis with an explicit extent ([§31](#sized-array-postfix)). Both use the same P0 delimiter machinery. In an index role `a[()]` remains an index occurrence; an empty result does not turn it into a TYPE prefix. The role is not inferred from whether evaluation succeeds. Square `[data]` retains its existing initializer role in `[]: [data]`, `[]T: [data]`, and named counterparts. Standalone `[data]` in VALUE position also constructs one anonymous Array of unrestricted element types, as `[]@: [data]` does; it is not a round group. `[]` gives a present empty Array; `[arr2]` gives one whole arr2 element, without flattening or implicit broadcasting. `[]:` remains a symbolic declaration head. In DATA, ordinary anonymous fields accept square and round bounded forms with the same structural meaning; typed rank-initializer rows may be separated by `;`. Their receiving contracts determine this use ([§29](#array-rank-and-values)). All square content uses the same P0 and can contain nested source forms. NAME/TYPE/VALUE roles are established by the ordinary consuming contract before name lookup, initializer evaluation, or attachment in that role.
 
 A nonempty group followed by `:=` supplies the left side of an elementwise write ([§2](#structure)); P0 retains that group and the common Expression mechanism prepares it. `(): value` retains the separate empty-head form `()`.
 
@@ -493,7 +493,7 @@ Sources: §§4.2–4.6, 15.0 of the former specification.
 
 A source level is a position in the tree being built, not the language level L1/L2/L3 or an indentation number detached from the rest of the syntax. P0 reads a stream of items and structural events. Colons, brackets, separators, newlines outside shielded literals, and visible markers participate in one model; they do not start independent grammars. A physical line is an input fragment, not a tree container. Several nested Frames can therefore occur on one line, and one Frame can continue over several lines.
 
-The canonical leading zone contains dots, spaces, and tabs; the dot count gives the absolute level, while spaces and tabs do not affect depth. In relaxed notation, an indentation-column stack maps to the same integer levels. The first deeper column creates one next level regardless of the number of added spaces. Dotted delimiters remain valid in relaxed notation. Both spellings describe one tree, not two ways of deciding body ownership. In the ordinary lexical mode, the leading zone stops before an immediate `.(`: it starts an operator/function modifier and does not increase the level counter ([§30](#conditional-slice-grammar)).
+The canonical leading zone contains dots, spaces, and tabs; the dot count gives the absolute level, while spaces and tabs do not affect depth. In relaxed notation, an indentation-column stack maps to the same integer levels. The first deeper column creates one next level regardless of the number of added spaces. Dotted delimiters remain valid in relaxed notation. Both spellings describe one tree, not two ways of deciding body ownership. In the ordinary lexical mode, the leading zone stops before an immediate `.(`: it starts an operator/function modifier and does not increase the level counter ([§28](#conditional-slice-grammar)).
 
 ### An increase opens; a cut completes
 
@@ -886,7 +886,7 @@ Power `**` has priority 131: above multiplication 110 and the unary `+`/`-` argu
 
 ## 22. Address, index, and path forms
 
-Heads `@:`, `@@:`, `@@@:` and further depths use one parameterized ordinary method mechanism. Prefix type heads include `[]Model:`, `@Model:`, `[](R)Model:`, and `@(P)Model:`; in TYPE the group after `[]` is the rank or the array of axis sizes and after `@` the depth, never a description of the base. A following base is optional and does not determine this reading: `[](3)` is a complete void-array TYPE with three unspecified axes, whereas `[](3)int` also requires int elements ([§32](#dynamic-type-postfix)). Their complete written type descriptions are preserved. A type constructor returns a canonical TypeRef even without a following colon; the colon begins an ordinary declaration Frame with that resolved head.
+Heads `@:`, `@@:`, `@@@:` and further depths use one parameterized ordinary method mechanism. Prefix type heads include `[]Model:`, `@Model:`, `[](R)Model:`, and `@(P)Model:`; in TYPE the group after `[]` is the rank or the array of axis sizes and after `@` the depth, never a description of the base. A following base is optional and does not determine this reading: `[](3)` is a complete void-array TYPE with three unspecified axes, whereas `[](3)int` also requires int elements ([§30](#dynamic-type-postfix)). Their complete written type descriptions are preserved. A type constructor returns a canonical TypeRef even without a following colon; the colon begins an ordinary declaration Frame with that resolved head.
 
 In `@: ptr @myModel`, the `@` head declares a void pointer. In `@Model: ptr @myModel`, the `@Model` head requires the target to satisfy `Model`. In both declarations `ptr` names the place and `@myModel` in VALUE position supplies the target pointer. Bare myModel is an lmx-link and is not implicitly the ordinary pointer. The old three-argument requirement/candidate shorthand is withdrawn. `@int: p @value` has a TYPE head, a raw declaration NAME, and an address VALUE initializer. `F(@T; @x)` has two actuals separated by ordinary syntax. Neither future signatures nor trial execution determine those boundaries. In a completed declaration Frame, `@(name)` and `[](name)` have the NAME contracts of `@: name` and `[]: name`; the TYPE reading does not replace this compact declaration contract. In `@(N)Lib\T`, N supplies the depth and the following qualified name supplies the base.
 
@@ -896,7 +896,7 @@ The same spelling `@type` has two roles. In TYPE, including a declaration head, 
 
 The full declaration head and constructor order are retained for `[]@int: pointers`, `@[]int: arrayPtr`, `[][]int: plane`, `[][][]int: arr`, `[][3]int: matrix`, `[2][5]int: fixed`, and arbitrary supported finite pointer depth. A square declaration initializer is an admitted array-construction form in addition to type prefixes and index suffixes; the name is optional only where that method contract explicitly permits the anonymous form. See the [positive forms and composition matrix](TYPE_DECLARATION_FORMS.md).
 
-Prefix `@x` (a VALUE address), prefix `@T` (a TYPE constructor), and `\x` differ from declaration heads `@:` and paths `x\field`. `@x` explicitly obtains a numeric address; whole structural references in actuals use explicit `@Struct`. `\x` dereferences and does not execute code. Reserved `node` is lexical and stays fixed across nested bodies; it is not a synonym for the current DATA/stream recipient or a dynamically selected namespace. Field and index chains bind tighter than prefix operators. A scalar Array index must be nonnegative and within its allowed bounds. Diagnose a known negative index during preparation; L3 and interpreted L2 check reached computed indexes. Native L2 adds no automatic check, which does not make an invalid Array access valid. Express backward offsets from an existing address through a pointer, for example `@int: p @values[1]` and `\(p - 1)` within valid backing. Negative from-end slice bounds have their separate contract in [§30](#conditional-slice-grammar). L3 reduces adjacent indexes to one linear index with one length check; this is common index-path semantics, not a separate P0 parse. `arr[k]` is flat element access at any rank; the complete adjacent chain `arr[i][j][k]` uses coordinates of one flat Array. `struct[i]\[j]\[k]` is an ordinary indexed Structure path. When i selects struct2 and j selects field, `struct\struct2\field` corresponds to `struct[i]\[j]`, while `struct\struct2\field[k]` corresponds to `struct[i]\[j]\[k]`. No separate nested-container kind is introduced. P0 preserves every written Structure and literal, including repetitions. In `struct\[index]field`, the `size_t` result of the index expression selects the zero-based occurrence among fields named `field`. With multiple occurrences the name requires an index. `struct[i]` selects a physical slot by position. The restriction on declaring the same variable twice at one level applies when [compiling or executing a call](LMX_semantics.en.md#shadowing-levels). Fields do not use C `.` or `->`. Address and type semantics are in [L3](LMX_semantics.en.md) and [L2](L2_spec_en.md). The index suffix on a Structure, `S[i]`, is the same attached form; it reads a Structure's slot as an `@` reference ([semantics](LMX_semantics.en.md#structure-index)).
+Prefix `@x` (a VALUE address), prefix `@T` (a TYPE constructor), and `\x` differ from declaration heads `@:` and paths `x\field`. `@x` explicitly obtains a numeric address; whole structural references in actuals use explicit `@Struct`. `\x` dereferences and does not execute code. Reserved `node` is lexical and stays fixed across nested bodies; it is not a synonym for the current DATA/stream recipient or a dynamically selected namespace. Field and index chains bind tighter than prefix operators. A scalar Array index must be nonnegative and within its allowed bounds. Diagnose a known negative index during preparation; L3 and interpreted L2 check reached computed indexes. Native L2 adds no automatic check, which does not make an invalid Array access valid. Express backward offsets from an existing address through a pointer, for example `@int: p @values[1]` and `\(p - 1)` within valid backing. Negative from-end slice bounds have their separate contract in [§28](#conditional-slice-grammar). L3 reduces adjacent indexes to one linear index with one length check; this is common index-path semantics, not a separate P0 parse. `arr[k]` is flat element access at any rank; the complete adjacent chain `arr[i][j][k]` uses coordinates of one flat Array. `struct[i]\[j]\[k]` is an ordinary indexed Structure path. When i selects struct2 and j selects field, `struct\struct2\field` corresponds to `struct[i]\[j]`, while `struct\struct2\field[k]` corresponds to `struct[i]\[j]\[k]`. No separate nested-container kind is introduced. P0 preserves every written Structure and literal, including repetitions. In `struct\[index]field`, the `size_t` result of the index expression selects the zero-based occurrence among fields named `field`. With multiple occurrences the name requires an index. `struct[i]` selects a physical slot by position. The restriction on declaring the same variable twice at one level applies when [compiling or executing a call](LMX_semantics.en.md#shadowing-levels). Fields do not use C `.` or `->`. Address and type semantics are in [L3](LMX_semantics.en.md) and [L2](L2_spec_en.md). The index suffix on a Structure, `S[i]`, is the same attached form; it reads a Structure's slot as an `@` reference ([semantics](LMX_semantics.en.md#structure-index)).
 
 **Source excerpt** — `Lingvamyxa_spec.txt`, 7458–7460.
 
@@ -966,9 +966,453 @@ EOF completes the root after all forms admitting EOF closure. No final blank lin
 
 The square-form component is a delegated part of this same automaton, not a second P0. Its complete-expression delegation, own-level separators and returned `nextPosition` are specified in [BRACKET_SUBPARSER](BRACKET_SUBPARSER.en.md). It does not scan nested `{...}` or search for their `}`; the common parser consumes those regions.
 
+<a id="fixtures"></a>
+
+## 25. Original literal-boundary examples
+
+These preserved lexical examples illustrate literal boundaries. They do not override the current automaton or establish implementation test results; validation expectations are specified in this grammar, in particular in the [observations of blank-line closure](#levels).
+
+**Source excerpt** — `Lingvamyxa_spec.txt`, 9297–9303.
+
+````text
+    f("""a
+    ) # not syntax
+    """" stays data
+    b""", '''c
+    ( # not syntax
+    '''' stays data
+    d''', tail)
+````
+
+**Source excerpt** — `Lingvamyxa_spec.txt`, 9315–9321.
+
+````text
+    doc:
+    ====
+    alpha
+    === literal content
+    beta
+    ====
+    end: doc
+````
+
+<a id="receiver-library-syntax"></a>
+
+## 26. Method library syntax, 22 November 2026
+
+The general method library adds no new delimiters, node kind, argument
+parser or P0 unwrapping. Its direct names resolve through the existing namespace
+from the single current kernel. The current spelling of the admission method is
+`satisfies`; it has the existing method argument structure.
+
+Both signature-description forms describe the same signature kind. The type-token operand is
+consumed through the standard `OPERANDS_TEMPLATE`; the named declaration
+`Name :: DATA` retains its existing DATA contract and its current relationship
+with `call`. All other uses accept both descriptions interchangeably. Parameter
+labels do not alter positional type compatibility. Dispatch on the resolved
+method's contract follows structural parsing and does not change written
+boundaries. The named declaration uses the ordinary expression operand `::`; it does not add a special signature delimiter or argument parser. The old named method is removed. The core type-token constructor `->` is another entry to the same signature kind.
+
+P0 preserves every written argument boundary: `f()` has no actuals, `f(())` one empty group, `f(a b)` two occurrences and `f((a b))` one group. The consumer processes one ordered actual sequence. The grouper preserves separate Expressions and processes a data link within its own group, including a computed result. Atomic Expression wrappers are simplified; empty and multi-field groups are retained. Whole named structural sources use `@S`; copy/merge/import check their source counts on the resulting sequence under their own contracts. The target is resolved explicitly and no alternative actual reading chooses it. [Current actual contract](LMX_semantics.en.md#whole-arguments).
+
+Generated LMX must preserve written anonymous groups, the current operand rule,
+blank-line root termination and explicit tail cutters. A reference sequence is
+already a Structure; it needs no additional grammar for a List container.
+See the complete [method contract](LMX_semantics.en.md#functional-receivers)
+and the [signature interchangeability rule](LMX_semantics.en.md#fn-forms-equivalent).
+
+<a id="postfix-pattern-grammar"></a>
+
+## 27. Prefix types and Pattern operands
+
+The [unified contract](CORE_SEQUENCES_REGEX.en.md#types) supplies NAME/TYPE/VALUE roles after the common structural parse. Empty and nonempty square regions remain distinguishable in the graph, including spans and roundtrip. A leading square region in TYPE can give an extent; a square suffix on a VALUE is an index or slice. An occurrence step `\[N]name` consumes the written name with its occurrence number ([§31](#sized-array-postfix)). Prefix @ before an lmx-link yields the target Structure address as an ordinary pointer with the same value; for ordinary variables @ addresses their logical cells; prefix @ before a complete TYPE requirement constructs a reference type. The symbolic TYPE atom @ in []@ is accepted by the common normalizer. Type interning, array creation, and initializer execution do not occur in P0.
+
+`then`, `times`, `atLeast`, `atMost`, and `optional` are ordinary discovered Expression operands. Repetition has multiplication priority; then has addition priority; the existing | retains its priority and gains a Pattern branch. Arity is checked after grouping. Neither these words nor ordinary sequence method names create a new grammar or change the common structural grouping or the application adapter. All exact contracts and examples are in [the Expression and Pattern sections](CORE_SEQUENCES_REGEX.en.md#patterns).
+
+<a id="conditional-slice-grammar"></a>
+
+## 28. Conditional expressions, slices, depth and square operations
+
+These are source forms of the existing Expression/method mechanism. The [square subparser](BRACKET_SUBPARSER.en.md) specifies the additional delegated source component. The [tensor contracts](TENSOR_EXPRESSIONS.md) determine arithmetic, assignment, axis rules and execution after parsing. Production support remains **NOT_RUN**.
+
+### Paired conditional and slice boundaries
+
+`a ? b : c` is one operation named `?:`. At each current structural level, a colon closes the nearest pending question before it can become a slice delimiter or a head/body colon. Nested groups, complete Frames, Mix regions, protected literals and exact identifiers keep their own contexts. P0 retains both RAW arms without evaluating either. Ordinary grouping provides one left condition and two right arm occurrences; no field is added to `left, depth, right` and ordinary conditional use leaves depth absent.
+
+The conditional precedence is below `||` and above assignments, with right association. Each chosen region retains its live context and ordinary demand rules. `` `?:`(a; b; c) `` uses the same lazy body, not eager argument evaluation. Examples and complete contracts: [conditional](TERNARY_AND_SLICES.en.md#conditional).
+
+Within an INDEX suffix, one or two current-level colons not owned by a conditional divide start/stop/step. `a[::2]` therefore has two slice separators; this contextual tokenization does not change `::` inside a nested ordinary group or outside INDEX. `:=` and `.:` remain complete tokens and never become slice separators.
+
+```lmx
+values[lo():hi():step()]
+values[::2]
+values[::-1]
+values[flag ? 1 : 2:6]
+values[(flag ? 1 : 2):6]
+```
+
+Every present field is a full ordinary expression. A missing field is absent, not zero, an empty group or a dynamic fallback request. Negative scalar indexes remain invalid; negative slice bounds have the explicit from-end contract. Interpreted L2 checks Array bounds; native L2's omitted check does not authorize invalid indexes. Backward address movement is expressed through a pointer. [Slice contract](TERNARY_AND_SLICES.en.md#slice-contract).
+
+### Traversal depth modifier
+
+The only attached modifier is `.(expression)op`, including `.(expression)[op …]` and prefix `.(expression)myFunc(A; B)`. Generic `.op`, `..op`, `...op`, and the old square modifier are not forms of this mechanism.
+
+| Source | Base operation | Actual depth |
+| --- | --- | --- |
+| `a + b` | `+` | Absent; ordinary arithmetic uses scalar cells by its own default |
+| `a .(0)+ b` | `+` | Present integer 0 |
+| `a .(d + 1)+ b` | `+` | Value of the complete expression `d + 1` |
+| `a .(2)[*] b` | `[*]` | Present 2, applied to this whole/default method |
+| `.(d)myFunc(A; B)` | `myFunc` | Present value d |
+
+The common parser consumes the complete `(...)` modifier region, including nested source, and returns its next position. The grouper sees its graph occurrence and ready base-operation priority, not source brackets. The normal executor obtains a present depth exactly once when the application is demanded. An unselected branch causes no depth-expression effects. The common transport admits the declared integer type, including negative integers. Its meaning is chosen by the resolved method/profile; the standard Array traversal separately rejects negative depth and unsupported cell/frame contracts as translator/interpreter diagnostics.
+
+**In the standard Array traversal, depth 0 means maximum traversal.** For an iterated Array of rank K, explicit depth=0 visits all K logical axes. Positive depth=d visits exactly the first d axes and supplies a cell of rank K−d; d>K is a diagnostic, not clipping. Rank remains the number of Array axes. Depth does not count pointer indirections, parent edges or separately allocated row objects.
+
+The base body receives each selected cell **without a second automatic Map**. Thus a scalar base + on a matrix receives row Arrays at depth=1 and rejects them unless an appropriate whole-cell body is declared; depth=2 or 0 supplies scalar elements. A custom method can accept an entire row and can explicitly call another Array operation in its body.
+
+Absence retains the selected method's default. Ordinary elementwise arithmetic uses maximum traversal, so its default and explicit 0 agree. Whole `[op]`, DATA/TYPE/RAW consumers and reductions retain their own defaults: `A [*] B` can receive whole Arrays, whereas explicit `A .(0)[*] B` first selects their elements and must pass the base method's admission. Frame matching, scalar actuals and held `$x` actuals follow [OPERATOR_DEPTH](OPERATOR_DEPTH.en.md). The modifier changes no source grouping or left-argument count.
+
+The public actual order is **left, depth, right**. There is at most one left actual or none. Depth is never taken from right, and right[0] is never promoted into missing left. A method uses its canonical name with an ordinary named depth argument, for example `` `+`(a, b, depth := 1) `` where the method admits it. A direct custom-operand call preserves its declared named actuals; a wrapped ordinary function's own argument named depth remains distinct from its outer operand's modifier.
+
+The modifier and its middle input do not force a custom method to use Array traversal. A custom method may treat the integer as a mode, count or other setting, including a documented meaning for -1. Only a selected standard Map profile applies the nonnegative-depth and d<=K rules. For example, `a .(-1)myOp b` preserves the integer -1 for a custom method that admits it; syntax or transport must not reject it merely as a negative traversal depth.
+
+### Assignment and exact names
+
+`:=` is ordinary elementwise assignment, with scalar fill where its existing contract permits; an Array RHS requires exact target shape. `.:` is a distinct slice assignment with broadcasting to its fixed destination shape: RHS axes align on the right and their extents must match the target or be 1. Neither operation is encoded as “the other plus depth 1”. Ordinary comparison is `=`; no dotted `.=` family is needed.
+
+```lmx
+(a b c) := (b c a)
+values[::-1] := values
+values[:] := 0
+matrix[:][:] .: row
+```
+
+Backticks preserve one exact token with all its bytes. The bare operation `+` has a one-byte name, and `` `+` `` gives a different name. Exact `` `[* 1:0]` `` remains a literal name. The depth decoration is not added to the name. Backticks do not choose VALUE/TYPE/RAW/PLACE or make a Structure callable. [Operation forms](OPERATION_FORMS.md).
+
+### Square whole and indexed operations
+
+Every structural `[` enters the common square subparser. The compact `[op …]` production takes recognition precedence based on the full designator and configuration. A spaced `[ op]` retains ordinary group grammar. The common P0 checks category against position for every recognized production. For example, `A [*1:0] B` is admissible, while `[*1:0]int: a` fails syntactically at the operation in TYPE. This recognition precedence is distinct from the operand's priority in an Expression. The [rejection controls](BRACKET_SUBPARSER.en.md#square-rejections) cover this general category check, body errors and delimiters.
+
+Bracket notation and an [explicit call of the exact method `` `[]` ``](BRACKET_SUBPARSER.en.md#square-receiver) use ordinary resolution and the same argument preparation for the contract. The explicit name is one token with key `60 5B 5D 60`. Configuration is retained as ordinary Structures and method references.
+
+| Form | Axis list | Meaning |
+| --- | --- | --- |
+| `A [*] B` | Absent | Declared default matrix multiplication |
+| `A [* -> 1 0] B` | Absent | Same default multiplication, output permutation |
+| `A [* ()] B` | Present empty | Explicit indexed outer product |
+| `A [* 1:0] B` | Present | Indexed product with default summation |
+| `A [+ 1:0; reduce := min] B` | Present | Indexed addition with explicit reducer min |
+| `A [/] B` | Absent | Whole right solve |
+| `A [/ 0=0] B` | Present | Declared indexed division |
+| `[+ 1:] A` / `[* 1:] A` | Present | Unary sum / product |
+
+An option or `->` alone does not create axisRules. A unary `[* -> ...] A` uses its explicitly declared geometry contract. Source names and operand preparation do not select an algorithm by trial execution. Ordinary `*` remains elementwise for Arrays; matrix multiplication is `[*]`. Structure `[]@` participates in ordinary Array expressions with actual element types and is not an opaque-type exception. A returned Array remains one argument rather than becoming extra right actuals.
+
+### Lexical boundary of `.(` and delegated regions
+
+Outside protected lexical modes, the immediate pair `.(` always starts a modifier before the dot can be consumed by a number or layout. `1.(2)+3` means number 1, depth expression 2, base +, number 3. `1 .(3)+ 2 .(2)+ 3` has the same boundaries without spaces. These examples establish parsing, not admission of every selected cell contract.
+
+Decimals `1.5`, `.5`, `1.` and `1.+2` retain their numeric reading; the last contains `1.` followed by +, not a dotted operation. Strings, comments and exact names are protected. Type prefixes `[](N)int`/`@(N)int`, square values and index/slice suffixes keep their distinct contexts.
+
+The square helper owns only its current-level separators and closing `]`. On `{`, `(`, nested `[` or a literal it delegates the complete region to the common parser and resumes from the returned `nextPosition`; it does not search for nested closers, particularly `}`. Its successful result points immediately after its own `]`. Source grouping is finished before the pure-graph Expression grouper runs. The full interface, slice/axis boundary policies and phase contracts are in [BRACKET_SUBPARSER](BRACKET_SUBPARSER.en.md).
+
+`fuse(expression)` is an ordinary RAW method. The source parser does not decide eligibility. The required initial executor profile is Scalar/Map with a fresh result; reductions, contractions and merged stores require explicitly supported additional profiles.
+
+<a id="array-rank-and-values"></a>
+
+## 29. Flat Array rank and square VALUE constructors
+
+`[][][]int: arr` retains its complete head with three unspecified Array axes, the same TYPE as `[](3)int`. P0 preserves that source without creating row/layer objects or executing its initializer. Consuming the declaration constructs a real Array instance descriptor in value even without an initializer; uninit:Array does not exist. Full explicit axis lengths, including zero, select immediately allocated fixed storage with immutable size and no capacity. Any unspecified length selects dynamic storage, with reserve proportional to the specified axes and no numerical multiplier prescribed. Only dynamic capacity=length may omit its optional reserve entry. Every Array TYPE is interned on mention, including behind a pointer TYPE; pointer-only declaration creates no target instance. [Storage](ARRAY_STORAGE.en.md#side-metadata). Type admission remains separate from exact-shape copying assignment into an existing Array.
+
+Standalone `[items]` in VALUE position is an anonymous Array constructor.
+Typed declaration initializers use the same parse, with element admission
+supplied by their method; no intermediate universal Array is needed merely
+for conversion. The resulting Array is one value, including `[arr2]` and `[]`.
+The grouper consumes the constructor contract retained in the clean graph;
+it does not decide whether to unwrap a VALUE by counting its elements.
+
+```ebnf
+square_value = "[", [element_stream], "]" ;
+array_type_prefix = "[", [extent_expression], "]" ;
+extent_expression = expression ;
+```
+
+These are applications of the common P0. Empty or sized attached TYPE prefixes,
+index/slice suffixes, standalone VALUE constructors, and `.(expression)op`
+regions are distinct by structure and receiving role. Newlines, shielded
+literals, and nested forms retain their shared parsing rules.
+
+### Initializer rows and ordinary DATA fields
+
+Within a typed rank initializer, a current-level `;` ends a row; explicitly
+separated row groups supply the same shape through common P0:
+
+```lmx
+[][]int: [a b c; a b d; a b c]
+[][]int: [[a b c] [a b d] [a b c]]
+[][]int: [1 2; 3 4; 5 6]
+[][]int: [[1 2] [3 4] [5 6]]
+```
+
+The first pair has equal data and rectangular initializer rows `[3,3]`; the
+latter pair has equal data and initializer rows `[3,2]`. These boundaries validate
+and flatten the initializer; `[][]int` itself leaves both extents unspecified.
+Persisting the respective dimensions requires `[3][3]int` or `[3][2]int` in TYPE.
+Spaces between explicit groups are written separators.
+These forms are **errors** because their row lengths differ:
+
+```lmx
+[][]int: [a b c; a b c d; a b c d e]
+[][]int: [[a b c] [a b c d] [a b c d e]]
+[][]int: [[a b c] [a b d] [a b c d]]
+```
+
+The first pair has lengths 3/4/5, the third form 3/3/4. These are
+translator/interpreter shape diagnostics under the typed initializer contract,
+not P0 refusals or a new category of catchable LMX exceptions.
+
+An ordinary DATA Structure imposes no shared rectangular shape on its fields.
+These valid forms both declare three equivalent anonymous Structure values:
+
+```lmx
+Struct: [a b c] [a b d] [a b c d]
+Struct: (a b c) (a b d) (a b c d)
+```
+
+Field lengths 3/3/4 are valid; no separate array-of-arrays entity is introduced.
+DATA retains the fields, the typed rank contract consumes row regions into
+one flat storage, and the VALUE constructor `[arr2]` returns one whole Array.
+The grouper sees the clean graph and receiving roles; original bracket choices
+provide no flags or unwrapping branches.
+
+Common P0 preserves semicolon boundaries under [§11](#separators). A comma separates fields within the current row. Nested calls, strings and bounded regions shield their semicolons from the outer level.
+The common parser preserves the written graph. The TYPE consumer checks
+rectangular row regions and explicit bounds, then obtains elements once in
+source order. Rows flatten into storage; their boundaries are not retained as
+implicit runtime extents. Shape needed later comes only from the canonical
+left-hand type description and dimensions uniquely derivable from length.
+[Algorithm and examples](ARRAY_STORAGE.en.md#constructors).
+
+One index/slice suffix on a ready Array is flat one-dimensional access by
+length. A complete adjacent scalar-coordinate chain is nD access; a chain
+with slices selects retained axes. Backslash retains its ordinary Structure
+path role:
+
+| Named/mixed path | Indexed path for the corresponding i and j |
+| --- | --- |
+| `struct\struct2\field` | `struct[i]\[j]` |
+| `struct\struct2\field[k]` | `struct[i]\[j]\[k]` |
+
+Selecting a flat consumer neither changes the source rank/type nor performs
+reshape. See the [access table](ARRAY_STORAGE.en.md#indexing) and
+[positive declarations](TYPE_DECLARATION_FORMS.md#array-rank).
+Operation depth uses retained logical axes: depth=0 selects maximum traversal,
+and positive depth=3 on a rank-three Array reaches scalar elements. It does not
+count separately allocated blocks or recursively followed references.
+Production P0/translator/runtime acceptance: **NOT_RUN**.
+
+<a id="dynamic-type-postfix"></a>
+
+## 30. Dynamic type-prefix counts
+
+**DOC_SPEC_ADDITION: specification only.** `[](N)T` has the same complete
+requirement as N consecutive `[]` prefixes before T; `@(N)T` applies N `@`
+prefixes. Repeated forms remain available: `[](3)int` equals `[][][]int`,
+and `@(3)int` equals `@@@int`.
+In short: `@(2)T` is `@@T`, `[](2)T` is `[][]T`, and `[]([2 3])T` is `[2][3]T`.
+
+The element base may be omitted. In TYPE position, `[](3)` is a complete
+void-array requirement: three axes with unspecified sizes and no specified
+element type. `[](3)int` has the same axes and explicitly requires int elements.
+Here void does not mean the specific reference-array type `[]@`; an explicit
+`@` is a separate element requirement. For example:
+
+```lmx
+[](3): volume
+[](3)int: intVolume
+```
+
+Both declarations create dynamic instance descriptors despite having no initializer. The count 3 selects rank, without guessing axis extents or initializing primitive elements. When the element type is omitted, as in untyped `[]`, the implied element size is `sizeof(unsigned char)`: one C byte. Arbitrary flat data can be copied into this byte storage bytewise. Length and allocation follow the ordinary Array rules.
+
+In `[](sizes)T`, the same region may yield a nonempty one-dimensional Array of integer extents. Each element gives one exact axis size, from outermost to innermost. After `[]int: sizes [2 2 3 3]`, `[](sizes)T: customTypeArray` is equivalent to `[2][2][3][3]T: customTypeArray`. The consumer obtains the Array once and normalizes its extents to the shared TypeRef. The array of sizes may be written in place: `[]([2 3])Model` is `[2][3]Model`. Without an element base, `[]([2 3])` is the corresponding void-array TYPE with those two fixed sizes. The number of axes or their sizes are stored in the canonical type description. The general spelling is `[](axes)` with an optional element base such as `Model`: the axes are given by a number (axes without sizes) or by an array (axes with sizes). A more general type admits a less general one at assignment, and the types do not change; the reverse is not admitted. [Axis-size Array contract](TYPE_DECLARATION_FORMS.md#extent-vector-prefix).
+
+```lmx
+[](1)int: [1 2 3 4]
+@(2)int: ptr_to_ptr
+[](1 + 2)int: volume
+[](R)@(P)int: pointers
+@(P)[](R)int: arrayPtr
+```
+
+N is an ordinary integer expression, not length, capacity, or a digits-only
+lexer token. The receiving TYPE contract obtains it once when consuming the
+complete requirement, in its original context. P0 retains the prefix and
+expression region without evaluation. N must be a positive finite integer
+supported by available resources; zero, negative, and noninteger values gain
+no new meaning. Rank zero and type erasure are not introduced. Ordinary
+type-requirement diagnostics and resource contracts apply.
+
+The attached `(N)` region belongs to the TYPE prefix. It is not a subsequent
+call to the resulting TypeRef, an index, or an initializer. Common bounded
+forms and the ordinary TYPE/prefix consumer handle it without a second parser
+or expansion of the graph into N textual prefixes. Forms `@(name)` and
+`[](name)` without a following type retain their compact declaration reading when a NAME is expected.
+In TYPE a group attached to a prefix is always a count: the rank or the array of axis sizes after `[]`, the depth after `@`. It is never a description of the base: an Array of `Model` is written `[]Model`, and `[](R)Model` is `R` axes with the `Model` requirement (the author's clarification of 2026-12-01).
+When an element base is written, it follows the prefix chain, as in `[](3)int`. Without it, the Array requirement remains void, as in `[](3)`; the presence of a following T is not needed to identify the count. An Array prefix chain can also end in a counted address prefix with an implicit address base. Thus `[](2)@(3)` and `[][]@@@` describe one TYPE, with an explicit depth-three address element requirement. `[](3)`, `[]@`, `[5]@` and `[](2)@(3)` stand alone in TYPE position; adding `: NAME` declares a place of the same type.
+The receiving role and the written type boundary decide this before evaluation.
+
+Composition reads from the outermost constructor to the base: `[](R)@(P)int` has R Array axes with a
+depth-P pointer element requirement; `@(P)[](R)int` has P pointer levels to an
+Array with R axes. Each written count expression is obtained once in consumption
+order. Pointers allocate no chain of objects; an Array declaration without an
+initializer still creates an instance descriptor and chooses no unspecified extents.
+
+[Complete contract](TYPE_DECLARATION_FORMS.md#dynamic-postfix),
+[storage](ARRAY_STORAGE.en.md#dynamic-postfix).
+These dynamic count forms are specified here; production implementation and
+acceptance are not supplied by this documentation patch.
+Production P0/translator/runtime: **NOT_RUN**. The previous 14 Array-storage
+host checks do not validate dynamic prefixes.
+
+<a id="sized-array-postfix"></a>
+
+## 31. Array axis sizes in TYPE prefixes
+
+**DOC_SPEC_ADDITION_ONLY.** Each adjacent `[]` or `[extent_expression]` in a
+complete TYPE requirement adds one logical Array axis, in outer-to-inner order.
+`[]` leaves that axis size open; `[expression]` constrains its size to the obtained
+nonnegative integer. Thus `[][3]int` has rank two with row width 3, and
+`[2][5]int` has rank two, shape `[2,5]`, and ten elements. These are one flat
+Array each, not separate kinds of nested containers.
+
+The following independent declarations yield the same ordered payload; the written TYPE requirements remain distinct. The name may be omitted:
+
+```lmx
+[][3]int: var [1 2 3    4 5 6]
+[][]int: var [1 2 3;    4 5 6]
+[][]int: var [[1 2 3]  [4 5 6]]
+[][3]int: var [1 2 3
+              4 5 6]
+```
+
+These examples produce the same ordered flat payload, but their complete
+left requirements are different: `[][3]int` retains width 3 and derives the
+other extent as `6 / 3`, whereas `[][]int` leaves both sizes unspecified.
+Explicit row boundaries validate rectangular input and flatten it; they do not
+become persistent shape metadata or specialize TYPE. To retain shape `[2,3]`
+write `[2][3]int`. `[][]int` and `[](2)int` are the same normalized type, while
+`[2][3]int` and `[3][2]int` are different types even at the same total length.
+An ordinary newline within the bounded initializer is whitespace: it adds no
+row or declaration boundary. Omitting the name yields an anonymous initialized
+value of the same written requirement. An omitted initializer still creates the
+instance descriptor: incomplete sizes select dynamic storage; fully specified
+axis lengths allocate fixed storage immediately. Primitive elements need not
+thereby receive initialized values.
+
+A flat initializer is valid even when several axes remain unspecified:
+`[][]int: [1 2 3 4 5 6]` stores six elements without guessing `[2,3]` or `[3,2]`.
+Only an operation requiring undetermined axes diagnoses missing shape; flat
+operations remain available. One unknown axis is derivable from length divided
+exactly by the positive product of specified axes. `[][3]int: [1 2 3 4 5]`
+is invalid, as are contradictory explicit rows, violated written extents and
+negative or noninteger extent results. No zero padding or truncation repairs
+such a mismatch. `[0][]int: []` and `[][0]int: []` are valid incomplete zero
+shapes: the other extent is not guessed. `[2][0]int: []` is fully specified.
+See [shape consumption](ARRAY_STORAGE.en.md#shape-inference).
+
+```lmx
+[][N]int: [1 2 3    4 5 6]
+[2][5]int: [[1 2 3 4 5] [1 2 3 4 5]]
+[2][5]Struct: [[a b c d e] [e d c b a]]
+[2]Struct: [a b]
+[2]Struct: var [a b]
+[]Struct: var [a b]
+```
+
+`Struct` is the complete element requirement in these declarations, and each
+supplied element must satisfy it. `[2]Struct` means “Array of Struct with length
+2”; the following `: [a b]` constructs an anonymous initialized value. With a
+NAME before the initializer, the same requirement declares that named place.
+No missing name or new user-visible type box is invented. Without an initializer,
+`[2]Struct: var` immediately creates a fixed descriptor and storage for two elements, without capacity; the element values need not yet be initialized.
+
+### Common parse and role handoff
+
+P0 retains the complete source head, every square region and its source context,
+then uses the same bounded-form parser for their contents. `extent_expression`
+is the ordinary Expression grammar: names, calls, nested groups, operators and
+conditional expressions are permitted, not merely digits or a restricted
+constant calculator. The outer `[E]T` is consumed as TYPE, while E has the ordinary VALUE-expression
+role: in `[][sizes[axis]]int` the inner `sizes[axis]` is an index, not another
+axis declaration. `[][length(row)]int` likewise uses an ordinary call. An inner
+conditional or slice follows its existing grammar and must ultimately provide
+one integer extent. The already selected TYPE consumer obtains each written
+extent exactly once, left to right, before admitting initializer elements.
+For example, `[rows()][cols + 1]int: matrix` retains both complete expression
+regions; these illustrative names have their ordinary user-defined contracts.
+A semicolon or colon inside a nested expression stays within its own region.
+
+The receiving role is established before executing a head fragment. TYPE reads
+the complete requirement; VALUE/PLACE reads the ordinary indexed value or place.
+A declaration NAME is raw NAME and is not resolved as an initializer source.
+The declaration delimiter `:` and the assignment operand `:=` are distinct:
+
+```lmx
+[2]Struct: var [a b]    # sized typed declaration
+[2]Struct: [a b]        # anonymous initialized value
+Struct[2] := [a b]     # indexed write
+Struct[2]: args        # indexed call
+```
+
+In the assignment `Struct` is the existing indexed value, index 2 selects its
+third element, and `:=` consumes that PLACE. It does not declare or construct an
+Array type. The examples are alternative uses under their stated roles. The
+colon is not a blanket instruction to reinterpret every ordinary composite
+method head as a type. General head resolution keeps its established contract;
+trial execution or falling back after a failed index is forbidden. If the complete
+receiving context leaves genuinely competing contracts, its existing ambiguity
+diagnostic applies before effects; this addition invents no selection by name
+capitalization or numerical success.
+
+An extent must yield one finite nonnegative integer; 0 is a size, while negative,
+noninteger, multiple or absent results are diagnostics. P0 only parses; the
+translator diagnoses statically established violations, and the interpreter
+checks dynamically obtained extents and shape at the reached operation. No new
+catchable error family is introduced. Checked size arithmetic must not overflow
+into a valid smaller count.
+
+`[N]T` contributes one axis of size N; `[](N)T` contributes N unspecified
+axes; `@(N)T` contributes N pointer levels. Rank and pointer-depth counts remain
+positive, while an extent may be zero. Canonical normalization stores the full
+left requirement in a shared immutable system TYPE Structure. Equal requirements
+reuse its TypeRef; initializer lengths/rows, variable names and reserve are not
+part of type identity. Known extents come from that description; a single missing
+extent can be derived from current length only when unique. There is no hidden
+per-instance shape entry, and the original initializer is not runtime metadata.
+A fixed Array has no capacity. A dynamic Array may omit its separate reserve
+entry when capacity equals length; otherwise only that optional entry is needed.
+Reserve never changes TYPE. Generic admission does not
+retag a value or discard its full original requirement. Size-changing operations
+respect written bounds, and a cached type pair cannot prove a mutable value's
+current size. See [canonical types](ARRAY_STORAGE.en.md#array-profiles) and
+[representation](ARRAY_STORAGE.en.md#side-metadata).
+
+`sys\descriptor(sys\typeof(obj))` remains two ordinary nested method Frames.
+The TypeRef returned by `typeof` already points to a canonical system TYPE
+Structure, so the more specific descriptor contract returns that same Structure.
+An ordinary Array/Structure argument keeps the existing three-field-address
+result. P0 introduces no integer-code lookup, raw-address cast or per-Array
+description allocation. [Descriptor contract](ARRAY_STORAGE.en.md#type-descriptor).
+
+[Full sized-prefix contract](TYPE_DECLARATION_FORMS.md#sized-postfix),
+[shape inference and diagnostics](ARRAY_STORAGE.en.md#shape-inference).
+Production P0, translator and LMX runtime acceptance of these additions:
+**NOT_RUN**. Documentation examples are not evidence of production execution.
+
 <a id="ebnf"></a>
 
-## 25. Surface-form EBNF
+## 32. Surface-form EBNF
 
 The EBNF records the forms described above. `::=` introduces a rule, `|` separates alternatives, unquoted square brackets mark an optional part, and braces mark repetition. The suffixes `*` and `+` mean zero or more and one or more repetitions. LMX characters appear in quotes; `? … ?` describes a condition in words.
 
@@ -1350,7 +1794,7 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 
 <a id="normal-form"></a>
 
-## 26. Structural-result EBNF
+## 33. Structural-result EBNF
 
 In this projection, `Structure(...)` and `Frame(...)` describe the parse result. A Frame retains its head, body and completion reason separately. A comma separates fields; `;` closes a short form at its depth or, with no such form open, delimits anonymous Structures. Brackets, level changes, a blank line, EOF and closure by head retain their completion reasons. This describes the stored Structure; semantics determines its later use.
 
@@ -1425,447 +1869,3 @@ In this projection, `Structure(...)` and `Frame(...)` describe the parse result.
     // All Structures and literal spellings remain as written; evaluating
     // an Expression later does not modify this grammatical result.
 ```
-
-<a id="fixtures"></a>
-
-## 27. Original literal-boundary examples
-
-These preserved lexical examples illustrate literal boundaries. They do not override the current automaton or establish implementation test results; validation expectations are specified in this grammar, in particular in the [observations of blank-line closure](#levels).
-
-**Source excerpt** — `Lingvamyxa_spec.txt`, 9297–9303.
-
-````text
-    f("""a
-    ) # not syntax
-    """" stays data
-    b""", '''c
-    ( # not syntax
-    '''' stays data
-    d''', tail)
-````
-
-**Source excerpt** — `Lingvamyxa_spec.txt`, 9315–9321.
-
-````text
-    doc:
-    ====
-    alpha
-    === literal content
-    beta
-    ====
-    end: doc
-````
-
-<a id="receiver-library-syntax"></a>
-
-## 28. Method library syntax, 22 November 2026
-
-The general method library adds no new delimiters, node kind, argument
-parser or P0 unwrapping. Its direct names resolve through the existing namespace
-from the single current kernel. The current spelling of the admission method is
-`satisfies`; it has the existing method argument structure.
-
-Both signature-description forms describe the same signature kind. The type-token operand is
-consumed through the standard `OPERANDS_TEMPLATE`; the named declaration
-`Name :: DATA` retains its existing DATA contract and its current relationship
-with `call`. All other uses accept both descriptions interchangeably. Parameter
-labels do not alter positional type compatibility. Dispatch on the resolved
-method's contract follows structural parsing and does not change written
-boundaries. The named declaration uses the ordinary expression operand `::`; it does not add a special signature delimiter or argument parser. The old named method is removed. The core type-token constructor `->` is another entry to the same signature kind.
-
-P0 preserves every written argument boundary: `f()` has no actuals, `f(())` one empty group, `f(a b)` two occurrences and `f((a b))` one group. The consumer processes one ordered actual sequence. The grouper preserves separate Expressions and processes a data link within its own group, including a computed result. Atomic Expression wrappers are simplified; empty and multi-field groups are retained. Whole named structural sources use `@S`; copy/merge/import check their source counts on the resulting sequence under their own contracts. The target is resolved explicitly and no alternative actual reading chooses it. [Current actual contract](LMX_semantics.en.md#whole-arguments).
-
-Generated LMX must preserve written anonymous groups, the current operand rule,
-blank-line root termination and explicit tail cutters. A reference sequence is
-already a Structure; it needs no additional grammar for a List container.
-See the complete [method contract](LMX_semantics.en.md#functional-receivers)
-and the [signature interchangeability rule](LMX_semantics.en.md#fn-forms-equivalent).
-
-<a id="postfix-pattern-grammar"></a>
-
-## 29. Prefix types and Pattern operands
-
-The [unified contract](CORE_SEQUENCES_REGEX.en.md#types) supplies NAME/TYPE/VALUE roles after the common structural parse. Empty and nonempty square regions remain distinguishable in the graph, including spans and roundtrip. A leading square region in TYPE can give an extent; a square suffix on a VALUE is an index or slice. An occurrence step `\[N]name` consumes the written name with its occurrence number ([§33](#sized-array-postfix)). Prefix @ before an lmx-link yields the target Structure address as an ordinary pointer with the same value; for ordinary variables @ addresses their logical cells; prefix @ before a complete TYPE requirement constructs a reference type. The symbolic TYPE atom @ in []@ is accepted by the common normalizer. Type interning, array creation, and initializer execution do not occur in P0.
-
-`then`, `times`, `atLeast`, `atMost`, and `optional` are ordinary discovered Expression operands. Repetition has multiplication priority; then has addition priority; the existing | retains its priority and gains a Pattern branch. Arity is checked after grouping. Neither these words nor ordinary sequence method names create a new grammar or change the common structural grouping or the application adapter. All exact contracts and examples are in [the Expression and Pattern sections](CORE_SEQUENCES_REGEX.en.md#patterns).
-
-<a id="conditional-slice-grammar"></a>
-
-## 30. Conditional expressions, slices, depth and square operations
-
-These are source forms of the existing Expression/method mechanism. The [square subparser](BRACKET_SUBPARSER.en.md) specifies the additional delegated source component. The [tensor contracts](TENSOR_EXPRESSIONS.md) determine arithmetic, assignment, axis rules and execution after parsing. Production support remains **NOT_RUN**.
-
-### Paired conditional and slice boundaries
-
-`a ? b : c` is one operation named `?:`. At each current structural level, a colon closes the nearest pending question before it can become a slice delimiter or a head/body colon. Nested groups, complete Frames, Mix regions, protected literals and exact identifiers keep their own contexts. P0 retains both RAW arms without evaluating either. Ordinary grouping provides one left condition and two right arm occurrences; no field is added to `left, depth, right` and ordinary conditional use leaves depth absent.
-
-The conditional precedence is below `||` and above assignments, with right association. Each chosen region retains its live context and ordinary demand rules. `` `?:`(a; b; c) `` uses the same lazy body, not eager argument evaluation. Examples and complete contracts: [conditional](TERNARY_AND_SLICES.en.md#conditional).
-
-Within an INDEX suffix, one or two current-level colons not owned by a conditional divide start/stop/step. `a[::2]` therefore has two slice separators; this contextual tokenization does not change `::` inside a nested ordinary group or outside INDEX. `:=` and `.:` remain complete tokens and never become slice separators.
-
-```lmx
-values[lo():hi():step()]
-values[::2]
-values[::-1]
-values[flag ? 1 : 2:6]
-values[(flag ? 1 : 2):6]
-```
-
-Every present field is a full ordinary expression. A missing field is absent, not zero, an empty group or a dynamic fallback request. Negative scalar indexes remain invalid; negative slice bounds have the explicit from-end contract. Interpreted L2 checks Array bounds; native L2's omitted check does not authorize invalid indexes. Backward address movement is expressed through a pointer. [Slice contract](TERNARY_AND_SLICES.en.md#slice-contract).
-
-### Traversal depth modifier
-
-The only attached modifier is `.(expression)op`, including `.(expression)[op …]` and prefix `.(expression)myFunc(A; B)`. Generic `.op`, `..op`, `...op`, and the old square modifier are not forms of this mechanism.
-
-| Source | Base operation | Actual depth |
-| --- | --- | --- |
-| `a + b` | `+` | Absent; ordinary arithmetic uses scalar cells by its own default |
-| `a .(0)+ b` | `+` | Present integer 0 |
-| `a .(d + 1)+ b` | `+` | Value of the complete expression `d + 1` |
-| `a .(2)[*] b` | `[*]` | Present 2, applied to this whole/default method |
-| `.(d)myFunc(A; B)` | `myFunc` | Present value d |
-
-The common parser consumes the complete `(...)` modifier region, including nested source, and returns its next position. The grouper sees its graph occurrence and ready base-operation priority, not source brackets. The normal executor obtains a present depth exactly once when the application is demanded. An unselected branch causes no depth-expression effects. The common transport admits the declared integer type, including negative integers. Its meaning is chosen by the resolved method/profile; the standard Array traversal separately rejects negative depth and unsupported cell/frame contracts as translator/interpreter diagnostics.
-
-**In the standard Array traversal, depth 0 means maximum traversal.** For an iterated Array of rank K, explicit depth=0 visits all K logical axes. Positive depth=d visits exactly the first d axes and supplies a cell of rank K−d; d>K is a diagnostic, not clipping. Rank remains the number of Array axes. Depth does not count pointer indirections, parent edges or separately allocated row objects.
-
-The base body receives each selected cell **without a second automatic Map**. Thus a scalar base + on a matrix receives row Arrays at depth=1 and rejects them unless an appropriate whole-cell body is declared; depth=2 or 0 supplies scalar elements. A custom method can accept an entire row and can explicitly call another Array operation in its body.
-
-Absence retains the selected method's default. Ordinary elementwise arithmetic uses maximum traversal, so its default and explicit 0 agree. Whole `[op]`, DATA/TYPE/RAW consumers and reductions retain their own defaults: `A [*] B` can receive whole Arrays, whereas explicit `A .(0)[*] B` first selects their elements and must pass the base method's admission. Frame matching, scalar actuals and held `$x` actuals follow [OPERATOR_DEPTH](OPERATOR_DEPTH.en.md). The modifier changes no source grouping or left-argument count.
-
-The public actual order is **left, depth, right**. There is at most one left actual or none. Depth is never taken from right, and right[0] is never promoted into missing left. A method uses its canonical name with an ordinary named depth argument, for example `` `+`(a, b, depth := 1) `` where the method admits it. A direct custom-operand call preserves its declared named actuals; a wrapped ordinary function's own argument named depth remains distinct from its outer operand's modifier.
-
-The modifier and its middle input do not force a custom method to use Array traversal. A custom method may treat the integer as a mode, count or other setting, including a documented meaning for -1. Only a selected standard Map profile applies the nonnegative-depth and d<=K rules. For example, `a .(-1)myOp b` preserves the integer -1 for a custom method that admits it; syntax or transport must not reject it merely as a negative traversal depth.
-
-### Assignment and exact names
-
-`:=` is ordinary elementwise assignment, with scalar fill where its existing contract permits; an Array RHS requires exact target shape. `.:` is a distinct slice assignment with broadcasting to its fixed destination shape: RHS axes align on the right and their extents must match the target or be 1. Neither operation is encoded as “the other plus depth 1”. Ordinary comparison is `=`; no dotted `.=` family is needed.
-
-```lmx
-(a b c) := (b c a)
-values[::-1] := values
-values[:] := 0
-matrix[:][:] .: row
-```
-
-Backticks preserve one exact token with all its bytes. The bare operation `+` has a one-byte name, and `` `+` `` gives a different name. Exact `` `[* 1:0]` `` remains a literal name. The depth decoration is not added to the name. Backticks do not choose VALUE/TYPE/RAW/PLACE or make a Structure callable. [Operation forms](OPERATION_FORMS.md).
-
-### Square whole and indexed operations
-
-Every structural `[` enters the common square subparser. The compact `[op …]` production takes recognition precedence based on the full designator and configuration. A spaced `[ op]` retains ordinary group grammar. The common P0 checks category against position for every recognized production. For example, `A [*1:0] B` is admissible, while `[*1:0]int: a` fails syntactically at the operation in TYPE. This recognition precedence is distinct from the operand's priority in an Expression. The [rejection controls](BRACKET_SUBPARSER.en.md#square-rejections) cover this general category check, body errors and delimiters.
-
-Bracket notation and an [explicit call of the exact method `` `[]` ``](BRACKET_SUBPARSER.en.md#square-receiver) use ordinary resolution and the same argument preparation for the contract. The explicit name is one token with key `60 5B 5D 60`. Configuration is retained as ordinary Structures and method references.
-
-| Form | Axis list | Meaning |
-| --- | --- | --- |
-| `A [*] B` | Absent | Declared default matrix multiplication |
-| `A [* -> 1 0] B` | Absent | Same default multiplication, output permutation |
-| `A [* ()] B` | Present empty | Explicit indexed outer product |
-| `A [* 1:0] B` | Present | Indexed product with default summation |
-| `A [+ 1:0; reduce := min] B` | Present | Indexed addition with explicit reducer min |
-| `A [/] B` | Absent | Whole right solve |
-| `A [/ 0=0] B` | Present | Declared indexed division |
-| `[+ 1:] A` / `[* 1:] A` | Present | Unary sum / product |
-
-An option or `->` alone does not create axisRules. A unary `[* -> ...] A` uses its explicitly declared geometry contract. Source names and operand preparation do not select an algorithm by trial execution. Ordinary `*` remains elementwise for Arrays; matrix multiplication is `[*]`. Structure `[]@` participates in ordinary Array expressions with actual element types and is not an opaque-type exception. A returned Array remains one argument rather than becoming extra right actuals.
-
-### Lexical boundary of `.(` and delegated regions
-
-Outside protected lexical modes, the immediate pair `.(` always starts a modifier before the dot can be consumed by a number or layout. `1.(2)+3` means number 1, depth expression 2, base +, number 3. `1 .(3)+ 2 .(2)+ 3` has the same boundaries without spaces. These examples establish parsing, not admission of every selected cell contract.
-
-Decimals `1.5`, `.5`, `1.` and `1.+2` retain their numeric reading; the last contains `1.` followed by +, not a dotted operation. Strings, comments and exact names are protected. Type prefixes `[](N)int`/`@(N)int`, square values and index/slice suffixes keep their distinct contexts.
-
-The square helper owns only its current-level separators and closing `]`. On `{`, `(`, nested `[` or a literal it delegates the complete region to the common parser and resumes from the returned `nextPosition`; it does not search for nested closers, particularly `}`. Its successful result points immediately after its own `]`. Source grouping is finished before the pure-graph Expression grouper runs. The full interface, slice/axis boundary policies and phase contracts are in [BRACKET_SUBPARSER](BRACKET_SUBPARSER.en.md).
-
-`fuse(expression)` is an ordinary RAW method. The source parser does not decide eligibility. The required initial executor profile is Scalar/Map with a fresh result; reductions, contractions and merged stores require explicitly supported additional profiles.
-
-<a id="array-rank-and-values"></a>
-
-## 31. Flat Array rank and square VALUE constructors
-
-`[][][]int: arr` retains its complete head with three unspecified Array axes, the same TYPE as `[](3)int`. P0 preserves that source without creating row/layer objects or executing its initializer. Consuming the declaration constructs a real Array instance descriptor in value even without an initializer; uninit:Array does not exist. Full explicit axis lengths, including zero, select immediately allocated fixed storage with immutable size and no capacity. Any unspecified length selects dynamic storage, with reserve proportional to the specified axes and no numerical multiplier prescribed. Only dynamic capacity=length may omit its optional reserve entry. Every Array TYPE is interned on mention, including behind a pointer TYPE; pointer-only declaration creates no target instance. [Storage](ARRAY_STORAGE.en.md#side-metadata). Type admission remains separate from exact-shape copying assignment into an existing Array.
-
-Standalone `[items]` in VALUE position is an anonymous Array constructor.
-Typed declaration initializers use the same parse, with element admission
-supplied by their method; no intermediate universal Array is needed merely
-for conversion. The resulting Array is one value, including `[arr2]` and `[]`.
-The grouper consumes the constructor contract retained in the clean graph;
-it does not decide whether to unwrap a VALUE by counting its elements.
-
-```ebnf
-square_value = "[", [element_stream], "]" ;
-array_type_prefix = "[", [extent_expression], "]" ;
-extent_expression = expression ;
-```
-
-These are applications of the common P0. Empty or sized attached TYPE prefixes,
-index/slice suffixes, standalone VALUE constructors, and `.(expression)op`
-regions are distinct by structure and receiving role. Newlines, shielded
-literals, and nested forms retain their shared parsing rules.
-
-### Initializer rows and ordinary DATA fields
-
-Within a typed rank initializer, a current-level `;` ends a row; explicitly
-separated row groups supply the same shape through common P0:
-
-```lmx
-[][]int: [a b c; a b d; a b c]
-[][]int: [[a b c] [a b d] [a b c]]
-[][]int: [1 2; 3 4; 5 6]
-[][]int: [[1 2] [3 4] [5 6]]
-```
-
-The first pair has equal data and rectangular initializer rows `[3,3]`; the
-latter pair has equal data and initializer rows `[3,2]`. These boundaries validate
-and flatten the initializer; `[][]int` itself leaves both extents unspecified.
-Persisting the respective dimensions requires `[3][3]int` or `[3][2]int` in TYPE.
-Spaces between explicit groups are written separators.
-These forms are **errors** because their row lengths differ:
-
-```lmx
-[][]int: [a b c; a b c d; a b c d e]
-[][]int: [[a b c] [a b c d] [a b c d e]]
-[][]int: [[a b c] [a b d] [a b c d]]
-```
-
-The first pair has lengths 3/4/5, the third form 3/3/4. These are
-translator/interpreter shape diagnostics under the typed initializer contract,
-not P0 refusals or a new category of catchable LMX exceptions.
-
-An ordinary DATA Structure imposes no shared rectangular shape on its fields.
-These valid forms both declare three equivalent anonymous Structure values:
-
-```lmx
-Struct: [a b c] [a b d] [a b c d]
-Struct: (a b c) (a b d) (a b c d)
-```
-
-Field lengths 3/3/4 are valid; no separate array-of-arrays entity is introduced.
-DATA retains the fields, the typed rank contract consumes row regions into
-one flat storage, and the VALUE constructor `[arr2]` returns one whole Array.
-The grouper sees the clean graph and receiving roles; original bracket choices
-provide no flags or unwrapping branches.
-
-Common P0 preserves semicolon boundaries under [§11](#separators). A comma separates fields within the current row. Nested calls, strings and bounded regions shield their semicolons from the outer level.
-The common parser preserves the written graph. The TYPE consumer checks
-rectangular row regions and explicit bounds, then obtains elements once in
-source order. Rows flatten into storage; their boundaries are not retained as
-implicit runtime extents. Shape needed later comes only from the canonical
-left-hand type description and dimensions uniquely derivable from length.
-[Algorithm and examples](ARRAY_STORAGE.en.md#constructors).
-
-One index/slice suffix on a ready Array is flat one-dimensional access by
-length. A complete adjacent scalar-coordinate chain is nD access; a chain
-with slices selects retained axes. Backslash retains its ordinary Structure
-path role:
-
-| Named/mixed path | Indexed path for the corresponding i and j |
-| --- | --- |
-| `struct\struct2\field` | `struct[i]\[j]` |
-| `struct\struct2\field[k]` | `struct[i]\[j]\[k]` |
-
-Selecting a flat consumer neither changes the source rank/type nor performs
-reshape. See the [access table](ARRAY_STORAGE.en.md#indexing) and
-[positive declarations](TYPE_DECLARATION_FORMS.md#array-rank).
-Operation depth uses retained logical axes: depth=0 selects maximum traversal,
-and positive depth=3 on a rank-three Array reaches scalar elements. It does not
-count separately allocated blocks or recursively followed references.
-Production P0/translator/runtime acceptance: **NOT_RUN**.
-
-<a id="dynamic-type-postfix"></a>
-
-## 32. Dynamic type-prefix counts
-
-**DOC_SPEC_ADDITION: specification only.** `[](N)T` has the same complete
-requirement as N consecutive `[]` prefixes before T; `@(N)T` applies N `@`
-prefixes. Repeated forms remain available: `[](3)int` equals `[][][]int`,
-and `@(3)int` equals `@@@int`.
-In short: `@(2)T` is `@@T`, `[](2)T` is `[][]T`, and `[]([2 3])T` is `[2][3]T`.
-
-The element base may be omitted. In TYPE position, `[](3)` is a complete
-void-array requirement: three axes with unspecified sizes and no specified
-element type. `[](3)int` has the same axes and explicitly requires int elements.
-Here void does not mean the specific reference-array type `[]@`; an explicit
-`@` is a separate element requirement. For example:
-
-```lmx
-[](3): volume
-[](3)int: intVolume
-```
-
-Both declarations create dynamic instance descriptors despite having no initializer. The count 3 selects rank, without guessing axis extents or initializing primitive elements. When the element type is omitted, as in untyped `[]`, the implied element size is `sizeof(unsigned char)`: one C byte. Arbitrary flat data can be copied into this byte storage bytewise. Length and allocation follow the ordinary Array rules.
-
-In `[](sizes)T`, the same region may yield a nonempty one-dimensional Array of integer extents. Each element gives one exact axis size, from outermost to innermost. After `[]int: sizes [2 2 3 3]`, `[](sizes)T: customTypeArray` is equivalent to `[2][2][3][3]T: customTypeArray`. The consumer obtains the Array once and normalizes its extents to the shared TypeRef. The array of sizes may be written in place: `[]([2 3])Model` is `[2][3]Model`. Without an element base, `[]([2 3])` is the corresponding void-array TYPE with those two fixed sizes. The number of axes or their sizes are stored in the canonical type description. The general spelling is `[](axes)` with an optional element base such as `Model`: the axes are given by a number (axes without sizes) or by an array (axes with sizes). A more general type admits a less general one at assignment, and the types do not change; the reverse is not admitted. [Axis-size Array contract](TYPE_DECLARATION_FORMS.md#extent-vector-prefix).
-
-```lmx
-[](1)int: [1 2 3 4]
-@(2)int: ptr_to_ptr
-[](1 + 2)int: volume
-[](R)@(P)int: pointers
-@(P)[](R)int: arrayPtr
-```
-
-N is an ordinary integer expression, not length, capacity, or a digits-only
-lexer token. The receiving TYPE contract obtains it once when consuming the
-complete requirement, in its original context. P0 retains the prefix and
-expression region without evaluation. N must be a positive finite integer
-supported by available resources; zero, negative, and noninteger values gain
-no new meaning. Rank zero and type erasure are not introduced. Ordinary
-type-requirement diagnostics and resource contracts apply.
-
-The attached `(N)` region belongs to the TYPE prefix. It is not a subsequent
-call to the resulting TypeRef, an index, or an initializer. Common bounded
-forms and the ordinary TYPE/prefix consumer handle it without a second parser
-or expansion of the graph into N textual prefixes. Forms `@(name)` and
-`[](name)` without a following type retain their compact declaration reading when a NAME is expected.
-In TYPE a group attached to a prefix is always a count: the rank or the array of axis sizes after `[]`, the depth after `@`. It is never a description of the base: an Array of `Model` is written `[]Model`, and `[](R)Model` is `R` axes with the `Model` requirement (the author's clarification of 2026-12-01).
-When an element base is written, it follows the prefix chain, as in `[](3)int`. Without it, the Array requirement remains void, as in `[](3)`; the presence of a following T is not needed to identify the count. An Array prefix chain can also end in a counted address prefix with an implicit address base. Thus `[](2)@(3)` and `[][]@@@` describe one TYPE, with an explicit depth-three address element requirement. `[](3)`, `[]@`, `[5]@` and `[](2)@(3)` stand alone in TYPE position; adding `: NAME` declares a place of the same type.
-The receiving role and the written type boundary decide this before evaluation.
-
-Composition reads from the outermost constructor to the base: `[](R)@(P)int` has R Array axes with a
-depth-P pointer element requirement; `@(P)[](R)int` has P pointer levels to an
-Array with R axes. Each written count expression is obtained once in consumption
-order. Pointers allocate no chain of objects; an Array declaration without an
-initializer still creates an instance descriptor and chooses no unspecified extents.
-
-[Complete contract](TYPE_DECLARATION_FORMS.md#dynamic-postfix),
-[storage](ARRAY_STORAGE.en.md#dynamic-postfix).
-These dynamic count forms are specified here; production implementation and
-acceptance are not supplied by this documentation patch.
-Production P0/translator/runtime: **NOT_RUN**. The previous 14 Array-storage
-host checks do not validate dynamic prefixes.
-
-<a id="sized-array-postfix"></a>
-
-## 33. Array axis sizes in TYPE prefixes
-
-**DOC_SPEC_ADDITION_ONLY.** Each adjacent `[]` or `[extent_expression]` in a
-complete TYPE requirement adds one logical Array axis, in outer-to-inner order.
-`[]` leaves that axis size open; `[expression]` constrains its size to the obtained
-nonnegative integer. Thus `[][3]int` has rank two with row width 3, and
-`[2][5]int` has rank two, shape `[2,5]`, and ten elements. These are one flat
-Array each, not separate kinds of nested containers.
-
-The following independent declarations yield the same ordered payload; the written TYPE requirements remain distinct. The name may be omitted:
-
-```lmx
-[][3]int: var [1 2 3    4 5 6]
-[][]int: var [1 2 3;    4 5 6]
-[][]int: var [[1 2 3]  [4 5 6]]
-[][3]int: var [1 2 3
-              4 5 6]
-```
-
-These examples produce the same ordered flat payload, but their complete
-left requirements are different: `[][3]int` retains width 3 and derives the
-other extent as `6 / 3`, whereas `[][]int` leaves both sizes unspecified.
-Explicit row boundaries validate rectangular input and flatten it; they do not
-become persistent shape metadata or specialize TYPE. To retain shape `[2,3]`
-write `[2][3]int`. `[][]int` and `[](2)int` are the same normalized type, while
-`[2][3]int` and `[3][2]int` are different types even at the same total length.
-An ordinary newline within the bounded initializer is whitespace: it adds no
-row or declaration boundary. Omitting the name yields an anonymous initialized
-value of the same written requirement. An omitted initializer still creates the
-instance descriptor: incomplete sizes select dynamic storage; fully specified
-axis lengths allocate fixed storage immediately. Primitive elements need not
-thereby receive initialized values.
-
-A flat initializer is valid even when several axes remain unspecified:
-`[][]int: [1 2 3 4 5 6]` stores six elements without guessing `[2,3]` or `[3,2]`.
-Only an operation requiring undetermined axes diagnoses missing shape; flat
-operations remain available. One unknown axis is derivable from length divided
-exactly by the positive product of specified axes. `[][3]int: [1 2 3 4 5]`
-is invalid, as are contradictory explicit rows, violated written extents and
-negative or noninteger extent results. No zero padding or truncation repairs
-such a mismatch. `[0][]int: []` and `[][0]int: []` are valid incomplete zero
-shapes: the other extent is not guessed. `[2][0]int: []` is fully specified.
-See [shape consumption](ARRAY_STORAGE.en.md#shape-inference).
-
-```lmx
-[][N]int: [1 2 3    4 5 6]
-[2][5]int: [[1 2 3 4 5] [1 2 3 4 5]]
-[2][5]Struct: [[a b c d e] [e d c b a]]
-[2]Struct: [a b]
-[2]Struct: var [a b]
-[]Struct: var [a b]
-```
-
-`Struct` is the complete element requirement in these declarations, and each
-supplied element must satisfy it. `[2]Struct` means “Array of Struct with length
-2”; the following `: [a b]` constructs an anonymous initialized value. With a
-NAME before the initializer, the same requirement declares that named place.
-No missing name or new user-visible type box is invented. Without an initializer,
-`[2]Struct: var` immediately creates a fixed descriptor and storage for two elements, without capacity; the element values need not yet be initialized.
-
-### Common parse and role handoff
-
-P0 retains the complete source head, every square region and its source context,
-then uses the same bounded-form parser for their contents. `extent_expression`
-is the ordinary Expression grammar: names, calls, nested groups, operators and
-conditional expressions are permitted, not merely digits or a restricted
-constant calculator. The outer `[E]T` is consumed as TYPE, while E has the ordinary VALUE-expression
-role: in `[][sizes[axis]]int` the inner `sizes[axis]` is an index, not another
-axis declaration. `[][length(row)]int` likewise uses an ordinary call. An inner
-conditional or slice follows its existing grammar and must ultimately provide
-one integer extent. The already selected TYPE consumer obtains each written
-extent exactly once, left to right, before admitting initializer elements.
-For example, `[rows()][cols + 1]int: matrix` retains both complete expression
-regions; these illustrative names have their ordinary user-defined contracts.
-A semicolon or colon inside a nested expression stays within its own region.
-
-The receiving role is established before executing a head fragment. TYPE reads
-the complete requirement; VALUE/PLACE reads the ordinary indexed value or place.
-A declaration NAME is raw NAME and is not resolved as an initializer source.
-The declaration delimiter `:` and the assignment operand `:=` are distinct:
-
-```lmx
-[2]Struct: var [a b]    # sized typed declaration
-[2]Struct: [a b]        # anonymous initialized value
-Struct[2] := [a b]     # indexed write
-Struct[2]: args        # indexed call
-```
-
-In the assignment `Struct` is the existing indexed value, index 2 selects its
-third element, and `:=` consumes that PLACE. It does not declare or construct an
-Array type. The examples are alternative uses under their stated roles. The
-colon is not a blanket instruction to reinterpret every ordinary composite
-method head as a type. General head resolution keeps its established contract;
-trial execution or falling back after a failed index is forbidden. If the complete
-receiving context leaves genuinely competing contracts, its existing ambiguity
-diagnostic applies before effects; this addition invents no selection by name
-capitalization or numerical success.
-
-An extent must yield one finite nonnegative integer; 0 is a size, while negative,
-noninteger, multiple or absent results are diagnostics. P0 only parses; the
-translator diagnoses statically established violations, and the interpreter
-checks dynamically obtained extents and shape at the reached operation. No new
-catchable error family is introduced. Checked size arithmetic must not overflow
-into a valid smaller count.
-
-`[N]T` contributes one axis of size N; `[](N)T` contributes N unspecified
-axes; `@(N)T` contributes N pointer levels. Rank and pointer-depth counts remain
-positive, while an extent may be zero. Canonical normalization stores the full
-left requirement in a shared immutable system TYPE Structure. Equal requirements
-reuse its TypeRef; initializer lengths/rows, variable names and reserve are not
-part of type identity. Known extents come from that description; a single missing
-extent can be derived from current length only when unique. There is no hidden
-per-instance shape entry, and the original initializer is not runtime metadata.
-A fixed Array has no capacity. A dynamic Array may omit its separate reserve
-entry when capacity equals length; otherwise only that optional entry is needed.
-Reserve never changes TYPE. Generic admission does not
-retag a value or discard its full original requirement. Size-changing operations
-respect written bounds, and a cached type pair cannot prove a mutable value's
-current size. See [canonical types](ARRAY_STORAGE.en.md#array-profiles) and
-[representation](ARRAY_STORAGE.en.md#side-metadata).
-
-`sys\descriptor(sys\typeof(obj))` remains two ordinary nested method Frames.
-The TypeRef returned by `typeof` already points to a canonical system TYPE
-Structure, so the more specific descriptor contract returns that same Structure.
-An ordinary Array/Structure argument keeps the existing three-field-address
-result. P0 introduces no integer-code lookup, raw-address cast or per-Array
-description allocation. [Descriptor contract](ARRAY_STORAGE.en.md#type-descriptor).
-
-[Full sized-prefix contract](TYPE_DECLARATION_FORMS.md#sized-postfix),
-[shape inference and diagnostics](ARRAY_STORAGE.en.md#shape-inference).
-Production P0, translator and LMX runtime acceptance of these additions:
-**NOT_RUN**. Documentation examples are not evidence of production execution.

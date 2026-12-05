@@ -9,6 +9,7 @@
 
 Записи журнала:
 
+- 5 декабря — [satisfies, test, кеш и наследование таблиц конвертации](2026-12-05-satisfies-and-conversions.md);
 - 4 декабря — [структурное закрытие, формы Expression, текстовые ограничители, трейлеры и скобки вокруг аргументов `cast`](2026-12-04-structural-close-and-expression.md);
 - 3 декабря — [нетипизированный массив, разделитель harvest, parent Inner, имена и moveField, термин «метод»](2026-12-03-grammar-graph-methods.md);
 - 2 декабря — [Array, указатели и lmx-link](2026-12-02-arrays-lmx-link.md) (карта —

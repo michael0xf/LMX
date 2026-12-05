@@ -81,15 +81,14 @@ The flat formal `[]int: a` admits a `[2][3]int` matrix, and `length(a)` is 6. Se
 |---|---|
 | Compiling a call with a statically known candidate | Applicable interface requirements are checked without executing the candidate body, initializers, or `test`. |
 | Build/test phase, interpreted on the graph being accepted, after the clean graph and L1/C and before machine compilation | Checks reached through the ordinary build/test method contracts execute; their checkers may call candidates. This is not recursive discovery of every nested DATA test. |
-| Reached interpreted call | The interpreter invokes standard `satisfies` for admission, including the checks required at that receiving site. Concrete field maps and value-dependent admission facts remain scoped to their operation/reception. |
-| Prepared native call | An established match is reused within its scope. For `dynamic: x`, native L3 checks a use's type requirement if it depends on the received value. For both transfers and operations on `dynamic: x`, the interpreter at both levels and native L3 use the same checked `sys` method wrapper with `satisfies` and `throws`. Native L2 calls the method core without that wrapper and uses the value's actual tag. Required actual-value conversion checks retain their contract. |
+| Reached interpreted call | The interpreter invokes standard `satisfies` for admission, including the checks required at that receiving site. The result is cached and reused within its applicability. |
+| Prepared native call | An established match is reused within its scope. For `dynamic: x`, native L3 checks a use's type requirement if it depends on the received value. For both transfers and operations on `dynamic: x`, the interpreter at both levels and native L3 use the same checked `sys` method wrapper with `satisfies` and `throws`. Native L2 calls the method core without that wrapper, uses the value's actual tag, and executes subsequent `satisfies` only when explicitly called in user code. Required actual-value conversion checks retain their contract. |
 | Explicit `satisfies` | The written operation executes in both native and interpreted code. |
 | First required check returns `0` | That admission stops immediately; its remaining checks do not execute. |
 
-Known interface facts do not waive checks required at an actual receiving site. They also do not imply that
-every native store or graph edit reruns all tests. `sys\check`, `sys\checkL3`, and `sys\translate` do not execute
-application code or tests; `sys\compile` includes its explicit build/test phase without launching the graph's
-application entry. See [admission and test](LMX_semantics.en.md#admission).
+`satisfies` checks used fields at every nesting level explicitly accessed by Consumer and primitive compatibility under the actor's conversion table. If `test` is specified, it executes `test` — the analytical part of typing. The `satisfies` result, including executed `test` checks, is cached; results established during compilation are already in the cache. The interpreter and native L3 perform maximal checks at reached operations. Compiled L2 does not automatically call `satisfies` again.
+
+`sys\check`, `sys\checkL3`, and `sys\translate` do not execute application code or tests; `sys\compile` includes an explicit build/test phase without launching the graph's application entry. See [interface checking and test](LMX_semantics.en.md#admission).
 
 The common kernel maintains a separate table of completed directed TYPE-pair checks. Stable full
 requirements reuse their completed result under the applicable type/conversion context, including
@@ -106,7 +105,7 @@ A reference to C stored in another container does not reparent C.
 copy transfers stored slot addresses, while merge deeply copies its composed graph with one internal-reference/parent map. Both supply result fields under the surrounding contract. The receiving DATA context accepts these
 through its namespace; it is neither an implicit source nor an extra model. The source method remains in the
 graph. A named signature is declared as `name :: data` and checked by ordered input types and result, while an
-ordinary structural template requires its entire explicitly described tree. See
+ordinary structural model matches only used fields, by name. See
 [signatures](#fn-signature), [field streams](#field-streams), and [structural calls](#call-receivers).
 
 <a id="receiver-arities"></a>
@@ -375,18 +374,14 @@ elements. Reuse existing addressing; no reverse-index table or per-write mainten
 <a id="callable-admission"></a>
 ## What the callable interface check proves
 
-An ordinary structural model requires every field and subtree explicitly written in that model. Additional fields
-in the candidate are allowed under ordinary satisfies; they do not become extra model requirements. A model
-that explicitly contains a lookup method requires that branch too. A minimal model containing only an input and
-return does not invent a lookup requirement.
+`satisfies` checks an ordinary structural model's used fields at every nesting level explicitly accessed by Consumer and primitive compatibility under the conversion table. If Consumer calls `lookup`, the requirements of that call are checked.
 
 A named signature requirement instead compares the number and ordered LMX types of the callable's explicit inputs and its
 result description. Parameter names, initializer values, and method-body trees are not comparison keys. Defaults,
 required inputs, and throws still belong to the actual candidate and govern each concrete call.
 
 For a used call interface, contracts with inputs (int: x; int: y 5) and (int: x) both permit `f(1)`, but the written
-call `f(1; y := 25)` requires the former. This call-use check does not replace full-tree checking when a structural
-model is explicitly supplied. User behavioral tests remain a separate admission stage.
+call `f(1; y := 25)` requires the former. The written call sets the requirements. If the receiving expression specifies `test`, it executes after interface checking.
 See [admission](LMX_semantics.en.md#admission) and [named signatures](#fn-signature).
 
 <a id="method-pointer"></a>
@@ -596,10 +591,7 @@ PriorityProvider:
 @PrioritySignature: priorityCall @PriorityProvider\lookup
 ~~~
 
-PrioritySignature accepts lookup by its one `Array<char>` input and int result. In executable context,
-`priorityCall(name := "+")` maps name to the candidate's query. Ordinary satisfies with PrioritiesTemplate instead
-checks all of that model's named fields. If lookup and a subtree were explicitly added to the model, they would
-also be required; signature comparison does not silently erase them. The shown `PriorityProvider` has `query` rather than `name`, so a structural requirement for `name` is not satisfied merely by a positive signature match. The template is never substituted for the selected method's parent.
+PrioritySignature accepts lookup by its one `Array<char>` input and int result. In executable context, `priorityCall(name := "+")` maps name to the candidate's query. Ordinary `satisfies` with PrioritiesTemplate matches used fields by name. If the receiving expression uses `name`, PriorityProvider's `query` does not meet that requirement even though lookup's signature matches. When Consumer explicitly calls lookup, the requirements of that call are checked at every accessed nesting level. The template does not replace the selected method's parent.
 
 A structural result is described normally inside return, for example:
 
@@ -738,7 +730,7 @@ The general CODE-nesting rule reuses the frame at the CODE level and deeper, exc
 
 DATA is the selected CODE's actual `parent(C)`, possibly `0`. Every invocation has separate CODE locals/control/result. At any call depth, when the retained execution context already has an active frame for that DATA, its DATA places are reused; otherwise the ordinary call creates them. Same-level methods with the same active DATA are one example of shared argument places. A source-graph pointer alone does not share an activation across unrelated contexts or Threads.
 
-Every call repeats the existing ordinary actual-selection, evaluation, binding, admission and applicable `required` mechanism over those places. An admitted explicit actual updates the shared DATA field in the namespace/frame, not its source-graph declaration/default. For an existing Array field this is an element copy into its retained storage, with exact-shape validation and RHS snapshot before writes; descriptor, parent, TypeRef, length and storage pointer remain unchanged. Initial construction of a new Array field is separate. A pointer formal receives an admitted reference/alias. An omitted actual keeps an existing value or retained computed description; it does not reinstall a source default. Default, dynamic-fill and uninitialized rules apply where no source/value is established. Signatures, arity and optional inputs are unchanged; all DATA fields need not be passed explicitly. Calls do not restore old DATA values at return or copy them back into source graph. Recursive calls follow this same reuse rule, without a fresh-DATA exception; a caller can explicitly keep a needed old value in its own CODE local.
+Every call repeats the existing ordinary actual-selection, evaluation, binding, admission according to the execution mode, and applicable `required` mechanism over those places. An admitted explicit actual updates the shared DATA field in the namespace/frame, not its source-graph declaration/default. For an existing Array field this is an element copy into its retained storage, with exact-shape validation and RHS snapshot before writes; descriptor, parent, TypeRef, length and storage pointer remain unchanged. Initial construction of a new Array field is separate. A pointer formal receives an admitted reference/alias. An omitted actual keeps an existing value or retained computed description; it does not reinstall a source default. Default, dynamic-fill and uninitialized rules apply where no source/value is established. Signatures, arity and optional inputs are unchanged; all DATA fields need not be passed explicitly. Calls do not restore old DATA values at return or copy them back into source graph. Recursive calls follow this same reuse rule, without a fresh-DATA exception; a caller can explicitly keep a needed old value in its own CODE local.
 
 Active outer lexical DATA owners are retained at arbitrary depth and across descendant branches. Own declarations still shadow farther owners; inactive intermediate DATA is not initialized. A saved CODE reference does not keep an ended frame alive, and an independent later call does not reuse an ended activation. Executable CODE declares no nested functions and implicitly captures no non-dynamic CODE locals. Explicit values/references/addresses and passed RAW/body source contexts keep their established contracts. See the [full DATA-frame rule](LMX_semantics.en.md#retained-data-frame) and [paired witness](examples/data_frames/README.md#own-and-retained-outer).
 
@@ -1037,15 +1029,11 @@ is not a way to read its stored target.
 This numerical observation assumes an external receiving `dynamic` declaration and a lexical source record `x = 10`. An available caller place containing 25 supplies the dynamic read; explicit `node\x` still reads the source graph’s 10. A later independent call with a caller place containing 40 reads 40. A direct dynamic write to that selected caller place additionally requires source `dynamic` and ordinary write admission. With no permitted dynamic source, lexical lookup uses the applicable active DATA owner’s current place; only in the absence of such an owner does the source fallback supply its own working value from 10. The caller overlay, retained DATA frame and explicit graph path are distinct parts of the [common binding order](#binding-places).
 
 <a id="message-conversion-context"></a>
-## Message conversion context
+## Actor conversion table
 
-The scheme `a → int` in Message A and `a → String` in Message B is not
-LMX syntax. One method requiring `a` receives meaning from the current
-Message; B does not inherit A's conversions merely through delivery.
-A primitive `Foot → Meter` conversion does not establish `satisfies`
-for two arbitrary Structures. A call may need distinct routes for its
-`int → double` argument and `double → int` result, both available in that
-Message's context.
+Each actor has its own primitive compatibility and conversion table; a child actor inherits it from its parent. Delivering a letter to an existing actor does not transfer the sender's table.
+
+The scheme `a → int` in Message A and `a → String` in Message B is not LMX syntax: one symbolic requirement gets its meaning from the current Message's context. A primitive `Foot → Meter` conversion does not establish `satisfies` for two arbitrary Structures. A call may need different conversions for an `int → double` argument and a `double → int` result; both must be available in the executing actor's table.
 
 <a id="post-transport"></a>
 ## post: one call, multiple deliveries

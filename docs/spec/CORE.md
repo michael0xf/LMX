@@ -333,11 +333,13 @@ A subsequent `sumPtr(first := 2; second := 3)` maps the public signature names
 to positions and then to the candidate's `a` and `b`. Named passing does not
 rename the candidate or change RHS effect order.
 
-The common `satisfies` has two distinct requirements:
+`satisfies` checks used fields at every nesting level explicitly accessed by Consumer and primitive compatibility under the actor's conversion table. A child actor inherits that table. A specified `test` executes after interface checking and supplies the analytical part of typing. The result is cached, including results established during compilation. Compiled L2 calls `satisfies` afterward only when user code explicitly requests it; the interpreter and native L3 perform maximal checks.
+
+The requirement determines how fields are matched:
 
 | Requirement | Compared material |
 | --- | --- |
-| Ordinary structural template | The whole tree explicitly required by that template |
+| Ordinary structural model | Fields used by the receiving expression, matched by name |
 | Named signature | Number and ordered types of explicit inputs, plus presence/type of result |
 
 Input names, initializers, method-body trees, and other non-input DATA do not

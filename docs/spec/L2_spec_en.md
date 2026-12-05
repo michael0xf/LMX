@@ -609,7 +609,7 @@ A signature-constrained callable keeps the established public-label-to-position
 mapping. Names may label explicit actuals, but neither names nor defaults reorder
 or change the signature's type positions. Defaults, requiredness, dynamic policy
 and body belong to the selected implementation. An ordinary structural model
-still requires its stated named tree. This is one `satisfies` engine, not target
+matches only used fields, by name. This is one `satisfies` engine, not target
 overload selection or an evaluator for DATA. [Signature contract](LMX_semantics.en.md#fn-signature).
 
 <a id="declaration-selection"></a>
@@ -666,7 +666,7 @@ Source lookup does not merge namespaces or modify the lexical graph. Explicit pa
 
 DATA is the selected CODE's actual `parent(C)`, possibly `0`. Every invocation has separate CODE locals/control/result. At any call depth, when the retained execution context already has an active frame for that DATA, its DATA places are reused; otherwise the ordinary call creates them. Same-level methods with the same active DATA are one example of shared argument places. A source-graph pointer alone does not share an activation across unrelated contexts or Threads.
 
-Every call repeats the existing ordinary actual-selection, evaluation, binding, admission and applicable `required` mechanism over those places. An admitted explicit actual updates the shared DATA field in the namespace/frame, not its source-graph declaration/default. An omitted actual keeps an existing value or retained computed description; it does not reinstall a source default. Default, dynamic-fill and uninitialized rules apply where no source/value is established. Signatures, arity and optional inputs are unchanged; all DATA fields need not be passed explicitly. Calls do not restore old DATA values at return or copy them back into source graph. Recursive calls follow this same reuse rule, without a fresh-DATA exception; a caller can explicitly keep a needed old value in its own CODE local.
+Every call repeats the existing ordinary actual-selection, evaluation, binding, admission according to the execution mode, and applicable `required` mechanism over those places. An admitted explicit actual updates the shared DATA field in the namespace/frame, not its source-graph declaration/default. An omitted actual keeps an existing value or retained computed description; it does not reinstall a source default. Default, dynamic-fill and uninitialized rules apply where no source/value is established. Signatures, arity and optional inputs are unchanged; all DATA fields need not be passed explicitly. Calls do not restore old DATA values at return or copy them back into source graph. Recursive calls follow this same reuse rule, without a fresh-DATA exception; a caller can explicitly keep a needed old value in its own CODE local.
 
 Active outer lexical DATA owners are retained at arbitrary depth and across descendant branches. Own declarations still shadow farther owners; inactive intermediate DATA is not initialized. A saved CODE reference does not keep an ended frame alive, and an independent later call does not reuse an ended activation. Executable CODE declares no nested functions and implicitly captures no non-dynamic CODE locals. Explicit values/references/addresses and passed RAW/body source contexts keep their established contracts. See the [full DATA-frame rule](LMX_semantics.en.md#retained-data-frame) and [paired witness](examples/data_frames/README.md#own-and-retained-outer).
 
@@ -936,6 +936,8 @@ shallow field-copy operation. [Full composition rules](LMX_semantics.en.md#compo
 <a id="satisfies"></a>
 ## 14. satisfies
 
+`satisfies` checks used fields at every nesting level explicitly accessed by Consumer and primitive compatibility under the actor's conversion table. A child actor inherits that table. A specified `test` executes after interface checking and supplies the analytical part of typing. The `satisfies` result, including executed `test` checks, is cached; results established during compilation are already in the cache. Native L2 does not call `satisfies` automatically after compilation, only explicitly from user code. The interpreter and native L3 perform maximal checks at reached operations.
+
 An established correspondence maps required model fields to the candidate's actual physical fields,
 including differing field order. It belongs to the reception or traversal that obtained it and is
 retained for those reads, address-taking operations and explicit graph writes. The next traversal
@@ -953,8 +955,7 @@ Admission follows the same stages as [L3 §7](LMX_semantics.en.md#admission):
   computed initializers or `test`.
 - The setters and operations on `dynamic: x` use common checking code in interpreted L2 and L3 and in native L3. Native L2 calls the `sys` method core without automatic checks. In native L3 an outstanding requirement on a use of `dynamic: x` is checked against the actual type before the operation. An explicitly written `satisfies`
   remains an ordinary reached operation.
-- The interpreter uses the standard `satisfies` automatically at reached calls. It neither runs
-  a second validator nor pre-walks unused branches. Dynamic reception uses this same admission
+- The interpreter uses the standard `satisfies` automatically at reached calls, checking used fields at every nesting level explicitly accessed by Consumer. Dynamic reception uses this same admission
   contract rather than a permanent certificate for all future calls.
 - After clean-graph construction and L1/C generation, required build tests run in interpretation mode on the graph being accepted through ordinary build/receiver contracts, before machine compilation. Required runtime tests run at their reached admission sites. Test, candidate and helper calls made inside that interpreted run follow ordinary dispatch; it is not a bypass of the interpreted mode. Merely storing a `test` form
   in nested DATA does not execute it or add a discovery pass.
@@ -980,8 +981,7 @@ instead changes value while retaining type. Later admission reads the current
 graph under the same contract.
 
 
-An ordinary explicitly supplied structural model requires its entire described tree, including any
-method subtree; the candidate may have additional fields. A resolved signature requirement selects the
+An ordinary structural model matches used fields at every nesting level explicitly accessed by Consumer. A resolved signature requirement selects the
 separate positional-signature rule inside this same `satisfies`: ordered input count/types and
 result presence/type, with the candidate contract obtained from its actual parent. It does not
 compare parameter names, defaults, or the body tree. The public-name-to-position mapping used by

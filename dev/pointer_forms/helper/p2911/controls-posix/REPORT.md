@@ -16,3 +16,10 @@
 | syscheck | 69/69 | 69/69 | none |
 | admission | 64/64 | 64/64 | none |
 | emit | 6/6 | 6/6 | none |
+| compiled_return | 22/22 | 22/22 | none |
+
+# Ninth set added (coder, 4 Dec): check_compiled_return_contract.py — direct WSL runs (python3 + the
+# stage pinned gcc 11.4.0, no compiler build, no lock): Linux 22/22 vs Windows 22/22, all 22 trial lines
+# textually identical, the Translated L1 SHA-256 byte-identical (cb51cf1b8454a573…). Receipts:
+# runs/compiled_return/ + runs/compiled_return.out; Windows side: the sandbox-build log
+# build2/lmx_dev/runs/sandbox-builds/20261204-142447-90f366fcb4d8/output.log.

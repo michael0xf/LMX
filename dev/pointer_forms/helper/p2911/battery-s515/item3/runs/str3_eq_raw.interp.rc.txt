@@ -1,1 +1,0 @@
-str3_eq_raw interp exit 1

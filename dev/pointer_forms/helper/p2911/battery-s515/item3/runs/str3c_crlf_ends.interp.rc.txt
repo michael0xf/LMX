@@ -1,1 +1,0 @@
-str3c_crlf_ends interp exit 1

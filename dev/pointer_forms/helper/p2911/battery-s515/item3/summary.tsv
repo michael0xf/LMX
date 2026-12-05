@@ -1,0 +1,22 @@
+control	rc	answer	observed
+str3_block_len	1	graph: run answered 3	int: n_block 0
+str3_char_admit	1	graph: run answered 3	int: n_admitted 0, int: a0 0
+str3_char_admit_raw	1	graph: run answered 3	int: n_raw 0, int: r0 0
+str3_char_len	1	graph: run answered 3	int: n_chars 0, int: c0 0, int: c1 0
+str3_char_ops	1	graph: run answered 3	int: n_chars 0, int: c0 0, int: c1 0, int: n_admitted 0, int: a0 0
+str3_elem_raw	1	graph: run answered 11	int: e0 0, int: e1 0
+str3_eq_quoted	1	graph: run answered 3	int: same 0, int: diff 0
+str3_eq_raw	1	graph: run answered 3	int: same 0, int: diff 0
+str3_int_len	1	graph: run answered 3	int: n_arr 0, int: a0 0
+str3_len_raw	0		int: len_triple 1, int: len_quad 2
+str3_place_len	1	graph: run answered 3	int: n_s 0
+str3_quoted_len	0		int: n_abc 3, int: n_esc 3, int: n_empty 0
+str3c_backslash_raw	0		int: n 4
+str3c_char_stays	1	graph: run answered 3	int: c_code 0
+str3c_cr_breaks	1	graph: run answered 3	int: n 0
+str3c_crlf_ends	1	graph: run answered 3	int: n 0
+str3c_empty_body	1	graph: run answered 3	int: n 0
+str3c_fence4	0		int: n 5
+str3c_first_crlf	1	graph: run answered 3	int: n 0
+str3c_other_kind	0		int: n 5
+str3c_single_series	0		int: n 1

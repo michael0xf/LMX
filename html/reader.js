@@ -5,6 +5,7 @@
   const htmlDir = new URL(document.body.dataset.htmlDir, location.href);
   const site = new URL("../", htmlDir);
   const patternsDir = new URL("docs/spec/patterns/", site);
+  const operatorsDir = new URL("operators/", htmlDir);
   let patternDocuments = new Set();
   const address = new URL(location.href);
   const page = document.body.dataset.page;
@@ -14,6 +15,7 @@
     introduction: ["index.html", "html/introduction", "Introduction", "Введение"],
     catalog: ["html/catalog.html", "html/catalog", "Catalog", "Каталог"],
     patterns: ["html/patterns.html", "html/patterns", "Design pattern comparisons", "Сравнительные примеры шаблонов проектирования"],
+    operators: ["html/operators.html", "html/operators", "Language operators", "Операторы языка"],
     semantics: ["html/read.html", "html/LMX_semantics", "Semantics", "Семантика"],
     grammar: ["html/read.html", "html/LMX_grammar", "Grammar", "Грамматика"],
     guide: ["html/read.html", "html/LMX_semantics_guide", "Semantics through examples", "Семантика на примерах"]
@@ -147,18 +149,40 @@
     return url;
   }
 
+  function operatorPath(url) {
+    if (url.origin !== operatorsDir.origin || !url.pathname.startsWith(operatorsDir.pathname)) return null;
+    const path = url.pathname.slice(operatorsDir.pathname.length);
+    return /\.(en|ru)\.md$/i.test(path) ? path.replace(/\.(en|ru)\.md$/i, "") : null;
+  }
+
+  function operatorSource(path, language) {
+    return new URL(path + "." + language + ".md", operatorsDir);
+  }
+
+  function operatorReaderUrl(path, language, hash = "") {
+    const url = new URL("read.html", htmlDir);
+    url.searchParams.set("doc", "operators/" + path + "." + language + ".md");
+    url.searchParams.set("lang", language);
+    url.hash = hash;
+    return url;
+  }
+
   const searchDescriptions = {
     "introduction": [
       "Lingvamyxa (LMX) is a self-hosted actor language for live programming. Explore its graph-based data model, grammar and design pattern comparisons.",
       "Lingvamyxa (LMX) — самоприменимый акторный язык для программирования в ходе исполнения. Введение в модель данных, грамматику языка и примеры реализации шаблонов."
     ],
     "catalog": [
-      "Documentation for Lingvamyxa (LMX): introduction, grammar, semantics and a practical guide in English and Russian.",
-      "Документация Lingvamyxa (LMX) на русском и английском языках: введение, грамматика, семантика и руководство с примерами."
+      "Documentation for Lingvamyxa (LMX): grammar, semantics, practical examples and an operator reference in English and Russian.",
+      "Документация Lingvamyxa (LMX) на русском и английском языках: грамматика, семантика, практические примеры и справочник операторов."
     ],
     "patterns": [
       "Compare implementations of 131 design patterns and algorithms in Lingvamyxa (LMX) and other languages, with code listings and comparison tables.",
       "Сравнение 131 примера реализации шаблонов и алгоритмов на Lingvamyxa (LMX) и других языках. Исходные тексты, условия сравнения и таблицы размеров."
+    ],
+    "operators": [
+      "Lingvamyxa (LMX) operators organized by group, with short descriptions, examples and links to the language and adapter documentation.",
+      "Операторы Lingvamyxa (LMX) по группам: краткие описания, примеры и ссылки на документацию языка и адаптеров."
     ],
     "semantics": [
       "The LMX language semantics: how structures represent data and code, how names are resolved and how expressions are evaluated.",
@@ -174,16 +198,17 @@
     ]
   };
 
-  function updateSearchMetadata(pattern) {
+  function updateSearchMetadata(pattern, operator) {
     // A reader URL can serve either translation of many documents.
     // Only advertise a document after its Markdown was loaded successfully.
-    if (!known && !pattern) {
+    if (!known && !pattern && !operator) {
       document.querySelector('meta[name="robots"]').content = "noindex, follow";
       return;
     }
     const base = new URL("./", document.querySelector('link[rel="sitemap"]').href);
     for (const language of ["en", "ru"]) {
-      const route = pattern ? patternReaderUrl(pattern, language) : entryUrl(key, language);
+      const route = pattern ? patternReaderUrl(pattern, language)
+        : operator ? operatorReaderUrl(operator, language) : entryUrl(key, language);
       const relative = key === "introduction"
         ? (language === "en" ? "./" : "?lang=ru")
         : route.href.slice(site.href.length);
@@ -203,10 +228,11 @@
         document.head.append(canonical);
       }
     }
-    const heading = pattern ? section.querySelector("h1")?.textContent.trim() : title;
+    const heading = pattern || operator ? section.querySelector("h1")?.textContent.trim() : title;
     document.title = (heading || title) + " · Lingvamyxa (LMX)";
     const description = pattern
       ? t("Implementation and comparison in LMX: ", "Реализация и сравнение на LMX: ") + (heading || title)
+      : operator ? t("LMX operator reference: ", "Справочник операторов LMX: ") + (heading || title)
       : searchDescriptions[key][lang === "ru" ? 1 : 0];
     document.querySelector('meta[name="description"]').content = description;
   }
@@ -227,6 +253,8 @@
     }
     const pattern = patternPath(url);
     if (pattern) return patternReaderUrl(pattern, lang, url.hash).href;
+    const operator = operatorPath(url);
+    if (operator) return operatorReaderUrl(operator, lang, url.hash).href;
     if (url.href.startsWith(htmlDir.href) && /\.(md|txt)$/i.test(url.pathname)) {
       const dest = new URL("read.html", htmlDir);
       dest.searchParams.set("doc", url.pathname.slice(htmlDir.pathname.length));
@@ -280,7 +308,7 @@
     }
   }
 
-  function show(text, source, modified, markdown = true, pattern = null) {
+  function show(text, source, modified, markdown = true, pattern = null, operator = null) {
     if (markdown) {
       section.innerHTML = md.render(text);
       for (const link of section.querySelectorAll("a[href]")) link.href = linkUrl(link.getAttribute("href"), source);
@@ -296,7 +324,7 @@
       pre.textContent = text;
       section.replaceChildren(pre);
     }
-    updateSearchMetadata(pattern);
+    updateSearchMetadata(pattern, operator);
     numberRows();
     const date = new Date(modified || NaN);
     if (!Number.isNaN(date.getTime())) {
@@ -346,11 +374,18 @@
         link.href = patternReaderUrl(pattern, link.lang, address.hash);
       }
     }
+    const operator = operatorPath(source);
+    if (operator) {
+      source = operatorSource(operator, lang);
+      for (const link of languages.querySelectorAll("a")) {
+        link.href = operatorReaderUrl(operator, link.lang, address.hash);
+      }
+    }
     if (!known && !source.href.startsWith(htmlDir.href) && !pattern) throw new Error("Document outside the published catalog");
     const response = await fetch(source, {cache: "no-cache"});
     if (!response.ok) throw new Error("HTTP " + response.status);
     if (!known) document.title = decodeURIComponent(source.pathname.split("/").pop()) + " · LMX";
-    show(await response.text(), source, response.headers.get("last-modified"), /\.md$/i.test(source.pathname), pattern);
+    show(await response.text(), source, response.headers.get("last-modified"), /\.md$/i.test(source.pathname), pattern, operator);
   }
   load().catch(error => filePicker(t("Could not load the document. Open a local file", "Не удалось загрузить документ. Откройте локальный файл") + " (" + error.message + ")"));
 })();

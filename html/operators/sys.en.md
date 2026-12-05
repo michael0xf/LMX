@@ -1,0 +1,100 @@
+# System operators
+
+[All operator groups](../operators.en.md)
+
+The `sys\` group contains methods for inspecting, changing, checking and executing the graph. Below, S denotes a supplied Array or Structure reference; a whole named Structure is passed as `@S`.
+
+## 1. Values, types and headers
+
+| Method | Result |
+| --- | --- |
+| `sys\typeof(S)` | A TypeRef to the canonical system description of S's actual type. |
+| `sys\descriptor(S)` | For an ordinary Structure or Array, addresses of the header fields `parent`, `length` and `storage`. For a canonical type description, that type object itself. |
+| `sys\storage(S)` | A pointer to element storage. |
+| `sys\capacity(S)` | A dynamic Array's capacity. |
+| `sys\native(S)` | The registered native descriptor, or 0 if absent. |
+
+Without an argument, `descriptor`, `storage`, `capacity` and `native` select the current call's DATA. A fixed Array has an immutable size and no capacity.
+
+```lmx
+[]int: obj [1 2 3]
+@: savedType sys\typeof(obj)
+@: valueFields sys\descriptor(obj)
+@: typeInfo sys\descriptor(savedType)
+```
+
+`valueFields` contains live addresses of `obj`'s three header fields. `savedType` and `typeInfo` refer to the same immutable type description.
+
+[Type description](../LMX_semantics.en.md#get-type-descriptor) · [Header](../LMX_semantics.en.md#header-receivers) · [Header field addresses](../LMX_semantics.en.md#get-descriptor)
+
+## 2. Size, occurrences and parent
+
+| Method | Action |
+| --- | --- |
+| `sys\reserve(S, n)` | Change a dynamic Array's reserve while retaining its logical length and type. |
+| `sys\resize(S, n)` | Change a dynamic Array's length and relocate storage when needed; retain descriptor identity and type constraints. |
+| `sys\indexof(field, parent)` | Find the physical index of the unique immediate occurrence of that reference in parent. |
+| `sys\indexof(field, index, parent)` | Find the physical index of the specified zero-based occurrence of that reference. |
+| `sys\changeParent(@Struct, @Parent)` | Write Struct's new structural parent to its header. A value of 0 removes the parent link. |
+
+A missing or ambiguous occurrence makes two-argument `indexof` fail. In the three-argument form, the occurrence number differs from the physical index: for a reference at positions 0 and 2, the second occurrence has number 1 and the search result is 2.
+
+`changeParent` changes only the parent link. The common method `moveField` moves a field together with its placement.
+
+[Dynamic Arrays](../LMX_semantics.en.md#arrays) · [Occurrence search](../LMX_semantics.en.md#system-indexof) · [Changing parent](../LMX_semantics.en.md#system-change-parent)
+
+## 3. Written names and precedence
+
+| Method | Result |
+| --- | --- |
+| `sys\name(identifier)` | The written token's bytes in `[]char`. An exact identifier's backticks are included. |
+| `sys\priority(name)` | The ready precedence of an available operation selected by the bytes of string name. |
+
+```lmx
+[]char: spelling sys\name(userField)
+int: additionPriority sys\priority("+")
+```
+
+The first query returns the bytes of `userField`; reading its spelling requires no declaration of that field. The second reads ordinary addition's precedence. Both queries use existing descriptions.
+
+[Identifier](../LMX_semantics.en.md#string-identifier) · [Precedence](../LMX_semantics.en.md#expression-priority)
+
+## 4. Checking, translation and compilation
+
+| Method | Action |
+| --- | --- |
+| `sys\check(@S)` | Check names and statically known requirements of selected calls and the data they use. |
+| `sys\checkL3(@S)` | Check that the selected body belongs to L3. |
+| `sys\translate(@S)` | Obtain a Structure with L1 text in `l1` and diagnostics in `errors`. |
+| `sys\compile(@S)` | Build and check the graph, obtain L1/C, run build tests, compile machine code and register native implementations. |
+
+Checking follows calls and their data requirements. Preliminary `check`, `checkL3` and `translate` read descriptions; build tests belong to the `compile` chain after L1/C generation. A new native implementation is installed after the chain completes successfully.
+
+[Graph preparation](../LMX_semantics.en.md#system-receivers) · [Explicit compilation](../LMX_semantics.en.md#explicit-compilation)
+
+## 5. LMX text and restoration
+
+| Method | Action |
+| --- | --- |
+| `sys\toLmx(@S)` | Serialize the current graph, including fields, names, types, shared references, cycles and written structural forms. |
+| `sys\fromLmx(text)` | Build a pure graph from LMX text under the common grammar rules. |
+
+For an L3 Thread, serialization includes its arena tables and native descriptors. Restoration links native descriptions to compatible binary modules and named entries. An ordinary Structure retains its own graph.
+
+[Serialization](../LMX_semantics.en.md#source-codec) · [Restoration](../LMX_semantics.en.md#from-lmx-contract)
+
+## 6. Execution and diagnostics
+
+| Method | Action |
+| --- | --- |
+| `sys\eval` | Evaluate selected retained material when the consuming method's contract requires it. |
+| `sys\assert(condition)` | Check an invariant; a false condition produces the `AssertionViolation` diagnostic. |
+| `sys\endturn()` | Finish the current turn and execute the cleanup actions of exited activations. |
+
+`endturn` exits through nested calls. If another turn is scheduled, it begins at the ordinary entry point. Following successful explicit compilation, that next entry uses the prepared machine-code update.
+
+For `dynamic: x`, methods in this group receive a value into x, pass it to another place and perform operations using its actual type. Their rules are described in the [dynamic section](../LMX_semantics.en.md#dynamic-binding).
+
+[Evaluating a retained expression](../LMX_semantics.en.md#expression-eval) · [Diagnostics](../LMX_semantics.en.md#exceptions) · [End of turn](../LMX_semantics.en.md#endturn-receiver)
+
+[All operator groups](../operators.en.md)

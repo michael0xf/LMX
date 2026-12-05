@@ -294,3 +294,12 @@ fixed point (17.4) with its twelve-pair byte comparison; and it closes with the 
 `steps/current.md` — the authoritative order is `to_fable2_fast_build.md:262-282` (build → controls → refresh
 → fixed point → witness, the refresh strictly before the fixed point, `:265-267`); 17.5 is the witness-and-record
 half of the same item (the README, `steps/current.md`, and the D-decisions the runs open or close).
+
+# 17.5 AMENDMENT (coder, 5 Dec 2026, after the first real run): the seed COMMIT goes by TRANSFER to the
+# Windows machine, not by push from the clone (no credential helper on WSL -- the push hangs): the hung push is
+# killed, the commit is carried as a bundle (`git bundle create seed-commit.bundle main`), on Windows
+# `git fetch seed-commit.bundle main` + `git cherry-pick -n FETCH_HEAD` + `tools/check_docs.py` + `git commit`.
+# Also: tools/check_docs.py in the WSL clone does not run (it reads the author's source snapshot via a
+# Windows-machine path -- "Source changed"); the docs check runs on Windows after the pull.
+# First real run (linux-s5-14): refresh 303 files, PRODUCTS.tsv 7 rows; check build -- all seven products EQUAL
+# byte-for-byte (ELF included); base 1942 inputs, 290 left to the overlay; the commit on Windows = 48b04d00a.

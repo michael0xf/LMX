@@ -38,18 +38,14 @@ cross_target_probe.sh). State it as the fallback, do not build it before step 1 
 
 ## What to compare after the first Windows line build
 
-No Windows fixed point exists, so the first acceptance = CREATE the pair: win-s5-15-r2 and
-win-s5-15-r3 (the same unified tree, two stage directories, FE0 = r2's frontend for r3) —
-`fixed_point_cmp.sh` TWELVE EQUAL = the first Windows fixed point. Additionally against Linux:
-the L1 texts of the kernel units (the .lm1 in the stage src) compared with linux-s5-17's modulo
-the path identifiers (c_modulo_cmp.sh) — the L1 level is host-independent by construction; the
-C level differs (the os-blocks) and is NOT compared across hosts. Plus the usual: selftests
-20/0, the parser suite 556/nine, the wide 665 vs linux-s5-17 (the verdicts are host-independent
-— the runs go through the same interpreter machinery... the wide runs on WSL against the win
-stage's Graph? NO — the win Graph is a PE: the wide runs through WSL interop or stays a Windows
-side run; the practical acceptance = the selftests + the suites on Windows + the fixed-point
-pair).
-
+The first Windows point (coder, 5 Dec): the r2 products recorded LITERALLY (the comparison
+classes per tools/seed_tool.py: an .exe carries the link timestamp). The r2/r3 fixed-point pair
+is NOT built now (do not build for every trivial thing) -- a pair later, if needed. The L1 texts
+are NOT host-independent: the os-blocks select at translation per target, so an L1 comparison
+with linux-s5-17 modulo identifiers is NOT an acceptance criterion (informational only).
+The practical acceptance of r2: selftests 20/0, the parser suite 556/nine, p0_same, the D-96
+fixture on the hosted route (eternal-runs / Says hello); the Windows wide set -- separate,
+after the build.
 ## The ready launch (if step 1 passes its command)
 
     FE0_OVERRIDE=C:/Nyasha_Planet/LMX/build2/seed-build/seed-b929b387027f/opus-seed-feh01/l2trans.exe \

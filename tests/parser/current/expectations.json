@@ -695,7 +695,7 @@
     "path": "tests/parser/current/string_mark_block.lmx",
     "exit": 0,
     "authority": "Author 2026-11-11 (journal #mark-errors-and-string-marks, #mix-tree-at-character-of-atom): the content of a block string goes through the scanner; the character number is counted from the first character of the block's text.",
-    "stdout_exact": "structure fields=1\n  frame head=\"doc\" body=structure fields=1\n    atom \"alpha {m: 1} beta\n{) {z}\"\n      MIX at 6 structure fields=1\n        frame head=\"m\" body=structure fields=1\n          atom \"1\"\n      MIX at 21 structure fields=1\n        atom \"z\"\n    Tail cutter trailer spelling=\"end\" fields=1\n      atom \"doc\"\n"
+    "stdout_exact": "structure fields=1\n  frame head=\"doc\" body=structure fields=1\n    atom \"===\nalpha {m: 1} beta\n{) {z}\n===\"\n      MIX at 10 structure fields=1\n        frame head=\"m\" body=structure fields=1\n          atom \"1\"\n      MIX at 25 structure fields=1\n        atom \"z\"\n    Tail cutter trailer spelling=\"end\" fields=1\n      atom \"doc\"\n"
   },
   {
     "path": "tests/parser/current/string_mark_not_in_char_or_exact.lmx",
@@ -869,7 +869,7 @@
     "path": "tests/parser/current/blank_08a_blank_inside_block_text.lmx",
     "authority": "TZ 2026-11-20 blank line closes the whole block (check 8: the blank line inside a block text keeps its content)",
     "exit": 0,
-    "stdout_exact": "structure fields=2\n  frame head=\"doc\" body=structure fields=1\n    atom \"alpha\n\n    beta\"\n    Tail cutter trailer spelling=\"end\" fields=1\n      atom \"doc\"\n  frame head=\"x\" body=structure fields=1\n    atom \"1\"\n"
+    "stdout_exact": "structure fields=2\n  frame head=\"doc\" body=structure fields=1\n    atom \"===\nalpha\n\n    beta\n===\"\n    Tail cutter trailer spelling=\"end\" fields=1\n      atom \"doc\"\n  frame head=\"x\" body=structure fields=1\n    atom \"1\"\n"
   },
   {
     "path": "tests/parser/current/blank_08b_blank_inside_raw_comment.lmx",
@@ -3518,19 +3518,19 @@
     "path": "tests/parser/current/quotes_block_n3.lmx",
     "exit": 0,
     "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. Block text with N = 3: the inner pure lines M = N-1, N+1, N+2 stay content (the value keeps M - 1 signs) and never close; only the pure line of exactly N signs closes; the closing fence is required.",
-    "stdout_exact": "structure fields=1\n  frame head=\"doc\" body=structure fields=1\n    atom \"line one\n==\n====\n=====\"\n    Tail cutter trailer spelling=\"end\" fields=1\n      atom \"doc\"\n"
+    "stdout_exact": "structure fields=1\n  frame head=\"doc\" body=structure fields=1\n    atom \"===\nline one\n==\n====\n=====\n===\"\n    Tail cutter trailer spelling=\"end\" fields=1\n      atom \"doc\"\n"
   },
   {
     "path": "tests/parser/current/quotes_block_n4.lmx",
     "exit": 0,
     "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. Block text with N = 4: the inner pure lines M = N-1, N+1, N+2 stay content (the value keeps M - 1 signs) and never close; only the pure line of exactly N signs closes; the closing fence is required.",
-    "stdout_exact": "structure fields=1\n  frame head=\"doc\" body=structure fields=1\n    atom \"line one\n===\n=====\n======\"\n    Tail cutter trailer spelling=\"end\" fields=1\n      atom \"doc\"\n"
+    "stdout_exact": "structure fields=1\n  frame head=\"doc\" body=structure fields=1\n    atom \"====\nline one\n===\n=====\n======\n====\"\n    Tail cutter trailer spelling=\"end\" fields=1\n      atom \"doc\"\n"
   },
   {
     "path": "tests/parser/current/quotes_block_n80.lmx",
     "exit": 0,
     "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. Block text with N = 80: the inner pure lines M = N-1, N+1, N+2 stay content (the value keeps M - 1 signs) and never close; only the pure line of exactly N signs closes; the closing fence is required.",
-    "stdout_exact": "structure fields=1\n  frame head=\"doc\" body=structure fields=1\n    atom \"line one\n===============================================================================\n=================================================================================\n==================================================================================\"\n    Tail cutter trailer spelling=\"end\" fields=1\n      atom \"doc\"\n"
+    "stdout_exact": "structure fields=1\n  frame head=\"doc\" body=structure fields=1\n    atom \"================================================================================\nline one\n===============================================================================\n=================================================================================\n==================================================================================\n================================================================================\"\n    Tail cutter trailer spelling=\"end\" fields=1\n      atom \"doc\"\n"
   },
   {
     "path": "tests/parser/current/quotes_raw_n3.lmx",

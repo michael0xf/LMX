@@ -1,0 +1,10 @@
+quotes_block_n3	native-run: lmx: R0 was stopped: its turn failed  | stdout: l2_eternal_driver: exit 1, expected 0 l2_eternal_driver: 1 failed of 42 
+quotes_block_n4	native-run: lmx: R0 was stopped: its turn failed  | stdout: l2_eternal_driver: exit 1, expected 0 l2_eternal_driver: 1 failed of 42 
+str2_block_cr_breaks	native-run: lmx: R0 was stopped: its turn failed  | stdout: l2_eternal_driver: exit 1, expected 0 l2_eternal_driver: 1 failed of 42 
+str2_block_crlf_bare_ends	native-run: lmx: R0 was stopped: its turn failed  | stdout: l2_eternal_driver: exit 1, expected 0 l2_eternal_driver: 1 failed of 42 
+str2_block_crlf_first_empty	native-run: lmx: R0 was stopped: its turn failed  | stdout: l2_eternal_driver: exit 1, expected 0 l2_eternal_driver: 1 failed of 42 
+str2_block_empty_body	native-run: lmx: R0 was stopped: its turn failed  | stdout: l2_eternal_driver: exit 1, expected 0 l2_eternal_driver: 1 failed of 42 
+str2_block_midline_run	native-run: lmx: R0 was stopped: its turn failed  | stdout: l2_eternal_driver: exit 1, expected 0 l2_eternal_driver: 1 failed of 42 
+str2_block_reduction	native-run: lmx: R0 was stopped: its turn failed  | stdout: l2_eternal_driver: exit 1, expected 0 l2_eternal_driver: 1 failed of 42 
+str2_block_value	native-run: lmx: R0 was stopped: its turn failed  | stdout: l2_eternal_driver: exit 1, expected 0 l2_eternal_driver: 1 failed of 42 
+str2_fence_tail_layout	native-run: lmx: R0 was stopped: its turn failed  | stdout: l2_eternal_driver: exit 1, expected 0 l2_eternal_driver: 1 failed of 42 

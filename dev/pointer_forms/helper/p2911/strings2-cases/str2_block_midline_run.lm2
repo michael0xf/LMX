@@ -1,0 +1,9 @@
+s:
+===
+x"""y
+x====y
+===
+c.puts(s)
+sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
+return
+

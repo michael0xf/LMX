@@ -634,26 +634,6 @@ fn: l1_emit_c99_string (c.FILE@: out; const: (char@: data); size_t: n) int
     return: (cast: (int) (l1_write_cstr(out, "\"")))
 end: l1_emit_c99_string
 
-# The length of the eq fence that opens a block string at off: the run of 61 bytes that starts the line. 0 when
-# the line at off is no eq fence. The twin of l1_source_is_eq_fence that returns the count instead of a verdict.
-fn: l1_source_eq_fence_length (const: (char@: src); size_t: n; size_t: off) int
-    size_t: i
-    int: eq 0
-    if: src = 0 || off >= n
-        return: (cast: (int) (0))
-    if: off != 0U && src[off - 1U] != 10 && src[off - 1U] != 13
-        return: (cast: (int) (0))
-    if: src[off] != 61
-        return: (cast: (int) (0))
-    i := off
-    while: i < n && src[i] = 61
-        eq := eq + 1
-        i := i + 1U
-    if: eq < 3 || eq > (cast: (int) (c.LM_P0_MAX_FENCE_LENGTH))
-        return: (cast: (int) (0))
-    return: eq
-end: l1_source_eq_fence_length
-
 # The value of a block string as a C string literal: the literal slice of the content with one rule per line (the
 # decision 5 of the strings project, design/strings-delimiters): a word made of the fence sign alone that is longer
 # than the opening fence loses one sign; a shorter word stays as it is; a word of exactly the opening length closes
@@ -705,6 +685,86 @@ fn: l1_python_triple_quote (const: (c.LmP0Text@: text)) int
     return: (cast: (int) (0))
 end: l1_python_triple_quote
 
+# The form of a block text atom (strings-2, K16): ONE read for the fence and the body span -- the coder
+# review found the boundaries searched twice. data/n is the atom as written. The leading run of the fence
+# sign is N, 3..LM_P0_MAX_FENCE_LENGTH; after it stand only spaces and tabs (32/9), and then the line
+# break closes the opener line -- the same trailing-horizontal-space rule lm_p0_match_*_fence_line tests
+# at the source (grammar, Block text and encodings). The trailing run of the same sign at the atom end
+# must have exactly N members, and the byte before it must be the break of the closer line. The body span
+# runs after the opener line's break and before the closer line's start; the break before the closer is
+# removed -- first the LF byte, then the CR if present (the byte rule: 10 is one byte, 13 followed by 10
+# is two, 13 alone is one). An EMPTY body answers the empty span and is legal -- the quoted forms allow
+# the empty value and the grammar does not forbid the zero-length body (===\n=== answers start = stop,
+# the opener break serving the closer too); the strips never cross the start. An error is only the
+# structure: no line break after the opener, or fence runs of different lengths. Writes fence_n/start/
+# stop and returns N, or returns 0 when the text is no block atom. The atom-head twin of
+# l1_python_triple_quote; replaces l1_source_is_eq_fence and l1_source_eq_fence_length, which read the
+# fence from the loaded source at span\offset -- L1 no longer re-reads the source for the fence.
+fn: l1_block_atom_form (const: (char@: data); size_t: n; size_t@: fence_n; size_t@: start; size_t@: stop) int
+    size_t: i 0U
+    size_t: k 0U
+    size_t: at 0U
+    if: data = 0 || fence_n = 0 || start = 0 || stop = 0
+        return: (cast: (int) (0))
+    if: n < 7U
+        return: (cast: (int) (0))
+    if: data[0] != 61
+        return: (cast: (int) (0))
+    while: i < n && data[i] = 61
+        i := i + 1U
+    k := i
+    if: k < 3U || k > c.LM_P0_MAX_FENCE_LENGTH
+        return: (cast: (int) (0))
+    while: i < n && (data[i] = 32 || data[i] = 9)
+        i := i + 1U
+    if: i >= n
+        return: (cast: (int) (0))
+    if: data[i] = 13
+        i := i + 1U
+        if: i < n && data[i] = 10
+            i := i + 1U
+        ---
+    else:
+        if: data[i] = 10
+            i := i + 1U
+        ---
+    ---
+    if: i >= n
+        return: (cast: (int) (0))
+    at := i
+    i := n
+    while: i > 0U && data[i - 1U] = 61
+        i := i - 1U
+    if: i <= k || (n - i) != k
+        return: (cast: (int) (0))
+    if: data[i - 1U] != 10 && data[i - 1U] != 13
+        return: (cast: (int) (0))
+    stop[0] := i
+    if: stop[0] > at && data[stop[0] - 1U] = 10
+        stop[0] := stop[0] - 1U
+    ---
+    if: stop[0] > at && data[stop[0] - 1U] = 13
+        stop[0] := stop[0] - 1U
+    ---
+    start[0] := at
+    fence_n[0] := k
+    return: (cast: (int) k)
+end: l1_block_atom_form
+
+# The fence N of a block atom: the wrapper of l1_block_atom_form for the callers that need only the fence
+# (the block-string probe and the raw-string probe); the boundaries are computed once inside the form and
+# dropped here. Returns N, or 0 when the text is no block atom.
+fn: l1_block_fence_length (const: (c.LmP0Text@: text)) int
+    size_t: fence_n 0U
+    size_t: span_start 0U
+    size_t: span_stop 0U
+    if: text = 0 || text\data = 0
+        return: (cast: (int) (0))
+    if: l1_block_atom_form((cast: (const: char@) (text\data)), (cast: (size_t) (text\length)), @ fence_n, @ span_start, @ span_stop) != 0
+        return: (cast: (int) fence_n)
+    return: (cast: (int) (0))
+end: l1_block_fence_length
+
 # Original: l1src/l1trans.lm1:1150
 # The body of a raw quote string under the N rule: an inner series of the fence sign longer than N loses one
 # sign and never closes; a series of N or shorter stays whole. fence_n is the atom's opening series.
@@ -748,29 +808,6 @@ fn: l1_emit_triple_body (c.FILE@: out; const: (char@: data); size_t: n; int: q; 
     c.free((cast: (@) buf))
     return: (cast: (int) (err))
 end: l1_emit_triple_body
-
-# Original: l1src/l1trans.lm1:1190
-fn: l1_source_is_eq_fence (const: (char@: src); size_t: n; size_t: off) int
-    size_t: i
-    size_t: eq 0U
-    if: src = 0 || off >= n
-        return: (cast: (int) (0))
-    if: off != 0U && src[off - 1U] != 10 && src[off - 1U] != 13
-        return: (cast: (int) (0))
-    if: src[off] != 61
-        return: (cast: (int) (0))
-    i := off
-    while: i < n && src[i] = 61
-        eq := eq + 1U
-        i := i + 1U
-    if: eq < 3U || eq > c.LM_P0_MAX_FENCE_LENGTH
-        return: (cast: (int) (0))
-    while: i < n && (src[i] = 32 || src[i] = 9)
-        i := i + 1U
-    if: i >= n || src[i] = 10 || src[i] = 13
-        return: (cast: (int) (1))
-    return: (cast: (int) (0))
-end: l1_source_is_eq_fence
 
 # Original: l1src/l1trans.lm1:1324
 fn: l1_assign_index_close (const: (c.LmP0Text@: text); size_t: open; size_t@: out_close) int

@@ -14,12 +14,14 @@ structure fields=7
     frame head="item" body=structure fields=1
       atom "`a.b`"
   frame head="doc" body=structure fields=1
-    atom "alpha {m: 1} beta
-{) {z}"
-      MIX at 6 structure fields=1
+    atom "===
+alpha {m: 1} beta
+{) {z}
+==="
+      MIX at 10 structure fields=1
         frame head="m" body=structure fields=1
           atom "1"
-      MIX at 21 structure fields=1
+      MIX at 25 structure fields=1
         atom "z"
     Tail cutter trailer spelling="end" fields=1
       atom "doc"

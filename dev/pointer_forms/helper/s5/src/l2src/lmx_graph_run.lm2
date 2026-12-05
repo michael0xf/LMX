@@ -11677,7 +11677,7 @@ fn: lmx_graph_eval_value (c.LmxGraph@: g; c.Lmx@: scope; @: raw; @@: out) int
             return: 2
         return: lmx_graph_scalar_operand(g, raw, out)
     if: kind = 2 && lmx_graph_string_literal(g, raw) != 0
-        # A written string literal demanded as a VALUE is an Array<Char> of the bytes of its ordinary reading
+        # A written string literal demanded as a VALUE is an Array<Char> of the bytes of the reading of the literal
         # (the prerequisite П1 of the names); the graph keeps the word, nothing was computed when it was built.
         return: lmx_graph_literal_chars(g, raw, out)
     if: kind = 2
@@ -17018,12 +17018,113 @@ fn: lmx_graph_hex_digit (int: ch) int
     return: -1
 end: lmx_graph_hex_digit
 
-# The bytes of an ordinary string literal a word primitive holds (the grammar §6, by the rules of C99): the bytes
-# between its quotes with each escape decoded -- the simple escapes, up to three octal digits, `\x` with the
-# hexadecimal digits after it, `\u` and `\U` as the UTF-8 of the character, a backslash before a line break joining the
-# lines --, and their number in count; a zero byte among them is data of the value (the prerequisite П1 of the names,
-# Sol and Astra 2026-11-28). bytes takes a buffer the caller frees. 0 for a word that is no ordinary string literal
-# (an identifier, a wide or a character literal), a malformed literal, or without memory.
+# The form of a word as a written string literal (strings-2, П7): ONE recognition for the predicate and the
+# reader. 0 the word is no literal (an identifier, a wide or a character literal, or too short a word);
+# 1 a raw quoted series -- sign[0] holds the quote sign, 34 or 39, head[0] the fence length, start/stop the body
+# between the leading and the trailing run; 2 a block text -- the same over the equals sign, the body after the
+# opener line's line break and before the closer line's start; 3 the ordinary quoted form, the word begins and
+# ends with the double quote; -1 a series that failed the structure: the opener line holds a byte beyond spaces
+# and tabs after the fence, or no line break stands before the word ends, or the body span folds below its start.
+# The fence is a run of one sign of 3..80 members whose word covers the run twice and whose trailing run has
+# exactly as many members; the word length comes from the intern table (a literal may hold a code 0 byte as
+# data), and the length guard stands before any read of the word's bytes. A word can arrive from other routes
+# than the parser, which refuses outside the bounds already.
+fn: lmx_graph_literal_form (c.LmxGraph@: g; @: value; int@: sign; size_t@: head; size_t@: start; size_t@: stop) int
+    char@: text c.lmx_graph_word_text(g, value)
+    size_t: n 0U
+    size_t: i 0U
+    size_t: fence 0U
+    size_t: tail 0U
+    size_t: width 0U
+    int: s 0
+    if: text = 0 || sign = 0 || head = 0 || start = 0 || stop = 0
+        return: 0
+    sign[0] := 0
+    head[0] := 0U
+    start[0] := 0U
+    stop[0] := 0U
+    n := c.lmx_graph_word_text_length(g, value)
+    # A shorter word reads no byte of the word: the guard stands before the text[n - 1] read below.
+    if: n < 2U
+        return: 0
+    s := (cast: (int) text[0])
+    fence := 0U
+    while: fence < n && text[fence] = (cast: (char) s)
+        fence := fence + 1U
+    ---
+    tail := 0U
+    while: tail < n && text[n - 1U - tail] = (cast: (char) s)
+        tail := tail + 1U
+    ---
+    if: (s = 34 || s = 39 || s = 61) && fence >= 3U && fence <= 80U && fence + fence <= n && tail = fence
+        sign[0] := s
+        head[0] := fence
+        if: s != 61
+            # The raw quoted series: the body stands between the leading and the trailing run.
+            start[0] := fence
+            stop[0] := n - fence
+            return: 1
+        ---
+        # The block text: the body stands after the opener line's line break and before the closer line's start,
+        # the breaks adjacent to the fences no value data. The opener line is the series, then only spaces and
+        # tabs, then a line break -- LF, CRLF, or a single CR, the notion of lm_p0_line_break_width_at. Anything
+        # else on the opener line, no line break before the word ends, or a span folded below its start is a
+        # structural failure of the word.
+        i := fence
+        while: i < n && (text[i] = (cast: (char) 32) || text[i] = (cast: (char) 9))
+            i := i + 1U
+        ---
+        width := 0U
+        if: i < n && text[i] = (cast: (char) 13)
+            if: i + 1U < n && text[i + 1U] = (cast: (char) 10)
+                width := 2U
+            else:
+                width := 1U
+            ---
+        ---
+        if: width = 0U && i < n && text[i] = (cast: (char) 10)
+            width := 1U
+        ---
+        if: width = 0U
+            return: -1
+        start[0] := i + width
+        stop[0] := n - tail
+        # The line break before the closer line is no value data: the LF goes first, then the CR (П6) -- a CRLF
+        # file keeps the bytes CR then LF, so reading backward from the run the LF leaves first and the CR
+        # follows when present, each removal on its own.
+        if: stop[0] > start[0] && text[stop[0] - 1U] = (cast: (char) 10)
+            stop[0] := stop[0] - 1U
+        ---
+        if: stop[0] > start[0] && text[stop[0] - 1U] = (cast: (char) 13)
+            stop[0] := stop[0] - 1U
+        ---
+        if: stop[0] < start[0]
+            return: -1
+        return: 2
+    ---
+    # The ordinary quoted form: any word the two series forms do not match that begins and ends with the double
+    # quote.
+    if: s = 34 && text[n - 1U] = (cast: (char) 34)
+        return: 3
+    ---
+    return: 0
+end: lmx_graph_literal_form
+
+# The bytes of a written string literal a word primitive holds (strings-2, K16; the grammar §8): ONE reader for the
+# three forms. A raw quoted series -- the leading run of one quote sign (`"` 34, `'` 39, 3..80 members) with the
+# trailing run of the same sign of exactly as many members -- reads the body between the runs by the series rule:
+# every maximal run of the sign in the body emits one member less when it is longer than the fence, else its whole
+# length; a line break, a backslash, a code 0 byte, a run of another sign is data as written, no escape is decoded
+# (the parser owns the structure of the word). A block text -- the same over `=` 61 -- reads the span after the
+# opener's line break and before the closer's line start, the breaks adjacent to the fences no value data, by the
+# same series rule. The ordinary quoted form (any word the two series forms do not match that begins and ends with
+# the double quote) keeps the reading of C99: the simple escapes, up to three octal digits, `\x` with the
+# hexadecimal digits after it, `\u` and `\U` as the UTF-8 of the character, a backslash before a line break joining
+# the lines --. The bytes and their number go to count; a zero byte among them is data of the value (the
+# prerequisite П1 of the names, Sol and Astra 2026-11-28). bytes takes a buffer the caller frees; the word length is
+# the bound of the buffer, the emitted count is the body length. 0 for a word that is no string literal (an
+# identifier, a wide or a character literal), a structurally failed raw or block word, a malformed ordinary literal,
+# or without memory.
 fn: lmx_graph_string_bytes (c.LmxGraph@: g; @: value; char@@: bytes; size_t@: count) int
     char@: text c.lmx_graph_word_text(g, value)
     char@: buf 0
@@ -17031,21 +17132,69 @@ fn: lmx_graph_string_bytes (c.LmxGraph@: g; @: value; char@@: bytes; size_t@: co
     size_t: i 1U
     size_t: o 0U
     size_t: k 0U
+    size_t: m 0U
     size_t: width 0U
+    size_t: head 0U
+    size_t: start 0U
+    size_t: stop 0U
+    int: s 0
+    int: form 0
     int: ch 0
     int: d 0
     int: code 0
     int: bad 0
     if: text = 0 || bytes = 0 || count = 0
         return: 0
-    while: text[n] != (cast: (char) 0)
-        n := n + 1U
-    ---
-    if: n < 2U || text[0] != (cast: (char) 34) || text[n - 1U] != (cast: (char) 34)
+    # The word length by the intern table (strings-2): a literal may hold a code 0 byte as data, a walk to NUL
+    # would truncate it. The length guard stands before any read of the word's bytes.
+    n := c.lmx_graph_word_text_length(g, value)
+    if: n < 2U
         return: 0
+    # One recognition for both readers (П7): the form function owns the classification and the body bounds, this
+    # reader dispatches on it.
+    form := lmx_graph_literal_form(g, value, @ s, @ head, @ start, @ stop)
+    if: form = 0 || form = -1
+        return: 0
+    # A raw quoted series or a block text: the body by the series rule -- every maximal run of the fence sign
+    # emits one member less when it is longer than the fence, else its whole length; a line break, a backslash, a
+    # code 0 byte, a run of another sign is data as written, no escape is decoded (the parser owns the structure
+    # of the word).
+    if: form = 1 || form = 2
+        buf := (cast: (char@) c.calloc(n + 1U, sizeof(char)))
+        if: buf = 0
+            return: 0
+        i := start
+        while: i < stop
+            if: text[i] != (cast: (char) s)
+                buf[o] := text[i]
+                o := o + 1U
+                i := i + 1U
+                continue
+            m := 0U
+            while: i + m < stop && text[i + m] = (cast: (char) s)
+                m := m + 1U
+            ---
+            k := m
+            if: k > head
+                k := k - 1U
+            ---
+            while: k != 0U
+                buf[o] := (cast: (char) s)
+                o := o + 1U
+                k := k - 1U
+            ---
+            i := i + m
+        ---
+        bytes[0] := buf
+        count[0] := o
+        return: 1
+    ---
+    # The ordinary quoted form (form 3): the reading of C99 over the body between the quotes; the form function
+    # has matched the word to the double quotes at both ends already.
     buf := (cast: (char@) c.calloc(n + 1U, sizeof(char)))
     if: buf = 0
         return: 0
+    i := 1U
     while: i < n - 1U && bad = 0
         ch := (cast: (int) text[i])
         i := i + 1U
@@ -17192,16 +17341,22 @@ fn: lmx_graph_string_value (c.LmxGraph@: g; @: value) char@
     return: canon
 end: lmx_graph_string_value
 
-# Is the word an ordinary string literal: its text begins and ends with the double quote (the P0 gives a word whole).
+# Is the word a string literal of the three forms (strings-2, K16): a raw quoted series -- a leading run of one
+# quote sign (`"` 34, `'` 39, 3..80 members) whose word covers the run twice and whose trailing run of the same sign
+# has exactly as many members; a block text -- the same over `=` 61; or the ordinary quoted form -- the text begins
+# and ends with the double quote (any word the two series forms do not match; the P0 gives a word whole). The kernel
+# re-checks the bounds 3..80 because a word can arrive from other routes than the parser, which refuses outside them
+# already; a series that failed the block structure (П7) is no literal here. 1 or 0.
 fn: lmx_graph_string_literal (c.LmxGraph@: g; @: value) int
-    char@: text c.lmx_graph_word_text(g, value)
-    size_t: n 0U
-    if: text = 0
+    size_t: head 0U
+    size_t: start 0U
+    size_t: stop 0U
+    int: sign 0
+    int: form 0
+    form := lmx_graph_literal_form(g, value, @ sign, @ head, @ start, @ stop)
+    if: form = 0 || form = -1
         return: 0
-    while: text[n] != (cast: (char) 0)
-        n := n + 1U
-    ---
-    return: (cast: (int) (n >= 2U && text[0] = (cast: (char) 34) && text[n - 1U] = (cast: (char) 34)))
+    return: 1
 end: lmx_graph_string_literal
 
 # The VALUE of a written string literal (the prerequisite П1 of the names, Sol and Astra 2026-11-28): an Array<Char>

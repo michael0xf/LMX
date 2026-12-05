@@ -1,0 +1,11 @@
+cases 556 | order mismatches 0 | any-diff 10 | failed new 13 | failed ref 9
+DIFF string_mark_block.lmx
+DIFF blank_08a_blank_inside_block_text.lmx
+DIFF parts_constructs.lmx
+DIFF parts_constructs.lmx
+DIFF parts_constructs.lmx
+DIFF graph_refused_unclosed.lmx
+DIFF graph_refused_unclosed.lmx
+DIFF quotes_block_n3.lmx
+DIFF quotes_block_n4.lmx
+DIFF quotes_block_n80.lmx

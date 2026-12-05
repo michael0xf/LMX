@@ -1,0 +1,24 @@
+===== str2_zero_byte native
+ lm1 var=l2_g decl=9U decoded=9 bytes b'"""a\x00b"""'
+ c   var=l2_g decl=9U decoded=9 bytes b'"""a\x00b"""'
+ str09 native decoded=b'"|after"'
+===== str2_zero_byte forced
+ lm1 var=l2_g decl=9U decoded=9 bytes b'"""a\x00b"""'
+ c   var=l2_g decl=9U decoded=9 bytes b'"""a\x00b"""'
+ str09 native decoded=b'"|after"'
+===== str2_zero_byte_length native
+ lm1 var=l2_g decl=9U decoded=9 bytes b'"""a\x00b"""'
+ c   var=l2_g decl=9U decoded=9 bytes b'"""a\x00b"""'
+ str09 native decoded=b'"%d\\n"'
+===== str2_zero_byte_length forced
+ lm1 var=l2_g decl=9U decoded=9 bytes b'"""a\x00b"""'
+ c   var=l2_g decl=9U decoded=9 bytes b'"""a\x00b"""'
+ str09 native decoded=b'"%d\\n"'
+===== str3c_bytes_raw native
+ lm1 var=l2_g decl=11U decoded=11 bytes b'"""x\x01y\x1bz"""'
+ c   var=l2_g decl=11U decoded=11 bytes b'"""x\x01y\x1bz"""'
+ str09 native decoded=None
+===== str3c_bytes_raw forced
+ lm1 var=l2_g decl=11U decoded=11 bytes b'"""x\x01y\x1bz"""'
+ c   var=l2_g decl=11U decoded=11 bytes b'"""x\x01y\x1bz"""'
+ str09 native decoded=None

@@ -1,0 +1,11 @@
+# Z3 control (helper, 5 Dec 2026): the dense char stays a char -- the single 'a' never becomes a series.
+# Expect the observed code = 97 (`a`).
+(
+    Observed:
+        int: c_code 0
+)
+c: 'a'
+sub: main ()
+    @: shared node[0]
+    shared\Observed\c_code := c
+main()

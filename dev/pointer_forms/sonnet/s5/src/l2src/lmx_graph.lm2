@@ -64,6 +64,34 @@ fn: lmx_graph_intern_find (c.LmxGraphState@: state; const: (char@: text); size_t
     return: 0
 end: lmx_graph_intern_find
 
+# The byte length of a canonical spelling held by the state: the same O(count) walk as the find,
+# reading state\sizes[i] -- the word-length accessor for literals that hold code 0 as data (strings-2;
+# acceptable for now: one walk of the intern table per literal read, noted at the consumers).
+fn: lmx_graph_intern_length (c.LmxGraphState@: state; char@: address) size_t
+    size_t: i 0U
+    if: state = 0 || address = 0
+        return: 0U
+    i := 0U
+    while: i < state\count
+        if: state\texts[i] = address
+            return: state\sizes[i]
+        ---
+        i := i + 1U
+    ---
+    return: 0U
+end: lmx_graph_intern_length
+
+# The byte length of the word text of a cell: the intern length of the canonical spelling the cell
+# points to. 0 for a non-word cell (the same guard as lmx_graph_word_text).
+fn: lmx_graph_word_text_length (c.LmxGraph@: g; @: cell) size_t
+    char@@: wc 0
+    if: g = 0 || cell = 0
+        return: 0U
+    if: c.lmx_range_classify(g\arena, cell) != c.LMX_KIND_PRIMITIVE || c.lmx_range_type_of(g\arena, cell) != c.LMX_TYPE_WORD
+        return: 0U
+    wc := (cast: (char@@) cell)
+    return: lmx_graph_intern_length(lmx_graph_state(), \wc)
+end: lmx_graph_word_text_length
 # Room for one more spelling in the state's tables. 0, or 1 without memory.
 fn: lmx_graph_intern_room (c.LmxGraphState@: state) int
     size_t: cap 0U

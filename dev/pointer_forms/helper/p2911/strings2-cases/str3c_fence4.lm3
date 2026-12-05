@@ -1,0 +1,9 @@
+# Z3 control (helper, 5 Dec 2026): fence 4 (D-96's shape). Expect length = 5 (the value `hello`).
+(
+    Observed:
+        int: n 0
+)
+sub: main ()
+    @: shared node[0]
+    shared\Observed\n := length(""""hello"""")
+main()

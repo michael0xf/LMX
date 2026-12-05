@@ -1,1 +1,2 @@
 tests/dyn/graph_place_spec.lm2
+src/l2src/l1_backend_emit.lm2

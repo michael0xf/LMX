@@ -1,0 +1,12 @@
+# Z3 probe (helper, 5 Dec 2026): element read of a raw quoted series -- the value bytes.
+# Expect by the rule: the value of """abc""" is `abc`; e0 = 97 (`a`), e1 = 98 (`b`).
+(
+    Observed:
+        int: e0 0
+        int: e1 0
+)
+sub: main ()
+    @: shared node[0]
+    shared\Observed\e0 := ("""abc""")[0]
+    shared\Observed\e1 := ("""abc""")[1]
+main()

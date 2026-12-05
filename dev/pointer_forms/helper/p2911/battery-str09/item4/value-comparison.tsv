@@ -1,0 +1,9 @@
+fixture	route	s5-14 bytes	s5-14 emitted	s5-14 value head	str09 bytes	str09 emitted	str09 value head	byte-equal
+quotes_block_n3	native	22	22U	'line one\n==\n====\n====='	30	30U	'===\nline one\n==\n====\n=====\n==='	NO
+quotes_block_n3	forced	22	22U	'line one\n==\n====\n====='	30	30U	'===\nline one\n==\n====\n=====\n==='	NO
+quotes_block_n4	native	25	25U	'line one\n===\n=====\n======'	35	35U	'====\nline one\n===\n=====\n======\n===='	NO
+quotes_block_n4	forced	25	25U	'line one\n===\n=====\n======'	35	35U	'====\nline one\n===\n=====\n======\n===='	NO
+quotes_block_n80	native	253	253U	'line one\n==============================='	415	415U	'========================================'	NO
+quotes_block_n80	forced	253	253U	'line one\n==============================='	415	415U	'========================================'	NO
+str2_block_reduction	native	22	22U	'line one\n==\n====\n====='	30	30U	'===\nline one\n==\n====\n=====\n==='	NO
+str2_block_reduction	forced	22	22U	'line one\n==\n====\n====='	30	30U	'===\nline one\n==\n====\n=====\n==='	NO

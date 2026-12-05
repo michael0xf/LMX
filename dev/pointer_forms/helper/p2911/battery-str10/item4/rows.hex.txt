@@ -1,0 +1,80 @@
+===== quotes_block_n3 native
+ lm1 var=l2_g decl=30U decoded=30 bytes b'===\nline one\n==\n====\n=====\n==='
+ c   var=l2_g decl=30U decoded=30 bytes b'===\nline one\n==\n====\n=====\n==='
+ str09 native decoded=b'===\nline one\n==\n====\n=====\n==='
+===== quotes_block_n3 forced
+ lm1 var=l2_g decl=30U decoded=30 bytes b'===\nline one\n==\n====\n=====\n==='
+ c   var=l2_g decl=30U decoded=30 bytes b'===\nline one\n==\n====\n=====\n==='
+ str09 native decoded=b'===\nline one\n==\n====\n=====\n==='
+===== quotes_block_n4 native
+ lm1 var=l2_g decl=35U decoded=35 bytes b'====\nline one\n===\n=====\n======\n===='
+ c   var=l2_g decl=35U decoded=35 bytes b'====\nline one\n===\n=====\n======\n===='
+ str09 native decoded=b'====\nline one\n===\n=====\n======\n===='
+===== quotes_block_n4 forced
+ lm1 var=l2_g decl=35U decoded=35 bytes b'====\nline one\n===\n=====\n======\n===='
+ c   var=l2_g decl=35U decoded=35 bytes b'====\nline one\n===\n=====\n======\n===='
+ str09 native decoded=b'====\nline one\n===\n=====\n======\n===='
+===== str2_block_cr_breaks native
+ lm1 var=l2_g decl=21U decoded=21 bytes b'===\nline A\rline B\r==='
+ c   var=l2_g decl=21U decoded=21 bytes b'===\nline A\rline B\r==='
+ str09 native decoded=None
+===== str2_block_cr_breaks forced
+ lm1 var=l2_g decl=21U decoded=21 bytes b'===\nline A\rline B\r==='
+ c   var=l2_g decl=21U decoded=21 bytes b'===\nline A\rline B\r==='
+ str09 native decoded=None
+===== str2_block_crlf_bare_ends native
+ lm1 var=l2_g decl=14U decoded=14 bytes b'===\nhello\r\n==='
+ c   var=l2_g decl=14U decoded=14 bytes b'===\nhello\r\n==='
+ str09 native decoded=None
+===== str2_block_crlf_bare_ends forced
+ lm1 var=l2_g decl=14U decoded=14 bytes b'===\nhello\r\n==='
+ c   var=l2_g decl=14U decoded=14 bytes b'===\nhello\r\n==='
+ str09 native decoded=None
+===== str2_block_crlf_first_empty native
+ lm1 var=l2_g decl=9U decoded=9 bytes b'===\n\r\n==='
+ c   var=l2_g decl=9U decoded=9 bytes b'===\n\r\n==='
+ str09 native decoded=None
+===== str2_block_crlf_first_empty forced
+ lm1 var=l2_g decl=9U decoded=9 bytes b'===\n\r\n==='
+ c   var=l2_g decl=9U decoded=9 bytes b'===\n\r\n==='
+ str09 native decoded=None
+===== str2_block_empty_body native
+ lm1 var=l2_g decl=7U decoded=7 bytes b'===\n==='
+ c   var=l2_g decl=7U decoded=7 bytes b'===\n==='
+ str09 native decoded=None
+===== str2_block_empty_body forced
+ lm1 var=l2_g decl=7U decoded=7 bytes b'===\n==='
+ c   var=l2_g decl=7U decoded=7 bytes b'===\n==='
+ str09 native decoded=None
+===== str2_block_midline_run native
+ lm1 var=l2_g decl=20U decoded=20 bytes b'===\nx"""y\nx====y\n==='
+ c   var=l2_g decl=20U decoded=20 bytes b'===\nx"""y\nx====y\n==='
+ str09 native decoded=None
+===== str2_block_midline_run forced
+ lm1 var=l2_g decl=20U decoded=20 bytes b'===\nx"""y\nx====y\n==='
+ c   var=l2_g decl=20U decoded=20 bytes b'===\nx"""y\nx====y\n==='
+ str09 native decoded=None
+===== str2_block_reduction native
+ lm1 var=l2_g decl=30U decoded=30 bytes b'===\nline one\n==\n====\n=====\n==='
+ c   var=l2_g decl=30U decoded=30 bytes b'===\nline one\n==\n====\n=====\n==='
+ str09 native decoded=b'===\nline one\n==\n====\n=====\n==='
+===== str2_block_reduction forced
+ lm1 var=l2_g decl=30U decoded=30 bytes b'===\nline one\n==\n====\n=====\n==='
+ c   var=l2_g decl=30U decoded=30 bytes b'===\nline one\n==\n====\n=====\n==='
+ str09 native decoded=b'===\nline one\n==\n====\n=====\n==='
+===== str2_block_value native
+ lm1 var=l2_g decl=13U decoded=13 bytes b'===\nhello\n==='
+ c   var=l2_g decl=13U decoded=13 bytes b'===\nhello\n==='
+ str09 native decoded=None
+===== str2_block_value forced
+ lm1 var=l2_g decl=13U decoded=13 bytes b'===\nhello\n==='
+ c   var=l2_g decl=13U decoded=13 bytes b'===\nhello\n==='
+ str09 native decoded=None
+===== str2_fence_tail_layout native
+ lm1 var=l2_g decl=16U decoded=16 bytes b'===   \nhello\n==='
+ c   var=l2_g decl=16U decoded=16 bytes b'===   \nhello\n==='
+ str09 native decoded=None
+===== str2_fence_tail_layout forced
+ lm1 var=l2_g decl=16U decoded=16 bytes b'===   \nhello\n==='
+ c   var=l2_g decl=16U decoded=16 bytes b'===   \nhello\n==='
+ str09 native decoded=None

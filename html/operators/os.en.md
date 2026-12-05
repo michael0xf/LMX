@@ -1,15 +1,17 @@
 # Operating system
 
+Operating system — the Apache APR, Apache APR-util, gb and SDL 3 libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `os`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`bundles_extra_gb.lm3`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
-| [`platform_extra_apr.lm3`](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
 ## Related groups
 

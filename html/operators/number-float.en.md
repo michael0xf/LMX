@@ -1,13 +1,15 @@
 # Floating-point numbers
 
+Floating-point numbers — the Berkeley SoftFloat and FP16 libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `number\float`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`numeric_extra_fp16.lm3`](../../docs/core_catalog/bindings/numeric_extra_fp16.lm3) | [Help](../../docs/core_catalog/bindings/numeric_extra_fp16.help.lmx) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_fp16.lmx) |
-| [`numeric_extra_softfloat.lm3`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3) | [Help](../../docs/core_catalog/bindings/numeric_extra_softfloat.help.lmx) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_softfloat.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| FP16 | [Help](../../docs/core_catalog/bindings/numeric_extra_fp16.help.lmx) | [Adapters](../../docs/core_catalog/bindings/numeric_extra_fp16.lm3) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_fp16.lmx) |
+| Berkeley SoftFloat | [Help](../../docs/core_catalog/bindings/numeric_extra_softfloat.help.lmx) | [Adapters](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_softfloat.lmx) |
 
 ## Contents
 

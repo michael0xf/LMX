@@ -1,10 +1,14 @@
 # Error-correcting codes
 
+Error-correcting codes — the libcorrect library.
+
 [All operator groups](../operators.en.md)
 
 Group: `code\channel`.
 
-[Library help](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/channel_codes_libcorrect.lm3) · [Operation catalog](../../docs/core_catalog/catalog/channel_codes_libcorrect.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| libcorrect | [Help](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lmx) | [Adapters](../../docs/core_catalog/bindings/channel_codes_libcorrect.lm3) | [Catalog](../../docs/core_catalog/catalog/channel_codes_libcorrect.lmx) |
 
 ## Contents
 

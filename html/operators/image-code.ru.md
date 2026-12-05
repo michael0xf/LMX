@@ -1,13 +1,15 @@
 # QR-коды
 
+QR-коды — библиотеки QR Code Generator и quirc.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `image\code`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`extras_qrcodegen.lm3`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3) | [Справка](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx) | [Каталог](../../docs/core_catalog/catalog/extras_qrcodegen.lmx) |
-| [`extras_quirc.lm3`](../../docs/core_catalog/bindings/extras_quirc.lm3) | [Справка](../../docs/core_catalog/bindings/extras_quirc.help.lmx) | [Каталог](../../docs/core_catalog/catalog/extras_quirc.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| QR Code Generator | [Справка](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/extras_qrcodegen.lm3) | [Каталог](../../docs/core_catalog/catalog/extras_qrcodegen.lmx) |
+| quirc | [Справка](../../docs/core_catalog/bindings/extras_quirc.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/extras_quirc.lm3) | [Каталог](../../docs/core_catalog/catalog/extras_quirc.lmx) |
 
 ## Содержание
 

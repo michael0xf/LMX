@@ -1,10 +1,14 @@
-# DNS
+# Разрешение имён DNS
+
+Разрешение имён DNS — библиотека c-ares.
 
 [Все группы операторов](../operators.ru.md)
 
 Группа: `net\dns`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/network_extra_cares.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/network_extra_cares.lm3) · [Каталог операций](../../docs/core_catalog/catalog/network_extra_cares.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| c-ares | [Справка](../../docs/core_catalog/bindings/network_extra_cares.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/network_extra_cares.lm3) | [Каталог](../../docs/core_catalog/catalog/network_extra_cares.lmx) |
 
 ## Содержание
 

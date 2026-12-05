@@ -1,17 +1,19 @@
 # Mathematical operators
 
+Mathematical operators — the Cephes, Embedded Artistry libc, SDL 3 and stb libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `math`.
 
 [Basic mathematical operators](#base-operators).
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`base_cephes.lm3`](../../docs/core_catalog/bindings/base_cephes.lm3) | [Help](../../docs/core_catalog/bindings/base_cephes.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_cephes.lmx) |
-| [`base_stb.lm3`](../../docs/core_catalog/bindings/base_stb.lm3) | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
-| [`bundles_extra_ea_libc.lm3`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| Cephes | [Help](../../docs/core_catalog/bindings/base_cephes.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_cephes.lm3) | [Catalog](../../docs/core_catalog/catalog/base_cephes.lmx) |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stb.lm3) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
+| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx) |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
 ## Related groups
 

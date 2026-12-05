@@ -1,13 +1,15 @@
 # Кадровые буферы и render targets
 
+Кадровые буферы и render targets — библиотеки SDL 3 и Sokol.
+
 [Все группы операторов](../operators.ru.md) · [Графика и GPU](image-gpu.ru.md)
 
 Группа: `image\gpu`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`graphics_sokol.lm3`](../../docs/core_catalog/bindings/graphics_sokol.lm3) | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Каталог](../../docs/core_catalog/catalog/graphics_sokol.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_sokol.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_sokol.lmx) |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
 <a id="purpose-framebuffers"></a>
 ## Кадровые буферы и render targets

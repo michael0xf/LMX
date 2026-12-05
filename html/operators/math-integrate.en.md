@@ -1,14 +1,16 @@
 # Numerical integration
 
+Numerical integration — the CQUADPACK, Sparse Grid HW and Stroud Rule libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `math\integrate`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`base_cquadpack.lm3`](../../docs/core_catalog/bindings/base_cquadpack.lm3) | [Help](../../docs/core_catalog/bindings/base_cquadpack.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_cquadpack.lmx) |
-| [`base_sparse_grid_hw.lm3`](../../docs/core_catalog/bindings/base_sparse_grid_hw.lm3) | [Help](../../docs/core_catalog/bindings/base_sparse_grid_hw.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_sparse_grid_hw.lmx) |
-| [`base_stroud_rule.lm3`](../../docs/core_catalog/bindings/base_stroud_rule.lm3) | [Help](../../docs/core_catalog/bindings/base_stroud_rule.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_stroud_rule.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| CQUADPACK | [Help](../../docs/core_catalog/bindings/base_cquadpack.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_cquadpack.lm3) | [Catalog](../../docs/core_catalog/catalog/base_cquadpack.lmx) |
+| Sparse Grid HW | [Help](../../docs/core_catalog/bindings/base_sparse_grid_hw.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_sparse_grid_hw.lm3) | [Catalog](../../docs/core_catalog/catalog/base_sparse_grid_hw.lmx) |
+| Stroud Rule | [Help](../../docs/core_catalog/bindings/base_stroud_rule.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stroud_rule.lm3) | [Catalog](../../docs/core_catalog/catalog/base_stroud_rule.lmx) |
 
 ## Contents
 

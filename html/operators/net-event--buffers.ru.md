@@ -1,10 +1,14 @@
 # Буферы и потоковый ввод-вывод
 
+Буферы и потоковый ввод-вывод — библиотека Libevent.
+
 [Все группы операторов](../operators.ru.md) · [Сетевые события](net-event.ru.md)
 
 Группа: `net\event`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/network_extra_libevent.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/network_extra_libevent.lm3) · [Каталог операций](../../docs/core_catalog/catalog/network_extra_libevent.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| Libevent | [Справка](../../docs/core_catalog/bindings/network_extra_libevent.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/network_extra_libevent.lm3) | [Каталог](../../docs/core_catalog/catalog/network_extra_libevent.lmx) |
 
 <a id="purpose-buffers"></a>
 ## Буферы и потоковый ввод-вывод

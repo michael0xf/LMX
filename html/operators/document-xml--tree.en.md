@@ -1,13 +1,15 @@
 # Nodes, attributes and tree structure
 
-[All operator groups](../operators.en.md) · [XML](document-xml.en.md)
+Nodes, attributes and tree structure — the Apache APR-util and libxml2 libraries.
+
+[All operator groups](../operators.en.md) · [XML documents](document-xml.en.md)
 
 Group: `document\xml`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
-| [`scientific_formats_libxml2.lm3`](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx) |
 
 <a id="purpose-tree"></a>
 ## Nodes, attributes and tree structure
@@ -184,4 +186,4 @@ Group: `document\xml`.
 - [`document\xml\xmlUnsetNsProp`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1480)
 - [`document\xml\xmlUnsetProp`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1481)
 
-[All operator groups](../operators.en.md) · [XML](document-xml.en.md)
+[All operator groups](../operators.en.md) · [XML documents](document-xml.en.md)

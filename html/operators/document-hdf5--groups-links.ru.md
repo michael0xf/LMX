@@ -1,10 +1,14 @@
 # Группы, ссылки и объекты
 
-[Все группы операторов](../operators.ru.md) · [HDF5](document-hdf5.ru.md)
+Группы, ссылки и объекты — библиотека HDF5.
+
+[Все группы операторов](../operators.ru.md) · [Иерархические научные данные](document-hdf5.ru.md)
 
 Группа: `document\hdf5`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) · [Каталог операций](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx) |
 
 <a id="purpose-groups-links"></a>
 ## Группы, ссылки и объекты
@@ -207,4 +211,4 @@
 - [`document\hdf5\H5open`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1654) — Инициализировать HDF5.
 - [`document\hdf5\H5resize_memory`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1655) — Изменить размер существующего буфера.
 
-[Все группы операторов](../operators.ru.md) · [HDF5](document-hdf5.ru.md)
+[Все группы операторов](../operators.ru.md) · [Иерархические научные данные](document-hdf5.ru.md)

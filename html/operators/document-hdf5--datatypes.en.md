@@ -1,10 +1,14 @@
 # Datatypes
 
-[All operator groups](../operators.en.md) · [HDF5](document-hdf5.en.md)
+Datatypes — the HDF5 library.
+
+[All operator groups](../operators.en.md) · [Hierarchical scientific data](document-hdf5.en.md)
 
 Group: `document\hdf5`.
 
-[Library help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) · [Operation catalog](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx) |
 
 <a id="purpose-datatypes"></a>
 ## Datatypes
@@ -93,4 +97,4 @@ Describe primitive and compound datatypes, their properties and conversions.
 - [`document\hdf5\H5Tunregister`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1505) — H5Tunregister() removes a conversion function matching criteria such as soft or hard conversion, source and destination types, and the conversion function.
 - [`document\hdf5\H5Tvlen_create`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1506) — H5Tvlen_create() creates a new one-dimensional array datatype of variable-length (VL) with the base datatype base_id.
 
-[All operator groups](../operators.en.md) · [HDF5](document-hdf5.en.md)
+[All operator groups](../operators.en.md) · [Hierarchical scientific data](document-hdf5.en.md)

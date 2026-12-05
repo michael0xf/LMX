@@ -1,13 +1,15 @@
 # Arbitrary-precision integers
 
+Arbitrary-precision integers — the imath and LibTomMath libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `number\bigint`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`base_libtommath.lm3`](../../docs/core_catalog/bindings/base_libtommath.lm3) | [Help](../../docs/core_catalog/bindings/base_libtommath.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_libtommath.lmx) |
-| [`numeric_extra_imath.lm3`](../../docs/core_catalog/bindings/numeric_extra_imath.lm3) | [Help](../../docs/core_catalog/bindings/numeric_extra_imath.help.lmx) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_imath.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| LibTomMath | [Help](../../docs/core_catalog/bindings/base_libtommath.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_libtommath.lm3) | [Catalog](../../docs/core_catalog/catalog/base_libtommath.lmx) |
+| imath | [Help](../../docs/core_catalog/bindings/numeric_extra_imath.help.lmx) | [Adapters](../../docs/core_catalog/bindings/numeric_extra_imath.lm3) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_imath.lmx) |
 
 ## Contents
 

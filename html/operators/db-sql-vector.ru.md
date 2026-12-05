@@ -1,10 +1,14 @@
 # Векторный поиск в SQL
 
+Векторный поиск в SQL — библиотека sqlite-vec.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `db\sql\vector`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.lm3) · [Каталог операций](../../docs/core_catalog/catalog/sqlite_vec_sqlite_vec.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| sqlite-vec | [Справка](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.lm3) | [Каталог](../../docs/core_catalog/catalog/sqlite_vec_sqlite_vec.lmx) |
 
 <a id="purpose-operations"></a>
 ## Векторный поиск в SQL

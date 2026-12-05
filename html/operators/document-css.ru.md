@@ -1,10 +1,14 @@
-# CSS
+# Стили CSS
+
+Стили CSS — библиотека LibCSS.
 
 [Все группы операторов](../operators.ru.md)
 
 Группа: `document\css`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/netsurf_extra_libcss.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/netsurf_extra_libcss.lm3) · [Каталог операций](../../docs/core_catalog/catalog/netsurf_extra_libcss.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| LibCSS | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libcss.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/netsurf_extra_libcss.lm3) | [Каталог](../../docs/core_catalog/catalog/netsurf_extra_libcss.lmx) |
 
 ## Содержание
 

@@ -1,10 +1,14 @@
 # Штрихкоды
 
+Штрихкоды — библиотека libdmtx.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `image\barcode`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.lm3) · [Каталог операций](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| libdmtx | [Справка](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.lm3) | [Каталог](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx) |
 
 ## Содержание
 

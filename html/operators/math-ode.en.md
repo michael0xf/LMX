@@ -1,12 +1,16 @@
 # Differential equations
 
+Solving ordinary differential equation systems — the liblsoda library.
+
 [All operator groups](../operators.en.md)
 
 Group: `math\ode`.
 
 Adaptive integration of ordinary differential equations with automatic selection between stiff and nonstiff methods.
 
-[Library help](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/science_extra_liblsoda.lm3) · [Operation catalog](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| liblsoda | [Help](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx) | [Adapters](../../docs/core_catalog/bindings/science_extra_liblsoda.lm3) | [Catalog](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx) |
 
 ## Contents
 

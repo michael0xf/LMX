@@ -1,10 +1,14 @@
 # Управление и регулирование
 
+Управление и регулирование — библиотека PID.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `control`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/control_extra_pid.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/control_extra_pid.lm3) · [Каталог операций](../../docs/core_catalog/catalog/control_extra_pid.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| PID | [Справка](../../docs/core_catalog/bindings/control_extra_pid.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control_extra_pid.lm3) | [Каталог](../../docs/core_catalog/catalog/control_extra_pid.lmx) |
 
 <a id="purpose-operations"></a>
 ## Регулирование и управление

@@ -1,13 +1,15 @@
 # Sensors
 
+Sensors — the Fusion and SDL 3 libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `sensor`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`control_extra_fusion.lm3`](../../docs/core_catalog/bindings/control_extra_fusion.lm3) | [Help](../../docs/core_catalog/bindings/control_extra_fusion.help.lmx) | [Catalog](../../docs/core_catalog/catalog/control_extra_fusion.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| Fusion | [Help](../../docs/core_catalog/bindings/control_extra_fusion.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control_extra_fusion.lm3) | [Catalog](../../docs/core_catalog/catalog/control_extra_fusion.lmx) |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
 ## Contents
 

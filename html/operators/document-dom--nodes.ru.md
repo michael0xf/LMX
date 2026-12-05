@@ -1,10 +1,14 @@
 # Узлы и элементы
 
-[Все группы операторов](../operators.ru.md) · [DOM](document-dom.ru.md)
+Узлы и элементы — библиотека LibDOM.
+
+[Все группы операторов](../operators.ru.md) · [Дерево документа DOM](document-dom.ru.md)
 
 Группа: `document\dom`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) · [Каталог операций](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| LibDOM | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) | [Каталог](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx) |
 
 <a id="purpose-nodes"></a>
 ## Узлы и элементы
@@ -163,4 +167,4 @@
 - [`document\dom\dom_text_split_text`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1369)
 - [`document\dom\libdom_treewalk`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1407)
 
-[Все группы операторов](../operators.ru.md) · [DOM](document-dom.ru.md)
+[Все группы операторов](../operators.ru.md) · [Дерево документа DOM](document-dom.ru.md)

@@ -1,17 +1,19 @@
-# Unicode
+# Unicode text
+
+Unicode text — the Apache APR-util, Embedded Artistry libc, gb, LibParserUtils, libunibreak and SDL 3 libraries.
 
 [All operator groups](../operators.en.md)
 
 Group: `text\unicode`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`bundles_extra_ea_libc.lm3`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx) |
-| [`bundles_extra_gb.lm3`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
-| [`netsurf_extra_libparserutils.lm3`](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.lm3) | [Help](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lmx) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx) |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
-| [`text_hash_extra_libunibreak.lm3`](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.lm3) | [Help](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lmx) | [Catalog](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx) |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
+| LibParserUtils | [Help](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.lm3) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx) |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| libunibreak | [Help](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.lm3) | [Catalog](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx) |
 
 ## Contents
 

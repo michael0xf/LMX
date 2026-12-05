@@ -1,10 +1,14 @@
 # Files and drivers
 
-[All operator groups](../operators.en.md) · [HDF5](document-hdf5.en.md)
+Files and drivers — the HDF5 library.
+
+[All operator groups](../operators.en.md) · [Hierarchical scientific data](document-hdf5.en.md)
 
 Group: `document\hdf5`.
 
-[Library help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) · [Operation catalog](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx) |
 
 <a id="purpose-files"></a>
 ## Files and drivers
@@ -207,4 +211,4 @@ Group: `document\hdf5`.
 - [`document\hdf5\H5VLwrap_register`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1625) — Wrap an internal object with a "wrap context" and register an hid_t for the resulting object.
 - [`document\hdf5\H5free_memory`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1648) — H5free_memory() frees the memory that has been allocated by the caller with H5allocate_memory() or by the HDF5 library on behalf of the caller.
 
-[All operator groups](../operators.en.md) · [HDF5](document-hdf5.en.md)
+[All operator groups](../operators.en.md) · [Hierarchical scientific data](document-hdf5.en.md)

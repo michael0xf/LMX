@@ -1,10 +1,14 @@
 # Документы и структура страницы
 
-[Все группы операторов](../operators.ru.md) · [DOM](document-dom.ru.md)
+Документы и структура страницы — библиотека LibDOM.
+
+[Все группы операторов](../operators.ru.md) · [Дерево документа DOM](document-dom.ru.md)
 
 Группа: `document\dom`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) · [Каталог операций](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| LibDOM | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) | [Каталог](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx) |
 
 <a id="purpose-document"></a>
 ## Документы и структура страницы
@@ -132,4 +136,4 @@
 - [`document\dom\dom_node_compare_document_position`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1216)
 - [`document\dom\dom_node_get_owner_document`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1256)
 
-[Все группы операторов](../operators.ru.md) · [DOM](document-dom.ru.md)
+[Все группы операторов](../operators.ru.md) · [Дерево документа DOM](document-dom.ru.md)

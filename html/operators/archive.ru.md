@@ -1,5 +1,7 @@
 # Архивы и сжатие
 
+Архивы и сжатие — библиотеки heatshrink, LZ4, LZMA SDK, microtar, miniz, MiniZip, xxHash, zip, zlib и Zstandard.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `archive`.

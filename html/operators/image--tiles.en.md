@@ -1,13 +1,15 @@
 # Tiles, voxels and connectivity
 
+Tiles, voxels and connectivity — the cute_png and stb libraries.
+
 [All operator groups](../operators.en.md) · [Images](image.en.md)
 
 Group: `image`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`base_stb.lm3`](../../docs/core_catalog/bindings/base_stb.lm3) | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
-| [`bundles_extra_cute_png.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_png.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stb.lm3) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
+| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_png.lmx) |
 
 <a id="purpose-tiles"></a>
 ## Tiles, voxels and connectivity

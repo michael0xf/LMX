@@ -1,10 +1,14 @@
-# SSH
+# SSH connections
+
+SSH connections — the libssh2 library.
 
 [All operator groups](../operators.en.md)
 
 Group: `net\ssh`.
 
-[Library help](../../docs/core_catalog/bindings/systems_libssh2.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/systems_libssh2.lm3) · [Operation catalog](../../docs/core_catalog/catalog/systems_libssh2.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| libssh2 | [Help](../../docs/core_catalog/bindings/systems_libssh2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_libssh2.lm3) | [Catalog](../../docs/core_catalog/catalog/systems_libssh2.lmx) |
 
 ## Contents
 

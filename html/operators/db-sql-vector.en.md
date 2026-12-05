@@ -1,10 +1,14 @@
 # Vector search in SQL
 
+Vector search in SQL — the sqlite-vec library.
+
 [All operator groups](../operators.en.md)
 
 Group: `db\sql\vector`.
 
-[Library help](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.lm3) · [Operation catalog](../../docs/core_catalog/catalog/sqlite_vec_sqlite_vec.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| sqlite-vec | [Help](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx) | [Adapters](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.lm3) | [Catalog](../../docs/core_catalog/catalog/sqlite_vec_sqlite_vec.lmx) |
 
 <a id="purpose-operations"></a>
 ## Vector search in SQL

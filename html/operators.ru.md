@@ -80,7 +80,7 @@
 
 `text\search` · Именованных операций: 18.
 
-### [Unicode](operators/text-unicode.ru.md)
+### [Текст Unicode](operators/text-unicode.ru.md)
 
 `text\unicode` · Именованных операций: 125.
 
@@ -245,11 +245,11 @@
 
 `db\flash` · Именованных операций: 32.
 
-### [Redis](operators/db-redis.ru.md)
+### [Работа с Redis](operators/db-redis.ru.md)
 
 `db\redis` · Именованных операций: 305.
 
-### [SQL](operators/db-sql.ru.md)
+### [Базы данных SQL](operators/db-sql.ru.md)
 
 `db\sql` · Именованных операций: 592.
 
@@ -277,7 +277,7 @@
 | [Кодирование и запись — 1](operators/document-binary--write-01.ru.md) | 300 |
 | [Кодирование и запись — 2](operators/document-binary--write-02.ru.md) | 145 |
 
-### [BSON](operators/document-bson.ru.md)
+### [Документы BSON](operators/document-bson.ru.md)
 
 `document\bson` · Именованных операций: 322.
 
@@ -285,7 +285,7 @@
 
 `document\config` · Именованных операций: 96.
 
-### [HDF5](operators/document-hdf5.ru.md)
+### [Иерархические научные данные](operators/document-hdf5.ru.md)
 
 `document\hdf5` · Именованных операций: 1016.
 
@@ -297,7 +297,7 @@
 | [Наборы данных](operators/document-hdf5--datasets.ru.md) | 62 |
 | [Параметры доступа и хранения](operators/document-hdf5--properties.ru.md) | 284 |
 
-### [JSON](operators/document-json.ru.md)
+### [Данные JSON](operators/document-json.ru.md)
 
 `document\json` · Именованных операций: 214.
 
@@ -313,7 +313,7 @@
 
 `document\matrix` · Именованных операций: 65.
 
-### [netCDF](operators/document-netcdf.ru.md)
+### [Многомерные научные данные](operators/document-netcdf.ru.md)
 
 `document\netcdf` · Именованных операций: 1407.
 
@@ -329,7 +329,7 @@
 | [Запись переменных — 2](operators/document-netcdf--write-02.ru.md) | 228 |
 | [Параллельные операции и запросы](operators/document-netcdf--parallel.ru.md) | 53 |
 
-### [PDF](operators/document-pdf.ru.md)
+### [Документы PDF](operators/document-pdf.ru.md)
 
 `document\pdf` · Именованных операций: 247.
 
@@ -345,7 +345,7 @@
 
 `document\table` · Именованных операций: 19.
 
-### [XML](operators/document-xml.ru.md)
+### [Документы XML](operators/document-xml.ru.md)
 
 `document\xml` · Именованных операций: 1073.
 
@@ -360,7 +360,7 @@
 | [Потоковая запись и сериализация](operators/document-xml--write.ru.md) | 122 |
 | [Память, ошибки и параметры](operators/document-xml--utilities.ru.md) | 75 |
 
-### [XPath](operators/document-xpath.ru.md)
+### [Запросы XPath](operators/document-xpath.ru.md)
 
 `document\xpath` · Именованных операций: 158.
 
@@ -414,11 +414,11 @@
 
 `audio\modem` · Именованных операций: 82.
 
-### [CSS](operators/document-css.ru.md)
+### [Стили CSS](operators/document-css.ru.md)
 
 `document\css` · Именованных операций: 162.
 
-### [DOM](operators/document-dom.ru.md)
+### [Дерево документа DOM](operators/document-dom.ru.md)
 
 `document\dom` · Именованных операций: 790.
 
@@ -430,7 +430,7 @@
 | [Таблицы](operators/document-dom--tables.ru.md) | 103 |
 | [Ссылки, изображения и встроенные объекты](operators/document-dom--links-media.ru.md) | 197 |
 
-### [HTML](operators/document-html.ru.md)
+### [Документы HTML](operators/document-html.ru.md)
 
 `document\html` · Именованных операций: 70.
 
@@ -500,11 +500,11 @@
 
 `image\sprite` · Именованных операций: 16.
 
-### [SVG](operators/image-svg.ru.md)
+### [Векторные изображения SVG](operators/image-svg.ru.md)
 
 `image\svg` · Именованных операций: 3.
 
-### [TIFF](operators/image-tiff.ru.md)
+### [Изображения TIFF](operators/image-tiff.ru.md)
 
 `image\tiff` · Именованных операций: 194.
 
@@ -573,7 +573,7 @@
 | [Передача данных и запросы](operators/net--http-transfer.ru.md) | 166 |
 | [Буферы, таймеры и системные службы](operators/net--runtime.ru.md) | 89 |
 
-### [CAN](operators/net-can.ru.md)
+### [Обмен данными по CAN](operators/net-can.ru.md)
 
 `net\can` · Именованных операций: 26.
 
@@ -581,7 +581,7 @@
 
 `net\discovery` · Именованных операций: 44.
 
-### [DNS](operators/net-dns.ru.md)
+### [Разрешение имён DNS](operators/net-dns.ru.md)
 
 `net\dns` · Именованных операций: 139.
 
@@ -596,23 +596,23 @@
 | [Разрешение имён](operators/net-event--dns.ru.md) | 61 |
 | [HTTP-серверы и запросы](operators/net-event--http.ru.md) | 107 |
 
-### [HTTP](operators/net-http.ru.md)
+### [Запросы HTTP](operators/net-http.ru.md)
 
 `net\http` · Именованных операций: 38.
 
-### [Modbus](operators/net-modbus.ru.md)
+### [Обмен данными Modbus](operators/net-modbus.ru.md)
 
 `net\modbus` · Именованных операций: 29.
 
-### [MQTT](operators/net-mqtt.ru.md)
+### [Сообщения MQTT](operators/net-mqtt.ru.md)
 
 `net\mqtt` · Именованных операций: 108.
 
-### [SSH](operators/net-ssh.ru.md)
+### [Защищённые соединения SSH](operators/net-ssh.ru.md)
 
 `net\ssh` · Именованных операций: 138.
 
-### [TLS](operators/net-tls.ru.md)
+### [Защищённые соединения TLS](operators/net-tls.ru.md)
 
 `net\tls` · Именованных операций: 160.
 

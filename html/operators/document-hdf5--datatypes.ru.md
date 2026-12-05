@@ -1,10 +1,14 @@
 # Типы данных
 
-[Все группы операторов](../operators.ru.md) · [HDF5](document-hdf5.ru.md)
+Типы данных — библиотека HDF5.
+
+[Все группы операторов](../operators.ru.md) · [Иерархические научные данные](document-hdf5.ru.md)
 
 Группа: `document\hdf5`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) · [Каталог операций](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx) |
 
 <a id="purpose-datatypes"></a>
 ## Типы данных
@@ -93,4 +97,4 @@
 - [`document\hdf5\H5Tunregister`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1505) — Удалить функцию преобразования, соответствующую заданным условиям: виду преобразования, исходному и целевому типам и функции.
 - [`document\hdf5\H5Tvlen_create`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1506) — Создать тип одномерного массива переменной длины с указанным типом элементов.
 
-[Все группы операторов](../operators.ru.md) · [HDF5](document-hdf5.ru.md)
+[Все группы операторов](../operators.ru.md) · [Иерархические научные данные](document-hdf5.ru.md)

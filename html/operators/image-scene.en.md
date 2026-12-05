@@ -1,13 +1,15 @@
 # Graphics scenes
 
+Graphics scenes — the cgltf and fast_obj libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `image\scene`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`documents_cgltf.lm3`](../../docs/core_catalog/bindings/documents_cgltf.lm3) | [Help](../../docs/core_catalog/bindings/documents_cgltf.help.lmx) | [Catalog](../../docs/core_catalog/catalog/documents_cgltf.lmx) |
-| [`documents_fast_obj.lm3`](../../docs/core_catalog/bindings/documents_fast_obj.lm3) | [Help](../../docs/core_catalog/bindings/documents_fast_obj.help.lmx) | [Catalog](../../docs/core_catalog/catalog/documents_fast_obj.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| cgltf | [Help](../../docs/core_catalog/bindings/documents_cgltf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/documents_cgltf.lm3) | [Catalog](../../docs/core_catalog/catalog/documents_cgltf.lmx) |
+| fast_obj | [Help](../../docs/core_catalog/bindings/documents_fast_obj.help.lmx) | [Adapters](../../docs/core_catalog/bindings/documents_fast_obj.lm3) | [Catalog](../../docs/core_catalog/catalog/documents_fast_obj.lmx) |
 
 ## Contents
 

@@ -1,13 +1,15 @@
 # Event loop and handlers
 
+Event loop and handlers — the Apache APR and Libevent libraries.
+
 [All operator groups](../operators.en.md) · [Network events](net-event.en.md)
 
 Group: `net\event`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`network_extra_libevent.lm3`](../../docs/core_catalog/bindings/network_extra_libevent.lm3) | [Help](../../docs/core_catalog/bindings/network_extra_libevent.help.lmx) | [Catalog](../../docs/core_catalog/catalog/network_extra_libevent.lmx) |
-| [`platform_extra_apr.lm3`](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| Libevent | [Help](../../docs/core_catalog/bindings/network_extra_libevent.help.lmx) | [Adapters](../../docs/core_catalog/bindings/network_extra_libevent.lm3) | [Catalog](../../docs/core_catalog/catalog/network_extra_libevent.lmx) |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
 
 <a id="purpose-loop"></a>
 ## Event loop and handlers

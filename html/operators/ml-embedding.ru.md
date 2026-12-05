@@ -1,10 +1,14 @@
 # Векторные представления
 
+Векторные представления — модуль LMX Static Embeddings.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `ml\embedding`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/embeddings_static_embeddings.lm3) · [Каталог операций](../../docs/core_catalog/catalog/embeddings_static_embeddings.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| LMX Static Embeddings | [Справка](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/embeddings_static_embeddings.lm3) | [Каталог](../../docs/core_catalog/catalog/embeddings_static_embeddings.lmx) |
 
 <a id="purpose-utilities"></a>
 ## Параметры и служебные операции

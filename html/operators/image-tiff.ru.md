@@ -1,10 +1,14 @@
-# TIFF
+# Изображения TIFF
+
+Изображения TIFF — библиотека LibTIFF.
 
 [Все группы операторов](../operators.ru.md)
 
 Группа: `image\tiff`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/knowledge_extra_libtiff.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/knowledge_extra_libtiff.lm3) · [Каталог операций](../../docs/core_catalog/catalog/knowledge_extra_libtiff.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| LibTIFF | [Справка](../../docs/core_catalog/bindings/knowledge_extra_libtiff.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/knowledge_extra_libtiff.lm3) | [Каталог](../../docs/core_catalog/catalog/knowledge_extra_libtiff.lmx) |
 
 ## Содержание
 

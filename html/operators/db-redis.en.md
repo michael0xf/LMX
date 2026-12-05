@@ -1,13 +1,15 @@
-# Redis
+# Redis access
+
+Redis access — the Apache APR-util and hiredis libraries.
 
 [All operator groups](../operators.en.md)
 
 Group: `db\redis`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`databases_hiredis.lm3`](../../docs/core_catalog/bindings/databases_hiredis.lm3) | [Help](../../docs/core_catalog/bindings/databases_hiredis.help.lmx) | [Catalog](../../docs/core_catalog/catalog/databases_hiredis.lmx) |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| hiredis | [Help](../../docs/core_catalog/bindings/databases_hiredis.help.lmx) | [Adapters](../../docs/core_catalog/bindings/databases_hiredis.lm3) | [Catalog](../../docs/core_catalog/catalog/databases_hiredis.lmx) |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
 
 ## Contents
 

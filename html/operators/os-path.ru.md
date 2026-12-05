@@ -1,15 +1,17 @@
 # Пути файловой системы
 
+Пути файловой системы — библиотеки cwalk, gb, tinydir и whereami.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `os\path`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`bundles_extra_gb.lm3`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
-| [`extras_whereami.lm3`](../../docs/core_catalog/bindings/extras_whereami.lm3) | [Справка](../../docs/core_catalog/bindings/extras_whereami.help.lmx) | [Каталог](../../docs/core_catalog/catalog/extras_whereami.lmx) |
-| [`systems_tinydir.lm3`](../../docs/core_catalog/bindings/systems_tinydir.lm3) | [Справка](../../docs/core_catalog/bindings/systems_tinydir.help.lmx) | [Каталог](../../docs/core_catalog/catalog/systems_tinydir.lmx) |
-| [`text_paths_cwalk.lm3`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3) | [Справка](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx) | [Каталог](../../docs/core_catalog/catalog/text_paths_cwalk.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
+| whereami | [Справка](../../docs/core_catalog/bindings/extras_whereami.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/extras_whereami.lm3) | [Каталог](../../docs/core_catalog/catalog/extras_whereami.lmx) |
+| tinydir | [Справка](../../docs/core_catalog/bindings/systems_tinydir.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_tinydir.lm3) | [Каталог](../../docs/core_catalog/catalog/systems_tinydir.lmx) |
+| cwalk | [Справка](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text_paths_cwalk.lm3) | [Каталог](../../docs/core_catalog/catalog/text_paths_cwalk.lmx) |
 
 ## Содержание
 

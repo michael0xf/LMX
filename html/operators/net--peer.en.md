@@ -1,13 +1,15 @@
 # Peer communication
 
+Peer communication — the cute_net and ENet libraries.
+
 [All operator groups](../operators.en.md) · [Network operations](net.en.md)
 
 Group: `net`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`bundles_extra_cute_net.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx) |
-| [`systems_enet.lm3`](../../docs/core_catalog/bindings/systems_enet.lm3) | [Help](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Catalog](../../docs/core_catalog/catalog/systems_enet.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| cute_net | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx) |
+| ENet | [Help](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_enet.lm3) | [Catalog](../../docs/core_catalog/catalog/systems_enet.lmx) |
 
 <a id="purpose-peer"></a>
 ## Peer communication

@@ -1,10 +1,14 @@
 # Файлы и драйверы
 
-[Все группы операторов](../operators.ru.md) · [HDF5](document-hdf5.ru.md)
+Файлы и драйверы — библиотека HDF5.
+
+[Все группы операторов](../operators.ru.md) · [Иерархические научные данные](document-hdf5.ru.md)
 
 Группа: `document\hdf5`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) · [Каталог операций](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx) |
 
 <a id="purpose-files"></a>
 ## Файлы и драйверы
@@ -207,4 +211,4 @@
 - [`document\hdf5\H5VLwrap_register`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1625) — Обернуть внутренний объект с использованием контекста обёртки и зарегистрировать hid_t результата.
 - [`document\hdf5\H5free_memory`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1648) — Освободить память, выделенную через H5allocate_memory() или средствами HDF5 для вызывающего кода.
 
-[Все группы операторов](../operators.ru.md) · [HDF5](document-hdf5.ru.md)
+[Все группы операторов](../operators.ru.md) · [Иерархические научные данные](document-hdf5.ru.md)

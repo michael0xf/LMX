@@ -1,10 +1,14 @@
 # Images in HDF5
 
+Images in HDF5 — the HDF5 library.
+
 [All operator groups](../operators.en.md)
 
 Group: `image\hdf5`.
 
-[Library help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) · [Operation catalog](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx) |
 
 ## Contents
 

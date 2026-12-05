@@ -1,16 +1,18 @@
 # Geometry and coordinates
 
+Geometry and coordinates — the GeographicLib C, H3, minmea, rtree.c and Shapelib libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `geo`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`geospatial_geodesic.lm3`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3) | [Help](../../docs/core_catalog/bindings/geospatial_geodesic.help.lmx) | [Catalog](../../docs/core_catalog/catalog/geospatial_geodesic.lmx) |
-| [`geospatial_h3.lm3`](../../docs/core_catalog/bindings/geospatial_h3.lm3) | [Help](../../docs/core_catalog/bindings/geospatial_h3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/geospatial_h3.lmx) |
-| [`geospatial_minmea.lm3`](../../docs/core_catalog/bindings/geospatial_minmea.lm3) | [Help](../../docs/core_catalog/bindings/geospatial_minmea.help.lmx) | [Catalog](../../docs/core_catalog/catalog/geospatial_minmea.lmx) |
-| [`geospatial_rtree.lm3`](../../docs/core_catalog/bindings/geospatial_rtree.lm3) | [Help](../../docs/core_catalog/bindings/geospatial_rtree.help.lmx) | [Catalog](../../docs/core_catalog/catalog/geospatial_rtree.lmx) |
-| [`geospatial_shapelib.lm3`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3) | [Help](../../docs/core_catalog/bindings/geospatial_shapelib.help.lmx) | [Catalog](../../docs/core_catalog/catalog/geospatial_shapelib.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| GeographicLib C | [Help](../../docs/core_catalog/bindings/geospatial_geodesic.help.lmx) | [Adapters](../../docs/core_catalog/bindings/geospatial_geodesic.lm3) | [Catalog](../../docs/core_catalog/catalog/geospatial_geodesic.lmx) |
+| H3 | [Help](../../docs/core_catalog/bindings/geospatial_h3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/geospatial_h3.lm3) | [Catalog](../../docs/core_catalog/catalog/geospatial_h3.lmx) |
+| minmea | [Help](../../docs/core_catalog/bindings/geospatial_minmea.help.lmx) | [Adapters](../../docs/core_catalog/bindings/geospatial_minmea.lm3) | [Catalog](../../docs/core_catalog/catalog/geospatial_minmea.lmx) |
+| rtree.c | [Help](../../docs/core_catalog/bindings/geospatial_rtree.help.lmx) | [Adapters](../../docs/core_catalog/bindings/geospatial_rtree.lm3) | [Catalog](../../docs/core_catalog/catalog/geospatial_rtree.lmx) |
+| Shapelib | [Help](../../docs/core_catalog/bindings/geospatial_shapelib.help.lmx) | [Adapters](../../docs/core_catalog/bindings/geospatial_shapelib.lm3) | [Catalog](../../docs/core_catalog/catalog/geospatial_shapelib.lmx) |
 
 ## Related groups
 

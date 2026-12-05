@@ -1,14 +1,16 @@
 # Численное интегрирование
 
+Численное интегрирование — библиотеки CQUADPACK, Sparse Grid HW и Stroud Rule.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `math\integrate`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`base_cquadpack.lm3`](../../docs/core_catalog/bindings/base_cquadpack.lm3) | [Справка](../../docs/core_catalog/bindings/base_cquadpack.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_cquadpack.lmx) |
-| [`base_sparse_grid_hw.lm3`](../../docs/core_catalog/bindings/base_sparse_grid_hw.lm3) | [Справка](../../docs/core_catalog/bindings/base_sparse_grid_hw.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_sparse_grid_hw.lmx) |
-| [`base_stroud_rule.lm3`](../../docs/core_catalog/bindings/base_stroud_rule.lm3) | [Справка](../../docs/core_catalog/bindings/base_stroud_rule.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_stroud_rule.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| CQUADPACK | [Справка](../../docs/core_catalog/bindings/base_cquadpack.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_cquadpack.lm3) | [Каталог](../../docs/core_catalog/catalog/base_cquadpack.lmx) |
+| Sparse Grid HW | [Справка](../../docs/core_catalog/bindings/base_sparse_grid_hw.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_sparse_grid_hw.lm3) | [Каталог](../../docs/core_catalog/catalog/base_sparse_grid_hw.lmx) |
+| Stroud Rule | [Справка](../../docs/core_catalog/bindings/base_stroud_rule.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_stroud_rule.lm3) | [Каталог](../../docs/core_catalog/catalog/base_stroud_rule.lmx) |
 
 ## Содержание
 

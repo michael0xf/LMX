@@ -1,14 +1,16 @@
 # Connections and options
 
-[All operator groups](../operators.en.md) · [SQL](db-sql.en.md)
+Connections and options — the Apache APR-util, libpq and SQLite libraries.
+
+[All operator groups](../operators.en.md) · [SQL databases](db-sql.en.md)
 
 Group: `db\sql`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`base_sqlite3.lm3`](../../docs/core_catalog/bindings/base_sqlite3.lm3) | [Help](../../docs/core_catalog/bindings/base_sqlite3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_sqlite3.lmx) |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
-| [`postgresql_postgresql_libpq.lm3`](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3) | [Help](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lmx) | [Catalog](../../docs/core_catalog/catalog/postgresql_postgresql_libpq.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| SQLite | [Help](../../docs/core_catalog/bindings/base_sqlite3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_sqlite3.lm3) | [Catalog](../../docs/core_catalog/catalog/base_sqlite3.lmx) |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| libpq | [Help](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lmx) | [Adapters](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.lm3) | [Catalog](../../docs/core_catalog/catalog/postgresql_postgresql_libpq.lmx) |
 
 <a id="purpose-connection"></a>
 ## Connections and options
@@ -96,4 +98,4 @@ Group: `db\sql`.
 - [`db\sql\sqlite3_uri_int64`](../../docs/core_catalog/catalog/base_sqlite3.lmx#L343)
 - [`db\sql\sqlite3_uri_key`](../../docs/core_catalog/catalog/base_sqlite3.lmx#L344)
 
-[All operator groups](../operators.en.md) · [SQL](db-sql.en.md)
+[All operator groups](../operators.en.md) · [SQL databases](db-sql.en.md)

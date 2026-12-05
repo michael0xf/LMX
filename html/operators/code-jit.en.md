@@ -1,10 +1,14 @@
 # Machine-code generation
 
+Machine-code generation — the SLJIT library.
+
 [All operator groups](../operators.en.md)
 
 Group: `code\jit`.
 
-[Library help](../../docs/core_catalog/bindings/base_sljit.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/base_sljit.lm3) · [Operation catalog](../../docs/core_catalog/catalog/base_sljit.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| SLJIT | [Help](../../docs/core_catalog/bindings/base_sljit.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_sljit.lm3) | [Catalog](../../docs/core_catalog/catalog/base_sljit.lmx) |
 
 ## Contents
 

@@ -1,15 +1,17 @@
 # Хеширование
 
+Хеширование — библиотеки Apache APR-util, gb, SDL 3 и xxHash.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `hash`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`bundles_extra_gb.lm3`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
-| [`text_hash_extra_xxhash_modern.lm3`](../../docs/core_catalog/bindings/text_hash_extra_xxhash_modern.lm3) | [Справка](../../docs/core_catalog/bindings/text_hash_extra_xxhash_modern.help.lmx) | [Каталог](../../docs/core_catalog/catalog/text_hash_extra_xxhash_modern.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| xxHash | [Справка](../../docs/core_catalog/bindings/text_hash_extra_xxhash_modern.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text_hash_extra_xxhash_modern.lm3) | [Каталог](../../docs/core_catalog/catalog/text_hash_extra_xxhash_modern.lmx) |
 
 ## Содержание
 

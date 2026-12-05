@@ -1,13 +1,15 @@
-# PDF
+# PDF documents
+
+PDF documents — the PDFGen and PDFio libraries.
 
 [All operator groups](../operators.en.md)
 
 Group: `document\pdf`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`documents_pdfgen.lm3`](../../docs/core_catalog/bindings/documents_pdfgen.lm3) | [Help](../../docs/core_catalog/bindings/documents_pdfgen.help.lmx) | [Catalog](../../docs/core_catalog/catalog/documents_pdfgen.lmx) |
-| [`pdf_extra_pdfio.lm3`](../../docs/core_catalog/bindings/pdf_extra_pdfio.lm3) | [Help](../../docs/core_catalog/bindings/pdf_extra_pdfio.help.lmx) | [Catalog](../../docs/core_catalog/catalog/pdf_extra_pdfio.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| PDFGen | [Help](../../docs/core_catalog/bindings/documents_pdfgen.help.lmx) | [Adapters](../../docs/core_catalog/bindings/documents_pdfgen.lm3) | [Catalog](../../docs/core_catalog/catalog/documents_pdfgen.lmx) |
+| PDFio | [Help](../../docs/core_catalog/bindings/pdf_extra_pdfio.help.lmx) | [Adapters](../../docs/core_catalog/bindings/pdf_extra_pdfio.lm3) | [Catalog](../../docs/core_catalog/catalog/pdf_extra_pdfio.lmx) |
 
 ## Contents
 

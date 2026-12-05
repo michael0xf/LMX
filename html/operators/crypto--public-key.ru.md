@@ -1,13 +1,15 @@
 # Асимметричное шифрование и ключи
 
+Асимметричное шифрование и ключи — библиотеки libsodium и Mbed TLS.
+
 [Все группы операторов](../operators.ru.md) · [Криптография](crypto.ru.md)
 
 Группа: `crypto`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`base_libsodium.lm3`](../../docs/core_catalog/bindings/base_libsodium.lm3) | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_libsodium.lmx) |
-| [`base_mbedtls.lm3`](../../docs/core_catalog/bindings/base_mbedtls.lm3) | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_mbedtls.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_libsodium.lm3) | [Каталог](../../docs/core_catalog/catalog/base_libsodium.lmx) |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_mbedtls.lm3) | [Каталог](../../docs/core_catalog/catalog/base_mbedtls.lmx) |
 
 <a id="purpose-public-key"></a>
 ## Асимметричное шифрование и ключи

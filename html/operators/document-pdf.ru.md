@@ -1,13 +1,15 @@
-# PDF
+# Документы PDF
+
+Документы PDF — библиотеки PDFGen и PDFio.
 
 [Все группы операторов](../operators.ru.md)
 
 Группа: `document\pdf`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`documents_pdfgen.lm3`](../../docs/core_catalog/bindings/documents_pdfgen.lm3) | [Справка](../../docs/core_catalog/bindings/documents_pdfgen.help.lmx) | [Каталог](../../docs/core_catalog/catalog/documents_pdfgen.lmx) |
-| [`pdf_extra_pdfio.lm3`](../../docs/core_catalog/bindings/pdf_extra_pdfio.lm3) | [Справка](../../docs/core_catalog/bindings/pdf_extra_pdfio.help.lmx) | [Каталог](../../docs/core_catalog/catalog/pdf_extra_pdfio.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| PDFGen | [Справка](../../docs/core_catalog/bindings/documents_pdfgen.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/documents_pdfgen.lm3) | [Каталог](../../docs/core_catalog/catalog/documents_pdfgen.lmx) |
+| PDFio | [Справка](../../docs/core_catalog/bindings/pdf_extra_pdfio.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/pdf_extra_pdfio.lm3) | [Каталог](../../docs/core_catalog/catalog/pdf_extra_pdfio.lmx) |
 
 ## Содержание
 

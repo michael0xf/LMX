@@ -1,15 +1,17 @@
-# JSON
+# Данные JSON
+
+Данные JSON — библиотеки cJSON, Jansson, jsmn и netCDF.
 
 [Все группы операторов](../operators.ru.md)
 
 Группа: `document\json`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`acoustic_jansson.lm3`](../../docs/core_catalog/bindings/acoustic_jansson.lm3) | [Справка](../../docs/core_catalog/bindings/acoustic_jansson.help.lmx) | [Каталог](../../docs/core_catalog/catalog/acoustic_jansson.lmx) |
-| [`scientific_formats_netcdf.lm3`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
-| [`systems_cjson.lm3`](../../docs/core_catalog/bindings/systems_cjson.lm3) | [Справка](../../docs/core_catalog/bindings/systems_cjson.help.lmx) | [Каталог](../../docs/core_catalog/catalog/systems_cjson.lmx) |
-| [`systems_jsmn.lm3`](../../docs/core_catalog/bindings/systems_jsmn.lm3) | [Справка](../../docs/core_catalog/bindings/systems_jsmn.help.lmx) | [Каталог](../../docs/core_catalog/catalog/systems_jsmn.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| Jansson | [Справка](../../docs/core_catalog/bindings/acoustic_jansson.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/acoustic_jansson.lm3) | [Каталог](../../docs/core_catalog/catalog/acoustic_jansson.lmx) |
+| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
+| cJSON | [Справка](../../docs/core_catalog/bindings/systems_cjson.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_cjson.lm3) | [Каталог](../../docs/core_catalog/catalog/systems_cjson.lmx) |
+| jsmn | [Справка](../../docs/core_catalog/bindings/systems_jsmn.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_jsmn.lm3) | [Каталог](../../docs/core_catalog/catalog/systems_jsmn.lmx) |
 
 ## Содержание
 

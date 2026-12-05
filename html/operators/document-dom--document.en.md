@@ -1,10 +1,14 @@
 # Documents and page structure
 
-[All operator groups](../operators.en.md) · [DOM](document-dom.en.md)
+Documents and page structure — the LibDOM library.
+
+[All operator groups](../operators.en.md) · [DOM document trees](document-dom.en.md)
 
 Group: `document\dom`.
 
-[Library help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) · [Operation catalog](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx) |
 
 <a id="purpose-document"></a>
 ## Documents and page structure
@@ -132,4 +136,4 @@ Group: `document\dom`.
 - [`document\dom\dom_node_compare_document_position`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1216)
 - [`document\dom\dom_node_get_owner_document`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1256)
 
-[All operator groups](../operators.en.md) · [DOM](document-dom.en.md)
+[All operator groups](../operators.en.md) · [DOM document trees](document-dom.en.md)

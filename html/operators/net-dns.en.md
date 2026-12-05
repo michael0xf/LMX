@@ -1,10 +1,14 @@
-# DNS
+# DNS name resolution
+
+DNS name resolution — the c-ares library.
 
 [All operator groups](../operators.en.md)
 
 Group: `net\dns`.
 
-[Library help](../../docs/core_catalog/bindings/network_extra_cares.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/network_extra_cares.lm3) · [Operation catalog](../../docs/core_catalog/catalog/network_extra_cares.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| c-ares | [Help](../../docs/core_catalog/bindings/network_extra_cares.help.lmx) | [Adapters](../../docs/core_catalog/bindings/network_extra_cares.lm3) | [Catalog](../../docs/core_catalog/catalog/network_extra_cares.lmx) |
 
 ## Contents
 

@@ -1,10 +1,14 @@
 # Memory, errors and options
 
-[All operator groups](../operators.en.md) · [XML](document-xml.en.md)
+Memory, errors and options — the libxml2 library.
+
+[All operator groups](../operators.en.md) · [XML documents](document-xml.en.md)
 
 Group: `document\xml`.
 
-[Library help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) · [Operation catalog](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx) |
 
 <a id="purpose-utilities"></a>
 ## Memory, errors and options
@@ -85,4 +89,4 @@ Group: `document\xml`.
 - [`document\xml\xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1462)
 - [`document\xml\xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1463)
 
-[All operator groups](../operators.en.md) · [XML](document-xml.en.md)
+[All operator groups](../operators.en.md) · [XML documents](document-xml.en.md)

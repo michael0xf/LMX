@@ -1,10 +1,14 @@
-# Modbus
+# Modbus communication
+
+Modbus communication — the nanoMODBUS library.
 
 [All operator groups](../operators.en.md)
 
 Group: `net\modbus`.
 
-[Library help](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/control_extra_nanomodbus.lm3) · [Operation catalog](../../docs/core_catalog/catalog/control_extra_nanomodbus.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| nanoMODBUS | [Help](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control_extra_nanomodbus.lm3) | [Catalog](../../docs/core_catalog/catalog/control_extra_nanomodbus.lmx) |
 
 ## Contents
 

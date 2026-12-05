@@ -1,10 +1,14 @@
 # Splines
 
+Splines — the TinySpline library.
+
 [All operator groups](../operators.en.md)
 
 Group: `math\spline`.
 
-[Library help](../../docs/core_catalog/bindings/base_tinyspline.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/base_tinyspline.lm3) · [Operation catalog](../../docs/core_catalog/catalog/base_tinyspline.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| TinySpline | [Help](../../docs/core_catalog/bindings/base_tinyspline.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_tinyspline.lm3) | [Catalog](../../docs/core_catalog/catalog/base_tinyspline.lmx) |
 
 ## Contents
 

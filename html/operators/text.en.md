@@ -1,27 +1,29 @@
 # Text
 
+Text — the Apache APR, Embedded Artistry libc, gb, LibWapcaplet, Ryū, SDL 3, stb, tiny-regex-c and utf8.h libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `text`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`base_stb.lm3`](../../docs/core_catalog/bindings/base_stb.lm3) | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
-| [`bundles_extra_ea_libc.lm3`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx) |
-| [`bundles_extra_gb.lm3`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
-| [`core_helpers_ryu.lm3`](../../docs/core_catalog/bindings/core_helpers_ryu.lm3) | [Help](../../docs/core_catalog/bindings/core_helpers_ryu.help.lmx) | [Catalog](../../docs/core_catalog/catalog/core_helpers_ryu.lmx) |
-| [`extras_tiny_regex_c.lm3`](../../docs/core_catalog/bindings/extras_tiny_regex_c.lm3) | [Help](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lmx) | [Catalog](../../docs/core_catalog/catalog/extras_tiny_regex_c.lmx) |
-| [`netsurf_extra_libwapcaplet.lm3`](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.lm3) | [Help](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lmx) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libwapcaplet.lmx) |
-| [`platform_extra_apr.lm3`](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
-| [`text_paths_utf8.lm3`](../../docs/core_catalog/bindings/text_paths_utf8.lm3) | [Help](../../docs/core_catalog/bindings/text_paths_utf8.help.lmx) | [Catalog](../../docs/core_catalog/catalog/text_paths_utf8.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stb.lm3) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
+| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx) |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
+| Ryū | [Help](../../docs/core_catalog/bindings/core_helpers_ryu.help.lmx) | [Adapters](../../docs/core_catalog/bindings/core_helpers_ryu.lm3) | [Catalog](../../docs/core_catalog/catalog/core_helpers_ryu.lmx) |
+| tiny-regex-c | [Help](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lmx) | [Adapters](../../docs/core_catalog/bindings/extras_tiny_regex_c.lm3) | [Catalog](../../docs/core_catalog/catalog/extras_tiny_regex_c.lmx) |
+| LibWapcaplet | [Help](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.lm3) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libwapcaplet.lmx) |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| utf8.h | [Help](../../docs/core_catalog/bindings/text_paths_utf8.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text_paths_utf8.lm3) | [Catalog](../../docs/core_catalog/catalog/text_paths_utf8.lmx) |
 
 ## Related groups
 
 - [Fonts](text-font.en.md) — `text\font`.
 - [Regular expressions](text-regex.en.md) — `text\regex`.
 - [Text search](text-search.en.md) — `text\search`.
-- [Unicode](text-unicode.en.md) — `text\unicode`.
+- [Unicode text](text-unicode.en.md) — `text\unicode`.
 
 ## Standard methods
 

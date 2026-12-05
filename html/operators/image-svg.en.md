@@ -1,10 +1,14 @@
-# SVG
+# SVG vector images
+
+SVG vector images — the LibSVGTiny library.
 
 [All operator groups](../operators.en.md)
 
 Group: `image\svg`.
 
-[Library help](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3) · [Operation catalog](../../docs/core_catalog/catalog/netsurf_extra_libsvgtiny.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| LibSVGTiny | [Help](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libsvgtiny.lmx) |
 
 <a id="purpose-operations"></a>
 ## Vector image parsing and rasterization

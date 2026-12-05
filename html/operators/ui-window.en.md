@@ -1,10 +1,14 @@
 # Windows
 
+Windows — the SDL 3 library.
+
 [All operator groups](../operators.en.md)
 
 Group: `ui\window`.
 
-[Library help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) · [Operation catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
 ## Contents
 

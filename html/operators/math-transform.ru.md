@@ -1,14 +1,16 @@
 # Преобразования сигналов
 
+Преобразования сигналов — библиотеки KISS FFT, PFFFT и wavelib.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `math\transform`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`base_kissfft.lm3`](../../docs/core_catalog/bindings/base_kissfft.lm3) | [Справка](../../docs/core_catalog/bindings/base_kissfft.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_kissfft.lmx) |
-| [`base_wavelib.lm3`](../../docs/core_catalog/bindings/base_wavelib.lm3) | [Справка](../../docs/core_catalog/bindings/base_wavelib.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_wavelib.lmx) |
-| [`numeric_extra_pffft.lm3`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3) | [Справка](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lmx) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_pffft.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| KISS FFT | [Справка](../../docs/core_catalog/bindings/base_kissfft.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_kissfft.lm3) | [Каталог](../../docs/core_catalog/catalog/base_kissfft.lmx) |
+| wavelib | [Справка](../../docs/core_catalog/bindings/base_wavelib.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_wavelib.lm3) | [Каталог](../../docs/core_catalog/catalog/base_wavelib.lmx) |
+| PFFFT | [Справка](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_pffft.lmx) |
 
 ## Содержание
 

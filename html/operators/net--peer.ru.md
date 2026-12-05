@@ -1,13 +1,15 @@
 # Обмен между узлами
 
+Обмен между узлами — библиотеки cute_net и ENet.
+
 [Все группы операторов](../operators.ru.md) · [Сетевые операции](net.ru.md)
 
 Группа: `net`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`bundles_extra_cute_net.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx) |
-| [`systems_enet.lm3`](../../docs/core_catalog/bindings/systems_enet.lm3) | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Каталог](../../docs/core_catalog/catalog/systems_enet.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx) |
+| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_enet.lm3) | [Каталог](../../docs/core_catalog/catalog/systems_enet.lmx) |
 
 <a id="purpose-peer"></a>
 ## Обмен между узлами

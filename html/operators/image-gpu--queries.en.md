@@ -1,13 +1,15 @@
 # State and result queries
 
+State and result queries — the SDL 3 and Sokol libraries.
+
 [All operator groups](../operators.en.md) · [Graphics and GPU](image-gpu.en.md)
 
 Group: `image\gpu`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`graphics_sokol.lm3`](../../docs/core_catalog/bindings/graphics_sokol.lm3) | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_sokol.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_sokol.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_sokol.lmx) |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
 <a id="purpose-queries"></a>
 ## State and result queries

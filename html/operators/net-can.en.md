@@ -1,10 +1,14 @@
-# CAN
+# CAN communication
+
+CAN communication — the libcanard library.
 
 [All operator groups](../operators.en.md)
 
 Group: `net\can`.
 
-[Library help](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/control_extra_libcanard.lm3) · [Operation catalog](../../docs/core_catalog/catalog/control_extra_libcanard.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| libcanard | [Help](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control_extra_libcanard.lm3) | [Catalog](../../docs/core_catalog/catalog/control_extra_libcanard.lmx) |
 
 ## Contents
 

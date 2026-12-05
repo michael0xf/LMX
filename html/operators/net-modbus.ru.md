@@ -1,10 +1,14 @@
-# Modbus
+# Обмен данными Modbus
+
+Обмен данными Modbus — библиотека nanoMODBUS.
 
 [Все группы операторов](../operators.ru.md)
 
 Группа: `net\modbus`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/control_extra_nanomodbus.lm3) · [Каталог операций](../../docs/core_catalog/catalog/control_extra_nanomodbus.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| nanoMODBUS | [Справка](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control_extra_nanomodbus.lm3) | [Каталог](../../docs/core_catalog/catalog/control_extra_nanomodbus.lmx) |
 
 ## Содержание
 

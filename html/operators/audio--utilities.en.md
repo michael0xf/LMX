@@ -1,13 +1,15 @@
 # Memory, synchronization and diagnostics
 
+Memory, synchronization and diagnostics — the cute_sound and miniaudio libraries.
+
 [All operator groups](../operators.en.md) · [Audio](audio.en.md)
 
 Group: `audio`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`bundles_extra_cute_sound.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_sound.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_sound.lmx) |
-| [`media_miniaudio.lm3`](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Catalog](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| cute_sound | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_sound.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_sound.lmx) |
+| miniaudio | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Catalog](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
 
 <a id="purpose-utilities"></a>
 ## Memory, synchronization and diagnostics

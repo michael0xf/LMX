@@ -1,18 +1,20 @@
 # Чтение и декодирование
 
+Чтение и декодирование — библиотеки cute_sound, dr_flac, dr_mp3, dr_wav, miniaudio, minimp3 и SDL 3.
+
 [Все группы операторов](../operators.ru.md) · [Звук](audio.ru.md)
 
 Группа: `audio`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`bundles_extra_cute_sound.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_sound.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_sound.lmx) |
-| [`media_dr_flac.lm3`](../../docs/core_catalog/bindings/media_dr_flac.lm3) | [Справка](../../docs/core_catalog/bindings/media_dr_flac.help.lmx) | [Каталог](../../docs/core_catalog/catalog/media_dr_flac.lmx) |
-| [`media_dr_mp3.lm3`](../../docs/core_catalog/bindings/media_dr_mp3.lm3) | [Справка](../../docs/core_catalog/bindings/media_dr_mp3.help.lmx) | [Каталог](../../docs/core_catalog/catalog/media_dr_mp3.lmx) |
-| [`media_dr_wav.lm3`](../../docs/core_catalog/bindings/media_dr_wav.lm3) | [Справка](../../docs/core_catalog/bindings/media_dr_wav.help.lmx) | [Каталог](../../docs/core_catalog/catalog/media_dr_wav.lmx) |
-| [`media_miniaudio.lm3`](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Каталог](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
-| [`media_minimp3.lm3`](../../docs/core_catalog/bindings/media_minimp3.lm3) | [Справка](../../docs/core_catalog/bindings/media_minimp3.help.lmx) | [Каталог](../../docs/core_catalog/catalog/media_minimp3.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| cute_sound | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_sound.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_sound.lmx) |
+| dr_flac | [Справка](../../docs/core_catalog/bindings/media_dr_flac.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_dr_flac.lm3) | [Каталог](../../docs/core_catalog/catalog/media_dr_flac.lmx) |
+| dr_mp3 | [Справка](../../docs/core_catalog/bindings/media_dr_mp3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_dr_mp3.lm3) | [Каталог](../../docs/core_catalog/catalog/media_dr_mp3.lmx) |
+| dr_wav | [Справка](../../docs/core_catalog/bindings/media_dr_wav.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_dr_wav.lm3) | [Каталог](../../docs/core_catalog/catalog/media_dr_wav.lmx) |
+| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Каталог](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
+| minimp3 | [Справка](../../docs/core_catalog/bindings/media_minimp3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_minimp3.lm3) | [Каталог](../../docs/core_catalog/catalog/media_minimp3.lmx) |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
 <a id="purpose-decoding"></a>
 ## Чтение и декодирование

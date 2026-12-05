@@ -1,13 +1,15 @@
 # Буферы и потоковые блоки
 
+Буферы и потоковые блоки — библиотеки Apache APR-util и klib.
+
 [Все группы операторов](../operators.ru.md) · [Последовательности](seq.ru.md)
 
 Группа: `seq`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`base_klib.lm3`](../../docs/core_catalog/bindings/base_klib.lm3) | [Справка](../../docs/core_catalog/bindings/base_klib.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_klib.lmx) |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| klib | [Справка](../../docs/core_catalog/bindings/base_klib.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_klib.lm3) | [Каталог](../../docs/core_catalog/catalog/base_klib.lmx) |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
 
 <a id="purpose-buffers"></a>
 ## Буферы и потоковые блоки

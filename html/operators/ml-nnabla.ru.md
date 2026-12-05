@@ -1,10 +1,14 @@
 # Вычисления нейронных сетей
 
+Вычисления нейронных сетей — библиотека NNabla C Runtime.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `ml\nnabla`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.lm3) · [Каталог операций](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| NNabla C Runtime | [Справка](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.lm3) | [Каталог](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx) |
 
 ## Содержание
 

@@ -1,10 +1,14 @@
 # Matrix files
 
+Matrix files — the Matio library.
+
 [All operator groups](../operators.en.md)
 
 Group: `document\matrix`.
 
-[Library help](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/knowledge_extra_matio.lm3) · [Operation catalog](../../docs/core_catalog/catalog/knowledge_extra_matio.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| Matio | [Help](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lmx) | [Adapters](../../docs/core_catalog/bindings/knowledge_extra_matio.lm3) | [Catalog](../../docs/core_catalog/catalog/knowledge_extra_matio.lmx) |
 
 ## Contents
 

@@ -1,15 +1,17 @@
 # Dictionaries and stream options
 
+Dictionaries and stream options — the LZ4, LZMA SDK, zlib and Zstandard libraries.
+
 [All operator groups](../operators.en.md) · [Archives and compression](archive.en.md)
 
 Group: `archive`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`archives_lzma_sdk.lm3`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3) | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lmx) | [Catalog](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx) |
-| [`archives_zstd.lm3`](../../docs/core_catalog/bindings/archives_zstd.lm3) | [Help](../../docs/core_catalog/bindings/archives_zstd.help.lmx) | [Catalog](../../docs/core_catalog/catalog/archives_zstd.lmx) |
-| [`base_zlib.lm3`](../../docs/core_catalog/bindings/base_zlib.lm3) | [Help](../../docs/core_catalog/bindings/base_zlib.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_zlib.lmx) |
-| [`systems_lz4.lm3`](../../docs/core_catalog/bindings/systems_lz4.lm3) | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lmx) | [Catalog](../../docs/core_catalog/catalog/systems_lz4.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3) | [Catalog](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx) |
+| Zstandard | [Help](../../docs/core_catalog/bindings/archives_zstd.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archives_zstd.lm3) | [Catalog](../../docs/core_catalog/catalog/archives_zstd.lmx) |
+| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_zlib.lm3) | [Catalog](../../docs/core_catalog/catalog/base_zlib.lmx) |
+| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_lz4.lm3) | [Catalog](../../docs/core_catalog/catalog/systems_lz4.lmx) |
 
 <a id="purpose-dictionaries"></a>
 ## Dictionaries and stream options

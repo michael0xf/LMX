@@ -1,18 +1,20 @@
 # Contexts, memory and diagnostics
 
+Contexts, memory and diagnostics — the cute_png, LibNSBMP, libspng, libwebp, LodePNG, NanoJPEG and stb libraries.
+
 [All operator groups](../operators.en.md) · [Images](image.en.md)
 
 Group: `image`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`base_stb.lm3`](../../docs/core_catalog/bindings/base_stb.lm3) | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
-| [`bundles_extra_cute_png.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_png.lmx) |
-| [`graphics_libspng.lm3`](../../docs/core_catalog/bindings/graphics_libspng.lm3) | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_libspng.lmx) |
-| [`graphics_lodepng.lm3`](../../docs/core_catalog/bindings/graphics_lodepng.lm3) | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_lodepng.lmx) |
-| [`graphics_nanojpeg.lm3`](../../docs/core_catalog/bindings/graphics_nanojpeg.lm3) | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_nanojpeg.lmx) |
-| [`media_libwebp.lm3`](../../docs/core_catalog/bindings/media_libwebp.lm3) | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Catalog](../../docs/core_catalog/catalog/media_libwebp.lmx) |
-| [`netsurf_extra_libnsbmp.lm3`](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.lm3) | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lmx) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libnsbmp.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stb.lm3) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
+| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_png.lmx) |
+| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_libspng.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_libspng.lmx) |
+| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_lodepng.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_lodepng.lmx) |
+| NanoJPEG | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_nanojpeg.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_nanojpeg.lmx) |
+| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_libwebp.lm3) | [Catalog](../../docs/core_catalog/catalog/media_libwebp.lmx) |
+| LibNSBMP | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.lm3) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libnsbmp.lmx) |
 
 <a id="purpose-utilities"></a>
 ## Contexts, memory and diagnostics

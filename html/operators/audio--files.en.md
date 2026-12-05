@@ -1,13 +1,15 @@
 # Files, containers and seeking
 
+Files, containers and seeking — the dr_wav and miniaudio libraries.
+
 [All operator groups](../operators.en.md) · [Audio](audio.en.md)
 
 Group: `audio`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`media_dr_wav.lm3`](../../docs/core_catalog/bindings/media_dr_wav.lm3) | [Help](../../docs/core_catalog/bindings/media_dr_wav.help.lmx) | [Catalog](../../docs/core_catalog/catalog/media_dr_wav.lmx) |
-| [`media_miniaudio.lm3`](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Catalog](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| dr_wav | [Help](../../docs/core_catalog/bindings/media_dr_wav.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_dr_wav.lm3) | [Catalog](../../docs/core_catalog/catalog/media_dr_wav.lmx) |
+| miniaudio | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Catalog](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
 
 <a id="purpose-files"></a>
 ## Files, containers and seeking

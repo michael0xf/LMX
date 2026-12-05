@@ -1,13 +1,15 @@
 # Числа с плавающей точкой
 
+Числа с плавающей точкой — библиотеки Berkeley SoftFloat и FP16.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `number\float`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`numeric_extra_fp16.lm3`](../../docs/core_catalog/bindings/numeric_extra_fp16.lm3) | [Справка](../../docs/core_catalog/bindings/numeric_extra_fp16.help.lmx) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_fp16.lmx) |
-| [`numeric_extra_softfloat.lm3`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3) | [Справка](../../docs/core_catalog/bindings/numeric_extra_softfloat.help.lmx) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_softfloat.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| FP16 | [Справка](../../docs/core_catalog/bindings/numeric_extra_fp16.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/numeric_extra_fp16.lm3) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_fp16.lmx) |
+| Berkeley SoftFloat | [Справка](../../docs/core_catalog/bindings/numeric_extra_softfloat.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_softfloat.lmx) |
 
 ## Содержание
 

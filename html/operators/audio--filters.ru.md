@@ -1,10 +1,14 @@
 # Фильтры и эффекты
 
+Фильтры и эффекты — библиотека miniaudio.
+
 [Все группы операторов](../operators.ru.md) · [Звук](audio.ru.md)
 
 Группа: `audio`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/media_miniaudio.lm3) · [Каталог операций](../../docs/core_catalog/catalog/media_miniaudio.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Каталог](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
 
 <a id="purpose-filters"></a>
 ## Фильтры и эффекты

@@ -1,17 +1,19 @@
 # Frames and animation
 
+Frames and animation — the gifdec, jo_gif, LibNSGIF, libwebp, msf_gif and Olive.c libraries.
+
 [All operator groups](../operators.en.md) · [Images](image.en.md)
 
 Group: `image`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`graphics_gifdec.lm3`](../../docs/core_catalog/bindings/graphics_gifdec.lm3) | [Help](../../docs/core_catalog/bindings/graphics_gifdec.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_gifdec.lmx) |
-| [`graphics_msf_gif.lm3`](../../docs/core_catalog/bindings/graphics_msf_gif.lm3) | [Help](../../docs/core_catalog/bindings/graphics_msf_gif.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_msf_gif.lmx) |
-| [`graphics_olive.lm3`](../../docs/core_catalog/bindings/graphics_olive.lm3) | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_olive.lmx) |
-| [`media_jo_gif.lm3`](../../docs/core_catalog/bindings/media_jo_gif.lm3) | [Help](../../docs/core_catalog/bindings/media_jo_gif.help.lmx) | [Catalog](../../docs/core_catalog/catalog/media_jo_gif.lmx) |
-| [`media_libwebp.lm3`](../../docs/core_catalog/bindings/media_libwebp.lm3) | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Catalog](../../docs/core_catalog/catalog/media_libwebp.lmx) |
-| [`netsurf_extra_libnsgif.lm3`](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3) | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lmx) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libnsgif.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| gifdec | [Help](../../docs/core_catalog/bindings/graphics_gifdec.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_gifdec.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_gifdec.lmx) |
+| msf_gif | [Help](../../docs/core_catalog/bindings/graphics_msf_gif.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_msf_gif.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_msf_gif.lmx) |
+| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_olive.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_olive.lmx) |
+| jo_gif | [Help](../../docs/core_catalog/bindings/media_jo_gif.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_jo_gif.lm3) | [Catalog](../../docs/core_catalog/catalog/media_jo_gif.lmx) |
+| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_libwebp.lm3) | [Catalog](../../docs/core_catalog/catalog/media_libwebp.lmx) |
+| LibNSGIF | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libnsgif.lmx) |
 
 <a id="purpose-animation"></a>
 ## Frames and animation

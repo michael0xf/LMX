@@ -1,18 +1,20 @@
 # Reading and decoding
 
+Reading and decoding — the cute_sound, dr_flac, dr_mp3, dr_wav, miniaudio, minimp3 and SDL 3 libraries.
+
 [All operator groups](../operators.en.md) · [Audio](audio.en.md)
 
 Group: `audio`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`bundles_extra_cute_sound.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_sound.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_sound.lmx) |
-| [`media_dr_flac.lm3`](../../docs/core_catalog/bindings/media_dr_flac.lm3) | [Help](../../docs/core_catalog/bindings/media_dr_flac.help.lmx) | [Catalog](../../docs/core_catalog/catalog/media_dr_flac.lmx) |
-| [`media_dr_mp3.lm3`](../../docs/core_catalog/bindings/media_dr_mp3.lm3) | [Help](../../docs/core_catalog/bindings/media_dr_mp3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/media_dr_mp3.lmx) |
-| [`media_dr_wav.lm3`](../../docs/core_catalog/bindings/media_dr_wav.lm3) | [Help](../../docs/core_catalog/bindings/media_dr_wav.help.lmx) | [Catalog](../../docs/core_catalog/catalog/media_dr_wav.lmx) |
-| [`media_miniaudio.lm3`](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Catalog](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
-| [`media_minimp3.lm3`](../../docs/core_catalog/bindings/media_minimp3.lm3) | [Help](../../docs/core_catalog/bindings/media_minimp3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/media_minimp3.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| cute_sound | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_sound.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_sound.lmx) |
+| dr_flac | [Help](../../docs/core_catalog/bindings/media_dr_flac.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_dr_flac.lm3) | [Catalog](../../docs/core_catalog/catalog/media_dr_flac.lmx) |
+| dr_mp3 | [Help](../../docs/core_catalog/bindings/media_dr_mp3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_dr_mp3.lm3) | [Catalog](../../docs/core_catalog/catalog/media_dr_mp3.lmx) |
+| dr_wav | [Help](../../docs/core_catalog/bindings/media_dr_wav.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_dr_wav.lm3) | [Catalog](../../docs/core_catalog/catalog/media_dr_wav.lmx) |
+| miniaudio | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Catalog](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
+| minimp3 | [Help](../../docs/core_catalog/bindings/media_minimp3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_minimp3.lm3) | [Catalog](../../docs/core_catalog/catalog/media_minimp3.lmx) |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
 <a id="purpose-decoding"></a>
 ## Reading and decoding

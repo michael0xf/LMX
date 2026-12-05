@@ -1,10 +1,14 @@
 # Tables
 
-[All operator groups](../operators.en.md) · [DOM](document-dom.en.md)
+Tables — the LibDOM library.
+
+[All operator groups](../operators.en.md) · [DOM document trees](document-dom.en.md)
 
 Group: `document\dom`.
 
-[Library help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) · [Operation catalog](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx) |
 
 <a id="purpose-tables"></a>
 ## Tables
@@ -113,4 +117,4 @@ Group: `document\dom`.
 - [`document\dom\dom_html_table_section_element_set_ch_off`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1112)
 - [`document\dom\dom_html_table_section_element_set_v_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1113)
 
-[All operator groups](../operators.en.md) · [DOM](document-dom.en.md)
+[All operator groups](../operators.en.md) · [DOM document trees](document-dom.en.md)

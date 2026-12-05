@@ -1,10 +1,14 @@
 # Embeddings
 
+Embeddings — the LMX Static Embeddings module.
+
 [All operator groups](../operators.en.md)
 
 Group: `ml\embedding`.
 
-[Library help](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/embeddings_static_embeddings.lm3) · [Operation catalog](../../docs/core_catalog/catalog/embeddings_static_embeddings.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| LMX Static Embeddings | [Help](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx) | [Adapters](../../docs/core_catalog/bindings/embeddings_static_embeddings.lm3) | [Catalog](../../docs/core_catalog/catalog/embeddings_static_embeddings.lmx) |
 
 <a id="purpose-utilities"></a>
 ## Parameters and support operations

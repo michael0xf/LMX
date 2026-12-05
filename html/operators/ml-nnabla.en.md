@@ -1,10 +1,14 @@
 # Neural-network computation
 
+Neural-network computation — the NNabla C Runtime library.
+
 [All operator groups](../operators.en.md)
 
 Group: `ml\nnabla`.
 
-[Library help](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.lm3) · [Operation catalog](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| NNabla C Runtime | [Help](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lmx) | [Adapters](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.lm3) | [Catalog](../../docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx) |
 
 ## Contents
 

@@ -1,10 +1,14 @@
-# TIFF
+# TIFF images
+
+TIFF images — the LibTIFF library.
 
 [All operator groups](../operators.en.md)
 
 Group: `image\tiff`.
 
-[Library help](../../docs/core_catalog/bindings/knowledge_extra_libtiff.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/knowledge_extra_libtiff.lm3) · [Operation catalog](../../docs/core_catalog/catalog/knowledge_extra_libtiff.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| LibTIFF | [Help](../../docs/core_catalog/bindings/knowledge_extra_libtiff.help.lmx) | [Adapters](../../docs/core_catalog/bindings/knowledge_extra_libtiff.lm3) | [Catalog](../../docs/core_catalog/catalog/knowledge_extra_libtiff.lmx) |
 
 ## Contents
 

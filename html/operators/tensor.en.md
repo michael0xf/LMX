@@ -1,13 +1,15 @@
 # Tensors
 
+Tensors — the mint and utensil libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `tensor`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`tensors_mint.lm3`](../../docs/core_catalog/bindings/tensors_mint.lm3) | [Help](../../docs/core_catalog/bindings/tensors_mint.help.lmx) | [Catalog](../../docs/core_catalog/catalog/tensors_mint.lmx) |
-| [`tensors_utensil.lm3`](../../docs/core_catalog/bindings/tensors_utensil.lm3) | [Help](../../docs/core_catalog/bindings/tensors_utensil.help.lmx) | [Catalog](../../docs/core_catalog/catalog/tensors_utensil.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| mint | [Help](../../docs/core_catalog/bindings/tensors_mint.help.lmx) | [Adapters](../../docs/core_catalog/bindings/tensors_mint.lm3) | [Catalog](../../docs/core_catalog/catalog/tensors_mint.lmx) |
+| utensil | [Help](../../docs/core_catalog/bindings/tensors_utensil.help.lmx) | [Adapters](../../docs/core_catalog/bindings/tensors_utensil.lm3) | [Catalog](../../docs/core_catalog/catalog/tensors_utensil.lmx) |
 
 ## Contents
 

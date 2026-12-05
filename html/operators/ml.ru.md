@@ -1,16 +1,18 @@
 # Машинное обучение
 
+Машинное обучение — библиотеки Genann, KANN, Neural Network (afan0918), NNoM и Tinn.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `ml`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`genann_genann.lm3`](../../docs/core_catalog/bindings/genann_genann.lm3) | [Справка](../../docs/core_catalog/bindings/genann_genann.help.lmx) | [Каталог](../../docs/core_catalog/catalog/genann_genann.lmx) |
-| [`kann_kann.lm3`](../../docs/core_catalog/bindings/kann_kann.lm3) | [Справка](../../docs/core_catalog/bindings/kann_kann.help.lmx) | [Каталог](../../docs/core_catalog/catalog/kann_kann.lmx) |
-| [`micro_mlp_afan_neural_network.lm3`](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.lm3) | [Справка](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lmx) | [Каталог](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx) |
-| [`micro_mlp_tinn.lm3`](../../docs/core_catalog/bindings/micro_mlp_tinn.lm3) | [Справка](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lmx) | [Каталог](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx) |
-| [`nnom_nnom.lm3`](../../docs/core_catalog/bindings/nnom_nnom.lm3) | [Справка](../../docs/core_catalog/bindings/nnom_nnom.help.lmx) | [Каталог](../../docs/core_catalog/catalog/nnom_nnom.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| Genann | [Справка](../../docs/core_catalog/bindings/genann_genann.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/genann_genann.lm3) | [Каталог](../../docs/core_catalog/catalog/genann_genann.lmx) |
+| KANN | [Справка](../../docs/core_catalog/bindings/kann_kann.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/kann_kann.lm3) | [Каталог](../../docs/core_catalog/catalog/kann_kann.lmx) |
+| Neural Network (afan0918) | [Справка](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.lm3) | [Каталог](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx) |
+| Tinn | [Справка](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/micro_mlp_tinn.lm3) | [Каталог](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx) |
+| NNoM | [Справка](../../docs/core_catalog/bindings/nnom_nnom.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/nnom_nnom.lm3) | [Каталог](../../docs/core_catalog/catalog/nnom_nnom.lmx) |
 
 ## Связанные группы
 

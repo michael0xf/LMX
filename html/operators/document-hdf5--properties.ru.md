@@ -1,10 +1,14 @@
 # Параметры доступа и хранения
 
-[Все группы операторов](../operators.ru.md) · [HDF5](document-hdf5.ru.md)
+Параметры доступа и хранения — библиотека HDF5.
+
+[Все группы операторов](../operators.ru.md) · [Иерархические научные данные](document-hdf5.ru.md)
 
 Группа: `document\hdf5`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) · [Каталог операций](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx) |
 
 <a id="purpose-properties"></a>
 ## Параметры доступа и хранения
@@ -296,4 +300,4 @@
 - [`document\hdf5\H5Pset_vol`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1322) — Выбрать коннектор VOL new_vol_id и необязательные параметры new_vol_info для plist_id.
 - [`document\hdf5\H5Punregister`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1323) — Удалить свойство из класса списков свойств.
 
-[Все группы операторов](../operators.ru.md) · [HDF5](document-hdf5.ru.md)
+[Все группы операторов](../operators.ru.md) · [Иерархические научные данные](document-hdf5.ru.md)

@@ -1,13 +1,15 @@
 # Разбор XML и SAX
 
-[Все группы операторов](../operators.ru.md) · [XML](document-xml.ru.md)
+Разбор XML и SAX — библиотеки Apache APR-util и libxml2.
+
+[Все группы операторов](../operators.ru.md) · [Документы XML](document-xml.ru.md)
 
 Группа: `document\xml`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
-| [`scientific_formats_libxml2.lm3`](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx) |
 
 <a id="purpose-parsing"></a>
 ## Разбор XML и SAX
@@ -252,4 +254,4 @@
 - [`document\xml\xmlThrDefPedanticParserDefaultValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1459)
 - [`document\xml\xmlUnlockLibrary`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1479)
 
-[Все группы операторов](../operators.ru.md) · [XML](document-xml.ru.md)
+[Все группы операторов](../operators.ru.md) · [Документы XML](document-xml.ru.md)

@@ -1,10 +1,14 @@
 # Flash databases
 
+Flash databases — the FlashDB library.
+
 [All operator groups](../operators.en.md)
 
 Group: `db\flash`.
 
-[Library help](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3) · [Operation catalog](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| FlashDB | [Help](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3) | [Catalog](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx) |
 
 ## Contents
 

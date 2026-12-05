@@ -1,14 +1,16 @@
 # Data transfers and requests
 
+Data transfers and requests — the Apache APR-util, libcurl and lwIP libraries.
+
 [All operator groups](../operators.en.md) · [Network operations](net.en.md)
 
 Group: `net`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`base_curl.lm3`](../../docs/core_catalog/bindings/base_curl.lm3) | [Help](../../docs/core_catalog/bindings/base_curl.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_curl.lmx) |
-| [`control_extra_lwip.lm3`](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Catalog](../../docs/core_catalog/catalog/control_extra_lwip.lmx) |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| libcurl | [Help](../../docs/core_catalog/bindings/base_curl.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_curl.lm3) | [Catalog](../../docs/core_catalog/catalog/base_curl.lmx) |
+| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | [Catalog](../../docs/core_catalog/catalog/control_extra_lwip.lmx) |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
 
 <a id="purpose-http-transfer"></a>
 ## Data transfers and requests

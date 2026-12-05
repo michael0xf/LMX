@@ -1,10 +1,14 @@
 # Типы и составные значения
 
-[Все группы операторов](../operators.ru.md) · [netCDF](document-netcdf.ru.md)
+Типы и составные значения — библиотека netCDF.
+
+[Все группы операторов](../operators.ru.md) · [Многомерные научные данные](document-netcdf.ru.md)
 
 Группа: `document\netcdf`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) · [Каталог операций](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
 
 <a id="purpose-types"></a>
 ## Типы и составные значения
@@ -68,4 +72,4 @@
 - [`document\netcdf\ncaux_type_alignment`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L627)
 - [`document\netcdf\nctypelen`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L654)
 
-[Все группы операторов](../operators.ru.md) · [netCDF](document-netcdf.ru.md)
+[Все группы операторов](../operators.ru.md) · [Многомерные научные данные](document-netcdf.ru.md)

@@ -1,13 +1,15 @@
 # XML parsing and SAX
 
-[All operator groups](../operators.en.md) · [XML](document-xml.en.md)
+XML parsing and SAX — the Apache APR-util and libxml2 libraries.
+
+[All operator groups](../operators.en.md) · [XML documents](document-xml.en.md)
 
 Group: `document\xml`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
-| [`scientific_formats_libxml2.lm3`](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx) |
 
 <a id="purpose-parsing"></a>
 ## XML parsing and SAX
@@ -252,4 +254,4 @@ Group: `document\xml`.
 - [`document\xml\xmlThrDefPedanticParserDefaultValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1459)
 - [`document\xml\xmlUnlockLibrary`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1479)
 
-[All operator groups](../operators.en.md) · [XML](document-xml.en.md)
+[All operator groups](../operators.en.md) · [XML documents](document-xml.en.md)

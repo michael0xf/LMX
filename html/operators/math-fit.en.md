@@ -1,13 +1,15 @@
 # Curve fitting
 
+Curve fitting — the CMinpack and CMPFIT libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `math\fit`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`base_cmpfit.lm3`](../../docs/core_catalog/bindings/base_cmpfit.lm3) | [Help](../../docs/core_catalog/bindings/base_cmpfit.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_cmpfit.lmx) |
-| [`numeric_extra_cminpack.lm3`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3) | [Help](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| CMPFIT | [Help](../../docs/core_catalog/bindings/base_cmpfit.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_cmpfit.lm3) | [Catalog](../../docs/core_catalog/catalog/base_cmpfit.lmx) |
+| CMinpack | [Help](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx) | [Adapters](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx) |
 
 ## Contents
 

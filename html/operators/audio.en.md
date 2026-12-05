@@ -1,15 +1,17 @@
 # Audio
 
+Audio — the cute_sound, dr_flac, dr_mp3, dr_wav, jo_mp1, miniaudio, minimp3, SDL 3 and TinySoundFont libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `audio`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`media_dr_wav.lm3`](../../docs/core_catalog/bindings/media_dr_wav.lm3) | [Help](../../docs/core_catalog/bindings/media_dr_wav.help.lmx) | [Catalog](../../docs/core_catalog/catalog/media_dr_wav.lmx) |
-| [`media_jo_mp1.lm3`](../../docs/core_catalog/bindings/media_jo_mp1.lm3) | [Help](../../docs/core_catalog/bindings/media_jo_mp1.help.lmx) | [Catalog](../../docs/core_catalog/catalog/media_jo_mp1.lmx) |
-| [`media_miniaudio.lm3`](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Catalog](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| dr_wav | [Help](../../docs/core_catalog/bindings/media_dr_wav.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_dr_wav.lm3) | [Catalog](../../docs/core_catalog/catalog/media_dr_wav.lmx) |
+| jo_mp1 | [Help](../../docs/core_catalog/bindings/media_jo_mp1.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_jo_mp1.lm3) | [Catalog](../../docs/core_catalog/catalog/media_jo_mp1.lmx) |
+| miniaudio | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Catalog](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
 ## Related groups
 

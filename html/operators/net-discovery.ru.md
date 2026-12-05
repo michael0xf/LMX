@@ -1,10 +1,14 @@
 # Обнаружение сетевых служб
 
+Обнаружение сетевых служб — библиотека mdns.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `net\discovery`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/network_extra_mdns.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/network_extra_mdns.lm3) · [Каталог операций](../../docs/core_catalog/catalog/network_extra_mdns.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| mdns | [Справка](../../docs/core_catalog/bindings/network_extra_mdns.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/network_extra_mdns.lm3) | [Каталог](../../docs/core_catalog/catalog/network_extra_mdns.lmx) |
 
 ## Содержание
 

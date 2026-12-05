@@ -1,10 +1,14 @@
 # Streaming output and serialization
 
-[All operator groups](../operators.en.md) · [XML](document-xml.en.md)
+Streaming output and serialization — the libxml2 library.
+
+[All operator groups](../operators.en.md) · [XML documents](document-xml.en.md)
 
 Group: `document\xml`.
 
-[Library help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) · [Operation catalog](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx) |
 
 <a id="purpose-write"></a>
 ## Streaming output and serialization
@@ -132,4 +136,4 @@ Group: `document\xml`.
 - [`document\xml\xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1461)
 - [`document\xml\xmlThrDefTreeIndentString`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1465)
 
-[All operator groups](../operators.en.md) · [XML](document-xml.en.md)
+[All operator groups](../operators.en.md) · [XML documents](document-xml.en.md)

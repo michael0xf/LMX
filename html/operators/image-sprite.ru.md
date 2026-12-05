@@ -1,13 +1,15 @@
 # Спрайты
 
+Спрайты — библиотеки cute_aseprite и cute_spritebatch.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `image\sprite`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`bundles_extra_cute_aseprite.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_aseprite.lmx) |
-| [`bundles_extra_cute_spritebatch.lm3`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| cute_aseprite | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_aseprite.lmx) |
+| cute_spritebatch | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx) |
 
 ## Содержание
 

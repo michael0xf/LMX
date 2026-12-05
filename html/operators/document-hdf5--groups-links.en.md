@@ -1,10 +1,14 @@
 # Groups, links and objects
 
-[All operator groups](../operators.en.md) · [HDF5](document-hdf5.en.md)
+Groups, links and objects — the HDF5 library.
+
+[All operator groups](../operators.en.md) · [Hierarchical scientific data](document-hdf5.en.md)
 
 Group: `document\hdf5`.
 
-[Library help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) · [Operation catalog](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx) |
 
 <a id="purpose-groups-links"></a>
 ## Groups, links and objects
@@ -207,4 +211,4 @@ Group: `document\hdf5`.
 - [`document\hdf5\H5open`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1654) — H5open() initializes the HDF5 library.
 - [`document\hdf5\H5resize_memory`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1655) — H5resize_memory() takes a pointer to an existing buffer and resizes the buffer to match the value in size.
 
-[All operator groups](../operators.en.md) · [HDF5](document-hdf5.en.md)
+[All operator groups](../operators.en.md) · [Hierarchical scientific data](document-hdf5.en.md)

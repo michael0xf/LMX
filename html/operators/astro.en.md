@@ -1,10 +1,14 @@
 # Astronomical calculations
 
+Astronomical calculations — the ERFA library.
+
 [All operator groups](../operators.en.md)
 
 Group: `astro`.
 
-[Library help](../../docs/core_catalog/bindings/science_extra_erfa.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/science_extra_erfa.lm3) · [Operation catalog](../../docs/core_catalog/catalog/science_extra_erfa.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| ERFA | [Help](../../docs/core_catalog/bindings/science_extra_erfa.help.lmx) | [Adapters](../../docs/core_catalog/bindings/science_extra_erfa.lm3) | [Catalog](../../docs/core_catalog/catalog/science_extra_erfa.lmx) |
 
 ## Contents
 

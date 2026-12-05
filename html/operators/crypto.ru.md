@@ -1,14 +1,16 @@
 # Криптография
 
+Криптография — библиотеки Apache APR-util, libsodium, Mbed TLS и Monocypher.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `crypto`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`base_libsodium.lm3`](../../docs/core_catalog/bindings/base_libsodium.lm3) | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_libsodium.lmx) |
-| [`base_mbedtls.lm3`](../../docs/core_catalog/bindings/base_mbedtls.lm3) | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_mbedtls.lmx) |
-| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_libsodium.lm3) | [Каталог](../../docs/core_catalog/catalog/base_libsodium.lmx) |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_mbedtls.lm3) | [Каталог](../../docs/core_catalog/catalog/base_mbedtls.lmx) |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
 
 ## Связанные группы
 

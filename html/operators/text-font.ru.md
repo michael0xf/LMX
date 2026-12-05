@@ -1,10 +1,14 @@
 # Шрифты
 
+Шрифты — библиотека stb.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `text\font`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/base_stb.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/base_stb.lm3) · [Каталог операций](../../docs/core_catalog/catalog/base_stb.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_stb.lm3) | [Каталог](../../docs/core_catalog/catalog/base_stb.lmx) |
 
 ## Содержание
 

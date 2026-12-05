@@ -1,15 +1,17 @@
 # Пользовательский интерфейс
 
+Пользовательский интерфейс — библиотеки microui, Nuklear, SDL 3 и tinyfiledialogs.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `ui`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`extras_tinyfiledialogs.lm3`](../../docs/core_catalog/bindings/extras_tinyfiledialogs.lm3) | [Справка](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lmx) | [Каталог](../../docs/core_catalog/catalog/extras_tinyfiledialogs.lmx) |
-| [`graphics_microui.lm3`](../../docs/core_catalog/bindings/graphics_microui.lm3) | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Каталог](../../docs/core_catalog/catalog/graphics_microui.lmx) |
-| [`graphics_nuklear.lm3`](../../docs/core_catalog/bindings/graphics_nuklear.lm3) | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Каталог](../../docs/core_catalog/catalog/graphics_nuklear.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| tinyfiledialogs | [Справка](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/extras_tinyfiledialogs.lm3) | [Каталог](../../docs/core_catalog/catalog/extras_tinyfiledialogs.lmx) |
+| microui | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_microui.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_microui.lmx) |
+| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_nuklear.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_nuklear.lmx) |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
 ## Связанные группы
 

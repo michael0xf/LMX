@@ -1,10 +1,14 @@
 # Сетевые интерфейсы и маршруты
 
+Сетевые интерфейсы и маршруты — библиотека lwIP.
+
 [Все группы операторов](../operators.ru.md) · [Сетевые операции](net.ru.md)
 
 Группа: `net`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/control_extra_lwip.lm3) · [Каталог операций](../../docs/core_catalog/catalog/control_extra_lwip.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | [Каталог](../../docs/core_catalog/catalog/control_extra_lwip.lmx) |
 
 <a id="purpose-interfaces"></a>
 ## Сетевые интерфейсы и маршруты

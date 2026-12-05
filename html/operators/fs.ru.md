@@ -1,17 +1,19 @@
 # Файлы и каталоги
 
+Файлы и каталоги — библиотеки Apache APR, FatFs, gb, littlefs, SDL 3 и SPIFFS.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `fs`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`bundles_extra_gb.lm3`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
-| [`platform_extra_apr.lm3`](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
-| [`storage_extra_fatfs.lm3`](../../docs/core_catalog/bindings/storage_extra_fatfs.lm3) | [Справка](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lmx) | [Каталог](../../docs/core_catalog/catalog/storage_extra_fatfs.lmx) |
-| [`storage_extra_littlefs.lm3`](../../docs/core_catalog/bindings/storage_extra_littlefs.lm3) | [Справка](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lmx) | [Каталог](../../docs/core_catalog/catalog/storage_extra_littlefs.lmx) |
-| [`storage_extra_spiffs.lm3`](../../docs/core_catalog/bindings/storage_extra_spiffs.lm3) | [Справка](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lmx) | [Каталог](../../docs/core_catalog/catalog/storage_extra_spiffs.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| FatFs | [Справка](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/storage_extra_fatfs.lm3) | [Каталог](../../docs/core_catalog/catalog/storage_extra_fatfs.lmx) |
+| littlefs | [Справка](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/storage_extra_littlefs.lm3) | [Каталог](../../docs/core_catalog/catalog/storage_extra_littlefs.lmx) |
+| SPIFFS | [Справка](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/storage_extra_spiffs.lm3) | [Каталог](../../docs/core_catalog/catalog/storage_extra_spiffs.lmx) |
 
 ## Содержание
 

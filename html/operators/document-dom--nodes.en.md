@@ -1,10 +1,14 @@
 # Nodes and elements
 
-[All operator groups](../operators.en.md) · [DOM](document-dom.en.md)
+Nodes and elements — the LibDOM library.
+
+[All operator groups](../operators.en.md) · [DOM document trees](document-dom.en.md)
 
 Group: `document\dom`.
 
-[Library help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) · [Operation catalog](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx) |
 
 <a id="purpose-nodes"></a>
 ## Nodes and elements
@@ -163,4 +167,4 @@ Group: `document\dom`.
 - [`document\dom\dom_text_split_text`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1369)
 - [`document\dom\libdom_treewalk`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1407)
 
-[All operator groups](../operators.en.md) · [DOM](document-dom.en.md)
+[All operator groups](../operators.en.md) · [DOM document trees](document-dom.en.md)

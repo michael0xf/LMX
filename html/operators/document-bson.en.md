@@ -1,10 +1,14 @@
-# BSON
+# BSON documents
+
+BSON documents — the libbson library.
 
 [All operator groups](../operators.en.md)
 
 Group: `document\bson`.
 
-[Library help](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/databases_mongo_c_driver.lm3) · [Operation catalog](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| libbson | [Help](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) | [Adapters](../../docs/core_catalog/bindings/databases_mongo_c_driver.lm3) | [Catalog](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx) |
 
 ## Contents
 

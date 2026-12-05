@@ -1,17 +1,21 @@
 # Хранилища данных
 
+Хранилища данных — библиотека Apache APR-util.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `db`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) · [Каталог операций](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
 
 ## Связанные группы
 
 - [Документные базы данных](db-document.ru.md) — `db\document`.
 - [Базы данных во flash-памяти](db-flash.ru.md) — `db\flash`.
-- [Redis](db-redis.ru.md) — `db\redis`.
-- [SQL](db-sql.ru.md) — `db\sql`.
+- [Работа с Redis](db-redis.ru.md) — `db\redis`.
+- [Базы данных SQL](db-sql.ru.md) — `db\sql`.
 - [Векторный поиск в SQL](db-sql-vector.ru.md) — `db\sql\vector`.
 
 ## Содержание

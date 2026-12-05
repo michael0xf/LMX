@@ -1,18 +1,20 @@
 # Archive entries and files
 
+Archive entries and files — the LZ4, LZMA SDK, microtar, miniz, MiniZip, zip and zlib libraries.
+
 [All operator groups](../operators.en.md) · [Archives and compression](archive.en.md)
 
 Group: `archive`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`archives_kuba_zip.lm3`](../../docs/core_catalog/bindings/archives_kuba_zip.lm3) | [Help](../../docs/core_catalog/bindings/archives_kuba_zip.help.lmx) | [Catalog](../../docs/core_catalog/catalog/archives_kuba_zip.lmx) |
-| [`archives_lzma_sdk.lm3`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3) | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lmx) | [Catalog](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx) |
-| [`base_zlib.lm3`](../../docs/core_catalog/bindings/base_zlib.lm3) | [Help](../../docs/core_catalog/bindings/base_zlib.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_zlib.lmx) |
-| [`systems_lz4.lm3`](../../docs/core_catalog/bindings/systems_lz4.lm3) | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lmx) | [Catalog](../../docs/core_catalog/catalog/systems_lz4.lmx) |
-| [`systems_microtar.lm3`](../../docs/core_catalog/bindings/systems_microtar.lm3) | [Help](../../docs/core_catalog/bindings/systems_microtar.help.lmx) | [Catalog](../../docs/core_catalog/catalog/systems_microtar.lmx) |
-| [`systems_miniz.lm3`](../../docs/core_catalog/bindings/systems_miniz.lm3) | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lmx) | [Catalog](../../docs/core_catalog/catalog/systems_miniz.lmx) |
-| [`xlsxio_minizip.lm3`](../../docs/core_catalog/bindings/xlsxio_minizip.lm3) | [Help](../../docs/core_catalog/bindings/xlsxio_minizip.help.lmx) | [Catalog](../../docs/core_catalog/catalog/xlsxio_minizip.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| zip | [Help](../../docs/core_catalog/bindings/archives_kuba_zip.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archives_kuba_zip.lm3) | [Catalog](../../docs/core_catalog/catalog/archives_kuba_zip.lmx) |
+| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3) | [Catalog](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx) |
+| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_zlib.lm3) | [Catalog](../../docs/core_catalog/catalog/base_zlib.lmx) |
+| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_lz4.lm3) | [Catalog](../../docs/core_catalog/catalog/systems_lz4.lmx) |
+| microtar | [Help](../../docs/core_catalog/bindings/systems_microtar.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_microtar.lm3) | [Catalog](../../docs/core_catalog/catalog/systems_microtar.lmx) |
+| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_miniz.lm3) | [Catalog](../../docs/core_catalog/catalog/systems_miniz.lmx) |
+| MiniZip | [Help](../../docs/core_catalog/bindings/xlsxio_minizip.help.lmx) | [Adapters](../../docs/core_catalog/bindings/xlsxio_minizip.lm3) | [Catalog](../../docs/core_catalog/catalog/xlsxio_minizip.lmx) |
 
 <a id="purpose-archives"></a>
 ## Archive entries and files

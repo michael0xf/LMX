@@ -1,10 +1,14 @@
 # Картографические данные
 
+Картографические данные — библиотека cute_tiled.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `document\map`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.lm3) · [Каталог операций](../../docs/core_catalog/catalog/bundles_extra_cute_tiled.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| cute_tiled | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_tiled.lmx) |
 
 <a id="purpose-parsing"></a>
 ## Чтение картографических данных

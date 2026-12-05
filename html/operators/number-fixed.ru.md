@@ -1,10 +1,14 @@
 # Арифметика с фиксированной точкой
 
+Арифметика с фиксированной точкой — библиотека libfixmath.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `number\fixed`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3) · [Каталог операций](../../docs/core_catalog/catalog/numeric_extra_libfixmath.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| libfixmath | [Справка](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/numeric_extra_libfixmath.lm3) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_libfixmath.lmx) |
 
 ## Содержание
 

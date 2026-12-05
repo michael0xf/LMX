@@ -1,13 +1,15 @@
 # Writing variables — 1
 
-[All operator groups](../operators.en.md) · [netCDF](document-netcdf.en.md)
+Writing variables — the netCDF and PnetCDF libraries.
+
+[All operator groups](../operators.en.md) · [Multidimensional scientific data](document-netcdf.en.md)
 
 Group: `document\netcdf`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`scientific_formats_netcdf.lm3`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
-| [`scientific_formats_pnetcdf.lm3`](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.lm3) | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
+| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx) |
 
 <a id="purpose-write"></a>
 ## Writing variables
@@ -315,4 +317,4 @@ Write whole variables, individual elements and selected regions.
 - [`document\netcdf\ncmpi_mput_vara_longlong_all`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L777)
 - [`document\netcdf\ncmpi_mput_vara_schar`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L778)
 
-[All operator groups](../operators.en.md) · [netCDF](document-netcdf.en.md)
+[All operator groups](../operators.en.md) · [Multidimensional scientific data](document-netcdf.en.md)

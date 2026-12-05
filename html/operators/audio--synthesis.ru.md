@@ -1,13 +1,15 @@
 # Синтез и музыкальные инструменты
 
+Синтез и музыкальные инструменты — библиотеки miniaudio и TinySoundFont.
+
 [Все группы операторов](../operators.ru.md) · [Звук](audio.ru.md)
 
 Группа: `audio`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`media_TinySoundFont.lm3`](../../docs/core_catalog/bindings/media_TinySoundFont.lm3) | [Справка](../../docs/core_catalog/bindings/media_TinySoundFont.help.lmx) | [Каталог](../../docs/core_catalog/catalog/media_TinySoundFont.lmx) |
-| [`media_miniaudio.lm3`](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Каталог](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| TinySoundFont | [Справка](../../docs/core_catalog/bindings/media_TinySoundFont.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_TinySoundFont.lm3) | [Каталог](../../docs/core_catalog/catalog/media_TinySoundFont.lmx) |
+| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Каталог](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
 
 <a id="purpose-synthesis"></a>
 ## Синтез и музыкальные инструменты

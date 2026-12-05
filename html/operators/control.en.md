@@ -1,10 +1,14 @@
 # Control systems
 
+Control systems — the PID library.
+
 [All operator groups](../operators.en.md)
 
 Group: `control`.
 
-[Library help](../../docs/core_catalog/bindings/control_extra_pid.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/control_extra_pid.lm3) · [Operation catalog](../../docs/core_catalog/catalog/control_extra_pid.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| PID | [Help](../../docs/core_catalog/bindings/control_extra_pid.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control_extra_pid.lm3) | [Catalog](../../docs/core_catalog/catalog/control_extra_pid.lmx) |
 
 <a id="purpose-operations"></a>
 ## Feedback control

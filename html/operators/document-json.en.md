@@ -1,15 +1,17 @@
-# JSON
+# JSON data
+
+JSON data — the cJSON, Jansson, jsmn and netCDF libraries.
 
 [All operator groups](../operators.en.md)
 
 Group: `document\json`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`acoustic_jansson.lm3`](../../docs/core_catalog/bindings/acoustic_jansson.lm3) | [Help](../../docs/core_catalog/bindings/acoustic_jansson.help.lmx) | [Catalog](../../docs/core_catalog/catalog/acoustic_jansson.lmx) |
-| [`scientific_formats_netcdf.lm3`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
-| [`systems_cjson.lm3`](../../docs/core_catalog/bindings/systems_cjson.lm3) | [Help](../../docs/core_catalog/bindings/systems_cjson.help.lmx) | [Catalog](../../docs/core_catalog/catalog/systems_cjson.lmx) |
-| [`systems_jsmn.lm3`](../../docs/core_catalog/bindings/systems_jsmn.lm3) | [Help](../../docs/core_catalog/bindings/systems_jsmn.help.lmx) | [Catalog](../../docs/core_catalog/catalog/systems_jsmn.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| Jansson | [Help](../../docs/core_catalog/bindings/acoustic_jansson.help.lmx) | [Adapters](../../docs/core_catalog/bindings/acoustic_jansson.lm3) | [Catalog](../../docs/core_catalog/catalog/acoustic_jansson.lmx) |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
+| cJSON | [Help](../../docs/core_catalog/bindings/systems_cjson.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_cjson.lm3) | [Catalog](../../docs/core_catalog/catalog/systems_cjson.lmx) |
+| jsmn | [Help](../../docs/core_catalog/bindings/systems_jsmn.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_jsmn.lm3) | [Catalog](../../docs/core_catalog/catalog/systems_jsmn.lmx) |
 
 ## Contents
 

@@ -1,13 +1,15 @@
 # Терминал
 
+Терминал — библиотеки Isocline и libvterm.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `ui\terminal`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`systems_libvterm.lm3`](../../docs/core_catalog/bindings/systems_libvterm.lm3) | [Справка](../../docs/core_catalog/bindings/systems_libvterm.help.lmx) | [Каталог](../../docs/core_catalog/catalog/systems_libvterm.lmx) |
-| [`text_hash_extra_isocline.lm3`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3) | [Справка](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lmx) | [Каталог](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| libvterm | [Справка](../../docs/core_catalog/bindings/systems_libvterm.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_libvterm.lm3) | [Каталог](../../docs/core_catalog/catalog/systems_libvterm.lmx) |
+| Isocline | [Справка](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3) | [Каталог](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx) |
 
 ## Содержание
 

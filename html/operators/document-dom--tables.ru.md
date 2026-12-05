@@ -1,10 +1,14 @@
 # Таблицы
 
-[Все группы операторов](../operators.ru.md) · [DOM](document-dom.ru.md)
+Таблицы — библиотека LibDOM.
+
+[Все группы операторов](../operators.ru.md) · [Дерево документа DOM](document-dom.ru.md)
 
 Группа: `document\dom`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) · [Каталог операций](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| LibDOM | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) | [Каталог](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx) |
 
 <a id="purpose-tables"></a>
 ## Таблицы
@@ -113,4 +117,4 @@
 - [`document\dom\dom_html_table_section_element_set_ch_off`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1112)
 - [`document\dom\dom_html_table_section_element_set_v_align`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1113)
 
-[Все группы операторов](../operators.ru.md) · [DOM](document-dom.ru.md)
+[Все группы операторов](../operators.ru.md) · [Дерево документа DOM](document-dom.ru.md)

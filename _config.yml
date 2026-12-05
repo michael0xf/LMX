@@ -3,7 +3,7 @@ optional_front_matter:
   enabled: false
 readme_index:
   enabled: false
-# Publish html/, the canonical specifications, and the documents linked by the patterns catalog.
+# Publish html/ and the documents and source files linked by its readers.
 # Jekyll 3 matches nested entries by basename; keep this allowlist explicit.
 include:
   - docs
@@ -12,6 +12,51 @@ include:
   - LMX_grammar.ru.md
   - LMX_semantics.en.md
   - LMX_semantics.ru.md
+  # Jekyll 3 filters each nested basename separately. Include the source
+  # directories and file types, while docs/tasks and other branches stay excluded.
+  - '[c]ore_catalog'
+  - '[b]indings'
+  - '[c]atalog'
+  - '[c]ore'
+  - '[h]elp'
+  - '[e]xamples'
+  - '[a]rray_expressions'
+  - '[e]xpression_slices'
+  - '[a]ssignment_forms'
+  - '[L]MX_Fn_Receivers'
+  - '[s]rc'
+  - '[r]egex'
+  - '[v]alidation'
+  - '*.lmx'
+  - '*.lm3'
+  - '*.lm2'
+  # Markdown references linked directly from the HTML books and operator index.
+  - '[C]ATALOG_FORMAT.ru.md'
+  - '[F]ORMAT.md'
+  - '[A]RRAY_STORAGE.en.md'
+  - '[A]RRAY_STORAGE.ru.md'
+  - '[B]RACKET_SUBPARSER.en.md'
+  - '[B]RACKET_SUBPARSER.ru.md'
+  - '[C]ORE_FUNCTIONS.md'
+  - '[C]ORE_SEQUENCES_REGEX.en.md'
+  - '[C]ORE_SEQUENCES_REGEX.ru.md'
+  - '[E]XPRESSION_ALGORITHM.md'
+  - '[E]XPRESSION_DOCS_REVIEW_2026-12-03.md'
+  - '[L]2_spec_en.md'
+  - '[L]2_spec_ru.md'
+  - '[O]PERATION_FORMS.md'
+  - '[O]PERATOR_DEPTH.en.md'
+  - '[O]PERATOR_DEPTH.ru.md'
+  - '[T]ENSOR_EXPRESSIONS.md'
+  - '[T]ERNARY_AND_SLICES.en.md'
+  - '[T]ERNARY_AND_SLICES.ru.md'
+  - '[T]YPE_DECLARATION_FORMS.md'
+  - '[C]ATALOG.md'
+  - '[R]EADME.md'
+  - '[L]MX_regression_examples.to_fable.en.md'
+  # The review page links this technical clarification by the language author.
+  - '[L]MX_blog'
+  - '[2]026-12-03-grammar-graph-methods.md'
   # An exact glob avoids Jekyll 3 also including patterns.json by prefix.
   - '[p]atterns'
   - 01_ui_and_navigation

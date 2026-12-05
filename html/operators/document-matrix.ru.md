@@ -1,10 +1,14 @@
 # Файлы матриц
 
+Файлы матриц — библиотека Matio.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `document\matrix`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/knowledge_extra_matio.lm3) · [Каталог операций](../../docs/core_catalog/catalog/knowledge_extra_matio.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| Matio | [Справка](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/knowledge_extra_matio.lm3) | [Каталог](../../docs/core_catalog/catalog/knowledge_extra_matio.lmx) |
 
 ## Содержание
 

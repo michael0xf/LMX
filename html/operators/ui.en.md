@@ -1,15 +1,17 @@
 # User interfaces
 
+User interfaces — the microui, Nuklear, SDL 3 and tinyfiledialogs libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `ui`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`extras_tinyfiledialogs.lm3`](../../docs/core_catalog/bindings/extras_tinyfiledialogs.lm3) | [Help](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lmx) | [Catalog](../../docs/core_catalog/catalog/extras_tinyfiledialogs.lmx) |
-| [`graphics_microui.lm3`](../../docs/core_catalog/bindings/graphics_microui.lm3) | [Help](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_microui.lmx) |
-| [`graphics_nuklear.lm3`](../../docs/core_catalog/bindings/graphics_nuklear.lm3) | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Catalog](../../docs/core_catalog/catalog/graphics_nuklear.lmx) |
-| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| tinyfiledialogs | [Help](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lmx) | [Adapters](../../docs/core_catalog/bindings/extras_tinyfiledialogs.lm3) | [Catalog](../../docs/core_catalog/catalog/extras_tinyfiledialogs.lmx) |
+| microui | [Help](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_microui.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_microui.lmx) |
+| Nuklear | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_nuklear.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_nuklear.lmx) |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
 ## Related groups
 

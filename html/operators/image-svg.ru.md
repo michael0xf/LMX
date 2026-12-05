@@ -1,10 +1,14 @@
-# SVG
+# Векторные изображения SVG
+
+Векторные изображения SVG — библиотека LibSVGTiny.
 
 [Все группы операторов](../operators.ru.md)
 
 Группа: `image\svg`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3) · [Каталог операций](../../docs/core_catalog/catalog/netsurf_extra_libsvgtiny.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| LibSVGTiny | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3) | [Каталог](../../docs/core_catalog/catalog/netsurf_extra_libsvgtiny.lmx) |
 
 <a id="purpose-operations"></a>
 ## Разбор и растеризация векторного изображения

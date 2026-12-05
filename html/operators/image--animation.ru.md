@@ -1,17 +1,19 @@
 # Кадры и анимация
 
+Кадры и анимация — библиотеки gifdec, jo_gif, LibNSGIF, libwebp, msf_gif и Olive.c.
+
 [Все группы операторов](../operators.ru.md) · [Изображения](image.ru.md)
 
 Группа: `image`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`graphics_gifdec.lm3`](../../docs/core_catalog/bindings/graphics_gifdec.lm3) | [Справка](../../docs/core_catalog/bindings/graphics_gifdec.help.lmx) | [Каталог](../../docs/core_catalog/catalog/graphics_gifdec.lmx) |
-| [`graphics_msf_gif.lm3`](../../docs/core_catalog/bindings/graphics_msf_gif.lm3) | [Справка](../../docs/core_catalog/bindings/graphics_msf_gif.help.lmx) | [Каталог](../../docs/core_catalog/catalog/graphics_msf_gif.lmx) |
-| [`graphics_olive.lm3`](../../docs/core_catalog/bindings/graphics_olive.lm3) | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lmx) | [Каталог](../../docs/core_catalog/catalog/graphics_olive.lmx) |
-| [`media_jo_gif.lm3`](../../docs/core_catalog/bindings/media_jo_gif.lm3) | [Справка](../../docs/core_catalog/bindings/media_jo_gif.help.lmx) | [Каталог](../../docs/core_catalog/catalog/media_jo_gif.lmx) |
-| [`media_libwebp.lm3`](../../docs/core_catalog/bindings/media_libwebp.lm3) | [Справка](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Каталог](../../docs/core_catalog/catalog/media_libwebp.lmx) |
-| [`netsurf_extra_libnsgif.lm3`](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3) | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lmx) | [Каталог](../../docs/core_catalog/catalog/netsurf_extra_libnsgif.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| gifdec | [Справка](../../docs/core_catalog/bindings/graphics_gifdec.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_gifdec.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_gifdec.lmx) |
+| msf_gif | [Справка](../../docs/core_catalog/bindings/graphics_msf_gif.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_msf_gif.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_msf_gif.lmx) |
+| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_olive.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_olive.lmx) |
+| jo_gif | [Справка](../../docs/core_catalog/bindings/media_jo_gif.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_jo_gif.lm3) | [Каталог](../../docs/core_catalog/catalog/media_jo_gif.lmx) |
+| libwebp | [Справка](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_libwebp.lm3) | [Каталог](../../docs/core_catalog/catalog/media_libwebp.lmx) |
+| LibNSGIF | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3) | [Каталог](../../docs/core_catalog/catalog/netsurf_extra_libnsgif.lmx) |
 
 <a id="purpose-animation"></a>
 ## Кадры и анимация

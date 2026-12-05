@@ -1,10 +1,14 @@
-# CSS
+# CSS styles
+
+CSS styles — the LibCSS library.
 
 [All operator groups](../operators.en.md)
 
 Group: `document\css`.
 
-[Library help](../../docs/core_catalog/bindings/netsurf_extra_libcss.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/netsurf_extra_libcss.lm3) · [Operation catalog](../../docs/core_catalog/catalog/netsurf_extra_libcss.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| LibCSS | [Help](../../docs/core_catalog/bindings/netsurf_extra_libcss.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libcss.lm3) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libcss.lmx) |
 
 ## Contents
 

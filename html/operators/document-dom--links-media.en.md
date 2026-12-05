@@ -1,10 +1,14 @@
 # Links, images and embedded objects
 
-[All operator groups](../operators.en.md) · [DOM](document-dom.en.md)
+Links, images and embedded objects — the LibDOM library.
+
+[All operator groups](../operators.en.md) · [DOM document trees](document-dom.en.md)
 
 Group: `document\dom`.
 
-[Library help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) · [Operation catalog](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx) |
 
 <a id="purpose-links-media"></a>
 ## Links, images and embedded objects
@@ -207,4 +211,4 @@ Group: `document\dom`.
 - [`document\dom\dom_html_param_element_set_value`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L958)
 - [`document\dom\dom_html_param_element_set_value_type`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L959)
 
-[All operator groups](../operators.en.md) · [DOM](document-dom.en.md)
+[All operator groups](../operators.en.md) · [DOM document trees](document-dom.en.md)

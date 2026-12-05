@@ -1,16 +1,18 @@
 # Видео
 
+Видео — библиотеки h264bsd, jo_mpeg, minih264, nestegg и pl_mpeg.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `video`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`media_h264bsd.lm3`](../../docs/core_catalog/bindings/media_h264bsd.lm3) | [Справка](../../docs/core_catalog/bindings/media_h264bsd.help.lmx) | [Каталог](../../docs/core_catalog/catalog/media_h264bsd.lmx) |
-| [`media_jo_mpeg.lm3`](../../docs/core_catalog/bindings/media_jo_mpeg.lm3) | [Справка](../../docs/core_catalog/bindings/media_jo_mpeg.help.lmx) | [Каталог](../../docs/core_catalog/catalog/media_jo_mpeg.lmx) |
-| [`media_minih264.lm3`](../../docs/core_catalog/bindings/media_minih264.lm3) | [Справка](../../docs/core_catalog/bindings/media_minih264.help.lmx) | [Каталог](../../docs/core_catalog/catalog/media_minih264.lmx) |
-| [`media_nestegg.lm3`](../../docs/core_catalog/bindings/media_nestegg.lm3) | [Справка](../../docs/core_catalog/bindings/media_nestegg.help.lmx) | [Каталог](../../docs/core_catalog/catalog/media_nestegg.lmx) |
-| [`media_pl_mpeg.lm3`](../../docs/core_catalog/bindings/media_pl_mpeg.lm3) | [Справка](../../docs/core_catalog/bindings/media_pl_mpeg.help.lmx) | [Каталог](../../docs/core_catalog/catalog/media_pl_mpeg.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| h264bsd | [Справка](../../docs/core_catalog/bindings/media_h264bsd.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_h264bsd.lm3) | [Каталог](../../docs/core_catalog/catalog/media_h264bsd.lmx) |
+| jo_mpeg | [Справка](../../docs/core_catalog/bindings/media_jo_mpeg.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_jo_mpeg.lm3) | [Каталог](../../docs/core_catalog/catalog/media_jo_mpeg.lmx) |
+| minih264 | [Справка](../../docs/core_catalog/bindings/media_minih264.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_minih264.lm3) | [Каталог](../../docs/core_catalog/catalog/media_minih264.lmx) |
+| nestegg | [Справка](../../docs/core_catalog/bindings/media_nestegg.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_nestegg.lm3) | [Каталог](../../docs/core_catalog/catalog/media_nestegg.lmx) |
+| pl_mpeg | [Справка](../../docs/core_catalog/bindings/media_pl_mpeg.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_pl_mpeg.lm3) | [Каталог](../../docs/core_catalog/catalog/media_pl_mpeg.lmx) |
 
 ## Содержание
 

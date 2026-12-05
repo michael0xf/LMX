@@ -1,13 +1,15 @@
 # Real arithmetic
 
+Real arithmetic — the libbf and LibTomFloat libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `number\real`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`numeric_extra_libbf.lm3`](../../docs/core_catalog/bindings/numeric_extra_libbf.lm3) | [Help](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lmx) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_libbf.lmx) |
-| [`numeric_extra_libtomfloat.lm3`](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.lm3) | [Help](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lmx) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_libtomfloat.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| libbf | [Help](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/numeric_extra_libbf.lm3) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_libbf.lmx) |
+| LibTomFloat | [Help](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lmx) | [Adapters](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.lm3) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_libtomfloat.lmx) |
 
 ## Contents
 

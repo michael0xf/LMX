@@ -1,10 +1,14 @@
 # Barcodes
 
+Barcodes — the libdmtx library.
+
 [All operator groups](../operators.en.md)
 
 Group: `image\barcode`.
 
-[Library help](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.lm3) · [Operation catalog](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| libdmtx | [Help](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lmx) | [Adapters](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.lm3) | [Catalog](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx) |
 
 ## Contents
 

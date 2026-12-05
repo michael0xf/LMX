@@ -1,13 +1,15 @@
 # Parallel operations and requests
 
-[All operator groups](../operators.en.md) · [netCDF](document-netcdf.en.md)
+Parallel operations and requests — the netCDF and PnetCDF libraries.
+
+[All operator groups](../operators.en.md) · [Multidimensional scientific data](document-netcdf.en.md)
 
 Group: `document\netcdf`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`scientific_formats_netcdf.lm3`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
-| [`scientific_formats_pnetcdf.lm3`](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.lm3) | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
+| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx) |
 
 <a id="purpose-parallel"></a>
 ## Parallel operations and requests
@@ -66,4 +68,4 @@ Group: `document\netcdf`.
 - [`document\netcdf\ncmpi_wait`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L1027)
 - [`document\netcdf\ncmpi_wait_all`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L1028)
 
-[All operator groups](../operators.en.md) · [netCDF](document-netcdf.en.md)
+[All operator groups](../operators.en.md) · [Multidimensional scientific data](document-netcdf.en.md)

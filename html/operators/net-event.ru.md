@@ -1,13 +1,15 @@
 # Сетевые события
 
+Сетевые события — библиотеки Apache APR и Libevent.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `net\event`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`network_extra_libevent.lm3`](../../docs/core_catalog/bindings/network_extra_libevent.lm3) | [Справка](../../docs/core_catalog/bindings/network_extra_libevent.help.lmx) | [Каталог](../../docs/core_catalog/catalog/network_extra_libevent.lmx) |
-| [`platform_extra_apr.lm3`](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| Libevent | [Справка](../../docs/core_catalog/bindings/network_extra_libevent.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/network_extra_libevent.lm3) | [Каталог](../../docs/core_catalog/catalog/network_extra_libevent.lmx) |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
 
 ## Операции по назначению
 

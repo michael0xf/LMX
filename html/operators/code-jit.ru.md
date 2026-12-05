@@ -1,10 +1,14 @@
 # Генерация машинного кода
 
+Генерация машинного кода — библиотека SLJIT.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `code\jit`.
 
-[Справка библиотеки](../../docs/core_catalog/bindings/base_sljit.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/base_sljit.lm3) · [Каталог операций](../../docs/core_catalog/catalog/base_sljit.lmx)
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| SLJIT | [Справка](../../docs/core_catalog/bindings/base_sljit.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_sljit.lm3) | [Каталог](../../docs/core_catalog/catalog/base_sljit.lmx) |
 
 ## Содержание
 

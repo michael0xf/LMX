@@ -1,10 +1,14 @@
 # Tessellation
 
+Tessellation — the libtess2 library.
+
 [All operator groups](../operators.en.md)
 
 Group: `geo\tessellation`.
 
-[Library help](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/text_hash_extra_libtess2.lm3) · [Operation catalog](../../docs/core_catalog/catalog/text_hash_extra_libtess2.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| libtess2 | [Help](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text_hash_extra_libtess2.lm3) | [Catalog](../../docs/core_catalog/catalog/text_hash_extra_libtess2.lmx) |
 
 <a id="purpose-projection"></a>
 ## Coordinates and map projections

@@ -1,15 +1,17 @@
 # Filesystem paths
 
+Filesystem paths — the cwalk, gb, tinydir and whereami libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `os\path`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`bundles_extra_gb.lm3`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
-| [`extras_whereami.lm3`](../../docs/core_catalog/bindings/extras_whereami.lm3) | [Help](../../docs/core_catalog/bindings/extras_whereami.help.lmx) | [Catalog](../../docs/core_catalog/catalog/extras_whereami.lmx) |
-| [`systems_tinydir.lm3`](../../docs/core_catalog/bindings/systems_tinydir.lm3) | [Help](../../docs/core_catalog/bindings/systems_tinydir.help.lmx) | [Catalog](../../docs/core_catalog/catalog/systems_tinydir.lmx) |
-| [`text_paths_cwalk.lm3`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3) | [Help](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx) | [Catalog](../../docs/core_catalog/catalog/text_paths_cwalk.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
+| whereami | [Help](../../docs/core_catalog/bindings/extras_whereami.help.lmx) | [Adapters](../../docs/core_catalog/bindings/extras_whereami.lm3) | [Catalog](../../docs/core_catalog/catalog/extras_whereami.lmx) |
+| tinydir | [Help](../../docs/core_catalog/bindings/systems_tinydir.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_tinydir.lm3) | [Catalog](../../docs/core_catalog/catalog/systems_tinydir.lmx) |
+| cwalk | [Help](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text_paths_cwalk.lm3) | [Catalog](../../docs/core_catalog/catalog/text_paths_cwalk.lmx) |
 
 ## Contents
 

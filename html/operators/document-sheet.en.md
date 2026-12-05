@@ -1,13 +1,15 @@
 # Spreadsheets
 
+Spreadsheets — the libxls and XLSX I/O libraries.
+
 [All operator groups](../operators.en.md)
 
 Group: `document\sheet`.
 
-| LMX adapters | Help | Operation catalog |
-| --- | --- | --- |
-| [`knowledge_extra_libxls.lm3`](../../docs/core_catalog/bindings/knowledge_extra_libxls.lm3) | [Help](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lmx) | [Catalog](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx) |
-| [`xlsxio_xlsxio.lm3`](../../docs/core_catalog/bindings/xlsxio_xlsxio.lm3) | [Help](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lmx) | [Catalog](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx) |
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| libxls | [Help](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lmx) | [Adapters](../../docs/core_catalog/bindings/knowledge_extra_libxls.lm3) | [Catalog](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx) |
+| XLSX I/O | [Help](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lmx) | [Adapters](../../docs/core_catalog/bindings/xlsxio_xlsxio.lm3) | [Catalog](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx) |
 
 ## Contents
 

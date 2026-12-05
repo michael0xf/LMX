@@ -1,13 +1,15 @@
 # Вещественная арифметика
 
+Вещественная арифметика — библиотеки libbf и LibTomFloat.
+
 [Все группы операторов](../operators.ru.md)
 
 Группа: `number\real`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`numeric_extra_libbf.lm3`](../../docs/core_catalog/bindings/numeric_extra_libbf.lm3) | [Справка](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lmx) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_libbf.lmx) |
-| [`numeric_extra_libtomfloat.lm3`](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.lm3) | [Справка](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lmx) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_libtomfloat.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| libbf | [Справка](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/numeric_extra_libbf.lm3) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_libbf.lmx) |
+| LibTomFloat | [Справка](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.lm3) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_libtomfloat.lmx) |
 
 ## Содержание
 

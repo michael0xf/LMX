@@ -1,13 +1,15 @@
 # Чтение переменных — 2
 
-[Все группы операторов](../operators.ru.md) · [netCDF](document-netcdf.ru.md)
+Чтение переменных — библиотеки netCDF и PnetCDF.
+
+[Все группы операторов](../operators.ru.md) · [Многомерные научные данные](document-netcdf.ru.md)
 
 Группа: `document\netcdf`.
 
-| Адаптеры LMX | Справка | Каталог операций |
-| --- | --- | --- |
-| [`scientific_formats_netcdf.lm3`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
-| [`scientific_formats_pnetcdf.lm3`](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.lm3) | [Справка](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx) |
+| Библиотека | Справка | Адаптеры | Каталог |
+| --- | --- | --- | --- |
+| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
+| PnetCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.lm3) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx) |
 
 <a id="purpose-read"></a>
 ## Чтение переменных
@@ -166,4 +168,4 @@
 - [`document\netcdf\ncvargetg`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L659)
 - [`document\netcdf\ncvargets`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L660)
 
-[Все группы операторов](../operators.ru.md) · [netCDF](document-netcdf.ru.md)
+[Все группы операторов](../operators.ru.md) · [Многомерные научные данные](document-netcdf.ru.md)

@@ -1,10 +1,14 @@
 # Access and storage properties
 
-[All operator groups](../operators.en.md) · [HDF5](document-hdf5.en.md)
+Access and storage properties — the HDF5 library.
+
+[All operator groups](../operators.en.md) · [Hierarchical scientific data](document-hdf5.en.md)
 
 Group: `document\hdf5`.
 
-[Library help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) · [Operation catalog](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx)
+| Library | Help | Adapters | Catalog |
+| --- | --- | --- | --- |
+| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx) |
 
 <a id="purpose-properties"></a>
 ## Access and storage properties
@@ -296,4 +300,4 @@ Object creation, data access, transfer and storage options.
 - [`document\hdf5\H5Pset_vol`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1322) — H5Pset_vol() sets the VOL connector new_vol_id for a file access property list plist_id using the (optional) VOL information in new_vol_info.
 - [`document\hdf5\H5Punregister`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1323) — H5Punregister() removes a property from a property list class.
 
-[All operator groups](../operators.en.md) · [HDF5](document-hdf5.en.md)
+[All operator groups](../operators.en.md) · [Hierarchical scientific data](document-hdf5.en.md)

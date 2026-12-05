@@ -57,23 +57,31 @@ print1 that P0 refuses to re-read. print1 of `empty_vertical_body` is
 `structure fields=1` / `  frame head="receiver" body=structure fields=0` (+ CRLF, + the `l2_eternal_driver` line on
 stdout); error 18 fires at line 2 col 14 — the quote of `"receiver"` directly after `head=`. The tree dump is not LMX
 text, so on this build the chain never reaches `PRINT_DIFFERS`/`NODES_DIFFER`/`SRC_DIFFERS`/`ROUNDTRIP_OK` for
-accepted inputs, and the `nodes` equality leg fails for the same reason (the re-parse refuses). This is the tool's
-mechanics on the current producer, not a recorded corpus result — see §4. It also means the «P0 → печать → P0»
+accepted inputs, and the `nodes` equality leg fails for the same reason (the re-parse refuses). This reproduces the
+recorded baseline (§4: REPARSE_REFUSED 412 of 423 positive, error 18). It also means the «P0 → печать → P0»
 receipt needs either a printer whose output is re-readable or a comparison of the printed forms as trees; the norm
 does not name the print for this receipt («норма молчит»), and the graph-level cycle of the norm
 (`toLmx` → `fromLmx`, plan :489–496) is a different, unimplemented path.
 
-## 4. Receipt status — NO recorded results of this tool exist
+## 4. Receipt status — ONE recorded corpus run, quoted; its log file is gone; nothing newer
 
 | факт | файл:строка/путь | чем проверено |
 |---|---|---|
-| The class markers `ROUNDTRIP_OK/PRINT_DIFFERS/NODES_DIFFER/REPARSE_REFUSED` occur in the repo ONLY inside `p0_roundtrip.py` itself | `steps/handoff/coder-20261129/coder-tools-20261129/p0_roundtrip.py` | grep over `steps/`, `dev/pointer_forms/` (marker grep), plus `build2/coder-grammar-20261127`, `build2/opus-lw`, `build2/coder-probes` (no `roundtrip.tsv`, no `print1/` at depth ≤ 3) |
+| A recorded BASELINE run of this tool exists (a quotation, not this worker's run): «`build2/coder-grammar-20261127/baseline-01/roundtrip-pointer02.log:1-4` — CASES 472, PRINT_DIFFERS 11, REFUSED 49, REPARSE_REFUSED 412, exit 0: печать дерева отличается от исходника в 11 случаях, повторный разбор печати отказывает в 412 из 423 положительных (код 18 — coder, G2 поправка 3)» | `build2/coder-grammar-20261127/helper-g11/ROUNDTRIP-INVENTORY.md` (§ «Базовая линия roundtrip»; Request ID SOL-HELPER-P0-PRINT-INVENTORY-20261128, 28 Nov) | Read |
+| The cited log file NO LONGER EXISTS: the directory `build2/coder-grammar-20261127/baseline-01/` is absent from build2 (reorganized after 28 Nov), though coder's own tools still reference it | `ls build2/coder-grammar-20261127/baseline-01/` → No such file or directory; references: `steps/handoff/coder-20261129/coder-tools-20261129/g1_accept.sh:17`, `steps/handoff/coder-20261129/designs/DESIGN-G1.md:43` | Run/Read |
+| The recorded 412 REPARSE_REFUSED of 423 positive cases (error 18) matches this worker's 5-file smoke on `coder-ptrfix01` (4 Dec): every accepted source re-parses as REFUSED with error 18 — the tree print is not re-readable LMX, and this has been so across the generations | §3 above; `build2/coder-grammar-20261127/helper-g11/ROUNDTRIP-INVENTORY.md` («код 18») | Read + Run |
+| The same inventory records WHY a byte-in-byte roundtrip cannot work on the tree print (lost differences: layout style/dots/blank lines/CRLF, comment text, `===` block fence, `end:` target name, `%` byte, `,`/`;` distinction, `---` closer not stored at all) and lists the minimal tree additions a v3 printer would need | `build2/coder-grammar-20261127/helper-g11/ROUNDTRIP-INVENTORY.md` (§ «Потерянные различия», § «Замечание для v3-принтера»; evidence `helper-g3/missing-data.tsv`) | Read |
+| The class markers `ROUNDTRIP_OK/PRINT_DIFFERS/NODES_DIFFER/REPARSE_REFUSED` otherwise occur in the repo only in the tool itself (two copies), the helper-g11 inventory and its writer, and the text-cycle section files of this request | grep `ROUNDTRIP_OK\|PRINT_DIFFERS\|NODES_DIFFER\|REPARSE_REFUSED` over `steps/`, `build2/`, `dev/pointer_forms/` (background run, completed: 7 hits — `steps/…/p0_roundtrip.py`, its `build2/coder-grammar-20261127/coder-tools-20261129/` copy, `helper-g11/ROUNDTRIP-INVENTORY.md` + `helper-g11/write_inventory.py`, `TEXT-CYCLE-INVENTORY.md`, this worker's `TEXT-CYCLE-C.md` + `probes/textcycle-c/roundtrip.tsv`) | grep |
+| Exhaustive search: NO file named `roundtrip*` exists anywhere under `build2/` at any depth (the only case-insensitive hit is the helper-g11 `ROUNDTRIP-INVENTORY.md` itself); no `roundtrip.tsv`, no `print1/` receipts | `find build2 -name 'roundtrip*' -type f` (full-depth background run, completed, 0 hits) | find |
 | The only `roundtrip.tsv` under `steps/` is a DIFFERENT instrument (columns `pass value seen data_sha256 graph_sha256` — the local-link graph probe), 4 lines | `steps/witnesses/opus-2912-local-link-20261203/roundtrip.tsv` | Read |
 | The helper's own stage inventory records for the criterion item 5: «P0-расписки корпуса: 665 расписок широкого прогона 3 дек.» and, for the production `исходник → P0 → печать → P0` receipts, «записи нет» | `dev/pointer_forms/helper/p2911/GRAMMAR-STAGE-STATUS.md:28` | Read |
 | The «665 расписок» are wide-set VERDICT receipts (362 of 665 matched the reference), not roundtrip receipts | `steps/witnesses/expression-grouping-20261203/README.md:126` | Read |
-| Closest existing corpus receipt: `p0_same_tree.py` — the P0 trees of 4 769 files under five roots read by two Graph producers, word for word, 94 697 readings, 0 differences (29 Nov); same-tree, not round-trip | `steps/handoff/coder-20261129/coder-tools-20261129/p0_same_tree.py` (header), `steps/current.md:281–283` | Read |
+| Closest existing corpus receipt of the same-tree kind: `p0_same_tree.py` — the P0 trees of 4 769 files under five roots read by two Graph producers, word for word, 94 697 readings, 0 differences (29 Nov); same-tree, not round-trip | `steps/handoff/coder-20261129/coder-tools-20261129/p0_same_tree.py` (header), `steps/current.md:281–283` | Read |
 
-Conclusion for C: the tool is present and its mechanics are as in §1–§2; the corpus receipt it exists to produce has
-never been recorded on this machine (no `roundtrip.tsv` of its shape anywhere in `steps/` or the inspected `build2/`
-tool trees), and the grammar-stage inventory already says so. The 5-file smoke (§3) is the only execution on record
-here, run on the Windows probe `coder-ptrfix01`.
+Conclusion for C: the tool ran once on the corpus that mattered (472 cases, baseline of 28 Nov) and the recorded
+result says what the smoke re-confirms on today's probe: PRINT_DIFFERS 11 and REPARSE_REFUSED 412 of 423 positive —
+the parser's own tree print is not a re-readable source, so the `исходник → P0 → печать → P0` receipt never had a
+single ROUNDTRIP_OK-class corpus pass to point at. The cited log file itself is gone from `build2` (only the
+helper-g11 quotation survives); no newer corpus run of the tool exists anywhere in `steps/` or `build2/`. The
+grammar-stage inventory's «записи нет» for the criterion holds in the sense that no live receipt exists — but the
+28 Nov baseline quotation above is the recorded result the criterion's «частичный результат» refers to.

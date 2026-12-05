@@ -4,209 +4,45 @@
 
 Группа: `document\config`.
 
-## Библиотеки
+| Адаптеры LMX | Справка | Каталог операций |
+| --- | --- | --- |
+| [`bundles_extra_gb.lm3`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
+| [`documents_libyaml.lm3`](../../docs/core_catalog/bindings/documents_libyaml.lm3) | [Справка](../../docs/core_catalog/bindings/documents_libyaml.help.lmx) | [Каталог](../../docs/core_catalog/catalog/documents_libyaml.lmx) |
+| [`documents_tomlc99.lm3`](../../docs/core_catalog/bindings/documents_tomlc99.lm3) | [Справка](../../docs/core_catalog/bindings/documents_tomlc99.help.lmx) | [Каталог](../../docs/core_catalog/catalog/documents_tomlc99.lmx) |
+| [`text_hash_extra_inih.lm3`](../../docs/core_catalog/bindings/text_hash_extra_inih.lm3) | [Справка](../../docs/core_catalog/bindings/text_hash_extra_inih.help.lmx) | [Каталог](../../docs/core_catalog/catalog/text_hash_extra_inih.lmx) |
 
-- [gb](#library-bundles-extra-gb)
-- [libyaml](#library-documents-libyaml)
-- [tomlc99](#library-documents-tomlc99)
-- [inih](#library-text-hash-extra-inih)
+## Содержание
 
-<a id="library-bundles-extra-gb"></a>
-## gb
+- [Разбор и чтение конфигурации](#purpose-parsing)
+- [Поиск и преобразование значений](#purpose-lookup)
+- [Изменение и запись](#purpose-update)
+- [Объекты, массивы и ресурсы](#purpose-structure)
 
-C-утилиты памяти, строк, контейнеров и платформенных служб. Учитываются точный профиль платформы и владелец каждой выделенной области.
+<a id="purpose-parsing"></a>
+## Разбор и чтение конфигурации
 
-[Справка библиотеки](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) · [Каталог операций](../../docs/core_catalog/catalog/bundles_extra_gb.lmx)
+- [`document\config\gb_ini_error_string`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L508)
+- [`document\config\gb_ini_parse`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L509)
+- [`document\config\gb_ini_parse_file`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L510)
+- [`document\config\ini_parse`](../../docs/core_catalog/catalog/text_hash_extra_inih.lmx#L43)
+- [`document\config\ini_parse_file`](../../docs/core_catalog/catalog/text_hash_extra_inih.lmx#L44)
+- [`document\config\ini_parse_stream`](../../docs/core_catalog/catalog/text_hash_extra_inih.lmx#L45)
+- [`document\config\ini_parse_string`](../../docs/core_catalog/catalog/text_hash_extra_inih.lmx#L46)
+- [`document\config\ini_parse_string_length`](../../docs/core_catalog/catalog/text_hash_extra_inih.lmx#L47)
+- [`document\config\toml_parse`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L57)
+- [`document\config\toml_parse_file`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L58)
+- [`document\config\yaml_parser_delete`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L79)
+- [`document\config\yaml_parser_initialize`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L80)
+- [`document\config\yaml_parser_load`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L81) — Разобрать следующий документ YAML из входного потока.
+- [`document\config\yaml_parser_parse`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L82) — Разобрать входной поток до следующего события парсера.
+- [`document\config\yaml_parser_scan`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L83) — Прочитать следующий токен из входного потока.
+- [`document\config\yaml_parser_set_encoding`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L84) — Задать кодировку исходного текста.
+- [`document\config\yaml_parser_set_input`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L85) — Задать обработчик ввода.
+- [`document\config\yaml_parser_set_input_file`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L86) — Задать файл для чтения.
+- [`document\config\yaml_parser_set_input_string`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L87) — Задать входную строку.
 
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\config\gb_ini_error_string`](../../third_party/lmx_c99_compact/vendor/gb/gb_ini.h#L245) | `char const * gb_ini_error_string ( gbIniError const err )` |
-| [`document\config\gb_ini_parse`](../../third_party/lmx_c99_compact/vendor/gb/gb_ini.h#L242) | `gbIniError gb_ini_parse ( char const * filename , gbIniHandler * handler_func , void * data )` |
-| [`document\config\gb_ini_parse_file`](../../third_party/lmx_c99_compact/vendor/gb/gb_ini.h#L243) | `gbIniError gb_ini_parse_file ( FILE * file , gbIniHandler * handler_func , void * data )` |
-
-<a id="library-documents-libyaml"></a>
-## libyaml
-
-Сканирование, разбор и вывод YAML с явным временем жизни parser/emitter и событий. I/O callbacks и документы сохраняют действительность до завершения своих операций.
-
-[Справка библиотеки](../../docs/core_catalog/bindings/documents_libyaml.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/documents_libyaml.lm3) · [Каталог операций](../../docs/core_catalog/catalog/documents_libyaml.lmx)
-
-### Пример
-
-Чтение стандартного предела вложенности parser.
-
-```lmx
-Examples:
-    usage:
-        @BridgeData\CallRequest: request
-        required: request
-        return: @BridgeData\CallResult
-        run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_documents_libyaml\capi_1a91736824a0826b(request := activeRequest)
-```
-
-Условия примера:
-
-- Run in a fresh library context before any yaml\_set\_max\_nest\_level call.
-- Admit YAML\_DECLARE(int) as the exact signed-int return ABI before extracting the primitive result.
-
-В проверке примера ожидается: `1000`.
-
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/documents_libyaml.help.lmx)
-
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\config\yaml_alias_event_initialize`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L555) | Create an ALIAS event. `YAML_DECLARE ( int ) yaml_alias_event_initialize ( yaml_event_t * event , const yaml_char_t * anchor )` |
-| [`document\config\yaml_document_add_mapping`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L931) | Create a MAPPING node and attach it to the document. `YAML_DECLARE ( int ) yaml_document_add_mapping ( yaml_document_t * document , const yaml_char_t * tag , yaml_mapping_style_t style )` |
-| [`document\config\yaml_document_add_scalar`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L898) | Create a SCALAR node and attach it to the document. `YAML_DECLARE ( int ) yaml_document_add_scalar ( yaml_document_t * document , const yaml_char_t * tag , const yaml_char_t * value , int length , yaml_scalar_style_t style )` |
-| [`document\config\yaml_document_add_sequence`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L915) | Create a SEQUENCE node and attach it to the document. `YAML_DECLARE ( int ) yaml_document_add_sequence ( yaml_document_t * document , const yaml_char_t * tag , yaml_sequence_style_t style )` |
-| [`document\config\yaml_document_append_mapping_pair`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L960) | Add a pair of a key and a value to a MAPPING node. `YAML_DECLARE ( int ) yaml_document_append_mapping_pair ( yaml_document_t * document , int mapping , int key , int value )` |
-| [`document\config\yaml_document_append_sequence_item`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L945) | Add an item to a SEQUENCE node. `YAML_DECLARE ( int ) yaml_document_append_sequence_item ( yaml_document_t * document , int sequence , int item )` |
-| [`document\config\yaml_document_delete`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L847) | Delete a YAML document and all its nodes. `YAML_DECLARE ( void ) yaml_document_delete ( yaml_document_t * document )` |
-| [`document\config\yaml_document_end_event_initialize`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L543) | Create the DOCUMENT-END event. `YAML_DECLARE ( int ) yaml_document_end_event_initialize ( yaml_event_t * event , int implicit )` |
-| [`document\config\yaml_document_get_node`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L862) | Get a node of a YAML document. `YAML_DECLARE ( yaml_node_t * ) yaml_document_get_node ( yaml_document_t * document , int index )` |
-| [`document\config\yaml_document_get_root_node`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L881) | Get the root of a YAML document node. `YAML_DECLARE ( yaml_node_t * ) yaml_document_get_root_node ( yaml_document_t * document )` |
-| [`document\config\yaml_document_initialize`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L834) | Create a YAML document. `YAML_DECLARE ( int ) yaml_document_initialize ( yaml_document_t * document , yaml_version_directive_t * version_directive , yaml_tag_directive_t * tag_directives_start , yaml_tag_directive_t * tag_directives_end , int start_implicit , int end_implicit )` |
-| [`document\config\yaml_document_start_event_initialize`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L524) | Create the DOCUMENT-START event. `YAML_DECLARE ( int ) yaml_document_start_event_initialize ( yaml_event_t * event , yaml_version_directive_t * version_directive , yaml_tag_directive_t * tag_directives_start , yaml_tag_directive_t * tag_directives_end , int implicit )` |
-| [`document\config\yaml_emitter_close`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1982) | Finish a YAML stream. `YAML_DECLARE ( int ) yaml_emitter_close ( yaml_emitter_t * emitter )` |
-| [`document\config\yaml_emitter_delete`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1833) | `YAML_DECLARE ( void ) yaml_emitter_delete ( yaml_emitter_t * emitter )` |
-| [`document\config\yaml_emitter_dump`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1999) | Emit a YAML document. `YAML_DECLARE ( int ) yaml_emitter_dump ( yaml_emitter_t * emitter , yaml_document_t * document )` |
-| [`document\config\yaml_emitter_emit`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1956) | `YAML_DECLARE ( int ) yaml_emitter_emit ( yaml_emitter_t * emitter , yaml_event_t * event )` |
-| [`document\config\yaml_emitter_flush`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L2010) | Flush the accumulated characters to the output. `YAML_DECLARE ( int ) yaml_emitter_flush ( yaml_emitter_t * emitter )` |
-| [`document\config\yaml_emitter_initialize`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1824) | `YAML_DECLARE ( int ) yaml_emitter_initialize ( yaml_emitter_t * emitter )` |
-| [`document\config\yaml_emitter_open`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1969) | Start a YAML stream. `YAML_DECLARE ( int ) yaml_emitter_open ( yaml_emitter_t * emitter )` |
-| [`document\config\yaml_emitter_set_break`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1939) | Set the preferred line break. `YAML_DECLARE ( void ) yaml_emitter_set_break ( yaml_emitter_t * emitter , yaml_break_t line_break )` |
-| [`document\config\yaml_emitter_set_canonical`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1899) | Set if the output should be in the "canonical" format as in the YAML specification. `YAML_DECLARE ( void ) yaml_emitter_set_canonical ( yaml_emitter_t * emitter , int canonical )` |
-| [`document\config\yaml_emitter_set_encoding`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1888) | Set the output encoding. `YAML_DECLARE ( void ) yaml_emitter_set_encoding ( yaml_emitter_t * emitter , yaml_encoding_t encoding )` |
-| [`document\config\yaml_emitter_set_indent`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1909) | Set the indentation increment. `YAML_DECLARE ( void ) yaml_emitter_set_indent ( yaml_emitter_t * emitter , int indent )` |
-| [`document\config\yaml_emitter_set_output`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1877) | Set a generic output handler. `YAML_DECLARE ( void ) yaml_emitter_set_output ( yaml_emitter_t * emitter , yaml_write_handler_t * handler , void * data )` |
-| [`document\config\yaml_emitter_set_output_file`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1865) | Set a file output. `YAML_DECLARE ( void ) yaml_emitter_set_output_file ( yaml_emitter_t * emitter , FILE * file )` |
-| [`document\config\yaml_emitter_set_output_string`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1851) | Set a string output. `YAML_DECLARE ( void ) yaml_emitter_set_output_string ( yaml_emitter_t * emitter , unsigned char * output , size_t size , size_t * size_written )` |
-| [`document\config\yaml_emitter_set_unicode`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1929) | Set if unescaped non-ASCII characters are allowed. `YAML_DECLARE ( void ) yaml_emitter_set_unicode ( yaml_emitter_t * emitter , int unicode )` |
-| [`document\config\yaml_emitter_set_width`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1919) | Set the preferred line width. -1 means unlimited. `YAML_DECLARE ( void ) yaml_emitter_set_width ( yaml_emitter_t * emitter , int width )` |
-| [`document\config\yaml_event_delete`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L657) | Free any memory allocated for an event object. `YAML_DECLARE ( void ) yaml_event_delete ( yaml_event_t * event )` |
-| [`document\config\yaml_get_max_nest_level`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1477) | Get the maximum depth of nesting. `YAML_DECLARE ( int ) yaml_get_max_nest_level ( void )` |
-| [`document\config\yaml_get_version`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L70) | Get the library version numbers. `YAML_DECLARE ( void ) yaml_get_version ( int * major , int * minor , int * patch )` |
-| [`document\config\yaml_get_version_string`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L59) | Get the library version as a string. `YAML_DECLARE ( const char * ) yaml_get_version_string ( void )` |
-| [`document\config\yaml_mapping_end_event_initialize`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L648) | Create a MAPPING-END event. `YAML_DECLARE ( int ) yaml_mapping_end_event_initialize ( yaml_event_t * event )` |
-| [`document\config\yaml_mapping_start_event_initialize`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L635) | Create a MAPPING-START event. `YAML_DECLARE ( int ) yaml_mapping_start_event_initialize ( yaml_event_t * event , const yaml_char_t * anchor , const yaml_char_t * tag , int implicit , yaml_mapping_style_t style )` |
-| [`document\config\yaml_parser_delete`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1332) | `YAML_DECLARE ( void ) yaml_parser_delete ( yaml_parser_t * parser )` |
-| [`document\config\yaml_parser_initialize`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1323) | `YAML_DECLARE ( int ) yaml_parser_initialize ( yaml_parser_t * parser )` |
-| [`document\config\yaml_parser_load`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1457) | Parse the input stream and produce the next YAML document. `YAML_DECLARE ( int ) yaml_parser_load ( yaml_parser_t * parser , yaml_document_t * document )` |
-| [`document\config\yaml_parser_parse`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1432) | Parse the input stream and produce the next parsing event. `YAML_DECLARE ( int ) yaml_parser_parse ( yaml_parser_t * parser , yaml_event_t * event )` |
-| [`document\config\yaml_parser_scan`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1408) | Scan the input stream and produce the next token. `YAML_DECLARE ( int ) yaml_parser_scan ( yaml_parser_t * parser , yaml_token_t * token )` |
-| [`document\config\yaml_parser_set_encoding`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1384) | Set the source encoding. `YAML_DECLARE ( void ) yaml_parser_set_encoding ( yaml_parser_t * parser , yaml_encoding_t encoding )` |
-| [`document\config\yaml_parser_set_input`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1373) | Set a generic input handler. `YAML_DECLARE ( void ) yaml_parser_set_input ( yaml_parser_t * parser , yaml_read_handler_t * handler , void * data )` |
-| [`document\config\yaml_parser_set_input_file`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1361) | Set a file input. `YAML_DECLARE ( void ) yaml_parser_set_input_file ( yaml_parser_t * parser , FILE * file )` |
-| [`document\config\yaml_parser_set_input_string`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1347) | Set a string input. `YAML_DECLARE ( void ) yaml_parser_set_input_string ( yaml_parser_t * parser , const unsigned char * input , size_t size )` |
-| [`document\config\yaml_scalar_event_initialize`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L580) | Create a SCALAR event. `YAML_DECLARE ( int ) yaml_scalar_event_initialize ( yaml_event_t * event , const yaml_char_t * anchor , const yaml_char_t * tag , const yaml_char_t * value , int length , int plain_implicit , int quoted_implicit , yaml_scalar_style_t style )` |
-| [`document\config\yaml_sequence_end_event_initialize`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L616) | Create a SEQUENCE-END event. `YAML_DECLARE ( int ) yaml_sequence_end_event_initialize ( yaml_event_t * event )` |
-| [`document\config\yaml_sequence_start_event_initialize`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L603) | Create a SEQUENCE-START event. `YAML_DECLARE ( int ) yaml_sequence_start_event_initialize ( yaml_event_t * event , const yaml_char_t * anchor , const yaml_char_t * tag , int implicit , yaml_sequence_style_t style )` |
-| [`document\config\yaml_set_max_nest_level`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1491) | Set the maximum depth of nesting. `YAML_DECLARE ( void ) yaml_set_max_nest_level ( int max )` |
-| [`document\config\yaml_stream_end_event_initialize`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L502) | Create the STREAM-END event. `YAML_DECLARE ( int ) yaml_stream_end_event_initialize ( yaml_event_t * event )` |
-| [`document\config\yaml_stream_start_event_initialize`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L490) | Create the STREAM-START event. `YAML_DECLARE ( int ) yaml_stream_start_event_initialize ( yaml_event_t * event , yaml_encoding_t encoding )` |
-| [`document\config\yaml_token_delete`](../../third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L345) | Free any memory allocated for a token object. `YAML_DECLARE ( void ) yaml_token_delete ( yaml_token_t * token )` |
-
-<a id="library-documents-tomlc99"></a>
-## tomlc99
-
-Разбор конфигурационных таблиц TOML и чтение типизированных значений. Разобранные массивы заимствуют данные владеющей ими TOML-таблицы.
-
-[Справка библиотеки](../../docs/core_catalog/bindings/documents_tomlc99.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/documents_tomlc99.lm3) · [Каталог операций](../../docs/core_catalog/catalog/documents_tomlc99.lmx)
-
-### Пример
-
-Подсчёт трёх элементов в values = [1, 2, 3].
-
-```lmx
-Examples:
-    usage:
-        @BridgeData\CallRequest: request
-        required: request
-        return: @BridgeData\CallResult
-        run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_documents_tomlc99\capi_f17a05b71ce615c8(request := activeRequest)
-```
-
-Подготовленный request содержит следующие нативные аргументы:
-
-| Аргумент | Значение и смысл |
-| --- | --- |
-| `arr` | Non-null toml\_array\_t returned by toml\_array\_in(root, "values") after successfully parsing values = \[1, 2, 3\]. |
-
-Условия примера:
-
-- Keep the parsed root alive through the call; release it with toml\_free after all borrowed arrays are finished.
-
-В проверке примера ожидается: `3`.
-
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/documents_tomlc99.help.lmx)
-
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\config\toml_array_at`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L103) | `TOML_EXTERN toml_array_t * toml_array_at ( const toml_array_t * arr , int idx )` |
-| [`document\config\toml_array_in`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L121) | `TOML_EXTERN toml_array_t * toml_array_in ( const toml_table_t * tab , const char * key )` |
-| [`document\config\toml_array_key`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L139) | `TOML_EXTERN const char * toml_array_key ( const toml_array_t * arr )` |
-| [`document\config\toml_array_kind`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L130) | `TOML_EXTERN char toml_array_kind ( const toml_array_t * arr )` |
-| [`document\config\toml_array_nelem`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L95) | `TOML_EXTERN int toml_array_nelem ( const toml_array_t * arr )` |
-| [`document\config\toml_array_type`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L136) | `TOML_EXTERN char toml_array_type ( const toml_array_t * arr )` |
-| [`document\config\toml_bool_at`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L98) | `TOML_EXTERN toml_datum_t toml_bool_at ( const toml_array_t * arr , int idx )` |
-| [`document\config\toml_bool_in`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L114) | `TOML_EXTERN toml_datum_t toml_bool_in ( const toml_table_t * arr , const char * key )` |
-| [`document\config\toml_double_at`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L100) | `TOML_EXTERN toml_datum_t toml_double_at ( const toml_array_t * arr , int idx )` |
-| [`document\config\toml_double_in`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L116) | `TOML_EXTERN toml_datum_t toml_double_in ( const toml_table_t * arr , const char * key )` |
-| [`document\config\toml_free`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L62) | `TOML_EXTERN void toml_free ( toml_table_t * tab )` |
-| [`document\config\toml_int_at`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L99) | `TOML_EXTERN toml_datum_t toml_int_at ( const toml_array_t * arr , int idx )` |
-| [`document\config\toml_int_in`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L115) | `TOML_EXTERN toml_datum_t toml_int_in ( const toml_table_t * arr , const char * key )` |
-| [`document\config\toml_key_exists`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L110) | `TOML_EXTERN int toml_key_exists ( const toml_table_t * tab , const char * key )` |
-| [`document\config\toml_key_in`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L108) | `TOML_EXTERN const char * toml_key_in ( const toml_table_t * tab , int keyidx )` |
-| [`document\config\toml_parse`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L55) | `TOML_EXTERN toml_table_t * toml_parse ( char * conf , char * errbuf , int errbufsz )` |
-| [`document\config\toml_parse_file`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L49) | `TOML_EXTERN toml_table_t * toml_parse_file ( FILE * fp , char * errbuf , int errbufsz )` |
-| [`document\config\toml_raw_at`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L167) | `TOML_EXTERN toml_raw_t toml_raw_at ( const toml_array_t * arr , int idx )` |
-| [`document\config\toml_raw_in`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L166) | `TOML_EXTERN toml_raw_t toml_raw_in ( const toml_table_t * tab , const char * key )` |
-| [`document\config\toml_rtob`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L169) | `TOML_EXTERN int toml_rtob ( toml_raw_t s , int * ret )` |
-| [`document\config\toml_rtod`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L171) | `TOML_EXTERN int toml_rtod ( toml_raw_t s , double * ret )` |
-| [`document\config\toml_rtod_ex`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L172) | `TOML_EXTERN int toml_rtod_ex ( toml_raw_t s , double * ret , char * buf , int buflen )` |
-| [`document\config\toml_rtoi`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L170) | `TOML_EXTERN int toml_rtoi ( toml_raw_t s , int64_t * ret )` |
-| [`document\config\toml_rtos`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L168) | `TOML_EXTERN int toml_rtos ( toml_raw_t s , char * * ret )` |
-| [`document\config\toml_rtots`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L173) | `TOML_EXTERN int toml_rtots ( toml_raw_t s , toml_timestamp_t * ret )` |
-| [`document\config\toml_set_memutil`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L158) | `TOML_EXTERN void toml_set_memutil ( void * ( * xxmalloc ) ( size_t ) , void ( * xxfree ) ( void * ) )` |
-| [`document\config\toml_string_at`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L97) | `TOML_EXTERN toml_datum_t toml_string_at ( const toml_array_t * arr , int idx )` |
-| [`document\config\toml_string_in`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L112) | `TOML_EXTERN toml_datum_t toml_string_in ( const toml_table_t * arr , const char * key )` |
-| [`document\config\toml_table_at`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L104) | `TOML_EXTERN toml_table_t * toml_table_at ( const toml_array_t * arr , int idx )` |
-| [`document\config\toml_table_in`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L123) | `TOML_EXTERN toml_table_t * toml_table_in ( const toml_table_t * tab , const char * key )` |
-| [`document\config\toml_table_key`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L151) | `TOML_EXTERN const char * toml_table_key ( const toml_table_t * tab )` |
-| [`document\config\toml_table_narr`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L145) | `TOML_EXTERN int toml_table_narr ( const toml_table_t * tab )` |
-| [`document\config\toml_table_nkval`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L142) | `TOML_EXTERN int toml_table_nkval ( const toml_table_t * tab )` |
-| [`document\config\toml_table_ntab`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L148) | `TOML_EXTERN int toml_table_ntab ( const toml_table_t * tab )` |
-| [`document\config\toml_timestamp_at`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L101) | `TOML_EXTERN toml_datum_t toml_timestamp_at ( const toml_array_t * arr , int idx )` |
-| [`document\config\toml_timestamp_in`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L118) | `TOML_EXTERN toml_datum_t toml_timestamp_in ( const toml_table_t * arr , const char * key )` |
-| [`document\config\toml_ucs_to_utf8`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L157) | `TOML_EXTERN int toml_ucs_to_utf8 ( int64_t code , char buf [ 6 ] )` |
-| [`document\config\toml_utf8_to_ucs`](../../third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L156) | `TOML_EXTERN int toml_utf8_to_ucs ( const char * orig , int len , int64_t * ret )` |
-
-<a id="library-text-hash-extra-inih"></a>
-## inih
-
-Разбор INI с синхронным обработчиком записей и указанием первой некорректной строки.
-
-[Справка библиотеки](../../docs/core_catalog/bindings/text_hash_extra_inih.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/text_hash_extra_inih.lm3) · [Каталог операций](../../docs/core_catalog/catalog/text_hash_extra_inih.lmx)
-
-### Пример
+<a id="example-capi_1117ef09b39579e4"></a>
+### Пример: `document\config\ini_parse_string`
 
 Разбор [app] и следующего незакрытого заголовка [broken с проверкой номера ошибочной строки 2.
 
@@ -226,30 +62,164 @@ Examples:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `arg_string` | A NUL-terminated input containing the exact bytes \[app\], newline, \[broken, newline. |
-| `arg_handler` | An admitted synchronous ini\_handler compatible with the selected INI\_HANDLER\_LINENO profile; it returns success immediately for any valid callback. |
-| `arg_user` | A valid fixture-owned callback context, or an admitted null pointer if the handler ignores user. |
+| `arg_string` | Вход с завершающим NUL и точными байтами: `[app]`, перевод строки, `[broken`, перевод строки. |
+| `arg_handler` | Допустимый синхронный `ini_handler`, совместимый с выбранным профилем `INI_HANDLER_LINENO`. Для каждого корректного обращения callback немедленно возвращает успех. |
+| `arg_user` | Корректный контекст callback, принадлежащий примеру, либо допустимый нулевой указатель, если обработчик игнорирует `user`. |
 
 Условия примера:
 
-- The malformed second line lacks '\]'; this oracle does not depend on whether bare key names are permitted.
-- The callback is a C-callable synchronous computation and does not wait for an asynchronous Message result.
-- The input and callback context are borrowed for the parse. Copy any strings the handler needs to retain beyond its invocation.
+- В некорректной второй строке отсутствует `]`; ожидаемый результат не зависит от того, допускаются ли имена ключей без значений.
+- Callback вызывается нативной функцией и завершается синхронно, без ожидания асинхронного результата Message.
+- Вход и контекст callback заимствуются на время разбора. Строки, которые обработчик сохраняет после возврата, нужно скопировать.
 
 В проверке примера ожидается: `2`.
 
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/text_hash_extra_inih.help.lmx)
+[Пример и проверка результата](../../docs/core_catalog/bindings/text_hash_extra_inih.help.lmx)
 
-### Операции
+<a id="purpose-lookup"></a>
+## Поиск и преобразование значений
 
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
+- [`document\config\toml_array_at`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L42)
+- [`document\config\toml_array_type`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L47)
+- [`document\config\toml_bool_at`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L48)
+- [`document\config\toml_double_at`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L50)
+- [`document\config\toml_int_at`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L53)
+- [`document\config\toml_key_exists`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L55)
+- [`document\config\toml_raw_at`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L59)
+- [`document\config\toml_string_at`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L68)
+- [`document\config\toml_table_at`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L70)
+- [`document\config\toml_timestamp_at`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L76)
+- [`document\config\yaml_alias_event_initialize`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L45) — Создать событие `ALIAS`.
+- [`document\config\yaml_document_get_node`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L53) — Получить узел документа YAML.
+- [`document\config\yaml_document_get_root_node`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L54) — Получить корневой узел документа YAML.
+- [`document\config\yaml_get_max_nest_level`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L74) — Получить максимальную глубину вложенности.
+- [`document\config\yaml_get_version`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L75) — Получить числа версии библиотеки.
+- [`document\config\yaml_get_version_string`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L76) — Получить версию библиотеки строкой.
 
-| Операция | Краткая справка и сигнатура C |
+<a id="example-capi_1a91736824a0826b"></a>
+### Пример: `document\config\yaml_get_max_nest_level`
+
+Чтение стандартного предела вложенности parser.
+
+```lmx
+Examples:
+    usage:
+        @BridgeData\CallRequest: request
+        required: request
+        return: @BridgeData\CallResult
+        run:
+            throws: BridgeLowerError
+            @BridgeData\CallRequest: activeRequest request
+            return: C99Calls_documents_libyaml\capi_1a91736824a0826b(request := activeRequest)
+```
+
+Условия примера:
+
+- Выполните пример в новом контексте библиотеки до первого вызова `yaml_set_max_nest_level`.
+- Перед извлечением примитивного результата требуется точный ABI знакового `int`, возвращаемого `YAML_DECLARE(int)`.
+
+В проверке примера ожидается: `1000`.
+
+[Пример и проверка результата](../../docs/core_catalog/bindings/documents_libyaml.help.lmx)
+
+<a id="purpose-update"></a>
+## Изменение и запись
+
+- [`document\config\toml_set_memutil`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L67)
+- [`document\config\yaml_document_add_mapping`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L46) — Создать узел `MAPPING` и присоединить его к документу.
+- [`document\config\yaml_document_add_scalar`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L47) — Создать узел `SCALAR` и присоединить его к документу.
+- [`document\config\yaml_document_add_sequence`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L48) — Создать узел `SEQUENCE` и присоединить его к документу.
+- [`document\config\yaml_document_delete`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L51) — Удалить документ YAML и все его узлы.
+- [`document\config\yaml_emitter_delete`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L58)
+- [`document\config\yaml_emitter_dump`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L59) — Вывести документ YAML.
+- [`document\config\yaml_emitter_set_break`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L64) — Задать предпочтительный вид перевода строки.
+- [`document\config\yaml_emitter_set_canonical`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L65) — Включить или отключить канонический формат вывода по спецификации YAML.
+- [`document\config\yaml_emitter_set_encoding`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L66) — Задать кодировку вывода.
+- [`document\config\yaml_emitter_set_indent`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L67) — Задать шаг отступа.
+- [`document\config\yaml_emitter_set_output`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L68) — Задать обработчик вывода.
+- [`document\config\yaml_emitter_set_output_file`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L69) — Задать файл для записи.
+- [`document\config\yaml_emitter_set_output_string`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L70) — Задать строковый буфер для вывода.
+- [`document\config\yaml_emitter_set_unicode`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L71) — Разрешить или запретить неэкранированные символы за пределами ASCII.
+- [`document\config\yaml_emitter_set_width`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L72) — Задать предпочтительную ширину строки; −1 снимает ограничение.
+- [`document\config\yaml_event_delete`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L73) — Освободить память объекта события.
+- [`document\config\yaml_set_max_nest_level`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L92) — Задать максимальную глубину вложенности.
+- [`document\config\yaml_token_delete`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L95) — Освободить память объекта токена.
+
+<a id="purpose-structure"></a>
+## Объекты, массивы и ресурсы
+
+- [`document\config\toml_array_in`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L43)
+- [`document\config\toml_array_key`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L44)
+- [`document\config\toml_array_kind`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L45)
+- [`document\config\toml_array_nelem`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L46)
+- [`document\config\toml_bool_in`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L49)
+- [`document\config\toml_double_in`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L51)
+- [`document\config\toml_free`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L52)
+- [`document\config\toml_int_in`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L54)
+- [`document\config\toml_key_in`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L56)
+- [`document\config\toml_raw_in`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L60)
+- [`document\config\toml_rtob`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L61)
+- [`document\config\toml_rtod`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L62)
+- [`document\config\toml_rtod_ex`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L63)
+- [`document\config\toml_rtoi`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L64)
+- [`document\config\toml_rtos`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L65)
+- [`document\config\toml_rtots`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L66)
+- [`document\config\toml_string_in`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L69)
+- [`document\config\toml_table_in`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L71)
+- [`document\config\toml_table_key`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L72)
+- [`document\config\toml_table_narr`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L73)
+- [`document\config\toml_table_nkval`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L74)
+- [`document\config\toml_table_ntab`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L75)
+- [`document\config\toml_timestamp_in`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L77)
+- [`document\config\toml_ucs_to_utf8`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L78)
+- [`document\config\toml_utf8_to_ucs`](../../docs/core_catalog/catalog/documents_tomlc99.lmx#L79)
+- [`document\config\yaml_document_append_mapping_pair`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L49) — Добавить пару ключ–значение в узел `MAPPING`.
+- [`document\config\yaml_document_append_sequence_item`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L50) — Добавить элемент в узел `SEQUENCE`.
+- [`document\config\yaml_document_end_event_initialize`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L52) — Создать событие `DOCUMENT-END`.
+- [`document\config\yaml_document_initialize`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L55) — Создать документ YAML.
+- [`document\config\yaml_document_start_event_initialize`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L56) — Создать событие `DOCUMENT-START`.
+- [`document\config\yaml_emitter_close`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L57) — Завершить поток YAML.
+- [`document\config\yaml_emitter_emit`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L60)
+- [`document\config\yaml_emitter_flush`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L61) — Вывести накопленные символы.
+- [`document\config\yaml_emitter_initialize`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L62)
+- [`document\config\yaml_emitter_open`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L63) — Начать поток YAML.
+- [`document\config\yaml_mapping_end_event_initialize`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L77) — Создать событие `MAPPING-END`.
+- [`document\config\yaml_mapping_start_event_initialize`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L78) — Создать событие `MAPPING-START`.
+- [`document\config\yaml_scalar_event_initialize`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L89) — Создать событие `SCALAR`.
+- [`document\config\yaml_sequence_end_event_initialize`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L90) — Создать событие `SEQUENCE-END`.
+- [`document\config\yaml_sequence_start_event_initialize`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L91) — Создать событие `SEQUENCE-START`.
+- [`document\config\yaml_stream_end_event_initialize`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L93) — Создать событие `STREAM-END`.
+- [`document\config\yaml_stream_start_event_initialize`](../../docs/core_catalog/catalog/documents_libyaml.lmx#L94) — Создать событие `STREAM-START`.
+
+<a id="example-capi_f17a05b71ce615c8"></a>
+### Пример: `document\config\toml_array_nelem`
+
+Подсчёт трёх элементов в values = [1, 2, 3].
+
+```lmx
+Examples:
+    usage:
+        @BridgeData\CallRequest: request
+        required: request
+        return: @BridgeData\CallResult
+        run:
+            throws: BridgeLowerError
+            @BridgeData\CallRequest: activeRequest request
+            return: C99Calls_documents_tomlc99\capi_f17a05b71ce615c8(request := activeRequest)
+```
+
+Подготовленный request содержит следующие нативные аргументы:
+
+| Аргумент | Значение и смысл |
 | --- | --- |
-| [`document\config\ini_parse`](../../third_party/lmx_c99_compact/vendor/inih/ini.h#L82) | `INI_API int ini_parse ( const char * filename , ini_handler handler , void * user )` |
-| [`document\config\ini_parse_file`](../../third_party/lmx_c99_compact/vendor/inih/ini.h#L86) | `INI_API int ini_parse_file ( FILE * file , ini_handler handler , void * user )` |
-| [`document\config\ini_parse_stream`](../../third_party/lmx_c99_compact/vendor/inih/ini.h#L91) | `INI_API int ini_parse_stream ( ini_reader reader , void * stream , ini_handler handler , void * user )` |
-| [`document\config\ini_parse_string`](../../third_party/lmx_c99_compact/vendor/inih/ini.h#L97) | `INI_API int ini_parse_string ( const char * string , ini_handler handler , void * user )` |
-| [`document\config\ini_parse_string_length`](../../third_party/lmx_c99_compact/vendor/inih/ini.h#L102) | `INI_API int ini_parse_string_length ( const char * string , size_t length , ini_handler handler , void * user )` |
+| `arr` | Ненулевой `toml_array_t`, полученный через `toml_array_in(root, "values")` после успешного разбора `values = [1, 2, 3]`. |
+
+Условия примера:
+
+- Разобранный корень должен жить до завершения вызова. Освободите его через `toml_free`, когда все заимствованные массивы перестанут использоваться.
+
+В проверке примера ожидается: `3`.
+
+[Пример и проверка результата](../../docs/core_catalog/bindings/documents_tomlc99.help.lmx)
 
 [Все группы операторов](../operators.ru.md)

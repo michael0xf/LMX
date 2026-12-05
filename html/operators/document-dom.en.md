@@ -4,15 +4,144 @@
 
 Group: `document\dom`.
 
-## Libraries and sections
+[Library help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) · [Operation catalog](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx)
 
-The operation lists are on the following pages; every entry retains the same group prefix.
+## Operations by purpose
 
 | Section | Operations |
 | --- | ---: |
-| [libdom — dom/core/attr.h … libdom/bindings/xml/xmlparser.h](document-dom--netsurf-extra-libdom--01.en.md) | 242 |
-| [libdom — dom/html/html_area_element.h … dom/html/html_legend_element.h](document-dom--netsurf-extra-libdom--02.en.md) | 249 |
-| [libdom — dom/html/html_li_element.h … dom/html/html_tablecol_element.h](document-dom--netsurf-extra-libdom--03.en.md) | 243 |
-| [libdom — dom/html/html_tablerow_element.h … dom/walk.h](document-dom--netsurf-extra-libdom--04.en.md) | 56 |
+| [Documents and page structure](document-dom--document.en.md) | 122 |
+| [Nodes and elements](document-dom--nodes.en.md) | 153 |
+| [Forms and input controls](document-dom--forms.en.md) | 141 |
+| [Tables](document-dom--tables.en.md) | 103 |
+| [Links, images and embedded objects](document-dom--links-media.en.md) | 197 |
+
+## Contents
+
+- [Tree construction from text](#purpose-parsing)
+- [Attributes and namespaces](#purpose-attributes)
+- [Strings and collections](#purpose-strings)
+- [Events](#purpose-events)
+
+<a id="purpose-parsing"></a>
+## Tree construction from text
+
+- [`document\dom\dom_hubbub_fragment_parser_create`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1143)
+- [`document\dom\dom_hubbub_parser_completed`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1144)
+- [`document\dom\dom_hubbub_parser_create`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1145)
+- [`document\dom\dom_hubbub_parser_destroy`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1146)
+- [`document\dom\dom_hubbub_parser_get_encoding`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1147)
+- [`document\dom\dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1148)
+- [`document\dom\dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1149)
+- [`document\dom\dom_hubbub_parser_pause`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1150) — Set the Parse pause state.
+- [`document\dom\dom_xml_parser_completed`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1389)
+- [`document\dom\dom_xml_parser_create`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1390)
+- [`document\dom\dom_xml_parser_destroy`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1391)
+- [`document\dom\dom_xml_parser_parse_chunk`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1392)
+
+<a id="purpose-attributes"></a>
+## Attributes and namespaces
+
+- [`document\dom\dom_attr_get_bool`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L229)
+- [`document\dom\dom_attr_get_integer`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L230)
+- [`document\dom\dom_attr_get_name`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L233)
+- [`document\dom\dom_attr_get_schema_type_info`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L239)
+- [`document\dom\dom_attr_get_short`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L240)
+- [`document\dom\dom_attr_get_specified`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L243)
+- [`document\dom\dom_attr_get_type`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L244)
+- [`document\dom\dom_attr_get_value`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L247)
+- [`document\dom\dom_attr_is_id`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L250)
+- [`document\dom\dom_attr_mark_readonly`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L251)
+- [`document\dom\dom_attr_set_bool`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L252)
+- [`document\dom\dom_attr_set_integer`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L253)
+- [`document\dom\dom_attr_set_short`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L254)
+- [`document\dom\dom_attr_set_value`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L257)
+- [`document\dom\dom_namespace_finalise`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1207)
+
+<a id="purpose-strings"></a>
+## Strings and collections
+
+- [`document\dom\dom_html_collection_get_length`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L611)
+- [`document\dom\dom_html_collection_item`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L612)
+- [`document\dom\dom_html_collection_named_item`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L613)
+- [`document\dom\dom_html_collection_ref`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L614)
+- [`document\dom\dom_html_collection_unref`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L615)
+- [`document\dom\dom_string_at`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1332)
+- [`document\dom\dom_string_byte_length`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1333)
+- [`document\dom\dom_string_caseless_isequal`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1334)
+- [`document\dom\dom_string_caseless_lwc_isequal`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1335)
+- [`document\dom\dom_string_concat`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1336)
+- [`document\dom\dom_string_create`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1337)
+- [`document\dom\dom_string_create_interned`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1338)
+- [`document\dom\dom_string_data`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1339) — Get the raw character data of the dom_string.
+- [`document\dom\dom_string_destroy`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1340)
+- [`document\dom\dom_string_hash`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1341)
+- [`document\dom\dom_string_index`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1342)
+- [`document\dom\dom_string_insert`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1343)
+- [`document\dom\dom_string_intern`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1344)
+- [`document\dom\dom_string_isequal`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1345)
+- [`document\dom\dom_string_length`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1346)
+- [`document\dom\dom_string_lwc_isequal`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1347)
+- [`document\dom\dom_string_ref`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1348)
+- [`document\dom\dom_string_replace`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1349)
+- [`document\dom\dom_string_rindex`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1350)
+- [`document\dom\dom_string_substr`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1351)
+- [`document\dom\dom_string_tolower`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1352)
+- [`document\dom\dom_string_toupper`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1353)
+- [`document\dom\dom_string_unref`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1354)
+- [`document\dom\dom_tokenlist_add`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1370)
+- [`document\dom\dom_tokenlist_contains`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1371)
+- [`document\dom\dom_tokenlist_create`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1372)
+- [`document\dom\dom_tokenlist_get_length`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1373)
+- [`document\dom\dom_tokenlist_get_value`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1374)
+- [`document\dom\dom_tokenlist_ref`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1376)
+- [`document\dom\dom_tokenlist_remove`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1377)
+- [`document\dom\dom_tokenlist_set_value`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1378)
+- [`document\dom\dom_tokenlist_unref`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1379)
+
+<a id="example-capi_faf6f2a2f9a6c60e"></a>
+### Example: `document\dom\dom_string_byte_length`
+
+The DOM string containing ASCII LMX has byte length 3.
+
+```lmx
+Examples:
+    usage:
+        @BridgeData\CallRequest: request
+        required: request
+        return: @BridgeData\CallResult
+        run:
+            throws: BridgeLowerError
+            @BridgeData\CallRequest: activeRequest request
+            return: C99Calls_netsurf_extra_libdom\capi_faf6f2a2f9a6c60e(request := activeRequest)
+```
+
+The prepared request contains these native arguments:
+
+| Argument | Value and meaning |
+| --- | --- |
+| `str` | Live dom_string created successfully from the three bytes L,M,X with an explicit length of 3. |
+
+Conditions of this example:
+
+- Keep the string reference live and release it with dom_string_unref after the call; byte count is distinct from character count.
+
+The example check expects: `3`.
+
+[Example and result check](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx)
+
+<a id="purpose-events"></a>
+## Events
+
+- [`document\dom\dom_event_listener_create`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L487)
+- [`document\dom\dom_event_listener_ref`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L488)
+- [`document\dom\dom_event_listener_unref`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L489)
+- [`document\dom\dom_event_target_add_event_listener`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L496)
+- [`document\dom\dom_event_target_add_event_listener_ns`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L498)
+- [`document\dom\dom_event_target_dispatch_event`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L500)
+- [`document\dom\dom_event_target_remove_event_listener`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L502)
+- [`document\dom\dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L504)
+- [`document\dom\dom_html_script_element_get_event`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L967)
+- [`document\dom\dom_html_script_element_set_event`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L976)
 
 [All operator groups](../operators.en.md)

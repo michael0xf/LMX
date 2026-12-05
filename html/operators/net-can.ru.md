@@ -4,14 +4,54 @@
 
 Группа: `net\can`.
 
-<a id="library-control-extra-libcanard"></a>
-## libcanard
-
-Транспорт Cyphal/CAN и версионированные типы данных с явными подписками, временем жизни передач и аллокаторами. Вычисление CRC не требует шины или объекта транспорта.
-
 [Справка библиотеки](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/control_extra_libcanard.lm3) · [Каталог операций](../../docs/core_catalog/catalog/control_extra_libcanard.lmx)
 
-### Пример
+## Содержание
+
+- [Кадры и передача](#purpose-frames)
+- [Фильтры и адресация](#purpose-filters)
+- [Каналы и параметры](#purpose-connection)
+
+<a id="purpose-frames"></a>
+## Кадры и передача
+
+- [`net\can\canard_ingest_frame`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L46)
+
+<a id="purpose-filters"></a>
+## Фильтры и адресация
+
+- [`net\can\canard_set_node_id`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L57)
+
+<a id="purpose-connection"></a>
+## Каналы и параметры
+
+- [`net\can\canard_destroy`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L44)
+- [`net\can\canard_find_subscription`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L45)
+- [`net\can\canard_kind_version`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L47)
+- [`net\can\canard_new`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L48)
+- [`net\can\canard_pending_ifaces`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L49)
+- [`net\can\canard_poll`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L50)
+- [`net\can\canard_publish_13b`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L51)
+- [`net\can\canard_publish_16b`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L52)
+- [`net\can\canard_refcount_dec`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L53)
+- [`net\can\canard_refcount_inc`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L54)
+- [`net\can\canard_request`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L55)
+- [`net\can\canard_respond`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L56)
+- [`net\can\canard_subscribe_13b`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L58)
+- [`net\can\canard_subscribe_16b`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L59)
+- [`net\can\canard_subscribe_request`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L60)
+- [`net\can\canard_subscribe_response`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L61)
+- [`net\can\canard_unsubscribe`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L62)
+- [`net\can\canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L63)
+- [`net\can\canard_v0_publish`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L64)
+- [`net\can\canard_v0_request`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L65)
+- [`net\can\canard_v0_respond`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L66)
+- [`net\can\canard_v0_subscribe`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L67)
+- [`net\can\canard_v0_subscribe_request`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L68)
+- [`net\can\canard_v0_subscribe_response`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L69)
+
+<a id="example-capi_15f79afcd27ddaef"></a>
+### Пример: `net\can\canard_v0_crc_seed_from_data_type_signature`
 
 Вычисление начального CRC v0 для нулевой 64-битной сигнатуры типа.
 
@@ -31,43 +71,10 @@ Examples:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `data_type_signature` | `0` — Unsigned 64-bit data-type signature. |
+| `data_type_signature` | `0` — Беззнаковая 64-битная сигнатура типа данных. |
 
 В проверке примера ожидается: `12606`.
 
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx)
-
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`net\can\canard_destroy`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L402) | `void canard_destroy ( canard_t * const self )` |
-| [`net\can\canard_find_subscription`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L542) | `canard_subscription_t * canard_find_subscription ( const canard_t * const self , const canard_kind_t kind , const uint16_t port_id )` |
-| [`net\can\canard_ingest_frame`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L429) | `bool canard_ingest_frame ( canard_t * const self , const canard_us_t timestamp , const uint_least8_t iface_index , const uint32_t extended_can_id , const canard_bytes_t can_data )` |
-| [`net\can\canard_kind_version`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L107) | `static inline uint_least8_t canard_kind_version ( const canard_kind_t kind )` |
-| [`net\can\canard_new`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L391) | `bool canard_new ( canard_t * const self , const canard_vtable_t * const vtable , const canard_mem_set_t memory , const uint_least8_t iface_bitmap , const size_t tx_queue_capacity , const uint64_t prng_seed , const size_t filter_count )` |
-| [`net\can\canard_pending_ifaces`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L420) | `uint_least8_t canard_pending_ifaces ( const canard_t * const self )` |
-| [`net\can\canard_poll`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L417) | `void canard_poll ( canard_t * const self , const uint_least8_t tx_ready_iface_bitmap )` |
-| [`net\can\canard_publish_13b`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L465) | `bool canard_publish_13b ( canard_t * const self , const canard_us_t deadline , const uint_least8_t iface_bitmap , const canard_prio_t priority , const uint16_t subject_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )` |
-| [`net\can\canard_publish_16b`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L457) | `bool canard_publish_16b ( canard_t * const self , const canard_us_t deadline , const uint_least8_t iface_bitmap , const canard_prio_t priority , const uint16_t subject_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )` |
-| [`net\can\canard_refcount_dec`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L442) | `void canard_refcount_dec ( canard_t * const self , const canard_bytes_t obj )` |
-| [`net\can\canard_refcount_inc`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L438) | `void canard_refcount_inc ( const canard_bytes_t obj )` |
-| [`net\can\canard_request`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L475) | `bool canard_request ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint16_t service_id , const uint_least8_t server_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )` |
-| [`net\can\canard_respond`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L485) | `bool canard_respond ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint16_t service_id , const uint_least8_t client_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )` |
-| [`net\can\canard_set_node_id`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L409) | `bool canard_set_node_id ( canard_t * const self , const uint_least8_t node_id )` |
-| [`net\can\canard_subscribe_13b`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L510) | `canard_subscription_t * canard_subscribe_13b ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t subject_id , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )` |
-| [`net\can\canard_subscribe_16b`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L504) | `canard_subscription_t * canard_subscribe_16b ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t subject_id , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )` |
-| [`net\can\canard_subscribe_request`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L523) | `canard_subscription_t * canard_subscribe_request ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t service_id , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )` |
-| [`net\can\canard_subscribe_response`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L534) | `canard_subscription_t * canard_subscribe_response ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t service_id , const size_t extent , const canard_subscription_vtable_t * const vtable )` |
-| [`net\can\canard_unsubscribe`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L548) | `void canard_unsubscribe ( canard_t * const self , canard_subscription_t * const subscription )` |
-| [`net\can\canard_v0_crc_seed_from_data_type_signature`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L657) | `uint16_t canard_v0_crc_seed_from_data_type_signature ( const uint64_t data_type_signature )` |
-| [`net\can\canard_v0_publish`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L587) | `bool canard_v0_publish ( canard_t * const self , const canard_us_t deadline , const uint_least8_t iface_bitmap , const canard_prio_t priority , const uint16_t data_type_id , const uint16_t crc_seed , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )` |
-| [`net\can\canard_v0_request`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L599) | `bool canard_v0_request ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint_least8_t data_type_id , const uint16_t crc_seed , const uint_least8_t server_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )` |
-| [`net\can\canard_v0_respond`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L611) | `bool canard_v0_respond ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint_least8_t data_type_id , const uint16_t crc_seed , const uint_least8_t client_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )` |
-| [`net\can\canard_v0_subscribe`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L625) | `canard_subscription_t * canard_v0_subscribe ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )` |
-| [`net\can\canard_v0_subscribe_request`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L636) | `canard_subscription_t * canard_v0_subscribe_request ( canard_t * const self , canard_subscription_t * const subscription , const uint_least8_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )` |
-| [`net\can\canard_v0_subscribe_response`](../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L648) | `canard_subscription_t * canard_v0_subscribe_response ( canard_t * const self , canard_subscription_t * const subscription , const uint_least8_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_subscription_vtable_t * const vtable )` |
+[Пример и проверка результата](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx)
 
 [Все группы операторов](../operators.ru.md)

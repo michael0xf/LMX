@@ -20,5 +20,3 @@ The runtime can switch on the fly between two execution modes for the same code:
 Unlike traditional languages, where brevity comes at the cost of control, LMX combines the expressiveness of dynamic languages with the rigor of systems languages. With explicit contracts, a type system, and pervasive low-level operations — such as taking an address (@) — LMX code across a set of 23 basic GoF patterns is, on average, 11.7% shorter than Python code without type annotations:
 
 [Comparative examples of design pattern implementations in LMX](patterns.en.md)
-
-[Project documents](catalog.html?lang=en)

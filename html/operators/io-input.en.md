@@ -4,290 +4,274 @@
 
 Group: `io\input`.
 
-<a id="library-platform-extra-sdl3"></a>
-## SDL3
-
-SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities.
-
 [Library help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) · [Operation catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx)
 
-### Operations
+## Contents
 
-The first column gives the catalog path; the declaration describes the C interface.
+- [Keyboard](#purpose-keyboard)
+- [Mouse and cursor](#purpose-mouse)
+- [Gamepads and joysticks](#purpose-gamepad)
+- [Touch and pen input](#purpose-touch)
+- [Haptic feedback](#purpose-haptic)
+- [Events and input devices](#purpose-events)
 
-#### `SDL3/SDL_events.h`
+<a id="purpose-keyboard"></a>
+## Keyboard
 
-| Operation | Reference and C signature |
-| --- | --- |
-| [`io\input\SDL_AddEventWatch`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1514) | Add a callback to be triggered when an event is added to the event queue. `extern SDL_DECLSPEC bool SDLCALL SDL_AddEventWatch ( SDL_EventFilter filter , void * userdata )` |
-| [`io\input\SDL_EventEnabled`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1579) | Query the state of processing events by type. `extern SDL_DECLSPEC bool SDLCALL SDL_EventEnabled ( Uint32 type )` |
-| [`io\input\SDL_FilterEvents`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1551) | Run a specific filter function on the current event queue, removing any events for which the filter returns false. `extern SDL_DECLSPEC void SDLCALL SDL_FilterEvents ( SDL_EventFilter filter , void * userdata )` |
-| [`io\input\SDL_FlushEvent`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1232) | Clear events of a specific type from the event queue. `extern SDL_DECLSPEC void SDLCALL SDL_FlushEvent ( Uint32 type )` |
-| [`io\input\SDL_FlushEvents`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1259) | Clear events of a range of types from the event queue. `extern SDL_DECLSPEC void SDLCALL SDL_FlushEvents ( Uint32 minType , Uint32 maxType )` |
-| [`io\input\SDL_GetEventDescription`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1643) | Generate an English description of an event. `extern SDL_DECLSPEC int SDLCALL SDL_GetEventDescription ( const SDL_Event * event , char * buf , int buflen )` |
-| [`io\input\SDL_GetEventFilter`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1482) | Query the current event filter. `extern SDL_DECLSPEC bool SDLCALL SDL_GetEventFilter ( SDL_EventFilter * filter , void * * userdata )` |
-| [`io\input\SDL_GetWindowFromEvent`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1611) | Get window associated with an event. `extern SDL_DECLSPEC SDL_Window * SDLCALL SDL_GetWindowFromEvent ( const SDL_Event * event )` |
-| [`io\input\SDL_HasEvent`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1183) | Check for the existence of a certain event type in the event queue. `extern SDL_DECLSPEC bool SDLCALL SDL_HasEvent ( Uint32 type )` |
-| [`io\input\SDL_HasEvents`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1204) | Check for the existence of certain event types in the event queue. `extern SDL_DECLSPEC bool SDLCALL SDL_HasEvents ( Uint32 minType , Uint32 maxType )` |
-| [`io\input\SDL_PeepEvents`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1164) | `extern SDL_DECLSPEC int SDLCALL SDL_PeepEvents ( SDL_Event * events , int numevents , SDL_EventAction action , Uint32 minType , Uint32 maxType )` |
-| [`io\input\SDL_PollEvent`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1310) | Poll for currently pending events. `extern SDL_DECLSPEC bool SDLCALL SDL_PollEvent ( SDL_Event * event )` |
-| [`io\input\SDL_PumpEvents`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1106) | Pump the event loop, gathering events from the input devices. `extern SDL_DECLSPEC void SDLCALL SDL_PumpEvents ( void )` |
-| [`io\input\SDL_PushEvent`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1398) | Add an event to the event queue. `extern SDL_DECLSPEC bool SDLCALL SDL_PushEvent ( SDL_Event * event )` |
-| [`io\input\SDL_RegisterEvents`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1595) | Allocate a set of user-defined events, and return the beginning event number for that set of events. `extern SDL_DECLSPEC Uint32 SDLCALL SDL_RegisterEvents ( int numevents )` |
-| [`io\input\SDL_RemoveEventWatch`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1531) | Remove an event watch callback added with SDL\_AddEventWatch(). `extern SDL_DECLSPEC void SDLCALL SDL_RemoveEventWatch ( SDL_EventFilter filter , void * userdata )` |
-| [`io\input\SDL_SetEventEnabled`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1565) | Set the state of processing events by type. `extern SDL_DECLSPEC void SDLCALL SDL_SetEventEnabled ( Uint32 type , bool enabled )` |
-| [`io\input\SDL_SetEventFilter`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1463) | Set up a filter to process all events before they are added to the internal event queue. `extern SDL_DECLSPEC void SDLCALL SDL_SetEventFilter ( SDL_EventFilter filter , void * userdata )` |
-| [`io\input\SDL_WaitEvent`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1334) | Wait indefinitely for the next available event. `extern SDL_DECLSPEC bool SDLCALL SDL_WaitEvent ( SDL_Event * event )` |
-| [`io\input\SDL_WaitEventTimeout`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1364) | Wait until the specified timeout (in milliseconds) for the next available event. `extern SDL_DECLSPEC bool SDLCALL SDL_WaitEventTimeout ( SDL_Event * event , Sint32 timeoutMS )` |
+- [`io\input\SDL_ClearComposition`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4741) — Dismiss the composition window/IME without disabling the subsystem.
+- [`io\input\SDL_GetKeyFromName`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5213) — Get a key code from a human-readable name.
+- [`io\input\SDL_GetKeyFromScancode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5214) — Get the key code corresponding to the given scancode according to the current keyboard layout.
+- [`io\input\SDL_GetKeyName`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5215) — Get a human-readable name for a key.
+- [`io\input\SDL_GetKeyboardFocus`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5216) — Query the window which currently has keyboard focus.
+- [`io\input\SDL_GetKeyboardNameForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5217) — Get the name of a keyboard.
+- [`io\input\SDL_GetKeyboardState`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5218) — Get a snapshot of the current state of the keyboard.
+- [`io\input\SDL_GetKeyboards`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5219) — Get a list of currently connected keyboards.
+- [`io\input\SDL_GetModState`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5227) — Get the current key modifier state for the keyboard.
+- [`io\input\SDL_GetScancodeFromKey`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5308) — Get the scancode corresponding to the given key code according to the current keyboard layout.
+- [`io\input\SDL_GetScancodeFromName`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5309) — Get a scancode from a human-readable name.
+- [`io\input\SDL_GetScancodeName`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5310) — Get a human-readable name for a scancode.
+- [`io\input\SDL_GetTextInputArea`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5341) — Get the area used to type Unicode text input.
+- [`io\input\SDL_HasKeyboard`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5447)
+- [`io\input\SDL_HasScreenKeyboardSupport`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5462) — Check whether the platform has screen keyboard support.
+- [`io\input\SDL_ResetKeyboard`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5830) — Clear the state of the keyboard.
+- [`io\input\SDL_ScreenKeyboardShown`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5859) — Check whether the screen keyboard is shown for given window.
+- [`io\input\SDL_SetModState`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5946) — Set the current key modifier state for the keyboard.
+- [`io\input\SDL_SetScancodeName`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5964) — Set a human-readable name for a scancode.
+- [`io\input\SDL_SetTextInputArea`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5975) — Set the area used to type Unicode text input.
+- [`io\input\SDL_StartTextInput`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6036) — Start accepting Unicode text input events in a window.
+- [`io\input\SDL_StartTextInputWithProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6037) — Start accepting Unicode text input events in a window, with properties describing the input.
+- [`io\input\SDL_StopTextInput`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6043) — Stop receiving any text input events in a window.
+- [`io\input\SDL_TextInputActive`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6077) — Check whether or not Unicode text input events are enabled for a window.
 
-#### `SDL3/SDL_gamepad.h`
+<a id="purpose-mouse"></a>
+## Mouse and cursor
 
-| Operation | Reference and C signature |
-| --- | --- |
-| [`io\input\SDL_AddGamepadMapping`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L347) | Add support for gamepads that SDL is unaware of or change the binding of an existing gamepad. `extern SDL_DECLSPEC int SDLCALL SDL_AddGamepadMapping ( const char * mapping )` |
-| [`io\input\SDL_AddGamepadMappingsFromFile`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L421) | Load a set of gamepad mappings from a file. `extern SDL_DECLSPEC int SDLCALL SDL_AddGamepadMappingsFromFile ( const char * file )` |
-| [`io\input\SDL_AddGamepadMappingsFromIO`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L387) | Load a set of gamepad mappings from an SDL\_IOStream. `extern SDL_DECLSPEC int SDLCALL SDL_AddGamepadMappingsFromIO ( SDL_IOStream * src , bool closeio )` |
-| [`io\input\SDL_CloseGamepad`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1617) | Close a gamepad previously opened with SDL\_OpenGamepad(). `extern SDL_DECLSPEC void SDLCALL SDL_CloseGamepad ( SDL_Gamepad * gamepad )` |
-| [`io\input\SDL_GamepadConnected`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1068) | Check if a gamepad has been opened and is currently connected. `extern SDL_DECLSPEC bool SDLCALL SDL_GamepadConnected ( SDL_Gamepad * gamepad )` |
-| [`io\input\SDL_GamepadEventsEnabled`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1123) | Query the state of gamepad event processing. `extern SDL_DECLSPEC bool SDLCALL SDL_GamepadEventsEnabled ( void )` |
-| [`io\input\SDL_GamepadHasAxis`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1247) | Query whether a gamepad has a given axis. `extern SDL_DECLSPEC bool SDLCALL SDL_GamepadHasAxis ( SDL_Gamepad * gamepad , SDL_GamepadAxis axis )` |
-| [`io\input\SDL_GamepadHasButton`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1329) | Query whether a gamepad has a given button. `extern SDL_DECLSPEC bool SDLCALL SDL_GamepadHasButton ( SDL_Gamepad * gamepad , SDL_GamepadButton button )` |
-| [`io\input\SDL_GamepadHasSensor`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1447) | `extern SDL_DECLSPEC bool SDLCALL SDL_GamepadHasSensor ( SDL_Gamepad * gamepad , SDL_SensorType type )` |
-| [`io\input\SDL_GamepadSensorEnabled`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1480) | Query whether sensor data reporting is enabled for a gamepad. `extern SDL_DECLSPEC bool SDLCALL SDL_GamepadSensorEnabled ( SDL_Gamepad * gamepad , SDL_SensorType type )` |
-| [`io\input\SDL_GetGamepadAppleSFSymbolsNameForAxis`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1648) | `extern SDL_DECLSPEC const char * SDLCALL SDL_GetGamepadAppleSFSymbolsNameForAxis ( SDL_Gamepad * gamepad , SDL_GamepadAxis axis )` |
-| [`io\input\SDL_GetGamepadAppleSFSymbolsNameForButton`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1633) | `extern SDL_DECLSPEC const char * SDLCALL SDL_GetGamepadAppleSFSymbolsNameForButton ( SDL_Gamepad * gamepad , SDL_GamepadButton button )` |
-| [`io\input\SDL_GetGamepadAxis`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1275) | Get the current state of an axis control on a gamepad. `extern SDL_DECLSPEC Sint16 SDLCALL SDL_GetGamepadAxis ( SDL_Gamepad * gamepad , SDL_GamepadAxis axis )` |
-| [`io\input\SDL_GetGamepadAxisFromString`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1212) | Convert a string into SDL\_GamepadAxis enum. `extern SDL_DECLSPEC SDL_GamepadAxis SDLCALL SDL_GetGamepadAxisFromString ( const char * str )` |
-| [`io\input\SDL_GetGamepadBindings`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1139) | Get the SDL joystick layer bindings for a gamepad. `extern SDL_DECLSPEC SDL_GamepadBinding * * SDLCALL SDL_GetGamepadBindings ( SDL_Gamepad * gamepad , int * count )` |
-| [`io\input\SDL_GetGamepadButton`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1345) | Get the current state of a button on a gamepad. `extern SDL_DECLSPEC bool SDLCALL SDL_GetGamepadButton ( SDL_Gamepad * gamepad , SDL_GamepadButton button )` |
-| [`io\input\SDL_GetGamepadButtonFromString`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1295) | Convert a string into an SDL\_GamepadButton enum. `extern SDL_DECLSPEC SDL_GamepadButton SDLCALL SDL_GetGamepadButtonFromString ( const char * str )` |
-| [`io\input\SDL_GetGamepadButtonLabel`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1375) | Get the label of a button on a gamepad. `extern SDL_DECLSPEC SDL_GamepadButtonLabel SDLCALL SDL_GetGamepadButtonLabel ( SDL_Gamepad * gamepad , SDL_GamepadButton button )` |
-| [`io\input\SDL_GetGamepadButtonLabelForType`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1360) | Get the label of a button on a gamepad. `extern SDL_DECLSPEC SDL_GamepadButtonLabel SDLCALL SDL_GetGamepadButtonLabelForType ( SDL_GamepadType type , SDL_GamepadButton button )` |
-| [`io\input\SDL_GetGamepadConnectionState`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1032) | Get the connection state of a gamepad. `extern SDL_DECLSPEC SDL_JoystickConnectionState SDLCALL SDL_GetGamepadConnectionState ( SDL_Gamepad * gamepad )` |
-| [`io\input\SDL_GetGamepadFirmwareVersion`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L989) | Get the firmware version of an opened gamepad, if available. `extern SDL_DECLSPEC Uint16 SDLCALL SDL_GetGamepadFirmwareVersion ( SDL_Gamepad * gamepad )` |
-| [`io\input\SDL_GetGamepadFromID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L768) | Get the SDL\_Gamepad associated with a joystick instance ID, if it has been opened. `extern SDL_DECLSPEC SDL_Gamepad * SDLCALL SDL_GetGamepadFromID ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_GetGamepadFromPlayerIndex`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L783) | Get the SDL\_Gamepad associated with a player index. `extern SDL_DECLSPEC SDL_Gamepad * SDLCALL SDL_GetGamepadFromPlayerIndex ( int player_index )` |
-| [`io\input\SDL_GetGamepadGUIDForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L627) | Get the implementation-dependent GUID of a gamepad. `extern SDL_DECLSPEC SDL_GUID SDLCALL SDL_GetGamepadGUIDForID ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_GetGamepadID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L832) | Get the instance ID of an opened gamepad. `extern SDL_DECLSPEC SDL_JoystickID SDLCALL SDL_GetGamepadID ( SDL_Gamepad * gamepad )` |
-| [`io\input\SDL_GetGamepadJoystick`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1090) | Get the underlying joystick from a gamepad. `extern SDL_DECLSPEC SDL_Joystick * SDLCALL SDL_GetGamepadJoystick ( SDL_Gamepad * gamepad )` |
-| [`io\input\SDL_GetGamepadMapping`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L489) | Get the current mapping of a gamepad. `extern SDL_DECLSPEC char * SDLCALL SDL_GetGamepadMapping ( SDL_Gamepad * gamepad )` |
-| [`io\input\SDL_GetGamepadMappingForGUID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L468) | Get the gamepad mapping string for a given GUID. `extern SDL_DECLSPEC char * SDLCALL SDL_GetGamepadMappingForGUID ( SDL_GUID guid )` |
-| [`io\input\SDL_GetGamepadMappingForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L738) | Get the mapping of a gamepad. `extern SDL_DECLSPEC char * SDLCALL SDL_GetGamepadMappingForID ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_GetGamepadMappings`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L451) | Get the current gamepad mappings. `extern SDL_DECLSPEC char * * SDLCALL SDL_GetGamepadMappings ( int * count )` |
-| [`io\input\SDL_GetGamepadName`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L848) | Get the implementation-dependent name for an opened gamepad. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetGamepadName ( SDL_Gamepad * gamepad )` |
-| [`io\input\SDL_GetGamepadNameForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L574) | Get the implementation dependent name of a gamepad. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetGamepadNameForID ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_GetGamepadPath`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L864) | Get the implementation-dependent path for an opened gamepad. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetGamepadPath ( SDL_Gamepad * gamepad )` |
-| [`io\input\SDL_GetGamepadPathForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L592) | Get the implementation dependent path of a gamepad. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetGamepadPathForID ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_GetGamepadPlayerIndex`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L910) | Get the player index of an opened gamepad. `extern SDL_DECLSPEC int SDLCALL SDL_GetGamepadPlayerIndex ( SDL_Gamepad * gamepad )` |
-| [`io\input\SDL_GetGamepadPlayerIndexForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L609) | Get the player index of a gamepad. `extern SDL_DECLSPEC int SDLCALL SDL_GetGamepadPlayerIndexForID ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_GetGamepadPowerInfo`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1054) | Get the battery state of a gamepad. `extern SDL_DECLSPEC SDL_PowerState SDLCALL SDL_GetGamepadPowerInfo ( SDL_Gamepad * gamepad , int * percent )` |
-| [`io\input\SDL_GetGamepadProduct`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L959) | Get the USB product ID of an opened gamepad, if available. `extern SDL_DECLSPEC Uint16 SDLCALL SDL_GetGamepadProduct ( SDL_Gamepad * gamepad )` |
-| [`io\input\SDL_GetGamepadProductForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L665) | Get the USB product ID of a gamepad, if available. `extern SDL_DECLSPEC Uint16 SDLCALL SDL_GetGamepadProductForID ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_GetGamepadProductVersion`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L975) | Get the product version of an opened gamepad, if available. `extern SDL_DECLSPEC Uint16 SDLCALL SDL_GetGamepadProductVersion ( SDL_Gamepad * gamepad )` |
-| [`io\input\SDL_GetGamepadProductVersionForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L684) | Get the product version of a gamepad, if available. `extern SDL_DECLSPEC Uint16 SDLCALL SDL_GetGamepadProductVersionForID ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_GetGamepadProperties`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L812) | Get the properties associated with an opened gamepad. `extern SDL_DECLSPEC SDL_PropertiesID SDLCALL SDL_GetGamepadProperties ( SDL_Gamepad * gamepad )` |
-| [`io\input\SDL_GetGamepadSensorData`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1512) | Get the current state of a gamepad sensor. `extern SDL_DECLSPEC bool SDLCALL SDL_GetGamepadSensorData ( SDL_Gamepad * gamepad , SDL_SensorType type , float * data , int num_values )` |
-| [`io\input\SDL_GetGamepadSensorDataRate`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1493) | Get the data rate (number of events per second) of a gamepad sensor. `extern SDL_DECLSPEC float SDLCALL SDL_GetGamepadSensorDataRate ( SDL_Gamepad * gamepad , SDL_SensorType type )` |
-| [`io\input\SDL_GetGamepadSerial`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1003) | Get the serial number of an opened gamepad, if available. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetGamepadSerial ( SDL_Gamepad * gamepad )` |
-| [`io\input\SDL_GetGamepadSteamHandle`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1018) | Get the Steam Input handle of an opened gamepad, if available. `extern SDL_DECLSPEC Uint64 SDLCALL SDL_GetGamepadSteamHandle ( SDL_Gamepad * gamepad )` |
-| [`io\input\SDL_GetGamepadStringForAxis`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1228) | Convert from an SDL\_GamepadAxis enum to a string. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetGamepadStringForAxis ( SDL_GamepadAxis axis )` |
-| [`io\input\SDL_GetGamepadStringForButton`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1311) | Convert from an SDL\_GamepadButton enum to a string. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetGamepadStringForButton ( SDL_GamepadButton button )` |
-| [`io\input\SDL_GetGamepadStringForType`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1188) | Convert from an SDL\_GamepadType enum to a string. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetGamepadStringForType ( SDL_GamepadType type )` |
-| [`io\input\SDL_GetGamepadTouchpadFinger`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1430) | Get the current state of a finger on a touchpad on a gamepad. `extern SDL_DECLSPEC bool SDLCALL SDL_GetGamepadTouchpadFinger ( SDL_Gamepad * gamepad , int touchpad , int finger , bool * down , float * x , float * y , float * pressure )` |
-| [`io\input\SDL_GetGamepadType`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L879) | Get the type of an opened gamepad. `extern SDL_DECLSPEC SDL_GamepadType SDLCALL SDL_GetGamepadType ( SDL_Gamepad * gamepad )` |
-| [`io\input\SDL_GetGamepadTypeForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L702) | Get the type of a gamepad. `extern SDL_DECLSPEC SDL_GamepadType SDLCALL SDL_GetGamepadTypeForID ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_GetGamepadTypeFromString`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1172) | Convert a string into SDL\_GamepadType enum. `extern SDL_DECLSPEC SDL_GamepadType SDLCALL SDL_GetGamepadTypeFromString ( const char * str )` |
-| [`io\input\SDL_GetGamepadVendor`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L943) | Get the USB vendor ID of an opened gamepad, if available. `extern SDL_DECLSPEC Uint16 SDLCALL SDL_GetGamepadVendor ( SDL_Gamepad * gamepad )` |
-| [`io\input\SDL_GetGamepadVendorForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L646) | Get the USB vendor ID of a gamepad, if available. `extern SDL_DECLSPEC Uint16 SDLCALL SDL_GetGamepadVendorForID ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_GetGamepads`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L540) | Get a list of currently connected gamepads. `extern SDL_DECLSPEC SDL_JoystickID * SDLCALL SDL_GetGamepads ( int * count )` |
-| [`io\input\SDL_GetNumGamepadTouchpadFingers`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1406) | Get the number of supported simultaneous fingers on a touchpad on a game gamepad. `extern SDL_DECLSPEC int SDLCALL SDL_GetNumGamepadTouchpadFingers ( SDL_Gamepad * gamepad , int touchpad )` |
-| [`io\input\SDL_GetNumGamepadTouchpads`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1389) | Get the number of touchpads on a gamepad. `extern SDL_DECLSPEC int SDLCALL SDL_GetNumGamepadTouchpads ( SDL_Gamepad * gamepad )` |
-| [`io\input\SDL_GetRealGamepadType`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L894) | Get the type of an opened gamepad, ignoring any mapping override. `extern SDL_DECLSPEC SDL_GamepadType SDLCALL SDL_GetRealGamepadType ( SDL_Gamepad * gamepad )` |
-| [`io\input\SDL_GetRealGamepadTypeForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L720) | Get the type of a gamepad, ignoring any mapping override. `extern SDL_DECLSPEC SDL_GamepadType SDLCALL SDL_GetRealGamepadTypeForID ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_HasGamepad`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L522) | `extern SDL_DECLSPEC bool SDLCALL SDL_HasGamepad ( void )` |
-| [`io\input\SDL_IsGamepad`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L556) | Check if the given joystick is supported by the gamepad interface. `extern SDL_DECLSPEC bool SDLCALL SDL_IsGamepad ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_OpenGamepad`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L754) | Open a gamepad for use. `extern SDL_DECLSPEC SDL_Gamepad * SDLCALL SDL_OpenGamepad ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_ReloadGamepadMappings`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L435) | Reinitialize the SDL mapping database to its initial state. `extern SDL_DECLSPEC bool SDLCALL SDL_ReloadGamepadMappings ( void )` |
-| [`io\input\SDL_RumbleGamepad`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1536) | Start a rumble effect on a gamepad. `extern SDL_DECLSPEC bool SDLCALL SDL_RumbleGamepad ( SDL_Gamepad * gamepad , Uint16 low_frequency_rumble , Uint16 high_frequency_rumble , Uint32 duration_ms )` |
-| [`io\input\SDL_RumbleGamepadTriggers`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1566) | Start a rumble effect in the gamepad's triggers. `extern SDL_DECLSPEC bool SDLCALL SDL_RumbleGamepadTriggers ( SDL_Gamepad * gamepad , Uint16 left_rumble , Uint16 right_rumble , Uint32 duration_ms )` |
-| [`io\input\SDL_SendGamepadEffect`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1603) | Send a gamepad specific effect packet. `extern SDL_DECLSPEC bool SDLCALL SDL_SendGamepadEffect ( SDL_Gamepad * gamepad , const void * data , int size )` |
-| [`io\input\SDL_SetGamepadEventsEnabled`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1107) | Set the state of gamepad event processing. `extern SDL_DECLSPEC void SDLCALL SDL_SetGamepadEventsEnabled ( bool enabled )` |
-| [`io\input\SDL_SetGamepadLED`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1588) | Update a gamepad's LED color. `extern SDL_DECLSPEC bool SDLCALL SDL_SetGamepadLED ( SDL_Gamepad * gamepad , Uint8 red , Uint8 green , Uint8 blue )` |
-| [`io\input\SDL_SetGamepadMapping`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L509) | Set the current mapping of a joystick or gamepad. `extern SDL_DECLSPEC bool SDLCALL SDL_SetGamepadMapping ( SDL_JoystickID instance_id , const char * mapping )` |
-| [`io\input\SDL_SetGamepadPlayerIndex`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L927) | Set the player index of an opened gamepad. `extern SDL_DECLSPEC bool SDLCALL SDL_SetGamepadPlayerIndex ( SDL_Gamepad * gamepad , int player_index )` |
-| [`io\input\SDL_SetGamepadSensorEnabled`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1465) | Set whether data reporting for a gamepad sensor is enabled. `extern SDL_DECLSPEC bool SDLCALL SDL_SetGamepadSensorEnabled ( SDL_Gamepad * gamepad , SDL_SensorType type , bool enabled )` |
-| [`io\input\SDL_UpdateGamepads`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1152) | Manually pump gamepad updates if not using the loop. `extern SDL_DECLSPEC void SDLCALL SDL_UpdateGamepads ( void )` |
+- [`io\input\SDL_CaptureMouse`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4735) — Capture the mouse and to track input outside an SDL window.
+- [`io\input\SDL_CreateAnimatedCursor`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4781) — Create an animated color cursor.
+- [`io\input\SDL_CreateColorCursor`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4784) — Create a color cursor.
+- [`io\input\SDL_CreateCursor`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4787) — Create a cursor using the specified bitmap data and mask (in MSB format).
+- [`io\input\SDL_CreateSystemCursor`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4817) — Create a system cursor.
+- [`io\input\SDL_CursorVisible`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4833)
+- [`io\input\SDL_DestroyCursor`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4861) — Free a previously-created cursor.
+- [`io\input\SDL_GetCursor`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5082) — Get the active cursor.
+- [`io\input\SDL_GetDefaultCursor`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5089) — Get the default cursor.
+- [`io\input\SDL_GetGlobalMouseState`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5167) — Query the platform for the asynchronous mouse button state and the desktop-relative platform-cursor position.
+- [`io\input\SDL_GetMice`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5226) — Get a list of currently connected mice.
+- [`io\input\SDL_GetMouseFocus`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5228) — Get the window which currently has mouse focus.
+- [`io\input\SDL_GetMouseNameForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5229) — Get the name of a mouse.
+- [`io\input\SDL_GetMouseState`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5230) — Query SDL's cache for the synchronous mouse button state and the window-relative SDL-cursor position.
+- [`io\input\SDL_GetRelativeMouseState`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5281) — Query SDL's cache for the synchronous mouse button state and accumulated mouse delta since last call.
+- [`io\input\SDL_GetWindowRelativeMouseMode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5397) — Query whether relative mouse mode is enabled for a window.
+- [`io\input\SDL_HasMouse`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5451)
+- [`io\input\SDL_HideCursor`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5465)
+- [`io\input\SDL_IsMouseHaptic`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5509) — Query whether or not the current mouse has haptic capabilities.
+- [`io\input\SDL_OpenHapticFromMouse`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5652) — Try to open a haptic device from the current mouse.
+- [`io\input\SDL_SetCursor`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5902) — Set the active cursor.
+- [`io\input\SDL_SetRelativeMouseTransform`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5952) — Set a user-defined function by which to transform relative mouse inputs.
+- [`io\input\SDL_SetWindowRelativeMouseMode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6011) — Set relative mouse mode for a window.
+- [`io\input\SDL_ShowCursor`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6024)
+- [`io\input\SDL_WarpMouseGlobal`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6155) — Move the mouse to the given position in global screen space.
+- [`io\input\SDL_WarpMouseInWindow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6156) — Move the mouse cursor to the given position within the window.
 
-#### `SDL3/SDL_haptic.h`
+<a id="purpose-gamepad"></a>
+## Gamepads and joysticks
 
-| Operation | Reference and C signature |
-| --- | --- |
-| [`io\input\SDL_CloseHaptic`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1123) | Close a haptic device previously opened with SDL\_OpenHaptic(). `extern SDL_DECLSPEC void SDLCALL SDL_CloseHaptic ( SDL_Haptic * haptic )` |
-| [`io\input\SDL_CreateHapticEffect`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1216) | Create a new haptic effect on a specified device. `extern SDL_DECLSPEC SDL_HapticEffectID SDLCALL SDL_CreateHapticEffect ( SDL_Haptic * haptic , const SDL_HapticEffect * effect )` |
-| [`io\input\SDL_DestroyHapticEffect`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1292) | Destroy a haptic effect on the device. `extern SDL_DECLSPEC void SDLCALL SDL_DestroyHapticEffect ( SDL_Haptic * haptic , SDL_HapticEffectID effect )` |
-| [`io\input\SDL_GetHapticEffectStatus`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1308) | Get the status of the current effect on the specified haptic device. `extern SDL_DECLSPEC bool SDLCALL SDL_GetHapticEffectStatus ( SDL_Haptic * haptic , SDL_HapticEffectID effect )` |
-| [`io\input\SDL_GetHapticFeatures`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1171) | Get the haptic device's supported features in bitwise manner. `extern SDL_DECLSPEC Uint32 SDLCALL SDL_GetHapticFeatures ( SDL_Haptic * haptic )` |
-| [`io\input\SDL_GetHapticFromID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1029) | Get the SDL\_Haptic associated with an instance ID, if it has been opened. `extern SDL_DECLSPEC SDL_Haptic * SDLCALL SDL_GetHapticFromID ( SDL_HapticID instance_id )` |
-| [`io\input\SDL_GetHapticID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1040) | Get the instance ID of an opened haptic device. `extern SDL_DECLSPEC SDL_HapticID SDLCALL SDL_GetHapticID ( SDL_Haptic * haptic )` |
-| [`io\input\SDL_GetHapticName`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1054) | Get the implementation dependent name of a haptic device. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetHapticName ( SDL_Haptic * haptic )` |
-| [`io\input\SDL_GetHapticNameForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L992) | Get the implementation dependent name of a haptic device. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetHapticNameForID ( SDL_HapticID instance_id )` |
-| [`io\input\SDL_GetHaptics`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L975) | Get a list of currently connected haptic devices. `extern SDL_DECLSPEC SDL_HapticID * SDLCALL SDL_GetHaptics ( int * count )` |
-| [`io\input\SDL_GetMaxHapticEffects`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1141) | Get the number of effects a haptic device can store. `extern SDL_DECLSPEC int SDLCALL SDL_GetMaxHapticEffects ( SDL_Haptic * haptic )` |
-| [`io\input\SDL_GetMaxHapticEffectsPlaying`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1157) | Get the number of effects a haptic device can play at the same time. `extern SDL_DECLSPEC int SDLCALL SDL_GetMaxHapticEffectsPlaying ( SDL_Haptic * haptic )` |
-| [`io\input\SDL_GetNumHapticAxes`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1185) | Get the number of haptic axes the device has. `extern SDL_DECLSPEC int SDLCALL SDL_GetNumHapticAxes ( SDL_Haptic * haptic )` |
-| [`io\input\SDL_HapticEffectSupported`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1199) | Check to see if an effect is supported by a haptic device. `extern SDL_DECLSPEC bool SDLCALL SDL_HapticEffectSupported ( SDL_Haptic * haptic , const SDL_HapticEffect * effect )` |
-| [`io\input\SDL_HapticRumbleSupported`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1409) | Check whether rumble is supported on a haptic device. `extern SDL_DECLSPEC bool SDLCALL SDL_HapticRumbleSupported ( SDL_Haptic * haptic )` |
-| [`io\input\SDL_InitHapticRumble`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1424) | Initialize a haptic device for simple rumble playback. `extern SDL_DECLSPEC bool SDLCALL SDL_InitHapticRumble ( SDL_Haptic * haptic )` |
-| [`io\input\SDL_IsJoystickHaptic`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1090) | Query if a joystick has haptic features. `extern SDL_DECLSPEC bool SDLCALL SDL_IsJoystickHaptic ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_IsMouseHaptic`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1065) | Query whether or not the current mouse has haptic capabilities. `extern SDL_DECLSPEC bool SDLCALL SDL_IsMouseHaptic ( void )` |
-| [`io\input\SDL_OpenHaptic`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1017) | Open a haptic device for use. `extern SDL_DECLSPEC SDL_Haptic * SDLCALL SDL_OpenHaptic ( SDL_HapticID instance_id )` |
-| [`io\input\SDL_OpenHapticFromJoystick`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1112) | Open a haptic device for use from a joystick device. `extern SDL_DECLSPEC SDL_Haptic * SDLCALL SDL_OpenHapticFromJoystick ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_OpenHapticFromMouse`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1078) | Try to open a haptic device from the current mouse. `extern SDL_DECLSPEC SDL_Haptic * SDLCALL SDL_OpenHapticFromMouse ( void )` |
-| [`io\input\SDL_PauseHaptic`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1368) | Pause a haptic device. `extern SDL_DECLSPEC bool SDLCALL SDL_PauseHaptic ( SDL_Haptic * haptic )` |
-| [`io\input\SDL_PlayHapticRumble`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1440) | Run a simple rumble effect on a haptic device. `extern SDL_DECLSPEC bool SDLCALL SDL_PlayHapticRumble ( SDL_Haptic * haptic , float strength , Uint32 length )` |
-| [`io\input\SDL_ResumeHaptic`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1383) | Resume a haptic device. `extern SDL_DECLSPEC bool SDLCALL SDL_ResumeHaptic ( SDL_Haptic * haptic )` |
-| [`io\input\SDL_RunHapticEffect`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1262) | Run the haptic effect on its associated haptic device. `extern SDL_DECLSPEC bool SDLCALL SDL_RunHapticEffect ( SDL_Haptic * haptic , SDL_HapticEffectID effect , Uint32 iterations )` |
-| [`io\input\SDL_SetHapticAutocenter`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1349) | Set the global autocenter of the device. `extern SDL_DECLSPEC bool SDLCALL SDL_SetHapticAutocenter ( SDL_Haptic * haptic , int autocenter )` |
-| [`io\input\SDL_SetHapticGain`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1330) | Set the global gain of the specified haptic device. `extern SDL_DECLSPEC bool SDLCALL SDL_SetHapticGain ( SDL_Haptic * haptic , int gain )` |
-| [`io\input\SDL_StopHapticEffect`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1277) | Stop the haptic effect on its associated haptic device. `extern SDL_DECLSPEC bool SDLCALL SDL_StopHapticEffect ( SDL_Haptic * haptic , SDL_HapticEffectID effect )` |
-| [`io\input\SDL_StopHapticEffects`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1397) | Stop all the currently playing effects on a haptic device. `extern SDL_DECLSPEC bool SDLCALL SDL_StopHapticEffects ( SDL_Haptic * haptic )` |
-| [`io\input\SDL_StopHapticRumble`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1453) | Stop the simple rumble on a haptic device. `extern SDL_DECLSPEC bool SDLCALL SDL_StopHapticRumble ( SDL_Haptic * haptic )` |
-| [`io\input\SDL_UpdateHapticEffect`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1238) | Update the properties of an effect. `extern SDL_DECLSPEC bool SDLCALL SDL_UpdateHapticEffect ( SDL_Haptic * haptic , SDL_HapticEffectID effect , const SDL_HapticEffect * data )` |
+- [`io\input\SDL_AddGamepadMapping`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4638) — Add support for gamepads that SDL is unaware of or change the binding of an existing gamepad.
+- [`io\input\SDL_AddGamepadMappingsFromFile`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4639) — Load a set of gamepad mappings from a file.
+- [`io\input\SDL_AddGamepadMappingsFromIO`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4640) — Load a set of gamepad mappings from an SDL_IOStream.
+- [`io\input\SDL_AttachVirtualJoystick`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4680) — Attach a new virtual joystick.
+- [`io\input\SDL_CloseGamepad`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4751) — Close a gamepad previously opened with SDL_OpenGamepad().
+- [`io\input\SDL_CloseJoystick`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4754) — Close a joystick previously opened with SDL_OpenJoystick().
+- [`io\input\SDL_DetachVirtualJoystick`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4879) — Detach a virtual joystick.
+- [`io\input\SDL_GamepadConnected`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5013) — Check if a gamepad has been opened and is currently connected.
+- [`io\input\SDL_GamepadEventsEnabled`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5014) — Query the state of gamepad event processing.
+- [`io\input\SDL_GamepadHasAxis`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5015) — Query whether a gamepad has a given axis.
+- [`io\input\SDL_GamepadHasButton`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5016) — Query whether a gamepad has a given button.
+- [`io\input\SDL_GamepadHasSensor`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5017)
+- [`io\input\SDL_GamepadSensorEnabled`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5018) — Query whether sensor data reporting is enabled for a gamepad.
+- [`io\input\SDL_GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5121)
+- [`io\input\SDL_GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5122)
+- [`io\input\SDL_GetGamepadAxis`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5123) — Get the current state of an axis control on a gamepad.
+- [`io\input\SDL_GetGamepadAxisFromString`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5124) — Convert a string into SDL_GamepadAxis enum.
+- [`io\input\SDL_GetGamepadBindings`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5125) — Get the SDL joystick layer bindings for a gamepad.
+- [`io\input\SDL_GetGamepadButton`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5126) — Get the current state of a button on a gamepad.
+- [`io\input\SDL_GetGamepadButtonFromString`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5127) — Convert a string into an SDL_GamepadButton enum.
+- [`io\input\SDL_GetGamepadButtonLabel`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5128) — Get the label of a button on a gamepad.
+- [`io\input\SDL_GetGamepadButtonLabelForType`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5129) — Get the label of a button on a gamepad.
+- [`io\input\SDL_GetGamepadConnectionState`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5130) — Get the connection state of a gamepad.
+- [`io\input\SDL_GetGamepadFirmwareVersion`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5131) — Get the firmware version of an opened gamepad, if available.
+- [`io\input\SDL_GetGamepadFromID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5132) — Get the SDL_Gamepad associated with a joystick instance ID, if it has been opened.
+- [`io\input\SDL_GetGamepadFromPlayerIndex`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5133) — Get the SDL_Gamepad associated with a player index.
+- [`io\input\SDL_GetGamepadGUIDForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5134) — Get the implementation-dependent GUID of a gamepad.
+- [`io\input\SDL_GetGamepadID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5135) — Get the instance ID of an opened gamepad.
+- [`io\input\SDL_GetGamepadJoystick`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5136) — Get the underlying joystick from a gamepad.
+- [`io\input\SDL_GetGamepadMapping`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5137) — Get the current mapping of a gamepad.
+- [`io\input\SDL_GetGamepadMappingForGUID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5138) — Get the gamepad mapping string for a given GUID.
+- [`io\input\SDL_GetGamepadMappingForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5139) — Get the mapping of a gamepad.
+- [`io\input\SDL_GetGamepadMappings`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5140) — Get the current gamepad mappings.
+- [`io\input\SDL_GetGamepadName`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5141) — Get the implementation-dependent name for an opened gamepad.
+- [`io\input\SDL_GetGamepadNameForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5142) — Get the implementation dependent name of a gamepad.
+- [`io\input\SDL_GetGamepadPath`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5143) — Get the implementation-dependent path for an opened gamepad.
+- [`io\input\SDL_GetGamepadPathForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5144) — Get the implementation dependent path of a gamepad.
+- [`io\input\SDL_GetGamepadPlayerIndex`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5145) — Get the player index of an opened gamepad.
+- [`io\input\SDL_GetGamepadPlayerIndexForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5146) — Get the player index of a gamepad.
+- [`io\input\SDL_GetGamepadPowerInfo`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5147) — Get the battery state of a gamepad.
+- [`io\input\SDL_GetGamepadProduct`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5148) — Get the USB product ID of an opened gamepad, if available.
+- [`io\input\SDL_GetGamepadProductForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5149) — Get the USB product ID of a gamepad, if available.
+- [`io\input\SDL_GetGamepadProductVersion`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5150) — Get the product version of an opened gamepad, if available.
+- [`io\input\SDL_GetGamepadProductVersionForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5151) — Get the product version of a gamepad, if available.
+- [`io\input\SDL_GetGamepadProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5152) — Get the properties associated with an opened gamepad.
+- [`io\input\SDL_GetGamepadSensorData`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5153) — Get the current state of a gamepad sensor.
+- [`io\input\SDL_GetGamepadSensorDataRate`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5154) — Get the data rate (number of events per second) of a gamepad sensor.
+- [`io\input\SDL_GetGamepadSerial`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5155) — Get the serial number of an opened gamepad, if available.
+- [`io\input\SDL_GetGamepadSteamHandle`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5156) — Get the Steam Input handle of an opened gamepad, if available.
+- [`io\input\SDL_GetGamepadStringForAxis`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5157) — Convert from an SDL_GamepadAxis enum to a string.
+- [`io\input\SDL_GetGamepadStringForButton`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5158) — Convert from an SDL_GamepadButton enum to a string.
+- [`io\input\SDL_GetGamepadStringForType`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5159) — Convert from an SDL_GamepadType enum to a string.
+- [`io\input\SDL_GetGamepadTouchpadFinger`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5160) — Get the current state of a finger on a touchpad on a gamepad.
+- [`io\input\SDL_GetGamepadType`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5161) — Get the type of an opened gamepad.
+- [`io\input\SDL_GetGamepadTypeForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5162) — Get the type of a gamepad.
+- [`io\input\SDL_GetGamepadTypeFromString`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5163) — Convert a string into SDL_GamepadType enum.
+- [`io\input\SDL_GetGamepadVendor`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5164) — Get the USB vendor ID of an opened gamepad, if available.
+- [`io\input\SDL_GetGamepadVendorForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5165) — Get the USB vendor ID of a gamepad, if available.
+- [`io\input\SDL_GetGamepads`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5166) — Get a list of currently connected gamepads.
+- [`io\input\SDL_GetJoystickAxis`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5182) — Get the current state of an axis control on a joystick.
+- [`io\input\SDL_GetJoystickAxisInitialState`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5183) — Get the initial state of an axis control on a joystick.
+- [`io\input\SDL_GetJoystickBall`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5184) — Get the ball axis change since the last poll.
+- [`io\input\SDL_GetJoystickButton`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5185) — Get the current state of a button on a joystick.
+- [`io\input\SDL_GetJoystickConnectionState`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5186) — Get the connection state of a joystick.
+- [`io\input\SDL_GetJoystickFirmwareVersion`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5187) — Get the firmware version of an opened joystick, if available.
+- [`io\input\SDL_GetJoystickFromID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5188) — Get the SDL_Joystick associated with an instance ID, if it has been opened.
+- [`io\input\SDL_GetJoystickFromPlayerIndex`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5189) — Get the SDL_Joystick associated with a player index.
+- [`io\input\SDL_GetJoystickGUID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5190) — Get the implementation-dependent GUID for the joystick.
+- [`io\input\SDL_GetJoystickGUIDForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5191) — Get the implementation-dependent GUID of a joystick.
+- [`io\input\SDL_GetJoystickGUIDInfo`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5192) — Get the device information encoded in a SDL_GUID structure.
+- [`io\input\SDL_GetJoystickHat`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5193) — Get the current state of a POV hat on a joystick.
+- [`io\input\SDL_GetJoystickID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5194) — Get the instance ID of an opened joystick.
+- [`io\input\SDL_GetJoystickName`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5195) — Get the implementation dependent name of a joystick.
+- [`io\input\SDL_GetJoystickNameForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5196) — Get the implementation dependent name of a joystick.
+- [`io\input\SDL_GetJoystickPath`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5197) — Get the implementation dependent path of a joystick.
+- [`io\input\SDL_GetJoystickPathForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5198) — Get the implementation dependent path of a joystick.
+- [`io\input\SDL_GetJoystickPlayerIndex`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5199) — Get the player index of an opened joystick.
+- [`io\input\SDL_GetJoystickPlayerIndexForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5200) — Get the player index of a joystick.
+- [`io\input\SDL_GetJoystickPowerInfo`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5201) — Get the battery state of a joystick.
+- [`io\input\SDL_GetJoystickProduct`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5202) — Get the USB product ID of an opened joystick, if available.
+- [`io\input\SDL_GetJoystickProductForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5203) — Get the USB product ID of a joystick, if available.
+- [`io\input\SDL_GetJoystickProductVersion`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5204) — Get the product version of an opened joystick, if available.
+- [`io\input\SDL_GetJoystickProductVersionForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5205) — Get the product version of a joystick, if available.
+- [`io\input\SDL_GetJoystickProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5206) — Get the properties associated with a joystick.
+- [`io\input\SDL_GetJoystickSerial`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5207) — Get the serial number of an opened joystick, if available.
+- [`io\input\SDL_GetJoystickType`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5208) — Get the type of an opened joystick.
+- [`io\input\SDL_GetJoystickTypeForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5209) — Get the type of a joystick, if available.
+- [`io\input\SDL_GetJoystickVendor`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5210) — Get the USB vendor ID of an opened joystick, if available.
+- [`io\input\SDL_GetJoystickVendorForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5211) — Get the USB vendor ID of a joystick, if available.
+- [`io\input\SDL_GetJoysticks`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5212) — Get a list of currently connected joysticks.
+- [`io\input\SDL_GetNumGamepadTouchpadFingers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5236) — Get the number of supported simultaneous fingers on a touchpad on a game gamepad.
+- [`io\input\SDL_GetNumGamepadTouchpads`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5237) — Get the number of touchpads on a gamepad.
+- [`io\input\SDL_GetNumJoystickAxes`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5239) — Get the number of general axis controls on a joystick.
+- [`io\input\SDL_GetNumJoystickBalls`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5240) — Get the number of trackballs on a joystick.
+- [`io\input\SDL_GetNumJoystickButtons`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5241) — Get the number of buttons on a joystick.
+- [`io\input\SDL_GetNumJoystickHats`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5242) — Get the number of POV hats on a joystick.
+- [`io\input\SDL_GetRealGamepadType`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5270) — Get the type of an opened gamepad, ignoring any mapping override.
+- [`io\input\SDL_GetRealGamepadTypeForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5271) — Get the type of a gamepad, ignoring any mapping override.
+- [`io\input\SDL_HasGamepad`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5443)
+- [`io\input\SDL_HasJoystick`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5446)
+- [`io\input\SDL_IsGamepad`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5505) — Check if the given joystick is supported by the gamepad interface.
+- [`io\input\SDL_IsJoystickHaptic`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5506) — Query if a joystick has haptic features.
+- [`io\input\SDL_IsJoystickVirtual`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5507) — Query whether or not a joystick is virtual.
+- [`io\input\SDL_JoystickConnected`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5517) — Get the status of a specified joystick.
+- [`io\input\SDL_JoystickEventsEnabled`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5519) — Query the state of joystick event processing.
+- [`io\input\SDL_LockJoysticks`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5576) — Locking for atomic access to the joystick API.
+- [`io\input\SDL_OpenGamepad`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5649) — Open a gamepad for use.
+- [`io\input\SDL_OpenHapticFromJoystick`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5651) — Open a haptic device for use from a joystick device.
+- [`io\input\SDL_OpenJoystick`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5654) — Open a joystick for use.
+- [`io\input\SDL_ReloadGamepadMappings`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5755) — Reinitialize the SDL mapping database to its initial state.
+- [`io\input\SDL_RumbleGamepad`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5837) — Start a rumble effect on a gamepad.
+- [`io\input\SDL_RumbleGamepadTriggers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5838) — Start a rumble effect in the gamepad's triggers.
+- [`io\input\SDL_RumbleJoystick`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5839) — Start a rumble effect.
+- [`io\input\SDL_RumbleJoystickTriggers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5840) — Start a rumble effect in the joystick's triggers.
+- [`io\input\SDL_SendGamepadEffect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5869) — Send a gamepad specific effect packet.
+- [`io\input\SDL_SendJoystickEffect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5870) — Send a joystick specific effect packet.
+- [`io\input\SDL_SendJoystickVirtualSensorData`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5871) — Send a sensor update for an opened virtual joystick.
+- [`io\input\SDL_SetGamepadEventsEnabled`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5920) — Set the state of gamepad event processing.
+- [`io\input\SDL_SetGamepadLED`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5921) — Update a gamepad's LED color.
+- [`io\input\SDL_SetGamepadMapping`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5922) — Set the current mapping of a joystick or gamepad.
+- [`io\input\SDL_SetGamepadPlayerIndex`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5923) — Set the player index of an opened gamepad.
+- [`io\input\SDL_SetGamepadSensorEnabled`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5924) — Set whether data reporting for a gamepad sensor is enabled.
+- [`io\input\SDL_SetJoystickEventsEnabled`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5930) — Set the state of joystick event processing.
+- [`io\input\SDL_SetJoystickLED`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5931) — Update a joystick's LED color.
+- [`io\input\SDL_SetJoystickPlayerIndex`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5932) — Set the player index of an opened joystick.
+- [`io\input\SDL_SetJoystickVirtualAxis`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5933) — Set the state of an axis on an opened virtual joystick.
+- [`io\input\SDL_SetJoystickVirtualBall`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5934) — Generate ball motion on an opened virtual joystick.
+- [`io\input\SDL_SetJoystickVirtualButton`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5935) — Set the state of a button on an opened virtual joystick.
+- [`io\input\SDL_SetJoystickVirtualHat`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5936) — Set the state of a hat on an opened virtual joystick.
+- [`io\input\SDL_SetJoystickVirtualTouchpad`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5937) — Set touchpad finger state on an opened virtual joystick.
+- [`io\input\SDL_UnlockJoysticks`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6099) — Unlocking for atomic access to the joystick API.
+- [`io\input\SDL_UpdateGamepads`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6110) — Manually pump gamepad updates if not using the loop.
+- [`io\input\SDL_UpdateJoysticks`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6112) — Update the current state of the open joysticks.
 
-#### `SDL3/SDL_joystick.h`
+<a id="purpose-touch"></a>
+## Touch and pen input
 
-| Operation | Reference and C signature |
-| --- | --- |
-| [`io\input\SDL_AttachVirtualJoystick`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L539) | Attach a new virtual joystick. `extern SDL_DECLSPEC SDL_JoystickID SDLCALL SDL_AttachVirtualJoystick ( const SDL_VirtualJoystickDesc * desc )` |
-| [`io\input\SDL_CloseJoystick`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1340) | Close a joystick previously opened with SDL\_OpenJoystick(). `extern SDL_DECLSPEC void SDLCALL SDL_CloseJoystick ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_DetachVirtualJoystick`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L555) | Detach a virtual joystick. `extern SDL_DECLSPEC bool SDLCALL SDL_DetachVirtualJoystick ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_GetJoystickAxis`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1152) | Get the current state of an axis control on a joystick. `extern SDL_DECLSPEC Sint16 SDLCALL SDL_GetJoystickAxis ( SDL_Joystick * joystick , int axis )` |
-| [`io\input\SDL_GetJoystickAxisInitialState`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1170) | Get the initial state of an axis control on a joystick. `extern SDL_DECLSPEC bool SDLCALL SDL_GetJoystickAxisInitialState ( SDL_Joystick * joystick , int axis , Sint16 * state )` |
-| [`io\input\SDL_GetJoystickBall`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1193) | Get the ball axis change since the last poll. `extern SDL_DECLSPEC bool SDLCALL SDL_GetJoystickBall ( SDL_Joystick * joystick , int ball , int * dx , int * dy )` |
-| [`io\input\SDL_GetJoystickButton`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1236) | Get the current state of a button on a joystick. `extern SDL_DECLSPEC bool SDLCALL SDL_GetJoystickButton ( SDL_Joystick * joystick , int button )` |
-| [`io\input\SDL_GetJoystickConnectionState`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1354) | Get the connection state of a joystick. `extern SDL_DECLSPEC SDL_JoystickConnectionState SDLCALL SDL_GetJoystickConnectionState ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_GetJoystickFirmwareVersion`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L922) | Get the firmware version of an opened joystick, if available. `extern SDL_DECLSPEC Uint16 SDLCALL SDL_GetJoystickFirmwareVersion ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_GetJoystickFromID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L408) | Get the SDL\_Joystick associated with an instance ID, if it has been opened. `extern SDL_DECLSPEC SDL_Joystick * SDLCALL SDL_GetJoystickFromID ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_GetJoystickFromPlayerIndex`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L424) | Get the SDL\_Joystick associated with a player index. `extern SDL_DECLSPEC SDL_Joystick * SDLCALL SDL_GetJoystickFromPlayerIndex ( int player_index )` |
-| [`io\input\SDL_GetJoystickGUID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L859) | Get the implementation-dependent GUID for the joystick. `extern SDL_DECLSPEC SDL_GUID SDLCALL SDL_GetJoystickGUID ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_GetJoystickGUIDForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L301) | Get the implementation-dependent GUID of a joystick. `extern SDL_DECLSPEC SDL_GUID SDLCALL SDL_GetJoystickGUIDForID ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_GetJoystickGUIDInfo`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L972) | Get the device information encoded in a SDL\_GUID structure. `extern SDL_DECLSPEC void SDLCALL SDL_GetJoystickGUIDInfo ( SDL_GUID guid , Uint16 * vendor , Uint16 * product , Uint16 * version , Uint16 * crc16 )` |
-| [`io\input\SDL_GetJoystickHat`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1210) | Get the current state of a POV hat on a joystick. `extern SDL_DECLSPEC Uint8 SDLCALL SDL_GetJoystickHat ( SDL_Joystick * joystick , int hat )` |
-| [`io\input\SDL_GetJoystickID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L998) | Get the instance ID of an opened joystick. `extern SDL_DECLSPEC SDL_JoystickID SDLCALL SDL_GetJoystickID ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_GetJoystickName`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L791) | Get the implementation dependent name of a joystick. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetJoystickName ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_GetJoystickNameForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L248) | Get the implementation dependent name of a joystick. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetJoystickNameForID ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_GetJoystickPath`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L806) | Get the implementation dependent path of a joystick. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetJoystickPath ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_GetJoystickPathForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L266) | Get the implementation dependent path of a joystick. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetJoystickPathForID ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_GetJoystickPlayerIndex`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L823) | Get the player index of an opened joystick. `extern SDL_DECLSPEC int SDLCALL SDL_GetJoystickPlayerIndex ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_GetJoystickPlayerIndexForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L283) | Get the player index of a joystick. `extern SDL_DECLSPEC int SDLCALL SDL_GetJoystickPlayerIndexForID ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_GetJoystickPowerInfo`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1377) | Get the battery state of a joystick. `extern SDL_DECLSPEC SDL_PowerState SDLCALL SDL_GetJoystickPowerInfo ( SDL_Joystick * joystick , int * percent )` |
-| [`io\input\SDL_GetJoystickProduct`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L891) | Get the USB product ID of an opened joystick, if available. `extern SDL_DECLSPEC Uint16 SDLCALL SDL_GetJoystickProduct ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_GetJoystickProductForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L339) | Get the USB product ID of a joystick, if available. `extern SDL_DECLSPEC Uint16 SDLCALL SDL_GetJoystickProductForID ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_GetJoystickProductVersion`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L907) | Get the product version of an opened joystick, if available. `extern SDL_DECLSPEC Uint16 SDLCALL SDL_GetJoystickProductVersion ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_GetJoystickProductVersionForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L358) | Get the product version of a joystick, if available. `extern SDL_DECLSPEC Uint16 SDLCALL SDL_GetJoystickProductVersionForID ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_GetJoystickProperties`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L770) | Get the properties associated with a joystick. `extern SDL_DECLSPEC SDL_PropertiesID SDLCALL SDL_GetJoystickProperties ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_GetJoystickSerial`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L937) | Get the serial number of an opened joystick, if available. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetJoystickSerial ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_GetJoystickType`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L951) | Get the type of an opened joystick. `extern SDL_DECLSPEC SDL_JoystickType SDLCALL SDL_GetJoystickType ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_GetJoystickTypeForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L377) | Get the type of a joystick, if available. `extern SDL_DECLSPEC SDL_JoystickType SDLCALL SDL_GetJoystickTypeForID ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_GetJoystickVendor`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L875) | Get the USB vendor ID of an opened joystick, if available. `extern SDL_DECLSPEC Uint16 SDLCALL SDL_GetJoystickVendor ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_GetJoystickVendorForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L320) | Get the USB vendor ID of a joystick, if available. `extern SDL_DECLSPEC Uint16 SDLCALL SDL_GetJoystickVendorForID ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_GetJoysticks`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L230) | Get a list of currently connected joysticks. `extern SDL_DECLSPEC SDL_JoystickID * SDLCALL SDL_GetJoysticks ( int * count )` |
-| [`io\input\SDL_GetNumJoystickAxes`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1020) | Get the number of general axis controls on a joystick. `extern SDL_DECLSPEC int SDLCALL SDL_GetNumJoystickAxes ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_GetNumJoystickBalls`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1043) | Get the number of trackballs on a joystick. `extern SDL_DECLSPEC int SDLCALL SDL_GetNumJoystickBalls ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_GetNumJoystickButtons`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1079) | Get the number of buttons on a joystick. `extern SDL_DECLSPEC int SDLCALL SDL_GetNumJoystickButtons ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_GetNumJoystickHats`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1061) | Get the number of POV hats on a joystick. `extern SDL_DECLSPEC int SDLCALL SDL_GetNumJoystickHats ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_HasJoystick`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L212) | `extern SDL_DECLSPEC bool SDLCALL SDL_HasJoystick ( void )` |
-| [`io\input\SDL_IsJoystickVirtual`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L567) | Query whether or not a joystick is virtual. `extern SDL_DECLSPEC bool SDLCALL SDL_IsJoystickVirtual ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_JoystickConnected`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L985) | Get the status of a specified joystick. `extern SDL_DECLSPEC bool SDLCALL SDL_JoystickConnected ( SDL_Joystick * joystick )` |
-| [`io\input\SDL_JoystickEventsEnabled`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1114) | Query the state of joystick event processing. `extern SDL_DECLSPEC bool SDLCALL SDL_JoystickEventsEnabled ( void )` |
-| [`io\input\SDL_LockJoysticks`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L189) | Locking for atomic access to the joystick API. `extern SDL_DECLSPEC void SDLCALL SDL_LockJoysticks ( void ) SDL_ACQUIRE ( SDL_joystick_lock )` |
-| [`io\input\SDL_OpenJoystick`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L395) | Open a joystick for use. `extern SDL_DECLSPEC SDL_Joystick * SDLCALL SDL_OpenJoystick ( SDL_JoystickID instance_id )` |
-| [`io\input\SDL_RumbleJoystick`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1259) | Start a rumble effect. `extern SDL_DECLSPEC bool SDLCALL SDL_RumbleJoystick ( SDL_Joystick * joystick , Uint16 low_frequency_rumble , Uint16 high_frequency_rumble , Uint32 duration_ms )` |
-| [`io\input\SDL_RumbleJoystickTriggers`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1290) | Start a rumble effect in the joystick's triggers. `extern SDL_DECLSPEC bool SDLCALL SDL_RumbleJoystickTriggers ( SDL_Joystick * joystick , Uint16 left_rumble , Uint16 right_rumble , Uint32 duration_ms )` |
-| [`io\input\SDL_SendJoystickEffect`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1327) | Send a joystick specific effect packet. `extern SDL_DECLSPEC bool SDLCALL SDL_SendJoystickEffect ( SDL_Joystick * joystick , const void * data , int size )` |
-| [`io\input\SDL_SendJoystickVirtualSensorData`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L744) | Send a sensor update for an opened virtual joystick. `extern SDL_DECLSPEC bool SDLCALL SDL_SendJoystickVirtualSensorData ( SDL_Joystick * joystick , SDL_SensorType type , Uint64 sensor_timestamp , const float * data , int num_values )` |
-| [`io\input\SDL_SetJoystickEventsEnabled`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1097) | Set the state of joystick event processing. `extern SDL_DECLSPEC void SDLCALL SDL_SetJoystickEventsEnabled ( bool enabled )` |
-| [`io\input\SDL_SetJoystickLED`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1312) | Update a joystick's LED color. `extern SDL_DECLSPEC bool SDLCALL SDL_SetJoystickLED ( SDL_Joystick * joystick , Uint8 red , Uint8 green , Uint8 blue )` |
-| [`io\input\SDL_SetJoystickPlayerIndex`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L840) | Set the player index of an opened joystick. `extern SDL_DECLSPEC bool SDLCALL SDL_SetJoystickPlayerIndex ( SDL_Joystick * joystick , int player_index )` |
-| [`io\input\SDL_SetJoystickVirtualAxis`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L598) | Set the state of an axis on an opened virtual joystick. `extern SDL_DECLSPEC bool SDLCALL SDL_SetJoystickVirtualAxis ( SDL_Joystick * joystick , int axis , Sint16 value )` |
-| [`io\input\SDL_SetJoystickVirtualBall`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L626) | Generate ball motion on an opened virtual joystick. `extern SDL_DECLSPEC bool SDLCALL SDL_SetJoystickVirtualBall ( SDL_Joystick * joystick , int ball , Sint16 xrel , Sint16 yrel )` |
-| [`io\input\SDL_SetJoystickVirtualButton`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L653) | Set the state of a button on an opened virtual joystick. `extern SDL_DECLSPEC bool SDLCALL SDL_SetJoystickVirtualButton ( SDL_Joystick * joystick , int button , bool down )` |
-| [`io\input\SDL_SetJoystickVirtualHat`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L680) | Set the state of a hat on an opened virtual joystick. `extern SDL_DECLSPEC bool SDLCALL SDL_SetJoystickVirtualHat ( SDL_Joystick * joystick , int hat , Uint8 value )` |
-| [`io\input\SDL_SetJoystickVirtualTouchpad`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L714) | Set touchpad finger state on an opened virtual joystick. `extern SDL_DECLSPEC bool SDLCALL SDL_SetJoystickVirtualTouchpad ( SDL_Joystick * joystick , int touchpad , int finger , bool down , float x , float y , float pressure )` |
-| [`io\input\SDL_UnlockJoysticks`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L199) | Unlocking for atomic access to the joystick API. `extern SDL_DECLSPEC void SDLCALL SDL_UnlockJoysticks ( void ) SDL_RELEASE ( SDL_joystick_lock )` |
-| [`io\input\SDL_UpdateJoysticks`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1126) | Update the current state of the open joysticks. `extern SDL_DECLSPEC void SDLCALL SDL_UpdateJoysticks ( void )` |
+- [`io\input\SDL_GetPenDeviceType`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5249) — Get the device type of the given pen.
+- [`io\input\SDL_GetTouchDeviceName`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5357) — Get the touch device name as reported from the driver.
+- [`io\input\SDL_GetTouchDeviceType`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5358) — Get the type of the given touch device.
+- [`io\input\SDL_GetTouchDevices`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5359) — Get a list of registered touch devices.
+- [`io\input\SDL_GetTouchFingers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5360) — Get a list of active fingers for a given touch device.
+- [`io\input\SDL_OpenHaptic`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5650) — Open a haptic device for use.
 
-#### `SDL3/SDL_keyboard.h`
+<a id="purpose-haptic"></a>
+## Haptic feedback
 
-| Operation | Reference and C signature |
-| --- | --- |
-| [`io\input\SDL_ClearComposition`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L534) | Dismiss the composition window/IME without disabling the subsystem. `extern SDL_DECLSPEC bool SDLCALL SDL_ClearComposition ( SDL_Window * window )` |
-| [`io\input\SDL_GetKeyFromName`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L357) | Get a key code from a human-readable name. `extern SDL_DECLSPEC SDL_Keycode SDLCALL SDL_GetKeyFromName ( const char * name )` |
-| [`io\input\SDL_GetKeyFromScancode`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L238) | Get the key code corresponding to the given scancode according to the current keyboard layout. `extern SDL_DECLSPEC SDL_Keycode SDLCALL SDL_GetKeyFromScancode ( SDL_Scancode scancode , SDL_Keymod modstate , bool key_event )` |
-| [`io\input\SDL_GetKeyName`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L340) | Get a human-readable name for a key. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetKeyName ( SDL_Keycode key )` |
-| [`io\input\SDL_GetKeyboardFocus`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L126) | Query the window which currently has keyboard focus. `extern SDL_DECLSPEC SDL_Window * SDLCALL SDL_GetKeyboardFocus ( void )` |
-| [`io\input\SDL_GetKeyboardNameForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L115) | Get the name of a keyboard. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetKeyboardNameForID ( SDL_KeyboardID instance_id )` |
-| [`io\input\SDL_GetKeyboardState`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L166) | Get a snapshot of the current state of the keyboard. `extern SDL_DECLSPEC const bool * SDLCALL SDL_GetKeyboardState ( int * numkeys )` |
-| [`io\input\SDL_GetKeyboards`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L98) | Get a list of currently connected keyboards. `extern SDL_DECLSPEC SDL_KeyboardID * SDLCALL SDL_GetKeyboards ( int * count )` |
-| [`io\input\SDL_GetModState`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L193) | Get the current key modifier state for the keyboard. `extern SDL_DECLSPEC SDL_Keymod SDLCALL SDL_GetModState ( void )` |
-| [`io\input\SDL_GetScancodeFromKey`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L259) | Get the scancode corresponding to the given key code according to the current keyboard layout. `extern SDL_DECLSPEC SDL_Scancode SDLCALL SDL_GetScancodeFromKey ( SDL_Keycode key , SDL_Keymod * modstate )` |
-| [`io\input\SDL_GetScancodeFromName`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L320) | Get a scancode from a human-readable name. `extern SDL_DECLSPEC SDL_Scancode SDLCALL SDL_GetScancodeFromName ( const char * name )` |
-| [`io\input\SDL_GetScancodeName`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L303) | Get a human-readable name for a scancode. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetScancodeName ( SDL_Scancode scancode )` |
-| [`io\input\SDL_GetTextInputArea`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L578) | Get the area used to type Unicode text input. `extern SDL_DECLSPEC bool SDLCALL SDL_GetTextInputArea ( SDL_Window * window , SDL_Rect * rect , int * cursor )` |
-| [`io\input\SDL_HasKeyboard`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L75) | `extern SDL_DECLSPEC bool SDLCALL SDL_HasKeyboard ( void )` |
-| [`io\input\SDL_HasScreenKeyboardSupport`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L593) | Check whether the platform has screen keyboard support. `extern SDL_DECLSPEC bool SDLCALL SDL_HasScreenKeyboardSupport ( void )` |
-| [`io\input\SDL_ResetKeyboard`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L179) | Clear the state of the keyboard. `extern SDL_DECLSPEC void SDLCALL SDL_ResetKeyboard ( void )` |
-| [`io\input\SDL_ScreenKeyboardShown`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L607) | Check whether the screen keyboard is shown for given window. `extern SDL_DECLSPEC bool SDLCALL SDL_ScreenKeyboardShown ( SDL_Window * window )` |
-| [`io\input\SDL_SetModState`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L214) | Set the current key modifier state for the keyboard. `extern SDL_DECLSPEC void SDLCALL SDL_SetModState ( SDL_Keymod modstate )` |
-| [`io\input\SDL_SetScancodeName`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L277) | Set a human-readable name for a scancode. `extern SDL_DECLSPEC bool SDLCALL SDL_SetScancodeName ( SDL_Scancode scancode , const char * name )` |
-| [`io\input\SDL_SetTextInputArea`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L557) | Set the area used to type Unicode text input. `extern SDL_DECLSPEC bool SDLCALL SDL_SetTextInputArea ( SDL_Window * window , const SDL_Rect * rect , int cursor )` |
-| [`io\input\SDL_StartTextInput`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L385) | Start accepting Unicode text input events in a window. `extern SDL_DECLSPEC bool SDLCALL SDL_StartTextInput ( SDL_Window * window )` |
-| [`io\input\SDL_StartTextInputWithProperties`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L480) | Start accepting Unicode text input events in a window, with properties describing the input. `extern SDL_DECLSPEC bool SDLCALL SDL_StartTextInputWithProperties ( SDL_Window * window , SDL_PropertiesID props )` |
-| [`io\input\SDL_StopTextInput`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L518) | Stop receiving any text input events in a window. `extern SDL_DECLSPEC bool SDLCALL SDL_StopTextInput ( SDL_Window * window )` |
-| [`io\input\SDL_TextInputActive`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L500) | Check whether or not Unicode text input events are enabled for a window. `extern SDL_DECLSPEC bool SDLCALL SDL_TextInputActive ( SDL_Window * window )` |
+- [`io\input\SDL_CloseHaptic`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4752) — Close a haptic device previously opened with SDL_OpenHaptic().
+- [`io\input\SDL_CreateHapticEffect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4801) — Create a new haptic effect on a specified device.
+- [`io\input\SDL_DestroyHapticEffect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4865) — Destroy a haptic effect on the device.
+- [`io\input\SDL_GetHapticEffectStatus`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5170) — Get the status of the current effect on the specified haptic device.
+- [`io\input\SDL_GetHapticFeatures`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5171) — Get the haptic device's supported features in bitwise manner.
+- [`io\input\SDL_GetHapticFromID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5172) — Get the SDL_Haptic associated with an instance ID, if it has been opened.
+- [`io\input\SDL_GetHapticID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5173) — Get the instance ID of an opened haptic device.
+- [`io\input\SDL_GetHapticName`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5174) — Get the implementation dependent name of a haptic device.
+- [`io\input\SDL_GetHapticNameForID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5175) — Get the implementation dependent name of a haptic device.
+- [`io\input\SDL_GetHaptics`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5176) — Get a list of currently connected haptic devices.
+- [`io\input\SDL_GetMaxHapticEffects`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5223) — Get the number of effects a haptic device can store.
+- [`io\input\SDL_GetMaxHapticEffectsPlaying`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5224) — Get the number of effects a haptic device can play at the same time.
+- [`io\input\SDL_GetNumHapticAxes`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5238) — Get the number of haptic axes the device has.
+- [`io\input\SDL_HapticEffectSupported`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5410) — Check to see if an effect is supported by a haptic device.
+- [`io\input\SDL_HapticRumbleSupported`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5424) — Check whether rumble is supported on a haptic device.
+- [`io\input\SDL_InitHapticRumble`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5491) — Initialize a haptic device for simple rumble playback.
+- [`io\input\SDL_PauseHaptic`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5671) — Pause a haptic device.
+- [`io\input\SDL_PlayHapticRumble`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5674) — Run a simple rumble effect on a haptic device.
+- [`io\input\SDL_ResumeHaptic`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5835) — Resume a haptic device.
+- [`io\input\SDL_RunHapticEffect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5842) — Run the haptic effect on its associated haptic device.
+- [`io\input\SDL_SetHapticAutocenter`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5925) — Set the global autocenter of the device.
+- [`io\input\SDL_SetHapticGain`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5926) — Set the global gain of the specified haptic device.
+- [`io\input\SDL_StopHapticEffect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6040) — Stop the haptic effect on its associated haptic device.
+- [`io\input\SDL_StopHapticEffects`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6041) — Stop all the currently playing effects on a haptic device.
+- [`io\input\SDL_StopHapticRumble`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6042) — Stop the simple rumble on a haptic device.
+- [`io\input\SDL_UpdateHapticEffect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6111) — Update the properties of an effect.
 
-#### `SDL3/SDL_mouse.h`
+<a id="purpose-events"></a>
+## Events and input devices
 
-| Operation | Reference and C signature |
-| --- | --- |
-| [`io\input\SDL_CaptureMouse`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L538) | Capture the mouse and to track input outside an SDL window. `extern SDL_DECLSPEC bool SDLCALL SDL_CaptureMouse ( bool enabled )` |
-| [`io\input\SDL_CreateAnimatedCursor`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L672) | Create an animated color cursor. `extern SDL_DECLSPEC SDL_Cursor * SDLCALL SDL_CreateAnimatedCursor ( SDL_CursorFrameInfo * frames , int frame_count , int hot_x , int hot_y )` |
-| [`io\input\SDL_CreateColorCursor`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L622) | Create a color cursor. `extern SDL_DECLSPEC SDL_Cursor * SDLCALL SDL_CreateColorCursor ( SDL_Surface * surface , int hot_x , int hot_y )` |
-| [`io\input\SDL_CreateCursor`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L585) | Create a cursor using the specified bitmap data and mask (in MSB format). `extern SDL_DECLSPEC SDL_Cursor * SDLCALL SDL_CreateCursor ( const Uint8 * data , const Uint8 * mask , int w , int h , int hot_x , int hot_y )` |
-| [`io\input\SDL_CreateSystemCursor`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L690) | Create a system cursor. `extern SDL_DECLSPEC SDL_Cursor * SDLCALL SDL_CreateSystemCursor ( SDL_SystemCursor id )` |
-| [`io\input\SDL_CursorVisible`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L805) | `extern SDL_DECLSPEC bool SDLCALL SDL_CursorVisible ( void )` |
-| [`io\input\SDL_DestroyCursor`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L760) | Free a previously-created cursor. `extern SDL_DECLSPEC void SDLCALL SDL_DestroyCursor ( SDL_Cursor * cursor )` |
-| [`io\input\SDL_GetCursor`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L726) | Get the active cursor. `extern SDL_DECLSPEC SDL_Cursor * SDLCALL SDL_GetCursor ( void )` |
-| [`io\input\SDL_GetDefaultCursor`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L741) | Get the default cursor. `extern SDL_DECLSPEC SDL_Cursor * SDLCALL SDL_GetDefaultCursor ( void )` |
-| [`io\input\SDL_GetGlobalMouseState`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L347) | Query the platform for the asynchronous mouse button state and the desktop-relative platform-cursor position. `extern SDL_DECLSPEC SDL_MouseButtonFlags SDLCALL SDL_GetGlobalMouseState ( float * x , float * y )` |
-| [`io\input\SDL_GetMice`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L249) | Get a list of currently connected mice. `extern SDL_DECLSPEC SDL_MouseID * SDLCALL SDL_GetMice ( int * count )` |
-| [`io\input\SDL_GetMouseFocus`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L277) | Get the window which currently has mouse focus. `extern SDL_DECLSPEC SDL_Window * SDLCALL SDL_GetMouseFocus ( void )` |
-| [`io\input\SDL_GetMouseNameForID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L266) | Get the name of a mouse. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetMouseNameForID ( SDL_MouseID instance_id )` |
-| [`io\input\SDL_GetMouseState`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L310) | Query SDL's cache for the synchronous mouse button state and the window-relative SDL-cursor position. `extern SDL_DECLSPEC SDL_MouseButtonFlags SDLCALL SDL_GetMouseState ( float * x , float * y )` |
-| [`io\input\SDL_GetRelativeMouseState`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L382) | Query SDL's cache for the synchronous mouse button state and accumulated mouse delta since last call. `extern SDL_DECLSPEC SDL_MouseButtonFlags SDLCALL SDL_GetRelativeMouseState ( float * x , float * y )` |
-| [`io\input\SDL_GetWindowRelativeMouseMode`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L490) | Query whether relative mouse mode is enabled for a window. `extern SDL_DECLSPEC bool SDLCALL SDL_GetWindowRelativeMouseMode ( SDL_Window * window )` |
-| [`io\input\SDL_HasMouse`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L226) | `extern SDL_DECLSPEC bool SDLCALL SDL_HasMouse ( void )` |
-| [`io\input\SDL_HideCursor`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L790) | `extern SDL_DECLSPEC bool SDLCALL SDL_HideCursor ( void )` |
-| [`io\input\SDL_SetCursor`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L710) | Set the active cursor. `extern SDL_DECLSPEC bool SDLCALL SDL_SetCursor ( SDL_Cursor * cursor )` |
-| [`io\input\SDL_SetRelativeMouseTransform`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L448) | Set a user-defined function by which to transform relative mouse inputs. `extern SDL_DECLSPEC bool SDLCALL SDL_SetRelativeMouseTransform ( SDL_MouseMotionTransformCallback callback , void * userdata )` |
-| [`io\input\SDL_SetWindowRelativeMouseMode`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L476) | Set relative mouse mode for a window. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowRelativeMouseMode ( SDL_Window * window , bool enabled )` |
-| [`io\input\SDL_ShowCursor`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L775) | `extern SDL_DECLSPEC bool SDLCALL SDL_ShowCursor ( void )` |
-| [`io\input\SDL_WarpMouseGlobal`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L430) | Move the mouse to the given position in global screen space. `extern SDL_DECLSPEC bool SDLCALL SDL_WarpMouseGlobal ( float x , float y )` |
-| [`io\input\SDL_WarpMouseInWindow`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L405) | Move the mouse cursor to the given position within the window. `extern SDL_DECLSPEC void SDLCALL SDL_WarpMouseInWindow ( SDL_Window * window , float x , float y )` |
-
-#### `SDL3/SDL_pen.h`
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`io\input\SDL_GetPenDeviceType`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pen.h#L189) | Get the device type of the given pen. `extern SDL_DECLSPEC SDL_PenDeviceType SDLCALL SDL_GetPenDeviceType ( SDL_PenID instance_id )` |
-
-#### `SDL3/SDL_touch.h`
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`io\input\SDL_GetTouchDeviceName`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L151) | Get the touch device name as reported from the driver. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetTouchDeviceName ( SDL_TouchID touchID )` |
-| [`io\input\SDL_GetTouchDeviceType`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L161) | Get the type of the given touch device. `extern SDL_DECLSPEC SDL_TouchDeviceType SDLCALL SDL_GetTouchDeviceType ( SDL_TouchID touchID )` |
-| [`io\input\SDL_GetTouchDevices`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L140) | Get a list of registered touch devices. `extern SDL_DECLSPEC SDL_TouchID * SDLCALL SDL_GetTouchDevices ( int * count )` |
-| [`io\input\SDL_GetTouchFingers`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L176) | Get a list of active fingers for a given touch device. `extern SDL_DECLSPEC SDL_Finger * * SDLCALL SDL_GetTouchFingers ( SDL_TouchID touchID , int * count )` |
+- [`io\input\SDL_AddEventWatch`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4637) — Add a callback to be triggered when an event is added to the event queue.
+- [`io\input\SDL_EventEnabled`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4915) — Query the state of processing events by type.
+- [`io\input\SDL_FilterEvents`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4925) — Run a specific filter function on the current event queue, removing any events for which the filter returns false.
+- [`io\input\SDL_FlushEvent`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4929) — Clear events of a specific type from the event queue.
+- [`io\input\SDL_FlushEvents`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4930) — Clear events of a range of types from the event queue.
+- [`io\input\SDL_GetEventDescription`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5108) — Generate an English description of an event.
+- [`io\input\SDL_GetEventFilter`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5109) — Query the current event filter.
+- [`io\input\SDL_GetWindowFromEvent`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5379) — Get window associated with an event.
+- [`io\input\SDL_HasEvent`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5440) — Check for the existence of a certain event type in the event queue.
+- [`io\input\SDL_HasEvents`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5441) — Check for the existence of certain event types in the event queue.
+- [`io\input\SDL_PeepEvents`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5672)
+- [`io\input\SDL_PollEvent`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5678) — Poll for currently pending events.
+- [`io\input\SDL_PumpEvents`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5682) — Pump the event loop, gathering events from the input devices.
+- [`io\input\SDL_PushEvent`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5683) — Add an event to the event queue.
+- [`io\input\SDL_RegisterEvents`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5744) — Allocate a set of user-defined events, and return the beginning event number for that set of events.
+- [`io\input\SDL_RemoveEventWatch`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5756) — Remove an event watch callback added with SDL_AddEventWatch().
+- [`io\input\SDL_SetEventEnabled`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5907) — Set the state of processing events by type.
+- [`io\input\SDL_SetEventFilter`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5908) — Set up a filter to process all events before they are added to the internal event queue.
+- [`io\input\SDL_WaitEvent`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6146) — Wait indefinitely for the next available event.
+- [`io\input\SDL_WaitEventTimeout`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6147) — Wait until the specified timeout (in milliseconds) for the next available event.
 
 [All operator groups](../operators.en.md)

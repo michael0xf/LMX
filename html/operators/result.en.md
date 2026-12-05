@@ -26,4 +26,15 @@ Group: `result`.
 
 [Complete method contracts](../../docs/core_catalog/core/inventory.lmx)
 
+<a id="base-failures"></a>
+## Named failures and handlers
+
+| Method | Action |
+| --- | --- |
+| `throws` | Describe the method's finite set of named recoverable failures. |
+| `throw` | Finish the call with a named failure and its supplied data. |
+| `catch` | Group named handlers under shared DATA. |
+
+[Failures and handlers](../LMX_semantics.en.md#exceptions)
+
 [All operator groups](../operators.en.md)

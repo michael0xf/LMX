@@ -4,27 +4,200 @@
 
 Группа: `ml`.
 
+| Адаптеры LMX | Справка | Каталог операций |
+| --- | --- | --- |
+| [`genann_genann.lm3`](../../docs/core_catalog/bindings/genann_genann.lm3) | [Справка](../../docs/core_catalog/bindings/genann_genann.help.lmx) | [Каталог](../../docs/core_catalog/catalog/genann_genann.lmx) |
+| [`kann_kann.lm3`](../../docs/core_catalog/bindings/kann_kann.lm3) | [Справка](../../docs/core_catalog/bindings/kann_kann.help.lmx) | [Каталог](../../docs/core_catalog/catalog/kann_kann.lmx) |
+| [`micro_mlp_afan_neural_network.lm3`](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.lm3) | [Справка](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lmx) | [Каталог](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx) |
+| [`micro_mlp_tinn.lm3`](../../docs/core_catalog/bindings/micro_mlp_tinn.lm3) | [Справка](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lmx) | [Каталог](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx) |
+| [`nnom_nnom.lm3`](../../docs/core_catalog/bindings/nnom_nnom.lm3) | [Справка](../../docs/core_catalog/bindings/nnom_nnom.help.lmx) | [Каталог](../../docs/core_catalog/catalog/nnom_nnom.lmx) |
+
 ## Связанные группы
 
 - [Векторные представления](ml-embedding.ru.md) — `ml\embedding`.
-- [Операции NNabla](ml-nnabla.ru.md) — `ml\nnabla`.
+- [Вычисления нейронных сетей](ml-nnabla.ru.md) — `ml\nnabla`.
 
-## Библиотеки
+## Содержание
 
-- [genann](#library-genann-genann)
-- [kann](#library-kann-kann)
-- [afan_neural_network](#library-micro-mlp-afan-neural-network)
-- [tinn](#library-micro-mlp-tinn)
-- [nnom](#library-nnom-nnom)
+- [Тензоры, память и сериализация](#purpose-storage)
+- [Формы и перестановки осей](#purpose-shape)
+- [Поэлементные и матричные вычисления](#purpose-arithmetic)
+- [Активации](#purpose-activation)
+- [Свёртки и pooling](#purpose-convolution)
+- [Рекуррентные слои](#purpose-recurrent)
+- [Построение и выполнение модели](#purpose-model)
+- [Обучение и градиенты](#purpose-training)
+- [Параметры и служебные операции](#purpose-utilities)
 
-<a id="library-genann-genann"></a>
-## genann
+<a id="purpose-storage"></a>
+## Тензоры, память и сериализация
 
-genann реализует небольшие полносвязные нейронные сети с выбираемыми callbacks активации.
+- [`ml\chw2hwc_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L125)
+- [`ml\delete_tensor`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L143)
+- [`ml\genann_copy`](../../docs/core_catalog/catalog/genann_genann.lmx#L49)
+- [`ml\genann_free`](../../docs/core_catalog/catalog/genann_genann.lmx#L50)
+- [`ml\genann_init`](../../docs/core_catalog/catalog/genann_genann.lmx#L51)
+- [`ml\genann_read`](../../docs/core_catalog/catalog/genann_genann.lmx#L54)
+- [`ml\genann_write`](../../docs/core_catalog/catalog/genann_genann.lmx#L57)
+- [`ml\hwc2chw_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L167)
+- [`ml\kann_clone`](../../docs/core_catalog/catalog/kann_kann.lmx#L130)
+- [`ml\kann_copy_mt`](../../docs/core_catalog/catalog/kann_kann.lmx#L131) — Скопировать внутренние значения обратно в узел.
+- [`ml\kann_data_free`](../../docs/core_catalog/catalog/kann_kann.lmx#L134)
+- [`ml\kann_data_read`](../../docs/core_catalog/catalog/kann_kann.lmx#L135)
+- [`ml\kann_delete`](../../docs/core_catalog/catalog/kann_kann.lmx#L136)
+- [`ml\kann_delete_unrolled`](../../docs/core_catalog/catalog/kann_kann.lmx#L137)
+- [`ml\kann_feed_bind`](../../docs/core_catalog/catalog/kann_kann.lmx#L143) — Связать массивы `float` с входными узлами.
+- [`ml\kann_load`](../../docs/core_catalog/catalog/kann_kann.lmx#L162)
+- [`ml\kann_load_fp`](../../docs/core_catalog/catalog/kann_kann.lmx#L163)
+- [`ml\kann_new`](../../docs/core_catalog/catalog/kann_kann.lmx#L165) — Создать сеть из вычислительного графа.
+- [`ml\kann_new_bias`](../../docs/core_catalog/catalog/kann_kann.lmx#L166)
+- [`ml\kann_new_leaf`](../../docs/core_catalog/catalog/kann_kann.lmx#L167)
+- [`ml\kann_new_leaf2`](../../docs/core_catalog/catalog/kann_kann.lmx#L168)
+- [`ml\kann_new_scalar`](../../docs/core_catalog/catalog/kann_kann.lmx#L169)
+- [`ml\kann_new_weight`](../../docs/core_catalog/catalog/kann_kann.lmx#L170)
+- [`ml\kann_save`](../../docs/core_catalog/catalog/kann_kann.lmx#L175)
+- [`ml\kann_save_fp`](../../docs/core_catalog/catalog/kann_kann.lmx#L176)
+- [`ml\new_tensor`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L268)
+- [`ml\nnom_free`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L270)
+- [`ml\nnom_malloc`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L273)
+- [`ml\nnom_mem`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L274)
+- [`ml\nnom_mem_stat`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L275)
+- [`ml\simple_cell_free`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L303)
+- [`ml\tensor_chw2hwc_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L315)
+- [`ml\tensor_cpy_attr`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L316)
+- [`ml\tensor_get_num_channel`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L317)
+- [`ml\tensor_hwc2chw_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L318)
+- [`ml\tensor_set_attr`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L319)
+- [`ml\tensor_set_attr_v`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L320)
+- [`ml\tensor_size`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L321)
+- [`ml\tensor_size_byte`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L322)
+- [`ml\xtfree`](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx#L42)
+- [`ml\xtload`](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx#L43)
+- [`ml\xtsave`](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx#L46)
 
-[Справка библиотеки](../../docs/core_catalog/bindings/genann_genann.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/genann_genann.lm3) · [Каталог операций](../../docs/core_catalog/catalog/genann_genann.lmx)
+<a id="purpose-shape"></a>
+## Формы и перестановки осей
 
-### Пример
+- [`ml\Concat`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L67)
+- [`ml\Cropping`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L70)
+- [`ml\Flatten`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L73)
+- [`ml\ZeroPadding`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L95)
+- [`ml\concat_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L126)
+- [`ml\concat_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L127)
+- [`ml\concat_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L128)
+- [`ml\cropping_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L138)
+- [`ml\cropping_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L139)
+- [`ml\cropping_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L140)
+- [`ml\flatten_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L152)
+- [`ml\flatten_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L153)
+- [`ml\flatten_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L154)
+- [`ml\local_cropping_CHW_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L190)
+- [`ml\local_cropping_CHW_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L191)
+- [`ml\local_cropping_HWC_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L192)
+- [`ml\local_cropping_HWC_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L193)
+- [`ml\local_up_sampling_q15_CHW`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L241)
+- [`ml\local_up_sampling_q15_HWC`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L242)
+- [`ml\local_up_sampling_q7_CHW`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L243)
+- [`ml\local_up_sampling_q7_HWC`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L244)
+- [`ml\local_zero_padding_CHW_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L245)
+- [`ml\local_zero_padding_CHW_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L246)
+- [`ml\local_zero_padding_HWC_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L247)
+- [`ml\local_zero_padding_HWC_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L248)
+- [`ml\reshape_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L288)
+- [`ml\reshape_free`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L289)
+- [`ml\reshape_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L290)
+- [`ml\reshape_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L291)
+- [`ml\zero_padding_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L326)
+- [`ml\zero_padding_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L327)
+- [`ml\zeropadding_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L328)
+
+<a id="purpose-arithmetic"></a>
+## Поэлементные и матричные вычисления
+
+- [`ml\Add`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L63)
+- [`ml\Mult`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L83)
+- [`ml\Sub`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L91)
+- [`ml\add_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L113)
+- [`ml\add_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L114)
+- [`ml\io_add_aux`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L171)
+- [`ml\kann_layer_layernorm`](../../docs/core_catalog/catalog/kann_kann.lmx#L157)
+- [`ml\kann_layer_layernorm2`](../../docs/core_catalog/catalog/kann_kann.lmx#L158)
+- [`ml\local_1_minor_z_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L175)
+- [`ml\local_add_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L176)
+- [`ml\local_add_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L177)
+- [`ml\local_dot_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L198)
+- [`ml\local_dot_q15_opt`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L199)
+- [`ml\local_dot_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L200)
+- [`ml\local_dot_q7_opt`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L201)
+- [`ml\local_mult_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L216)
+- [`ml\local_mult_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L217)
+- [`ml\local_multiple_add_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L218)
+- [`ml\local_multiple_add_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L219)
+- [`ml\local_multiple_mult_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L220)
+- [`ml\local_multiple_mult_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L221)
+- [`ml\local_multiple_sub_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L222)
+- [`ml\local_multiple_sub_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L223)
+- [`ml\local_sub_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L233)
+- [`ml\local_sub_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L234)
+- [`ml\mult_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L265)
+- [`ml\mult_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L266)
+- [`ml\prediction_summary`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L286)
+- [`ml\sub_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L310)
+- [`ml\sub_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L311)
+
+<a id="purpose-activation"></a>
+## Активации
+
+- [`ml\Activation`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L62)
+- [`ml\AdvReLU`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L64)
+- [`ml\LeakyReLU`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L79)
+- [`ml\ReLU`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L88)
+- [`ml\Sigmoid`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L89)
+- [`ml\Softmax`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L90)
+- [`ml\TanH`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L93)
+- [`ml\act_adv_relu`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L99)
+- [`ml\act_delete`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L100)
+- [`ml\act_get_dec_bit`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L101)
+- [`ml\act_hard_sigmoid`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L102)
+- [`ml\act_hard_tanh`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L103)
+- [`ml\act_leaky_relu`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L104)
+- [`ml\act_relu`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L105)
+- [`ml\act_sigmoid`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L106)
+- [`ml\act_tanh`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L107)
+- [`ml\act_tensor_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L108)
+- [`ml\activation_free`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L109)
+- [`ml\activation_function`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L41)
+- [`ml\activation_function_derivative`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L42)
+- [`ml\activation_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L110)
+- [`ml\genann_act_linear`](../../docs/core_catalog/catalog/genann_genann.lmx#L42)
+- [`ml\genann_act_relu`](../../docs/core_catalog/catalog/genann_genann.lmx#L43)
+- [`ml\genann_act_sigmoid`](../../docs/core_catalog/catalog/genann_genann.lmx#L44)
+- [`ml\genann_act_sigmoid_cached`](../../docs/core_catalog/catalog/genann_genann.lmx#L45)
+- [`ml\genann_act_tanh`](../../docs/core_catalog/catalog/genann_genann.lmx#L46)
+- [`ml\genann_act_threshold`](../../docs/core_catalog/catalog/genann_genann.lmx#L47)
+- [`ml\genann_init_sigmoid_lookup`](../../docs/core_catalog/catalog/genann_genann.lmx#L52)
+- [`ml\local_adv_relu_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L178)
+- [`ml\local_adv_relu_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L179)
+- [`ml\local_hard_sigmoid_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L206)
+- [`ml\local_hard_sigmoid_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L207)
+- [`ml\local_hard_tanh_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L208)
+- [`ml\local_hard_tanh_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L209)
+- [`ml\local_leaky_relu_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L210)
+- [`ml\local_leaky_relu_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L211)
+- [`ml\local_relu_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L227)
+- [`ml\local_relu_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L228)
+- [`ml\local_sigmoid_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L229)
+- [`ml\local_sigmoid_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L230)
+- [`ml\local_softmax_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L231)
+- [`ml\local_softmax_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L232)
+- [`ml\local_tanh_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L239)
+- [`ml\local_tanh_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L240)
+- [`ml\softmax_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L306)
+- [`ml\softmax_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L307)
+- [`ml\softmax_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L308)
+
+<a id="example-capi_44616543c9845426"></a>
+### Пример: `ml\genann_act_linear`
 
 Линейная активация точно сохраняет значение 3.25.
 
@@ -44,215 +217,171 @@ Examples:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `ann` | Borrowed pointer to a live genann fixture. The linear activation ignores this argument; no ownership is transferred. |
-| `a` | `3.25` — Activation input. |
+| `ann` | Заимствованный указатель на живой объект `genann`. Линейная активация игнорирует этот аргумент; владение не передаётся. |
+| `a` | `3.25` — Вход функции активации. |
 
 В проверке примера ожидается: `3.25`.
 
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/genann_genann.help.lmx)
+[Пример и проверка результата](../../docs/core_catalog/bindings/genann_genann.help.lmx)
 
-### Операции
+<a id="purpose-convolution"></a>
+## Свёртки и pooling
 
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
+- [`ml\AvgPool`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L65)
+- [`ml\Conv2D`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L68)
+- [`ml\Conv2DTrans`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L69)
+- [`ml\DW_Conv2D`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L71)
+- [`ml\GlobalAvgPool`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L74)
+- [`ml\GlobalMaxPool`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L75)
+- [`ml\GlobalSumPool`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L76)
+- [`ml\MaxPool`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L82)
+- [`ml\SumPool`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L92)
+- [`ml\avgpool_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L115)
+- [`ml\avgpool_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L116)
+- [`ml\avgpool_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L117)
+- [`ml\avgpooling_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L118)
+- [`ml\conv2d_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L129)
+- [`ml\conv2d_free`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L130)
+- [`ml\conv2d_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L131)
+- [`ml\conv2d_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L132)
+- [`ml\conv2d_trans_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L133)
+- [`ml\conv2d_trans_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L134)
+- [`ml\conv2d_trans_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L135)
+- [`ml\conv_output_length`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L136)
+- [`ml\conv_trans_output_length`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L137)
+- [`ml\dw_conv2d_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L149)
+- [`ml\dw_conv2d_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L150)
+- [`ml\dw_conv2d_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L151)
+- [`ml\global_avgpool_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L158)
+- [`ml\global_maxpool_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L159)
+- [`ml\global_pool_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L160)
+- [`ml\global_sumpool_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L161)
+- [`ml\kann_layer_conv1d`](../../docs/core_catalog/catalog/kann_kann.lmx#L147)
+- [`ml\kann_layer_conv2d`](../../docs/core_catalog/catalog/kann_kann.lmx#L148)
+- [`ml\kann_new_weight_conv1d`](../../docs/core_catalog/catalog/kann_kann.lmx#L171)
+- [`ml\kann_new_weight_conv2d`](../../docs/core_catalog/catalog/kann_kann.lmx#L172)
+- [`ml\local_avepool_q15_CHW`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L180)
+- [`ml\local_avepool_q15_HWC`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L181)
+- [`ml\local_avepool_q7_CHW`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L182)
+- [`ml\local_avepool_q7_HWC`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L183)
+- [`ml\local_conv_trans_HWC_q15_nonsquare`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L184)
+- [`ml\local_conv_trans_HWC_q7_nonsquare`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L185)
+- [`ml\local_convolve_CHW_q15_nonsquare`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L186)
+- [`ml\local_convolve_CHW_q7_nonsquare`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L187)
+- [`ml\local_convolve_HWC_q15_nonsquare`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L188)
+- [`ml\local_convolve_HWC_q7_nonsquare`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L189)
+- [`ml\local_depthwise_separable_conv_CHW_q15_nonsquare`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L194)
+- [`ml\local_depthwise_separable_conv_CHW_q7_nonsquare`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L195)
+- [`ml\local_depthwise_separable_conv_HWC_q15_nonsquare`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L196)
+- [`ml\local_depthwise_separable_conv_HWC_q7_nonsquare`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L197)
+- [`ml\local_maxpool_q15_CHW`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L212)
+- [`ml\local_maxpool_q15_HWC`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L213)
+- [`ml\local_maxpool_q7_CHW`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L214)
+- [`ml\local_maxpool_q7_HWC`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L215)
+- [`ml\local_sumpool_q15_CHW`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L235)
+- [`ml\local_sumpool_q15_HWC`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L236)
+- [`ml\local_sumpool_q7_CHW`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L237)
+- [`ml\local_sumpool_q7_HWC`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L238)
+- [`ml\maxpool_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L253)
+- [`ml\maxpool_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L254)
+- [`ml\maxpool_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L255)
+- [`ml\sumpool_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L312)
+- [`ml\sumpool_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L313)
+- [`ml\sumpool_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L314)
 
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\genann_act_linear`](../../third_party/lmx_c99_compact/vendor/genann/genann.h#L101) | `double genann_act_linear ( const genann * ann , double a )` |
-| [`ml\genann_act_relu`](../../third_party/lmx_c99_compact/vendor/genann/genann.h#L103) | `double genann_act_relu ( const genann * ann , double a )` |
-| [`ml\genann_act_sigmoid`](../../third_party/lmx_c99_compact/vendor/genann/genann.h#L98) | `double genann_act_sigmoid ( const genann * ann , double a )` |
-| [`ml\genann_act_sigmoid_cached`](../../third_party/lmx_c99_compact/vendor/genann/genann.h#L99) | `double genann_act_sigmoid_cached ( const genann * ann , double a )` |
-| [`ml\genann_act_tanh`](../../third_party/lmx_c99_compact/vendor/genann/genann.h#L102) | `double genann_act_tanh ( const genann * ann , double a )` |
-| [`ml\genann_act_threshold`](../../third_party/lmx_c99_compact/vendor/genann/genann.h#L100) | `double genann_act_threshold ( const genann * ann , double a )` |
-| [`ml\genann_copy`](../../third_party/lmx_c99_compact/vendor/genann/genann.h#L83) | `genann * genann_copy ( genann const * ann )` |
-| [`ml\genann_free`](../../third_party/lmx_c99_compact/vendor/genann/genann.h#L86) | `void genann_free ( genann * ann )` |
-| [`ml\genann_init`](../../third_party/lmx_c99_compact/vendor/genann/genann.h#L74) | `genann * genann_init ( int inputs , int hidden_layers , int hidden , int outputs )` |
-| [`ml\genann_init_sigmoid_lookup`](../../third_party/lmx_c99_compact/vendor/genann/genann.h#L97) | `void genann_init_sigmoid_lookup ( const genann * ann )` |
-| [`ml\genann_randomize`](../../third_party/lmx_c99_compact/vendor/genann/genann.h#L80) | `void genann_randomize ( genann * ann )` |
-| [`ml\genann_read`](../../third_party/lmx_c99_compact/vendor/genann/genann.h#L77) | `genann * genann_read ( FILE * in )` |
-| [`ml\genann_run`](../../third_party/lmx_c99_compact/vendor/genann/genann.h#L89) | `double const * genann_run ( genann const * ann , double const * inputs )` |
-| [`ml\genann_train`](../../third_party/lmx_c99_compact/vendor/genann/genann.h#L92) | `void genann_train ( genann const * ann , double const * inputs , double const * desired_outputs , double learning_rate )` |
-| [`ml\genann_write`](../../third_party/lmx_c99_compact/vendor/genann/genann.h#L95) | `void genann_write ( genann const * ann , FILE * out )` |
+<a id="purpose-recurrent"></a>
+## Рекуррентные слои
 
-<a id="library-kann-kann"></a>
-## kann
+- [`ml\gru_cell_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L162)
+- [`ml\gru_cell_free`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L163)
+- [`ml\gru_cell_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L164)
+- [`ml\gru_cell_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L165)
+- [`ml\kann_layer_gru`](../../docs/core_catalog/catalog/kann_kann.lmx#L154)
+- [`ml\kann_layer_gru2`](../../docs/core_catalog/catalog/kann_kann.lmx#L155)
+- [`ml\kann_layer_lstm`](../../docs/core_catalog/catalog/kann_kann.lmx#L159)
+- [`ml\kann_layer_rnn`](../../docs/core_catalog/catalog/kann_kann.lmx#L160)
+- [`ml\kann_layer_rnn2`](../../docs/core_catalog/catalog/kann_kann.lmx#L161)
+- [`ml\kann_rnn_end`](../../docs/core_catalog/catalog/kann_kann.lmx#L173)
+- [`ml\kann_rnn_start`](../../docs/core_catalog/catalog/kann_kann.lmx#L174) — Подготовить RNN к непрерывной подаче данных.
+- [`ml\lstm_cell_free`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L249)
+- [`ml\lstm_cell_q7_q15_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L250)
+- [`ml\lstm_cell_q7_q15_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L251)
+- [`ml\lstm_cell_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L252)
+- [`ml\rnn_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L292)
+- [`ml\rnn_free`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L293)
+- [`ml\rnn_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L294)
+- [`ml\rnn_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L295)
 
-Построение вычислительных графов нейронных сетей и автоматического дифференцирования с явными размерностями узлов.
+<a id="purpose-model"></a>
+## Построение и выполнение модели
 
-[Справка библиотеки](../../docs/core_catalog/bindings/kann_kann.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/kann_kann.lm3) · [Каталог операций](../../docs/core_catalog/catalog/kann_kann.lmx)
+- [`ml\BaseLayer`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L66)
+- [`ml\Dense`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L72)
+- [`ml\Input`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L77)
+- [`ml\Lambda`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L78)
+- [`ml\Output`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L87)
+- [`ml\baselayer_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L119)
+- [`ml\border`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L120)
+- [`ml\check_model_version`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L124)
+- [`ml\compute_error`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L44)
+- [`ml\create_network`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L47)
+- [`ml\default_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L141)
+- [`ml\default_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L142)
+- [`ml\dense_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L144)
+- [`ml\dense_free`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L145)
+- [`ml\dense_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L146)
+- [`ml\dense_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L147)
+- [`ml\dilation`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L148)
+- [`ml\forward_propagation`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L48)
+- [`ml\free_network`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L49)
+- [`ml\genann_run`](../../docs/core_catalog/catalog/genann_genann.lmx#L55)
+- [`ml\initialize_weights`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L50)
+- [`ml\input_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L168)
+- [`ml\input_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L169)
+- [`ml\input_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L170)
+- [`ml\io_init`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L172)
+- [`ml\kann_eval`](../../docs/core_catalog/catalog/kann_kann.lmx#L141)
+- [`ml\kann_eval_out`](../../docs/core_catalog/catalog/kann_kann.lmx#L142)
+- [`ml\kann_layer_dense`](../../docs/core_catalog/catalog/kann_kann.lmx#L150)
+- [`ml\kann_layer_dense2`](../../docs/core_catalog/catalog/kann_kann.lmx#L151)
+- [`ml\kann_layer_dropout`](../../docs/core_catalog/catalog/kann_kann.lmx#L152)
+- [`ml\kann_layer_dropout2`](../../docs/core_catalog/catalog/kann_kann.lmx#L153)
+- [`ml\kann_layer_input`](../../docs/core_catalog/catalog/kann_kann.lmx#L156)
+- [`ml\kernel`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L173)
+- [`ml\load_network`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L51)
+- [`ml\local_fully_connected_mat_q7_vec_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L202)
+- [`ml\local_fully_connected_mat_q7_vec_q15_opt`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L203)
+- [`ml\local_fully_connected_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L204)
+- [`ml\local_fully_connected_q7_opt`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L205)
+- [`ml\model_compile`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L258)
+- [`ml\model_delete`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L259)
+- [`ml\model_delete_callback`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L260)
+- [`ml\model_io_format`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L261)
+- [`ml\model_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L262)
+- [`ml\model_set_callback`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L263)
+- [`ml\model_stat`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L264)
+- [`ml\new_model`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L267)
+- [`ml\nnom_predict`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L276)
+- [`ml\output_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L278)
+- [`ml\output_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L279)
+- [`ml\output_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L280)
+- [`ml\prediction_create`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L281)
+- [`ml\prediction_delete`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L282)
+- [`ml\prediction_end`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L283)
+- [`ml\prediction_matrix`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L284)
+- [`ml\prediction_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L285)
+- [`ml\prediction_top_k`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L287)
+- [`ml\save_network`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L52)
+- [`ml\sequencial_compile`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L299)
+- [`ml\shape`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L300)
+- [`ml\shape_size`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L301)
+- [`ml\simple_cell_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L304)
+- [`ml\stride`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L309)
+- [`ml\upsample_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L324)
+- [`ml\xtpredict`](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx#L44)
 
-### Пример
-
-Подсчёт шести элементов узла формы [2,3].
-
-```lmx
-Examples:
-    usage:
-        @BridgeData\CallRequest: request
-        required: request
-        return: @BridgeData\CallResult
-        run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_kann_kann\capi_7ad113e4ebee4519(request := activeRequest)
-```
-
-Подготовленный request содержит следующие нативные аргументы:
-
-| Аргумент | Значение и смысл |
-| --- | --- |
-| `p` | Live kad\_node\_t with n\_d=2 and d\[0\]=2,d\[1\]=3, created through the admitted node API or a validated native fixture. |
-
-В проверке примера ожидается: `6`.
-
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/kann_kann.help.lmx)
-
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-#### `kann/kann.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\kann_RMSprop`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L201) | `void kann_RMSprop ( int n , float h0 , const float * h , float decay , const float * g , float * t , float * r )` |
-| [`ml\kann_apply1`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L237) | `const float * kann_apply1 ( kann_t * a , float * x )` |
-| [`ml\kann_apply1_to`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L236) | `const float * kann_apply1_to ( kann_t * a , float * x , int ext_flag , int ext_label )` |
-| [`ml\kann_class_error`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L137) | `int kann_class_error ( const kann_t * ann , int * base )` |
-| [`ml\kann_clone`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L95) | `kann_t * kann_clone ( kann_t * a , int batch_size )` |
-| [`ml\kann_copy_mt`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L149) | Copy internal values back to a node `void kann_copy_mt ( kann_t * a , int mbs , int i )` |
-| [`ml\kann_cost`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L133) | Compute the cost and optionally gradients `float kann_cost ( kann_t * a , int cost_label , int cal_grad )` |
-| [`ml\kann_cost_fnn1`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L235) | `float kann_cost_fnn1 ( kann_t * a , int n , float * * x , float * * y )` |
-| [`ml\kann_delete`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L96) | `void kann_delete ( kann_t * a )` |
-| [`ml\kann_delete_unrolled`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L97) | `void kann_delete_unrolled ( kann_t * a )` |
-| [`ml\kann_eval`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L135) | `int kann_eval ( kann_t * a , uint32_t ext_flag , int ext_label )` |
-| [`ml\kann_eval_out`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L136) | `int kann_eval_out ( kann_t * a )` |
-| [`ml\kann_feed_bind`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L122) | Bind float arrays to feed nodes `int kann_feed_bind ( kann_t * a , uint32_t ext_flag , int32_t ext_label , float * * x )` |
-| [`ml\kann_feed_dim`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L171) | Get the size of a feed node, assuming mini-batch size 1 `int kann_feed_dim ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )` |
-| [`ml\kann_find`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L160) | `int kann_find ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )` |
-| [`ml\kann_grad_clip`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L204) | `float kann_grad_clip ( float thres , int n , float * g )` |
-| [`ml\kann_layer_conv1d`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L215) | `kad_node_t * kann_layer_conv1d ( kad_node_t * in , int n_flt , int k_size , int stride , int pad )` |
-| [`ml\kann_layer_conv2d`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L214) | `kad_node_t * kann_layer_conv2d ( kad_node_t * in , int n_flt , int k_rows , int k_cols , int stride_r , int stride_c , int pad_r , int pad_c )` |
-| [`ml\kann_layer_cost`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L216) | `kad_node_t * kann_layer_cost ( kad_node_t * t , int n_out , int cost_type )` |
-| [`ml\kann_layer_dense`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L208) | `kad_node_t * kann_layer_dense ( kad_node_t * in , int n1 )` |
-| [`ml\kann_layer_dense2`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L226) | `kad_node_t * kann_layer_dense2 ( int * offset , kad_node_p * par , kad_node_t * in , int n1 )` |
-| [`ml\kann_layer_dropout`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L209) | `kad_node_t * kann_layer_dropout ( kad_node_t * t , float r )` |
-| [`ml\kann_layer_dropout2`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L227) | `kad_node_t * kann_layer_dropout2 ( int * offset , kad_node_p * par , kad_node_t * t , float r )` |
-| [`ml\kann_layer_gru`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L213) | `kad_node_t * kann_layer_gru ( kad_node_t * in , int n1 , int rnn_flag )` |
-| [`ml\kann_layer_gru2`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L230) | `kad_node_t * kann_layer_gru2 ( int * offset , kad_node_t * * par , kad_node_t * in , kad_node_t * h0 , int rnn_flag )` |
-| [`ml\kann_layer_input`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L207) | `kad_node_t * kann_layer_input ( int n1 )` |
-| [`ml\kann_layer_layernorm`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L210) | `kad_node_t * kann_layer_layernorm ( kad_node_t * in )` |
-| [`ml\kann_layer_layernorm2`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L228) | `kad_node_t * kann_layer_layernorm2 ( int * offset , kad_node_t * * par , kad_node_t * in )` |
-| [`ml\kann_layer_lstm`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L212) | `kad_node_t * kann_layer_lstm ( kad_node_t * in , int n1 , int rnn_flag )` |
-| [`ml\kann_layer_rnn`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L211) | `kad_node_t * kann_layer_rnn ( kad_node_t * in , int n1 , int rnn_flag )` |
-| [`ml\kann_layer_rnn2`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L229) | `kad_node_t * kann_layer_rnn2 ( int * offset , kad_node_t * * par , kad_node_t * in , kad_node_t * h0 , int rnn_flag )` |
-| [`ml\kann_load`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L243) | `kann_t * kann_load ( const char * fn )` |
-| [`ml\kann_load_fp`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L242) | `kann_t * kann_load_fp ( FILE * fp )` |
-| [`ml\kann_mt`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L110) | Enable/disable multi-threading (requiring pthread) `void kann_mt ( kann_t * ann , int n_threads , int max_batch_size )` |
-| [`ml\kann_new`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L82) | Generate a network from a computational graph `kann_t * kann_new ( kad_node_t * cost , int n_rest , ... )` |
-| [`ml\kann_new_bias`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L221) | `kad_node_t * kann_new_bias ( int n )` |
-| [`ml\kann_new_leaf`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L218) | `kad_node_t * kann_new_leaf ( uint8_t flag , float x0_01 , int n_d , ... )` |
-| [`ml\kann_new_leaf2`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L225) | `kad_node_t * kann_new_leaf2 ( int * offset , kad_node_p * par , uint8_t flag , float x0_01 , int n_d , ... )` |
-| [`ml\kann_new_scalar`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L219) | `kad_node_t * kann_new_scalar ( uint8_t flag , float x )` |
-| [`ml\kann_new_weight`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L220) | `kad_node_t * kann_new_weight ( int n_row , int n_col )` |
-| [`ml\kann_new_weight_conv1d`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L223) | `kad_node_t * kann_new_weight_conv1d ( int n_out , int n_in , int kernel_len )` |
-| [`ml\kann_new_weight_conv2d`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L222) | `kad_node_t * kann_new_weight_conv2d ( int n_out , int n_in , int k_row , int k_col )` |
-| [`ml\kann_rnn_end`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L180) | `void kann_rnn_end ( kann_t * a )` |
-| [`ml\kann_rnn_start`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L178) | Get an RNN ready for continuous feeding `void kann_rnn_start ( kann_t * a )` |
-| [`ml\kann_save`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L241) | `void kann_save ( const char * fn , kann_t * ann )` |
-| [`ml\kann_save_fp`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L240) | `void kann_save_fp ( FILE * fp , kann_t * ann )` |
-| [`ml\kann_shuffle`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L203) | `void kann_shuffle ( int n , int * s )` |
-| [`ml\kann_switch`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L188) | Switch between training and prediction networks (effective only when there are switch nodes) `void kann_switch ( kann_t * a , int is_train )` |
-| [`ml\kann_train_fnn1`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L234) | `int kann_train_fnn1 ( kann_t * ann , float lr , int mini_size , int max_epoch , int max_drop_streak , float frac_val , int n , float * * _x , float * * _y )` |
-| [`ml\kann_train_fnn1b`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L233) | `int kann_train_fnn1b ( kann_t * ann , float lr , int mini_size , int max_epoch , int min_epoch , int max_drop_streak , float frac_val , int n , float * * _x , float * * _y )` |
-| [`ml\kann_unroll`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L92) | `kann_t * kann_unroll ( kann_t * a , ... )` |
-| [`ml\kann_unroll_array`](../../third_party/lmx_c99_compact/vendor/kann/kann.h#L94) | `kann_t * kann_unroll_array ( kann_t * a , int * len )` |
-
-#### `kann/kann_extra/kann_data.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\kann_data_free`](../../third_party/lmx_c99_compact/vendor/kann/kann_extra/kann_data.h#L16) | `void kann_data_free ( kann_data_t * d )` |
-| [`ml\kann_data_read`](../../third_party/lmx_c99_compact/vendor/kann/kann_extra/kann_data.h#L15) | `kann_data_t * kann_data_read ( const char * fn )` |
-
-#### `kann/kautodiff.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\kad_1minus`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L180) | `kad_node_t * kad_1minus ( kad_node_t * x )` |
-| [`ml\kad_add`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L148) | `kad_node_t * kad_add ( kad_node_t * x , kad_node_t * y )` |
-| [`ml\kad_avg`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L188) | `kad_node_t * kad_avg ( int n , kad_node_t * * x )` |
-| [`ml\kad_avg1d`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L169) | `kad_node_t * kad_avg1d ( kad_node_t * x , int kernel_size , int stride , int pad )` |
-| [`ml\kad_ce_bin`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L158) | `kad_node_t * kad_ce_bin ( kad_node_t * x , kad_node_t * y )` |
-| [`ml\kad_ce_bin_neg`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L159) | `kad_node_t * kad_ce_bin_neg ( kad_node_t * x , kad_node_t * y )` |
-| [`ml\kad_ce_multi`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L157) | `kad_node_t * kad_ce_multi ( kad_node_t * x , kad_node_t * y )` |
-| [`ml\kad_ce_multi_weighted`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L160) | `kad_node_t * kad_ce_multi_weighted ( kad_node_t * pred , kad_node_t * truth , kad_node_t * weight )` |
-| [`ml\kad_check_grad`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L224) | `void kad_check_grad ( int n , kad_node_t * * a , int from )` |
-| [`ml\kad_clone`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L140) | `kad_node_t * * kad_clone ( int n , kad_node_t * * v , int batch_size )` |
-| [`ml\kad_cmul`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L153) | `kad_node_t * kad_cmul ( kad_node_t * x , kad_node_t * y )` |
-| [`ml\kad_compile`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L100) | `kad_node_t * * kad_compile ( int * n_node , int n_roots , ... )` |
-| [`ml\kad_compile_array`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L98) | Compile/linearize a computational graph `kad_node_t * * kad_compile_array ( int * n_node , int n_roots , kad_node_t * * roots )` |
-| [`ml\kad_concat`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L199) | `kad_node_t * kad_concat ( int axis , int n , ... )` |
-| [`ml\kad_concat_array`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L200) | `kad_node_t * kad_concat_array ( int axis , int n , kad_node_t * * p )` |
-| [`ml\kad_const`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L144) | `kad_node_t * kad_const ( float * x , int n_d , ... )` |
-| [`ml\kad_conv1d`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L167) | `kad_node_t * kad_conv1d ( kad_node_t * x , kad_node_t * w , int stride , int pad )` |
-| [`ml\kad_conv2d`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L165) | `kad_node_t * kad_conv2d ( kad_node_t * x , kad_node_t * w , int r_stride , int c_stride , int r_pad , int c_pad )` |
-| [`ml\kad_delete`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L101) | `void kad_delete ( int n , kad_node_t * * a )` |
-| [`ml\kad_drand`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L217) | `double kad_drand ( void * d )` |
-| [`ml\kad_drand_normal`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L218) | `double kad_drand_normal ( void * d )` |
-| [`ml\kad_dropout`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L171) | `kad_node_t * kad_dropout ( kad_node_t * x , kad_node_t * r )` |
-| [`ml\kad_eval_at`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L113) | Compute the value at a node `const float * kad_eval_at ( int n , kad_node_t * * a , int from )` |
-| [`ml\kad_eval_marked`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L115) | `void kad_eval_marked ( int n , kad_node_t * * a )` |
-| [`ml\kad_exp`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L181) | `kad_node_t * kad_exp ( kad_node_t * x )` |
-| [`ml\kad_feed`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L145) | `kad_node_t * kad_feed ( int n_d , ... )` |
-| [`ml\kad_grad`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L125) | `void kad_grad ( int n , kad_node_t * * a , int from )` |
-| [`ml\kad_len`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L239) | `static int kad_len ( const kad_node_t * p )` |
-| [`ml\kad_load`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L211) | `kad_node_t * * kad_load ( FILE * fp , int * _n_node )` |
-| [`ml\kad_log`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L182) | `kad_node_t * kad_log ( kad_node_t * x )` |
-| [`ml\kad_matmul`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L152) | `kad_node_t * kad_matmul ( kad_node_t * x , kad_node_t * y )` |
-| [`ml\kad_max`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L189) | `kad_node_t * kad_max ( int n , kad_node_t * * x )` |
-| [`ml\kad_max1d`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L168) | `kad_node_t * kad_max1d ( kad_node_t * x , int kernel_size , int stride , int pad )` |
-| [`ml\kad_max2d`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L166) | `kad_node_t * kad_max2d ( kad_node_t * x , int kernel_h , int kernel_w , int r_stride , int c_stride , int r_pad , int c_pad )` |
-| [`ml\kad_mse`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L156) | `kad_node_t * kad_mse ( kad_node_t * x , kad_node_t * y )` |
-| [`ml\kad_mul`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L150) | `kad_node_t * kad_mul ( kad_node_t * x , kad_node_t * y )` |
-| [`ml\kad_n_pivots`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L138) | `int kad_n_pivots ( int n_v , kad_node_t * * v )` |
-| [`ml\kad_print_graph`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L223) | `void kad_print_graph ( FILE * fp , int n , kad_node_t * * v )` |
-| [`ml\kad_rand`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L216) | `uint64_t kad_rand ( void * d )` |
-| [`ml\kad_reduce_mean`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L195) | `kad_node_t * kad_reduce_mean ( kad_node_t * x , int axis )` |
-| [`ml\kad_reduce_sum`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L194) | `kad_node_t * kad_reduce_sum ( kad_node_t * x , int axis )` |
-| [`ml\kad_relu`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L178) | `kad_node_t * kad_relu ( kad_node_t * x )` |
-| [`ml\kad_reshape`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L201) | `kad_node_t * kad_reshape ( kad_node_t * x , int n_d , int * d )` |
-| [`ml\kad_reverse`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L202) | `kad_node_t * kad_reverse ( kad_node_t * x , int axis )` |
-| [`ml\kad_rng`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L214) | `void * kad_rng ( void )` |
-| [`ml\kad_sample_normal`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L172) | `kad_node_t * kad_sample_normal ( kad_node_t * x )` |
-| [`ml\kad_save`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L210) | `int kad_save ( FILE * fp , int n_node , kad_node_t * * node )` |
-| [`ml\kad_saxpy`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L219) | `void kad_saxpy ( int n , float a , const float * x , float * y )` |
-| [`ml\kad_select`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L191) | `kad_node_t * kad_select ( int n , kad_node_t * * x , int which )` |
-| [`ml\kad_sigm`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L176) | `kad_node_t * kad_sigm ( kad_node_t * x )` |
-| [`ml\kad_sin`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L183) | `kad_node_t * kad_sin ( kad_node_t * x )` |
-| [`ml\kad_size_const`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L207) | `int kad_size_const ( int n , kad_node_t * const * v )` |
-| [`ml\kad_size_var`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L206) | `int kad_size_var ( int n , kad_node_t * const * v )` |
-| [`ml\kad_slice`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L198) | `kad_node_t * kad_slice ( kad_node_t * x , int axis , int start , int end )` |
-| [`ml\kad_softmax`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L179) | `kad_node_t * kad_softmax ( kad_node_t * x )` |
-| [`ml\kad_square`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L175) | `kad_node_t * kad_square ( kad_node_t * x )` |
-| [`ml\kad_srand`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L215) | `void kad_srand ( void * d , uint64_t seed )` |
-| [`ml\kad_stack`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L190) | `kad_node_t * kad_stack ( int n , kad_node_t * * x )` |
-| [`ml\kad_stdnorm`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L185) | `kad_node_t * kad_stdnorm ( kad_node_t * x )` |
-| [`ml\kad_sub`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L149) | `kad_node_t * kad_sub ( kad_node_t * x , kad_node_t * y )` |
-| [`ml\kad_switch`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L203) | `kad_node_t * kad_switch ( int n , kad_node_t * * p )` |
-| [`ml\kad_sync_dim`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L116) | `int kad_sync_dim ( int n , kad_node_t * * v , int batch_size )` |
-| [`ml\kad_tanh`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L177) | `kad_node_t * kad_tanh ( kad_node_t * x )` |
-| [`ml\kad_trap_fe`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L222) | `void kad_trap_fe ( void )` |
-| [`ml\kad_unroll`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L137) | Unroll a recurrent computation graph `kad_node_t * * kad_unroll ( int n_v , kad_node_t * * v , int * new_n , int * len )` |
-| [`ml\kad_var`](../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h#L143) | `kad_node_t * kad_var ( float * x , float * g , int n_d , ... )` |
-
-<a id="library-micro-mlp-afan-neural-network"></a>
-## afan_neural_network
-
-Построение и обучение полносвязных нейронных сетей. Скалярная функция ошибки вычисляет половину квадрата разности выходов.
-
-[Справка библиотеки](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.lm3) · [Каталог операций](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx)
-
-### Пример
+<a id="example-capi_c55981e6d1e00d43"></a>
+### Пример: `ml\compute_error`
 
 Для выходов 3 и 1 ошибка равна 2; для одинаковых выходов — нулю.
 
@@ -270,95 +399,15 @@ Examples:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `output` | `3.0` — Actual output. |
-| `expected_output` | `1.0` — Desired output. |
+| `output` | `3.0` — Фактический выход. |
+| `expected_output` | `1.0` — Желаемый выход. |
 
 В проверке примера ожидается: `2.0`.
 
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lmx)
+[Пример и проверка результата](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lmx)
 
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\activation_function`](../../third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h#L52) | `double activation_function ( double x , ActivationFunction func )` |
-| [`ml\activation_function_derivative`](../../third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h#L53) | `double activation_function_derivative ( double x , ActivationFunction func )` |
-| [`ml\backward_propagation`](../../third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h#L51) | `void backward_propagation ( NeuralNetwork * network , double * expected_output , double learning_rate )` |
-| [`ml\compute_error`](../../third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h#L56) | `double compute_error ( double output , double expected_output )` |
-| [`ml\compute_loss`](../../third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h#L54) | `double compute_loss ( double * output , double * expected_output , int length , LossFunction loss_function )` |
-| [`ml\compute_loss_derivative`](../../third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h#L55) | `double compute_loss_derivative ( double output , double expected_output , LossFunction loss_function )` |
-| [`ml\create_network`](../../third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h#L47) | `NeuralNetwork * create_network ( int num_layers , const int * neurons_per_layer , ActivationFunction activation , LossFunction lossFunction )` |
-| [`ml\forward_propagation`](../../third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h#L50) | `void forward_propagation ( NeuralNetwork * network , const double * input )` |
-| [`ml\free_network`](../../third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h#L48) | `void free_network ( NeuralNetwork * network )` |
-| [`ml\initialize_weights`](../../third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h#L49) | `void initialize_weights ( NeuralNetwork * network , double min , double max )` |
-| [`ml\load_network`](../../third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h#L58) | `NeuralNetwork * load_network ( const char * filename )` |
-| [`ml\save_network`](../../third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h#L57) | `void save_network ( NeuralNetwork * network , const char * filename )` |
-
-<a id="library-micro-mlp-tinn"></a>
-## tinn
-
-Обучение сети с одним скрытым слоем. Структура Tinn содержит указатели на изменяемые веса и буферы активаций.
-
-[Справка библиотеки](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/micro_mlp_tinn.lm3) · [Каталог операций](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx)
-
-### Пример
-
-Сеть 1-1-1 с нулевыми весами и смещениями предсказывает 0.5; для цели 0.5 ошибка нулевая.
-
-```lmx
-Examples:
-    usage:
-        @BridgeData\CallRequest: request
-        required: request
-        return: @BridgeData\CallResult
-        run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_micro_mlp_tinn\capi_4fb2d4d5251fa733(request := activeRequest)
-```
-
-Подготовленный request содержит следующие нативные аргументы:
-
-| Аргумент | Значение и смысл |
-| --- | --- |
-| `arg1` | By-value Tinn for nips=1,nhid=1,nops=1,nb=2,nw=2; live float buffers w=\[0,0\], x=w+1, b=\[0,0\], h=\[0\],o=\[0\]. The fixture admits the real pointer-containing struct layout. |
-| `in` | Readable one-element float array \[0\]. |
-| `tg` | Readable one-element float array \[0.5\]. |
-| `rate` | `0.0` — Use zero learning rate so this check does not update weights. |
-
-Условия примера:
-
-- Initialize the fixture deterministically; xtbuild randomizes weights and biases, so an unmodified random network does not satisfy this test.
-- By-value Tinn copies do not clone its backing arrays; retain and release their ownership once.
-
-В проверке примера ожидается: `0.0`.
-
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lmx)
-
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\xtbuild`](../../third_party/lmx_c99_compact/vendor/tinn/Tinn.h#L32) | `Tinn xtbuild ( int nips , int nhid , int nops )` |
-| [`ml\xtfree`](../../third_party/lmx_c99_compact/vendor/tinn/Tinn.h#L38) | `void xtfree ( Tinn )` |
-| [`ml\xtload`](../../third_party/lmx_c99_compact/vendor/tinn/Tinn.h#L36) | `Tinn xtload ( const char * path )` |
-| [`ml\xtpredict`](../../third_party/lmx_c99_compact/vendor/tinn/Tinn.h#L28) | `float * xtpredict ( Tinn , const float * in )` |
-| [`ml\xtprint`](../../third_party/lmx_c99_compact/vendor/tinn/Tinn.h#L40) | `void xtprint ( const float * arr , const int size )` |
-| [`ml\xtsave`](../../third_party/lmx_c99_compact/vendor/tinn/Tinn.h#L34) | `void xtsave ( Tinn , const char * path )` |
-| [`ml\xttrain`](../../third_party/lmx_c99_compact/vendor/tinn/Tinn.h#L30) | `float xttrain ( Tinn , const float * in , const float * tg , float rate )` |
-
-<a id="library-nnom-nnom"></a>
-## nnom
-
-Компактное исполнение нейронных сетей для встраиваемых систем. Трёхмерная форма хранит высоту, ширину и число каналов.
-
-[Справка библиотеки](../../docs/core_catalog/bindings/nnom_nnom.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/nnom_nnom.lm3) · [Каталог операций](../../docs/core_catalog/catalog/nnom_nnom.lmx)
-
-### Пример
+<a id="example-capi_dc6db9b05e593795"></a>
+### Пример: `ml\shape_size`
 
 Вычисление числа скалярных элементов при высоте 2, ширине 3 и четырёх каналах.
 
@@ -378,408 +427,188 @@ Examples:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `arg_s` | A live native nnom\_3d\_shape\_t with h=2, w=3, c=4, created with shape(2,3,4) or the equivalent admitted native initializer. |
+| `arg_s` | Живой нативный `nnom_3d_shape_t` с `h = 2`, `w = 3`, `c = 4`, созданный через `shape(2,3,4)` или эквивалентный допустимый нативный инициализатор. |
 
 Условия примера:
 
-- All dimensions are small enough that their product fits size\_t.
-- shape\_size borrows the shape and does not allocate a tensor.
+- Все размеры достаточно малы, чтобы их произведение помещалось в `size_t`.
+- `shape_size` заимствует описание формы и не выделяет тензор.
 
 В проверке примера ожидается: `24`.
 
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/nnom_nnom.help.lmx)
+[Пример и проверка результата](../../docs/core_catalog/bindings/nnom_nnom.help.lmx)
 
-### Операции
+<a id="purpose-training"></a>
+## Обучение и градиенты
 
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
+- [`ml\backward_propagation`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L43)
+- [`ml\compute_loss`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L45)
+- [`ml\compute_loss_derivative`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L46)
+- [`ml\genann_train`](../../docs/core_catalog/catalog/genann_genann.lmx#L56)
+- [`ml\kad_1minus`](../../docs/core_catalog/catalog/kann_kann.lmx#L49)
+- [`ml\kad_add`](../../docs/core_catalog/catalog/kann_kann.lmx#L50)
+- [`ml\kad_avg`](../../docs/core_catalog/catalog/kann_kann.lmx#L51)
+- [`ml\kad_avg1d`](../../docs/core_catalog/catalog/kann_kann.lmx#L52)
+- [`ml\kad_ce_bin`](../../docs/core_catalog/catalog/kann_kann.lmx#L53)
+- [`ml\kad_ce_bin_neg`](../../docs/core_catalog/catalog/kann_kann.lmx#L54)
+- [`ml\kad_ce_multi`](../../docs/core_catalog/catalog/kann_kann.lmx#L55)
+- [`ml\kad_ce_multi_weighted`](../../docs/core_catalog/catalog/kann_kann.lmx#L56)
+- [`ml\kad_check_grad`](../../docs/core_catalog/catalog/kann_kann.lmx#L57)
+- [`ml\kad_clone`](../../docs/core_catalog/catalog/kann_kann.lmx#L58)
+- [`ml\kad_cmul`](../../docs/core_catalog/catalog/kann_kann.lmx#L59)
+- [`ml\kad_compile`](../../docs/core_catalog/catalog/kann_kann.lmx#L60)
+- [`ml\kad_compile_array`](../../docs/core_catalog/catalog/kann_kann.lmx#L61) — Скомпилировать и линеаризовать вычислительный граф.
+- [`ml\kad_concat`](../../docs/core_catalog/catalog/kann_kann.lmx#L62)
+- [`ml\kad_concat_array`](../../docs/core_catalog/catalog/kann_kann.lmx#L63)
+- [`ml\kad_const`](../../docs/core_catalog/catalog/kann_kann.lmx#L64)
+- [`ml\kad_conv1d`](../../docs/core_catalog/catalog/kann_kann.lmx#L65)
+- [`ml\kad_conv2d`](../../docs/core_catalog/catalog/kann_kann.lmx#L66)
+- [`ml\kad_delete`](../../docs/core_catalog/catalog/kann_kann.lmx#L67)
+- [`ml\kad_drand`](../../docs/core_catalog/catalog/kann_kann.lmx#L68)
+- [`ml\kad_drand_normal`](../../docs/core_catalog/catalog/kann_kann.lmx#L69)
+- [`ml\kad_dropout`](../../docs/core_catalog/catalog/kann_kann.lmx#L70)
+- [`ml\kad_eval_at`](../../docs/core_catalog/catalog/kann_kann.lmx#L71) — Вычислить значение узла.
+- [`ml\kad_eval_marked`](../../docs/core_catalog/catalog/kann_kann.lmx#L74)
+- [`ml\kad_exp`](../../docs/core_catalog/catalog/kann_kann.lmx#L75)
+- [`ml\kad_feed`](../../docs/core_catalog/catalog/kann_kann.lmx#L76)
+- [`ml\kad_grad`](../../docs/core_catalog/catalog/kann_kann.lmx#L77)
+- [`ml\kad_len`](../../docs/core_catalog/catalog/kann_kann.lmx#L85)
+- [`ml\kad_load`](../../docs/core_catalog/catalog/kann_kann.lmx#L86)
+- [`ml\kad_log`](../../docs/core_catalog/catalog/kann_kann.lmx#L87)
+- [`ml\kad_matmul`](../../docs/core_catalog/catalog/kann_kann.lmx#L88)
+- [`ml\kad_max`](../../docs/core_catalog/catalog/kann_kann.lmx#L89)
+- [`ml\kad_max1d`](../../docs/core_catalog/catalog/kann_kann.lmx#L90)
+- [`ml\kad_max2d`](../../docs/core_catalog/catalog/kann_kann.lmx#L91)
+- [`ml\kad_mse`](../../docs/core_catalog/catalog/kann_kann.lmx#L92)
+- [`ml\kad_mul`](../../docs/core_catalog/catalog/kann_kann.lmx#L93)
+- [`ml\kad_n_pivots`](../../docs/core_catalog/catalog/kann_kann.lmx#L94)
+- [`ml\kad_print_graph`](../../docs/core_catalog/catalog/kann_kann.lmx#L96)
+- [`ml\kad_rand`](../../docs/core_catalog/catalog/kann_kann.lmx#L97)
+- [`ml\kad_reduce_mean`](../../docs/core_catalog/catalog/kann_kann.lmx#L98)
+- [`ml\kad_reduce_sum`](../../docs/core_catalog/catalog/kann_kann.lmx#L99)
+- [`ml\kad_relu`](../../docs/core_catalog/catalog/kann_kann.lmx#L100)
+- [`ml\kad_reshape`](../../docs/core_catalog/catalog/kann_kann.lmx#L101)
+- [`ml\kad_reverse`](../../docs/core_catalog/catalog/kann_kann.lmx#L102)
+- [`ml\kad_rng`](../../docs/core_catalog/catalog/kann_kann.lmx#L103)
+- [`ml\kad_sample_normal`](../../docs/core_catalog/catalog/kann_kann.lmx#L104)
+- [`ml\kad_save`](../../docs/core_catalog/catalog/kann_kann.lmx#L105)
+- [`ml\kad_saxpy`](../../docs/core_catalog/catalog/kann_kann.lmx#L106)
+- [`ml\kad_select`](../../docs/core_catalog/catalog/kann_kann.lmx#L107)
+- [`ml\kad_sigm`](../../docs/core_catalog/catalog/kann_kann.lmx#L108)
+- [`ml\kad_sin`](../../docs/core_catalog/catalog/kann_kann.lmx#L109)
+- [`ml\kad_size_const`](../../docs/core_catalog/catalog/kann_kann.lmx#L110)
+- [`ml\kad_size_var`](../../docs/core_catalog/catalog/kann_kann.lmx#L111)
+- [`ml\kad_slice`](../../docs/core_catalog/catalog/kann_kann.lmx#L112)
+- [`ml\kad_softmax`](../../docs/core_catalog/catalog/kann_kann.lmx#L113)
+- [`ml\kad_square`](../../docs/core_catalog/catalog/kann_kann.lmx#L114)
+- [`ml\kad_srand`](../../docs/core_catalog/catalog/kann_kann.lmx#L115)
+- [`ml\kad_stack`](../../docs/core_catalog/catalog/kann_kann.lmx#L116)
+- [`ml\kad_stdnorm`](../../docs/core_catalog/catalog/kann_kann.lmx#L117)
+- [`ml\kad_sub`](../../docs/core_catalog/catalog/kann_kann.lmx#L118)
+- [`ml\kad_switch`](../../docs/core_catalog/catalog/kann_kann.lmx#L119)
+- [`ml\kad_sync_dim`](../../docs/core_catalog/catalog/kann_kann.lmx#L120)
+- [`ml\kad_tanh`](../../docs/core_catalog/catalog/kann_kann.lmx#L121)
+- [`ml\kad_trap_fe`](../../docs/core_catalog/catalog/kann_kann.lmx#L122)
+- [`ml\kad_unroll`](../../docs/core_catalog/catalog/kann_kann.lmx#L123) — Развернуть рекуррентный вычислительный граф.
+- [`ml\kad_var`](../../docs/core_catalog/catalog/kann_kann.lmx#L125)
+- [`ml\kann_cost`](../../docs/core_catalog/catalog/kann_kann.lmx#L132) — Вычислить функцию потерь и при необходимости градиенты.
+- [`ml\kann_cost_fnn1`](../../docs/core_catalog/catalog/kann_kann.lmx#L133)
+- [`ml\kann_grad_clip`](../../docs/core_catalog/catalog/kann_kann.lmx#L146)
+- [`ml\kann_layer_cost`](../../docs/core_catalog/catalog/kann_kann.lmx#L149)
+- [`ml\kann_train_fnn1`](../../docs/core_catalog/catalog/kann_kann.lmx#L183)
+- [`ml\kann_train_fnn1b`](../../docs/core_catalog/catalog/kann_kann.lmx#L184)
+- [`ml\xttrain`](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx#L47)
 
-#### `nnom/inc/layers/nnom_activation.h`
+<a id="example-capi_7ad113e4ebee4519"></a>
+### Пример: `ml\kad_len`
 
-| Операция | Краткая справка и сигнатура C |
+Подсчёт шести элементов узла формы [2,3].
+
+```lmx
+Examples:
+    usage:
+        @BridgeData\CallRequest: request
+        required: request
+        return: @BridgeData\CallResult
+        run:
+            throws: BridgeLowerError
+            @BridgeData\CallRequest: activeRequest request
+            return: C99Calls_kann_kann\capi_7ad113e4ebee4519(request := activeRequest)
+```
+
+Подготовленный request содержит следующие нативные аргументы:
+
+| Аргумент | Значение и смысл |
 | --- | --- |
-| [`ml\Activation`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_activation.h#L73) | `nnom_layer_t * Activation ( nnom_activation_t * act )` |
-| [`ml\AdvReLU`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_activation.h#L76) | `nnom_layer_t * AdvReLU ( float alpha , float max , float threshold )` |
-| [`ml\LeakyReLU`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_activation.h#L75) | `nnom_layer_t * LeakyReLU ( float alpha )` |
-| [`ml\ReLU`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_activation.h#L74) | `nnom_layer_t * ReLU ( void )` |
-| [`ml\Sigmoid`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_activation.h#L77) | `nnom_layer_t * Sigmoid ( int32_t dec_bit )` |
-| [`ml\TanH`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_activation.h#L78) | `nnom_layer_t * TanH ( int32_t dec_bit )` |
-| [`ml\act_adv_relu`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_activation.h#L83) | `nnom_activation_t * act_adv_relu ( float negative_slope , float max , float threshold )` |
-| [`ml\act_delete`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_activation.h#L66) | `void act_delete ( nnom_activation_t * act )` |
-| [`ml\act_get_dec_bit`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_activation.h#L90) | `int32_t act_get_dec_bit ( nnom_activation_type_t type , int32_t dec_bit )` |
-| [`ml\act_hard_sigmoid`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_activation.h#L87) | `nnom_activation_t * act_hard_sigmoid ( int32_t dec_bit )` |
-| [`ml\act_hard_tanh`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_activation.h#L86) | `nnom_activation_t * act_hard_tanh ( int32_t dec_bit )` |
-| [`ml\act_leaky_relu`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_activation.h#L82) | `nnom_activation_t * act_leaky_relu ( float alpha )` |
-| [`ml\act_relu`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_activation.h#L81) | `nnom_activation_t * act_relu ( void )` |
-| [`ml\act_sigmoid`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_activation.h#L85) | `nnom_activation_t * act_sigmoid ( int32_t dec_bit )` |
-| [`ml\act_tanh`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_activation.h#L84) | `nnom_activation_t * act_tanh ( int32_t dec_bit )` |
-| [`ml\act_tensor_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_activation.h#L69) | `nnom_status_t act_tensor_run ( nnom_activation_t * act , nnom_tensor_t * tensor )` |
-| [`ml\activation_free`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_activation.h#L63) | `nnom_status_t activation_free ( nnom_layer_t * layer )` |
-| [`ml\activation_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_activation.h#L62) | `nnom_status_t activation_run ( nnom_layer_t * layer )` |
+| `p` | Живой `kad_node_t` с `n_d = 2`, `d[0] = 2`, `d[1] = 3`, созданный через допустимый API узлов или проверенный нативный набор данных. |
 
-#### `nnom/inc/layers/nnom_avgpool.h`
+В проверке примера ожидается: `6`.
 
-| Операция | Краткая справка и сигнатура C |
+[Пример и проверка результата](../../docs/core_catalog/bindings/kann_kann.help.lmx)
+
+<a id="example-capi_4fb2d4d5251fa733"></a>
+### Пример: `ml\xttrain`
+
+Сеть 1-1-1 с нулевыми весами и смещениями предсказывает 0.5; для цели 0.5 ошибка нулевая.
+
+```lmx
+Examples:
+    usage:
+        @BridgeData\CallRequest: request
+        required: request
+        return: @BridgeData\CallResult
+        run:
+            throws: BridgeLowerError
+            @BridgeData\CallRequest: activeRequest request
+            return: C99Calls_micro_mlp_tinn\capi_4fb2d4d5251fa733(request := activeRequest)
+```
+
+Подготовленный request содержит следующие нативные аргументы:
+
+| Аргумент | Значение и смысл |
 | --- | --- |
-| [`ml\AvgPool`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_avgpool.h#L40) | `nnom_layer_t * AvgPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t pad_type )` |
-| [`ml\avgpool_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_avgpool.h#L36) | `nnom_status_t avgpool_run ( nnom_layer_t * layer )` |
-| [`ml\avgpool_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_avgpool.h#L39) | `nnom_layer_t * avgpool_s ( const nnom_pool_config_t * config )` |
-| [`ml\avgpooling_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_avgpool.h#L35) | `nnom_status_t avgpooling_build ( nnom_layer_t * layer )` |
+| `arg1` | Передаваемый по значению `Tinn` с `nips = 1`, `nhid = 1`, `nops = 1`, `nb = 2`, `nw = 2`; живые буферы `float`: `w = [0,0]`, `x = w+1`, `b = [0,0]`, `h = [0]`, `o = [0]`. Пример использует фактическое размещение полей структуры с указателями. |
+| `in` | Доступный для чтения одноэлементный массив `float` `[0]`. |
+| `tg` | Доступный для чтения одноэлементный массив `float` `[0.5]`. |
+| `rate` | `0.0` — Используйте нулевую скорость обучения, чтобы проверка не меняла веса. |
 
-#### `nnom/inc/layers/nnom_baselayer.h`
+Условия примера:
 
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\BaseLayer`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_baselayer.h#L37) | `nnom_layer_t * BaseLayer ( void )` |
-| [`ml\baselayer_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_baselayer.h#L36) | `nnom_layer_t * baselayer_s ( const nnom_layer_config_t * config )` |
-| [`ml\default_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_baselayer.h#L32) | `nnom_status_t default_build ( nnom_layer_t * layer )` |
-| [`ml\default_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_baselayer.h#L33) | `nnom_status_t default_run ( nnom_layer_t * layer )` |
+- Инициализируйте данные детерминированно. `xtbuild` задаёт случайные веса и смещения, поэтому неизменённая случайная сеть для этой проверки не подходит.
+- Копирование `Tinn` по значению не копирует его массивы; сохраняйте владение ими и освобождайте каждый массив один раз.
 
-#### `nnom/inc/layers/nnom_concat.h`
+В проверке примера ожидается: `0.0`.
 
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\Concat`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_concat.h#L48) | `nnom_layer_t * Concat ( int8_t axis )` |
-| [`ml\concat_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_concat.h#L43) | `nnom_status_t concat_build ( nnom_layer_t * layer )` |
-| [`ml\concat_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_concat.h#L44) | `nnom_status_t concat_run ( nnom_layer_t * layer )` |
-| [`ml\concat_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_concat.h#L47) | `nnom_layer_t * concat_s ( const nnom_concat_config_t * config )` |
+[Пример и проверка результата](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lmx)
 
-#### `nnom/inc/layers/nnom_conv2d.h`
+<a id="purpose-utilities"></a>
+## Параметры и служебные операции
 
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\Conv2D`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_conv2d.h#L76) | `nnom_layer_t * Conv2D ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )` |
-| [`ml\conv2d_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_conv2d.h#L68) | `nnom_status_t conv2d_build ( nnom_layer_t * layer )` |
-| [`ml\conv2d_free`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_conv2d.h#L69) | `nnom_status_t conv2d_free ( nnom_layer_t * layer )` |
-| [`ml\conv2d_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_conv2d.h#L67) | `nnom_status_t conv2d_run ( nnom_layer_t * layer )` |
-| [`ml\conv2d_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_conv2d.h#L75) | `nnom_layer_t * conv2d_s ( const nnom_conv2d_config_t * config )` |
-| [`ml\conv_output_length`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_conv2d.h#L72) | `uint32_t conv_output_length ( uint32_t input_length , uint32_t filter_size , nnom_padding_t padding , uint32_t stride , uint32_t dilation )` |
-
-#### `nnom/inc/layers/nnom_conv2d_trans.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\Conv2DTrans`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_conv2d_trans.h#L45) | `nnom_layer_t * Conv2DTrans ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )` |
-| [`ml\conv2d_trans_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_conv2d_trans.h#L38) | `nnom_status_t conv2d_trans_build ( nnom_layer_t * layer )` |
-| [`ml\conv2d_trans_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_conv2d_trans.h#L37) | `nnom_status_t conv2d_trans_run ( nnom_layer_t * layer )` |
-| [`ml\conv2d_trans_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_conv2d_trans.h#L44) | `nnom_layer_t * conv2d_trans_s ( const nnom_conv2d_config_t * config )` |
-| [`ml\conv_trans_output_length`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_conv2d_trans.h#L41) | `uint32_t conv_trans_output_length ( uint32_t input_length , uint32_t filter_size , nnom_padding_t padding , uint32_t stride , uint32_t dilation )` |
-
-#### `nnom/inc/layers/nnom_cropping.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\Cropping`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_cropping.h#L42) | `nnom_layer_t * Cropping ( nnom_border_t pad )` |
-| [`ml\cropping_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_cropping.h#L37) | `nnom_status_t cropping_build ( nnom_layer_t * layer )` |
-| [`ml\cropping_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_cropping.h#L38) | `nnom_status_t cropping_run ( nnom_layer_t * layer )` |
-| [`ml\cropping_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_cropping.h#L41) | `nnom_layer_t * cropping_s ( const nnom_cropping_config_t * config )` |
-
-#### `nnom/inc/layers/nnom_dense.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\Dense`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_dense.h#L57) | `nnom_layer_t * Dense ( size_t output_unit , const nnom_weight_t * w , const nnom_bias_t * b )` |
-| [`ml\dense_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_dense.h#L52) | `nnom_status_t dense_build ( nnom_layer_t * layer )` |
-| [`ml\dense_free`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_dense.h#L51) | `nnom_status_t dense_free ( nnom_layer_t * layer )` |
-| [`ml\dense_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_dense.h#L53) | `nnom_status_t dense_run ( nnom_layer_t * layer )` |
-| [`ml\dense_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_dense.h#L56) | `nnom_layer_t * dense_s ( const nnom_dense_config_t * config )` |
-
-#### `nnom/inc/layers/nnom_dw_conv2d.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\DW_Conv2D`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_dw_conv2d.h#L37) | `nnom_layer_t * DW_Conv2D ( uint32_t multiplier , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )` |
-| [`ml\dw_conv2d_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_dw_conv2d.h#L32) | `nnom_status_t dw_conv2d_build ( nnom_layer_t * layer )` |
-| [`ml\dw_conv2d_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_dw_conv2d.h#L33) | `nnom_status_t dw_conv2d_run ( nnom_layer_t * layer )` |
-| [`ml\dw_conv2d_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_dw_conv2d.h#L36) | `nnom_layer_t * dw_conv2d_s ( const nnom_conv2d_config_t * config )` |
-
-#### `nnom/inc/layers/nnom_flatten.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\Flatten`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_flatten.h#L40) | `nnom_layer_t * Flatten ( void )` |
-| [`ml\flatten_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_flatten.h#L35) | `nnom_status_t flatten_build ( nnom_layer_t * layer )` |
-| [`ml\flatten_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_flatten.h#L36) | `nnom_status_t flatten_run ( nnom_layer_t * layer )` |
-| [`ml\flatten_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_flatten.h#L39) | `nnom_layer_t * flatten_s ( const nnom_flatten_config_t * config )` |
-
-#### `nnom/inc/layers/nnom_global_pool.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\GlobalAvgPool`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_global_pool.h#L46) | `nnom_layer_t * GlobalAvgPool ( void )` |
-| [`ml\GlobalMaxPool`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_global_pool.h#L45) | `nnom_layer_t * GlobalMaxPool ( void )` |
-| [`ml\GlobalSumPool`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_global_pool.h#L47) | `nnom_layer_t * GlobalSumPool ( void )` |
-| [`ml\global_avgpool_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_global_pool.h#L42) | `nnom_layer_t * global_avgpool_s ( const nnom_global_pool_config_t * config )` |
-| [`ml\global_maxpool_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_global_pool.h#L41) | `nnom_layer_t * global_maxpool_s ( const nnom_global_pool_config_t * config )` |
-| [`ml\global_pool_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_global_pool.h#L38) | `nnom_status_t global_pool_build ( nnom_layer_t * layer )` |
-| [`ml\global_sumpool_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_global_pool.h#L43) | `nnom_layer_t * global_sumpool_s ( const nnom_global_pool_config_t * config )` |
-
-#### `nnom/inc/layers/nnom_gru_cell.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\gru_cell_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_gru_cell.h#L53) | `nnom_status_t gru_cell_build ( nnom_rnn_cell_t * cell )` |
-| [`ml\gru_cell_free`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_gru_cell.h#L52) | `nnom_status_t gru_cell_free ( nnom_rnn_cell_t * cell )` |
-| [`ml\gru_cell_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_gru_cell.h#L54) | `nnom_status_t gru_cell_run ( nnom_rnn_cell_t * cell )` |
-| [`ml\gru_cell_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_gru_cell.h#L50) | `nnom_rnn_cell_t * gru_cell_s ( const nnom_gru_cell_config_t * config )` |
-
-#### `nnom/inc/layers/nnom_input.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\Input`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_input.h#L50) | `nnom_layer_t * Input ( nnom_3d_shape_t input_shape , void * p_buf )` |
-| [`ml\input_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_input.h#L45) | `nnom_status_t input_build ( nnom_layer_t * layer )` |
-| [`ml\input_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_input.h#L46) | `nnom_status_t input_run ( nnom_layer_t * layer )` |
-| [`ml\input_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_input.h#L49) | `nnom_layer_t * input_s ( const nnom_io_config_t * config )` |
-
-#### `nnom/inc/layers/nnom_lstm_cell.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\lstm_cell_free`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_lstm_cell.h#L56) | `nnom_status_t lstm_cell_free ( nnom_rnn_cell_t * cell )` |
-| [`ml\lstm_cell_q7_q15_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_lstm_cell.h#L57) | `nnom_status_t lstm_cell_q7_q15_build ( nnom_rnn_cell_t * cell )` |
-| [`ml\lstm_cell_q7_q15_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_lstm_cell.h#L58) | `nnom_status_t lstm_cell_q7_q15_run ( nnom_rnn_cell_t * cell )` |
-| [`ml\lstm_cell_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_lstm_cell.h#L54) | `nnom_rnn_cell_t * lstm_cell_s ( const nnom_lstm_cell_config_t * config )` |
-
-#### `nnom/inc/layers/nnom_matrix.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\Add`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_matrix.h#L55) | `nnom_layer_t * Add ( int16_t oshift )` |
-| [`ml\Mult`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_matrix.h#L57) | `nnom_layer_t * Mult ( int16_t oshift )` |
-| [`ml\Sub`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_matrix.h#L56) | `nnom_layer_t * Sub ( int16_t oshift )` |
-| [`ml\add_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_matrix.h#L47) | `nnom_status_t add_run ( nnom_layer_t * layer )` |
-| [`ml\add_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_matrix.h#L52) | `nnom_layer_t * add_s ( const nnom_matrix_config_t * config )` |
-| [`ml\mult_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_matrix.h#L49) | `nnom_status_t mult_run ( nnom_layer_t * layer )` |
-| [`ml\mult_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_matrix.h#L54) | `nnom_layer_t * mult_s ( const nnom_matrix_config_t * config )` |
-| [`ml\sub_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_matrix.h#L48) | `nnom_status_t sub_run ( nnom_layer_t * layer )` |
-| [`ml\sub_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_matrix.h#L53) | `nnom_layer_t * sub_s ( const nnom_matrix_config_t * config )` |
-
-#### `nnom/inc/layers/nnom_maxpool.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\MaxPool`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_maxpool.h#L57) | `nnom_layer_t * MaxPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t pad_type )` |
-| [`ml\maxpool_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_maxpool.h#L52) | `nnom_status_t maxpool_build ( nnom_layer_t * layer )` |
-| [`ml\maxpool_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_maxpool.h#L53) | `nnom_status_t maxpool_run ( nnom_layer_t * layer )` |
-| [`ml\maxpool_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_maxpool.h#L56) | `nnom_layer_t * maxpool_s ( const nnom_pool_config_t * config )` |
-
-#### `nnom/inc/layers/nnom_output.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\Output`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_output.h#L37) | `nnom_layer_t * Output ( nnom_3d_shape_t output_shape , void * p_buf )` |
-| [`ml\output_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_output.h#L32) | `nnom_status_t output_build ( nnom_layer_t * layer )` |
-| [`ml\output_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_output.h#L33) | `nnom_status_t output_run ( nnom_layer_t * layer )` |
-| [`ml\output_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_output.h#L36) | `nnom_layer_t * output_s ( const nnom_io_config_t * config )` |
-
-#### `nnom/inc/layers/nnom_reshape.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\reshape_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_reshape.h#L46) | `nnom_status_t reshape_build ( nnom_layer_t * layer )` |
-| [`ml\reshape_free`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_reshape.h#L47) | `nnom_status_t reshape_free ( nnom_layer_t * layer )` |
-| [`ml\reshape_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_reshape.h#L45) | `nnom_status_t reshape_run ( nnom_layer_t * layer )` |
-| [`ml\reshape_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_reshape.h#L50) | `nnom_layer_t * reshape_s ( const nnom_reshape_config_t * config )` |
-
-#### `nnom/inc/layers/nnom_rnn.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\rnn_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_rnn.h#L78) | `nnom_status_t rnn_build ( nnom_layer_t * layer )` |
-| [`ml\rnn_free`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_rnn.h#L79) | `nnom_status_t rnn_free ( nnom_layer_t * layer )` |
-| [`ml\rnn_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_rnn.h#L77) | `nnom_status_t rnn_run ( nnom_layer_t * layer )` |
-| [`ml\rnn_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_rnn.h#L75) | `nnom_layer_t * rnn_s ( nnom_rnn_cell_t * cell , const nnom_rnn_config_t * config )` |
-
-#### `nnom/inc/layers/nnom_simple_cell.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\simple_cell_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_simple_cell.h#L78) | `nnom_status_t simple_cell_build ( nnom_rnn_cell_t * cell )` |
-| [`ml\simple_cell_free`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_simple_cell.h#L77) | `nnom_status_t simple_cell_free ( nnom_rnn_cell_t * cell )` |
-| [`ml\simple_cell_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_simple_cell.h#L79) | `nnom_status_t simple_cell_run ( nnom_rnn_cell_t * cell )` |
-| [`ml\simple_cell_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_simple_cell.h#L75) | `nnom_rnn_cell_t * simple_cell_s ( const nnom_simple_cell_config_t * config )` |
-
-#### `nnom/inc/layers/nnom_softmax.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\Softmax`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_softmax.h#L41) | `nnom_layer_t * Softmax ( void )` |
-| [`ml\softmax_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_softmax.h#L37) | `nnom_status_t softmax_build ( nnom_layer_t * layer )` |
-| [`ml\softmax_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_softmax.h#L36) | `nnom_status_t softmax_run ( nnom_layer_t * layer )` |
-| [`ml\softmax_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_softmax.h#L40) | `nnom_layer_t * softmax_s ( const nnom_softmax_config_t * config )` |
-
-#### `nnom/inc/layers/nnom_sumpool.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\SumPool`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_sumpool.h#L40) | `nnom_layer_t * SumPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t pad_type )` |
-| [`ml\sumpool_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_sumpool.h#L35) | `nnom_status_t sumpool_build ( nnom_layer_t * layer )` |
-| [`ml\sumpool_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_sumpool.h#L36) | `nnom_status_t sumpool_run ( nnom_layer_t * layer )` |
-| [`ml\sumpool_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_sumpool.h#L39) | `nnom_layer_t * sumpool_s ( const nnom_pool_config_t * config )` |
-
-#### `nnom/inc/layers/nnom_upsample.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\UpSample`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_upsample.h#L44) | `nnom_layer_t * UpSample ( nnom_3d_shape_t kernel )` |
-| [`ml\upsample_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_upsample.h#L47) | `nnom_status_t upsample_build ( nnom_layer_t * layer )` |
-| [`ml\upsample_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_upsample.h#L48) | `nnom_status_t upsample_run ( nnom_layer_t * layer )` |
-| [`ml\upsample_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_upsample.h#L43) | `nnom_layer_t * upsample_s ( const nnom_upsample_config_t * config )` |
-
-#### `nnom/inc/layers/nnom_zero_padding.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\ZeroPadding`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_zero_padding.h#L44) | `nnom_layer_t * ZeroPadding ( nnom_border_t pad )` |
-| [`ml\zero_padding_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_zero_padding.h#L47) | `nnom_status_t zero_padding_build ( nnom_layer_t * layer )` |
-| [`ml\zero_padding_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_zero_padding.h#L48) | `nnom_status_t zero_padding_run ( nnom_layer_t * layer )` |
-| [`ml\zeropadding_s`](../../third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_zero_padding.h#L43) | `nnom_layer_t * zeropadding_s ( const nnom_zero_padding_config_t * config )` |
-
-#### `nnom/inc/nnom.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\check_model_version`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom.h#L402) | `nnom_status_t check_model_version ( unsigned long model_version )` |
-| [`ml\model_compile`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom.h#L396) | `nnom_status_t model_compile ( nnom_model_t * m , nnom_layer_t * input , nnom_layer_t * output )` |
-| [`ml\model_delete`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom.h#L400) | `void model_delete ( nnom_model_t * m )` |
-| [`ml\model_delete_callback`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom.h#L409) | `void model_delete_callback ( nnom_model_t * m )` |
-| [`ml\model_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom.h#L398) | `nnom_status_t model_run ( nnom_model_t * m )` |
-| [`ml\model_set_callback`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom.h#L407) | `nnom_status_t model_set_callback ( nnom_model_t * m , nnom_status_t ( * layer_callback ) ( nnom_model_t * m , nnom_layer_t * layer ) )` |
-| [`ml\new_model`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom.h#L392) | `nnom_model_t * new_model ( nnom_model_t * m )` |
-| [`ml\nnom_alignto`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom.h#L380) | `size_t nnom_alignto ( size_t value , uint32_t alignment )` |
-| [`ml\nnom_free`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom.h#L337) | `void nnom_free ( void * p )` |
-| [`ml\nnom_hook_length`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom.h#L382) | `size_t nnom_hook_length ( nnom_layer_hook_t * hook )` |
-| [`ml\nnom_io_length`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom.h#L381) | `size_t nnom_io_length ( nnom_layer_io_t * io )` |
-| [`ml\nnom_malloc`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom.h#L336) | `void * nnom_malloc ( size_t size )` |
-| [`ml\nnom_mem`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom.h#L385) | `void * nnom_mem ( size_t size )` |
-| [`ml\nnom_mem_stat`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom.h#L388) | `size_t nnom_mem_stat ( void )` |
-| [`ml\nnom_set_static_buf`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom.h#L335) | `void nnom_set_static_buf ( void * buf , size_t size )` |
-| [`ml\sequencial_compile`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom.h#L394) | `nnom_status_t sequencial_compile ( nnom_model_t * m )` |
-
-#### `nnom/inc/nnom_layers.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\Lambda`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h#L123) | `nnom_layer_t * Lambda ( nnom_status_t ( * run ) ( nnom_layer_t * ) , nnom_status_t ( * build ) ( nnom_layer_t * ) , nnom_status_t ( * free ) ( nnom_layer_t * ) , void * parameters )` |
-| [`ml\avgpool_build`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h#L143) | `nnom_status_t avgpool_build ( nnom_layer_t * layer )` |
-| [`ml\border`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h#L32) | `nnom_border_t border ( size_t top , size_t bottom , size_t left , size_t right )` |
-| [`ml\dilation`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h#L31) | `nnom_3d_shape_t dilation ( size_t h , size_t w )` |
-| [`ml\io_add_aux`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h#L39) | `nnom_layer_io_t * io_add_aux ( nnom_layer_io_t * targeted_io )` |
-| [`ml\io_init`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h#L40) | `nnom_layer_io_t * io_init ( void * owner_layer , nnom_layer_io_t * io )` |
-| [`ml\kernel`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h#L29) | `nnom_3d_shape_t kernel ( size_t h , size_t w )` |
-| [`ml\shape`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h#L28) | `nnom_3d_shape_t shape ( size_t h , size_t w , size_t c )` |
-| [`ml\shape_size`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h#L34) | `size_t shape_size ( nnom_3d_shape_t * s )` |
-| [`ml\stride`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h#L30) | `nnom_3d_shape_t stride ( size_t h , size_t w )` |
-
-#### `nnom/inc/nnom_local.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\local_1_minor_z_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L887) | `void local_1_minor_z_q15 ( q15_t * src , q15_t * des , uint16_t dec_bit , uint32_t size )` |
-| [`ml\local_add_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L874) | `void local_add_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )` |
-| [`ml\local_add_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L425) | `void local_add_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )` |
-| [`ml\local_adv_relu_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L894) | `void local_adv_relu_q15 ( q15_t * data , q7_t negative_slope , q15_t max , q15_t threshold , uint32_t size )` |
-| [`ml\local_adv_relu_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L407) | `void local_adv_relu_q7 ( q7_t * data , q7_t alpha , q7_t max , q7_t threshold , uint32_t size )` |
-| [`ml\local_avepool_q15_CHW`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L543) | `void local_avepool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )` |
-| [`ml\local_avepool_q15_HWC`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L527) | `void local_avepool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )` |
-| [`ml\local_avepool_q7_CHW`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L83) | `void local_avepool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q7_t * Im_out )` |
-| [`ml\local_avepool_q7_HWC`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L67) | `void local_avepool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q7_t * Im_out )` |
-| [`ml\local_conv_trans_HWC_q15_nonsquare`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L692) | `void local_conv_trans_HWC_q15_nonsquare ( const int8_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const uint16_t bias_shift , const uint16_t out_shift , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )` |
-| [`ml\local_conv_trans_HWC_q7_nonsquare`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L233) | `void local_conv_trans_HWC_q7_nonsquare ( const int8_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const uint16_t bias_shift , const uint16_t out_shift , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )` |
-| [`ml\local_convolve_CHW_q15_nonsquare`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L667) | `void local_convolve_CHW_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )` |
-| [`ml\local_convolve_CHW_q7_nonsquare`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L208) | `void local_convolve_CHW_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )` |
-| [`ml\local_convolve_HWC_q15_nonsquare`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L643) | `void local_convolve_HWC_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )` |
-| [`ml\local_convolve_HWC_q7_nonsquare`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L183) | `void local_convolve_HWC_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )` |
-| [`ml\local_cropping_CHW_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L800) | `void local_cropping_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )` |
-| [`ml\local_cropping_CHW_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L341) | `void local_cropping_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )` |
-| [`ml\local_cropping_HWC_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L788) | `void local_cropping_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )` |
-| [`ml\local_cropping_HWC_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L329) | `void local_cropping_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )` |
-| [`ml\local_depthwise_separable_conv_CHW_q15_nonsquare`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L739) | `void local_depthwise_separable_conv_CHW_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )` |
-| [`ml\local_depthwise_separable_conv_CHW_q7_nonsquare`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L280) | `void local_depthwise_separable_conv_CHW_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )` |
-| [`ml\local_depthwise_separable_conv_HWC_q15_nonsquare`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L714) | `void local_depthwise_separable_conv_HWC_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )` |
-| [`ml\local_depthwise_separable_conv_HWC_q7_nonsquare`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L255) | `void local_depthwise_separable_conv_HWC_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )` |
-| [`ml\local_dot_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L813) | `void local_dot_q15 ( const q15_t * pV , const q15_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q15_t * pOut )` |
-| [`ml\local_dot_q15_opt`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L820) | `void local_dot_q15_opt ( const q15_t * pV , const q15_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q15_t * pOut )` |
-| [`ml\local_dot_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L381) | `void local_dot_q7 ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q7_t * pOut )` |
-| [`ml\local_dot_q7_opt`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L374) | `void local_dot_q7_opt ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q7_t * pOut )` |
-| [`ml\local_fully_connected_mat_q7_vec_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L830) | `void local_fully_connected_mat_q7_vec_q15 ( const q15_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q15_t * pOut , q15_t * vec_buffer )` |
-| [`ml\local_fully_connected_mat_q7_vec_q15_opt`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L842) | `void local_fully_connected_mat_q7_vec_q15_opt ( const q15_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q15_t * pOut , q15_t * vec_buffer )` |
-| [`ml\local_fully_connected_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L363) | `void local_fully_connected_q7 ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q7_t * pOut , q15_t * vec_buffer )` |
-| [`ml\local_fully_connected_q7_opt`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L353) | `void local_fully_connected_q7_opt ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q7_t * pOut , q15_t * vec_buffer )` |
-| [`ml\local_hard_sigmoid_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L890) | `void local_hard_sigmoid_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )` |
-| [`ml\local_hard_sigmoid_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L413) | `void local_hard_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )` |
-| [`ml\local_hard_tanh_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L891) | `void local_hard_tanh_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )` |
-| [`ml\local_hard_tanh_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L419) | `void local_hard_tanh_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )` |
-| [`ml\local_leaky_relu_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L893) | `void local_leaky_relu_q15 ( q15_t * data , q7_t alpha , uint32_t size )` |
-| [`ml\local_leaky_relu_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L403) | `void local_leaky_relu_q7 ( q7_t * data , q7_t alpha , uint32_t size )` |
-| [`ml\local_maxpool_q15_CHW`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L574) | `void local_maxpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )` |
-| [`ml\local_maxpool_q15_HWC`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L559) | `void local_maxpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )` |
-| [`ml\local_maxpool_q7_CHW`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L115) | `void local_maxpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )` |
-| [`ml\local_maxpool_q7_HWC`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L100) | `void local_maxpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )` |
-| [`ml\local_mult_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L871) | `void local_mult_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )` |
-| [`ml\local_mult_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L422) | `void local_mult_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )` |
-| [`ml\local_multiple_add_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L853) | `void local_multiple_add_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )` |
-| [`ml\local_multiple_add_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L431) | `void local_multiple_add_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )` |
-| [`ml\local_multiple_mult_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L859) | `void local_multiple_mult_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )` |
-| [`ml\local_multiple_mult_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L437) | `void local_multiple_mult_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )` |
-| [`ml\local_multiple_sub_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L865) | `void local_multiple_sub_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )` |
-| [`ml\local_multiple_sub_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L443) | `void local_multiple_sub_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )` |
-| [`ml\local_q15_to_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L884) | `void local_q15_to_q7 ( const q15_t * src , q7_t * des , uint32_t shift , uint32_t size )` |
-| [`ml\local_q7_to_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L881) | `void local_q7_to_q15 ( const q7_t * src , q15_t * des , uint32_t size )` |
-| [`ml\local_q7_to_q15_no_shift`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L880) | `void local_q7_to_q15_no_shift ( const q7_t * src , q15_t * des , uint32_t size )` |
-| [`ml\local_relu_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L892) | `void local_relu_q15 ( q15_t * data , uint32_t size )` |
-| [`ml\local_relu_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L400) | `void local_relu_q7 ( q7_t * data , uint32_t size )` |
-| [`ml\local_sigmoid_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L895) | `void local_sigmoid_q15 ( q15_t * data , uint32_t size , uint16_t int_width )` |
-| [`ml\local_sigmoid_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L394) | `void local_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t int_width )` |
-| [`ml\local_softmax_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L889) | `void local_softmax_q15 ( const q15_t * vec_in , const uint16_t dim_vec , q15_t * p_out )` |
-| [`ml\local_softmax_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L391) | `void local_softmax_q7 ( const q7_t * vec_in , const uint32_t dim_vec , q7_t * p_out )` |
-| [`ml\local_sub_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L877) | `void local_sub_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )` |
-| [`ml\local_sub_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L428) | `void local_sub_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )` |
-| [`ml\local_sumpool_q15_CHW`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L605) | `void local_sumpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )` |
-| [`ml\local_sumpool_q15_HWC`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L589) | `void local_sumpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )` |
-| [`ml\local_sumpool_q7_CHW`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L145) | `void local_sumpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )` |
-| [`ml\local_sumpool_q7_HWC`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L130) | `void local_sumpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )` |
-| [`ml\local_tanh_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L896) | `void local_tanh_q15 ( q15_t * data , uint32_t size , uint16_t int_width )` |
-| [`ml\local_tanh_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L397) | `void local_tanh_q7 ( q7_t * data , uint32_t size , int16_t int_width )` |
-| [`ml\local_up_sampling_q15_CHW`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L632) | `void local_up_sampling_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )` |
-| [`ml\local_up_sampling_q15_HWC`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L621) | `void local_up_sampling_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )` |
-| [`ml\local_up_sampling_q7_CHW`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L172) | `void local_up_sampling_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )` |
-| [`ml\local_up_sampling_q7_HWC`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L161) | `void local_up_sampling_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )` |
-| [`ml\local_zero_padding_CHW_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L776) | `void local_zero_padding_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )` |
-| [`ml\local_zero_padding_CHW_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L317) | `void local_zero_padding_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )` |
-| [`ml\local_zero_padding_HWC_q15`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L764) | `void local_zero_padding_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )` |
-| [`ml\local_zero_padding_HWC_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L305) | `void local_zero_padding_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )` |
-
-#### `nnom/inc/nnom_tensor.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\chw2hwc_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_tensor.h#L48) | `void chw2hwc_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )` |
-| [`ml\delete_tensor`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_tensor.h#L24) | `void delete_tensor ( nnom_tensor_t * t )` |
-| [`ml\hwc2chw_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_tensor.h#L47) | `void hwc2chw_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )` |
-| [`ml\new_tensor`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_tensor.h#L25) | `nnom_tensor_t * new_tensor ( nnom_qtype_t type , uint32_t num_dim , uint32_t num_channel )` |
-| [`ml\tensor_chw2hwc_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_tensor.h#L44) | `void tensor_chw2hwc_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )` |
-| [`ml\tensor_cpy_attr`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_tensor.h#L32) | `nnom_tensor_t * tensor_cpy_attr ( nnom_tensor_t * des , nnom_tensor_t * src )` |
-| [`ml\tensor_get_num_channel`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_tensor.h#L33) | `size_t tensor_get_num_channel ( nnom_tensor_t * t )` |
-| [`ml\tensor_hwc2chw_q7`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_tensor.h#L40) | `void tensor_hwc2chw_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )` |
-| [`ml\tensor_set_attr`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_tensor.h#L30) | `nnom_tensor_t * tensor_set_attr ( nnom_tensor_t * t , nnom_qformat_param_t * dec_bit , nnom_qformat_param_t * offset , nnom_shape_data_t * dim , uint32_t num_dim , uint8_t bitwidth )` |
-| [`ml\tensor_set_attr_v`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_tensor.h#L28) | `nnom_tensor_t * tensor_set_attr_v ( nnom_tensor_t * t , nnom_qformat_param_t dec_bit , nnom_qformat_param_t offset , nnom_shape_data_t * dim , uint32_t num_dim , uint8_t bitwidth )` |
-| [`ml\tensor_size`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_tensor.h#L34) | `size_t tensor_size ( nnom_tensor_t * t )` |
-| [`ml\tensor_size_byte`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_tensor.h#L35) | `size_t tensor_size_byte ( nnom_tensor_t * t )` |
-
-#### `nnom/inc/nnom_utils.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ml\model_io_format`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_utils.h#L85) | `void model_io_format ( nnom_model_t * m )` |
-| [`ml\model_stat`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_utils.h#L83) | `void model_stat ( nnom_model_t * m )` |
-| [`ml\nnom_predict`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_utils.h#L81) | `nnom_status_t nnom_predict ( nnom_model_t * m , uint32_t * label , float * prob )` |
-| [`ml\prediction_create`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_utils.h#L51) | `nnom_predict_t * prediction_create ( nnom_model_t * m , int8_t * buf_prediction , size_t label_num , size_t top_k_size )` |
-| [`ml\prediction_delete`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_utils.h#L64) | `void prediction_delete ( nnom_predict_t * pre )` |
-| [`ml\prediction_end`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_utils.h#L61) | `void prediction_end ( nnom_predict_t * pre )` |
-| [`ml\prediction_matrix`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_utils.h#L67) | `void prediction_matrix ( nnom_predict_t * pre )` |
-| [`ml\prediction_run`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_utils.h#L58) | `nnom_status_t prediction_run ( nnom_predict_t * pre , uint32_t true_label , uint32_t * predict_label , float * prob )` |
-| [`ml\prediction_summary`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_utils.h#L73) | `void prediction_summary ( nnom_predict_t * pre )` |
-| [`ml\prediction_top_k`](../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_utils.h#L70) | `void prediction_top_k ( nnom_predict_t * pre )` |
+- [`ml\UpSample`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L94)
+- [`ml\genann_randomize`](../../docs/core_catalog/catalog/genann_genann.lmx#L53)
+- [`ml\kann_RMSprop`](../../docs/core_catalog/catalog/kann_kann.lmx#L126)
+- [`ml\kann_apply1`](../../docs/core_catalog/catalog/kann_kann.lmx#L127)
+- [`ml\kann_apply1_to`](../../docs/core_catalog/catalog/kann_kann.lmx#L128)
+- [`ml\kann_class_error`](../../docs/core_catalog/catalog/kann_kann.lmx#L129)
+- [`ml\kann_feed_dim`](../../docs/core_catalog/catalog/kann_kann.lmx#L144) — Получить размер входного узла при размере мини-пакета 1.
+- [`ml\kann_find`](../../docs/core_catalog/catalog/kann_kann.lmx#L145)
+- [`ml\kann_mt`](../../docs/core_catalog/catalog/kann_kann.lmx#L164) — Включить или выключить многопоточность; требуется pthread.
+- [`ml\kann_shuffle`](../../docs/core_catalog/catalog/kann_kann.lmx#L178)
+- [`ml\kann_switch`](../../docs/core_catalog/catalog/kann_kann.lmx#L182) — Переключить сеть между обучением и предсказанием; действует при наличии узлов переключения.
+- [`ml\kann_unroll`](../../docs/core_catalog/catalog/kann_kann.lmx#L185)
+- [`ml\kann_unroll_array`](../../docs/core_catalog/catalog/kann_kann.lmx#L186)
+- [`ml\local_q15_to_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L224)
+- [`ml\local_q7_to_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L225)
+- [`ml\local_q7_to_q15_no_shift`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L226)
+- [`ml\nnom_alignto`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L269)
+- [`ml\nnom_hook_length`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L271)
+- [`ml\nnom_io_length`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L272)
+- [`ml\nnom_set_static_buf`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L277)
+- [`ml\simple_cell_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L302)
+- [`ml\simple_cell_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L305)
+- [`ml\upsample_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L323)
+- [`ml\upsample_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L325)
+- [`ml\xtbuild`](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx#L41)
+- [`ml\xtprint`](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx#L45)
 
 [Все группы операторов](../operators.ru.md)

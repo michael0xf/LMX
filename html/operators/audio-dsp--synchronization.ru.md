@@ -1,0 +1,270 @@
+# Синхронизация и оценка канала
+
+[Все группы операторов](../operators.ru.md) · [Обработка сигналов](audio-dsp.ru.md)
+
+Группа: `audio\dsp`.
+
+[Справка библиотеки](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3) · [Каталог операций](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx)
+
+<a id="purpose-synchronization"></a>
+## Синхронизация и оценка канала
+
+Восстановление временных и фазовых параметров сигнала, оценка и компенсация канала.
+
+- [`audio\dsp\bpresync_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L569) — Создать синхронизатор перед демодуляцией по внешней последовательности.
+- [`audio\dsp\bpresync_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L570) — Удалить синхронизатор перед демодуляцией и освободить всю внутреннюю память.
+- [`audio\dsp\bpresync_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L571) — Вычислить корреляцию исходной последовательности с внутренним входным буфером.
+- [`audio\dsp\bpresync_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L572) — Вывести внутреннее состояние синхронизатора перед демодуляцией.
+- [`audio\dsp\bpresync_cccf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L573) — Добавить отсчёт в синхронизатор перед демодуляцией.
+- [`audio\dsp\bpresync_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L574) — Сбросить внутреннее состояние синхронизатора перед демодуляцией.
+- [`audio\dsp\bsync_cccf_correlate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L590) — Вычислить корреляцию входного сигнала с внутренней последовательностью.
+- [`audio\dsp\bsync_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L591) — Создать `bsync` по заданной корреляционной последовательности.
+- [`audio\dsp\bsync_cccf_create_msequence`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L592) — Создать двоичный синхронизатор по m-последовательности.
+- [`audio\dsp\bsync_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L593) — Удалить двоичный синхронизатор и освободить всю внутреннюю память.
+- [`audio\dsp\bsync_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L594) — Вывести внутренние данные объекта в `stdout`.
+- [`audio\dsp\bsync_crcf_correlate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L595) — Вычислить корреляцию входного сигнала с внутренней последовательностью.
+- [`audio\dsp\bsync_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L596) — Создать `bsync` по заданной корреляционной последовательности.
+- [`audio\dsp\bsync_crcf_create_msequence`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L597) — Создать двоичный синхронизатор по m-последовательности.
+- [`audio\dsp\bsync_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L598) — Удалить двоичный синхронизатор и освободить всю внутреннюю память.
+- [`audio\dsp\bsync_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L599) — Вывести внутренние данные объекта в `stdout`.
+- [`audio\dsp\bsync_rrrf_correlate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L600) — Вычислить корреляцию входного сигнала с внутренней последовательностью.
+- [`audio\dsp\bsync_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L601) — Создать `bsync` по заданной корреляционной последовательности.
+- [`audio\dsp\bsync_rrrf_create_msequence`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L602) — Создать двоичный синхронизатор по m-последовательности.
+- [`audio\dsp\bsync_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L603) — Удалить двоичный синхронизатор и освободить всю внутреннюю память.
+- [`audio\dsp\bsync_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L604) — Вывести внутренние данные объекта в `stdout`.
+- [`audio\dsp\channel_cccf_add_carrier_offset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L642) — Добавить смещение несущей канала.
+- [`audio\dsp\channel_cccf_add_multipath`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L643) — Добавить многолучевые искажения канала.
+- [`audio\dsp\channel_cccf_add_shadowing`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L644) — Добавить медленно меняющееся затенение канала.
+- [`audio\dsp\channel_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L645) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\channel_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L646) — Создать модель канала с параметрами по умолчанию.
+- [`audio\dsp\channel_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L647) — Удалить модель канала и освободить всю внутреннюю память.
+- [`audio\dsp\channel_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L648) — Применить искажения канала к одному входному отсчёту.
+- [`audio\dsp\channel_cccf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L649) — Применить искажения канала к блоку отсчётов.
+- [`audio\dsp\channel_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L650) — Вывести внутренние данные модели канала в стандартный вывод.
+- [`audio\dsp\detector_cccf_correlate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L727) — Пропустить отсчёт через коррелятор детектора перед демодуляцией.
+- [`audio\dsp\detector_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L728)
+- [`audio\dsp\detector_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L729) — Удалить детектор перед демодуляцией.
+- [`audio\dsp\detector_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L730) — Вывести внутреннее состояние детектора перед демодуляцией.
+- [`audio\dsp\detector_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L731) — Сбросить внутреннее состояние детектора перед демодуляцией.
+- [`audio\dsp\eqlms_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L813) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\eqlms_cccf_copy_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L814) — Скопировать внутренние коэффициенты во внешний буфер.
+- [`audio\dsp\eqlms_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L815) — Создать LMS-эквалайзер с внешними начальными коэффициентами.
+- [`audio\dsp\eqlms_cccf_create_lowpass`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L816) — Создать LMS-эквалайзер, инициализированный фильтром нижних частот.
+- [`audio\dsp\eqlms_cccf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L817) — Создать LMS-эквалайзер с начальными коэффициентами корневого фильтра Nyquist.
+- [`audio\dsp\eqlms_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L819) — Удалить эквалайзер и освободить всю внутреннюю память.
+- [`audio\dsp\eqlms_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L820) — Вычислить и вернуть внутреннее скалярное произведение.
+- [`audio\dsp\eqlms_cccf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L821) — Обработать блок алгоритмом постоянного модуля с децимацией по `_k` отсчётов.
+- [`audio\dsp\eqlms_cccf_get_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L822) — Получить скорость обучения эквалайзера.
+- [`audio\dsp\eqlms_cccf_get_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L823) — Получить указатель на массив коэффициентов.
+- [`audio\dsp\eqlms_cccf_get_length`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L824) — Получить длину эквалайзера — число внутренних коэффициентов.
+- [`audio\dsp\eqlms_cccf_get_weights`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L825) — Получить внутренние коэффициенты эквалайзера.
+- [`audio\dsp\eqlms_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L826) — Вывести внутреннее состояние эквалайзера.
+- [`audio\dsp\eqlms_cccf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L827) — Добавить отсчёт во внутренний буфер эквалайзера.
+- [`audio\dsp\eqlms_cccf_push_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L828) — Добавить блок отсчётов во внутренний буфер эквалайзера.
+- [`audio\dsp\eqlms_cccf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L829) — Пересоздать LMS-эквалайзер с внешними начальными коэффициентами.
+- [`audio\dsp\eqlms_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L830) — Сбросить эквалайзер и очистить внутреннее состояние.
+- [`audio\dsp\eqlms_cccf_set_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L831) — Задать скорость обучения эквалайзера.
+- [`audio\dsp\eqlms_cccf_step`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L832) — Выполнить один цикл обучения эквалайзера.
+- [`audio\dsp\eqlms_cccf_step_blind`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L833) — Выполнить один цикл слепого обучения эквалайзера.
+- [`audio\dsp\eqlms_cccf_train`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L834) — Обучить эквалайзер на группе отсчётов.
+- [`audio\dsp\eqlms_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L835) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\eqlms_rrrf_copy_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L836) — Скопировать внутренние коэффициенты во внешний буфер.
+- [`audio\dsp\eqlms_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L837) — Создать LMS-эквалайзер с внешними начальными коэффициентами.
+- [`audio\dsp\eqlms_rrrf_create_lowpass`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L838) — Создать LMS-эквалайзер, инициализированный фильтром нижних частот.
+- [`audio\dsp\eqlms_rrrf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L839) — Создать LMS-эквалайзер с начальными коэффициентами корневого фильтра Nyquist.
+- [`audio\dsp\eqlms_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L841) — Удалить эквалайзер и освободить всю внутреннюю память.
+- [`audio\dsp\eqlms_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L842) — Вычислить и вернуть внутреннее скалярное произведение.
+- [`audio\dsp\eqlms_rrrf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L843) — Обработать блок алгоритмом постоянного модуля с децимацией по `_k` отсчётов.
+- [`audio\dsp\eqlms_rrrf_get_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L844) — Получить скорость обучения эквалайзера.
+- [`audio\dsp\eqlms_rrrf_get_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L845) — Получить указатель на массив коэффициентов.
+- [`audio\dsp\eqlms_rrrf_get_length`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L846) — Получить длину эквалайзера — число внутренних коэффициентов.
+- [`audio\dsp\eqlms_rrrf_get_weights`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L847) — Получить внутренние коэффициенты эквалайзера.
+- [`audio\dsp\eqlms_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L848) — Вывести внутреннее состояние эквалайзера.
+- [`audio\dsp\eqlms_rrrf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L849) — Добавить отсчёт во внутренний буфер эквалайзера.
+- [`audio\dsp\eqlms_rrrf_push_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L850) — Добавить блок отсчётов во внутренний буфер эквалайзера.
+- [`audio\dsp\eqlms_rrrf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L851) — Пересоздать LMS-эквалайзер с внешними начальными коэффициентами.
+- [`audio\dsp\eqlms_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L852) — Сбросить эквалайзер и очистить внутреннее состояние.
+- [`audio\dsp\eqlms_rrrf_set_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L853) — Задать скорость обучения эквалайзера.
+- [`audio\dsp\eqlms_rrrf_step`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L854) — Выполнить один цикл обучения эквалайзера.
+- [`audio\dsp\eqlms_rrrf_step_blind`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L855) — Выполнить один цикл слепого обучения эквалайзера.
+- [`audio\dsp\eqlms_rrrf_train`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L856) — Обучить эквалайзер на группе отсчётов.
+- [`audio\dsp\eqrls_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L857) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\eqrls_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L858) — Создать RLS-эквалайзер с внешними начальными коэффициентами.
+- [`audio\dsp\eqrls_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L859) — Удалить эквалайзер и освободить всю внутреннюю память.
+- [`audio\dsp\eqrls_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L860) — Вычислить и вернуть внутреннее скалярное произведение.
+- [`audio\dsp\eqrls_cccf_get_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L861) — Получить скорость обучения эквалайзера.
+- [`audio\dsp\eqrls_cccf_get_weights`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L862) — Получить внутренние коэффициенты эквалайзера.
+- [`audio\dsp\eqrls_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L863) — Вывести внутреннее состояние эквалайзера.
+- [`audio\dsp\eqrls_cccf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L864) — Добавить отсчёт во внутренний буфер эквалайзера.
+- [`audio\dsp\eqrls_cccf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L865) — Пересоздать эквалайзер с внешними начальными коэффициентами.
+- [`audio\dsp\eqrls_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L866) — Сбросить эквалайзер и очистить внутреннее состояние.
+- [`audio\dsp\eqrls_cccf_set_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L867) — Задать скорость обучения эквалайзера.
+- [`audio\dsp\eqrls_cccf_step`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L868) — Выполнить один цикл обучения эквалайзера.
+- [`audio\dsp\eqrls_cccf_train`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L869) — Обучить эквалайзер на группе отсчётов.
+- [`audio\dsp\eqrls_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L870) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\eqrls_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L871) — Создать RLS-эквалайзер с внешними начальными коэффициентами.
+- [`audio\dsp\eqrls_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L872) — Удалить эквалайзер и освободить всю внутреннюю память.
+- [`audio\dsp\eqrls_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L873) — Вычислить и вернуть внутреннее скалярное произведение.
+- [`audio\dsp\eqrls_rrrf_get_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L874) — Получить скорость обучения эквалайзера.
+- [`audio\dsp\eqrls_rrrf_get_weights`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L875) — Получить внутренние коэффициенты эквалайзера.
+- [`audio\dsp\eqrls_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L876) — Вывести внутреннее состояние эквалайзера.
+- [`audio\dsp\eqrls_rrrf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L877) — Добавить отсчёт во внутренний буфер эквалайзера.
+- [`audio\dsp\eqrls_rrrf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L878) — Пересоздать эквалайзер с внешними начальными коэффициентами.
+- [`audio\dsp\eqrls_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L879) — Сбросить эквалайзер и очистить внутреннее состояние.
+- [`audio\dsp\eqrls_rrrf_set_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L880) — Задать скорость обучения эквалайзера.
+- [`audio\dsp\eqrls_rrrf_step`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L881) — Выполнить один цикл обучения эквалайзера.
+- [`audio\dsp\eqrls_rrrf_train`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L882) — Обучить эквалайзер на группе отсчётов.
+- [`audio\dsp\presync_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2224) — Создать синхронизатор перед демодуляцией по внешней последовательности.
+- [`audio\dsp\presync_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2225) — Удалить синхронизатор перед демодуляцией и освободить всю внутреннюю память.
+- [`audio\dsp\presync_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2226) — Вычислить корреляцию исходной последовательности с внутренним входным буфером.
+- [`audio\dsp\presync_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2227) — Вывести внутреннее состояние синхронизатора перед демодуляцией.
+- [`audio\dsp\presync_cccf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2228) — Добавить отсчёт в синхронизатор перед демодуляцией.
+- [`audio\dsp\presync_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2229) — Сбросить внутреннее состояние синхронизатора перед демодуляцией.
+- [`audio\dsp\qdetector_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2230) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\qdetector_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2231) — Создать детектор с произвольной последовательностью.
+- [`audio\dsp\qdetector_cccf_create_linear`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2234) — Создать детектор по последовательности символов с внутренним линейным интерполятором.
+- [`audio\dsp\qdetector_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2235) — Удалить синхронизатор и освободить всю внутреннюю память.
+- [`audio\dsp\qdetector_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2236) — Найти последовательность детектором и вернуть указатель на выровненные буферизованные отсчёты.
+- [`audio\dsp\qdetector_cccf_get_buf_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2237) — Получить длину выходного буфера после обнаружения.
+- [`audio\dsp\qdetector_cccf_get_dphi`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2238) — Получить оценку смещения частоты несущей обнаруженного кадра.
+- [`audio\dsp\qdetector_cccf_get_gamma`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2239) — Получить усиление канала обнаруженного кадра.
+- [`audio\dsp\qdetector_cccf_get_phi`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2240) — Получить оценку смещения фазы несущей обнаруженного кадра.
+- [`audio\dsp\qdetector_cccf_get_range`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2241) — Получить диапазон поиска смещения несущей.
+- [`audio\dsp\qdetector_cccf_get_rxy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2242) — Получить выход коррелятора обнаруженного кадра.
+- [`audio\dsp\qdetector_cccf_get_seq_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2243) — Получить длину исходной последовательности.
+- [`audio\dsp\qdetector_cccf_get_sequence`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2244) — Получить указатель на исходную последовательность.
+- [`audio\dsp\qdetector_cccf_get_tau`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2245) — Получить оценку дробного временного смещения обнаруженного кадра.
+- [`audio\dsp\qdetector_cccf_get_threshold`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2246)
+- [`audio\dsp\qdetector_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2247) — Вывести сведения о синхронизаторе в `stdout`.
+- [`audio\dsp\qdetector_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2248) — Сбросить внутренний буфер синхронизатора.
+- [`audio\dsp\qdetector_cccf_set_range`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2249) — Задать диапазон поиска смещения несущей; его увеличение требует больше вычислений в `execute()`.
+- [`audio\dsp\qdetector_cccf_set_range_index`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2250) — Задать диапазон поиска смещения несущей по индексу смещения FFT.
+- [`audio\dsp\qdetector_cccf_set_threshold`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2251) — Задать порог обнаружения от `0` до `1`; подходящее начальное значение — `0.5`.
+- [`audio\dsp\qdsync_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2253) — Рекурсивно скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\qdsync_cccf_create_linear`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2255) — Создать детектор с произвольной последовательностью.
+- [`audio\dsp\qdsync_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2256) — Удалить синхронизатор и освободить всю внутреннюю память.
+- [`audio\dsp\qdsync_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2257) — Обработать блок отсчётов.
+- [`audio\dsp\qdsync_cccf_get_dphi`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2258) — Получить оценку смещения частоты синхронизатора после обнаружения кадра.
+- [`audio\dsp\qdsync_cccf_get_gamma`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2259) — Получить усиление канала синхронизатора после обнаружения кадра.
+- [`audio\dsp\qdsync_cccf_get_phi`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2260) — Получить оценку фазового смещения синхронизатора после обнаружения кадра.
+- [`audio\dsp\qdsync_cccf_get_range`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2261) — Получить диапазон поиска смещения несущей.
+- [`audio\dsp\qdsync_cccf_get_rxy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2262) — Получить выход коррелятора синхронизатора после обнаружения кадра.
+- [`audio\dsp\qdsync_cccf_get_seq_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2263) — Получить длину исходной последовательности.
+- [`audio\dsp\qdsync_cccf_get_sequence`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2264) — Получить указатель на исходную последовательность.
+- [`audio\dsp\qdsync_cccf_get_tau`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2265) — Получить дробное временное смещение синхронизатора после обнаружения кадра.
+- [`audio\dsp\qdsync_cccf_get_threshold`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2266)
+- [`audio\dsp\qdsync_cccf_is_detected`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2267)
+- [`audio\dsp\qdsync_cccf_is_open`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2268)
+- [`audio\dsp\qdsync_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2269) — Вывести сведения о синхронизаторе в `stdout`.
+- [`audio\dsp\qdsync_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2270) — Сбросить внутренний буфер синхронизатора.
+- [`audio\dsp\qdsync_cccf_set_buf_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2271) — Задать размер буфера callback — число символов, передаваемых при каждом вызове.
+- [`audio\dsp\qdsync_cccf_set_callback`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2272) — Задать пользовательский callback.
+- [`audio\dsp\qdsync_cccf_set_context`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2273) — Задать пользовательское значение контекста.
+- [`audio\dsp\qdsync_cccf_set_range`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2274) — Задать диапазон поиска смещения несущей.
+- [`audio\dsp\qdsync_cccf_set_threshold`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2275)
+- [`audio\dsp\qpilot_num_pilots`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2305) — Получить число пилотных символов кадра.
+- [`audio\dsp\qpilotgen_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2306) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\qpilotgen_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2307) — Создать кодировщик пакетов.
+- [`audio\dsp\qpilotgen_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2308) — Удалить объект и освободить всю внутреннюю память.
+- [`audio\dsp\qpilotgen_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2309) — Вставить пилотные символы во входную последовательность.
+- [`audio\dsp\qpilotgen_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2311) — Вывести сведения о генераторе пакетов в `stdout`.
+- [`audio\dsp\qpilotgen_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2312) — Пересоздать кодировщик пакетов.
+- [`audio\dsp\qpilotgen_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2313) — Вернуть генератор пакетов в исходное состояние.
+- [`audio\dsp\qpilotsync_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2314) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\qpilotsync_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2315)
+- [`audio\dsp\qpilotsync_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2316) — Удалить объект и освободить всю внутреннюю память.
+- [`audio\dsp\qpilotsync_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2317) — Восстановить символы принятого кадра.
+- [`audio\dsp\qpilotsync_get_dphi`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2318) — Получить оценку смещения частоты несущей в радианах на отсчёт.
+- [`audio\dsp\qpilotsync_get_evm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2319) — Получить оценку модуля вектора ошибки в децибелах.
+- [`audio\dsp\qpilotsync_get_gain`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2321) — Получить линейную оценку усиления сигнала.
+- [`audio\dsp\qpilotsync_get_phi`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2322) — Получить оценку смещения фазы несущей в радианах.
+- [`audio\dsp\qpilotsync_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2323) — Вывести сведения о генераторе пакетов в `stdout`.
+- [`audio\dsp\qpilotsync_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2324)
+- [`audio\dsp\qpilotsync_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2325) — Вернуть синхронизатор пакетов в исходное состояние.
+- [`audio\dsp\symsync_crcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2705) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\symsync_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2706) — Создать синхронизатор с внешними коэффициентами.
+- [`audio\dsp\symsync_crcf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2707) — Создать символьный синхронизатор на интерполирующем фильтре Kaiser.
+- [`audio\dsp\symsync_crcf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2708) — Создать символьный синхронизатор по корневому прототипу Nyquist.
+- [`audio\dsp\symsync_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2709) — Удалить символьный синхронизатор и освободить всю внутреннюю память.
+- [`audio\dsp\symsync_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2710) — Синхронизировать входной массив данных.
+- [`audio\dsp\symsync_crcf_get_del`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2711) — Получить внутренний размер шага синхронизатора.
+- [`audio\dsp\symsync_crcf_get_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2712) — Получить внутреннее отношение частот ресемплинга синхронизатора.
+- [`audio\dsp\symsync_crcf_get_tau`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2713)
+- [`audio\dsp\symsync_crcf_is_locked`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2714) — Получить состояние фиксации петли символьной синхронизации: `1` — зафиксирована, `0` — свободна.
+- [`audio\dsp\symsync_crcf_lock`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2715) — Зафиксировать петлю управления символьного синхронизатора.
+- [`audio\dsp\symsync_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2716) — Вывести параметры символьного синхронизатора в `stdout`.
+- [`audio\dsp\symsync_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2717) — Сбросить внутреннее состояние символьного синхронизатора.
+- [`audio\dsp\symsync_crcf_set_del`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2718) — Задать внутренний размер шага синхронизатора.
+- [`audio\dsp\symsync_crcf_set_lf_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2719)
+- [`audio\dsp\symsync_crcf_set_output_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2720) — Задать число выходных отсчётов синхронизатора на символ.
+- [`audio\dsp\symsync_crcf_set_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2721) — Задать внутреннее отношение частот ресемплинга синхронизатора.
+- [`audio\dsp\symsync_crcf_unlock`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2722) — Снять фиксацию петли управления символьного синхронизатора.
+- [`audio\dsp\symsync_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2723) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\symsync_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2724) — Создать синхронизатор с внешними коэффициентами.
+- [`audio\dsp\symsync_rrrf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2725) — Создать символьный синхронизатор на интерполирующем фильтре Kaiser.
+- [`audio\dsp\symsync_rrrf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2726) — Создать символьный синхронизатор по корневому прототипу Nyquist.
+- [`audio\dsp\symsync_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2727) — Удалить символьный синхронизатор и освободить всю внутреннюю память.
+- [`audio\dsp\symsync_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2728) — Синхронизировать входной массив данных.
+- [`audio\dsp\symsync_rrrf_get_del`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2729) — Получить внутренний размер шага синхронизатора.
+- [`audio\dsp\symsync_rrrf_get_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2730) — Получить внутреннее отношение частот ресемплинга синхронизатора.
+- [`audio\dsp\symsync_rrrf_get_tau`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2731)
+- [`audio\dsp\symsync_rrrf_is_locked`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2732) — Получить состояние фиксации петли символьной синхронизации: `1` — зафиксирована, `0` — свободна.
+- [`audio\dsp\symsync_rrrf_lock`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2733) — Зафиксировать петлю управления символьного синхронизатора.
+- [`audio\dsp\symsync_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2734) — Вывести параметры символьного синхронизатора в `stdout`.
+- [`audio\dsp\symsync_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2735) — Сбросить внутреннее состояние символьного синхронизатора.
+- [`audio\dsp\symsync_rrrf_set_del`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2736) — Задать внутренний размер шага синхронизатора.
+- [`audio\dsp\symsync_rrrf_set_lf_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2737)
+- [`audio\dsp\symsync_rrrf_set_output_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2738) — Задать число выходных отсчётов синхронизатора на символ.
+- [`audio\dsp\symsync_rrrf_set_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2739) — Задать внутреннее отношение частот ресемплинга синхронизатора.
+- [`audio\dsp\symsync_rrrf_unlock`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2740) — Снять фиксацию петли управления символьного синхронизатора.
+- [`audio\dsp\symtrack_cccf_adjust_frequency`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2741) — Скорректировать частоту внутреннего NCO.
+- [`audio\dsp\symtrack_cccf_adjust_phase`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2742) — Скорректировать фазу внутреннего NCO.
+- [`audio\dsp\symtrack_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2743) — Создать устройство слежения за символами с заданными параметрами.
+- [`audio\dsp\symtrack_cccf_create_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2744) — Создать устройство слежения за символами с параметрами по умолчанию.
+- [`audio\dsp\symtrack_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2745) — Удалить устройство слежения за символами и освободить всю внутреннюю память.
+- [`audio\dsp\symtrack_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2746) — Синхронизировать один входной отсчёт.
+- [`audio\dsp\symtrack_cccf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2747) — Синхронизировать входной массив данных.
+- [`audio\dsp\symtrack_cccf_get_bandwidth`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2748) — Получить внутреннюю ширину полосы `symtrack`.
+- [`audio\dsp\symtrack_cccf_get_beta`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2749) — Получить коэффициент избыточной полосы фильтра `symtrack`.
+- [`audio\dsp\symtrack_cccf_get_ftype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2750) — Получить тип фильтра `symtrack`.
+- [`audio\dsp\symtrack_cccf_get_k`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2751) — Получить число отсчётов на символ `symtrack`.
+- [`audio\dsp\symtrack_cccf_get_m`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2752) — Получить полудлину фильтра `symtrack` в символах.
+- [`audio\dsp\symtrack_cccf_get_modscheme`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2753) — Получить схему модуляции `symtrack`.
+- [`audio\dsp\symtrack_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2754) — Вывести параметры устройства слежения за символами.
+- [`audio\dsp\symtrack_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2755) — Сбросить внутреннее состояние устройства слежения за символами.
+- [`audio\dsp\symtrack_cccf_set_bandwidth`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2756) — Задать внутреннюю ширину полосы `symtrack`.
+- [`audio\dsp\symtrack_cccf_set_eq_cm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2757) — Выбрать эквализацию `symtrack` по постоянному модулю, используемую по умолчанию.
+- [`audio\dsp\symtrack_cccf_set_eq_dd`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2758) — Выбрать эквализацию `symtrack` по принятым решениям.
+- [`audio\dsp\symtrack_cccf_set_eq_off`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2759)
+- [`audio\dsp\symtrack_cccf_set_modscheme`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2760) — Задать схему модуляции `symtrack`.
+- [`audio\dsp\symtrack_rrrf_adjust_frequency`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2761) — Скорректировать частоту внутреннего NCO.
+- [`audio\dsp\symtrack_rrrf_adjust_phase`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2762) — Скорректировать фазу внутреннего NCO.
+- [`audio\dsp\symtrack_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2763) — Создать устройство слежения за символами с заданными параметрами.
+- [`audio\dsp\symtrack_rrrf_create_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2764) — Создать устройство слежения за символами с параметрами по умолчанию.
+- [`audio\dsp\symtrack_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2765) — Удалить устройство слежения за символами и освободить всю внутреннюю память.
+- [`audio\dsp\symtrack_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2766) — Синхронизировать один входной отсчёт.
+- [`audio\dsp\symtrack_rrrf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2767) — Синхронизировать входной массив данных.
+- [`audio\dsp\symtrack_rrrf_get_bandwidth`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2768) — Получить внутреннюю ширину полосы `symtrack`.
+- [`audio\dsp\symtrack_rrrf_get_beta`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2769) — Получить коэффициент избыточной полосы фильтра `symtrack`.
+- [`audio\dsp\symtrack_rrrf_get_ftype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2770) — Получить тип фильтра `symtrack`.
+- [`audio\dsp\symtrack_rrrf_get_k`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2771) — Получить число отсчётов на символ `symtrack`.
+- [`audio\dsp\symtrack_rrrf_get_m`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2772) — Получить полудлину фильтра `symtrack` в символах.
+- [`audio\dsp\symtrack_rrrf_get_modscheme`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2773) — Получить схему модуляции `symtrack`.
+- [`audio\dsp\symtrack_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2774) — Вывести параметры устройства слежения за символами.
+- [`audio\dsp\symtrack_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2775) — Сбросить внутреннее состояние устройства слежения за символами.
+- [`audio\dsp\symtrack_rrrf_set_bandwidth`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2776) — Задать внутреннюю ширину полосы `symtrack`.
+- [`audio\dsp\symtrack_rrrf_set_eq_cm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2777) — Выбрать эквализацию `symtrack` по постоянному модулю, используемую по умолчанию.
+- [`audio\dsp\symtrack_rrrf_set_eq_dd`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2778) — Выбрать эквализацию `symtrack` по принятым решениям.
+- [`audio\dsp\symtrack_rrrf_set_eq_off`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2779)
+- [`audio\dsp\symtrack_rrrf_set_modscheme`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2780) — Задать схему модуляции `symtrack`.
+- [`audio\dsp\tvmpch_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2805) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\tvmpch_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2806) — Создать изменяющуюся во времени модель многолучевого канала с заданными числом коэффициентов, их стандартным отклонением и временем когерентности.
+- [`audio\dsp\tvmpch_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2807) — Удалить модель канала и освободить всю внутреннюю память.
+- [`audio\dsp\tvmpch_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2808)
+- [`audio\dsp\tvmpch_cccf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2809) — Применить искажения канала к блоку отсчётов.
+- [`audio\dsp\tvmpch_cccf_execute_one`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2810) — Обработать один отсчёт фильтром; эквивалентно `push()` и `execute()`.
+- [`audio\dsp\tvmpch_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2811) — Вывести внутренние данные модели канала в стандартный вывод.
+- [`audio\dsp\tvmpch_cccf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2812) — Добавить отсчёт в эмулятор.
+- [`audio\dsp\tvmpch_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2813) — Сбросить состояние канала и очистить внутренние буферы.
+
+[Все группы операторов](../operators.ru.md) · [Обработка сигналов](audio-dsp.ru.md)

@@ -4,100 +4,198 @@
 
 Группа: `os\memory`.
 
-## Библиотеки
+| Адаптеры LMX | Справка | Каталог операций |
+| --- | --- | --- |
+| [`bundles_extra_ea_libc.lm3`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx) |
+| [`bundles_extra_gb.lm3`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
+| [`core_helpers_tlsf.lm3`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3) | [Справка](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lmx) | [Каталог](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx) |
+| [`platform_extra_apr.lm3`](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
+| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
-- [Embedded Artistry libc](#library-bundles-extra-ea-libc)
-- [gb](#library-bundles-extra-gb)
-- [tlsf](#library-core-helpers-tlsf)
-- [APR](#library-platform-extra-apr)
-- [APR-util](#library-platform-extra-apr-util)
-- [SDL3](#library-platform-extra-sdl3)
+## Содержание
 
-<a id="library-bundles-extra-ea-libc"></a>
-## Embedded Artistry libc
+- [Выделение и освобождение памяти](#purpose-allocation)
+- [Отображение и защита памяти](#purpose-mapping)
+- [Копирование и сравнение байтов](#purpose-bytes)
+- [Размеры и диагностика памяти](#purpose-status)
 
-Переносимые libc-подобные операции в пространстве имён lmx_ea_, без конфликтов с libc системы. Операции памяти, потоков и форматирования сохраняют собственные правила владения.
+<a id="purpose-allocation"></a>
+## Выделение и освобождение памяти
 
-[Справка библиотеки](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) · [Каталог операций](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx)
+- [`os\memory\SDL_GetNumAllocations`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5232) — Получить число выделений памяти, которая ещё не освобождена.
+- [`os\memory\SDL_aligned_alloc`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6191) — Выделить память с указанным выравниванием.
+- [`os\memory\SDL_aligned_free`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6192) — Освободить память, выделенную через `SDL_aligned_alloc()`.
+- [`os\memory\SDL_calloc`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6209) — Выделить массив, заполненный нулями.
+- [`os\memory\SDL_free`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6232)
+- [`os\memory\SDL_malloc`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6299)
+- [`os\memory\SDL_realloc`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6321) — Изменить размер выделенной памяти.
+- [`os\memory\apr_allocator_align`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L244) — Получить фактически выделяемый объём памяти для заданного размера с учётом заголовка и выравнивания.
+- [`os\memory\apr_allocator_alloc`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L245) — Выделить блок памяти через аллокатор.
+- [`os\memory\apr_allocator_create`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L246) — Создать новый аллокатор.
+- [`os\memory\apr_allocator_destroy`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L247)
+- [`os\memory\apr_allocator_free`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L248) — Освободить список блоков памяти, вернув их аллокатору.
+- [`os\memory\apr_allocator_max_free_set`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L249) — Задать порог, при достижении которого аллокатор начинает возвращать блоки системе.
+- [`os\memory\apr_allocator_mutex_get`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L250) — Получить mutex, установленный для аллокатора.
+- [`os\memory\apr_allocator_mutex_set`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L251) — Задать mutex для аллокатора.
+- [`os\memory\apr_allocator_owner_get`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L252) — Получить текущего владельца аллокатора.
+- [`os\memory\apr_allocator_owner_set`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L253)
+- [`os\memory\apr_mmap_delete`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L484) — Удалить отображение файла в память через `mmap`.
+- [`os\memory\apr_palloc`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L520) — Выделить блок памяти из пула.
+- [`os\memory\apr_palloc_debug`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L522) — Выделить память через отладочный вариант `apr_palloc`.
+- [`os\memory\apr_pcalloc`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L525)
+- [`os\memory\apr_pcalloc_debug`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L527) — Выделить обнулённую память через отладочный вариант `apr_pcalloc`.
+- [`os\memory\apr_pool_abort_get`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L568) — Получить функцию аварийного завершения, связанную с указанным пулом.
+- [`os\memory\apr_pool_abort_set`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L569) — Задать callback ошибки выделения памяти; он может выполнить очистку и завершить программу.
+- [`os\memory\apr_pool_allocator_get`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L570) — Найти аллокатор пула.
+- [`os\memory\apr_pool_child_cleanup_set`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L571) — Заменить функцию очистки дочернего процесса в ранее зарегистрированной очистке.
+- [`os\memory\apr_pool_cleanup_for_exec`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L572) — Выполнить зарегистрированные функции очистки в дочернем процессе после `fork` перед `exec()`: закрыть файлы и другие ресурсы, не сбрасывая буферы ввода-вывода, не ожидая подпроцессы и не освобождая память.
+- [`os\memory\apr_pool_cleanup_kill`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L573)
+- [`os\memory\apr_pool_cleanup_null`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L574) — Выполнить пустую функцию очистки.
+- [`os\memory\apr_pool_cleanup_register`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L575) — Зарегистрировать функцию для вызова при очистке или уничтожении пула.
+- [`os\memory\apr_pool_cleanup_run`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L576)
+- [`os\memory\apr_pool_clear`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L577) — Очистить всю память пула и выполнить все функции очистки.
+- [`os\memory\apr_pool_clear_debug`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L579) — Очистить пул через отладочный вариант `apr_pool_clear`.
+- [`os\memory\apr_pool_create`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L580)
+- [`os\memory\apr_pool_create_core`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L582)
+- [`os\memory\apr_pool_create_core_ex`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L584)
+- [`os\memory\apr_pool_create_core_ex_debug`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L586)
+- [`os\memory\apr_pool_create_ex`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L587) — Создать новый пул.
+- [`os\memory\apr_pool_create_ex_debug`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L589) — Создать пул через отладочный вариант `apr_pool_create_ex`.
+- [`os\memory\apr_pool_create_unmanaged`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L590)
+- [`os\memory\apr_pool_create_unmanaged_ex`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L592) — Создать новый неуправляемый пул.
+- [`os\memory\apr_pool_create_unmanaged_ex_debug`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L594) — Создать неуправляемый пул через отладочный вариант `apr_pool_create_unmanaged_ex`.
+- [`os\memory\apr_pool_destroy`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L595)
+- [`os\memory\apr_pool_destroy_debug`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L597) — Уничтожить пул через отладочный вариант `apr_pool_destroy`.
+- [`os\memory\apr_pool_find`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L598) — Найти пул по выделенному в нём объекту.
+- [`os\memory\apr_pool_initialize`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L599) — Инициализировать внутренние структуры для работы с пулами.
+- [`os\memory\apr_pool_is_ancestor`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L600) — Проверить, является ли пул `a` предком пула `b`.
+- [`os\memory\apr_pool_join`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L601) — Обеспечить подпулу то же время жизни, что и у родительского пула.
+- [`os\memory\apr_pool_lock`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L603)
+- [`os\memory\apr_pool_num_bytes`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L606) — Получить текущее число байтов в пуле.
+- [`os\memory\apr_pool_parent_get`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L607) — Получить родительский пул указанного пула.
+- [`os\memory\apr_pool_pre_cleanup_register`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L608) — Зарегистрировать функцию для вызова при очистке или уничтожении пула.
+- [`os\memory\apr_pool_tag`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L609) — Присвоить пулу имя.
+- [`os\memory\apr_pool_terminate`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L610) — Освободить внутренние структуры для работы с пулами.
+- [`os\memory\apr_pool_userdata_get`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L611)
+- [`os\memory\apr_pool_userdata_set`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L612) — Задать данные, связанные с текущим пулом.
+- [`os\memory\apr_pool_userdata_setn`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L613) — Задать данные, связанные с текущим пулом.
+- [`os\memory\apr_rmm_calloc`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L392) — Выделить память из перемещаемого блока и заполнить нулями.
+- [`os\memory\apr_rmm_free`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L395) — Освободить память, выделенную через `apr_rmm_malloc` или `apr_rmm_calloc`.
+- [`os\memory\apr_rmm_malloc`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L397) — Выделить память из перемещаемого блока.
+- [`os\memory\apr_rmm_realloc`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L400) — Изменить размер выделения в перемещаемом блоке памяти.
+- [`os\memory\apr_shm_delete`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L680) — Удалить именованный ресурс сегмента общей памяти, запретив новые подключения к нему.
+- [`os\memory\gb_alloc`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L358)
+- [`os\memory\gb_alloc_align`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L359)
+- [`os\memory\gb_alloc_copy`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L361)
+- [`os\memory\gb_alloc_copy_align`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L362)
+- [`os\memory\gb_alloc_str`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L364)
+- [`os\memory\gb_alloc_str_len`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L365)
+- [`os\memory\gb_allocation_header`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L366)
+- [`os\memory\gb_allocation_header_fill`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L367)
+- [`os\memory\gb_arena_allocator`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L369)
+- [`os\memory\gb_arena_allocator_proc`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L370)
+- [`os\memory\gb_arena_free`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L372)
+- [`os\memory\gb_arena_init_from_allocator`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L373)
+- [`os\memory\gb_free`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L494)
+- [`os\memory\gb_free_all`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L495)
+- [`os\memory\gb_free_list_allocator`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L496)
+- [`os\memory\gb_free_list_allocator_proc`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L497)
+- [`os\memory\gb_free_list_init`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L498)
+- [`os\memory\gb_free_list_init_from_allocator`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L499)
+- [`os\memory\gb_heap_allocator`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L501)
+- [`os\memory\gb_heap_allocator_proc`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L502)
+- [`os\memory\gb_pool_allocator`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L573)
+- [`os\memory\gb_pool_allocator_proc`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L574)
+- [`os\memory\gb_pool_free`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L575)
+- [`os\memory\gb_pool_init`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L576)
+- [`os\memory\gb_pool_init_align`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L577)
+- [`os\memory\lmx_ea_calloc`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L46)
+- [`os\memory\tlsf_add_pool`](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx#L41)
+- [`os\memory\tlsf_alloc_overhead`](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx#L43)
+- [`os\memory\tlsf_check_pool`](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx#L48)
+- [`os\memory\tlsf_create_with_pool`](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx#L50)
+- [`os\memory\tlsf_free`](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx#L52)
+- [`os\memory\tlsf_get_pool`](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx#L53)
+- [`os\memory\tlsf_malloc`](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx#L54)
+- [`os\memory\tlsf_pool_overhead`](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx#L56)
+- [`os\memory\tlsf_realloc`](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx#L57)
+- [`os\memory\tlsf_remove_pool`](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx#L58)
+- [`os\memory\tlsf_walk_pool`](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx#L60)
 
-### Операции
+<a id="purpose-mapping"></a>
+## Отображение и защита памяти
 
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
+- [`os\memory\apr_mmap_create`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L483) — Создать отображение существующего APR-файла в память через `mmap`.
+- [`os\memory\apr_mmap_dup`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L485) — Скопировать указанное отображение памяти `MMAP`.
+- [`os\memory\apr_mmap_offset`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L486) — Сместить указатель в отображённом через `mmap` файле на указанную позицию.
+- [`os\memory\apr_shm_attach`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L675) — Подключиться к сегменту общей памяти, созданному другим процессом.
+- [`os\memory\apr_shm_attach_ex`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L676) — Подключиться к сегменту общей памяти другого процесса с обработкой особенностей платформы.
+- [`os\memory\apr_shm_baseaddr_get`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L677) — Получить базовый адрес сегмента общей памяти.
+- [`os\memory\apr_shm_create`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L678) — Создать доступный сегмент общей памяти со свойствами по умолчанию.
+- [`os\memory\apr_shm_create_ex`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L679) — Создать доступный сегмент общей памяти с обработкой особенностей платформы.
+- [`os\memory\apr_shm_destroy`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L681) — Уничтожить сегмент общей памяти и освободить связанную память.
+- [`os\memory\apr_shm_detach`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L682) — Отключиться от сегмента общей памяти, не уничтожая его.
+- [`os\memory\apr_shm_remove`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L683) — Удалить именованный ресурс сегмента общей памяти, запретив новые подключения, но сохранив сам сегмент.
+- [`os\memory\apr_shm_size_get`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L684) — Получить длину сегмента общей памяти в байтах.
+- [`os\memory\tlsf_block_size`](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx#L44)
+- [`os\memory\tlsf_block_size_max`](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx#L45)
+- [`os\memory\tlsf_block_size_min`](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx#L46)
 
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`os\memory\lmx_ea_calloc`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L58) | `void * lmx_ea_calloc ( size_t count , size_t size )` |
-| [`os\memory\lmx_ea_memchr`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L38) | `void * lmx_ea_memchr ( const void * src , int value , size_t n )` |
-| [`os\memory\lmx_ea_memcmp`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L37) | `int lmx_ea_memcmp ( const void * a , const void * b , size_t n )` |
-| [`os\memory\lmx_ea_memcpy`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L34) | `void * lmx_ea_memcpy ( void * dst , const void * src , size_t n )` |
-| [`os\memory\lmx_ea_memmem`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L40) | `void * lmx_ea_memmem ( const void * hay , size_t hay_n , const void * needle , size_t needle_n )` |
-| [`os\memory\lmx_ea_memmove`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L35) | `void * lmx_ea_memmove ( void * dst , const void * src , size_t n )` |
-| [`os\memory\lmx_ea_memrchr`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L39) | `void * lmx_ea_memrchr ( const void * src , int value , size_t n )` |
-| [`os\memory\lmx_ea_memset`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L36) | `void * lmx_ea_memset ( void * dst , int value , size_t n )` |
+<a id="purpose-bytes"></a>
+## Копирование и сравнение байтов
 
-<a id="library-bundles-extra-gb"></a>
-## gb
+- [`os\memory\SDL_SetMemoryFunctions`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5945) — Заменить функции выделения памяти SDL пользовательским набором.
+- [`os\memory\SDL_memcmp`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6302) — Сравнить два буфера памяти.
+- [`os\memory\SDL_memcpy`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6303)
+- [`os\memory\SDL_memmove`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6304) — Скопировать участки памяти, которые могут перекрываться.
+- [`os\memory\SDL_memset`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6305) — Заполнить все байты буфера указанным значением.
+- [`os\memory\SDL_memset4`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6306) — Заполнить все 32-битные слова буфера указанным значением.
+- [`os\memory\apr_rmm_offset_get`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L398) — Вычислить смещение выделенного участка в перемещаемой памяти.
+- [`os\memory\gb_memcompare`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L522)
+- [`os\memory\gb_memcopy`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L523)
+- [`os\memory\gb_memmove`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L525)
+- [`os\memory\gb_memset`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L528)
+- [`os\memory\gb_memswap`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L529)
+- [`os\memory\lmx_ea_memcmp`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L87)
+- [`os\memory\lmx_ea_memcpy`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L88)
+- [`os\memory\lmx_ea_memmove`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L90)
+- [`os\memory\lmx_ea_memset`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L92)
 
-C-утилиты памяти, строк, контейнеров и платформенных служб. Учитываются точный профиль платформы и владелец каждой выделенной области.
+<a id="purpose-status"></a>
+## Размеры и диагностика памяти
 
-[Справка библиотеки](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) · [Каталог операций](../../docs/core_catalog/catalog/bundles_extra_gb.lmx)
+- [`os\memory\SDL_GetMemoryFunctions`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5225)
+- [`os\memory\SDL_GetOriginalMemoryFunctions`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5247) — Получить исходный набор функций управления памятью SDL.
+- [`os\memory\apr_rmm_addr_get`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L390) — Получить физический адрес выделенного участка перемещаемой памяти.
+- [`os\memory\apr_rmm_attach`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L391) — Подключиться к перемещаемому блоку памяти, уже управляемому API `apr_rmm`.
+- [`os\memory\apr_rmm_destroy`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L393) — Уничтожить управляемый блок памяти.
+- [`os\memory\apr_rmm_detach`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L394) — Отключиться от управляемого блока памяти.
+- [`os\memory\apr_rmm_init`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L396) — Инициализировать перемещаемый блок памяти для управления через API `apr_rmm`.
+- [`os\memory\apr_rmm_overhead_get`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L399) — Вычислить дополнительный объём памяти, необходимый для `n` выделений.
+- [`os\memory\gb_arena_alignment_of`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L368)
+- [`os\memory\gb_arena_check`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L371)
+- [`os\memory\gb_arena_init_from_memory`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L374)
+- [`os\memory\gb_arena_init_sub`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L375)
+- [`os\memory\gb_arena_size_remaining`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L376)
+- [`os\memory\gb_memchr`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L521)
+- [`os\memory\gb_memrchr`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L527)
+- [`os\memory\gb_resize`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L596)
+- [`os\memory\gb_resize_align`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L597)
+- [`os\memory\gb_virtual_memory`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L694)
+- [`os\memory\gb_virtual_memory_page_size`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L695)
+- [`os\memory\lmx_ea_memchr`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L86)
+- [`os\memory\lmx_ea_memmem`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L89)
+- [`os\memory\lmx_ea_memrchr`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L91)
+- [`os\memory\tlsf_align_size`](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx#L42)
+- [`os\memory\tlsf_check`](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx#L47)
+- [`os\memory\tlsf_create`](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx#L49)
+- [`os\memory\tlsf_destroy`](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx#L51)
+- [`os\memory\tlsf_memalign`](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx#L55)
+- [`os\memory\tlsf_size`](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx#L59)
 
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`os\memory\gb_alloc`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1118) | `GB_DEF void * gb_alloc ( gbAllocator a , isize size )` |
-| [`os\memory\gb_alloc_align`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1117) | `GB_DEF void * gb_alloc_align ( gbAllocator a , isize size , isize alignment )` |
-| [`os\memory\gb_alloc_copy`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1125) | `GB_DEF void * gb_alloc_copy ( gbAllocator a , void const * src , isize size )` |
-| [`os\memory\gb_alloc_copy_align`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1126) | `GB_DEF void * gb_alloc_copy_align ( gbAllocator a , void const * src , isize size , isize alignment )` |
-| [`os\memory\gb_alloc_str`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1127) | `GB_DEF char * gb_alloc_str ( gbAllocator a , char const * str )` |
-| [`os\memory\gb_alloc_str_len`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1128) | `GB_DEF char * gb_alloc_str_len ( gbAllocator a , char const * str , isize len )` |
-| [`os\memory\gb_allocation_header`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1225) | `GB_DEF gbAllocationHeader * gb_allocation_header ( void * data )` |
-| [`os\memory\gb_allocation_header_fill`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1226) | `GB_DEF void gb_allocation_header_fill ( gbAllocationHeader * header , void * data , isize size )` |
-| [`os\memory\gb_arena_alignment_of`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1171) | `GB_DEF isize gb_arena_alignment_of ( gbArena * arena , isize alignment )` |
-| [`os\memory\gb_arena_allocator`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1177) | `GB_DEF gbAllocator gb_arena_allocator ( gbArena * arena )` |
-| [`os\memory\gb_arena_allocator_proc`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1178) | `extern void * gb_arena_allocator_proc ( void * allocator_data , gbAllocationType type , isize size , isize alignment , void * old_memory , isize old_size , u64 flags )` |
-| [`os\memory\gb_arena_check`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1173) | `GB_DEF void gb_arena_check ( gbArena * arena )` |
-| [`os\memory\gb_arena_free`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1169) | `GB_DEF void gb_arena_free ( gbArena * arena )` |
-| [`os\memory\gb_arena_init_from_allocator`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1167) | `GB_DEF void gb_arena_init_from_allocator ( gbArena * arena , gbAllocator backing , isize size )` |
-| [`os\memory\gb_arena_init_from_memory`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1166) | `GB_DEF void gb_arena_init_from_memory ( gbArena * arena , void * start , isize size )` |
-| [`os\memory\gb_arena_init_sub`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1168) | `GB_DEF void gb_arena_init_sub ( gbArena * arena , gbArena * parent_arena , isize size )` |
-| [`os\memory\gb_arena_size_remaining`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1172) | `GB_DEF isize gb_arena_size_remaining ( gbArena * arena , isize alignment )` |
-| [`os\memory\gb_free`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1119) | `GB_DEF void gb_free ( gbAllocator a , void * ptr )` |
-| [`os\memory\gb_free_all`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1120) | `GB_DEF void gb_free_all ( gbAllocator a )` |
-| [`os\memory\gb_free_list_allocator`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1267) | `GB_DEF gbAllocator gb_free_list_allocator ( gbFreeList * fl )` |
-| [`os\memory\gb_free_list_allocator_proc`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1268) | `extern void * gb_free_list_allocator_proc ( void * allocator_data , gbAllocationType type , isize size , isize alignment , void * old_memory , isize old_size , u64 flags )` |
-| [`os\memory\gb_free_list_init`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1263) | `GB_DEF void gb_free_list_init ( gbFreeList * fl , void * start , isize size )` |
-| [`os\memory\gb_free_list_init_from_allocator`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1264) | `GB_DEF void gb_free_list_init_from_allocator ( gbFreeList * fl , gbAllocator backing , isize size )` |
-| [`os\memory\gb_heap_allocator`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1144) | `GB_DEF gbAllocator gb_heap_allocator ( void )` |
-| [`os\memory\gb_heap_allocator_proc`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1145) | `extern void * gb_heap_allocator_proc ( void * allocator_data , gbAllocationType type , isize size , isize alignment , void * old_memory , isize old_size , u64 flags )` |
-| [`os\memory\gb_memchr`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L821) | `GB_DEF void const * gb_memchr ( void const * data , u8 byte_value , isize size )` |
-| [`os\memory\gb_memcompare`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L819) | `GB_DEF i32 gb_memcompare ( void const * s1 , void const * s2 , isize size )` |
-| [`os\memory\gb_memcopy`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L816) | `GB_DEF void * gb_memcopy ( void * dest , void const * source , isize size )` |
-| [`os\memory\gb_memmove`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L817) | `GB_DEF void * gb_memmove ( void * dest , void const * source , isize size )` |
-| [`os\memory\gb_memrchr`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L822) | `GB_DEF void const * gb_memrchr ( void const * data , u8 byte_value , isize size )` |
-| [`os\memory\gb_memset`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L818) | `GB_DEF void * gb_memset ( void * data , u8 byte_value , isize size )` |
-| [`os\memory\gb_memswap`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L820) | `GB_DEF void gb_memswap ( void * i , void * j , isize size )` |
-| [`os\memory\gb_pool_allocator`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1215) | `GB_DEF gbAllocator gb_pool_allocator ( gbPool * pool )` |
-| [`os\memory\gb_pool_allocator_proc`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1216) | `extern void * gb_pool_allocator_proc ( void * allocator_data , gbAllocationType type , isize size , isize alignment , void * old_memory , isize old_size , u64 flags )` |
-| [`os\memory\gb_pool_free`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1212) | `GB_DEF void gb_pool_free ( gbPool * pool )` |
-| [`os\memory\gb_pool_init`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1210) | `GB_DEF void gb_pool_init ( gbPool * pool , gbAllocator backing , isize num_blocks , isize block_size )` |
-| [`os\memory\gb_pool_init_align`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1211) | `GB_DEF void gb_pool_init_align ( gbPool * pool , gbAllocator backing , isize num_blocks , isize block_size , isize block_align )` |
-| [`os\memory\gb_resize`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1121) | `GB_DEF void * gb_resize ( gbAllocator a , void * ptr , isize old_size , isize new_size )` |
-| [`os\memory\gb_resize_align`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1122) | `GB_DEF void * gb_resize_align ( gbAllocator a , void * ptr , isize old_size , isize new_size , isize alignment )` |
-| [`os\memory\gb_virtual_memory`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1068) | `GB_DEF gbVirtualMemory gb_virtual_memory ( void * data , isize size )` |
-| [`os\memory\gb_virtual_memory_page_size`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1073) | `GB_DEF isize gb_virtual_memory_page_size ( isize * alignment_out )` |
-
-<a id="library-core-helpers-tlsf"></a>
-## tlsf
-
-Распределение памяти по двухуровневым спискам подходящих блоков внутри пулов вызывающего. Память пула должна существовать дольше аллокатора и всех выданных блоков.
-
-[Справка библиотеки](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3) · [Каталог операций](../../docs/core_catalog/catalog/core_helpers_tlsf.lmx)
-
-### Пример
+<a id="example-capi_3fc7eeb5bb58776d"></a>
+### Пример: `os\memory\tlsf_align_size`
 
 Чтение выравнивания пула для размера машинного слова целевой платформы.
 
@@ -111,185 +209,10 @@ Examples:
 
 Условия примера:
 
-- The retained implementation uses alignment 4 for its 32-bit profile and 8 for its 64-bit profile. This portable check accepts exactly those two values; an ABI-specific harness may additionally require the one selected by its target.
+- Используемая реализация задаёт выравнивание 4 для 32-битного профиля и 8 для 64-битного. Переносимая проверка принимает ровно эти два значения; проверка конкретного ABI может дополнительно требовать значение своей целевой платформы.
 
-Ожидаемое значение в проверке примера: `8`.
+В проверке примера ожидается: `8`.
 
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lmx)
-
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`os\memory\tlsf_add_pool`](../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.h#L59) | `pool_t tlsf_add_pool ( tlsf_t tlsf , void * mem , size_t bytes )` |
-| [`os\memory\tlsf_align_size`](../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.h#L73) | `size_t tlsf_align_size ( void )` |
-| [`os\memory\tlsf_alloc_overhead`](../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.h#L77) | `size_t tlsf_alloc_overhead ( void )` |
-| [`os\memory\tlsf_block_size`](../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.h#L69) | `size_t tlsf_block_size ( void * ptr )` |
-| [`os\memory\tlsf_block_size_max`](../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.h#L75) | `size_t tlsf_block_size_max ( void )` |
-| [`os\memory\tlsf_block_size_min`](../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.h#L74) | `size_t tlsf_block_size_min ( void )` |
-| [`os\memory\tlsf_check`](../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.h#L83) | `int tlsf_check ( tlsf_t tlsf )` |
-| [`os\memory\tlsf_check_pool`](../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.h#L84) | `int tlsf_check_pool ( pool_t pool )` |
-| [`os\memory\tlsf_create`](../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.h#L53) | `tlsf_t tlsf_create ( void * mem )` |
-| [`os\memory\tlsf_create_with_pool`](../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.h#L54) | `tlsf_t tlsf_create_with_pool ( void * mem , size_t bytes )` |
-| [`os\memory\tlsf_destroy`](../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.h#L55) | `void tlsf_destroy ( tlsf_t tlsf )` |
-| [`os\memory\tlsf_free`](../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.h#L66) | `void tlsf_free ( tlsf_t tlsf , void * ptr )` |
-| [`os\memory\tlsf_get_pool`](../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.h#L56) | `pool_t tlsf_get_pool ( tlsf_t tlsf )` |
-| [`os\memory\tlsf_malloc`](../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.h#L63) | `void * tlsf_malloc ( tlsf_t tlsf , size_t bytes )` |
-| [`os\memory\tlsf_memalign`](../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.h#L64) | `void * tlsf_memalign ( tlsf_t tlsf , size_t align , size_t bytes )` |
-| [`os\memory\tlsf_pool_overhead`](../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.h#L76) | `size_t tlsf_pool_overhead ( void )` |
-| [`os\memory\tlsf_realloc`](../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.h#L65) | `void * tlsf_realloc ( tlsf_t tlsf , void * ptr , size_t size )` |
-| [`os\memory\tlsf_remove_pool`](../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.h#L60) | `void tlsf_remove_pool ( tlsf_t tlsf , pool_t pool )` |
-| [`os\memory\tlsf_size`](../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.h#L72) | `size_t tlsf_size ( void )` |
-| [`os\memory\tlsf_walk_pool`](../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.h#L81) | `void tlsf_walk_pool ( pool_t pool , tlsf_walker walker , void * user )` |
-
-<a id="library-platform-extra-apr"></a>
-## APR
-
-Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. Хеш-таблицы принадлежат пулу.
-
-[Справка библиотеки](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/platform_extra_apr.lm3) · [Каталог операций](../../docs/core_catalog/catalog/platform_extra_apr.lmx)
-
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-#### `apr_allocator.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`os\memory\apr_allocator_align`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L114) | Get the true size that would be allocated for the given size (including the header and alignment). `APR_DECLARE ( apr_size_t ) apr_allocator_align ( apr_allocator_t * allocator , apr_size_t size )` |
-| [`os\memory\apr_allocator_alloc`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L92) | Allocate a block of mem from the allocator `APR_DECLARE ( apr_memnode_t * ) apr_allocator_alloc ( apr_allocator_t * allocator , apr_size_t size ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_allocator_create`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L74) | Create a new allocator `APR_DECLARE ( apr_status_t ) apr_allocator_create ( apr_allocator_t * * allocator ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_allocator_destroy`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L83) | `APR_DECLARE ( void ) apr_allocator_destroy ( apr_allocator_t * allocator ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_allocator_free`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L103) | Free a list of blocks of mem, giving them back to the allocator. `APR_DECLARE ( void ) apr_allocator_free ( apr_allocator_t * allocator , apr_memnode_t * memnode ) __attribute__ ( ( nonnull ( 1 , 2 ) ) )` |
-| [`os\memory\apr_allocator_max_free_set`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L147) | Set the current threshold at which the allocator should start giving blocks back to the system. `APR_DECLARE ( void ) apr_allocator_max_free_set ( apr_allocator_t * allocator , apr_size_t size ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_allocator_mutex_get`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L167) | Get the mutex currently set for the allocator `APR_DECLARE ( apr_thread_mutex_t * ) apr_allocator_mutex_get ( apr_allocator_t * allocator ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_allocator_mutex_set`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L159) | Set a mutex for the allocator to use `APR_DECLARE ( void ) apr_allocator_mutex_set ( apr_allocator_t * allocator , apr_thread_mutex_t * mutex ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_allocator_owner_get`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L138) | Get the current owner of the allocator `APR_DECLARE ( apr_pool_t * ) apr_allocator_owner_get ( apr_allocator_t * allocator ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_allocator_owner_set`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L130) | `APR_DECLARE ( void ) apr_allocator_owner_set ( apr_allocator_t * allocator , apr_pool_t * pool ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-
-#### `apr_mmap.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`os\memory\apr_mmap_create`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_mmap.h#L133) | Create a new mmap'ed file out of an existing APR file. `APR_DECLARE ( apr_status_t ) apr_mmap_create ( apr_mmap_t * * newmmap , apr_file_t * file , apr_off_t offset , apr_size_t size , apr_int32_t flag , apr_pool_t * cntxt )` |
-| [`os\memory\apr_mmap_delete`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_mmap.h#L152) | Remove a mmap'ed. `APR_DECLARE ( apr_status_t ) apr_mmap_delete ( apr_mmap_t * mm )` |
-| [`os\memory\apr_mmap_dup`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_mmap.h#L144) | Duplicate the specified MMAP. `APR_DECLARE ( apr_status_t ) apr_mmap_dup ( apr_mmap_t * * new_mmap , apr_mmap_t * old_mmap , apr_pool_t * p )` |
-| [`os\memory\apr_mmap_offset`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_mmap.h#L160) | Move the pointer into the mmap'ed file to the specified offset. `APR_DECLARE ( apr_status_t ) apr_mmap_offset ( void * * addr , apr_mmap_t * mm , apr_off_t offset )` |
-
-#### `apr_pools.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`os\memory\apr_palloc`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L430) | Allocate a block of memory from a pool `APR_DECLARE ( void * ) apr_palloc ( apr_pool_t * p , apr_size_t size ) __attribute__ ( ( alloc_size ( 2 ) ) ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_palloc_debug`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L444) | Debug version of apr\_palloc `APR_DECLARE ( void * ) apr_palloc_debug ( apr_pool_t * p , apr_size_t size , const char * file_line ) __attribute__ ( ( alloc_size ( 2 ) ) ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_pcalloc`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L463) | `APR_DECLARE ( void * ) apr_pcalloc ( apr_pool_t * p , apr_size_t size )` |
-| [`os\memory\apr_pcalloc_debug`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L476) | Debug version of apr\_pcalloc `APR_DECLARE ( void * ) apr_pcalloc_debug ( apr_pool_t * p , apr_size_t size , const char * file_line ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_pool_abort_get`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L507) | Get the abort function associated with the specified pool. `APR_DECLARE ( apr_abortfunc_t ) apr_pool_abort_get ( apr_pool_t * pool ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_pool_abort_set`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L498) | Set the function to be called when an allocation failure occurs. @remark If the program wants APR to exit on a memory allocation error, then this function can be called to set the callback to use (for performing cleanup and then exiting). `APR_DECLARE ( void ) apr_pool_abort_set ( apr_abortfunc_t abortfunc , apr_pool_t * pool ) __attribute__ ( ( nonnull ( 2 ) ) )` |
-| [`os\memory\apr_pool_allocator_get`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L354) | Find the pool's allocator `APR_DECLARE ( apr_allocator_t * ) apr_pool_allocator_get ( apr_pool_t * pool ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_pool_child_cleanup_set`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L679) | Replace the child cleanup function of a previously registered cleanup. `APR_DECLARE ( void ) apr_pool_child_cleanup_set ( apr_pool_t * p , const void * data , apr_status_t ( * plain_cleanup ) ( void * ) , apr_status_t ( * child_cleanup ) ( void * ) ) __attribute__ ( ( nonnull ( 3 , 4 ) ) )` |
-| [`os\memory\apr_pool_cleanup_for_exec`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L715) | Run all registered child cleanups, in preparation for an exec() call in a forked child -- close files, etc., but \*don't\* flush I/O buffers, \*don't\* wait for subprocesses, and \*don't\* free any memory. `APR_DECLARE ( void ) apr_pool_cleanup_for_exec ( void )` |
-| [`os\memory\apr_pool_cleanup_kill`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L663) | `APR_DECLARE ( void ) apr_pool_cleanup_kill ( apr_pool_t * p , const void * data , apr_status_t ( * cleanup ) ( void * ) ) __attribute__ ( ( nonnull ( 3 ) ) )` |
-| [`os\memory\apr_pool_cleanup_null`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L707) | An empty cleanup function. `APR_DECLARE_NONSTD ( apr_status_t ) apr_pool_cleanup_null ( void * data )` |
-| [`os\memory\apr_pool_cleanup_register`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L628) | Register a function to be called when a pool is cleared or destroyed `APR_DECLARE ( void ) apr_pool_cleanup_register ( apr_pool_t * p , const void * data , apr_status_t ( * plain_cleanup ) ( void * ) , apr_status_t ( * child_cleanup ) ( void * ) ) __attribute__ ( ( nonnull ( 3 , 4 ) ) )` |
-| [`os\memory\apr_pool_cleanup_run`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L696) | `APR_DECLARE ( apr_status_t ) apr_pool_cleanup_run ( apr_pool_t * p , void * data , apr_status_t ( * cleanup ) ( void * ) ) __attribute__ ( ( nonnull ( 3 ) ) )` |
-| [`os\memory\apr_pool_clear`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L365) | Clear all memory in the pool and run all the cleanups. `APR_DECLARE ( void ) apr_pool_clear ( apr_pool_t * p ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_pool_clear_debug`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L380) | Debug version of apr\_pool\_clear. `APR_DECLARE ( void ) apr_pool_clear_debug ( apr_pool_t * p , const char * file_line ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_pool_create`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L314) | `APR_DECLARE ( apr_status_t ) apr_pool_create ( apr_pool_t * * newpool , apr_pool_t * parent )` |
-| [`os\memory\apr_pool_create_core`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L332) | `APR_DECLARE ( apr_status_t ) apr_pool_create_core ( apr_pool_t * * newpool )` |
-| [`os\memory\apr_pool_create_core_ex`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L206) | `APR_DECLARE ( apr_status_t ) apr_pool_create_core_ex ( apr_pool_t * * newpool , apr_abortfunc_t abort_fn , apr_allocator_t * allocator )` |
-| [`os\memory\apr_pool_create_core_ex_debug`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L264) | `APR_DECLARE ( apr_status_t ) apr_pool_create_core_ex_debug ( apr_pool_t * * newpool , apr_abortfunc_t abort_fn , apr_allocator_t * allocator , const char * file_line )` |
-| [`os\memory\apr_pool_create_ex`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L196) | Create a new pool. `APR_DECLARE ( apr_status_t ) apr_pool_create_ex ( apr_pool_t * * newpool , apr_pool_t * parent , apr_abortfunc_t abort_fn , apr_allocator_t * allocator ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_pool_create_ex_debug`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L247) | Debug version of apr\_pool\_create\_ex. `APR_DECLARE ( apr_status_t ) apr_pool_create_ex_debug ( apr_pool_t * * newpool , apr_pool_t * parent , apr_abortfunc_t abort_fn , apr_allocator_t * allocator , const char * file_line ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_pool_create_unmanaged`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L333) | `APR_DECLARE ( apr_status_t ) apr_pool_create_unmanaged ( apr_pool_t * * newpool )` |
-| [`os\memory\apr_pool_create_unmanaged_ex`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L226) | Create a new unmanaged pool. `APR_DECLARE ( apr_status_t ) apr_pool_create_unmanaged_ex ( apr_pool_t * * newpool , apr_abortfunc_t abort_fn , apr_allocator_t * allocator ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_pool_create_unmanaged_ex_debug`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L284) | Debug version of apr\_pool\_create\_unmanaged\_ex. `APR_DECLARE ( apr_status_t ) apr_pool_create_unmanaged_ex_debug ( apr_pool_t * * newpool , apr_abortfunc_t abort_fn , apr_allocator_t * allocator , const char * file_line ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_pool_destroy`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L395) | `APR_DECLARE ( void ) apr_pool_destroy ( apr_pool_t * p ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_pool_destroy_debug`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L410) | Debug version of apr\_pool\_destroy. `APR_DECLARE ( void ) apr_pool_destroy_debug ( apr_pool_t * p , const char * file_line ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_pool_find`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L775) | Find a pool from something allocated in it. `APR_DECLARE ( apr_pool_t * ) apr_pool_find ( const void * mem )` |
-| [`os\memory\apr_pool_initialize`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L164) | Setup all of the internal structures required to use pools @remark Programs do NOT need to call this directly. `APR_DECLARE ( apr_status_t ) apr_pool_initialize ( void )` |
-| [`os\memory\apr_pool_is_ancestor`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L529) | Determine if pool a is an ancestor of pool b. `APR_DECLARE ( int ) apr_pool_is_ancestor ( apr_pool_t * a , apr_pool_t * b )` |
-| [`os\memory\apr_pool_join`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L767) | Guarantee that a subpool has the same lifetime as the parent. `APR_DECLARE ( void ) apr_pool_join ( apr_pool_t * p , apr_pool_t * sub ) __attribute__ ( ( nonnull ( 2 ) ) )` |
-| [`os\memory\apr_pool_lock`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L791) | `APR_DECLARE ( void ) apr_pool_lock ( apr_pool_t * pool , int flag )` |
-| [`os\memory\apr_pool_num_bytes`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L783) | Report the number of bytes currently in the pool `APR_DECLARE ( apr_size_t ) apr_pool_num_bytes ( apr_pool_t * p , int recurse ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_pool_parent_get`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L515) | Get the parent pool of the specified pool. `APR_DECLARE ( apr_pool_t * ) apr_pool_parent_get ( apr_pool_t * pool ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_pool_pre_cleanup_register`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L646) | Register a function to be called when a pool is cleared or destroyed. `APR_DECLARE ( void ) apr_pool_pre_cleanup_register ( apr_pool_t * p , const void * data , apr_status_t ( * plain_cleanup ) ( void * ) ) __attribute__ ( ( nonnull ( 3 ) ) )` |
-| [`os\memory\apr_pool_tag`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L536) | Tag a pool (give it a name) `APR_DECLARE ( void ) apr_pool_tag ( apr_pool_t * pool , const char * tag ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`os\memory\apr_pool_terminate`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L172) | Tear down all of the internal structures required to use pools @remark Programs do NOT need to call this directly. `APR_DECLARE ( void ) apr_pool_terminate ( void )` |
-| [`os\memory\apr_pool_userdata_get`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L600) | `APR_DECLARE ( apr_status_t ) apr_pool_userdata_get ( void * * data , const char * key , apr_pool_t * pool ) __attribute__ ( ( nonnull ( 1 , 2 , 3 ) ) )` |
-| [`os\memory\apr_pool_userdata_set`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L563) | Set the data associated with the current pool `APR_DECLARE ( apr_status_t ) apr_pool_userdata_set ( const void * data , const char * key , apr_status_t ( * cleanup ) ( void * ) , apr_pool_t * pool ) __attribute__ ( ( nonnull ( 2 , 4 ) ) )` |
-| [`os\memory\apr_pool_userdata_setn`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L588) | Set the data associated with the current pool `APR_DECLARE ( apr_status_t ) apr_pool_userdata_setn ( const void * data , const char * key , apr_status_t ( * cleanup ) ( void * ) , apr_pool_t * pool ) __attribute__ ( ( nonnull ( 2 , 4 ) ) )` |
-
-#### `apr_shm.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`os\memory\apr_shm_attach`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L169) | Attach to a shared memory segment that was created by another process. `APR_DECLARE ( apr_status_t ) apr_shm_attach ( apr_shm_t * * m , const char * filename , apr_pool_t * pool )` |
-| [`os\memory\apr_shm_attach_ex`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L183) | Attach to a shared memory segment that was created by another process, with platform-specific processing. `APR_DECLARE ( apr_status_t ) apr_shm_attach_ex ( apr_shm_t * * m , const char * filename , apr_pool_t * pool , apr_int32_t flags )` |
-| [`os\memory\apr_shm_baseaddr_get`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L204) | Retrieve the base address of the shared memory segment. `APR_DECLARE ( void * ) apr_shm_baseaddr_get ( const apr_shm_t * m )` |
-| [`os\memory\apr_shm_create`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L70) | Create and make accessible a shared memory segment with default properties. `APR_DECLARE ( apr_status_t ) apr_shm_create ( apr_shm_t * * m , apr_size_t reqsize , const char * filename , apr_pool_t * pool )` |
-| [`os\memory\apr_shm_create_ex`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L115) | Create and make accessible a shared memory segment with platform- specific processing. `APR_DECLARE ( apr_status_t ) apr_shm_create_ex ( apr_shm_t * * m , apr_size_t reqsize , const char * filename , apr_pool_t * pool , apr_int32_t flags )` |
-| [`os\memory\apr_shm_delete`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L152) | Delete named resource associated with a shared memory segment, preventing attachments to the resource. `APR_DECLARE ( apr_status_t ) apr_shm_delete ( apr_shm_t * m )` |
-| [`os\memory\apr_shm_destroy`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L158) | Destroy a shared memory segment and associated memory. `APR_DECLARE ( apr_status_t ) apr_shm_destroy ( apr_shm_t * m )` |
-| [`os\memory\apr_shm_detach`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L193) | Detach from a shared memory segment without destroying it. `APR_DECLARE ( apr_status_t ) apr_shm_detach ( apr_shm_t * m )` |
-| [`os\memory\apr_shm_remove`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L136) | Remove named resource associated with a shared memory segment, preventing attachments to the resource, but not destroying it. `APR_DECLARE ( apr_status_t ) apr_shm_remove ( const char * filename , apr_pool_t * pool )` |
-| [`os\memory\apr_shm_size_get`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L211) | Retrieve the length of a shared memory segment in bytes. `APR_DECLARE ( apr_size_t ) apr_shm_size_get ( const apr_shm_t * m )` |
-
-<a id="library-platform-extra-apr-util"></a>
-## APR-util
-
-Дополнительные утилиты APR, включая Base64 с явным расчётом выходного буфера.
-
-[Справка библиотеки](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) · [Каталог операций](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx)
-
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`os\memory\apr_rmm_addr_get`](../../third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L117) | Retrieve the physical address of a relocatable allocation of memory `APU_DECLARE ( void * ) apr_rmm_addr_get ( apr_rmm_t * rmm , apr_rmm_off_t entity )` |
-| [`os\memory\apr_rmm_attach`](../../third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L73) | Attach to a relocatable memory block already managed by the apr\_rmm API. `APU_DECLARE ( apr_status_t ) apr_rmm_attach ( apr_rmm_t * * rmm , apr_anylock_t * lock , void * membuf , apr_pool_t * cont )` |
-| [`os\memory\apr_rmm_calloc`](../../third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L102) | Allocate memory from the block of relocatable memory and initialize it to zero. `APU_DECLARE ( apr_rmm_off_t ) apr_rmm_calloc ( apr_rmm_t * rmm , apr_size_t reqsize )` |
-| [`os\memory\apr_rmm_destroy`](../../third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L64) | Destroy a managed memory block. `APU_DECLARE ( apr_status_t ) apr_rmm_destroy ( apr_rmm_t * rmm )` |
-| [`os\memory\apr_rmm_detach`](../../third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L80) | Detach from the managed block of memory. `APU_DECLARE ( apr_status_t ) apr_rmm_detach ( apr_rmm_t * rmm )` |
-| [`os\memory\apr_rmm_free`](../../third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L109) | Free allocation returned by apr\_rmm\_malloc or apr\_rmm\_calloc. `APU_DECLARE ( apr_status_t ) apr_rmm_free ( apr_rmm_t * rmm , apr_rmm_off_t entity )` |
-| [`os\memory\apr_rmm_init`](../../third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L56) | Initialize a relocatable memory block to be managed by the apr\_rmm API. `APU_DECLARE ( apr_status_t ) apr_rmm_init ( apr_rmm_t * * rmm , apr_anylock_t * lock , void * membuf , apr_size_t memsize , apr_pool_t * cont )` |
-| [`os\memory\apr_rmm_malloc`](../../third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L87) | Allocate memory from the block of relocatable memory. `APU_DECLARE ( apr_rmm_off_t ) apr_rmm_malloc ( apr_rmm_t * rmm , apr_size_t reqsize )` |
-| [`os\memory\apr_rmm_offset_get`](../../third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L124) | Compute the offset of a relocatable allocation of memory `APU_DECLARE ( apr_rmm_off_t ) apr_rmm_offset_get ( apr_rmm_t * rmm , void * entity )` |
-| [`os\memory\apr_rmm_overhead_get`](../../third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L130) | Compute the required overallocation of memory needed to fit n allocs `APU_DECLARE ( apr_size_t ) apr_rmm_overhead_get ( int n )` |
-| [`os\memory\apr_rmm_realloc`](../../third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L95) | Realloc memory from the block of relocatable memory. `APU_DECLARE ( apr_rmm_off_t ) apr_rmm_realloc ( apr_rmm_t * rmm , void * entity , apr_size_t reqsize )` |
-
-<a id="library-platform-extra-sdl3"></a>
-## SDL3
-
-Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки.
-
-[Справка библиотеки](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) · [Каталог операций](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx)
-
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`os\memory\SDL_GetMemoryFunctions`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1547) | `extern SDL_DECLSPEC void SDLCALL SDL_GetMemoryFunctions ( SDL_malloc_func * malloc_func , SDL_calloc_func * calloc_func , SDL_realloc_func * realloc_func , SDL_free_func * free_func )` |
-| [`os\memory\SDL_GetNumAllocations`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1635) | Get the number of outstanding (unfreed) allocations. `extern SDL_DECLSPEC int SDLCALL SDL_GetNumAllocations ( void )` |
-| [`os\memory\SDL_GetOriginalMemoryFunctions`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1525) | Get the original set of SDL memory functions. `extern SDL_DECLSPEC void SDLCALL SDL_GetOriginalMemoryFunctions ( SDL_malloc_func * malloc_func , SDL_calloc_func * calloc_func , SDL_realloc_func * realloc_func , SDL_free_func * free_func )` |
-| [`os\memory\SDL_SetMemoryFunctions`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1578) | Replace SDL's memory allocation functions with a custom set. `extern SDL_DECLSPEC bool SDLCALL SDL_SetMemoryFunctions ( SDL_malloc_func malloc_func , SDL_calloc_func calloc_func , SDL_realloc_func realloc_func , SDL_free_func free_func )` |
-| [`os\memory\SDL_aligned_alloc`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1605) | Allocate memory aligned to a specific alignment. `extern SDL_DECLSPEC SDL_MALLOC void * SDLCALL SDL_aligned_alloc ( size_t alignment , size_t size )` |
-| [`os\memory\SDL_aligned_free`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1623) | Free memory allocated by SDL\_aligned\_alloc(). `extern SDL_DECLSPEC void SDLCALL SDL_aligned_free ( void * mem )` |
-| [`os\memory\SDL_calloc`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1367) | Allocate a zero-initialized array. `extern SDL_DECLSPEC SDL_MALLOC SDL_ALLOC_SIZE2 ( 1 , 2 ) void * SDLCALL SDL_calloc ( size_t nmemb , size_t size )` |
-| [`os\memory\SDL_free`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1427) | `extern SDL_DECLSPEC void SDLCALL SDL_free ( void * mem )` |
-| [`os\memory\SDL_malloc`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1342) | `extern SDL_DECLSPEC SDL_MALLOC void * SDLCALL SDL_malloc ( size_t size )` |
-| [`os\memory\SDL_memcmp`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2691) | Compare two buffers of memory. `extern SDL_DECLSPEC int SDLCALL SDL_memcmp ( const void * s1 , const void * s2 , size_t len )` |
-| [`os\memory\SDL_memcpy`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2505) | `extern SDL_DECLSPEC void * SDLCALL SDL_memcpy ( SDL_OUT_BYTECAP ( len ) void * dst , SDL_IN_BYTECAP ( len ) const void * src , size_t len )` |
-| [`os\memory\SDL_memmove`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2561) | Copy memory ranges that might overlap. `extern SDL_DECLSPEC void * SDLCALL SDL_memmove ( SDL_OUT_BYTECAP ( len ) void * dst , SDL_IN_BYTECAP ( len ) const void * src , size_t len )` |
-| [`os\memory\SDL_memset`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2589) | Initialize all bytes of buffer of memory to a specific value. `extern SDL_DECLSPEC void * SDLCALL SDL_memset ( SDL_OUT_BYTECAP ( len ) void * dst , int c , size_t len )` |
-| [`os\memory\SDL_memset4`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2609) | Initialize all 32-bit words of buffer of memory to a specific value. `extern SDL_DECLSPEC void * SDLCALL SDL_memset4 ( void * dst , Uint32 val , size_t dwords )` |
-| [`os\memory\SDL_realloc`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1407) | Change the size of allocated memory. `extern SDL_DECLSPEC SDL_ALLOC_SIZE ( 2 ) void * SDLCALL SDL_realloc ( void * mem , size_t size )` |
+[Пример и проверка результата](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lmx)
 
 [Все группы операторов](../operators.ru.md)

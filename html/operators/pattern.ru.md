@@ -79,4 +79,13 @@
 
 [Полные контракты методов](../../docs/core_catalog/core/inventory.lmx)
 
+<a id="base-match"></a>
+## Выбор ветви по Pattern
+
+| Метод | Действие |
+| --- | --- |
+| `match` | Выбрать ветвь по контракту выбранного семейства Pattern. |
+
+[Выбор ветви](../LMX_semantics.ru.md#branches)
+
 [Все группы операторов](../operators.ru.md)

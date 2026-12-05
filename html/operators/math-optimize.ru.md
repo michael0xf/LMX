@@ -4,14 +4,19 @@
 
 Группа: `math\optimize`.
 
-<a id="library-knowledge-extra-liblbfgs"></a>
-## liblbfgs
-
-Минимизация дифференцируемой функции через синхронный callback значения и градиента и необязательный callback хода вычислений.
-
 [Справка библиотеки](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3) · [Каталог операций](../../docs/core_catalog/catalog/knowledge_extra_liblbfgs.lmx)
 
-### Пример
+<a id="purpose-operations"></a>
+## Минимизация и поиск оптимума
+
+- [`math\optimize\lbfgs`](../../docs/core_catalog/catalog/knowledge_extra_liblbfgs.lmx#L41) — Запустить оптимизацию L-BFGS.
+- [`math\optimize\lbfgs_free`](../../docs/core_catalog/catalog/knowledge_extra_liblbfgs.lmx#L43) — Освободить массив переменных.
+- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/catalog/knowledge_extra_liblbfgs.lmx#L44) — Выделить массив переменных.
+- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/catalog/knowledge_extra_liblbfgs.lmx#L45) — Инициализировать параметры L-BFGS значениями по умолчанию.
+- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/catalog/knowledge_extra_liblbfgs.lmx#L47) — Получить строковое описание кода результата `lbfgs()`.
+
+<a id="example-capi_3269b6dba5e31cab"></a>
+### Пример: `math\optimize\lbfgs`
 
 Распознавание нулевого вектора как минимума sum(x[i]*x[i]) с возвратом LBFGS_ALREADY_MINIMIZED.
 
@@ -31,32 +36,20 @@ Examples:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `n` | `16` — Number of variables, also compatible with the retained SSE alignment/count rules. |
-| `x` | Sixteen zero lbfgsfloatval\_t values allocated with lbfgs\_malloc and kept suitably aligned. |
-| `ptr_fx` | Writable lbfgsfloatval\_t initialized to a sentinel. |
-| `proc_evaluate` | Admitted synchronous callback returning sum(x\[i\]\*x\[i\]) and writing g\[i\]=2\*x\[i\] for all n entries; no asynchronous Message exchange is used to produce its return. |
-| `proc_progress` | Admitted null progress callback; no progress notifications are requested. |
-| `instance` | Admitted null user pointer; the stated objective needs no external state. |
-| `param` | Live parameter struct initialized with lbfgs\_parameter\_init, leaving default epsilon and orthantwise\_c=0. |
+| `n` | `16` — Число переменных, соответствующее также используемым правилам выравнивания и количества элементов SSE. |
+| `x` | Шестнадцать нулевых значений `lbfgsfloatval_t`, выделенных через `lbfgs_malloc` с сохранением требуемого выравнивания. |
+| `ptr_fx` | Доступный для записи `lbfgsfloatval_t`, установленный в контрольное значение. |
+| `proc_evaluate` | Допустимый синхронный callback возвращает `sum(x[i]*x[i])` и записывает `g[i] = 2*x[i]` для всех `n` элементов. Возвращаемое значение вычисляется без асинхронного обмена Message. |
+| `proc_progress` | Допустимый нулевой callback прогресса; уведомления о ходе работы не запрашиваются. |
+| `instance` | Допустимый нулевой указатель пользовательских данных; указанной целевой функции внешнее состояние не нужно. |
+| `param` | Живая структура параметров, инициализированная через `lbfgs_parameter_init` с сохранением `epsilon` по умолчанию и `orthantwise_c = 0`. |
 
 Условия примера:
 
-- Use the actual configured lbfgsfloatval\_t representation in all buffers and callbacks; release x with lbfgs\_free.
+- Во всех буферах и callback используйте фактически настроенное представление `lbfgsfloatval_t`. Освободите `x` через `lbfgs_free`.
 
 В проверке примера ожидается: `2`.
 
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx)
-
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`math\optimize\lbfgs`](../../third_party/lmx_c99_compact/vendor/liblbfgs/include/lbfgs.h#L477) | Start a L-BFGS optimization. `int lbfgs ( int n , lbfgsfloatval_t * x , lbfgsfloatval_t * ptr_fx , lbfgs_evaluate_t proc_evaluate , lbfgs_progress_t proc_progress , void * instance , lbfgs_parameter_t * param )` |
-| [`math\optimize\lbfgs_free`](../../third_party/lmx_c99_compact/vendor/liblbfgs/include/lbfgs.h#L516) | Free an array of variables. `void lbfgs_free ( lbfgsfloatval_t * x )` |
-| [`math\optimize\lbfgs_malloc`](../../third_party/lmx_c99_compact/vendor/liblbfgs/include/lbfgs.h#L508) | Allocate an array for variables. `lbfgsfloatval_t * lbfgs_malloc ( int n )` |
-| [`math\optimize\lbfgs_parameter_init`](../../third_party/lmx_c99_compact/vendor/liblbfgs/include/lbfgs.h#L495) | Initialize L-BFGS parameters to the default values. `void lbfgs_parameter_init ( lbfgs_parameter_t * param )` |
-| [`math\optimize\lbfgs_strerror`](../../third_party/lmx_c99_compact/vendor/liblbfgs/include/lbfgs.h#L523) | Get string description of an lbfgs() return code. `const char * lbfgs_strerror ( int err )` |
+[Пример и проверка результата](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx)
 
 [Все группы операторов](../operators.ru.md)

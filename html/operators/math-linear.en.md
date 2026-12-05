@@ -4,6 +4,11 @@
 
 Group: `math\linear`.
 
+| LMX adapters | Help | Operation catalog |
+| --- | --- | --- |
+| [`extras_cglm.lm3`](../../docs/core_catalog/bindings/extras_cglm.lm3) | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Catalog](../../docs/core_catalog/catalog/extras_cglm.lmx) |
+| [`numeric_extra_libfixmatrix.lm3`](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3) | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lmx) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx) |
+
 ## Matrix methods
 
 These methods operate on the whole matrix. Their dimensions, result profiles and numerical parameters are described in the matrix contracts.
@@ -37,23 +42,63 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
 [Matrix contracts](../../docs/spec/TENSOR_EXPRESSIONS.md#matrix-contracts) · [Worked examples](../LMX_semantics.en.md#matrix-depth-example)
 
-## Libraries and sections
+[Basic Array and matrix forms](math.en.md#base-array-operations).
 
-The operation lists are on the following pages; every entry retains the same group prefix.
+## Operations by purpose
 
 | Section | Operations |
 | --- | ---: |
-| [linmath](math-linear--base-linmath.en.md) | 64 |
-| [cglm — cglm/aabb2d.h … cglm/call/clipspace/persp_lh_no.h](math-linear--extras-cglm--01.en.md) | 240 |
-| [cglm — cglm/call/clipspace/persp_lh_zo.h … cglm/call/mat2.h](math-linear--extras-cglm--02.en.md) | 246 |
-| [cglm — cglm/call/mat2x3.h … cglm/call/vec2.h](math-linear--extras-cglm--03.en.md) | 203 |
-| [cglm — cglm/call/vec3.h … cglm/clipspace/persp_lh_zo.h](math-linear--extras-cglm--04.en.md) | 247 |
-| [cglm — cglm/clipspace/persp_rh_no.h … cglm/ivec4.h](math-linear--extras-cglm--05.en.md) | 250 |
-| [cglm — cglm/mat2.h … cglm/struct/clipspace/ortho_lh_no.h](math-linear--extras-cglm--06.en.md) | 248 |
-| [cglm — cglm/struct/clipspace/ortho_lh_zo.h … cglm/struct/ivec3.h](math-linear--extras-cglm--07.en.md) | 224 |
-| [cglm — cglm/struct/ivec4.h … cglm/struct/vec2-ext.h](math-linear--extras-cglm--08.en.md) | 211 |
-| [cglm — cglm/struct/vec2.h … cglm/util.h](math-linear--extras-cglm--09.en.md) | 230 |
-| [cglm — cglm/vec2-ext.h … cglm/vec4.h](math-linear--extras-cglm--10.en.md) | 234 |
-| [libfixmatrix](math-linear--numeric-extra-libfixmatrix.en.md) | 53 |
+| [Vectors — 1](math-linear--vectors-01.en.md) | 300 |
+| [Vectors — 2](math-linear--vectors-02.en.md) | 300 |
+| [Vectors — 3](math-linear--vectors-03.en.md) | 300 |
+| [Vectors — 4](math-linear--vectors-04.en.md) | 207 |
+| [Matrices and linear systems — 1](math-linear--matrices-01.en.md) | 300 |
+| [Matrices and linear systems — 2](math-linear--matrices-02.en.md) | 54 |
+| [Quaternions](math-linear--quaternions.en.md) | 188 |
+| [Translation, rotation and scale](math-linear--transforms.en.md) | 172 |
+| [Cameras and projections — 1](math-linear--projection-01.en.md) | 300 |
+| [Cameras and projections — 2](math-linear--projection-02.en.md) | 122 |
+| [Bounds, intersections and visibility](math-linear--bounds.en.md) | 103 |
+| [Curves and interpolation](math-linear--interpolation.en.md) | 77 |
+
+## Contents
+
+- [Color calculations](#purpose-colors)
+- [Numeric conversions and comparisons](#purpose-utilities)
+
+<a id="purpose-colors"></a>
+## Color calculations
+
+- [`math\linear\glm_luminance`](../../docs/core_catalog/catalog/extras_cglm.lmx#L570) — averages the color channels into one value
+- [`math\linear\glms_luminance`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2250) — averages the color channels into one value
+
+<a id="purpose-utilities"></a>
+## Numeric conversions and comparisons
+
+- [`math\linear\glm_arch_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L338) — prints current SIMD path in general
+- [`math\linear\glm_arch_print_name`](../../docs/core_catalog/catalog/extras_cglm.lmx#L340) — prints current SIMD path in general
+- [`math\linear\glm_clamp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L342) — clamp a number between min and max
+- [`math\linear\glm_clamp_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L343) — clamp a number to zero and one
+- [`math\linear\glm_deg`](../../docs/core_catalog/catalog/extras_cglm.lmx#L349) — convert radians to degree
+- [`math\linear\glm_eq`](../../docs/core_catalog/catalog/extras_cglm.lmx#L382) — check if two float equal with using EPSILON
+- [`math\linear\glm_imax`](../../docs/core_catalog/catalog/extras_cglm.lmx#L422) — find maximum of given two values
+- [`math\linear\glm_imin`](../../docs/core_catalog/catalog/extras_cglm.lmx#L423) — find minimum of given two values
+- [`math\linear\glm_make_deg`](../../docs/core_catalog/catalog/extras_cglm.lmx#L571) — convert existing radians to degree. this will override radians value
+- [`math\linear\glm_make_rad`](../../docs/core_catalog/catalog/extras_cglm.lmx#L572) — convert existing degree to radians. this will override degrees value
+- [`math\linear\glm_max`](../../docs/core_catalog/catalog/extras_cglm.lmx#L720) — find maximum of given two values
+- [`math\linear\glm_min`](../../docs/core_catalog/catalog/extras_cglm.lmx#L721) — find minimum of given two values
+- [`math\linear\glm_percent`](../../docs/core_catalog/catalog/extras_cglm.lmx#L763) — percentage of current value between start and end value
+- [`math\linear\glm_percentc`](../../docs/core_catalog/catalog/extras_cglm.lmx#L764) — clamped percentage of current value between start and end value
+- [`math\linear\glm_pow2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L850) — multiplies given parameter with itself = x * x or powf(x, 2)
+- [`math\linear\glm_rad`](../../docs/core_catalog/catalog/extras_cglm.lmx#L899) — convert degree to radians
+- [`math\linear\glm_sign`](../../docs/core_catalog/catalog/extras_cglm.lmx#L929) — get sign of 32 bit integer as +1, -1, 0
+- [`math\linear\glm_signf`](../../docs/core_catalog/catalog/extras_cglm.lmx#L930) — get sign of 32 bit float as +1, -1, 0
+- [`math\linear\glm_step`](../../docs/core_catalog/catalog/extras_cglm.lmx#L943)
+- [`math\linear\glm_swapf`](../../docs/core_catalog/catalog/extras_cglm.lmx#L944) — swap two float values
+- [`math\linear\print_fix16_t`](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx#L60)
+- [`math\linear\print_mf16`](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx#L61)
+- [`math\linear\print_qf16`](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx#L62)
+- [`math\linear\print_v2d`](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx#L63)
+- [`math\linear\print_v3d`](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx#L64)
 
 [All operator groups](../operators.en.md)

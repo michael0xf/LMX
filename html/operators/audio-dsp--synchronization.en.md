@@ -1,0 +1,270 @@
+# Synchronization and channel estimation
+
+[All operator groups](../operators.en.md) · [Signal processing](audio-dsp.en.md)
+
+Group: `audio\dsp`.
+
+[Library help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3) · [Operation catalog](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx)
+
+<a id="purpose-synchronization"></a>
+## Synchronization and channel estimation
+
+Recover timing and phase parameters and estimate or equalize the channel.
+
+- [`audio\dsp\bpresync_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L569) — Create pre-demod synchronizer from external sequence
+- [`audio\dsp\bpresync_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L570) — Destroy pre-demod synchronizer, freeing all internal memory
+- [`audio\dsp\bpresync_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L571) — Correlate original sequence with internal input buffer
+- [`audio\dsp\bpresync_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L572) — Print pre-demod synchronizer internal state
+- [`audio\dsp\bpresync_cccf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L573) — Push input sample into pre-demod synchronizer
+- [`audio\dsp\bpresync_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L574) — Reset pre-demod synchronizer internal state
+- [`audio\dsp\bsync_cccf_correlate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L590) — Correlate input signal against internal sequence
+- [`audio\dsp\bsync_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L591) — Create bsync object given an input correlation sequence
+- [`audio\dsp\bsync_cccf_create_msequence`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L592) — Create binary synchronizer from m-sequence
+- [`audio\dsp\bsync_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L593) — Destroy binary synchronizer object, freeing all internal memory
+- [`audio\dsp\bsync_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L594) — Print object internals to stdout
+- [`audio\dsp\bsync_crcf_correlate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L595) — Correlate input signal against internal sequence
+- [`audio\dsp\bsync_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L596) — Create bsync object given an input correlation sequence
+- [`audio\dsp\bsync_crcf_create_msequence`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L597) — Create binary synchronizer from m-sequence
+- [`audio\dsp\bsync_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L598) — Destroy binary synchronizer object, freeing all internal memory
+- [`audio\dsp\bsync_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L599) — Print object internals to stdout
+- [`audio\dsp\bsync_rrrf_correlate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L600) — Correlate input signal against internal sequence
+- [`audio\dsp\bsync_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L601) — Create bsync object given an input correlation sequence
+- [`audio\dsp\bsync_rrrf_create_msequence`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L602) — Create binary synchronizer from m-sequence
+- [`audio\dsp\bsync_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L603) — Destroy binary synchronizer object, freeing all internal memory
+- [`audio\dsp\bsync_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L604) — Print object internals to stdout
+- [`audio\dsp\channel_cccf_add_carrier_offset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L642) — Include carrier offset impairment
+- [`audio\dsp\channel_cccf_add_multipath`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L643) — Include multi-path channel impairment
+- [`audio\dsp\channel_cccf_add_shadowing`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L644) — Include slowly-varying shadowing impairment
+- [`audio\dsp\channel_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L645) — Copy object including all internal objects and state
+- [`audio\dsp\channel_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L646) — Create channel object with default parameters
+- [`audio\dsp\channel_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L647) — Destroy channel object, freeing all internal memory
+- [`audio\dsp\channel_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L648) — Apply channel impairments on single input sample
+- [`audio\dsp\channel_cccf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L649) — Apply channel impairments on block of samples
+- [`audio\dsp\channel_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L650) — Print channel object internals to standard output
+- [`audio\dsp\detector_cccf_correlate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L727) — Run sample through pre-demod detector's correlator.
+- [`audio\dsp\detector_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L728)
+- [`audio\dsp\detector_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L729) — destroy pre-demod detector object
+- [`audio\dsp\detector_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L730) — print pre-demod detector internal state
+- [`audio\dsp\detector_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L731) — reset pre-demod detector internal state
+- [`audio\dsp\eqlms_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L813) — Copy object including all internal objects and state
+- [`audio\dsp\eqlms_cccf_copy_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L814) — Copy internal coefficients to external buffer
+- [`audio\dsp\eqlms_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L815) — Create LMS EQ initialized with external coefficients
+- [`audio\dsp\eqlms_cccf_create_lowpass`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L816) — Create LMS EQ initialized with low-pass filter
+- [`audio\dsp\eqlms_cccf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L817) — Create LMS EQ initialized with square-root Nyquist prototype filter as initial set of coefficients.
+- [`audio\dsp\eqlms_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L819) — Destroy equalizer object, freeing all internal memory
+- [`audio\dsp\eqlms_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L820) — Execute internal dot product and return result
+- [`audio\dsp\eqlms_cccf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L821) — Execute equalizer with block of samples using constant modulus algorithm, operating on a decimation rate of _k samples.
+- [`audio\dsp\eqlms_cccf_get_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L822) — Get equalizer learning rate
+- [`audio\dsp\eqlms_cccf_get_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L823) — Get pointer to coefficients array
+- [`audio\dsp\eqlms_cccf_get_length`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L824) — Get length of equalizer object (number of internal coefficients)
+- [`audio\dsp\eqlms_cccf_get_weights`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L825) — Get equalizer's internal coefficients
+- [`audio\dsp\eqlms_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L826) — Print equalizer internal state
+- [`audio\dsp\eqlms_cccf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L827) — Push sample into equalizer internal buffer
+- [`audio\dsp\eqlms_cccf_push_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L828) — Push block of samples into internal buffer of equalizer object
+- [`audio\dsp\eqlms_cccf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L829) — Recreate LMS EQ initialized with external coefficients
+- [`audio\dsp\eqlms_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L830) — Reset equalizer object, clearing internal state
+- [`audio\dsp\eqlms_cccf_set_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L831) — Set equalizer learning rate
+- [`audio\dsp\eqlms_cccf_step`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L832) — Step through one cycle of equalizer training
+- [`audio\dsp\eqlms_cccf_step_blind`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L833) — Step through one cycle of equalizer training (blind)
+- [`audio\dsp\eqlms_cccf_train`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L834) — Train equalizer object on group of samples
+- [`audio\dsp\eqlms_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L835) — Copy object including all internal objects and state
+- [`audio\dsp\eqlms_rrrf_copy_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L836) — Copy internal coefficients to external buffer
+- [`audio\dsp\eqlms_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L837) — Create LMS EQ initialized with external coefficients
+- [`audio\dsp\eqlms_rrrf_create_lowpass`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L838) — Create LMS EQ initialized with low-pass filter
+- [`audio\dsp\eqlms_rrrf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L839) — Create LMS EQ initialized with square-root Nyquist prototype filter as initial set of coefficients.
+- [`audio\dsp\eqlms_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L841) — Destroy equalizer object, freeing all internal memory
+- [`audio\dsp\eqlms_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L842) — Execute internal dot product and return result
+- [`audio\dsp\eqlms_rrrf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L843) — Execute equalizer with block of samples using constant modulus algorithm, operating on a decimation rate of _k samples.
+- [`audio\dsp\eqlms_rrrf_get_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L844) — Get equalizer learning rate
+- [`audio\dsp\eqlms_rrrf_get_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L845) — Get pointer to coefficients array
+- [`audio\dsp\eqlms_rrrf_get_length`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L846) — Get length of equalizer object (number of internal coefficients)
+- [`audio\dsp\eqlms_rrrf_get_weights`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L847) — Get equalizer's internal coefficients
+- [`audio\dsp\eqlms_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L848) — Print equalizer internal state
+- [`audio\dsp\eqlms_rrrf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L849) — Push sample into equalizer internal buffer
+- [`audio\dsp\eqlms_rrrf_push_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L850) — Push block of samples into internal buffer of equalizer object
+- [`audio\dsp\eqlms_rrrf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L851) — Recreate LMS EQ initialized with external coefficients
+- [`audio\dsp\eqlms_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L852) — Reset equalizer object, clearing internal state
+- [`audio\dsp\eqlms_rrrf_set_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L853) — Set equalizer learning rate
+- [`audio\dsp\eqlms_rrrf_step`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L854) — Step through one cycle of equalizer training
+- [`audio\dsp\eqlms_rrrf_step_blind`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L855) — Step through one cycle of equalizer training (blind)
+- [`audio\dsp\eqlms_rrrf_train`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L856) — Train equalizer object on group of samples
+- [`audio\dsp\eqrls_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L857) — Copy object including all internal objects and state
+- [`audio\dsp\eqrls_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L858) — Create RLS EQ initialized with external coefficients
+- [`audio\dsp\eqrls_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L859) — Destroy equalizer object, freeing all internal memory
+- [`audio\dsp\eqrls_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L860) — Execute internal dot product and return result
+- [`audio\dsp\eqrls_cccf_get_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L861) — Get equalizer learning rate
+- [`audio\dsp\eqrls_cccf_get_weights`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L862) — Get equalizer's internal coefficients
+- [`audio\dsp\eqrls_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L863) — Print equalizer internal state
+- [`audio\dsp\eqrls_cccf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L864) — Push sample into equalizer internal buffer
+- [`audio\dsp\eqrls_cccf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L865) — Re-create EQ initialized with external coefficients
+- [`audio\dsp\eqrls_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L866) — Reset equalizer object, clearing internal state
+- [`audio\dsp\eqrls_cccf_set_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L867) — Set equalizer learning rate
+- [`audio\dsp\eqrls_cccf_step`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L868) — Step through one cycle of equalizer training
+- [`audio\dsp\eqrls_cccf_train`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L869) — Train equalizer object on group of samples
+- [`audio\dsp\eqrls_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L870) — Copy object including all internal objects and state
+- [`audio\dsp\eqrls_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L871) — Create RLS EQ initialized with external coefficients
+- [`audio\dsp\eqrls_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L872) — Destroy equalizer object, freeing all internal memory
+- [`audio\dsp\eqrls_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L873) — Execute internal dot product and return result
+- [`audio\dsp\eqrls_rrrf_get_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L874) — Get equalizer learning rate
+- [`audio\dsp\eqrls_rrrf_get_weights`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L875) — Get equalizer's internal coefficients
+- [`audio\dsp\eqrls_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L876) — Print equalizer internal state
+- [`audio\dsp\eqrls_rrrf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L877) — Push sample into equalizer internal buffer
+- [`audio\dsp\eqrls_rrrf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L878) — Re-create EQ initialized with external coefficients
+- [`audio\dsp\eqrls_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L879) — Reset equalizer object, clearing internal state
+- [`audio\dsp\eqrls_rrrf_set_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L880) — Set equalizer learning rate
+- [`audio\dsp\eqrls_rrrf_step`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L881) — Step through one cycle of equalizer training
+- [`audio\dsp\eqrls_rrrf_train`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L882) — Train equalizer object on group of samples
+- [`audio\dsp\presync_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2224) — Create pre-demod synchronizer from external sequence
+- [`audio\dsp\presync_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2225) — Destroy pre-demod synchronizer, freeing all internal memory
+- [`audio\dsp\presync_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2226) — Correlate original sequence with internal input buffer
+- [`audio\dsp\presync_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2227) — Print pre-demod synchronizer internal state
+- [`audio\dsp\presync_cccf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2228) — Push input sample into pre-demod synchronizer
+- [`audio\dsp\presync_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2229) — Reset pre-demod synchronizer internal state
+- [`audio\dsp\qdetector_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2230) — Copy object including all internal objects and state
+- [`audio\dsp\qdetector_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2231) — Create detector with generic sequence
+- [`audio\dsp\qdetector_cccf_create_linear`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2234) — Create detector from sequence of symbols using internal linear interpolator
+- [`audio\dsp\qdetector_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2235) — Destroy synchronizer object and free all internal memory
+- [`audio\dsp\qdetector_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2236) — run detector, looking for sequence; return pointer to aligned, buffered samples
+- [`audio\dsp\qdetector_cccf_get_buf_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2237) — Get length of output buffer once detection occurs
+- [`audio\dsp\qdetector_cccf_get_dphi`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2238) — Get carrier frequency offset estimate of detected frame
+- [`audio\dsp\qdetector_cccf_get_gamma`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2239) — Get channel gain of detected frame
+- [`audio\dsp\qdetector_cccf_get_phi`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2240) — Get carrier phase offset estimate of detected frame
+- [`audio\dsp\qdetector_cccf_get_range`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2241) — Get carrier offset search range
+- [`audio\dsp\qdetector_cccf_get_rxy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2242) — Get correlator output of detected frame
+- [`audio\dsp\qdetector_cccf_get_seq_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2243) — Get length of original sequence
+- [`audio\dsp\qdetector_cccf_get_sequence`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2244) — Get pointer to original sequence
+- [`audio\dsp\qdetector_cccf_get_tau`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2245) — Get fractional timing offset estimate of detected frame
+- [`audio\dsp\qdetector_cccf_get_threshold`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2246)
+- [`audio\dsp\qdetector_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2247) — Print synchronizer object information to stdout
+- [`audio\dsp\qdetector_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2248) — Reset synchronizer object's internal buffer
+- [`audio\dsp\qdetector_cccf_set_range`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2249) — Set carrier offset search range; note that the larger this value is, the more clock cycles execute() will require.
+- [`audio\dsp\qdetector_cccf_set_range_index`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2250) — Set carrier offset search range based on the FFT offset index
+- [`audio\dsp\qdetector_cccf_set_threshold`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2251) — Set detection threshold (should be between 0 and 1, good starting point is 0.5)
+- [`audio\dsp\qdsync_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2253) — Copy object recursively including all internal objects and state
+- [`audio\dsp\qdsync_cccf_create_linear`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2255) — create detector with generic sequence
+- [`audio\dsp\qdsync_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2256) — Destroy synchronizer object and free all internal memory
+- [`audio\dsp\qdsync_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2257) — execute block of samples
+- [`audio\dsp\qdsync_cccf_get_dphi`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2258) — Get synchronizer frequency offset estimate after frame was detected
+- [`audio\dsp\qdsync_cccf_get_gamma`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2259) — Get synchronizer channel gain after frame was detected
+- [`audio\dsp\qdsync_cccf_get_phi`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2260) — Get synchronizer phase offset estimate after frame was detected
+- [`audio\dsp\qdsync_cccf_get_range`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2261) — Get carrier offset search range
+- [`audio\dsp\qdsync_cccf_get_rxy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2262) — Get synchronizer correlator output after frame was detected
+- [`audio\dsp\qdsync_cccf_get_seq_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2263) — Get length of original sequence
+- [`audio\dsp\qdsync_cccf_get_sequence`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2264) — Get pointer to original sequence
+- [`audio\dsp\qdsync_cccf_get_tau`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2265) — Get synchronizer fractional timing offset after frame was detected
+- [`audio\dsp\qdsync_cccf_get_threshold`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2266)
+- [`audio\dsp\qdsync_cccf_is_detected`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2267)
+- [`audio\dsp\qdsync_cccf_is_open`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2268)
+- [`audio\dsp\qdsync_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2269) — Print synchronizer object information to stdout
+- [`audio\dsp\qdsync_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2270) — Reset synchronizer object's internal buffer
+- [`audio\dsp\qdsync_cccf_set_buf_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2271) — Set callback buffer size (the number of symbol provided to the callback whenever it is invoked).
+- [`audio\dsp\qdsync_cccf_set_callback`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2272) — Set user-defined callback method
+- [`audio\dsp\qdsync_cccf_set_context`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2273) — Set user-defined context value
+- [`audio\dsp\qdsync_cccf_set_range`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2274) — Set carrier offset search range
+- [`audio\dsp\qdsync_cccf_set_threshold`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2275)
+- [`audio\dsp\qpilot_num_pilots`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2305) — get number of pilots in frame
+- [`audio\dsp\qpilotgen_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2306) — Copy object including all internal objects and state
+- [`audio\dsp\qpilotgen_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2307) — Create packet encoder object
+- [`audio\dsp\qpilotgen_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2308) — Destroy object, freeing all internal memory
+- [`audio\dsp\qpilotgen_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2309) — Insert pilot symbols on input sequence
+- [`audio\dsp\qpilotgen_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2311) — Print packet generator to stdout
+- [`audio\dsp\qpilotgen_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2312) — Re-create packet encoder object
+- [`audio\dsp\qpilotgen_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2313) — Reset packet generator to original state
+- [`audio\dsp\qpilotsync_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2314) — Copy object including all internal objects and state
+- [`audio\dsp\qpilotsync_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2315)
+- [`audio\dsp\qpilotsync_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2316) — Destroy object, freeing all internal memory
+- [`audio\dsp\qpilotsync_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2317) — Recover frame symbols from received frame
+- [`audio\dsp\qpilotsync_get_dphi`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2318) — Get estimate of carrier frequency offset [radians/sample]
+- [`audio\dsp\qpilotsync_get_evm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2319) — get estimate of error vector magnitude [dB]
+- [`audio\dsp\qpilotsync_get_gain`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2321) — get estimate of signal gain (linear)
+- [`audio\dsp\qpilotsync_get_phi`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2322) — Get estimate of carrier phase offset [radians]
+- [`audio\dsp\qpilotsync_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2323) — Print packet generator to stdout
+- [`audio\dsp\qpilotsync_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2324)
+- [`audio\dsp\qpilotsync_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2325) — Reset packet synchronizer to original state
+- [`audio\dsp\symsync_crcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2705) — Copy object including all internal objects and state
+- [`audio\dsp\symsync_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2706) — Create synchronizer object from external coefficients
+- [`audio\dsp\symsync_crcf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2707) — Create symsync using Kaiser filter interpolator.
+- [`audio\dsp\symsync_crcf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2708) — Create square-root Nyquist symbol synchronizer from prototype
+- [`audio\dsp\symsync_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2709) — Destroy symsync object, freeing all internal memory
+- [`audio\dsp\symsync_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2710) — Execute synchronizer on input data array
+- [`audio\dsp\symsync_crcf_get_del`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2711) — Get synchronizer internal delta step size
+- [`audio\dsp\symsync_crcf_get_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2712) — Get synchronizer internal resampling rate
+- [`audio\dsp\symsync_crcf_get_tau`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2713)
+- [`audio\dsp\symsync_crcf_is_locked`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2714) — Check the lock state of the symbol synchronizer's loop control, returning 1 if the object is locked, 0 if unlocked.
+- [`audio\dsp\symsync_crcf_lock`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2715) — Lock the symbol synchronizer's loop control
+- [`audio\dsp\symsync_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2716) — Print symsync object's parameters to stdout
+- [`audio\dsp\symsync_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2717) — Reset symsync internal state
+- [`audio\dsp\symsync_crcf_set_del`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2718) — Set synchronizer internal delta step size
+- [`audio\dsp\symsync_crcf_set_lf_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2719)
+- [`audio\dsp\symsync_crcf_set_output_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2720) — Set synchronizer output rate (samples/symbol)
+- [`audio\dsp\symsync_crcf_set_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2721) — Set synchronizer internal resampling rate
+- [`audio\dsp\symsync_crcf_unlock`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2722) — Unlock the symbol synchronizer's loop control
+- [`audio\dsp\symsync_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2723) — Copy object including all internal objects and state
+- [`audio\dsp\symsync_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2724) — Create synchronizer object from external coefficients
+- [`audio\dsp\symsync_rrrf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2725) — Create symsync using Kaiser filter interpolator.
+- [`audio\dsp\symsync_rrrf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2726) — Create square-root Nyquist symbol synchronizer from prototype
+- [`audio\dsp\symsync_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2727) — Destroy symsync object, freeing all internal memory
+- [`audio\dsp\symsync_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2728) — Execute synchronizer on input data array
+- [`audio\dsp\symsync_rrrf_get_del`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2729) — Get synchronizer internal delta step size
+- [`audio\dsp\symsync_rrrf_get_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2730) — Get synchronizer internal resampling rate
+- [`audio\dsp\symsync_rrrf_get_tau`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2731)
+- [`audio\dsp\symsync_rrrf_is_locked`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2732) — Check the lock state of the symbol synchronizer's loop control, returning 1 if the object is locked, 0 if unlocked.
+- [`audio\dsp\symsync_rrrf_lock`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2733) — Lock the symbol synchronizer's loop control
+- [`audio\dsp\symsync_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2734) — Print symsync object's parameters to stdout
+- [`audio\dsp\symsync_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2735) — Reset symsync internal state
+- [`audio\dsp\symsync_rrrf_set_del`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2736) — Set synchronizer internal delta step size
+- [`audio\dsp\symsync_rrrf_set_lf_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2737)
+- [`audio\dsp\symsync_rrrf_set_output_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2738) — Set synchronizer output rate (samples/symbol)
+- [`audio\dsp\symsync_rrrf_set_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2739) — Set synchronizer internal resampling rate
+- [`audio\dsp\symsync_rrrf_unlock`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2740) — Unlock the symbol synchronizer's loop control
+- [`audio\dsp\symtrack_cccf_adjust_frequency`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2741) — Adjust internal NCO by requested frequency
+- [`audio\dsp\symtrack_cccf_adjust_phase`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2742) — Adjust internal NCO by requested phase
+- [`audio\dsp\symtrack_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2743) — Create symtrack object, specifying parameters for operation
+- [`audio\dsp\symtrack_cccf_create_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2744) — Create symtrack object using default parameters.
+- [`audio\dsp\symtrack_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2745) — Destroy symtrack object, freeing all internal memory
+- [`audio\dsp\symtrack_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2746) — Execute synchronizer on single input sample
+- [`audio\dsp\symtrack_cccf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2747) — execute synchronizer on input data array
+- [`audio\dsp\symtrack_cccf_get_bandwidth`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2748) — Get symtrack internal bandwidth
+- [`audio\dsp\symtrack_cccf_get_beta`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2749) — Get symtrack filter excess bandwidth factor
+- [`audio\dsp\symtrack_cccf_get_ftype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2750) — Get symtrack filter type
+- [`audio\dsp\symtrack_cccf_get_k`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2751) — Get symtrack samples per symbol
+- [`audio\dsp\symtrack_cccf_get_m`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2752) — Get symtrack filter semi-length [symbols]
+- [`audio\dsp\symtrack_cccf_get_modscheme`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2753) — Get symtrack modulation scheme
+- [`audio\dsp\symtrack_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2754) — Print symtrack object's parameters
+- [`audio\dsp\symtrack_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2755) — Reset symtrack internal state
+- [`audio\dsp\symtrack_cccf_set_bandwidth`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2756) — Set symtrack internal bandwidth
+- [`audio\dsp\symtrack_cccf_set_eq_cm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2757) — Set symtrack equalization strategy to constant modulus (default)
+- [`audio\dsp\symtrack_cccf_set_eq_dd`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2758) — Set symtrack equalization strategy to decision directed
+- [`audio\dsp\symtrack_cccf_set_eq_off`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2759)
+- [`audio\dsp\symtrack_cccf_set_modscheme`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2760) — Set symtrack modulation scheme
+- [`audio\dsp\symtrack_rrrf_adjust_frequency`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2761) — Adjust internal NCO by requested frequency
+- [`audio\dsp\symtrack_rrrf_adjust_phase`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2762) — Adjust internal NCO by requested phase
+- [`audio\dsp\symtrack_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2763) — Create symtrack object, specifying parameters for operation
+- [`audio\dsp\symtrack_rrrf_create_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2764) — Create symtrack object using default parameters.
+- [`audio\dsp\symtrack_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2765) — Destroy symtrack object, freeing all internal memory
+- [`audio\dsp\symtrack_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2766) — Execute synchronizer on single input sample
+- [`audio\dsp\symtrack_rrrf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2767) — execute synchronizer on input data array
+- [`audio\dsp\symtrack_rrrf_get_bandwidth`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2768) — Get symtrack internal bandwidth
+- [`audio\dsp\symtrack_rrrf_get_beta`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2769) — Get symtrack filter excess bandwidth factor
+- [`audio\dsp\symtrack_rrrf_get_ftype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2770) — Get symtrack filter type
+- [`audio\dsp\symtrack_rrrf_get_k`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2771) — Get symtrack samples per symbol
+- [`audio\dsp\symtrack_rrrf_get_m`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2772) — Get symtrack filter semi-length [symbols]
+- [`audio\dsp\symtrack_rrrf_get_modscheme`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2773) — Get symtrack modulation scheme
+- [`audio\dsp\symtrack_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2774) — Print symtrack object's parameters
+- [`audio\dsp\symtrack_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2775) — Reset symtrack internal state
+- [`audio\dsp\symtrack_rrrf_set_bandwidth`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2776) — Set symtrack internal bandwidth
+- [`audio\dsp\symtrack_rrrf_set_eq_cm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2777) — Set symtrack equalization strategy to constant modulus (default)
+- [`audio\dsp\symtrack_rrrf_set_eq_dd`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2778) — Set symtrack equalization strategy to decision directed
+- [`audio\dsp\symtrack_rrrf_set_eq_off`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2779)
+- [`audio\dsp\symtrack_rrrf_set_modscheme`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2780) — Set symtrack modulation scheme
+- [`audio\dsp\tvmpch_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2805) — Copy object including all internal objects and state
+- [`audio\dsp\tvmpch_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2806) — Create time-varying multi-path channel emulator object, specifying the number of coefficients, the standard deviation of coefficients, and the coherence time.
+- [`audio\dsp\tvmpch_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2807) — Destroy channel object, freeing all internal memory
+- [`audio\dsp\tvmpch_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2808)
+- [`audio\dsp\tvmpch_cccf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2809) — Apply channel impairments on a block of samples
+- [`audio\dsp\tvmpch_cccf_execute_one`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2810) — Execute filter on one sample, equivalent to push() and execute()
+- [`audio\dsp\tvmpch_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2811) — Print channel object internals to standard output
+- [`audio\dsp\tvmpch_cccf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2812) — Push sample into emulator
+- [`audio\dsp\tvmpch_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2813) — Reset channel object's state, clearing internal buffers
+
+[All operator groups](../operators.en.md) · [Signal processing](audio-dsp.en.md)

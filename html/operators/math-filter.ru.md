@@ -4,14 +4,59 @@
 
 Группа: `math\filter`.
 
-<a id="library-control-extra-fixkalman"></a>
-## fixkalman
-
-Фильтр Калмана с фиксированной точкой, матрицами вызывающего и явными размерностями состояния. Указатели getters заимствуют матрицы фильтра и отдельно не освобождаются.
-
 [Справка библиотеки](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/control_extra_fixkalman.lm3) · [Каталог операций](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx)
 
-### Пример
+## Содержание
+
+- [Построение фильтра](#purpose-design)
+- [Обработка сигнала](#purpose-processing)
+- [Состояние и параметры](#purpose-state)
+
+<a id="purpose-design"></a>
+## Построение фильтра
+
+- [`math\filter\kalman_filter_initialize`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L46) — Инициализировать фильтр Kalman.
+- [`math\filter\kalman_filter_initialize_uc`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L47) — Инициализировать фильтр Kalman.
+- [`math\filter\kalman_observation_initialize`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L61) — Задать вектор измерений.
+
+<a id="purpose-processing"></a>
+## Обработка сигнала
+
+- [`math\filter\kalman_get_observation_process_noise`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L51) — Получить указатель на матрицу шума процесса `R`.
+- [`math\filter\kalman_get_system_process_noise_uc`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L60) — Получить указатель на вектор шума процесса системы.
+
+<a id="purpose-state"></a>
+## Состояние и параметры
+
+- [`math\filter\kalman_correct`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L41) — Выполнить шаг коррекции по измерениям.
+- [`math\filter\kalman_correct_uc`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L42) — Выполнить шаг коррекции по измерениям.
+- [`math\filter\kalman_cpredict_P_uc`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L43) — Выполнить шаг прогнозирования непрерывного времени только для ковариационной матрицы состояния с интегрированием.
+- [`math\filter\kalman_cpredict_uc`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L44) — Выполнить шаг прогнозирования фильтра непрерывного времени с интегрированием.
+- [`math\filter\kalman_cpredict_x_uc`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L45) — Выполнить шаг прогнозирования только для вектора состояния с интегрированием.
+- [`math\filter\kalman_get_input_covariance`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L48) — Получить указатель на ковариационную матрицу входа `P`.
+- [`math\filter\kalman_get_input_transition`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L49) — Получить указатель на матрицу перехода входа `B`.
+- [`math\filter\kalman_get_input_vector`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L50) — Получить указатель на входной вектор `u`.
+- [`math\filter\kalman_get_observation_transformation`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L52) — Получить указатель на матрицу преобразования измерений `H`.
+- [`math\filter\kalman_get_observation_vector`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L53) — Получить указатель на вектор измерений `z`.
+- [`math\filter\kalman_get_state_transition`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L54) — Получить указатель на матрицу перехода состояния `A`.
+- [`math\filter\kalman_get_state_transition_uc`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L55) — Получить указатель на матрицу перехода состояния `A`.
+- [`math\filter\kalman_get_state_vector`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L56) — Получить указатель на вектор состояния `x`.
+- [`math\filter\kalman_get_state_vector_uc`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L57) — Получить указатель на вектор состояния `x`.
+- [`math\filter\kalman_get_system_covariance`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L58) — Получить указатель на ковариационную матрицу системы `P`.
+- [`math\filter\kalman_get_system_covariance_uc`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L59) — Получить указатель на ковариационную матрицу системы `P`.
+- [`math\filter\kalman_predict`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L62) — Выполнить шаг прогнозирования по времени.
+- [`math\filter\kalman_predict_P`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L63) — Выполнить шаг прогнозирования только для ковариационной матрицы состояния.
+- [`math\filter\kalman_predict_P_tuned`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L64) — Выполнить шаг прогнозирования только для ковариационной матрицы состояния.
+- [`math\filter\kalman_predict_P_tuned_uc`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L65) — Выполнить шаг прогнозирования только для ковариационной матрицы состояния.
+- [`math\filter\kalman_predict_P_uc`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L66) — Выполнить шаг прогнозирования только для ковариационной матрицы состояния.
+- [`math\filter\kalman_predict_tuned`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L67) — Выполнить шаг прогнозирования по времени.
+- [`math\filter\kalman_predict_tuned_uc`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L68) — Выполнить шаг прогнозирования по времени.
+- [`math\filter\kalman_predict_uc`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L69) — Выполнить шаг прогнозирования по времени.
+- [`math\filter\kalman_predict_x`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L70) — Выполнить шаг прогнозирования только для вектора состояния.
+- [`math\filter\kalman_predict_x_uc`](../../docs/core_catalog/catalog/control_extra_fixkalman.lmx#L71) — Выполнить шаг прогнозирования только для вектора состояния.
+
+<a id="example-capi_a9346de9013bf90a"></a>
+### Пример: `math\filter\kalman_get_state_vector`
 
 Получение заимствованной матрицы вектора состояния 2 × 1 инициализированного фильтра.
 
@@ -31,52 +76,14 @@ Examples:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `kf` | A live kalman16\_t initialized for 2 states and 1 input; x has rows 2, columns 1, errors 0 and both fixed-point entries zero. |
+| `kf` | Живой `kalman16_t`, инициализированный для 2 состояний и 1 входа. У `x` число строк 2, столбцов 1, `errors = 0`, оба элемента с фиксированной точкой равны нулю. |
 
 Условия примера:
 
-- Keep the filter alive; the returned pointer aliases kf.x and is not an allocated matrix copy. Admit mf16 layout and compare both alias identity and the two zero entries.
+- Фильтр должен оставаться живым. Возвращаемый указатель ссылается на `kf.x`, а не на выделенную копию матрицы. Требуется размещение полей `mf16`; проверьте тождество указателя и два нулевых элемента.
 
 В проверке примера ожидается: `1`.
 
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lmx)
-
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`math\filter\kalman_correct`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L268) | Performs the measurement update step. `HOT NONNULL void kalman_correct ( kalman16_t * kf , kalman16_observation_t * kfm )` |
-| [`math\filter\kalman_correct_uc`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L550) | Performs the measurement update step. `HOT NONNULL STATIC_INLINE void kalman_correct_uc ( kalman16_uc_t * kf , kalman16_observation_t * kfm )` |
-| [`math\filter\kalman_cpredict_P_uc`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L441) | Performs the continuous-time time update / prediction step of only the state covariance matrix with integration. `HOT NONNULL void kalman_cpredict_P_uc ( register kalman16_uc_t * const kf , register fix16_t deltaT )` |
-| [`math\filter\kalman_cpredict_uc`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L496) | Performs the continous-time filter time update / prediction step with integration. `NONNULL EXTERN_INLINE_KALMAN void kalman_cpredict_uc ( kalman16_uc_t * kf , register fix16_t deltaT )` |
-| [`math\filter\kalman_cpredict_x_uc`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L420) | Performs the time update / prediction step of only the state vector with integration. `HOT NONNULL void kalman_cpredict_x_uc ( register kalman16_uc_t * const kf , register fix16_t deltaT )` |
-| [`math\filter\kalman_filter_initialize`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L165) | Initializes the Kalman Filter `COLD NONNULL void kalman_filter_initialize ( kalman16_t * const kf , uint_fast8_t num_states , uint_fast8_t num_inputs )` |
-| [`math\filter\kalman_filter_initialize_uc`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L399) | Initializes the Kalman Filter `COLD NONNULL void kalman_filter_initialize_uc ( kalman16_uc_t * const kf , uint_fast8_t num_states )` |
-| [`math\filter\kalman_get_input_covariance`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L333) | Gets a pointer to the input covariance matrix P. `LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_covariance ( kalman16_t * kf )` |
-| [`math\filter\kalman_get_input_transition`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L322) | Gets a pointer to the input transition matrix B. `LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_transition ( kalman16_t * kf )` |
-| [`math\filter\kalman_get_input_vector`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L311) | Gets a pointer to the input vector u. `LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_vector ( kalman16_t * kf )` |
-| [`math\filter\kalman_get_observation_process_noise`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L382) | Gets a pointer to the process noise matrix R. `LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_process_noise ( kalman16_observation_t * kfm )` |
-| [`math\filter\kalman_get_observation_transformation`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L371) | Gets a pointer to the measurement transformation matrix H. `RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_transformation ( kalman16_observation_t * kfm )` |
-| [`math\filter\kalman_get_observation_vector`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L360) | Gets a pointer to the measurement vector z. `LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_vector ( kalman16_observation_t * kfm )` |
-| [`math\filter\kalman_get_state_transition`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L289) | Gets a pointer to the state transition matrix A. `LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_transition ( kalman16_t * kf )` |
-| [`math\filter\kalman_get_state_transition_uc`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L573) | Gets a pointer to the state transition matrix A. `LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_transition_uc ( kalman16_uc_t * kf )` |
-| [`math\filter\kalman_get_state_vector`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L278) | Gets a pointer to the state vector x. `LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_vector ( kalman16_t * kf )` |
-| [`math\filter\kalman_get_state_vector_uc`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L562) | Gets a pointer to the state vector x. `LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_vector_uc ( kalman16_uc_t * kf )` |
-| [`math\filter\kalman_get_system_covariance`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L300) | Gets a pointer to the system covariance matrix P. `LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_covariance ( kalman16_t * kf )` |
-| [`math\filter\kalman_get_system_covariance_uc`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L584) | Gets a pointer to the system covariance matrix P. `LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_covariance_uc ( kalman16_uc_t * kf )` |
-| [`math\filter\kalman_get_system_process_noise_uc`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L595) | Gets a pointer to the system process noise vector. `LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_process_noise_uc ( kalman16_uc_t * kf )` |
-| [`math\filter\kalman_observation_initialize`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L351) | Sets the measurement vector `COLD LEAF NONNULL void kalman_observation_initialize ( kalman16_observation_t * const kfm , uint_fast8_t num_states , uint_fast8_t num_observations )` |
-| [`math\filter\kalman_predict`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L212) | Performs the time update / prediction step. `HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict ( kalman16_t * kf )` |
-| [`math\filter\kalman_predict_P`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L185) | Performs the time update / prediction step of only the state covariance matrix `HOT NONNULL void kalman_predict_P ( register kalman16_t * const kf )` |
-| [`math\filter\kalman_predict_P_tuned`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L197) | Performs the time update / prediction step of only the state covariance matrix `HOT NONNULL void kalman_predict_P_tuned ( register kalman16_t * const kf , fix16_t lambda )` |
-| [`math\filter\kalman_predict_P_tuned_uc`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L453) | Performs the time update / prediction step of only the state covariance matrix `HOT NONNULL void kalman_predict_P_tuned_uc ( register kalman16_uc_t * const kf , fix16_t lambda )` |
-| [`math\filter\kalman_predict_P_uc`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L430) | Performs the time update / prediction step of only the state covariance matrix `HOT NONNULL void kalman_predict_P_uc ( register kalman16_uc_t * const kf )` |
-| [`math\filter\kalman_predict_tuned`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L242) | Performs the time update / prediction step. `HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned ( kalman16_t * kf , fix16_t lambda )` |
-| [`math\filter\kalman_predict_tuned_uc`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L526) | Performs the time update / prediction step. `HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned_uc ( kalman16_uc_t * kf , fix16_t lambda )` |
-| [`math\filter\kalman_predict_uc`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L468) | Performs the time update / prediction step. `NONNULL EXTERN_INLINE_KALMAN void kalman_predict_uc ( kalman16_uc_t * kf )` |
-| [`math\filter\kalman_predict_x`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L175) | Performs the time update / prediction step of only the state vector `HOT NONNULL void kalman_predict_x ( register kalman16_t * const kf )` |
-| [`math\filter\kalman_predict_x_uc`](../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h#L409) | Performs the time update / prediction step of only the state vector `HOT NONNULL void kalman_predict_x_uc ( register kalman16_uc_t * const kf )` |
+[Пример и проверка результата](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lmx)
 
 [Все группы операторов](../operators.ru.md)

@@ -4,6 +4,18 @@
 
 Group: `seq`.
 
+| LMX adapters | Help | Operation catalog |
+| --- | --- | --- |
+| [`base_klib.lm3`](../../docs/core_catalog/bindings/base_klib.lm3) | [Help](../../docs/core_catalog/bindings/base_klib.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_klib.lmx) |
+| [`base_stb.lm3`](../../docs/core_catalog/bindings/base_stb.lm3) | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
+| [`base_stc.lm3`](../../docs/core_catalog/bindings/base_stc.lm3) | [Help](../../docs/core_catalog/bindings/base_stc.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_stc.lmx) |
+| [`bundles_extra_ea_libc.lm3`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx) |
+| [`bundles_extra_gb.lm3`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
+| [`platform_extra_apr.lm3`](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
+| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| [`scientific_formats_netcdf.lm3`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
+
 ## Standard methods
 
 ### Sequence transformations
@@ -138,20 +150,316 @@ Group: `seq`.
 
 [Complete method contracts](../../docs/core_catalog/core/inventory.lmx)
 
-## Libraries and sections
-
-The operation lists are on the following pages; every entry retains the same group prefix.
+## Operations by purpose
 
 | Section | Operations |
 | --- | ---: |
-| [klib](seq--base-klib.en.md) | 149 |
-| [stb](seq--base-stb.en.md) | 16 |
-| [STC](seq--base-stc.en.md) | 140 |
-| [Embedded Artistry libc](seq--bundles-extra-ea-libc.en.md) | 5 |
-| [gb](seq--bundles-extra-gb.en.md) | 5 |
-| [APR](seq--platform-extra-apr.en.md) | 47 |
-| [APR-util](seq--platform-extra-apr-util.en.md) | 76 |
-| [SDL3](seq--platform-extra-sdl3.en.md) | 25 |
-| [netCDF](seq--scientific-formats-netcdf.en.md) | 9 |
+| [String sequences](seq--strings.en.md) | 110 |
+| [Buffers and stream blocks](seq--buffers.en.md) | 55 |
+| [Sizes, memory and container operations](seq--utilities.en.md) | 94 |
+
+## Contents
+
+- [Arrays, tables and properties](#purpose-arrays)
+- [Hash tables and sets](#purpose-hash)
+- [Queues, lists and resource pools](#purpose-queues)
+- [Sorting and search](#purpose-sorting)
+- [Expression parsing and conversions](#purpose-expressions)
+- [Random and statistical sequences](#purpose-statistical)
+
+<a id="purpose-arrays"></a>
+## Arrays, tables and properties
+
+- [`seq\SDL_ClearProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4743) — Clear a property from a group of properties.
+- [`seq\SDL_CopyProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4779) — Copy a group of properties.
+- [`seq\SDL_CreateProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4807) — Create a group of properties.
+- [`seq\SDL_DestroyProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4869) — Destroy a group of properties.
+- [`seq\SDL_EnumerateProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4912) — Enumerate the properties contained in a group of properties.
+- [`seq\SDL_GetBooleanProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5054) — Get a boolean property from a group of properties.
+- [`seq\SDL_GetFloatProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5110) — Get a floating point property from a group of properties.
+- [`seq\SDL_GetGlobalProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5168) — Get the global SDL properties.
+- [`seq\SDL_GetNumberProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5246) — Get a number property from a group of properties.
+- [`seq\SDL_GetPointerProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5258) — Get a pointer property from a group of properties.
+- [`seq\SDL_GetPropertyType`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5267) — Get the type of a property in a group of properties.
+- [`seq\SDL_HasProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5454)
+- [`seq\SDL_LockProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5578) — Lock a group of properties.
+- [`seq\SDL_UnlockProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6101) — Unlock a group of properties.
+- [`seq\apr_array_append`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L255) — Append one array to the end of another, creating a new array in the process.
+- [`seq\apr_array_cat`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L256) — Concatenate two arrays together.
+- [`seq\apr_array_clear`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L257) — Remove all elements from an array.
+- [`seq\apr_array_copy`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L258) — Copy the entire array.
+- [`seq\apr_array_copy_hdr`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L259) — Copy the headers of the array, and arrange for the elements to be copied if and only if the code subsequently does a push or arraycat.
+- [`seq\apr_array_make`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L260)
+- [`seq\apr_array_pop`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L261) — Remove an element from an array (as a first-in, last-out stack).
+- [`seq\apr_array_push`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L263) — Add a new element to an array (as a first-in, last-out stack).
+- [`seq\apr_is_empty_array`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L460) — Determine if the array is empty (either NULL or having no elements).
+- [`seq\apr_is_empty_table`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L461) — Determine if the table is empty (either NULL or having no elements).
+- [`seq\apr_table_add`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L770) — Add data to a table, regardless of whether there is another element with the same key.
+- [`seq\apr_table_addn`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L771) — Add data to a table, regardless of whether there is another element with the same key.
+- [`seq\apr_table_clear`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L772) — Delete all of the elements from a table.
+- [`seq\apr_table_clone`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L773) — Create a new table whose contents are deep copied from the given table.
+- [`seq\apr_table_compress`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L774) — Eliminate redundant entries in a table by either overwriting or merging duplicates.
+- [`seq\apr_table_copy`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L775) — Create a new table and copy another table into it.
+- [`seq\apr_table_do`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L776) — Iterate over a table running the provided function once for every element in the table.
+- [`seq\apr_table_elts`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L778) — Get the elements from a table.
+- [`seq\apr_table_get`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L779) — Get the value associated with a given key from the table.
+- [`seq\apr_table_getm`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L780) — Get values associated with a given key from the table.
+- [`seq\apr_table_make`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L781) — Make a new table.
+- [`seq\apr_table_merge`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L782) — Add data to a table by merging the value with data that has already been stored.
+- [`seq\apr_table_mergen`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L783) — Add data to a table by merging the value with data that has already been stored.
+- [`seq\apr_table_overlap`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L784) — Add the entries of table `b` to `a`: merge values with `APR_OVERLAP_TABLES_MERGE`, retain duplicates with `APR_OVERLAP_TABLES_ADD`, otherwise replace values of matching keys.
+- [`seq\apr_table_overlay`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L785) — Merge two tables into one new table.
+- [`seq\apr_table_set`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L786) — Add a key/value pair to a table.
+- [`seq\apr_table_setn`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L787) — Add a key/value pair to a table.
+- [`seq\apr_table_unset`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L788) — Remove data from the table.
+- [`seq\apr_table_vdo`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L789) — Iterate over a table running the provided function once for every element in the table.
+
+<a id="purpose-hash"></a>
+## Hash tables and sets
+
+- [`seq\SDL_SetBooleanProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5896) — Set a boolean property in a group of properties.
+- [`seq\SDL_SetFloatProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5909) — Set a floating point property in a group of properties.
+- [`seq\SDL_SetNumberProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5947) — Set an integer property in a group of properties.
+- [`seq\SDL_SetPointerProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5949) — Set a pointer property in a group of properties.
+- [`seq\SDL_SetPointerPropertyWithCleanup`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5950) — Set a pointer property in a group of properties with a cleanup function that is called when the property is deleted.
+- [`seq\SDL_SetStringProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5965) — Set a string property in a group of properties.
+- [`seq\apr_bucket_file_set_buf_size`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L188) — Set the size of the read buffer allocated by a FILE bucket (default is APR_BUCKET_BUFF_SIZE) memory-mapping is disabled only)
+- [`seq\apr_hash_clear`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L438) — Clear any key/value pairs in the hash table.
+- [`seq\apr_hash_copy`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L439) — Make a copy of a hash table
+- [`seq\apr_hash_count`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L440) — Get the number of key/value pairs in the hash table.
+- [`seq\apr_hash_do`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L441) — Iterate over a hash table running the provided function once for every element in the hash table.
+- [`seq\apr_hash_first`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L443) — Start iterating over the entries in a hash table.
+- [`seq\apr_hash_get`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L444) — Look up the value associated with a key in a hash table.
+- [`seq\apr_hash_make`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L445) — Create a hash table.
+- [`seq\apr_hash_make_custom`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L446) — Create a hash table with a custom hash function
+- [`seq\apr_hash_merge`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L447) — Merge two hash tables into one new hash table.
+- [`seq\apr_hash_next`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L448) — Continue iterating over the entries in a hash table.
+- [`seq\apr_hash_overlay`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L449) — Merge two hash tables into one new hash table.
+- [`seq\apr_hash_set`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L450) — Associate a value with a key in a hash table.
+- [`seq\apr_hash_this`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L451) — Get the current entry's details from the iteration state.
+- [`seq\apr_hash_this_key`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L452) — Get the current entry's key from the iteration state.
+- [`seq\apr_hash_this_key_len`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L453) — Get the current entry's key length from the iteration state.
+- [`seq\apr_hash_this_val`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L454) — Get the current entry's value from the iteration state.
+- [`seq\apr_hashfunc_default`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L455) — The default hash function.
+- [`seq\bgzf_set_cache_size`](../../docs/core_catalog/catalog/base_klib.lmx#L221) — Set the cache size.
+- [`seq\c_basehash_n`](../../docs/core_catalog/catalog/base_stc.lmx#L220)
+- [`seq\c_hash_n`](../../docs/core_catalog/catalog/base_stc.lmx#L269)
+- [`seq\c_hash_str`](../../docs/core_catalog/catalog/base_stc.lmx#L270)
+- [`seq\cbits_set_all`](../../docs/core_catalog/catalog/base_stc.lmx#L323)
+- [`seq\cbits_set_pattern`](../../docs/core_catalog/catalog/base_stc.lmx#L324)
+- [`seq\csview_hash`](../../docs/core_catalog/catalog/base_stc.lmx#L582)
+- [`seq\ke_set_default_func`](../../docs/core_catalog/catalog/base_klib.lmx#L314)
+- [`seq\ke_set_int`](../../docs/core_catalog/catalog/base_klib.lmx#L315)
+- [`seq\ke_set_real`](../../docs/core_catalog/catalog/base_klib.lmx#L316)
+- [`seq\ke_set_real_func1`](../../docs/core_catalog/catalog/base_klib.lmx#L317)
+- [`seq\ke_set_real_func2`](../../docs/core_catalog/catalog/base_klib.lmx#L318)
+- [`seq\ke_set_str`](../../docs/core_catalog/catalog/base_klib.lmx#L319)
+- [`seq\kh_hash_bytes`](../../docs/core_catalog/catalog/base_klib.lmx#L352)
+- [`seq\kh_hash_str`](../../docs/core_catalog/catalog/base_klib.lmx#L354)
+- [`seq\kh_hash_uint32`](../../docs/core_catalog/catalog/base_klib.lmx#L355)
+- [`seq\kh_hash_uint64`](../../docs/core_catalog/catalog/base_klib.lmx#L356)
+- [`seq\stbds_hash_bytes`](../../docs/core_catalog/catalog/base_stb.lmx#L641)
+- [`seq\stbds_hash_string`](../../docs/core_catalog/catalog/base_stb.lmx#L642)
+- [`seq\zsview_hash`](../../docs/core_catalog/catalog/base_stc.lmx#L671)
+
+<a id="example-capi_3abbbeae1e474cb4"></a>
+### Example: `seq\apr_hash_count`
+
+Count two distinct keys after inserting alpha and beta into a fresh APR hash.
+
+```lmx
+Examples:
+    usage:
+        @BridgeData\CallRequest: request
+        required: request
+        return: @BridgeData\CallResult
+        run:
+            throws: BridgeLowerError
+            @BridgeData\CallRequest: activeRequest request
+            return: C99Calls_platform_extra_apr\capi_3abbbeae1e474cb4(request := activeRequest)
+```
+
+The prepared request contains these native arguments:
+
+| Argument | Value and meaning |
+| --- | --- |
+| `arg_ht` | An apr_hash_t from a live APR pool, containing distinct keys alpha and beta with nonnull values. |
+
+Conditions of this example:
+
+- Initialize APR and a pool, create a hash, and use APR_HASH_KEY_STRING or the correct explicit key lengths. Keep the key strings and values live.
+- APR hash insertion borrows key/value storage; destroying the owner pool releases the hash. A null value means deletion, so the fixture uses nonnull values.
+
+The example check expects: `2`.
+
+[Example and result check](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx)
+
+<a id="purpose-queues"></a>
+## Queues, lists and resource pools
+
+- [`seq\apr_bucket_heap_create`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L192) — Create a bucket referring to memory on the heap.
+- [`seq\apr_bucket_heap_make`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L193) — Make the bucket passed in a bucket refer to heap data
+- [`seq\apr_bucket_pool_create`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L200) — Create a bucket referring to memory allocated from a pool.
+- [`seq\apr_bucket_pool_make`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L201) — Make the bucket passed in a bucket refer to pool data
+- [`seq\apr_queue_create`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L347) — create a FIFO queue
+- [`seq\apr_queue_interrupt_all`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L348) — interrupt all the threads blocking on this queue.
+- [`seq\apr_queue_pop`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L349) — pop/get an object from the queue, blocking if the queue is already empty
+- [`seq\apr_queue_push`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L350) — push/add an object to the queue, blocking if the queue is already full
+- [`seq\apr_queue_size`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L351)
+- [`seq\apr_queue_term`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L352) — terminate the queue, sending an interrupt to all the blocking threads
+- [`seq\apr_queue_trypop`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L353) — pop/get an object to the queue, returning immediately if the queue is empty
+- [`seq\apr_queue_trypush`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L354) — push/add an object to the queue, returning immediately if the queue is full
+- [`seq\apr_reslist_acquire`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L379) — Retrieve a resource from the list, creating a new one if necessary.
+- [`seq\apr_reslist_acquired_count`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L380)
+- [`seq\apr_reslist_cleanup_order_set`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L381) — Set reslist cleanup order.
+- [`seq\apr_reslist_create`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L383) — Create a new resource list with the following parameters:
+- [`seq\apr_reslist_destroy`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L384) — Destroy the given resource list and all resources controlled by this list.
+- [`seq\apr_reslist_invalidate`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L386) — Invalidate a resource in the pool - e.g. a database connection that returns a "lost connection" error and can't be restored.
+- [`seq\apr_reslist_maintain`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L387) — Perform routine maintenance on the resource list.
+- [`seq\apr_reslist_release`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L388)
+- [`seq\apr_reslist_timeout_set`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L389) — Set the timeout the acquire will wait for a free resource when the maximum number of resources is exceeded.
+- [`seq\kmp_alloc`](../../docs/core_catalog/catalog/base_klib.lmx#L397)
+- [`seq\kmp_destroy`](../../docs/core_catalog/catalog/base_klib.lmx#L399)
+- [`seq\kmp_free`](../../docs/core_catalog/catalog/base_klib.lmx#L401)
+- [`seq\kmp_init`](../../docs/core_catalog/catalog/base_klib.lmx#L403)
+- [`seq\kt_forpool`](../../docs/core_catalog/catalog/base_klib.lmx#L492)
+- [`seq\kt_forpool_destroy`](../../docs/core_catalog/catalog/base_klib.lmx#L493)
+- [`seq\kt_forpool_init`](../../docs/core_catalog/catalog/base_klib.lmx#L494)
+- [`seq\ncproplistadd`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L638)
+- [`seq\ncproplistaddbytes`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L639)
+- [`seq\ncproplistaddx`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L641)
+- [`seq\ncproplistclone`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L642)
+- [`seq\ncproplistfree`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L643)
+- [`seq\ncproplistget`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L644)
+- [`seq\ncproplistith`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L645)
+- [`seq\ncproplistnew`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L647)
+
+<a id="purpose-sorting"></a>
+## Sorting and search
+
+- [`seq\SDL_bsearch`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6207) — Perform a binary search on a previously sorted array.
+- [`seq\SDL_bsearch_r`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6208) — Perform a binary search on a previously sorted array, passing a userdata pointer to the compare function.
+- [`seq\SDL_qsort`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6313)
+- [`seq\SDL_qsort_r`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6314) — Sort an array, passing a userdata pointer to the compare function.
+- [`seq\gb_radix_sort_u16`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L583)
+- [`seq\gb_radix_sort_u32`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L584)
+- [`seq\gb_radix_sort_u64`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L585)
+- [`seq\gb_radix_sort_u8`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L586)
+- [`seq\gb_sort`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L617)
+- [`seq\kson_by_index`](../../docs/core_catalog/catalog/base_klib.lmx#L478)
+- [`seq\kson_by_key`](../../docs/core_catalog/catalog/base_klib.lmx#L479)
+- [`seq\kson_by_path`](../../docs/core_catalog/catalog/base_klib.lmx#L480)
+- [`seq\kson_destroy`](../../docs/core_catalog/catalog/base_klib.lmx#L481)
+- [`seq\kson_format`](../../docs/core_catalog/catalog/base_klib.lmx#L482)
+- [`seq\kson_parse`](../../docs/core_catalog/catalog/base_klib.lmx#L484)
+- [`seq\lmx_ea_bsearch`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L45)
+- [`seq\lmx_ea_heapsort`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L53)
+- [`seq\lmx_ea_heapsort_r`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L54)
+- [`seq\lmx_ea_qsort`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L93)
+- [`seq\lmx_ea_qsort_r`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L94)
+
+<a id="purpose-expressions"></a>
+## Expression parsing and conversions
+
+- [`seq\cco_make_timer_sec`](../../docs/core_catalog/catalog/base_stc.lmx#L350)
+- [`seq\kbi_DNAcount64`](../../docs/core_catalog/catalog/base_klib.lmx#L284)
+- [`seq\kbi_popcount64`](../../docs/core_catalog/catalog/base_klib.lmx#L285)
+- [`seq\ke_core_sstq`](../../docs/core_catalog/catalog/base_klib.lmx#L305) — Compute eigenvalues and eigenvectors for a tridiagonal matrix
+- [`seq\ke_core_strq`](../../docs/core_catalog/catalog/base_klib.lmx#L306) — Transform a real symmetric matrix to a tridiagonal matrix
+- [`seq\ke_destroy`](../../docs/core_catalog/catalog/base_klib.lmx#L307)
+- [`seq\ke_eigen_sd`](../../docs/core_catalog/catalog/base_klib.lmx#L308) — Compute eigenvalues/vectors for a dense symmetric matrix
+- [`seq\ke_eval`](../../docs/core_catalog/catalog/base_klib.lmx#L309)
+- [`seq\ke_eval_int`](../../docs/core_catalog/catalog/base_klib.lmx#L310)
+- [`seq\ke_eval_real`](../../docs/core_catalog/catalog/base_klib.lmx#L311)
+- [`seq\ke_parse`](../../docs/core_catalog/catalog/base_klib.lmx#L312)
+- [`seq\ke_print`](../../docs/core_catalog/catalog/base_klib.lmx#L313)
+- [`seq\ke_unset`](../../docs/core_catalog/catalog/base_klib.lmx#L320)
+- [`seq\kurl_buflen`](../../docs/core_catalog/catalog/base_klib.lmx#L496)
+- [`seq\kurl_close`](../../docs/core_catalog/catalog/base_klib.lmx#L497)
+- [`seq\kurl_destroy`](../../docs/core_catalog/catalog/base_klib.lmx#L498)
+- [`seq\kurl_dopen`](../../docs/core_catalog/catalog/base_klib.lmx#L499)
+- [`seq\kurl_eof`](../../docs/core_catalog/catalog/base_klib.lmx#L500)
+- [`seq\kurl_error`](../../docs/core_catalog/catalog/base_klib.lmx#L501)
+- [`seq\kurl_fileno`](../../docs/core_catalog/catalog/base_klib.lmx#L502)
+- [`seq\kurl_init`](../../docs/core_catalog/catalog/base_klib.lmx#L503)
+- [`seq\kurl_open`](../../docs/core_catalog/catalog/base_klib.lmx#L504)
+- [`seq\kurl_read`](../../docs/core_catalog/catalog/base_klib.lmx#L505)
+- [`seq\kurl_seek`](../../docs/core_catalog/catalog/base_klib.lmx#L506)
+- [`seq\kurl_tell`](../../docs/core_catalog/catalog/base_klib.lmx#L507)
+
+<a id="purpose-statistical"></a>
+## Random and statistical sequences
+
+- [`seq\calloc2`](../../docs/core_catalog/catalog/base_klib.lmx#L224)
+- [`seq\crand32_from`](../../docs/core_catalog/catalog/base_stc.lmx#L379)
+- [`seq\crand32_make_uniform`](../../docs/core_catalog/catalog/base_stc.lmx#L380)
+- [`seq\crand32_real`](../../docs/core_catalog/catalog/base_stc.lmx#L381)
+- [`seq\crand32_real_r`](../../docs/core_catalog/catalog/base_stc.lmx#L382)
+- [`seq\crand32_seed`](../../docs/core_catalog/catalog/base_stc.lmx#L383)
+- [`seq\crand32_seed_r`](../../docs/core_catalog/catalog/base_stc.lmx#L384)
+- [`seq\crand32_uint`](../../docs/core_catalog/catalog/base_stc.lmx#L385)
+- [`seq\crand32_uint_r`](../../docs/core_catalog/catalog/base_stc.lmx#L386)
+- [`seq\crand32_uniform`](../../docs/core_catalog/catalog/base_stc.lmx#L387)
+- [`seq\crand32_uniform_r`](../../docs/core_catalog/catalog/base_stc.lmx#L388)
+- [`seq\crand64_from`](../../docs/core_catalog/catalog/base_stc.lmx#L389)
+- [`seq\crand64_make_uniform`](../../docs/core_catalog/catalog/base_stc.lmx#L390)
+- [`seq\crand64_normal`](../../docs/core_catalog/catalog/base_stc.lmx#L391)
+- [`seq\crand64_normal_r`](../../docs/core_catalog/catalog/base_stc.lmx#L392)
+- [`seq\crand64_real`](../../docs/core_catalog/catalog/base_stc.lmx#L393)
+- [`seq\crand64_real_r`](../../docs/core_catalog/catalog/base_stc.lmx#L394)
+- [`seq\crand64_seed`](../../docs/core_catalog/catalog/base_stc.lmx#L395)
+- [`seq\crand64_seed_r`](../../docs/core_catalog/catalog/base_stc.lmx#L396)
+- [`seq\crand64_uint`](../../docs/core_catalog/catalog/base_stc.lmx#L397)
+- [`seq\crand64_uint_r`](../../docs/core_catalog/catalog/base_stc.lmx#L398)
+- [`seq\crand64_uniform`](../../docs/core_catalog/catalog/base_stc.lmx#L399)
+- [`seq\crand64_uniform_r`](../../docs/core_catalog/catalog/base_stc.lmx#L400)
+- [`seq\hmm_Q`](../../docs/core_catalog/catalog/base_klib.lmx#L225)
+- [`seq\hmm_Q0`](../../docs/core_catalog/catalog/base_klib.lmx#L226)
+- [`seq\hmm_Viterbi`](../../docs/core_catalog/catalog/base_klib.lmx#L227)
+- [`seq\hmm_add_expect`](../../docs/core_catalog/catalog/base_klib.lmx#L228)
+- [`seq\hmm_backward`](../../docs/core_catalog/catalog/base_klib.lmx#L229)
+- [`seq\hmm_delete_data`](../../docs/core_catalog/catalog/base_klib.lmx#L230)
+- [`seq\hmm_delete_exp`](../../docs/core_catalog/catalog/base_klib.lmx#L231)
+- [`seq\hmm_delete_par`](../../docs/core_catalog/catalog/base_klib.lmx#L232)
+- [`seq\hmm_expect`](../../docs/core_catalog/catalog/base_klib.lmx#L233)
+- [`seq\hmm_forward`](../../docs/core_catalog/catalog/base_klib.lmx#L234)
+- [`seq\hmm_lk`](../../docs/core_catalog/catalog/base_klib.lmx#L235)
+- [`seq\hmm_new_data`](../../docs/core_catalog/catalog/base_klib.lmx#L236)
+- [`seq\hmm_new_exp`](../../docs/core_catalog/catalog/base_klib.lmx#L237)
+- [`seq\hmm_new_par`](../../docs/core_catalog/catalog/base_klib.lmx#L238)
+- [`seq\hmm_post_decode`](../../docs/core_catalog/catalog/base_klib.lmx#L239)
+- [`seq\hmm_post_state`](../../docs/core_catalog/catalog/base_klib.lmx#L240)
+- [`seq\hmm_pre_backward`](../../docs/core_catalog/catalog/base_klib.lmx#L241)
+- [`seq\hmm_simulate`](../../docs/core_catalog/catalog/base_klib.lmx#L242)
+- [`seq\kr_drand_r`](../../docs/core_catalog/catalog/base_klib.lmx#L432)
+- [`seq\kr_rand_r`](../../docs/core_catalog/catalog/base_klib.lmx#L434)
+- [`seq\kr_srand_r`](../../docs/core_catalog/catalog/base_klib.lmx#L436)
+- [`seq\stbds_rand_seed`](../../docs/core_catalog/catalog/base_stb.lmx#L691)
+
+<a id="base-array-access"></a>
+## Indexing, slices and broadcasting
+
+| Form | Action |
+| --- | --- |
+| `array[i]`, `array[i][j]` | Select an element by Array indices. |
+| `array[start:stop:step]` | Select a slice with an exclusive stop boundary. |
+| `slice .: values` | Assign to a slice with broadcasting. |
+
+In `destination := source`, an Array retains its descriptor while elements are copied into its storage. Broadcasting aligns right-hand axes from the right: each corresponding extent must equal the destination extent or be 1.
+
+```lmx
+ScalarFill:
+    return: @
+    run:
+        throws: copy(@`.:`\throws) copy(@slice\throws) copy(@`:=`\throws) ReceiverIndex
+        []int: values [3 4 5]
+        values[:] .: [7]
+        values[1] := 8
+        return: values
+```
+
+`ScalarFill\run()` returns `[7 8 7]`. [Source example](../../docs/spec/examples/assignment_forms/005_scalar_fill.lm3).
+
+[Arrays](../LMX_semantics.en.md#arrays) · [Slices](../../docs/spec/TERNARY_AND_SLICES.en.md#slice-values)
 
 [All operator groups](../operators.en.md)

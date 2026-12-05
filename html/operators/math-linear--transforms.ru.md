@@ -1,0 +1,187 @@
+# Перенос, поворот и масштаб
+
+[Все группы операторов](../operators.ru.md) · [Линейная алгебра](math-linear.ru.md)
+
+Группа: `math\linear`.
+
+[Справка библиотеки](../../docs/core_catalog/bindings/extras_cglm.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/extras_cglm.lm3) · [Каталог операций](../../docs/core_catalog/catalog/extras_cglm.lmx)
+
+<a id="purpose-transforms"></a>
+## Перенос, поворот и масштаб
+
+Аффинные преобразования и разложение преобразования на перенос, поворот и масштаб.
+
+- [`math\linear\glm_decompose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L346) — Разложить аффинное преобразование.
+- [`math\linear\glm_decompose_rs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L347) — Выделить матрицу вращения `mat4` и вектор масштаба `[Sx, Sy, Sz]`; входная матрица должна быть без проекции.
+- [`math\linear\glm_decompose_scalev`](../../docs/core_catalog/catalog/extras_cglm.lmx#L348)
+- [`math\linear\glm_euler`](../../docs/core_catalog/catalog/extras_cglm.lmx#L383) — Построить матрицу вращения из углов Euler.
+- [`math\linear\glm_euler_angles`](../../docs/core_catalog/catalog/extras_cglm.lmx#L384) — Извлечь углы Эйлера в радианах в порядке xyz.
+- [`math\linear\glm_euler_by_order`](../../docs/core_catalog/catalog/extras_cglm.lmx#L385) — Построить матрицу вращения из углов Euler.
+- [`math\linear\glm_euler_order`](../../docs/core_catalog/catalog/extras_cglm.lmx#L386)
+- [`math\linear\glm_euler_xyz`](../../docs/core_catalog/catalog/extras_cglm.lmx#L387) — Построить матрицу вращения из углов Euler.
+- [`math\linear\glm_euler_xzy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L391) — Построить матрицу вращения из углов Euler.
+- [`math\linear\glm_euler_yxz`](../../docs/core_catalog/catalog/extras_cglm.lmx#L395) — Построить матрицу вращения из углов Euler.
+- [`math\linear\glm_euler_yzx`](../../docs/core_catalog/catalog/extras_cglm.lmx#L399) — Построить матрицу вращения из углов Euler.
+- [`math\linear\glm_euler_zxy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L403) — Построить матрицу вращения из углов Euler.
+- [`math\linear\glm_euler_zyx`](../../docs/core_catalog/catalog/extras_cglm.lmx#L407) — Построить матрицу вращения из углов Euler.
+- [`math\linear\glm_inv_tr`](../../docs/core_catalog/catalog/extras_cglm.lmx#L424) — Обратить матрицу ортонормального вращения и переноса твёрдого тела.
+- [`math\linear\glm_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L722) — Выполнить умножение, аналогичное `glm_mat4_mul`, с учётом аффинного преобразования.
+- [`math\linear\glm_mul_rot`](../../docs/core_catalog/catalog/extras_cglm.lmx#L725) — Выполнить умножение, аналогичное `glm_mat4_mul`, с учётом аффинного преобразования.
+- [`math\linear\glm_rotate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L903) — Повернуть существующую матрицу преобразования вокруг заданной оси на заданный угол с центром в начале координат (0,0,0).
+- [`math\linear\glm_rotate2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L904) — Повернуть существующую матрицу 2D-преобразования вокруг оси Z на заданный угол на месте.
+- [`math\linear\glm_rotate2d_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L905) — Создать матрицу вращения на заданный угол вокруг оси Z.
+- [`math\linear\glm_rotate2d_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L906) — Повернуть существующую матрицу 2D-преобразования вокруг оси Z на заданный угол и записать результат в `dest`.
+- [`math\linear\glm_rotate_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L907) — Повернуть существующее преобразование вокруг заданной оси на заданный угол с указанным центром вращения.
+- [`math\linear\glm_rotate_atm`](../../docs/core_catalog/catalog/extras_cglm.lmx#L908) — Создать матрицу вращения по углу и оси вокруг заданной точки.
+- [`math\linear\glm_rotate_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L909) — Создать матрицу вращения по углу и оси.
+- [`math\linear\glm_rotate_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L910) — Повернуть существующую матрицу преобразования вокруг оси X на заданный угол и записать результат в `dest`.
+- [`math\linear\glm_rotate_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L911) — Повернуть существующую матрицу преобразования вокруг оси Y на заданный угол и записать результат в `dest`.
+- [`math\linear\glm_rotate_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L912) — Повернуть существующую матрицу преобразования вокруг оси Z на заданный угол и записать результат в `dest`.
+- [`math\linear\glm_rotated`](../../docs/core_catalog/catalog/extras_cglm.lmx#L913) — Повернуть существующую матрицу преобразования вокруг заданной оси на заданный угол.
+- [`math\linear\glm_rotated2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L914) — Повернуть существующую матрицу преобразования на заданный угол.
+- [`math\linear\glm_rotated_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L915) — Повернуть существующее преобразование вокруг заданной оси на заданный угол с указанным центром вращения.
+- [`math\linear\glm_rotated_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L916) — Повернуть существующую матрицу преобразования вокруг оси X на заданный угол и записать результат в `dest`.
+- [`math\linear\glm_rotated_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L917) — Повернуть существующую матрицу преобразования вокруг оси Y на заданный угол и записать результат в `dest`.
+- [`math\linear\glm_rotated_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L918) — Повернуть существующую матрицу преобразования вокруг оси Z на заданный угол и записать результат в `dest`.
+- [`math\linear\glm_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L919) — Масштабировать существующую матрицу преобразования вектором `v` на месте.
+- [`math\linear\glm_scale2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L920) — Масштабировать существующую матрицу 2D-преобразования вектором `v` на месте.
+- [`math\linear\glm_scale2d_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L921) — Создать матрицу двумерного масштабирования по вектору `v`.
+- [`math\linear\glm_scale2d_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L922) — Масштабировать существующую матрицу 2D-преобразования вектором `v` и записать результат в `dest`.
+- [`math\linear\glm_scale2d_uni`](../../docs/core_catalog/catalog/extras_cglm.lmx#L923) — Равномерно масштабировать существующую матрицу двумерного преобразования с `v = [s, s]`, сохранив результат в той же матрице.
+- [`math\linear\glm_scale_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L924) — Создать матрицу масштабирования по вектору `v`.
+- [`math\linear\glm_scale_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L925) — Масштабировать существующую матрицу преобразования вектором `v` и записать результат в `dest`.
+- [`math\linear\glm_scale_uni`](../../docs/core_catalog/catalog/extras_cglm.lmx#L926) — Равномерно масштабировать существующую матрицу преобразования с `v = [s, s, s]`, сохранив результат в той же матрице.
+- [`math\linear\glm_scaled2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L927) — Масштабировать существующую матрицу 2D-преобразования вектором `v`.
+- [`math\linear\glm_scaled2d_uni`](../../docs/core_catalog/catalog/extras_cglm.lmx#L928) — Равномерно масштабировать существующую матрицу двумерного преобразования с `v = [s, s]`.
+- [`math\linear\glm_spin`](../../docs/core_catalog/catalog/extras_cglm.lmx#L941) — Повернуть существующую матрицу преобразования вокруг собственной заданной оси на заданный угол, независимо от положения.
+- [`math\linear\glm_spinned`](../../docs/core_catalog/catalog/extras_cglm.lmx#L942) — Повернуть существующую матрицу преобразования вокруг собственной заданной оси на заданный угол, независимо от положения.
+- [`math\linear\glm_translate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L945) — Добавить перенос на вектор `v` к существующей матрице преобразования на месте.
+- [`math\linear\glm_translate2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L946) — Добавить перенос на вектор `v` к существующей матрице 2D-преобразования на месте.
+- [`math\linear\glm_translate2d_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L947) — Создать матрицу двумерного переноса по вектору `v`.
+- [`math\linear\glm_translate2d_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L948) — Добавить перенос на вектор `v` к существующей матрице 2D-преобразования и записать результат в `dest`.
+- [`math\linear\glm_translate2d_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L949) — Добавить перенос по x к существующей матрице 2D-преобразования.
+- [`math\linear\glm_translate2d_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L950) — Добавить перенос по y к существующей матрице 2D-преобразования.
+- [`math\linear\glm_translate_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L951) — Создать матрицу переноса по вектору `v`.
+- [`math\linear\glm_translate_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L952) — Добавить перенос на вектор `v` к существующей матрице преобразования и записать результат в `dest`.
+- [`math\linear\glm_translate_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L953) — Добавить перенос по x к существующей матрице преобразования.
+- [`math\linear\glm_translate_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L954) — Добавить перенос по y к существующей матрице преобразования.
+- [`math\linear\glm_translate_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L955) — Добавить перенос по z к существующей матрице преобразования.
+- [`math\linear\glm_translated`](../../docs/core_catalog/catalog/extras_cglm.lmx#L956) — Добавить перенос на вектор `v` к существующей матрице преобразования на месте.
+- [`math\linear\glm_translated2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L957) — Добавить перенос на вектор `v` к существующей матрице преобразования на месте.
+- [`math\linear\glm_translated2d_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L958) — Добавить перенос по x к существующей матрице преобразования.
+- [`math\linear\glm_translated2d_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L959) — Добавить перенос по y к существующей матрице преобразования.
+- [`math\linear\glm_translated_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L960) — Добавить перенос на вектор `v` к существующей матрице преобразования и записать результат в `dest`.
+- [`math\linear\glm_translated_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L961) — Добавить перенос по x к существующей матрице преобразования.
+- [`math\linear\glm_translated_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L962) — Добавить перенос по y к существующей матрице преобразования.
+- [`math\linear\glm_translated_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L963) — Добавить перенос по z к существующей матрице преобразования.
+- [`math\linear\glm_uniscaled`](../../docs/core_catalog/catalog/extras_cglm.lmx#L964) — Проверить, что матрица масштабирует равномерно.
+- [`math\linear\glmc_decompose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1257)
+- [`math\linear\glmc_decompose_rs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1258)
+- [`math\linear\glmc_decompose_scalev`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1259)
+- [`math\linear\glmc_euler`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1291)
+- [`math\linear\glmc_euler_angles`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1292)
+- [`math\linear\glmc_euler_by_order`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1293)
+- [`math\linear\glmc_euler_xyz`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1294)
+- [`math\linear\glmc_euler_xzy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1296)
+- [`math\linear\glmc_euler_yxz`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1298)
+- [`math\linear\glmc_euler_yzx`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1300)
+- [`math\linear\glmc_euler_zxy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1302)
+- [`math\linear\glmc_euler_zyx`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1304)
+- [`math\linear\glmc_inv_tr`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1317)
+- [`math\linear\glmc_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1555)
+- [`math\linear\glmc_mul_rot`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1556)
+- [`math\linear\glmc_rotate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1708)
+- [`math\linear\glmc_rotate2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1709)
+- [`math\linear\glmc_rotate2d_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1710)
+- [`math\linear\glmc_rotate2d_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1711)
+- [`math\linear\glmc_rotate_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1712)
+- [`math\linear\glmc_rotate_atm`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1713)
+- [`math\linear\glmc_rotate_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1714)
+- [`math\linear\glmc_rotate_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1715)
+- [`math\linear\glmc_rotate_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1716)
+- [`math\linear\glmc_rotate_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1717)
+- [`math\linear\glmc_rotated`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1718)
+- [`math\linear\glmc_rotated_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1719)
+- [`math\linear\glmc_rotated_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1720)
+- [`math\linear\glmc_rotated_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1721)
+- [`math\linear\glmc_rotated_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1722)
+- [`math\linear\glmc_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1723)
+- [`math\linear\glmc_scale2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1724)
+- [`math\linear\glmc_scale2d_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1725)
+- [`math\linear\glmc_scale2d_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1726)
+- [`math\linear\glmc_scale2d_uni`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1727)
+- [`math\linear\glmc_scale_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1728)
+- [`math\linear\glmc_scale_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1729)
+- [`math\linear\glmc_scale_uni`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1730)
+- [`math\linear\glmc_spin`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1737)
+- [`math\linear\glmc_spinned`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1738)
+- [`math\linear\glmc_translate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1739)
+- [`math\linear\glmc_translate2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1740)
+- [`math\linear\glmc_translate2d_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1741)
+- [`math\linear\glmc_translate2d_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1742)
+- [`math\linear\glmc_translate2d_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1743)
+- [`math\linear\glmc_translate2d_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1744)
+- [`math\linear\glmc_translate_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1745)
+- [`math\linear\glmc_translate_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1746)
+- [`math\linear\glmc_translate_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1747)
+- [`math\linear\glmc_translate_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1748)
+- [`math\linear\glmc_translate_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1749)
+- [`math\linear\glmc_translated`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1750)
+- [`math\linear\glmc_translated_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1751)
+- [`math\linear\glmc_translated_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1752)
+- [`math\linear\glmc_translated_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1753)
+- [`math\linear\glmc_translated_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1754)
+- [`math\linear\glmc_uniscaled`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1755)
+- [`math\linear\glms_decompose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2069) — Разложить аффинное преобразование.
+- [`math\linear\glms_decompose_rs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2070) — Выделить матрицу вращения `mat4` и вектор масштаба `[Sx, Sy, Sz]`; входная матрица должна быть без проекции.
+- [`math\linear\glms_decompose_scalev`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2071)
+- [`math\linear\glms_euler_angles`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2073) — Извлечь углы Эйлера в радианах в порядке xyz.
+- [`math\linear\glms_euler_by_order`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2074) — Построить матрицу вращения из углов Euler.
+- [`math\linear\glms_euler_xyz`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2075) — Построить матрицу вращения из углов Euler.
+- [`math\linear\glms_euler_xzy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2079) — Построить матрицу вращения из углов Euler.
+- [`math\linear\glms_euler_yxz`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2083) — Построить матрицу вращения из углов Euler.
+- [`math\linear\glms_euler_yzx`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2087) — Построить матрицу вращения из углов Euler.
+- [`math\linear\glms_euler_zxy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2091) — Построить матрицу вращения из углов Euler.
+- [`math\linear\glms_euler_zyx`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2095) — Построить матрицу вращения из углов Euler.
+- [`math\linear\glms_inv_tr`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2109) — Обратить матрицу ортонормального вращения и переноса твёрдого тела.
+- [`math\linear\glms_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2364) — Выполнить умножение, аналогичное `glms_mat4_mul`, с учётом аффинного преобразования.
+- [`math\linear\glms_mul_rot`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2365) — Выполнить умножение, аналогичное `glm_mat4_mul`, с учётом аффинного преобразования.
+- [`math\linear\glms_rotate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2520) — Повернуть существующую матрицу преобразования вокруг заданной оси на заданный угол.
+- [`math\linear\glms_rotate2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2521) — Повернуть существующую матрицу 2D-преобразования вокруг заданной оси на заданный угол.
+- [`math\linear\glms_rotate2d_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2522) — Создать матрицу двумерного вращения по углу.
+- [`math\linear\glms_rotate2d_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2523) — Повернуть существующую матрицу 2D-преобразования вокруг заданной оси на заданный угол.
+- [`math\linear\glms_rotate_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2524) — Повернуть существующее преобразование вокруг заданной оси на заданный угол с указанным центром вращения.
+- [`math\linear\glms_rotate_atm`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2525) — Создать матрицу вращения по углу и оси вокруг заданной точки.
+- [`math\linear\glms_rotate_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2526) — Создать матрицу вращения по углу и оси.
+- [`math\linear\glms_rotate_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2527) — Повернуть существующую матрицу преобразования вокруг оси X на заданный угол и записать результат в `dest`.
+- [`math\linear\glms_rotate_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2528) — Повернуть существующую матрицу преобразования вокруг оси Y на заданный угол и записать результат в `dest`.
+- [`math\linear\glms_rotate_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2529) — Повернуть существующую матрицу преобразования вокруг оси Z на заданный угол и записать результат в `dest`.
+- [`math\linear\glms_rotated`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2530) — Повернуть существующую матрицу преобразования вокруг заданной оси на заданный угол.
+- [`math\linear\glms_rotated_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2531) — Повернуть существующее преобразование вокруг заданной оси на заданный угол с указанным центром вращения.
+- [`math\linear\glms_rotated_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2532) — Повернуть существующую матрицу преобразования вокруг оси X на заданный угол и записать результат в `dest`.
+- [`math\linear\glms_rotated_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2533) — Повернуть существующую матрицу преобразования вокруг оси Y на заданный угол и записать результат в `dest`.
+- [`math\linear\glms_rotated_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2534) — Повернуть существующую матрицу преобразования вокруг оси Z на заданный угол и записать результат в `dest`.
+- [`math\linear\glms_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2535) — Масштабировать существующую матрицу преобразования вектором `v` на месте.
+- [`math\linear\glms_scale2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2536) — Масштабировать существующую матрицу 2D-преобразования вектором `v` на месте.
+- [`math\linear\glms_scale2d_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2537) — Создать матрицу двумерного масштабирования по вектору `v`.
+- [`math\linear\glms_scale2d_uni`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2538) — Равномерно масштабировать матрицу двумерного преобразования и вернуть результат.
+- [`math\linear\glms_scale_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2539) — Создать матрицу масштабирования по вектору `v`.
+- [`math\linear\glms_scale_uni`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2540) — Равномерно масштабировать существующую матрицу преобразования с `v = [s, s, s]`, сохранив результат в той же матрице.
+- [`math\linear\glms_spin`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2547) — Повернуть существующую матрицу преобразования вокруг собственной заданной оси на заданный угол, независимо от положения.
+- [`math\linear\glms_spinned`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2548) — Повернуть существующую матрицу преобразования вокруг собственной заданной оси на заданный угол, независимо от положения.
+- [`math\linear\glms_translate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2549) — Добавить перенос на вектор `v` к существующей матрице преобразования на месте.
+- [`math\linear\glms_translate2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2550) — Добавить перенос на вектор `v` к существующей матрице 2D-преобразования на месте.
+- [`math\linear\glms_translate2d_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2551) — Создать матрицу двумерного переноса по вектору `v`.
+- [`math\linear\glms_translate2d_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2552) — Добавить перенос по x к существующей матрице 2D-преобразования.
+- [`math\linear\glms_translate2d_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2553) — Добавить перенос по y к существующей матрице 2D-преобразования.
+- [`math\linear\glms_translate_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2554) — Создать матрицу переноса по вектору `v`.
+- [`math\linear\glms_translate_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2555) — Добавить перенос по x к существующей матрице преобразования.
+- [`math\linear\glms_translate_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2556) — Добавить перенос по y к существующей матрице преобразования.
+- [`math\linear\glms_translate_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2557) — Добавить перенос по z к существующей матрице преобразования.
+- [`math\linear\glms_translated`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2558) — Добавить перенос на вектор `v` к существующей матрице преобразования на месте.
+- [`math\linear\glms_translated_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2559) — Добавить перенос по x к существующей матрице преобразования.
+- [`math\linear\glms_translated_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2560) — Добавить перенос по y к существующей матрице преобразования.
+- [`math\linear\glms_translated_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2561) — Добавить перенос по z к существующей матрице преобразования.
+- [`math\linear\glms_uniscaled`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2562) — Проверить, что матрица масштабирует равномерно.
+
+[Все группы операторов](../operators.ru.md) · [Линейная алгебра](math-linear.ru.md)

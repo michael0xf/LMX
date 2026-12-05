@@ -64,4 +64,45 @@ Group: `graph`.
 
 [Complete method contracts](../../docs/core_catalog/core/inventory.lmx)
 
+<a id="base-graph-operations"></a>
+## Basic graph operations
+
+<a id="base-field-paths"></a>
+### Field paths
+
+| Form | Action |
+| --- | --- |
+| `object\field` | Select a graph field by name. |
+| `object\[n]field` | Select zero-based occurrence `n` of the name `field`. |
+
+[Paths](../LMX_semantics.en.md#references)
+
+<a id="base-graph-composition"></a>
+### Composition and inspection
+
+| Method | Action |
+| --- | --- |
+| `copy(@Source)` | Obtain new slots retaining the stored target addresses and their parents. |
+| `merge(@Model @Values)` | Deeply compose at least two sources through one copy map, preserving shared references and cycles. |
+| `import(@Source)` | Open the source's root constant declarations while retaining the original objects and their parents. |
+| `parent(value)` | Obtain the structural parent, or 0 for a root. |
+| `length(value)` | Obtain the number of immediate Structure fields or Array elements. |
+| `typeof(value)` | Obtain a TypeRef to the canonical system description of the actual type. |
+| `moveField` | Move an existing field, updating placement and parent while retaining its name. |
+
+Without an explicit argument, `parent()` and `length()` use the current call's DATA. The explicit path `S\length` selects a user field with that name.
+
+```lmx
+Original:
+    int: x 5
+    int: y 8
+
+Copied:
+    copy(@Original)
+```
+
+`Copied` has new slots containing the addresses of `Original`'s records. Their target objects remain shared.
+
+[Copy, merge and import](../LMX_semantics.en.md#composition) · [Instance header](../LMX_semantics.en.md#header-receivers) · [Type description](../LMX_semantics.en.md#get-type-descriptor)
+
 [All operator groups](../operators.en.md)

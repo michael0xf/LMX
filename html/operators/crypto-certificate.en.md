@@ -4,112 +4,106 @@
 
 Group: `crypto\certificate`.
 
-<a id="library-base-mbedtls"></a>
-## Mbed TLS
-
-TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. Version queries require no network or key material.
-
 [Library help](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/base_mbedtls.lm3) · [Operation catalog](../../docs/core_catalog/catalog/base_mbedtls.lmx)
 
-### Operations
+## Contents
 
-The first column gives the catalog path; the declaration describes the C interface.
+- [Certificate reading and parsing](#purpose-parsing)
+- [Chain and signature verification](#purpose-verification)
+- [Certificate creation and writing](#purpose-writing)
+- [Fields, extensions and resources](#purpose-properties)
 
-#### `mbedtls/x509.h`
+<a id="purpose-parsing"></a>
+## Certificate reading and parsing
 
-| Operation | Reference and C signature |
-| --- | --- |
-| [`crypto\certificate\mbedtls_x509_crt_parse_cn_inet_pton`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L485) | This function parses a CN string as an IP address. `size_t mbedtls_x509_crt_parse_cn_inet_pton ( const char * cn , void * dst )` |
-| [`crypto\certificate\mbedtls_x509_dn_get_next`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L354) | Return the next relative DN in an X509 name. `static inline mbedtls_x509_name * mbedtls_x509_dn_get_next ( mbedtls_x509_name * dn )` |
-| [`crypto\certificate\mbedtls_x509_dn_gets`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L323) | Store the certificate DN in printable form into buf; no more than size characters will be written. `int mbedtls_x509_dn_gets ( char * buf , size_t size , const mbedtls_x509_name * dn )` |
-| [`crypto\certificate\mbedtls_x509_free_subject_alt_name`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L468) | Unallocate all data related to subject alternative name `void mbedtls_x509_free_subject_alt_name ( mbedtls_x509_subject_alternative_name * san )` |
-| [`crypto\certificate\mbedtls_x509_parse_subject_alt_name`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L461) | This function parses an item in the SubjectAlternativeNames extension. `int mbedtls_x509_parse_subject_alt_name ( const mbedtls_x509_buf * san_buf , mbedtls_x509_subject_alternative_name * san )` |
-| [`crypto\certificate\mbedtls_x509_serial_gets`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L374) | Store the certificate serial in printable form into buf; no more than size characters will be written. `int mbedtls_x509_serial_gets ( char * buf , size_t size , const mbedtls_x509_buf * serial )` |
-| [`crypto\certificate\mbedtls_x509_string_to_names`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L341) | Convert the certificate DN string name into a linked list of mbedtls\_x509\_name (equivalent to mbedtls\_asn1\_named\_data). `int mbedtls_x509_string_to_names ( mbedtls_asn1_named_data * * head , const char * name )` |
-| [`crypto\certificate\mbedtls_x509_time_cmp`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L386) | Compare pair of mbedtls\_x509\_time. `int mbedtls_x509_time_cmp ( const mbedtls_x509_time * t1 , const mbedtls_x509_time * t2 )` |
-| [`crypto\certificate\mbedtls_x509_time_gmtime`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L398) | Fill mbedtls\_x509\_time with provided mbedtls\_time\_t. `int mbedtls_x509_time_gmtime ( mbedtls_time_t tt , mbedtls_x509_time * now )` |
-| [`crypto\certificate\mbedtls_x509_time_is_future`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L427) | Check a given mbedtls\_x509\_time against the system time and tell if it's in the future. `int mbedtls_x509_time_is_future ( const mbedtls_x509_time * from )` |
-| [`crypto\certificate\mbedtls_x509_time_is_past`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L413) | Check a given mbedtls\_x509\_time against the system time and tell if it's in the past. `int mbedtls_x509_time_is_past ( const mbedtls_x509_time * to )` |
+- [`crypto\certificate\mbedtls_x509_crl_parse`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1259) — Parse one or more CRLs and append them to the chained list
+- [`crypto\certificate\mbedtls_x509_crl_parse_der`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1260) — Parse a DER-encoded CRL and append it to the chained list
+- [`crypto\certificate\mbedtls_x509_crl_parse_file`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1261) — Load one or more CRLs and append them to the chained list
+- [`crypto\certificate\mbedtls_x509_crt_parse`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1272) — Parse one DER-encoded or one or more concatenated PEM-encoded certificates and add them to the chained list.
+- [`crypto\certificate\mbedtls_x509_crt_parse_cn_inet_pton`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1273) — This function parses a CN string as an IP address.
+- [`crypto\certificate\mbedtls_x509_crt_parse_der`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1274) — Parse a single DER formatted certificate and add it to the end of the provided chained list.
+- [`crypto\certificate\mbedtls_x509_crt_parse_der_nocopy`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1275) — Parse a single DER formatted certificate and add it to the end of the provided chained list.
+- [`crypto\certificate\mbedtls_x509_crt_parse_der_with_ext_cb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1276) — Parse a single DER formatted certificate and add it to the end of the provided chained list.
+- [`crypto\certificate\mbedtls_x509_crt_parse_file`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1277) — Load one or more certificates and add them to the chained list.
+- [`crypto\certificate\mbedtls_x509_crt_parse_path`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1278) — Load one or more certificate files from a path and add them to the chained list.
+- [`crypto\certificate\mbedtls_x509_csr_parse`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1290) — Load a Certificate Signing Request (CSR), DER or PEM format
+- [`crypto\certificate\mbedtls_x509_csr_parse_der`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1291) — Load a Certificate Signing Request (CSR) in DER format
+- [`crypto\certificate\mbedtls_x509_csr_parse_der_with_ext_cb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1292) — Load a Certificate Signing Request (CSR) in DER format
+- [`crypto\certificate\mbedtls_x509_csr_parse_file`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1293) — Load a Certificate Signing Request (CSR)
+- [`crypto\certificate\mbedtls_x509_parse_subject_alt_name`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1297) — This function parses an item in the SubjectAlternativeNames extension.
+- [`crypto\certificate\mbedtls_x509write_crt_der`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1304) — Write a built up certificate to a X509 DER structure
+- [`crypto\certificate\mbedtls_x509write_crt_pem`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1307) — Write a built up certificate to a X509 PEM string
+- [`crypto\certificate\mbedtls_x509write_csr_der`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1325) — Write a CSR (Certificate Signing Request) to a DER structure
+- [`crypto\certificate\mbedtls_x509write_csr_pem`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1328) — Write a CSR (Certificate Signing Request) to a PEM string
 
-#### `mbedtls/x509_crl.h`
+<a id="purpose-verification"></a>
+## Chain and signature verification
 
-| Operation | Reference and C signature |
-| --- | --- |
-| [`crypto\certificate\mbedtls_x509_crl_free`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crl.h#L175) | Unallocate all CRL data `void mbedtls_x509_crl_free ( mbedtls_x509_crl * crl )` |
-| [`crypto\certificate\mbedtls_x509_crl_info`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crl.h#L159) | Returns an informational string about the CRL. `int mbedtls_x509_crl_info ( char * buf , size_t size , const char * prefix , const mbedtls_x509_crl * crl )` |
-| [`crypto\certificate\mbedtls_x509_crl_init`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crl.h#L168) | Initialize a CRL (chain) `void mbedtls_x509_crl_init ( mbedtls_x509_crl * crl )` |
-| [`crypto\certificate\mbedtls_x509_crl_parse`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crl.h#L127) | Parse one or more CRLs and append them to the chained list `int mbedtls_x509_crl_parse ( mbedtls_x509_crl * chain , const unsigned char * buf , size_t buflen )` |
-| [`crypto\certificate\mbedtls_x509_crl_parse_der`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crl.h#L109) | Parse a DER-encoded CRL and append it to the chained list `int mbedtls_x509_crl_parse_der ( mbedtls_x509_crl * chain , const unsigned char * buf , size_t buflen )` |
-| [`crypto\certificate\mbedtls_x509_crl_parse_file`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crl.h#L144) | Load one or more CRLs and append them to the chained list `int mbedtls_x509_crl_parse_file ( mbedtls_x509_crl * chain , const char * path )` |
+- [`crypto\certificate\mbedtls_x509_crl_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1256) — Unallocate all CRL data
+- [`crypto\certificate\mbedtls_x509_crl_info`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1257) — Returns an informational string about the CRL.
+- [`crypto\certificate\mbedtls_x509_crl_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1258) — Initialize a CRL (chain)
+- [`crypto\certificate\mbedtls_x509_crt_check_extended_key_usage`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1263) — Check usage of certificate against extendedKeyUsage.
+- [`crypto\certificate\mbedtls_x509_crt_check_key_usage`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1264) — Check usage of certificate against keyUsage extension.
+- [`crypto\certificate\mbedtls_x509_crt_is_revoked`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1271) — Verify the certificate revocation status
+- [`crypto\certificate\mbedtls_x509_crt_verify`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1281) — Verify a chain of certificates.
+- [`crypto\certificate\mbedtls_x509_crt_verify_info`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1282) — Returns an informational string about the verification status of a certificate.
+- [`crypto\certificate\mbedtls_x509_crt_verify_restartable`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1283) — Restartable version of mbedtls_crt_verify_with_profile()
+- [`crypto\certificate\mbedtls_x509_crt_verify_with_ca_cb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1284) — Version of mbedtls_x509_crt_verify_with_profile() which uses a callback to acquire the list of trusted CA certificates.
+- [`crypto\certificate\mbedtls_x509_crt_verify_with_profile`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1285) — Verify a chain of certificates with respect to a configurable security profile.
 
-#### `mbedtls/x509_crt.h`
+<a id="purpose-writing"></a>
+## Certificate creation and writing
 
-| Operation | Reference and C signature |
-| --- | --- |
-| [`crypto\certificate\mbedtls_x509_crt_check_extended_key_usage`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L858) | Check usage of certificate against extendedKeyUsage. `int mbedtls_x509_crt_check_extended_key_usage ( const mbedtls_x509_crt * crt , const char * usage_oid , size_t usage_len )` |
-| [`crypto\certificate\mbedtls_x509_crt_check_key_usage`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L842) | Check usage of certificate against keyUsage extension. `int mbedtls_x509_crt_check_key_usage ( const mbedtls_x509_crt * crt , unsigned int usage )` |
-| [`crypto\certificate\mbedtls_x509_crt_free`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L887) | Unallocate all certificate data `void mbedtls_x509_crt_free ( mbedtls_x509_crt * crt )` |
-| [`crypto\certificate\mbedtls_x509_crt_get_ca_istrue`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L929) | Access the ca\_istrue field `int mbedtls_x509_crt_get_ca_istrue ( const mbedtls_x509_crt * crt )` |
-| [`crypto\certificate\mbedtls_x509_crt_has_ext_type`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L913) | Query certificate for given extension type `static inline int mbedtls_x509_crt_has_ext_type ( const mbedtls_x509_crt * ctx , int ext_type )` |
-| [`crypto\certificate\mbedtls_x509_crt_info`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L581) | Returns an informational string about the certificate. `int mbedtls_x509_crt_info ( char * buf , size_t size , const char * prefix , const mbedtls_x509_crt * crt )` |
-| [`crypto\certificate\mbedtls_x509_crt_init`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L880) | Initialize a certificate (chain) `void mbedtls_x509_crt_init ( mbedtls_x509_crt * crt )` |
-| [`crypto\certificate\mbedtls_x509_crt_is_revoked`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L872) | Verify the certificate revocation status `int mbedtls_x509_crt_is_revoked ( const mbedtls_x509_crt * crt , const mbedtls_x509_crl * crl )` |
-| [`crypto\certificate\mbedtls_x509_crt_parse`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L529) | Parse one DER-encoded or one or more concatenated PEM-encoded certificates and add them to the chained list. `int mbedtls_x509_crt_parse ( mbedtls_x509_crt * chain , const unsigned char * buf , size_t buflen )` |
-| [`crypto\certificate\mbedtls_x509_crt_parse_der`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L368) | Parse a single DER formatted certificate and add it to the end of the provided chained list. `int mbedtls_x509_crt_parse_der ( mbedtls_x509_crt * chain , const unsigned char * buf , size_t buflen )` |
-| [`crypto\certificate\mbedtls_x509_crt_parse_der_nocopy`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L491) | Parse a single DER formatted certificate and add it to the end of the provided chained list. `int mbedtls_x509_crt_parse_der_nocopy ( mbedtls_x509_crt * chain , const unsigned char * buf , size_t buflen )` |
-| [`crypto\certificate\mbedtls_x509_crt_parse_der_with_ext_cb`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L453) | Parse a single DER formatted certificate and add it to the end of the provided chained list. `int mbedtls_x509_crt_parse_der_with_ext_cb ( mbedtls_x509_crt * chain , const unsigned char * buf , size_t buflen , int make_copy , mbedtls_x509_crt_ext_cb_t cb , void * p_ctx )` |
-| [`crypto\certificate\mbedtls_x509_crt_parse_file`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L549) | Load one or more certificates and add them to the chained list. `int mbedtls_x509_crt_parse_file ( mbedtls_x509_crt * chain , const char * path )` |
-| [`crypto\certificate\mbedtls_x509_crt_parse_path`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L564) | Load one or more certificate files from a path and add them to the chained list. `int mbedtls_x509_crt_parse_path ( mbedtls_x509_crt * chain , const char * path )` |
-| [`crypto\certificate\mbedtls_x509_crt_restart_free`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L898) | Free the components of a restart context `void mbedtls_x509_crt_restart_free ( mbedtls_x509_crt_restart_ctx * ctx )` |
-| [`crypto\certificate\mbedtls_x509_crt_restart_init`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L893) | Initialize a restart context `void mbedtls_x509_crt_restart_init ( mbedtls_x509_crt_restart_ctx * ctx )` |
-| [`crypto\certificate\mbedtls_x509_crt_verify`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L670) | Verify a chain of certificates. `int mbedtls_x509_crt_verify ( mbedtls_x509_crt * crt , mbedtls_x509_crt * trust_ca , mbedtls_x509_crl * ca_crl , const char * cn , uint32_t * flags , int ( * f_vrfy ) ( void * , mbedtls_x509_crt * , int , uint32_t * ) , void * p_vrfy )` |
-| [`crypto\certificate\mbedtls_x509_crt_verify_info`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L596) | Returns an informational string about the verification status of a certificate. `int mbedtls_x509_crt_verify_info ( char * buf , size_t size , const char * prefix , uint32_t flags )` |
-| [`crypto\certificate\mbedtls_x509_crt_verify_restartable`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L745) | Restartable version of mbedtls\_crt\_verify\_with\_profile() `int mbedtls_x509_crt_verify_restartable ( mbedtls_x509_crt * crt , mbedtls_x509_crt * trust_ca , mbedtls_x509_crl * ca_crl , const mbedtls_x509_crt_profile * profile , const char * cn , uint32_t * flags , int ( * f_vrfy ) ( void * , mbedtls_x509_crt * , int , uint32_t * ) , void * p_vrfy , mbedtls_x509_crt_restart_ctx * rs_ctx )` |
-| [`crypto\certificate\mbedtls_x509_crt_verify_with_ca_cb`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L811) | Version of mbedtls\_x509\_crt\_verify\_with\_profile() which uses a callback to acquire the list of trusted CA certificates. `int mbedtls_x509_crt_verify_with_ca_cb ( mbedtls_x509_crt * crt , mbedtls_x509_crt_ca_cb_t f_ca_cb , void * p_ca_cb , const mbedtls_x509_crt_profile * profile , const char * cn , uint32_t * flags , int ( * f_vrfy ) ( void * , mbedtls_x509_crt * , int , uint32_t * ) , void * p_vrfy )` |
-| [`crypto\certificate\mbedtls_x509_crt_verify_with_profile`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L711) | Verify a chain of certificates with respect to a configurable security profile. `int mbedtls_x509_crt_verify_with_profile ( mbedtls_x509_crt * crt , mbedtls_x509_crt * trust_ca , mbedtls_x509_crl * ca_crl , const mbedtls_x509_crt_profile * profile , const char * cn , uint32_t * flags , int ( * f_vrfy ) ( void * , mbedtls_x509_crt * , int , uint32_t * ) , void * p_vrfy )` |
-| [`crypto\certificate\mbedtls_x509write_crt_der`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1178) | Write a built up certificate to a X509 DER structure `int mbedtls_x509write_crt_der ( mbedtls_x509write_cert * ctx , unsigned char * buf , size_t size , mbedtls_f_rng_t * f_rng , void * p_rng )` |
-| [`crypto\certificate\mbedtls_x509write_crt_free`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1159) | Free the contents of a CRT write context `void mbedtls_x509write_crt_free ( mbedtls_x509write_cert * ctx )` |
-| [`crypto\certificate\mbedtls_x509write_crt_init`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L939) | Initialize a CRT writing context `void mbedtls_x509write_crt_init ( mbedtls_x509write_cert * ctx )` |
-| [`crypto\certificate\mbedtls_x509write_crt_pem`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1196) | Write a built up certificate to a X509 PEM string `int mbedtls_x509write_crt_pem ( mbedtls_x509write_cert * ctx , unsigned char * buf , size_t size , mbedtls_f_rng_t * f_rng , void * p_rng )` |
-| [`crypto\certificate\mbedtls_x509write_crt_set_authority_key_identifier`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1114) | Set the authorityKeyIdentifier extension for a CRT Requires that mbedtls\_x509write\_crt\_set\_issuer\_key() has been called before `int mbedtls_x509write_crt_set_authority_key_identifier ( mbedtls_x509write_cert * ctx )` |
-| [`crypto\certificate\mbedtls_x509write_crt_set_basic_constraints`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1090) | Set the basicConstraints extension for a CRT `int mbedtls_x509write_crt_set_basic_constraints ( mbedtls_x509write_cert * ctx , int is_ca , int max_pathlen )` |
-| [`crypto\certificate\mbedtls_x509write_crt_set_ext_key_usage`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1139) | Set the Extended Key Usage Extension (e.g. MBEDTLS\_OID\_SERVER\_AUTH) `int mbedtls_x509write_crt_set_ext_key_usage ( mbedtls_x509write_cert * ctx , const mbedtls_asn1_sequence * exts )` |
-| [`crypto\certificate\mbedtls_x509write_crt_set_extension`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1074) | Generic function to add to or replace an extension in the CRT `int mbedtls_x509write_crt_set_extension ( mbedtls_x509write_cert * ctx , const char * oid , size_t oid_len , int critical , const unsigned char * val , size_t val_len )` |
-| [`crypto\certificate\mbedtls_x509write_crt_set_issuer_key`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1050) | `void mbedtls_x509write_crt_set_issuer_key ( mbedtls_x509write_cert * ctx , mbedtls_pk_context * key )` |
-| [`crypto\certificate\mbedtls_x509write_crt_set_issuer_name`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1018) | Set the issuer name for a Certificate Issuer names should contain a comma-separated list of OID types and values: e.g. "C=UK,O=ARM,CN=Mbed TLS CA" `int mbedtls_x509write_crt_set_issuer_name ( mbedtls_x509write_cert * ctx , const char * issuer_name )` |
-| [`crypto\certificate\mbedtls_x509write_crt_set_key_usage`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1126) | Set the Key Usage Extension flags (e.g. MBEDTLS\_X509\_KU\_DIGITAL\_SIGNATURE \| MBEDTLS\_X509\_KU\_KEY\_CERT\_SIGN) `int mbedtls_x509write_crt_set_key_usage ( mbedtls_x509write_cert * ctx , unsigned int key_usage )` |
-| [`crypto\certificate\mbedtls_x509write_crt_set_md_alg`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1059) | Set the MD algorithm to use for the signature (e.g. MBEDTLS\_MD\_SHA1) `void mbedtls_x509write_crt_set_md_alg ( mbedtls_x509write_cert * ctx , mbedtls_md_type_t md_alg )` |
-| [`crypto\certificate\mbedtls_x509write_crt_set_ns_cert_type`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1151) | Set the Netscape Cert Type flags (e.g. MBEDTLS\_X509\_NS\_CERT\_TYPE\_SSL\_CLIENT \| MBEDTLS\_X509\_NS\_CERT\_TYPE\_EMAIL) `int mbedtls_x509write_crt_set_ns_cert_type ( mbedtls_x509write_cert * ctx , unsigned char ns_cert_type )` |
-| [`crypto\certificate\mbedtls_x509write_crt_set_serial`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L969) | `int MBEDTLS_DEPRECATED mbedtls_x509write_crt_set_serial ( mbedtls_x509write_cert * ctx , const mbedtls_mpi * serial )` |
-| [`crypto\certificate\mbedtls_x509write_crt_set_serial_raw`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L986) | Set the serial number for a Certificate. `int mbedtls_x509write_crt_set_serial_raw ( mbedtls_x509write_cert * ctx , unsigned char * serial , size_t serial_len )` |
-| [`crypto\certificate\mbedtls_x509write_crt_set_subject_alternative_name`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L244) | Set Subject Alternative Name `int mbedtls_x509write_crt_set_subject_alternative_name ( mbedtls_x509write_cert * ctx , const mbedtls_x509_san_list * san_list )` |
-| [`crypto\certificate\mbedtls_x509write_crt_set_subject_key`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1042) | Set the subject public key for the certificate `void mbedtls_x509write_crt_set_subject_key ( mbedtls_x509write_cert * ctx , mbedtls_pk_context * key )` |
-| [`crypto\certificate\mbedtls_x509write_crt_set_subject_key_identifier`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1103) | Set the subjectKeyIdentifier extension for a CRT Requires that mbedtls\_x509write\_crt\_set\_subject\_key() has been called before `int mbedtls_x509write_crt_set_subject_key_identifier ( mbedtls_x509write_cert * ctx )` |
-| [`crypto\certificate\mbedtls_x509write_crt_set_subject_name`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1033) | Set the subject name for a Certificate Subject names should contain a comma-separated list of OID types and values: e.g. "C=UK,O=ARM,CN=Mbed TLS Server 1" `int mbedtls_x509write_crt_set_subject_name ( mbedtls_x509write_cert * ctx , const char * subject_name )` |
-| [`crypto\certificate\mbedtls_x509write_crt_set_validity`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1003) | Set the validity period for a Certificate Timestamps should be in string format for UTC timezone i.e. "YYYYMMDDhhmmss" e.g. "20131231235959" for December 31st 2013 at 23:59:59 `int mbedtls_x509write_crt_set_validity ( mbedtls_x509write_cert * ctx , const char * not_before , const char * not_after )` |
-| [`crypto\certificate\mbedtls_x509write_crt_set_version`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L949) | Set the version for a Certificate `void mbedtls_x509write_crt_set_version ( mbedtls_x509write_cert * ctx , int version )` |
+- [`crypto\certificate\mbedtls_x509_csr_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1287) — Unallocate all CSR data
+- [`crypto\certificate\mbedtls_x509_csr_info`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1288) — Returns an informational string about the CSR.
+- [`crypto\certificate\mbedtls_x509_csr_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1289)
+- [`crypto\certificate\mbedtls_x509write_crt_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1305) — Free the contents of a CRT write context
+- [`crypto\certificate\mbedtls_x509write_crt_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1306) — Initialize a CRT writing context
+- [`crypto\certificate\mbedtls_x509write_crt_set_authority_key_identifier`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1308) — Set the authorityKeyIdentifier extension for a CRT Requires that mbedtls_x509write_crt_set_issuer_key() has been called before
+- [`crypto\certificate\mbedtls_x509write_crt_set_basic_constraints`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1309) — Set the basicConstraints extension for a CRT
+- [`crypto\certificate\mbedtls_x509write_crt_set_ext_key_usage`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1310) — Set the Extended Key Usage Extension (e.g. MBEDTLS_OID_SERVER_AUTH)
+- [`crypto\certificate\mbedtls_x509write_crt_set_extension`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1311) — Generic function to add to or replace an extension in the CRT
+- [`crypto\certificate\mbedtls_x509write_crt_set_issuer_key`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1312)
+- [`crypto\certificate\mbedtls_x509write_crt_set_issuer_name`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1313) — Set the issuer name for a Certificate Issuer names should contain a comma-separated list of OID types and values: e.g. "C=UK,O=ARM,CN=Mbed TLS CA"
+- [`crypto\certificate\mbedtls_x509write_crt_set_key_usage`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1314) — Set the Key Usage Extension flags (e.g. MBEDTLS_X509_KU_DIGITAL_SIGNATURE \| MBEDTLS_X509_KU_KEY_CERT_SIGN)
+- [`crypto\certificate\mbedtls_x509write_crt_set_md_alg`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1315) — Set the MD algorithm to use for the signature (e.g. MBEDTLS_MD_SHA1)
+- [`crypto\certificate\mbedtls_x509write_crt_set_ns_cert_type`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1316) — Set the Netscape Cert Type flags (e.g. MBEDTLS_X509_NS_CERT_TYPE_SSL_CLIENT \| MBEDTLS_X509_NS_CERT_TYPE_EMAIL)
+- [`crypto\certificate\mbedtls_x509write_crt_set_serial`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1317)
+- [`crypto\certificate\mbedtls_x509write_crt_set_serial_raw`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1318) — Set the serial number for a Certificate.
+- [`crypto\certificate\mbedtls_x509write_crt_set_subject_alternative_name`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1319) — Set Subject Alternative Name
+- [`crypto\certificate\mbedtls_x509write_crt_set_subject_key`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1320) — Set the subject public key for the certificate
+- [`crypto\certificate\mbedtls_x509write_crt_set_subject_key_identifier`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1321) — Set the subjectKeyIdentifier extension for a CRT Requires that mbedtls_x509write_crt_set_subject_key() has been called before
+- [`crypto\certificate\mbedtls_x509write_crt_set_subject_name`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1322) — Set the subject name for a Certificate Subject names should contain a comma-separated list of OID types and values: e.g. "C=UK,O=ARM,CN=Mbed TLS Server 1"
+- [`crypto\certificate\mbedtls_x509write_crt_set_validity`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1323) — Set the validity period for a Certificate Timestamps should be in string format for UTC timezone i.e. "YYYYMMDDhhmmss" e.g. "20131231235959" for December 31st 2013 at 23:59:59
+- [`crypto\certificate\mbedtls_x509write_crt_set_version`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1324) — Set the version for a Certificate
+- [`crypto\certificate\mbedtls_x509write_csr_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1326) — Free the contents of a CSR context
+- [`crypto\certificate\mbedtls_x509write_csr_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1327) — Initialize a CSR context
+- [`crypto\certificate\mbedtls_x509write_csr_set_extension`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1329) — Generic function to add to or replace an extension in the CSR
+- [`crypto\certificate\mbedtls_x509write_csr_set_key`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1330)
+- [`crypto\certificate\mbedtls_x509write_csr_set_key_usage`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1331) — Set the Key Usage Extension flags (e.g. MBEDTLS_X509_KU_DIGITAL_SIGNATURE \| MBEDTLS_X509_KU_KEY_CERT_SIGN)
+- [`crypto\certificate\mbedtls_x509write_csr_set_md_alg`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1332) — Set the MD algorithm to use for the signature (e.g. MBEDTLS_MD_SHA1)
+- [`crypto\certificate\mbedtls_x509write_csr_set_ns_cert_type`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1333) — Set the Netscape Cert Type flags (e.g. MBEDTLS_X509_NS_CERT_TYPE_SSL_CLIENT \| MBEDTLS_X509_NS_CERT_TYPE_EMAIL)
+- [`crypto\certificate\mbedtls_x509write_csr_set_subject_alternative_name`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1334) — Set Subject Alternative Name
+- [`crypto\certificate\mbedtls_x509write_csr_set_subject_name`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1335) — Set the subject name for a CSR Subject names should contain a comma-separated list of OID types and values: e.g. "C=UK,O=ARM,CN=Mbed TLS Server 1"
 
-#### `mbedtls/x509_csr.h`
+<a id="purpose-properties"></a>
+## Fields, extensions and resources
 
-| Operation | Reference and C signature |
-| --- | --- |
-| [`crypto\certificate\mbedtls_x509_csr_free`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L217) | Unallocate all CSR data `void mbedtls_x509_csr_free ( mbedtls_x509_csr * csr )` |
-| [`crypto\certificate\mbedtls_x509_csr_info`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L201) | Returns an informational string about the CSR. `int mbedtls_x509_csr_info ( char * buf , size_t size , const char * prefix , const mbedtls_x509_csr * csr )` |
-| [`crypto\certificate\mbedtls_x509_csr_init`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L210) | `void mbedtls_x509_csr_init ( mbedtls_x509_csr * csr )` |
-| [`crypto\certificate\mbedtls_x509_csr_parse`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L172) | Load a Certificate Signing Request (CSR), DER or PEM format `int mbedtls_x509_csr_parse ( mbedtls_x509_csr * csr , const unsigned char * buf , size_t buflen )` |
-| [`crypto\certificate\mbedtls_x509_csr_parse_der`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L92) | Load a Certificate Signing Request (CSR) in DER format `int mbedtls_x509_csr_parse_der ( mbedtls_x509_csr * csr , const unsigned char * buf , size_t buflen )` |
-| [`crypto\certificate\mbedtls_x509_csr_parse_der_with_ext_cb`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L151) | Load a Certificate Signing Request (CSR) in DER format `int mbedtls_x509_csr_parse_der_with_ext_cb ( mbedtls_x509_csr * csr , const unsigned char * buf , size_t buflen , mbedtls_x509_csr_ext_cb_t cb , void * p_ctx )` |
-| [`crypto\certificate\mbedtls_x509_csr_parse_file`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L185) | Load a Certificate Signing Request (CSR) `int mbedtls_x509_csr_parse_file ( mbedtls_x509_csr * csr , const char * path )` |
-| [`crypto\certificate\mbedtls_x509write_csr_der`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L351) | Write a CSR (Certificate Signing Request) to a DER structure `int mbedtls_x509write_csr_der ( mbedtls_x509write_csr * ctx , unsigned char * buf , size_t size , mbedtls_f_rng_t * f_rng , void * p_rng )` |
-| [`crypto\certificate\mbedtls_x509write_csr_free`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L331) | Free the contents of a CSR context `void mbedtls_x509write_csr_free ( mbedtls_x509write_csr * ctx )` |
-| [`crypto\certificate\mbedtls_x509write_csr_init`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L228) | Initialize a CSR context `void mbedtls_x509write_csr_init ( mbedtls_x509write_csr * ctx )` |
-| [`crypto\certificate\mbedtls_x509write_csr_pem`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L370) | Write a CSR (Certificate Signing Request) to a PEM string `int mbedtls_x509write_csr_pem ( mbedtls_x509write_csr * ctx , unsigned char * buf , size_t size , mbedtls_f_rng_t * f_rng , void * p_rng )` |
-| [`crypto\certificate\mbedtls_x509write_csr_set_extension`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L321) | Generic function to add to or replace an extension in the CSR `int mbedtls_x509write_csr_set_extension ( mbedtls_x509write_csr * ctx , const char * oid , size_t oid_len , int critical , const unsigned char * val , size_t val_len )` |
-| [`crypto\certificate\mbedtls_x509write_csr_set_key`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L252) | `void mbedtls_x509write_csr_set_key ( mbedtls_x509write_csr * ctx , mbedtls_pk_context * key )` |
-| [`crypto\certificate\mbedtls_x509write_csr_set_key_usage`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L280) | Set the Key Usage Extension flags (e.g. MBEDTLS\_X509\_KU\_DIGITAL\_SIGNATURE \| MBEDTLS\_X509\_KU\_KEY\_CERT\_SIGN) `int mbedtls_x509write_csr_set_key_usage ( mbedtls_x509write_csr * ctx , unsigned char key_usage )` |
-| [`crypto\certificate\mbedtls_x509write_csr_set_md_alg`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L261) | Set the MD algorithm to use for the signature (e.g. MBEDTLS\_MD\_SHA1) `void mbedtls_x509write_csr_set_md_alg ( mbedtls_x509write_csr * ctx , mbedtls_md_type_t md_alg )` |
-| [`crypto\certificate\mbedtls_x509write_csr_set_ns_cert_type`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L305) | Set the Netscape Cert Type flags (e.g. MBEDTLS\_X509\_NS\_CERT\_TYPE\_SSL\_CLIENT \| MBEDTLS\_X509\_NS\_CERT\_TYPE\_EMAIL) `int mbedtls_x509write_csr_set_ns_cert_type ( mbedtls_x509write_csr * ctx , unsigned char ns_cert_type )` |
-| [`crypto\certificate\mbedtls_x509write_csr_set_subject_alternative_name`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L293) | Set Subject Alternative Name `int mbedtls_x509write_csr_set_subject_alternative_name ( mbedtls_x509write_csr * ctx , const mbedtls_x509_san_list * san_list )` |
-| [`crypto\certificate\mbedtls_x509write_csr_set_subject_name`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L242) | Set the subject name for a CSR Subject names should contain a comma-separated list of OID types and values: e.g. "C=UK,O=ARM,CN=Mbed TLS Server 1" `int mbedtls_x509write_csr_set_subject_name ( mbedtls_x509write_csr * ctx , const char * subject_name )` |
+- [`crypto\certificate\mbedtls_x509_crt_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1266) — Unallocate all certificate data
+- [`crypto\certificate\mbedtls_x509_crt_get_ca_istrue`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1267) — Access the ca_istrue field
+- [`crypto\certificate\mbedtls_x509_crt_has_ext_type`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1268) — Query certificate for given extension type
+- [`crypto\certificate\mbedtls_x509_crt_info`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1269) — Returns an informational string about the certificate.
+- [`crypto\certificate\mbedtls_x509_crt_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1270) — Initialize a certificate (chain)
+- [`crypto\certificate\mbedtls_x509_crt_restart_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1279) — Free the components of a restart context
+- [`crypto\certificate\mbedtls_x509_crt_restart_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1280) — Initialize a restart context
+- [`crypto\certificate\mbedtls_x509_dn_get_next`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1294) — Return the next relative DN in an X509 name.
+- [`crypto\certificate\mbedtls_x509_dn_gets`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1295) — Store the certificate DN in printable form into buf; no more than size characters will be written.
+- [`crypto\certificate\mbedtls_x509_free_subject_alt_name`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1296) — Unallocate all data related to subject alternative name
+- [`crypto\certificate\mbedtls_x509_serial_gets`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1298) — Store the certificate serial in printable form into buf; no more than size characters will be written.
+- [`crypto\certificate\mbedtls_x509_string_to_names`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1299) — Convert the certificate DN string name into a linked list of mbedtls_x509_name (equivalent to mbedtls_asn1_named_data).
+- [`crypto\certificate\mbedtls_x509_time_cmp`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1300) — Compare pair of mbedtls_x509_time.
+- [`crypto\certificate\mbedtls_x509_time_gmtime`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1301) — Fill mbedtls_x509_time with provided mbedtls_time_t.
+- [`crypto\certificate\mbedtls_x509_time_is_future`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1302) — Check a given mbedtls_x509_time against the system time and tell if it's in the future.
+- [`crypto\certificate\mbedtls_x509_time_is_past`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1303) — Check a given mbedtls_x509_time against the system time and tell if it's in the past.
 
 [All operator groups](../operators.en.md)

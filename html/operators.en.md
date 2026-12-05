@@ -2,12 +2,12 @@
 
 [Document catalog](catalog.en.md)
 
-A reference to Lingvamyxa (LMX) operations, standard methods and C-library adapters. Names follow the groups in the project documentation. Large lists are divided by library and source header.
+Lingvamyxa (LMX) operators and methods, grouped by purpose. Names retain their paths from the project documentation. Large groups have separate subject pages.
 
-- **[Basic operators](operators/basic.en.md)** — expressions, assignment, arrays, calls and control forms.
-- **[System operators](operators/sys.en.md)** — `sys\`: types, memory, names, compilation and serialization.
+- **[Basic operators](operators/basic.en.md)** — assignment, declarations, control forms and links to specialized groups.
+- **[System operators](operators/sys.en.md)** — types, memory, names, compilation and serialization.
 
-The lists below contain 33,256 C-catalog entries, 221 standard-method paths and 24 named matrix operations. Family variants are shown separately under their original names.
+The reference includes 33,256 adapter catalog entries, 221 standard-method paths and 24 named matrix operations, together with the basic language forms.
 
 ## Contents
 
@@ -17,672 +17,680 @@ The lists below contain 33,256 C-catalog entries, 221 standard-method paths and 
 - [Graphics, audio and interfaces](#theme-media)
 - [Networking and cryptography](#theme-network)
 - [System, devices and tools](#theme-system)
-- [Using C adapters](#c-adapter-use)
+- [Calling through adapters](#adapter-use)
 
 <a id="theme-core"></a>
 ## Structures, calls and data processing
 
 ### [Calls and method composition](operators/call.en.md)
 
-`call` · Operations: 36.
+`call` · Named operations: 36.
+
+[Signatures and calls](operators/call.en.md#base-call-forms)
 
 ### [Structures and graph](operators/graph.en.md)
 
-`graph` · Operations: 26.
+`graph` · Named operations: 26.
+
+[Basic graph operations](operators/graph.en.md#base-graph-operations)
 
 ### [Optional values](operators/maybe.en.md)
 
-`maybe` · Operations: 10.
+`maybe` · Named operations: 10.
 
 ### [Messages](operators/message.en.md)
 
-`message` · Operations: 1.
+`message` · Named operations: 1.
+
+[Message exchange and ownership](operators/message.en.md#base-message-operations)
 
 ### [Text patterns](operators/pattern.en.md)
 
-`pattern` · Operations: 41.
+`pattern` · Named operations: 41.
+
+[Selecting a branch with Pattern](operators/pattern.en.md#base-match)
 
 ### [Results and failures](operators/result.en.md)
 
-`result` · Operations: 8.
+`result` · Named operations: 8.
+
+[Named failures and handlers](operators/result.en.md#base-failures)
 
 ### [Sequences](operators/seq.en.md)
 
-`seq` · Operations: 541.
+`seq` · Named operations: 541.
+
+[Indexing, slices and broadcasting](operators/seq.en.md#base-array-access)
 
 | Section | Operations |
 | --- | ---: |
-| [klib](operators/seq--base-klib.en.md) | 149 |
-| [stb](operators/seq--base-stb.en.md) | 16 |
-| [STC](operators/seq--base-stc.en.md) | 140 |
-| [Embedded Artistry libc](operators/seq--bundles-extra-ea-libc.en.md) | 5 |
-| [gb](operators/seq--bundles-extra-gb.en.md) | 5 |
-| [APR](operators/seq--platform-extra-apr.en.md) | 47 |
-| [APR-util](operators/seq--platform-extra-apr-util.en.md) | 76 |
-| [SDL3](operators/seq--platform-extra-sdl3.en.md) | 25 |
-| [netCDF](operators/seq--scientific-formats-netcdf.en.md) | 9 |
+| [String sequences](operators/seq--strings.en.md) | 110 |
+| [Buffers and stream blocks](operators/seq--buffers.en.md) | 55 |
+| [Sizes, memory and container operations](operators/seq--utilities.en.md) | 94 |
 
 ### [Text](operators/text.en.md)
 
-`text` · Operations: 294.
+`text` · Named operations: 294.
 
 ### [Regular expressions](operators/text-regex.en.md)
 
-`text\regex` · Operations: 241.
+`text\regex` · Named operations: 241.
 
 ### [Text search](operators/text-search.en.md)
 
-`text\search` · Operations: 18.
+`text\search` · Named operations: 18.
 
 ### [Unicode](operators/text-unicode.en.md)
 
-`text\unicode` · Operations: 125.
+`text\unicode` · Named operations: 125.
 
 <a id="theme-math"></a>
 ## Mathematics, numbers and computation
 
 ### [Astronomical calculations](operators/astro.en.md)
 
-`astro` · Operations: 254.
+`astro` · Named operations: 254.
 
 ### [Geometry and coordinates](operators/geo.en.md)
 
-`geo` · Operations: 212.
+`geo` · Named operations: 212.
 
 ### [Intersections and collisions](operators/geo-collision.en.md)
 
-`geo\collision` · Operations: 119.
+`geo\collision` · Named operations: 119.
 
 ### [Tessellation](operators/geo-tessellation.en.md)
 
-`geo\tessellation` · Operations: 11.
+`geo\tessellation` · Named operations: 11.
 
 ### [Mathematical operators](operators/math.en.md)
 
-`math` · Operations: 225.
+`math` · Named operations: 225.
+
+[Basic mathematical operators](operators/math.en.md#base-operators)
 
 ### [Filters](operators/math-filter.en.md)
 
-`math\filter` · Operations: 31.
+`math\filter` · Named operations: 31.
 
 ### [Curve fitting](operators/math-fit.en.md)
 
-`math\fit` · Operations: 26.
+`math\fit` · Named operations: 26.
 
 ### [Numerical integration](operators/math-integrate.en.md)
 
-`math\integrate` · Operations: 367.
+`math\integrate` · Named operations: 367.
 
 ### [Linear algebra](operators/math-linear.en.md)
 
-`math\linear` · Operations: 2474.
+`math\linear` · Named operations: 2474.
 
 | Section | Operations |
 | --- | ---: |
-| [linmath](operators/math-linear--base-linmath.en.md) | 64 |
-| [cglm — cglm/aabb2d.h … cglm/call/clipspace/persp_lh_no.h](operators/math-linear--extras-cglm--01.en.md) | 240 |
-| [cglm — cglm/call/clipspace/persp_lh_zo.h … cglm/call/mat2.h](operators/math-linear--extras-cglm--02.en.md) | 246 |
-| [cglm — cglm/call/mat2x3.h … cglm/call/vec2.h](operators/math-linear--extras-cglm--03.en.md) | 203 |
-| [cglm — cglm/call/vec3.h … cglm/clipspace/persp_lh_zo.h](operators/math-linear--extras-cglm--04.en.md) | 247 |
-| [cglm — cglm/clipspace/persp_rh_no.h … cglm/ivec4.h](operators/math-linear--extras-cglm--05.en.md) | 250 |
-| [cglm — cglm/mat2.h … cglm/struct/clipspace/ortho_lh_no.h](operators/math-linear--extras-cglm--06.en.md) | 248 |
-| [cglm — cglm/struct/clipspace/ortho_lh_zo.h … cglm/struct/ivec3.h](operators/math-linear--extras-cglm--07.en.md) | 224 |
-| [cglm — cglm/struct/ivec4.h … cglm/struct/vec2-ext.h](operators/math-linear--extras-cglm--08.en.md) | 211 |
-| [cglm — cglm/struct/vec2.h … cglm/util.h](operators/math-linear--extras-cglm--09.en.md) | 230 |
-| [cglm — cglm/vec2-ext.h … cglm/vec4.h](operators/math-linear--extras-cglm--10.en.md) | 234 |
-| [libfixmatrix](operators/math-linear--numeric-extra-libfixmatrix.en.md) | 53 |
+| [Vectors — 1](operators/math-linear--vectors-01.en.md) | 300 |
+| [Vectors — 2](operators/math-linear--vectors-02.en.md) | 300 |
+| [Vectors — 3](operators/math-linear--vectors-03.en.md) | 300 |
+| [Vectors — 4](operators/math-linear--vectors-04.en.md) | 207 |
+| [Matrices and linear systems — 1](operators/math-linear--matrices-01.en.md) | 300 |
+| [Matrices and linear systems — 2](operators/math-linear--matrices-02.en.md) | 54 |
+| [Quaternions](operators/math-linear--quaternions.en.md) | 188 |
+| [Translation, rotation and scale](operators/math-linear--transforms.en.md) | 172 |
+| [Cameras and projections — 1](operators/math-linear--projection-01.en.md) | 300 |
+| [Cameras and projections — 2](operators/math-linear--projection-02.en.md) | 122 |
+| [Bounds, intersections and visibility](operators/math-linear--bounds.en.md) | 103 |
+| [Curves and interpolation](operators/math-linear--interpolation.en.md) | 77 |
 
 ### [Differential equations](operators/math-ode.en.md)
 
-`math\ode` · Operations: 7.
+`math\ode` · Named operations: 7.
 
 ### [Optimization](operators/math-optimize.en.md)
 
-`math\optimize` · Operations: 5.
+`math\optimize` · Named operations: 5.
 
 ### [Splines](operators/math-spline.en.md)
 
-`math\spline` · Operations: 89.
+`math\spline` · Named operations: 89.
 
 ### [Signal transforms](operators/math-transform.en.md)
 
-`math\transform` · Operations: 131.
+`math\transform` · Named operations: 131.
 
 ### [Machine learning](operators/ml.en.md)
 
-`ml` · Operations: 398.
+`ml` · Named operations: 398.
 
 ### [Embeddings](operators/ml-embedding.en.md)
 
-`ml\embedding` · Operations: 2.
+`ml\embedding` · Named operations: 2.
 
-### [NNabla operations](operators/ml-nnabla.en.md)
+### [Neural-network computation](operators/ml-nnabla.en.md)
 
-`ml\nnabla` · Operations: 213.
+`ml\nnabla` · Named operations: 213.
 
 ### [Arbitrary-precision integers](operators/number-bigint.en.md)
 
-`number\bigint` · Operations: 284.
+`number\bigint` · Named operations: 284.
 
 ### [Decimal arithmetic](operators/number-decimal.en.md)
 
-`number\decimal` · Operations: 618.
+`number\decimal` · Named operations: 618.
 
 | Section | Operations |
 | --- | ---: |
-| [decnumber — decnumber/decContext.h … decnumber/decQuad.h](operators/number-decimal--base-decnumber--01.en.md) | 241 |
-| [decnumber — decnumber/decSingle.h … decnumber/decimal64.h](operators/number-decimal--base-decnumber--02.en.md) | 39 |
-| [mpdecimal — mpdecimal/libmpdec/mpdecimal.h.in: mpd_abs … mpd_qsqrt](operators/number-decimal--base-mpdecimal--01.en.md) | 250 |
-| [mpdecimal — mpdecimal/libmpdec/mpdecimal.h.in: mpd_qsset_i32 … mpd_zerocoeff](operators/number-decimal--base-mpdecimal--02.en.md) | 88 |
+| [Conversion and formatting](operators/number-decimal--conversion.en.md) | 202 |
+| [Comparison and number classification](operators/number-decimal--comparison.en.md) | 127 |
+| [Arithmetic](operators/number-decimal--arithmetic.en.md) | 115 |
+| [Contexts, memory and diagnostics](operators/number-decimal--context.en.md) | 63 |
 
 ### [Fixed-point arithmetic](operators/number-fixed.en.md)
 
-`number\fixed` · Operations: 48.
+`number\fixed` · Named operations: 48.
 
 ### [Floating-point numbers](operators/number-float.en.md)
 
-`number\float` · Operations: 232.
+`number\float` · Named operations: 232.
 
 ### [Real arithmetic](operators/number-real.en.md)
 
-`number\real` · Operations: 206.
+`number\real` · Named operations: 206.
 
 ### [Orbits](operators/orbit.en.md)
 
-`orbit` · Operations: 14.
+`orbit` · Named operations: 14.
 
 ### [Random numbers](operators/random.en.md)
 
-`random` · Operations: 329.
+`random` · Named operations: 329.
 
 ### [Tensors](operators/tensor.en.md)
 
-`tensor` · Operations: 154.
+`tensor` · Named operations: 154.
 
 <a id="theme-data"></a>
 ## Formats, databases and storage
 
 ### [Archives and compression](operators/archive.en.md)
 
-`archive` · Operations: 964.
+`archive` · Named operations: 964.
 
 | Section | Operations |
 | --- | ---: |
-| [Kuba ZIP](operators/archive--archives-kuba-zip.en.md) | 43 |
-| [LZMA SDK — lzma_sdk/C/7z.h … lzma_sdk/C/SwapBytes.h](operators/archive--archives-lzma-sdk--01.en.md) | 229 |
-| [LZMA SDK — lzma_sdk/C/Threads.h … lzma_sdk/C/XzEnc.h](operators/archive--archives-lzma-sdk--02.en.md) | 77 |
-| [zstd](operators/archive--archives-zstd.en.md) | 186 |
-| [zlib](operators/archive--base-zlib.en.md) | 96 |
-| [heatshrink](operators/archive--storage-extra-heatshrink.en.md) | 12 |
-| [lz4](operators/archive--systems-lz4.en.md) | 113 |
-| [microtar](operators/archive--systems-microtar.en.md) | 14 |
-| [miniz](operators/archive--systems-miniz.en.md) | 134 |
-| [minizip](operators/archive--xlsxio-minizip.en.md) | 60 |
+| [Archive entries and files](operators/archive--archives.en.md) | 267 |
+| [Decompression](operators/archive--decompression.en.md) | 138 |
+| [Compression](operators/archive--compression.en.md) | 170 |
+| [Dictionaries and stream options](operators/archive--dictionaries.en.md) | 112 |
+| [Checksums](operators/archive--checksums.en.md) | 56 |
+| [Buffers and support operations](operators/archive--support.en.md) | 221 |
 
 ### [Data stores](operators/db.en.md)
 
-`db` · Operations: 45.
+`db` · Named operations: 45.
 
 ### [Document databases](operators/db-document.en.md)
 
-`db\document` · Operations: 936.
+`db\document` · Named operations: 936.
 
 | Section | Operations |
 | --- | ---: |
-| [MongoDB C Driver — mongo_c_driver/src/libbson/src/bson/bson-bcon.h … mongo_c_driver/src/libmongoc/src/mongoc/mongoc-bulk-operation.h](operators/db-document--databases-mongo-c-driver--01.en.md) | 250 |
-| [MongoDB C Driver — mongo_c_driver/src/libmongoc/src/mongoc/mongoc-bulkwrite.h … mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h](operators/db-document--databases-mongo-c-driver--02.en.md) | 231 |
-| [MongoDB C Driver — mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client.h … mongo_c_driver/src/libmongoc/src/mongoc/mongoc-read-concern.h](operators/db-document--databases-mongo-c-driver--03.en.md) | 239 |
-| [MongoDB C Driver — mongo_c_driver/src/libmongoc/src/mongoc/mongoc-read-prefs.h … mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h](operators/db-document--databases-mongo-c-driver--04.en.md) | 216 |
+| [Clients, servers and connection options](operators/db-document--connection.en.md) | 89 |
+| [Collections, queries and indexes](operators/db-document--collections.en.md) | 73 |
+| [Bulk updates](operators/db-document--bulk.en.md) | 114 |
+| [Sessions, transactions and guarantees](operators/db-document--transactions.en.md) | 99 |
+| [Encryption and key management](operators/db-document--encryption.en.md) | 103 |
+| [Monitoring and diagnostics](operators/db-document--monitoring.en.md) | 136 |
+| [Protocol and network streams](operators/db-document--protocol.en.md) | 115 |
 
 ### [Flash databases](operators/db-flash.en.md)
 
-`db\flash` · Operations: 32.
+`db\flash` · Named operations: 32.
 
 ### [Redis](operators/db-redis.en.md)
 
-`db\redis` · Operations: 305.
+`db\redis` · Named operations: 305.
 
 ### [SQL](operators/db-sql.en.md)
 
-`db\sql` · Operations: 592.
+`db\sql` · Named operations: 592.
 
 | Section | Operations |
 | --- | ---: |
-| [SQLite — sqlite3/sqlite3.h: sqlite3_activate_cerod … sqlite3_strnicmp](operators/db-sql--base-sqlite3--01.en.md) | 250 |
-| [SQLite — sqlite3/sqlite3.h: sqlite3_system_errno … sqlite3session_table_filter](operators/db-sql--base-sqlite3--02.en.md) | 117 |
-| [APR-util](operators/db-sql--platform-extra-apr-util.en.md) | 32 |
-| [postgresql-libpq](operators/db-sql--postgresql-postgresql-libpq.en.md) | 193 |
+| [Connections and options](operators/db-sql--connection.en.md) | 82 |
+| [Results, rows and columns](operators/db-sql--results.en.md) | 152 |
+| [Transactions and persistence](operators/db-sql--transactions.en.md) | 55 |
+| [Diagnostics and resources](operators/db-sql--diagnostics.en.md) | 178 |
 
 ### [Vector search in SQL](operators/db-sql-vector.en.md)
 
-`db\sql\vector` · Operations: 3.
+`db\sql\vector` · Named operations: 3.
 
 ### [Binary data formats](operators/document-binary.en.md)
 
-`document\binary` · Operations: 1170.
+`document\binary` · Named operations: 1170.
 
 | Section | Operations |
 | --- | ---: |
-| [cmp](operators/document-binary--archives-cmp.en.md) | 170 |
-| [mpack — mpack/src/mpack/mpack-common.h … mpack/src/mpack/mpack-expect.h](operators/document-binary--archives-mpack--01.en.md) | 171 |
-| [mpack — mpack/src/mpack/mpack-node.h … mpack/src/mpack/mpack-writer.h](operators/document-binary--archives-mpack--02.en.md) | 229 |
-| [nanopb](operators/document-binary--archives-nanopb.en.md) | 39 |
-| [APR](operators/document-binary--platform-extra-apr.en.md) | 24 |
-| [APR-util](operators/document-binary--platform-extra-apr-util.en.md) | 6 |
-| [SDL3](operators/document-binary--platform-extra-sdl3.en.md) | 4 |
-| [qcbor — qcbor/inc/qcbor/UsefulBuf.h … qcbor/inc/qcbor/qcbor_decode.h](operators/document-binary--storage-extra-qcbor--01.en.md) | 107 |
-| [qcbor — qcbor/inc/qcbor/qcbor_encode.h: QCBOREncode_AddB64Text … QCBOREncode_Tell](operators/document-binary--storage-extra-qcbor--02.en.md) | 200 |
-| [qcbor — qcbor/inc/qcbor/qcbor_spiffy_decode.h: QCBORDecode_EnterArray … QCBORDecode_Rewind](operators/document-binary--storage-extra-qcbor--03.en.md) | 130 |
-| [tinycbor](operators/document-binary--storage-extra-tinycbor.en.md) | 90 |
+| [Byte buffers](operators/document-binary--buffers.en.md) | 51 |
+| [Types and values](operators/document-binary--values.en.md) | 214 |
+| [Decoding and reading — 1](operators/document-binary--read-01.en.md) | 300 |
+| [Decoding and reading — 2](operators/document-binary--read-02.en.md) | 113 |
+| [Encoding and writing — 1](operators/document-binary--write-01.en.md) | 300 |
+| [Encoding and writing — 2](operators/document-binary--write-02.en.md) | 145 |
 
 ### [BSON](operators/document-bson.en.md)
 
-`document\bson` · Operations: 322.
+`document\bson` · Named operations: 322.
 
 ### [Configuration formats](operators/document-config.en.md)
 
-`document\config` · Operations: 96.
+`document\config` · Named operations: 96.
 
 ### [HDF5](operators/document-hdf5.en.md)
 
-`document\hdf5` · Operations: 1016.
+`document\hdf5` · Named operations: 1016.
 
 | Section | Operations |
 | --- | ---: |
-| [HDF5 — hdf5/hl/src/H5DOpublic.h … hdf5/src/H5FDcore.h](operators/document-hdf5--scientific-formats-hdf5--01.en.md) | 223 |
-| [HDF5 — hdf5/src/H5FDdevelop.h … hdf5/src/H5Mpublic.h](operators/document-hdf5--scientific-formats-hdf5--02.en.md) | 231 |
-| [HDF5 — hdf5/src/H5Opublic.h … hdf5/src/H5PLpublic.h](operators/document-hdf5--scientific-formats-hdf5--03.en.md) | 58 |
-| [HDF5 — hdf5/src/H5Ppublic.h: H5Padd_merge_committed_dtype_path … H5Punregister](operators/document-hdf5--scientific-formats-hdf5--04.en.md) | 227 |
-| [HDF5 — hdf5/src/H5Rpublic.h … hdf5/src/H5VLnative.h](operators/document-hdf5--scientific-formats-hdf5--05.en.md) | 247 |
-| [HDF5 — hdf5/src/H5VLpublic.h … hdf5/src/H5public.h](operators/document-hdf5--scientific-formats-hdf5--06.en.md) | 30 |
+| [Files and drivers](operators/document-hdf5--files.en.md) | 197 |
+| [Groups, links and objects](operators/document-hdf5--groups-links.en.md) | 197 |
+| [Datatypes](operators/document-hdf5--datatypes.en.md) | 81 |
+| [Datasets](operators/document-hdf5--datasets.en.md) | 62 |
+| [Access and storage properties](operators/document-hdf5--properties.en.md) | 284 |
 
 ### [JSON](operators/document-json.en.md)
 
-`document\json` · Operations: 214.
+`document\json` · Named operations: 214.
 
 ### [Map data](operators/document-map.en.md)
 
-`document\map` · Operations: 9.
+`document\map` · Named operations: 9.
 
 ### [Document markup](operators/document-markup.en.md)
 
-`document\markup` · Operations: 123.
+`document\markup` · Named operations: 123.
 
 ### [Matrix files](operators/document-matrix.en.md)
 
-`document\matrix` · Operations: 65.
+`document\matrix` · Named operations: 65.
 
 ### [netCDF](operators/document-netcdf.en.md)
 
-`document\netcdf` · Operations: 1407.
+`document\netcdf` · Named operations: 1407.
 
 | Section | Operations |
 | --- | ---: |
-| [netCDF — netcdf.h: nc__create … nc_put_vara](operators/document-netcdf--scientific-formats-netcdf--01.en.md) | 250 |
-| [netCDF — netcdf.h: nc_put_vara_double … ncvarrename](operators/document-netcdf--scientific-formats-netcdf--02.en.md) | 101 |
-| [netCDF — netcdf_aux.h … netcdf_vutils.h](operators/document-netcdf--scientific-formats-netcdf--03.en.md) | 132 |
-| [PnetCDF — pnetcdf.h.in: cdl_hdr_close … ncmpi_get_varn_ulonglong_all](operators/document-netcdf--scientific-formats-pnetcdf--01.en.md) | 250 |
-| [PnetCDF — pnetcdf.h.in: ncmpi_get_varn_ushort … ncmpi_mget_var1_uchar_all](operators/document-netcdf--scientific-formats-pnetcdf--02.en.md) | 250 |
-| [PnetCDF — pnetcdf.h.in: ncmpi_mget_var1_uint … ncmpi_put_att_ubyte](operators/document-netcdf--scientific-formats-pnetcdf--03.en.md) | 250 |
-| [PnetCDF — pnetcdf.h.in: ncmpi_put_att_uchar … ncmpi_wait_all](operators/document-netcdf--scientific-formats-pnetcdf--04.en.md) | 174 |
+| [Opening, creation and closing](operators/document-netcdf--files.en.md) | 58 |
+| [Types and compound values](operators/document-netcdf--types.en.md) | 58 |
+| [Variable definitions](operators/document-netcdf--variables.en.md) | 71 |
+| [Attributes](operators/document-netcdf--attributes.en.md) | 86 |
+| [Reading variables — 1](operators/document-netcdf--read-01.en.md) | 300 |
+| [Reading variables — 2](operators/document-netcdf--read-02.en.md) | 151 |
+| [Writing variables — 1](operators/document-netcdf--write-01.en.md) | 300 |
+| [Writing variables — 2](operators/document-netcdf--write-02.en.md) | 228 |
+| [Parallel operations and requests](operators/document-netcdf--parallel.en.md) | 53 |
 
 ### [PDF](operators/document-pdf.en.md)
 
-`document\pdf` · Operations: 247.
+`document\pdf` · Named operations: 247.
 
 ### [Data schemas](operators/document-schema.en.md)
 
-`document\schema` · Operations: 99.
+`document\schema` · Named operations: 99.
 
 ### [Spreadsheets](operators/document-sheet.en.md)
 
-`document\sheet` · Operations: 67.
+`document\sheet` · Named operations: 67.
 
 ### [Tabular data](operators/document-table.en.md)
 
-`document\table` · Operations: 19.
+`document\table` · Named operations: 19.
 
 ### [XML](operators/document-xml.en.md)
 
-`document\xml` · Operations: 1073.
+`document\xml` · Named operations: 1073.
 
 | Section | Operations |
 | --- | ---: |
-| [APR-util](operators/document-xml--platform-extra-apr-util.en.md) | 12 |
-| [libxml2 — libxml/SAX2.h … libxml/nanohttp.h](operators/document-xml--scientific-formats-libxml2--01.en.md) | 220 |
-| [libxml2 — libxml/parser.h … libxml/threads.h](operators/document-xml--scientific-formats-libxml2--02.en.md) | 223 |
-| [libxml2 — libxml/tree.h … libxml/uri.h](operators/document-xml--scientific-formats-libxml2--03.en.md) | 188 |
-| [libxml2 — libxml/valid.h … libxml/xmlmodule.h](operators/document-xml--scientific-formats-libxml2--04.en.md) | 202 |
-| [libxml2 — libxml/xmlreader.h … libxml/xpointer.h](operators/document-xml--scientific-formats-libxml2--05.en.md) | 228 |
+| [XML parsing and SAX](operators/document-xml--parsing.en.md) | 239 |
+| [Streaming input](operators/document-xml--read.en.md) | 83 |
+| [Nodes, attributes and tree structure](operators/document-xml--tree.en.md) | 171 |
+| [Text, encodings and URIs](operators/document-xml--strings.en.md) | 72 |
+| [DTD and document validation](operators/document-xml--validation.en.md) | 134 |
+| [Catalogs and external resources](operators/document-xml--catalogs.en.md) | 94 |
+| [Streaming output and serialization](operators/document-xml--write.en.md) | 122 |
+| [Memory, errors and options](operators/document-xml--utilities.en.md) | 75 |
 
 ### [XPath](operators/document-xpath.en.md)
 
-`document\xpath` · Operations: 158.
+`document\xpath` · Named operations: 158.
 
 ### [Hashing](operators/hash.en.md)
 
-`hash` · Operations: 173.
+`hash` · Named operations: 173.
 
 <a id="theme-media"></a>
 ## Graphics, audio and interfaces
 
 ### [Audio](operators/audio.en.md)
 
-`audio` · Operations: 1275.
+`audio` · Named operations: 1275.
 
 | Section | Operations |
 | --- | ---: |
-| [cute_sound](operators/audio--bundles-extra-cute-sound.en.md) | 54 |
-| [TinySoundFont](operators/audio--media-TinySoundFont.en.md) | 51 |
-| [dr_flac](operators/audio--media-dr-flac.en.md) | 31 |
-| [dr_mp3](operators/audio--media-dr-mp3.en.md) | 29 |
-| [dr_wav](operators/audio--media-dr-wav.en.md) | 94 |
-| [jo_mp1](operators/audio--media-jo-mp1.en.md) | 1 |
-| [miniaudio — miniaudio/miniaudio.h: ma_aligned_free … ma_device_uninit](operators/audio--media-miniaudio--01.en.md) | 250 |
-| [miniaudio — miniaudio/miniaudio.h: ma_duplex_rb_init … ma_noise_set_type](operators/audio--media-miniaudio--02.en.md) | 250 |
-| [miniaudio — miniaudio/miniaudio.h: ma_noise_uninit … ma_sound_group_get_directional_attenuation_factor](operators/audio--media-miniaudio--03.en.md) | 250 |
-| [miniaudio — miniaudio/miniaudio.h: ma_sound_group_get_doppler_factor … ma_waveform_uninit](operators/audio--media-miniaudio--04.en.md) | 184 |
-| [minimp3](operators/audio--media-minimp3.en.md) | 23 |
-| [SDL3](operators/audio--platform-extra-sdl3.en.md) | 58 |
+| [Devices and streams](operators/audio--devices.en.md) | 90 |
+| [Audio engine and processing graph](operators/audio--engine.en.md) | 83 |
+| [Files, containers and seeking](operators/audio--files.en.md) | 61 |
+| [Reading and decoding](operators/audio--decoding.en.md) | 143 |
+| [Buffers and data sources](operators/audio--buffers.en.md) | 145 |
+| [Sample formats and channels](operators/audio--conversion.en.md) | 91 |
+| [Filters and effects](operators/audio--filters.en.md) | 159 |
+| [Synthesis and instruments](operators/audio--synthesis.en.md) | 78 |
+| [Spatial audio](operators/audio--spatial.en.md) | 136 |
+| [Playback and sound control](operators/audio--sound.en.md) | 126 |
+| [Memory, synchronization and diagnostics](operators/audio--utilities.en.md) | 66 |
 
 ### [Signal processing](operators/audio-dsp.en.md)
 
-`audio\dsp` · Operations: 2390.
+`audio\dsp` · Named operations: 2390.
 
 | Section | Operations |
 | --- | ---: |
-| [liquid-dsp — liquid.h: agc_crcf_copy … cpfskmod_create](operators/audio-dsp--acoustic-liquid-dsp--01.en.md) | 250 |
-| [liquid-dsp — liquid.h: cpfskmod_create_gmsk … fft_run](operators/audio-dsp--acoustic-liquid-dsp--02.en.md) | 250 |
-| [liquid-dsp — liquid.h: fft_shift … firpfb_crcf_create_default](operators/audio-dsp--acoustic-liquid-dsp--03.en.md) | 250 |
-| [liquid-dsp — liquid.h: firpfb_crcf_create_drnyquist … iirdecim_rrrf_execute](operators/audio-dsp--acoustic-liquid-dsp--04.en.md) | 250 |
-| [liquid-dsp — liquid.h: iirdecim_rrrf_execute_block … liquid_logger_close_file](operators/audio-dsp--acoustic-liquid-dsp--05.en.md) | 250 |
-| [liquid-dsp — liquid.h: liquid_logger_create … msequence_advance](operators/audio-dsp--acoustic-liquid-dsp--06.en.md) | 250 |
-| [liquid-dsp — liquid.h: msequence_copy … polyf_expandroots](operators/audio-dsp--acoustic-liquid-dsp--07.en.md) | 250 |
-| [liquid-dsp — liquid.h: polyf_expandroots2 … resamp_rrrf_print](operators/audio-dsp--acoustic-liquid-dsp--08.en.md) | 250 |
-| [liquid-dsp — liquid.h: resamp_rrrf_reset … symsync_crcf_get_tau](operators/audio-dsp--acoustic-liquid-dsp--09.en.md) | 250 |
-| [liquid-dsp — liquid.h: symsync_crcf_is_locked … windowf_write](operators/audio-dsp--acoustic-liquid-dsp--10.en.md) | 140 |
+| [Oscillators and signal generation](operators/audio-dsp--oscillators.en.md) | 145 |
+| [Gain and automatic gain control](operators/audio-dsp--gain.en.md) | 81 |
+| [Filters — 1](operators/audio-dsp--filters-01.en.md) | 300 |
+| [Filters — 2](operators/audio-dsp--filters-02.en.md) | 220 |
+| [Resampling](operators/audio-dsp--resampling.en.md) | 217 |
+| [Spectral transforms](operators/audio-dsp--transforms.en.md) | 154 |
+| [Vector and matrix calculations](operators/audio-dsp--vector-math.en.md) | 262 |
+| [Numeric and special functions](operators/audio-dsp--numeric.en.md) | 51 |
+| [Modulation and demodulation](operators/audio-dsp--modulation.en.md) | 178 |
+| [Frames and packet transmission](operators/audio-dsp--framing.en.md) | 194 |
+| [Coding and error detection](operators/audio-dsp--coding.en.md) | 62 |
+| [Synchronization and channel estimation](operators/audio-dsp--synchronization.en.md) | 255 |
+| [Buffers and delays](operators/audio-dsp--buffers.en.md) | 82 |
+| [Optimization and genetic algorithms](operators/audio-dsp--optimization.en.md) | 52 |
 
 ### [Data over audio](operators/audio-modem.en.md)
 
-`audio\modem` · Operations: 82.
+`audio\modem` · Named operations: 82.
 
 ### [CSS](operators/document-css.en.md)
 
-`document\css` · Operations: 162.
+`document\css` · Named operations: 162.
 
 ### [DOM](operators/document-dom.en.md)
 
-`document\dom` · Operations: 790.
+`document\dom` · Named operations: 790.
 
 | Section | Operations |
 | --- | ---: |
-| [libdom — dom/core/attr.h … libdom/bindings/xml/xmlparser.h](operators/document-dom--netsurf-extra-libdom--01.en.md) | 242 |
-| [libdom — dom/html/html_area_element.h … dom/html/html_legend_element.h](operators/document-dom--netsurf-extra-libdom--02.en.md) | 249 |
-| [libdom — dom/html/html_li_element.h … dom/html/html_tablecol_element.h](operators/document-dom--netsurf-extra-libdom--03.en.md) | 243 |
-| [libdom — dom/html/html_tablerow_element.h … dom/walk.h](operators/document-dom--netsurf-extra-libdom--04.en.md) | 56 |
+| [Documents and page structure](operators/document-dom--document.en.md) | 122 |
+| [Nodes and elements](operators/document-dom--nodes.en.md) | 153 |
+| [Forms and input controls](operators/document-dom--forms.en.md) | 141 |
+| [Tables](operators/document-dom--tables.en.md) | 103 |
+| [Links, images and embedded objects](operators/document-dom--links-media.en.md) | 197 |
 
 ### [HTML](operators/document-html.en.md)
 
-`document\html` · Operations: 70.
+`document\html` · Named operations: 70.
 
 ### [Images](operators/image.en.md)
 
-`image` · Operations: 655.
+`image` · Named operations: 655.
 
 | Section | Operations |
 | --- | ---: |
-| [stb](operators/image--base-stb.en.md) | 180 |
-| [cute_png](operators/image--bundles-extra-cute-png.en.md) | 16 |
-| [gifdec](operators/image--graphics-gifdec.en.md) | 6 |
-| [libspng](operators/image--graphics-libspng.en.md) | 64 |
-| [lodepng](operators/image--graphics-lodepng.en.md) | 76 |
-| [msf_gif](operators/image--graphics-msf-gif.en.md) | 7 |
-| [nanojpeg](operators/image--graphics-nanojpeg.en.md) | 8 |
-| [olive](operators/image--graphics-olive.en.md) | 23 |
-| [qoi](operators/image--graphics-qoi.en.md) | 4 |
-| [tjpgdec](operators/image--graphics-tjpgdec.en.md) | 2 |
-| [tpng](operators/image--graphics-tpng.en.md) | 1 |
-| [jo_gif](operators/image--media-jo-gif.en.md) | 3 |
-| [libwebp](operators/image--media-libwebp.en.md) | 148 |
-| [libnsbmp](operators/image--netsurf-extra-libnsbmp.en.md) | 9 |
-| [libnsgif](operators/image--netsurf-extra-libnsgif.en.md) | 14 |
-| [SDL3](operators/image--platform-extra-sdl3.en.md) | 94 |
+| [Decoding and reading](operators/image--decoding.en.md) | 114 |
+| [Colors, palettes and pixel formats](operators/image--colors.en.md) | 61 |
+| [Tiles, voxels and connectivity](operators/image--tiles.en.md) | 53 |
+| [Frames and animation](operators/image--animation.en.md) | 66 |
+| [Metadata and file chunks](operators/image--metadata.en.md) | 59 |
+| [Encoding and writing](operators/image--encoding.en.md) | 107 |
+| [Contexts, memory and diagnostics](operators/image--utilities.en.md) | 87 |
 
 ### [Barcodes](operators/image-barcode.en.md)
 
-`image\barcode` · Operations: 81.
+`image\barcode` · Named operations: 81.
 
 ### [Image capture](operators/image-capture.en.md)
 
-`image\capture` · Operations: 15.
+`image\capture` · Named operations: 15.
 
 ### [QR codes](operators/image-code.en.md)
 
-`image\code` · Operations: 24.
+`image\code` · Named operations: 24.
 
 ### [Graphics and GPU](operators/image-gpu.en.md)
 
-`image\gpu` · Operations: 4018.
+`image\gpu` · Named operations: 4018.
 
 | Section | Operations |
 | --- | ---: |
-| [Sokol — lmx_sokol_backend.h … sokol/sokol_log.h](operators/image-gpu--graphics-sokol--01.en.md) | 244 |
-| [Sokol — sokol/sokol_time.h … sokol/util/sokol_shape.h](operators/image-gpu--graphics-sokol--02.en.md) | 204 |
-| [SDL3 — SDL3/SDL_blendmode.h … SDL3/SDL_egl.h](operators/image-gpu--platform-extra-sdl3--01.en.md) | 158 |
-| [SDL3 — SDL3/SDL_gpu.h … SDL3/SDL_metal.h](operators/image-gpu--platform-extra-sdl3--02.en.md) | 100 |
-| [SDL3 — SDL3/SDL_opengl.h: glAccum … glMultiTexCoord2i](operators/image-gpu--platform-extra-sdl3--03.en.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl.h: glMultiTexCoord2iARB … glViewport](operators/image-gpu--platform-extra-sdl3--04.en.md) | 204 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glAccumxOES … glConvolutionParameterxOES](operators/image-gpu--platform-extra-sdl3--05.en.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glConvolutionParameterxvOES … glFragmentLightModelfSGIX](operators/image-gpu--platform-extra-sdl3--06.en.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glFragmentLightModelfvSGIX … glGetPathColorGenfvNV](operators/image-gpu--platform-extra-sdl3--07.en.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glGetPathColorGenivNV … glIglooInterfaceSGIX](operators/image-gpu--platform-extra-sdl3--08.en.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glImageTransformParameterfHP … glMultiTexParameterivEXT](operators/image-gpu--platform-extra-sdl3--09.en.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glMultiTexRenderbufferEXT … glProgramUniform2i64vNV](operators/image-gpu--platform-extra-sdl3--10.en.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glProgramUniform2iEXT … glSignalSemaphoreui64NVX](operators/image-gpu--platform-extra-sdl3--11.en.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glSignalVkFenceNV … glUniform2ui64vARB](operators/image-gpu--platform-extra-sdl3--12.en.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glUniform2ui64vNV … glVertexAttrib4fvARB](operators/image-gpu--platform-extra-sdl3--13.en.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glVertexAttrib4fvNV … glWindowPos3iv](operators/image-gpu--platform-extra-sdl3--14.en.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glWindowPos3ivARB … glWriteMaskEXT](operators/image-gpu--platform-extra-sdl3--15.en.md) | 18 |
-| [SDL3 — SDL3/SDL_opengles2_gl2ext.h: glActiveShaderProgramEXT … glWaitSyncAPPLE](operators/image-gpu--platform-extra-sdl3--16.en.md) | 231 |
-| [SDL3 — SDL3/SDL_render.h … SDL3/SDL_vulkan.h](operators/image-gpu--platform-extra-sdl3--17.en.md) | 109 |
+| [Devices, contexts and surfaces — 1](operators/image-gpu--context-01.en.md) | 300 |
+| [Devices, contexts and surfaces — 2](operators/image-gpu--context-02.en.md) | 20 |
+| [Buffers and data transfer](operators/image-gpu--buffers.en.md) | 176 |
+| [Textures, images and samplers — 1](operators/image-gpu--textures-01.en.md) | 300 |
+| [Textures, images and samplers — 2](operators/image-gpu--textures-02.en.md) | 300 |
+| [Textures, images and samplers — 3](operators/image-gpu--textures-03.en.md) | 63 |
+| [Shaders, programs and uniforms — 1](operators/image-gpu--shaders-01.en.md) | 300 |
+| [Shaders, programs and uniforms — 2](operators/image-gpu--shaders-02.en.md) | 259 |
+| [Vertices and attributes — 1](operators/image-gpu--vertices-01.en.md) | 300 |
+| [Vertices and attributes — 2](operators/image-gpu--vertices-02.en.md) | 284 |
+| [Framebuffers and render targets](operators/image-gpu--framebuffers.en.md) | 146 |
+| [Coordinates and transformations](operators/image-gpu--transforms.en.md) | 114 |
+| [Color, depth and raster state — 1](operators/image-gpu--raster-state-01.en.md) | 300 |
+| [Color, depth and raster state — 2](operators/image-gpu--raster-state-02.en.md) | 60 |
+| [Drawing and dispatch — 1](operators/image-gpu--drawing-01.en.md) | 300 |
+| [Drawing and dispatch — 2](operators/image-gpu--drawing-02.en.md) | 37 |
+| [Commands and graphics pipelines](operators/image-gpu--commands.en.md) | 148 |
+| [Pixel processing and convolution](operators/image-gpu--image-processing.en.md) | 78 |
+| [GPU synchronization](operators/image-gpu--synchronization.en.md) | 87 |
+| [State and result queries](operators/image-gpu--queries.en.md) | 162 |
+| [Diagnostics and implementation information](operators/image-gpu--diagnostics.en.md) | 60 |
 
 ### [Images in HDF5](operators/image-hdf5.en.md)
 
-`image\hdf5` · Operations: 12.
+`image\hdf5` · Named operations: 12.
 
 ### [Graphics scenes](operators/image-scene.en.md)
 
-`image\scene` · Operations: 42.
+`image\scene` · Named operations: 42.
 
 ### [Sprites](operators/image-sprite.en.md)
 
-`image\sprite` · Operations: 16.
+`image\sprite` · Named operations: 16.
 
 ### [SVG](operators/image-svg.en.md)
 
-`image\svg` · Operations: 3.
+`image\svg` · Named operations: 3.
 
 ### [TIFF](operators/image-tiff.en.md)
 
-`image\tiff` · Operations: 194.
+`image\tiff` · Named operations: 194.
 
 ### [Fonts](operators/text-font.en.md)
 
-`text\font` · Operations: 64.
+`text\font` · Named operations: 64.
 
 ### [User interfaces](operators/ui.en.md)
 
-`ui` · Operations: 702.
+`ui` · Named operations: 702.
 
 | Section | Operations |
 | --- | ---: |
-| [tinyfiledialogs](operators/ui--extras-tinyfiledialogs.en.md) | 24 |
-| [microui](operators/ui--graphics-microui.en.md) | 63 |
-| [Nuklear — nuklear/nuklear.h: nk__begin … nk_input_motion](operators/ui--graphics-nuklear--01.en.md) | 250 |
-| [Nuklear — nuklear/nuklear.h: nk_input_mouse_clicked … nk_tooltipfv](operators/ui--graphics-nuklear--02.en.md) | 250 |
-| [Nuklear — nuklear/nuklear.h: nk_tooltipfv_offset … nk_window_show_if](operators/ui--graphics-nuklear--03.en.md) | 67 |
-| [SDL3](operators/ui--platform-extra-sdl3.en.md) | 48 |
+| [Layout and sizing](operators/ui--layout.en.md) | 57 |
+| [Styles and colors](operators/ui--styles.en.md) | 68 |
+| [Text, fonts and editing](operators/ui--text.en.md) | 162 |
+| [Controls and widgets](operators/ui--widgets.en.md) | 84 |
+| [Drawing and draw lists](operators/ui--drawing.en.md) | 154 |
 
 ### [Windows](operators/ui-window.en.md)
 
-`ui\window` · Operations: 114.
+`ui\window` · Named operations: 114.
 
 ### [Video](operators/video.en.md)
 
-`video` · Operations: 251.
+`video` · Named operations: 251.
 
 <a id="theme-network"></a>
 ## Networking and cryptography
 
 ### [Cryptography](operators/crypto.en.md)
 
-`crypto` · Operations: 1610.
+`crypto` · Named operations: 1610.
 
 | Section | Operations |
 | --- | ---: |
-| [libsodium — sodium/core.h … sodium/crypto_generichash.h](operators/crypto--base-libsodium--01.en.md) | 248 |
-| [libsodium — sodium/crypto_generichash_blake2b.h … sodium/crypto_pwhash_scryptsalsa208sha256.h](operators/crypto--base-libsodium--02.en.md) | 247 |
-| [libsodium — sodium/crypto_scalarmult.h … sodium/utils.h](operators/crypto--base-libsodium--03.en.md) | 245 |
-| [Mbed TLS — mbedtls/aes.h … mbedtls/dhm.h](operators/crypto--base-mbedtls--01.en.md) | 245 |
-| [Mbed TLS — mbedtls/ecdh.h … mbedtls/pk.h](operators/crypto--base-mbedtls--02.en.md) | 249 |
-| [Mbed TLS — mbedtls/pkcs12.h … psa/crypto_compat.h](operators/crypto--base-mbedtls--03.en.md) | 244 |
-| [Mbed TLS — psa/crypto_extra.h … psa/crypto_values.h](operators/crypto--base-mbedtls--04.en.md) | 52 |
-| [APR-util](operators/crypto--platform-extra-apr-util.en.md) | 21 |
-| [monocypher](operators/crypto--systems-monocypher.en.md) | 59 |
+| [Passwords and key derivation](operators/crypto--passwords.en.md) | 191 |
+| [Key agreement](operators/crypto--key-exchange.en.md) | 93 |
+| [Asymmetric encryption and keys](operators/crypto--public-key.en.md) | 101 |
+| [Symmetric ciphers](operators/crypto--symmetric.en.md) | 216 |
+| [Authenticated encryption](operators/crypto--aead.en.md) | 166 |
+| [Message authentication](operators/crypto--mac.en.md) | 99 |
+| [Cryptographic hashes](operators/crypto--hashing.en.md) | 197 |
+| [Digital signatures](operators/crypto--signatures.en.md) | 137 |
+| [Elliptic curves](operators/crypto--elliptic-curves.en.md) | 78 |
+| [Encoding and parsing](operators/crypto--encoding.en.md) | 67 |
+| [Memory and secret clearing](operators/crypto--memory.en.md) | 54 |
+| [Configuration and diagnostics](operators/crypto--configuration.en.md) | 56 |
 
 ### [Certificates](operators/crypto-certificate.en.md)
 
-`crypto\certificate` · Operations: 77.
+`crypto\certificate` · Named operations: 77.
 
 ### [Network operations](operators/net.en.md)
 
-`net` · Operations: 868.
+`net` · Named operations: 868.
 
 | Section | Operations |
 | --- | ---: |
-| [curl](operators/net--base-curl.en.md) | 156 |
-| [Mbed TLS](operators/net--base-mbedtls.en.md) | 13 |
-| [cute_net](operators/net--bundles-extra-cute-net.en.md) | 42 |
-| [lwIP — lwip/acd.h … lwip/nd6.h](operators/net--control-extra-lwip--01.en.md) | 250 |
-| [lwIP — lwip/netbuf.h … lwip/timeouts.h](operators/net--control-extra-lwip--02.en.md) | 235 |
-| [lwIP — lwip/udp.h: udp_bind … udp_sendto_if_src_chksum](operators/net--control-extra-lwip--03.en.md) | 20 |
-| [APR](operators/net--platform-extra-apr.en.md) | 44 |
-| [APR-util](operators/net--platform-extra-apr-util.en.md) | 4 |
-| [dyad](operators/net--systems-dyad.en.md) | 29 |
-| [enet](operators/net--systems-enet.en.md) | 75 |
+| [Addresses and name resolution](operators/net--address.en.md) | 84 |
+| [Network interfaces and routing](operators/net--interfaces.en.md) | 125 |
+| [IP, ICMP and packets](operators/net--ip.en.md) | 77 |
+| [TCP connections](operators/net--tcp.en.md) | 71 |
+| [Sockets and connection operations](operators/net--sockets.en.md) | 130 |
+| [Peer communication](operators/net--peer.en.md) | 62 |
+| [Data transfers and requests](operators/net--http-transfer.en.md) | 166 |
+| [Buffers, timers and system services](operators/net--runtime.en.md) | 89 |
 
 ### [CAN](operators/net-can.en.md)
 
-`net\can` · Operations: 26.
+`net\can` · Named operations: 26.
 
 ### [Network service discovery](operators/net-discovery.en.md)
 
-`net\discovery` · Operations: 44.
+`net\discovery` · Named operations: 44.
 
 ### [DNS](operators/net-dns.en.md)
 
-`net\dns` · Operations: 139.
+`net\dns` · Named operations: 139.
 
 ### [Network events](operators/net-event.en.md)
 
-`net\event` · Operations: 479.
+`net\event` · Named operations: 479.
 
 | Section | Operations |
 | --- | ---: |
-| [libevent — event2/buffer.h … event2/event.h](operators/net-event--network-extra-libevent--01.en.md) | 250 |
-| [libevent — event2/event_compat.h … event2/util.h](operators/net-event--network-extra-libevent--02.en.md) | 211 |
-| [APR](operators/net-event--platform-extra-apr.en.md) | 18 |
+| [Event loop and handlers](operators/net-event--loop.en.md) | 134 |
+| [Buffers and stream I/O](operators/net-event--buffers.en.md) | 123 |
+| [Name resolution](operators/net-event--dns.en.md) | 61 |
+| [HTTP servers and requests](operators/net-event--http.en.md) | 107 |
 
 ### [HTTP](operators/net-http.en.md)
 
-`net\http` · Operations: 38.
+`net\http` · Named operations: 38.
 
 ### [Modbus](operators/net-modbus.en.md)
 
-`net\modbus` · Operations: 29.
+`net\modbus` · Named operations: 29.
 
 ### [MQTT](operators/net-mqtt.en.md)
 
-`net\mqtt` · Operations: 108.
+`net\mqtt` · Named operations: 108.
 
 ### [SSH](operators/net-ssh.en.md)
 
-`net\ssh` · Operations: 138.
+`net\ssh` · Named operations: 138.
 
 ### [TLS](operators/net-tls.en.md)
 
-`net\tls` · Operations: 160.
+`net\tls` · Named operations: 160.
 
 <a id="theme-system"></a>
 ## System, devices and tools
 
 ### [Error-correcting codes](operators/code-channel.en.md)
 
-`code\channel` · Operations: 42.
+`code\channel` · Named operations: 42.
 
 ### [Machine-code generation](operators/code-jit.en.md)
 
-`code\jit` · Operations: 96.
+`code\jit` · Named operations: 96.
 
 ### [Program testing](operators/code-test.en.md)
 
-`code\test` · Operations: 75.
+`code\test` · Named operations: 75.
 
 ### [Control systems](operators/control.en.md)
 
-`control` · Operations: 2.
+`control` · Named operations: 2.
 
 ### [Files and directories](operators/fs.en.md)
 
-`fs` · Operations: 264.
+`fs` · Named operations: 264.
 
 ### [Input and output](operators/io.en.md)
 
-`io` · Operations: 59.
+`io` · Named operations: 59.
+
+[Output and diagnostics](operators/io.en.md#base-output)
 
 ### [Devices](operators/io-device.en.md)
 
-`io\device` · Operations: 23.
+`io\device` · Named operations: 23.
 
 ### [Input devices](operators/io-input.en.md)
 
-`io\input` · Operations: 235.
+`io\input` · Named operations: 235.
 
 ### [Operating system](operators/os.en.md)
 
-`os` · Operations: 316.
+`os` · Named operations: 316.
 
 ### [Memory](operators/os-memory.en.md)
 
-`os\memory` · Operations: 158.
+`os\memory` · Named operations: 158.
 
 ### [Filesystem paths](operators/os-path.en.md)
 
-`os\path` · Operations: 42.
+`os\path` · Named operations: 42.
 
 ### [Threads and synchronization](operators/os-thread.en.md)
 
-`os\thread` · Operations: 327.
+`os\thread` · Named operations: 327.
+
+[L2 structural synchronization](operators/os-thread.en.md#base-synchronized)
 
 ### [Time](operators/os-time.en.md)
 
-`os\time` · Operations: 35.
+`os\time` · Named operations: 35.
 
 ### [Sensors](operators/sensor.en.md)
 
-`sensor` · Operations: 70.
+`sensor` · Named operations: 70.
 
 ### [Terminal](operators/ui-terminal.en.md)
 
-`ui\terminal` · Operations: 156.
+`ui\terminal` · Named operations: 156.
 
 <a id="c-adapter-use"></a>
-## Using C adapters
+<a id="adapter-use"></a>
+## Calling through adapters
 
-A C group lists its catalog names and native signatures. The adjacent LMX adapter specifies its LMX inputs and result. Use the library with its matching native profile and retain the owners of buffers, resources and callbacks for the required lifetime.
+An adapter defines the LMX arguments, result and ownership requirements for a native function. Each section links to its help, adapters and operation catalog; these files open in the same reader as source text.
 
-The examples are copied from the adapter help. A request parameter supplies a prepared CallRequest with the native arguments described next to the listing. Direct scalar adapters accept their declared arguments. Briefs from C headers and native fixture descriptions retain their original wording.
+The examples use a prepared CallRequest with the native arguments described beside the listing. Direct scalar adapters accept their declared arguments. Keep buffers, resources and callbacks alive for the required duration.
 
-[C-adapter contracts](../docs/core_catalog/CATALOG_FORMAT.ru.md) · [Examples and request layout](../docs/core_catalog/help/FORMAT.md) · [Standard-method catalog](../docs/core_catalog/core/inventory.lmx)
+[Adapter contracts](../docs/core_catalog/CATALOG_FORMAT.ru.md) · [Examples and request layout](../docs/core_catalog/help/FORMAT.md) · [Standard-method catalog](../docs/core_catalog/core/inventory.lmx)
 
 [Document catalog](catalog.en.md)

@@ -4,6 +4,18 @@
 
 Group: `text`.
 
+| LMX adapters | Help | Operation catalog |
+| --- | --- | --- |
+| [`base_stb.lm3`](../../docs/core_catalog/bindings/base_stb.lm3) | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
+| [`bundles_extra_ea_libc.lm3`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx) |
+| [`bundles_extra_gb.lm3`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
+| [`core_helpers_ryu.lm3`](../../docs/core_catalog/bindings/core_helpers_ryu.lm3) | [Help](../../docs/core_catalog/bindings/core_helpers_ryu.help.lmx) | [Catalog](../../docs/core_catalog/catalog/core_helpers_ryu.lmx) |
+| [`extras_tiny_regex_c.lm3`](../../docs/core_catalog/bindings/extras_tiny_regex_c.lm3) | [Help](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lmx) | [Catalog](../../docs/core_catalog/catalog/extras_tiny_regex_c.lmx) |
+| [`netsurf_extra_libwapcaplet.lm3`](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.lm3) | [Help](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lmx) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libwapcaplet.lmx) |
+| [`platform_extra_apr.lm3`](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
+| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| [`text_paths_utf8.lm3`](../../docs/core_catalog/bindings/text_paths_utf8.lm3) | [Help](../../docs/core_catalog/bindings/text_paths_utf8.help.lmx) | [Catalog](../../docs/core_catalog/catalog/text_paths_utf8.lmx) |
+
 ## Related groups
 
 - [Fonts](text-font.en.md) — `text\font`.
@@ -45,159 +57,67 @@ Group: `text`.
 
 [Complete method contracts](../../docs/core_catalog/core/inventory.lmx)
 
-## Libraries
+## Contents
 
-- [stb](#library-base-stb)
-- [Embedded Artistry libc](#library-bundles-extra-ea-libc)
-- [gb](#library-bundles-extra-gb)
-- [ryu](#library-core-helpers-ryu)
-- [tiny_regex_c](#library-extras-tiny-regex-c)
-- [libwapcaplet](#library-netsurf-extra-libwapcaplet)
-- [APR](#library-platform-extra-apr)
-- [SDL3](#library-platform-extra-sdl3)
-- [utf8](#library-text-paths-utf8)
+- [String buffers and sizes](#purpose-storage)
+- [Character classes and case](#purpose-classification)
+- [Comparison and search](#purpose-comparison)
+- [Copying, joining and editing](#purpose-editing)
+- [Splitting and parsing](#purpose-tokenization)
+- [Formatting and numeric conversion](#purpose-format)
+- [Encodings and Unicode](#purpose-encoding)
 
-<a id="library-base-stb"></a>
-## stb
+<a id="purpose-storage"></a>
+## String buffers and sizes
 
-A collection of image, text, geometry and support utilities with separate implementation macros. Each adapter must use the implementation and ownership rules of its particular header.
+- [`text\SDL_GUIDToString`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4967) — Get an ASCII string representation for a given SDL_GUID.
+- [`text\SDL_GetPreferredLocales`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5261) — Report the user's preferred locale.
+- [`text\SDL_StringToGUID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6046) — Convert a GUID string into a SDL_GUID structure.
+- [`text\SDL_strlen`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6357) — This works exactly like strlen() but doesn't require access to a C runtime.
+- [`text\SDL_strlwr`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6358) — Convert a string to lowercase.
+- [`text\SDL_strnlen`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6362) — This works exactly like strnlen() but doesn't require access to a C runtime.
+- [`text\SDL_strnstr`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6363) — Search a string, up to n bytes, for the first instance of a specific substring.
+- [`text\SDL_strpbrk`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6364) — Searches a string for the first occurrence of any character contained in a breakset, and returns a pointer from the string to that character.
+- [`text\SDL_strrev`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6366) — Reverse a string's contents.
+- [`text\SDL_strupr`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6376) — Convert a string to uppercase.
+- [`text\apr_cstr_atoui`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L293) — Parse the C string str into an unsigned 32 bit number, and return it in *n.
+- [`text\apr_cstr_atoui64`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L294) — Parse the C string str into an unsigned 64 bit number, and return it in *n.
+- [`text\apr_cstr_count_newlines`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L297)
+- [`text\apr_cstr_skip_prefix`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L301) — Skip the common prefix prefix from the C string str, and return a pointer to the next character after the prefix.
+- [`text\apr_filepath_name_get`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L400)
+- [`text\apr_off_t_toa`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L487) — create a string representation of an apr_off_t, allocated from a pool
+- [`text\apr_strfsize`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L763) — Format a binary size (magnitiudes are 2^10 rather than 10^3) from an apr_off_t, as bytes, K, M, T, etc, to a four character compacted human readable string.
+- [`text\gb_str_has_prefix`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L621)
+- [`text\gb_str_has_suffix`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L622)
+- [`text\gb_str_to_f32`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L623)
+- [`text\gb_str_to_f64`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L624)
+- [`text\gb_str_to_i64`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L625)
+- [`text\gb_str_to_u64`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L627)
+- [`text\gb_string_capacity`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L639)
+- [`text\gb_string_clear`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L640)
+- [`text\gb_string_free`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L642)
+- [`text\gb_string_length`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L643)
+- [`text\gb_string_make`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L644)
+- [`text\gb_string_make_length`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L645)
+- [`text\gb_string_make_reserve`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L646)
+- [`text\gb_string_set`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L648)
+- [`text\gb_strlen`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L652)
+- [`text\gb_strnlen`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L655)
+- [`text\gb_strrev`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L656)
+- [`text\lmx_ea_strcoll`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L101)
+- [`text\lmx_ea_strlen`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L104)
+- [`text\lmx_ea_strnlen`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L107)
+- [`text\lmx_ea_strnstr`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L108)
+- [`text\lmx_ea_strpbrk`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L109)
+- [`text\lwc_intern_string`](../../docs/core_catalog/catalog/netsurf_extra_libwapcaplet.lmx#L44)
+- [`text\lwc_iterate_strings`](../../docs/core_catalog/catalog/netsurf_extra_libwapcaplet.lmx#L46)
+- [`text\lwc_string_destroy`](../../docs/core_catalog/catalog/netsurf_extra_libwapcaplet.lmx#L52) — Destroy an unreffed lwc_string.
+- [`text\lwc_string_ref`](../../docs/core_catalog/catalog/netsurf_extra_libwapcaplet.lmx#L57)
 
-[Library help](../../docs/core_catalog/bindings/base_stb.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/base_stb.lm3) · [Operation catalog](../../docs/core_catalog/catalog/base_stb.lmx)
+<a id="example-capi_6ed903f5d6d05d4f"></a>
+### Example: `text\lwc_intern_string`
 
-### Operations
-
-The first column gives the catalog path; the declaration describes the C interface.
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`text\stbsp_set_separators`](../../third_party/lmx_c99_compact/vendor/stb/stb_sprintf.h#L214) | `extern void stbsp_set_separators ( char comma , char period )` |
-| [`text\stbsp_snprintf`](../../third_party/lmx_c99_compact/vendor/stb/stb_sprintf.h#L211) | `extern int stbsp_snprintf ( char * buf , int count , char const * fmt , ... ) __attribute__ ( ( format ( printf , 3 , 4 ) ) )` |
-| [`text\stbsp_sprintf`](../../third_party/lmx_c99_compact/vendor/stb/stb_sprintf.h#L210) | `extern int stbsp_sprintf ( char * buf , char const * fmt , ... ) __attribute__ ( ( format ( printf , 2 , 3 ) ) )` |
-| [`text\stbsp_vsnprintf`](../../third_party/lmx_c99_compact/vendor/stb/stb_sprintf.h#L209) | `extern int stbsp_vsnprintf ( char * buf , int count , char const * fmt , va_list va )` |
-| [`text\stbsp_vsprintf`](../../third_party/lmx_c99_compact/vendor/stb/stb_sprintf.h#L208) | `extern int stbsp_vsprintf ( char * buf , char const * fmt , va_list va )` |
-| [`text\stbsp_vsprintfcb`](../../third_party/lmx_c99_compact/vendor/stb/stb_sprintf.h#L213) | `extern int stbsp_vsprintfcb ( STBSP_SPRINTFCB * callback , void * user , char * buf , char const * fmt , va_list va )` |
-
-<a id="library-bundles-extra-ea-libc"></a>
-## Embedded Artistry libc
-
-Portable libc-style helpers behind the lmx_ea_ namespace, avoiding collisions with host libc exports. Each allocation, stream and formatting helper retains its specific ownership contract.
-
-[Library help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) · [Operation catalog](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx)
-
-### Operations
-
-The first column gives the catalog path; the declaration describes the C interface.
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`text\lmx_ea_isalnum`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L18) | `int lmx_ea_isalnum ( int ch )` |
-| [`text\lmx_ea_isalpha`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L19) | `int lmx_ea_isalpha ( int ch )` |
-| [`text\lmx_ea_isascii`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L20) | `int lmx_ea_isascii ( int ch )` |
-| [`text\lmx_ea_isblank`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L21) | `int lmx_ea_isblank ( int ch )` |
-| [`text\lmx_ea_iscntrl`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L22) | `int lmx_ea_iscntrl ( int ch )` |
-| [`text\lmx_ea_isdigit`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L23) | `int lmx_ea_isdigit ( int ch )` |
-| [`text\lmx_ea_isgraph`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L24) | `int lmx_ea_isgraph ( int ch )` |
-| [`text\lmx_ea_islower`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L25) | `int lmx_ea_islower ( int ch )` |
-| [`text\lmx_ea_isprint`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L26) | `int lmx_ea_isprint ( int ch )` |
-| [`text\lmx_ea_ispunct`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L27) | `int lmx_ea_ispunct ( int ch )` |
-| [`text\lmx_ea_isspace`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L28) | `int lmx_ea_isspace ( int ch )` |
-| [`text\lmx_ea_isupper`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L29) | `int lmx_ea_isupper ( int ch )` |
-| [`text\lmx_ea_isxdigit`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L30) | `int lmx_ea_isxdigit ( int ch )` |
-| [`text\lmx_ea_strchr`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L46) | `char * lmx_ea_strchr ( const char * s , int c )` |
-| [`text\lmx_ea_strchrnul`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L47) | `char * lmx_ea_strchrnul ( const char * s , int c )` |
-| [`text\lmx_ea_strcmp`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L43) | `int lmx_ea_strcmp ( const char * a , const char * b )` |
-| [`text\lmx_ea_strcoll`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L45) | `int lmx_ea_strcoll ( const char * a , const char * b )` |
-| [`text\lmx_ea_strcspn`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L52) | `size_t lmx_ea_strcspn ( const char * s , const char * reject )` |
-| [`text\lmx_ea_strdup`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L56) | `char * lmx_ea_strdup ( const char * s )` |
-| [`text\lmx_ea_strlen`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L41) | `size_t lmx_ea_strlen ( const char * s )` |
-| [`text\lmx_ea_strncmp`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L44) | `int lmx_ea_strncmp ( const char * a , const char * b , size_t n )` |
-| [`text\lmx_ea_strndup`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L57) | `char * lmx_ea_strndup ( const char * s , size_t n )` |
-| [`text\lmx_ea_strnlen`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L42) | `size_t lmx_ea_strnlen ( const char * s , size_t max_n )` |
-| [`text\lmx_ea_strnstr`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L50) | `char * lmx_ea_strnstr ( const char * s , const char * needle , size_t n )` |
-| [`text\lmx_ea_strpbrk`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L53) | `char * lmx_ea_strpbrk ( const char * s , const char * accept )` |
-| [`text\lmx_ea_strrchr`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L48) | `char * lmx_ea_strrchr ( const char * s , int c )` |
-| [`text\lmx_ea_strspn`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L51) | `size_t lmx_ea_strspn ( const char * s , const char * accept )` |
-| [`text\lmx_ea_strstr`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L49) | `char * lmx_ea_strstr ( const char * s , const char * needle )` |
-| [`text\lmx_ea_strtok`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L54) | `char * lmx_ea_strtok ( char * s , const char * delimiters )` |
-| [`text\lmx_ea_strtok_r`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L55) | `char * lmx_ea_strtok_r ( char * s , const char * delimiters , char * * state )` |
-| [`text\lmx_ea_strtoll`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L72) | `long long lmx_ea_strtoll ( const char * s , char * * end , int base )` |
-| [`text\lmx_ea_strtoull`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L73) | `unsigned long long lmx_ea_strtoull ( const char * s , char * * end , int base )` |
-| [`text\lmx_ea_toascii`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L31) | `int lmx_ea_toascii ( int ch )` |
-| [`text\lmx_ea_tolower`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L32) | `int lmx_ea_tolower ( int ch )` |
-| [`text\lmx_ea_toupper`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L33) | `int lmx_ea_toupper ( int ch )` |
-
-<a id="library-bundles-extra-gb"></a>
-## gb
-
-C utilities covering memory, strings, containers and platform services. Use the exact platform profile and each returned allocation owner.
-
-[Library help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) · [Operation catalog](../../docs/core_catalog/catalog/bundles_extra_gb.lmx)
-
-### Operations
-
-The first column gives the catalog path; the declaration describes the C interface.
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`text\gb_bprintf`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L2093) | `GB_DEF char * gb_bprintf ( char const * fmt , ... ) GB_PRINTF_ARGS ( 1 )` |
-| [`text\gb_bprintf_va`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L2094) | `GB_DEF char * gb_bprintf_va ( char const * fmt , va_list va )` |
-| [`text\gb_fprintf`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L2090) | `GB_DEF isize gb_fprintf ( gbFile * f , char const * fmt , ... ) GB_PRINTF_ARGS ( 2 )` |
-| [`text\gb_fprintf_va`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L2091) | `GB_DEF isize gb_fprintf_va ( gbFile * f , char const * fmt , va_list va )` |
-| [`text\gb_printf`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L2086) | `GB_DEF isize gb_printf ( char const * fmt , ... ) GB_PRINTF_ARGS ( 1 )` |
-| [`text\gb_printf_err`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L2088) | `GB_DEF isize gb_printf_err ( char const * fmt , ... ) GB_PRINTF_ARGS ( 1 )` |
-| [`text\gb_printf_err_va`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L2089) | `GB_DEF isize gb_printf_err_va ( char const * fmt , va_list va )` |
-| [`text\gb_printf_va`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L2087) | `GB_DEF isize gb_printf_va ( char const * fmt , va_list va )` |
-| [`text\gb_snprintf`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L2095) | `GB_DEF isize gb_snprintf ( char * str , isize n , char const * fmt , ... ) GB_PRINTF_ARGS ( 3 )` |
-| [`text\gb_snprintf_va`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L2096) | `GB_DEF isize gb_snprintf_va ( char * str , isize n , char const * fmt , va_list va )` |
-| [`text\gb_str_concat`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1384) | `GB_DEF void gb_str_concat ( char * dest , isize dest_len , char const * src_a , isize src_a_len , char const * src_b , isize src_b_len )` |
-| [`text\gb_str_has_prefix`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1378) | `GB_DEF b32 gb_str_has_prefix ( char const * str , char const * prefix )` |
-| [`text\gb_str_has_suffix`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1379) | `GB_DEF b32 gb_str_has_suffix ( char const * str , char const * suffix )` |
-| [`text\gb_str_to_f32`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1390) | `GB_DEF f32 gb_str_to_f32 ( char const * str , char * * end_ptr )` |
-| [`text\gb_str_to_f64`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1391) | `GB_DEF f64 gb_str_to_f64 ( char const * str , char * * end_ptr )` |
-| [`text\gb_str_to_i64`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1389) | `GB_DEF i64 gb_str_to_i64 ( char const * str , char * * end_ptr , i32 base )` |
-| [`text\gb_str_to_lower`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1363) | `GB_DEF void gb_str_to_lower ( char * str )` |
-| [`text\gb_str_to_u64`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1388) | `GB_DEF u64 gb_str_to_u64 ( char const * str , char * * end_ptr , i32 base )` |
-| [`text\gb_str_to_upper`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1364) | `GB_DEF void gb_str_to_upper ( char * str )` |
-| [`text\gb_strcmp`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1368) | `GB_DEF i32 gb_strcmp ( char const * s1 , char const * s2 )` |
-| [`text\gb_strcpy`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1370) | `GB_DEF char * gb_strcpy ( char * dest , char const * source )` |
-| [`text\gb_string_allocation_size`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1540) | `GB_DEF isize gb_string_allocation_size ( gbString const str )` |
-| [`text\gb_string_append`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1533) | `GB_DEF gbString gb_string_append ( gbString str , gbString const other )` |
-| [`text\gb_string_append_fmt`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1537) | `GB_DEF gbString gb_string_append_fmt ( gbString str , char const * fmt , ... )` |
-| [`text\gb_string_append_length`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1534) | `GB_DEF gbString gb_string_append_length ( gbString str , void const * other , isize num_bytes )` |
-| [`text\gb_string_append_rune`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1536) | `GB_DEF gbString gb_string_append_rune ( gbString str , Rune r )` |
-| [`text\gb_string_appendc`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1535) | `GB_DEF gbString gb_string_appendc ( gbString str , char const * other )` |
-| [`text\gb_string_are_equal`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1541) | `GB_DEF b32 gb_string_are_equal ( gbString const lhs , gbString const rhs )` |
-| [`text\gb_string_available_space`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1531) | `GB_DEF isize gb_string_available_space ( gbString const str )` |
-| [`text\gb_string_capacity`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1530) | `GB_DEF isize gb_string_capacity ( gbString const str )` |
-| [`text\gb_string_clear`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1532) | `GB_DEF void gb_string_clear ( gbString str )` |
-| [`text\gb_string_duplicate`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1528) | `GB_DEF gbString gb_string_duplicate ( gbAllocator a , gbString const str )` |
-| [`text\gb_string_free`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1527) | `GB_DEF void gb_string_free ( gbString str )` |
-| [`text\gb_string_length`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1529) | `GB_DEF isize gb_string_length ( gbString const str )` |
-| [`text\gb_string_make`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1525) | `GB_DEF gbString gb_string_make ( gbAllocator a , char const * str )` |
-| [`text\gb_string_make_length`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1526) | `GB_DEF gbString gb_string_make_length ( gbAllocator a , void const * str , isize num_bytes )` |
-| [`text\gb_string_make_reserve`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1524) | `GB_DEF gbString gb_string_make_reserve ( gbAllocator a , isize capacity )` |
-| [`text\gb_string_make_space_for`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1539) | `GB_DEF gbString gb_string_make_space_for ( gbString str , isize add_len )` |
-| [`text\gb_string_set`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1538) | `GB_DEF gbString gb_string_set ( gbString str , char const * cstr )` |
-| [`text\gb_string_trim`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1542) | `GB_DEF gbString gb_string_trim ( gbString str , char const * cut_set )` |
-| [`text\gb_string_trim_space`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1543) | `GB_DEF gbString gb_string_trim_space ( gbString str )` |
-| [`text\gb_strlcpy`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1372) | `GB_DEF isize gb_strlcpy ( char * dest , char const * source , isize len )` |
-| [`text\gb_strlen`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1366) | `GB_DEF isize gb_strlen ( char const * str )` |
-| [`text\gb_strncmp`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1369) | `GB_DEF i32 gb_strncmp ( char const * s1 , char const * s2 , isize len )` |
-| [`text\gb_strncpy`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1371) | `GB_DEF char * gb_strncpy ( char * dest , char const * source , isize len )` |
-| [`text\gb_strnlen`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1367) | `GB_DEF isize gb_strnlen ( char const * str , isize max_len )` |
-| [`text\gb_strrev`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1373) | `GB_DEF char * gb_strrev ( char * str )` |
-| [`text\gb_strtok`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L1376) | `GB_DEF char const * gb_strtok ( char * output , char const * src , char const * delimit )` |
-
-<a id="library-core-helpers-ryu"></a>
-## ryu
-
-Shortest round-trip binary-floating-point conversion plus fixed/exponential formatting. Buffered functions write to caller-owned storage and return the length without a terminating zero.
-
-[Library help](../../docs/core_catalog/bindings/core_helpers_ryu.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/core_helpers_ryu.lm3) · [Operation catalog](../../docs/core_catalog/catalog/core_helpers_ryu.lmx)
-
-### Example
-
-Format the double value 1 into scientific shortest-round-trip form.
+Intern the three ASCII bytes LMX and verify the stored byte length and content.
 
 ```lmx
 Examples:
@@ -208,47 +128,105 @@ Examples:
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_core_helpers_ryu\capi_03546f11cfae0158(request := activeRequest)
+            return: C99Calls_netsurf_extra_libwapcaplet\capi_6ed903f5d6d05d4f(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
 
 | Argument | Value and meaning |
 | --- | --- |
-| `f` | `1.0` — An exactly representable double value. |
-| `result` | A writable native char buffer with at least 25 bytes of capacity. |
+| `s` | Three readable ASCII bytes L,M,X. |
+| `slen` | `3` — Byte count; input need not include a terminal NUL. |
+| `ret` | Writable native lwc_string pointer slot initialized to null; retain the returned reference until checks finish. |
 
-The example check expects: `3`.
+Conditions of this example:
 
-[Example, result check and source references](../../docs/core_catalog/bindings/core_helpers_ryu.help.lmx)
+- Admit the lwc_error projection; check and release the returned reference with lwc_string_unref after use.
+- The intern table is shared state; follow the retained library ownership/concurrency contract rather than copying raw string pointers.
 
-### Operations
+The example check expects: `0`.
 
-The first column gives the catalog path; the declaration describes the C interface.
+[Example and result check](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lmx)
 
-| Operation | Reference and C signature |
-| --- | --- |
-| [`text\d2exp`](../../third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h#L40) | `char * d2exp ( double d , uint32_t precision )` |
-| [`text\d2exp_buffered`](../../third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h#L39) | `void d2exp_buffered ( double d , uint32_t precision , char * result )` |
-| [`text\d2exp_buffered_n`](../../third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h#L38) | `int d2exp_buffered_n ( double d , uint32_t precision , char * result )` |
-| [`text\d2fixed`](../../third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h#L36) | `char * d2fixed ( double d , uint32_t precision )` |
-| [`text\d2fixed_buffered`](../../third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h#L35) | `void d2fixed_buffered ( double d , uint32_t precision , char * result )` |
-| [`text\d2fixed_buffered_n`](../../third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h#L34) | `int d2fixed_buffered_n ( double d , uint32_t precision , char * result )` |
-| [`text\d2s`](../../third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h#L28) | `char * d2s ( double f )` |
-| [`text\d2s_buffered`](../../third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h#L27) | `void d2s_buffered ( double f , char * result )` |
-| [`text\d2s_buffered_n`](../../third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h#L26) | `int d2s_buffered_n ( double f , char * result )` |
-| [`text\f2s`](../../third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h#L32) | `char * f2s ( float f )` |
-| [`text\f2s_buffered`](../../third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h#L31) | `void f2s_buffered ( float f , char * result )` |
-| [`text\f2s_buffered_n`](../../third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h#L30) | `int f2s_buffered_n ( float f , char * result )` |
+<a id="purpose-classification"></a>
+## Character classes and case
 
-<a id="library-extras-tiny-regex-c"></a>
-## tiny_regex_c
+- [`text\SDL_isalnum`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6272) — Query if a character is alphabetic (a letter) or a number.
+- [`text\SDL_isalpha`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6273) — Query if a character is alphabetic (a letter).
+- [`text\SDL_isblank`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6274) — Report if a character is blank (a space or tab).
+- [`text\SDL_iscntrl`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6275) — Report if a character is a control character.
+- [`text\SDL_isdigit`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6276) — Report if a character is a numeric digit.
+- [`text\SDL_isgraph`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6277) — Report if a character is any "printable" except space.
+- [`text\SDL_islower`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6280) — Report if a character is lower case.
+- [`text\SDL_isprint`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6283) — Report if a character is "printable".
+- [`text\SDL_ispunct`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6284) — Report if a character is a punctuation mark.
+- [`text\SDL_isspace`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6285) — Report if a character is whitespace.
+- [`text\SDL_isupper`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6286) — Report if a character is upper case.
+- [`text\SDL_isxdigit`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6287) — Report if a character is a hexadecimal digit.
+- [`text\SDL_strcasestr`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6348) — Search a UTF-8 string for the first instance of a specific substring, case-insensitively.
+- [`text\SDL_tolower`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6380) — Convert low-ASCII English letters to lowercase.
+- [`text\SDL_toupper`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6381) — Convert low-ASCII English letters to uppercase.
+- [`text\apr_collapse_spaces`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L285) — Remove all whitespace from a string
+- [`text\gb_str_to_lower`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L626)
+- [`text\gb_str_to_upper`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L628)
+- [`text\gb_string_available_space`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L638)
+- [`text\gb_string_make_space_for`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L647)
+- [`text\lmx_ea_isalnum`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L57)
+- [`text\lmx_ea_isalpha`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L58)
+- [`text\lmx_ea_isascii`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L59)
+- [`text\lmx_ea_isblank`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L60)
+- [`text\lmx_ea_iscntrl`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L61)
+- [`text\lmx_ea_isdigit`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L62)
+- [`text\lmx_ea_isgraph`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L63)
+- [`text\lmx_ea_islower`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L64)
+- [`text\lmx_ea_isprint`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L65)
+- [`text\lmx_ea_ispunct`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L66)
+- [`text\lmx_ea_isspace`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L67)
+- [`text\lmx_ea_isupper`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L68)
+- [`text\lmx_ea_isxdigit`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L81)
+- [`text\lmx_ea_toascii`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L117)
+- [`text\lmx_ea_tolower`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L118)
+- [`text\lmx_ea_toupper`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L119)
+- [`text\lwc_string_caseless_hash_value`](../../docs/core_catalog/catalog/netsurf_extra_libwapcaplet.lmx#L48) — Retrieve a hash value for the caseless content of the string.
+- [`text\lwc_string_tolower`](../../docs/core_catalog/catalog/netsurf_extra_libwapcaplet.lmx#L58) — Optain a lowercased lwc_string from given lwc_string.
 
-Match a compact subset of regular expressions and report both the match position and length. Compilation uses shared static storage.
+<a id="purpose-comparison"></a>
+## Comparison and search
 
-[Library help](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/extras_tiny_regex_c.lm3) · [Operation catalog](../../docs/core_catalog/catalog/extras_tiny_regex_c.lmx)
+- [`text\SDL_strcasecmp`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6347) — Compare two null-terminated UTF-8 strings, case-insensitively.
+- [`text\SDL_strchr`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6349) — Search a string for the first instance of a specific byte.
+- [`text\SDL_strcmp`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6350) — Compare two null-terminated UTF-8 strings.
+- [`text\SDL_strncasecmp`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6359) — Compare two UTF-8 strings, case-insensitively, up to a number of bytes.
+- [`text\SDL_strncmp`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6360) — Compare two UTF-8 strings up to a number of bytes.
+- [`text\SDL_strrchr`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6365) — Search a string for the last instance of a specific byte.
+- [`text\SDL_strstr`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6367) — Search a string for the first instance of a specific substring.
+- [`text\apr_cstr_casecmp`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L295) — Perform a case-insensitive comparison of two strings atr1 and atr2, treating upper and lower case values of the 26 standard C/POSIX alphabetic characters as equivalent.
+- [`text\apr_cstr_casecmpn`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L296) — Perform a case-insensitive comparison of two strings atr1 and atr2, treating upper and lower case values of the 26 standard C/POSIX alphabetic characters as equivalent.
+- [`text\apr_cstr_match_glob_list`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L299)
+- [`text\apr_cstr_match_list`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L300)
+- [`text\apr_fnmatch`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L403) — Try to match the string to the given pattern, return APR_SUCCESS if match, else return APR_FNM_NOMATCH.
+- [`text\apr_fnmatch_test`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L404) — Determine if the given pattern is a regular expression.
+- [`text\apr_match_glob`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L477) — Find all files that match a specified pattern in a directory.
+- [`text\apr_strnatcasecmp`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L765) — Do a natural order comparison of two strings ignoring the case of the strings.
+- [`text\apr_strnatcmp`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L766) — Do a natural order comparison of two strings.
+- [`text\gb_strcmp`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L629)
+- [`text\gb_string_are_equal`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L637)
+- [`text\gb_strncmp`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L653)
+- [`text\lmx_ea_strchr`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L98)
+- [`text\lmx_ea_strchrnul`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L99)
+- [`text\lmx_ea_strcmp`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L100)
+- [`text\lmx_ea_strcspn`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L102)
+- [`text\lmx_ea_strncmp`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L105)
+- [`text\lmx_ea_strrchr`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L110)
+- [`text\lmx_ea_strspn`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L111)
+- [`text\lmx_ea_strstr`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L112)
+- [`text\lwc_string_caseless_isequal`](../../docs/core_catalog/catalog/netsurf_extra_libwapcaplet.lmx#L50) — Check if two interned strings are case-insensitively equal.
+- [`text\re_compile`](../../docs/core_catalog/catalog/extras_tiny_regex_c.lmx#L41)
+- [`text\re_match`](../../docs/core_catalog/catalog/extras_tiny_regex_c.lmx#L42)
+- [`text\re_matchp`](../../docs/core_catalog/catalog/extras_tiny_regex_c.lmx#L43)
 
-### Example
+<a id="example-capi_25f09bf8f4ed9160"></a>
+### Example: `text\re_match`
 
 Match a+ in caaab: the match begins at offset 1 and spans 3 bytes.
 
@@ -274,32 +252,154 @@ The prepared request contains these native arguments:
 
 Conditions of this example:
 
-- Serialize overlapping uses of this implementation or use separate isolated instances; re\_compile uses static storage.
+- Serialize overlapping uses of this implementation or use separate isolated instances; re_compile uses static storage.
 
 The example check expects: `1`.
 
-[Example, result check and source references](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lmx)
+[Example and result check](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lmx)
 
-### Operations
+<a id="purpose-editing"></a>
+## Copying, joining and editing
 
-The first column gives the catalog path; the declaration describes the C interface.
+- [`text\SDL_strdup`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6352) — Allocate a copy of a string.
+- [`text\SDL_strlcat`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6354)
+- [`text\SDL_strlcpy`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6356)
+- [`text\SDL_strndup`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6361) — Allocate a copy of a string, up to n characters.
+- [`text\apr_cpystrn`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L286) — When `dst_size > 0`, copy at most `dst_size - 1` bytes from `src` to `dst`, stopping at the first `NUL`, and NUL-terminate the result. When `dst_size == 0`, write nothing.
+- [`text\apr_cstr_split_append`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L303) — Like apr_cstr_split(), but append to existing array instead of creating a new one.
+- [`text\apr_pmemdup`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L549) — Duplicate a block of memory.
+- [`text\apr_pstrcat`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L653) — Concatenate multiple strings, allocating memory out a pool
+- [`text\apr_pstrcatv`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L654) — Concatenate multiple strings specified in a writev-style vector
+- [`text\apr_pstrdup`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L655) — duplicate a string into memory allocated out of a pool
+- [`text\apr_pstrmemdup`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L656) — Create a null-terminated string by making a copy of a sequence of characters and appending a null byte
+- [`text\apr_pstrndup`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L657) — Duplicate at most n characters of a string into memory allocated out of a pool; the new string will be NUL-terminated
+- [`text\gb_str_concat`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L620)
+- [`text\gb_strcpy`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L630)
+- [`text\gb_string_allocation_size`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L631)
+- [`text\gb_string_append`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L632)
+- [`text\gb_string_append_fmt`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L633)
+- [`text\gb_string_append_length`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L634)
+- [`text\gb_string_appendc`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L636)
+- [`text\gb_string_duplicate`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L641)
+- [`text\gb_string_trim`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L649)
+- [`text\gb_string_trim_space`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L650)
+- [`text\gb_strlcpy`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L651)
+- [`text\gb_strncpy`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L654)
+- [`text\lmx_ea_strdup`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L103)
+- [`text\lmx_ea_strndup`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L106)
+- [`text\lwc_intern_substring`](../../docs/core_catalog/catalog/netsurf_extra_libwapcaplet.lmx#L45)
 
-| Operation | Reference and C signature |
-| --- | --- |
-| [`text\re_compile`](../../third_party/lmx_c99_compact/vendor/tiny_regex_c/re.h#L50) | `re_t re_compile ( const char * pattern )` |
-| [`text\re_match`](../../third_party/lmx_c99_compact/vendor/tiny_regex_c/re.h#L58) | `int re_match ( const char * pattern , const char * text , int * matchlength )` |
-| [`text\re_matchp`](../../third_party/lmx_c99_compact/vendor/tiny_regex_c/re.h#L54) | `int re_matchp ( re_t pattern , const char * text , int * matchlength )` |
+<a id="purpose-tokenization"></a>
+## Splitting and parsing
 
-<a id="library-netsurf-extra-libwapcaplet"></a>
-## libwapcaplet
+- [`text\apr_cstr_split`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L302) — Divide input into substrings, interpreting any char from sep as a token separator.
+- [`text\apr_cstr_tokenize`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L306) — Get the next token from *str interpreting any char from sep as a token separator.
+- [`text\apr_escape_echo`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L334) — Escape control characters in a string, as performed by the shell's 'echo' command.
+- [`text\apr_escape_entity`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L335) — Apply entity encoding to a string.
+- [`text\apr_escape_hex`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L336) — Convert binary data to a hex encoding.
+- [`text\apr_escape_ldap`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L337) — Apply LDAP escaping to binary data.
+- [`text\apr_escape_path`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L338) — Converts an OS path to a URL, in an OS dependent way, as defined in RFC1808.
+- [`text\apr_escape_path_segment`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L339) — Escape a path segment, as defined in RFC1808.
+- [`text\apr_escape_shell`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L340) — Perform shell escaping on the provided string.
+- [`text\apr_escape_urlencoded`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L341) — Urlencode a string, as defined in
+- [`text\apr_getopt`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L410) — Parse the options initialized by apr_getopt_init().
+- [`text\apr_getopt_init`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L412) — Initialize the arguments for parsing by apr_getopt().
+- [`text\apr_getopt_long`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L413) — Parse the options initialized by apr_getopt_init(), accepting long options beginning with "--" in addition to single-character options beginning with "-".
+- [`text\apr_password_get`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L524) — Display a prompt and read in the password from stdin.
+- [`text\apr_pescape_echo`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L541) — Escape control characters in a string, as performed by the shell's 'echo' command, and return the results from a pool.
+- [`text\apr_pescape_entity`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L542) — Apply entity encoding to a string, returning the result from a pool.
+- [`text\apr_pescape_hex`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L543) — Convert binary data to a hex encoding, and return the results from a pool.
+- [`text\apr_pescape_ldap`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L544) — Apply LDAP escaping to binary data, and return the results from a pool.
+- [`text\apr_pescape_path`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L545) — Converts an OS path to a URL, in an OS dependent way, as defined in RFC1808, returning the result from a pool.
+- [`text\apr_pescape_path_segment`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L546) — Escape a path segment, as defined in RFC1808, returning the result from a pool.
+- [`text\apr_pescape_shell`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L547) — Perform shell escaping on the provided string, returning the result from the pool.
+- [`text\apr_pescape_urlencoded`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L548) — Urlencode a string, as defined in returning the result from a pool.
+- [`text\apr_punescape_entity`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L658) — Decodes html entities or numeric character references in a string.
+- [`text\apr_punescape_hex`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L659) — Convert hex encoding to binary data, and return the results from a pool.
+- [`text\apr_punescape_url`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L660) — Unescapes a URL, leaving reserved characters intact, returning the result from a pool.
+- [`text\apr_tokenize_to_argv`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L848) — Convert the arguments to a program from one string to an array of strings terminated by a NULL pointer
+- [`text\apr_unescape_entity`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L857) — Decodes html entities or numeric character references in a string.
+- [`text\apr_unescape_hex`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L858) — Convert hex encoded string to binary data.
+- [`text\apr_unescape_url`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L859) — Unescapes a URL, leaving reserved characters intact.
 
-Intern byte strings in a shared reference-counted table so equal strings can share identity.
+<a id="purpose-format"></a>
+## Formatting and numeric conversion
 
-[Library help](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.lm3) · [Operation catalog](../../docs/core_catalog/catalog/netsurf_extra_libwapcaplet.lmx)
+- [`text\SDL_asprintf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6196) — This works exactly like asprintf() but doesn't require access to a C runtime.
+- [`text\SDL_atof`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6205) — Parse a `double` from a string.
+- [`text\SDL_atoi`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6206) — Parse an `int` from a string.
+- [`text\SDL_itoa`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6288) — Convert an integer into a string.
+- [`text\SDL_lltoa`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6289) — Convert a long long integer into a string.
+- [`text\SDL_ltoa`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6296) — Convert a long integer into a string.
+- [`text\SDL_snprintf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6339) — This works exactly like snprintf() but doesn't require access to a C runtime.
+- [`text\SDL_sscanf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6343) — This works exactly like sscanf() but doesn't require access to a C runtime.
+- [`text\SDL_strtod`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6368) — Parse a `double` from a string.
+- [`text\SDL_strtok_r`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6370) — This works exactly like strtok_r() but doesn't require access to a C runtime.
+- [`text\SDL_strtol`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6372) — Parse a `long` from a string.
+- [`text\SDL_strtoll`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6373) — Parse a `long long` from a string.
+- [`text\SDL_strtoul`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6374) — Parse an `unsigned long` from a string.
+- [`text\SDL_strtoull`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6375) — Parse an `unsigned long long` from a string.
+- [`text\SDL_swprintf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6377) — This works exactly like swprintf() but doesn't require access to a C runtime.
+- [`text\SDL_uitoa`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6384) — Convert an unsigned integer into a string.
+- [`text\SDL_ulltoa`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6385) — Convert an unsigned long long integer into a string.
+- [`text\SDL_ultoa`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6386) — Convert an unsigned long integer into a string.
+- [`text\SDL_vasprintf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6391) — This works exactly like vasprintf() but doesn't require access to a C runtime.
+- [`text\SDL_vsnprintf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6392) — This works exactly like vsnprintf() but doesn't require access to a C runtime.
+- [`text\SDL_vsscanf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6393) — This works exactly like vsscanf() but doesn't require access to a C runtime.
+- [`text\SDL_vswprintf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6394) — This works exactly like vswprintf() but doesn't require access to a C runtime.
+- [`text\apr_atoi64`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L264) — parse a base-10 numeric string into a 64-bit numeric value.
+- [`text\apr_cstr_atoi`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L291) — Parse the C string str into a 32 bit number, and return it in *n.
+- [`text\apr_cstr_atoi64`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L292) — Parse the C string str into a 64 bit number, and return it in *n.
+- [`text\apr_cstr_strtoi64`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L304) — Parse the C string str into a 64 bit number, and return it in *n.
+- [`text\apr_cstr_strtoui64`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L305) — Parse the C string str into an unsigned 64 bit number, and return it in *n.
+- [`text\apr_itoa`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L474) — create a string representation of an int, allocated from a pool
+- [`text\apr_ltoa`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L476) — create a string representation of a long, allocated from a pool
+- [`text\apr_psprintf`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L652) — printf-style style printing routine.
+- [`text\apr_pvsprintf`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L661) — printf-style style printing routine.
+- [`text\apr_snprintf`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L727) — snprintf routine based on apr_vformatter.
+- [`text\apr_strtoff`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L767) — Convert a numeric string into an apr_off_t numeric value.
+- [`text\apr_strtoi64`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L768) — parse a numeric string into a 64-bit numeric value
+- [`text\apr_strtok`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L769) — Split a string into separate null-terminated tokens.
+- [`text\apr_vformatter`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L862)
+- [`text\apr_vsnprintf`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L863) — vsnprintf routine based on apr_vformatter.
+- [`text\d2exp`](../../docs/core_catalog/catalog/core_helpers_ryu.lmx#L41)
+- [`text\d2exp_buffered`](../../docs/core_catalog/catalog/core_helpers_ryu.lmx#L42)
+- [`text\d2exp_buffered_n`](../../docs/core_catalog/catalog/core_helpers_ryu.lmx#L43)
+- [`text\d2fixed`](../../docs/core_catalog/catalog/core_helpers_ryu.lmx#L44)
+- [`text\d2fixed_buffered`](../../docs/core_catalog/catalog/core_helpers_ryu.lmx#L45)
+- [`text\d2fixed_buffered_n`](../../docs/core_catalog/catalog/core_helpers_ryu.lmx#L46)
+- [`text\d2s`](../../docs/core_catalog/catalog/core_helpers_ryu.lmx#L47)
+- [`text\d2s_buffered`](../../docs/core_catalog/catalog/core_helpers_ryu.lmx#L48)
+- [`text\d2s_buffered_n`](../../docs/core_catalog/catalog/core_helpers_ryu.lmx#L49)
+- [`text\f2s`](../../docs/core_catalog/catalog/core_helpers_ryu.lmx#L50)
+- [`text\f2s_buffered`](../../docs/core_catalog/catalog/core_helpers_ryu.lmx#L51)
+- [`text\f2s_buffered_n`](../../docs/core_catalog/catalog/core_helpers_ryu.lmx#L52)
+- [`text\gb_bprintf`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L424)
+- [`text\gb_bprintf_va`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L425)
+- [`text\gb_fprintf`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L492)
+- [`text\gb_fprintf_va`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L493)
+- [`text\gb_printf`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L578)
+- [`text\gb_printf_err`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L579)
+- [`text\gb_printf_err_va`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L580)
+- [`text\gb_printf_va`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L581)
+- [`text\gb_snprintf`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L615)
+- [`text\gb_snprintf_va`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L616)
+- [`text\gb_strtok`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L657)
+- [`text\lmx_ea_strtok`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L113)
+- [`text\lmx_ea_strtok_r`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L114)
+- [`text\lmx_ea_strtoll`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L115)
+- [`text\lmx_ea_strtoull`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L116)
+- [`text\stbsp_set_separators`](../../docs/core_catalog/catalog/base_stb.lmx#L1499)
+- [`text\stbsp_snprintf`](../../docs/core_catalog/catalog/base_stb.lmx#L1500)
+- [`text\stbsp_sprintf`](../../docs/core_catalog/catalog/base_stb.lmx#L1501)
+- [`text\stbsp_vsnprintf`](../../docs/core_catalog/catalog/base_stb.lmx#L1502)
+- [`text\stbsp_vsprintf`](../../docs/core_catalog/catalog/base_stb.lmx#L1503)
+- [`text\stbsp_vsprintfcb`](../../docs/core_catalog/catalog/base_stb.lmx#L1504)
 
-### Example
+<a id="example-capi_03546f11cfae0158"></a>
+### Example: `text\d2s_buffered_n`
 
-Intern the three ASCII bytes LMX and verify the stored byte length and content.
+Format the double value 1 into scientific shortest-round-trip form.
 
 ```lmx
 Examples:
@@ -310,243 +410,67 @@ Examples:
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_netsurf_extra_libwapcaplet\capi_6ed903f5d6d05d4f(request := activeRequest)
+            return: C99Calls_core_helpers_ryu\capi_03546f11cfae0158(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
 
 | Argument | Value and meaning |
 | --- | --- |
-| `s` | Three readable ASCII bytes L,M,X. |
-| `slen` | `3` — Byte count; input need not include a terminal NUL. |
-| `ret` | Writable native lwc\_string pointer slot initialized to null; retain the returned reference until checks finish. |
+| `f` | `1.0` — An exactly representable double value. |
+| `result` | A writable native char buffer with at least 25 bytes of capacity. |
 
-Conditions of this example:
+The example check expects: `3`.
 
-- Admit the lwc\_error projection; check and release the returned reference with lwc\_string\_unref after use.
-- The intern table is shared state; follow the retained library ownership/concurrency contract rather than copying raw string pointers.
+[Example and result check](../../docs/core_catalog/bindings/core_helpers_ryu.help.lmx)
 
-The example check expects: `0`.
+<a id="purpose-encoding"></a>
+## Encodings and Unicode
 
-[Example, result check and source references](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lmx)
+- [`text\gb_string_append_rune`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L635)
+- [`text\utf8casecmp`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L46)
+- [`text\utf8casestr`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L47)
+- [`text\utf8cat`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L48)
+- [`text\utf8catcodepoint`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L49)
+- [`text\utf8chr`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L50)
+- [`text\utf8cmp`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L51)
+- [`text\utf8codepoint`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L52)
+- [`text\utf8codepointcalcsize`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L53)
+- [`text\utf8codepointsize`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L54)
+- [`text\utf8coll`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L55)
+- [`text\utf8cpy`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L56)
+- [`text\utf8cspn`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L57)
+- [`text\utf8dup`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L58)
+- [`text\utf8dup_ex`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L59)
+- [`text\utf8fry`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L60)
+- [`text\utf8islower`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L61)
+- [`text\utf8isupper`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L62)
+- [`text\utf8len`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L63)
+- [`text\utf8lwr`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L64)
+- [`text\utf8lwrcodepoint`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L65)
+- [`text\utf8makevalid`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L66)
+- [`text\utf8ncasecmp`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L67)
+- [`text\utf8ncat`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L68)
+- [`text\utf8ncmp`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L69)
+- [`text\utf8ncpy`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L70)
+- [`text\utf8ndup`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L71)
+- [`text\utf8ndup_ex`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L72)
+- [`text\utf8nlen`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L73)
+- [`text\utf8nsize_lazy`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L74)
+- [`text\utf8nvalid`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L75)
+- [`text\utf8pbrk`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L76)
+- [`text\utf8rchr`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L77)
+- [`text\utf8rcodepoint`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L78)
+- [`text\utf8size`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L79)
+- [`text\utf8size_lazy`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L80)
+- [`text\utf8spn`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L81)
+- [`text\utf8str`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L82)
+- [`text\utf8upr`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L83)
+- [`text\utf8uprcodepoint`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L84)
+- [`text\utf8valid`](../../docs/core_catalog/catalog/text_paths_utf8.lmx#L85)
 
-### Operations
-
-The first column gives the catalog path; the declaration describes the C interface.
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`text\lwc_intern_string`](../../third_party/lmx_c99_compact/vendor/libwapcaplet/include/libwapcaplet/libwapcaplet.h#L90) | `extern lwc_error lwc_intern_string ( const char * s , size_t slen , lwc_string * * ret )` |
-| [`text\lwc_intern_substring`](../../third_party/lmx_c99_compact/vendor/libwapcaplet/include/libwapcaplet/libwapcaplet.h#L105) | `extern lwc_error lwc_intern_substring ( lwc_string * str , size_t ssoffset , size_t sslen , lwc_string * * ret )` |
-| [`text\lwc_iterate_strings`](../../third_party/lmx_c99_compact/vendor/libwapcaplet/include/libwapcaplet/libwapcaplet.h#L333) | `extern void lwc_iterate_strings ( lwc_iteration_callback_fn cb , void * pw )` |
-| [`text\lwc_string_caseless_hash_value`](../../third_party/lmx_c99_compact/vendor/libwapcaplet/include/libwapcaplet/libwapcaplet.h#L308) | Retrieve a hash value for the caseless content of the string. `static inline lwc_error lwc_string_caseless_hash_value ( lwc_string * str , lwc_hash * hash )` |
-| [`text\lwc_string_caseless_isequal`](../../third_party/lmx_c99_compact/vendor/libwapcaplet/include/libwapcaplet/libwapcaplet.h#L243) | Check if two interned strings are case-insensitively equal. `static inline lwc_error lwc_string_caseless_isequal ( lwc_string * str1 , lwc_string * str2 , bool * ret )` |
-| [`text\lwc_string_destroy`](../../third_party/lmx_c99_compact/vendor/libwapcaplet/include/libwapcaplet/libwapcaplet.h#L177) | Destroy an unreffed lwc\_string. `extern void lwc_string_destroy ( lwc_string * str )` |
-| [`text\lwc_string_ref`](../../third_party/lmx_c99_compact/vendor/libwapcaplet/include/libwapcaplet/libwapcaplet.h#L140) | `static inline lwc_string * lwc_string_ref ( lwc_string * str )` |
-| [`text\lwc_string_tolower`](../../third_party/lmx_c99_compact/vendor/libwapcaplet/include/libwapcaplet/libwapcaplet.h#L117) | Optain a lowercased lwc\_string from given lwc\_string. `extern lwc_error lwc_string_tolower ( lwc_string * str , lwc_string * * ret )` |
-
-<a id="library-platform-extra-apr"></a>
-## APR
-
-Apache Portable Runtime provides pools, collections and operating-system abstractions. Hash tables belong to a pool.
-
-[Library help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/platform_extra_apr.lm3) · [Operation catalog](../../docs/core_catalog/catalog/platform_extra_apr.lmx)
-
-### Operations
-
-The first column gives the catalog path; the declaration describes the C interface.
-
-#### `apr_cstr.h`
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`text\apr_cstr_atoi`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L223) | Parse the C string str into a 32 bit number, and return it in \*n. `APR_DECLARE ( apr_status_t ) apr_cstr_atoi ( int * n , const char * str )` |
-| [`text\apr_cstr_atoi64`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L212) | Parse the C string str into a 64 bit number, and return it in \*n. `APR_DECLARE ( apr_status_t ) apr_cstr_atoi64 ( apr_int64_t * n , const char * str )` |
-| [`text\apr_cstr_atoui`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L274) | Parse the C string str into an unsigned 32 bit number, and return it in \*n. `APR_DECLARE ( apr_status_t ) apr_cstr_atoui ( unsigned int * n , const char * str )` |
-| [`text\apr_cstr_atoui64`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L262) | Parse the C string str into an unsigned 64 bit number, and return it in \*n. `APR_DECLARE ( apr_status_t ) apr_cstr_atoui64 ( apr_uint64_t * n , const char * str )` |
-| [`text\apr_cstr_casecmp`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L161) | Perform a case-insensitive comparison of two strings atr1 and atr2, treating upper and lower case values of the 26 standard C/POSIX alphabetic characters as equivalent. `APR_DECLARE ( int ) apr_cstr_casecmp ( const char * str1 , const char * str2 )` |
-| [`text\apr_cstr_casecmpn`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L175) | Perform a case-insensitive comparison of two strings atr1 and atr2, treating upper and lower case values of the 26 standard C/POSIX alphabetic characters as equivalent. `APR_DECLARE ( int ) apr_cstr_casecmpn ( const char * str1 , const char * str2 , apr_size_t n )` |
-| [`text\apr_cstr_count_newlines`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L133) | `APR_DECLARE ( int ) apr_cstr_count_newlines ( const char * msg )` |
-| [`text\apr_cstr_match_glob_list`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L104) | `APR_DECLARE ( int ) apr_cstr_match_glob_list ( const char * str , const apr_array_header_t * list )` |
-| [`text\apr_cstr_match_list`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L111) | `APR_DECLARE ( int ) apr_cstr_match_list ( const char * str , const apr_array_header_t * list )` |
-| [`text\apr_cstr_skip_prefix`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L283) | Skip the common prefix prefix from the C string str, and return a pointer to the next character after the prefix. `APR_DECLARE ( const char * ) apr_cstr_skip_prefix ( const char * str , const char * prefix )` |
-| [`text\apr_cstr_split`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L81) | Divide input into substrings, interpreting any char from sep as a token separator. `APR_DECLARE ( apr_array_header_t * ) apr_cstr_split ( const char * input , const char * sep_chars , int chop_whitespace , apr_pool_t * pool )` |
-| [`text\apr_cstr_split_append`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L92) | Like apr\_cstr\_split(), but append to existing array instead of creating a new one. `APR_DECLARE ( void ) apr_cstr_split_append ( apr_array_header_t * array , const char * input , const char * sep_chars , int chop_whitespace , apr_pool_t * pool )` |
-| [`text\apr_cstr_strtoi64`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L198) | Parse the C string str into a 64 bit number, and return it in \*n. `APR_DECLARE ( apr_status_t ) apr_cstr_strtoi64 ( apr_int64_t * n , const char * str , apr_int64_t minval , apr_int64_t maxval , int base )` |
-| [`text\apr_cstr_strtoui64`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L247) | Parse the C string str into an unsigned 64 bit number, and return it in \*n. `APR_DECLARE ( apr_status_t ) apr_cstr_strtoui64 ( apr_uint64_t * n , const char * str , apr_uint64_t minval , apr_uint64_t maxval , int base )` |
-| [`text\apr_cstr_tokenize`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L125) | Get the next token from \*str interpreting any char from sep as a token separator. `APR_DECLARE ( char * ) apr_cstr_tokenize ( const char * sep , char * * str )` |
-
-#### `apr_escape.h`
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`text\apr_escape_echo`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L322) | Escape control characters in a string, as performed by the shell's 'echo' command. `APR_DECLARE ( apr_status_t ) apr_escape_echo ( char * escaped , const char * str , apr_ssize_t slen , int quote , apr_size_t * len )` |
-| [`text\apr_escape_entity`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L253) | Apply entity encoding to a string. `APR_DECLARE ( apr_status_t ) apr_escape_entity ( char * escaped , const char * str , apr_ssize_t slen , int toasc , apr_size_t * len )` |
-| [`text\apr_escape_hex`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L354) | Convert binary data to a hex encoding. `APR_DECLARE ( apr_status_t ) apr_escape_hex ( char * dest , const void * src , apr_size_t srclen , int colon , apr_size_t * len )` |
-| [`text\apr_escape_ldap`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L408) | Apply LDAP escaping to binary data. `APR_DECLARE ( apr_status_t ) apr_escape_ldap ( char * dest , const void * src , apr_ssize_t srclen , int flags , apr_size_t * len )` |
-| [`text\apr_escape_path`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L187) | Converts an OS path to a URL, in an OS dependent way, as defined in RFC1808. `APR_DECLARE ( apr_status_t ) apr_escape_path ( char * escaped , const char * path , apr_ssize_t slen , int partial , apr_size_t * len )` |
-| [`text\apr_escape_path_segment`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L154) | Escape a path segment, as defined in RFC1808. `APR_DECLARE ( apr_status_t ) apr_escape_path_segment ( char * escaped , const char * str , apr_ssize_t slen , apr_size_t * len )` |
-| [`text\apr_escape_shell`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L85) | Perform shell escaping on the provided string. `APR_DECLARE ( apr_status_t ) apr_escape_shell ( char * escaped , const char * str , apr_ssize_t slen , apr_size_t * len )` |
-| [`text\apr_escape_urlencoded`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L222) | Urlencode a string, as defined in http://www.w3.org/TR/html401/interact/forms.html#h-17.13.4.1. `APR_DECLARE ( apr_status_t ) apr_escape_urlencoded ( char * escaped , const char * str , apr_ssize_t slen , apr_size_t * len )` |
-| [`text\apr_pescape_echo`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L342) | Escape control characters in a string, as performed by the shell's 'echo' command, and return the results from a pool. `APR_DECLARE ( const char * ) apr_pescape_echo ( apr_pool_t * p , const char * str , int quote )` |
-| [`text\apr_pescape_entity`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L267) | Apply entity encoding to a string, returning the result from a pool. `APR_DECLARE ( const char * ) apr_pescape_entity ( apr_pool_t * p , const char * str , int toasc ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`text\apr_pescape_hex`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L367) | Convert binary data to a hex encoding, and return the results from a pool. `APR_DECLARE ( const char * ) apr_pescape_hex ( apr_pool_t * p , const void * src , apr_size_t slen , int colon ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`text\apr_pescape_ldap`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L423) | Apply LDAP escaping to binary data, and return the results from a pool. `APR_DECLARE ( const char * ) apr_pescape_ldap ( apr_pool_t * p , const void * src , apr_ssize_t slen , int flags ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`text\apr_pescape_path`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L208) | Converts an OS path to a URL, in an OS dependent way, as defined in RFC1808, returning the result from a pool. `APR_DECLARE ( const char * ) apr_pescape_path ( apr_pool_t * p , const char * str , int partial ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`text\apr_pescape_path_segment`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L165) | Escape a path segment, as defined in RFC1808, returning the result from a pool. `APR_DECLARE ( const char * ) apr_pescape_path_segment ( apr_pool_t * p , const char * str ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`text\apr_pescape_shell`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L100) | Perform shell escaping on the provided string, returning the result from the pool. `APR_DECLARE ( const char * ) apr_pescape_shell ( apr_pool_t * p , const char * str ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`text\apr_pescape_urlencoded`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L234) | Urlencode a string, as defined in http://www.w3.org/TR/html401/interact/forms.html#h-17.13.4.1, returning the result from a pool. `APR_DECLARE ( const char * ) apr_pescape_urlencoded ( apr_pool_t * p , const char * str ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`text\apr_punescape_entity`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L300) | Decodes html entities or numeric character references in a string. `APR_DECLARE ( const char * ) apr_punescape_entity ( apr_pool_t * p , const char * str ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`text\apr_punescape_hex`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L394) | Convert hex encoding to binary data, and return the results from a pool. `APR_DECLARE ( const void * ) apr_punescape_hex ( apr_pool_t * p , const char * str , int colon , apr_size_t * len )` |
-| [`text\apr_punescape_url`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L140) | Unescapes a URL, leaving reserved characters intact, returning the result from a pool. `APR_DECLARE ( const char * ) apr_punescape_url ( apr_pool_t * p , const char * url , const char * forbid , const char * reserved , int plus ) __attribute__ ( ( nonnull ( 1 ) ) )` |
-| [`text\apr_unescape_entity`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L285) | Decodes html entities or numeric character references in a string. `APR_DECLARE ( apr_status_t ) apr_unescape_entity ( char * unescaped , const char * str , apr_ssize_t slen , apr_size_t * len )` |
-| [`text\apr_unescape_hex`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L380) | Convert hex encoded string to binary data. `APR_DECLARE ( apr_status_t ) apr_unescape_hex ( void * dest , const char * str , apr_ssize_t slen , int colon , apr_size_t * len )` |
-| [`text\apr_unescape_url`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L120) | Unescapes a URL, leaving reserved characters intact. `APR_DECLARE ( apr_status_t ) apr_unescape_url ( char * escaped , const char * url , apr_ssize_t slen , const char * forbid , const char * reserved , int plus , apr_size_t * len )` |
-
-#### `apr_fnmatch.h`
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`text\apr_fnmatch`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_fnmatch.h#L120) | Try to match the string to the given pattern, return APR\_SUCCESS if match, else return APR\_FNM\_NOMATCH. `APR_DECLARE ( apr_status_t ) apr_fnmatch ( const char * pattern , const char * strings , int flags )` |
-| [`text\apr_fnmatch_test`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_fnmatch.h#L128) | Determine if the given pattern is a regular expression. `APR_DECLARE ( int ) apr_fnmatch_test ( const char * pattern )` |
-| [`text\apr_match_glob`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_fnmatch.h#L143) | Find all files that match a specified pattern in a directory. `APR_DECLARE ( apr_status_t ) apr_match_glob ( const char * dir_pattern , apr_array_header_t * * result , apr_pool_t * p )` |
-
-#### `apr_getopt.h`
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`text\apr_getopt`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_getopt.h#L122) | Parse the options initialized by apr\_getopt\_init(). `APR_DECLARE ( apr_status_t ) apr_getopt ( apr_getopt_t * os , const char * opts , char * option_ch , const char * * option_arg )` |
-| [`text\apr_getopt_init`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_getopt.h#L103) | Initialize the arguments for parsing by apr\_getopt(). `APR_DECLARE ( apr_status_t ) apr_getopt_init ( apr_getopt_t * * os , apr_pool_t * cont , int argc , const char * const * argv )` |
-| [`text\apr_getopt_long`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_getopt.h#L150) | Parse the options initialized by apr\_getopt\_init(), accepting long options beginning with "--" in addition to single-character options beginning with "-". `APR_DECLARE ( apr_status_t ) apr_getopt_long ( apr_getopt_t * os , const apr_getopt_option_t * opts , int * option_ch , const char * * option_arg )` |
-
-#### `apr_lib.h`
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`text\apr_filepath_name_get`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_lib.h#L84) | `APR_DECLARE ( const char * ) apr_filepath_name_get ( const char * pathname )` |
-| [`text\apr_password_get`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_lib.h#L189) | Display a prompt and read in the password from stdin. `APR_DECLARE ( apr_status_t ) apr_password_get ( const char * prompt , char * pwbuf , apr_size_t * bufsize )` |
-| [`text\apr_vformatter`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_lib.h#L174) | `APR_DECLARE ( int ) apr_vformatter ( int ( * flush_func ) ( apr_vformatter_buff_t * b ) , apr_vformatter_buff_t * c , const char * fmt , va_list ap )` |
-
-#### `apr_strings.h`
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`text\apr_atoi64`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L362) | parse a base-10 numeric string into a 64-bit numeric value. `APR_DECLARE ( apr_int64_t ) apr_atoi64 ( const char * buf )` |
-| [`text\apr_collapse_spaces`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L217) | Remove all whitespace from a string `APR_DECLARE ( char * ) apr_collapse_spaces ( char * dest , const char * src )` |
-| [`text\apr_cpystrn`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L207) | Copy up to dst\_size characters from src to dst; does not copy past a NUL terminator in src, but always terminates dst with a NUL regardless. `APR_DECLARE ( char * ) apr_cpystrn ( char * dst , const char * src , apr_size_t dst_size )` |
-| [`text\apr_itoa`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L301) | create a string representation of an int, allocated from a pool `APR_DECLARE ( char * ) apr_itoa ( apr_pool_t * p , int n )` |
-| [`text\apr_ltoa`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L309) | create a string representation of a long, allocated from a pool `APR_DECLARE ( char * ) apr_ltoa ( apr_pool_t * p , long n )` |
-| [`text\apr_off_t_toa`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L317) | create a string representation of an apr\_off\_t, allocated from a pool `APR_DECLARE ( char * ) apr_off_t_toa ( apr_pool_t * p , apr_off_t n )` |
-| [`text\apr_pmemdup`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L135) | Duplicate a block of memory. `APR_DECLARE ( void * ) apr_pmemdup ( apr_pool_t * p , const void * m , apr_size_t n ) __attribute__ ( ( alloc_size ( 3 ) ) )` |
-| [`text\apr_psprintf`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L182) | printf-style style printing routine. `APR_DECLARE_NONSTD ( char * ) apr_psprintf ( apr_pool_t * p , const char * fmt , ... ) __attribute__ ( ( format ( printf , 2 , 3 ) ) )` |
-| [`text\apr_pstrcat`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L147) | Concatenate multiple strings, allocating memory out a pool `APR_DECLARE_NONSTD ( char * ) apr_pstrcat ( apr_pool_t * p , ... ) __attribute__ ( ( sentinel ) )` |
-| [`text\apr_pstrcatv`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L161) | Concatenate multiple strings specified in a writev-style vector `APR_DECLARE ( char * ) apr_pstrcatv ( apr_pool_t * p , const struct iovec * vec , apr_size_t nvec , apr_size_t * nbytes )` |
-| [`text\apr_pstrdup`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L95) | duplicate a string into memory allocated out of a pool `APR_DECLARE ( char * ) apr_pstrdup ( apr_pool_t * p , const char * s )` |
-| [`text\apr_pstrmemdup`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L109) | Create a null-terminated string by making a copy of a sequence of characters and appending a null byte `APR_DECLARE ( char * ) apr_pstrmemdup ( apr_pool_t * p , const char * s , apr_size_t n ) __attribute__ ( ( alloc_size ( 3 ) ) )` |
-| [`text\apr_pstrndup`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L125) | Duplicate at most n characters of a string into memory allocated out of a pool; the new string will be NUL-terminated `APR_DECLARE ( char * ) apr_pstrndup ( apr_pool_t * p , const char * s , apr_size_t n )` |
-| [`text\apr_pvsprintf`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L172) | printf-style style printing routine. `APR_DECLARE ( char * ) apr_pvsprintf ( apr_pool_t * p , const char * fmt , va_list ap )` |
-| [`text\apr_snprintf`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L279) | snprintf routine based on apr\_vformatter. `APR_DECLARE_NONSTD ( int ) apr_snprintf ( char * buf , apr_size_t len , const char * format , ... ) __attribute__ ( ( format ( printf , 3 , 4 ) ) )` |
-| [`text\apr_strfsize`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L372) | Format a binary size (magnitiudes are 2^10 rather than 10^3) from an apr\_off\_t, as bytes, K, M, T, etc, to a four character compacted human readable string. `APR_DECLARE ( char * ) apr_strfsize ( apr_off_t size , char * buf )` |
-| [`text\apr_strnatcasecmp`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L87) | Do a natural order comparison of two strings ignoring the case of the strings. `APR_DECLARE ( int ) apr_strnatcasecmp ( char const * a , char const * b )` |
-| [`text\apr_strnatcmp`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L76) | Do a natural order comparison of two strings. `APR_DECLARE ( int ) apr_strnatcmp ( char const * a , char const * b )` |
-| [`text\apr_strtoff`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L335) | Convert a numeric string into an apr\_off\_t numeric value. `APR_DECLARE ( apr_status_t ) apr_strtoff ( apr_off_t * offset , const char * buf , char * * end , int base )` |
-| [`text\apr_strtoi64`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L353) | parse a numeric string into a 64-bit numeric value `APR_DECLARE ( apr_int64_t ) apr_strtoi64 ( const char * buf , char * * end , int base )` |
-| [`text\apr_strtok`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L247) | Split a string into separate null-terminated tokens. `APR_DECLARE ( char * ) apr_strtok ( char * str , const char * sep , char * * last )` |
-| [`text\apr_tokenize_to_argv`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L226) | Convert the arguments to a program from one string to an array of strings terminated by a NULL pointer `APR_DECLARE ( apr_status_t ) apr_tokenize_to_argv ( const char * arg_str , char * * * argv_out , apr_pool_t * token_context )` |
-| [`text\apr_vsnprintf`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L291) | vsnprintf routine based on apr\_vformatter. `APR_DECLARE ( int ) apr_vsnprintf ( char * buf , apr_size_t len , const char * format , va_list ap )` |
-
-<a id="library-platform-extra-sdl3"></a>
-## SDL3
-
-SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities.
-
-[Library help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) · [Operation catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx)
-
-### Operations
-
-The first column gives the catalog path; the declaration describes the C interface.
-
-#### `SDL3/SDL_guid.h`
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`text\SDL_GUIDToString`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_guid.h#L80) | Get an ASCII string representation for a given SDL\_GUID. `extern SDL_DECLSPEC void SDLCALL SDL_GUIDToString ( SDL_GUID guid , char * pszGUID , int cbGUID )` |
-| [`text\SDL_StringToGUID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_guid.h#L98) | Convert a GUID string into a SDL\_GUID structure. `extern SDL_DECLSPEC SDL_GUID SDLCALL SDL_StringToGUID ( const char * pchGUID )` |
-
-#### `SDL3/SDL_locale.h`
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`text\SDL_GetPreferredLocales`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_locale.h#L109) | Report the user's preferred locale. `extern SDL_DECLSPEC SDL_Locale * * SDLCALL SDL_GetPreferredLocales ( int * count )` |
-
-#### `SDL3/SDL_stdinc.h`
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`text\SDL_asprintf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4263) | This works exactly like asprintf() but doesn't require access to a C runtime. `extern SDL_DECLSPEC int SDLCALL SDL_asprintf ( char * * strp , SDL_PRINTF_FORMAT_STRING const char * fmt , ... ) SDL_PRINTF_VARARG_FUNC ( 2 )` |
-| [`text\SDL_atof`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3668) | Parse a \`double\` from a string. `extern SDL_DECLSPEC double SDLCALL SDL_atof ( const char * str )` |
-| [`text\SDL_atoi`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3646) | Parse an \`int\` from a string. `extern SDL_DECLSPEC int SDLCALL SDL_atoi ( const char * str )` |
-| [`text\SDL_isalnum`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2211) | Query if a character is alphabetic (a letter) or a number. `extern SDL_DECLSPEC int SDLCALL SDL_isalnum ( int x )` |
-| [`text\SDL_isalpha`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2196) | Query if a character is alphabetic (a letter). `extern SDL_DECLSPEC int SDLCALL SDL_isalpha ( int x )` |
-| [`text\SDL_isblank`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2226) | Report if a character is blank (a space or tab). `extern SDL_DECLSPEC int SDLCALL SDL_isblank ( int x )` |
-| [`text\SDL_iscntrl`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2241) | Report if a character is a control character. `extern SDL_DECLSPEC int SDLCALL SDL_iscntrl ( int x )` |
-| [`text\SDL_isdigit`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2256) | Report if a character is a numeric digit. `extern SDL_DECLSPEC int SDLCALL SDL_isdigit ( int x )` |
-| [`text\SDL_isgraph`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2381) | Report if a character is any "printable" except space. `extern SDL_DECLSPEC int SDLCALL SDL_isgraph ( int x )` |
-| [`text\SDL_islower`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2341) | Report if a character is lower case. `extern SDL_DECLSPEC int SDLCALL SDL_islower ( int x )` |
-| [`text\SDL_isprint`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2360) | Report if a character is "printable". `extern SDL_DECLSPEC int SDLCALL SDL_isprint ( int x )` |
-| [`text\SDL_ispunct`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2289) | Report if a character is a punctuation mark. `extern SDL_DECLSPEC int SDLCALL SDL_ispunct ( int x )` |
-| [`text\SDL_isspace`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2311) | Report if a character is whitespace. `extern SDL_DECLSPEC int SDLCALL SDL_isspace ( int x )` |
-| [`text\SDL_isupper`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2326) | Report if a character is upper case. `extern SDL_DECLSPEC int SDLCALL SDL_isupper ( int x )` |
-| [`text\SDL_isxdigit`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2271) | Report if a character is a hexadecimal digit. `extern SDL_DECLSPEC int SDLCALL SDL_isxdigit ( int x )` |
-| [`text\SDL_itoa`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3480) | Convert an integer into a string. `extern SDL_DECLSPEC char * SDLCALL SDL_itoa ( int value , char * str , int radix )` |
-| [`text\SDL_lltoa`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3594) | Convert a long long integer into a string. `extern SDL_DECLSPEC char * SDLCALL SDL_lltoa ( long long value , char * str , int radix )` |
-| [`text\SDL_ltoa`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3536) | Convert a long integer into a string. `extern SDL_DECLSPEC char * SDLCALL SDL_ltoa ( long value , char * str , int radix )` |
-| [`text\SDL_snprintf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4159) | This works exactly like snprintf() but doesn't require access to a C runtime. `extern SDL_DECLSPEC int SDLCALL SDL_snprintf ( SDL_OUT_Z_CAP ( maxlen ) char * text , size_t maxlen , SDL_PRINTF_FORMAT_STRING const char * fmt , ... ) SDL_PRINTF_VARARG_FUNC ( 3 )` |
-| [`text\SDL_sscanf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4107) | This works exactly like sscanf() but doesn't require access to a C runtime. `extern SDL_DECLSPEC int SDLCALL SDL_sscanf ( const char * text , SDL_SCANF_FORMAT_STRING const char * fmt , ... ) SDL_SCANF_VARARG_FUNC ( 2 )` |
-| [`text\SDL_strcasecmp`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3912) | Compare two null-terminated UTF-8 strings, case-insensitively. `extern SDL_DECLSPEC int SDLCALL SDL_strcasecmp ( const char * str1 , const char * str2 )` |
-| [`text\SDL_strcasestr`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3362) | Search a UTF-8 string for the first instance of a specific substring, case-insensitively. `extern SDL_DECLSPEC char * SDLCALL SDL_strcasestr ( const char * haystack , const char * needle )` |
-| [`text\SDL_strchr`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3272) | Search a string for the first instance of a specific byte. `extern SDL_DECLSPEC char * SDLCALL SDL_strchr ( const char * str , int c )` |
-| [`text\SDL_strcmp`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3854) | Compare two null-terminated UTF-8 strings. `extern SDL_DECLSPEC int SDLCALL SDL_strcmp ( const char * str1 , const char * str2 )` |
-| [`text\SDL_strdup`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3164) | Allocate a copy of a string. `extern SDL_DECLSPEC SDL_MALLOC char * SDLCALL SDL_strdup ( const char * str )` |
-| [`text\SDL_strlcat`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3146) | `extern SDL_DECLSPEC size_t SDLCALL SDL_strlcat ( SDL_INOUT_Z_CAP ( maxlen ) char * dst , const char * src , size_t maxlen )` |
-| [`text\SDL_strlcpy`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3090) | `extern SDL_DECLSPEC size_t SDLCALL SDL_strlcpy ( SDL_OUT_Z_CAP ( maxlen ) char * dst , const char * src , size_t maxlen )` |
-| [`text\SDL_strlen`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3037) | This works exactly like strlen() but doesn't require access to a C runtime. `extern SDL_DECLSPEC size_t SDLCALL SDL_strlen ( const char * str )` |
-| [`text\SDL_strlwr`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3252) | Convert a string to lowercase. `extern SDL_DECLSPEC char * SDLCALL SDL_strlwr ( char * str )` |
-| [`text\SDL_strncasecmp`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3952) | Compare two UTF-8 strings, case-insensitively, up to a number of bytes. `extern SDL_DECLSPEC int SDLCALL SDL_strncasecmp ( const char * str1 , const char * str2 , size_t maxlen )` |
-| [`text\SDL_strncmp`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3884) | Compare two UTF-8 strings up to a number of bytes. `extern SDL_DECLSPEC int SDLCALL SDL_strncmp ( const char * str1 , const char * str2 , size_t maxlen )` |
-| [`text\SDL_strndup`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3189) | Allocate a copy of a string, up to n characters. `extern SDL_DECLSPEC SDL_MALLOC char * SDLCALL SDL_strndup ( const char * str , size_t maxlen )` |
-| [`text\SDL_strnlen`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3061) | This works exactly like strnlen() but doesn't require access to a C runtime. `extern SDL_DECLSPEC size_t SDLCALL SDL_strnlen ( const char * str , size_t maxlen )` |
-| [`text\SDL_strnstr`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3334) | Search a string, up to n bytes, for the first instance of a specific substring. `extern SDL_DECLSPEC char * SDLCALL SDL_strnstr ( const char * haystack , const char * needle , size_t maxlen )` |
-| [`text\SDL_strpbrk`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3970) | Searches a string for the first occurrence of any character contained in a breakset, and returns a pointer from the string to that character. `extern SDL_DECLSPEC char * SDLCALL SDL_strpbrk ( const char * str , const char * breakset )` |
-| [`text\SDL_strrchr`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3291) | Search a string for the last instance of a specific byte. `extern SDL_DECLSPEC char * SDLCALL SDL_strrchr ( const char * str , int c )` |
-| [`text\SDL_strrev`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3210) | Reverse a string's contents. `extern SDL_DECLSPEC char * SDLCALL SDL_strrev ( char * str )` |
-| [`text\SDL_strstr`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3311) | Search a string for the first instance of a specific substring. `extern SDL_DECLSPEC char * SDLCALL SDL_strstr ( const char * haystack , const char * needle )` |
-| [`text\SDL_strtod`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3834) | Parse a \`double\` from a string. `extern SDL_DECLSPEC double SDLCALL SDL_strtod ( const char * str , char * * endp )` |
-| [`text\SDL_strtok_r`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3391) | This works exactly like strtok\_r() but doesn't require access to a C runtime. `extern SDL_DECLSPEC char * SDLCALL SDL_strtok_r ( char * str , const char * delim , char * * saveptr )` |
-| [`text\SDL_strtol`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3702) | Parse a \`long\` from a string. `extern SDL_DECLSPEC long SDLCALL SDL_strtol ( const char * str , char * * endp , int base )` |
-| [`text\SDL_strtoll`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3770) | Parse a \`long long\` from a string. `extern SDL_DECLSPEC long long SDLCALL SDL_strtoll ( const char * str , char * * endp , int base )` |
-| [`text\SDL_strtoul`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3735) | Parse an \`unsigned long\` from a string. `extern SDL_DECLSPEC unsigned long SDLCALL SDL_strtoul ( const char * str , char * * endp , int base )` |
-| [`text\SDL_strtoull`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3804) | Parse an \`unsigned long long\` from a string. `extern SDL_DECLSPEC unsigned long long SDLCALL SDL_strtoull ( const char * str , char * * endp , int base )` |
-| [`text\SDL_strupr`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3231) | Convert a string to uppercase. `extern SDL_DECLSPEC char * SDLCALL SDL_strupr ( char * str )` |
-| [`text\SDL_swprintf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4193) | This works exactly like swprintf() but doesn't require access to a C runtime. `extern SDL_DECLSPEC int SDLCALL SDL_swprintf ( SDL_OUT_Z_CAP ( maxlen ) wchar_t * text , size_t maxlen , SDL_PRINTF_FORMAT_STRING const wchar_t * fmt , ... ) SDL_WPRINTF_VARARG_FUNC ( 3 )` |
-| [`text\SDL_tolower`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2417) | Convert low-ASCII English letters to lowercase. `extern SDL_DECLSPEC int SDLCALL SDL_tolower ( int x )` |
-| [`text\SDL_toupper`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2399) | Convert low-ASCII English letters to uppercase. `extern SDL_DECLSPEC int SDLCALL SDL_toupper ( int x )` |
-| [`text\SDL_uitoa`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3508) | Convert an unsigned integer into a string. `extern SDL_DECLSPEC char * SDLCALL SDL_uitoa ( unsigned int value , char * str , int radix )` |
-| [`text\SDL_ulltoa`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3622) | Convert an unsigned long long integer into a string. `extern SDL_DECLSPEC char * SDLCALL SDL_ulltoa ( unsigned long long value , char * str , int radix )` |
-| [`text\SDL_ultoa`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3564) | Convert an unsigned long integer into a string. `extern SDL_DECLSPEC char * SDLCALL SDL_ultoa ( unsigned long value , char * str , int radix )` |
-| [`text\SDL_vasprintf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4282) | This works exactly like vasprintf() but doesn't require access to a C runtime. `extern SDL_DECLSPEC int SDLCALL SDL_vasprintf ( char * * strp , SDL_PRINTF_FORMAT_STRING const char * fmt , va_list ap ) SDL_PRINTF_VARARG_FUNCV ( 2 )` |
-| [`text\SDL_vsnprintf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4213) | This works exactly like vsnprintf() but doesn't require access to a C runtime. `extern SDL_DECLSPEC int SDLCALL SDL_vsnprintf ( SDL_OUT_Z_CAP ( maxlen ) char * text , size_t maxlen , SDL_PRINTF_FORMAT_STRING const char * fmt , va_list ap ) SDL_PRINTF_VARARG_FUNCV ( 3 )` |
-| [`text\SDL_vsscanf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4126) | This works exactly like vsscanf() but doesn't require access to a C runtime. `extern SDL_DECLSPEC int SDLCALL SDL_vsscanf ( const char * text , SDL_SCANF_FORMAT_STRING const char * fmt , va_list ap ) SDL_SCANF_VARARG_FUNCV ( 2 )` |
-| [`text\SDL_vswprintf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4234) | This works exactly like vswprintf() but doesn't require access to a C runtime. `extern SDL_DECLSPEC int SDLCALL SDL_vswprintf ( SDL_OUT_Z_CAP ( maxlen ) wchar_t * text , size_t maxlen , SDL_PRINTF_FORMAT_STRING const wchar_t * fmt , va_list ap ) SDL_WPRINTF_VARARG_FUNCV ( 3 )` |
-
-<a id="library-text-paths-utf8"></a>
-## utf8
-
-UTF-8 string helpers distinguish code points from the number of bytes needed to encode them.
-
-[Library help](../../docs/core_catalog/bindings/text_paths_utf8.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/text_paths_utf8.lm3) · [Operation catalog](../../docs/core_catalog/catalog/text_paths_utf8.lmx)
-
-### Example
+<a id="example-capi_53f1a42c1a9d876a"></a>
+### Example: `text\utf8codepointsize`
 
 Calculate the three-byte UTF-8 width of Unicode U+20AC, the euro sign.
 
@@ -574,53 +498,6 @@ Conditions of this example:
 
 The example check expects: `3`.
 
-[Example, result check and source references](../../docs/core_catalog/bindings/text_paths_utf8.help.lmx)
-
-### Operations
-
-The first column gives the catalog path; the declaration describes the C interface.
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`text\utf8casecmp`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L136) | `utf8_constexpr14 utf8_nonnull utf8_pure int utf8casecmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 )` |
-| [`text\utf8casestr`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L241) | `utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8casestr ( const utf8_int8_t * haystack , const utf8_int8_t * needle )` |
-| [`text\utf8cat`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L140) | `utf8_nonnull utf8_weak utf8_int8_t * utf8cat ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src )` |
-| [`text\utf8catcodepoint`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L275) | `utf8_nonnull utf8_weak utf8_int8_t * utf8catcodepoint ( utf8_int8_t * str , utf8_int32_t chr , size_t n )` |
-| [`text\utf8chr`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L144) | `utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8chr ( const utf8_int8_t * src , utf8_int32_t chr )` |
-| [`text\utf8cmp`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L148) | `utf8_constexpr14 utf8_nonnull utf8_pure int utf8cmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 )` |
-| [`text\utf8codepoint`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L260) | `utf8_constexpr14 utf8_nonnull utf8_int8_t * utf8codepoint ( const utf8_int8_t * utf8_restrict str , utf8_int32_t * utf8_restrict out_codepoint )` |
-| [`text\utf8codepointcalcsize`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L265) | `utf8_constexpr14 utf8_nonnull size_t utf8codepointcalcsize ( const utf8_int8_t * str )` |
-| [`text\utf8codepointsize`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L268) | `utf8_constexpr14 size_t utf8codepointsize ( utf8_int32_t chr )` |
-| [`text\utf8coll`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L429) | `utf8_constexpr14_impl int utf8coll ( const utf8_int8_t * src1 , const utf8_int8_t * src2 )` |
-| [`text\utf8cpy`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L153) | `utf8_nonnull utf8_weak utf8_int8_t * utf8cpy ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src )` |
-| [`text\utf8cspn`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L158) | `utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8cspn ( const utf8_int8_t * src , const utf8_int8_t * reject )` |
-| [`text\utf8dup`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L162) | `utf8_weak utf8_int8_t * utf8dup ( const utf8_int8_t * src )` |
-| [`text\utf8dup_ex`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L304) | `utf8_weak utf8_int8_t * utf8dup_ex ( const utf8_int8_t * src , utf8_int8_t * ( * alloc_func_ptr ) ( utf8_int8_t * , size_t ) , utf8_int8_t * user_data )` |
-| [`text\utf8fry`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L540) | `utf8_constexpr14_impl utf8_int8_t * utf8fry ( const utf8_int8_t * str )` |
-| [`text\utf8islower`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L278) | `utf8_constexpr14 int utf8islower ( utf8_int32_t chr )` |
-| [`text\utf8isupper`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L281) | `utf8_constexpr14 int utf8isupper ( utf8_int32_t chr )` |
-| [`text\utf8len`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L166) | `utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8len ( const utf8_int8_t * str )` |
-| [`text\utf8lwr`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L284) | `utf8_nonnull utf8_weak void utf8lwr ( utf8_int8_t * utf8_restrict str )` |
-| [`text\utf8lwrcodepoint`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L290) | `utf8_constexpr14 utf8_int32_t utf8lwrcodepoint ( utf8_int32_t cp )` |
-| [`text\utf8makevalid`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L254) | `utf8_nonnull utf8_weak int utf8makevalid ( utf8_int8_t * str , const utf8_int32_t replacement )` |
-| [`text\utf8ncasecmp`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L176) | `utf8_constexpr14 utf8_nonnull utf8_pure int utf8ncasecmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 , size_t n )` |
-| [`text\utf8ncat`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L182) | `utf8_nonnull utf8_weak utf8_int8_t * utf8ncat ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src , size_t n )` |
-| [`text\utf8ncmp`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L189) | `utf8_constexpr14 utf8_nonnull utf8_pure int utf8ncmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 , size_t n )` |
-| [`text\utf8ncpy`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L198) | `utf8_nonnull utf8_weak utf8_int8_t * utf8ncpy ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src , size_t n )` |
-| [`text\utf8ndup`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L205) | `utf8_weak utf8_int8_t * utf8ndup ( const utf8_int8_t * src , size_t n )` |
-| [`text\utf8ndup_ex`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L313) | `utf8_weak utf8_int8_t * utf8ndup_ex ( const utf8_int8_t * src , size_t n , utf8_int8_t * ( * alloc_func_ptr ) ( utf8_int8_t * , size_t ) , utf8_int8_t * user_data )` |
-| [`text\utf8nlen`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L169) | `utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8nlen ( const utf8_int8_t * str , size_t n )` |
-| [`text\utf8nsize_lazy`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L227) | `utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8nsize_lazy ( const utf8_int8_t * str , size_t n )` |
-| [`text\utf8nvalid`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L250) | `utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8nvalid ( const utf8_int8_t * str , size_t n )` |
-| [`text\utf8pbrk`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L210) | `utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8pbrk ( const utf8_int8_t * str , const utf8_int8_t * accept )` |
-| [`text\utf8rchr`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L214) | `utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8rchr ( const utf8_int8_t * src , int chr )` |
-| [`text\utf8rcodepoint`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L298) | `utf8_constexpr14 utf8_nonnull utf8_int8_t * utf8rcodepoint ( const utf8_int8_t * utf8_restrict str , utf8_int32_t * utf8_restrict out_codepoint )` |
-| [`text\utf8size`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L218) | `utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8size ( const utf8_int8_t * str )` |
-| [`text\utf8size_lazy`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L222) | `utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8size_lazy ( const utf8_int8_t * str )` |
-| [`text\utf8spn`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L232) | `utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8spn ( const utf8_int8_t * src , const utf8_int8_t * accept )` |
-| [`text\utf8str`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L236) | `utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8str ( const utf8_int8_t * haystack , const utf8_int8_t * needle )` |
-| [`text\utf8upr`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L287) | `utf8_nonnull utf8_weak void utf8upr ( utf8_int8_t * utf8_restrict str )` |
-| [`text\utf8uprcodepoint`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L293) | `utf8_constexpr14 utf8_int32_t utf8uprcodepoint ( utf8_int32_t cp )` |
-| [`text\utf8valid`](../../third_party/lmx_c99_compact/vendor/utf8/utf8.h#L246) | `utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8valid ( const utf8_int8_t * str )` |
+[Example and result check](../../docs/core_catalog/bindings/text_paths_utf8.help.lmx)
 
 [All operator groups](../operators.en.md)

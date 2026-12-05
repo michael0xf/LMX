@@ -4,132 +4,143 @@
 
 Группа: `ui\window`.
 
-<a id="library-platform-extra-sdl3"></a>
-## SDL3
-
-Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки.
-
 [Справка библиотеки](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) · [Каталог операций](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx)
 
-### Операции
+## Содержание
 
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
+- [Создание и состояние окон](#purpose-lifecycle)
+- [Размер, положение и отображение](#purpose-geometry)
+- [Параметры, заголовок и оформление](#purpose-properties)
+- [События и платформенное окружение](#purpose-events)
 
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ui\window\SDL_CreatePopupWindow`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1260) | Create a child popup window of the specified parent window. `extern SDL_DECLSPEC SDL_Window * SDLCALL SDL_CreatePopupWindow ( SDL_Window * parent , int offset_x , int offset_y , int w , int h , SDL_WindowFlags flags )` |
-| [`ui\window\SDL_CreateWindow`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1184) | Create a window with the specified dimensions and flags. `extern SDL_DECLSPEC SDL_Window * SDLCALL SDL_CreateWindow ( const char * title , int w , int h , SDL_WindowFlags flags )` |
-| [`ui\window\SDL_CreateWindowWithProperties`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1409) | Create a window with the specified properties. `extern SDL_DECLSPEC SDL_Window * SDLCALL SDL_CreateWindowWithProperties ( SDL_PropertiesID props )` |
-| [`ui\window\SDL_DestroyWindow`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3018) | `extern SDL_DECLSPEC void SDLCALL SDL_DestroyWindow ( SDL_Window * window )` |
-| [`ui\window\SDL_DestroyWindowSurface`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2547) | Destroy the surface associated with the window. `extern SDL_DECLSPEC bool SDLCALL SDL_DestroyWindowSurface ( SDL_Window * window )` |
-| [`ui\window\SDL_DisableScreenSaver`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3073) | Prevent the screen from being blanked by a screen saver. `extern SDL_DECLSPEC bool SDLCALL SDL_DisableScreenSaver ( void )` |
-| [`ui\window\SDL_EGL_GetCurrentConfig`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3362) | Get the currently active EGL config. `extern SDL_DECLSPEC SDL_EGLConfig SDLCALL SDL_EGL_GetCurrentConfig ( void )` |
-| [`ui\window\SDL_EGL_GetCurrentDisplay`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3350) | Get the currently active EGL display. `extern SDL_DECLSPEC SDL_EGLDisplay SDLCALL SDL_EGL_GetCurrentDisplay ( void )` |
-| [`ui\window\SDL_EGL_GetProcAddress`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3177) | Get an EGL library function by name. `extern SDL_DECLSPEC SDL_FunctionPointer SDLCALL SDL_EGL_GetProcAddress ( const char * proc )` |
-| [`ui\window\SDL_EGL_GetWindowSurface`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3375) | Get the EGL surface associated with the window. `extern SDL_DECLSPEC SDL_EGLSurface SDLCALL SDL_EGL_GetWindowSurface ( SDL_Window * window )` |
-| [`ui\window\SDL_EGL_SetAttributeCallbacks`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3397) | Sets the callbacks for defining custom EGLAttrib arrays for EGL initialization. `extern SDL_DECLSPEC void SDLCALL SDL_EGL_SetAttributeCallbacks ( SDL_EGLAttribArrayCallback platformAttribCallback , SDL_EGLIntArrayCallback surfaceAttribCallback , SDL_EGLIntArrayCallback contextAttribCallback , void * userdata )` |
-| [`ui\window\SDL_EnableScreenSaver`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3052) | Allow the screen to be blanked by a screen saver. `extern SDL_DECLSPEC bool SDLCALL SDL_EnableScreenSaver ( void )` |
-| [`ui\window\SDL_FlashWindow`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2940) | Request a window to demand attention from the user. `extern SDL_DECLSPEC bool SDLCALL SDL_FlashWindow ( SDL_Window * window , SDL_FlashOperation operation )` |
-| [`ui\window\SDL_GL_CreateContext`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3294) | Create an OpenGL context for an OpenGL window, and make it current. `extern SDL_DECLSPEC SDL_GLContext SDLCALL SDL_GL_CreateContext ( SDL_Window * window )` |
-| [`ui\window\SDL_GL_DestroyContext`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3486) | Delete an OpenGL context. `extern SDL_DECLSPEC bool SDLCALL SDL_GL_DestroyContext ( SDL_GLContext context )` |
-| [`ui\window\SDL_GL_ExtensionSupported`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3211) | Check if an OpenGL extension is supported for the current context. `extern SDL_DECLSPEC bool SDLCALL SDL_GL_ExtensionSupported ( const char * extension )` |
-| [`ui\window\SDL_GL_GetAttribute`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3264) | Get the actual value for an attribute from the current context. `extern SDL_DECLSPEC bool SDLCALL SDL_GL_GetAttribute ( SDL_GLAttr attr , int * value )` |
-| [`ui\window\SDL_GL_GetCurrentContext`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3338) | Get the currently active OpenGL context. `extern SDL_DECLSPEC SDL_GLContext SDLCALL SDL_GL_GetCurrentContext ( void )` |
-| [`ui\window\SDL_GL_GetCurrentWindow`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3324) | Get the currently active OpenGL window. `extern SDL_DECLSPEC SDL_Window * SDLCALL SDL_GL_GetCurrentWindow ( void )` |
-| [`ui\window\SDL_GL_GetProcAddress`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3158) | Get an OpenGL function by name. `extern SDL_DECLSPEC SDL_FunctionPointer SDLCALL SDL_GL_GetProcAddress ( const char * proc )` |
-| [`ui\window\SDL_GL_GetSwapInterval`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3451) | Get the swap interval for the current OpenGL context. `extern SDL_DECLSPEC bool SDLCALL SDL_GL_GetSwapInterval ( int * interval )` |
-| [`ui\window\SDL_GL_LoadLibrary`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3103) | Dynamically load an OpenGL library. `extern SDL_DECLSPEC bool SDLCALL SDL_GL_LoadLibrary ( const char * path )` |
-| [`ui\window\SDL_GL_MakeCurrent`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3312) | Set up an OpenGL context for rendering into an OpenGL window. `extern SDL_DECLSPEC bool SDLCALL SDL_GL_MakeCurrent ( SDL_Window * window , SDL_GLContext context )` |
-| [`ui\window\SDL_GL_ResetAttributes`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3223) | Reset all previously set OpenGL context attributes to their default values. `extern SDL_DECLSPEC void SDLCALL SDL_GL_ResetAttributes ( void )` |
-| [`ui\window\SDL_GL_SetAttribute`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3246) | Set an OpenGL window attribute before window creation. `extern SDL_DECLSPEC bool SDLCALL SDL_GL_SetAttribute ( SDL_GLAttr attr , int value )` |
-| [`ui\window\SDL_GL_SetSwapInterval`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3430) | Set the swap interval for the current OpenGL context. `extern SDL_DECLSPEC bool SDLCALL SDL_GL_SetSwapInterval ( int interval )` |
-| [`ui\window\SDL_GL_SwapWindow`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3471) | Update a window with OpenGL rendering. `extern SDL_DECLSPEC bool SDLCALL SDL_GL_SwapWindow ( SDL_Window * window )` |
-| [`ui\window\SDL_GL_UnloadLibrary`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3188) | Unload the OpenGL library previously loaded by SDL\_GL\_LoadLibrary(). `extern SDL_DECLSPEC void SDLCALL SDL_GL_UnloadLibrary ( void )` |
-| [`ui\window\SDL_GetClosestFullscreenDisplayMode`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L864) | Get the closest match to the requested display mode. `extern SDL_DECLSPEC bool SDLCALL SDL_GetClosestFullscreenDisplayMode ( SDL_DisplayID displayID , int w , int h , float refresh_rate , bool include_high_density_modes , SDL_DisplayMode * closest )` |
-| [`ui\window\SDL_GetCurrentDisplayMode`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L906) | Get information about the current display mode. `extern SDL_DECLSPEC const SDL_DisplayMode * SDLCALL SDL_GetCurrentDisplayMode ( SDL_DisplayID displayID )` |
-| [`ui\window\SDL_GetCurrentDisplayOrientation`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L778) | Get the orientation of a display. `extern SDL_DECLSPEC SDL_DisplayOrientation SDLCALL SDL_GetCurrentDisplayOrientation ( SDL_DisplayID displayID )` |
-| [`ui\window\SDL_GetCurrentVideoDriver`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L604) | Get the name of the currently initialized video driver. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetCurrentVideoDriver ( void )` |
-| [`ui\window\SDL_GetDesktopDisplayMode`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L885) | Get information about the desktop's display mode. `extern SDL_DECLSPEC const SDL_DisplayMode * SDLCALL SDL_GetDesktopDisplayMode ( SDL_DisplayID displayID )` |
-| [`ui\window\SDL_GetDisplayBounds`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L722) | Get the desktop area represented by a display. `extern SDL_DECLSPEC bool SDLCALL SDL_GetDisplayBounds ( SDL_DisplayID displayID , SDL_Rect * rect )` |
-| [`ui\window\SDL_GetDisplayContentScale`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L805) | Get the content scale of a display. `extern SDL_DECLSPEC float SDLCALL SDL_GetDisplayContentScale ( SDL_DisplayID displayID )` |
-| [`ui\window\SDL_GetDisplayForPoint`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L922) | Get the display containing a point. `extern SDL_DECLSPEC SDL_DisplayID SDLCALL SDL_GetDisplayForPoint ( const SDL_Point * point )` |
-| [`ui\window\SDL_GetDisplayForRect`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L939) | Get the display primarily containing a rect. `extern SDL_DECLSPEC SDL_DisplayID SDLCALL SDL_GetDisplayForRect ( const SDL_Rect * rect )` |
-| [`ui\window\SDL_GetDisplayForWindow`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L956) | Get the display associated with a window. `extern SDL_DECLSPEC SDL_DisplayID SDLCALL SDL_GetDisplayForWindow ( SDL_Window * window )` |
-| [`ui\window\SDL_GetDisplayName`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L702) | Get the name of a display in UTF-8 encoding. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetDisplayName ( SDL_DisplayID displayID )` |
-| [`ui\window\SDL_GetDisplayProperties`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L682) | Get the properties associated with a display. `extern SDL_DECLSPEC SDL_PropertiesID SDLCALL SDL_GetDisplayProperties ( SDL_DisplayID displayID )` |
-| [`ui\window\SDL_GetDisplayUsableBounds`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L748) | Get the usable desktop area represented by a display, in screen coordinates. `extern SDL_DECLSPEC bool SDLCALL SDL_GetDisplayUsableBounds ( SDL_DisplayID displayID , SDL_Rect * rect )` |
-| [`ui\window\SDL_GetDisplays`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L630) | Get a list of currently connected displays. `extern SDL_DECLSPEC SDL_DisplayID * SDLCALL SDL_GetDisplays ( int * count )` |
-| [`ui\window\SDL_GetFullscreenDisplayModes`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L833) | Get a list of fullscreen display modes available on a display. `extern SDL_DECLSPEC SDL_DisplayMode * * SDLCALL SDL_GetFullscreenDisplayModes ( SDL_DisplayID displayID , int * count )` |
-| [`ui\window\SDL_GetGrabbedWindow`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2645) | Get the window that currently has an input grab enabled. `extern SDL_DECLSPEC SDL_Window * SDLCALL SDL_GetGrabbedWindow ( void )` |
-| [`ui\window\SDL_GetNaturalDisplayOrientation`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L763) | Get the orientation of a display when it is unrotated. `extern SDL_DECLSPEC SDL_DisplayOrientation SDLCALL SDL_GetNaturalDisplayOrientation ( SDL_DisplayID displayID )` |
-| [`ui\window\SDL_GetNumVideoDrivers`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L563) | Get the number of video drivers compiled into SDL. `extern SDL_DECLSPEC int SDLCALL SDL_GetNumVideoDrivers ( void )` |
-| [`ui\window\SDL_GetPrimaryDisplay`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L644) | `extern SDL_DECLSPEC SDL_DisplayID SDLCALL SDL_GetPrimaryDisplay ( void )` |
-| [`ui\window\SDL_GetSystemTheme`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L615) | Get the current system theme. `extern SDL_DECLSPEC SDL_SystemTheme SDLCALL SDL_GetSystemTheme ( void )` |
-| [`ui\window\SDL_GetVideoDriver`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L585) | Get the name of a built in video driver. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetVideoDriver ( int index )` |
-| [`ui\window\SDL_GetWindowAspectRatio`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1956) | Get the aspect ratio of a window's client area. `extern SDL_DECLSPEC bool SDLCALL SDL_GetWindowAspectRatio ( SDL_Window * window , float * min_aspect , float * max_aspect )` |
-| [`ui\window\SDL_GetWindowBordersSize`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1993) | Get the size of a window's borders (decorations) around the client area. `extern SDL_DECLSPEC bool SDLCALL SDL_GetWindowBordersSize ( SDL_Window * window , int * top , int * left , int * bottom , int * right )` |
-| [`ui\window\SDL_GetWindowDisplayScale`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L999) | Get the content display scale relative to a window's pixel size. `extern SDL_DECLSPEC float SDLCALL SDL_GetWindowDisplayScale ( SDL_Window * window )` |
-| [`ui\window\SDL_GetWindowFlags`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1687) | Get the window flags. `extern SDL_DECLSPEC SDL_WindowFlags SDLCALL SDL_GetWindowFlags ( SDL_Window * window )` |
-| [`ui\window\SDL_GetWindowFromID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1484) | Get a window from a stored ID. `extern SDL_DECLSPEC SDL_Window * SDLCALL SDL_GetWindowFromID ( SDL_WindowID id )` |
-| [`ui\window\SDL_GetWindowFullscreenMode`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1050) | Query the display mode to use when a window is visible at fullscreen. `extern SDL_DECLSPEC const SDL_DisplayMode * SDLCALL SDL_GetWindowFullscreenMode ( SDL_Window * window )` |
-| [`ui\window\SDL_GetWindowICCProfile`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1065) | Get the raw ICC profile data for the screen the window is currently on. `extern SDL_DECLSPEC void * SDLCALL SDL_GetWindowICCProfile ( SDL_Window * window , size_t * size )` |
-| [`ui\window\SDL_GetWindowID`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1466) | Get the numeric ID of a window. `extern SDL_DECLSPEC SDL_WindowID SDLCALL SDL_GetWindowID ( SDL_Window * window )` |
-| [`ui\window\SDL_GetWindowKeyboardGrab`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2614) | Get a window's keyboard grab mode. `extern SDL_DECLSPEC bool SDLCALL SDL_GetWindowKeyboardGrab ( SDL_Window * window )` |
-| [`ui\window\SDL_GetWindowMaximumSize`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2089) | Get the maximum size of a window's client area. `extern SDL_DECLSPEC bool SDLCALL SDL_GetWindowMaximumSize ( SDL_Window * window , int * w , int * h )` |
-| [`ui\window\SDL_GetWindowMinimumSize`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2051) | Get the minimum size of a window's client area. `extern SDL_DECLSPEC bool SDLCALL SDL_GetWindowMinimumSize ( SDL_Window * window , int * w , int * h )` |
-| [`ui\window\SDL_GetWindowMouseGrab`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2631) | Get a window's mouse grab mode. `extern SDL_DECLSPEC bool SDLCALL SDL_GetWindowMouseGrab ( SDL_Window * window )` |
-| [`ui\window\SDL_GetWindowMouseRect`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2684) | Get the mouse confinement rectangle of a window. `extern SDL_DECLSPEC const SDL_Rect * SDLCALL SDL_GetWindowMouseRect ( SDL_Window * window )` |
-| [`ui\window\SDL_GetWindowOpacity`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2723) | Get the opacity of a window. `extern SDL_DECLSPEC float SDLCALL SDL_GetWindowOpacity ( SDL_Window * window )` |
-| [`ui\window\SDL_GetWindowParent`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1499) | Get parent of a window. `extern SDL_DECLSPEC SDL_Window * SDLCALL SDL_GetWindowParent ( SDL_Window * window )` |
-| [`ui\window\SDL_GetWindowPixelDensity`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L975) | Get the pixel density of a window. `extern SDL_DECLSPEC float SDLCALL SDL_GetWindowPixelDensity ( SDL_Window * window )` |
-| [`ui\window\SDL_GetWindowPixelFormat`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1079) | Get the pixel format associated with the window. `extern SDL_DECLSPEC SDL_PixelFormat SDLCALL SDL_GetWindowPixelFormat ( SDL_Window * window )` |
-| [`ui\window\SDL_GetWindowPosition`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1813) | Get the position of a window. `extern SDL_DECLSPEC bool SDLCALL SDL_GetWindowPosition ( SDL_Window * window , int * x , int * y )` |
-| [`ui\window\SDL_GetWindowProgressState`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2968) | Get the state of the progress bar for the given window’s taskbar icon. `extern SDL_DECLSPEC SDL_ProgressState SDLCALL SDL_GetWindowProgressState ( SDL_Window * window )` |
-| [`ui\window\SDL_GetWindowProgressValue`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2996) | Get the value of the progress bar for the given window’s taskbar icon. `extern SDL_DECLSPEC float SDLCALL SDL_GetWindowProgressValue ( SDL_Window * window )` |
-| [`ui\window\SDL_GetWindowProperties`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1628) | Get the properties associated with a window. `extern SDL_DECLSPEC SDL_PropertiesID SDLCALL SDL_GetWindowProperties ( SDL_Window * window )` |
-| [`ui\window\SDL_GetWindowSafeArea`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1896) | Get the safe area for this window. `extern SDL_DECLSPEC bool SDLCALL SDL_GetWindowSafeArea ( SDL_Window * window , SDL_Rect * rect )` |
-| [`ui\window\SDL_GetWindowSize`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1874) | Get the size of a window's client area. `extern SDL_DECLSPEC bool SDLCALL SDL_GetWindowSize ( SDL_Window * window , int * w , int * h )` |
-| [`ui\window\SDL_GetWindowSizeInPixels`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2013) | Get the size of a window's client area, in pixels. `extern SDL_DECLSPEC bool SDLCALL SDL_GetWindowSizeInPixels ( SDL_Window * window , int * w , int * h )` |
-| [`ui\window\SDL_GetWindowSurface`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2435) | Get the SDL surface associated with the window. `extern SDL_DECLSPEC SDL_Surface * SDLCALL SDL_GetWindowSurface ( SDL_Window * window )` |
-| [`ui\window\SDL_GetWindowSurfaceVSync`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2481) | Get VSync for the window surface. `extern SDL_DECLSPEC bool SDLCALL SDL_GetWindowSurfaceVSync ( SDL_Window * window , int * vsync )` |
-| [`ui\window\SDL_GetWindowTitle`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1720) | Get the title of a window. `extern SDL_DECLSPEC const char * SDLCALL SDL_GetWindowTitle ( SDL_Window * window )` |
-| [`ui\window\SDL_GetWindows`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1095) | Get a list of valid windows. `extern SDL_DECLSPEC SDL_Window * * SDLCALL SDL_GetWindows ( int * count )` |
-| [`ui\window\SDL_HideWindow`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2215) | `extern SDL_DECLSPEC bool SDLCALL SDL_HideWindow ( SDL_Window * window )` |
-| [`ui\window\SDL_MaximizeWindow`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2269) | Request that the window be made as large as possible. `extern SDL_DECLSPEC bool SDLCALL SDL_MaximizeWindow ( SDL_Window * window )` |
-| [`ui\window\SDL_MinimizeWindow`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2298) | Request that the window be minimized to an iconic representation. `extern SDL_DECLSPEC bool SDLCALL SDL_MinimizeWindow ( SDL_Window * window )` |
-| [`ui\window\SDL_RaiseWindow`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2235) | `extern SDL_DECLSPEC bool SDLCALL SDL_RaiseWindow ( SDL_Window * window )` |
-| [`ui\window\SDL_RestoreWindow`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2328) | Request that the size and position of a minimized or maximized window be restored. `extern SDL_DECLSPEC bool SDLCALL SDL_RestoreWindow ( SDL_Window * window )` |
-| [`ui\window\SDL_ScreenSaverEnabled`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L3037) | Check whether the screensaver is currently enabled. `extern SDL_DECLSPEC bool SDLCALL SDL_ScreenSaverEnabled ( void )` |
-| [`ui\window\SDL_SetWindowAlwaysOnTop`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2152) | `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowAlwaysOnTop ( SDL_Window * window , bool on_top )` |
-| [`ui\window\SDL_SetWindowAspectRatio`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1937) | Request that the aspect ratio of a window's client area be set. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowAspectRatio ( SDL_Window * window , float min_aspect , float max_aspect )` |
-| [`ui\window\SDL_SetWindowBordered`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2111) | Set the border state of a window. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowBordered ( SDL_Window * window , bool bordered )` |
-| [`ui\window\SDL_SetWindowFillDocument`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2183) | Set the window to fill the current document space (Emscripten only). `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowFillDocument ( SDL_Window * window , bool fill )` |
-| [`ui\window\SDL_SetWindowFocusable`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2791) | Set whether the window may have input focus. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowFocusable ( SDL_Window * window , bool focusable )` |
-| [`ui\window\SDL_SetWindowFullscreen`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2360) | Request that the window's fullscreen state be changed. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowFullscreen ( SDL_Window * window , bool fullscreen )` |
-| [`ui\window\SDL_SetWindowFullscreenMode`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1034) | Set the display mode to use when a window is visible and fullscreen. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowFullscreenMode ( SDL_Window * window , const SDL_DisplayMode * mode )` |
-| [`ui\window\SDL_SetWindowHitTest`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2898) | Provide a callback that decides if a window region has special properties. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowHitTest ( SDL_Window * window , SDL_HitTest callback , void * callback_data )` |
-| [`ui\window\SDL_SetWindowIcon`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1747) | Set the icon for a window. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowIcon ( SDL_Window * window , SDL_Surface * icon )` |
-| [`ui\window\SDL_SetWindowKeyboardGrab`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2580) | Set a window's keyboard grab mode. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowKeyboardGrab ( SDL_Window * window , bool grabbed )` |
-| [`ui\window\SDL_SetWindowMaximumSize`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2069) | Set the maximum size of a window's client area. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowMaximumSize ( SDL_Window * window , int max_w , int max_h )` |
-| [`ui\window\SDL_SetWindowMinimumSize`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2031) | Set the minimum size of a window's client area. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowMinimumSize ( SDL_Window * window , int min_w , int min_h )` |
-| [`ui\window\SDL_SetWindowModal`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2777) | Toggle the state of the window as modal. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowModal ( SDL_Window * window , bool modal )` |
-| [`ui\window\SDL_SetWindowMouseGrab`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2600) | Set a window's mouse grab mode. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowMouseGrab ( SDL_Window * window , bool grabbed )` |
-| [`ui\window\SDL_SetWindowMouseRect`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2667) | Confines the cursor to the specified area of a window. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowMouseRect ( SDL_Window * window , const SDL_Rect * rect )` |
-| [`ui\window\SDL_SetWindowOpacity`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2705) | Set the opacity for a window. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowOpacity ( SDL_Window * window , float opacity )` |
-| [`ui\window\SDL_SetWindowParent`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2757) | Set the window as a child of a parent window. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowParent ( SDL_Window * window , SDL_Window * parent )` |
-| [`ui\window\SDL_SetWindowPosition`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1788) | Request that the window's position be set. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowPosition ( SDL_Window * window , int x , int y )` |
-| [`ui\window\SDL_SetWindowProgressState`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2955) | Sets the state of the progress bar for the given window’s taskbar icon. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowProgressState ( SDL_Window * window , SDL_ProgressState state )` |
-| [`ui\window\SDL_SetWindowProgressValue`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2983) | Sets the value of the progress bar for the given window’s taskbar icon. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowProgressValue ( SDL_Window * window , float value )` |
-| [`ui\window\SDL_SetWindowResizable`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2133) | Set the user-resizable state of a window. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowResizable ( SDL_Window * window , bool resizable )` |
-| [`ui\window\SDL_SetWindowShape`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2926) | Set the shape of a transparent window. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowShape ( SDL_Window * window , SDL_Surface * shape )` |
-| [`ui\window\SDL_SetWindowSize`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1850) | Request that the size of a window's client area be set. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowSize ( SDL_Window * window , int w , int h )` |
-| [`ui\window\SDL_SetWindowSurfaceVSync`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2461) | Toggle VSync for the window surface. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowSurfaceVSync ( SDL_Window * window , int vsync )` |
-| [`ui\window\SDL_SetWindowTitle`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L1705) | Set the title of a window. `extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowTitle ( SDL_Window * window , const char * title )` |
-| [`ui\window\SDL_ShowWindow`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2199) | `extern SDL_DECLSPEC bool SDLCALL SDL_ShowWindow ( SDL_Window * window )` |
-| [`ui\window\SDL_ShowWindowSystemMenu`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2817) | Display the system-level window menu. `extern SDL_DECLSPEC bool SDLCALL SDL_ShowWindowSystemMenu ( SDL_Window * window , int x , int y )` |
-| [`ui\window\SDL_SyncWindow`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2391) | Block until any pending window state is finalized. `extern SDL_DECLSPEC bool SDLCALL SDL_SyncWindow ( SDL_Window * window )` |
-| [`ui\window\SDL_UpdateWindowSurface`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2502) | Copy the window surface to the screen. `extern SDL_DECLSPEC bool SDLCALL SDL_UpdateWindowSurface ( SDL_Window * window )` |
-| [`ui\window\SDL_UpdateWindowSurfaceRects`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2531) | Copy areas of the window surface to the screen. `extern SDL_DECLSPEC bool SDLCALL SDL_UpdateWindowSurfaceRects ( SDL_Window * window , const SDL_Rect * rects , int numrects )` |
-| [`ui\window\SDL_WindowHasSurface`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_video.h#L2406) | `extern SDL_DECLSPEC bool SDLCALL SDL_WindowHasSurface ( SDL_Window * window )` |
+<a id="purpose-lifecycle"></a>
+## Создание и состояние окон
+
+- [`ui\window\SDL_CreatePopupWindow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4804) — Создать дочернее всплывающее окно у указанного родителя.
+- [`ui\window\SDL_CreateWindow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4830) — Создать окно с заданными размерами и флагами.
+- [`ui\window\SDL_CreateWindowWithProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4832) — Создать окно с заданными свойствами.
+- [`ui\window\SDL_DestroyWindow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4876)
+- [`ui\window\SDL_DestroyWindowSurface`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4877) — Уничтожить поверхность, связанную с окном.
+- [`ui\window\SDL_GL_CreateContext`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4944) — Создать контекст OpenGL для окна и сделать его текущим.
+- [`ui\window\SDL_GL_DestroyContext`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4946) — Удалить контекст OpenGL.
+- [`ui\window\SDL_GetClosestFullscreenDisplayMode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5071) — Найти режим дисплея, наиболее близкий к запрошенному.
+- [`ui\window\SDL_GetGrabbedWindow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5169) — Получить окно с активным захватом ввода.
+- [`ui\window\SDL_GetWindowKeyboardGrab`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5384) — Получить режим захвата клавиатуры окном.
+- [`ui\window\SDL_GetWindowMouseGrab`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5387) — Получить режим захвата мыши окном.
+- [`ui\window\SDL_GetWindowParent`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5390) — Получить родительское окно.
+- [`ui\window\SDL_HideWindow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5466)
+- [`ui\window\SDL_MaximizeWindow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5613) — Запросить развёртывание окна до максимально доступного размера.
+- [`ui\window\SDL_MinimizeWindow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5621) — Запросить сворачивание окна в значок.
+- [`ui\window\SDL_RaiseWindow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5709)
+- [`ui\window\SDL_RestoreWindow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5832) — Восстановить размеры и положение свёрнутого или развёрнутого окна.
+- [`ui\window\SDL_SetWindowFocusable`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5995) — Разрешить или запретить окну получать фокус ввода.
+- [`ui\window\SDL_SetWindowKeyboardGrab`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6000) — Установить режим захвата клавиатуры окном.
+- [`ui\window\SDL_SetWindowModal`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6003) — Переключить модальный режим окна.
+- [`ui\window\SDL_SetWindowMouseGrab`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6004) — Установить режим захвата мыши окном.
+- [`ui\window\SDL_SetWindowParent`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6007) — Назначить окно дочерним для указанного родительского окна.
+- [`ui\window\SDL_ShowWindow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6031)
+- [`ui\window\SDL_ShowWindowSystemMenu`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6032) — Показать системное меню окна.
+
+<a id="purpose-geometry"></a>
+## Размер, положение и отображение
+
+- [`ui\window\SDL_EGL_GetCurrentDisplay`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4895) — Получить активный дисплей EGL.
+- [`ui\window\SDL_GetCurrentDisplayMode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5076) — Получить сведения о текущем режиме дисплея.
+- [`ui\window\SDL_GetCurrentDisplayOrientation`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5077) — Получить ориентацию дисплея.
+- [`ui\window\SDL_GetDesktopDisplayMode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5092) — Получить сведения о режиме дисплея рабочего стола.
+- [`ui\window\SDL_GetDisplayBounds`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5094) — Получить область рабочего стола, соответствующую дисплею.
+- [`ui\window\SDL_GetDisplayContentScale`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5095) — Получить масштаб содержимого дисплея.
+- [`ui\window\SDL_GetDisplayForPoint`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5096) — Получить дисплей, содержащий заданную точку.
+- [`ui\window\SDL_GetDisplayForRect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5097) — Получить дисплей, содержащий основную часть заданного прямоугольника.
+- [`ui\window\SDL_GetDisplayForWindow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5098) — Получить дисплей, на котором находится окно.
+- [`ui\window\SDL_GetDisplayName`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5099) — Получить имя дисплея в UTF-8.
+- [`ui\window\SDL_GetDisplayProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5101) — Получить свойства дисплея.
+- [`ui\window\SDL_GetDisplayUsableBounds`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5102) — Получить доступную область рабочего стола на дисплее в экранных координатах.
+- [`ui\window\SDL_GetDisplays`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5103) — Получить список подключённых дисплеев.
+- [`ui\window\SDL_GetFullscreenDisplayModes`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5111) — Получить доступные полноэкранные режимы дисплея.
+- [`ui\window\SDL_GetNaturalDisplayOrientation`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5231) — Получить ориентацию дисплея без поворота.
+- [`ui\window\SDL_GetPrimaryDisplay`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5262)
+- [`ui\window\SDL_GetWindowAspectRatio`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5373) — Получить соотношение сторон клиентской области окна.
+- [`ui\window\SDL_GetWindowBordersSize`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5374) — Получить размеры рамки и оформления вокруг клиентской области окна.
+- [`ui\window\SDL_GetWindowDisplayScale`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5377) — Получить масштаб содержимого относительно пиксельных размеров окна.
+- [`ui\window\SDL_GetWindowFullscreenMode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5381) — Получить режим дисплея для видимого полноэкранного окна.
+- [`ui\window\SDL_GetWindowMaximumSize`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5385) — Получить максимальные размеры клиентской области окна.
+- [`ui\window\SDL_GetWindowMinimumSize`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5386) — Получить минимальные размеры клиентской области окна.
+- [`ui\window\SDL_GetWindowPixelDensity`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5391) — Получить плотность пикселей окна.
+- [`ui\window\SDL_GetWindowPixelFormat`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5392) — Получить формат пикселей окна.
+- [`ui\window\SDL_GetWindowPosition`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5393) — Получить положение окна.
+- [`ui\window\SDL_GetWindowSize`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5399) — Получить размеры клиентской области окна.
+- [`ui\window\SDL_GetWindowSizeInPixels`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5400) — Получить размеры клиентской области окна в пикселях.
+- [`ui\window\SDL_SetWindowAspectRatio`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5991) — Запросить изменение соотношения сторон клиентской области окна.
+- [`ui\window\SDL_SetWindowBordered`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5992) — Установить состояние рамки окна.
+- [`ui\window\SDL_SetWindowFullscreen`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5996) — Запросить изменение полноэкранного состояния окна.
+- [`ui\window\SDL_SetWindowFullscreenMode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5997) — Установить режим дисплея для видимого полноэкранного окна.
+- [`ui\window\SDL_SetWindowMaximumSize`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6001) — Установить максимальные размеры клиентской области окна.
+- [`ui\window\SDL_SetWindowMinimumSize`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6002) — Установить минимальные размеры клиентской области окна.
+- [`ui\window\SDL_SetWindowPosition`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6008) — Запросить изменение положения окна.
+- [`ui\window\SDL_SetWindowResizable`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6012) — Разрешить или запретить пользователю изменять размеры окна.
+- [`ui\window\SDL_SetWindowSize`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6014) — Запросить изменение размеров клиентской области окна.
+
+<a id="purpose-properties"></a>
+## Параметры, заголовок и оформление
+
+- [`ui\window\SDL_EGL_GetWindowSurface`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4897) — Получить поверхность EGL, связанную с окном.
+- [`ui\window\SDL_GetSystemTheme`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5339) — Получить текущую системную тему.
+- [`ui\window\SDL_GetWindowFlags`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5378) — Получить флаги окна.
+- [`ui\window\SDL_GetWindowOpacity`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5389) — Получить непрозрачность окна.
+- [`ui\window\SDL_GetWindowProgressState`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5394) — Получить состояние индикатора выполнения на значке окна в панели задач.
+- [`ui\window\SDL_GetWindowProgressValue`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5395) — Получить значение индикатора выполнения на значке окна в панели задач.
+- [`ui\window\SDL_GetWindowProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5396) — Получить свойства окна.
+- [`ui\window\SDL_GetWindowSurface`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5401) — Получить поверхность SDL, связанную с окном.
+- [`ui\window\SDL_GetWindowSurfaceVSync`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5402) — Получить настройку VSync поверхности окна.
+- [`ui\window\SDL_GetWindowTitle`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5403) — Получить заголовок окна.
+- [`ui\window\SDL_SetWindowIcon`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5999) — Установить значок окна.
+- [`ui\window\SDL_SetWindowOpacity`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6006) — Установить непрозрачность окна.
+- [`ui\window\SDL_SetWindowProgressState`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6009) — Установить состояние индикатора выполнения на значке окна в панели задач.
+- [`ui\window\SDL_SetWindowProgressValue`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6010) — Установить значение индикатора выполнения на значке окна в панели задач.
+- [`ui\window\SDL_SetWindowShape`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6013) — Установить форму прозрачного окна.
+- [`ui\window\SDL_SetWindowSurfaceVSync`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6015) — Переключить VSync поверхности окна.
+- [`ui\window\SDL_SetWindowTitle`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6016) — Установить заголовок окна.
+- [`ui\window\SDL_UpdateWindowSurface`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6117) — Скопировать поверхность окна на экран.
+- [`ui\window\SDL_UpdateWindowSurfaceRects`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6118) — Скопировать выбранные области поверхности окна на экран.
+- [`ui\window\SDL_WindowHasSurface`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6158)
+
+<a id="purpose-events"></a>
+## События и платформенное окружение
+
+- [`ui\window\SDL_DisableScreenSaver`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4882) — Запретить гашение экрана заставкой.
+- [`ui\window\SDL_EGL_GetCurrentConfig`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4894) — Получить активную конфигурацию EGL.
+- [`ui\window\SDL_EGL_GetProcAddress`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4896) — Получить функцию библиотеки EGL по имени.
+- [`ui\window\SDL_EGL_SetAttributeCallbacks`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4898) — Установить callbacks, задающие массивы `EGLAttrib` для инициализации EGL.
+- [`ui\window\SDL_EnableScreenSaver`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4903) — Разрешить гашение экрана заставкой.
+- [`ui\window\SDL_FlashWindow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4926) — Запросить привлечение внимания пользователя к окну.
+- [`ui\window\SDL_GL_ExtensionSupported`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4947) — Проверить поддержку расширения OpenGL текущим контекстом.
+- [`ui\window\SDL_GL_GetAttribute`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4948) — Получить фактическое значение атрибута текущего контекста.
+- [`ui\window\SDL_GL_GetCurrentContext`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4949) — Получить активный контекст OpenGL.
+- [`ui\window\SDL_GL_GetCurrentWindow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4950) — Получить активное окно OpenGL.
+- [`ui\window\SDL_GL_GetProcAddress`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4951) — Получить функцию OpenGL по имени.
+- [`ui\window\SDL_GL_GetSwapInterval`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4952) — Получить интервал обмена буферов текущего контекста OpenGL.
+- [`ui\window\SDL_GL_LoadLibrary`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4953) — Динамически загрузить библиотеку OpenGL.
+- [`ui\window\SDL_GL_MakeCurrent`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4954) — Подготовить контекст OpenGL для отрисовки в окне.
+- [`ui\window\SDL_GL_ResetAttributes`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4955) — Вернуть всем ранее установленным атрибутам контекста OpenGL значения по умолчанию.
+- [`ui\window\SDL_GL_SetAttribute`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4956) — Установить атрибут окна OpenGL до создания окна.
+- [`ui\window\SDL_GL_SetSwapInterval`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4957) — Установить интервал обмена буферов текущего контекста OpenGL.
+- [`ui\window\SDL_GL_SwapWindow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4958) — Обновить окно после отрисовки OpenGL.
+- [`ui\window\SDL_GL_UnloadLibrary`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4959) — Выгрузить библиотеку OpenGL, загруженную через `SDL_GL_LoadLibrary()`.
+- [`ui\window\SDL_GetCurrentVideoDriver`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5081) — Получить имя инициализированного видеодрайвера.
+- [`ui\window\SDL_GetNumVideoDrivers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5245) — Получить число видеодрайверов, включённых в сборку SDL.
+- [`ui\window\SDL_GetVideoDriver`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5372) — Получить имя встроенного видеодрайвера.
+- [`ui\window\SDL_GetWindowFromID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5380) — Найти окно по сохранённому ID.
+- [`ui\window\SDL_GetWindowICCProfile`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5382) — Получить исходные данные профиля ICC для экрана, на котором находится окно.
+- [`ui\window\SDL_GetWindowID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5383) — Получить числовой ID окна.
+- [`ui\window\SDL_GetWindowMouseRect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5388) — Получить прямоугольник ограничения мыши в окне.
+- [`ui\window\SDL_GetWindowSafeArea`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5398) — Получить безопасную область окна.
+- [`ui\window\SDL_GetWindows`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5404) — Получить список действительных окон.
+- [`ui\window\SDL_ScreenSaverEnabled`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5860) — Проверить, включена ли экранная заставка.
+- [`ui\window\SDL_SetWindowAlwaysOnTop`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5990)
+- [`ui\window\SDL_SetWindowFillDocument`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5994) — Растянуть окно на всю область текущего документа в Emscripten.
+- [`ui\window\SDL_SetWindowHitTest`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5998) — Установить callback, определяющий специальные свойства области окна.
+- [`ui\window\SDL_SetWindowMouseRect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6005) — Ограничить курсор заданной областью окна.
+- [`ui\window\SDL_SyncWindow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6067) — Дождаться завершения ожидающих изменений состояния окна.
 
 [Все группы операторов](../operators.ru.md)

@@ -1,5 +1,5 @@
 /*! LMX | (c) 2026 Mikhail Kravchenko | https://michael0xf.github.io/LMX/ | MIT License */
-/* LMX document reader. All document content comes from Markdown files. */
+/* LMX document reader: Markdown documents and literal text/source files. */
 (() => {
   "use strict";
   const htmlDir = new URL(document.body.dataset.htmlDir, location.href);
@@ -44,6 +44,7 @@
 
   const catalogUrl = entryUrl("catalog", lang);
   const title = known ? t(entries[key][2], entries[key][3]) : t("Document reader", "Просмотр документа");
+  const footerLinks = `<span class="site-footer-links"><a class="project-documents-link">${t("Project documents", "Документы проекта")}</a><span class="separator">·</span><a class="catalog-link">LMX</a>${page === "reader" ? `<span class="separator">·</span><a class="operators-link">${t("Language operators", "Операторы языка")}</a>` : ""}</span>`;
   document.title = title + " · LMX";
   document.body.insertAdjacentHTML("beforeend", `
     <canvas class="fractal-background" data-fractal-background aria-hidden="true"></canvas>
@@ -59,16 +60,20 @@
         <button type="button" data-next-page>⎘</button>
       </form></div>
       <div class="document-scroll">
-        <nav class="site-footer"><a class="catalog-link">LMX</a><span class="viewer-version">v39</span></nav>
+        <nav class="site-footer">${footerLinks}<span class="viewer-version">v39</span></nav>
         <main data-pages-root><section class="doc-page" id="page-1" data-page="1" aria-busy="true"></section></main>
         <time class="document-modified" hidden></time>
-        <nav class="site-footer site-footer-bottom"><a class="catalog-link">LMX</a><span class="viewer-version">v39</span></nav>
+        <nav class="site-footer site-footer-bottom">${footerLinks}<span class="viewer-version">v39</span></nav>
       </div>
     </div>`);
   for (const link of document.querySelectorAll(".catalog-link")) {
-    link.href = catalogUrl;
-    link.title = t("Document catalog", "Каталог документов");
+    const introduction = new URL("introduction.html", htmlDir);
+    introduction.searchParams.set("lang", lang);
+    link.href = introduction;
+    link.title = t("Introduction", "Введение");
   }
+  for (const link of document.querySelectorAll(".project-documents-link")) link.href = catalogUrl;
+  for (const link of document.querySelectorAll(".operators-link")) link.href = entryUrl("operators", lang);
   const controls = document.querySelector(".find-bar");
   const labels = [t("Previous page", "Предыдущая страница"), t("Scroll up", "Прокрутить вверх"),
     t("Find previous", "Найти выше"), t("Search this document", "Поиск по документу"),
@@ -167,6 +172,24 @@
     return url;
   }
 
+  function projectText(url) {
+    return url.origin === site.origin && url.pathname.startsWith(site.pathname)
+      && /\.(md|txt|lmx|lm3|lm2)$/i.test(url.pathname);
+  }
+
+  function textReaderUrl(source, language) {
+    const url = new URL("read.html", htmlDir);
+    const path = source.pathname.startsWith(htmlDir.pathname)
+      ? source.pathname.slice(htmlDir.pathname.length)
+      : "../" + source.pathname.slice(site.pathname.length);
+    url.searchParams.set("doc", path);
+    url.searchParams.set("lang", language);
+    // Repository-style source references use the same numbered lines in the reader.
+    url.hash = /\.md$/i.test(source.pathname) ? source.hash
+      : source.hash.replace(/^#L(\d+)(?:-L?\d+)?$/i, "#line-$1");
+    return url;
+  }
+
   const searchDescriptions = {
     "introduction": [
       "Lingvamyxa (LMX) is a self-hosted actor language for live programming. Explore its graph-based data model, grammar and design pattern comparisons.",
@@ -255,15 +278,9 @@
     if (pattern) return patternReaderUrl(pattern, lang, url.hash).href;
     const operator = operatorPath(url);
     if (operator) return operatorReaderUrl(operator, lang, url.hash).href;
-    if (url.href.startsWith(htmlDir.href) && /\.(md|txt)$/i.test(url.pathname)) {
-      const dest = new URL("read.html", htmlDir);
-      dest.searchParams.set("doc", url.pathname.slice(htmlDir.pathname.length));
-      dest.searchParams.set("lang", lang);
-      dest.hash = url.hash;
-      return dest.href;
-    }
+    if (projectText(url)) return textReaderUrl(url, lang).href;
     if (url.href.startsWith(htmlDir.href) || url.pathname === new URL("index.html", site).pathname) return url.href;
-    // Related specifications, sources and fixtures open at their canonical repository paths.
+    // Other project files retain their canonical repository links.
     return "https://github.com/michael0xf/LMX/blob/main/" + url.href.slice(site.href.length);
   }
 
@@ -344,9 +361,10 @@
     section.setAttribute("aria-busy", "false");
     const label = document.createElement("label");
     label.className = "file-load";
-    label.textContent = message || t("Open a Markdown or text file", "Открыть Markdown или текстовый файл");
+    label.textContent = message || t("Open a document or LMX source file", "Открыть документ или исходный файл LMX");
     const input = document.createElement("input");
     input.type = "file";
+    input.accept = ".md,.txt,.lmx,.lm3,.lm2";
     input.addEventListener("change", async () => {
       const file = input.files[0];
       if (!file) return;
@@ -362,7 +380,7 @@
     let source = known
       ? new URL(entries[key][1] + "." + lang + ".md", site)
       : new URL(requested, htmlDir);
-    if (key === "patterns" || source.href.startsWith(patternsDir.href)) {
+    if (key === "patterns" || (/\.md$/i.test(source.pathname) && source.href.startsWith(patternsDir.href))) {
       const manifest = await fetch(new URL("patterns-documents.json", htmlDir), {cache: "no-cache"});
       if (!manifest.ok) throw new Error("HTTP " + manifest.status);
       patternDocuments = new Set(await manifest.json());
@@ -381,7 +399,7 @@
         link.href = operatorReaderUrl(operator, link.lang, address.hash);
       }
     }
-    if (!known && !source.href.startsWith(htmlDir.href) && !pattern) throw new Error("Document outside the published catalog");
+    if (!known && !projectText(source)) throw new Error("Document outside the published project or unsupported file type");
     const response = await fetch(source, {cache: "no-cache"});
     if (!response.ok) throw new Error("HTTP " + response.status);
     if (!known) document.title = decodeURIComponent(source.pathname.split("/").pop()) + " · LMX";

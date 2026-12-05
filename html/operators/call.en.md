@@ -94,4 +94,32 @@ Group: `call`.
 
 [Complete method contracts](../../docs/core_catalog/core/inventory.lmx)
 
+<a id="base-call-forms"></a>
+## Signatures and calls
+
+| Form | Action |
+| --- | --- |
+| `Name :: description` | Create a named positional signature from one description of inputs and result. |
+| `A -> (... R)` | Construct a signature description from input types followed by the result type. |
+| `method(args)`, `method: args` | Call a method with the supplied arguments when consumed as CODE. |
+| `call(@Code)` | Call the specified body without explicit arguments. |
+| `call(@Arguments @Code)` | Call the specified body with arguments from the supplied container. |
+| `return: T` in DATA | Describe the result type of a child method. |
+| `return: value` in CODE | Finish the current call with a result; bare `return` finishes without a value. |
+
+A method's DATA is its actual parent.
+
+```lmx
+SumData:
+    int: a
+    int: b
+    return: int
+
+SumSignature :: @SumData
+```
+
+`SumSignature` describes two `int` inputs and an `int` result. The structural description `SumData` is supplied whole through `@SumData`.
+
+[Signatures](../LMX_semantics.en.md#fn-signature) · [Calls](../LMX_semantics.en.md#structural-call)
+
 [All operator groups](../operators.en.md)

@@ -2428,7 +2428,13 @@ fn: lm_graph_emit_declaration (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: code; c.Lmx@:
     int: status 0
     lm_graph_emit_leave_text(leave_failure, temps[1], 1)
     char@: required_name c.lmx_graph_slot_name(g, holder, index)
-    if: declared_holder != 0 && c.lmx_graph_record_mark(g, c.lmx_graph_get_in(g, declared_holder, declared_index), required_name, c.lmx_graph_intern("required", 8U)) != 0
+    # The record of the declaration is read before the call: an actual of no C type that stands before a later
+    # actual's call cannot keep its value in the call's own actual list (the translator refuses that, OPEN).
+    @: declared_raw void 0
+    if: declared_holder != 0
+        declared_raw := c.lmx_graph_get_in(g, declared_holder, declared_index)
+    ---
+    if: declared_holder != 0 && c.lmx_graph_record_mark(g, declared_raw, required_name, c.lmx_graph_intern("required", 8U)) != 0
         c.fputs("        if: lmx_graph_required_actual(l2_g, lmx_call_code, ", f)
         lm_graph_emit_quoted_word(f, required_name)
         c.fputs(", lmx_graph_get_in(l2_g, ", f)
